@@ -1,210 +1,4 @@
 {
-  "card-CombatFarm-CombatFarm": {
-    "_info": {"group": "CombatFarm", "arg": "_info", "card": "card-CombatFarm-CombatFarm"},
-    "Scheduler": {
-      "Enable": {
-        "task": "CombatFarm",
-        "group": "Scheduler",
-        "arg": "Enable",
-        "cls": "AesScheduler",
-        "dt": "enable",
-        "value": false,
-        "option": ["true", "false"]
-      },
-      "NextRun": {
-        "task": "CombatFarm",
-        "group": "Scheduler",
-        "arg": "NextRun",
-        "cls": "AesScheduler",
-        "dt": "datetime",
-        "value": "2020-01-01T00:00:00Z"
-      },
-      "ServerUpdate": {
-        "task": "CombatFarm",
-        "group": "Scheduler",
-        "arg": "ServerUpdate",
-        "cls": "AesScheduler",
-        "i18ngroup": "AesScheduler",
-        "dt": "input",
-        "value": "02:00"
-      }
-    },
-    "Combat": {
-      "BurnoutMode": {
-        "task": "CombatFarm",
-        "group": "Combat",
-        "arg": "BurnoutMode",
-        "cls": "CombatFarmCombat",
-        "dt": "select",
-        "value": "Daily",
-        "option": ["Daily", "Burnout"]
-      },
-      "Domain": {
-        "task": "CombatFarm",
-        "group": "Combat",
-        "arg": "Domain",
-        "cls": "CombatFarmCombat",
-        "dt": "select",
-        "value": "Hunt",
-        "option": ["Hunt", "SpiritAltar", "Saint37", "Episode4"]
-      },
-      "Element": {
-        "task": "CombatFarm",
-        "group": "Combat",
-        "arg": "Element",
-        "cls": "CombatFarmCombat",
-        "dt": "select",
-        "value": "Water",
-        "option": ["Dark", "Light", "Water", "Fire", "Nature"]
-      },
-      "AltarGrade": {
-        "task": "CombatFarm",
-        "group": "Combat",
-        "arg": "AltarGrade",
-        "cls": "CombatFarmCombat",
-        "dt": "select",
-        "value": "Hell",
-        "option": ["Pri", "Mid", "High", "Hell"]
-      },
-      "HuntGrade": {
-        "task": "CombatFarm",
-        "group": "Combat",
-        "arg": "HuntGrade",
-        "cls": "CombatFarmCombat",
-        "dt": "select",
-        "value": "Hell",
-        "option": ["Mid", "High", "Hell", "Dimensional"]
-      },
-      "Episode4Material": {
-        "task": "CombatFarm",
-        "group": "Combat",
-        "arg": "Episode4Material",
-        "cls": "CombatFarmCombat",
-        "dt": "select",
-        "value": "BREATH_OF_KARMA",
-        "option": ["CATALYST_RARE_BENEVOLENT", "CATALYST_RARE_SECRET", "CATALYST_RARE_FIGHTING_SPIRIT", "CATALYST_RARE_SNIPER", "HEART_OF_THE_WOODS", "CATALYST_RARE_OATH", "CATALYST_RARE_MYSTERIOUS", "CATALYST_EPIC_OATH", "BREATH_OF_KARMA", "CATALYST_EPIC_SNIPER", "CATALYST_EPIC_FIGHTING_SPIRIT", "FROZEN_SEED", "CATALYST_EPIC_BENEVOLENT", "CATALYST_EPIC_MYSTERIOUS", "CATALYST_EPIC_SECRET", "TRACES_OF_BRILLIANCE"]
-      },
-      "FastCombat": {
-        "task": "CombatFarm",
-        "group": "Combat",
-        "arg": "FastCombat",
-        "cls": "CombatFarmCombat",
-        "i18ngroup": "CombatFarmCombat",
-        "dt": "checkbox",
-        "value": false
-      },
-      "FastCombatCount": {
-        "task": "CombatFarm",
-        "group": "Combat",
-        "arg": "FastCombatCount",
-        "cls": "CombatFarmCombat",
-        "i18ngroup": "CombatFarmCombat",
-        "dt": "select",
-        "value": 10,
-        "option": [10]
-      },
-      "RepeatCombatCount": {
-        "task": "CombatFarm",
-        "group": "Combat",
-        "arg": "RepeatCombatCount",
-        "cls": "CombatFarmCombat",
-        "dt": "input-int",
-        "value": 5
-      },
-      "RepeatCombatLeifCount": {
-        "task": "CombatFarm",
-        "group": "Combat",
-        "arg": "RepeatCombatLeifCount",
-        "cls": "CombatFarmCombat",
-        "dt": "input-int",
-        "value": 1
-      },
-      "RepeatCombatPrioritizeStamina": {
-        "task": "CombatFarm",
-        "group": "Combat",
-        "arg": "RepeatCombatPrioritizeStamina",
-        "cls": "CombatFarmCombat",
-        "dt": "checkbox",
-        "value": true
-      },
-      "RepeatCombatGearMode": {
-        "task": "CombatFarm",
-        "group": "Combat",
-        "arg": "RepeatCombatGearMode",
-        "cls": "CombatFarmCombat",
-        "dt": "select",
-        "value": "Extract",
-        "option": ["Sell", "Extract"]
-      },
-      "RepeatCombatEquipmentScore": {
-        "task": "CombatFarm",
-        "group": "Combat",
-        "arg": "RepeatCombatEquipmentScore",
-        "cls": "CombatFarmCombat",
-        "dt": "select",
-        "value": 28,
-        "option": [22, 24, 26, 28, 30, 32]
-      },
-      "RepeatCombatHeroSpeedFilter": {
-        "task": "CombatFarm",
-        "group": "Combat",
-        "arg": "RepeatCombatHeroSpeedFilter",
-        "cls": "CombatFarmCombat",
-        "dt": "checkbox",
-        "value": true
-      },
-      "RepeatCombatHeroSpeed": {
-        "task": "CombatFarm",
-        "group": "Combat",
-        "arg": "RepeatCombatHeroSpeed",
-        "cls": "CombatFarmCombat",
-        "dt": "select",
-        "value": 4,
-        "option": [2, 3, 4]
-      },
-      "RepeatCombatLegendarySpeedFilter": {
-        "task": "CombatFarm",
-        "group": "Combat",
-        "arg": "RepeatCombatLegendarySpeedFilter",
-        "cls": "CombatFarmCombat",
-        "dt": "checkbox",
-        "value": true
-      },
-      "RepeatCombatLegendarySpeed": {
-        "task": "CombatFarm",
-        "group": "Combat",
-        "arg": "RepeatCombatLegendarySpeed",
-        "cls": "CombatFarmCombat",
-        "dt": "select",
-        "value": 4,
-        "option": [2, 3, 4, 5]
-      },
-      "RepeatCombatFlatMainStatExceptSpeed": {
-        "task": "CombatFarm",
-        "group": "Combat",
-        "arg": "RepeatCombatFlatMainStatExceptSpeed",
-        "cls": "CombatFarmCombat",
-        "dt": "checkbox",
-        "value": true
-      },
-      "RepeatCombatExcludeOtherworldLegendary": {
-        "task": "CombatFarm",
-        "group": "Combat",
-        "arg": "RepeatCombatExcludeOtherworldLegendary",
-        "cls": "CombatFarmCombat",
-        "dt": "checkbox",
-        "value": false
-      },
-      "Saint37AutoRecycle": {
-        "task": "CombatFarm",
-        "group": "Combat",
-        "arg": "Saint37AutoRecycle",
-        "cls": "CombatFarmCombat",
-        "dt": "checkbox",
-        "value": false
-      }
-    }
-  },
   "card-CommunityAuth-CommunityAuth": {
     "_info": {"group": "CommunityAuth", "arg": "_info", "card": "card-CommunityAuth-CommunityAuth"},
     "Scheduler": {
@@ -236,14 +30,6 @@
       }
     },
     "CommunityAuth": {
-      "CredentialsFile": {
-        "task": "CommunityAuth",
-        "group": "CommunityAuth",
-        "arg": "CredentialsFile",
-        "dt": "input",
-        "value": "",
-        "advanced": true
-      },
       "WaitTimeout": {
         "task": "CommunityAuth",
         "group": "CommunityAuth",
@@ -251,6 +37,259 @@
         "dt": "select",
         "value": 300,
         "option": [60, 180, 300, 600]
+      }
+    }
+  },
+  "card-BuyPenguins-BuyPenguins": {
+    "_info": {"group": "BuyPenguins", "arg": "_info", "card": "card-BuyPenguins-BuyPenguins"},
+    "Scheduler": {
+      "Enable": {
+        "task": "BuyPenguins",
+        "group": "Scheduler",
+        "arg": "Enable",
+        "cls": "ManualRequest",
+        "i18ngroup": "ManualRequest",
+        "dt": "enable",
+        "value": false,
+        "option": ["true", "false"]
+      }
+    },
+    "BuyPenguins": {
+      "BatchCount": {
+        "task": "BuyPenguins",
+        "group": "BuyPenguins",
+        "arg": "BatchCount",
+        "dt": "input-int",
+        "value": 1,
+        "ge": 1
+      }
+    }
+  },
+  "card-DimensionalExploration-DimensionalExploration": {
+    "_info": {"group": "DimensionalExploration", "arg": "_info", "card": "card-DimensionalExploration-DimensionalExploration"},
+    "Scheduler": {
+      "Enable": {
+        "task": "DimensionalExploration",
+        "group": "Scheduler",
+        "arg": "Enable",
+        "cls": "ManualRequest",
+        "i18ngroup": "ManualRequest",
+        "dt": "enable",
+        "value": false,
+        "option": ["true", "false"]
+      }
+    },
+    "DimensionalExploration": {
+      "RunCount": {
+        "task": "DimensionalExploration",
+        "group": "DimensionalExploration",
+        "arg": "RunCount",
+        "dt": "input-int",
+        "value": 1,
+        "ge": 1,
+        "le": 999
+      },
+      "StartStrategy": {
+        "task": "DimensionalExploration",
+        "group": "DimensionalExploration",
+        "arg": "StartStrategy",
+        "dt": "select",
+        "value": "雇佣契约",
+        "option": ["雇佣契约", "痛苦机械装置", "沉重包袱", "基础锻炼铁锤"]
+      },
+      "EventSampling": {
+        "task": "DimensionalExploration",
+        "group": "DimensionalExploration",
+        "arg": "EventSampling",
+        "dt": "checkbox",
+        "value": false
+      },
+      "KnightPriority": {
+        "task": "DimensionalExploration",
+        "group": "DimensionalExploration",
+        "arg": "KnightPriority",
+        "dt": "textarea",
+        "value": "起源拉斯 > 亚敏",
+        "layout": "vert"
+      },
+      "WarriorPriority": {
+        "task": "DimensionalExploration",
+        "group": "DimensionalExploration",
+        "arg": "WarriorPriority",
+        "dt": "textarea",
+        "value": "卡瓦朱",
+        "layout": "vert"
+      },
+      "RangerPriority": {
+        "task": "DimensionalExploration",
+        "group": "DimensionalExploration",
+        "arg": "RangerPriority",
+        "dt": "textarea",
+        "value": "尤贝乌斯 > 莉珈",
+        "layout": "vert"
+      },
+      "MagePriority": {
+        "task": "DimensionalExploration",
+        "group": "DimensionalExploration",
+        "arg": "MagePriority",
+        "dt": "textarea",
+        "value": "智武 > 研究者卡萝",
+        "layout": "vert"
+      },
+      "HealerPriority": {
+        "task": "DimensionalExploration",
+        "group": "DimensionalExploration",
+        "arg": "HealerPriority",
+        "dt": "textarea",
+        "value": "罪戾的安洁莉卡 > 拉兹",
+        "layout": "vert"
+      },
+      "ThiefPriority": {
+        "task": "DimensionalExploration",
+        "group": "DimensionalExploration",
+        "arg": "ThiefPriority",
+        "dt": "textarea",
+        "value": "保健室老师律荷 > 转学生艾庭 > 可丽",
+        "layout": "vert"
+      },
+      "UpgradePriority": {
+        "task": "DimensionalExploration",
+        "group": "DimensionalExploration",
+        "arg": "UpgradePriority",
+        "dt": "textarea",
+        "value": "",
+        "layout": "vert"
+      }
+    }
+  },
+  "card-EquipmentReroll-EquipmentReroll": {
+    "_info": {"group": "EquipmentReroll", "arg": "_info", "card": "card-EquipmentReroll-EquipmentReroll"},
+    "Scheduler": {
+      "Enable": {
+        "task": "EquipmentReroll",
+        "group": "Scheduler",
+        "arg": "Enable",
+        "cls": "ManualRequest",
+        "i18ngroup": "ManualRequest",
+        "dt": "enable",
+        "value": false,
+        "option": ["true", "false"]
+      }
+    },
+    "EquipmentReroll": {
+      "Stat1": {
+        "task": "EquipmentReroll",
+        "group": "EquipmentReroll",
+        "arg": "Stat1",
+        "dt": "select",
+        "value": "Speed",
+        "option": ["Speed", "AttackPercent", "DefensePercent", "HealthPercent", "Effectiveness", "Resistance", "CriticalChance", "CriticalDamage", "FlatAttack", "FlatDefense", "FlatHealth"]
+      },
+      "Value1": {
+        "task": "EquipmentReroll",
+        "group": "EquipmentReroll",
+        "arg": "Value1",
+        "dt": "input-int",
+        "value": 5
+      },
+      "Stat2": {
+        "task": "EquipmentReroll",
+        "group": "EquipmentReroll",
+        "arg": "Stat2",
+        "dt": "select",
+        "value": "DefensePercent",
+        "option": ["Speed", "AttackPercent", "DefensePercent", "HealthPercent", "Effectiveness", "Resistance", "CriticalChance", "CriticalDamage", "FlatAttack", "FlatDefense", "FlatHealth"]
+      },
+      "Value2": {
+        "task": "EquipmentReroll",
+        "group": "EquipmentReroll",
+        "arg": "Value2",
+        "dt": "input-int",
+        "value": 8
+      },
+      "Stat3": {
+        "task": "EquipmentReroll",
+        "group": "EquipmentReroll",
+        "arg": "Stat3",
+        "dt": "select",
+        "value": "HealthPercent",
+        "option": ["Speed", "AttackPercent", "DefensePercent", "HealthPercent", "Effectiveness", "Resistance", "CriticalChance", "CriticalDamage", "FlatAttack", "FlatDefense", "FlatHealth"]
+      },
+      "Value3": {
+        "task": "EquipmentReroll",
+        "group": "EquipmentReroll",
+        "arg": "Value3",
+        "dt": "input-int",
+        "value": 8
+      },
+      "Stat4": {
+        "task": "EquipmentReroll",
+        "group": "EquipmentReroll",
+        "arg": "Stat4",
+        "dt": "select",
+        "value": "Resistance",
+        "option": ["Speed", "AttackPercent", "DefensePercent", "HealthPercent", "Effectiveness", "Resistance", "CriticalChance", "CriticalDamage", "FlatAttack", "FlatDefense", "FlatHealth"]
+      },
+      "Value4": {
+        "task": "EquipmentReroll",
+        "group": "EquipmentReroll",
+        "arg": "Value4",
+        "dt": "input-int",
+        "value": 8
+      },
+      "MaxRefresh": {
+        "task": "EquipmentReroll",
+        "group": "EquipmentReroll",
+        "arg": "MaxRefresh",
+        "dt": "input-int",
+        "value": 0
+      },
+      "MaxPoints": {
+        "task": "EquipmentReroll",
+        "group": "EquipmentReroll",
+        "arg": "MaxPoints",
+        "dt": "input-int",
+        "value": 0
+      },
+      "ReservePoints": {
+        "task": "EquipmentReroll",
+        "group": "EquipmentReroll",
+        "arg": "ReservePoints",
+        "dt": "input-int",
+        "value": 0
+      }
+    }
+  },
+  "card-Episode-Episode": {
+    "_info": {"group": "Episode", "arg": "_info", "card": "card-Episode-Episode"},
+    "Scheduler": {
+      "Enable": {
+        "task": "Episode",
+        "group": "Scheduler",
+        "arg": "Enable",
+        "cls": "ManualRequest",
+        "i18ngroup": "ManualRequest",
+        "dt": "enable",
+        "value": false,
+        "option": ["true", "false"]
+      }
+    },
+    "Episode": {
+      "Mode": {
+        "task": "Episode",
+        "group": "Episode",
+        "arg": "Mode",
+        "dt": "select",
+        "value": "Main",
+        "option": ["Main", "Side"]
+      },
+      "MaxStages": {
+        "task": "Episode",
+        "group": "Episode",
+        "arg": "MaxStages",
+        "dt": "input-int",
+        "value": 0,
+        "ge": 0
       }
     }
   }

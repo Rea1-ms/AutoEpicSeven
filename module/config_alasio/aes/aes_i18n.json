@@ -150,5 +150,41 @@
       },
       "zh-TW": {"name": "除錯", "help": ""}
     }
+  },
+  "ManualRequest": {
+    "Enable": {
+      "zh-CN": {
+        "name": "执行一次",
+        "help": "开启后启动脚本；该工具仅执行一次，不参与日常循环。",
+        "option_i18n": {
+          "true": "等待执行",
+          "false": "未安排"
+        }
+      },
+      "en-US": {
+        "name": "Run once",
+        "help": "Enable and start the script. This tool runs once, outside the daily schedule.",
+        "option_i18n": {
+          "true": "Queued",
+          "false": "Not queued"
+        }
+      },
+      "ja-JP": {
+        "name": "一度だけ実行",
+        "help": "有効にしてスクリプトを開始します。日常の繰り返し実行には含まれません。",
+        "option_i18n": {
+          "true": "実行待ち",
+          "false": "未登録"
+        }
+      },
+      "zh-TW": {
+        "name": "執行一次",
+        "help": "開啟後啟動腳本；該工具僅執行一次，不參與日常循環。",
+        "option_i18n": {
+          "true": "等待執行",
+          "false": "未安排"
+        }
+      }
+    }
   }
 }

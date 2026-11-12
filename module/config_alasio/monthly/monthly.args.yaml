@@ -2,4 +2,23 @@ SanctuaryMonthly:
   args:
     RewardTier:
       value: A
-      option: [A, B, S, MaxMinus1, MaxMinus2]
+      option:
+      - Smart
+      - A
+      - B
+      - S
+      - SS
+      - MaxMinus1
+      - MaxMinus2
+    Reminder: true
+    ReminderLeadDays:
+      value: 3
+      option:
+      - 1
+      - 3
+      - 5
+      - 7
+    ReminderLastSent:
+      value: ''
+      hide: true
+      advanced: true

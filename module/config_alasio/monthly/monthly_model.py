@@ -9,4 +9,7 @@ import typing_extensions as e
 # ``` python -m module.config.gen ```
 
 class SanctuaryMonthly(a.GroupBase):
-    RewardTier: t.Literal['A', 'B', 'S', 'MaxMinus1', 'MaxMinus2'] = 'A'
+    RewardTier: t.Literal['Smart', 'A', 'B', 'S', 'SS', 'MaxMinus1', 'MaxMinus2'] = 'A'
+    Reminder: bool = True
+    ReminderLeadDays: t.Literal[1, 3, 5, 7] = 3
+    ReminderLastSent: str = ''

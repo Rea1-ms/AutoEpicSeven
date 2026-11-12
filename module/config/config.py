@@ -73,6 +73,12 @@ class AzurLaneConfig(AesSqliteAdapter, ManualConfig):
     def __setattr__(self, key, value):
         if key in self.bound:
             path = self.bound[key]
+            if self.is_template_config:
+                # Developer templates use generated defaults without an account
+                # database. Keep their edits in memory, never in the write set.
+                deep_set(self.data, keys=path, value=value)
+                super().__setattr__(key, value)
+                return
             self.modified[path] = value
             if self.auto_update:
                 self.update()
@@ -523,24 +529,6 @@ class AzurLaneConfig(AesSqliteAdapter, ManualConfig):
 
     def is_task_enabled(self, task):
         return bool(self.cross_get(keys=[task, 'Scheduler', 'Enable'], default=False))
-
-    def update_daily_quests(self):
-        """
-        AES no longer maintains the legacy daily-quest state in the shared
-        config core.
-        Keep this method as a compatibility no-op so leftover exploratory
-        imports do not crash while HSR-only modules are being retired.
-        """
-        return None
-
-    def update_battle_pass_quests(self):
-        """
-        AES no longer maintains the legacy battle-pass state in the shared
-        config core.
-        Keep this method as a compatibility no-op while old HSR-only modules
-        are being removed from the runnable task surface.
-        """
-        return None
 
     @property
     def DEVICE_SCREENSHOT_METHOD(self):

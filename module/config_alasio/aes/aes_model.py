@@ -16,3 +16,9 @@ class Game(a.GroupBase):
 
 class AesScheduler(a.SchedulerUedit):
     ServerUpdate: str = '02:00'
+
+
+class ManualRequest(AesScheduler):
+    Enable: bool = False
+    NextRun: a.T_DATETIME = a.DEFAULT_TIME
+    ServerUpdate: str = '02:00'

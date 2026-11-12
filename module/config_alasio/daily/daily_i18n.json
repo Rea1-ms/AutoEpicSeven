@@ -35,6 +35,24 @@
         "name": "領取每日獎勵",
         "help": "有可領取獎勵時，領取每日任務獎勵寶箱。"
       }
+    },
+    "DailyPriority": {
+      "zh-CN": {
+        "name": "每日任务优先",
+        "help": "未满100活跃时优先运行已启用且已到期的相关任务，分批执行并回查领奖。固定次数先使用剩余额度；用完后，其他当天任务预计能补足就等待，补不足才追加必要次数。追加只使用现有资源，不增加生命之叶额度。"
+      },
+      "en-US": {
+        "name": "Prioritize daily missions",
+        "help": "Below 100 activity, prioritize enabled tasks that are due, run smaller batches and check rewards. Use remaining fixed allowances first. Once exhausted, wait if other tasks scheduled today can fill the gap; otherwise add only the necessary runs using owned resources, without increasing the Leif allowance."
+      },
+      "ja-JP": {
+        "name": "デイリーミッションを優先",
+        "help": "活動値100未満では、有効かつ実行時刻を迎えた関連任務を優先し、分割して実行後に報酬を確認します。まず固定回数の残りを使用し、使い切った後は当日中の他の任務で補えるなら待機、不足する場合のみ必要回数を追加します。追加分は所持資源のみを使い、生命の葉の使用枠は増やしません。"
+      },
+      "zh-TW": {
+        "name": "每日任務優先",
+        "help": "未滿100活躍時優先執行已啟用且已到期的相關任務，分批執行並回查領獎。固定次數先使用剩餘額度；用完後，其他當日任務預計能補足就等待，補不足才追加必要次數。追加只使用現有資源，不增加生命之葉額度。"
+      }
     }
   },
   "Mail": {
@@ -89,33 +107,6 @@
           "1d": "顯示 1 天內（實際約 2 天內）"
         }
       }
-    },
-    "LastCheckAt": {
-      "zh-CN": {"name": "上次检查时间", "help": ""},
-      "en-US": {"name": "Last Check At", "help": ""},
-      "ja-JP": {
-        "name": "前回確認時刻",
-        "help": "前回メール確認を行った時刻です。内部スケジューリングに使用します。"
-      },
-      "zh-TW": {"name": "上次檢查時間", "help": ""}
-    },
-    "LastRemainingText": {
-      "zh-CN": {"name": "上次顶部剩余时间文本", "help": ""},
-      "en-US": {"name": "Last Top Remaining Text", "help": ""},
-      "ja-JP": {
-        "name": "前回の先頭残り時間テキスト",
-        "help": "前回確認時の先頭メール残り時間テキストです。内部比較に使用します。"
-      },
-      "zh-TW": {"name": "上次頂部剩餘時間文字", "help": ""}
-    },
-    "LastRemainingSince": {
-      "zh-CN": {"name": "相同剩余时间起始时间", "help": ""},
-      "en-US": {"name": "Same Remaining Label Since", "help": ""},
-      "ja-JP": {
-        "name": "同一残り時間ラベル開始時刻",
-        "help": "同じ残り時間表示が継続している開始時刻です。内部判定に使用します。"
-      },
-      "zh-TW": {"name": "相同剩餘時間起始時間", "help": ""}
     }
   },
   "CommunityAio": {
@@ -135,24 +126,6 @@
       "zh-TW": {
         "name": "社群 AIO 設定",
         "help": "設定 community/aio.py 執行參數。"
-      }
-    },
-    "CredentialsFile": {
-      "zh-CN": {
-        "name": "凭证文件路径",
-        "help": "可选。Electron 登录导出的 e7-credentials.json 绝对路径；留空则使用默认路径。"
-      },
-      "en-US": {
-        "name": "Credentials File Path",
-        "help": "Optional. Absolute path to Electron-exported e7-credentials.json; leave empty to use default path."
-      },
-      "ja-JP": {
-        "name": "認証情報ファイルパス",
-        "help": "任意。Electron で出力した e7-credentials.json の絶対パス。空欄の場合は既定パスを使用します。"
-      },
-      "zh-TW": {
-        "name": "憑證檔案路徑",
-        "help": "可選。Electron 登入匯出的 e7-credentials.json 絕對路徑；留空則使用預設路徑。"
       }
     }
   },
@@ -213,38 +186,38 @@
     },
     "SupportLowerLevelFairyFlower": {
       "zh-CN": {
-        "name": "捐赠下级精灵之花",
-        "help": "在骑士团支援中向他人捐赠下级精灵之花。"
+        "name": "尽力捐赠下级精灵之花",
+        "help": "开启后根据持有数量尽可能支援；不足本次所需数量时跳过。关闭后完全不捐赠。"
       },
       "en-US": {
-        "name": "Donate Lower-Level Fairy Flower",
-        "help": "Donate Lower-Level Fairy Flower to guild requests in support."
+        "name": "Donate Available Lower-Level Fairy Flowers",
+        "help": "Donate as much as current inventory allows. Skip requests that cost more than you own. Disable to stop donating this item."
       },
       "ja-JP": {
-        "name": "下級精霊の花を寄付",
-        "help": "ギルド支援で下級精霊の花を他メンバーに寄付します。"
+        "name": "下級精霊の花を可能な限り寄付",
+        "help": "所持数の範囲内で可能な限り支援します。必要数が足りない要請はスキップします。無効にすると寄付しません。"
       },
       "zh-TW": {
-        "name": "捐贈下級精靈之花",
-        "help": "在騎士團支援中向他人捐贈下級精靈之花。"
+        "name": "盡力捐贈下級精靈之花",
+        "help": "開啟後依持有數量盡可能支援；不足本次所需數量時略過。關閉後完全不捐贈。"
       }
     },
     "SupportBeginnerPenguin": {
       "zh-CN": {
-        "name": "捐赠初级企鹅",
-        "help": "在骑士团支援中向他人捐赠初级企鹅。"
+        "name": "尽力捐赠初级企鹅",
+        "help": "开启后根据持有数量尽可能支援；不足本次所需数量时跳过。关闭后完全不捐赠。"
       },
       "en-US": {
-        "name": "Donate Beginner Penguin",
-        "help": "Donate Beginner Penguin to guild requests in support."
+        "name": "Donate Available Beginner Penguins",
+        "help": "Donate as much as current inventory allows. Skip requests that cost more than you own. Disable to stop donating this item."
       },
       "ja-JP": {
-        "name": "初級ペンギンを寄付",
-        "help": "ギルド支援で初級ペンギンを他メンバーに寄付します。"
+        "name": "初級ペンギンを可能な限り寄付",
+        "help": "所持数の範囲内で可能な限り支援します。必要数が足りない要請はスキップします。無効にすると寄付しません。"
       },
       "zh-TW": {
-        "name": "捐贈初級企鵝",
-        "help": "在騎士團支援中向他人捐贈初級企鵝。"
+        "name": "盡力捐贈初級企鵝",
+        "help": "開啟後依持有數量盡可能支援；不足本次所需數量時略過。關閉後完全不捐贈。"
       }
     },
     "RequestItem": {
@@ -414,24 +387,6 @@
           "180": "180 分鐘"
         }
       }
-    },
-    "ReminderLastEnd": {
-      "zh-CN": {
-        "name": "上次提醒团战结束时间",
-        "help": "内部去重状态，不在 GUI 中显示。"
-      },
-      "en-US": {
-        "name": "Last Guild War Reminder End",
-        "help": "Internal deduplication state for guild war reminders."
-      },
-      "ja-JP": {
-        "name": "前回通知したギルド戦終了時刻",
-        "help": "ギルド戦リマインダーの内部重複防止状態です。"
-      },
-      "zh-TW": {
-        "name": "上次提醒團戰結束時間",
-        "help": "內部去重狀態，不在 GUI 中顯示。"
-      }
     }
   },
   "Arena": {
@@ -456,7 +411,7 @@
     "BurnoutMode": {
       "zh-CN": {
         "name": "执行模式",
-        "help": "每日固定次数按设定次数挑战 NPC；燃竭模式会用完当前全部旗帜，并在旗帜自然回满（每小时1面，上限5）后再次运行。需要同时开启「刷 NPC」。",
+        "help": "每日固定次数按设定次数挑战 NPC；燃竭模式会用完当前全部旗帜，并在旗帜自然回满（每小时1面，上限5）后再次运行。需要同时开启「刷 NPC」。 每日优先开启时按缺口分批，完成每日后继续剩余固定次数。原次数用完仍不足100活跃时，其他当天任务能补足就等，否则允许追加；追加仅使用现有资源。",
         "option_i18n": {
           "Daily": "每日固定次数",
           "Burnout": "燃竭模式"
@@ -464,7 +419,7 @@
       },
       "en-US": {
         "name": "Execution Mode",
-        "help": "Daily fixed count challenges the configured number of NPCs. Burnout mode spends every available flag, then runs again when flags naturally refill (1 per hour, cap 5). Requires \"Farm NPC\" to be enabled.",
+        "help": "Daily fixed count challenges the configured number of NPCs. Burnout mode spends every available flag, then runs again when flags naturally refill (1 per hour, cap 5). Requires \"Farm NPC\" to be enabled. Daily priority splits runs at mission milestones, then resumes the remaining fixed allowance. If that allowance is exhausted below 100 activity, wait when other tasks today can fill the gap; otherwise add necessary runs using owned resources only.",
         "option_i18n": {
           "Daily": "Daily Fixed Count",
           "Burnout": "Burnout Mode"
@@ -472,7 +427,7 @@
       },
       "ja-JP": {
         "name": "実行モード",
-        "help": "毎日固定回数では設定した回数だけNPCに挑戦します。燃焼モードでは現在の旗をすべて使い、自然回復で満タン（1時間に1、上限5）になると再実行します。「NPC周回」を有効にする必要があります。",
+        "help": "毎日固定回数では設定した回数だけNPCに挑戦します。燃焼モードでは現在の旗をすべて使い、自然回復で満タン（1時間に1、上限5）になると再実行します。「NPC周回」を有効にする必要があります。 毎日任務優先では達成条件ごとに分割し、毎日任務達成後に固定回数の残りを実行します。使い切っても活動値100未満の場合、当日の他の任務で補えるなら待機し、不足する場合のみ所持資源で必要回数を追加します。",
         "option_i18n": {
           "Daily": "毎日固定回数",
           "Burnout": "燃焼モード"
@@ -480,7 +435,7 @@
       },
       "zh-TW": {
         "name": "執行模式",
-        "help": "每日固定次數會依設定次數挑戰 NPC；燃竭模式會用完目前全部旗幟，並在旗幟自然回滿（每小時1面，上限5）後再次執行。需要同時開啟「刷 NPC」。",
+        "help": "每日固定次數會依設定次數挑戰 NPC；燃竭模式會用完目前全部旗幟，並在旗幟自然回滿（每小時1面，上限5）後再次執行。需要同時開啟「刷 NPC」。 開啟每日優先時依缺口分批，完成每日後繼續剩餘固定次數。原次數用完仍不足100活躍時，其他當日任務能補足就等，否則允許追加；追加僅使用現有資源。",
         "option_i18n": {
           "Daily": "每日固定次數",
           "Burnout": "燃竭模式"
@@ -580,19 +535,53 @@
     "NPCCombatCount": {
       "zh-CN": {
         "name": "NPC 挑战次数",
-        "help": "本次任务最多挑战 NPC 的次数。"
+        "help": "每日优先开启时按缺口分批，完成每日后继续剩余固定次数。原次数用完仍不足100活跃时，其他当天任务能补足就等，否则允许追加；追加仅使用现有资源。"
       },
       "en-US": {
         "name": "NPC Battle Count",
-        "help": "Maximum number of NPC battles in this run."
+        "help": "Daily priority splits runs at mission milestones, then resumes the remaining fixed allowance. If that allowance is exhausted below 100 activity, wait when other tasks today can fill the gap; otherwise add necessary runs using owned resources only."
       },
       "ja-JP": {
         "name": "NPC戦回数",
-        "help": "この実行で行うNPC戦の最大回数。"
+        "help": "毎日任務優先では達成条件ごとに分割し、毎日任務達成後に固定回数の残りを実行します。使い切っても活動値100未満の場合、当日の他の任務で補えるなら待機し、不足する場合のみ所持資源で必要回数を追加します。"
       },
       "zh-TW": {
         "name": "NPC 挑戰次數",
-        "help": "本次任務最多挑戰 NPC 的次數。"
+        "help": "開啟每日優先時依缺口分批，完成每日後繼續剩餘固定次數。原次數用完仍不足100活躍時，其他當日任務能補足就等，否則允許追加；追加僅使用現有資源。"
+      }
+    },
+    "WeeklyReward": {
+      "zh-CN": {
+        "name": "每周排名奖励",
+        "help": "进入竞技场时，选择领取天空石或神秘奖牌，默认天空石。",
+        "option_i18n": {
+          "Skystone": "天空石",
+          "MysticMedals": "神秘奖牌"
+        }
+      },
+      "en-US": {
+        "name": "Weekly Ranking Reward",
+        "help": "Choose Skystone or Mystic Medals when entering Arena. Defaults to Skystone.",
+        "option_i18n": {
+          "Skystone": "Skystone",
+          "MysticMedals": "Mystic Medals"
+        }
+      },
+      "ja-JP": {
+        "name": "週間ランキング報酬",
+        "help": "アリーナ入場時に天空石または神秘メダルを選択します。初期設定は天空石です。",
+        "option_i18n": {
+          "Skystone": "天空石",
+          "MysticMedals": "神秘メダル"
+        }
+      },
+      "zh-TW": {
+        "name": "每週排名獎勵",
+        "help": "進入競技場時，選擇領取天空石或神秘獎牌，預設天空石。",
+        "option_i18n": {
+          "Skystone": "天空石",
+          "MysticMedals": "神秘獎牌"
+        }
       }
     }
   },
@@ -892,6 +881,28 @@
         "name": "購買 2 個上級飾品強化石",
         "help": "在傳承石商店購買每週限購的「2 個上級飾品強化石」。"
       }
+    },
+    "BuyFriendshipGiftSelectionChest": {
+      "zh-CN": {
+        "name": "亲密度献礼选择箱本周目标",
+        "help": "本周目标为0～10件，默认不买，手动已买也计入。每次购买1件，逐件核对友情点价格和余额；价格由200递增至6400，余额不足时停止。仅支持国际服简体中文。",
+        "option_i18n": {"0": "0", "1": "1", "2": "2", "3": "3", "4": "4", "5": "5", "6": "6", "7": "7", "8": "8", "9": "9", "10": "10"}
+      },
+      "en-US": {
+        "name": "Weekly Friendship Gift Selection Chest target",
+        "help": "Weekly total of 0–10, disabled by default; manual purchases count. Buy one at a time, checking friendship points and the live price, which rises from 200 to 6400. Stop if funds are insufficient. Supports the global server in Simplified Chinese.",
+        "option_i18n": {"0": "0", "1": "1", "2": "2", "3": "3", "4": "4", "5": "5", "6": "6", "7": "7", "8": "8", "9": "9", "10": "10"}
+      },
+      "ja-JP": {
+        "name": "親密度ギフト選択ボックスの週間目標",
+        "help": "週間目標は0～10個、初期値は0。手動購入分も含みます。友情ポイントの価格と残高を確認して1個ずつ購入します。価格は200から6400まで上昇し、残高不足で停止します。グローバル版の簡体字中国語のみ対応。",
+        "option_i18n": {"0": "0", "1": "1", "2": "2", "3": "3", "4": "4", "5": "5", "6": "6", "7": "7", "8": "8", "9": "9", "10": "10"}
+      },
+      "zh-TW": {
+        "name": "親密度獻禮選擇箱本週目標",
+        "help": "本週目標為0～10件，預設不買，手動已買也計入。每次購買1件，逐件核對友情點價格和餘額；價格由200遞增至6400，餘額不足時停止。僅支援國際服簡體中文。",
+        "option_i18n": {"0": "0", "1": "1", "2": "2", "3": "3", "4": "4", "5": "5", "6": "6", "7": "7", "8": "8", "9": "9", "10": "10"}
+      }
     }
   },
   "PetsGift": {
@@ -911,24 +922,6 @@
       "zh-TW": {
         "name": "寵物禮物設定",
         "help": "內部排程狀態，通常不需要手動修改。"
-      }
-    },
-    "LastClaimAt": {
-      "zh-CN": {
-        "name": "上次领取时间",
-        "help": "用于推测下一次宠物礼物的大致可领取时间。"
-      },
-      "en-US": {
-        "name": "Last Claim Time",
-        "help": "Used to estimate when the next pet gift should become available."
-      },
-      "ja-JP": {
-        "name": "前回受取時刻",
-        "help": "次回のペットギフト受取可能時刻を推定するために使います。"
-      },
-      "zh-TW": {
-        "name": "上次領取時間",
-        "help": "用於推測下一次寵物禮物的大致可領取時間。"
       }
     }
   },
@@ -954,7 +947,7 @@
     "BurnoutMode": {
       "zh-CN": {
         "name": "执行模式",
-        "help": "国际服新版燃竭模式按当前行动力每80点折算1个托管单位，强制优先使用持有的行动力，余量再用于快速战斗；托管结束后按恢复至80行动力调度。异界讨伐不适用燃竭模式。",
+        "help": "燃竭模式按当前行动力每80点折算1个托管单位，强制优先使用持有的行动力，余量再用于快速战斗；托管结束后按恢复至80行动力调度。异界讨伐不适用燃竭模式。 每日优先开启时按缺口分批，完成每日后继续剩余固定次数。原次数用完仍不足100活跃时，其他当天任务能补足就等，否则允许追加；追加仅使用现有资源。",
         "option_i18n": {
           "Daily": "每日固定次数",
           "Burnout": "燃竭模式"
@@ -962,7 +955,7 @@
       },
       "en-US": {
         "name": "Execution Mode",
-        "help": "On the new global flow, Burnout converts each whole 80 Energy into one server-repeat unit, forces owned Energy priority, and gives the remainder to fast combat. After settlement it schedules for 80 Energy. Dimensional Hunt is unsupported.",
+        "help": "Burnout converts each whole 80 Energy into one repeat-combat unit, prioritizes owned Energy, and uses the remainder for fast combat. After repeat combat ends, schedule the next run when Energy recovers to 80. Dimensional Hunt does not support Burnout. Daily priority splits runs at mission milestones, then resumes the remaining fixed allowance. If that allowance is exhausted below 100 activity, wait when other tasks today can fill the gap; otherwise add necessary runs using owned resources only.",
         "option_i18n": {
           "Daily": "Daily Fixed Count",
           "Burnout": "Burnout Mode"
@@ -970,7 +963,7 @@
       },
       "ja-JP": {
         "name": "実行モード",
-        "help": "グローバル版の新方式では、燃焼モードが80エネルギーごとに1委任単位へ換算し、所持エネルギー優先を強制して余りを高速戦闘に使います。精算後は80エネルギーまで回復する時刻に再実行します。異界討伐は対象外です。",
+        "help": "燃焼モードは現在のエネルギー80ごとに1委任単位へ換算し、所持エネルギーを優先的に使用して、余りを高速戦闘に使います。委任戦闘終了後は、エネルギーが80まで回復する時刻に次の実行を予約します。異界討伐は燃焼モードの対象外です。 毎日任務優先では達成条件ごとに分割し、毎日任務達成後に固定回数の残りを実行します。使い切っても活動値100未満の場合、当日の他の任務で補えるなら待機し、不足する場合のみ所持資源で必要回数を追加します。",
         "option_i18n": {
           "Daily": "毎日固定回数",
           "Burnout": "燃焼モード"
@@ -978,7 +971,7 @@
       },
       "zh-TW": {
         "name": "執行模式",
-        "help": "國際服新版燃竭模式按目前行動力每80點換算1個託管單位，強制優先使用持有的行動力，餘量再用於快速戰鬥；託管結束後按恢復至80行動力排程。異界討伐不適用燃竭模式。",
+        "help": "燃竭模式按目前行動力每80點換算1個託管單位，強制優先使用持有的行動力，餘量再用於快速戰鬥；託管結束後按恢復至80行動力排程。異界討伐不適用燃竭模式。 開啟每日優先時依缺口分批，完成每日後繼續剩餘固定次數。原次數用完仍不足100活躍時，其他當日任務能補足就等，否則允許追加；追加僅使用現有資源。",
         "option_i18n": {
           "Daily": "每日固定次數",
           "Burnout": "燃竭模式"
@@ -988,42 +981,42 @@
     "Domain": {
       "zh-CN": {
         "name": "副本类型",
-        "help": "选择紧急任务完成后继续刷取的常规副本类型，包括讨伐、精灵祭坛、圣女3-7和 Episode 4 定向材料。",
+        "help": "选择紧急任务完成后继续刷取的常规副本类型，包括讨伐、精灵祭坛、圣女3-7和主线材料。",
         "option_i18n": {
           "Hunt": "讨伐",
           "SpiritAltar": "精灵祭坛",
           "Saint37": "圣女3-7",
-          "Episode4": "Episode 4"
+          "Episode4": "主线材料"
         }
       },
       "en-US": {
         "name": "Domain",
-        "help": "Choose the regular dungeon to run after Urgent Tasks: Hunt, Spirit Altar, Saint 3-7, or a routed Episode 4 material stage.",
+        "help": "Choose the regular dungeon to run after Urgent Tasks: Hunt, Spirit Altar, Saint 3-7, or story materials.",
         "option_i18n": {
           "Hunt": "Hunt",
           "SpiritAltar": "Spirit Altar",
           "Saint37": "Saint 3-7",
-          "Episode4": "Episode 4"
+          "Episode4": "Story materials"
         }
       },
       "ja-JP": {
         "name": "副本種類",
-        "help": "緊急ミッション完了後に続ける通常副本を、討伐、精霊祭壇、Saint 3-7、Episode 4 の素材ルートから選択します。",
+        "help": "緊急ミッション完了後に続ける通常副本を、討伐、精霊祭壇、Saint 3-7、メインストーリー素材から選択します。",
         "option_i18n": {
           "Hunt": "討伐",
           "SpiritAltar": "精霊祭壇",
           "Saint37": "Saint 3-7",
-          "Episode4": "Episode 4"
+          "Episode4": "メインストーリー素材"
         }
       },
       "zh-TW": {
         "name": "副本類型",
-        "help": "選擇緊急任務完成後繼續刷取的常規副本類型，包括討伐、精靈祭壇、聖女3-7和 Episode 4 定向材料。",
+        "help": "選擇緊急任務完成後繼續刷取的常規副本類型，包括討伐、精靈祭壇、聖女3-7和主線材料。",
         "option_i18n": {
           "Hunt": "討伐",
           "SpiritAltar": "精靈祭壇",
           "Saint37": "聖女3-7",
-          "Episode4": "Episode 4"
+          "Episode4": "主線材料"
         }
       }
     },
@@ -1159,8 +1152,8 @@
     },
     "Episode4Material": {
       "zh-CN": {
-        "name": "第四季目标材料",
-        "help": "仅对 Episode 4 生效。根据材料自动路由到对应章节与关卡。",
+        "name": "目标材料",
+        "help": "下拉列表仅显示当前篇章已登记的材料。第一篇仅有稀有催化剂；第四篇另有四种专属养成材料，排列在末尾。切换篇章不会自动更换已选材料。",
         "option_i18n": {
           "CATALYST_RARE_BENEVOLENT": "稀有慈爱催化剂",
           "CATALYST_RARE_SECRET": "稀有隐匿催化剂",
@@ -1181,8 +1174,8 @@
         }
       },
       "en-US": {
-        "name": "Episode 4 target material",
-        "help": "Only applies to Episode 4. Route to the mapped chapter and stage by target material.",
+        "name": "Target material",
+        "help": "The list shows only materials with a mapped stage in the selected episode. Episode 1 lists rare catalysts only. Episode 4 also includes four exclusive growth materials at the end. Changing episodes does not automatically replace the selected material.",
         "option_i18n": {
           "CATALYST_RARE_BENEVOLENT": "Rare Benevolent Catalyst",
           "CATALYST_RARE_SECRET": "Rare Secret Catalyst",
@@ -1203,8 +1196,8 @@
         }
       },
       "ja-JP": {
-        "name": "Episode 4 目標素材",
-        "help": "Episode 4 のみ有効です。選んだ素材に応じて章とステージへ移動します。",
+        "name": "目標素材",
+        "help": "選択したエピソードで行き先が登録されている素材のみを表示します。エピソード1はレア触媒のみです。エピソード4では専用の育成素材4種類も末尾に表示します。エピソードを変更しても、選択済みの素材は自動変更しません。",
         "option_i18n": {
           "CATALYST_RARE_BENEVOLENT": "Rare Benevolent Catalyst",
           "CATALYST_RARE_SECRET": "Rare Secret Catalyst",
@@ -1225,8 +1218,8 @@
         }
       },
       "zh-TW": {
-        "name": "第四季目標材料",
-        "help": "僅對 Episode 4 生效。根據材料自動路由到對應章節與關卡。",
+        "name": "目標材料",
+        "help": "下拉選單僅顯示目前篇章已登記的材料。第一篇僅有稀有催化劑；第四篇另有四種專屬養成材料，排列在末尾。切換篇章不會自動更換已選材料。",
         "option_i18n": {
           "CATALYST_RARE_BENEVOLENT": "稀有慈愛催化劑",
           "CATALYST_RARE_SECRET": "稀有隱匿催化劑",
@@ -1250,73 +1243,55 @@
     "FastCombat": {
       "zh-CN": {
         "name": "启用快速战斗",
-        "help": "开启后，国际服新版会先启动后台托管，再使用未预留的剩余行动力进行快速战斗；国服仍按原流程执行。"
+        "help": "开启每日优先时可先执行快速战斗，回查每日后再继续托管和剩余快速次数；其他模式仍先启动托管，再用未预留的行动力进行快速战斗。"
       },
       "en-US": {
         "name": "Use Fast Combat",
-        "help": "On the new global flow, start server-managed repeat combat first, then spend only the unreserved Energy on fast combat. The CN server keeps the legacy order."
+        "help": "With daily priority, fast combat may run first, followed by a daily check before resuming repeat combat and remaining fast runs. Other modes start repeat combat first and use unreserved stamina for fast combat."
       },
       "ja-JP": {
         "name": "高速戦闘を使用",
-        "help": "グローバル版の新方式では先にサーバー委任戦闘を開始し、予約されなかった残りのエネルギーだけを高速戦闘に使用します。中国版は従来の順序です。"
+        "help": "毎日任務優先ではクイックバトルを先に実行し、毎日任務の確認後に周回と残りのクイックバトルを再開できます。他のモードでは周回を先に開始し、予約されていない行動力でクイックバトルを行います。"
       },
       "zh-TW": {
         "name": "啟用快速戰鬥",
-        "help": "開啟後，國際服新版會先啟動背景託管，再使用未預留的剩餘行動力進行快速戰鬥；國服仍依原流程執行。"
+        "help": "開啟每日優先時可先執行快速戰鬥，回查每日後再繼續託管和剩餘快速次數；其他模式仍先啟動託管，再用未預留的行動力進行快速戰鬥。"
       }
     },
     "FastCombatCount": {
       "zh-CN": {
         "name": "快速战斗次数",
-        "help": "快速战斗的目标次数。"
+        "help": "每日优先开启时按缺口分批，完成每日后继续剩余固定次数。原次数用完仍不足100活跃时，其他当天任务能补足就等，否则允许追加；追加仅使用现有资源。"
       },
       "en-US": {
         "name": "Fast Combat Count",
-        "help": "Target fast combat count."
+        "help": "Daily priority splits runs at mission milestones, then resumes the remaining fixed allowance. If that allowance is exhausted below 100 activity, wait when other tasks today can fill the gap; otherwise add necessary runs using owned resources only."
       },
       "ja-JP": {
         "name": "高速戦闘回数",
-        "help": "高速戦闘の目標回数です。"
+        "help": "毎日任務優先では達成条件ごとに分割し、毎日任務達成後に固定回数の残りを実行します。使い切っても活動値100未満の場合、当日の他の任務で補えるなら待機し、不足する場合のみ所持資源で必要回数を追加します。"
       },
       "zh-TW": {
         "name": "快速戰鬥次數",
-        "help": "快速戰鬥的目標次數。"
-      }
-    },
-    "RepeatCombatCount": {
-      "zh-CN": {
-        "name": "重复战斗次数",
-        "help": "国服旧版宠物托管的目标次数；国际服新版忽略此项。"
-      },
-      "en-US": {
-        "name": "Repeat Combat Count",
-        "help": "Legacy CN-server repeat count. The new global-server flow ignores this option."
-      },
-      "ja-JP": {
-        "name": "反復戦闘回数",
-        "help": "中国版の旧委任戦闘回数です。グローバル版の新方式では使用しません。"
-      },
-      "zh-TW": {
-        "name": "重複戰鬥次數",
-        "help": "國服舊版寵物託管的目標次數；國際服新版忽略此項。"
+        "help": "開啟每日優先時依缺口分批，完成每日後繼續剩餘固定次數。原次數用完仍不足100活躍時，其他當日任務能補足就等，否則允許追加；追加僅使用現有資源。"
       }
     },
     "RepeatCombatLeifCount": {
       "zh-CN": {
         "name": "托管消耗生命之叶数量",
-        "help": "国际服新版每日模式允许消耗的生命之叶数量，范围为1至50；燃竭模式会按当前行动力自动计算。"
+        "help": "允许消耗的生命之叶数量；燃竭模式会按当前行动力自动计算。异界讨伐每次消耗2片，最低按2片执行，较大的奇数向下取偶数。 托管和快速战斗各自记录余量；每日追加托管只使用现有行动力，不增加本项允许的生命之叶消耗。"
       },
       "en-US": {
         "name": "Leifs to Spend",
-        "help": "Leifs the new global daily mode may spend, from 1 to 50. Burnout derives this value from current Energy."
+        "help": "The number of Leifs allowed to be spent. Burnout calculates it automatically from current Energy. Dimensional Hunt costs 2 Leifs per run. Use at least 2; larger odd values are rounded down to an even number. Repeat units and fast runs keep separate remaining allowances. Additional daily repeat units use owned stamina only and never increase this Leif allowance."
       },
       "ja-JP": {
         "name": "消費する生命の葉の数",
-        "help": "グローバル版の日次モードで消費できる生命の葉の数です。1～50。燃焼モードでは現在のエネルギーから自動計算します。"
+        "help": "消費を許可する生命の葉の数です。燃焼モードでは現在のエネルギーから自動計算します。異界討伐は1回につき生命の葉を2枚消費します。最低2枚で実行し、それより大きい奇数は直前の偶数に切り下げます。 周回単位とクイックバトル回数は残り枠を別々に記録します。毎日任務の追加周回は所持行動力のみを使い、この生命の葉の使用枠を増やしません。"
       },
       "zh-TW": {
         "name": "託管消耗生命之葉數量",
-        "help": "國際服新版每日模式允許消耗的生命之葉數量，範圍為1至50；燃竭模式會按目前行動力自動計算。"
+        "help": "允許消耗的生命之葉數量；燃竭模式會按目前行動力自動計算。異界討伐每次消耗2片，最低按2片執行，較大的奇數向下取偶數。 託管與快速戰鬥分別記錄餘量；每日追加託管只使用現有行動力，不增加此項允許的生命之葉消耗。"
       }
     },
     "RepeatCombatPrioritizeStamina": {
@@ -1526,6 +1501,120 @@
         "name": "裝備自動出售",
         "help": "僅對聖女3-7生效。背景托管結算後自動進入臨時背包，快速選擇並出售白裝與綠裝，然後回到主畫面。"
       }
+    },
+    "HuntBoss": {
+      "zh-CN": {
+        "name": "讨伐目标",
+        "help": "食人魔仅有异界难度。",
+        "option_i18n": {
+          "Wyvern": "双足飞龙",
+          "Golem": "魔像",
+          "Banshee": "报丧妖",
+          "Azimanak": "阿吉玛纳克",
+          "Caides": "卡戴斯",
+          "Ogre": "食人魔"
+        }
+      },
+      "en-US": {
+        "name": "Hunt target",
+        "help": "Ogre supports Dimensional difficulty only.",
+        "option_i18n": {
+          "Wyvern": "Wyvern",
+          "Golem": "Golem",
+          "Banshee": "Banshee",
+          "Azimanak": "Azimanak",
+          "Caides": "Caides",
+          "Ogre": "Ogre"
+        }
+      },
+      "ja-JP": {
+        "name": "討伐対象",
+        "help": "オーガは異界難易度のみです。",
+        "option_i18n": {
+          "Wyvern": "ワイバーン",
+          "Golem": "ゴーレム",
+          "Banshee": "バンシー",
+          "Azimanak": "アジマナク",
+          "Caides": "カイデス",
+          "Ogre": "オーガ"
+        }
+      },
+      "zh-TW": {
+        "name": "討伐目標",
+        "help": "食人魔僅有異界難度。",
+        "option_i18n": {
+          "Wyvern": "雙足飛龍",
+          "Golem": "魔像",
+          "Banshee": "報喪妖",
+          "Azimanak": "阿吉瑪納克",
+          "Caides": "卡戴斯",
+          "Ogre": "食人魔"
+        }
+      }
+    },
+    "AltarBalance": {
+      "zh-CN": {
+        "name": "智能均衡刷符文",
+        "help": "仅支持国际服中文。按五星角色普通45、上级22、传说16的用量均衡五色，用实测平均产出和体力消耗选择难度，每批结算后重读库存。样本暂按无加成估算；沿用现有次数和资源设置，不自动合成。"
+      },
+      "en-US": {
+        "name": "Balance rune farming",
+        "help": "Global server in Simplified Chinese only. Balance five colors using 45 normal, 22 greater and 16 epic runes per five-star hero. Choose difficulty using measured mean yields and stamina costs, then recheck inventory after each batch. Samples are assumed unbuffed. Existing battle and resource limits still apply; no synthesis."
+      },
+      "ja-JP": {
+        "name": "ルーンの均等周回",
+        "help": "グローバル版の簡体字中国語のみ対応。星5英雄1人分の通常45、上級22、伝説16を基準に五属性の在庫を均等化し、実測平均ドロップ数とスタミナ消費で難易度を選びます。周回終了後に在庫を再確認します。サンプルは追加効果なしと仮定し、既存の回数・資源設定を使用します。自動合成は行いません。"
+      },
+      "zh-TW": {
+        "name": "智慧均衡刷符文",
+        "help": "僅支援國際服簡體中文。依五星角色普通45、上級22、傳說16的用量均衡五色，用實測平均產出與體力消耗選擇難度，每批結算後重讀庫存。樣本暫按無加成估算；沿用原有次數與資源設定，不自動合成。"
+      }
+    },
+    "EpisodeNumber": {
+      "zh-CN": {
+        "name": "目标篇章",
+        "help": "选择主线材料所在篇章，默认为第四篇。",
+        "option_i18n": {
+          "1": "第一篇",
+          "2": "第二篇",
+          "3": "第三篇",
+          "4": "第四篇",
+          "5": "第五篇"
+        }
+      },
+      "en-US": {
+        "name": "Target episode",
+        "help": "Choose the episode for material farming. Defaults to Episode 4.",
+        "option_i18n": {
+          "1": "Episode 1",
+          "2": "Episode 2",
+          "3": "Episode 3",
+          "4": "Episode 4",
+          "5": "Episode 5"
+        }
+      },
+      "ja-JP": {
+        "name": "対象エピソード",
+        "help": "素材を集めるエピソードを選択します。初期値はエピソード4です。",
+        "option_i18n": {
+          "1": "エピソード1",
+          "2": "エピソード2",
+          "3": "エピソード3",
+          "4": "エピソード4",
+          "5": "エピソード5"
+        }
+      },
+      "zh-TW": {
+        "name": "目標篇章",
+        "help": "選擇主線材料所在篇章，預設為第四篇。",
+        "option_i18n": {
+          "1": "第一篇",
+          "2": "第二篇",
+          "3": "第三篇",
+          "4": "第四篇",
+          "5": "第五篇"
+        }
+      }
     }
   },
   "UrgentTasks": {
@@ -1598,24 +1687,6 @@
           "Superior": "上級難度"
         }
       }
-    },
-    "LastCheckAt": {
-      "zh-CN": {
-        "name": "上次检查时间",
-        "help": "用于避免同一服务器刷新周期内重复检查紧急任务。"
-      },
-      "en-US": {
-        "name": "Last Check Time",
-        "help": "Prevents repeated Urgent Tasks checks during the same server-day window."
-      },
-      "ja-JP": {
-        "name": "最終確認時刻",
-        "help": "同じサーバー更新期間内で緊急ミッションを重複確認しないために使用します。"
-      },
-      "zh-TW": {
-        "name": "上次檢查時間",
-        "help": "用於避免同一伺服器刷新週期內重複檢查緊急任務。"
-      }
     }
   },
   "CombatFarmCombat": {
@@ -1678,24 +1749,6 @@
         "name": "副本執行階段",
         "help": "副本任務內部執行狀態，僅用於續跑與狀態同步。"
       }
-    },
-    "Session": {
-      "zh-CN": {
-        "name": "运行会话",
-        "help": "内部会话标识，不建议手动修改。"
-      },
-      "en-US": {
-        "name": "Runtime Session",
-        "help": "Internal session marker. Manual edits are not recommended."
-      },
-      "ja-JP": {
-        "name": "ランタイムセッション",
-        "help": "内部セッション識別子です。手動変更は非推奨です。"
-      },
-      "zh-TW": {
-        "name": "執行工作階段",
-        "help": "內部工作階段標識，不建議手動修改。"
-      }
     }
   },
   "SecretShop": {
@@ -1736,22 +1789,110 @@
       "zh-TW": {"name": "最大刷新次數", "help": ""}
     },
     "BuyCovenantBookmark": {
-      "zh-CN": {"name": "购买圣约书签", "help": ""},
-      "en-US": {"name": "Buy Covenant Bookmarks", "help": ""},
+      "zh-CN": {
+        "name": "购买圣约书签",
+        "help": "任务结束前，遇到就购买；结束目标不限制该类购买次数。"
+      },
+      "en-US": {
+        "name": "Buy Covenant Bookmarks",
+        "help": "Buy whenever found until the task finishes, even after this item reaches its target."
+      },
       "ja-JP": {
         "name": "聖約の栞を購入",
-        "help": "聖約の栞を検出した場合に自動購入します。"
+        "help": "タスクが終了するまでは、目標達成後も見つけ次第購入します。"
       },
-      "zh-TW": {"name": "購買聖約書籤", "help": ""}
+      "zh-TW": {
+        "name": "購買聖約書籤",
+        "help": "任務結束前，遇到就購買；結束目標不限制該類購買次數。"
+      }
     },
     "BuyMysticMedal": {
-      "zh-CN": {"name": "购买神秘奖牌", "help": ""},
-      "en-US": {"name": "Buy Mystic Medals", "help": ""},
+      "zh-CN": {
+        "name": "购买神秘奖牌",
+        "help": "任务结束前，遇到就购买；结束目标不限制该类购买次数。"
+      },
+      "en-US": {
+        "name": "Buy Mystic Medals",
+        "help": "Buy whenever found until the task finishes, even after this item reaches its target."
+      },
       "ja-JP": {
         "name": "神秘メダルを購入",
-        "help": "神秘メダルを検出した場合に自動購入します。"
+        "help": "タスクが終了するまでは、目標達成後も見つけ次第購入します。"
       },
-      "zh-TW": {"name": "購買神秘獎牌", "help": ""}
+      "zh-TW": {
+        "name": "購買神秘獎牌",
+        "help": "任務結束前，遇到就購買；結束目標不限制該類購買次數。"
+      }
+    },
+    "CompletionMode": {
+      "zh-CN": {
+        "name": "结束条件",
+        "help": "购买次数模式需给至少一种已勾选商品设置正数目标。全部达成后扫完当前商店再结束，不再刷新。",
+        "option_i18n": {
+          "RefreshCount": "刷新次数",
+          "PurchaseCount": "购买次数"
+        }
+      },
+      "en-US": {
+        "name": "Finish condition",
+        "help": "In Purchase count mode, set a positive target for at least one enabled item. When all targets are met, finish scanning and buying the current assortment, then stop without refreshing.",
+        "option_i18n": {
+          "RefreshCount": "Refresh count",
+          "PurchaseCount": "Purchase count"
+        }
+      },
+      "ja-JP": {
+        "name": "終了条件",
+        "help": "購入回数モードでは、購入を有効にした商品に少なくとも一つ正の目標を設定してください。すべての目標を達成したら現在の商品を最後まで確認・購入して終了し、更新はしません。",
+        "option_i18n": {
+          "RefreshCount": "更新回数",
+          "PurchaseCount": "購入回数"
+        }
+      },
+      "zh-TW": {
+        "name": "結束條件",
+        "help": "購買次數模式需為至少一種已勾選商品設定正數目標。全部達成後掃完目前商店再結束，不再刷新。",
+        "option_i18n": {
+          "RefreshCount": "刷新次數",
+          "PurchaseCount": "購買次數"
+        }
+      }
+    },
+    "TargetCovenant": {
+      "zh-CN": {
+        "name": "圣约书签结束所需购买次数",
+        "help": "0表示不作为结束条件。勾选后遇到仍会买，达标后也一样。"
+      },
+      "en-US": {
+        "name": "Covenant purchases required to finish",
+        "help": "0 excludes this item from the finish condition. Enabled items are still bought, including after their target is met."
+      },
+      "ja-JP": {
+        "name": "終了に必要な聖約の栞の購入回数",
+        "help": "0は終了条件に含めません。購入を有効にした商品は目標達成後も見つけ次第購入します。"
+      },
+      "zh-TW": {
+        "name": "聖約書籤結束所需購買次數",
+        "help": "0表示不作為結束條件。勾選後遇到仍會買，達標後也一樣。"
+      }
+    },
+    "TargetMystic": {
+      "zh-CN": {
+        "name": "神秘奖牌结束所需购买次数",
+        "help": "0表示不作为结束条件。勾选后遇到仍会买，达标后也一样。"
+      },
+      "en-US": {
+        "name": "Mystic purchases required to finish",
+        "help": "0 excludes this item from the finish condition. Enabled items are still bought, including after their target is met."
+      },
+      "ja-JP": {
+        "name": "終了に必要な神秘メダルの購入回数",
+        "help": "0は終了条件に含めません。購入を有効にした商品は目標達成後も見つけ次第購入します。"
+      },
+      "zh-TW": {
+        "name": "神秘獎牌結束所需購買次數",
+        "help": "0表示不作為結束條件。勾選後遇到仍會買，達標後也一樣。"
+      }
     }
   },
   "Gacha": {
@@ -1831,147 +1972,57 @@
     "_info": {
       "zh-CN": {
         "name": "特别活动",
-        "help": "选择当前活动中需要领取的奖励。"
+        "help": "处理主页等独立入口的活动内容，与限时活动分别调度。随缘更新。"
       },
       "en-US": {
-        "name": "Special Activity",
-        "help": "Choose which rewards to claim from the current activity."
+        "name": "Special activities",
+        "help": "Handle events with separate entrances, such as the home screen. Scheduled independently of Limited-time events. Updated as time permits."
       },
       "ja-JP": {
         "name": "特別イベント",
-        "help": "現在のイベントで受け取る報酬を選択します。"
+        "help": "ホーム画面など、独自の入口を持つイベントを処理します。期間限定イベントとは個別に実行します。不定期に更新します。"
       },
       "zh-TW": {
         "name": "特別活動",
-        "help": "選擇目前活動中要領取的獎勵。"
+        "help": "處理主頁等獨立入口的活動內容，與限時活動分別排程。隨緣更新。"
       }
     },
-    "GetDailyReward": {
+    "GetAlenciaDailyReward": {
       "zh-CN": {
-        "name": "领取每日奖励",
-        "help": "领取活动中的每日奖励。"
+        "name": "领取事件手册每日奖励",
+        "help": "仅国际服中文。从主页「秘密💗狡兔屋」进入，只领取每日200、400行动力两档；两档同时可领时点击一次。战斗后复查，两档都已领取后停止当天复查。"
       },
       "en-US": {
-        "name": "Claim daily rewards",
-        "help": "Claim the activity's daily rewards."
+        "name": "Claim handbook daily rewards",
+        "help": "Overseas Simplified Chinese only. Enter the event hub from home and claim only the 200/400 stamina dailies. One tap collects both when ready. Recheck after battles until both are received."
       },
       "ja-JP": {
-        "name": "デイリー報酬を受け取る",
-        "help": "イベントのデイリー報酬を受け取ります。"
+        "name": "事件手帳のデイリー報酬を受け取る",
+        "help": "海外版の簡体字中国語のみ。ホームのイベント入口から、行動力200・400のデイリー報酬だけを受け取ります。両方達成時は1回タップし、両方受取済みになるまで戦闘後に再確認します。"
       },
       "zh-TW": {
-        "name": "領取每日獎勵",
-        "help": "領取活動中的每日獎勵。"
-      }
-    },
-    "GetTaskReward": {
-      "zh-CN": {
-        "name": "领取任务奖励",
-        "help": "领取已完成的活动任务奖励。"
-      },
-      "en-US": {
-        "name": "Claim task rewards",
-        "help": "Claim completed activity task rewards."
-      },
-      "ja-JP": {
-        "name": "ミッション報酬を受け取る",
-        "help": "達成済みイベントミッションの報酬を受け取ります。"
-      },
-      "zh-TW": {
-        "name": "領取任務獎勵",
-        "help": "領取已完成的活動任務獎勵。"
-      }
-    },
-    "GetFreeGacha": {
-      "zh-CN": {
-        "name": "活动免费召唤",
-        "help": "使用当前可用的全部活动免费召唤次数。"
-      },
-      "en-US": {
-        "name": "Free event summons",
-        "help": "Use all currently available free event summons."
-      },
-      "ja-JP": {
-        "name": "イベント無料召喚",
-        "help": "利用可能なイベント無料召喚をすべて実行します。"
-      },
-      "zh-TW": {
-        "name": "活動免費召喚",
-        "help": "使用目前可用的全部活動免費召喚次數。"
-      }
-    },
-    "GetEnergyDrink": {
-      "zh-CN": {
-        "name": "领取能量饮料",
-        "help": "可领取时自动领取活动能量饮料。"
-      },
-      "en-US": {
-        "name": "Claim energy drink",
-        "help": "Claim the activity energy drink when available."
-      },
-      "ja-JP": {
-        "name": "エナジードリンクを受け取る",
-        "help": "受け取り可能なイベントのエナジードリンクを獲得します。"
-      },
-      "zh-TW": {
-        "name": "領取能量飲料",
-        "help": "可領取時自動領取活動能量飲料。"
+        "name": "領取事件手冊每日獎勵",
+        "help": "僅國際服簡體中文。從主頁活動入口進入，只領取每日200、400行動力兩檔；兩檔同時可領時點擊一次。戰鬥後複查，兩檔都已領取後停止當天複查。"
       }
     }
   },
   "ActivityRuntime": {
     "_info": {
       "zh-CN": {
-        "name": "活动运行状态",
-        "help": "特别活动的内部调度状态，不建议手动修改。"
+        "name": "活动运行记录",
+        "help": "保存各期活动的每日领取状态。"
       },
       "en-US": {
         "name": "Activity Runtime",
-        "help": "Internal scheduling state for special activities. Manual edits are not recommended."
+        "help": "Save each event's daily claim status."
       },
       "ja-JP": {
-        "name": "イベントランタイム",
-        "help": "特別イベントの内部スケジュール状態です。手動変更は非推奨です。"
+        "name": "イベント実行記録",
+        "help": "各イベントの毎日の受け取り状況を保存します。"
       },
       "zh-TW": {
-        "name": "活動執行狀態",
-        "help": "特別活動的內部排程狀態，不建議手動修改。"
-      }
-    },
-    "TaskRewardClaimedAt": {
-      "zh-CN": {
-        "name": "任务奖励领取时间",
-        "help": "上次确认活动任务奖励已领取的时间。"
-      },
-      "en-US": {
-        "name": "Task Reward Claimed At",
-        "help": "Last time the activity task reward was confirmed as claimed."
-      },
-      "ja-JP": {
-        "name": "タスク報酬受取時刻",
-        "help": "イベントタスク報酬の受取を最後に確認した時刻です。"
-      },
-      "zh-TW": {
-        "name": "任務獎勵領取時間",
-        "help": "上次確認活動任務獎勵已領取的時間。"
-      }
-    },
-    "FreeGacha20CheckedAt": {
-      "zh-CN": {
-        "name": "20 连检查时间",
-        "help": "上次确认活动免费 20 连奖励状态的时间。"
-      },
-      "en-US": {
-        "name": "20 Summons Checked At",
-        "help": "Last time the free 20-summon activity reward was checked."
-      },
-      "ja-JP": {
-        "name": "無料20連確認時刻",
-        "help": "イベントの無料20連報酬を最後に確認した時刻です。"
-      },
-      "zh-TW": {
-        "name": "20 連檢查時間",
-        "help": "上次確認活動免費 20 連獎勵狀態的時間。"
+        "name": "活動執行記錄",
+        "help": "儲存各期活動的每日領取狀態。"
       }
     }
   },
@@ -2034,6 +2085,1048 @@
       "zh-TW": {
         "name": "商店",
         "help": "購買商店中的每日與每週資源。"
+      }
+    }
+  },
+  "KnightsShopWeekly": {
+    "_info": {
+      "zh-CN": {
+        "name": "骑士团商店·每周购买",
+        "help": "仅支持国际服简体中文。随每日骑士团任务检查，仅补齐本期目标；手动已购数量也计入。余额不足时，下次再检查。"
+      },
+      "en-US": {
+        "name": "Guild shop: weekly purchases",
+        "help": "Overseas Simplified Chinese client only. Daily guild runs buy the missing period amount, including manual purchases in the target. Insufficient funds are checked again next run."
+      },
+      "ja-JP": {
+        "name": "騎士団ショップ：毎週の購入",
+        "help": "海外版の簡体字中国語のみ対応。毎日の騎士団任務で期間目標の不足分を購入します。手動購入も含み、通貨不足は次回再確認します。"
+      },
+      "zh-TW": {
+        "name": "騎士團商店·每週購買",
+        "help": "僅支援國際服簡體中文。隨每日騎士團任務檢查，只補齊本期目標；手動已購數量也計入。餘額不足時，下次再檢查。"
+      }
+    },
+    "MysticMedals": {
+      "zh-CN": {
+        "name": "50个神秘奖牌",
+        "help": "本期目标购买次数，0为不购买；数量按购买次数计算。",
+        "option_i18n": {
+          "0": "不购买",
+          "1": "1"
+        }
+      },
+      "en-US": {
+        "name": "50 Mystic Medals",
+        "help": "Target number of purchases per game period. 0 disables buying; counts are purchase transactions.",
+        "option_i18n": {
+          "0": "Do not buy",
+          "1": "1"
+        }
+      },
+      "ja-JP": {
+        "name": "神秘メダル50個",
+        "help": "ゲーム内の期間ごとの目標購入回数。0で購入しません。",
+        "option_i18n": {
+          "0": "購入しない",
+          "1": "1"
+        }
+      },
+      "zh-TW": {
+        "name": "50個神秘獎牌",
+        "help": "本期目標購買次數，0為不購買；數量按購買次數計算。",
+        "option_i18n": {
+          "0": "不購買",
+          "1": "1"
+        }
+      }
+    },
+    "RareCatalystChest": {
+      "zh-CN": {
+        "name": "稀有催化剂选择箱",
+        "help": "本期目标购买次数，0为不购买；数量按购买次数计算。",
+        "option_i18n": {
+          "0": "不购买",
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4",
+          "5": "5",
+          "6": "6",
+          "7": "7",
+          "8": "8",
+          "9": "9",
+          "10": "10",
+          "11": "11",
+          "12": "12"
+        }
+      },
+      "en-US": {
+        "name": "Rare Catalyst Selection Chest",
+        "help": "Target number of purchases per game period. 0 disables buying; counts are purchase transactions.",
+        "option_i18n": {
+          "0": "Do not buy",
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4",
+          "5": "5",
+          "6": "6",
+          "7": "7",
+          "8": "8",
+          "9": "9",
+          "10": "10",
+          "11": "11",
+          "12": "12"
+        }
+      },
+      "ja-JP": {
+        "name": "レア触媒選択ボックス",
+        "help": "ゲーム内の期間ごとの目標購入回数。0で購入しません。",
+        "option_i18n": {
+          "0": "購入しない",
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4",
+          "5": "5",
+          "6": "6",
+          "7": "7",
+          "8": "8",
+          "9": "9",
+          "10": "10",
+          "11": "11",
+          "12": "12"
+        }
+      },
+      "zh-TW": {
+        "name": "稀有催化劑選擇箱",
+        "help": "本期目標購買次數，0為不購買；數量按購買次數計算。",
+        "option_i18n": {
+          "0": "不購買",
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4",
+          "5": "5",
+          "6": "6",
+          "7": "7",
+          "8": "8",
+          "9": "9",
+          "10": "10",
+          "11": "11",
+          "12": "12"
+        }
+      }
+    },
+    "EpicCatalystChest": {
+      "zh-CN": {
+        "name": "传说催化剂选择箱",
+        "help": "本期目标购买次数，0为不购买；数量按购买次数计算。",
+        "option_i18n": {
+          "0": "不购买",
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4",
+          "5": "5"
+        }
+      },
+      "en-US": {
+        "name": "Epic Catalyst Selection Chest",
+        "help": "Target number of purchases per game period. 0 disables buying; counts are purchase transactions.",
+        "option_i18n": {
+          "0": "Do not buy",
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4",
+          "5": "5"
+        }
+      },
+      "ja-JP": {
+        "name": "エピック触媒選択ボックス",
+        "help": "ゲーム内の期間ごとの目標購入回数。0で購入しません。",
+        "option_i18n": {
+          "0": "購入しない",
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4",
+          "5": "5"
+        }
+      },
+      "zh-TW": {
+        "name": "傳說催化劑選擇箱",
+        "help": "本期目標購買次數，0為不購買；數量按購買次數計算。",
+        "option_i18n": {
+          "0": "不購買",
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4",
+          "5": "5"
+        }
+      }
+    },
+    "CatalystChest": {
+      "zh-CN": {
+        "name": "催化剂箱",
+        "help": "本期目标购买次数，0为不购买；数量按购买次数计算。",
+        "option_i18n": {
+          "0": "不购买",
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4",
+          "5": "5",
+          "6": "6",
+          "7": "7",
+          "8": "8",
+          "9": "9",
+          "10": "10"
+        }
+      },
+      "en-US": {
+        "name": "Catalyst Chest",
+        "help": "Target number of purchases per game period. 0 disables buying; counts are purchase transactions.",
+        "option_i18n": {
+          "0": "Do not buy",
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4",
+          "5": "5",
+          "6": "6",
+          "7": "7",
+          "8": "8",
+          "9": "9",
+          "10": "10"
+        }
+      },
+      "ja-JP": {
+        "name": "触媒ボックス",
+        "help": "ゲーム内の期間ごとの目標購入回数。0で購入しません。",
+        "option_i18n": {
+          "0": "購入しない",
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4",
+          "5": "5",
+          "6": "6",
+          "7": "7",
+          "8": "8",
+          "9": "9",
+          "10": "10"
+        }
+      },
+      "zh-TW": {
+        "name": "催化劑箱",
+        "help": "本期目標購買次數，0為不購買；數量按購買次數計算。",
+        "option_i18n": {
+          "0": "不購買",
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4",
+          "5": "5",
+          "6": "6",
+          "7": "7",
+          "8": "8",
+          "9": "9",
+          "10": "10"
+        }
+      }
+    },
+    "ReforgingStoneChest": {
+      "zh-CN": {
+        "name": "装备炼制石选择箱",
+        "help": "本期目标购买次数，0为不购买；数量按购买次数计算。",
+        "option_i18n": {
+          "0": "不购买",
+          "1": "1"
+        }
+      },
+      "en-US": {
+        "name": "Equipment Conversion Gem Selection Chest",
+        "help": "Target number of purchases per game period. 0 disables buying; counts are purchase transactions.",
+        "option_i18n": {
+          "0": "Do not buy",
+          "1": "1"
+        }
+      },
+      "ja-JP": {
+        "name": "装備錬成石選択ボックス",
+        "help": "ゲーム内の期間ごとの目標購入回数。0で購入しません。",
+        "option_i18n": {
+          "0": "購入しない",
+          "1": "1"
+        }
+      },
+      "zh-TW": {
+        "name": "裝備煉製石選擇箱",
+        "help": "本期目標購買次數，0為不購買；數量按購買次數計算。",
+        "option_i18n": {
+          "0": "不購買",
+          "1": "1"
+        }
+      }
+    }
+  },
+  "KnightsShopMonthly": {
+    "_info": {
+      "zh-CN": {
+        "name": "骑士团商店·每月购买",
+        "help": "仅支持国际服简体中文。随每日骑士团任务检查，仅补齐本期目标；手动已购数量也计入。余额不足时，下次再检查。"
+      },
+      "en-US": {
+        "name": "Guild shop: monthly purchases",
+        "help": "Overseas Simplified Chinese client only. Daily guild runs buy the missing period amount, including manual purchases in the target. Insufficient funds are checked again next run."
+      },
+      "ja-JP": {
+        "name": "騎士団ショップ：毎月の購入",
+        "help": "海外版の簡体字中国語のみ対応。毎日の騎士団任務で期間目標の不足分を購入します。手動購入も含み、通貨不足は次回再確認します。"
+      },
+      "zh-TW": {
+        "name": "騎士團商店·每月購買",
+        "help": "僅支援國際服簡體中文。隨每日騎士團任務檢查，只補齊本期目標；手動已購數量也計入。餘額不足時，下次再檢查。"
+      }
+    },
+    "EquipmentResetStone": {
+      "zh-CN": {
+        "name": "装备魔控催化剂",
+        "help": "本期目标购买次数，0为不购买；数量按购买次数计算。",
+        "option_i18n": {
+          "0": "不购买",
+          "1": "1"
+        }
+      },
+      "en-US": {
+        "name": "Equipment Reset Stone",
+        "help": "Target number of purchases per game period. 0 disables buying; counts are purchase transactions.",
+        "option_i18n": {
+          "0": "Do not buy",
+          "1": "1"
+        }
+      },
+      "ja-JP": {
+        "name": "装備リセット石",
+        "help": "ゲーム内の期間ごとの目標購入回数。0で購入しません。",
+        "option_i18n": {
+          "0": "購入しない",
+          "1": "1"
+        }
+      },
+      "zh-TW": {
+        "name": "裝備魔控催化劑",
+        "help": "本期目標購買次數，0為不購買；數量按購買次數計算。",
+        "option_i18n": {
+          "0": "不購買",
+          "1": "1"
+        }
+      }
+    },
+    "AccessoryResetStone": {
+      "zh-CN": {
+        "name": "饰品魔控催化剂",
+        "help": "本期目标购买次数，0为不购买；数量按购买次数计算。",
+        "option_i18n": {
+          "0": "不购买",
+          "1": "1"
+        }
+      },
+      "en-US": {
+        "name": "Accessory Reset Stone",
+        "help": "Target number of purchases per game period. 0 disables buying; counts are purchase transactions.",
+        "option_i18n": {
+          "0": "Do not buy",
+          "1": "1"
+        }
+      },
+      "ja-JP": {
+        "name": "装飾品リセット石",
+        "help": "ゲーム内の期間ごとの目標購入回数。0で購入しません。",
+        "option_i18n": {
+          "0": "購入しない",
+          "1": "1"
+        }
+      },
+      "zh-TW": {
+        "name": "飾品魔控催化劑",
+        "help": "本期目標購買次數，0為不購買；數量按購買次數計算。",
+        "option_i18n": {
+          "0": "不購買",
+          "1": "1"
+        }
+      }
+    },
+    "Level85ManastoneChest": {
+      "zh-CN": {
+        "name": "85级魔石选择箱",
+        "help": "本期目标购买次数，0为不购买；数量按购买次数计算。",
+        "option_i18n": {
+          "0": "不购买",
+          "1": "1"
+        }
+      },
+      "en-US": {
+        "name": "Level 85 Manastone Selection Chest",
+        "help": "Target number of purchases per game period. 0 disables buying; counts are purchase transactions.",
+        "option_i18n": {
+          "0": "Do not buy",
+          "1": "1"
+        }
+      },
+      "ja-JP": {
+        "name": "レベル85魔石選択ボックス",
+        "help": "ゲーム内の期間ごとの目標購入回数。0で購入しません。",
+        "option_i18n": {
+          "0": "購入しない",
+          "1": "1"
+        }
+      },
+      "zh-TW": {
+        "name": "85級魔石選擇箱",
+        "help": "本期目標購買次數，0為不購買；數量按購買次數計算。",
+        "option_i18n": {
+          "0": "不購買",
+          "1": "1"
+        }
+      }
+    },
+    "Level88ManastoneChest": {
+      "zh-CN": {
+        "name": "88级魔石选择箱",
+        "help": "本期目标购买次数，0为不购买；数量按购买次数计算。",
+        "option_i18n": {
+          "0": "不购买",
+          "1": "1"
+        }
+      },
+      "en-US": {
+        "name": "Level 88 Manastone Selection Chest",
+        "help": "Target number of purchases per game period. 0 disables buying; counts are purchase transactions.",
+        "option_i18n": {
+          "0": "Do not buy",
+          "1": "1"
+        }
+      },
+      "ja-JP": {
+        "name": "レベル88魔石選択ボックス",
+        "help": "ゲーム内の期間ごとの目標購入回数。0で購入しません。",
+        "option_i18n": {
+          "0": "購入しない",
+          "1": "1"
+        }
+      },
+      "zh-TW": {
+        "name": "88級魔石選擇箱",
+        "help": "本期目標購買次數，0為不購買；數量按購買次數計算。",
+        "option_i18n": {
+          "0": "不購買",
+          "1": "1"
+        }
+      }
+    },
+    "ConversionGemChest": {
+      "zh-CN": {
+        "name": "传说转换石选择箱",
+        "help": "本期目标购买次数，0为不购买；数量按购买次数计算。",
+        "option_i18n": {
+          "0": "不购买",
+          "1": "1",
+          "2": "2"
+        }
+      },
+      "en-US": {
+        "name": "Epic Modification Gem Selection Chest",
+        "help": "Target number of purchases per game period. 0 disables buying; counts are purchase transactions.",
+        "option_i18n": {
+          "0": "Do not buy",
+          "1": "1",
+          "2": "2"
+        }
+      },
+      "ja-JP": {
+        "name": "エピック変換石選択ボックス",
+        "help": "ゲーム内の期間ごとの目標購入回数。0で購入しません。",
+        "option_i18n": {
+          "0": "購入しない",
+          "1": "1",
+          "2": "2"
+        }
+      },
+      "zh-TW": {
+        "name": "傳說轉換石選擇箱",
+        "help": "本期目標購買次數，0為不購買；數量按購買次數計算。",
+        "option_i18n": {
+          "0": "不購買",
+          "1": "1",
+          "2": "2"
+        }
+      }
+    },
+    "GoldTransmitStone": {
+      "zh-CN": {
+        "name": "金光传承石",
+        "help": "本期目标购买次数，0为不购买；数量按购买次数计算。",
+        "option_i18n": {
+          "0": "不购买",
+          "1": "1",
+          "2": "2"
+        }
+      },
+      "en-US": {
+        "name": "Gold Transmit Stone",
+        "help": "Target number of purchases per game period. 0 disables buying; counts are purchase transactions.",
+        "option_i18n": {
+          "0": "Do not buy",
+          "1": "1",
+          "2": "2"
+        }
+      },
+      "ja-JP": {
+        "name": "金の伝承石",
+        "help": "ゲーム内の期間ごとの目標購入回数。0で購入しません。",
+        "option_i18n": {
+          "0": "購入しない",
+          "1": "1",
+          "2": "2"
+        }
+      },
+      "zh-TW": {
+        "name": "金光傳承石",
+        "help": "本期目標購買次數，0為不購買；數量按購買次數計算。",
+        "option_i18n": {
+          "0": "不購買",
+          "1": "1",
+          "2": "2"
+        }
+      }
+    },
+    "EpicSpiritBloom": {
+      "zh-CN": {
+        "name": "最上级精灵之花",
+        "help": "本期目标购买次数，0为不购买；数量按购买次数计算。",
+        "option_i18n": {
+          "0": "不购买",
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4",
+          "5": "5",
+          "6": "6",
+          "7": "7",
+          "8": "8",
+          "9": "9",
+          "10": "10"
+        }
+      },
+      "en-US": {
+        "name": "Epic Spirit Bloom",
+        "help": "Target number of purchases per game period. 0 disables buying; counts are purchase transactions.",
+        "option_i18n": {
+          "0": "Do not buy",
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4",
+          "5": "5",
+          "6": "6",
+          "7": "7",
+          "8": "8",
+          "9": "9",
+          "10": "10"
+        }
+      },
+      "ja-JP": {
+        "name": "最上級精霊の花",
+        "help": "ゲーム内の期間ごとの目標購入回数。0で購入しません。",
+        "option_i18n": {
+          "0": "購入しない",
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4",
+          "5": "5",
+          "6": "6",
+          "7": "7",
+          "8": "8",
+          "9": "9",
+          "10": "10"
+        }
+      },
+      "zh-TW": {
+        "name": "最上級精靈之花",
+        "help": "本期目標購買次數，0為不購買；數量按購買次數計算。",
+        "option_i18n": {
+          "0": "不購買",
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4",
+          "5": "5",
+          "6": "6",
+          "7": "7",
+          "8": "8",
+          "9": "9",
+          "10": "10"
+        }
+      }
+    },
+    "Molagora": {
+      "zh-CN": {
+        "name": "魔罗戈拉",
+        "help": "本期目标购买次数，0为不购买；数量按购买次数计算。",
+        "option_i18n": {
+          "0": "不购买",
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4",
+          "5": "5"
+        }
+      },
+      "en-US": {
+        "name": "MolaGora",
+        "help": "Target number of purchases per game period. 0 disables buying; counts are purchase transactions.",
+        "option_i18n": {
+          "0": "Do not buy",
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4",
+          "5": "5"
+        }
+      },
+      "ja-JP": {
+        "name": "モラゴラ",
+        "help": "ゲーム内の期間ごとの目標購入回数。0で購入しません。",
+        "option_i18n": {
+          "0": "購入しない",
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4",
+          "5": "5"
+        }
+      },
+      "zh-TW": {
+        "name": "魔羅戈拉",
+        "help": "本期目標購買次數，0為不購買；數量按購買次數計算。",
+        "option_i18n": {
+          "0": "不購買",
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4",
+          "5": "5"
+        }
+      }
+    },
+    "FireConnection": {
+      "zh-CN": {
+        "name": "猛烈火焰之缘",
+        "help": "本期目标购买次数，0为不购买；数量按购买次数计算。",
+        "option_i18n": {
+          "0": "不购买",
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4",
+          "5": "5"
+        }
+      },
+      "en-US": {
+        "name": "Fire Connection",
+        "help": "Target number of purchases per game period. 0 disables buying; counts are purchase transactions.",
+        "option_i18n": {
+          "0": "Do not buy",
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4",
+          "5": "5"
+        }
+      },
+      "ja-JP": {
+        "name": "火の縁",
+        "help": "ゲーム内の期間ごとの目標購入回数。0で購入しません。",
+        "option_i18n": {
+          "0": "購入しない",
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4",
+          "5": "5"
+        }
+      },
+      "zh-TW": {
+        "name": "猛烈火焰之緣",
+        "help": "本期目標購買次數，0為不購買；數量按購買次數計算。",
+        "option_i18n": {
+          "0": "不購買",
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4",
+          "5": "5"
+        }
+      }
+    },
+    "NatureConnection": {
+      "zh-CN": {
+        "name": "清新自然之缘",
+        "help": "本期目标购买次数，0为不购买；数量按购买次数计算。",
+        "option_i18n": {
+          "0": "不购买",
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4",
+          "5": "5"
+        }
+      },
+      "en-US": {
+        "name": "Earth Connection",
+        "help": "Target number of purchases per game period. 0 disables buying; counts are purchase transactions.",
+        "option_i18n": {
+          "0": "Do not buy",
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4",
+          "5": "5"
+        }
+      },
+      "ja-JP": {
+        "name": "自然の縁",
+        "help": "ゲーム内の期間ごとの目標購入回数。0で購入しません。",
+        "option_i18n": {
+          "0": "購入しない",
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4",
+          "5": "5"
+        }
+      },
+      "zh-TW": {
+        "name": "清新自然之緣",
+        "help": "本期目標購買次數，0為不購買；數量按購買次數計算。",
+        "option_i18n": {
+          "0": "不購買",
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4",
+          "5": "5"
+        }
+      }
+    },
+    "IceConnection": {
+      "zh-CN": {
+        "name": "冰凉寒气之缘",
+        "help": "本期目标购买次数，0为不购买；数量按购买次数计算。",
+        "option_i18n": {
+          "0": "不购买",
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4",
+          "5": "5"
+        }
+      },
+      "en-US": {
+        "name": "Ice Connection",
+        "help": "Target number of purchases per game period. 0 disables buying; counts are purchase transactions.",
+        "option_i18n": {
+          "0": "Do not buy",
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4",
+          "5": "5"
+        }
+      },
+      "ja-JP": {
+        "name": "氷の縁",
+        "help": "ゲーム内の期間ごとの目標購入回数。0で購入しません。",
+        "option_i18n": {
+          "0": "購入しない",
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4",
+          "5": "5"
+        }
+      },
+      "zh-TW": {
+        "name": "冰涼寒氣之緣",
+        "help": "本期目標購買次數，0為不購買；數量按購買次數計算。",
+        "option_i18n": {
+          "0": "不購買",
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4",
+          "5": "5"
+        }
+      }
+    },
+    "ReforgingStoneChest": {
+      "zh-CN": {
+        "name": "装备炼制石选择箱",
+        "help": "本期目标购买次数，0为不购买；数量按购买次数计算。",
+        "option_i18n": {
+          "0": "不购买",
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4",
+          "5": "5"
+        }
+      },
+      "en-US": {
+        "name": "Equipment Conversion Gem Selection Chest",
+        "help": "Target number of purchases per game period. 0 disables buying; counts are purchase transactions.",
+        "option_i18n": {
+          "0": "Do not buy",
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4",
+          "5": "5"
+        }
+      },
+      "ja-JP": {
+        "name": "装備錬成石選択ボックス",
+        "help": "ゲーム内の期間ごとの目標購入回数。0で購入しません。",
+        "option_i18n": {
+          "0": "購入しない",
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4",
+          "5": "5"
+        }
+      },
+      "zh-TW": {
+        "name": "裝備煉製石選擇箱",
+        "help": "本期目標購買次數，0為不購買；數量按購買次數計算。",
+        "option_i18n": {
+          "0": "不購買",
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4",
+          "5": "5"
+        }
+      }
+    },
+    "ReforgeMaterialChest": {
+      "zh-CN": {
+        "name": "重铸材料选择箱",
+        "help": "本期目标购买次数，0为不购买；数量按购买次数计算。",
+        "option_i18n": {
+          "0": "不购买",
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4"
+        }
+      },
+      "en-US": {
+        "name": "Reforge Material Selection Chest",
+        "help": "Target number of purchases per game period. 0 disables buying; counts are purchase transactions.",
+        "option_i18n": {
+          "0": "Do not buy",
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4"
+        }
+      },
+      "ja-JP": {
+        "name": "再鍛造素材選択ボックス",
+        "help": "ゲーム内の期間ごとの目標購入回数。0で購入しません。",
+        "option_i18n": {
+          "0": "購入しない",
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4"
+        }
+      },
+      "zh-TW": {
+        "name": "重鑄材料選擇箱",
+        "help": "本期目標購買次數，0為不購買；數量按購買次數計算。",
+        "option_i18n": {
+          "0": "不購買",
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4"
+        }
+      }
+    }
+  },
+  "KnightsShopRuntime": {
+    "_info": {
+      "zh-CN": {
+        "name": "KnightsShopRuntime._info.name",
+        "help": "KnightsShopRuntime._info.help"
+      },
+      "en-US": {
+        "name": "KnightsShopRuntime._info.name",
+        "help": "KnightsShopRuntime._info.help"
+      },
+      "ja-JP": {
+        "name": "KnightsShopRuntime._info.name",
+        "help": "KnightsShopRuntime._info.help"
+      },
+      "zh-TW": {
+        "name": "KnightsShopRuntime._info.name",
+        "help": "KnightsShopRuntime._info.help"
+      }
+    }
+  },
+  "SecretShopRuntime": {
+    "_info": {
+      "zh-CN": {"name": "秘密商店运行记录", "help": ""},
+      "en-US": {"name": "Secret shop progress", "help": ""},
+      "ja-JP": {"name": "秘密ショップの進行状況", "help": ""},
+      "zh-TW": {"name": "秘密商店執行記錄", "help": ""}
+    }
+  },
+  "LimitedActivity": {
+    "_info": {
+      "zh-CN": {
+        "name": "限时活动",
+        "help": "从活动入口签到并领取活动奖励，与特别活动分别调度。随缘更新。"
+      },
+      "en-US": {
+        "name": "Limited-time events",
+        "help": "Check in and claim rewards through the event entrance. Scheduled independently of Special activities. Updated as time permits."
+      },
+      "ja-JP": {
+        "name": "期間限定イベント",
+        "help": "イベント入口からチェックインと報酬の受け取りを行います。特別イベントとは個別に実行します。不定期に更新します。"
+      },
+      "zh-TW": {
+        "name": "限時活動",
+        "help": "從活動入口簽到並領取活動獎勵，與特別活動分別排程。隨緣更新。"
+      }
+    },
+    "GetFreeGacha": {
+      "zh-CN": {
+        "name": "领取每日20抽",
+        "help": "领取当前活动每天赠送的20次免费召唤机会，实际召唤由「召唤」任务执行。"
+      },
+      "en-US": {
+        "name": "Claim Daily 20 Free Summons",
+        "help": "Claim the current event's daily 20 free summons. The Summon task performs the summons."
+      },
+      "ja-JP": {
+        "name": "毎日20回無料召喚の受け取り",
+        "help": "開催中のイベントで毎日20回分の無料召喚権を受け取ります。実際の召喚は「召喚」タスクで実行します。"
+      },
+      "zh-TW": {
+        "name": "領取每日20抽",
+        "help": "領取目前活動每天贈送的20次免費召喚機會，實際召喚由「召喚」任務執行。"
+      }
+    },
+    "GetSupportReward": {
+      "zh-CN": {
+        "name": "领取应援券任务奖励",
+        "help": "国际服中文界面：领取每日竞技场10次的500应援券及可领取的每周持券奖励。仅竞技场结束后复查；每日北京时间11点刷新，不主动消耗体力或使用应援券。"
+      },
+      "en-US": {
+        "name": "Claim support ticket task rewards",
+        "help": "Overseas Chinese UI: claim 500 support tickets for 10 daily Arena matches and available weekly holding rewards. Recheck after Arena only; resets at 03:00 UTC. Does not spend stamina or tickets."
+      },
+      "ja-JP": {
+        "name": "応援券ミッション報酬を受け取る",
+        "help": "海外版の簡体字中国語画面のみ。毎日アリーナ10回の応援券500枚と受取可能な週間報酬を受け取ります。アリーナ終了後のみ再確認し、毎日UTC 03:00に更新。スタミナや応援券は使用しません。"
+      },
+      "zh-TW": {
+        "name": "領取應援券任務獎勵",
+        "help": "國際服簡體中文介面：領取每日競技場10次的500應援券及可領取的每週持券獎勵。僅競技場結束後複查；每日北京時間11點刷新，不主動消耗體力或使用應援券。"
+      }
+    },
+    "GetCompletionRecord": {
+      "zh-CN": {
+        "name": "完成记录签到",
+        "help": "每天进入「完成记录」确认签到，不领取累积奖励，不补签。"
+      },
+      "en-US": {
+        "name": "Visit attendance record",
+        "help": "Open the attendance record daily without claiming stored rewards or buying missed days. Global Chinese UI only."
+      },
+      "ja-JP": {
+        "name": "出席記録を確認",
+        "help": "毎日出席記録を開きます。累積報酬の受取と追加出席は行いません。グローバル版中国語のみ。"
+      },
+      "zh-TW": {
+        "name": "完成記錄簽到",
+        "help": "每天進入「完成記錄」確認簽到，不領取累積獎勵，不補簽。"
+      }
+    },
+    "GetDetectiveSearch": {
+      "zh-CN": {
+        "name": "领取每日搜查奖励",
+        "help": "领取「名侦探的每日搜查」已满足的180、360、540、720点奖励。战斗或竞技场结束后复查，四档全领后停止当天复查；不主动消耗资源。"
+      },
+      "en-US": {
+        "name": "Claim daily detective rewards",
+        "help": "Claim earned 180/360/540/720 point tiers. Recheck after combat or arena until all four are received. Never spend resources. Global Chinese UI only."
+      },
+      "ja-JP": {
+        "name": "名探偵の毎日報酬を受取",
+        "help": "180・360・540・720ポイントの達成済み報酬を受け取ります。戦闘と闘技場後に再確認し、全段階受取後は当日の再確認を停止します。資源は消費しません。"
+      },
+      "zh-TW": {
+        "name": "領取每日搜查獎勵",
+        "help": "領取「名偵探的每日搜查」已達成的180、360、540、720點獎勵。戰鬥或競技場結束後複查，四檔全領後停止當日複查；不主動消耗資源。"
+      }
+    },
+    "GetEpicPathDailyReward": {
+      "zh-CN": {
+        "name": "领取史诗之路每日奖励",
+        "help": "仅领取「史诗之路」每日任务奖励，战斗或竞技场结束后复查，当天全领后停止。赛季任务和兑换奖励不操作。"
+      },
+      "en-US": {
+        "name": "Claim Epic Path daily rewards",
+        "help": "Claim daily tasks only. Recheck after combat or arena until received. Leave season tasks and reward exchanges untouched. Global Chinese UI only."
+      },
+      "ja-JP": {
+        "name": "エピックロードの毎日報酬を受取",
+        "help": "毎日任務のみ対象です。戦闘と闘技場後に再確認し、全受取後は停止します。シーズン任務と報酬交換は操作しません。"
+      },
+      "zh-TW": {
+        "name": "領取史詩之路每日獎勵",
+        "help": "只領取「史詩之路」每日任務獎勵。戰鬥或競技場結束後複查，當日全領後停止。不操作賽季任務及兌換獎勵。"
+      }
+    }
+  },
+  "ResourceRuntime": {
+    "_info": {
+      "zh-CN": {
+        "name": "资源运行状态",
+        "help": "保存实际资源观察和资源等待依据。"
+      },
+      "en-US": {
+        "name": "Resource runtime",
+        "help": "Stores observed resources and resource wait evidence."
+      },
+      "ja-JP": {
+        "name": "資源実行状態",
+        "help": "実際の資源確認と待機条件を保存します。"
+      },
+      "zh-TW": {
+        "name": "資源執行狀態",
+        "help": "儲存實際資源觀察與資源等待依據。"
       }
     }
   }

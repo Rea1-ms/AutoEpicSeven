@@ -1,11 +1,158 @@
-# Empty group for _info
-CombatFarm:
+CombatFarm: null
 
 CommunityAuth:
   args:
     CredentialsFile:
       value: ''
+      hide: true
       advanced: true
     WaitTimeout:
       value: 300
-      option: [60, 180, 300, 600]
+      option:
+      - 60
+      - 180
+      - 300
+      - 600
+
+BuyPenguins:
+  args:
+    BatchCount:
+      value: 1
+      range: '>=1'
+
+DimensionalExploration:
+  args:
+    RunCount:
+      value: 1
+      range: 1~999
+    StartStrategy:
+      value: 雇佣契约
+      option:
+      - 雇佣契约
+      - 痛苦机械装置
+      - 沉重包袱
+      - 基础锻炼铁锤
+    EventSampling: false
+    KnightPriority:
+      value: 起源拉斯 > 亚敏
+      dt: textarea
+    WarriorPriority:
+      value: 卡瓦朱
+      dt: textarea
+    RangerPriority:
+      value: 尤贝乌斯 > 莉珈
+      dt: textarea
+    MagePriority:
+      value: 智武 > 研究者卡萝
+      dt: textarea
+    HealerPriority:
+      value: 罪戾的安洁莉卡 > 拉兹
+      dt: textarea
+    ThiefPriority:
+      value: 保健室老师律荷 > 转学生艾庭 > 可丽
+      dt: textarea
+    UpgradePriority:
+      value: ''
+      dt: textarea
+
+DimensionalExplorationRuntime:
+  args:
+    Session:
+      value: '{}'
+      dt: textarea
+      hide: true
+      advanced: true
+    EventHistory:
+      value: '{}'
+      dt: textarea
+      hide: true
+      advanced: true
+
+EquipmentReroll:
+  args:
+    Stat1:
+      value: Speed
+      option:
+      - Speed
+      - AttackPercent
+      - DefensePercent
+      - HealthPercent
+      - Effectiveness
+      - Resistance
+      - CriticalChance
+      - CriticalDamage
+      - FlatAttack
+      - FlatDefense
+      - FlatHealth
+    Value1: 5
+    Stat2:
+      value: DefensePercent
+      option:
+      - Speed
+      - AttackPercent
+      - DefensePercent
+      - HealthPercent
+      - Effectiveness
+      - Resistance
+      - CriticalChance
+      - CriticalDamage
+      - FlatAttack
+      - FlatDefense
+      - FlatHealth
+    Value2: 8
+    Stat3:
+      value: HealthPercent
+      option:
+      - Speed
+      - AttackPercent
+      - DefensePercent
+      - HealthPercent
+      - Effectiveness
+      - Resistance
+      - CriticalChance
+      - CriticalDamage
+      - FlatAttack
+      - FlatDefense
+      - FlatHealth
+    Value3: 8
+    Stat4:
+      value: Resistance
+      option:
+      - Speed
+      - AttackPercent
+      - DefensePercent
+      - HealthPercent
+      - Effectiveness
+      - Resistance
+      - CriticalChance
+      - CriticalDamage
+      - FlatAttack
+      - FlatDefense
+      - FlatHealth
+    Value4: 8
+    MaxRefresh: 0
+    MaxPoints: 0
+    ReservePoints: 0
+
+Episode:
+  args:
+    Mode:
+      value: Main
+      option:
+      - Main
+      - Side
+    Number:
+      value: 0
+      option:
+      - 0
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      - 6
+      hide: true
+      advanced: true
+    MaxStages:
+      value: 0
+      range: '>=0'

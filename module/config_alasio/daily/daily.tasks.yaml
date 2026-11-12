@@ -1,117 +1,145 @@
 MissionReward:
   groups:
     Scheduler: AesScheduler
-    MissionReward:
+    MissionReward: null
   displays: flat
 
 Mail:
   groups:
     Scheduler: AesScheduler
-    Mail:
+    Mail: null
   displays: flat
 
 CommunityAio:
   groups:
     Scheduler: AesScheduler
-    CommunityAio:
+    CommunityAio: null
   displays:
-    - info: CommunityAio
-      groups:
-        - { task: CommunityAio, group: Scheduler }
+  - info: CommunityAio
+    groups:
+    - task: CommunityAio
+      group: Scheduler
 
 DataUpdate:
   groups:
     Scheduler: AesScheduler
+    ResourceRuntime: null
   displays:
-    - info: DataUpdate
-      groups: { task: DataUpdate, group: Scheduler }
+  - info: DataUpdate
+    groups:
+      task: DataUpdate
+      group: Scheduler
 
 SanctuaryDaily:
   groups:
     Scheduler: AesScheduler
   displays:
-    - info: SanctuaryDaily
-      groups: { task: SanctuaryDaily, group: Scheduler }
+  - info: SanctuaryDaily
+    groups:
+      task: SanctuaryDaily
+      group: Scheduler
 
 Knights:
   groups:
     Scheduler: AesScheduler
-    Knights:
-    KnightsTeamBattle:
+    Knights: null
+    KnightsTeamBattle: null
+    KnightsShopWeekly: null
+    KnightsShopMonthly: null
+    KnightsShopRuntime: null
   displays:
-    - info: Knights
-      groups:
-        - { task: Knights, group: Scheduler }
-        - Knights
-    - { group: KnightsTeamBattle, nav: false }
+  - info: Knights
+    groups:
+    - task: Knights
+      group: Scheduler
+    - Knights
+  - group: KnightsTeamBattle
+    nav: false
+  - group: KnightsShopWeekly
+    nav: false
+  - group: KnightsShopMonthly
+    nav: false
 
 Arena:
   groups:
     Scheduler: AesScheduler
-    Arena:
+    Arena: null
   displays: flat
 
 Store:
   groups:
     Scheduler: AesScheduler
-    StoreDaily:
-    StoreWeekly:
+    StoreDaily: null
+    StoreWeekly: null
   displays:
-    - info: Store
-      groups:
-        - { task: Store, group: Scheduler }
-        - StoreDaily
-    - { group: StoreWeekly, nav: false }
+  - info: Store
+    groups:
+    - task: Store
+      group: Scheduler
+    - StoreDaily
+  - group: StoreWeekly
+    nav: false
 
 PetsGift:
   groups:
     Scheduler: AesScheduler
-    PetsGift:
+    PetsGift: null
   displays:
-    - info: PetsGift
-      groups: { task: PetsGift, group: Scheduler }
+  - info: PetsGift
+    groups:
+      task: PetsGift
+      group: Scheduler
 
 SecretShop:
   groups:
     Scheduler: AesScheduler
-    SecretShop:
+    SecretShop: null
+    SecretShopRuntime: null
   displays: flat
 
 Combat:
   groups:
     Scheduler: AesScheduler
-    Combat:
-    UrgentTasks:
-    CombatRuntime:
+    Combat: null
+    UrgentTasks: null
+    CombatRuntime: null
   displays:
-    - info: Combat
-      groups:
-        - { task: Combat, group: Scheduler }
-        - Combat
+  - info: Combat
+    groups:
+    - task: Combat
+      group: Scheduler
+    - Combat
 
 Gacha:
   groups:
     Scheduler: AesScheduler
-    Gacha:
-    GachaResult:
+    Gacha: null
+    GachaResult: null
   displays: flat
 
 Pets:
   groups:
     Scheduler: AesScheduler
   displays:
-    - info: Pets
-      groups: { task: Pets, group: Scheduler }
+  - info: Pets
+    groups:
+      task: Pets
+      group: Scheduler
 
 SpecialActivity:
   groups:
     Scheduler: AesScheduler
-    SpecialActivity:
-    GachaResult:
-    ActivityRuntime:
+    SpecialActivity: null
+    ActivityRuntime: null
   displays:
-    - info: SpecialActivity
-      groups:
-        - { task: SpecialActivity, group: Scheduler }
-        - SpecialActivity
-        - GachaResult
+  - info: SpecialActivity
+    groups:
+    - task: SpecialActivity
+      group: Scheduler
+    - SpecialActivity
+
+LimitedActivity:
+  groups:
+    Scheduler: AesScheduler
+    LimitedActivity: null
+  displays: flat

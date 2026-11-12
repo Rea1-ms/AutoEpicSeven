@@ -23,9 +23,11 @@
         "name": "入库品质",
         "help": "",
         "option_i18n": {
+          "Smart": "智能入库",
           "A": "A及以上",
           "B": "B及以上",
           "S": "S及以上",
+          "SS": "SS及以上",
           "MaxMinus1": "当前最高品质-1",
           "MaxMinus2": "当前最高品质-2（保底B）"
         }
@@ -34,9 +36,11 @@
         "name": "Reward Tier",
         "help": "",
         "option_i18n": {
+          "Smart": "Smart custody",
           "A": "A or higher",
           "B": "B or higher",
           "S": "S or higher",
+          "SS": "SS or higher",
           "MaxMinus1": "Current max tier -1",
           "MaxMinus2": "Current max tier -2 (floor B)"
         }
@@ -45,9 +49,11 @@
         "name": "保管品質",
         "help": "受け取る報酬の最低品質を選択します。",
         "option_i18n": {
+          "Smart": "スマート保管",
           "A": "A以上",
           "B": "B以上",
           "S": "S以上",
+          "SS": "SS以上",
           "MaxMinus1": "現在の最高ランク-1",
           "MaxMinus2": "現在の最高ランク-2（下限B）"
         }
@@ -56,11 +62,73 @@
         "name": "入庫品質",
         "help": "",
         "option_i18n": {
+          "Smart": "智慧保管",
           "A": "A及以上",
           "B": "B及以上",
           "S": "S及以上",
+          "SS": "SS及以上",
           "MaxMinus1": "當前最高品質-1",
           "MaxMinus2": "當前最高品質-2（保底B）"
+        }
+      }
+    },
+    "Reminder": {
+      "zh-CN": {
+        "name": "月底领取提醒",
+        "help": "月度重置前提醒手动领取奖励；默认开启。需要启用圣域月常、保持脚本运行，并配置全局通知。确认已领取后停止提醒，每个服务器日最多成功推送一次。"
+      },
+      "en-US": {
+        "name": "Month-end claim reminder",
+        "help": "Enabled by default. Reminds you to claim manually before the monthly reset. Requires the monthly task, a running script, and global notifications. Stops after claiming is confirmed; at most one successful push per server day."
+      },
+      "ja-JP": {
+        "name": "月末の報酬受取リマインダー",
+        "help": "初期設定は有効です。月次リセット前に手動での受取を通知します。月次タスクの有効化、スクリプトの稼働、全体通知の設定が必要です。受取済みを確認すると停止し、通知成功はサーバーの一日につき一回までです。"
+      },
+      "zh-TW": {
+        "name": "月底領取提醒",
+        "help": "月度重置前提醒手動領取獎勵；預設開啟。需要啟用聖域月常、保持腳本運行，並設定全域通知。確認已領取後停止提醒，每個伺服器日最多成功推送一次。"
+      }
+    },
+    "ReminderLeadDays": {
+      "zh-CN": {
+        "name": "提前提醒天数",
+        "help": "按本任务的服务器刷新时间计算月度重置；提醒期内每天检查，避免每周调度错过月底。",
+        "option_i18n": {
+          "1": "1 天",
+          "3": "3 天",
+          "5": "5 天",
+          "7": "7 天"
+        }
+      },
+      "en-US": {
+        "name": "Reminder lead days",
+        "help": "Uses this task's server reset time. Checks daily during the reminder window so weekly scheduling cannot skip it.",
+        "option_i18n": {
+          "1": "1 days",
+          "3": "3 days",
+          "5": "5 days",
+          "7": "7 days"
+        }
+      },
+      "ja-JP": {
+        "name": "通知を始める日数",
+        "help": "このタスクのサーバー更新時刻を基準にします。通知期間は毎日確認し、週次実行で月末を逃さないようにします。",
+        "option_i18n": {
+          "1": "1 日前",
+          "3": "3 日前",
+          "5": "5 日前",
+          "7": "7 日前"
+        }
+      },
+      "zh-TW": {
+        "name": "提前提醒天數",
+        "help": "依本任務的伺服器刷新時間計算月度重置；提醒期間每天檢查，避免每週排程錯過月底。",
+        "option_i18n": {
+          "1": "1 天",
+          "3": "3 天",
+          "5": "5 天",
+          "7": "7 天"
         }
       }
     }

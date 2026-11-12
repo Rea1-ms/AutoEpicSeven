@@ -21,6 +21,7 @@ dependencies = [
     "pydantic>=2.4",
     "pyyaml==6.0",
     "rich>=14.1.0,<=15.0.0",
+    "scipy==1.10.1",
     "tqdm==4.65.0",
     "uiautomator2==3.7.0",
     "websockets==11.0.3",
@@ -29,3 +30,10 @@ dependencies = [
 
 [tool.uv.sources]
 alasio = { git = "https://github.com/Rea1-ms/Alasio.git", branch = "aes" }
+
+[dependency-groups]
+test = [
+    "coverage==7.10.7",
+    "pywebio==1.8.3",
+    "uvicorn==0.17.6",
+]

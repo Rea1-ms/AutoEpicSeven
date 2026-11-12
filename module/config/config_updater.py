@@ -12,6 +12,8 @@ from module.config.visibility import (
     iter_hidden_args as iter_config_hidden_args,
     normalize_execution_mode,
 )
+from module.config.utils import parse_value
+from module.notify.config import has_system_provider
 
 CONFIG_IMPORT = '''
 import datetime
@@ -468,8 +470,37 @@ class ConfigGenerator:
 
 
 class ConfigUpdater:
+    def _persist(self, config_name, modified):
+        """Apply partial GUI edits through the legacy JSON updater boundary.
+
+        The shared GUI saves changed paths. Native Alasio profiles use the
+        SQLite adapter; explicit legacy updater callers still own JSON files
+        and must retain their unedited fields when using that same save hook.
+        """
+        config = self.read_file(config_name)
+        for path, value in modified.items():
+            deep_set(config, keys=path, value=value)
+        self.write_file(config_name, config)
+
     # source, target, (optional)convert_func
     redirection = [
+        # Preserve an existing local opt-in once. An explicitly saved False
+        # must win on every later reload even if the legacy provider remains.
+        ('Alas.Error.OnePushConfig', 'Alas.Error.SystemNotification', has_system_provider),
+        # Split task ownership without changing existing opt-ins or due times.
+        # Redirection only fills absent destinations, so later independent
+        # edits survive reloads. ActivityRuntime stays at its historical path.
+        ('SpecialActivity.Scheduler.Enable', 'LimitedActivity.Scheduler.Enable'),
+        ('SpecialActivity.Scheduler.NextRun', 'LimitedActivity.Scheduler.NextRun',
+         lambda value: parse_value(value, {})),
+        ('SpecialActivity.Scheduler.ServerUpdate', 'LimitedActivity.Scheduler.ServerUpdate'),
+        ('SpecialActivity.SpecialActivity.GetFreeGacha', 'LimitedActivity.LimitedActivity.GetFreeGacha'),
+        # Carry the user's reward opt-in into the successor event. Apply the
+        # pre-split setting first so a later LimitedActivity setting takes
+        # precedence when both historical paths remain. Existing Meirin values
+        # are never replaced, and event completion records are not redirected.
+        ('SpecialActivity.SpecialActivity.GetKoharuRaffleReward', 'LimitedActivity.LimitedActivity.GetMeirinReward'),
+        ('LimitedActivity.LimitedActivity.GetKoharuRaffleReward', 'LimitedActivity.LimitedActivity.GetMeirinReward'),
         ('Arena.Arena.BurnoutMode', 'Arena.Arena.BurnoutMode', normalize_execution_mode),
         ('Combat.Combat.BurnoutMode', 'Combat.Combat.BurnoutMode', normalize_execution_mode),
         ('CombatFarm.Combat.BurnoutMode', 'CombatFarm.Combat.BurnoutMode', normalize_execution_mode),
@@ -593,6 +624,20 @@ class ConfigUpdater:
         """
         out = list(self.iter_hidden_args(data))
         return set(out)
+
+    def get_select_options(self, data) -> dict[str, list[str]]:
+        """Return contextual options without changing stored selections."""
+        from tasks.dungeon.episode_materials import EPISODE_MATERIAL_STAGES
+
+        episode = deep_get(data, 'Combat.Combat.EpisodeNumber', default=4)
+        destinations = EPISODE_MATERIAL_STAGES.get(episode, {}) if type(episode) is int else {}
+        options = self.args['Combat']['Combat']['Episode4Material']['option']
+        # Keep the global list intact so config updates still retain an old
+        # material when the new episode cannot use it. The UI owns the disabled
+        # placeholder; filtering must never choose a replacement for the user.
+        available = [material for material in options if material in destinations]
+        available.sort(key=lambda material: not material.startswith('CATALYST_'))
+        return {'Combat.Combat.Episode4Material': available}
 
     def read_file(self, config_name, is_template=False):
         """

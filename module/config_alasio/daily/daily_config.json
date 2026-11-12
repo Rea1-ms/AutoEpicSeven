@@ -36,6 +36,13 @@
         "arg": "ClaimDailyRewards",
         "dt": "checkbox",
         "value": true
+      },
+      "DailyPriority": {
+        "task": "MissionReward",
+        "group": "MissionReward",
+        "arg": "DailyPriority",
+        "dt": "checkbox",
+        "value": true
       }
     }
   },
@@ -77,30 +84,6 @@
         "dt": "select",
         "value": "1d",
         "option": ["1h", "1d"]
-      },
-      "LastCheckAt": {
-        "task": "Mail",
-        "group": "Mail",
-        "arg": "LastCheckAt",
-        "dt": "datetime",
-        "value": "2020-01-01T00:00:00Z",
-        "advanced": true
-      },
-      "LastRemainingText": {
-        "task": "Mail",
-        "group": "Mail",
-        "arg": "LastRemainingText",
-        "dt": "input",
-        "value": "",
-        "advanced": true
-      },
-      "LastRemainingSince": {
-        "task": "Mail",
-        "group": "Mail",
-        "arg": "LastRemainingSince",
-        "dt": "datetime",
-        "value": "2020-01-01T00:00:00Z",
-        "advanced": true
       }
     }
   },
@@ -304,14 +287,160 @@
         "dt": "select",
         "value": 60,
         "option": [30, 60, 120, 180]
-      },
-      "ReminderLastEnd": {
+      }
+    }
+  },
+  "card-Knights-KnightsShopWeekly": {
+    "_info": {"group": "KnightsShopWeekly", "arg": "_info", "card": "card-Knights-KnightsShopWeekly", "nav": false},
+    "KnightsShopWeekly": {
+      "MysticMedals": {
         "task": "Knights",
-        "group": "KnightsTeamBattle",
-        "arg": "ReminderLastEnd",
-        "dt": "input",
-        "value": "",
-        "advanced": true
+        "group": "KnightsShopWeekly",
+        "arg": "MysticMedals",
+        "dt": "select",
+        "value": 0,
+        "option": [0, 1]
+      },
+      "RareCatalystChest": {
+        "task": "Knights",
+        "group": "KnightsShopWeekly",
+        "arg": "RareCatalystChest",
+        "dt": "select",
+        "value": 0,
+        "option": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+      },
+      "EpicCatalystChest": {
+        "task": "Knights",
+        "group": "KnightsShopWeekly",
+        "arg": "EpicCatalystChest",
+        "dt": "select",
+        "value": 0,
+        "option": [0, 1, 2, 3, 4, 5]
+      },
+      "CatalystChest": {
+        "task": "Knights",
+        "group": "KnightsShopWeekly",
+        "arg": "CatalystChest",
+        "dt": "select",
+        "value": 0,
+        "option": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+      },
+      "ReforgingStoneChest": {
+        "task": "Knights",
+        "group": "KnightsShopWeekly",
+        "arg": "ReforgingStoneChest",
+        "dt": "select",
+        "value": 0,
+        "option": [0, 1]
+      }
+    }
+  },
+  "card-Knights-KnightsShopMonthly": {
+    "_info": {"group": "KnightsShopMonthly", "arg": "_info", "card": "card-Knights-KnightsShopMonthly", "nav": false},
+    "KnightsShopMonthly": {
+      "EquipmentResetStone": {
+        "task": "Knights",
+        "group": "KnightsShopMonthly",
+        "arg": "EquipmentResetStone",
+        "dt": "select",
+        "value": 0,
+        "option": [0, 1]
+      },
+      "AccessoryResetStone": {
+        "task": "Knights",
+        "group": "KnightsShopMonthly",
+        "arg": "AccessoryResetStone",
+        "dt": "select",
+        "value": 0,
+        "option": [0, 1]
+      },
+      "Level85ManastoneChest": {
+        "task": "Knights",
+        "group": "KnightsShopMonthly",
+        "arg": "Level85ManastoneChest",
+        "dt": "select",
+        "value": 0,
+        "option": [0, 1]
+      },
+      "Level88ManastoneChest": {
+        "task": "Knights",
+        "group": "KnightsShopMonthly",
+        "arg": "Level88ManastoneChest",
+        "dt": "select",
+        "value": 0,
+        "option": [0, 1]
+      },
+      "ConversionGemChest": {
+        "task": "Knights",
+        "group": "KnightsShopMonthly",
+        "arg": "ConversionGemChest",
+        "dt": "select",
+        "value": 0,
+        "option": [0, 1, 2]
+      },
+      "GoldTransmitStone": {
+        "task": "Knights",
+        "group": "KnightsShopMonthly",
+        "arg": "GoldTransmitStone",
+        "dt": "select",
+        "value": 0,
+        "option": [0, 1, 2]
+      },
+      "EpicSpiritBloom": {
+        "task": "Knights",
+        "group": "KnightsShopMonthly",
+        "arg": "EpicSpiritBloom",
+        "dt": "select",
+        "value": 0,
+        "option": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+      },
+      "Molagora": {
+        "task": "Knights",
+        "group": "KnightsShopMonthly",
+        "arg": "Molagora",
+        "dt": "select",
+        "value": 0,
+        "option": [0, 1, 2, 3, 4, 5]
+      },
+      "FireConnection": {
+        "task": "Knights",
+        "group": "KnightsShopMonthly",
+        "arg": "FireConnection",
+        "dt": "select",
+        "value": 0,
+        "option": [0, 1, 2, 3, 4, 5]
+      },
+      "NatureConnection": {
+        "task": "Knights",
+        "group": "KnightsShopMonthly",
+        "arg": "NatureConnection",
+        "dt": "select",
+        "value": 0,
+        "option": [0, 1, 2, 3, 4, 5]
+      },
+      "IceConnection": {
+        "task": "Knights",
+        "group": "KnightsShopMonthly",
+        "arg": "IceConnection",
+        "dt": "select",
+        "value": 0,
+        "option": [0, 1, 2, 3, 4, 5]
+      },
+      "ReforgingStoneChest": {
+        "task": "Knights",
+        "group": "KnightsShopMonthly",
+        "arg": "ReforgingStoneChest",
+        "dt": "select",
+        "value": 0,
+        "option": [0, 1, 2, 3, 4, 5]
+      },
+      "ReforgeMaterialChest": {
+        "task": "Knights",
+        "group": "KnightsShopMonthly",
+        "arg": "ReforgeMaterialChest",
+        "dt": "select",
+        "value": 0,
+        "option": [0, 1, 2, 3, 4]
       }
     }
   },
@@ -395,6 +524,14 @@
         "arg": "NPCCombatCount",
         "dt": "input-int",
         "value": 5
+      },
+      "WeeklyReward": {
+        "task": "Arena",
+        "group": "Arena",
+        "arg": "WeeklyReward",
+        "dt": "select",
+        "value": "Skystone",
+        "option": ["Skystone", "MysticMedals"]
       }
     }
   },
@@ -530,6 +667,14 @@
         "arg": "BuyInheritanceGreaterAccessoryCharm",
         "dt": "checkbox",
         "value": false
+      },
+      "BuyFriendshipGiftSelectionChest": {
+        "task": "Store",
+        "group": "StoreWeekly",
+        "arg": "BuyFriendshipGiftSelectionChest",
+        "dt": "select",
+        "value": 0,
+        "option": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
       }
     }
   },
@@ -622,6 +767,28 @@
         "arg": "BuyMysticMedal",
         "dt": "checkbox",
         "value": true
+      },
+      "CompletionMode": {
+        "task": "SecretShop",
+        "group": "SecretShop",
+        "arg": "CompletionMode",
+        "dt": "select",
+        "value": "RefreshCount",
+        "option": ["RefreshCount", "PurchaseCount"]
+      },
+      "TargetCovenant": {
+        "task": "SecretShop",
+        "group": "SecretShop",
+        "arg": "TargetCovenant",
+        "dt": "input-int",
+        "value": 10
+      },
+      "TargetMystic": {
+        "task": "SecretShop",
+        "group": "SecretShop",
+        "arg": "TargetMystic",
+        "dt": "input-int",
+        "value": 10
       }
     }
   },
@@ -718,13 +885,6 @@
         "dt": "input-int",
         "value": 10
       },
-      "RepeatCombatCount": {
-        "task": "Combat",
-        "group": "Combat",
-        "arg": "RepeatCombatCount",
-        "dt": "input-int",
-        "value": 5
-      },
       "RepeatCombatLeifCount": {
         "task": "Combat",
         "group": "Combat",
@@ -805,6 +965,29 @@
         "arg": "Saint37AutoRecycle",
         "dt": "checkbox",
         "value": false
+      },
+      "HuntBoss": {
+        "task": "Combat",
+        "group": "Combat",
+        "arg": "HuntBoss",
+        "dt": "select",
+        "value": "Wyvern",
+        "option": ["Wyvern", "Golem", "Banshee", "Azimanak", "Caides", "Ogre"]
+      },
+      "AltarBalance": {
+        "task": "Combat",
+        "group": "Combat",
+        "arg": "AltarBalance",
+        "dt": "checkbox",
+        "value": false
+      },
+      "EpisodeNumber": {
+        "task": "Combat",
+        "group": "Combat",
+        "arg": "EpisodeNumber",
+        "dt": "select",
+        "value": 4,
+        "option": [1, 2, 3, 4, 5]
       }
     }
   },
@@ -926,49 +1109,80 @@
       }
     },
     "SpecialActivity": {
-      "GetDailyReward": {
+      "GetAlenciaDailyReward": {
         "task": "SpecialActivity",
         "group": "SpecialActivity",
-        "arg": "GetDailyReward",
+        "arg": "GetAlenciaDailyReward",
         "dt": "checkbox",
         "value": true
+      }
+    }
+  },
+  "card-LimitedActivity-LimitedActivity": {
+    "_info": {"group": "LimitedActivity", "arg": "_info", "card": "card-LimitedActivity-LimitedActivity"},
+    "Scheduler": {
+      "Enable": {
+        "task": "LimitedActivity",
+        "group": "Scheduler",
+        "arg": "Enable",
+        "cls": "AesScheduler",
+        "dt": "enable",
+        "value": false,
+        "option": ["true", "false"]
       },
-      "GetTaskReward": {
-        "task": "SpecialActivity",
-        "group": "SpecialActivity",
-        "arg": "GetTaskReward",
-        "dt": "checkbox",
-        "value": true
+      "NextRun": {
+        "task": "LimitedActivity",
+        "group": "Scheduler",
+        "arg": "NextRun",
+        "cls": "AesScheduler",
+        "dt": "datetime",
+        "value": "2020-01-01T00:00:00Z"
       },
+      "ServerUpdate": {
+        "task": "LimitedActivity",
+        "group": "Scheduler",
+        "arg": "ServerUpdate",
+        "cls": "AesScheduler",
+        "i18ngroup": "AesScheduler",
+        "dt": "input",
+        "value": "02:00"
+      }
+    },
+    "LimitedActivity": {
       "GetFreeGacha": {
-        "task": "SpecialActivity",
-        "group": "SpecialActivity",
+        "task": "LimitedActivity",
+        "group": "LimitedActivity",
         "arg": "GetFreeGacha",
         "dt": "checkbox",
         "value": true
       },
-      "GetEnergyDrink": {
-        "task": "SpecialActivity",
-        "group": "SpecialActivity",
-        "arg": "GetEnergyDrink",
-        "dt": "checkbox",
-        "value": true
-      }
-    },
-    "GachaResult": {
-      "SaveScreenshot": {
-        "task": "SpecialActivity",
-        "group": "GachaResult",
-        "arg": "SaveScreenshot",
+      "GetSupportReward": {
+        "task": "LimitedActivity",
+        "group": "LimitedActivity",
+        "arg": "GetSupportReward",
         "dt": "checkbox",
         "value": true
       },
-      "OcrResult": {
-        "task": "SpecialActivity",
-        "group": "GachaResult",
-        "arg": "OcrResult",
+      "GetCompletionRecord": {
+        "task": "LimitedActivity",
+        "group": "LimitedActivity",
+        "arg": "GetCompletionRecord",
         "dt": "checkbox",
-        "value": false
+        "value": true
+      },
+      "GetDetectiveSearch": {
+        "task": "LimitedActivity",
+        "group": "LimitedActivity",
+        "arg": "GetDetectiveSearch",
+        "dt": "checkbox",
+        "value": true
+      },
+      "GetEpicPathDailyReward": {
+        "task": "LimitedActivity",
+        "group": "LimitedActivity",
+        "arg": "GetEpicPathDailyReward",
+        "dt": "checkbox",
+        "value": true
       }
     }
   }

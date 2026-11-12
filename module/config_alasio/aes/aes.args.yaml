@@ -2,18 +2,38 @@ Game:
   args:
     PackageName:
       value: auto
-      option: [auto, CN-Official, OVERSEA-Play]
+      option:
+      - auto
+      - CN-Official
+      - OVERSEA-Play
     GameLanguage:
       value: cn
-      option: [auto, cn, en]
+      option:
+      - auto
+      - cn
+      - en
     GameClient:
       value: android
-      option: [android, cloud_android]
+      option:
+      - android
+      - cloud_android
 
 AesScheduler:
   parent: SchedulerUedit
   args:
-    ServerUpdate: "02:00"
+    ServerUpdate: 02:00
 
-# Empty group for _info
-Restart:
+Restart: null
+
+ManualRequest:
+  parent: AesScheduler
+  args:
+    Enable:
+      value: false
+      dt: enable
+    NextRun:
+      value: 2020-01-01 00:00:00+00:00
+      hide: true
+    ServerUpdate:
+      value: 02:00
+      hide: true

@@ -2,15 +2,56 @@ CombatFarm:
   groups:
     Scheduler: AesScheduler
     Combat: CombatFarmCombat
-    CombatRuntime:
-  displays:
-    - info: CombatFarm
-      groups:
-        - { task: CombatFarm, group: Scheduler }
-        - { task: CombatFarm, group: Combat }
+    CombatRuntime: null
+  displays: []
 
 CommunityAuth:
   groups:
     Scheduler: AesScheduler
-    CommunityAuth:
+    CommunityAuth: null
   displays: flat
+
+BuyPenguins:
+  groups:
+    Scheduler: ManualRequest
+    BuyPenguins: null
+  displays:
+  - info: BuyPenguins
+    groups:
+    - task: BuyPenguins
+      group: Scheduler
+    - BuyPenguins
+
+DimensionalExploration:
+  groups:
+    Scheduler: ManualRequest
+    DimensionalExploration: null
+    DimensionalExplorationRuntime: null
+  displays:
+  - info: DimensionalExploration
+    groups:
+    - task: DimensionalExploration
+      group: Scheduler
+    - DimensionalExploration
+
+EquipmentReroll:
+  groups:
+    Scheduler: ManualRequest
+    EquipmentReroll: null
+  displays:
+  - info: EquipmentReroll
+    groups:
+    - task: EquipmentReroll
+      group: Scheduler
+    - EquipmentReroll
+
+Episode:
+  groups:
+    Scheduler: ManualRequest
+    Episode: null
+  displays:
+  - info: Episode
+    groups:
+    - task: Episode
+      group: Scheduler
+    - Episode

@@ -6,7 +6,22 @@ from module.logger import logger
 
 
 class AutoEpicSeven(AzurLaneAutoScript):
+    MANUAL_TOOL_TASKS = ('BuyPenguins', 'DimensionalExploration', 'EquipmentReroll', 'Episode')
+
     def get_next_task(self):
+        from module.config.config import name_to_function
+
+        # A manual request is distinct from the daily priority table. Consume
+        # it before constructing a device so failed startup cannot repeat a
+        # paid tool. A new user request is required for another execution.
+        for name in self.MANUAL_TOOL_TASKS:
+            if self.config.cross_get(f'{name}.Scheduler.Enable', default=False) is True:
+                self.config.cross_set(f'{name}.Scheduler.Enable', False)
+                self.config.task = name_to_function(name)
+                self.config.bind(name)
+                self.execution_progress.update_pending([name])
+                return name
+
         task = super().get_next_task()
         if task in {'RestartGame', 'RestartDevice'}:
             # Consume manual requests at selection time, before the scheduler
@@ -40,8 +55,8 @@ class AutoEpicSeven(AzurLaneAutoScript):
         Login(self.config, device=self.device).app_stop()
 
     def goto_main(self):
-        from tasks.login.login import Login
         from tasks.base.ui import UI
+        from tasks.login.login import Login
         if self.device.app_is_running():
             logger.info('App is already running, goto main page')
             UI(self.config, device=self.device).ui_goto_main()
@@ -71,6 +86,10 @@ class AutoEpicSeven(AzurLaneAutoScript):
     def sanctuary_monthly(self):
         from tasks.sanctuary.sanctuary import Sanctuary
         Sanctuary(config=self.config, device=self.device, task="SanctuaryMonthly").run_monthly_task()
+
+    def buy_penguins(self):
+        from tasks.sanctuary.buy_penguins import BuyPenguins
+        BuyPenguins(config=self.config, device=self.device, task="BuyPenguins").run()
 
     def knights(self):
         from tasks.knights.knights import Knights
@@ -108,6 +127,10 @@ class AutoEpicSeven(AzurLaneAutoScript):
         from tasks.dungeon.dungeon import Combat
         Combat(config=self.config, device=self.device, task="Combat").run()
 
+    def limited_activity(self):
+        from tasks.activity.limited_activity import LimitedActivityEntry
+        LimitedActivityEntry(config=self.config, device=self.device, task="LimitedActivity").run()
+
     def special_activity(self):
         from tasks.activity.entry import SpecialActivityEntry
         SpecialActivityEntry(config=self.config, device=self.device, task="SpecialActivity").run()
@@ -138,6 +161,20 @@ class AutoEpicSeven(AzurLaneAutoScript):
     def benchmark(self):
         from module.daemon.benchmark import run_benchmark
         run_benchmark(config=self.config)
+
+    def equipment_reroll(self):
+        from tasks.equipment_reroll.equipment_reroll import EquipmentReroll
+        EquipmentReroll(config=self.config, device=self.device, task="EquipmentReroll").run()
+
+    def dimensional_exploration(self):
+        from tasks.dimensional_exploration.dimensional_exploration import (
+            DimensionalExploration,
+        )
+        DimensionalExploration(config=self.config, device=self.device, task="DimensionalExploration").run()
+
+    def episode(self):
+        from tasks.dungeon.episode_push import Episode
+        Episode(config=self.config, device=self.device, task="Episode").run()
 
 
 if __name__ == '__main__':

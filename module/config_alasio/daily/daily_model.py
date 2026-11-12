@@ -10,6 +10,9 @@ import typing_extensions as e
 
 class MissionReward(a.GroupBase):
     ClaimDailyRewards: bool = True
+    DailyPriority: bool = True
+    DailyPlan: str = '{}'
+    DailyBudget: str = '{}'
 
 
 class Mail(a.GroupBase):
@@ -48,6 +51,7 @@ class Arena(a.GroupBase):
     NPCCombat: bool = True
     NPCCombatFastBattle: bool = True
     NPCCombatCount: int = 5
+    WeeklyReward: t.Literal['Skystone', 'MysticMedals'] = 'Skystone'
 
 
 class StoreDaily(a.GroupBase):
@@ -67,6 +71,7 @@ class StoreWeekly(a.GroupBase):
     BuyInheritanceGreaterArtifactCharm: bool = False
     BuyInheritanceLesserAccessoryCharm: t.Literal[0, 1, 2, 3] = 0
     BuyInheritanceGreaterAccessoryCharm: bool = False
+    BuyFriendshipGiftSelectionChest: t.Literal[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10] = 0
 
 
 class PetsGift(a.GroupBase):
@@ -99,6 +104,9 @@ class Combat(a.GroupBase):
     RepeatCombatFlatMainStatExceptSpeed: bool = True
     RepeatCombatExcludeOtherworldLegendary: bool = False
     Saint37AutoRecycle: bool = False
+    HuntBoss: t.Literal['Wyvern', 'Golem', 'Banshee', 'Azimanak', 'Caides', 'Ogre'] = 'Wyvern'
+    AltarBalance: bool = False
+    EpisodeNumber: t.Literal[1, 2, 3, 4, 5] = 4
 
 
 class UrgentTasks(a.GroupBase):
@@ -121,6 +129,9 @@ class SecretShop(a.GroupBase):
     MaxRefresh: int = 10
     BuyCovenantBookmark: bool = True
     BuyMysticMedal: bool = True
+    CompletionMode: t.Literal['RefreshCount', 'PurchaseCount'] = 'RefreshCount'
+    TargetCovenant: int = 10
+    TargetMystic: int = 10
 
 
 class Gacha(a.GroupBase):
@@ -137,8 +148,56 @@ class SpecialActivity(a.GroupBase):
     GetTaskReward: bool = True
     GetFreeGacha: bool = True
     GetEnergyDrink: bool = True
+    GetAlenciaDailyReward: bool = True
+    BuyHucheMysticMedals: bool = False
 
 
 class ActivityRuntime(a.GroupBase):
     TaskRewardClaimedAt: a.T_DATETIME = a.DEFAULT_TIME
     FreeGacha20CheckedAt: a.T_DATETIME = a.DEFAULT_TIME
+    CheckedEvents: str = '{}'
+
+
+class KnightsShopWeekly(a.GroupBase):
+    MysticMedals: t.Literal[0, 1] = 0
+    RareCatalystChest: t.Literal[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] = 0
+    EpicCatalystChest: t.Literal[0, 1, 2, 3, 4, 5] = 0
+    CatalystChest: t.Literal[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10] = 0
+    ReforgingStoneChest: t.Literal[0, 1] = 0
+
+
+class KnightsShopMonthly(a.GroupBase):
+    EquipmentResetStone: t.Literal[0, 1] = 0
+    AccessoryResetStone: t.Literal[0, 1] = 0
+    Level85ManastoneChest: t.Literal[0, 1] = 0
+    Level88ManastoneChest: t.Literal[0, 1] = 0
+    ConversionGemChest: t.Literal[0, 1, 2] = 0
+    GoldTransmitStone: t.Literal[0, 1, 2] = 0
+    EpicSpiritBloom: t.Literal[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10] = 0
+    Molagora: t.Literal[0, 1, 2, 3, 4, 5] = 0
+    FireConnection: t.Literal[0, 1, 2, 3, 4, 5] = 0
+    NatureConnection: t.Literal[0, 1, 2, 3, 4, 5] = 0
+    IceConnection: t.Literal[0, 1, 2, 3, 4, 5] = 0
+    ReforgingStoneChest: t.Literal[0, 1, 2, 3, 4, 5] = 0
+    ReforgeMaterialChest: t.Literal[0, 1, 2, 3, 4] = 0
+
+
+class KnightsShopRuntime(a.GroupBase):
+    Purchases: str = '{}'
+
+
+class SecretShopRuntime(a.GroupBase):
+    Session: str = '{}'
+
+
+class LimitedActivity(a.GroupBase):
+    GetFreeGacha: bool = True
+    GetMeirinReward: bool = True
+    GetSupportReward: bool = True
+    GetCompletionRecord: bool = True
+    GetDetectiveSearch: bool = True
+    GetEpicPathDailyReward: bool = True
+
+
+class ResourceRuntime(a.GroupBase):
+    State: str = '{}'

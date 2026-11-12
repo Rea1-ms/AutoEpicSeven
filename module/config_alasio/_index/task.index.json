@@ -55,7 +55,8 @@
   },
   "DataUpdate": {
     "group": {
-      "Scheduler": {"file": "aes/aes_model.py", "cls": "AesScheduler", "task": "DataUpdate"}
+      "Scheduler": {"file": "aes/aes_model.py", "cls": "AesScheduler", "task": "DataUpdate"},
+      "ResourceRuntime": {"file": "daily/daily_model.py", "cls": "ResourceRuntime", "task": "DataUpdate"}
     },
     "config": {"task": ["DataUpdate"], "group": []}
   },
@@ -69,7 +70,10 @@
     "group": {
       "Scheduler": {"file": "aes/aes_model.py", "cls": "AesScheduler", "task": "Knights"},
       "Knights": {"file": "daily/daily_model.py", "cls": "Knights", "task": "Knights"},
-      "KnightsTeamBattle": {"file": "daily/daily_model.py", "cls": "KnightsTeamBattle", "task": "Knights"}
+      "KnightsTeamBattle": {"file": "daily/daily_model.py", "cls": "KnightsTeamBattle", "task": "Knights"},
+      "KnightsShopWeekly": {"file": "daily/daily_model.py", "cls": "KnightsShopWeekly", "task": "Knights"},
+      "KnightsShopMonthly": {"file": "daily/daily_model.py", "cls": "KnightsShopMonthly", "task": "Knights"},
+      "KnightsShopRuntime": {"file": "daily/daily_model.py", "cls": "KnightsShopRuntime", "task": "Knights"}
     },
     "config": {"task": ["Knights"], "group": []}
   },
@@ -98,7 +102,8 @@
   "SecretShop": {
     "group": {
       "Scheduler": {"file": "aes/aes_model.py", "cls": "AesScheduler", "task": "SecretShop"},
-      "SecretShop": {"file": "daily/daily_model.py", "cls": "SecretShop", "task": "SecretShop"}
+      "SecretShop": {"file": "daily/daily_model.py", "cls": "SecretShop", "task": "SecretShop"},
+      "SecretShopRuntime": {"file": "daily/daily_model.py", "cls": "SecretShopRuntime", "task": "SecretShop"}
     },
     "config": {"task": ["SecretShop"], "group": []}
   },
@@ -129,10 +134,16 @@
     "group": {
       "Scheduler": {"file": "aes/aes_model.py", "cls": "AesScheduler", "task": "SpecialActivity"},
       "SpecialActivity": {"file": "daily/daily_model.py", "cls": "SpecialActivity", "task": "SpecialActivity"},
-      "GachaResult": {"file": "daily/daily_model.py", "cls": "GachaResult", "task": "SpecialActivity"},
       "ActivityRuntime": {"file": "daily/daily_model.py", "cls": "ActivityRuntime", "task": "SpecialActivity"}
     },
     "config": {"task": ["SpecialActivity"], "group": []}
+  },
+  "LimitedActivity": {
+    "group": {
+      "Scheduler": {"file": "aes/aes_model.py", "cls": "AesScheduler", "task": "LimitedActivity"},
+      "LimitedActivity": {"file": "daily/daily_model.py", "cls": "LimitedActivity", "task": "LimitedActivity"}
+    },
+    "config": {"task": ["LimitedActivity"], "group": []}
   },
   "Dashboard": {
     "group": {
@@ -170,6 +181,35 @@
       "CommunityAuth": {"file": "tool/tool_model.py", "cls": "CommunityAuth", "task": "CommunityAuth"}
     },
     "config": {"task": ["CommunityAuth"], "group": []}
+  },
+  "BuyPenguins": {
+    "group": {
+      "Scheduler": {"file": "aes/aes_model.py", "cls": "ManualRequest", "task": "BuyPenguins"},
+      "BuyPenguins": {"file": "tool/tool_model.py", "cls": "BuyPenguins", "task": "BuyPenguins"}
+    },
+    "config": {"task": ["BuyPenguins"], "group": []}
+  },
+  "DimensionalExploration": {
+    "group": {
+      "Scheduler": {"file": "aes/aes_model.py", "cls": "ManualRequest", "task": "DimensionalExploration"},
+      "DimensionalExploration": {"file": "tool/tool_model.py", "cls": "DimensionalExploration", "task": "DimensionalExploration"},
+      "DimensionalExplorationRuntime": {"file": "tool/tool_model.py", "cls": "DimensionalExplorationRuntime", "task": "DimensionalExploration"}
+    },
+    "config": {"task": ["DimensionalExploration"], "group": []}
+  },
+  "EquipmentReroll": {
+    "group": {
+      "Scheduler": {"file": "aes/aes_model.py", "cls": "ManualRequest", "task": "EquipmentReroll"},
+      "EquipmentReroll": {"file": "tool/tool_model.py", "cls": "EquipmentReroll", "task": "EquipmentReroll"}
+    },
+    "config": {"task": ["EquipmentReroll"], "group": []}
+  },
+  "Episode": {
+    "group": {
+      "Scheduler": {"file": "aes/aes_model.py", "cls": "ManualRequest", "task": "Episode"},
+      "Episode": {"file": "tool/tool_model.py", "cls": "Episode", "task": "Episode"}
+    },
+    "config": {"task": ["Episode"], "group": []}
   },
   "_global_bind": {
     "group": {

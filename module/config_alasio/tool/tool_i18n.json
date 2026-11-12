@@ -38,24 +38,6 @@
         "help": "用於管理國服社群協議任務所需的本機憑證。點擊 Start 會開啟登入視窗並在日誌中等待憑證寫入。"
       }
     },
-    "CredentialsFile": {
-      "zh-CN": {
-        "name": "凭证文件",
-        "help": "留空时使用 Electron 与 Community AIO 的默认凭证路径。"
-      },
-      "en-US": {
-        "name": "Credentials file",
-        "help": "Leave empty to use the default credentials path shared by Electron and Community AIO."
-      },
-      "ja-JP": {
-        "name": "認証情報ファイル",
-        "help": "空欄の場合、Electron と Community AIO が共有する既定の認証情報パスを使用します。"
-      },
-      "zh-TW": {
-        "name": "憑證檔案",
-        "help": "留空時使用 Electron 與 Community AIO 共用的預設憑證路徑。"
-      }
-    },
     "WaitTimeout": {
       "zh-CN": {
         "name": "等待登录完成最多秒数",
@@ -76,6 +58,774 @@
         "name": "等待登入完成最多秒數",
         "help": "Start 後工具任務會在日誌區輪詢憑證檔案，超過該時間仍未抓到有效 CK 則結束。",
         "option_i18n": {"60": "60", "180": "180", "300": "300", "600": "600"}
+      }
+    }
+  },
+  "BuyPenguins": {
+    "_info": {
+      "zh-CN": {
+        "name": "企鹅批量购买",
+        "help": "手动购买企鹅，每批50只；红叶不足一批时停止。仅支持中文游戏界面。"
+      },
+      "en-US": {
+        "name": "Buy penguins in batches",
+        "help": "Manually buy 50 penguins per batch. Stop if stigma is insufficient. Chinese game clients only."
+      },
+      "ja-JP": {
+        "name": "ペンギン一括購入",
+        "help": "手動で1回50体ずつ購入します。スティグマが不足すると停止します。中国語のゲーム画面のみ対応。"
+      },
+      "zh-TW": {
+        "name": "企鵝批量購買",
+        "help": "手動購買企鵝，每批50隻；紅葉不足一批時停止。僅支援中文遊戲介面。"
+      }
+    },
+    "BatchCount": {
+      "zh-CN": {
+        "name": "购买批数",
+        "help": "每批购买50只企鹅，默认1批。按游戏显示的实际价格扣除红叶；本工具不会自动定时运行。"
+      },
+      "en-US": {
+        "name": "Batch count",
+        "help": "Buy 50 penguins per batch, default 1 batch. Uses the displayed stigma price. This tool does not run on a schedule."
+      },
+      "ja-JP": {
+        "name": "購入回数",
+        "help": "1回50体、初期値は1回です。画面に表示された価格のスティグマを消費します。このツールは自動実行されません。"
+      },
+      "zh-TW": {
+        "name": "購買批數",
+        "help": "每批購買50隻企鵝，預設1批。依遊戲顯示的實際價格扣除紅葉；本工具不會自動定時執行。"
+      }
+    }
+  },
+  "DimensionalExploration": {
+    "_info": {
+      "zh-CN": {
+        "name": "次元探查",
+        "help": "仅国际服中文。沿用当前难度和所选开局策略；打到通关或失败后重开，达到轮数自动停用。"
+      },
+      "en-US": {
+        "name": "Dimensional Exploration",
+        "help": "Global Chinese client only. Keep the current difficulty and selected starting strategy. Restart after completion or failure and stop at the run count."
+      },
+      "ja-JP": {
+        "name": "次元探査",
+        "help": "グローバル中国語版のみ対応。現在の難易度と開始戦略を使用し、クリアまたは失敗後に再開します。指定回数で停止します。"
+      },
+      "zh-TW": {
+        "name": "次元探查",
+        "help": "僅國際服中文。沿用目前難度與所選開局策略；通關或失敗後重開，達到輪數自動停用。"
+      }
+    },
+    "RunCount": {
+      "zh-CN": {
+        "name": "探查轮数",
+        "help": "本批次结算轮数；中断后继续累计，完成后再次点击开始会重新计数。"
+      },
+      "en-US": {
+        "name": "Runs per batch",
+        "help": "Count rewarded settlements. Interrupted batches resume; clicking Start after a finished batch starts a new count."
+      },
+      "ja-JP": {
+        "name": "探査回数",
+        "help": "報酬のある精算を数えます。中断時は続きから再開し、完了後にもう一度開始すると新しい集計を開始します。"
+      },
+      "zh-TW": {
+        "name": "探查次數",
+        "help": "本批次的結算次數；中斷後繼續累計，完成後再次點擊開始會重新計數。"
+      }
+    },
+    "StartStrategy": {
+      "zh-CN": {
+        "name": "开局策略",
+        "help": "选择新一轮探查的开局卡片，默认沉重包袱。仅列出已核对的四项；确认前检查所选卡片。",
+        "option_i18n": {
+          "雇佣契约": "雇佣契约",
+          "痛苦机械装置": "痛苦机械装置",
+          "沉重包袱": "沉重包袱",
+          "基础锻炼铁锤": "基础锻炼铁锤"
+        }
+      },
+      "en-US": {
+        "name": "Starting strategy",
+        "help": "Choose one of the four verified starting cards. Defaults to Heavy Baggage; confirm only after the chosen card is selected.",
+        "option_i18n": {
+          "雇佣契约": "雇佣契约",
+          "痛苦机械装置": "痛苦机械装置",
+          "沉重包袱": "沉重包袱",
+          "基础锻炼铁锤": "基础锻炼铁锤"
+        }
+      },
+      "ja-JP": {
+        "name": "開始戦略",
+        "help": "確認済みの4種類から開始カードを選択します。既定は沈重包袱です。選択したカードを確認してから進みます。",
+        "option_i18n": {
+          "雇佣契约": "雇佣契约",
+          "痛苦机械装置": "痛苦机械装置",
+          "沉重包袱": "沉重包袱",
+          "基础锻炼铁锤": "基础锻炼铁锤"
+        }
+      },
+      "zh-TW": {
+        "name": "開局策略",
+        "help": "選擇新一輪探查的開局卡片，預設沉重包袱。僅列出已核對的四項；確認前檢查所選卡片。",
+        "option_i18n": {
+          "雇佣契约": "雇佣契约",
+          "痛苦机械装置": "痛苦机械装置",
+          "沉重包袱": "沉重包袱",
+          "基础锻炼铁锤": "基础锻炼铁锤"
+        }
+      }
+    },
+    "EventSampling": {
+      "zh-CN": {
+        "name": "事件自动采样",
+        "help": "自动保存事件选择前后截图、选项文字和资源变化。未知事件按低消耗规则尝试，同代价优先未走分支；代价不明或会耗尽生命体征时停止。样本保存在截图目录，默认关闭。"
+      },
+      "en-US": {
+        "name": "Collect event samples",
+        "help": "Save before/after screenshots, option text and resource changes. Try inexpensive unlisted options, preferring untried routes at equal cost. Stop on unclear costs or exhausted life. Samples stay in the screenshots folder. Disabled by default."
+      },
+      "ja-JP": {
+        "name": "イベント自動記録",
+        "help": "選択前後の画面、選択肢、資源変化を保存します。未知イベントは低コストの未選択分岐を優先し、代価不明や生命体徴を使い切る場合は停止します。画像フォルダーに保存。初期設定は無効。"
+      },
+      "zh-TW": {
+        "name": "事件自動採樣",
+        "help": "自動保存事件選擇前後截圖、選項文字和資源變化。未知事件依低消耗規則嘗試，同代價優先未走分支；代價不明或會耗盡生命體徵時停止。樣本保存在截圖目錄，預設關閉。"
+      }
+    },
+    "KnightPriority": {
+      "zh-CN": {
+        "name": "骑士 英雄优先名单",
+        "help": "按优先顺序填写英雄名，以大于号、逗号或换行分隔。未找到名单内可负担英雄时选择低额度候选。"
+      },
+      "en-US": {
+        "name": "Knight hero priority",
+        "help": "Enter Chinese in-game names in priority order, separated by >, commas or newlines. If no affordable preferred hero is found, choose a low-cost candidate."
+      },
+      "ja-JP": {
+        "name": "ナイト 英雄の優先順位",
+        "help": "ゲーム内の中国語名を優先順に入力し、>、カンマ、改行で区切ります。該当する英雄がいない場合は低コストの候補を選択します。"
+      },
+      "zh-TW": {
+        "name": "騎士 英雄優先名單",
+        "help": "依優先順序填寫英雄名稱，以大於號、逗號或換行分隔。找不到額度內的名單英雄時選擇低額度候選。"
+      }
+    },
+    "WarriorPriority": {
+      "zh-CN": {
+        "name": "战士 英雄优先名单",
+        "help": "按优先顺序填写英雄名，以大于号、逗号或换行分隔。未找到名单内可负担英雄时选择低额度候选。"
+      },
+      "en-US": {
+        "name": "Warrior hero priority",
+        "help": "Enter Chinese in-game names in priority order, separated by >, commas or newlines. If no affordable preferred hero is found, choose a low-cost candidate."
+      },
+      "ja-JP": {
+        "name": "ウォリアー 英雄の優先順位",
+        "help": "ゲーム内の中国語名を優先順に入力し、>、カンマ、改行で区切ります。該当する英雄がいない場合は低コストの候補を選択します。"
+      },
+      "zh-TW": {
+        "name": "戰士 英雄優先名單",
+        "help": "依優先順序填寫英雄名稱，以大於號、逗號或換行分隔。找不到額度內的名單英雄時選擇低額度候選。"
+      }
+    },
+    "RangerPriority": {
+      "zh-CN": {
+        "name": "射手 英雄优先名单",
+        "help": "按优先顺序填写英雄名，以大于号、逗号或换行分隔。未找到名单内可负担英雄时选择低额度候选。"
+      },
+      "en-US": {
+        "name": "Ranger hero priority",
+        "help": "Enter Chinese in-game names in priority order, separated by >, commas or newlines. If no affordable preferred hero is found, choose a low-cost candidate."
+      },
+      "ja-JP": {
+        "name": "レンジャー 英雄の優先順位",
+        "help": "ゲーム内の中国語名を優先順に入力し、>、カンマ、改行で区切ります。該当する英雄がいない場合は低コストの候補を選択します。"
+      },
+      "zh-TW": {
+        "name": "射手 英雄優先名單",
+        "help": "依優先順序填寫英雄名稱，以大於號、逗號或換行分隔。找不到額度內的名單英雄時選擇低額度候選。"
+      }
+    },
+    "MagePriority": {
+      "zh-CN": {
+        "name": "魔导士 英雄优先名单",
+        "help": "按优先顺序填写英雄名，以大于号、逗号或换行分隔。未找到名单内可负担英雄时选择低额度候选。"
+      },
+      "en-US": {
+        "name": "Mage hero priority",
+        "help": "Enter Chinese in-game names in priority order, separated by >, commas or newlines. If no affordable preferred hero is found, choose a low-cost candidate."
+      },
+      "ja-JP": {
+        "name": "メイジ 英雄の優先順位",
+        "help": "ゲーム内の中国語名を優先順に入力し、>、カンマ、改行で区切ります。該当する英雄がいない場合は低コストの候補を選択します。"
+      },
+      "zh-TW": {
+        "name": "魔導士 英雄優先名單",
+        "help": "依優先順序填寫英雄名稱，以大於號、逗號或換行分隔。找不到額度內的名單英雄時選擇低額度候選。"
+      }
+    },
+    "HealerPriority": {
+      "zh-CN": {
+        "name": "精灵师 英雄优先名单",
+        "help": "按优先顺序填写英雄名，以大于号、逗号或换行分隔。未找到名单内可负担英雄时选择低额度候选。"
+      },
+      "en-US": {
+        "name": "Soul Weaver hero priority",
+        "help": "Enter Chinese in-game names in priority order, separated by >, commas or newlines. If no affordable preferred hero is found, choose a low-cost candidate."
+      },
+      "ja-JP": {
+        "name": "プリースト 英雄の優先順位",
+        "help": "ゲーム内の中国語名を優先順に入力し、>、カンマ、改行で区切ります。該当する英雄がいない場合は低コストの候補を選択します。"
+      },
+      "zh-TW": {
+        "name": "精靈師 英雄優先名單",
+        "help": "依優先順序填寫英雄名稱，以大於號、逗號或換行分隔。找不到額度內的名單英雄時選擇低額度候選。"
+      }
+    },
+    "ThiefPriority": {
+      "zh-CN": {
+        "name": "盗贼 英雄优先名单",
+        "help": "按优先顺序填写英雄名，以大于号、逗号或换行分隔。未找到名单内可负担英雄时选择低额度候选。"
+      },
+      "en-US": {
+        "name": "Thief hero priority",
+        "help": "Enter Chinese in-game names in priority order, separated by >, commas or newlines. If no affordable preferred hero is found, choose a low-cost candidate."
+      },
+      "ja-JP": {
+        "name": "アサシン 英雄の優先順位",
+        "help": "ゲーム内の中国語名を優先順に入力し、>、カンマ、改行で区切ります。該当する英雄がいない場合は低コストの候補を選択します。"
+      },
+      "zh-TW": {
+        "name": "盜賊 英雄優先名單",
+        "help": "依優先順序填寫英雄名稱，以大於號、逗號或換行分隔。找不到額度內的名單英雄時選擇低額度候選。"
+      }
+    },
+    "UpgradePriority": {
+      "zh-CN": {
+        "name": "升阶优先级",
+        "help": "每行填写英雄名=目标阶数，目标为1至5，例如起源拉斯=3。启动前检查英雄是否在六个职业的英雄优先名单中。先按顺序达到目标，再把名单英雄升到5阶，最后升其他英雄。留空直接按英雄名单升满。"
+      },
+      "en-US": {
+        "name": "Upgrade priority",
+        "help": "Enter one Hero name=Target rank per line, with targets from 1 to 5, e.g. 起源拉斯=3. Names must occur in one of the six recruitment priority lists. Reach each goal in order, then raise listed heroes to rank 5, then other heroes. Leave empty to max the recruitment list first."
+      },
+      "ja-JP": {
+        "name": "ランクアップ優先順位",
+        "help": "1行に英雄名=目標ランクを入力してください。目標は1～5、例：起源拉斯=3。開始前に6職業の英雄優先リストに名前があるか確認します。順番に目標へ到達した後、リスト内の英雄を5まで上げ、最後に他の英雄を上げます。空欄では英雄リストを先に最大まで上げます。"
+      },
+      "zh-TW": {
+        "name": "升階優先級",
+        "help": "每行填寫英雄名=目標階數，目標為1至5，例如起源拉斯=3。啟動前檢查英雄是否在六個職業的英雄優先名單中。先依序達到目標，再把名單英雄升到5階，最後升其他英雄。留空直接依英雄名單升滿。"
+      }
+    }
+  },
+  "DimensionalExplorationRuntime": {
+    "_info": {
+      "zh-CN": {"name": "探查运行记录", "help": ""},
+      "en-US": {"name": "Exploration progress", "help": ""},
+      "ja-JP": {"name": "探査の進行状況", "help": ""},
+      "zh-TW": {"name": "探查執行紀錄", "help": ""}
+    }
+  },
+  "EquipmentReroll": {
+    "_info": {
+      "zh-CN": {
+        "name": "目标副属性",
+        "help": "先手动停留在钢铁工坊副属性选择页。速度先追 5，再按排序追其他属性；达标后才锁定，最多两条。达到目标或预算后停止，不自动制作装备。当前支持游戏简体中文。"
+      },
+      "en-US": {
+        "name": "Target substats",
+        "help": "Open the steel workshop substat selection screen manually. Obtain speed 5 first, then pursue the remaining priorities. Lock only achieved targets, at most two. Stop at the goals or budget; equipment is not finalized automatically. Simplified Chinese game UI only."
+      },
+      "ja-JP": {
+        "name": "目標サブステータス",
+        "help": "鋼鉄工房のサブステータス選択画面を手動で開いてください。スピード 5 を最優先にし、残りは指定順に狙います。目標達成後に最大 2 個を固定。目標または予算で停止し、装備は自動作成しません。ゲーム表示は簡体字中国語のみ対応。"
+      },
+      "zh-TW": {
+        "name": "目標副屬性",
+        "help": "請先停留在鋼鐵工坊副能力值選擇頁。先追速度 5，再按排序追其他屬性；達標後才鎖定，最多兩條。目標或預算達成後停止，不自動製作裝備。目前支援遊戲簡體中文。"
+      }
+    },
+    "Stat1": {
+      "zh-CN": {
+        "name": "第 1 优先属性",
+        "help": "四项属性不能重复。有速度要求时速度固定为 5，且始终最优先；其他属性按这里的顺序。",
+        "option_i18n": {
+          "Speed": "速度",
+          "AttackPercent": "攻击力%",
+          "DefensePercent": "防御力%",
+          "HealthPercent": "生命值%",
+          "Effectiveness": "效果命中%",
+          "Resistance": "效果抗性%",
+          "CriticalChance": "暴击率%",
+          "CriticalDamage": "暴击伤害%",
+          "FlatAttack": "小攻击",
+          "FlatDefense": "小防御",
+          "FlatHealth": "小生命"
+        }
+      },
+      "en-US": {
+        "name": "Priority 1 stat",
+        "help": "Choose four distinct substats. Speed always targets 5 and takes precedence; other stats follow this order.",
+        "option_i18n": {
+          "Speed": "Speed",
+          "AttackPercent": "Attack %",
+          "DefensePercent": "Defense %",
+          "HealthPercent": "Health %",
+          "Effectiveness": "Effectiveness %",
+          "Resistance": "Effect Resistance %",
+          "CriticalChance": "Critical Chance %",
+          "CriticalDamage": "Critical Damage %",
+          "FlatAttack": "Flat Attack",
+          "FlatDefense": "Flat Defense",
+          "FlatHealth": "Flat Health"
+        }
+      },
+      "ja-JP": {
+        "name": "優先順位 1 のステータス",
+        "help": "異なる 4 種を選択。スピードは必ず 5 を最優先に狙い、他はこの順番に従います。",
+        "option_i18n": {
+          "Speed": "スピード",
+          "AttackPercent": "攻撃力%",
+          "DefensePercent": "防御力%",
+          "HealthPercent": "生命力%",
+          "Effectiveness": "効果命中率%",
+          "Resistance": "効果抵抗率%",
+          "CriticalChance": "クリティカル率%",
+          "CriticalDamage": "クリティカルダメージ%",
+          "FlatAttack": "攻撃力（固定値）",
+          "FlatDefense": "防御力（固定値）",
+          "FlatHealth": "生命力（固定値）"
+        }
+      },
+      "zh-TW": {
+        "name": "第 1 優先屬性",
+        "help": "四項屬性不可重複。速度目標固定為 5 並始終優先；其他屬性按此排序。",
+        "option_i18n": {
+          "Speed": "速度",
+          "AttackPercent": "攻擊力%",
+          "DefensePercent": "防禦力%",
+          "HealthPercent": "生命值%",
+          "Effectiveness": "效果命中%",
+          "Resistance": "效果抗性%",
+          "CriticalChance": "暴擊率%",
+          "CriticalDamage": "暴擊傷害%",
+          "FlatAttack": "小攻擊",
+          "FlatDefense": "小防禦",
+          "FlatHealth": "小生命"
+        }
+      }
+    },
+    "Value1": {
+      "zh-CN": {
+        "name": "第 1 属性目标值",
+        "help": "百分比只填数字。百分比攻击/防御/生命、命中、抗性最高 8，暴击率最高 5，暴击伤害最高 7。小攻击 44、小防御 34、小生命 201 仅为参考，可自行提高目标。"
+      },
+      "en-US": {
+        "name": "Priority 1 target value",
+        "help": "Enter percentages as numbers. Attack/Defense/Health %, Effectiveness and Resistance cap at 8; Critical Chance at 5; Critical Damage at 7. Observed flat values 44/34/201 are references, not hard caps."
+      },
+      "ja-JP": {
+        "name": "優先順位 1 の目標値",
+        "help": "割合は数字のみ入力。攻撃/防御/生命、効果命中/抵抗は最大 8、クリティカル率 5、ダメージ 7。固定値 44/34/201 は観測値で、上限ではありません。"
+      },
+      "zh-TW": {
+        "name": "第 1 屬性目標值",
+        "help": "百分比僅填數字。攻擊/防禦/生命、命中、抗性上限 8，暴擊率 5，暴擊傷害 7。固定值參考：攻擊 44、防禦 34、生命 201，可自行提高目標。"
+      }
+    },
+    "Stat2": {
+      "zh-CN": {
+        "name": "第 2 优先属性",
+        "help": "四项属性不能重复。有速度要求时速度固定为 5，且始终最优先；其他属性按这里的顺序。",
+        "option_i18n": {
+          "Speed": "速度",
+          "AttackPercent": "攻击力%",
+          "DefensePercent": "防御力%",
+          "HealthPercent": "生命值%",
+          "Effectiveness": "效果命中%",
+          "Resistance": "效果抗性%",
+          "CriticalChance": "暴击率%",
+          "CriticalDamage": "暴击伤害%",
+          "FlatAttack": "小攻击",
+          "FlatDefense": "小防御",
+          "FlatHealth": "小生命"
+        }
+      },
+      "en-US": {
+        "name": "Priority 2 stat",
+        "help": "Choose four distinct substats. Speed always targets 5 and takes precedence; other stats follow this order.",
+        "option_i18n": {
+          "Speed": "Speed",
+          "AttackPercent": "Attack %",
+          "DefensePercent": "Defense %",
+          "HealthPercent": "Health %",
+          "Effectiveness": "Effectiveness %",
+          "Resistance": "Effect Resistance %",
+          "CriticalChance": "Critical Chance %",
+          "CriticalDamage": "Critical Damage %",
+          "FlatAttack": "Flat Attack",
+          "FlatDefense": "Flat Defense",
+          "FlatHealth": "Flat Health"
+        }
+      },
+      "ja-JP": {
+        "name": "優先順位 2 のステータス",
+        "help": "異なる 4 種を選択。スピードは必ず 5 を最優先に狙い、他はこの順番に従います。",
+        "option_i18n": {
+          "Speed": "スピード",
+          "AttackPercent": "攻撃力%",
+          "DefensePercent": "防御力%",
+          "HealthPercent": "生命力%",
+          "Effectiveness": "効果命中率%",
+          "Resistance": "効果抵抗率%",
+          "CriticalChance": "クリティカル率%",
+          "CriticalDamage": "クリティカルダメージ%",
+          "FlatAttack": "攻撃力（固定値）",
+          "FlatDefense": "防御力（固定値）",
+          "FlatHealth": "生命力（固定値）"
+        }
+      },
+      "zh-TW": {
+        "name": "第 2 優先屬性",
+        "help": "四項屬性不可重複。速度目標固定為 5 並始終優先；其他屬性按此排序。",
+        "option_i18n": {
+          "Speed": "速度",
+          "AttackPercent": "攻擊力%",
+          "DefensePercent": "防禦力%",
+          "HealthPercent": "生命值%",
+          "Effectiveness": "效果命中%",
+          "Resistance": "效果抗性%",
+          "CriticalChance": "暴擊率%",
+          "CriticalDamage": "暴擊傷害%",
+          "FlatAttack": "小攻擊",
+          "FlatDefense": "小防禦",
+          "FlatHealth": "小生命"
+        }
+      }
+    },
+    "Value2": {
+      "zh-CN": {
+        "name": "第 2 属性目标值",
+        "help": "百分比只填数字。百分比攻击/防御/生命、命中、抗性最高 8，暴击率最高 5，暴击伤害最高 7。小攻击 44、小防御 34、小生命 201 仅为参考，可自行提高目标。"
+      },
+      "en-US": {
+        "name": "Priority 2 target value",
+        "help": "Enter percentages as numbers. Attack/Defense/Health %, Effectiveness and Resistance cap at 8; Critical Chance at 5; Critical Damage at 7. Observed flat values 44/34/201 are references, not hard caps."
+      },
+      "ja-JP": {
+        "name": "優先順位 2 の目標値",
+        "help": "割合は数字のみ入力。攻撃/防御/生命、効果命中/抵抗は最大 8、クリティカル率 5、ダメージ 7。固定値 44/34/201 は観測値で、上限ではありません。"
+      },
+      "zh-TW": {
+        "name": "第 2 屬性目標值",
+        "help": "百分比僅填數字。攻擊/防禦/生命、命中、抗性上限 8，暴擊率 5，暴擊傷害 7。固定值參考：攻擊 44、防禦 34、生命 201，可自行提高目標。"
+      }
+    },
+    "Stat3": {
+      "zh-CN": {
+        "name": "第 3 优先属性",
+        "help": "四项属性不能重复。有速度要求时速度固定为 5，且始终最优先；其他属性按这里的顺序。",
+        "option_i18n": {
+          "Speed": "速度",
+          "AttackPercent": "攻击力%",
+          "DefensePercent": "防御力%",
+          "HealthPercent": "生命值%",
+          "Effectiveness": "效果命中%",
+          "Resistance": "效果抗性%",
+          "CriticalChance": "暴击率%",
+          "CriticalDamage": "暴击伤害%",
+          "FlatAttack": "小攻击",
+          "FlatDefense": "小防御",
+          "FlatHealth": "小生命"
+        }
+      },
+      "en-US": {
+        "name": "Priority 3 stat",
+        "help": "Choose four distinct substats. Speed always targets 5 and takes precedence; other stats follow this order.",
+        "option_i18n": {
+          "Speed": "Speed",
+          "AttackPercent": "Attack %",
+          "DefensePercent": "Defense %",
+          "HealthPercent": "Health %",
+          "Effectiveness": "Effectiveness %",
+          "Resistance": "Effect Resistance %",
+          "CriticalChance": "Critical Chance %",
+          "CriticalDamage": "Critical Damage %",
+          "FlatAttack": "Flat Attack",
+          "FlatDefense": "Flat Defense",
+          "FlatHealth": "Flat Health"
+        }
+      },
+      "ja-JP": {
+        "name": "優先順位 3 のステータス",
+        "help": "異なる 4 種を選択。スピードは必ず 5 を最優先に狙い、他はこの順番に従います。",
+        "option_i18n": {
+          "Speed": "スピード",
+          "AttackPercent": "攻撃力%",
+          "DefensePercent": "防御力%",
+          "HealthPercent": "生命力%",
+          "Effectiveness": "効果命中率%",
+          "Resistance": "効果抵抗率%",
+          "CriticalChance": "クリティカル率%",
+          "CriticalDamage": "クリティカルダメージ%",
+          "FlatAttack": "攻撃力（固定値）",
+          "FlatDefense": "防御力（固定値）",
+          "FlatHealth": "生命力（固定値）"
+        }
+      },
+      "zh-TW": {
+        "name": "第 3 優先屬性",
+        "help": "四項屬性不可重複。速度目標固定為 5 並始終優先；其他屬性按此排序。",
+        "option_i18n": {
+          "Speed": "速度",
+          "AttackPercent": "攻擊力%",
+          "DefensePercent": "防禦力%",
+          "HealthPercent": "生命值%",
+          "Effectiveness": "效果命中%",
+          "Resistance": "效果抗性%",
+          "CriticalChance": "暴擊率%",
+          "CriticalDamage": "暴擊傷害%",
+          "FlatAttack": "小攻擊",
+          "FlatDefense": "小防禦",
+          "FlatHealth": "小生命"
+        }
+      }
+    },
+    "Value3": {
+      "zh-CN": {
+        "name": "第 3 属性目标值",
+        "help": "百分比只填数字。百分比攻击/防御/生命、命中、抗性最高 8，暴击率最高 5，暴击伤害最高 7。小攻击 44、小防御 34、小生命 201 仅为参考，可自行提高目标。"
+      },
+      "en-US": {
+        "name": "Priority 3 target value",
+        "help": "Enter percentages as numbers. Attack/Defense/Health %, Effectiveness and Resistance cap at 8; Critical Chance at 5; Critical Damage at 7. Observed flat values 44/34/201 are references, not hard caps."
+      },
+      "ja-JP": {
+        "name": "優先順位 3 の目標値",
+        "help": "割合は数字のみ入力。攻撃/防御/生命、効果命中/抵抗は最大 8、クリティカル率 5、ダメージ 7。固定値 44/34/201 は観測値で、上限ではありません。"
+      },
+      "zh-TW": {
+        "name": "第 3 屬性目標值",
+        "help": "百分比僅填數字。攻擊/防禦/生命、命中、抗性上限 8，暴擊率 5，暴擊傷害 7。固定值參考：攻擊 44、防禦 34、生命 201，可自行提高目標。"
+      }
+    },
+    "Stat4": {
+      "zh-CN": {
+        "name": "第 4 优先属性",
+        "help": "四项属性不能重复。有速度要求时速度固定为 5，且始终最优先；其他属性按这里的顺序。",
+        "option_i18n": {
+          "Speed": "速度",
+          "AttackPercent": "攻击力%",
+          "DefensePercent": "防御力%",
+          "HealthPercent": "生命值%",
+          "Effectiveness": "效果命中%",
+          "Resistance": "效果抗性%",
+          "CriticalChance": "暴击率%",
+          "CriticalDamage": "暴击伤害%",
+          "FlatAttack": "小攻击",
+          "FlatDefense": "小防御",
+          "FlatHealth": "小生命"
+        }
+      },
+      "en-US": {
+        "name": "Priority 4 stat",
+        "help": "Choose four distinct substats. Speed always targets 5 and takes precedence; other stats follow this order.",
+        "option_i18n": {
+          "Speed": "Speed",
+          "AttackPercent": "Attack %",
+          "DefensePercent": "Defense %",
+          "HealthPercent": "Health %",
+          "Effectiveness": "Effectiveness %",
+          "Resistance": "Effect Resistance %",
+          "CriticalChance": "Critical Chance %",
+          "CriticalDamage": "Critical Damage %",
+          "FlatAttack": "Flat Attack",
+          "FlatDefense": "Flat Defense",
+          "FlatHealth": "Flat Health"
+        }
+      },
+      "ja-JP": {
+        "name": "優先順位 4 のステータス",
+        "help": "異なる 4 種を選択。スピードは必ず 5 を最優先に狙い、他はこの順番に従います。",
+        "option_i18n": {
+          "Speed": "スピード",
+          "AttackPercent": "攻撃力%",
+          "DefensePercent": "防御力%",
+          "HealthPercent": "生命力%",
+          "Effectiveness": "効果命中率%",
+          "Resistance": "効果抵抗率%",
+          "CriticalChance": "クリティカル率%",
+          "CriticalDamage": "クリティカルダメージ%",
+          "FlatAttack": "攻撃力（固定値）",
+          "FlatDefense": "防御力（固定値）",
+          "FlatHealth": "生命力（固定値）"
+        }
+      },
+      "zh-TW": {
+        "name": "第 4 優先屬性",
+        "help": "四項屬性不可重複。速度目標固定為 5 並始終優先；其他屬性按此排序。",
+        "option_i18n": {
+          "Speed": "速度",
+          "AttackPercent": "攻擊力%",
+          "DefensePercent": "防禦力%",
+          "HealthPercent": "生命值%",
+          "Effectiveness": "效果命中%",
+          "Resistance": "效果抗性%",
+          "CriticalChance": "暴擊率%",
+          "CriticalDamage": "暴擊傷害%",
+          "FlatAttack": "小攻擊",
+          "FlatDefense": "小防禦",
+          "FlatHealth": "小生命"
+        }
+      }
+    },
+    "Value4": {
+      "zh-CN": {
+        "name": "第 4 属性目标值",
+        "help": "百分比只填数字。百分比攻击/防御/生命、命中、抗性最高 8，暴击率最高 5，暴击伤害最高 7。小攻击 44、小防御 34、小生命 201 仅为参考，可自行提高目标。"
+      },
+      "en-US": {
+        "name": "Priority 4 target value",
+        "help": "Enter percentages as numbers. Attack/Defense/Health %, Effectiveness and Resistance cap at 8; Critical Chance at 5; Critical Damage at 7. Observed flat values 44/34/201 are references, not hard caps."
+      },
+      "ja-JP": {
+        "name": "優先順位 4 の目標値",
+        "help": "割合は数字のみ入力。攻撃/防御/生命、効果命中/抵抗は最大 8、クリティカル率 5、ダメージ 7。固定値 44/34/201 は観測値で、上限ではありません。"
+      },
+      "zh-TW": {
+        "name": "第 4 屬性目標值",
+        "help": "百分比僅填數字。攻擊/防禦/生命、命中、抗性上限 8，暴擊率 5，暴擊傷害 7。固定值參考：攻擊 44、防禦 34、生命 201，可自行提高目標。"
+      }
+    },
+    "MaxRefresh": {
+      "zh-CN": {
+        "name": "最大刷新次数",
+        "help": "0 表示不限制；仅统计本次运行已确认的刷新。"
+      },
+      "en-US": {
+        "name": "Maximum rerolls",
+        "help": "0 means unlimited. Counts confirmed rerolls in this run only."
+      },
+      "ja-JP": {
+        "name": "最大再抽選回数",
+        "help": "0 は無制限。本実行で確認できた再抽選のみ集計。"
+      },
+      "zh-TW": {
+        "name": "最大刷新次數",
+        "help": "0 表示不限；僅統計本次已確認的刷新。"
+      }
+    },
+    "MaxPoints": {
+      "zh-CN": {
+        "name": "点数预算",
+        "help": "0 表示不限制；按实际 20/60/150 点价格计算。"
+      },
+      "en-US": {
+        "name": "Point budget",
+        "help": "0 means unlimited. Uses the actual 20/60/150 point price."
+      },
+      "ja-JP": {
+        "name": "ポイント予算",
+        "help": "0 は無制限。実際の 20/60/150 ポイントで計算。"
+      },
+      "zh-TW": {
+        "name": "點數預算",
+        "help": "0 表示不限；按實際 20/60/150 點價格計算。"
+      }
+    },
+    "ReservePoints": {
+      "zh-CN": {
+        "name": "保留点数",
+        "help": "刷新后至少保留的工坊点数，0 表示不保留。"
+      },
+      "en-US": {
+        "name": "Points to reserve",
+        "help": "Minimum workshop points left after a reroll; 0 reserves none."
+      },
+      "ja-JP": {
+        "name": "残すポイント",
+        "help": "再抽選後に最低限残す工房ポイント。0 は残しません。"
+      },
+      "zh-TW": {
+        "name": "保留點數",
+        "help": "刷新後至少保留的工坊點數，0 表示不保留。"
+      }
+    }
+  },
+  "Episode": {
+    "_info": {
+      "zh-CN": {
+        "name": "剧情推进",
+        "help": "先进入主线或支线剧情列表，再启动工具。使用当前队伍，自动跳过剧情并恢复自动战斗；体力不足或战败时停止，不补充体力。支线当前验证范围为国际服简体中文。"
+      },
+      "en-US": {
+        "name": "Story progression",
+        "help": "Open the desired main or side-story list before starting. Use the current team, skip dialogue and restore auto combat. Stop on defeat or insufficient stamina without refilling. Side-story captures currently cover Global Simplified Chinese."
+      },
+      "ja-JP": {
+        "name": "ストーリー進行",
+        "help": "メインまたはサブストーリーの一覧を開いてから開始してください。現在の編成で会話をスキップし、自動戦闘を再開します。敗北またはスタミナ不足で停止し、補充はしません。サブストーリーの画像検証は国際版の簡体字中国語です。"
+      },
+      "zh-TW": {
+        "name": "劇情推進",
+        "help": "先進入主線或支線劇情列表，再啟動工具。使用目前隊伍，自動跳過劇情並恢復自動戰鬥；體力不足或戰敗時停止，不補充體力。支線目前驗證範圍為國際服簡體中文。"
+      }
+    },
+    "Mode": {
+      "zh-CN": {
+        "name": "推进类型",
+        "help": "按当前页面选择主线或支线；主线保留三星条件检查，支线按游戏选中的下一项继续。",
+        "option_i18n": {
+          "Main": "主线",
+          "Side": "支线"
+        }
+      },
+      "en-US": {
+        "name": "Story type",
+        "help": "Match the opened page. Main story checks star requirements; side story follows the next selection made by the game.",
+        "option_i18n": {
+          "Main": "Main story",
+          "Side": "Side story"
+        }
+      },
+      "ja-JP": {
+        "name": "ストーリーの種類",
+        "help": "現在の画面に合わせて選択します。メインは星条件を確認し、サブはゲームが選択した次の話へ進みます。",
+        "option_i18n": {
+          "Main": "メインストーリー",
+          "Side": "サブストーリー"
+        }
+      },
+      "zh-TW": {
+        "name": "推進類型",
+        "help": "依目前頁面選擇主線或支線；主線保留三星條件檢查，支線依遊戲選中的下一項繼續。",
+        "option_i18n": {
+          "Main": "主線",
+          "Side": "支線"
+        }
+      }
+    },
+    "MaxStages": {
+      "zh-CN": {
+        "name": "最多推进节点",
+        "help": "0 表示持续推进；战斗与纯故事各算一个节点，完成并返回地图或剧情列表后计数。"
+      },
+      "en-US": {
+        "name": "Node limit",
+        "help": "0 continues until blocked. A battle or story counts once after completion and return to the map or story list."
+      },
+      "ja-JP": {
+        "name": "進行数の上限",
+        "help": "0は継続します。戦闘とストーリーを各1件として、完了後にマップまたはストーリー一覧へ戻った時点で数えます。"
+      },
+      "zh-TW": {
+        "name": "最多推進節點",
+        "help": "0 表示持續推進；戰鬥與純故事各算一個節點，完成並返回地圖或劇情列表後計數。"
       }
     }
   }

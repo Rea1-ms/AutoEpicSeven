@@ -1,26 +1,43 @@
 MissionReward:
   args:
     ClaimDailyRewards: true
+    DailyPriority: true
+    DailyPlan:
+      value: '{}'
+      dt: textarea
+      hide: true
+      advanced: true
+    DailyBudget:
+      value: '{}'
+      dt: textarea
+      hide: true
+      advanced: true
 
 Mail:
   args:
     CollectWithin:
       value: 1d
-      option: [1h, 1d]
+      option:
+      - 1h
+      - 1d
     LastCheckAt:
-      value: 2020-01-01T00:00:00Z
+      value: 2020-01-01 00:00:00+00:00
+      hide: true
       advanced: true
     LastRemainingText:
       value: ''
+      hide: true
       advanced: true
     LastRemainingSince:
-      value: 2020-01-01T00:00:00Z
+      value: 2020-01-01 00:00:00+00:00
+      hide: true
       advanced: true
 
 CommunityAio:
   args:
     CredentialsFile:
       value: ''
+      hide: true
       advanced: true
 
 Knights:
@@ -31,7 +48,9 @@ Knights:
     SupportBeginnerPenguin: true
     RequestItem:
       value: LowerLevelFairyFlower
-      option: [LowerLevelFairyFlower, BeginnerPenguin]
+      option:
+      - LowerLevelFairyFlower
+      - BeginnerPenguin
     WeeklyTask: true
     WorldBoss: true
 
@@ -41,22 +60,34 @@ KnightsTeamBattle:
     Reminder: false
     ReminderLeadMinutes:
       value: 60
-      option: [30, 60, 120, 180]
+      option:
+      - 30
+      - 60
+      - 120
+      - 180
     ReminderLastEnd:
       value: ''
+      hide: true
       advanced: true
 
 Arena:
   args:
     BurnoutMode:
       value: Daily
-      option: [Daily, Burnout]
+      option:
+      - Daily
+      - Burnout
     ClaimWeeklyRewards: true
     ClaimWeeklyBattleRewards: true
     ClaimBattlePassRewards: true
     NPCCombat: true
     NPCCombatFastBattle: true
     NPCCombatCount: 5
+    WeeklyReward:
+      value: Skystone
+      option:
+      - Skystone
+      - MysticMedals
 
 StoreDaily:
   args:
@@ -65,104 +96,198 @@ StoreDaily:
     BuyFriendshipArenaFlag: true
     BuyConquestMobility40:
       value: 0
-      option: [0, 1, 2, 3]
+      option:
+      - 0
+      - 1
+      - 2
+      - 3
 
 StoreWeekly:
   args:
     BuyConquestMorogora: false
     BuyFriendshipArtifactEnhancementStone:
       value: 0
-      option: [0, 1, 2, 3]
+      option:
+      - 0
+      - 1
+      - 2
+      - 3
     BuyInheritanceMorogora:
       value: 0
-      option: [0, 1, 2]
+      option:
+      - 0
+      - 1
+      - 2
     BuyInheritancePotentialFragments:
       value: 0
-      option: [0, 1, 2]
+      option:
+      - 0
+      - 1
+      - 2
     BuyInheritanceEquipmentReforgingStoneSelectionChest: false
     BuyInheritanceLesserArtifactCharm:
       value: 0
-      option: [0, 1, 2, 3]
+      option:
+      - 0
+      - 1
+      - 2
+      - 3
     BuyInheritanceGreaterArtifactCharm: false
     BuyInheritanceLesserAccessoryCharm:
       value: 0
-      option: [0, 1, 2, 3]
+      option:
+      - 0
+      - 1
+      - 2
+      - 3
     BuyInheritanceGreaterAccessoryCharm: false
+    BuyFriendshipGiftSelectionChest:
+      value: 0
+      option:
+      - 0
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      - 6
+      - 7
+      - 8
+      - 9
+      - 10
 
 PetsGift:
   args:
     LastClaimAt:
-      value: 2020-01-01T00:00:00Z
+      value: 2020-01-01 00:00:00+00:00
+      hide: true
       advanced: true
 
 Combat:
   args:
     BurnoutMode:
       value: Daily
-      option: [Daily, Burnout]
+      option:
+      - Daily
+      - Burnout
     Domain:
       value: Hunt
-      option: [Hunt, SpiritAltar, Saint37, Episode4]
+      option:
+      - Hunt
+      - SpiritAltar
+      - Saint37
+      - Episode4
     Element:
       value: Water
-      option: [Dark, Light, Water, Fire, Nature]
+      option:
+      - Dark
+      - Light
+      - Water
+      - Fire
+      - Nature
     AltarGrade:
       value: Hell
-      option: [Pri, Mid, High, Hell]
+      option:
+      - Pri
+      - Mid
+      - High
+      - Hell
     HuntGrade:
       value: Hell
-      option: [Mid, High, Hell, Dimensional]
+      option:
+      - Mid
+      - High
+      - Hell
+      - Dimensional
     Episode4Material:
       value: BREATH_OF_KARMA
-      option: [
-        CATALYST_RARE_BENEVOLENT,
-        CATALYST_RARE_SECRET,
-        CATALYST_RARE_FIGHTING_SPIRIT,
-        CATALYST_RARE_SNIPER,
-        HEART_OF_THE_WOODS,
-        CATALYST_RARE_OATH,
-        CATALYST_RARE_MYSTERIOUS,
-        CATALYST_EPIC_OATH,
-        BREATH_OF_KARMA,
-        CATALYST_EPIC_SNIPER,
-        CATALYST_EPIC_FIGHTING_SPIRIT,
-        FROZEN_SEED,
-        CATALYST_EPIC_BENEVOLENT,
-        CATALYST_EPIC_MYSTERIOUS,
-        CATALYST_EPIC_SECRET,
-        TRACES_OF_BRILLIANCE,
-      ]
+      option:
+      - CATALYST_RARE_BENEVOLENT
+      - CATALYST_RARE_SECRET
+      - CATALYST_RARE_FIGHTING_SPIRIT
+      - CATALYST_RARE_SNIPER
+      - HEART_OF_THE_WOODS
+      - CATALYST_RARE_OATH
+      - CATALYST_RARE_MYSTERIOUS
+      - CATALYST_EPIC_OATH
+      - BREATH_OF_KARMA
+      - CATALYST_EPIC_SNIPER
+      - CATALYST_EPIC_FIGHTING_SPIRIT
+      - FROZEN_SEED
+      - CATALYST_EPIC_BENEVOLENT
+      - CATALYST_EPIC_MYSTERIOUS
+      - CATALYST_EPIC_SECRET
+      - TRACES_OF_BRILLIANCE
     FastCombat: true
     FastCombatCount: 10
-    RepeatCombatCount: 5
+    RepeatCombatCount:
+      value: 5
+      hide: true
+      advanced: true
     RepeatCombatLeifCount: 1
     RepeatCombatPrioritizeStamina: true
     RepeatCombatGearMode:
       value: Extract
-      option: [Sell, Extract]
+      option:
+      - Sell
+      - Extract
     RepeatCombatEquipmentScore:
       value: 28
-      option: [22, 24, 26, 28, 30, 32]
+      option:
+      - 22
+      - 24
+      - 26
+      - 28
+      - 30
+      - 32
     RepeatCombatHeroSpeedFilter: true
     RepeatCombatHeroSpeed:
       value: 4
-      option: [2, 3, 4]
+      option:
+      - 2
+      - 3
+      - 4
     RepeatCombatLegendarySpeedFilter: true
     RepeatCombatLegendarySpeed:
       value: 4
-      option: [2, 3, 4, 5]
+      option:
+      - 2
+      - 3
+      - 4
+      - 5
     RepeatCombatFlatMainStatExceptSpeed: true
     RepeatCombatExcludeOtherworldLegendary: false
     Saint37AutoRecycle: false
+    HuntBoss:
+      value: Wyvern
+      option:
+      - Wyvern
+      - Golem
+      - Banshee
+      - Azimanak
+      - Caides
+      - Ogre
+    AltarBalance: false
+    EpisodeNumber:
+      value: 4
+      option:
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
 
 UrgentTasks:
   args:
     Enable: true
     Difficulty:
       value: Superior
-      option: [Normal, Superior]
+      option:
+      - Normal
+      - Superior
     LastCheckAt:
-      value: 2020-01-01T00:00:00Z
+      value: 2020-01-01 00:00:00+00:00
+      hide: true
       advanced: true
 
 CombatFarmCombat:
@@ -171,13 +296,15 @@ CombatFarmCombat:
     FastCombat: false
     FastCombatCount:
       value: 10
-      option: [10,]
+      option:
+      - 10
 
 CombatRuntime:
   args:
     Session:
       value: '{}'
       dt: textarea
+      hide: true
       advanced: true
 
 SecretShop:
@@ -186,6 +313,13 @@ SecretShop:
     MaxRefresh: 10
     BuyCovenantBookmark: true
     BuyMysticMedal: true
+    CompletionMode:
+      value: RefreshCount
+      option:
+      - RefreshCount
+      - PurchaseCount
+    TargetCovenant: 10
+    TargetMystic: 10
 
 Gacha:
   args:
@@ -198,25 +332,238 @@ GachaResult:
 
 SpecialActivity:
   args:
-    GetDailyReward: true
-    GetTaskReward: true
-    GetFreeGacha: true
-    GetEnergyDrink: true
+    GetDailyReward:
+      value: true
+      hide: true
+      advanced: true
+    GetTaskReward:
+      value: true
+      hide: true
+      advanced: true
+    GetFreeGacha:
+      value: true
+      hide: true
+      advanced: true
+    GetEnergyDrink:
+      value: true
+      hide: true
+      advanced: true
+    GetAlenciaDailyReward: true
+    BuyHucheMysticMedals:
+      value: false
+      hide: true
+      advanced: true
 
 ActivityRuntime:
   args:
     TaskRewardClaimedAt:
-      value: 2020-01-01T00:00:00Z
+      value: 2020-01-01 00:00:00+00:00
       advanced: true
+      hide: true
     FreeGacha20CheckedAt:
-      value: 2020-01-01T00:00:00Z
+      value: 2020-01-01 00:00:00+00:00
+      hide: true
+      advanced: true
+    CheckedEvents:
+      value: '{}'
+      dt: textarea
+      hide: true
       advanced: true
 
-# Empty groups for _info
-SanctuaryDaily:
+SanctuaryDaily: null
 
-Pets:
+Pets: null
 
-DataUpdate:
+DataUpdate: null
 
-Store:
+Store: null
+
+KnightsShopWeekly:
+  args:
+    MysticMedals:
+      value: 0
+      option:
+      - 0
+      - 1
+    RareCatalystChest:
+      value: 0
+      option:
+      - 0
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      - 6
+      - 7
+      - 8
+      - 9
+      - 10
+      - 11
+      - 12
+    EpicCatalystChest:
+      value: 0
+      option:
+      - 0
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+    CatalystChest:
+      value: 0
+      option:
+      - 0
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      - 6
+      - 7
+      - 8
+      - 9
+      - 10
+    ReforgingStoneChest:
+      value: 0
+      option:
+      - 0
+      - 1
+
+KnightsShopMonthly:
+  args:
+    EquipmentResetStone:
+      value: 0
+      option:
+      - 0
+      - 1
+    AccessoryResetStone:
+      value: 0
+      option:
+      - 0
+      - 1
+    Level85ManastoneChest:
+      value: 0
+      option:
+      - 0
+      - 1
+    Level88ManastoneChest:
+      value: 0
+      option:
+      - 0
+      - 1
+    ConversionGemChest:
+      value: 0
+      option:
+      - 0
+      - 1
+      - 2
+    GoldTransmitStone:
+      value: 0
+      option:
+      - 0
+      - 1
+      - 2
+    EpicSpiritBloom:
+      value: 0
+      option:
+      - 0
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      - 6
+      - 7
+      - 8
+      - 9
+      - 10
+    Molagora:
+      value: 0
+      option:
+      - 0
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+    FireConnection:
+      value: 0
+      option:
+      - 0
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+    NatureConnection:
+      value: 0
+      option:
+      - 0
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+    IceConnection:
+      value: 0
+      option:
+      - 0
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+    ReforgingStoneChest:
+      value: 0
+      option:
+      - 0
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+    ReforgeMaterialChest:
+      value: 0
+      option:
+      - 0
+      - 1
+      - 2
+      - 3
+      - 4
+
+KnightsShopRuntime:
+  args:
+    Purchases:
+      value: '{}'
+      dt: textarea
+      hide: true
+      advanced: true
+
+SecretShopRuntime:
+  args:
+    Session:
+      value: '{}'
+      dt: textarea
+      hide: true
+      advanced: true
+
+LimitedActivity:
+  args:
+    GetFreeGacha: true
+    GetMeirinReward:
+      value: true
+      hide: true
+      advanced: true
+    GetSupportReward: true
+    GetCompletionRecord: true
+    GetDetectiveSearch: true
+    GetEpicPathDailyReward: true
+
+ResourceRuntime:
+  args:
+    State:
+      value: '{}'
+      dt: textarea
+      hide: true
+      advanced: true

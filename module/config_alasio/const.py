@@ -28,12 +28,10 @@ class ConfigConst(ConfigConst_):
         return AesSqliteAdapter().get_hidden_args(data)
 
     SCHEDULER_PRIORITY = """
-    RestartDevice > RestartGame > Restart
-    > Mail > SanctuaryDaily > SanctuaryMonthly
-    > Knights > Store > Arena > PetsGift
-    > SecretShop > Combat > Gacha > MissionReward > Pets > DataUpdate > CommunityAio
-    > SpecialActivity
-    > CombatFarm > CommunityAuth
+    RestartDevice > RestartGame > Restart > MissionReward > Gacha > SanctuaryDaily > Mail > Store > PetsGift
+    > DataUpdate > Arena > Combat > SanctuaryMonthly > Knights
+    > SecretShop > Pets > CommunityAio
+    > LimitedActivity > SpecialActivity
     """
 
 

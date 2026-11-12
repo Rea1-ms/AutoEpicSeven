@@ -49,6 +49,12 @@ _DASHBOARD_FIXED_TOTAL = {
 # Groups whose fields are JSON-encoded strings in the new model but dicts in old code
 _STORED_DICT_FIELDS = {
     'CombatRuntime': frozenset({'Session'}),
+    'MissionReward': frozenset({'DailyPlan', 'DailyBudget'}),
+    'KnightsShopRuntime': frozenset({'Purchases'}),
+    'SecretShopRuntime': frozenset({'Session'}),
+    'DimensionalExplorationRuntime': frozenset({'Session', 'EventHistory'}),
+    'ActivityRuntime': frozenset({'CheckedEvents'}),
+    'ResourceRuntime': frozenset({'State'}),
 }
 # Per-group field renames, old name -> new name (applied after group remap on write)
 # Old device code reads/writes EmulatorInfo_name / EmulatorInfo_path (lowercase),
@@ -128,6 +134,7 @@ class AesSqliteAdapter:
     def _mod(self):
         _ensure_env()
         from alasio.config.entry.mod import Mod
+
         from module.config_alasio.const import entry
         return Mod(entry)
 
@@ -264,6 +271,57 @@ class AesSqliteAdapter:
 
     # --- Read ---
 
+    def _migrate_activity_settings(self, config_name, dict_row):
+        """Fill missing successor fields from saved values, never defaults.
+
+        A saved destination row also owns its omitted default fields: the
+        framework deliberately omits defaults when encoding a group. Only an
+        absent destination group, or a still-present retired field in the
+        same group, proves that redirection is needed. A later legacy owner
+        wins only while that successor field has not yet been migrated.
+        Persist the whole migration together so later user edits are final.
+        The old task and its completion history remain untouched.
+        """
+        from msgspec.msgpack import decode
+
+        redirects = [
+            (f'SpecialActivity.Scheduler.{arg}', f'LimitedActivity.Scheduler.{arg}')
+            for arg in ('Enable', 'NextRun', 'ServerUpdate')
+        ] + [
+            ('SpecialActivity.SpecialActivity.GetFreeGacha', 'LimitedActivity.LimitedActivity.GetFreeGacha'),
+            ('SpecialActivity.SpecialActivity.GetKoharuRaffleReward', 'LimitedActivity.LimitedActivity.GetMeirinReward'),
+            ('LimitedActivity.LimitedActivity.GetKoharuRaffleReward', 'LimitedActivity.LimitedActivity.GetMeirinReward'),
+        ]
+        decoded = {}
+
+        def saved_group(task, group):
+            key = (task, group)
+            if key not in decoded:
+                raw = dict_row.get(key)
+                data = decode(raw) if raw is not None else {}
+                if not isinstance(data, dict):
+                    raise ConfigAdapterError(f'Invalid saved activity group: {task}.{group}')
+                decoded[key] = data
+            return decoded[key]
+
+        modified = {}
+        for source, target in redirects:
+            task, group, arg = source.split('.')
+            value = saved_group(task, group).get(arg)
+            if value is None:
+                continue
+            task, group, arg = target.split('.')
+            saved = saved_group(task, group)
+            if (task, group) in dict_row:
+                if not (arg == 'GetMeirinReward' and 'GetKoharuRaffleReward' in saved
+                        and arg not in saved):
+                    continue
+            modified[target] = value
+        if not modified:
+            return False
+        self._persist(config_name, modified)
+        return True
+
     def read_file(self, config_name, is_template=False):
         _ensure_env()
         from msgspec import NODEFAULT
@@ -277,7 +335,9 @@ class AesSqliteAdapter:
             table = AlasioConfigTable(config_name)
             for row in table.select():
                 dict_row[(row.task, row.group)] = row.value
-            if self._migrate_legacy_dashboard(config_name, dict_row):
+            migrated = self._migrate_legacy_dashboard(config_name, dict_row)
+            migrated = self._migrate_activity_settings(config_name, dict_row) or migrated
+            if migrated:
                 dict_row.clear()
                 for row in table.select():
                     dict_row[(row.task, row.group)] = row.value

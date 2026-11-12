@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "source": "../MuMu-20261029-203905-985.png",
+  "suite": "detective_search_2026_10_29",
+  "case": "203905-985",
+  "items": [
+    {
+      "namespace": "global_cn",
+      "module": "activity/detective_search",
+      "name": "DETECTIVE_REWARD_POPUP_CHECK",
+      "box": [
+        577,
+        152,
+        705,
+        183
+      ],
+      "kind": "base"
+    }
+  ]
+}

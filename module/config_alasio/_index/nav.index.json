@@ -156,9 +156,18 @@
       "scheduler": true,
       "i18n": {
         "zh-CN": "特别活动",
-        "en-US": "Special Activity",
+        "en-US": "Special activities",
         "ja-JP": "特別イベント",
         "zh-TW": "特別活動"
+      }
+    },
+    "card-LimitedActivity-LimitedActivity": {
+      "scheduler": true,
+      "i18n": {
+        "zh-CN": "限时活动",
+        "en-US": "Limited-time events",
+        "ja-JP": "期間限定イベント",
+        "zh-TW": "限時活動"
       }
     }
   },
@@ -190,15 +199,6 @@
         "zh-TW": "工具"
       }
     },
-    "card-CombatFarm-CombatFarm": {
-      "scheduler": true,
-      "i18n": {
-        "zh-CN": "反复刷取",
-        "en-US": "Repeat Farming",
-        "ja-JP": "反復周回",
-        "zh-TW": "反覆刷取"
-      }
-    },
     "card-CommunityAuth-CommunityAuth": {
       "scheduler": true,
       "i18n": {
@@ -206,6 +206,42 @@
         "en-US": "Community Login",
         "ja-JP": "コミュニティログイン",
         "zh-TW": "社群登入"
+      }
+    },
+    "card-BuyPenguins-BuyPenguins": {
+      "scheduler": true,
+      "i18n": {
+        "zh-CN": "企鹅批量购买",
+        "en-US": "Buy penguins in batches",
+        "ja-JP": "ペンギン一括購入",
+        "zh-TW": "企鵝批量購買"
+      }
+    },
+    "card-DimensionalExploration-DimensionalExploration": {
+      "scheduler": true,
+      "i18n": {
+        "zh-CN": "次元探查",
+        "en-US": "Dimensional Exploration",
+        "ja-JP": "次元探査",
+        "zh-TW": "次元探查"
+      }
+    },
+    "card-EquipmentReroll-EquipmentReroll": {
+      "scheduler": true,
+      "i18n": {
+        "zh-CN": "目标副属性",
+        "en-US": "Target substats",
+        "ja-JP": "目標サブステータス",
+        "zh-TW": "目標副屬性"
+      }
+    },
+    "card-Episode-Episode": {
+      "scheduler": true,
+      "i18n": {
+        "zh-CN": "剧情推进",
+        "en-US": "Story progression",
+        "ja-JP": "ストーリー進行",
+        "zh-TW": "劇情推進"
       }
     }
   }

@@ -47,6 +47,7 @@ class ConfigGenerated(AlasioConfigBase):
 
     # ----- DataUpdate -----
     # Scheduler: "aes.AesScheduler"
+    ResourceRuntime: "daily.ResourceRuntime"
 
     # ----- SanctuaryDaily -----
     # Scheduler: "aes.AesScheduler"
@@ -55,6 +56,9 @@ class ConfigGenerated(AlasioConfigBase):
     # Scheduler: "aes.AesScheduler"
     Knights: "daily.Knights"
     KnightsTeamBattle: "daily.KnightsTeamBattle"
+    KnightsShopWeekly: "daily.KnightsShopWeekly"
+    KnightsShopMonthly: "daily.KnightsShopMonthly"
+    KnightsShopRuntime: "daily.KnightsShopRuntime"
 
     # ----- Arena -----
     # Scheduler: "aes.AesScheduler"
@@ -72,6 +76,7 @@ class ConfigGenerated(AlasioConfigBase):
     # ----- SecretShop -----
     # Scheduler: "aes.AesScheduler"
     SecretShop: "daily.SecretShop"
+    SecretShopRuntime: "daily.SecretShopRuntime"
 
     # ----- Combat -----
     # Scheduler: "aes.AesScheduler"
@@ -90,8 +95,11 @@ class ConfigGenerated(AlasioConfigBase):
     # ----- SpecialActivity -----
     # Scheduler: "aes.AesScheduler"
     SpecialActivity: "daily.SpecialActivity"
-    # GachaResult: "daily.GachaResult"
     ActivityRuntime: "daily.ActivityRuntime"
+
+    # ----- LimitedActivity -----
+    # Scheduler: "aes.AesScheduler"
+    LimitedActivity: "daily.LimitedActivity"
 
     """
     ========== nav: monthly ==========
@@ -111,6 +119,23 @@ class ConfigGenerated(AlasioConfigBase):
     # ----- CommunityAuth -----
     # Scheduler: "aes.AesScheduler"
     CommunityAuth: "tool.CommunityAuth"
+
+    # ----- BuyPenguins -----
+    # Scheduler: "aes.ManualRequest"
+    BuyPenguins: "tool.BuyPenguins"
+
+    # ----- DimensionalExploration -----
+    # Scheduler: "aes.ManualRequest"
+    DimensionalExploration: "tool.DimensionalExploration"
+    DimensionalExplorationRuntime: "tool.DimensionalExplorationRuntime"
+
+    # ----- EquipmentReroll -----
+    # Scheduler: "aes.ManualRequest"
+    EquipmentReroll: "tool.EquipmentReroll"
+
+    # ----- Episode -----
+    # Scheduler: "aes.ManualRequest"
+    Episode: "tool.Episode"
 
     """
     ========== nav: device ==========

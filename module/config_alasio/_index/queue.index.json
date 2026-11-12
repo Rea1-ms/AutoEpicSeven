@@ -101,6 +101,12 @@
     "ja-JP": "特別イベント",
     "zh-TW": "特別活動"
   },
+  "LimitedActivity": {
+    "zh-CN": "限时活动",
+    "en-US": "Limited-time events",
+    "ja-JP": "期間限定イベント",
+    "zh-TW": "限時活動"
+  },
   "SanctuaryMonthly": {
     "zh-CN": "圣域月常",
     "en-US": "Sanctuary Monthly",
@@ -118,5 +124,29 @@
     "en-US": "Community Login",
     "ja-JP": "コミュニティログイン",
     "zh-TW": "社群登入"
+  },
+  "BuyPenguins": {
+    "zh-CN": "企鹅批量购买",
+    "en-US": "Buy penguins in batches",
+    "ja-JP": "ペンギン一括購入",
+    "zh-TW": "企鵝批量購買"
+  },
+  "DimensionalExploration": {
+    "zh-CN": "次元探查",
+    "en-US": "Dimensional Exploration",
+    "ja-JP": "次元探査",
+    "zh-TW": "次元探查"
+  },
+  "EquipmentReroll": {
+    "zh-CN": "装备副属性刷新",
+    "en-US": "Equipment Substat Reroll",
+    "ja-JP": "装備サブステータス再抽選",
+    "zh-TW": "裝備副屬性刷新"
+  },
+  "Episode": {
+    "zh-CN": "剧情推进",
+    "en-US": "Story progression",
+    "ja-JP": "ストーリー進行",
+    "zh-TW": "劇情推進"
   }
 }
