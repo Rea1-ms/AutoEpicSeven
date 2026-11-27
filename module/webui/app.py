@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Dict, List, Optional
 
 from pywebio import config as webconfig
+from pywebio.io_ctrl import output_register_callback
 from pywebio.output import (
     Output,
     clear,
@@ -127,6 +128,7 @@ class AlasGUI(Frame):
         self.alas_mod = "alas"
         self.alas_config = AzurLaneConfig("template")
         self.alas_config_hidden = set()
+        self._log: RichLog | None = None
         self.initial()
         # rendered state cache
         self.rendered_cache = []
@@ -517,7 +519,7 @@ class AlasGUI(Frame):
                     # Empty content to left-align last row
                 ] + [put_html("<i></i>")] * min(len(self.ALAS_STORED), 4))
             ])
-            put_scope("log", [put_html("")])
+            put_scope("log", [log.output()])
 
         log.console.width = log.get_width()
 
@@ -535,7 +537,18 @@ class AlasGUI(Frame):
         self.task_handler.add(switch_scheduler.g(), 1, True)
         self.task_handler.add(switch_log_scroll.g(), 1, True)
         self.task_handler.add(self.alas_update_overview_task, 10, True)
-        self.task_handler.add(log.put_log(self.alas), 0.25, True)
+        self._start_log_updates(log)
+
+    def _start_log_updates(self, log: RichLog) -> None:
+        manager = self.alas
+        self._log = log
+        log.mount(self._log_callback, manager.renderables_max_length)
+        self.task_handler.add(log.put_log(manager), 0.25, True)
+
+    def _request_log_batch(self, request) -> None:
+        log = self._log
+        if log is not None and isinstance(request, dict) and request.get("id") == log.id:
+            log.request_batch(request.get("generation"), request.get("cursor"))
 
     def _init_alas_config_watcher(self) -> None:
         def put_queue(path, value):
@@ -727,7 +740,7 @@ class AlasGUI(Frame):
                     put_scope("scheduler-bar"),
                     put_scope("groups"),
                     put_scope("daemon-log-bar"),
-                    put_scope("log", [put_html("")]),
+                    put_scope("log", [log.output()]),
                 ],
             )
         else:
@@ -743,7 +756,7 @@ class AlasGUI(Frame):
                                 [put_scope("scheduler-bar"), put_scope("daemon-log-bar")],
                             ),
                             put_scope("groups"),
-                            put_scope("log", [put_html("")]),
+                            put_scope("log", [log.output()]),
                         ],
                     ),
                     put_none(),
@@ -820,7 +833,7 @@ class AlasGUI(Frame):
 
         self.task_handler.add(switch_scheduler.g(), 1, True)
         self.task_handler.add(switch_log_scroll.g(), 1, True)
-        self.task_handler.add(log.put_log(self.alas), 0.25, True)
+        self._start_log_updates(log)
 
     @use_scope("menu", clear=True)
     def dev_set_menu(self) -> None:
@@ -1273,6 +1286,9 @@ class AlasGUI(Frame):
     def run(self) -> None:
         # setup gui
         set_env(title="AES", output_animation=False)
+        self._log_callback = output_register_callback(self._request_log_batch, serial_mode=True)
+        log_script = Path(__file__).with_name("assets") / "js" / "log.js"
+        run_js(log_script.read_text(encoding="utf-8"))
         add_css(filepath_css("alas"))
         if self.is_mobile:
             add_css(filepath_css("alas-mobile"))

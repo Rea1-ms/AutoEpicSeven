@@ -22907,6 +22907,46 @@
           "status": "已纳入",
           "reason": "配置存在时保留调度与工具的原有启动行为",
           "input_kind": "mock_or_rule"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.RichLogUITests.test_log_cursor_survives_trimming_and_limits_catch_up",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "日志缓冲裁剪后保留连续编号，积压超过恢复范围时只读取最近记录",
+          "input_kind": "mock_or_rule"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.RichLogUITests.test_hidden_view_resumes_in_bounded_batches_without_rendering_ahead",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "隐藏时不渲染日志，恢复后限量发送并等待网页确认",
+          "input_kind": "mock_or_rule"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.RichLogUITests.test_pause_during_render_discards_the_batch_and_retries_from_displayed_cursor",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "渲染途中切走时取消待发内容，恢复后从网页已显示的位置续传",
+          "input_kind": "mock_or_rule"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.RichLogUITests.test_foreground_burst_drains_every_retained_entry_after_an_idle_poll",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "前台短时新增大量日志时逐批显示每条保留记录",
+          "input_kind": "mock_or_rule"
         }
       ]
     },

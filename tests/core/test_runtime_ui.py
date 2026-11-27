@@ -478,7 +478,8 @@ class ConfigSelectionUITests(unittest.TestCase):
         return patcher.start()
 
     def open_page(self, saved_config):
-        for name in ('set_env', 'add_css', 'run_js', 'threading', 'register_thread', 'Switch', 'RuntimeUI'):
+        for name in ('set_env', 'add_css', 'run_js', 'output_register_callback', 'threading',
+                     'register_thread', 'Switch', 'RuntimeUI'):
             self.start_patch(patch.object(self.app, name))
         self.start_patch(patch.object(self.app, 'get_localstorage', return_value=saved_config))
         self.gui.run()
@@ -531,6 +532,88 @@ class ConfigSelectionUITests(unittest.TestCase):
         self.assertEqual(tool_start.call_args.args[:2], (self.gui, 'CommunityAuth'))
         self.gui.show.assert_not_called()
         toast.assert_not_called()
+
+
+class RichLogUITests(unittest.TestCase):
+    def setUp(self):
+        from module.webui.process_manager import ProcessManager, State
+        from module.webui.widgets import RichLog
+
+        with patch.object(State, 'manager'):
+            self.manager = ProcessManager('log-test')
+        self.log = RichLog('log')
+        self.log.render = Mock(side_effect=str)
+        script = patch('module.webui.widgets.run_js')
+        self.addCleanup(script.stop)
+        self.send = script.start()
+        self.updates = self.log.put_log(self.manager)
+        next(self.updates)
+
+    def append_logs(self, start, stop):
+        for index in range(start, stop):
+            self.manager._append_log(str(index))
+
+    def test_log_cursor_survives_trimming_and_limits_catch_up(self):
+        self.append_logs(0, 800)
+        self.assertEqual(len(self.manager.renderables), 400)
+        start, batch = self.manager.get_logs(0, batch_size=40, catch_up_limit=120)
+        self.assertEqual((start, batch), (680, list(map(str, range(680, 720)))))
+        self.append_logs(800, 803)
+        start, batch = self.manager.get_logs(799, batch_size=40, catch_up_limit=120)
+        self.assertEqual((start, batch), (799, ['799', '800', '801', '802']))
+
+    def test_hidden_view_resumes_in_bounded_batches_without_rendering_ahead(self):
+        self.append_logs(0, 10)
+        next(self.updates)
+        self.log.render.assert_not_called()
+        self.log.request_batch(1, 0)
+        next(self.updates)
+        self.assertEqual(self.send.call_args.kwargs['entries'], list(map(str, range(10))))
+
+        self.log.request_batch(2, None)
+        self.append_logs(10, 150)
+        self.log.render.reset_mock()
+        next(self.updates)
+        self.log.render.assert_not_called()
+        self.log.request_batch(3, 10)
+        next(self.updates)
+        first = self.send.call_args.kwargs
+        self.assertEqual((first['generation'], first['start'], len(first['entries'])), (3, 30, 40))
+        next(self.updates)
+        self.assertEqual(self.send.call_count, 2)
+        self.log.request_batch(3, 70)
+        next(self.updates)
+        self.assertEqual(self.send.call_args.kwargs['start'], 70)
+
+    def test_pause_during_render_discards_the_batch_and_retries_from_displayed_cursor(self):
+        self.append_logs(0, 1)
+        self.log.request_batch(1, 0)
+
+        def pause(entry):
+            self.log.request_batch(2, None)
+            return entry
+
+        self.log.render.side_effect = pause
+        next(self.updates)
+        self.send.assert_not_called()
+        self.log.render.side_effect = str
+        self.log.request_batch(3, 0)
+        next(self.updates)
+        self.assertEqual(self.send.call_args.kwargs['entries'], ['0'])
+
+    def test_foreground_burst_drains_every_retained_entry_after_an_idle_poll(self):
+        self.log.request_batch(1, 0)
+        next(self.updates)
+        self.send.assert_not_called()
+        self.append_logs(0, 150)
+        entries = []
+        for cursor in (0, 40, 80, 120):
+            self.log.request_batch(1, cursor)
+            next(self.updates)
+            batch = self.send.call_args.kwargs
+            self.assertEqual(batch['start'], cursor)
+            entries.extend(batch['entries'])
+        self.assertEqual(entries, list(map(str, range(150))))
 
 
 if __name__ == "__main__":

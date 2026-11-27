@@ -68,6 +68,7 @@
         hostOrigin = event.origin;
         hostSeen = Date.now();
         hostSupported = data.notificationSupported;
+        if (typeof data.windowFocused === 'boolean') win.aesLog?.setHostFocused(data.windowFocused);
         if (currentProgress && !closed) sendProgress(currentProgress);
         renderControls();
     }

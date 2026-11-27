@@ -36,13 +36,25 @@ function fakeWindow({permission = 'default', secure = true, electron = false, en
     };
     win.parent = electron || embedded ? {postMessage: (message, origin) => sent.push({message, origin})} : win;
     const runtime = createRuntime(win, {electron, chinese: true});
-    const ready = (origin = 'null', source = win.parent, supported = true) => listeners.message({
-        source, origin, data: {source: 'aes-runtime-host', type: 'ready', notificationSupported: supported},
+    const ready = (origin = 'null', source = win.parent, supported = true, windowFocused) => listeners.message({
+        source, origin, data: {source: 'aes-runtime-host', type: 'ready', notificationSupported: supported, windowFocused},
     });
     return {win, runtime, controls, sent, notifications, ready, listeners};
 }
 const running = {config_name: 'aes', state: 'running', completed: 2, total: 5, task: 'Mail', task_label: '收取邮件'};
 const notice = {id: 7, title: '完成', content: '测试正文'};
+
+test('only a trusted desktop host can change whether the log view is focused', () => {
+    const {win, ready} = fakeWindow({electron: true});
+    const focus = [];
+    win.aesLog = {setHostFocused: focused => focus.push(focused)};
+    ready('https://example.com', win.parent, true, false);
+    ready('null', {}, true, true);
+    ready('null', win.parent, true, false);
+    ready('null', win.parent, true, true);
+    ready();
+    assert.deepEqual(focus, [false, true]);
+});
 
 test('real progress updates title and header; waiting restores title and page replacement works', () => {
     const {win, runtime} = fakeWindow();
