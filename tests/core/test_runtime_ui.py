@@ -328,7 +328,7 @@ class ActivityVisibilityUITests(unittest.TestCase):
             'LimitedActivity': {'Scheduler': {'Enable': False}, 'LimitedActivity': {
                 'GetFreeGacha': False, 'GetSupportReward': True, 'GetCompletionRecord': False,
                 'GetDetectiveSearch': True, 'GetEpicPathDailyReward': False,
-                'GetCarrotReward': False}},
+                'GetCarrotReward': False, 'GetRoyalMaidReward': False}},
             'SpecialActivity': {'Scheduler': {'Enable': False},
                                 'SpecialActivity': {'BuyHucheMysticMedals': True}},
         }
@@ -381,7 +381,7 @@ class ActivityVisibilityUITests(unittest.TestCase):
              {'GetSupportReward', 'GetCompletionRecord', 'GetEpicPathDailyReward'}),
             ('2026-11-12T20:20:00+08:00', 'CN-Official', set()),
             ('2026-11-26T16:00:00+08:00', 'OVERSEA-Play',
-             {'GetSupportReward', 'GetCompletionRecord', 'GetEpicPathDailyReward'}),
+             {'GetSupportReward', 'GetCompletionRecord', 'GetEpicPathDailyReward', 'GetRoyalMaidReward'}),
         ):
             self.activity_clock.now.return_value = datetime.fromisoformat(stamp)
             self.config['Alas']['Emulator']['PackageName'] = package
@@ -417,6 +417,7 @@ class ActivityVisibilityUITests(unittest.TestCase):
             'LimitedActivity.LimitedActivity.GetFreeGacha',
             'LimitedActivity.LimitedActivity.GetDetectiveSearch',
             'LimitedActivity.LimitedActivity.GetCarrotReward',
+            'LimitedActivity.LimitedActivity.GetRoyalMaidReward',
         })
         self.gui.pin_set_hidden_arg.reset_mock()
         self.gui.pin_remove_hidden_arg.reset_mock()
