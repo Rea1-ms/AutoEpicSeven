@@ -1368,6 +1368,15 @@
       "Setting": "Settings",
       "AddAlas": "Add"
     },
+    "RedeemCodes": {
+      "Redeem": "Open the official global redemption page",
+      "Empty": "No confirmed active codes.",
+      "Unavailable": "Could not load the redemption codes.",
+      "Server": "Server",
+      "Expires": "Expires (UTC+8)",
+      "CN": "China",
+      "OVERSEA": "Global"
+    },
     "Button": {
       "Start": "Start",
       "Stop": "Stop",
@@ -1401,7 +1410,8 @@
       "Translate": "Translate",
       "Update": "Updater",
       "Remote": "Remote access",
-      "Utils": "Utils"
+      "Utils": "Utils",
+      "RedeemCodes": "Codes"
     },
     "Overview": {
       "Scheduler": "Scheduler",

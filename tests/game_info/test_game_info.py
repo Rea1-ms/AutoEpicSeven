@@ -20,6 +20,7 @@ WORKTREE = Path(__file__).resolve().parents[2]
 WORKTREE_ROOT = WORKTREE
 
 from module.game_info import catalog
+from module.game_info.redeem_codes import load_redeem_codes
 from module.game_info.timeline import render_timeline
 
 NOW = datetime.fromisoformat("2030-01-22T11:00:00+08:00")
@@ -27,6 +28,52 @@ NOW = datetime.fromisoformat("2030-01-22T11:00:00+08:00")
 
 
 
+
+
+class RedeemCodesTests(unittest.TestCase):
+    def test_only_confirmed_active_codes_are_shown_for_each_server(self):
+        window = {
+            "code": "EXAMPLE",
+            "server": "OVERSEA",
+            "source": "https://example.com/announcement",
+            "starts_at": "2030-01-22T03:00:00Z",
+            "expires_at": "2030-01-22T12:00:00+08:00",
+        }
+        records = [
+            window,
+            dict(window, server="CN", expires_at="2030-01-22T11:00:00+08:00"),
+            dict(window, code="FUTURE", starts_at="2030-01-22T11:00:01+08:00"),
+            dict(window, code="UNKNOWN", expires_at=None),
+            dict(window, code="NO_ZONE", expires_at="2030-01-22T12:00:00"),
+            dict(window, code="UNSOURCED", source=""),
+            dict(window, code="REGION_UNKNOWN", server=None),
+        ]
+        with patch.object(Path, "read_text", return_value=json.dumps({"codes": records})):
+            self.assertEqual(load_redeem_codes(now=NOW - timedelta(seconds=1)), ())
+            active = load_redeem_codes(now=NOW)
+            self.assertEqual([(row.server, row.code) for row in active], [("OVERSEA", "EXAMPLE")])
+            self.assertEqual(active[0].expires_at, NOW + timedelta(hours=1))
+            self.assertEqual(load_redeem_codes(now=NOW + timedelta(hours=1)), ())
+
+    def test_rereads_public_file_and_applies_corrected_expiry(self):
+        code = {
+            "code": "EXAMPLE",
+            "server": "CN",
+            "source": "https://example.com/announcement",
+            "expires_at": "2030-01-22T12:00:00+08:00",
+        }
+        snapshots = [
+            FileNotFoundError(),
+            json.dumps({"codes": [code]}),
+            json.dumps({"codes": [code, dict(code, expires_at=NOW.isoformat())]}),
+            json.dumps({"codes": None}),
+        ]
+        with patch.object(Path, "read_text", side_effect=snapshots):
+            self.assertEqual(load_redeem_codes(now=NOW), ())
+            self.assertEqual([row.code for row in load_redeem_codes(now=NOW)], ["EXAMPLE"])
+            self.assertEqual(load_redeem_codes(now=NOW), ())
+            with self.assertRaises(TypeError):
+                load_redeem_codes(now=NOW)
 
 
 class CatalogTests(unittest.TestCase):

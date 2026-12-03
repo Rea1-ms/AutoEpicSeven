@@ -9452,6 +9452,22 @@
       "migration_batch": "20261002-1",
       "cases": [
         {
+          "id": "tests.game_info.test_game_info.RedeemCodesTests.test_only_confirmed_active_codes_are_shown_for_each_server",
+          "category": "规则测试",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "input_kind": "mock_or_rule"
+        },
+        {
+          "id": "tests.game_info.test_game_info.RedeemCodesTests.test_rereads_public_file_and_applies_corrected_expiry",
+          "category": "规则测试",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "input_kind": "mock_or_rule"
+        },
+        {
           "id": "tests.game_info.test_game_info.CatalogTests.test_server_cap_override_and_default_outside_season",
           "original_id": "test.test_game_info.CatalogTests.test_server_cap_override_and_default_outside_season",
           "category": "规则测试",

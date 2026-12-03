@@ -1368,6 +1368,15 @@
       "Setting": "设置",
       "AddAlas": "新增"
     },
+    "RedeemCodes": {
+      "Redeem": "前往国际服官方兑换页",
+      "Empty": "暂无已确认有效的兑换码。",
+      "Unavailable": "暂时无法读取兑换码资料。",
+      "Server": "区服",
+      "Expires": "截止时间（北京时间）",
+      "CN": "国服",
+      "OVERSEA": "国际服"
+    },
     "Button": {
       "Start": "启动",
       "Stop": "停止",
@@ -1401,7 +1410,8 @@
       "Translate": "翻译",
       "Update": "更新器",
       "Remote": "远程控制",
-      "Utils": "工具"
+      "Utils": "工具",
+      "RedeemCodes": "兑换码"
     },
     "Overview": {
       "Scheduler": "调度器",

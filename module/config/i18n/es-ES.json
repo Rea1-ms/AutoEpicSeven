@@ -1368,6 +1368,15 @@
       "Setting": "Ajustes",
       "AddAlas": "Añadir"
     },
+    "RedeemCodes": {
+      "Redeem": "Abrir la página oficial de canje global",
+      "Empty": "No hay códigos activos confirmados.",
+      "Unavailable": "No se pudieron cargar los códigos.",
+      "Server": "Servidor",
+      "Expires": "Caduca (UTC+8)",
+      "CN": "China",
+      "OVERSEA": "Global"
+    },
     "Button": {
       "Start": "Iniciar",
       "Stop": "Detener",
@@ -1401,7 +1410,8 @@
       "Translate": "Traducir",
       "Update": "Actualizador",
       "Remote": "Acceso remoto",
-      "Utils": "Utilidades"
+      "Utils": "Utilidades",
+      "RedeemCodes": "Códigos"
     },
     "Overview": {
       "Scheduler": "Planificador",

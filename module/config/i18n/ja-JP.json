@@ -1368,6 +1368,15 @@
       "Setting": "設定",
       "AddAlas": "追加"
     },
+    "RedeemCodes": {
+      "Redeem": "グローバル版の公式コード入力ページを開く",
+      "Empty": "有効と確認されたコードはありません。",
+      "Unavailable": "コード情報を読み込めませんでした。",
+      "Server": "サーバー",
+      "Expires": "有効期限（UTC+8）",
+      "CN": "中国版",
+      "OVERSEA": "グローバル版"
+    },
     "Button": {
       "Start": "実行",
       "Stop": "中止",
@@ -1401,7 +1410,8 @@
       "Translate": "翻訳",
       "Update": "更新",
       "Remote": "遠隔操作",
-      "Utils": "ツール"
+      "Utils": "ツール",
+      "RedeemCodes": "コード"
     },
     "Overview": {
       "Scheduler": "スケジューラー",

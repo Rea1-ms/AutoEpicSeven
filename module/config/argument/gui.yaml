@@ -9,6 +9,15 @@ Aside:
   Setting:
   AddAlas:
 
+RedeemCodes:
+  Redeem:
+  Empty:
+  Unavailable:
+  Server:
+  Expires:
+  CN:
+  OVERSEA:
+
 Button:
   Start:
   Stop:
@@ -43,6 +52,7 @@ MenuDevelop:
   Update:
   Remote:
   Utils:
+  RedeemCodes:
 
 Overview:
   Scheduler:

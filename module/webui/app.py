@@ -52,6 +52,7 @@ from module.config.utils import (
     filepath_config,
     read_file,
 )
+from module.game_info.redeem_codes import load_redeem_codes
 from module.logger import logger
 from module.webui.base import Frame
 from module.webui.fake import (
@@ -63,6 +64,11 @@ from module.webui.lang import _t, t
 from module.webui.patch import patch_executor, patch_mimetype
 from module.webui.pin import put_input, put_select
 from module.webui.process_manager import ProcessManager
+from module.webui.redeem_codes import (
+    REDEEM_CODES_PAGE,
+    REDEEM_COUPON_URL,
+    put_redeem_code_list,
+)
 from module.webui.remote_access import RemoteAccess
 from module.webui.runtime_ui import RuntimeUI, put_system_notification_settings
 from module.webui.setting import State
@@ -869,6 +875,12 @@ class AlasGUI(Frame):
             color="menu",
         ).style(f"--menu-Utils--")
 
+        put_button(
+            label=t("Gui.MenuDevelop.RedeemCodes"),
+            onclick=self.dev_redeem_codes,
+            color="menu",
+        ).style(f"--menu-{REDEEM_CODES_PAGE}--")
+
     def dev_translate(self) -> None:
         go_app("translate", new_window=True)
         lang.TRANSLATE_MODE = True
@@ -1122,6 +1134,27 @@ class AlasGUI(Frame):
         )
 
         self.task_handler.add(remote_switch.g(), delay=1, pending_delete=True)
+
+    def dev_redeem_codes(self) -> None:
+        self.init_menu(name=REDEEM_CODES_PAGE)
+        self.set_title(t("Gui.MenuDevelop.RedeemCodes"))
+        with use_scope("content"):
+            put_link(t("Gui.RedeemCodes.Redeem"), REDEEM_COUPON_URL, new_window=True)
+            put_scope("redeem_code_list")
+        self._update_redeem_codes()
+        self.task_handler.add(self._update_redeem_codes, 1, pending_delete=True)
+
+    def _update_redeem_codes(self) -> None:
+        if self.page != REDEEM_CODES_PAGE or not self.visible:
+            return
+        try:
+            codes = load_redeem_codes()
+        except (OSError, TypeError, ValueError):
+            codes = None
+        if self.scope_expired_then_add("redeem_code_list", codes):
+            with use_scope("redeem_code_list", create_scope=False):
+                clear("redeem_code_list")
+                put_redeem_code_list(codes)
 
     def ui_develop(self) -> None:
         if not self.is_mobile:

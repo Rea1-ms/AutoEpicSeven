@@ -1368,6 +1368,15 @@
       "Setting": "設定",
       "AddAlas": "新增"
     },
+    "RedeemCodes": {
+      "Redeem": "前往國際服官方兌換頁",
+      "Empty": "目前沒有已確認有效的兌換碼。",
+      "Unavailable": "暫時無法讀取兌換碼資料。",
+      "Server": "伺服器",
+      "Expires": "截止時間（UTC+8）",
+      "CN": "中國服",
+      "OVERSEA": "國際服"
+    },
     "Button": {
       "Start": "啟動",
       "Stop": "停止",
@@ -1401,7 +1410,8 @@
       "Translate": "翻譯",
       "Update": "更新器",
       "Remote": "遠程控制",
-      "Utils": "工具"
+      "Utils": "工具",
+      "RedeemCodes": "兌換碼"
     },
     "Overview": {
       "Scheduler": "調度器",
