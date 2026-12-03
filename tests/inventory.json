@@ -21731,6 +21731,17 @@
           "reason": "两张真实四位点数截图命中第二帧图标；遮盖标题不影响页面身份，支援、商店和空白反例不命中"
         },
         {
+          "id": "tests.knights.test_weekly_task.KnightsWeeklyPageTests.test_weekly_identity_recognizes_zero_points",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "tests/fixtures/knights/weekly_task/MuMu-20261123-021229-063930.png"
+          ],
+          "status": "新增",
+          "reason": "国际服中文零点数实图确认每周任务身份，并定位向右偏移的点数图标"
+        },
+        {
           "id": "tests.knights.test_weekly_task.KnightsWeeklyPageTests.test_weekly_return_retries_visible_close_until_home_arrives",
           "category": "流程回放",
           "requires_device": false,

@@ -620,6 +620,21 @@
         ]
       ]
     },
+    "20261123-021229-063930": {
+      "path": "tests/fixtures/knights/weekly_task/MuMu-20261123-021229-063930.png",
+      "sha256": "e15c8ea0cc27269b2af750f5f0c71c85977cc328ab33eded067fd95d58a42831",
+      "server": "global_cn",
+      "scene": "weekly_task_zero_points_navigation_stuck",
+      "used_by": [
+        "tests.knights.test_weekly_task.KnightsWeeklyPageTests.test_weekly_identity_recognizes_zero_points"
+      ],
+      "source": "local error capture at 2026-11-23 02:12:29",
+      "privacy_redaction": [
+        [0, 0, 1280, 25],
+        [0, 665, 580, 720],
+        [704, 665, 1280, 720]
+      ]
+    },
     "20261018-141840-024": {
       "path": "tests/fixtures/knights/donate/MuMu-20261018-141840-024.png",
       "sha256": "6df47c14250ea9068e5becfed9f197fe9176b65228ee366441d18ccec3e1f809",
