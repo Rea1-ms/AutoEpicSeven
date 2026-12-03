@@ -18428,6 +18428,19 @@
       "migration_batch": "20261002-5",
       "cases": [
         {
+          "id": "tests.captured.test_urgent_tasks.ManualChecks.test_exhausted_detail_does_not_exchange_with_fifty_currency",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "urgent-tasks-detail-no-attempts"
+          ],
+          "status": "已纳入",
+          "reason": "确认详情页零次数和 50 活动币，余额不足时禁止点击兑换",
+          "capture_server": "global_cn",
+          "input_kind": "registered_capture"
+        },
+        {
           "id": "tests.captured.test_urgent_tasks.ManualChecks.test_urgent_task_recognition_and_exchange",
           "category": "截图识别",
           "requires_device": false,

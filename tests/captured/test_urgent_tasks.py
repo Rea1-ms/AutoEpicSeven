@@ -1,9 +1,9 @@
-# ruff: noqa: E402
 """Offline checks for the global-CN limited-time Urgent Tasks flow."""
 
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import Mock
 
 from module.config import server
 
@@ -15,15 +15,21 @@ from tasks.dungeon.assets.assets_dungeon_action import (
     COMBAT_RESULT_CONFIRM,
     COMBAT_RESULT_LEAVE,
 )
-from tasks.dungeon.assets.assets_dungeon_configs_urgent_tasks import OCR_URGENT_COMBAT_TIMES_REMAINING
+from tasks.dungeon.assets.assets_dungeon_configs_urgent_tasks import (
+    OCR_URGENT_COMBAT_TIMES_REMAINING,
+)
 from tasks.dungeon.assets.assets_dungeon_state import (
     COMBAT_PREPARE_PET_EMPTY,
     COMBAT_RESULT_CLEAR,
 )
 from tasks.dungeon.dungeon import Combat
-from tests.support.history_fixtures import input_root, read_input as load_image
-from tests.support.history_urgent_tasks import OfflineDevice, OfflineConfig, ExchangeDevice
-
+from tests.support.history_fixtures import input_root
+from tests.support.history_fixtures import read_input as load_image
+from tests.support.history_urgent_tasks import (
+    ExchangeDevice,
+    OfflineConfig,
+    OfflineDevice,
+)
 
 WORKTREE = Path(__file__).resolve().parents[2]
 SCREENSHOTS = input_root("urgent_tasks")
@@ -45,6 +51,16 @@ def build_combat(image_name: str, difficulty: str) -> Combat:
 class ManualChecks(unittest.TestCase):
     def tearDown(self):
         Page.clear_connection()
+
+    def test_exhausted_detail_does_not_exchange_with_fifty_currency(self):
+        detail = build_combat("detail-no-attempts.png", "Superior")
+        detail.device.multi_click = Mock()
+
+        self.assertTrue(detail._is_urgent_tasks_detail_page())
+        self.assertEqual(detail._urgent_tasks_remaining(), 0)
+        self.assertEqual(detail._inspect_urgent_tasks_resource("currency").value, 50)
+        self.assertTrue(detail._exchange_urgent_tasks_rewards())
+        detail.device.multi_click.assert_not_called()
 
     def test_urgent_task_recognition_and_exchange(self):
         Page.init_connection(page_combat_urgent)

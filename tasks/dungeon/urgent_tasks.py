@@ -222,7 +222,10 @@ class UrgentTasksNavigateMixin:
             icons=URGENT_TASKS_RESOURCE_ICONS,
             specs=URGENT_TASKS_RESOURCE_SPECS,
             icon_similarity=0.8,
-            segment_left_paddings={"currency": 0},
+            # The template anchors inside the coin, so its right edge still
+            # leaves part of the rim in the OCR crop. That rim can turn 50
+            # into 950 and incorrectly authorize a batch of exchanges.
+            segment_left_paddings={"currency": -5},
         )
         if inspected.final is None:
             return None

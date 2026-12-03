@@ -781,6 +781,18 @@
         "tests.captured.test_urgent_tasks_hint.HintScreenshotTests.test_all_supplied_hint_screenshots_are_detected_without_ocr"
       ]
     },
+    "urgent-tasks-detail-no-attempts": {
+      "path": "tests/fixtures/historical/global_cn/urgent_tasks/urgent-tasks-detail-no-attempts.png",
+      "sha256": "8266f4ac65ecc1ad711f783b5e1dacbb5505732a4a45e08c7a00154dc463b857",
+      "source_sha256": "2e92dee4415d2a3651c85c5db62ccc20b35a9ca1c381f475cc48c38201b15a17",
+      "server": "global_cn",
+      "capture_type": "emulator_screenshot",
+      "scene": "urgent_tasks/detail-no-attempts",
+      "source": "2026-11-30 international Chinese emulator capture",
+      "used_by": [
+        "tests.captured.test_urgent_tasks.ManualChecks.test_exhausted_detail_does_not_exchange_with_fifty_currency"
+      ]
+    },
     "legacy-urgent-tasks-superior-detail": {
       "path": "tests/fixtures/historical/global_cn/urgent_tasks/legacy-urgent-tasks-superior-detail.png",
       "sha256": "7e63d4046190b784acc0b5233c3729a7e7f279a6062f635ee7fdb552d3b08c21",
@@ -5627,6 +5639,7 @@
     "huche_shop/sold_out_bottom.png": "legacy-huche-shop-sold-out-bottom",
     "urgent_tasks/battle-auto-on.png": "legacy-urgent-tasks-battle-auto-on",
     "urgent_tasks/battle-result.png": "legacy-urgent-tasks-battle-result",
+    "urgent_tasks/detail-no-attempts.png": "urgent-tasks-detail-no-attempts",
     "urgent_tasks/normal-prepare-large.png": "legacy-urgent-tasks-normal-prepare-large",
     "urgent_tasks/normal-prepare.png": "legacy-urgent-tasks-normal-prepare",
     "urgent_tasks/prepare-times-hint.png": "legacy-urgent-tasks-prepare-times-hint",
