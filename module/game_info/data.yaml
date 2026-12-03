@@ -17,6 +17,18 @@ defaults:
 cn_delay_days: {}
 
 events:
+  - id: royal_maid_2026_11_26
+    kind: royal_maid
+    name: 王宫女仆的日常
+    source: '11月26日两服活动公告确认开放；国际服简中实机15:34时显示剩余20天19小时25分，领取页端点按12月17日11:00记录。活动积分持续累计，点击一次可领取当前满足条件的全部奖励。自动领取仅适用于国际服简中。'
+    start: '2026-11-26T11:00:00+08:00'
+    end: '2026-12-17T11:00:00+08:00'
+    values:
+      stamina_points: 1
+      arena_points: 80
+      spectrum_core_points: 160
+      reward_tiers: '50,100,150,200,250,300,350,400'
+
   - id: carrot_reward_2026_11_12
     kind: carrot_reward
     name: 一起收集胡萝卜

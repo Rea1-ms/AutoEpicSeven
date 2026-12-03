@@ -203,6 +203,7 @@ class GeneratedConfig:
     LimitedActivity_GetDetectiveSearch = True
     LimitedActivity_GetEpicPathDailyReward = True
     LimitedActivity_GetCarrotReward = True
+    LimitedActivity_GetRoyalMaidReward = True
 
     # Group `SpecialActivity`
     SpecialActivity_GetAlenciaDailyReward = True

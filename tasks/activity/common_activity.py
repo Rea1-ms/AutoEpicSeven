@@ -6,10 +6,12 @@ from tasks.activity.assets.assets_activity_completion_record import (
     COMPLETION_RECORD_CHECK,
 )
 from tasks.activity.assets.assets_activity_epic_path import EPIC_PATH_CHECK
+from tasks.activity.assets.assets_activity_royal_maid import ROYAL_MAID_CHECK
 from tasks.activity.assets.assets_activity_special_26_10_19 import SUPPORT_GATE_CHECK
 from tasks.activity.completion_record import CompletionRecord
 from tasks.activity.epic_path import EpicPath
 from tasks.activity.navigation import ActivityNavigationMixin
+from tasks.activity.royal_maid import ROYAL_MAID_TITLE, RoyalMaid
 from tasks.activity.support_reward import SupportReward
 from tasks.base.page import page_common_activity
 from tasks.base.ui import UI
@@ -22,6 +24,7 @@ class CommonActivityBatch(ActivityNavigationMixin, UI):
         "support_reward": ("应援任务", SUPPORT_GATE_CHECK, SupportReward),
         "completion_record": ("完成记录", COMPLETION_RECORD_CHECK, CompletionRecord),
         "epic_path": ("史诗之路", EPIC_PATH_CHECK, EpicPath),
+        "royal_maid": (ROYAL_MAID_TITLE, ROYAL_MAID_CHECK, RoyalMaid),
     }
 
     def run(self, activities) -> bool:

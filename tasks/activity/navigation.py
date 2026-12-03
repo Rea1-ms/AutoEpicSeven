@@ -7,6 +7,7 @@ from tasks.activity.assets.assets_activity_completion_record import (
     COMPLETION_RECORD_CHECK,
 )
 from tasks.activity.assets.assets_activity_epic_path import EPIC_PATH_CHECK
+from tasks.activity.assets.assets_activity_royal_maid import ROYAL_MAID_CHECK
 from tasks.activity.assets.assets_activity_special_26_10_19 import SUPPORT_GATE_CHECK
 from tasks.base.page import page_common_activity
 
@@ -15,7 +16,7 @@ class ActivityNavigationMixin:
     ACTIVITY_NAVIGATION_TIMEOUT_SECONDS = 60
     ACTIVITY_SCROLL_UP_LIMIT = 4
     ACTIVITY_SCROLL_DOWN_LIMIT = 8
-    FULL_PAGE_MARKERS = (SUPPORT_GATE_CHECK, COMPLETION_RECORD_CHECK, EPIC_PATH_CHECK)
+    FULL_PAGE_MARKERS = (SUPPORT_GATE_CHECK, COMPLETION_RECORD_CHECK, EPIC_PATH_CHECK, ROYAL_MAID_CHECK)
 
     @staticmethod
     def _activity_text(text: str) -> str:

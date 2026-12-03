@@ -3,6 +3,107 @@
   "source_root": "ignored test/ in main checkout",
   "files": [
     {
+      "source": "tests/activity/test_royal_maid.py",
+      "business": "王宫女仆活动奖励",
+      "status": "已迁移",
+      "reason": "本工作树新增活动领取回归",
+      "cases": [
+        {
+          "id": "tests.activity.test_royal_maid.RoyalMaidTests.test_claim_once_and_confirm_all_eleven_receipts",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "royal-maid-claim-ready",
+            "royal-maid-claim-received"
+          ],
+          "status": "已纳入",
+          "reason": "验证一次领取和逐项到账、部分领取、禁止兑换及调度范围"
+        },
+        {
+          "id": "tests.activity.test_royal_maid.RoyalMaidTests.test_already_received_finishes_without_clicking",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "royal-maid-claim-received"
+          ],
+          "status": "已纳入",
+          "reason": "验证一次领取和逐项到账、部分领取、禁止兑换及调度范围"
+        },
+        {
+          "id": "tests.activity.test_royal_maid.RoyalMaidTests.test_partial_rewards_skip_received_and_leave_unearned_slots_alone",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "royal-maid-claim-ready",
+            "royal-maid-claim-received"
+          ],
+          "status": "已纳入",
+          "reason": "验证一次领取和逐项到账、部分领取、禁止兑换及调度范围"
+        },
+        {
+          "id": "tests.activity.test_royal_maid.RoyalMaidTests.test_missing_earned_receipt_never_clicks_a_second_slot",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "royal-maid-claim-ready",
+            "royal-maid-claim-received"
+          ],
+          "status": "已纳入",
+          "reason": "验证一次领取和逐项到账、部分领取、禁止兑换及调度范围"
+        },
+        {
+          "id": "tests.activity.test_royal_maid.RoyalMaidTests.test_dropped_claim_can_retry_same_slot",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "royal-maid-claim-ready",
+            "royal-maid-claim-received"
+          ],
+          "status": "已纳入",
+          "reason": "验证一次领取和逐项到账、部分领取、禁止兑换及调度范围"
+        },
+        {
+          "id": "tests.activity.test_royal_maid.RoyalMaidTests.test_already_received_notice_then_verify",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "royal-maid-reward-notice",
+            "royal-maid-claim-received"
+          ],
+          "status": "已纳入",
+          "reason": "验证一次领取和逐项到账、部分领取、禁止兑换及调度范围"
+        },
+        {
+          "id": "tests.activity.test_royal_maid.RoyalMaidTests.test_exchange_page_is_never_clicked",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "royal-maid-exchange-page"
+          ],
+          "status": "已纳入",
+          "reason": "验证一次领取和逐项到账、部分领取、禁止兑换及调度范围"
+        },
+        {
+          "id": "tests.activity.test_royal_maid.RoyalMaidTests.test_calendar_scope_and_battle_recheck_use_the_saved_option",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "royal-maid-claim-received"
+          ],
+          "status": "已纳入",
+          "reason": "验证一次领取和逐项到账、部分领取、禁止兑换及调度范围"
+        }
+      ]
+    },
+    {
       "source": "tests/core/test_resource_bar_partial.py",
       "business": "��Դ��������ȡ",
       "status": "����",

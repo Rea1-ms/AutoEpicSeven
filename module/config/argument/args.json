@@ -1427,6 +1427,10 @@
       "GetCarrotReward": {
         "type": "checkbox",
         "value": true
+      },
+      "GetRoyalMaidReward": {
+        "type": "checkbox",
+        "value": true
       }
     }
   },

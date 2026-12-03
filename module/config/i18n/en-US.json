@@ -1135,6 +1135,10 @@
     "GetCarrotReward": {
       "name": "Claim daily carrot rewards",
       "help": "Global Chinese only: claim earned 200/400/600/800 tiers in Collect Carrots Together. Recheck after combat or arena until all four tiers are received. Do not farm points or claim the cake-page server rewards."
+    },
+    "GetRoyalMaidReward": {
+      "name": "Claim Royal Maid event rewards",
+      "help": "Global Chinese UI only. Claim all earned point rewards at once and recheck after combat or arena."
     }
   },
   "SpecialActivity": {

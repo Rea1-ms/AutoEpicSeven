@@ -83,7 +83,8 @@ class MigrationTests(unittest.TestCase):
                     self.assertEqual(result[task]['Scheduler']['Command'], task)
                 self.assertEqual(result['LimitedActivity']['LimitedActivity'], {
                     'GetFreeGacha': True, 'GetMeirinReward': True, 'GetSupportReward': True, 'GetCompletionRecord': True,
-                    'GetDetectiveSearch': True, 'GetEpicPathDailyReward': True, 'GetCarrotReward': True})
+                    'GetDetectiveSearch': True, 'GetEpicPathDailyReward': True, 'GetCarrotReward': True,
+                    'GetRoyalMaidReward': True})
                 self.assertEqual(result['SpecialActivity']['SpecialActivity'], {
                     'BuyHucheMysticMedals': True, 'GetAlenciaDailyReward': True})
                 self.assertEqual(result['SpecialActivity']['ActivityRuntime']['CheckedEvents'],
@@ -95,14 +96,16 @@ class MigrationTests(unittest.TestCase):
         old['LimitedActivity'] = {
             'Scheduler': {'Enable': False, 'NextRun': '2026-09-24 03:00:00', 'ServerUpdate': '03:00'},
             'LimitedActivity': {'GetFreeGacha': False, 'GetE7wcBattleGateReward': True,
-                                'GetKoharuRaffleReward': False, 'GetMeirinReward': False}}
+                                'GetKoharuRaffleReward': False, 'GetMeirinReward': False,
+                                'GetRoyalMaidReward': False}}
         result = ConfigUpdater().config_update(old)['LimitedActivity']
         self.assertFalse(result['Scheduler']['Enable'])
         self.assertEqual(result['Scheduler']['NextRun'], datetime(2026, 9, 24, 3))
         # ServerUpdate is hidden and follows the existing schema/server override.
         self.assertEqual(result['Scheduler']['ServerUpdate'], '02:00')
         self.assertEqual(result['LimitedActivity'], {'GetFreeGacha': False, 'GetMeirinReward': False, 'GetSupportReward': True, 'GetCompletionRecord': True,
-                    'GetDetectiveSearch': True, 'GetEpicPathDailyReward': True, 'GetCarrotReward': True})
+                    'GetDetectiveSearch': True, 'GetEpicPathDailyReward': True, 'GetCarrotReward': True,
+                    'GetRoyalMaidReward': False})
 
     def test_fresh_profile_does_not_enable_tasks_or_spending(self):
         result = ConfigUpdater().config_update({})
@@ -204,14 +207,14 @@ class SchedulingTests(unittest.TestCase):
         limited = calendar.active_activities(self.config, SPLIT_NOW, task='LimitedActivity')
         special = calendar.active_activities(self.config, SPLIT_NOW, task='SpecialActivity')
         self.assertEqual({e.mode for e in limited}, {
-            'support_reward', 'completion_record', 'epic_path',
+            'support_reward', 'completion_record', 'epic_path', 'royal_maid',
         })
         self.assertEqual({e.mode for e in special}, {'alencia_handbook'})
         self.assertEqual(set(limited) | set(special), set(self.events))
 
     def test_opening_and_refresh_are_scoped_to_own_task(self):
         launch = SPLIT_NOW + timedelta(hours=2)
-        future = calendar.ActivityWindow('next_common', 'Next', 'epic_path', 'OVERSEA', launch,
+        future = calendar.ActivityWindow('next_common', 'Next', 'royal_maid', 'OVERSEA', launch,
                                          launch + timedelta(days=1))
         with patch.object(calendar, 'load_calendar', return_value=(*self.events, future)), patch.object(
                 scheduling, 'aware_time', return_value=SPLIT_NOW), patch.object(self.config, 'task_delay') as delay:

@@ -305,7 +305,8 @@
       "GetCompletionRecord": true,
       "GetDetectiveSearch": true,
       "GetEpicPathDailyReward": true,
-      "GetCarrotReward": true
+      "GetCarrotReward": true,
+      "GetRoyalMaidReward": true
     }
   },
   "SpecialActivity": {

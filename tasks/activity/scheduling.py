@@ -140,7 +140,7 @@ def should_schedule_after_battle(config, *, task="LimitedActivity", arena=False)
         return False
 
     for event in active_activities(config, task=task):
-        if event.mode in ("epic_path", "alencia_handbook"):
+        if event.mode in ("epic_path", "alencia_handbook", "royal_maid"):
             # An empty reward queue is not daily completion. The claim flow
             # only writes this event/server record after ALL_TASK_DONE, so
             # later battles can request another check without waking retired
@@ -151,6 +151,7 @@ def should_schedule_after_battle(config, *, task="LimitedActivity", arena=False)
             option = {
                 "epic_path": "GetEpicPathDailyReward",
                 "alencia_handbook": "GetAlenciaDailyReward",
+                "royal_maid": "GetRoyalMaidReward",
             }[event.mode]
             enabled = config.cross_get(
                 f"{task}.{task}.{option}",

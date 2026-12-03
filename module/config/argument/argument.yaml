@@ -419,6 +419,7 @@ LimitedActivity:
   GetDetectiveSearch: true
   GetEpicPathDailyReward: true
   GetCarrotReward: true
+  GetRoyalMaidReward: true
 
 SpecialActivity:
   GetAlenciaDailyReward: true

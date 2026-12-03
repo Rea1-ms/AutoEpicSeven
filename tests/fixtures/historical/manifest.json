@@ -1,6 +1,99 @@
 {
   "version": 1,
   "fixtures": {
+    "royal-maid-claim-ready": {
+      "path": "tests/fixtures/historical/global_cn/royal_maid_2026_11_26/royal-maid-claim-ready.png",
+      "sha256": "0ebcd8f0a73efe015846ad97fdd95a6dde82acd49bb13f00b93d8ae8bba0315c",
+      "source_sha256": "9c4fb2d8b34a525b674dbce3ceb4b2f2d021a8d89db0f3504d53102a79c3278f",
+      "server": "global_cn",
+      "scene": "eleven-rewards-available",
+      "event_id": "royal_maid_2026_11_26",
+      "source": "2026-11-26 international Chinese emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_royal_maid.RoyalMaidTests.test_claim_once_and_confirm_all_eleven_receipts",
+        "tests.activity.test_royal_maid.RoyalMaidTests.test_partial_rewards_skip_received_and_leave_unearned_slots_alone",
+        "tests.activity.test_royal_maid.RoyalMaidTests.test_missing_earned_receipt_never_clicks_a_second_slot",
+        "tests.activity.test_royal_maid.RoyalMaidTests.test_dropped_claim_can_retry_same_slot"
+      ]
+    },
+    "royal-maid-claim-received": {
+      "path": "tests/fixtures/historical/global_cn/royal_maid_2026_11_26/royal-maid-claim-received.png",
+      "sha256": "12cb813b6a8d1036d9d9e3211e632e5bd9985f3e10b663821394c9e7c0fb7043",
+      "source_sha256": "edf6e4968c9ae6c159c44dfb8fe0bb1cff1cb21bdc9a494ff99cf5d121c52bc3",
+      "server": "global_cn",
+      "scene": "eleven-rewards-received",
+      "event_id": "royal_maid_2026_11_26",
+      "source": "2026-11-26 international Chinese emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_royal_maid.RoyalMaidTests.test_claim_once_and_confirm_all_eleven_receipts",
+        "tests.activity.test_royal_maid.RoyalMaidTests.test_already_received_finishes_without_clicking",
+        "tests.activity.test_royal_maid.RoyalMaidTests.test_partial_rewards_skip_received_and_leave_unearned_slots_alone",
+        "tests.activity.test_royal_maid.RoyalMaidTests.test_missing_earned_receipt_never_clicks_a_second_slot",
+        "tests.activity.test_royal_maid.RoyalMaidTests.test_dropped_claim_can_retry_same_slot",
+        "tests.activity.test_royal_maid.RoyalMaidTests.test_already_received_notice_then_verify",
+        "tests.activity.test_royal_maid.RoyalMaidTests.test_calendar_scope_and_battle_recheck_use_the_saved_option"
+      ]
+    },
+    "royal-maid-reward-notice": {
+      "path": "tests/fixtures/historical/global_cn/royal_maid_2026_11_26/royal-maid-reward-notice.png",
+      "sha256": "a193797b9794eb65fb1e4cde14a546e37e83edb50f00dff2b784d250e4af3483",
+      "source_sha256": "c9d4846c16de5ab8d888acbd53ea467893758fdb3d04e0aca8ee3372e5d5f489",
+      "server": "global_cn",
+      "scene": "already-received-notice",
+      "event_id": "royal_maid_2026_11_26",
+      "source": "2026-11-26 international Chinese emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_royal_maid.RoyalMaidTests.test_already_received_notice_then_verify"
+      ]
+    },
+    "royal-maid-exchange-page": {
+      "path": "tests/fixtures/historical/global_cn/royal_maid_2026_11_26/royal-maid-exchange-page.png",
+      "sha256": "e56953f02261c12639b344fb7a43aad49abc74863519daa48d128d61bd5b842d",
+      "source_sha256": "9c35eb626af63322232f7775cde393260197efa52c3f2f9df2dc3c691e13e516",
+      "server": "global_cn",
+      "scene": "unrelated-exchange",
+      "event_id": "royal_maid_2026_11_26",
+      "source": "2026-11-26 international Chinese emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_royal_maid.RoyalMaidTests.test_exchange_page_is_never_clicked"
+      ]
+    },
     "gear-start-available": {
       "path": "tests/fixtures/historical/global_cn/repeat_combat/gear-start-available.png",
       "sha256": "e13642c0b6b83b6f064b0e46b3523b953664be0be807435f81522d65f87a4092",

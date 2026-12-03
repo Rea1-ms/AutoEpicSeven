@@ -12,9 +12,9 @@ from module.game_info.timeline import render_timeline as render_game_timeline
 EVENT_TIMEZONE = INFO_TIMEZONE
 CALENDAR_PATH = INFO_PATH
 DEFAULT_FREE_GACHA_20_ID = "free_gacha_20_2026_08_27"
-SUPPORTED_MODES = ("legacy", "support_reward", "completion_record", "epic_path", "alencia_handbook")
+SUPPORTED_MODES = ("legacy", "support_reward", "completion_record", "epic_path", "alencia_handbook", "royal_maid")
 ACTIVITY_TASK_MODES = {
-    "LimitedActivity": ("support_reward", "completion_record", "epic_path"),
+    "LimitedActivity": ("support_reward", "completion_record", "epic_path", "royal_maid"),
     "SpecialActivity": ("legacy", "alencia_handbook"),
 }
 ACTIVITY_OPTIONS = {
@@ -22,6 +22,7 @@ ACTIVITY_OPTIONS = {
         "support_reward": "LimitedActivity_GetSupportReward",
         "completion_record": "LimitedActivity_GetCompletionRecord",
         "epic_path": "LimitedActivity_GetEpicPathDailyReward",
+        "royal_maid": "LimitedActivity_GetRoyalMaidReward",
     },
     "SpecialActivity": {
         "alencia_handbook": "SpecialActivity_GetAlenciaDailyReward",
@@ -89,7 +90,8 @@ def _server_windows(config, *, assets_lang: str | None = None) -> tuple[Activity
         window for window in load_calendar()
         if window.server_family == family
         and (window.mode not in ("support_reward",
-                                "completion_record", "epic_path", "alencia_handbook")
+                                "completion_record", "epic_path", "alencia_handbook",
+                                "royal_maid")
              or family == server.SERVER_FAMILY_OVERSEA)
     )
 
