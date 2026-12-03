@@ -320,6 +320,7 @@ class KnightsShopMixin:
         for currency, icon in BALANCE_ICONS.items():
             hits = self._shop_matches(icon, SHOP_BALANCE_SEARCH.area)
             if len(hits) != 1:
+                logger.attr('GuildShopBalance', f'expected one {icon.name}, found {len(hits)}')
                 return None
             positions.append((currency, hits[0].area))
         if not all(left[1][2] < right[1][0] for left, right in zip(positions, positions[1:])):

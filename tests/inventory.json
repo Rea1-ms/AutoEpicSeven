@@ -7455,6 +7455,18 @@
       "reason": "每周、每月购买数量及价格区域识别",
       "cases": [
         {
+          "id": "tests.knights.test_shop.CapturedShopTests.test_molagora_balance_requires_one_crest_icon",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "Scrcpy-20261201-115431-120"
+          ],
+          "capture_server": "global_cn",
+          "status": "已纳入",
+          "reason": "魔罗戈拉满库存时读取三种余额，红色货币图标缺失或重复时停止读取余额。"
+        },
+        {
           "id": "tests.knights.test_shop.CapturedShopTests.test_mystic_single_stock_keeps_complete_counter_at_scroll_offset",
           "category": "截图识别",
           "requires_device": false,
@@ -8111,9 +8123,12 @@
           "category": "流程回放",
           "requires_device": false,
           "has_automatic_assertion": true,
-          "fixtures": [],
+          "fixtures": [
+            "Scrcpy-20261201-115431-120",
+            "20261003-110314-759"
+          ],
           "status": "已纳入",
-          "reason": "骑士团商店离线回归；回放使用明确模拟帧，不连接设备或读取账号配置"
+          "reason": "实图确认余额、魔罗戈拉价格按钮和历史售罄库存，模拟选择数量、两次确认及库存延迟。"
         },
         {
           "id": "tests.knights.test_shop.ShopReplayTests.test_final_confirmation_replay_uses_captured_pixels_and_real_validation",
