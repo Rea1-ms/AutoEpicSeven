@@ -7,6 +7,70 @@
       "published_at": "2026-12-02T20:00:01+08:00",
       "starts_at": "2026-12-02T18:30:00+08:00",
       "expires_at": "2027-02-11T10:59:00+08:00"
+    },
+    {
+      "code": "26ZGSXSQD",
+      "server": "CN",
+      "source": "https://www.taptap.cn/moment/877270732365629752",
+      "published_at": "2026-12-02T19:20:41+08:00",
+      "expires_at": "2026-12-31T23:59:00+08:00",
+      "rewards": "行动力×500、金币×500,000、传说强化石选择箱×5"
+    },
+    {
+      "code": "ECLFINAL4",
+      "server": "CN",
+      "source": "https://www.taptap.cn/moment/877270732365629752",
+      "published_at": "2026-12-02T19:20:41+08:00",
+      "expires_at": "2026-12-31T23:59:00+08:00",
+      "rewards": "上级神器强化石×3、传说强化石选择箱×3"
+    },
+    {
+      "code": "ECLTTSROUND1",
+      "server": "CN",
+      "source": "https://www.taptap.cn/moment/874723541004584440",
+      "published_at": "2026-11-25T18:39:03+08:00",
+      "expires_at": "2026-12-31T23:59:00+08:00",
+      "rewards": "行动力×500、金币×500,000、传说强化石选择箱×5"
+    },
+    {
+      "code": "TNLXYLN",
+      "server": "CN",
+      "source": "https://www.taptap.cn/moment/874723541004584440",
+      "published_at": "2026-11-25T18:39:03+08:00",
+      "expires_at": "2026-12-31T23:59:00+08:00",
+      "rewards": "新月露娜兔女郎表情"
+    },
+    {
+      "code": "TTSSTART2026",
+      "server": "CN",
+      "source": "https://www.taptap.cn/moment/874723541004584440",
+      "published_at": "2026-11-25T18:39:03+08:00",
+      "expires_at": "2026-12-31T23:59:00+08:00",
+      "rewards": "4~5★英雄召唤券×3、魔罗戈拉×6"
+    },
+    {
+      "code": "11122ECLTTS",
+      "server": "CN",
+      "source": "https://www.taptap.cn/moment/874723541004584440",
+      "published_at": "2026-11-25T18:39:03+08:00",
+      "expires_at": "2026-12-31T23:59:00+08:00",
+      "rewards": "行动力×500、金币×500,000、传说强化石选择箱×5"
+    },
+    {
+      "code": "ECLTTSDAY2",
+      "server": "CN",
+      "source": "https://www.taptap.cn/moment/874723541004584440",
+      "published_at": "2026-11-25T18:39:03+08:00",
+      "expires_at": "2026-12-31T23:59:00+08:00",
+      "rewards": "4~5★神器召唤券×1、传说神器强化石×2"
+    },
+    {
+      "code": "1114GUANSAI",
+      "server": "CN",
+      "source": "https://www.taptap.cn/moment/872531994418875896",
+      "published_at": "2026-11-19T17:30:38+08:00",
+      "expires_at": "2026-12-31T23:59:00+08:00",
+      "rewards": "行动力×500、金币×500,000、上级强化石选择箱×5"
     }
   ]
 }

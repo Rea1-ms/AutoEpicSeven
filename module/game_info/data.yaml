@@ -17,10 +17,59 @@ defaults:
 cn_delay_days: {}
 
 events:
+  - id: year_end_buffs_2026_12_04_kr_asia_jp
+    kind: year_end_buffs_kr_asia_jp
+    name: 年末全增益（韩服、亚洲服、日服）
+    source: 'https://page.onstove.com/epicseven/global/view/14657753；按各服务器重置时间分组。本组公告原文为12月3日18:00至12月7日17:59（协调世界时）；新星服不参加。'
+    oversea_start: '2026-12-04T02:00:00+08:00'
+    oversea_end: '2026-12-08T01:59:00+08:00'
+
+  - id: year_end_buffs_2026_12_04_europe
+    kind: year_end_buffs_europe
+    name: 年末全增益（欧洲服）
+    source: 'https://page.onstove.com/epicseven/global/view/14657753；按各服务器重置时间分组。本组公告原文为12月4日03:00至12月8日02:59（协调世界时）；新星服不参加。'
+    oversea_start: '2026-12-04T11:00:00+08:00'
+    oversea_end: '2026-12-08T10:59:00+08:00'
+
+  - id: year_end_buffs_2026_12_04_global
+    kind: year_end_buffs_global
+    name: 年末全增益（全球服）
+    source: 'https://page.onstove.com/epicseven/global/view/14657753；按各服务器重置时间分组。本组公告原文为12月4日10:00至12月8日09:59（协调世界时）；新星服不参加。'
+    oversea_start: '2026-12-04T18:00:00+08:00'
+    oversea_end: '2026-12-08T17:59:00+08:00'
+
+  - id: ecl_champion_prediction_2026_12_03
+    kind: ecl_champion_prediction
+    name: 挑战者联赛冠军预测
+    source: 'https://www.taptap.cn/moment/872530065030646705；国服赛事系列活动公告，冠军预测开放时间。争冠赛于12月5日开启，见 https://www.taptap.cn/moment/877270732365629752。'
+    cn_start: '2026-12-03T11:00:00+08:00'
+    cn_end: '2026-12-05T12:00:00+08:00'
+
+  - id: ecl_champion_prediction_reward_2026_12_07
+    kind: ecl_champion_prediction_reward
+    name: 挑战者联赛冠军预测领奖
+    source: 'https://www.taptap.cn/moment/872530065030646705；国服冠军预测于12月7日12:00开放领奖，预测页面于12月17日11:00关闭。'
+    cn_start: '2026-12-07T12:00:00+08:00'
+    cn_end: '2026-12-17T11:00:00+08:00'
+
+  - id: catalyst_search_2026_11_26
+    kind: catalyst_search
+    name: 紧急任务！搜索催化剂
+    source: '国际服 https://page.onstove.com/epicseven/global/view/14638258 与国服 https://www.taptap.cn/moment/872195958945877703 公布相同时间。活动结束时兑换同步关闭，剩余探查遗迹硬币清除。'
+    start: '2026-11-26T11:00:00+08:00'
+    end: '2026-12-03T10:59:00+08:00'
+
+  - id: dirge_of_the_end_rewind_2026_11_19
+    kind: dirge_of_the_end_rewind
+    name: 终焉的挽歌支援活动
+    source: 'https://page.onstove.com/epicseven/global/view/14638347；国际服11月19日维护后开放，维护完成公告 https://page.onstove.com/epicseven/global/view/14635223 确认为当日北京时间17:30。国服 https://www.taptap.cn/moment/872195958945877703 同样公告维护后开、12月17日10:59结束，国服维护实际完成时刻待核实。'
+    oversea_start: '2026-11-19T17:30:00+08:00'
+    oversea_end: '2026-12-17T10:59:00+08:00'
+
   - id: royal_maid_2026_11_26
     kind: royal_maid
     name: 王宫女仆的日常
-    source: '11月26日两服活动公告确认开放；国际服简中实机15:34时显示剩余20天19小时25分，领取页端点按12月17日11:00记录。活动积分持续累计，点击一次可领取当前满足条件的全部奖励。自动领取仅适用于国际服简中。'
+    source: '国际服 https://page.onstove.com/epicseven/global/view/14638262 与国服 https://www.taptap.cn/moment/872195958945877703 公布11月26日11:00开始，活动任务于12月17日各服重置时结束，兑换在12月17日10:59结束。国际服公告列出每日重置为韩服、亚洲服、日服02:00，欧洲服11:00，全球服18:00（北京时间）。现有领取页端点保留国际服简中实机11月26日15:34的倒计时记录（剩20天19小时25分，按12月17日11:00计算），各服领取页端点待核实。每日最多400点、未使用的点数随重置消失，活动达成度持续累计。实机确认点击一次可领当前达标奖励，自动领取仅适用于国际服简中。'
     start: '2026-11-26T11:00:00+08:00'
     end: '2026-12-17T11:00:00+08:00'
     values:
