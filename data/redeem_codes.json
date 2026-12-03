@@ -1,3 +1,12 @@
 {
-  "codes": []
+  "codes": [
+    {
+      "code": "E7_12PSYKE10",
+      "server": "OVERSEA",
+      "source": "https://page.onstove.com/epicseven/global/view/14660637",
+      "published_at": "2026-12-02T20:00:01+08:00",
+      "starts_at": "2026-12-02T18:30:00+08:00",
+      "expires_at": "2027-02-11T10:59:00+08:00"
+    }
+  ]
 }
