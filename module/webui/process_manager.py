@@ -8,6 +8,7 @@ from typing import Dict, List, Union
 import inflection
 from rich.console import Console, ConsoleRenderable
 
+from module.execution_progress import DETAILED_TOOLS, run_tool_with_progress
 from module.logger import logger, set_file_logger, set_func_logger
 from module.webui.fake import get_config_mod, mod_instance
 from module.webui.setting import State
@@ -169,7 +170,10 @@ class ProcessManager:
                     AzurLaneAutoScript.stop_event = e
                 AutoEpicSeven(config_name=config_name).loop()
             elif (tool_runner := get_tool_runner(func)) is not None:
-                tool_runner(config_name)
+                if func in DETAILED_TOOLS:
+                    run_tool_with_progress(config_name, func, tool_runner)
+                else:
+                    tool_runner(config_name)
             elif func in get_available_func():
                 from aes import AutoEpicSeven
 

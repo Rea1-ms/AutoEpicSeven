@@ -7,6 +7,7 @@ from module.base.button import ClickButton
 from module.base.timer import Timer
 import module.config.server as server
 from module.exception import RequestHumanTakeover
+from module.execution_progress import report_task_progress
 from module.logger import logger
 from tasks.base.ui import UI
 from tasks.base.assets.assets_base_popup import NETWORK_ERROR_ABNORMAL, TOUCH_TO_CLOSE
@@ -144,6 +145,7 @@ class DimensionalExploration(StartingStrategyMixin, RestMixin, EventHealthMixin,
             "settlement_seen": self.progress.settlement_seen, "finished": finished,
             "starlight_total": self.progress.starlight_total, "last_starlight": self.progress.last_starlight,
         }
+        report_task_progress('DimensionalExploration', runs=(self.progress.completed, self.target))
 
     def run(self):
         """Run a manual batch and finish after the last settlement.
@@ -154,7 +156,7 @@ class DimensionalExploration(StartingStrategyMixin, RestMixin, EventHealthMixin,
         """
         if not server.is_oversea_server(self.config.Emulator_PackageName) or server.lang != "global_cn":
             logger.info("Dimensional exploration currently supports the global Chinese client only.")
-            return
+            return False
         self.validate_upgrade_priority()
         self.target = int(self.config.DimensionalExploration_RunCount)
         if not 1 <= self.target <= 999:
@@ -193,6 +195,7 @@ class DimensionalExploration(StartingStrategyMixin, RestMixin, EventHealthMixin,
         self.ui_goto_main()
         self.save_progress(finished=True)
         logger.info(f"Exploration batch complete: {self.progress.completed}/{self.target} runs, total starlight {self.progress.starlight_total}.")
+        return True
 
     def explore(self, skip_first_screenshot=True):
         """Keep subpages in this loop so every action is confirmed by a new frame.

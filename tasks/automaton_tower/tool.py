@@ -3,7 +3,7 @@
 from module.config.config import AzurLaneConfig
 
 
-def run_tool(config_name: str) -> None:
+def run_tool(config_name: str) -> bool:
     """Run the tower from Tools without entering the main scheduler."""
     config = AzurLaneConfig(config_name, task="AutomatonTower")
 
@@ -16,4 +16,4 @@ def run_tool(config_name: str) -> None:
     # instead of the default server selected during module import.
     from tasks.automaton_tower.automaton_tower import AutomatonTower
 
-    AutomatonTower(config=config, device=device, task="AutomatonTower").run()
+    return AutomatonTower(config=config, device=device, task="AutomatonTower").run()

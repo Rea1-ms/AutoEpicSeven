@@ -1,4 +1,3 @@
-import sys
 import threading
 import time
 from datetime import datetime, timedelta
@@ -10,7 +9,11 @@ from module.base.decorator import del_cached_property
 from module.config.config import AzurLaneConfig, TaskEnd
 from module.config.deep import deep_get, deep_set
 from module.exception import *
-from module.execution_progress import ExecutionProgress
+from module.execution_progress import (
+    ExecutionProgress,
+    capture_task_progress,
+    standalone_state,
+)
 from module.logger import logger, save_error_log
 from module.notify import handle_notify
 
@@ -79,16 +82,18 @@ class AzurLaneAutoScript:
     def run(self, command):
         progress = getattr(self, 'execution_progress', None)
         standalone = progress is not None and not getattr(self, '_scheduler_active', False)
+        task = inflection.camelize(command)
         success = False
         if standalone:
             # A direct command is one work unit; scheduler helper actions during
             # idle handling must not start independent batches or notifications.
             self.execution_progress = progress = ExecutionProgress(self.config_name)
-            progress.start_task(inflection.camelize(command))
+            progress.start_task(task, standalone=True)
         try:
             self.device.screenshot()
             self.device.screenshot_tracking.clear()
-            self.__getattribute__(command)()
+            with capture_task_progress(progress, task):
+                self.__getattribute__(command)()
             success = True
             return True
         except TaskEnd:
@@ -168,13 +173,8 @@ class AzurLaneAutoScript:
             exit(1)
         finally:
             if standalone:
-                progress.finish_task(inflection.camelize(command), success)
-                error = sys.exc_info()[1]
-                stopped = isinstance(error, KeyboardInterrupt) or (
-                    isinstance(error, SystemExit) and error.code in (None, 0)
-                )
-                state = 'stopped' if stopped else ('completed' if success else 'error')
-                progress.stop(state)
+                progress.finish_task(task, success)
+                progress.stop(standalone_state(success))
 
     def save_error_log(self):
         """

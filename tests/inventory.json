@@ -22553,6 +22553,15 @@
           "reason": "任务调度计数、进程状态与通知隔离；不连接设备或发送真实通知"
         },
         {
+          "id": "tests.core.test_runtime_events.RuntimeEventsTests.test_task_details_upgrade_the_existing_progress_table",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "旧进度库升级保留原记录，新细项能够跨进程读取并随任务切换或进程退出清除"
+        },
+        {
           "id": "tests.core.test_runtime_events.RuntimeEventsTests.test_desktop_priority_and_concurrent_consumption_deliver_exactly_once",
           "category": "规则",
           "requires_device": false,
@@ -22802,6 +22811,24 @@
           "fixtures": [],
           "status": "已纳入",
           "reason": "任务调度计数、进程状态与通知隔离；不连接设备或发送真实通知"
+        },
+        {
+          "id": "tests.core.test_execution_progress.SchedulerProgressIntegrationTests.test_task_details_are_scoped_to_the_current_command",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "细项只由当前任务上报，保持调度计数，重复值与其他任务的上报不串入"
+        },
+        {
+          "id": "tests.core.test_execution_progress.SchedulerProgressIntegrationTests.test_custom_tool_keeps_last_detail_when_it_stops_early",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "独立月塔入口提前停止后保留最后确认的楼层"
         },
         {
           "id": "tests.core.test_execution_progress.SchedulerProgressIntegrationTests.test_standalone_fatal_error_and_keyboard_interrupt_do_not_claim_completion",

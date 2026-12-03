@@ -12,6 +12,7 @@ from module.base.button import ClickButton
 from module.base.timer import Timer
 from module.config import server
 from module.exception import RequestHumanTakeover
+from module.execution_progress import report_task_progress
 from module.logger import logger
 from tasks.automaton_tower.assets.assets_automaton_tower import (
     AUTOMATON_TOWER_BATTLE_START,
@@ -192,6 +193,7 @@ class AutomatonTower(AutomatonTowerEntry):
         if floor > 0:
             self.current_floor = floor
             logger.attr("AutomatonTowerFloor", floor)
+            report_task_progress('AutomatonTower', floor=(floor, None))
             return floor
 
         self.current_floor = None

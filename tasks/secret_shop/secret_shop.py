@@ -27,6 +27,7 @@ from module.base.button import ClickButton
 from module.base.timer import Timer
 from module.base.utils import color_similar, get_color
 from module.exception import GameStuckError, RequestHumanTakeover
+from module.execution_progress import report_task_progress
 from module.logger import logger
 from module.ocr.ocr import Duration, OcrWhiteLetterOnComplexBackground
 from tasks.base.popup import PopupHandler
@@ -491,10 +492,10 @@ class SecretShop(ResourceBarMixin, PopupHandler):
         return self.buy_covenant if kind == 'covenant' else self.buy_mystic
 
     def _purchase_goals(self):
-        return [(bought, target) for enabled, bought, target in (
-            (self.buy_covenant, self.covenant_bought, self.target_covenant),
-            (self.buy_mystic, self.mystic_bought, self.target_mystic),
-        ) if enabled and target > 0]
+        return {kind: (bought, target) for kind, enabled, bought, target in (
+            ('covenant', self.buy_covenant, self.covenant_bought, self.target_covenant),
+            ('mystic', self.buy_mystic, self.mystic_bought, self.target_mystic),
+        ) if enabled and target > 0}
 
     def _goal_complete(self):
         if self.completion_mode == 'PurchaseCount':
@@ -502,7 +503,7 @@ class SecretShop(ResourceBarMixin, PopupHandler):
             # Zero means "not an exit goal", not "do not buy". An empty goal
             # set is invalid, rather than vacuously complete; run() rejects it
             # before navigation so this mode can never refresh without a goal.
-            return bool(goals) and all(bought >= target for bought, target in goals)
+            return bool(goals) and all(bought >= target for bought, target in goals.values())
         return not any(self._needs_item(kind) for kind in ITEM_GOLD_COST)
 
     def _goal_signature(self):
@@ -515,6 +516,14 @@ class SecretShop(ResourceBarMixin, PopupHandler):
                 'goal': self._goal_signature(), 'covenant': self.covenant_bought,
                 'mystic': self.mystic_bought, 'refresh': self.refresh_count,
             }
+            report_task_progress('SecretShop', **self._purchase_goals())
+        elif not self.only_free:
+            report_task_progress('SecretShop', refreshes=(self.refresh_count, self.max_refresh or None))
+        else:
+            purchases = {kind: (bought, None) for kind, bought in (
+                ('covenant', self.covenant_bought), ('mystic', self.mystic_bought),
+            ) if self._needs_item(kind)}
+            report_task_progress('SecretShop', **purchases)
 
     def handle_network_error(self, interval=5):
         if self.appear(NETWORK_ERROR_DISCONNECT):
@@ -764,7 +773,7 @@ class SecretShop(ResourceBarMixin, PopupHandler):
                 self.covenant_bought = session.get('covenant', 0)
                 self.mystic_bought = session.get('mystic', 0)
                 self.refresh_count = session.get('refresh', 0)
-            self._save_progress()
+        self._save_progress()
         logger.hr('Secret Shop Bookmark Farming', level=1)
         logger.info(f'Secret shop goal: mode={self.completion_mode}, refresh={self.max_refresh}, '
                     f'covenant={self.target_covenant}, mystic={self.target_mystic}; free only: {self.only_free}')

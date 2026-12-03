@@ -68,6 +68,49 @@ test('real progress updates title and header; waiting restores title and page re
     runtime.stop();
 });
 
+test('standalone tools show a percentage only when their own total is known', () => {
+    const {win, runtime, ready, sent} = fakeWindow({electron: true});
+    ready();
+    const tool = {...running, completed: 0, total: 1, task: 'AutomatonTower', task_label: '欧多马顿塔'};
+    const status = () => win.document.getElementById('aes-runtime-progress').textContent;
+    runtime.update({...tool, task_detail: {standalone: true, metrics: {floor: [18, null]}}}, []);
+    assert.equal(win.document.title, '[运行中] AES');
+    assert.equal(status(), '欧多马顿塔 · 第 18 层');
+    assert.equal(sent.at(-1).message.progress.total, null);
+
+    runtime.update({...tool, task: 'Episode', task_label: '剧情推进',
+        task_detail: {standalone: true, metrics: {stages: [5, null]}}}, []);
+    assert.equal(win.document.title, '[运行中] AES');
+    assert.equal(status(), '剧情推进 · 已完成 5 个剧情节点');
+
+    runtime.update({...tool, task: 'DimensionalExploration', task_label: '次元探查',
+        task_detail: {standalone: true, metrics: {runs: [2, 3]}}}, []);
+    assert.equal(win.document.title, '[66%] AES');
+    assert.equal(status(), '次元探查 · 已结算 2/3 轮 (66%)');
+
+    const reroll = {...tool, task: 'EquipmentReroll', task_label: '装备副属性刷新',
+        task_detail: {standalone: true, metrics: {points: [60, 200]}}};
+    runtime.update(reroll, []);
+    assert.equal(win.document.title, '[30%] AES');
+    assert.equal(status(), '装备副属性刷新 · 已消耗 60/200 点 (30%)');
+    assert.equal(sent.at(-1).message.progress.completed, 60);
+    assert.equal(sent.at(-1).message.progress.total, 200);
+    runtime.update({...reroll, state: 'completed'}, []);
+    assert.equal(win.document.title, 'AES');
+    assert.match(status(), /60\/200 点 \(30%\)/);
+    runtime.stop();
+});
+
+test('shop purchase goals appear separately while the batch total stays in the title', () => {
+    const {win, runtime} = fakeWindow();
+    runtime.update({...running, task: 'SecretShop', task_label: '秘密商店',
+        task_detail: {standalone: false, metrics: {covenant: [11, 10], mystic: [1, 2]}}}, []);
+    assert.equal(win.document.title, '[40%] AES');
+    assert.equal(win.document.getElementById('aes-runtime-progress').textContent,
+        '已处理 2/5 项任务 · 秘密商店 · 圣约书签购买 11/10 次 (100%) · 神秘奖牌购买 1/2 次 (50%)');
+    runtime.stop();
+});
+
 test('browser stays unregistered until a direct enable click grants permission; duplicate notices display once', async () => {
     const {win, runtime, controls, notifications} = fakeWindow();
     assert.equal(runtime.clientKind(), null);
