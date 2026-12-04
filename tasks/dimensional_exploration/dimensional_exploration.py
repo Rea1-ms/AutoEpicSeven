@@ -633,7 +633,11 @@ class DimensionalExploration(StartingStrategyMixin, RestMixin, EventHealthMixin,
         name = normalize(vision.text(OCR_BUY_NAME))
         price = vision.number(OCR_BUY_PRICE)
         expected = self._pending_offer
-        if name != normalize(expected.name) or price != expected.price or not self.appear(BUY_CURRENCY):
+        # The English dialog is translucent and the item row behind it can add
+        # a neighbouring shop name to the crop. The selected offer must still
+        # appear in the dialog text and its price must match exactly.
+        name_matches = normalize(expected.name) in name if is_english() else name == normalize(expected.name)
+        if not name_matches or price != expected.price or not self.appear(BUY_CURRENCY):
             self.require_human("Shop confirmation does not match the selected offer; purchase stopped.")
         if self.click_action(BUY_CONFIRM):
             self._purchase_confirmed = True
