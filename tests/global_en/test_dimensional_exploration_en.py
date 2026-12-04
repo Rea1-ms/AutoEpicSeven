@@ -13,8 +13,13 @@ import tasks.base.page  # noqa: F401,E402  (page graph is built at import under 
 server.set_lang('global_en')
 
 from tasks.dimensional_exploration.assets import assets_dimensional_exploration as A  # noqa: E402
+from tasks.dimensional_exploration.assets.assets_dimensional_exploration_navigation import (  # noqa: E402
+    PREVIEW_BOSS,
+)
+from tasks.dungeon.assets.assets_dungeon_episode_story import EPISODE_STORY_SKIP  # noqa: E402
 from tasks.dimensional_exploration.events.sampling import inspect_option  # noqa: E402
 from tasks.dimensional_exploration.policy import name_key, normalize, priorities  # noqa: E402
+from tasks.dimensional_exploration.recognition.vision import ExplorationVision  # noqa: E402
 from tasks.dimensional_exploration.heroes.recruitment import same_hero  # noqa: E402
 from tasks.dimensional_exploration.text import has_term, is_term  # noqa: E402
 
@@ -37,6 +42,15 @@ SCREENS = (
     ('SUPPLY_LOOT', 'de_supply_room', 'de_rest'),
     ('SETTLEMENT_CHECK', 'de_settlement', 'de_victory'),
     ('SETTLEMENT_CLOSE', 'de_settlement', 'de_title'),
+    ('SHOP_CHECK', 'de_shop', 'de_lobby'),
+    ('BUY_CHECK', 'de_buy', 'de_shop'),
+    ('BUY_CONFIRM', 'de_buy', 'de_shop'),
+    ('BUY_CANCEL', 'de_buy', 'de_shop'),
+    ('BUY_CURRENCY', 'de_buy', 'de_shop'),
+    ('REWARD_LEAVE_CHECK', 'de_reward_leave', 'de_shop'),
+    ('REWARD_LEAVE_CONFIRM', 'de_reward_leave', 'de_shop'),
+    ('REWARD_LEAVE_CANCEL', 'de_reward_leave', 'de_shop'),
+    ('REVIVE_CHECK', 'de_revive', 'de_roster_down'),
 )
 
 
@@ -54,6 +68,20 @@ class ScreenTests(unittest.TestCase):
             with self.subTest(asset=name):
                 self.assertTrue(button.match_template(load(shown), similarity=0.8), f'{name} not on {shown}')
                 self.assertFalse(button.match_template(load(absent), similarity=0.8), f'{name} wrongly on {absent}')
+        # Preview titles live in the navigation wrapper module; the boss clear
+        # cutscene reuses the shared story toolbar.
+        for name, button, shown, absent in (
+                ('PREVIEW_BOSS', PREVIEW_BOSS, 'de_boss_preview', 'de_map_preview'),
+                ('STORY_SKIP', EPISODE_STORY_SKIP, 'de_boss_story', 'de_map_preview')):
+            with self.subTest(asset=name):
+                self.assertTrue(button.match_template(load(shown), similarity=0.8), f'{name} not on {shown}')
+                self.assertFalse(button.match_template(load(absent), similarity=0.8), f'{name} wrongly on {absent}')
+        # Dead rows replace the hero name with "Revival Required"; two dead
+        # rows share that label but the full roster must still be readable.
+        health = ExplorationVision(load('de_roster_down')).roster_health()
+        self.assertIsNotNone(health)
+        self.assertEqual(len(health), 4)
+        self.assertEqual(sum(1 for hero in health if has_term(hero.name, 'revival_required')), 2)
 
 
 class WordingTests(unittest.TestCase):
@@ -65,6 +93,8 @@ class WordingTests(unittest.TestCase):
         self.assertTrue(is_term('招募英雄', 'recruit_hero'))
         self.assertTrue(has_term('Knight Recruitment Ticket', 'recruit_hero') is False)
         self.assertTrue(has_term('Sold Out', 'sold_out'))
+        self.assertTrue(is_term('Received', 'claim_done'))
+        self.assertTrue(has_term('Revival Required', 'revival_required'))
 
     def test_hero_names_survive_ocr_decoration(self):
         self.assertTrue(same_hero('* Khawazu *+*', 'Khawazu'))

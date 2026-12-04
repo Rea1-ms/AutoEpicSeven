@@ -31,7 +31,13 @@ PREVIEW_BOSS = ButtonWrapper(
         color=(75, 74, 83),
         button=(943, 102, 1023, 125),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/navigation/PREVIEW_BOSS.png',
+        area=(921, 104, 1048, 123),
+        search=(901, 84, 1068, 143),
+        color=(81, 81, 90),
+        button=(921, 104, 1048, 123),
+    ),
 )
 PREVIEW_ELITE = ButtonWrapper(
     name='PREVIEW_ELITE',

@@ -43,7 +43,13 @@ BUY_CANCEL = ButtonWrapper(
         color=(125, 127, 133),
         button=(440, 495, 490, 519),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/BUY_CANCEL.png',
+        area=(432, 495, 498, 517),
+        search=(412, 475, 518, 537),
+        color=(126, 128, 134),
+        button=(432, 495, 498, 517),
+    ),
 )
 BUY_CHECK = ButtonWrapper(
     name='BUY_CHECK',
@@ -55,7 +61,13 @@ BUY_CHECK = ButtonWrapper(
         color=(144, 139, 157),
         button=(579, 141, 703, 171),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/BUY_CHECK.png',
+        area=(575, 140, 707, 171),
+        search=(555, 120, 727, 191),
+        color=(114, 108, 130),
+        button=(575, 140, 707, 171),
+    ),
 )
 BUY_CONFIRM = ButtonWrapper(
     name='BUY_CONFIRM',
@@ -67,7 +79,13 @@ BUY_CONFIRM = ButtonWrapper(
         color=(95, 79, 126),
         button=(795, 495, 846, 519),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/BUY_CONFIRM.png',
+        area=(803, 496, 838, 522),
+        search=(783, 476, 858, 542),
+        color=(105, 90, 135),
+        button=(803, 496, 838, 522),
+    ),
 )
 BUY_CURRENCY = ButtonWrapper(
     name='BUY_CURRENCY',
@@ -79,7 +97,13 @@ BUY_CURRENCY = ButtonWrapper(
         color=(59, 71, 105),
         button=(628, 485, 668, 525),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/BUY_CURRENCY.png',
+        area=(620, 480, 675, 535),
+        search=(600, 460, 695, 555),
+        color=(57, 54, 92),
+        button=(620, 480, 675, 535),
+    ),
 )
 CANCEL_ABANDON = ButtonWrapper(
     name='CANCEL_ABANDON',
@@ -1511,7 +1535,13 @@ REVIVE_CHECK = ButtonWrapper(
         color=(127, 127, 128),
         button=(70, 20, 170, 47),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/REVIVE_CHECK.png',
+        area=(68, 19, 208, 45),
+        search=(48, 0, 228, 65),
+        color=(99, 99, 100),
+        button=(68, 19, 208, 45),
+    ),
 )
 REWARD_CLOSE = ButtonWrapper(
     name='REWARD_CLOSE',
@@ -1559,7 +1589,13 @@ REWARD_LEAVE_CANCEL = ButtonWrapper(
         color=(102, 90, 78),
         button=(506, 446, 565, 475),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/REWARD_LEAVE_CANCEL.png',
+        area=(502, 449, 565, 471),
+        search=(482, 429, 585, 491),
+        color=(118, 109, 101),
+        button=(502, 449, 565, 471),
+    ),
 )
 REWARD_LEAVE_CHECK = ButtonWrapper(
     name='REWARD_LEAVE_CHECK',
@@ -1571,7 +1607,13 @@ REWARD_LEAVE_CHECK = ButtonWrapper(
         color=(56, 63, 70),
         button=(514, 300, 766, 345),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/REWARD_LEAVE_CHECK.png',
+        area=(361, 302, 922, 349),
+        search=(341, 282, 942, 369),
+        color=(37, 46, 57),
+        button=(361, 302, 922, 349),
+    ),
 )
 REWARD_LEAVE_CONFIRM = ButtonWrapper(
     name='REWARD_LEAVE_CONFIRM',
@@ -1583,7 +1625,13 @@ REWARD_LEAVE_CONFIRM = ButtonWrapper(
         color=(68, 87, 112),
         button=(716, 446, 780, 475),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/REWARD_LEAVE_CONFIRM.png',
+        area=(712, 449, 785, 471),
+        search=(692, 429, 805, 491),
+        color=(99, 113, 133),
+        button=(712, 449, 785, 471),
+    ),
 )
 ROOM_DONE = ButtonWrapper(
     name='ROOM_DONE',
@@ -1817,7 +1865,13 @@ SHOP_CHECK = ButtonWrapper(
         color=(111, 95, 131),
         button=(439, 115, 529, 140),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/SHOP_CHECK.png',
+        area=(428, 106, 538, 149),
+        search=(408, 86, 558, 169),
+        color=(105, 87, 125),
+        button=(428, 106, 538, 149),
+    ),
 )
 SHOP_DISCOUNT = ButtonWrapper(
     name='SHOP_DISCOUNT',

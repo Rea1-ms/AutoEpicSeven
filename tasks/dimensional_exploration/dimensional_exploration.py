@@ -42,7 +42,7 @@ from tasks.dungeon.assets.assets_dungeon_action import AUTO_COMBAT
 from tasks.dungeon.assets.assets_dungeon_state import (
     AUTO_COMBAT_EXIST, COMBAT_RESULT_CLEAR,
 )
-from tasks.dimensional_exploration.text import is_term, loot_words
+from tasks.dimensional_exploration.text import is_english, is_term, loot_words
 
 
 class DimensionalExploration(StartingStrategyMixin, RestMixin, EventHealthMixin, EventIntroductionMixin, EventRecruitmentLimitMixin, UpgradeMixin, SacrificeMixin, RecruitmentMixin, UI):
@@ -211,6 +211,14 @@ class DimensionalExploration(StartingStrategyMixin, RestMixin, EventHealthMixin,
                 continue
             vision = ExplorationVision(self.device.image, hero_name_ocr=self._hero_name_ocr)
             state = self.resolve_state(vision)
+            # Boss clears and event branches can play a plain story scene with no
+            # exploration HUD. A battle that was just active keeps that context
+            # through unknown frames, which would otherwise hide the generic
+            # story controls and end in the ten-minute stuck guard. The base
+            # story assets are language-neutral here and already cover English.
+            if state in ("battle", "unknown") and self.handle_story_dialogue(interval=1):
+                self._battle_active = False
+                continue
             if state in ("title", "lobby") and self.progress.completed >= self.target:
                 return
             self.observe_state(state)
@@ -402,6 +410,15 @@ class DimensionalExploration(StartingStrategyMixin, RestMixin, EventHealthMixin,
         introduction = self.event_introduction_button(vision)
         if introduction is not None:
             return self.click_action(introduction)
+        # English event branches can present their reward on a card above the
+        # event page instead of the ordinary victory screen. Its large Continue
+        # Exploration button is the same shared control; leaving it unhandled
+        # stalls the event state forever. Unclaimed hero tickets still ask for
+        # confirmation, which the reward-leave handler answers.
+        if is_english() and self.appear(VICTORY_CONTINUE) and vision.bright_text(VICTORY_CONTINUE_ACTIVE):
+            if self.click_action(VICTORY_CONTINUE):
+                self._reward_leave_authorized = True
+                return True
         resources = vision.resources()
         if resources is None:
             return False
@@ -569,7 +586,11 @@ class DimensionalExploration(StartingStrategyMixin, RestMixin, EventHealthMixin,
         # replaced by partial OCR. The receipt still rechecks each name/price.
         if self._shop_offers is None:
             offers = vision.offers()
-            if any(not o.name or (o.price is None and not o.sold) for o in offers):
+            # Theme-gated English slots have no name or price and are marked
+            # sold by the reader. Chinese cards keep the original strict check.
+            unreadable = any(o.price is None and not o.sold for o in offers) if is_english() else any(
+                not o.name or (o.price is None and not o.sold) for o in offers)
+            if unreadable:
                 self._shop_candidate = None
                 return False
             if offers != self._shop_candidate:

@@ -13,12 +13,13 @@ TERMS = {
     'recruit_hero': ('招募英雄', 'recruithero'),
     'select_loot': ('选择战利品', 'selectloot'),
     'hero_rank_up': ('英雄升阶', 'heropromotion', 'heroranku', 'herorankup'),
-    'claim_done': ('完成领取', 'claimed', 'claimcomplete', 'receivecomplete'),
+    'claim_done': ('完成领取', 'claimed', 'claimcomplete', 'receivecomplete', 'received'),
     'shop': ('商店', 'shop'),
     'investment': ('未来投资', 'futureinvestment'),
     'restore_life': ('恢复生命体征', 'restorevitals', 'restorevitalsigns', 'recovervitals'),
     'sold_out': ('购买完毕', 'soldout', 'purchased'),
     'all_classes': ('全职业', 'allclass', 'allclasses'),
+    'revival_required': ('revivalrequired', 'revivalneeded', 'requiresrevival'),
 }
 LOOT_WORDS = {
     'cn': ('速度', '攻击力', '暴击', '伤害'),

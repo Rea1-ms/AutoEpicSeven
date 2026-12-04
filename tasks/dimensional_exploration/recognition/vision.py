@@ -38,7 +38,7 @@ from tasks.dimensional_exploration.assets.assets_dimensional_exploration_event_r
 )
 from tasks.dungeon.assets.assets_dungeon_state import AUTO_COMBAT_EXIST
 from tasks.dungeon.execute import detect_auto_combat_state
-from tasks.dimensional_exploration.text import has_term, ocr_lang
+from tasks.dimensional_exploration.text import has_term, is_english, ocr_lang
 
 
 @dataclass(frozen=True)
@@ -284,6 +284,14 @@ class ExplorationVision:
         regions = zip(OCR_SHOP_NAME.iter_buttons(), OCR_SHOP_PRICE.iter_buttons(), OCR_SHOP_NEW.iter_buttons())
         for index, (name_area, price_area, badge_area) in enumerate(regions):
             name = self.text(name_area)
+            if is_english():
+                # English card names wrap onto two lines ("Future" / "Investment").
+                # The single-line reader keeps only the lower line, so read every
+                # line and join them; Chinese names stay on one line and keep the
+                # original single-line reader unchanged.
+                lines = self.tokens(name_area)
+                if lines:
+                    name = " ".join(line.ocr_text for line in lines)
             price = self.text(price_area)
             badge = any(point_in_area(center, badge_area.area, threshold=0) for center in badges)
             # SALE is paired with its own card before reading the payable
@@ -292,7 +300,15 @@ class ExplorationVision:
             sale = [box for box in discounts if point_in_area(area_center(box), badge_area.area, threshold=0)]
             if len(sale) == 1 and not has_term(price, "sold_out"):
                 price = self.text(relative_area(OCR_SHOP_DISCOUNT_PRICE, SHOP_DISCOUNT, sale[0]))
-            offers.append(Offer(index, name, parse_number(price), has_term(price, "sold_out"), badge))
+            sold = has_term(price, "sold_out")
+            value = parse_number(price)
+            if is_english() and not name and value is None:
+                # Theme-gated shop slots show a padlock and "This product has
+                # not been unlocked yet" instead of a name or price. They cannot
+                # be bought now; mark them unavailable so the remainder of the
+                # shop is still read instead of waiting for a price forever.
+                sold = True
+            offers.append(Offer(index, name, value, sold, badge))
         logger.attr("ExplorationShopNew", [(o.index + 1, o.name) for o in offers if o.new])
         return offers
 
@@ -394,7 +410,16 @@ class ExplorationVision:
                 return None
             percent = round(100 * color_bar_percentage(self.image, area, (139, 196, 25), threshold=35))
             heroes.append(HeroHealth(name, percent))
-        if len({h.name for h in heroes}) != count:
+        if is_english():
+            # Dead heroes show "Revival Required" instead of a name. Several
+            # dead rows share that label; their 0% bar still belongs in the
+            # complete roster. Living names must stay unique, so a duplicated
+            # name still rejects a partial read.
+            alive = [h.name for h in heroes if not has_term(h.name, 'revival_required')]
+            dead = sum(1 for h in heroes if has_term(h.name, 'revival_required'))
+            if len(set(alive)) != len(alive) or len(alive) + dead != count:
+                return None
+        elif len({h.name for h in heroes}) != count:
             return None
         return tuple(heroes)
 
