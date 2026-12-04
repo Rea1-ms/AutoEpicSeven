@@ -36,6 +36,7 @@ SCREENS = (
     ('SUPPLY_CHECK', 'de_supply', 'de_lobby'),
     ('SUPPLY_CONFIRM', 'de_supply', 'de_title'),
     ('HERO_PICKER_CHECK', 'de_hero_picker', 'de_title'),
+    ('HERO_PICKER_CHECK', 'de_hero_picker_allclass', 'de_map_preview'),
     ('PREPARE_CHECK', 'de_prepare', 'de_title'),
     ('BATTLE_START', 'de_prepare', 'de_title'),
     ('VICTORY_CHECK', 'de_victory', 'de_prepare'),

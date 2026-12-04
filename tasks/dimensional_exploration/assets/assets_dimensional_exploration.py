@@ -451,13 +451,22 @@ HERO_PICKER_CHECK = ButtonWrapper(
             button=(698, 23, 762, 45),
         ),
     ],
-    global_en=Button(
-        file='./assets/global_en/dimensional_exploration/HERO_PICKER_CHECK.png',
-        area=(688, 12, 825, 55),
-        search=(668, 0, 845, 75),
-        color=(204, 205, 206),
-        button=(688, 12, 825, 55),
-    ),
+    global_en=[
+        Button(
+            file='./assets/global_en/dimensional_exploration/HERO_PICKER_CHECK.png',
+            area=(688, 12, 825, 55),
+            search=(668, 0, 845, 75),
+            color=(204, 205, 206),
+            button=(688, 12, 825, 55),
+        ),
+        Button(
+            file='./assets/global_en/dimensional_exploration/HERO_PICKER_CHECK.2.png',
+            area=(690, 5, 835, 55),
+            search=(670, 0, 855, 75),
+            color=(27, 29, 31),
+            button=(690, 5, 835, 55),
+        ),
+    ],
 )
 HERO_ROW_CLICK = ButtonWrapper(
     name='HERO_ROW_CLICK',
