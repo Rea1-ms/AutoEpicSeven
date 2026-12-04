@@ -15,9 +15,9 @@ EVENT_INTRO_GIANT_EYE = ButtonWrapper(
     ),
     global_en=Button(
         file='./assets/global_en/dimensional_exploration/event_intro/EVENT_INTRO_GIANT_EYE.png',
-        area=(281, 462, 1002, 552),
-        search=(261, 442, 1022, 572),
-        color=(61, 59, 70),
-        button=(281, 462, 1002, 552),
+        area=(540, 80, 740, 270),
+        search=(520, 60, 760, 290),
+        color=(162, 139, 135),
+        button=(540, 80, 740, 270),
     ),
 )

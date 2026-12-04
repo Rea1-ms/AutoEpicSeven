@@ -79,7 +79,9 @@ class ScreenTests(unittest.TestCase):
                 ('PREVIEW_BOSS', PREVIEW_BOSS, 'de_boss_preview', 'de_map_preview'),
                 ('STORY_SKIP', EPISODE_STORY_SKIP, 'de_boss_story', 'de_map_preview'),
                 ('EVENT_INTRO_GIANT_EYE', EVENT_INTRO_GIANT_EYE,
-                 'de_event_intro_giant_eye', 'de_map_preview')):
+                 'de_event_intro_giant_eye', 'de_map_preview'),
+                ('EVENT_INTRO_GIANT_EYE_FOLLOWUP', EVENT_INTRO_GIANT_EYE,
+                 'de_event_intro_eye_followup', 'de_map_preview')):
             with self.subTest(asset=name):
                 self.assertTrue(button.match_template(load(shown), similarity=0.8), f'{name} not on {shown}')
                 self.assertFalse(button.match_template(load(absent), similarity=0.8), f'{name} wrongly on {absent}')
