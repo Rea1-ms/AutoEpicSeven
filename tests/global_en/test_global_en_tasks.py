@@ -22,6 +22,7 @@ from tasks.knights.assets.assets_knights_activity_support_passive import REQUEST
 from tasks.knights.assets.assets_knights_activity_weekly_task import RECEIVE as KNIGHTS_RECEIVE  # noqa: E402
 from tasks.knights.donate import parse_donation_quantity, parse_donation_stock  # noqa: E402
 from tasks.mail.assets.assets_mail import RECEIVE as MAIL_RECEIVE  # noqa: E402
+from tasks.login.assets.assets_login_popup import CHECK_IN_CONFIRM  # noqa: E402
 from tasks.mail.mail import Mail, OcrMailRemainingTime  # noqa: E402
 from tasks.dungeon.assets.assets_dungeon_action import COMBAT_RESULT_CONFIRM  # noqa: E402
 from tasks.dungeon.assets.assets_dungeon_episode_story import (  # noqa: E402
@@ -83,8 +84,14 @@ class GlobalEnTemplateTests(unittest.TestCase):
 
     def test_hidden_lobby_interface_is_recognised_only_when_hidden(self):
         self.assertTrue(LOBBY_BACKGROUND.match_template(load('lobby_ui_hidden'), similarity=0.9))
+        self.assertTrue(LOBBY_BACKGROUND.match_template(load('de_lobby_ui_hidden_alt'), similarity=0.9))
         self.assertFalse(LOBBY_BACKGROUND.match_template(load('lobby_main'), similarity=0.9))
         self.assertFalse(LOBBY_BACKGROUND.match_template(load('mailbox'), similarity=0.9))
+        # Both English check-in overlays use the same Confirm label at slightly
+        # different positions; the wrapper must carry a template for each.
+        self.assertTrue(CHECK_IN_CONFIRM.match_template(load('de_checkin_merurin'), similarity=0.8))
+        self.assertTrue(CHECK_IN_CONFIRM.match_template(load('de_checkin_newplayer'), similarity=0.8))
+        self.assertFalse(CHECK_IN_CONFIRM.match_template(load('lobby_main'), similarity=0.8))
 
     def test_story_scene_skip_and_confirmation(self):
         scene, dialog = load('story_scene'), load('story_skip_dialog')

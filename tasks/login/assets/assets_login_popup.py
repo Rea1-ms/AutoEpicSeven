@@ -1,7 +1,7 @@
 from module.base.button import Button, ButtonWrapper
 
 # This file was auto-generated, do not modify it manually. To generate:
-# ``` python -m dev_tools.button_extract ```
+# ``` python -m dev_tools.assets.button_extract ```
 
 ACTIVITY_2026SUMMER = ButtonWrapper(
     name='ACTIVITY_2026SUMMER',
@@ -39,7 +39,22 @@ CHECK_IN_CONFIRM = ButtonWrapper(
         color=(129, 139, 156),
         button=(1051, 653, 1093, 673),
     ),
-    global_en=None,
+    global_en=[
+        Button(
+            file='./assets/global_en/login/popup/CHECK_IN_CONFIRM.png',
+            area=(1034, 652, 1111, 675),
+            search=(1014, 632, 1131, 695),
+            color=(99, 112, 133),
+            button=(1034, 652, 1111, 675),
+        ),
+        Button(
+            file='./assets/global_en/login/popup/CHECK_IN_CONFIRM.2.png',
+            area=(1014, 619, 1092, 642),
+            search=(994, 599, 1112, 662),
+            color=(98, 112, 132),
+            button=(1014, 619, 1092, 642),
+        ),
+    ],
 )
 NEW_CHARACTER_CONFIRM = ButtonWrapper(
     name='NEW_CHARACTER_CONFIRM',
