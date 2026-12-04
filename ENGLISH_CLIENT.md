@@ -59,8 +59,11 @@ skipped, and a purchase runs through the Purchase dialog with its fragment-balan
 bought for 50 fragments). Boss Battles preview and floor clear work; the boss victory scene is skipped with the
 shared story controls, and the area advances (Outer Area to Central Area). Hero Revival reads dead rows labelled
 "Revival Required", selects a hero and confirms it. The event reward card's Continue Exploration and the
-unclaimed-rewards confirmation are handled as well. One complete run settled for +54 starlight and the next run
-started straight from the starting supply with three recruitment cards, so no lobby theme-level increase was
-observed. Still unverified: the sacrifice picker, a failed run, chapter select/lobby continuation and a theme
-level-up screen.
+unclaimed-rewards confirmation are handled as well; a sampled loot-cost event selected the ordinary loot card,
+confirmed the English Select (1/1) counter and paid it. The giant-eye event introduction (both the opening and
+the follow-up paragraph) advances on a tap, and the dark All-Class Recruitment Ticket picker is recognised and
+used. Two complete runs settled for +54 and +84 starlight (2/3 of the batch); a failed run was recognised and
+closed by the existing failed check. After the second settlement the lobby was covered by daily and new-player
+check-in popups, so the Theme Level Lv.1 display and any level-up could not be read. Still unverified: a theme
+level-up and chapter select; LOBBY_CONTINUE was never needed.
 
