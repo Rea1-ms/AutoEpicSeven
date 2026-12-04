@@ -62,8 +62,11 @@ shared story controls, and the area advances (Outer Area to Central Area). Hero 
 unclaimed-rewards confirmation are handled as well; a sampled loot-cost event selected the ordinary loot card,
 confirmed the English Select (1/1) counter and paid it. The giant-eye event introduction (both the opening and
 the follow-up paragraph) advances on a tap, and the dark All-Class Recruitment Ticket picker is recognised and
-used. Two complete runs settled for +54 and +84 starlight (2/3 of the batch); a failed run was recognised and
-closed by the existing failed check. After the second settlement the lobby was covered by daily and new-player
-check-in popups, so the Theme Level Lv.1 display and any level-up could not be read. Still unverified: a theme
-level-up and chapter select; LOBBY_CONTINUE was never needed.
+used. Three complete runs settled for +54, +84 and +17 starlight (155 total, 3/3); the third ended through the
+failed-run screen, which the existing failed check closed. Re-entering the title afterwards shows Theme Level
+Lv.6 (up from Lv.1) and the lobby's Level 1 button opens the difficulty list, where only Easy 01 is selected by
+default; the bot leaves the difficulty unchanged. Daily and new-player check-in overlays over the lobby are now
+closed through English Confirm templates, and the hidden-lobby recogniser also matches a lobby whose background
+characters differ. Still unverified: selecting a higher difficulty, and any reward granted by a theme level-up
+popup (none appeared).
 
