@@ -34,6 +34,10 @@
       "name": "Expiring Mail",
       "help": "Sort the mailbox by displayed remaining time and collect mails showing 1 hour or 1 day left. Because the game rounds the display down to whole hours or days, this is effectively about 2 real hours or 2 real days before expiration."
     },
+    "RedeemCode": {
+      "name": "Redeem Gift Codes",
+      "help": "Check daily for active CN gift codes from official announcements and redeem codes that this profile has not processed yet."
+    },
     "CommunityAio": {
       "name": "Community AIO",
       "help": "Run the community API script (check-in, tasks, exchange) with local credentials."
@@ -1268,6 +1272,16 @@
     "FreeGacha20CheckedAt": {
       "name": "Previous Daily Check Time",
       "help": "Preserve daily check records from earlier versions."
+    }
+  },
+  "RedeemCodeRuntime": {
+    "_info": {
+      "name": "Gift Code History",
+      "help": "Stores the result for each code in this profile."
+    },
+    "Results": {
+      "name": "Code Results",
+      "help": "Confirmed in-game redemption results."
     }
   },
   "ResourceRuntime": {

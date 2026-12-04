@@ -34,6 +34,10 @@
       "name": "Correo por vencer",
       "help": "Ordena el buzón por el tiempo restante mostrado y recoge los correos que muestran 1 hora o 1 día restantes. Como el juego redondea la visualización a horas o días enteros, esto equivale aproximadamente a 2 horas o 2 días reales antes del vencimiento."
     },
+    "RedeemCode": {
+      "name": "Canjear códigos de regalo",
+      "help": "Comprueba a diario los códigos activos de la versión china y canjea los que este perfil aún no ha procesado."
+    },
     "CommunityAio": {
       "name": "Comunidad AIO",
       "help": "Ejecuta el script de la API de comunidad (check-in, tareas e intercambio) con credenciales locales."
@@ -1268,6 +1272,16 @@
     "FreeGacha20CheckedAt": {
       "name": "Comprobación diaria de versiones anteriores",
       "help": "Conserva los registros diarios guardados por versiones anteriores."
+    }
+  },
+  "RedeemCodeRuntime": {
+    "_info": {
+      "name": "Historial de códigos de regalo",
+      "help": "Guarda el resultado de cada código en este perfil."
+    },
+    "Results": {
+      "name": "Resultados del canje",
+      "help": "Resultados confirmados por el juego."
     }
   },
   "ResourceRuntime": {

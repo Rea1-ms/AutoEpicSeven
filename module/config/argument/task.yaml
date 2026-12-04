@@ -28,6 +28,9 @@ Daily:
     Mail:
       - Scheduler
       - Mail
+    RedeemCode:
+      - Scheduler
+      - RedeemCodeRuntime
     CommunityAio:
       - Scheduler
       - CommunityAio

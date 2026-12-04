@@ -216,6 +216,8 @@ class AzurLaneConfig(ConfigUpdater, ManualConfig, GeneratedConfig, ConfigWatcher
             func = Function(data)
             if not func.enable or name in self.MANUAL_ONLY_TOOLS or func.command in self.MANUAL_ONLY_TOOLS:
                 continue
+            if name == "RedeemCode" and server_.is_oversea_server(self.Emulator_PackageName):
+                continue
             if not isinstance(func.next_run, datetime):
                 error.append(func)
             elif func.next_run < now:

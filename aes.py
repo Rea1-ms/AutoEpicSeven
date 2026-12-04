@@ -89,6 +89,10 @@ class AutoEpicSeven(AzurLaneAutoScript):
         from tasks.mail.mail import Mail
         Mail(config=self.config, device=self.device, task="Mail").run()
 
+    def redeem_code(self):
+        from tasks.redeem_code.redeem_code import RedeemCode
+        RedeemCode(config=self.config, device=self.device, task="RedeemCode").run()
+
     def arena(self):
         from tasks.arena.arena import Arena
         Arena(config=self.config, device=self.device, task="Arena").run()

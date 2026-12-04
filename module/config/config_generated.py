@@ -237,6 +237,9 @@ class GeneratedConfig:
     ActivityRuntime_CheckedEvents = {}
     ActivityRuntime_FreeGacha20CheckedAt = datetime.datetime(2020, 1, 1, 0, 0)
 
+    # Group `RedeemCodeRuntime`
+    RedeemCodeRuntime_Results = {}
+
     # Group `ResourceRuntime`
     ResourceRuntime_State = {}
 
