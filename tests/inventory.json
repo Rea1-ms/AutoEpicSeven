@@ -22877,6 +22877,22 @@
       "reason": "本机事件传递、重复调度及通知渠道回归",
       "cases": [
         {
+          "id": "tests.core.test_runtime_ui.ActivityCalendarUITests.test_shows_each_server_and_moves_events_to_history_at_exact_end",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "status": "新增",
+          "reason": "核对活动日历的分服展示、开始与结束边界、历史区和名称转义"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.ActivityCalendarUITests.test_unreadable_calendar_shows_warning",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "status": "新增",
+          "reason": "核对资料无效时的提示"
+        },
+        {
           "id": "tests.core.test_runtime_ui.RuntimeUITests.test_poll_registers_live_receiver_and_delivers_progress_and_notifications",
           "category": "规则",
           "requires_device": false,

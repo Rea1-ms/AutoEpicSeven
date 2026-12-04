@@ -4,13 +4,15 @@ import os
 import unittest
 from contextlib import nullcontext
 from copy import deepcopy
-from datetime import datetime
+from datetime import datetime, timedelta
 from inspect import unwrap
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
 from pywebio.exceptions import SessionClosedException
 
+from module.game_info.catalog import GamePeriod
+from module.webui import activity_calendar
 from module.webui.runtime_ui import RuntimeUI, put_system_notification_settings
 
 
@@ -135,6 +137,43 @@ class RuntimeUITests(unittest.TestCase):
         self.assertEqual(button.call_args.args[0], '发送测试通知')
         button.call_args.kwargs['onclick']()
         self.gui.runtime_ui.send_test_notification.assert_called_once_with()
+
+
+class ActivityCalendarUITests(unittest.TestCase):
+    def test_shows_each_server_and_moves_events_to_history_at_exact_end(self):
+        now = datetime.fromisoformat("2026-12-04T12:00:00+08:00")
+        hour = timedelta(hours=1)
+        periods = (
+            GamePeriod("ending", "activity", "结束活动", "OVERSEA", now - hour, now, {}, "test"),
+            GamePeriod("starting", "activity", "<开放活动>", "CN", now, now + hour, {}, "test"),
+            GamePeriod("upcoming", "activity", "预告活动", "OVERSEA", now + hour, now + 2 * hour, {}, "test", inferred=True),
+        )
+        with (patch.object(activity_calendar, "aware_time", return_value=now),
+              patch.object(activity_calendar, "load_info", return_value=SimpleNamespace(periods=periods)),
+              patch.object(activity_calendar, "put_html") as render,
+              patch.object(activity_calendar, "t", side_effect=lambda key: key.rsplit(".", 1)[-1])):
+            activity_calendar.put_activity_calendar()
+
+        chart, history = render.call_args.args[0].split("<details>")
+        self.assertIn("<h3>CN</h3>", chart)
+        self.assertIn("<h3>OVERSEA</h3>", chart)
+        self.assertIn("&lt;开放活动&gt;", chart)
+        self.assertIn('class="aes-calendar-bar ongoing"', chart)
+        self.assertIn('class="aes-calendar-bar upcoming"', chart)
+        self.assertIn("预告活动", chart)
+        self.assertIn("Estimated", chart)
+        self.assertNotIn("结束活动", chart)
+        self.assertIn("结束活动", history)
+        self.assertIn('datetime="2026-12-04T12:00:00+08:00"', history)
+
+    def test_unreadable_calendar_shows_warning(self):
+        with (patch.object(activity_calendar, "load_info", side_effect=ValueError("Invalid event data")),
+              patch.object(activity_calendar, "put_warning") as warning,
+              patch.object(activity_calendar, "put_html") as render):
+            activity_calendar.put_activity_calendar()
+
+        warning.assert_called_once_with(activity_calendar.t("Gui.ActivityCalendar.Unavailable"))
+        render.assert_not_called()
 
 
 class MaterialSelectUITests(unittest.TestCase):

@@ -1368,6 +1368,16 @@
       "Setting": "设置",
       "AddAlas": "新增"
     },
+    "ActivityCalendar": {
+      "CN": "国服",
+      "OVERSEA": "国际服",
+      "Ongoing": "进行中",
+      "Upcoming": "即将开始",
+      "Estimated": "推算",
+      "History": "已结束活动与赛季",
+      "Empty": "暂无进行中或即将开始的活动。",
+      "Unavailable": "暂时无法读取活动资料。"
+    },
     "RedeemCodes": {
       "Redeem": "前往国际服官方兑换页",
       "Empty": "暂无已确认有效的兑换码。",
@@ -1411,7 +1421,8 @@
       "Update": "更新器",
       "Remote": "远程控制",
       "Utils": "工具",
-      "RedeemCodes": "兑换码"
+      "RedeemCodes": "兑换码",
+      "ActivityCalendar": "活动日历"
     },
     "Overview": {
       "Scheduler": "调度器",

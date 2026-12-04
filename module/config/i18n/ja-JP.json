@@ -1368,6 +1368,16 @@
       "Setting": "設定",
       "AddAlas": "追加"
     },
+    "ActivityCalendar": {
+      "CN": "中国サーバー",
+      "OVERSEA": "海外サーバー",
+      "Ongoing": "開催中",
+      "Upcoming": "開催予定",
+      "Estimated": "推定",
+      "History": "終了したイベントとシーズン",
+      "Empty": "開催中または開催予定のイベントはありません。",
+      "Unavailable": "イベント情報を読み込めませんでした。"
+    },
     "RedeemCodes": {
       "Redeem": "グローバル版の公式コード入力ページを開く",
       "Empty": "有効と確認されたコードはありません。",
@@ -1411,7 +1421,8 @@
       "Update": "更新",
       "Remote": "遠隔操作",
       "Utils": "ツール",
-      "RedeemCodes": "コード"
+      "RedeemCodes": "コード",
+      "ActivityCalendar": "イベントカレンダー"
     },
     "Overview": {
       "Scheduler": "スケジューラー",

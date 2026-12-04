@@ -1368,6 +1368,16 @@
       "Setting": "Settings",
       "AddAlas": "Add"
     },
+    "ActivityCalendar": {
+      "CN": "China",
+      "OVERSEA": "International",
+      "Ongoing": "Ongoing",
+      "Upcoming": "Upcoming",
+      "Estimated": "Estimated",
+      "History": "Past events and seasons",
+      "Empty": "No ongoing or upcoming events.",
+      "Unavailable": "Could not load the event calendar."
+    },
     "RedeemCodes": {
       "Redeem": "Open the official global redemption page",
       "Empty": "No confirmed active codes.",
@@ -1411,7 +1421,8 @@
       "Update": "Updater",
       "Remote": "Remote access",
       "Utils": "Utils",
-      "RedeemCodes": "Codes"
+      "RedeemCodes": "Codes",
+      "ActivityCalendar": "Event calendar"
     },
     "Overview": {
       "Scheduler": "Scheduler",

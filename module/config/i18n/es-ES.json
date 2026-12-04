@@ -1368,6 +1368,16 @@
       "Setting": "Ajustes",
       "AddAlas": "Añadir"
     },
+    "ActivityCalendar": {
+      "CN": "China",
+      "OVERSEA": "Internacional",
+      "Ongoing": "En curso",
+      "Upcoming": "Próximo",
+      "Estimated": "Estimado",
+      "History": "Eventos y temporadas anteriores",
+      "Empty": "No hay eventos en curso ni previstos.",
+      "Unavailable": "No se pudo cargar el calendario de eventos."
+    },
     "RedeemCodes": {
       "Redeem": "Abrir la página oficial de canje global",
       "Empty": "No hay códigos activos confirmados.",
@@ -1411,7 +1421,8 @@
       "Update": "Actualizador",
       "Remote": "Acceso remoto",
       "Utils": "Utilidades",
-      "RedeemCodes": "Códigos"
+      "RedeemCodes": "Códigos",
+      "ActivityCalendar": "Calendario de eventos"
     },
     "Overview": {
       "Scheduler": "Planificador",

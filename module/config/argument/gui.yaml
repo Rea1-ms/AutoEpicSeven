@@ -9,6 +9,16 @@ Aside:
   Setting:
   AddAlas:
 
+ActivityCalendar:
+  CN:
+  OVERSEA:
+  Ongoing:
+  Upcoming:
+  Estimated:
+  History:
+  Empty:
+  Unavailable:
+
 RedeemCodes:
   Redeem:
   Empty:
@@ -53,6 +63,7 @@ MenuDevelop:
   Remote:
   Utils:
   RedeemCodes:
+  ActivityCalendar:
 
 Overview:
   Scheduler:

@@ -54,6 +54,7 @@ from module.config.utils import (
 )
 from module.game_info.redeem_codes import load_redeem_codes
 from module.logger import logger
+from module.webui.activity_calendar import ACTIVITY_CALENDAR_PAGE, put_activity_calendar
 from module.webui.base import Frame
 from module.webui.fake import (
     get_config_mod,
@@ -881,6 +882,12 @@ class AlasGUI(Frame):
             color="menu",
         ).style(f"--menu-{REDEEM_CODES_PAGE}--")
 
+        put_button(
+            label=t("Gui.MenuDevelop.ActivityCalendar"),
+            onclick=self.dev_activity_calendar,
+            color="menu",
+        ).style(f"--menu-{ACTIVITY_CALENDAR_PAGE}--")
+
     def dev_translate(self) -> None:
         go_app("translate", new_window=True)
         lang.TRANSLATE_MODE = True
@@ -1155,6 +1162,12 @@ class AlasGUI(Frame):
             with use_scope("redeem_code_list", create_scope=False):
                 clear("redeem_code_list")
                 put_redeem_code_list(codes)
+
+    def dev_activity_calendar(self) -> None:
+        self.init_menu(name=ACTIVITY_CALENDAR_PAGE)
+        self.set_title(t("Gui.MenuDevelop.ActivityCalendar"))
+        with use_scope("content"):
+            put_activity_calendar()
 
     def ui_develop(self) -> None:
         if not self.is_mobile:
