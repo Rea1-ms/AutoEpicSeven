@@ -8,6 +8,7 @@ from tasks.dimensional_exploration.assets.assets_dimensional_exploration import 
 )
 from tasks.dimensional_exploration.events.event import event_branch
 from tasks.dimensional_exploration.recognition.vision import match_in
+from tasks.dimensional_exploration.text import is_english
 
 
 class SacrificeMixin:
@@ -31,7 +32,16 @@ class SacrificeMixin:
             out: event narration after payment
         """
         branch = event_branch(self.event_memory.pending)
-        if branch is None or not branch.enabled or branch.cost.loot != 1 or self.event_memory.advanced:
+        sampled = (self.sampler is not None and self.sampler.active
+                   and self.sampler.active.get("clicked")
+                   and "loot" in str(self.sampler.active.get("reason", "")).lower())
+        if branch is None:
+            # Unknown English events are played by the sampler; their selected
+            # option is not in the reviewed catalogue, so the loot-cost reason
+            # recorded by the sampler authorizes this single-item payment.
+            if not sampled:
+                self.require_human("Sacrifice page has no pending single-loot event record; no loot has been spent.")
+        elif not branch.enabled or branch.cost.loot != 1 or self.event_memory.advanced:
             self.require_human("Sacrifice page has no pending single-loot event record; no loot has been spent.")
         counter, count = vision.sacrifice_counter(), vision.sacrifice_loot_count()
         if counter not in ((0, 1), (1, 1)) or count is None or count < 1:
@@ -43,7 +53,8 @@ class SacrificeMixin:
             # alone must never authorize sacrificing a special item.
             proof = self._sacrifice_selected
             if (proof is None or proof[1] != count
-                    or match_in(vision.image, SACRIFICE_SELECTED_MARK, proof[0]) is None):
+                    or match_in(vision.image, SACRIFICE_SELECTED_MARK, proof[0],
+                                threshold=0.8 if is_english() else 0.85) is None):
                 self._sacrifice_selected = None
                 if self.appear(SACRIFICE_REMOVE):
                     return self.click_action(SACRIFICE_REMOVE)

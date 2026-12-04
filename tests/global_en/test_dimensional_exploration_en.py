@@ -18,7 +18,7 @@ from tasks.dimensional_exploration.assets.assets_dimensional_exploration_navigat
 )
 from tasks.dungeon.assets.assets_dungeon_episode_story import EPISODE_STORY_SKIP  # noqa: E402
 from tasks.dimensional_exploration.events.sampling import inspect_option  # noqa: E402
-from tasks.dimensional_exploration.policy import name_key, normalize, priorities  # noqa: E402
+from tasks.dimensional_exploration.policy import name_key, normalize, parse_counter, priorities  # noqa: E402
 from tasks.dimensional_exploration.recognition.vision import ExplorationVision  # noqa: E402
 from tasks.dimensional_exploration.heroes.recruitment import same_hero  # noqa: E402
 from tasks.dimensional_exploration.text import has_term, is_term  # noqa: E402
@@ -51,6 +51,8 @@ SCREENS = (
     ('REWARD_LEAVE_CONFIRM', 'de_reward_leave', 'de_shop'),
     ('REWARD_LEAVE_CANCEL', 'de_reward_leave', 'de_shop'),
     ('REVIVE_CHECK', 'de_revive', 'de_roster_down'),
+    ('SACRIFICE_CHECK', 'de_sacrifice', 'de_shop'),
+    ('SACRIFICE_CONFIRM', 'de_sacrifice', 'de_shop'),
 )
 
 
@@ -95,6 +97,7 @@ class WordingTests(unittest.TestCase):
         self.assertTrue(has_term('Sold Out', 'sold_out'))
         self.assertTrue(is_term('Received', 'claim_done'))
         self.assertTrue(has_term('Revival Required', 'revival_required'))
+        self.assertEqual(parse_counter('(0/1)'), (0, 1))
 
     def test_hero_names_survive_ocr_decoration(self):
         self.assertTrue(same_hero('* Khawazu *+*', 'Khawazu'))

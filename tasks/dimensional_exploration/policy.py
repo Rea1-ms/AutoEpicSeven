@@ -24,7 +24,8 @@ def parse_number(text: str, maximum=99999) -> int | None:
 
 
 def parse_counter(text: str, maximum=99) -> tuple[int, int] | None:
-    match = re.fullmatch(r"\s*(\d+)\s*/\s*(\d+)\s*", text)
+    # The English sacrifice picker prints the same counter in parentheses.
+    match = re.fullmatch(r"\s*\(?(\d+)\s*/\s*(\d+)\)?\s*", text)
     if match:
         current, total = map(int, match.groups())
         if 0 <= current <= maximum and 0 < total <= maximum:

@@ -1745,7 +1745,13 @@ SACRIFICE_CHECK = ButtonWrapper(
         color=(125, 113, 157),
         button=(820, 489, 974, 513),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/SACRIFICE_CHECK.png',
+        area=(774, 492, 932, 510),
+        search=(754, 472, 952, 530),
+        color=(131, 120, 163),
+        button=(774, 492, 932, 510),
+    ),
 )
 SACRIFICE_CONFIRM = ButtonWrapper(
     name='SACRIFICE_CONFIRM',
@@ -1757,7 +1763,13 @@ SACRIFICE_CONFIRM = ButtonWrapper(
         color=(86, 74, 124),
         button=(495, 638, 784, 699),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/SACRIFICE_CONFIRM.png',
+        area=(584, 658, 640, 680),
+        search=(564, 638, 660, 700),
+        color=(66, 59, 83),
+        button=(584, 658, 640, 680),
+    ),
 )
 SACRIFICE_NORMAL_CORNER = ButtonWrapper(
     name='SACRIFICE_NORMAL_CORNER',

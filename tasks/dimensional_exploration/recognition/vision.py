@@ -463,7 +463,13 @@ class ExplorationVision:
         return np.count_nonzero(np.min(self.image[y1:y2, x1:x2], axis=2) > 190) >= minimum
 
     def sacrifice_counter(self):
-        return parse_counter(self.text(OCR_SACRIFICE_COUNTER), maximum=99)
+        if is_english():
+            # The English button prints "Select (0/1)"; the Chinese crop stops
+            # after the opening parenthesis and cannot be reused.
+            area = ClickButton((640, 650, 700, 685), name="OCR_SACRIFICE_COUNTER")
+        else:
+            area = OCR_SACRIFICE_COUNTER
+        return parse_counter(self.text(area), maximum=99)
 
     def sacrifice_loot_count(self):
         return self.number(OCR_SACRIFICE_LOOT_COUNT, maximum=99)
