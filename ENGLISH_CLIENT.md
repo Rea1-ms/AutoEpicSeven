@@ -52,4 +52,15 @@ Start it from Tools. Turn on **Event sampling** (the Chinese event table does no
 sampler plays unknown events by trying the cheapest option and records what happened). Hero priorities are
 entered as English names (`Armin > Adventurer Ras`); while the Chinese defaults are in place the English defaults
 `Knight: Armin > Adventurer Ras`, `Warrior: Khawazu > Taranor Guard > Mercenary Helga` are used.
-Shop, boss and revive/sacrifice rooms have no English templates yet; the run stops for manual play there.
+
+Shop, boss, revive and reward screens were exercised on a live English client. The shop page is recognised from
+its first offer card, two-line English item names are joined before the policy reads them, theme-locked slots are
+skipped, and a purchase runs through the Purchase dialog with its fragment-balance receipt (Future Investment
+bought for 50 fragments). Boss Battles preview and floor clear work; the boss victory scene is skipped with the
+shared story controls, and the area advances (Outer Area to Central Area). Hero Revival reads dead rows labelled
+"Revival Required", selects a hero and confirms it. The event reward card's Continue Exploration and the
+unclaimed-rewards confirmation are handled as well. One complete run settled for +54 starlight and the next run
+started straight from the starting supply with three recruitment cards, so no lobby theme-level increase was
+observed. Still unverified: the sacrifice picker, a failed run, chapter select/lobby continuation and a theme
+level-up screen.
+
