@@ -6588,6 +6588,15 @@
           "original_source": "test/test_sanctuary_monthly.py"
         },
         {
+          "id": "tests.sanctuary.test_monthly.SanctuaryMonthlyCapacityTest.test_deposit_and_purifies_remaining_update_together",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "验证入库与净化余额变化时同时保留两项进度"
+        },
+        {
           "id": "tests.sanctuary.test_monthly.SanctuaryMonthlyCapacityTest.test_unknown_slot_never_becomes_full_or_schedules_next_week",
           "original_id": "test.test_sanctuary_monthly.SanctuaryMonthlyCapacityTest.test_unknown_slot_never_becomes_full_or_schedules_next_week",
           "category": "流程回放",
@@ -15594,6 +15603,15 @@
           "reason": "历史模拟回放或资产输入；不宣称实机动作链路",
           "input_kind": "mock_or_rule",
           "original_source": "test/test_gacha_result.py"
+        },
+        {
+          "id": "tests.gacha.test_gacha_result.GachaResultTest.test_summon_progress_counts_retried_results_once",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "模拟十连接单抽，前一结果重复、次数读数缺失和点击重试都不重复计入"
         },
         {
           "id": "tests.gacha.test_gacha_result.GachaResultTest.test_capture_gate_keeps_one_record_while_click_retries",

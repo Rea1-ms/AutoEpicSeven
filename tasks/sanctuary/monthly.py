@@ -4,10 +4,14 @@ import re
 from module.base.button import ClickButton
 from module.base.timer import Timer
 from module.exception import ScriptError
+from module.execution_progress import report_task_progress
 from module.logger import logger
 from module.ocr.ocr import Digit, DigitCounter, Ocr
 from tasks.base.assets.assets_base_popup import POPUP_CANCEL, TOUCH_TO_CLOSE
-from tasks.sanctuary.assets.assets_sanctuary import HEART_OF_EULERBIS, HEART_OF_EULERBIS_CHECK
+from tasks.sanctuary.assets.assets_sanctuary import (
+    HEART_OF_EULERBIS,
+    HEART_OF_EULERBIS_CHECK,
+)
 from tasks.sanctuary.assets.assets_sanctuary_heart_of_eulerbis import (
     ALREADY_STORED,  # noqa: F401 - retained for historical replay asset imports
     CUSTODY,
@@ -23,7 +27,11 @@ from tasks.sanctuary.assets.assets_sanctuary_heart_of_eulerbis import (
     REWARDS_TIER_SS,
     STATE_MONTHLY_CLAIMED,
 )
-from tasks.sanctuary.monthly_deposit import deposit_tiers_increased, match_deposit_tiers
+from tasks.sanctuary.monthly_deposit import (
+    DEPOSIT_SLOT_COUNT,
+    deposit_tiers_increased,
+    match_deposit_tiers,
+)
 from tasks.sanctuary.monthly_reminder import SanctuaryMonthlyReminderMixin
 
 
@@ -83,6 +91,18 @@ class SanctuaryMonthlyMixin(SanctuaryMonthlyReminderMixin):
     MONTHLY_STATUS_EXHAUSTED = "exhausted"
     MONTHLY_STATUS_FAILED = "failed"
 
+    def _report_monthly_progress(self, *, stored: int | None = None, balance: int = 0, cost: int = 0) -> None:
+        # The runtime replaces the full metric set on every update. Keep the
+        # last confirmed count when reading only one of the two counters.
+        metrics = getattr(self, "_monthly_progress", {})
+        if stored is not None:
+            metrics["deposits"] = (stored, DEPOSIT_SLOT_COUNT)
+        if cost > 0:
+            metrics["purifies_remaining"] = (balance // cost, None)
+        self._monthly_progress = metrics
+        if metrics:
+            report_task_progress("SanctuaryMonthly", **metrics)
+
     def _enter_monthly(self) -> bool:
         logger.info("Enter monthly: Heart of Eulerbis")
         timeout = Timer(10, count=20).start()
@@ -94,6 +114,9 @@ class SanctuaryMonthlyMixin(SanctuaryMonthlyReminderMixin):
                 return False
 
             if self.appear(HEART_OF_EULERBIS_CHECK):
+                stored = sum(tier is not None for tier in match_deposit_tiers(self.device.image))
+                if stored:
+                    self._report_monthly_progress(stored=stored)
                 return True
 
             if self.appear_then_click(HEART_OF_EULERBIS, interval=2):
@@ -238,6 +261,8 @@ class SanctuaryMonthlyMixin(SanctuaryMonthlyReminderMixin):
                     # template match. Require the exact five-slot observation
                     # on consecutive fresh screenshots before releasing purify.
                     if deposit_stable_frames >= 2:
+                        stored = sum(tier is not None for tier in deposit_after)
+                        self._report_monthly_progress(stored=stored)
                         logger.info(f"Monthly custody settled: deposit slots {deposit_before} -> {deposit_after}")
                         return True
                 else:
@@ -344,6 +369,18 @@ class SanctuaryMonthlyMixin(SanctuaryMonthlyReminderMixin):
         if all(tier is not None for tier in tiers):
             return True
         return None
+
+    def _report_full_monthly_box(
+            self, ocr_full: OcrPurifyTimes, ocr_not_full: OcrPurifyTimes, layout: str | None,
+    ) -> None:
+        balance = cost = 0
+        try:
+            balance, _, cost, _ = self._ocr_purify_times(ocr_full, ocr_not_full, preferred_layout=layout)
+        except Exception as exc:  # noqa: BLE001
+            # The full box already determines the result. This read only supplies display data.
+            logger.warning(f"Unable to read the remaining purify balance on the full deposit box: {exc}")
+        self._report_monthly_progress(stored=DEPOSIT_SLOT_COUNT, balance=balance, cost=cost)
+        logger.info("Monthly deposit box full: five occupied slots; organize the box before continuing")
 
     def _monthly_deposit_box_ready(self, missing_confirm: Timer) -> bool:
         """Require a positively recognized free slot before purify or custody."""
@@ -467,7 +504,7 @@ class SanctuaryMonthlyMixin(SanctuaryMonthlyReminderMixin):
                 continue
 
             if self._is_monthly_deposit_box_full() is True:
-                logger.info("Monthly deposit box full: five occupied slots; organize the box before continuing")
+                self._report_full_monthly_box(times_ocr_full, times_ocr_not_full, times_layout)
                 return self.MONTHLY_STATUS_FULL
 
             if custody_pending:
@@ -586,6 +623,7 @@ class SanctuaryMonthlyMixin(SanctuaryMonthlyReminderMixin):
 
             times_current = read_current
             times_layout = read_layout
+            self._report_monthly_progress(balance=times_current, cost=read_total)
             logger.attr("PurifyResource", f"balance={times_current}, cost={read_total}, counter_layout={times_layout}")
             if last_times_current is None:
                 last_times_current = times_current
@@ -714,7 +752,7 @@ class SanctuaryMonthlyMixin(SanctuaryMonthlyReminderMixin):
                 return self.MONTHLY_STATUS_CLAIMED
 
             if self._is_monthly_deposit_box_full() is True:
-                logger.info("Monthly deposit box full: five occupied slots; organize the box before continuing")
+                self._report_full_monthly_box(times_ocr_full, times_ocr_not_full, times_layout)
                 return self.MONTHLY_STATUS_FULL
 
             if times_total <= 0 or times_ocr_timer.reached():
@@ -728,6 +766,7 @@ class SanctuaryMonthlyMixin(SanctuaryMonthlyReminderMixin):
                     times_current = read_current
                     times_total = read_total
                     times_layout = read_layout
+                    self._report_monthly_progress(balance=times_current, cost=times_total)
                     logger.attr("PurifyResource", f"balance={times_current}, cost={times_total}, counter_layout={times_layout}")
                     if last_times_current is None:
                         last_times_current = times_current
@@ -833,6 +872,7 @@ class SanctuaryMonthlyMixin(SanctuaryMonthlyReminderMixin):
         return self.MONTHLY_STATUS_FAILED
 
     def run_monthly(self) -> bool:
+        self._monthly_progress = {}
         self._monthly_status = self.MONTHLY_STATUS_FAILED
         if not self._enter_sanctuary():
             return False

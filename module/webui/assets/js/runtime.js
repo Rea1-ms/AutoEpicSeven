@@ -150,6 +150,10 @@
     }
 
     const metricText = {
+        battles: count => text(`已结算 ${count} 场`, `${count} battles settled`),
+        summons: count => text(`已召唤 ${count} 抽`, `${count} summons`),
+        deposits: count => text(`保管箱已存 ${count} 格`, `${count} deposit slots filled`),
+        purifies_remaining: count => text(`还可净化 ${count} 次`, `${count} purifications remaining`),
         floor: count => text(`第 ${count} 层`, `Floor ${count}`),
         stages: count => text(`已完成 ${count} 个剧情节点`, `${count} story nodes completed`),
         runs: count => text(`已结算 ${count} 轮`, `${count} runs settled`),

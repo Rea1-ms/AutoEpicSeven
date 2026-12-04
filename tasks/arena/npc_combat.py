@@ -1,4 +1,5 @@
 from module.base.timer import Timer
+from module.execution_progress import report_task_progress
 from module.logger import logger
 from module.ocr.ocr import DigitCounter
 from tasks.arena.assets.assets_arena import (
@@ -607,6 +608,15 @@ class ArenaNpcCombatMixin:
         if self._arena_daily_budget.active:
             target_count = daily_target
 
+        progress_completed = 0
+        progress_total = target_count
+        if self._arena_daily_budget.active and not decision.extra:
+            # A runnable daily batch has no unresolved reservation. The used
+            # allowance therefore represents rounds already confirmed today.
+            progress_total = self._arena_daily_budget.limits["arena"]
+            progress_completed = progress_total - self._arena_daily_budget.remaining("arena")
+        report_task_progress("Arena", battles=(progress_completed, progress_total))
+
         logger.info(
             f"Arena NPC: target={target_count or 'until exhausted'}, fast_battle={use_fast_battle}"
         )
@@ -627,6 +637,7 @@ class ArenaNpcCombatMixin:
                 completed += 1
                 self._arena_npc_completed_rounds = completed
                 self._consume_stored_arena_flags(1)
+                report_task_progress("Arena", battles=(progress_completed + completed, progress_total))
                 logger.info(f"Arena NPC round finished: {completed}/{target_count}")
                 flag_status = self._stored_arena_flag_status()
                 if (

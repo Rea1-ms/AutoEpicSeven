@@ -111,6 +111,28 @@ test('shop purchase goals appear separately while the batch total stays in the t
     runtime.stop();
 });
 
+test('fixed task details appear in the desktop web view alongside scheduler progress', () => {
+    const {win, runtime, ready, sent} = fakeWindow({electron: true});
+    ready();
+    const cases = [
+        ['Arena', '竞技场', {battles: [5, 10]}, '已结算 5/10 场 (50%)'],
+        ['Gacha', '召唤', {summons: [10, 20]}, '已召唤 10/20 抽 (50%)'],
+        ['SanctuaryMonthly', '圣域月常', {deposits: [2, 5], purifies_remaining: [39, null]},
+            '保管箱已存 2/5 格 (40%) · 还可净化 39 次'],
+        ['SanctuaryMonthly', '圣域月常', {deposits: [2, 5], purifies_remaining: [0, null]},
+            '保管箱已存 2/5 格 (40%) · 还可净化 0 次'],
+    ];
+    for (const [task, task_label, metrics, label] of cases) {
+        runtime.update({...running, task, task_label, task_detail: {standalone: false, metrics}}, []);
+        assert.equal(win.document.title, '[40%] AES');
+        assert.equal(win.document.getElementById('aes-runtime-progress').textContent,
+            '已处理 2/5 项任务 · ' + task_label + ' · ' + label);
+        assert.equal(sent.at(-1).message.progress.completed, 2);
+        assert.equal(sent.at(-1).message.progress.total, 5);
+    }
+    runtime.stop();
+});
+
 test('browser stays unregistered until a direct enable click grants permission; duplicate notices display once', async () => {
     const {win, runtime, controls, notifications} = fakeWindow();
     assert.equal(runtime.clientKind(), null);
