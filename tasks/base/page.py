@@ -516,8 +516,8 @@ if server_.lang == "global_cn":
     page_urgent_tasks.link(BACK, destination=page_combat_urgent)
     page_combat_urgent.link(URGENT_TASKS, destination=page_urgent_tasks)
 
-# Dimensional exploration (overseas Chinese client)
-if server_.lang == "global_cn":
+# Dimensional exploration (overseas clients)
+if server_.lang in ("global_cn", "global_en"):
     from tasks.dimensional_exploration.assets.assets_dimensional_exploration import (
         LOBBY_CHECK, TITLE_CHECK, TITLE_ENTER, EXPLORATION_ENTRY,
     )

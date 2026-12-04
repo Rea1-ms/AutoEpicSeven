@@ -1,7 +1,7 @@
 from module.base.button import Button, ButtonWrapper
 
 # This file was auto-generated, do not modify it manually. To generate:
-# ``` python -m dev_tools.button_extract ```
+# ``` python -m dev_tools.assets.button_extract ```
 
 ABANDON_CHECK = ButtonWrapper(
     name='ABANDON_CHECK',
@@ -268,7 +268,13 @@ EXPLORATION_ENTRY = ButtonWrapper(
         color=(77, 75, 80),
         button=(43, 184, 170, 217),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/EXPLORATION_ENTRY.png',
+        area=(44, 185, 291, 216),
+        search=(24, 165, 311, 236),
+        color=(76, 74, 78),
+        button=(44, 185, 291, 216),
+    ),
 )
 EXPLORE_ENTER = ButtonWrapper(
     name='EXPLORE_ENTER',
@@ -448,7 +454,13 @@ LOBBY_CHECK = ButtonWrapper(
             button=(1062, 649, 1115, 673),
         ),
     ],
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/LOBBY_CHECK.png',
+        area=(1007, 649, 1165, 675),
+        search=(987, 629, 1185, 695),
+        color=(97, 85, 127),
+        button=(1007, 649, 1165, 675),
+    ),
 )
 LOBBY_CONTINUE = ButtonWrapper(
     name='LOBBY_CONTINUE',
@@ -472,7 +484,13 @@ LOBBY_START = ButtonWrapper(
         color=(104, 94, 134),
         button=(1043, 649, 1134, 673),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/LOBBY_START.png',
+        area=(1007, 649, 1165, 675),
+        search=(987, 629, 1185, 695),
+        color=(97, 85, 127),
+        button=(1007, 649, 1165, 675),
+    ),
 )
 LOOT_BORDER = ButtonWrapper(
     name='LOOT_BORDER',
@@ -1752,7 +1770,13 @@ SUPPLY_CHECK = ButtonWrapper(
         color=(103, 104, 128),
         button=(54, 315, 133, 336),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/SUPPLY_CHECK.png',
+        area=(61, 315, 175, 339),
+        search=(41, 295, 195, 359),
+        color=(91, 93, 117),
+        button=(61, 315, 175, 339),
+    ),
 )
 SUPPLY_CONFIRM = ButtonWrapper(
     name='SUPPLY_CONFIRM',
@@ -1764,7 +1788,13 @@ SUPPLY_CONFIRM = ButtonWrapper(
         color=(108, 95, 154),
         button=(1064, 649, 1116, 673),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/SUPPLY_CONFIRM.png',
+        area=(1058, 649, 1118, 671),
+        search=(1038, 629, 1138, 691),
+        color=(114, 101, 159),
+        button=(1058, 649, 1118, 671),
+    ),
 )
 SUPPLY_CONTRACT = ButtonWrapper(
     name='SUPPLY_CONTRACT',
@@ -1776,7 +1806,13 @@ SUPPLY_CONTRACT = ButtonWrapper(
         color=(81, 87, 107),
         button=(106, 255, 220, 286),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/SUPPLY_CONTRACT.png',
+        area=(99, 249, 224, 298),
+        search=(79, 229, 244, 318),
+        color=(84, 90, 110),
+        button=(99, 249, 224, 298),
+    ),
 )
 SUPPLY_DONE_AREA = ButtonWrapper(
     name='SUPPLY_DONE_AREA',
@@ -1824,7 +1860,13 @@ SUPPLY_MACHINE = ButtonWrapper(
         color=(85, 91, 112),
         button=(363, 255, 523, 286),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/SUPPLY_MACHINE.png',
+        area=(346, 260, 535, 282),
+        search=(326, 240, 555, 302),
+        color=(99, 105, 123),
+        button=(346, 260, 535, 282),
+    ),
 )
 SUPPLY_SELECTED = ButtonWrapper(
     name='SUPPLY_SELECTED',
@@ -1848,7 +1890,13 @@ TITLE_CHECK = ButtonWrapper(
         color=(114, 100, 159),
         button=(52, 119, 299, 216),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/TITLE_CHECK.png',
+        area=(27, 98, 299, 241),
+        search=(7, 78, 319, 261),
+        color=(91, 80, 137),
+        button=(27, 98, 299, 241),
+    ),
 )
 TITLE_ENTER = ButtonWrapper(
     name='TITLE_ENTER',
@@ -1860,7 +1908,13 @@ TITLE_ENTER = ButtonWrapper(
         color=(98, 86, 124),
         button=(1044, 649, 1134, 673),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/TITLE_ENTER.png',
+        area=(1005, 649, 1166, 675),
+        search=(985, 629, 1186, 695),
+        color=(103, 90, 131),
+        button=(1005, 649, 1166, 675),
+    ),
 )
 UPGRADE_CHECK = ButtonWrapper(
     name='UPGRADE_CHECK',

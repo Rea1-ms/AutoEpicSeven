@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 import re
+from tasks.dimensional_exploration.text import is_term
 
 
 def normalize(text: str) -> str:
@@ -54,10 +55,10 @@ def choose_offer(offers: list[Offer], fragments: int, life: int, max_life: int, 
         if new_loot is not None:
             return new_loot
     for offer in available:
-        if normalize(offer.name) == "未来投资":
+        if is_term(offer.name, "investment"):
             return offer
     for offer in available:
-        if normalize(offer.name) == "恢复生命体征" and life < max_life:
+        if is_term(offer.name, "restore_life") and life < max_life:
             return offer
     return min(loot, key=lambda o: (not o.new, o.price, o.index), default=None)
 

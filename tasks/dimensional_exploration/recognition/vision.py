@@ -38,6 +38,7 @@ from tasks.dimensional_exploration.assets.assets_dimensional_exploration_event_r
 )
 from tasks.dungeon.assets.assets_dungeon_state import AUTO_COMBAT_EXIST
 from tasks.dungeon.execute import detect_auto_combat_state
+from tasks.dimensional_exploration.text import has_term, ocr_lang
 
 
 @dataclass(frozen=True)
@@ -214,17 +215,17 @@ class ExplorationVision:
 
     def text(self, area, name="ExplorationText"):
         region = area if hasattr(area, "area") else ClickButton(area, name=name)
-        return Ocr(region, lang="cn", name=getattr(region, "name", name)).ocr_single_line(self.image)
+        return Ocr(region, lang=ocr_lang(), name=getattr(region, "name", name)).ocr_single_line(self.image)
 
     def tokens(self, area, name="ExplorationOptions"):
         region = area if hasattr(area, "area") else ClickButton(area, name=name)
         if name in ("HeroName", "UpgradeName", "RosterName"):
             return self.hero_name_ocr.read(self.image, region.area, name)
-        return Ocr(region, lang="cn", name=getattr(region, "name", name)).detect_and_ocr(self.image)
+        return Ocr(region, lang=ocr_lang(), name=getattr(region, "name", name)).detect_and_ocr(self.image)
 
     def number(self, area, maximum=99999):
         if getattr(area, "name", None) == OCR_EVENT_LOOT.name:
-            return parse_number(EventLootCountOcr(area, lang="cn").ocr_single_line(self.image), maximum)
+            return parse_number(EventLootCountOcr(area, lang=ocr_lang()).ocr_single_line(self.image), maximum)
         return parse_number(self.text(area), maximum)
 
     def resources(self):
@@ -238,7 +239,7 @@ class ExplorationVision:
         fragment_area = OCR_FRAGMENT.area
         fragment_region = ClickButton(
             (fragment[1][2], fragment_area[1], fragment_area[2], fragment_area[3]), name="OCR_FRAGMENT")
-        fragments = parse_number(FragmentBalanceOcr(fragment_region, lang="cn").ocr_single_line(self.image))
+        fragments = parse_number(FragmentBalanceOcr(fragment_region, lang=ocr_lang()).ocr_single_line(self.image))
         if cores is None or fragments is None:
             return None
         return Resources(cores, fragments, *life)
@@ -289,9 +290,9 @@ class ExplorationVision:
             # amount to its lower right. Parsing all digits from a struck-out
             # price would silently turn "149 -> 108" into a different amount.
             sale = [box for box in discounts if point_in_area(area_center(box), badge_area.area, threshold=0)]
-            if len(sale) == 1 and "购买完毕" not in normalize(price):
+            if len(sale) == 1 and not has_term(price, "sold_out"):
                 price = self.text(relative_area(OCR_SHOP_DISCOUNT_PRICE, SHOP_DISCOUNT, sale[0]))
-            offers.append(Offer(index, name, parse_number(price), "购买完毕" in normalize(price), badge))
+            offers.append(Offer(index, name, parse_number(price), has_term(price, "sold_out"), badge))
         logger.attr("ExplorationShopNew", [(o.index + 1, o.name) for o in offers if o.new])
         return offers
 

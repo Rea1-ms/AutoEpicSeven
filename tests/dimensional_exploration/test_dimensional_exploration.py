@@ -185,13 +185,13 @@ import module.config.server as s
 s.set_lang({lang!r})
 from tasks.base.page import Page, page_main
 names = [p.name for p in Page.iter_pages()]
-assert ('page_dimensional_exploration_title' in names) == ({lang!r} == 'global_cn')
+assert ('page_dimensional_exploration_title' in names) == ({lang!r} in ('global_cn', 'global_en'))
 Page.init_connection(page_main)
 for p in Page.iter_pages():
     if 'dimensional_exploration' in p.name:
         assert p.parent is not None
 list(Page.iter_check_buttons())
-if {lang!r} == 'global_cn':
+if {lang!r} in ('global_cn', 'global_en'):
     from tasks.base.page import page_combat_common, page_dimensional_exploration_title
     Page.init_connection(page_dimensional_exploration_title)
     assert page_combat_common.parent is page_dimensional_exploration_title

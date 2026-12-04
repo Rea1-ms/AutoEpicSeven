@@ -12,6 +12,7 @@ from tasks.dimensional_exploration.assets.assets_dimensional_exploration import 
     HERO_CONFIRM, OCR_HERO_TITLE, HERO_CONFIRM_ACTIVE, OCR_REST_HEROES, REST_HERO_CONFIRM,
 )
 from tasks.dimensional_exploration.policy import normalize, priorities
+from tasks.dimensional_exploration.text import CLASS_TERMS, has_term, squash
 
 
 def same_hero(observed, expected):
@@ -84,7 +85,8 @@ class RecruitmentMixin:
     }
 
     def hero_priorities(self, title):
-        keys = [value for key, value in self.CLASS_OPTIONS.items() if key in title]
+        keys = [value for key, value in self.CLASS_OPTIONS.items()
+                if any(squash(t) in squash(title) for t in CLASS_TERMS[value])]
         if not keys:
             keys = list(self.CLASS_OPTIONS.values())
         return tuple(name for key in keys for name in priorities(
@@ -191,7 +193,7 @@ class RecruitmentMixin:
             return False
         budget = quota[1] - quota[0] - self._initial_reserved
         title = vision.text(OCR_HERO_TITLE)
-        unrestricted = "全职业" in title
+        unrestricted = has_term(title, "all_classes")
         swipe_limit = 30
         targets = tuple(name for name in self.hero_priorities(title) if not self.recruited(name))
         preferred = tuple(name for name in targets if self.hero_costs.values.get(name, 0) <= budget)
