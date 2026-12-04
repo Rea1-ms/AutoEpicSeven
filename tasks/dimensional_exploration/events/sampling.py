@@ -13,6 +13,7 @@ from PIL import Image
 from tasks.dimensional_exploration.events.event import EventCost
 from tasks.dimensional_exploration.policy import EventChoice, normalize
 from tasks.dimensional_exploration.assets.assets_dimensional_exploration import OCR_EVENT_LOOT
+from tasks.dimensional_exploration.text import is_english
 
 
 def text_key(text):
@@ -37,6 +38,8 @@ def inspect_option(choice):
     text = normalize(choice.text).replace("％", "%")
     if len(text) < 4:
         return None
+    if is_english():
+        return inspect_option_en(choice, choice.text)
     values = {}
     residual = text
     for name, pattern in (
@@ -73,6 +76,49 @@ def inspect_option(choice):
     elif cost.fragments or cost.dice:
         tier, reason = 1, "Spend affordable exploration currency"
     elif re.search(r"离开|撤离|放弃|无视|不予理会", text):
+        tier, reason = 2, "Leave to avoid a larger cost"
+    else:
+        tier, reason = 0, "No known cost displayed; try and record the outcome"
+    return SampleOption(choice, cost, tier, reason)
+
+
+def inspect_option_en(choice, raw):
+    """English counterpart of ``inspect_option``; same tiers, English cost wording."""
+    text = re.sub(r"\s+", " ", raw.lower().replace("％", "%")).strip()
+    verbs = r"(?:spend|pay|use|consume|give|lose)"
+    values = {}
+    residual = text
+    for name, pattern in (
+        ("fragments", verbs + r"\s*(\d+)\s*(?:dimensional\s*)?fragments?"),
+        ("dice", verbs + r"\s*(\d+)\s*(?:dimensional\s*)?dice"),
+        ("loot", r"(?:spend|pay|use|consume|give|lose|sacrifice)\s*(\d+)\s*loot"),
+        ("life", verbs + r"\s*(\d+)\s*(?:points?\s*(?:of\s*)?)?vital\s*signs?"),
+        ("random_hp_percent", r"(?:decrease|reduce|lower)\s*(?:the\s*)?health\s*of\s*(?:1|one|a)\s*random\s*hero(?:es)?\s*by\s*(\d+)%"),
+        ("all_hp_percent", r"(?:decrease|reduce|lower)\s*(?:the\s*)?health\s*of\s*all\s*heroes\s*by\s*(\d+)%"),
+    ):
+        values[name] = sum(int(m[1]) for m in re.finditer(pattern, residual))
+        residual = re.sub(pattern, "", residual)
+    if max(values["random_hp_percent"], values["all_hp_percent"]) >= 100:
+        return None
+    if re.search(r"\b(?:spend|pay|cost|decrease|reduce|lose|sacrifice|offer|damage|wound|die|dead|death|injur\w*)\b", residual):
+        return None
+    if re.search(r"vital\s*signs?(?!\s*(?:restore|recover))", residual):
+        return None
+    values["battle"] = int(bool(re.search(r"\b(?:battle|fight|challenge)\b", text)))
+    cost = EventCost(**values)
+    if cost.life:
+        tier, reason = 7, "Spend life while preserving at least 1 point"
+    elif cost.battle:
+        tier, reason = 6, "Battle required"
+    elif cost.all_hp_percent:
+        tier, reason = 5, "Spend party HP"
+    elif cost.random_hp_percent:
+        tier, reason = 4, "Spend a random hero HP"
+    elif cost.loot:
+        tier, reason = 3, "Spend loot"
+    elif cost.fragments or cost.dice:
+        tier, reason = 1, "Spend affordable exploration currency"
+    elif re.search(r"\b(?:leave|retreat|ignore|abandon|walk away|turn back|move on|step back|decline)\b", text):
         tier, reason = 2, "Leave to avoid a larger cost"
     else:
         tier, reason = 0, "No known cost displayed; try and record the outcome"

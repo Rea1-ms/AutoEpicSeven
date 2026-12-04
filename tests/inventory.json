@@ -29327,6 +29327,59 @@
           "reason": "全部领取按钮仅在有可领取奖励时为亮色"
         }
       ]
+    },
+    {
+      "source": "tests/global_en/test_dimensional_exploration_en.py",
+      "business": "次元探查英文客户端",
+      "status": "已纳入",
+      "reason": "次元探查在英文客户端的画面识别与文本解析回归；使用已保存截图，不连接设备",
+      "cases": [
+        {
+          "id": "tests.global_en.test_dimensional_exploration_en.ScreenTests.test_templates_match_their_screens_only",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "次元探查英文界面的入口、标题、补给、招募、准备、胜利、休整、结算等模板只匹配各自画面"
+        },
+        {
+          "id": "tests.global_en.test_dimensional_exploration_en.WordingTests.test_terms_accept_both_languages",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "中英文词表互相兼容"
+        },
+        {
+          "id": "tests.global_en.test_dimensional_exploration_en.WordingTests.test_hero_names_survive_ocr_decoration",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英雄名称在识别带有装饰符时仍可比较"
+        },
+        {
+          "id": "tests.global_en.test_dimensional_exploration_en.WordingTests.test_chinese_normalisation_is_unchanged",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "中文文本规范化行为不变"
+        },
+        {
+          "id": "tests.global_en.test_dimensional_exploration_en.WordingTests.test_event_option_costs_in_english",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文事件选项的代价与层级解析"
+        }
+      ]
     }
   ]
 }

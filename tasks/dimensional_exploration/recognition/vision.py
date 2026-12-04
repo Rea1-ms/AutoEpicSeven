@@ -28,7 +28,7 @@ from tasks.dimensional_exploration.assets.assets_dimensional_exploration import 
     OCR_UPGRADE_RANK, SACRIFICE_CHECK, SACRIFICE_NORMAL_CORNER, SACRIFICE_SPECIAL_CORNER,
     OCR_SACRIFICE_COUNTER, OCR_SACRIFICE_LOOT_COUNT, OCR_EVENT_LOOT,
 )
-from tasks.dimensional_exploration.policy import EventChoice, Offer, normalize, parse_counter, parse_number
+from tasks.dimensional_exploration.policy import EventChoice, Offer, name_key, normalize, parse_counter, parse_number
 from tasks.dimensional_exploration.recognition.hero_names import HeroNameOcr
 from tasks.dimensional_exploration.assets.assets_dimensional_exploration_navigation import (
     PREVIEW_BATTLE, PREVIEW_BOSS, PREVIEW_ELITE, PREVIEW_EVENT, PREVIEW_REST, PREVIEW_SUPPLY,
@@ -365,7 +365,7 @@ class ExplorationVision:
         return heroes
 
     def selected_hero(self):
-        return normalize(self.text(OCR_SELECTED_HERO))
+        return name_key(self.text(OCR_SELECTED_HERO))
 
     def roster_health(self):
         """Read owned heroes with ALAS's color-bar reader, never the death allowance."""

@@ -9,6 +9,11 @@ def normalize(text: str) -> str:
     return re.sub(r"[\s·：:，,。.!！?？]", "", text)
 
 
+def name_key(text: str) -> str:
+    """Hero names: drop spaces and any decoration the OCR adds, compare case-insensitively."""
+    return re.sub(r"[\W_]+", "", text).lower()
+
+
 def parse_number(text: str, maximum=99999) -> int | None:
     text = text.strip().replace(",", "").replace("，", "")
     if re.fullmatch(r"\d+", text):

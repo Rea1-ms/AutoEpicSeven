@@ -17,6 +17,7 @@ that has no English template (icons without text work as-is; Chinese text never 
 | Store | works | entry, daily free item, 40 energy and arena flags purchases, buy confirm |
 | Story (Episode, main mode) | works | skips scenes (Skip then Confirm), picks supporter and team, auto battle, result and Story Clear popups; four stages in a row verified. Boss fights without auto combat stop for manual play by design |
 | Reputation (new task) | works | claims the achievement rewards tab by tab with Receive All; icon based, so it works in every client language |
+| Dimensional Exploration (Journey of the Stars) | works for a full run | entry, lobby, starting supply, hero recruitment, map, battles, events (via event sampling), rest, supply, loot, settlement; one complete run verified. Unknown English events are played by the cheapest-option sampler, not the Chinese event table. Shop, boss, revive and sacrifice screens were not met yet |
 | Pets | works | free adoption, result banner, already-used path |
 | Arena (NPC) | works | challenge, battle, result confirm; weekly reward claim not seen yet |
 | Knights | works | donation, request aid, weekly mission; team battle/world boss/shop untested |
@@ -26,7 +27,7 @@ that has no English template (icons without text work as-is; Chinese text never 
 
 Not adapted: Combat on the global server (disabled in code), penguin purchases (Chinese only).
 
-Blocked by the test account (Rank 36), not by language: Automaton Tower, Dimensional Exploration, Rift and the Event
+Blocked by the test account, not by language: Automaton Tower, Rift and the Event
 tab are locked, so no screens exist to build templates from. They stay disabled for English in code on purpose. The
 dated event modules (Alencia, Huche shop, Meirin, E7WC, Chun, ...) belong to past Chinese-client events.
 
@@ -44,3 +45,11 @@ The game hides its whole UI after about a minute without input. The bot now noti
 
 Several other features stay gated to the overseas Chinese client in code (`server.lang == 'global_cn'`):
 activities, Automaton Tower, dungeon helpers, guild shop purchases and the daily mission list.
+
+## Dimensional Exploration on the English client
+
+Start it from Tools. Turn on **Event sampling** (the Chinese event table does not match English text; the
+sampler plays unknown events by trying the cheapest option and records what happened). Hero priorities are
+entered as English names (`Armin > Adventurer Ras`); while the Chinese defaults are in place the English defaults
+`Knight: Armin > Adventurer Ras`, `Warrior: Khawazu > Taranor Guard > Mercenary Helga` are used.
+Shop, boss and revive/sacrifice rooms have no English templates yet; the run stops for manual play there.

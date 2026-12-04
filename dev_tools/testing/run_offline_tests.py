@@ -61,6 +61,7 @@ SANCTUARY_MODULES = (
     "tests.global_en.test_global_en_tasks",
     "tests.global_en.test_i18n_ru",
     "tests.global_en.test_story_video_hold",
+    "tests.global_en.test_dimensional_exploration_en",
     "tests.global_en.test_reputation",
     "tests.sanctuary.test_monthly_reminder",
     "tests.sanctuary.test_captured_sanctuary",
