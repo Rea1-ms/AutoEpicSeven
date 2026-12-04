@@ -17,6 +17,9 @@ from tasks.dimensional_exploration.assets.assets_dimensional_exploration_navigat
     PREVIEW_BOSS,
 )
 from tasks.dungeon.assets.assets_dungeon_episode_story import EPISODE_STORY_SKIP  # noqa: E402
+from tasks.dimensional_exploration.assets.assets_dimensional_exploration_event_intro import (  # noqa: E402
+    EVENT_INTRO_GIANT_EYE,
+)
 from tasks.dimensional_exploration.events.sampling import inspect_option  # noqa: E402
 from tasks.dimensional_exploration.policy import name_key, normalize, parse_counter, priorities  # noqa: E402
 from tasks.dimensional_exploration.recognition.vision import ExplorationVision  # noqa: E402
@@ -74,7 +77,9 @@ class ScreenTests(unittest.TestCase):
         # cutscene reuses the shared story toolbar.
         for name, button, shown, absent in (
                 ('PREVIEW_BOSS', PREVIEW_BOSS, 'de_boss_preview', 'de_map_preview'),
-                ('STORY_SKIP', EPISODE_STORY_SKIP, 'de_boss_story', 'de_map_preview')):
+                ('STORY_SKIP', EPISODE_STORY_SKIP, 'de_boss_story', 'de_map_preview'),
+                ('EVENT_INTRO_GIANT_EYE', EVENT_INTRO_GIANT_EYE,
+                 'de_event_intro_giant_eye', 'de_map_preview')):
             with self.subTest(asset=name):
                 self.assertTrue(button.match_template(load(shown), similarity=0.8), f'{name} not on {shown}')
                 self.assertFalse(button.match_template(load(absent), similarity=0.8), f'{name} wrongly on {absent}')
