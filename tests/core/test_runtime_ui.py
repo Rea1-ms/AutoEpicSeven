@@ -143,10 +143,11 @@ class ActivityCalendarUITests(unittest.TestCase):
     def test_shows_each_server_and_moves_events_to_history_at_exact_end(self):
         now = datetime.fromisoformat("2026-12-04T12:00:00+08:00")
         hour = timedelta(hours=1)
+        upcoming_end = now + timedelta(days=14)
         periods = (
             GamePeriod("ending", "activity", "结束活动", "OVERSEA", now - hour, now, {}, "test"),
             GamePeriod("starting", "activity", "<开放活动>", "CN", now, now + hour, {}, "test"),
-            GamePeriod("upcoming", "activity", "预告活动", "OVERSEA", now + hour, now + 2 * hour, {}, "test", inferred=True),
+            GamePeriod("upcoming", "activity", "预告活动", "OVERSEA", now + hour, upcoming_end, {}, "test", inferred=True),
         )
         with (patch.object(activity_calendar, "aware_time", return_value=now),
               patch.object(activity_calendar, "load_info", return_value=SimpleNamespace(periods=periods)),
@@ -162,6 +163,7 @@ class ActivityCalendarUITests(unittest.TestCase):
         self.assertIn('class="aes-calendar-bar upcoming"', chart)
         self.assertIn("预告活动", chart)
         self.assertIn("Estimated", chart)
+        self.assertIn("<span>12/18</span></span></div>", chart)
         self.assertNotIn("结束活动", chart)
         self.assertIn("结束活动", history)
         self.assertIn('datetime="2026-12-04T12:00:00+08:00"', history)

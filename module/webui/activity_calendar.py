@@ -21,8 +21,21 @@ CALENDAR_STYLE = """<style>
     }
     .aes-calendar-dates { display: block; font-size: .77rem; opacity: .8; }
     .aes-calendar-axis, .aes-calendar-track { position: relative; height: .9rem; }
-    .aes-calendar-axis span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
-    .aes-calendar-axis span:first-child { transform: none; }
+    .aes-calendar-axis { container: calendar-axis / inline-size; }
+    .aes-calendar-axis span {
+        position: absolute;
+        left: var(--tick-position);
+        transform: translateX(-50%);
+        white-space: nowrap;
+    }
+    .aes-calendar-axis span:first-child { left: 0; transform: none; }
+    .aes-calendar-axis span:last-child:not(:first-child) { left: auto; right: 0; transform: none; }
+    @container calendar-axis (max-width: 17rem) {
+        .aes-calendar-axis span:not(:first-child, :nth-child(3), :last-child) { display: none; }
+    }
+    @container calendar-axis (max-width: 10rem) {
+        .aes-calendar-axis span:not(:first-child, :last-child) { display: none; }
+    }
     .aes-calendar-track { background: rgba(127, 127, 127, .12); border-radius: .3rem; }
     .aes-calendar-bar { position: absolute; height: 100%; min-width: 2px; border-radius: .3rem; }
     .aes-calendar-bar.ongoing { background: #397bc9; }
@@ -51,16 +64,20 @@ def _date_range(period: GamePeriod) -> str:
 def _timeline(periods: list[GamePeriod], at: datetime) -> str:
     first = at.replace(hour=0, minute=0, second=0, microsecond=0)
     last = max(period.end for period in periods).replace(hour=0, minute=0, second=0, microsecond=0)
-    days = (last - first).days + 1
+    last_day = (last - first).days
+    days = last_day + 1
     span = timedelta(days=days)
     step = (days + 4) // 5
-    ticks = "".join(
-        f'<span style="left:{day / days:.2%}">{first + timedelta(days=day):%m/%d}</span>'
-        for day in range(0, days, step)
+    ticks = [f"<span>{first:%m/%d}</span>"]
+    ticks.extend(
+        f'<span style="--tick-position:{day / days:.2%}">{first + timedelta(days=day):%m/%d}</span>'
+        for day in range(step, min(last_day, days - step + 1), step)
     )
+    if last_day:
+        ticks.append(f"<span>{last:%m/%d}</span>")
     axis = (
-        '<div class="aes-calendar-row aes-calendar-dates"><span>UTC+8</span>'
-        f'<span class="aes-calendar-axis" aria-hidden="true">{ticks}</span></div>'
+        '<div class="aes-calendar-row"><span class="aes-calendar-dates">UTC+8</span>'
+        f'<span class="aes-calendar-axis aes-calendar-dates" aria-hidden="true">{"".join(ticks)}</span></div>'
     )
     html = [axis]
 
