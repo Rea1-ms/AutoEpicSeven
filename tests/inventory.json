@@ -498,6 +498,51 @@
       "reason": "免费商品领奖状态确认与局部超时",
       "cases": [
         {
+          "id": "tests.store.test_purchase.PurchaseReplayTests.test_submitted_purchase_cannot_retry_after_dialog_disappears",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "确认过的付款框消失后不会再次提交购买"
+        },
+        {
+          "id": "tests.store.test_purchase.PurchaseReplayTests.test_interrupted_purchase_cannot_confirm_a_replacement_dialog",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "购买中断后遇到替换的付款框时拒绝确认"
+        },
+        {
+          "id": "tests.store.test_purchase.PurchaseReplayTests.test_single_requested_unit_checks_multi_dialog_quantity",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "多件付款框改为一件后，确认读数正确再付款"
+        },
+        {
+          "id": "tests.store.test_purchase.PurchaseReplayTests.test_unreadable_paid_quantity_exits_on_local_deadline",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "付费购买框连续读不到数量时到达本次购买限时即退出"
+        },
+        {
+          "id": "tests.store.test_purchase.PurchaseReplayTests.test_foreign_payment_is_cancelled_before_selecting_new_item",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "选择目标商品前取消遗留付款框，禁止确认上一笔购买"
+        },
+        {
           "id": "tests.store.test_purchase.PurchaseReplayTests.test_closed_reward_waits_for_store_after_loading",
           "category": "流程回放",
           "requires_device": false,

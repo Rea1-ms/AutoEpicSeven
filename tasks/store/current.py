@@ -458,7 +458,7 @@ class CurrentStore(FriendshipGiftMixin, UI):
 
     @staticmethod
     def _requires_quantity_adjustment(strategy: str, desired_quantity: int) -> bool:
-        return strategy == 'max' or (strategy == 'target' and desired_quantity > 1)
+        return strategy == 'max' or (strategy == 'target' and desired_quantity > 0)
 
     def _has_purchase_quantity_controls(self) -> bool:
         return (
@@ -498,17 +498,7 @@ class CurrentStore(FriendshipGiftMixin, UI):
                 interval=interval,
                 similarity=self.CONFIRM_SIMILARITY,
             )
-        if self.appear_then_click(
-            self.buy_confirm_multi_asset,
-            interval=interval,
-            similarity=self.CONFIRM_SIMILARITY,
-        ):
-            return True
-        return self.appear_then_click(
-            self.buy_confirm_single_asset,
-            interval=interval,
-            similarity=self.CONFIRM_SIMILARITY,
-        )
+        return False
 
     def _close_purchase_popup_without_confirm(self, interval=1) -> bool:
         """
@@ -605,7 +595,7 @@ class CurrentStore(FriendshipGiftMixin, UI):
         logger.info(f'Purchase {item.name}')
         if item.single_purchase:
             return self._purchase_friendship_gift(item)
-        timeout = Timer(12, count=30).start()
+        timeout = Timer(12).start()
         clicked_target = False
         clicked_confirm = False
         clicked_cancel = False
@@ -616,6 +606,7 @@ class CurrentStore(FriendshipGiftMixin, UI):
         # would let slow screenshots extend this short flow indefinitely.
         reward_timeout = Timer(20, count=0)
         layout: PurchasePopupLayout = 'unknown'
+        purchase_interrupted = False
         needs_target_resolution = self._needs_remaining_target_resolution(item)
         effective_desired_quantity = item.desired_quantity
         pending_target_resolution = needs_target_resolution
@@ -626,6 +617,7 @@ class CurrentStore(FriendshipGiftMixin, UI):
         )
         quantity_resolved = (not pending_target_resolution) and (not pending_quantity_adjustment)
         purchase_counter = (0, 0, 0)
+        last_adjustment_counter = None
         purchase_quantity = 1
         quantity_source = 'default'
         skipping_purchase = False
@@ -649,6 +641,8 @@ class CurrentStore(FriendshipGiftMixin, UI):
                 # means no click happened, not that this dialog disappeared.
                 if self.handle_network_error():
                     timeout.reset()
+                if clicked_target and not item.requires_reward_popup:
+                    purchase_interrupted = True
                 continue
 
             # The current free-goods flow claims on the first item click and
@@ -695,12 +689,22 @@ class CurrentStore(FriendshipGiftMixin, UI):
                     timeout.reset()
                 continue
 
-            if self.ui_additional():
-                timeout.reset()
+            current_layout = self._detect_purchase_popup_layout()
+            if not clicked_target and current_layout != 'unknown':
+                # A late dialog can arrive between the shelf check and this
+                # screenshot. Only a new shelf selection can authorize payment.
+                self._close_purchase_popup_without_confirm(interval=1)
                 continue
 
-            current_layout = self._detect_purchase_popup_layout() if clicked_target else 'unknown'
-            if current_layout != 'unknown' and current_layout != layout:
+            if self.ui_additional():
+                timeout.reset()
+                if clicked_target:
+                    purchase_interrupted = True
+                continue
+
+            if layout != 'unknown' and current_layout != layout:
+                purchase_interrupted = True
+            elif current_layout != 'unknown' and layout == 'unknown':
                 layout = current_layout
                 logger.info(f'{item.name}: purchase popup layout={layout}')
                 timeout.reset()
@@ -711,14 +715,10 @@ class CurrentStore(FriendshipGiftMixin, UI):
 
             if clicked_confirm or clicked_cancel:
                 store_visible = self._is_on_any_store_page()
-                item_visible = self._has_item(item.asset, self.device.image)
-
                 if clicked_cancel and store_visible and not popup_active:
                     logger.info(f'{item.name}: target total already reached, skip purchase')
                     return PurchaseResult(success=False, quantity=0, quantity_source='target_reached')
-                if clicked_confirm and store_visible and not popup_active and (
-                    item.direct_click or not item_visible
-                ):
+                if clicked_confirm and store_visible and not popup_active:
                     return PurchaseResult(
                         success=True,
                         quantity=purchase_quantity,
@@ -726,12 +726,16 @@ class CurrentStore(FriendshipGiftMixin, UI):
                         quantity_source=quantity_source,
                     )
 
+            if purchase_interrupted:
+                # A submitted purchase may still return to the shelf. Its
+                # observed quantity never authorizes a new or reopened popup.
+                if (clicked_confirm or clicked_cancel) and not popup_active:
+                    continue
+                logger.warning(f'{item.name}: purchase dialog interrupted')
+                return PurchaseResult(success=False)
+
             if not clicked_target:
-                stale_cleared = False
-                if self._click_purchase_confirm('unknown', interval=1):
-                    stale_cleared = True
-                if stale_cleared:
-                    timeout.reset()
+                if not self._is_on_any_store_page():
                     continue
 
                 if self._click_purchase_target(item):
@@ -763,15 +767,12 @@ class CurrentStore(FriendshipGiftMixin, UI):
 
             progress = False
 
-            if layout == 'unknown':
-                if target_retry.reached() and not popup_active:
-                    if self._click_purchase_target(item):
-                        layout = 'unknown'
-                        target_retry.reset()
-                        timeout.reset()
-                        continue
-                # An unrecognized frame is not progress. Only a real action or
-                # newly observed state above may renew the local timeout.
+            if not popup_active:
+                # Retry a missed shelf selection only before its first dialog.
+                if (target_retry.reached() and self._is_on_any_store_page()
+                        and self._click_purchase_target(item)):
+                    target_retry.reset()
+                    timeout.reset()
                 continue
 
             if pending_target_resolution:
@@ -780,7 +781,6 @@ class CurrentStore(FriendshipGiftMixin, UI):
                     layout,
                 )
                 if remaining_times <= 0:
-                    timeout.reset()
                     continue
 
                 already_bought, effective_desired_quantity = resolve_period_purchase_quantity(
@@ -835,8 +835,7 @@ class CurrentStore(FriendshipGiftMixin, UI):
                 continue
 
             if pending_quantity_adjustment:
-                if layout != 'multi':
-                    timeout.reset()
+                if current_layout != 'multi':
                     continue
                 if not is_valid_purchase_counter(purchase_counter):
                     purchase_counter = self._ocr_purchase_counter(item)
@@ -852,9 +851,12 @@ class CurrentStore(FriendshipGiftMixin, UI):
                             f'{item.name}: adjust quantity action={selection.action} '
                             f'target={selection.quantity}'
                         )
-                        if self._click_purchase_quantity_action(selection.action):
-                            progress = True
-                        timeout.reset()
+                        self._click_purchase_quantity_action(selection.action)
+                        # A click may be ignored or the same frame seen again.
+                        # Only a changed counter advances quantity selection.
+                        if purchase_counter != last_adjustment_counter:
+                            timeout.reset()
+                            last_adjustment_counter = purchase_counter
                         purchase_counter = (0, 0, 0)
                         continue
 
@@ -864,11 +866,10 @@ class CurrentStore(FriendshipGiftMixin, UI):
                     pending_quantity_adjustment = False
                     quantity_resolved = True
                 else:
-                    timeout.reset()
                     continue
 
             if quantity_resolved and self._click_purchase_confirm(
-                layout, interval=2 if item.requires_reward_popup else 1,
+                current_layout, interval=2 if item.requires_reward_popup else 1,
             ):
                 if not clicked_confirm:
                     reward_timeout.start()
@@ -877,32 +878,6 @@ class CurrentStore(FriendshipGiftMixin, UI):
 
             if progress:
                 timeout.reset()
-                continue
-
-            current_layout = self._detect_purchase_popup_layout()
-            popup_active = current_layout != 'unknown'
-
-            # A loading frame can hide both the dialog and the item. Only a
-            # positively recognized store proves the purchase flow returned.
-            if clicked_confirm and self._is_on_any_store_page() and not popup_active:
-                return PurchaseResult(
-                    success=True,
-                    quantity=purchase_quantity,
-                    counter=purchase_counter,
-                    quantity_source=quantity_source,
-                )
-
-            # If nothing settled and no confirm is visible, retry the first step once more.
-            if (
-                (not clicked_confirm)
-                and (not popup_active)
-                and target_retry.reached()
-            ):
-                if self._click_purchase_target(item):
-                    layout = 'unknown'
-                    target_retry.reset()
-                    timeout.reset()
-                    continue
 
     def _record_purchase_time(self) -> None:
         self._purchase_switch_cooldown.reset()

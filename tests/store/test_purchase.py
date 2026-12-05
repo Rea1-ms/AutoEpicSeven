@@ -19,6 +19,7 @@ server.set_lang('global_cn')
 
 from tasks.base.assets.assets_base_popup import TOUCH_TO_CLOSE
 from tasks.store.assets.assets_store_items import DAILY_FREE_ITEM
+from tasks.store.purchase import ItemPurchasePlan
 
 
 def shelf(*, available=False):
@@ -45,6 +46,74 @@ class PurchaseReplayTests(unittest.TestCase):
         self.assertEqual((result.success, result.quantity), (False, 0))
         self.assertLess(self.clock.now - started, 60, replay.actions)
         return result
+
+    def test_foreign_payment_is_cancelled_before_selecting_new_item(self):
+        for stale_confirm in ('BUY_CONFIRM_SINGLE', 'BUY_CONFIRM_MULTI'):
+            with self.subTest(stale_confirm=stale_confirm):
+                r = self.replay([shelf(available=True)]
+                                + [scene(stale_confirm, 'POPUP_CANCEL', 'DAILY_FREE_ITEM')] * 5
+                                + [scene(), shelf(available=True), scene('BUY_CONFIRM_SINGLE'), shelf()])
+                result = r.task._purchase_item(ItemPurchasePlan('ordinary', DAILY_FREE_ITEM, direct_click=True))
+                self.assertEqual((result.success, result.quantity), (True, 1))
+                self.assertTrue(r.clicks('POPUP_CANCEL'), r.actions)
+                self.assertTrue(all(1 <= index <= 5 for index in r.clicks('POPUP_CANCEL')), r.actions)
+                self.assertEqual(r.clicks('DAILY_FREE_ITEM'), [7], r.actions)
+                self.assertEqual(r.clicks('BUY_CONFIRM_SINGLE'), [8], r.actions)
+                self.assertEqual(r.clicks('BUY_CONFIRM_MULTI'), [], r.actions)
+
+    def test_unreadable_paid_quantity_exits_on_local_deadline(self):
+        plans = [
+            ItemPurchasePlan('period limit', DAILY_FREE_ITEM, desired_quantity=2, quantity_strategy='target',
+                             purchase_limit=3, remaining_counter_preset=object()),
+            ItemPurchasePlan('selection', DAILY_FREE_ITEM, desired_quantity=3, quantity_strategy='max'),
+        ]
+        for item in plans:
+            with self.subTest(item=item.name):
+                r = self.replay([shelf(available=True)] * 2 + [scene('BUY_CONFIRM_MULTI', seconds=2)] * 60)
+                r.task._ocr_remaining_purchase_times = lambda _: 0
+                r.task._ocr_purchase_counter = lambda _: (0, 0, 0)
+                started = self.clock.now
+                result = r.task._purchase_item(item)
+                self.assertEqual((result.success, result.quantity), (False, 0))
+                self.assertLessEqual(self.clock.now - started, 17)
+                self.assertEqual(r.clicks('DAILY_FREE_ITEM'), [1], r.actions)
+                self.assert_no_confirm(r)
+
+    def test_interrupted_purchase_cannot_confirm_a_replacement_dialog(self):
+        item = ItemPurchasePlan('limited', DAILY_FREE_ITEM, desired_quantity=2, quantity_strategy='target')
+        for interruption in (scene(), scene('BUY_CONFIRM_SINGLE'),
+                             scene('NETWORK_ERROR_ABNORMAL', 'TOUCH_TO_CLOSE')):
+            with self.subTest(interruption=interruption):
+                r = self.replay([shelf(available=True)] * 2 + [
+                    scene('BUY_CONFIRM_MULTI', 'BUY_TIMES_PLUS', count=(1, 2, 3)), interruption,
+                    scene('BUY_CONFIRM_MULTI', count=(2, 1, 3)), shelf(),
+                ])
+                r.task._ocr_purchase_counter = lambda _: r.frame['count']
+                result = r.task._purchase_item(item)
+                self.assertFalse(result.success)
+                self.assertEqual(r.clicks('DAILY_FREE_ITEM'), [1], r.actions)
+                self.assert_no_confirm(r)
+
+    def test_submitted_purchase_cannot_retry_after_dialog_disappears(self):
+        r = self.replay([shelf(available=True)] * 2 + [
+            scene('BUY_CONFIRM_SINGLE'), scene(), scene('BUY_CONFIRM_SINGLE'), shelf(),
+        ])
+        result = r.task._purchase_item(ItemPurchasePlan('ordinary', DAILY_FREE_ITEM))
+        self.assertFalse(result.success)
+        self.assertEqual(r.clicks('BUY_CONFIRM_SINGLE'), [2], r.actions)
+
+    def test_single_requested_unit_checks_multi_dialog_quantity(self):
+        r = self.replay([shelf(available=True)] * 2
+                        + [scene('BUY_CONFIRM_MULTI', 'BUY_MIN', count=(3, 0, 3))] * 5
+                        + [scene('BUY_CONFIRM_MULTI', 'BUY_MIN', count=(1, 2, 3)), shelf()])
+        r.task._ocr_remaining_purchase_times = lambda _: 3
+        r.task._ocr_purchase_counter = lambda _: r.frame['count']
+        item = ItemPurchasePlan('weekly item', DAILY_FREE_ITEM, desired_quantity=1, quantity_strategy='target',
+                                purchase_limit=3, remaining_counter_preset=object(), direct_click=True)
+        result = r.task._purchase_item(item)
+        self.assertEqual((result.success, result.quantity), (True, 1))
+        self.assertTrue(r.clicks('BUY_MIN'), r.actions)
+        self.assertEqual(r.clicks('BUY_CONFIRM_MULTI'), [7], r.actions)
 
     def test_real_captures_distinguish_available_reward_and_claimed_store(self):
         for fixture, available, reward, store in (
