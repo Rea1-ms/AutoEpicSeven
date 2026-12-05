@@ -20,9 +20,17 @@ from tests.support import history_fixtures
 class RunnerContractTests(unittest.TestCase):
     def test_inventory_has_one_record_per_registered_case(self):
         inventory = json.loads((runner.ROOT / 'tests/inventory.json').read_text(encoding='utf-8'))
+        for line in json.dumps(inventory, ensure_ascii=False, indent=2).splitlines():
+            self.assertNotIn('\ufffd', line, 'Replacement character in inventory metadata')
+        case_statuses = {'已纳入', '未纳入', '已迁移', '新增'}
+        source_statuses = case_statuses | {'部分迁移', '已整理', '正式'}
         sources = [item['source'] for item in inventory['files']]
         self.assertEqual(len(sources), len(set(sources)), 'Duplicate inventory source files')
+        for item in inventory['files']:
+            self.assertIn(item['status'], source_statuses, item['source'])
         records = [case for item in inventory['files'] for case in item['cases']]
+        for case in records:
+            self.assertIn(case['status'], case_statuses, case['id'])
         ids = [case.get('migrated_to') or case['id'] for case in records]
         self.assertEqual(len(ids), len(set(ids)), 'Duplicate inventory case or migration target')
         registered = {case.id() for case in runner.tests_for('all')}

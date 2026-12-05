@@ -105,389 +105,389 @@
     },
     {
       "source": "tests/core/test_resource_bar_partial.py",
-      "business": "��Դ��������ȡ",
-      "status": "����",
-      "reason": "��Դ��������������ʧ�ܻع�",
+      "business": "资源栏部分提取",
+      "status": "新增",
+      "reason": "验证各字段的识别边界，以及部分读数的重试和保存。",
       "cases": [
         {
           "id": "tests.core.test_resource_bar_partial.PartialResourceBarTests.test_missing_flag_preserves_independently_anchored_stamina_and_skystone",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "旗帜图标缺失时，仍读取边界完整的行动力和天空石。"
         },
         {
           "id": "tests.core.test_resource_bar_partial.PartialResourceBarTests.test_missing_middle_icon_never_uses_default_or_later_boundary",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "中间图标缺失时，只读取边界完整的天空石。"
         },
         {
           "id": "tests.core.test_resource_bar_partial.PartialResourceBarTests.test_missing_last_icon_retains_only_fields_with_complete_boundaries",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "末尾图标缺失时，保留边界完整的旗帜读数。"
         },
         {
           "id": "tests.core.test_resource_bar_partial.PartialResourceBarTests.test_invalid_counter_does_not_discard_other_valid_fields",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "旗帜计数无效时，保留有效的行动力和天空石。"
         },
         {
           "id": "tests.core.test_resource_bar_partial.PartialResourceBarTests.test_zero_and_overflow_values_remain_valid",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "零余额和超过上限的行动力都是有效读数。"
         },
         {
           "id": "tests.core.test_resource_bar_partial.PartialResourceBarTests.test_missing_icons_never_read_from_stale_offsets",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "图标全部缺失时，跳过读取，避免沿用旧位置。"
         },
         {
           "id": "tests.core.test_resource_bar_partial.PartialResourceBarTests.test_wrong_order_or_overlap_rejects_even_a_partial_frame",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "图标顺序异常或重叠时，跳过当前画面的读数。"
         },
         {
           "id": "tests.core.test_resource_bar_partial.PartialResourceBarTests.test_explicit_partial_offsets_require_both_boundaries",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "部分图标位置已知时，必须同时具备字段的两侧边界。"
         },
         {
           "id": "tests.core.test_resource_bar_partial.PartialResourceBarTests.test_invalid_extra_boundary_does_not_discard_other_fields",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "旗帜边界无效时，继续读取行动力和天空石。"
         },
         {
           "id": "tests.core.test_resource_bar_partial.PartialResourceBarTests.test_retry_recovers_complete_frame_without_merging_old_values",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "重试取得完整画面后，只使用该画面的读数。"
         },
         {
           "id": "tests.core.test_resource_bar_partial.PartialResourceBarTests.test_timeout_returns_only_the_latest_partial_frame",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "超时只返回最后一帧的结果，包括最后一帧没有读数的情况。"
         },
         {
           "id": "tests.core.test_resource_bar_partial.PartialResourceBarTests.test_pending_refresh_retries_missing_fields_within_frame_budget",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "有待刷新字段时，在允许的截图次数内重试缺失字段。"
         },
         {
           "id": "tests.core.test_resource_bar_partial.ResourceDashboardWriteTests.test_repeat_integer_updates_stamina_without_erasing_observed_cap",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "重复战斗菜单只显示当前行动力时，面板沿用已知容量，观测记录只保存本次读数。"
         },
         {
           "id": "tests.core.test_resource_bar_partial.ResourceDashboardWriteTests.test_integer_snapshot_maps_standard_currency_and_keeps_unknown_resource_separate",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "天空石更新对应面板，生命之叶单独记录，原有行动力保持不变。"
         },
         {
           "id": "tests.core.test_resource_bar_partial.CapturedPartialResourceBarTests.test_real_main_without_flag_reads_stamina_and_skystone",
-          "category": "��ͼʶ��",
+          "category": "截图识别",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [
             "tests/fixtures/arena/global_cn/MuMu-20261019-201526-416.png"
           ],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "使用缺少旗帜图标的主页截图，核对行动力和天空石的实际数值。"
         },
         {
           "id": "tests.core.test_resource_bar_partial.CapturedPartialResourceBarTests.test_real_main_missing_right_anchor_does_not_guess_stamina_boundary",
-          "category": "��ͼʶ��",
+          "category": "截图识别",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [
             "tests/fixtures/arena/global_cn/MuMu-20261019-201526-416.png"
           ],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "在同一张主页截图中遮住右侧图标，验证无法确定边界时跳过行动力。"
         }
       ]
     },
     {
       "source": "tests/core/test_resource_refresh.py",
-      "business": "��Դˢ����ս������",
-      "status": "����",
-      "reason": "��Դ��������������ʧ�ܻع�",
+      "business": "资源刷新与战斗调度",
+      "status": "新增",
+      "reason": "验证行动力读数、容量和刷新状态如何影响战斗排程。",
       "cases": [
         {
           "id": "tests.core.test_resource_refresh.ResourceRefreshTests.test_eight_stamina_replaces_old_415_and_waits_for_80",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "菜单新读数 8 替换旧值 415，战斗推迟到行动力恢复至 80。"
         },
         {
           "id": "tests.core.test_resource_refresh.ResourceRefreshTests.test_no_observation_never_uses_old_dashboard_to_schedule_one_minute",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "没有有效观测时请求刷新，战斗按 30 分钟后重试。"
         },
         {
           "id": "tests.core.test_resource_refresh.ResourceRefreshTests.test_consumed_expired_future_and_pending_amounts_cannot_authorize_a_run",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "已消耗、过期、时间超前或待刷新的读数都需要重新确认。"
         },
         {
           "id": "tests.core.test_resource_refresh.ResourceRefreshTests.test_unknown_capacity_does_not_borrow_unpartitioned_dashboard_cap",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "容量未知且行动力不足时，请求刷新，避免使用未区分区服的面板容量。"
         },
         {
           "id": "tests.core.test_resource_refresh.ResourceRefreshTests.test_sufficient_integer_amount_does_not_require_unknown_capacity",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "当前行动力已满足需求时，即使容量未知也可在一分钟后安排战斗。"
         },
         {
           "id": "tests.core.test_resource_refresh.ResourceRefreshTests.test_zero_is_fresh_evidence_and_waits_for_full_batch",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "把零行动力视为有效读数，按完整一批所需行动力计算等待时间。"
         },
         {
           "id": "tests.core.test_resource_refresh.ResourceRefreshTests.test_capacity_below_batch_does_not_block_sufficient_overflow",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "行动力超过容量且足够开战时，允许安排战斗。"
         },
         {
           "id": "tests.core.test_resource_refresh.ResourceRefreshTests.test_new_partial_main_stamina_takes_precedence_over_menu",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "主页最新的行动力读数优先于菜单旧读数。"
         },
         {
           "id": "tests.core.test_resource_refresh.ResourceRefreshTests.test_skystone_only_success_does_not_count_as_stamina_refresh",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "只认出天空石时保存其余额，行动力仍需刷新。"
         },
         {
           "id": "tests.core.test_resource_refresh.ResourceRefreshTests.test_recovery_keeps_original_observation_time_and_partial_tick",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "从原始观测时刻计算恢复时间，保留已过去的不足一个恢复周期的时间。"
         },
         {
           "id": "tests.core.test_resource_refresh.ResourceRefreshTests.test_capacity_survives_integer_reads_without_faking_their_total",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "多次读取当前量时保留已知容量，只有新容量读数能更新它。"
         },
         {
           "id": "tests.core.test_resource_refresh.ResourceRefreshTests.test_capacity_is_not_shared_between_servers_or_languages",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "切换区服或语言后，旧配置的行动力容量不会沿用。"
         },
         {
           "id": "tests.core.test_resource_refresh.ResourceRefreshTests.test_legacy_observation_total_migrates_to_separate_capacity",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "旧观测缺少独立容量字段时，从原总量恢复容量。"
         },
         {
           "id": "tests.core.test_resource_refresh.ResourceRefreshTests.test_unknown_retry_keeps_refresh_failure_cooldown",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "行动力仍未知时，维持刷新失败后的重试时间。"
         },
         {
           "id": "tests.core.test_resource_refresh.ResourceRefreshTests.test_integer_observation_shortens_known_resource_wait",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "等待中的战斗按更新后的行动力读数缩短等待时间。"
         },
         {
           "id": "tests.core.test_resource_refresh.ResourceRefreshTests.test_partial_shop_snapshot_without_required_currency_remains_unknown",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "友谊商店和胡奇商店只读到其他币种时，目标余额仍为未知。"
         }
       ]
     },
     {
       "source": "tests/combat/test_resource_lifecycle.py",
-      "business": "ս����Դ��Ч��",
-      "status": "����",
-      "reason": "��Դ��������������ʧ�ܻع�",
+      "business": "战斗资源有效期",
+      "status": "新增",
+      "reason": "验证开战前资源读数何时失效，以及未开战时如何保留。",
       "cases": [
         {
           "id": "tests.combat.test_resource_lifecycle.ResourceLifecycleTests.test_fast_start_invalidates_before_dispatch_and_preserves_retry_interval",
-          "category": "���̻ط�",
+          "category": "流程回放",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "速刷开始点击发出前让旧读数失效，并维持原有点击重试间隔。"
         },
         {
           "id": "tests.combat.test_resource_lifecycle.ResourceLifecycleTests.test_normal_start_invalidates_before_dispatch_and_preserves_retry_interval",
-          "category": "���̻ط�",
+          "category": "流程回放",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "普通战斗开始点击发出前让旧读数失效，并维持原有点击重试间隔。"
         },
         {
           "id": "tests.combat.test_resource_lifecycle.ResourceLifecycleTests.test_repeat_start_invalidates_before_dispatch_and_preserves_retry_interval",
-          "category": "���̻ط�",
+          "category": "流程回放",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "连续战斗开始点击发出前让旧读数失效，并维持原有点击重试间隔。"
         },
         {
           "id": "tests.combat.test_resource_lifecycle.ResourceLifecycleTests.test_resumed_repeat_confirmation_invalidates_before_dispatch",
-          "category": "���̻ط�",
+          "category": "流程回放",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "恢复连续战斗时，在发送确认点击前让旧读数失效。"
         },
         {
           "id": "tests.combat.test_resource_lifecycle.ResourceLifecycleTests.test_repeat_unknown_and_missing_start_do_not_invalidate_observations",
-          "category": "���̻ط�",
+          "category": "流程回放",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "未识别画面或缺少连续战斗开始按钮时，保留行动力和生命之叶读数。"
         },
         {
           "id": "tests.combat.test_resource_lifecycle.ResourceLifecycleTests.test_fast_missing_start_does_not_invalidate_observations",
-          "category": "���̻ط�",
+          "category": "流程回放",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "速刷缺少开始按钮时，保留已有行动力读数。"
         },
         {
           "id": "tests.combat.test_resource_lifecycle.ResourceLifecycleTests.test_eight_stamina_run_keeps_fresh_snapshot_without_starting_combat",
-          "category": "���̻ط�",
+          "category": "流程回放",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "实读行动力为 8 且未开战时，面板和调度都保留本次读数。"
         },
         {
           "id": "tests.combat.test_resource_lifecycle.ResourceLifecycleTests.test_server_panel_snapshot_updates_dashboard_without_closing",
-          "category": "���̻ط�",
+          "category": "流程回放",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "读取后台重复战斗面板后更新行动力和生命之叶，面板保持打开。"
         }
       ]
     },
