@@ -1248,6 +1248,16 @@ class Connection(ConnectionAttr):
         else:
             logger.info(f'No available packages on device "{self.serial}"')
 
+        # Startup retries also enter here. An explicit region must survive a missing client.
+        selected = self.config.Emulator_PackageName
+        if selected != 'auto':
+            expected = server_.to_package(selected, is_cloud=self.config.is_cloud_game)
+            if expected not in packages:
+                logger.critical(f'Configured package {expected} ({selected}) is missing on device "{self.serial}"')
+                raise RequestHumanTakeover
+            self.package = expected
+            return
+
         # Auto package detection
         if len(packages) == 0:
             logger.critical(f'No Epic Seven package found, '

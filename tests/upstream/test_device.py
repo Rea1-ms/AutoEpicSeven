@@ -11,6 +11,7 @@ from unittest.mock import Mock, patch
 import cv2
 import numpy as np
 
+from module.config import server
 from module.daemon.benchmark import Benchmark
 from module.device.connection import Connection
 from module.device.device import Device
@@ -91,6 +92,44 @@ for wrapper in wrappers:
                     cwd=ROOT, capture_output=True, text=True, encoding='utf-8', timeout=30, check=False,
                 )
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+
+class PackageSelectionTests(unittest.TestCase):
+    @staticmethod
+    def offline_device(selection, installed):
+        device = object.__new__(Adb)
+        device.serial = 'offline'
+        device.config = SimpleNamespace(Emulator_PackageName=selection, Emulator_GameClient='android',
+                                        is_cloud_game=False, multi_set=contextlib.nullcontext)
+        device.list_known_packages = Mock(return_value=installed)
+        return device
+
+    def test_missing_selected_client_does_not_switch_region_on_start(self):
+        for selected, other in [('CN-Official', 'OVERSEA-Play'), ('OVERSEA-Play', 'CN-Official')]:
+            with self.subTest(selected=selected):
+                expected = server.to_package(selected)
+                device = self.offline_device(selected, [server.to_package(other)])
+                device.package = expected
+                device.is_local_network_device = False
+                device.adb_shell = Mock(side_effect=['Error: Activity class does not exist',
+                                                     'No activities found to run'])
+                with patch('module.device.method.adb.time.sleep'), self.assertRaises(RequestHumanTakeover):
+                    device.app_start_adb()
+                self.assertEqual(device.config.Emulator_PackageName, selected)
+                self.assertEqual(device.package, expected)
+                self.assertEqual(device.adb_shell.call_count, 2)
+
+    def test_auto_selection_still_resolves_a_unique_installed_client(self):
+        packages = [server.to_package('CN-Official'), server.to_package('OVERSEA-Play')]
+        device = self.offline_device('auto', packages[:1])
+        device.detect_package()
+        self.assertEqual(device.package, packages[0])
+        self.assertEqual(device.config.Emulator_PackageName, 'CN-Official')
+
+        device = self.offline_device('auto', packages)
+        with self.assertRaises(RequestHumanTakeover):
+            device.detect_package()
+        self.assertEqual(device.config.Emulator_PackageName, 'auto')
 
 
 def benchmark_for(sdk):

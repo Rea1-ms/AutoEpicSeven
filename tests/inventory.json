@@ -5153,6 +5153,24 @@
       "reason": "当前工作树新增正式回归",
       "cases": [
         {
+          "id": "tests.upstream.test_device.PackageSelectionTests.test_auto_selection_still_resolves_a_unique_installed_client",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "配置为自动选择时仍可使用唯一已安装的客户端"
+        },
+        {
+          "id": "tests.upstream.test_device.PackageSelectionTests.test_missing_selected_client_does_not_switch_region_on_start",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "缺少指定客户端时保留所选区服，启动重试不切换到另一个区服"
+        },
+        {
           "id": "tests.upstream.test_device.EmulatorTests.test_mumu_screenshot_preserves_rgb_channels_and_flips_rows",
           "category": "规则测试",
           "requires_device": false,
