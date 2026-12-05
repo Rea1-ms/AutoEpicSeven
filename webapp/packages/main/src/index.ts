@@ -108,7 +108,7 @@ app.on('window-all-closed', () => {
  *
  * Note: It may throw "ENOENT: no such file app-update.yml"
  * if you compile production app without publishing it to distribution server.
- * Like `npm run compile` does. It's ok 😅
+ * Like `pnpm run compile` does. It's ok 😅
  */
 // if (import.meta.env.PROD) {
 //   app

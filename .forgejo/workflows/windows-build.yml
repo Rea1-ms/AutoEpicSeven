@@ -1,0 +1,44 @@
+name: Windows 桌面构建
+on:
+  push:
+    branches: [master, dev, global-cn-update]
+    tags: ['v*']
+  workflow_dispatch:
+
+jobs:
+  package:
+    if: ${{ !forgejo.event.deleted }}
+    runs-on: windows-build
+    steps:
+      - name: 检出本次构建的提交
+        uses: https://data.forgejo.org/actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: 在 Windows 构建机打包
+        shell: sh
+        run: |
+          set -eu
+          # windows-build 是带 SSH 客户端的 Linux 执行器，Windows 主机使用同名 SSH 别名。
+          job="C:/Build/AutoEpicSeven/$(node -p 'require("node:crypto").randomUUID()')"
+          archive="$(mktemp)"
+          git archive --format=tar.gz --output="$archive" HEAD
+          ssh -T windows-build pwsh.exe -NoProfile -NonInteractive -Command New-Item -ItemType Directory -Path "$job" -Force -ErrorAction Stop
+          scp "$archive" "windows-build:$job/source.tar.gz"
+          ssh -T windows-build tar.exe -xzf "$job/source.tar.gz" -C "$job"
+
+          ssh -T windows-build pnpm --dir "$job/webapp" install --frozen-lockfile
+          ssh -T windows-build pnpm --dir "$job/webapp" run test:runtime
+          ssh -T windows-build pnpm --dir "$job/webapp" run test:main
+          ssh -T windows-build pnpm --dir "$job/webapp" run test:preload
+          ssh -T windows-build pnpm --dir "$job/webapp" run compile
+          ssh -T windows-build pwsh.exe -NoProfile -NonInteractive -File "$job/deploy/package_windows.ps1" -OutputDirectory "$job/artifacts"
+          mkdir -p forgejo-artifacts
+          scp "windows-build:$job/artifacts/AutoEpicSeven-Windows-x64.zip" forgejo-artifacts/
+
+      - name: 上传 Windows 桌面包
+        uses: https://data.forgejo.org/forgejo/upload-artifact@v3
+        with:
+          name: AutoEpicSeven-Windows-x64
+          path: forgejo-artifacts/AutoEpicSeven-Windows-x64.zip
+          if-no-files-found: error

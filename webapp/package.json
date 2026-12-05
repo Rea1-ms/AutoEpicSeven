@@ -3,16 +3,17 @@
   "description": "AutoEpicSeven desktop app",
   "version": "0.0.1",
   "private": true,
+  "packageManager": "pnpm@10.32.1",
   "main": "packages/main/dist/index.cjs",
   "scripts": {
-    "build": "bun run build:main && bun run build:preload && bun run build:renderer",
+    "build": "pnpm run build:main && pnpm run build:preload && pnpm run build:renderer",
     "build:main": "cd ./packages/main && vite build",
     "build:preload": "cd ./packages/preload && vite build",
     "build:renderer": "cd ./packages/renderer && vite build",
-    "compile": "cross-env MODE=production bun run build && electron-builder build --config .electron-builder.config.js --dir",
-    "test": "bun run test:main && bun run test:preload && bun run test:renderer && bun run test:e2e",
+    "compile": "cross-env MODE=production pnpm run build && electron-builder build --config .electron-builder.config.js --dir",
+    "test": "pnpm run test:main && pnpm run test:preload && pnpm run test:renderer && pnpm run test:e2e",
     "test:runtime": "node --experimental-strip-types --test tests/runtimeBridge.test.mjs tests/runtimeNotificationIdentity.test.mjs",
-    "test:e2e": "bun run build && vitest run",
+    "test:e2e": "pnpm run build && vitest run",
     "test:main": "vitest run -r packages/main --passWithNoTests",
     "test:preload": "vitest run -r packages/preload --passWithNoTests",
     "test:renderer": "vitest run -r packages/renderer --passWithNoTests",
@@ -21,9 +22,9 @@
     "typecheck:main": "tsc --noEmit -p packages/main/tsconfig.json",
     "typecheck:preload": "tsc --noEmit -p packages/preload/tsconfig.json",
     "typecheck:renderer": "vue-tsc --noEmit -p packages/renderer/tsconfig.json",
-    "typecheck": "bun run typecheck:main && bun run typecheck:preload && bun run typecheck:renderer",
+    "typecheck": "pnpm run typecheck:main && pnpm run typecheck:preload && pnpm run typecheck:renderer",
     "postinstall": "cross-env ELECTRON_RUN_AS_NODE=1 electron scripts/update-electron-vendors.mjs",
-    "format": "bunx prettier --write \"**/*.{js,mjs,cjs,ts,mts,cts,vue,json}\""
+    "format": "prettier --write \"**/*.{js,mjs,cjs,ts,mts,cts,vue,json}\""
   },
   "devDependencies": {
     "@arco-design/web-vue": "^2.45.2",

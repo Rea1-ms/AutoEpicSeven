@@ -1,72 +1,73 @@
-import type {MockedClass} from 'vitest';
-import {beforeEach, expect, test, vi} from 'vitest';
-import {restoreOrCreateWindow} from '../src/mainWindow';
+import {EventEmitter} from 'node:events';
+import {beforeAll, beforeEach, expect, test, vi} from 'vitest';
 
-import {BrowserWindow} from 'electron';
+vi.doMock('electron', () => {
+  const app = Object.assign(new EventEmitter(), {
+    commandLine: {appendSwitch: vi.fn()},
+    getAppPath: () => '',
+    requestSingleInstanceLock: () => true,
+    setAppUserModelId: vi.fn(),
+    disableHardwareAcceleration: vi.fn(),
+    whenReady: () => Promise.resolve(),
+  });
+  const BrowserWindow = Object.assign(
+    vi.fn(() => ({
+      setMinimumSize: vi.fn(),
+      webContents: {on: vi.fn()},
+      on: vi.fn(),
+      loadURL: vi.fn(),
+      isMinimized: vi.fn(),
+      isVisible: vi.fn(),
+      restore: vi.fn(),
+      show: vi.fn(),
+      focus: vi.fn(),
+    })),
+    {getAllWindows: vi.fn()},
+  );
+  return {app, BrowserWindow, nativeTheme: {}};
+});
 
-/**
- * Mock real electron BrowserWindow API
- */
-vi.mock('electron', () => {
-  // Use "as unknown as" because vi.fn() does not have static methods
-  const bw = vi.fn() as unknown as MockedClass<typeof BrowserWindow>;
-  bw.getAllWindows = vi.fn(() => bw.mock.instances);
-  bw.prototype.loadURL = vi.fn((_: string, __?: Electron.LoadURLOptions) => Promise.resolve());
-  // Use "any" because the on function is overloaded
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  bw.prototype.on = vi.fn<any>();
-  bw.prototype.destroy = vi.fn();
-  bw.prototype.isDestroyed = vi.fn();
-  bw.prototype.isMinimized = vi.fn();
-  bw.prototype.focus = vi.fn();
-  bw.prototype.restore = vi.fn();
+vi.doMock('/@/config', () => ({dpiScaling: true}));
+vi.doMock('/@/logger', () => ({default: {info: vi.fn()}}));
+vi.doMock('/@/createApp', () => ({createApp: vi.fn()}));
+vi.doMock('/@/runtimeIpc', () => ({installRuntimeIpc: vi.fn()}));
 
-  const app: Pick<Electron.App, 'getAppPath'> = {
-    getAppPath(): string {
-      return '';
-    },
-  };
+const {app, BrowserWindow} = await import('electron');
+const {createApp} = await import('/@/createApp');
+const {createMainWindow} = await import('/@/createMainWindow');
 
-  return {BrowserWindow: bw, app};
+beforeAll(async () => {
+  await import('../src/index');
 });
 
 beforeEach(() => {
   vi.clearAllMocks();
 });
 
-test('Should create a new window', async () => {
-  const {mock} = vi.mocked(BrowserWindow);
-  expect(mock.instances).toHaveLength(0);
-
-  await restoreOrCreateWindow();
-  expect(mock.instances).toHaveLength(1);
-  expect(mock.instances[0].loadURL).toHaveBeenCalledOnce();
-  expect(mock.instances[0].loadURL).toHaveBeenCalledWith(expect.stringMatching(/index\.html$/));
+test('A new main window loads the desktop renderer', async () => {
+  const window = await createMainWindow();
+  expect(BrowserWindow).toHaveBeenCalledOnce();
+  expect(window.loadURL).toHaveBeenCalledWith(
+    expect.stringMatching(/\/renderer\/dist\/index\.html$/),
+  );
 });
 
-test('Should restore an existing window', async () => {
-  const {mock} = vi.mocked(BrowserWindow);
+test('Opening a second instance restores and focuses the existing window', async () => {
+  const window = await createMainWindow();
+  vi.mocked(window.isMinimized).mockReturnValue(true);
+  vi.mocked(window.isVisible).mockReturnValue(false);
+  vi.mocked(BrowserWindow.getAllWindows).mockReturnValue([window]);
 
-  // Create a window and minimize it.
-  await restoreOrCreateWindow();
-  expect(mock.instances).toHaveLength(1);
-  const appWindow = vi.mocked(mock.instances[0]);
-  appWindow.isMinimized.mockReturnValueOnce(true);
+  app.emit('second-instance');
 
-  await restoreOrCreateWindow();
-  expect(mock.instances).toHaveLength(1);
-  expect(appWindow.restore).toHaveBeenCalledOnce();
+  expect(window.restore).toHaveBeenCalledOnce();
+  expect(window.show).toHaveBeenCalledOnce();
+  expect(window.focus).toHaveBeenCalledOnce();
+  expect(createApp).not.toHaveBeenCalled();
 });
 
-test('Should create a new window if the previous one was destroyed', async () => {
-  const {mock} = vi.mocked(BrowserWindow);
-
-  // Create a window and destroy it.
-  await restoreOrCreateWindow();
-  expect(mock.instances).toHaveLength(1);
-  const appWindow = vi.mocked(mock.instances[0]);
-  appWindow.isDestroyed.mockReturnValueOnce(true);
-
-  await restoreOrCreateWindow();
-  expect(mock.instances).toHaveLength(2);
+test('Opening a second instance creates a window when the previous one has closed', () => {
+  vi.mocked(BrowserWindow.getAllWindows).mockReturnValue([]);
+  app.emit('second-instance');
+  expect(createApp).toHaveBeenCalledOnce();
 });
