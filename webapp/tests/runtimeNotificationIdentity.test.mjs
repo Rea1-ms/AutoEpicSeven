@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import path from 'node:path';
-import {test} from 'node:test';
+import {mock, test} from 'node:test';
 import {createNotificationIdentity} from '../packages/main/src/runtimeNotificationIdentity.ts';
 
 const win = path.win32;
@@ -17,7 +17,7 @@ function fixture(optionOverrides = {}) {
     platform: 'win32',
     isPackaged: true,
     executablePath,
-    appDataPath,
+    getAppDataPath: mock.fn(() => appDataPath),
     appId: applicationId,
     ...optionOverrides,
   };
@@ -112,6 +112,7 @@ function fixture(optionOverrides = {}) {
 test('construction and capability-independent setup have no filesystem side effects', () => {
   const f = fixture();
   f.make();
+  assert.equal(f.options.getAppDataPath.mock.callCount(), 0);
   assert.deepEqual(f.calls, []);
   assert.deepEqual(f.warnings, []);
 });
@@ -120,6 +121,7 @@ test('development and non-Windows applications do not inspect or create shortcut
   for (const options of [{isPackaged: false}, {platform: 'linux'}, {platform: 'darwin'}]) {
     const f = fixture(options);
     assert.equal(f.make().ensureReady(), true);
+    assert.equal(f.options.getAppDataPath.mock.callCount(), 0);
     assert.deepEqual(f.calls, []);
     assert.deepEqual(f.warnings, []);
   }
@@ -151,6 +153,7 @@ test('creates a dedicated shortcut only after validating each parent and reservi
   ]);
   const callsAfterSuccess = f.calls.length;
   assert.equal(identity.ensureReady(), true);
+  assert.equal(f.options.getAppDataPath.mock.callCount(), 1);
   assert.equal(
     f.calls.length,
     callsAfterSuccess,
@@ -224,13 +227,28 @@ test('does not invent a missing application-data root', () => {
   assert.deepEqual(f.mutations(), []);
 });
 
-for (const options of [
-  {appDataPath: 'relative-app-data'},
-  {executablePath: 'relative-app.exe'},
-  {appId: '../other'},
-  {appId: 'com.other:stream'},
+test('caches an unavailable app-data directory after the first notification attempt', () => {
+  const getAppDataPath = mock.fn(() => {
+    throw errorWithCode('EACCES');
+  });
+  const f = fixture({getAppDataPath});
+  const identity = f.make();
+  assert.equal(getAppDataPath.mock.callCount(), 0);
+  assert.equal(identity.ensureReady(), false);
+  assert.equal(identity.ensureReady(), false);
+  assert.equal(getAppDataPath.mock.callCount(), 1);
+  assert.deepEqual(f.calls, []);
+  assert.equal(f.warnings.length, 1);
+  assert.match(f.warnings[0], /EACCES/);
+});
+
+for (const [label, options] of [
+  ['relative app-data path', {getAppDataPath: () => 'relative-app-data'}],
+  ['relative executable', {executablePath: 'relative-app.exe'}],
+  ['path traversal in application ID', {appId: '../other'}],
+  ['colon in application ID', {appId: 'com.other:stream'}],
 ]) {
-  test(`invalid identity options cannot create files: ${JSON.stringify(options)}`, () => {
+  test(`invalid identity options cannot create files: ${label}`, () => {
     const f = fixture(options);
     assert.equal(f.make().ensureReady(), false);
     assert.deepEqual(f.calls, []);
