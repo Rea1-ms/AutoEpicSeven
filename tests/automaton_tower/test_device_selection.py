@@ -455,7 +455,7 @@ class TowerProfileUiTests(unittest.TestCase):
         content = profile_text(装置优先顺序=["暴击率强化装置"])
         first = store.import_profile(content)
         store.activate("offline", first)
-        values = {panel.SELECT: first}
+        values = {}
         with ExitStack() as stack:
             stack.enter_context(patch.object(panel, "ProfileStore", return_value=store))
             stack.enter_context(patch.object(panel, "pin", values))
@@ -487,6 +487,20 @@ class TowerProfileUiTests(unittest.TestCase):
                     "close_popup",
                 )
             }
+
+            def select(name, *, options, value, **kwargs):
+                values[name] = value
+                return Mock()
+
+            outputs["put_select"].side_effect = select
+
+            def click_action(name):
+                for call in reversed(outputs["put_buttons"].call_args_list):
+                    for button, handler in zip(call.args[0], call.kwargs["onclick"]):
+                        if isinstance(button, dict) and button["value"] == name:
+                            return handler()
+                self.fail(f"Missing profile action: {name}")
+
             stack.enter_context(
                 patch.object(
                     panel,
@@ -496,27 +510,40 @@ class TowerProfileUiTests(unittest.TestCase):
             )
             gui = SimpleNamespace(alas_name="offline")
             panel.render_profile_controls(gui)
-            callbacks = next(
-                call.kwargs["onclick"]
-                for call in outputs["put_buttons"].call_args_list
-                if any(isinstance(button, dict) and button["value"] == "activate" for button in call.args[0])
-            )
+            self.assertEqual(values[panel.SELECT], first)
             values[panel.SELECT] = panel.LEGACY
-            callbacks[0]()
+            click_action("activate")
             self.assertIsNone(store.active_id("offline"))
-            callbacks[1]()
-            second = store.active_id("offline")
-            self.assertNotEqual(first, second)
-            values[panel.SELECT] = second
-            callbacks[2]()
+            click_action("import")
+            second = values[panel.SELECT]
+            self.assertNotIn(second, {first, panel.LEGACY})
+            self.assertIsNone(store.active_id("offline"))
+            click_action("export")
             outputs["put_file"].assert_called_once_with(
                 "月塔装置方案.yaml", content.encode("utf-8"), label="下载方案"
             )
-            callbacks[3]()
+            click_action("activate")
+            self.assertEqual(store.active_id("offline"), second)
+            click_action("edit")
+            self.assertIn("保存副本", outputs["put_buttons"].call_args.args[0])
             save_copy = outputs["put_buttons"].call_args.kwargs["onclick"][0]
             values[panel.EDITOR] = profile_text(方案名="修改后的方案")
+            outputs["put_text"].reset_mock()
             save_copy()
+            third = values[panel.SELECT]
+            self.assertNotIn(third, {first, second, panel.LEGACY})
+            self.assertEqual(store.load(third).name, "修改后的方案")
+            self.assertEqual(store.active_id("offline"), second)
+            self.assertTrue(any(
+                "当前使用" in call.args[0] and second.split(":")[1][:6] in call.args[0]
+                for call in outputs["put_text"].call_args_list
+            ))
+            panel.render_profile_controls(gui)
+            self.assertEqual(values[panel.SELECT], second)
+            values[panel.SELECT] = third
+            click_action("activate")
             self.assertEqual(store.active("offline").name, "修改后的方案")
+            self.assertIsNone(store.active_id("another"))
             self.assertEqual(store.export(first).decode("utf-8"), content)
             self.assertEqual(len(list(store.user.glob("*.yaml"))), 3)
             all_buttons = {

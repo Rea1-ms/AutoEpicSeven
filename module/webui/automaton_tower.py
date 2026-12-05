@@ -65,7 +65,7 @@ def _put_toggle(name, title, enabled, help_text):
            name=name, title=title)
 
 
-def render_profile_controls(gui):
+def render_profile_controls(gui, *, selected=None):
     store = ProfileStore()
     account = gui.alas_name
 
@@ -74,6 +74,8 @@ def render_profile_controls(gui):
 
     def selected_id():
         value = pin[SELECT]
+        if not value:
+            raise ProfileError("请先选择方案")
         return None if value == LEGACY else value
 
     def save_debug(value):
@@ -140,11 +142,10 @@ def render_profile_controls(gui):
             return
         try:
             profile_id = store.import_profile(upload["content"])
-            store.activate(account, profile_id)
         except (ProfileError, OSError) as exc:
             report_error(exc)
             return
-        render_profile_controls(gui)
+        render_profile_controls(gui, selected=profile_id)
 
     def export_file():
         try:
@@ -170,17 +171,16 @@ def render_profile_controls(gui):
         def save_copy():
             try:
                 profile_id = store.import_profile(pin[EDITOR])
-                store.activate(account, profile_id)
             except (ProfileError, OSError) as exc:
                 report_error(exc)
                 return
             close_popup()
-            render_profile_controls(gui)
+            render_profile_controls(gui, selected=profile_id)
 
         with popup("编辑后另存为新方案", size="large"):
             put_text("填写实际队伍和优先顺序；保存会新增副本，保留原方案。")
             put_textarea(EDITOR, value=content, rows=20)
-            put_buttons(["保存并使用", "取消"], onclick=[save_copy, close_popup])
+            put_buttons(["保存副本", "取消"], onclick=[save_copy, close_popup])
 
     with use_scope(SCOPE, clear=True):
         with use_scope("group_automaton_tower_profile"):
@@ -189,13 +189,15 @@ def render_profile_controls(gui):
             put_html('<hr class="hr-group">')
             profiles = store.list_profiles()
             active = None
+            active_read_error = False
             try:
                 active = store.active_id(account)
                 if active is not None:
                     store.load(active)
             except (ProfileError, OSError) as exc:
                 put_warning(str(exc))
-            options = [{"label": "原第一张策略", "value": LEGACY}]
+                active_read_error = True
+            labels = {LEGACY: "原第一张策略"}
             for profile in profiles:
                 label = ("内置示例：" if profile.builtin else "用户方案：") + profile.name
                 if profile.error:
@@ -203,15 +205,17 @@ def render_profile_controls(gui):
                     label = "格式错误：" + profile.name
                 if not profile.builtin:
                     label += " · " + profile.id.split(":", 1)[1][:6]
-                options.append({"label": label, "value": profile.id})
-            if active is not None and active not in {option["value"] for option in options}:
-                options.append({"label": "当前方案无法读取", "value": active})
+                labels[profile.id] = label
+            active_value = active or LEGACY
+            labels.setdefault(active_value, "当前方案无法读取")
+            current_label = "无法读取" if active_read_error else labels[active_value]
             _put_setting(
                 "select", SELECT, "选择方案",
                 put_select(
-                    SELECT, options=options, value=active or LEGACY, **{"aria-label": "选择方案"},
+                    SELECT, options=[{"label": label, "value": key} for key, label in labels.items()],
+                    value=selected if selected in labels else active_value, **{"aria-label": "选择方案"},
                 ).style("--input--"),
-                "选好后点「使用所选方案」；未启用时选第一张。",
+                f"当前使用：{current_label}。点击「使用所选方案」后，下次启动月塔时生效。",
             )
             put_buttons(
                 [
