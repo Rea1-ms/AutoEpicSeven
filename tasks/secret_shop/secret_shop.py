@@ -105,6 +105,9 @@ class SecretShop(ResourceBarMixin, PopupHandler):
         self.covenant_bought = 0
         self.mystic_bought = 0
         self.refresh_count = 0
+        self._refresh_slots_used = 0
+        self._refresh_budget_until = None
+        self._refresh_budget_estimated = False
         # 配置
         self.only_free = getattr(config, 'SecretShop_OnlyFree', True)
         self.max_refresh = getattr(config, 'SecretShop_MaxRefresh', 10)
@@ -208,14 +211,10 @@ class SecretShop(ResourceBarMixin, PopupHandler):
         )
         return remain, second_precision
 
-    def _delay_to_auto_refresh(self):
+    def _next_auto_refresh(self) -> datetime.datetime | None:
         remain, second_precision = self._ocr_auto_refresh_remaining(skip_first_screenshot=True)
         if remain is None:
-            logger.warning(
-                f'Secret shop auto refresh OCR failed, fallback to {self.AUTO_REFRESH_FALLBACK_MINUTES} minutes'
-            )
-            self.config.task_delay(minute=self.AUTO_REFRESH_FALLBACK_MINUTES)
-            return
+            return None
 
         buffer_seconds = (
             self.AUTO_REFRESH_SHORT_BUFFER_SECONDS
@@ -227,7 +226,72 @@ class SecretShop(ResourceBarMixin, PopupHandler):
             f'Secret shop delay to auto refresh: remain={remain}, '
             f'buffer={buffer_seconds}s, target={target.replace(microsecond=0)}'
         )
+        return target
+
+    def _delay_to_auto_refresh(self):
+        now = datetime.datetime.now()
+        if self._refresh_budget_until is not None and (
+            not self._refresh_budget_estimated or now >= self._refresh_budget_until
+        ):
+            self.config.task_delay(target=max(now, self._refresh_budget_until))
+            return
+        target = self._next_auto_refresh()
+        if target is None:
+            logger.warning(f'Secret shop countdown unreadable; retry in {self.AUTO_REFRESH_FALLBACK_MINUTES} minutes')
+            self.config.task_delay(minute=self.AUTO_REFRESH_FALLBACK_MINUTES)
+            return
+        if self._refresh_budget_until is not None and self._refresh_slots_used:
+            self._refresh_budget_until = target
+            self._refresh_budget_estimated = False
+            self._save_refresh_budget()
         self.config.task_delay(target=target)
+
+    def _load_refresh_budget(self):
+        budget = getattr(self.config, 'SecretShopRuntime_Session', {}).get('refresh_budget', {})
+        now = datetime.datetime.now()
+        if budget.get('until', 0) > now.timestamp():
+            self._refresh_budget_until = datetime.datetime.fromtimestamp(budget['until'])
+            self._refresh_budget_estimated = budget['estimated']
+            self.refresh_count = budget['confirmed']
+            self._refresh_slots_used = budget['used']
+        else:
+            # A failed countdown must not turn the ten-minute retry into fresh spending power.
+            self._refresh_budget_until = self._next_auto_refresh()
+            self._refresh_slots_used = self.refresh_count = 0
+            self._refresh_budget_estimated = self._refresh_budget_until is None
+            if self._refresh_budget_estimated:
+                self._hold_refresh_budget(now)
+
+    def _hold_refresh_budget(self, now):
+        self._refresh_budget_estimated = True
+        self._refresh_budget_until = now + datetime.timedelta(
+            seconds=self.AUTO_REFRESH_MAX_SECONDS + self.AUTO_REFRESH_BUFFER_SECONDS,
+        )
+
+    def _save_refresh_budget(self):
+        session = dict(getattr(self.config, 'SecretShopRuntime_Session', {}))
+        session['refresh_budget'] = {
+            'until': self._refresh_budget_until.timestamp(),
+            'estimated': self._refresh_budget_estimated,
+            'used': self._refresh_slots_used,
+            'confirmed': self.refresh_count,
+        }
+        self.config.SecretShopRuntime_Session = session
+
+    def _reserve_refresh_slot(self, payment):
+        if self._refresh_budget_until is None:
+            return
+        now = datetime.datetime.now()
+        near_reset = now + datetime.timedelta(seconds=self.AUTO_REFRESH_BUFFER_SECONDS) >= self._refresh_budget_until
+        if payment.submitted and not near_reset:
+            return
+        # A confirmation retry near the boundary might be the one that reaches
+        # the server. Keep the same slot until the new countdown is known.
+        if near_reset or self._refresh_budget_estimated:
+            self._hold_refresh_budget(now)
+        if not payment.submitted:
+            self._refresh_slots_used += 1
+        self._save_refresh_budget()
 
     def _is_shop_stable(self) -> bool:
         """
@@ -400,6 +464,8 @@ class SecretShop(ResourceBarMixin, PopupHandler):
         if payment is None or payment.kind != 'refresh':
             return False
         if self.appear(REFRESH_CONFIRM, interval=2):
+            # Persist before clicking: even a device error can follow a real debit.
+            self._reserve_refresh_slot(payment)
             if not payment.submitted:
                 self._payment_timer.reset()
                 self._refresh_fallback.reset()
@@ -513,6 +579,7 @@ class SecretShop(ResourceBarMixin, PopupHandler):
     def _save_progress(self):
         if self.completion_mode == 'PurchaseCount':
             self.config.SecretShopRuntime_Session = {
+                **getattr(self.config, 'SecretShopRuntime_Session', {}),
                 'goal': self._goal_signature(), 'covenant': self.covenant_bought,
                 'mystic': self.mystic_bought, 'refresh': self.refresh_count,
             }
@@ -583,6 +650,8 @@ class SecretShop(ResourceBarMixin, PopupHandler):
         self._store_shop_balance(payment.expected)
         if payment.kind == 'refresh':
             self.refresh_count += 1
+            if self._refresh_budget_until is not None:
+                self._save_refresh_budget()
             self._scrolled = False
             self._covenant_purchased_this_round = False
             self._mystic_purchased_this_round = False
@@ -742,7 +811,9 @@ class SecretShop(ResourceBarMixin, PopupHandler):
             if self._goal_complete():
                 logger.info('Secret shop: purchase goals reached and current assortment fully scanned')
                 return True
-            if self.only_free or (self.completion_mode == 'RefreshCount' and self.refresh_count >= self.max_refresh):
+            if self.only_free or (self.completion_mode == 'RefreshCount' and self._refresh_slots_used >= self.max_refresh):
+                return True
+            if self._refresh_budget_until is not None and datetime.datetime.now() >= self._refresh_budget_until:
                 return True
             if not self.match_template_color(REFRESH):
                 logger.info('Secret shop: refresh is unavailable')
@@ -773,6 +844,8 @@ class SecretShop(ResourceBarMixin, PopupHandler):
                 self.covenant_bought = session.get('covenant', 0)
                 self.mystic_bought = session.get('mystic', 0)
                 self.refresh_count = session.get('refresh', 0)
+        elif not self.only_free and self.max_refresh > 0 and not self._goal_complete():
+            self._load_refresh_budget()
         self._save_progress()
         logger.hr('Secret Shop Bookmark Farming', level=1)
         logger.info(f'Secret shop goal: mode={self.completion_mode}, refresh={self.max_refresh}, '
@@ -782,7 +855,8 @@ class SecretShop(ResourceBarMixin, PopupHandler):
                     f'covenant={self.covenant_bought}, mystic={self.mystic_bought}')
         if result:
             if self.completion_mode == 'PurchaseCount':
-                self.config.SecretShopRuntime_Session = {}
+                budget = self.config.SecretShopRuntime_Session.get('refresh_budget')
+                self.config.SecretShopRuntime_Session = {'refresh_budget': budget} if budget else {}
             self._delay_to_auto_refresh()
         return result
 

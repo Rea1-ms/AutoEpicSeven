@@ -1,5 +1,6 @@
 """Payment regressions include repeated frames and synthetic network failures."""
 import unittest
+from datetime import datetime, timedelta
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
@@ -7,11 +8,20 @@ from module.alas import AzurLaneAutoScript
 from module.exception import GameStuckError, GameTooManyClickError, RequestHumanTakeover
 from tasks.secret_shop.recognition import ShopCurrencyOcr
 from tasks.secret_shop.payment import ShopPayment
+from tasks.secret_shop.secret_shop import SecretShop
 from tests.support.offline import ControlledClock
 from tests.support.secret_shop import Frame, ShopReplay
 
 
 class PaymentReplayTests(unittest.TestCase):
+    def setUp(self):
+        # These frames exercise payment and recovery; their clock does not
+        # include the three independent frames used to read the shop countdown.
+        self.cycle_end = datetime.now() + timedelta(minutes=30)
+        countdown = patch.object(SecretShop, '_next_auto_refresh', return_value=self.cycle_end)
+        self.read_countdown = countdown.start()
+        self.addCleanup(countdown.stop)
+
     def run_shop(self, frames, **config):
         with ControlledClock() as clock, patch('tasks.secret_shop.secret_shop.UI.ui_goto'):
             shop = ShopReplay(frames, clock, **config)
@@ -544,6 +554,78 @@ class PaymentReplayTests(unittest.TestCase):
             self.assertTrue(resumed.run(skip_first_screenshot=True))
         self.assertEqual((resumed.covenant_bought, resumed.mystic_bought), (1, 1))
         self.assertEqual([name for _, name in resumed.device.actions], ['mystic', 'BUY_CONFIRM', 'swipe'])
+
+    def test_refresh_count_budget_survives_restart_and_expires(self):
+        before = Frame()
+        after = Frame(balance=(1000000, 97), goods=(5, 6, 7, 8))
+        frames = [before] * 4 + [Frame(page='refresh')] + [after] * 3 + [Frame(page='disconnect')]
+        with ControlledClock() as clock, patch('tasks.secret_shop.secret_shop.UI.ui_goto'):
+            shop = ShopReplay(frames, clock, SecretShop_OnlyFree=False, SecretShop_MaxRefresh=2)
+            self.assert_restart_scheduled(shop)
+        session = shop.config.SecretShopRuntime_Session
+        self.assertEqual(session['refresh_budget']['confirmed'], 1)
+        paid_round = [before] * 4 + [Frame(page='refresh')] + [after] * 9
+        resumed, ok = self.run_shop(paid_round, SecretShop_OnlyFree=False, SecretShop_MaxRefresh=2,
+                                    SecretShopRuntime_Session=session)
+        self.assertTrue(ok)
+        self.assertEqual(resumed.refresh_count, 2)
+        self.assertEqual([name for _, name in resumed.device.actions].count('REFRESH_CONFIRM'), 1)
+        session = resumed.config.SecretShopRuntime_Session
+        capped, ok = self.run_shop([before] * 8, SecretShop_OnlyFree=False, SecretShop_MaxRefresh=2,
+                                   SecretShopRuntime_Session=session)
+        self.assertTrue(ok)
+        self.assertNotIn('REFRESH', [name for _, name in capped.device.actions])
+        self.read_countdown.assert_called_once()
+
+        with patch('tasks.secret_shop.secret_shop.datetime.datetime', wraps=datetime) as clock:
+            clock.now.return_value = self.cycle_end + timedelta(seconds=1)
+            self.read_countdown.return_value = self.cycle_end + timedelta(hours=1)
+            fresh, ok = self.run_shop(paid_round, SecretShop_OnlyFree=False, SecretShop_MaxRefresh=1,
+                                      SecretShopRuntime_Session=session)
+        self.assertTrue(ok)
+        self.assertEqual(fresh.refresh_count, 1)
+        self.assertEqual([name for _, name in fresh.device.actions].count('REFRESH_CONFIRM'), 1)
+
+    def test_unresolved_refresh_reserves_only_one_budget_slot(self):
+        frames = [Frame()] * 4 + [Frame(page='refresh')] * 7 + [Frame(page='disconnect')]
+        with ControlledClock() as clock, patch('tasks.secret_shop.secret_shop.UI.ui_goto'):
+            shop = ShopReplay(frames, clock, SecretShop_OnlyFree=False)
+            click = shop.device.click
+
+            def approach_reset(button):
+                click(button)
+                if button.name == 'REFRESH_CONFIRM':
+                    wall.now.return_value = self.cycle_end - timedelta(seconds=1)
+
+            with patch('tasks.secret_shop.secret_shop.datetime.datetime', wraps=datetime) as wall, \
+                    patch.object(shop.device, 'click', side_effect=approach_reset):
+                wall.now.return_value = self.cycle_end - timedelta(minutes=10)
+                self.assert_restart_scheduled(shop)
+        self.assertGreater([name for _, name in shop.device.actions].count('REFRESH_CONFIRM'), 1)
+        saved = shop.config.SecretShopRuntime_Session
+        self.assertEqual(saved['refresh_budget']['used'], 1)
+        self.assertEqual(saved['refresh_budget']['confirmed'], 0)
+        self.assertGreater(saved['refresh_budget']['until'], self.cycle_end.timestamp())
+        capped, ok = self.run_shop([Frame()] * 8, SecretShop_OnlyFree=False, SecretShopRuntime_Session=saved)
+        self.assertTrue(ok)
+        self.assertNotIn('REFRESH', [name for _, name in capped.device.actions])
+        self.assertEqual(capped.refresh_count, 0)
+
+    def test_unreadable_refresh_countdown_retains_budget_between_retries(self):
+        self.read_countdown.return_value = None
+        frames = [Frame()] * 4 + [Frame(page='refresh')] + [Frame(goods=(5, 6, 7, 8))] * 9
+        shop, ok = self.run_shop(frames, SecretShop_OnlyFree=False)
+        self.assertTrue(ok)
+        SecretShop._delay_to_auto_refresh(shop)
+        self.assertEqual(shop.config.delays[-1], {'minute': 10})
+        saved = shop.config.SecretShopRuntime_Session
+        self.assertGreater(saved['refresh_budget']['until'], (datetime.now() + timedelta(minutes=59)).timestamp())
+        capped, ok = self.run_shop([Frame()] * 8, SecretShop_OnlyFree=False, SecretShopRuntime_Session=saved)
+        self.assertTrue(ok)
+        self.assertNotIn('REFRESH', [name for _, name in capped.device.actions])
+        self.read_countdown.return_value = self.cycle_end
+        SecretShop._delay_to_auto_refresh(capped)
+        self.assertEqual(capped.config.SecretShopRuntime_Session['refresh_budget']['until'], self.cycle_end.timestamp())
 
     def test_changed_purchase_goal_starts_a_new_progress_record(self):
         stale = {'goal': ['PurchaseCount', 2, 1, True, True, False], 'covenant': 2, 'mystic': 1, 'refresh': 8}

@@ -18829,6 +18829,33 @@
       "reason": "2026-10-02 新增",
       "cases": [
         {
+          "id": "tests.secret_shop.test_payment.PaymentReplayTests.test_unreadable_refresh_countdown_retains_budget_between_retries",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "倒计时不可读时重试仍沿用付费刷新额度"
+        },
+        {
+          "id": "tests.secret_shop.test_payment.PaymentReplayTests.test_unresolved_refresh_reserves_only_one_budget_slot",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "扣费结果未定时只预留一次刷新额度，重复观察不重复计数"
+        },
+        {
+          "id": "tests.secret_shop.test_payment.PaymentReplayTests.test_refresh_count_budget_survives_restart_and_expires",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "重启后保留当前周期已用的付费刷新次数，自然刷新后开启下一周期"
+        },
+        {
           "id": "tests.secret_shop.test_payment.PaymentReplayTests.test_disappearing_confirmation_without_debit_never_counts_purchase",
           "category": "流程回放",
           "requires_device": false,
