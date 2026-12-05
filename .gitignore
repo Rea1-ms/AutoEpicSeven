@@ -15,6 +15,7 @@ dev_tools/debug_tools
 /data/dimensional_exploration/
 /data/automaton_tower/
 /config/automaton_tower/
+/config/equipment_reroll/
 /campaign/test/
 /toolkit
 *.lock

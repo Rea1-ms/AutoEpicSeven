@@ -1,22 +1,36 @@
 import unittest
 from dataclasses import replace
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from unittest.mock import patch
 
 from module.exception import RequestHumanTakeover
 from tasks.equipment_reroll.equipment_reroll import EquipmentReroll
-from tasks.equipment_reroll.rules import RefreshBudget, RejectedCandidate, RerollPolicy, Target, UnreadSubstat
+from tasks.equipment_reroll.lock_receipt import SpeedLockReceipt
+from tasks.equipment_reroll.rules import (
+    RefreshBudget,
+    RejectedCandidate,
+    RerollPolicy,
+    Target,
+    UnreadSubstat,
+)
 from tests.equipment_reroll.test_rules import policy, snapshot, stats
-from tests.support.equipment_reroll import ReplayClock, ReplayDevice
+from tests.support.equipment_reroll import ReplayClock, ReplayDevice, load_sample
 
 
 class ReplayTests(unittest.TestCase):
-    def replay(self, frames, budget=None, selected=None):
+    def replay(self, frames, budget=None, selected=None, *, lock_receipt=None, workshop_image=None):
         self.clock = ReplayClock()
-        self.device = ReplayDevice(frames, self.clock)
+        self.device = ReplayDevice(frames if workshop_image is None else [workshop_image] * len(frames), self.clock)
         task = EquipmentReroll(SimpleNamespace(), self.device)
         task._is_ready = lambda: isinstance(self.device.image, type(snapshot()))
         task.read_snapshot = lambda: self.device.image
+        if workshop_image is not None:
+            # Use actual workshop pixels for craft identity and controlled OCR results for the roll.
+            observations = iter(frames)
+            task._is_ready = lambda: True
+            task.read_snapshot = lambda: next(observations)
         task.appear = lambda button, **kwargs: isinstance(self.device.image, dict) and button.name in (
             "EQUIPMENT_REROLL_REPLACE_CHECK", "EQUIPMENT_REROLL_REPLACE_CONFIRM",
         )
@@ -30,7 +44,7 @@ class ReplayTests(unittest.TestCase):
         task.read_replacement = read_replacement
         task.handle_network_error = lambda: False
         with patch("tasks.equipment_reroll.equipment_reroll.monotonic", self.clock):
-            return task.execute(selected or policy(), budget or RefreshBudget(0, 0, 0))
+            return task.execute(selected or policy(), budget or RefreshBudget(0, 0, 0), lock_receipt=lock_receipt)
 
     def test_speed_five_on_last_roll_is_replaced_before_stopping(self):
         before = snapshot(points=20)
@@ -179,6 +193,45 @@ class ReplayTests(unittest.TestCase):
         self.assertIn("row 1: Speed 5", error.call_args.args[0])
         self.assertEqual(raised.exception.args, ())
         self.assertEqual(self.device.actions, [])
+
+    def test_restart_recognizes_only_confirmed_tool_speed_lock_on_same_craft(self):
+        selected = RerollPolicy((Target("HealthPercent", 8), Target("DefensePercent", 8),
+                                 Target("Resistance", 8), Target("Speed", 5)))
+        stats_now = stats(5, 8, 6, 8)
+        before = snapshot(current=stats_now, candidate=stats_now, points=120)
+        locked = replace(before, locked=(True, False, False, False), cost=60)
+        paid = replace(locked, points=60)
+        image = load_sample("initial")
+        same_craft = load_sample("two_locks")
+        other_craft = same_craft.copy()
+        other_craft[365:449, 1018:1103] = same_craft[365:449, 1018:1103][:, ::-1]
+        changed_policy = RerollPolicy((Target("HealthPercent", 8), Target("DefensePercent", 7),
+                                       Target("Resistance", 8), Target("Speed", 5)))
+
+        with TemporaryDirectory() as folder:
+            def receipt(account="test", package="global"):
+                return SpeedLockReceipt(account, "test-device", package, Path(folder))
+
+            self.replay([before, before, locked, locked, paid, paid], RefreshBudget(1, 0, 0), selected,
+                        lock_receipt=receipt(), workshop_image=image)
+            self.assertEqual(self.device.actions, ["EQUIPMENT_REROLL_LOCK_0", "EQUIPMENT_REROLL_REFRESH"])
+
+            for test_receipt, policy_variant, state, picture in (
+                (receipt("other"), selected, paid, same_craft), (receipt(package="cn"), selected, paid, same_craft),
+                (receipt(), changed_policy, paid, same_craft), (receipt(), selected, paid, other_craft),
+                (receipt(), selected, replace(paid, points=59), same_craft),
+                (receipt(), selected, replace(paid, current=stats(5, 8, 7, 8)), same_craft),
+                (receipt(), selected, replace(paid, locked=(True, True, False, False), cost=150), same_craft),
+            ):
+                with self.assertRaises(RequestHumanTakeover):
+                    self.replay([state, state], selected=policy_variant, lock_receipt=test_receipt,
+                                workshop_image=picture)
+                self.assertEqual(self.device.actions, [])
+
+            paid_again = replace(paid, points=0)
+            self.replay([paid, paid, paid_again, paid_again], RefreshBudget(1, 0, 0), selected,
+                        lock_receipt=receipt(), workshop_image=same_craft)
+            self.assertEqual(self.device.actions, ["EQUIPMENT_REROLL_REFRESH"])
 
     def test_apply_waits_for_actual_single_column_result(self):
         before = snapshot(candidate=stats(5), points=0)

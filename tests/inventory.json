@@ -21434,6 +21434,18 @@
       "reason": "装备刷新分支合并",
       "cases": [
         {
+          "id": "tests.equipment_reroll.test_replay.ReplayTests.test_restart_recognizes_only_confirmed_tool_speed_lock_on_same_craft",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "equipment-reroll-initial",
+            "equipment-reroll-two_locks"
+          ],
+          "status": "已纳入",
+          "reason": "跨运行接续同一件装备上经工具确认的速度锁，拒绝无关装备或无法确认的锁"
+        },
+        {
           "id": "tests.equipment_reroll.test_replay.ReplayTests.test_apply_retries_are_bounded_and_never_refresh",
           "category": "流程回放",
           "requires_device": false,

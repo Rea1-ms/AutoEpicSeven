@@ -1,7 +1,7 @@
 """Manually started tool for the steel workshop substat selection screen."""
 
-from dataclasses import dataclass
 import re
+from dataclasses import dataclass
 from time import monotonic
 
 import cv2
@@ -25,18 +25,33 @@ from tasks.equipment_reroll.assets.assets_equipment_reroll import (
     EQUIPMENT_REROLL_REPLACE_CONFIRM,
     EQUIPMENT_REROLL_UNLOCKED,
     OCR_EQUIPMENT_REROLL_APPLIED,
-    OCR_EQUIPMENT_REROLL_CURRENT,
     OCR_EQUIPMENT_REROLL_CANDIDATE,
+    OCR_EQUIPMENT_REROLL_CURRENT,
     OCR_EQUIPMENT_REROLL_POINTS,
     OCR_EQUIPMENT_REROLL_REPLACE_STATS,
 )
-from tasks.equipment_reroll.rules import (
-    REFRESH_COSTS, RefreshBudget, RejectedCandidate, RerollPolicy, Snapshot, STAT_LABELS,
-    Substat, Target, UnreadSubstat, parse_points, parse_substat,
-)
+from tasks.equipment_reroll.lock_receipt import SpeedLockReceipt
 from tasks.equipment_reroll.recognition import (
-    GoldMarkerDetector, PointBalanceEstimate, RecognitionCache, RefreshCostTemplates,
-    StatNameTemplates, candidate_signature, point_signature,
+    GoldMarkerDetector,
+    PointBalanceEstimate,
+    RecognitionCache,
+    RefreshCostTemplates,
+    StatNameTemplates,
+    candidate_signature,
+    point_signature,
+)
+from tasks.equipment_reroll.rules import (
+    REFRESH_COSTS,
+    STAT_LABELS,
+    RefreshBudget,
+    RejectedCandidate,
+    RerollPolicy,
+    Snapshot,
+    Substat,
+    Target,
+    UnreadSubstat,
+    parse_points,
+    parse_substat,
 )
 
 
@@ -415,7 +430,7 @@ class EquipmentReroll(PopupHandler):
             raise ValueError("Current equipment substats changed during lock adjustment")
         return snapshot.locked == tuple(expected)
 
-    def execute(self, policy, budget, skip_first_screenshot=True):
+    def execute(self, policy, budget, skip_first_screenshot=True, *, lock_receipt=None):
         """Reroll within the configured budget, leaving the best current roll visible.
 
         Pages:
@@ -438,6 +453,7 @@ class EquipmentReroll(PopupHandler):
         previous = None
         stable = 0
         initial_locks_checked = False
+        tool_locked_speed = False
         point_total = None
         last_valid = monotonic()
         next_action_at = 0
@@ -474,7 +490,10 @@ class EquipmentReroll(PopupHandler):
                 last_valid = monotonic()
                 if not initial_locks_checked:
                     try:
-                        policy.validate_initial_locks(snapshot)
+                        tool_locked_speed = lock_receipt is not None and lock_receipt.matches(
+                            policy, snapshot, self.device.image,
+                        )
+                        policy.validate_initial_locks(snapshot, resume_speed_lock=tool_locked_speed)
                         if snapshot.candidate:
                             for row, locked in enumerate(snapshot.locked):
                                 if locked and snapshot.candidate[row] != snapshot.current[row]:
@@ -509,6 +528,12 @@ class EquipmentReroll(PopupHandler):
                             # clearing on a click would hide an actual stuck UI.
                             self.device.click_record_clear()
                             self.device.stuck_record_clear()
+                        speed_lock_changed = pending.kind == "lock" and snapshot.current[pending.row].kind == "Speed"
+                        if lock_receipt is not None and (tool_locked_speed or speed_lock_changed):
+                            tool_locked_speed = any(
+                                stat.kind == "Speed" and locked for stat, locked in zip(snapshot.current, snapshot.locked)
+                            )
+                            lock_receipt.record(policy, snapshot, self.device.image, locked=tool_locked_speed)
                         logger.info(f"EquipmentReroll: {pending.kind} action confirmed")
                         pending = None
                     else:
@@ -610,6 +635,9 @@ class EquipmentReroll(PopupHandler):
         logger.info("EquipmentReroll: target priority: " + " > ".join(f"{t.kind} {t.value}" for t in policy.targets))
         # Each takeover site logs its own reason before raising. Do not log it
         # again here: the bare framework exception deliberately carries no text.
-        reason = self.execute(policy, budget)
+        receipt = None
+        if any(t.kind == "Speed" for t in policy.configured_targets[1:]):
+            receipt = SpeedLockReceipt(self.config.config_name, self.device.serial, self.device.package)
+        reason = self.execute(policy, budget, lock_receipt=receipt)
         logger.info(f"EquipmentReroll: finished: {reason}, refreshes {budget.refreshes}, points spent {budget.spent}")
         return True
