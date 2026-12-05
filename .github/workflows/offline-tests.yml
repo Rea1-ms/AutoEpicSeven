@@ -5,6 +5,7 @@ name: Offline regression tests
     branches: [master, dev]
     paths:
       - '.github/workflows/offline-tests.yml'
+      - 'aes.py'
       - 'assets/**'
       - 'dev_tools/assets/**'
       - 'dev_tools/capture/**'
@@ -17,6 +18,7 @@ name: Offline regression tests
   pull_request:
     paths:
       - '.github/workflows/offline-tests.yml'
+      - 'aes.py'
       - 'assets/**'
       - 'dev_tools/assets/**'
       - 'dev_tools/capture/**'

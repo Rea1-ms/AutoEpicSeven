@@ -9466,6 +9466,8 @@
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
+          "status": "已纳入",
+          "reason": "按区服展示已生效且截止时间明确的兑换码",
           "input_kind": "mock_or_rule"
         },
         {
@@ -9474,6 +9476,8 @@
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
+          "status": "已纳入",
+          "reason": "重新读取兑换码资料后采用更正的截止时间",
           "input_kind": "mock_or_rule"
         },
         {

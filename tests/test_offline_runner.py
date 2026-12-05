@@ -55,7 +55,7 @@ class SchedulerDatetime(RealDatetime):
 ids = {
     'tests.game_info.test_game_info.ConsumerTests.test_season_change_or_cap_change_rechecks_full_progress',
     'tests.activity.test_activity_task_split.SchedulingTests.test_opening_and_refresh_are_scoped_to_own_task',
-    'tests.activity.test_huche_shop.ScheduleTests.test_next_run_includes_refresh_only_when_enabled',
+    'tests.activity.test_huche_shop.ScheduleTests.test_next_run_excludes_archived_refresh_even_when_enabled',
     'tests.activity.test_huche_shop.ScheduleTests.test_record_never_skips_next_half_day_or_another_server',
 }
 with patch.object(datetime_module, 'datetime', SchedulerDatetime):
