@@ -93,9 +93,17 @@ class AzurLaneAutoScript:
             self.device.screenshot()
             self.device.screenshot_tracking.clear()
             with capture_task_progress(progress, task):
-                self.__getattribute__(command)()
-            success = True
-            return True
+                result = getattr(self, command)()
+            # Legacy actions return None, and a purchase count of zero is valid.
+            # Only an explicit False reports a failed attempt.
+            success = result is not False
+            if not success and self._scheduler_active:
+                # Keep any retry time selected by the task. A failed task that is
+                # still due must yield to other work before its next attempt.
+                next_run = self.config.cross_get(f'{task}.Scheduler.NextRun')
+                if next_run is None or next_run <= datetime.now():
+                    self.config.task_delay(success=False, task=task)
+            return success
         except TaskEnd:
             success = True
             return True

@@ -22792,6 +22792,33 @@
       "reason": "本机事件传递、重复调度及通知渠道回归",
       "cases": [
         {
+          "id": "tests.core.test_execution_progress.SchedulerProgressIntegrationTests.test_three_explicit_failures_reach_the_scheduler_takeover_limit",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "调度器累计三次明确失败后请求人工处理"
+        },
+        {
+          "id": "tests.core.test_execution_progress.SchedulerProgressIntegrationTests.test_pet_failure_delays_an_overdue_retry_and_preserves_a_future_target",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "宠物领养失败后延迟到期任务，并保留已经安排的将来重试时间"
+        },
+        {
+          "id": "tests.core.test_execution_progress.SchedulerProgressIntegrationTests.test_standalone_commands_preserve_false_and_zero",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "单任务入口区分明确失败和合法的零次数结果"
+        },
+        {
           "id": "tests.core.test_execution_progress.ExecutionProgressTests.test_failed_attempts_and_duplicate_success_do_not_inflate_completion",
           "category": "规则",
           "requires_device": false,

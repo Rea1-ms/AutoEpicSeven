@@ -3,9 +3,11 @@
 import unittest
 from contextlib import ExitStack
 from datetime import datetime, timedelta, timezone
+from functools import partial
 from types import SimpleNamespace
 from unittest.mock import Mock, call, patch
 
+from aes import AutoEpicSeven
 from module.alas import AzurLaneAutoScript
 from module.config.config import TaskEnd
 from module.exception import HandledError, ScriptError
@@ -124,8 +126,8 @@ class SchedulerProgressIntegrationTests(unittest.TestCase):
             side_effect=lambda name: ExecutionProgress(name, events=self.events),
         ))
 
-    def runner(self):
-        runner = object.__new__(AzurLaneAutoScript)
+    def runner(self, script=AzurLaneAutoScript):
+        runner = object.__new__(script)
         runner.config_name = 'offline-test'
         runner.config = SimpleNamespace(
             Error_OnePushConfig='provider: telegram',
@@ -155,7 +157,7 @@ class SchedulerProgressIntegrationTests(unittest.TestCase):
             with self.subTest(ending=ending):
                 self.events.reset_mock()
                 runner = self.runner()
-                runner.mail = Mock(side_effect=ending)
+                runner.mail = Mock(return_value=None, side_effect=ending)
                 self.assertTrue(runner.run('mail'))
                 runner.mail.assert_called_once_with()
                 runner.device.screenshot.assert_called_once_with()
@@ -167,6 +169,57 @@ class SchedulerProgressIntegrationTests(unittest.TestCase):
                     ['running', 'running', 'completed'],
                 )
         self.notify.assert_not_called()
+
+    def test_standalone_commands_preserve_false_and_zero(self):
+        for command, implementation, result, success in (
+            ('redeem_code', 'tasks.redeem_code.redeem_code.RedeemCode', False, False),
+            ('buy_penguins', 'tasks.sanctuary.buy_penguins.BuyPenguins', 0, True),
+        ):
+            with self.subTest(command=command), patch(implementation) as constructor:
+                runner = self.runner(AutoEpicSeven)
+                constructor.return_value.run.return_value = result
+                self.assertIs(runner.run(command), success)
+                runner.config.task_delay.assert_not_called()
+                self.events.publish_progress.assert_called_with(
+                    'offline-test', 'completed' if success else 'error',
+                    completed=int(success), total=1, task='',
+                )
+
+    def test_pet_failure_delays_an_overdue_retry_and_preserves_a_future_target(self):
+        from tasks.pets.pets import Pets
+
+        now = datetime.now()
+        for failed_step in ('_enter_adoption', '_adopt_one_free', '_wait_adoption_result'):
+            for next_run in (None, now - timedelta(days=1), now + timedelta(days=1)):
+                with self.subTest(failed_step=failed_step, next_run=next_run):
+                    runner = self.runner(AutoEpicSeven)
+                    runner._scheduler_active = True
+                    runner.config.cross_get.return_value = next_run
+                    pet = Mock(spec=Pets, config=runner.config, device=runner.device)
+                    runner.device.app_is_running = Mock(return_value=True)
+                    getattr(pet, failed_step).return_value = False
+                    pet.run.side_effect = partial(Pets.run, pet)
+                    with patch('tasks.pets.pets.Pets', return_value=pet):
+                        self.assertFalse(runner.run('pets'))
+                    runner.config.cross_get.assert_called_once_with('Pets.Scheduler.NextRun')
+                    if next_run and next_run > now:
+                        runner.config.task_delay.assert_not_called()
+                    else:
+                        runner.config.task_delay.assert_called_once_with(success=False, task='Pets')
+
+    def test_three_explicit_failures_reach_the_scheduler_takeover_limit(self):
+        runner = self.runner(AutoEpicSeven)
+        runner.get_next_task = Mock(side_effect=['RedeemCode'] * 3)
+        runner.config.cross_get.return_value = datetime.now() - timedelta(minutes=1)
+        with patch('tasks.redeem_code.redeem_code.RedeemCode') as constructor:
+            constructor.return_value.run.return_value = False
+            with self.assertRaises(SystemExit) as error:
+                runner.loop()
+        self.assertEqual(error.exception.code, 1)
+        self.assertEqual(runner.failure_record, {'RedeemCode': 3})
+        self.assertEqual(constructor.return_value.run.call_count, 3)
+        self.assertEqual(runner.execution_progress.completed, 0)
+        self.notify.assert_called_once()
 
     def test_task_details_are_scoped_to_the_current_command(self):
         runner = self.runner()

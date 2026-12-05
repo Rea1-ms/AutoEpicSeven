@@ -1,9 +1,4 @@
-"""Count normally returned dispatches in the scheduler's current due batch.
-
-The scheduler's success flag only confirms that a task returned without a
-framework error. Task entry points may consume business-level results, so this
-count is not proof that a game objective or reward was successfully achieved.
-"""
+"""Count successful task dispatches in the scheduler's current due batch."""
 
 import sys
 from contextlib import contextmanager
