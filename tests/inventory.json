@@ -22730,6 +22730,15 @@
           "reason": "系统通知独立开关、多渠道失败隔离与旧配置兼容；不连接设备或发送真实通知"
         },
         {
+          "id": "tests.core.test_runtime_events.NotificationConfigMigrationTests.test_save_log_redacts_notification_settings_without_changing_saved_value",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "配置保存日志隐藏通知凭据，同时保留普通字段及实际保存值"
+        },
+        {
           "id": "tests.core.test_runtime_events.NotificationConfigMigrationTests.test_legacy_local_opt_in_is_migrated_without_changing_remote_settings",
           "category": "规则",
           "requires_device": false,

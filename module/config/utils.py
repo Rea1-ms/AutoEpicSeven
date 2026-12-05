@@ -273,7 +273,14 @@ def dict_to_kv(dictionary, allow_none=True):
     Returns:
         str: Such as `path='Scheduler.ServerUpdate', value=True`
     """
-    return ', '.join([f'{k}={repr(v)}' for k, v in dictionary.items() if allow_none or v is not None])
+    fields = []
+    for key, value in dictionary.items():
+        if value is None and not allow_none:
+            continue
+        if key in ('Alas.Error.OnePushConfig', 'Error_OnePushConfig'):
+            value = '<redacted>'
+        fields.append(f'{key}={value!r}')
+    return ', '.join(fields)
 
 
 def server_timezone() -> timedelta:
