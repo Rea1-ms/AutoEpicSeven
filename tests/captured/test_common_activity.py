@@ -61,7 +61,7 @@ class RealScreenshotBatchTests(unittest.TestCase):
                 workers = {mode: SimpleNamespace(run_claim=Mock(return_value=False)) for mode in MODES}
                 pending = {mode: (keyword, button, workers[mode])
                            for mode, (keyword, button, _) in batch.ACTIVITIES.items()}
-                with patch('tasks.activity.common_activity.Ocr') as ocr, patch(
+                with patch('module.ocr.ocr.Ocr.detect_and_ocr') as ocr, patch(
                     'tasks.activity.common_activity.Timer'
                 ) as timer, patch.object(page_common_activity, 'check_button', HISTORICAL_ACTIVITY_CHECK):
                     timer.return_value.start.return_value.reached.return_value = True
@@ -70,4 +70,4 @@ class RealScreenshotBatchTests(unittest.TestCase):
                 for mode in MODES:
                     if mode != expected:
                         workers[mode].run_claim.assert_not_called()
-                ocr.return_value.detect_and_ocr.assert_not_called()
+                ocr.assert_not_called()

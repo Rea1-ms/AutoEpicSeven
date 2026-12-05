@@ -25920,6 +25920,17 @@
       "reason": "按具体活动与共用职责整理既有识别、回放和调度用例",
       "cases": [
         {
+          "id": "tests.activity.test_activity_navigation.ActivityNavigationRecognitionTests.test_sidebar_ocr_rechecks_changed_pixels_and_discontinuous_frames",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "20261029-203759-503"
+          ],
+          "status": "已纳入",
+          "reason": "用侧栏截图验证相同裁区复用文字和位置，像素变化或导航中断时重新识别"
+        },
+        {
           "id": "tests.activity.test_activity_navigation.ActivityNavigationRecognitionTests.test_activity_title_identifies_epic_path_without_clock",
           "category": "截图识别",
           "requires_device": false,

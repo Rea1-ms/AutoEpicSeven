@@ -76,9 +76,9 @@ class SupportRewardTests(unittest.TestCase):
                     # removed, without OCR or another navigation click.
                     r.image[:, :280] = 0
                     record_frame("synthetic:support-sidebar-hidden")
-                    with patch("tasks.activity.navigation.Ocr") as ocr:
+                    with patch("module.ocr.ocr.Ocr.detect_and_ocr") as ocr:
                         self.assertTrue(r.task.select_activity("应援任务", SUPPORT_GATE_CHECK))
-                        ocr.return_value.detect_and_ocr.assert_not_called()
+                        ocr.assert_not_called()
                     self.assertFalse(r.actions)
 
     def test_claim_popup_then_scan_weekly_and_daily_receipt(self):

@@ -83,18 +83,18 @@ class ActivitySelectionTests(unittest.TestCase):
 
     def test_already_selected_returns_before_ocr_or_click(self):
         nav = Navigation([self.selected], self.clock)
-        with patch('tasks.activity.navigation.Ocr') as ocr:
+        with patch('module.ocr.ocr.Ocr.detect_and_ocr') as ocr:
             self.assertTrue(nav.select_activity('INFINITY', FREE_20_GACHA_SELECTED))
-            ocr.return_value.detect_and_ocr.assert_not_called()
+            ocr.assert_not_called()
         self.assertEqual(nav.clicks, [])
         self.assertEqual(nav.swipes, [])
 
     def test_click_stops_as_soon_as_selected_state_arrives(self):
         nav = Navigation([self.other, self.other, self.selected], self.clock)
         row = SimpleNamespace(ocr_text='INFINITY00', box=(25, 188, 133, 209), score=1)
-        with patch('tasks.activity.navigation.Ocr') as ocr:
-            ocr.return_value.detect_and_ocr.return_value = [row]
+        with patch('module.ocr.ocr.Ocr.detect_and_ocr', return_value=[row]) as ocr:
             self.assertTrue(nav.select_activity('INFINITY', FREE_20_GACHA_SELECTED))
+            self.assertEqual(ocr.call_count, 1)
         self.assertEqual(len(nav.clicks), 1)
         self.assertEqual(nav.click_frames, [1])
         self.assertEqual(nav.index, 2)
@@ -106,9 +106,9 @@ class ActivitySelectionTests(unittest.TestCase):
         # before the page finally changes; never bypass the interval.
         nav = Navigation([self.other] * 5 + [self.selected], self.clock)
         row = SimpleNamespace(ocr_text='INFINITY00', box=(25, 188, 133, 209), score=1)
-        with patch('tasks.activity.navigation.Ocr') as ocr:
-            ocr.return_value.detect_and_ocr.return_value = [row]
+        with patch('module.ocr.ocr.Ocr.detect_and_ocr', return_value=[row]) as ocr:
             self.assertTrue(nav.select_activity('INFINITY', FREE_20_GACHA_SELECTED))
+            self.assertEqual(ocr.call_count, 2)
         self.assertEqual(len(nav.clicks), 2)
         self.assertEqual(nav.click_frames, [1, 4])
         self.assertEqual(nav.index, 5)
@@ -144,9 +144,9 @@ class ActivitySelectionTests(unittest.TestCase):
             with self.subTest(fixture=fixture):
                 image = fixture_image(WORKTREE / 'tests/fixtures/historical/manifest.json', fixture)
                 nav = Navigation([image], self.clock)
-                with patch('tasks.activity.navigation.Ocr') as ocr:
+                with patch('module.ocr.ocr.Ocr.detect_and_ocr') as ocr:
                     self.assertTrue(nav.select_activity('INFINITY', FREE_20_GACHA_SELECTED))
-                    ocr.return_value.detect_and_ocr.assert_not_called()
+                    ocr.assert_not_called()
                 self.assertEqual(nav.clicks, [])
                 self.assertEqual(nav.swipes, [])
 

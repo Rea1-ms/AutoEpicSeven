@@ -3643,6 +3643,7 @@
         ]
       ],
       "used_by": [
+        "tests.activity.test_activity_navigation.ActivityNavigationRecognitionTests.test_sidebar_ocr_rechecks_changed_pixels_and_discontinuous_frames",
         "tests.activity.test_activity_navigation.ActivityNavigationRecognitionTests.test_activity_title_identifies_epic_path_without_clock",
         "tests.activity.test_activity_navigation.ActivityNavigationRecognitionTests.test_page_markers_are_mutually_exclusive_and_reject_overlays",
         "tests.activity.test_activity_navigation.ActivityNavigationRecognitionTests.test_title_rejects_both_dialog_overlays",
