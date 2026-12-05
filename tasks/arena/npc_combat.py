@@ -1,3 +1,11 @@
+"""From the project root, run this file with an instance name to inspect one frame."""
+
+if __name__ == "__main__" and not __package__:
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
 from module.base.timer import Timer
 from module.execution_progress import report_task_progress
 from module.logger import logger
@@ -662,3 +670,29 @@ class ArenaNpcCombatMixin:
 
         logger.info(f"Arena NPC completed: {completed}/{target_count}")
         return True
+
+
+if __name__ == "__main__":
+    import argparse
+
+    from module.config.config import AzurLaneConfig
+    from module.config.utils import alas_instance
+    from module.device.device import Device
+
+    parser = argparse.ArgumentParser(description="截取当前游戏画面一次，检查竞技场状态。")
+    parser.add_argument("config", help="网页中已有的实例名称")
+    args = parser.parse_args()
+    if args.config not in alas_instance(include_default=False):
+        parser.error("找不到该配置实例，请使用网页中的实例名称")
+
+    config = AzurLaneConfig(args.config, task="Arena")
+    device = Device(config=config)
+    # Device initialization selects the server before the page graph is imported.
+    from tasks.arena.arena import Arena
+
+    arena = Arena(config=config, device=device)
+    device.screenshot()
+    print("游戏大厅:", arena.is_in_main())
+    print("竞技场主页:", arena._is_arena_combat_home_ready())
+    print("挑战按钮可用:", arena._is_challenge_ready())
+    print("战斗准备页:", arena._is_battle_prepare_page())
