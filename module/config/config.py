@@ -14,7 +14,7 @@ from module.config.config_updater import ConfigUpdater, ensure_time, get_server_
 from module.config.deep import deep_get, deep_set
 from module.config.stored.classes import iter_attribute
 from module.config.stored.stored_generated import StoredGenerated
-from module.config.utils import DEFAULT_TIME, dict_to_kv, filepath_config, path_to_arg
+from module.config.utils import DEFAULT_TIME, config_file_lock, dict_to_kv, filepath_config, path_to_arg
 from module.config.watcher import ConfigWatcher
 from module.exception import RequestHumanTakeover, ScriptError
 from module.logger import logger
@@ -125,8 +125,8 @@ class AzurLaneConfig(ConfigUpdater, ManualConfig, GeneratedConfig, ConfigWatcher
         self.task = task
         self.save()
 
-    def load(self):
-        self.data = self.read_file(self.config_name)
+    def load(self, mod_name='alas'):
+        self.data = self.read_file(self.config_name, mod_name=mod_name)
         self.config_override()
 
         for path, value in self.modified.items():
@@ -269,22 +269,33 @@ class AzurLaneConfig(ConfigUpdater, ManualConfig, GeneratedConfig, ConfigWatcher
         if not self.modified:
             return False
 
+        with config_file_lock(self.config_name, mod_name):
+            self.load(mod_name)
+            self._save_modified(mod_name)
+
+    def _save_modified(self, mod_name='alas'):
         for path, value in self.modified.items():
             deep_set(self.data, keys=path, value=value)
 
         logger.info(
             f"Save config {filepath_config(self.config_name, mod_name)}, {dict_to_kv(self.modified)}"
         )
+        self.write_file(self.config_name, data=self.data, mod_name=mod_name)
         # Don't use self.modified = {}, that will create a new object.
         self.modified.clear()
         del_cached_property(self, 'stored')
-        self.write_file(self.config_name, data=self.data)
 
     def update(self):
-        self.load()
-        self.config_override()
-        self.bind(self.task)
-        self.save()
+        if not self.modified:
+            self.load()
+            self.bind(self.task)
+            return
+
+        with config_file_lock(self.config_name):
+            self.load()
+            self.config_override()
+            self.bind(self.task)
+            self._save_modified()
 
     def config_override(self):
         now = datetime.now().replace(microsecond=0)
@@ -601,5 +612,7 @@ class MultiSetWrapper:
 
     def __exit__(self, exc_type, exc_val, exc_tb):
         if not self.in_wrapper:
-            self.main.update()
-            self.main.auto_update = True
+            try:
+                self.main.update()
+            finally:
+                self.main.auto_update = True

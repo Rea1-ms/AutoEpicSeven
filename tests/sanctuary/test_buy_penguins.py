@@ -79,7 +79,9 @@ class PenguinRuleTests(unittest.TestCase):
         translations = json.loads((ROOT / 'module/config/i18n/zh-CN.json').read_text(encoding='utf-8'))
         gui = SimpleNamespace(
             ALAS_ARGS=updater.args,
+            alas_name='synthetic', alas_config=updater,
             alas_config_hidden=set(),
+            alas_select_options=updater.get_select_options({}),
             pin_remove_invalid_mark=Mock(), pin_set_invalid_mark=Mock(),
             pin_set_hidden_arg=Mock(), pin_remove_hidden_arg=Mock(),
         )
@@ -88,6 +90,7 @@ class PenguinRuleTests(unittest.TestCase):
             profile = str(Path(directory) / 'synthetic.json')
             pins = {}
             with (patch('module.config.config_updater.filepath_config', return_value=profile),
+                  patch('module.config.utils.filepath_config', return_value=profile),
                   patch('module.webui.app.filepath_config', return_value=profile),
                   patch('module.webui.app.pin', pins),
                   patch('module.webui.app.t', side_effect=lambda key: deep_get(translations, key)),

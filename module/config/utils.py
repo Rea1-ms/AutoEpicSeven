@@ -3,8 +3,10 @@ import os
 import random
 import string
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 import yaml
+from filelock import FileLock
 
 import module.config.server as server_
 from deploy.Windows.atomic import atomic_read_text, atomic_read_bytes, atomic_write
@@ -49,6 +51,12 @@ def filepath_config(filename, mod_name='alas'):
         return os.path.join('./config', f'{filename}.json')
     else:
         return os.path.join('./config', f'{filename}.{mod_name}.json')
+
+
+def config_file_lock(config_name, mod_name='alas'):
+    path = Path(filepath_config(config_name, mod_name))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    return FileLock(path.with_name(path.name.casefold() + '.lock'))
 
 
 def filepath_code():

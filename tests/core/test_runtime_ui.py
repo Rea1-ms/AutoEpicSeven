@@ -1,6 +1,7 @@
 """Session delivery regressions using mocked browser and runtime event boundaries."""
 
 import os
+import queue
 import unittest
 from contextlib import nullcontext
 from copy import deepcopy
@@ -198,16 +199,19 @@ class MaterialSelectUITests(unittest.TestCase):
         self.updater = ConfigUpdater()
         self.gui.ALAS_ARGS = deepcopy(self.updater.args)
         self.gui.alas_config = self.updater
+        self.gui.alas_name = 'synthetic'
         self.config = {'Combat': {'Combat': {
             'Domain': 'Episode4', 'EpisodeNumber': 4,
             'Episode4Material': 'BREATH_OF_KARMA', 'FastCombatCount': 10,
         }}}
         self.gui.alas_config_hidden = self.updater.get_hidden_args(self.config)
+        self.gui.alas_select_options = self.updater.get_select_options(self.config)
         for name in ('pin_remove_invalid_mark', 'pin_set_invalid_mark',
                      'pin_set_hidden_arg', 'pin_remove_hidden_arg'):
             setattr(self.gui, name, Mock())
-        self.updater.read_file = Mock(side_effect=lambda name: deepcopy(self.config))
+        self.updater.read_file = Mock(side_effect=lambda name, **kwargs: deepcopy(self.config))
         self.updater.write_file = Mock(side_effect=self.store_config)
+        self.start_patch('module.config.config_updater.config_file_lock', return_value=nullcontext())
         self.start_patch('module.webui.app.t', side_effect=self.translate)
         self.start_patch('module.webui.app.pin', new={})
         self.start_patch('module.webui.app.toast')
@@ -226,7 +230,7 @@ class MaterialSelectUITests(unittest.TestCase):
             return '当前篇章不支持，请重新选择'
         return key
 
-    def store_config(self, name, config):
+    def store_config(self, name, config, mod_name='alas'):
         self.config = deepcopy(config)
 
     def render_material(self):
@@ -329,6 +333,51 @@ class MaterialSelectUITests(unittest.TestCase):
         self.assertEqual(self.config['Combat']['Combat']['Episode4Material'], 'CATALYST_RARE_OATH')
         self.assertEqual(self.config['Combat']['Combat']['FastCombatCount'], 3)
 
+    def test_pending_edits_keep_the_profile_that_registered_the_pin(self):
+        from module.config.config_updater import ConfigUpdater
+
+        field = 'Combat.Combat.FastCombatCount'
+        self.updater.config_name = self.gui.alas_name
+        self.gui.modified_config_queue = queue.Queue()
+        listen = self.start_patch('module.webui.app.pin_on_change')
+        self.start_patch('module.webui.app.get_alas_config_listen_path', return_value=[field.split('.')])
+        self.gui._init_alas_config_watcher()
+        first_edit = listen.call_args.kwargs['onchange']
+
+        second = ConfigUpdater()
+        second.config_name = 'other'
+        second.read_file = Mock(return_value=deepcopy(self.config))
+        second.write_file = Mock()
+        self.gui.alas_config = second
+        self.gui.alas_name = second.config_name
+        self.gui._init_alas_config_watcher()
+        self.assertTrue(all(call.kwargs['clear'] for call in listen.call_args_list))
+        second_edit = listen.call_args.kwargs['onchange']
+        first_edit(1)
+        second_edit(2)
+        first_edit(3)  # A delayed event from the original form, after switching.
+        self.gui.alive = True
+        get_nowait = self.gui.modified_config_queue.get
+
+        def get_event(timeout):
+            try:
+                return get_nowait(block=False)
+            except queue.Empty:
+                self.gui.alive = False
+                raise
+
+        with (patch.object(self.gui.modified_config_queue, 'get', side_effect=get_event),
+              patch('module.webui.app.toast') as toast):
+            self.gui._alas_thread_update_config()
+
+        self.errors.assert_not_called()
+        self.assertEqual(self.config['Combat']['Combat']['FastCombatCount'], 3)
+        second.write_file.assert_called_once()
+        self.assertEqual(second.write_file.call_args.args[0], 'other')
+        self.assertEqual(second.write_file.call_args.args[1]['Combat']['Combat']['FastCombatCount'], 2)
+        toast.assert_called_once()
+        self.gui.pin_remove_invalid_mark.assert_called_once_with([field])
+
     def test_normal_select_options_and_disabled_values_remain_unchanged(self):
         from module.webui.widgets import build_select_options, put_arg_select
 
@@ -364,6 +413,7 @@ class ActivityVisibilityUITests(unittest.TestCase):
         self.updater = ConfigUpdater()
         self.gui.ALAS_ARGS = deepcopy(self.updater.args)
         self.gui.alas_config = self.updater
+        self.gui.alas_name = 'synthetic'
         self.config = {
             'Alas': {'Emulator': {'PackageName': 'OVERSEA-Play', 'GameLanguage': 'cn'}},
             'LimitedActivity': {'Scheduler': {'Enable': False}, 'LimitedActivity': {
@@ -374,11 +424,13 @@ class ActivityVisibilityUITests(unittest.TestCase):
                                 'SpecialActivity': {'BuyHucheMysticMedals': True}},
         }
         self.gui.alas_config_hidden = self.updater.get_hidden_args(self.config)
+        self.gui.alas_select_options = self.updater.get_select_options(self.config)
         for name in ('pin_remove_invalid_mark', 'pin_set_invalid_mark',
                      'pin_set_hidden_arg', 'pin_remove_hidden_arg'):
             setattr(self.gui, name, Mock())
-        self.updater.read_file = Mock(side_effect=lambda name: deepcopy(self.config))
+        self.updater.read_file = Mock(side_effect=lambda name, **kwargs: deepcopy(self.config))
         self.updater.write_file = Mock(side_effect=self.store_config)
+        self.start_patch('module.config.config_updater.config_file_lock', return_value=nullcontext())
         self.start_patch('module.webui.app.t', side_effect=lambda key, *args: key)
         self.start_patch('module.webui.app.pin', new={})
         self.start_patch('module.webui.app.toast')
@@ -391,7 +443,7 @@ class ActivityVisibilityUITests(unittest.TestCase):
         self.addCleanup(patcher.stop)
         return patcher.start()
 
-    def store_config(self, name, config):
+    def store_config(self, name, config, mod_name='alas'):
         self.config = deepcopy(config)
 
     def render_options(self, task):
@@ -574,6 +626,46 @@ class ConfigSelectionUITests(unittest.TestCase):
         self.assertEqual(tool_start.call_args.args[:2], (self.gui, 'CommunityAuth'))
         self.gui.show.assert_not_called()
         toast.assert_not_called()
+
+
+class ConfigCreationUITests(unittest.TestCase):
+    def test_case_variants_share_one_creation(self):
+        from concurrent.futures import ThreadPoolExecutor
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from threading import Barrier
+
+        from module.config.config_updater import ConfigUpdater
+        from module.config.utils import read_file
+
+        with (patch('module.webui.config.DeployConfig.read'),
+              patch('module.webui.patch.patch_executor'),
+              patch('module.webui.patch.patch_mimetype')):
+            from module.webui import app
+
+        barrier = Barrier(2)
+
+        def create(name):
+            barrier.wait(timeout=10)
+            return app.AlasGUI._create_instance(name, name + '-source')
+
+        original_cwd = Path.cwd()
+        with TemporaryDirectory() as directory:
+            try:
+                os.chdir(directory)
+                Path('config').mkdir()
+                with (patch.object(ConfigUpdater, 'read_file', side_effect=lambda name: {'source': name}),
+                      ThreadPoolExecutor(max_workers=2) as pool):
+                    names = ['Alpha', 'alpha']
+                    results = list(pool.map(create, names))
+                self.assertCountEqual(results, [None, 'Gui.AddAlas.FileExist'])
+                winner = names[results.index(None)]
+                configs = list(Path('config').glob('*.json'))
+                self.assertEqual([path.stem for path in configs], [winner])
+                self.assertEqual(read_file(str(configs[0])), {'source': winner + '-source'})
+                self.assertEqual(app.AlasGUI._create_instance('ALPHA', 'another'), 'Gui.AddAlas.FileExist')
+            finally:
+                os.chdir(original_cwd)
 
 
 class RichLogUITests(unittest.TestCase):

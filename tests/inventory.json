@@ -22908,6 +22908,24 @@
       "reason": "本机事件传递、重复调度及通知渠道回归",
       "cases": [
         {
+          "id": "tests.core.test_runtime_ui.MaterialSelectUITests.test_pending_edits_keep_the_profile_that_registered_the_pin",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "切换配置后延迟回调仍写回原实例，两个实例的保存与界面反馈各自独立"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.ConfigCreationUITests.test_case_variants_share_one_creation",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "仅大小写不同的名称并发创建实例时只有一方成功，原配置得以保留"
+        },
+        {
           "id": "tests.core.test_runtime_ui.ActivityCalendarUITests.test_shows_each_server_and_moves_events_to_history_at_exact_end",
           "category": "流程回放",
           "requires_device": false,
@@ -23435,6 +23453,33 @@
       "status": "新增",
       "reason": "统一使用原调度优先级表，保留每日分批与实际进度回查",
       "cases": [
+        {
+          "id": "tests.core.test_daily_scheduling.ConfigPersistenceTests.test_concurrent_writers_read_after_previous_commit",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "并行写入者按顺序读取前一次已保存的配置，避免相互覆盖"
+        },
+        {
+          "id": "tests.core.test_daily_scheduling.ConfigPersistenceTests.test_failed_scheduler_write_can_be_retried",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "调度配置写入失败后保留待保存字段并允许重试"
+        },
+        {
+          "id": "tests.core.test_daily_scheduling.ConfigPersistenceTests.test_stale_scheduler_and_web_keep_each_others_fields",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "在网页和调度器分别更新配置时保留各自修改过的字段"
+        },
         {
           "id": "tests.core.test_daily_scheduling.DailySchedulingTest.test_supported_servers_use_the_same_daily_executor",
           "category": "规则测试",

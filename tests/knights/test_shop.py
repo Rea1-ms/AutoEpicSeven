@@ -4,6 +4,7 @@ import json
 import subprocess
 import sys
 import unittest
+from contextlib import nullcontext
 from datetime import datetime, timedelta
 from pathlib import Path
 from types import SimpleNamespace
@@ -507,6 +508,7 @@ class ShopRuleTests(unittest.TestCase):
             profiles[name] = json.dumps(data, default=lambda value: value.isoformat())
         now = datetime(2026, 10, 3, 12)
         with patch.object(AzurLaneConfig, 'read_file', read), patch.object(AzurLaneConfig, 'write_file', write), \
+                patch('module.config.config.config_file_lock', return_value=nullcontext()), \
                 patch('tasks.knights.shop.server_time_offset', return_value=timedelta()):
             task = history_task()
             task.config = AzurLaneConfig('offline-a', task='Knights')

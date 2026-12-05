@@ -7,7 +7,7 @@ import json
 import subprocess
 import sys
 import unittest
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from datetime import datetime, timedelta
 from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
@@ -47,7 +47,7 @@ class ActivityConfigReloadTests(unittest.TestCase):
         def read_config(*args, **kwargs):
             return ConfigUpdater().config_update(json.loads(saved[0]))
 
-        def write_config(name, data):
+        def write_config(name, data, mod_name='alas'):
             saved[0] = json.dumps(data, default=str)
 
         # Replace only account I/O. Real delay/update/load/override/binding and
@@ -55,6 +55,7 @@ class ActivityConfigReloadTests(unittest.TestCase):
         # alone cannot catch a future target being reset during config reload.
         with patch.object(config, "read_file", side_effect=read_config), \
                 patch.object(config, "write_file", side_effect=write_config), \
+                patch('module.config.config.config_file_lock', return_value=nullcontext()), \
                 patch.object(AzurLaneConfig, "is_hoarding_task", False):
             config.load()
             config.bind("SpecialActivity")

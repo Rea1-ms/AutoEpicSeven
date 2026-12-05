@@ -8,7 +8,7 @@ from module.base.timer import timer
 from module.config.deep import deep_default, deep_get, deep_iter, deep_set
 from module.config.server import VALID_SERVER
 from module.config.utils import *
-from module.config.utils import parse_value
+from module.config.utils import config_file_lock, parse_value
 from module.notify.config import has_system_provider
 
 CONFIG_IMPORT = '''
@@ -763,7 +763,7 @@ class ConfigUpdater:
         available.sort(key=lambda material: not material.startswith('CATALYST_'))
         return {'Combat.Combat.Episode4Material': available}
 
-    def read_file(self, config_name, is_template=False):
+    def read_file(self, config_name, is_template=False, *, mod_name='alas'):
         """
         Read and update config file.
 
@@ -774,7 +774,7 @@ class ConfigUpdater:
         Returns:
             dict:
         """
-        old = read_file(filepath_config(config_name))
+        old = read_file(filepath_config(config_name, mod_name))
         new = self.config_update(old, is_template=is_template)
         # The updated config did not write into file, although it doesn't matters.
         # Commented for performance issue
@@ -793,6 +793,16 @@ class ConfigUpdater:
         """
         write_file(filepath_config(config_name, mod_name), data)
 
+    def update_fields(self, config_name, changes, mod_name='alas'):
+        """Merge edited fields into the latest configuration under the writer lock."""
+        with config_file_lock(config_name, mod_name):
+            data = self.read_file(config_name, mod_name=mod_name)
+            for path, value in changes.items():
+                deep_set(data, path, value)
+            if changes:
+                self.write_file(config_name, data, mod_name=mod_name)
+            return data
+
     @timer
     def update_file(self, config_name, is_template=False):
         """
@@ -805,9 +815,10 @@ class ConfigUpdater:
         Returns:
             dict:
         """
-        data = self.read_file(config_name, is_template=is_template)
-        self.write_file(config_name, data)
-        return data
+        with config_file_lock(config_name):
+            data = self.read_file(config_name, is_template=is_template)
+            self.write_file(config_name, data)
+            return data
 
 
 if __name__ == '__main__':
