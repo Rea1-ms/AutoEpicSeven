@@ -26,7 +26,8 @@ class ArenaDailyBatchTests(DailyPlanningCase, unittest.TestCase):
             ], clock)
             self.config.Arena_NPCCombatCount = 1
             self.set("Arena.Arena.NPCCombatCount", 1)
-            self.config.stored = SimpleNamespace(ArenaFlag=replay.flags)
+            self.config.stored = replay.task.config.stored
+            self.config.multi_set = replay.task.config.multi_set
             replay.task.config = self.config
             self.snapshot(arena=4)
             self.assertTrue(replay.task._run_npc_combat())

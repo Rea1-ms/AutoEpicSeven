@@ -22214,6 +22214,15 @@
       "reason": "快速战斗挑战按钮残留回归与旧手动检查整理",
       "cases": [
         {
+          "id": "tests.arena.test_rules.ArenaRuleTests.test_estimated_flag_balance_and_invalidation_share_one_save",
+          "category": "规则测试",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "用临时配置验证扣旗只写一次，重读可见新余额和失效标记，零余额不重复保存"
+        },
+        {
           "id": "tests.arena.test_rules.ArenaRuleTests.test_settlement_window_includes_start_and_excludes_end",
           "category": "规则测试",
           "requires_device": false,

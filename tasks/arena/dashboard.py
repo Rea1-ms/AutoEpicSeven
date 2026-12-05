@@ -11,6 +11,7 @@ from tasks.base.resource_bar import (
     get_resource_bar_segment_area,
     parse_resource_bar_text,
 )
+from tasks.base.resource_scheduling import ResourceCoordinator
 
 
 def estimate_remaining_arena_flags(current: int, total: int, consumed: int) -> tuple[int, int] | None:
@@ -117,9 +118,8 @@ class ArenaDashboardMixin(ResourceBarMixin):
         if value == stored.value and total == stored.total:
             return False
 
-        stored.set(value, total)
-        from tasks.base.resource_scheduling import ResourceCoordinator
-
-        ResourceCoordinator(self.config).invalidate("arena_flag")
+        with self.config.multi_set():
+            stored.set(value, total)
+            ResourceCoordinator(self.config).invalidate("arena_flag")
         logger.attr("ArenaFlagEstimated", f"{value}/{total}")
         return True

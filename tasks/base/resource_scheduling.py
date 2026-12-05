@@ -104,10 +104,14 @@ class ResourceCoordinator:
         if not self.available:
             return
         root, bucket = self._load()
+        changed = False
         for key in keys:
-            if key in bucket["observations"]:
-                bucket["observations"][key]["valid"] = False
-        self._save(root)
+            observation = bucket["observations"].get(key)
+            if observation is not None and observation.get("valid") is not False:
+                observation["valid"] = False
+                changed = True
+        if changed:
+            self._save(root)
 
     def request(self, source, keys=("arena_flag", "stamina", "skystone")):
         """Persist before a potentially consuming/claiming click, not after it."""
@@ -174,8 +178,9 @@ class ResourceCoordinator:
         if not self.available:
             return
         root, bucket = self._load()
-        bucket["waits"].pop(task, None)
-        self._save(root)
+        if task in bucket["waits"]:
+            del bucket["waits"][task]
+            self._save(root)
 
     def wait(self, task, resource, need):
         """Record only a known resource wait, after its scheduler time is set."""
