@@ -2,9 +2,15 @@
 
 `asset_archive.py`（素材暂存工具）用于把已不用的源图片移动到当前工作树的 `.cache/unused-assets`（闲置素材目录），保留语言和模块目录，并记录原路径、暂存路径、字节数与内容校验值。
 
-在当前工作树使用已有虚拟环境解释器，以模块方式运行 `dev_tools.assets.asset_archive`（素材暂存工具）。`move`（预览暂存）后传入一张或多张仓库相对图片路径，也支持通配符。默认只预览，不创建目录或移动文件；添加 `--write`（执行移动）才会暂存。
+在当前工作树根目录使用已有虚拟环境解释器。`move`（预览暂存）接收仓库相对路径或通配符，默认只打印清单。要执行这批移动，加上 `--save-plan`（保存预览），核对每条源路径、目标路径和校验值后，把 `preview`（预览文件路径）传给 `apply`（按清单移动）。
 
-每批生成一份独立清单。发现目标已存在、源图变化或路径越界时会报错，不覆盖文件；移动中断时保留已移动项的记录。工具不会删除文件，也不会重新生成素材包装。
+```powershell
+$plan = .\.venv\Scripts\python.exe -B -m dev_tools.assets.asset_archive move 'assets/<语言>/<模块>/*.png' --save-plan | ConvertFrom-Json
+$plan.files | Format-List
+.\.venv\Scripts\python.exe -B -m dev_tools.assets.asset_archive apply $plan.preview
+```
+
+执行时只读取已保存的预览，后来新增的匹配图片留在原处。移动前会核对整批路径和内容，发现目标已存在、源图变更或缺失时整批停止。实际移动进度记录在 `manifest`（执行清单路径）中，移动中断后可查看逐项状态。
 
 使用 `verify`（核对暂存）子命令和清单路径，可以重新检查图片内容。上一批骑士团搜索图的清单也兼容，例如：
 

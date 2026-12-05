@@ -9,6 +9,7 @@ from tests.support.history_fixtures import fixture_path
 import hashlib
 import io
 import json
+import os
 import sys
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
@@ -493,6 +494,50 @@ class AssetCropTest(unittest.TestCase):
         write.assert_called_once()
         self.assertEqual(generated, ["./tasks/demo/assets/assets_demo_probe.py"])
 
+    def test_filtered_extract_after_archiving_last_source(self):
+        root = WORKTREE / '.cache' / 'asset-extract-tests' / uuid4().hex
+        source = root / 'assets/share/demo/probe/deep/SAMPLE.png'
+        source.parent.mkdir(parents=True)
+        Image.fromarray(self.image).save(source)
+        self.addCleanup(os.chdir, Path.cwd())
+        os.chdir(root)
+
+        module = 'demo/probe/deep'
+        wrapper = Path(button_extract.generate_code([module])[0])
+        previous = wrapper.read_text(encoding='utf-8')
+        self.assertIn('SAMPLE = ButtonWrapper(', previous)
+        source.rename(root / 'archived.png')
+        with self.assertRaisesRegex(ValueError, 'No valid assets'):
+            button_extract.generate_code(['demo/can_not_exist', module])
+        self.assertFalse(Path('tasks/demo/assets/assets_demo_can_not_exist.py').exists())
+        # This name flattens to the same filename, but owns a different directory.
+        with self.assertRaisesRegex(ValueError, 'No valid assets'):
+            button_extract.generate_code(['demo/probe_deep'])
+        with self.assertRaisesRegex(ValueError, 'same wrapper'):
+            button_extract.generate_code(['demo/probe_deep', module])
+        self.assertEqual(wrapper.read_text(encoding='utf-8'), previous)
+
+        # A malformed remaining image is not an empty module.
+        bad = source.with_name('not-valid.png')
+        bad.write_bytes(b'not a valid button name')
+        with self.assertRaisesRegex(ValueError, 'No valid assets'):
+            button_extract.generate_code([module])
+        self.assertEqual(wrapper.read_text(encoding='utf-8'), previous)
+        bad.rename(root / 'invalid.png')
+
+        sibling = wrapper.with_name('assets_demo_other.py')
+        sibling.write_text('KEEP = 1\n', encoding='utf-8')
+        button_extract.generate_code([module])
+        empty = wrapper.read_text(encoding='utf-8')
+        self.assertIn('# Empty asset module: demo/probe/deep', empty)
+        self.assertNotIn('SAMPLE', empty)
+        button_extract.generate_code([module])
+        self.assertEqual(wrapper.read_text(encoding='utf-8'), empty)
+        self.assertEqual(sibling.read_text(encoding='utf-8'), 'KEEP = 1\n')
+        (root / 'archived.png').rename(source)
+        button_extract.generate_code([module])
+        self.assertEqual(wrapper.read_text(encoding='utf-8'), previous)
+
     def test_make_dry_run_returns_structured_output_without_writing(self):
         output = io.StringIO()
         argv = [
@@ -540,6 +585,43 @@ class AssetArchiveTest(unittest.TestCase):
 
     def plan(self):
         return asset_archive.create_archive_plan([self.pattern], root=self.root)
+
+    def saved_preview(self):
+        output = io.StringIO()
+        with patch.object(asset_archive, 'ROOT', self.root), redirect_stdout(output):
+            self.assertEqual(asset_archive.main(['move', self.pattern, '--save-plan']), 0)
+        plan = json.loads(output.getvalue())
+        self.assertEqual(json.loads((self.root / plan['preview']).read_text(encoding='utf-8')), plan)
+        return plan
+
+    def test_apply_uses_saved_preview_when_new_files_match(self):
+        plan = self.saved_preview()
+        extra = self.source.with_name('EXTRA.png')
+        extra.write_bytes(b'newly matching asset')
+        output = io.StringIO()
+        with patch.object(asset_archive, 'ROOT', self.root), redirect_stdout(output):
+            self.assertEqual(asset_archive.main(['apply', plan['preview']]), 0)
+        result = json.loads(output.getvalue())
+        self.assertEqual(result['manifest'], plan['manifest'])
+        self.assertEqual(result['status'], 'written')
+        self.assertEqual(len(result['files']), 1)
+        self.assertEqual((self.root / result['files'][0]['archived_path']).read_bytes(), self.payload)
+        self.assertFalse(self.source.exists())
+        self.assertEqual(extra.read_bytes(), b'newly matching asset')
+        self.assertEqual(json.loads((self.root / plan['preview']).read_text(encoding='utf-8')), plan)
+
+    def test_apply_rejects_changed_source_before_moving_any_files(self):
+        other = self.source.with_name('SECOND.png')
+        other.write_bytes(b'original')
+        plan = self.saved_preview()
+        other.write_bytes(b'replaced')
+        error = io.StringIO()
+        with patch.object(asset_archive, 'ROOT', self.root), redirect_stderr(error):
+            self.assertEqual(asset_archive.main(['apply', plan['preview']]), 2)
+        self.assertIn('changed since preview', error.getvalue())
+        self.assertEqual(self.source.read_bytes(), self.payload)
+        self.assertEqual(other.read_bytes(), b'replaced')
+        self.assertFalse((self.root / plan['manifest']).exists())
 
     def test_preview_records_hash_without_moving_or_creating_archive(self):
         output = io.StringIO()

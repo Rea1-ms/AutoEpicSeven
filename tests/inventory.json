@@ -17005,6 +17005,33 @@
       "migration_batch": "20261002-3",
       "cases": [
         {
+          "id": "tests.captured.test_asset_crop.AssetCropTest.test_filtered_extract_after_archiving_last_source",
+          "category": "资源基础",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "暂存模块最后一张源图后，定向生成会移除包装内已经失效的按钮定义"
+        },
+        {
+          "id": "tests.captured.test_asset_crop.AssetArchiveTest.test_apply_rejects_changed_source_before_moving_any_files",
+          "category": "资源基础",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "源图变化时整批在移动前失败，保留所有原文件"
+        },
+        {
+          "id": "tests.captured.test_asset_crop.AssetArchiveTest.test_apply_uses_saved_preview_when_new_files_match",
+          "category": "资源基础",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "按已预览的清单暂存，后来新增的匹配文件保持原位"
+        },
+        {
           "id": "tests.captured.test_asset_crop.AssetCropTest.test_filename_suffix_order",
           "original_id": "test.test_asset_crop.AssetCropTest.test_filename_suffix_order",
           "category": "规则测试",
