@@ -8,10 +8,19 @@ import typing_extensions as e
 # This file was auto-generated, do not modify it manually. To generate:
 # ``` python -m module.config.gen ```
 
+LITERAL_Game_PackageName = t.Literal['auto', 'CN-Official', 'OVERSEA-Play']
+LITERAL_Game_GameLanguage = t.Literal['auto', 'cn', 'en']
+LITERAL_Game_GameClient = t.Literal['android', 'cloud_android']
+
+
 class Game(a.GroupBase):
-    PackageName: t.Literal['auto', 'CN-Official', 'OVERSEA-Play'] = 'auto'
-    GameLanguage: t.Literal['auto', 'cn', 'en'] = 'cn'
-    GameClient: t.Literal['android', 'cloud_android'] = 'android'
+    PackageName: LITERAL_Game_PackageName = 'auto'
+    GameLanguage: LITERAL_Game_GameLanguage = 'cn'
+    GameClient: LITERAL_Game_GameClient = 'android'
+
+
+class Notifications(a.GroupBase):
+    SystemNotification: bool = False
 
 
 class AesScheduler(a.SchedulerUedit):

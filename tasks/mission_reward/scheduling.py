@@ -2,8 +2,10 @@ from datetime import datetime
 
 from module.config import server
 from module.config.utils import get_server_last_update
+from module.config_alasio.dashboard_storage import dashboard_item
+from module.config_alasio.task_config import bind_task_config
 from module.logger import logger
-from module.ocr.language import resolve_ocr_lang
+from module.ocr.language import normalize_ocr_lang, resolve_ocr_lang
 
 DAILY_PLAN_PATH = "MissionReward.MissionReward.DailyPlan"
 STAMINA_MISSIONS = frozenset(("stamina_50", "stamina_100", "stamina_150"))
@@ -11,43 +13,52 @@ CORE_MISSIONS = frozenset(("core_1", "core_2", "core_3"))
 ARENA_MISSIONS = frozenset(("arena_5", "arena_10"))
 
 
+def _server_and_language(mission):
+    runtime = mission.runtime_config
+    if runtime is not None:
+        # Device discovery can replace the saved "auto" package for this run.
+        return getattr(runtime, "Emulator_PackageName", ""), resolve_ocr_lang(runtime)
+    return mission.Game.PackageName, normalize_ocr_lang(mission.Game.GameLanguage)
+
+
 def daily_priority_enabled(config) -> bool:
     """Read supported daily-priority switches without task-bound defaults."""
-    package = getattr(config, "Emulator_PackageName", None)
+    mission = bind_task_config(config, "MissionReward")
+    package, language = _server_and_language(mission)
     supported = package and (
         server.is_cn_server(package)
-        or (server.is_oversea_server(package) and resolve_ocr_lang(config) == "cn")
+        or (server.is_oversea_server(package) and language == "cn")
     )
     if not supported:
         return False
-    return all(
-        config.cross_get(path, default=default)
-        for path, default in (
-            ("MissionReward.Scheduler.Enable", False),
-            ("MissionReward.MissionReward.ClaimDailyRewards", True),
-            ("MissionReward.MissionReward.DailyPriority", True),
-        )
+    settings = mission.MissionReward
+    return (
+        mission.is_task_enabled("MissionReward")
+        and getattr(settings, "ClaimDailyRewards", True)
+        and getattr(settings, "DailyPriority", True)
     )
 
 
 def daily_snapshot_context(config) -> dict[str, str]:
     """Identify the server and recognition language that produced a snapshot."""
-    package = getattr(config, "Emulator_PackageName", "")
+    mission = bind_task_config(config, "MissionReward")
+    package, language = _server_and_language(mission)
     return {
         "server": server.normalize_server(package),
-        "language": resolve_ocr_lang(config),
+        "language": language,
     }
 
 
 def _current_daily_plan(config) -> dict | None:
     """Return a valid snapshot from the current server day, never a cached one."""
-    plan = config.cross_get(DAILY_PLAN_PATH, default=None)
+    mission = bind_task_config(config, "MissionReward")
+    plan = mission.get_json("MissionReward", "DailyPlan")
     if not isinstance(plan, dict):
         return None
     # The server day alone does not identify the mission list: two packages can
     # share a configured reset time, and a language change invalidates OCR
     # evidence. Legacy snapshots lack this context and must be scanned again.
-    if any(plan.get(key) != value for key, value in daily_snapshot_context(config).items()):
+    if any(plan.get(key) != value for key, value in daily_snapshot_context(mission).items()):
         return None
     day = plan.get("day")
     if not isinstance(day, str):
@@ -56,10 +67,7 @@ def _current_daily_plan(config) -> dict | None:
         day = datetime.fromisoformat(day)
     except ValueError:
         return None
-    update = config.cross_get(
-        "MissionReward.Scheduler.ServerUpdate", default=config.Scheduler_ServerUpdate
-    )
-    if day != get_server_last_update(update):
+    if day != get_server_last_update(mission.server_update):
         return None
     points = plan.get("points")
     if type(points) is not int or points < 0:
@@ -97,8 +105,9 @@ def should_schedule_mission_reward(config) -> bool:
             return False
         return True
 
-    daily = config.stored.DailyActivity
-    last_update = get_server_last_update(config.Scheduler_ServerUpdate)
+    mission = bind_task_config(config, "MissionReward")
+    daily = dashboard_item(mission, "DailyActivity")
+    last_update = get_server_last_update(mission.server_update)
     if daily.time < last_update:
         return True
     if daily.value >= daily.total:

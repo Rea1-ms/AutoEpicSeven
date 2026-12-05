@@ -1,34 +1,6 @@
 {
   "card-CommunityAuth-CommunityAuth": {
     "_info": {"group": "CommunityAuth", "arg": "_info", "card": "card-CommunityAuth-CommunityAuth"},
-    "Scheduler": {
-      "Enable": {
-        "task": "CommunityAuth",
-        "group": "Scheduler",
-        "arg": "Enable",
-        "cls": "AesScheduler",
-        "dt": "enable",
-        "value": false,
-        "option": ["true", "false"]
-      },
-      "NextRun": {
-        "task": "CommunityAuth",
-        "group": "Scheduler",
-        "arg": "NextRun",
-        "cls": "AesScheduler",
-        "dt": "datetime",
-        "value": "2020-01-01T00:00:00Z"
-      },
-      "ServerUpdate": {
-        "task": "CommunityAuth",
-        "group": "Scheduler",
-        "arg": "ServerUpdate",
-        "cls": "AesScheduler",
-        "i18ngroup": "AesScheduler",
-        "dt": "input",
-        "value": "02:00"
-      }
-    },
     "CommunityAuth": {
       "WaitTimeout": {
         "task": "CommunityAuth",
@@ -290,6 +262,21 @@
         "dt": "input-int",
         "value": 0,
         "ge": 0
+      }
+    }
+  },
+  "card-AutomatonTower-AutomatonTower": {
+    "_info": {"group": "AutomatonTower", "arg": "_info", "card": "card-AutomatonTower-AutomatonTower"},
+    "Scheduler": {
+      "Enable": {
+        "task": "AutomatonTower",
+        "group": "Scheduler",
+        "arg": "Enable",
+        "cls": "ManualRequest",
+        "i18ngroup": "ManualRequest",
+        "dt": "enable",
+        "value": false,
+        "option": ["true", "false"]
       }
     }
   }

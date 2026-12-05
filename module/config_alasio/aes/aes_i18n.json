@@ -120,6 +120,32 @@
       }
     }
   },
+  "Notifications": {
+    "_info": {
+      "zh-CN": {"name": "通知", "help": ""},
+      "en-US": {"name": "Notifications", "help": ""},
+      "ja-JP": {"name": "通知", "help": ""},
+      "zh-TW": {"name": "通知", "help": ""}
+    },
+    "SystemNotification": {
+      "zh-CN": {
+        "name": "系统通知",
+        "help": "独立发送系统通知，可与远程推送同时启用；仅在无法处理的异常或业务提醒时通知，任务执行结束不提醒。"
+      },
+      "en-US": {
+        "name": "System Notifications",
+        "help": "Enable system notifications independently of remote delivery. Notify only for unhandled errors or task-specific reminders, without a notification when tasks finish."
+      },
+      "ja-JP": {
+        "name": "システム通知",
+        "help": "リモート通知とは独立して有効にできます。処理できないエラーや業務上のリマインダーのみ通知し、タスクの実行終了時は通知しません。"
+      },
+      "zh-TW": {
+        "name": "系統通知",
+        "help": "獨立傳送系統通知，可與遠端推播同時啟用；僅在無法處理的異常或業務提醒時通知，任務執行結束不提醒。"
+      }
+    }
+  },
   "AesScheduler": {
     "ServerUpdate": {
       "zh-CN": {

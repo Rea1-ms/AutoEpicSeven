@@ -26,6 +26,8 @@ from tasks.sanctuary.assets.assets_sanctuary_buy_penguins import (
 
 
 class BuyPenguins(UI):
+    TASK_NAME = 'BuyPenguins'
+
     BATCH_SIZE = 50
 
     @staticmethod
@@ -212,7 +214,7 @@ class BuyPenguins(UI):
         if language not in ('cn', 'auto', '', None):
             logger.info('Penguin purchases currently support Chinese clients only')
             return 0
-        batches = self.config.BuyPenguins_BatchCount
+        batches = self.task_config.BuyPenguins.BatchCount
         if type(batches) is not int or batches < 1:
             raise ScriptError('Penguin batch count must be a positive integer')
         if not self.device.app_is_running():

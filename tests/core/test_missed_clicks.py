@@ -13,9 +13,9 @@ from module.base.button import ClickButton  # noqa: E402
 from tasks.base.ui import UI, Page  # noqa: E402
 from tasks.base.popup import PopupHandler  # noqa: E402
 from tasks.dungeon.dungeon import Combat  # noqa: E402
-from tasks.activity.free_gacha_20 import FreeGacha20  # noqa: E402
+from tasks.activity.legacy.free_gacha_20_2026_08_27.free_gacha_20 import FreeGacha20  # noqa: E402
 from tasks.activity.legacy.e7wc_battle_gate_2026_09_12.e7wc_battle_gate import E7wcBattleGate  # noqa: E402
-from tasks.activity.koharu_raffle import KoharuRaffle  # noqa: E402
+from tasks.activity.legacy.koharu_raffle_2026_09_17.koharu_raffle import KoharuRaffle  # noqa: E402
 from tasks.gacha.gacha import Gacha  # noqa: E402
 from tasks.mail.mail import Mail  # noqa: E402
 from tasks.store.current import (  # noqa: E402
@@ -63,7 +63,7 @@ class GachaMissedClickTests(MissedClickTests):
         r = self.replay(Gacha, frames, **kwargs)
         r.task._draw_count, r.task._draw_free, r.task._in_standard_pool = 1, True, True
         r.task._save_result = Mock()
-        r.task._read_next_free_summon_count = Mock(return_value=1)
+        r.task._read_remaining_free_summons = Mock(return_value=1)
         return r
 
     def test_start_click_retries_before_result_and_does_not_start_again_after_return(self):
@@ -104,7 +104,7 @@ class GachaMissedClickTests(MissedClickTests):
         r.task._handle_summon_flow()
         r.assert_retried(self, 'SUMMON_FREE_CONTINUE', 1)
         self.assertEqual(r.task._save_result.call_count, 2)
-        self.assertEqual(r.task._read_next_free_summon_count.call_count, 1)
+        self.assertEqual(r.task._read_remaining_free_summons.call_count, 1)
         self.assertEqual(r.clicks('SUMMON_RESULT_BACK'), [10])
 
     def test_result_never_closes_reaches_real_click_guard_and_restart(self):
@@ -217,6 +217,26 @@ class MailMissedClickTests(MissedClickTests):
         r.assert_retried(self, 'RECEIVE_CONFIRM', 1)
         self.assertEqual(r.clicks('RECEIVE'), [0])
 
+    def test_mail_preview_closes_with_visible_cross_before_claiming(self):
+        locked_popup = scene('GOTO_LINK', 'RECEIVE_CONFIRM_LINK', seconds=0.2)
+        enabled_popup = dict(locked_popup, confirm_enabled=True)
+        close_visible = scene('PREVIEW_LINK_CLOSE', seconds=0.6)
+        r = self.mail([scene('RECEIVE', page='page_mail'), locked_popup, locked_popup]
+                      + [scene()] * 5 + [close_visible] * 3
+                      + [locked_popup, enabled_popup] + [scene(page='page_mail', count=1)] * 8)
+        r.task._button_available = Mail._button_available
+        r.task.match_color = lambda button, **kwargs: (
+            r.appear(button) and r.frame.get('confirm_enabled', False)
+        )
+        r.adb_shell = Mock(side_effect=AssertionError('Mail preview must use the on-screen close button'))
+
+        self.assertTrue(self.claim(r))
+        self.assertEqual(r.actions, [
+            (0, 'RECEIVE'), (1, 'GOTO_LINK'), (8, 'PREVIEW_LINK_CLOSE'),
+            (10, 'PREVIEW_LINK_CLOSE'), (12, 'RECEIVE_CONFIRM_LINK'),
+        ])
+        r.adb_shell.assert_not_called()
+
     def test_receive_never_takes_effect_reaches_restart(self):
         r = self.mail([scene('RECEIVE', page='page_mail')] * 180)
         self.assert_restarts(lambda: self.claim(r))
@@ -280,8 +300,13 @@ class ActivityMissedClickTests(MissedClickTests):
 
 class SanctuaryMissedClickTests(MissedClickTests):
     def test_monthly_entry_retries_until_positive_destination(self):
-        r = self.replay(Sanctuary, [scene('HEART_OF_EULERBIS')] * 8 + [scene('HEART_OF_EULERBIS_CHECK')])
-        self.assertTrue(r.task._enter_monthly())
+        from tests.support.sanctuary import captured_screenshot
+
+        destination = scene('HEART_OF_EULERBIS_CHECK', image=captured_screenshot('20261001-160533-108'))
+        r = self.replay(Sanctuary, [scene('HEART_OF_EULERBIS')] * 8 + [destination])
+        with patch('tasks.sanctuary.monthly.report_task_progress') as progress:
+            self.assertTrue(r.task._enter_monthly())
+        progress.assert_called_once_with('SanctuaryMonthly', deposits=(1, 5))
         r.assert_retried(self, 'HEART_OF_EULERBIS', 2)
         self.assertEqual(r.index, 8)
 

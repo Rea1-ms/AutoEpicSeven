@@ -7,6 +7,7 @@ from module.base.button import ClickButton
 from module.base.timer import Timer
 import module.config.server as server
 from module.exception import RequestHumanTakeover
+from module.execution_progress import report_task_progress
 from module.logger import logger
 from tasks.base.ui import UI
 from tasks.base.assets.assets_base_popup import NETWORK_ERROR_ABNORMAL, TOUCH_TO_CLOSE
@@ -45,6 +46,8 @@ from tasks.dungeon.assets.assets_dungeon_state import (
 
 
 class DimensionalExploration(StartingStrategyMixin, RestMixin, EventHealthMixin, EventIntroductionMixin, EventRecruitmentLimitMixin, UpgradeMixin, SacrificeMixin, RecruitmentMixin, UI):
+    TASK_NAME = "DimensionalExploration"
+
     def __init__(self, config, device=None, task=None):
         super().__init__(config, device=device, task=task)
         self._last_state = None
@@ -70,12 +73,13 @@ class DimensionalExploration(StartingStrategyMixin, RestMixin, EventHealthMixin,
         self._node_kind = None
         self._entry_swipes = 0
         self._unreadable = Timer(40).start()
-        self.event_memory = EventMemory.from_saved(getattr(config, "DimensionalExplorationRuntime_EventHistory", {}))
+        self.event_memory = EventMemory.from_saved(self.task_config.get_json(
+            "DimensionalExplorationRuntime", "EventHistory", {}))
         self.sampler = None
-        name = getattr(config, "config_name", None)
+        name = self.task_config.config_name
         self.hero_costs = HeroCosts.from_runtime() if name else HeroCosts()
-        if getattr(config, "DimensionalExploration_EventSampling", False):
-            name = str(getattr(config, "config_name", "default"))
+        if getattr(self.task_config.DimensionalExploration, "EventSampling", False):
+            name = name or "default"
             profile = "".join(c if c.isalnum() or c in "_-" else "_" for c in name)[:48]
             root = Path("screenshots/dimensional_exploration_events") / f"config_{profile}_{text_key(name)[:8]}"
             self.sampler = EventSampler(root)
@@ -138,12 +142,14 @@ class DimensionalExploration(StartingStrategyMixin, RestMixin, EventHealthMixin,
         return False
 
     def save_progress(self, finished=False):
-        self.config.DimensionalExplorationRuntime_Session = {
-            **getattr(self.config, "DimensionalExplorationRuntime_Session", {}),
+        session = {
+            **self.task_config.get_json("DimensionalExplorationRuntime", "Session", {}),
             "target": self.target, "completed": self.progress.completed,
             "settlement_seen": self.progress.settlement_seen, "finished": finished,
             "starlight_total": self.progress.starlight_total, "last_starlight": self.progress.last_starlight,
         }
+        self.task_config.set_json("DimensionalExplorationRuntime", "Session", session)
+        report_task_progress('DimensionalExploration', runs=(self.progress.completed, self.target))
 
     def run(self):
         """Run a manual batch and finish after the last settlement.
@@ -154,12 +160,12 @@ class DimensionalExploration(StartingStrategyMixin, RestMixin, EventHealthMixin,
         """
         if not server.is_oversea_server(self.config.Emulator_PackageName) or server.lang != "global_cn":
             logger.info("Dimensional exploration currently supports the global Chinese client only.")
-            return
+            return False
         self.validate_upgrade_priority()
-        self.target = int(self.config.DimensionalExploration_RunCount)
+        self.target = int(self.task_config.DimensionalExploration.RunCount)
         if not 1 <= self.target <= 999:
             raise RequestHumanTakeover("Exploration run count must be between 1 and 999.")
-        session = self.config.DimensionalExplorationRuntime_Session
+        session = self.task_config.get_json("DimensionalExplorationRuntime", "Session", {})
         completed = int(session.get("completed", 0))
         previous_target = int(session.get("target", self.target))
         # The last settlement is saved before navigating home. A stop during
@@ -193,6 +199,7 @@ class DimensionalExploration(StartingStrategyMixin, RestMixin, EventHealthMixin,
         self.ui_goto_main()
         self.save_progress(finished=True)
         logger.info(f"Exploration batch complete: {self.progress.completed}/{self.target} runs, total starlight {self.progress.starlight_total}.")
+        return True
 
     def explore(self, skip_first_screenshot=True):
         """Keep subpages in this loop so every action is confirmed by a new frame.
@@ -519,7 +526,7 @@ class DimensionalExploration(StartingStrategyMixin, RestMixin, EventHealthMixin,
         return False
 
     def save_event_history(self):
-        self.config.DimensionalExplorationRuntime_EventHistory = self.event_memory.as_dict()
+        self.task_config.set_json("DimensionalExplorationRuntime", "EventHistory", self.event_memory.as_dict())
 
     def observe_event(self, state, vision):
         self.observe_event_sample(state, vision)

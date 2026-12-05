@@ -21,7 +21,9 @@ class ArenaWeeklyRewardsMixin:
         if not self.appear(WEEKLY_REWARDS_SKYSTONE):
             return False
 
-        reward = getattr(self.config, "Arena_WeeklyReward", "Skystone")
+        # The dashboard also enters this page while DataUpdate is selected.
+        arena = self.task_config.for_task("Arena").Arena
+        reward = getattr(arena, "WeeklyReward", "Skystone")
         button, selected = {
             "Skystone": (WEEKLY_REWARDS_SKYSTONE, WEEKLY_REWARDS_SKYSTONE_SELECTED),
             "MysticMedals": (WEEKLY_REWARDS_MYSTIC, WEEKLY_REWARDS_MYSTIC_SELECTED),

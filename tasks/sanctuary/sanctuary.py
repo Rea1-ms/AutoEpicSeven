@@ -11,6 +11,7 @@ import re
 from module.base.timer import Timer
 from module.base.utils import point_in_area
 from module.config.utils import get_server_next_monday_update, get_server_next_month_update, get_server_next_update
+from module.config_alasio.task_config import bind_task_config
 from module.logger import logger
 from module.ocr.ocr import Duration, OcrWhiteLetterOnComplexBackground
 from tasks.base.page import page_sanctuary
@@ -372,36 +373,38 @@ class Sanctuary(SanctuaryMonthlyMixin, UI):
             Login(self.config, device=self.device).app_start()
 
     def run_daily_task(self) -> bool:
+        config = bind_task_config(self.config, 'SanctuaryDaily')
         self._ensure_app_running()
         success = self.run_daily()
         if success and self._should_schedule_mission_reward_after_daily(
             "Flower" in getattr(self, "_daily_claim_attempts", set())
-        ) and should_schedule_mission_reward(self.config):
-            self.config.task_call("MissionReward", force_call=False)
+        ) and should_schedule_mission_reward(config):
+            config.task_call("MissionReward", force_call=False)
         target = getattr(self, "_daily_delay_target", None)
         if success and target is not None:
-            self.config.task_delay(target=target)
+            config.task_delay(target=target)
         else:
-            self.config.task_delay(target=get_server_next_update(self.config.Scheduler_ServerUpdate))
+            config.task_delay(target=get_server_next_update(config.server_update))
         return success
 
     def run_weekly_task(self) -> bool:
         self._ensure_app_running()
         success = self.run_weekly()
-        self.config.task_delay(target=get_server_next_monday_update(self.config.Scheduler_ServerUpdate))
+        self.task_config.task_delay(target=get_server_next_monday_update(self.task_config.server_update))
         return success
 
     def run_monthly_task(self) -> bool:
+        config = bind_task_config(self.config, 'SanctuaryMonthly')
         self._ensure_app_running()
         success = self.run_monthly()
 
         monthly_status = getattr(self, "_monthly_status", self.MONTHLY_STATUS_FAILED)
         if monthly_status == self.MONTHLY_STATUS_CLAIMED:
-            self.config.task_delay(target=get_server_next_month_update(self.config.Scheduler_ServerUpdate))
+            config.task_delay(target=get_server_next_month_update(config.server_update))
         elif monthly_status in (self.MONTHLY_STATUS_FULL, self.MONTHLY_STATUS_EXHAUSTED):
-            target = get_server_next_monday_update(self.config.Scheduler_ServerUpdate)
-            self.config.task_delay(target=self._monthly_reminder_delay(target))
+            target = get_server_next_monday_update(config.server_update)
+            config.task_delay(target=self._monthly_reminder_delay(target))
         else:
-            target = get_server_next_update(self.config.Scheduler_ServerUpdate)
-            self.config.task_delay(target=self._monthly_reminder_delay(target))
+            target = get_server_next_update(config.server_update)
+            config.task_delay(target=self._monthly_reminder_delay(target))
         return success

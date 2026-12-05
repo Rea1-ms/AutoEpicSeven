@@ -3,6 +3,7 @@ from dataclasses import dataclass
 
 from module.base.button import ClickButton
 from module.base.timer import Timer
+from module.config_alasio.task_config import TaskConfigMixin
 from module.exception import RequestHumanTakeover
 from module.logger import logger
 from module.ocr.ocr import OcrWhiteLetterOnComplexBackground
@@ -117,16 +118,16 @@ EPISODE_MATERIAL_PLANS = {
 EPISODE4_MATERIAL_PLANS = EPISODE_MATERIAL_PLANS[4]
 
 
-class EpisodeNavigateMixin(EpisodeSelectionMixin):
+class EpisodeNavigateMixin(EpisodeSelectionMixin, TaskConfigMixin):
     EPISODE_NAVIGATE_TIMEOUT_SECONDS = 45
     EPISODE_CHAPTER_SETTLE_SECONDS = 1.2
     EPISODE_STAGE_SETTLE_SECONDS = 1.0
 
     def _combat_episode_material_key(self) -> str:
-        return getattr(self.config, "Combat_Episode4Material", "BREATH_OF_KARMA")
+        return getattr(self.task_config.Combat, "Episode4Material", "BREATH_OF_KARMA")
 
     def _combat_episode_number(self) -> int:
-        value = getattr(self.config, "Combat_EpisodeNumber", 4)
+        value = getattr(self.task_config.Combat, "EpisodeNumber", 4)
         if value not in (1, 2, 3, 4, 5, "1", "2", "3", "4", "5") or isinstance(value, bool):
             logger.critical(f"Episode: unsupported material episode {value!r}; select Episode 1-5")
             raise RequestHumanTakeover

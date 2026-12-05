@@ -18,6 +18,10 @@ Game:
       - android
       - cloud_android
 
+Notifications:
+  args:
+    SystemNotification: false
+
 AesScheduler:
   parent: SchedulerUedit
   args:

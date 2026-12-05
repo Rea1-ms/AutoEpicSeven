@@ -3,6 +3,8 @@ from dataclasses import dataclass
 
 from module.base.timer import Timer
 from module.base.utils import area_offset
+from module.config_alasio.dashboard_storage import dashboard_item
+from module.config_alasio.task_config import TaskConfigMixin
 from module.logger import logger
 from module.ocr.language import resolve_ocr_lang
 from module.ocr.ocr import OcrWhiteLetterOnComplexBackground
@@ -254,7 +256,7 @@ class OcrResourceBar(OcrWhiteLetterOnComplexBackground):
         return bool(re.search(r"\d", text))
 
 
-class ResourceBarMixin:
+class ResourceBarMixin(TaskConfigMixin):
     RESOURCE_BAR_TIMEOUT_SECONDS = 2.5
     RESOURCE_BAR_TIMEOUT_COUNT = 8
 
@@ -494,16 +496,18 @@ class ResourceBarMixin:
             return False
 
         updated = False
-        with self.config.multi_set():
+        dashboard = self.task_config.for_task('Dashboard')
+        with dashboard.batch_set():
             for value in parsed.values():
                 attr = value.spec.stored_attr
                 if not attr:
                     standard = RESOURCE_BAR_SPECS.get(value.spec.key)
                     attr = standard.stored_attr if standard is not None else None
-                if not attr or not hasattr(self.config.stored, attr):
+                if not attr:
                     continue
-
-                stored = getattr(self.config.stored, attr)
+                stored = dashboard_item(dashboard, attr, optional=True)
+                if stored is None:
+                    continue
                 if value.spec.kind == RESOURCE_KIND_COUNTER:
                     stored.set(value.value, value.total)
                 else:
@@ -514,7 +518,7 @@ class ResourceBarMixin:
                     stored.value = value.value
                 updated = True
 
-            ResourceCoordinator(self.config).observe(
+            ResourceCoordinator(dashboard).observe(
                 parsed, source or getattr(self, "_resource_bar_source", "resource_bar"),
             )
 
@@ -527,7 +531,7 @@ class ResourceBarMixin:
             in: main
             out: unchanged
         """
-        coordinator = ResourceCoordinator(self.config)
+        coordinator = ResourceCoordinator(self.task_config)
         if not coordinator.pending:
             return True
         for _ in range(3):
@@ -539,6 +543,6 @@ class ResourceBarMixin:
             )
             if inspected.final is not None:
                 self.write_resource_bar_status(inspected.final, source="Main")
-                if not ResourceCoordinator(self.config).pending:
+                if not coordinator.pending:
                     return True
         return False

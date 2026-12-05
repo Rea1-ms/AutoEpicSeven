@@ -11,6 +11,7 @@ Pages:
 import re
 
 from module.base.timer import Timer
+from module.config_alasio.dashboard_storage import dashboard_item
 from module.logger import logger
 from module.ocr.language import resolve_ocr_lang
 from module.ocr.ocr import Digit
@@ -43,6 +44,8 @@ class OcrMissionPoints(Digit):
 
 
 class CurrentMissionReward(UI):
+    TASK_NAME = "MissionReward"
+
     REWARD_ACTION = "MISSION_REWARD_ACTION"
     REWARD_CLICK_INTERVAL_SECONDS = 1
     REWARD_COLOR_THRESHOLD = 30
@@ -180,11 +183,12 @@ class CurrentMissionReward(UI):
 
             Login(self.config, device=self.device).app_start()
 
-        run_daily = getattr(self.config, "MissionReward_ClaimDailyRewards", True)
+        config = self.task_config
+        run_daily = getattr(config.MissionReward, "ClaimDailyRewards", True)
 
         if not run_daily:
             logger.warning("Mission reward: tasks disabled")
-            self.config.task_delay(server_update=True)
+            config.task_delay(server_update=True)
             return True
 
         daily_points = None
@@ -201,14 +205,13 @@ class CurrentMissionReward(UI):
                 skip_first_screenshot=True,
             )
 
-        with self.config.multi_set():
-            if daily_points is not None:
-                self.config.stored.DailyActivity.set(daily_points)
+        if daily_points is not None:
+            dashboard_item(config, "DailyActivity").set(daily_points)
 
         self.ui_goto(page_main, skip_first_screenshot=True)
         if claimed_daily:
-            self.config.task_call("DataUpdate", force_call=False)
-        self.config.task_delay(server_update=True)
+            config.task_call("DataUpdate", force_call=False)
+        config.task_delay(server_update=True)
         return True
 
 

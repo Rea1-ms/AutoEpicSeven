@@ -87,11 +87,11 @@ class RecruitmentMixin:
         keys = [value for key, value in self.CLASS_OPTIONS.items() if key in title]
         if not keys:
             keys = list(self.CLASS_OPTIONS.values())
-        return tuple(name for key in keys for name in priorities(
-            getattr(self.config, f"DimensionalExploration_{key}")))
+        settings = self.task_config.DimensionalExploration
+        return tuple(name for key in keys for name in priorities(getattr(settings, key)))
 
     def load_recruitment(self):
-        session = getattr(self.config, "DimensionalExplorationRuntime_Session", {})
+        session = self.task_config.get_json("DimensionalExplorationRuntime", "Session", {})
         saved = session.get("recruitment", {}) if not session.get("finished") else {}
         if not isinstance(saved, dict):
             raise ValueError("Invalid recruitment record for the current exploration run.")
@@ -108,9 +108,9 @@ class RecruitmentMixin:
         self._recruit_receipt = None
 
     def save_recruitment(self):
-        session = dict(getattr(self.config, "DimensionalExplorationRuntime_Session", {}))
+        session = dict(self.task_config.get_json("DimensionalExplorationRuntime", "Session", {}))
         session["recruitment"] = {"heroes": list(self._recruited_heroes), "pending": self._recruit_pending}
-        self.config.DimensionalExplorationRuntime_Session = session
+        self.task_config.set_json("DimensionalExplorationRuntime", "Session", session)
 
     def clear_recruitment(self):
         self._recruited_heroes = []

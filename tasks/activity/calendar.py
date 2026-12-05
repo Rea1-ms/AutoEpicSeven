@@ -12,22 +12,21 @@ from module.game_info.timeline import render_timeline as render_game_timeline
 EVENT_TIMEZONE = INFO_TIMEZONE
 CALENDAR_PATH = INFO_PATH
 DEFAULT_FREE_GACHA_20_ID = "free_gacha_20_2026_08_27"
-SUPPORTED_MODES = ("legacy", "free_gacha_20", "support_reward",
-                   "completion_record", "detective_search", "epic_path", "alencia_handbook")
+SUPPORTED_MODES = ("legacy", "support_reward", "completion_record", "epic_path", "alencia_handbook", "royal_maid")
 ACTIVITY_TASK_MODES = {
-    "LimitedActivity": ("free_gacha_20", "support_reward",
-                        "completion_record", "detective_search", "epic_path"),
+    "LimitedActivity": ("support_reward", "completion_record", "epic_path", "royal_maid"),
     "SpecialActivity": ("legacy", "alencia_handbook"),
 }
 ACTIVITY_OPTIONS = {
     "LimitedActivity": {
-        "free_gacha_20": "LimitedActivity_GetFreeGacha",
         "support_reward": "LimitedActivity_GetSupportReward",
         "completion_record": "LimitedActivity_GetCompletionRecord",
-        "detective_search": "LimitedActivity_GetDetectiveSearch",
         "epic_path": "LimitedActivity_GetEpicPathDailyReward",
+        "royal_maid": "LimitedActivity_GetRoyalMaidReward",
     },
-    "SpecialActivity": {"alencia_handbook": "SpecialActivity_GetAlenciaDailyReward"},
+    "SpecialActivity": {
+        "alencia_handbook": "SpecialActivity_GetAlenciaDailyReward",
+    },
 }
 
 
@@ -42,32 +41,39 @@ class ActivityWindow:
     refresh_hours: int = 0
     refresh_hour: int | None = None
 
+    @classmethod
+    def from_period(cls, period):
+        return cls(period.event_id, period.name, period.kind, period.server_family, period.start, period.end,
+                   period.values.get("refresh_hours", 0), period.values.get("refresh_hour"))
+
     def contains(self, now: datetime) -> bool:
         return self.start <= now < self.end
 
-    def refresh_start(self, now: datetime) -> datetime:
-        """Anchor each refresh to this server's opening time, not a last run."""
+    def _refresh_cycle_start(self, now: datetime) -> datetime:
         if not self.refresh_hours:
             return self.start
         interval = timedelta(hours=self.refresh_hours)
         anchor = self.start if self.refresh_hour is None else self.start.replace(
             hour=self.refresh_hour, minute=0, second=0, microsecond=0,
         )
-        return anchor + max(0, (now - anchor) // interval) * interval
+        return anchor + (now - anchor) // interval * interval
+
+    def refresh_start(self, now: datetime) -> datetime:
+        """The opening batch can begin partway through the regular refresh cycle."""
+        return max(self.start, self._refresh_cycle_start(now))
 
     def next_refresh(self, now: datetime) -> datetime | None:
         if not self.refresh_hours or not self.contains(now):
             return None
-        target = self.refresh_start(now) + timedelta(hours=self.refresh_hours)
+        target = self._refresh_cycle_start(now) + timedelta(hours=self.refresh_hours)
         return target if target < self.end else None
 
 
 def load_calendar(path: Path = CALENDAR_PATH) -> tuple[ActivityWindow, ...]:
     # Catalog categories may exist before automation supports them. Only this
     # adapter owns the supported-flow list; adding facts never executes code.
-    return tuple(ActivityWindow(p.event_id, p.name, p.kind, p.server_family, p.start, p.end,
-                                p.values.get("refresh_hours", 0), p.values.get("refresh_hour"))
-                 for p in load_info(path).periods if p.kind in SUPPORTED_MODES)
+    return tuple(ActivityWindow.from_period(period) for period in load_info(path).periods
+                 if period.kind in SUPPORTED_MODES)
 
 
 def _server_windows(config, *, assets_lang: str | None = None) -> tuple[ActivityWindow, ...]:
@@ -84,7 +90,8 @@ def _server_windows(config, *, assets_lang: str | None = None) -> tuple[Activity
         window for window in load_calendar()
         if window.server_family == family
         and (window.mode not in ("support_reward",
-                                "completion_record", "detective_search", "epic_path", "alencia_handbook")
+                                "completion_record", "epic_path", "alencia_handbook",
+                                "royal_maid")
              or family == server.SERVER_FAMILY_OVERSEA)
     )
 

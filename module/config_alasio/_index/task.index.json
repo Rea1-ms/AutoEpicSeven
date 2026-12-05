@@ -22,7 +22,8 @@
   },
   "Alas": {
     "group": {
-      "Game": {"file": "aes/aes_model.py", "cls": "Game", "task": "Alas"}
+      "Game": {"file": "aes/aes_model.py", "cls": "Game", "task": "Alas"},
+      "Notifications": {"file": "aes/aes_model.py", "cls": "Notifications", "task": "Alas"}
     },
     "config": {"task": ["Alas"], "group": []}
   },
@@ -45,6 +46,13 @@
       "Mail": {"file": "daily/daily_model.py", "cls": "Mail", "task": "Mail"}
     },
     "config": {"task": ["Mail"], "group": []}
+  },
+  "RedeemCode": {
+    "group": {
+      "Scheduler": {"file": "aes/aes_model.py", "cls": "AesScheduler", "task": "RedeemCode"},
+      "RedeemCodeRuntime": {"file": "daily/daily_model.py", "cls": "RedeemCodeRuntime", "task": "RedeemCode"}
+    },
+    "config": {"task": ["RedeemCode"], "group": []}
   },
   "CommunityAio": {
     "group": {
@@ -177,7 +185,7 @@
   },
   "CommunityAuth": {
     "group": {
-      "Scheduler": {"file": "aes/aes_model.py", "cls": "AesScheduler", "task": "CommunityAuth"},
+      "Scheduler": {"file": "aes/aes_model.py", "cls": "ManualRequest", "task": "CommunityAuth"},
       "CommunityAuth": {"file": "tool/tool_model.py", "cls": "CommunityAuth", "task": "CommunityAuth"}
     },
     "config": {"task": ["CommunityAuth"], "group": []}
@@ -211,6 +219,12 @@
     },
     "config": {"task": ["Episode"], "group": []}
   },
+  "AutomatonTower": {
+    "group": {
+      "Scheduler": {"file": "aes/aes_model.py", "cls": "ManualRequest", "task": "AutomatonTower"}
+    },
+    "config": {"task": ["AutomatonTower"], "group": []}
+  },
   "_global_bind": {
     "group": {
       "Emulator": {"file": "alasio/device_model.py", "cls": "Emulator", "task": "Device"},
@@ -218,6 +232,7 @@
       "Error": {"file": "alasio/device_model.py", "cls": "Error", "task": "Device"},
       "Optimization": {"file": "alasio/device_model.py", "cls": "Optimization", "task": "Device"},
       "Game": {"file": "aes/aes_model.py", "cls": "Game", "task": "Alas"},
+      "Notifications": {"file": "aes/aes_model.py", "cls": "Notifications", "task": "Alas"},
       "Gold": {"file": "dashboard/dashboard_model.py", "cls": "Gold", "task": "Dashboard"},
       "Skystone": {"file": "dashboard/dashboard_model.py", "cls": "Skystone", "task": "Dashboard"},
       "Stamina": {"file": "dashboard/dashboard_model.py", "cls": "Stamina", "task": "Dashboard"},

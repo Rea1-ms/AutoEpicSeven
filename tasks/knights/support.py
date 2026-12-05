@@ -57,17 +57,17 @@ class KnightsSupportMixin(KnightsDonateMixin):
             SupportPlan(
                 name="lower_level_fairy_flower",
                 asset=LOWER_LEVEL_FAIRY_FLOWER,
-                enabled=self.config.Knights_SupportLowerLevelFairyFlower,
+                enabled=self.task_config.Knights.SupportLowerLevelFairyFlower,
             ),
             SupportPlan(
                 name="beginner_penguin",
                 asset=BEGGINER_PENGUIN,
-                enabled=self.config.Knights_SupportBeginnerPenguin,
+                enabled=self.task_config.Knights.SupportBeginnerPenguin,
             ),
         ]
 
     def _resolve_request_plan(self) -> SupportPlan | None:
-        request_item = self.config.Knights_RequestItem
+        request_item = self.task_config.Knights.RequestItem
         if request_item == "LowerLevelFairyFlower":
             return SupportPlan(
                 name="request_lower_level_fairy_flower",

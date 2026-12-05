@@ -109,18 +109,19 @@ class Knights(
 
             Login(self.config, device=self.device).app_start()
 
-        run_weekly_rewards = self.config.Knights_ClaimSigninRateReward
-        run_weekly_task = self.config.Knights_WeeklyTask
-        run_support = self.config.Knights_Support
+        settings = self.task_config.Knights
+        run_weekly_rewards = settings.ClaimSigninRateReward
+        run_weekly_task = settings.WeeklyTask
+        run_support = settings.Support
         run_support_donate = run_support and any(
             [
-                self.config.Knights_SupportLowerLevelFairyFlower,
-                self.config.Knights_SupportBeginnerPenguin,
+                settings.SupportLowerLevelFairyFlower,
+                settings.SupportBeginnerPenguin,
             ]
         )
         run_support_request = run_support
-        run_team_battle = self.config.KnightsTeamBattle_TeamBattle
-        run_world_boss = self.config.Knights_WorldBoss
+        run_team_battle = self.task_config.KnightsTeamBattle.TeamBattle
+        run_world_boss = settings.WorldBoss
         run_shop = bool(self._pending_shop_purchases())
 
         if not any(
@@ -135,7 +136,7 @@ class Knights(
             ]
         ):
             logger.info("Knights: no pending sub tasks")
-            self.config.task_delay(server_update=True)
+            self.task_config.task_delay(server_update=True)
             return True
 
         if not self._enter_knights():
@@ -153,8 +154,8 @@ class Knights(
             success = self.run_world_boss(skip_first_screenshot=True) and success
             if self._should_schedule_mission_reward_after_world_boss(
                 getattr(self, "_world_boss_completed_rounds", 0)
-            ) and should_schedule_mission_reward(self.config):
-                self.config.task_call("MissionReward", force_call=False)
+            ) and should_schedule_mission_reward(self.task_config):
+                self.task_config.task_call("MissionReward", force_call=False)
         if run_support_donate or run_support_request:
             success = self.run_support(
                 skip_first_screenshot=True,
@@ -173,8 +174,12 @@ class Knights(
             self.ui_goto(page_knights, skip_first_screenshot=True)
 
         reminder_target = self._get_team_battle_next_delay_target()
+        world_boss_target = getattr(self, '_world_boss_retry_target', None)
+        if world_boss_target is not None:
+            reminder_target = min(reminder_target, world_boss_target) if reminder_target else world_boss_target
         if reminder_target is not None:
-            self.config.task_delay(server_update=True, target=reminder_target)
+            self.task_config.task_delay(server_update=True, target=reminder_target)
         else:
-            self.config.task_delay(server_update=True)
+            self.task_config.task_delay(server_update=True)
+        self._schedule_world_boss_wait()
         return success

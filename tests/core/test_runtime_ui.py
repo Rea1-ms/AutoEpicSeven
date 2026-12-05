@@ -1,15 +1,18 @@
 """Session delivery regressions using mocked browser and runtime event boundaries."""
 
+import os
 import unittest
 from contextlib import nullcontext
 from copy import deepcopy
-from datetime import datetime
+from datetime import datetime, timedelta
 from inspect import unwrap
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
 from pywebio.exceptions import SessionClosedException
 
+from module.game_info.catalog import GamePeriod
+from module.webui import activity_calendar
 from module.webui.runtime_ui import RuntimeUI, put_system_notification_settings
 
 
@@ -27,7 +30,9 @@ class RuntimeUITests(unittest.TestCase):
         self.events.poll_notifications.return_value = [{"id": "1", "title": "Test", "content": "Body"}]
         self.evaluate = self.start_patch("eval_js", return_value="browser")
         self.run_script = self.start_patch("run_js")
-        self.toast = self.start_patch("toast")
+        output = patch("pywebio.output.send_msg")
+        self.addCleanup(output.stop)
+        self.toast = output.start()
 
     def start_patch(self, name, **kwargs):
         patcher = patch(f"module.webui.runtime_ui.{name}", **kwargs)
@@ -88,21 +93,28 @@ class RuntimeUITests(unittest.TestCase):
         self.evaluate.assert_called_once()
         self.events.register_client.assert_called_once_with(self.ui.client_id, kind="browser")
         self.events.notify.assert_called_once()
-        self.assertIn("已排队", self.toast.call_args.args[0])
-        self.assertNotIn("已显示", self.toast.call_args.args[0])
+        message = self.toast.call_args.kwargs
+        self.assertEqual(message["cmd"], "toast")
+        self.assertEqual(message["spec"]["position"], "right")
+        self.assertIn("已排队", message["spec"]["content"])
+        self.assertNotIn("已显示", message["spec"]["content"])
 
     def test_test_notification_without_permission_does_not_queue_or_request_permission(self):
         self.evaluate.return_value = None
         self.assertFalse(self.ui.send_test_notification())
         self.events.register_client.assert_not_called()
         self.events.notify.assert_not_called()
-        self.assertIn("尚未启用", self.toast.call_args.args[0])
+        spec = self.toast.call_args.kwargs["spec"]
+        self.assertEqual(spec["position"], "right")
+        self.assertIn("尚未启用", spec["content"])
 
     def test_test_notification_queue_failure_does_not_claim_success(self):
         self.events.notify.return_value = False
         self.assertFalse(self.ui.send_test_notification())
-        self.assertEqual(self.toast.call_args.kwargs["color"], "warning")
-        self.assertNotIn("已排队", self.toast.call_args.args[0])
+        spec = self.toast.call_args.kwargs["spec"]
+        self.assertEqual(spec["position"], "right")
+        self.assertEqual(spec["color"], "warning")
+        self.assertNotIn("已排队", spec["content"])
 
     def test_missing_progress_clears_previous_runtime_display(self):
         self.events.get_progress.return_value = None
@@ -113,14 +125,57 @@ class RuntimeUITests(unittest.TestCase):
 
     def test_system_settings_never_overwrite_remote_config_or_select_a_provider(self):
         self.gui._save_config = Mock()
-        with patch('module.webui.runtime_ui.put_text') as text, \
-                patch('module.webui.runtime_ui.put_html'), \
+        self.gui.runtime_ui = Mock()
+        with patch('module.webui.runtime_ui.put_scope') as scope, \
+                patch('module.webui.runtime_ui.put_html') as mount, \
                 patch('module.webui.runtime_ui.put_button') as button:
             put_system_notification_settings(self.gui, 'Alas')
         self.gui._save_config.assert_not_called()
-        self.assertIn('同时启用', text.call_args.args[0])
-        self.assertEqual(button.call_count, 1)
+        scope.assert_called_once_with('system-notification-controls', [mount.return_value, button.return_value])
+        self.assertIn('data-aes-notification-control', mount.call_args.args[0])
+        button.assert_called_once()
         self.assertEqual(button.call_args.args[0], '发送测试通知')
+        button.call_args.kwargs['onclick']()
+        self.gui.runtime_ui.send_test_notification.assert_called_once_with()
+
+
+class ActivityCalendarUITests(unittest.TestCase):
+    def test_shows_each_server_and_moves_events_to_history_at_exact_end(self):
+        now = datetime.fromisoformat("2026-12-04T12:00:00+08:00")
+        hour = timedelta(hours=1)
+        upcoming_end = now + timedelta(days=14)
+        periods = (
+            GamePeriod("ending", "activity", "结束活动", "OVERSEA", now - hour, now, {}, "test"),
+            GamePeriod("starting", "activity", "<开放活动>", "CN", now, now + hour, {}, "test"),
+            GamePeriod("upcoming", "activity", "预告活动", "OVERSEA", now + hour, upcoming_end, {}, "test", inferred=True),
+        )
+        with (patch.object(activity_calendar, "aware_time", return_value=now),
+              patch.object(activity_calendar, "load_info", return_value=SimpleNamespace(periods=periods)),
+              patch.object(activity_calendar, "put_html") as render,
+              patch.object(activity_calendar, "t", side_effect=lambda key: key.rsplit(".", 1)[-1])):
+            activity_calendar.put_activity_calendar()
+
+        chart, history = render.call_args.args[0].split("<details>")
+        self.assertIn("<h3>CN</h3>", chart)
+        self.assertIn("<h3>OVERSEA</h3>", chart)
+        self.assertIn("&lt;开放活动&gt;", chart)
+        self.assertIn('class="aes-calendar-bar ongoing"', chart)
+        self.assertIn('class="aes-calendar-bar upcoming"', chart)
+        self.assertIn("预告活动", chart)
+        self.assertIn("Estimated", chart)
+        self.assertIn("<span>12/18</span></span></div>", chart)
+        self.assertNotIn("结束活动", chart)
+        self.assertIn("结束活动", history)
+        self.assertIn('datetime="2026-12-04T12:00:00+08:00"', history)
+
+    def test_unreadable_calendar_shows_warning(self):
+        with (patch.object(activity_calendar, "load_info", side_effect=ValueError("Invalid event data")),
+              patch.object(activity_calendar, "put_warning") as warning,
+              patch.object(activity_calendar, "put_html") as render):
+            activity_calendar.put_activity_calendar()
+
+        warning.assert_called_once_with(activity_calendar.t("Gui.ActivityCalendar.Unavailable"))
+        render.assert_not_called()
 
 
 class MaterialSelectUITests(unittest.TestCase):
@@ -303,6 +358,7 @@ class ActivityVisibilityUITests(unittest.TestCase):
 
         clock = self.start_patch('tasks.activity.calendar.datetime', wraps=datetime)
         clock.now.return_value = datetime.fromisoformat('2026-10-29T22:26:00+08:00')
+        self.activity_clock = clock
         self.gui_type = AlasGUI
         self.gui = AlasGUI.__new__(AlasGUI)
         self.updater = ConfigUpdater()
@@ -312,7 +368,8 @@ class ActivityVisibilityUITests(unittest.TestCase):
             'Alas': {'Emulator': {'PackageName': 'OVERSEA-Play', 'GameLanguage': 'cn'}},
             'LimitedActivity': {'Scheduler': {'Enable': False}, 'LimitedActivity': {
                 'GetFreeGacha': False, 'GetSupportReward': True, 'GetCompletionRecord': False,
-                'GetDetectiveSearch': True, 'GetEpicPathDailyReward': False}},
+                'GetDetectiveSearch': True, 'GetEpicPathDailyReward': False,
+                'GetCarrotReward': False, 'GetRoyalMaidReward': False}},
             'SpecialActivity': {'Scheduler': {'Enable': False},
                                 'SpecialActivity': {'BuyHucheMysticMedals': True}},
         }
@@ -357,11 +414,17 @@ class ActivityVisibilityUITests(unittest.TestCase):
 
     def test_shared_settings_renderer_hides_inactive_options_and_preserves_saved_values(self):
         before = deepcopy(self.config)
-        for package, visible in (
-            ('OVERSEA-Play', {'GetSupportReward', 'GetCompletionRecord',
-                              'GetDetectiveSearch', 'GetEpicPathDailyReward'}),
-            ('CN-Official', {'GetFreeGacha'}),
+        for stamp, package, visible in (
+            ('2026-10-29T22:26:00+08:00', 'OVERSEA-Play',
+             {'GetSupportReward', 'GetCompletionRecord', 'GetEpicPathDailyReward'}),
+            ('2026-10-29T22:26:00+08:00', 'CN-Official', set()),
+            ('2026-11-12T20:20:00+08:00', 'OVERSEA-Play',
+             {'GetSupportReward', 'GetCompletionRecord', 'GetEpicPathDailyReward'}),
+            ('2026-11-12T20:20:00+08:00', 'CN-Official', set()),
+            ('2026-11-26T16:00:00+08:00', 'OVERSEA-Play',
+             {'GetSupportReward', 'GetCompletionRecord', 'GetEpicPathDailyReward', 'GetRoyalMaidReward'}),
         ):
+            self.activity_clock.now.return_value = datetime.fromisoformat(stamp)
             self.config['Alas']['Emulator']['PackageName'] = package
             rendered = self.render_options('LimitedActivity')
             self.assertNotIn('LimitedActivity_LimitedActivity_GetMeirinReward', rendered)
@@ -379,9 +442,9 @@ class ActivityVisibilityUITests(unittest.TestCase):
         self.errors.assert_not_called()
         hidden = {call.args[0] for call in self.gui.pin_set_hidden_arg.call_args_list}
         shown = {call.args[0] for call in self.gui.pin_remove_hidden_arg.call_args_list}
-        self.assertEqual(shown, {'LimitedActivity.LimitedActivity.GetFreeGacha'})
+        self.assertEqual(shown, set())
         self.assertEqual(hidden, {f'LimitedActivity.LimitedActivity.{name}' for name in (
-            'GetSupportReward', 'GetCompletionRecord', 'GetDetectiveSearch', 'GetEpicPathDailyReward')})
+            'GetSupportReward', 'GetCompletionRecord', 'GetEpicPathDailyReward')})
         for package, language in (('OVERSEA-Play', 'cn'), ('OVERSEA-Play', 'en'), ('OVERSEA-Play', 'auto')):
             self.gui.pin_set_hidden_arg.reset_mock()
             self.gui.pin_remove_hidden_arg.reset_mock()
@@ -390,8 +453,13 @@ class ActivityVisibilityUITests(unittest.TestCase):
             self.errors.assert_not_called()
             self.assertEqual(self.config['LimitedActivity'], before['LimitedActivity'])
             self.assertEqual(self.config['SpecialActivity'], before['SpecialActivity'])
-        self.assertEqual(len([path for path in self.gui.alas_config_hidden
-                              if path.startswith('LimitedActivity.')]), 1)
+        self.assertEqual({path for path in self.gui.alas_config_hidden
+                          if path.startswith('LimitedActivity.')}, {
+            'LimitedActivity.LimitedActivity.GetFreeGacha',
+            'LimitedActivity.LimitedActivity.GetDetectiveSearch',
+            'LimitedActivity.LimitedActivity.GetCarrotReward',
+            'LimitedActivity.LimitedActivity.GetRoyalMaidReward',
+        })
         self.gui.pin_set_hidden_arg.reset_mock()
         self.gui.pin_remove_hidden_arg.reset_mock()
         self.gui._save_config({'LimitedActivity.Scheduler.Enable': True}, 'synthetic', self.updater)
@@ -399,7 +467,7 @@ class ActivityVisibilityUITests(unittest.TestCase):
         self.gui.pin_set_hidden_arg.assert_not_called()
         self.gui.pin_remove_hidden_arg.assert_not_called()
 
-    def test_archived_special_purchase_never_renders_or_resets_saved_choice(self):
+    def test_archived_special_purchase_stays_hidden_and_preserves_saved_choice(self):
         self.config['SpecialActivity']['SpecialActivity']['GetAlenciaDailyReward'] = False
         before = deepcopy(self.config['SpecialActivity'])
         for package, language, stamp, visible in (
@@ -407,6 +475,7 @@ class ActivityVisibilityUITests(unittest.TestCase):
             ('OVERSEA-Play', 'en', '2026-11-01T00:10:00+08:00', False),
             ('OVERSEA-Play', 'cn', '2026-10-29T22:26:00+08:00', False),
             ('OVERSEA-Play', 'cn', '2026-11-01T00:10:00+08:00', True),
+            ('OVERSEA-Play', 'cn', '2026-11-19T03:00:00+08:00', True),
             ('OVERSEA-Play', 'cn', '2026-12-10T11:00:00+08:00', False),
         ):
             with self.subTest(package=package, language=language, stamp=stamp), \
@@ -414,14 +483,179 @@ class ActivityVisibilityUITests(unittest.TestCase):
                 clock.now.return_value = datetime.fromisoformat(stamp)
                 self.config['Alas']['Emulator'].update(PackageName=package, GameLanguage=language)
                 rendered = self.render_options('SpecialActivity')
-                # Fixed-hidden archived purchases must stay omitted. Active
-                # daily rewards use the existing dynamic hide/show mechanism.
-                self.assertEqual(set(rendered), {'SpecialActivity_SpecialActivity_GetAlenciaDailyReward'})
+                purchase, hidden = rendered['SpecialActivity_SpecialActivity_BuyHucheMysticMedals']
+                self.assertTrue(hidden.style.called)
+                self.assertTrue(purchase['value'])
+                hidden.show.assert_called_once()
                 kwargs, output = rendered['SpecialActivity_SpecialActivity_GetAlenciaDailyReward']
                 self.assertEqual(output.style.called, not visible)
                 self.assertFalse(kwargs['value'])
                 output.show.assert_called_once()
                 self.assertEqual(self.config['SpecialActivity'], before)
+
+
+class ConfigSelectionUITests(unittest.TestCase):
+    def setUp(self):
+        with (patch('module.webui.patch.patch_executor'),
+              patch('module.webui.patch.patch_mimetype')):
+            from module.webui import app
+
+        self.app = app
+        self.gui = app.AlasGUI.__new__(app.AlasGUI)
+        self.gui.is_mobile = False
+        self.gui.show = Mock()
+        self.gui.ui_alas = Mock()
+        self.gui._init_alas_config_watcher = Mock()
+        self.gui.task_handler = Mock()
+        self.gui.alas = Mock()
+
+        self.files = {'aes.json', 'template.json'}
+        self.directories = set()
+        config_os = self.start_patch(patch('module.config.utils.os', wraps=os))
+        config_os.listdir.side_effect = lambda _: sorted(self.files | self.directories)
+        config_os.path.isfile.side_effect = lambda path: os.path.basename(path) in self.files
+
+    def start_patch(self, patcher):
+        self.addCleanup(patcher.stop)
+        return patcher.start()
+
+    def open_page(self, saved_config):
+        for name in ('set_env', 'add_css', 'run_js', 'output_register_callback', 'threading',
+                     'register_thread', 'Switch', 'RuntimeUI'):
+            self.start_patch(patch.object(self.app, name))
+        self.start_patch(patch.object(self.app, 'get_localstorage', return_value=saved_config))
+        self.gui.run()
+
+    def test_first_visit_ignores_config_saved_by_another_worktree(self):
+        self.open_page('global_cn')
+
+        self.gui.show.assert_called_once_with()
+        self.gui.ui_alas.assert_not_called()
+
+    def test_first_visit_restores_existing_config(self):
+        self.open_page('aes')
+
+        self.gui.ui_alas.assert_called_once_with('aes')
+
+    def test_first_visit_does_not_restore_default_without_config_file(self):
+        self.files.remove('aes.json')
+        self.directories.add('aes.json')
+
+        self.assertEqual(self.app.alas_instance(), ['aes'])
+        self.open_page('aes')
+
+        self.gui.show.assert_called_once_with()
+        self.gui.ui_alas.assert_not_called()
+
+    def test_start_rejects_config_removed_after_selection(self):
+        self.gui.alas_name = 'aes'
+        self.files.remove('aes.json')
+        with (patch.object(self.app, 'toast') as toast,
+              patch.object(self.app, 'get_task_start') as tool_start):
+            self.gui._start_alas()
+            self.gui._start_alas('CommunityAuth')
+
+        self.gui.alas.start.assert_not_called()
+        tool_start.assert_not_called()
+        self.assertEqual(self.gui.show.call_count, 2)
+        self.assertEqual(toast.call_count, 2)
+        self.assertEqual(toast.call_args.kwargs['color'], 'warning')
+
+    def test_start_with_existing_config_keeps_scheduler_and_tool_actions(self):
+        self.gui.alas_name = 'aes'
+        with (patch.object(self.app, 'toast') as toast,
+              patch.object(self.app, 'get_task_start', side_effect=lambda _, task, start: start) as tool_start):
+            self.gui._start_alas()
+            self.gui.alas.start.assert_called_once_with(None, self.app.updater.event)
+            self.gui.alas.start.reset_mock()
+            self.gui._start_alas('CommunityAuth')
+
+        self.gui.alas.start.assert_called_once_with('CommunityAuth')
+        self.assertEqual(tool_start.call_args.args[:2], (self.gui, 'CommunityAuth'))
+        self.gui.show.assert_not_called()
+        toast.assert_not_called()
+
+
+class RichLogUITests(unittest.TestCase):
+    def setUp(self):
+        from module.webui.process_manager import ProcessManager, State
+        from module.webui.widgets import RichLog
+
+        with patch.object(State, 'manager'):
+            self.manager = ProcessManager('log-test')
+        self.log = RichLog('log')
+        self.log.render = Mock(side_effect=str)
+        script = patch('module.webui.widgets.run_js')
+        self.addCleanup(script.stop)
+        self.send = script.start()
+        self.updates = self.log.put_log(self.manager)
+        next(self.updates)
+
+    def append_logs(self, start, stop):
+        for index in range(start, stop):
+            self.manager._append_log(str(index))
+
+    def test_log_cursor_survives_trimming_and_limits_catch_up(self):
+        self.append_logs(0, 800)
+        self.assertEqual(len(self.manager.renderables), 400)
+        start, batch = self.manager.get_logs(0, batch_size=40, catch_up_limit=120)
+        self.assertEqual((start, batch), (680, list(map(str, range(680, 720)))))
+        self.append_logs(800, 803)
+        start, batch = self.manager.get_logs(799, batch_size=40, catch_up_limit=120)
+        self.assertEqual((start, batch), (799, ['799', '800', '801', '802']))
+
+    def test_hidden_view_resumes_in_bounded_batches_without_rendering_ahead(self):
+        self.append_logs(0, 10)
+        next(self.updates)
+        self.log.render.assert_not_called()
+        self.log.request_batch(1, 0)
+        next(self.updates)
+        self.assertEqual(self.send.call_args.kwargs['entries'], list(map(str, range(10))))
+
+        self.log.request_batch(2, None)
+        self.append_logs(10, 150)
+        self.log.render.reset_mock()
+        next(self.updates)
+        self.log.render.assert_not_called()
+        self.log.request_batch(3, 10)
+        next(self.updates)
+        first = self.send.call_args.kwargs
+        self.assertEqual((first['generation'], first['start'], len(first['entries'])), (3, 30, 40))
+        next(self.updates)
+        self.assertEqual(self.send.call_count, 2)
+        self.log.request_batch(3, 70)
+        next(self.updates)
+        self.assertEqual(self.send.call_args.kwargs['start'], 70)
+
+    def test_pause_during_render_discards_the_batch_and_retries_from_displayed_cursor(self):
+        self.append_logs(0, 1)
+        self.log.request_batch(1, 0)
+
+        def pause(entry):
+            self.log.request_batch(2, None)
+            return entry
+
+        self.log.render.side_effect = pause
+        next(self.updates)
+        self.send.assert_not_called()
+        self.log.render.side_effect = str
+        self.log.request_batch(3, 0)
+        next(self.updates)
+        self.assertEqual(self.send.call_args.kwargs['entries'], ['0'])
+
+    def test_foreground_burst_drains_every_retained_entry_after_an_idle_poll(self):
+        self.log.request_batch(1, 0)
+        next(self.updates)
+        self.send.assert_not_called()
+        self.append_logs(0, 150)
+        entries = []
+        for cursor in (0, 40, 80, 120):
+            self.log.request_batch(1, cursor)
+            next(self.updates)
+            batch = self.send.call_args.kwargs
+            self.assertEqual(batch['start'], cursor)
+            entries.extend(batch['entries'])
+        self.assertEqual(entries, list(map(str, range(150))))
 
 
 if __name__ == "__main__":

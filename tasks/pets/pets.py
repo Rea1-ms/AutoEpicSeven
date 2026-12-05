@@ -34,6 +34,8 @@ class Pets(UI):
     宠物商店
     """
 
+    TASK_NAME = "Pets"
+
     def _save_result(self, tag="adoption"):
         now = datetime.now()
         day = now.strftime("%Y%m%d")
@@ -203,12 +205,12 @@ class Pets(UI):
         if not self._adopt_one_free():
             if self._no_free:
                 self.ui_goto(page_pets)
-                self.config.task_delay(server_update=True)
+                self.task_config.task_delay(server_update=True)
                 return True
             return False
         if not self._wait_adoption_result():
             return False
 
         self.ui_goto(page_pets)
-        self.config.task_delay(server_update=True)
+        self.task_config.task_delay(server_update=True)
         return True

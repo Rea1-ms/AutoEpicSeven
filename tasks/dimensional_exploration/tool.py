@@ -1,7 +1,7 @@
 from module.config.config import AzurLaneConfig
 
 
-def run_tool(config_name: str) -> None:
+def run_tool(config_name: str) -> bool:
     """Run one manual batch without entering the main scheduler."""
     config = AzurLaneConfig(config_name, task="DimensionalExploration")
 
@@ -14,4 +14,4 @@ def run_tool(config_name: str) -> None:
     # are registered for this profile, not the default CN server.
     from tasks.dimensional_exploration.dimensional_exploration import DimensionalExploration
 
-    DimensionalExploration(config=config, device=device).run()
+    return DimensionalExploration(config=config, device=device).run()

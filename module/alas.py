@@ -1,4 +1,3 @@
-import sys
 import threading
 import time
 from datetime import datetime, timedelta
@@ -10,7 +9,11 @@ from module.base.decorator import del_cached_property
 from module.config.config import AzurLaneConfig, TaskEnd
 from module.config.deep import deep_get, deep_set
 from module.exception import *
-from module.execution_progress import ExecutionProgress
+from module.execution_progress import (
+    ExecutionProgress,
+    capture_task_progress,
+    standalone_state,
+)
 from module.logger import logger, save_error_log
 from module.notify import handle_notify
 
@@ -33,6 +36,9 @@ class AzurLaneAutoScript:
     def config(self):
         try:
             config = AzurLaneConfig(config_name=self.config_name)
+            # Arm the watcher before selecting work. A request arriving while
+            # the game is being parked must also cancel the upcoming wait.
+            config.start_watching()
             return config
         except RequestHumanTakeover:
             logger.critical('Request human takeover')
@@ -53,6 +59,12 @@ class AzurLaneAutoScript:
         except Exception as e:
             logger.exception(e)
             exit(1)
+
+    @property
+    def task_config(self):
+        from module.config_alasio.task_config import bind_task_config
+
+        return bind_task_config(self.config, 'Alas')
 
     @cached_property
     def checker(self):
@@ -76,34 +88,54 @@ class AzurLaneAutoScript:
     def goto_main(self):
         raise NotImplemented
 
+    def on_task_running(self, task):
+        """Worker entry point can publish the current scheduled task."""
+
+    def set_running_task(self, task):
+        if getattr(self, '_running_task', None) != task:
+            self._running_task = task
+            self.on_task_running(task)
+
+    def notify_crash(self, reason):
+        config = self.task_config
+        handle_notify(
+            config.Error.OnePushConfig,
+            system_notification=config.Notifications.SystemNotification,
+            title=f"AES <{self.config_name}> crashed",
+            content=f"<{self.config_name}> {reason}",
+        )
+
     def run(self, command):
         progress = getattr(self, 'execution_progress', None)
         standalone = progress is not None and not getattr(self, '_scheduler_active', False)
+        task = inflection.camelize(command)
+        result = None
         success = False
         if standalone:
             # A direct command is one work unit; scheduler helper actions during
             # idle handling must not start independent batches or notifications.
             self.execution_progress = progress = ExecutionProgress(self.config_name)
-            progress.start_task(inflection.camelize(command))
+            progress.start_task(task, standalone=True)
         try:
             self.device.screenshot()
             self.device.screenshot_tracking.clear()
-            self.__getattribute__(command)()
-            success = True
-            return True
+            with capture_task_progress(progress, task):
+                result = self.__getattribute__(command)()
+            success = result is not False
+            return success
         except TaskEnd:
             success = True
             return True
         except GameNotRunningError as e:
             logger.warning(e)
-            self.config.task_call('Restart')
+            self.task_config.task_call('Restart')
             return False
         except (GameStuckError, GameTooManyClickError) as e:
             logger.error(e)
             self.save_error_log()
             logger.warning(f'Game stuck, {self.device.package} will be restarted in 10 seconds')
             logger.warning('If you are playing by hand, please stop AES')
-            self.config.task_call('Restart')
+            self.task_config.task_call('Restart')
             self.device.sleep(10)
             return False
         except GameBugError as e:
@@ -111,7 +143,7 @@ class AzurLaneAutoScript:
             self.save_error_log()
             logger.warning('An error has occurred in Epic Seven game client, AES is unable to handle')
             logger.warning(f'Restarting {self.device.package} to fix it')
-            self.config.task_call('Restart')
+            self.task_config.task_call('Restart')
             self.device.sleep(10)
             return False
         except GamePageUnknownError:
@@ -120,12 +152,7 @@ class AzurLaneAutoScript:
             if self.checker.is_available():
                 logger.critical('Game page unknown')
                 self.save_error_log()
-                handle_notify(
-                    self.config.Error_OnePushConfig,
-                    system_notification=getattr(self.config, 'Error_SystemNotification', None),
-                    title=f"AES <{self.config_name}> crashed",
-                    content=f"<{self.config_name}> GamePageUnknownError",
-                )
+                self.notify_crash('GamePageUnknownError')
                 exit(1)
             else:
                 self.checker.wait_until_available()
@@ -138,43 +165,23 @@ class AzurLaneAutoScript:
             self.error_postprocess()
             logger.critical('This is likely to be a mistake of developers, but sometimes just random issues')
             self.save_error_log()
-            handle_notify(
-                self.config.Error_OnePushConfig,
-                system_notification=getattr(self.config, 'Error_SystemNotification', None),
-                title=f"AES <{self.config_name}> crashed",
-                content=f"<{self.config_name}> ScriptError",
-            )
+            self.notify_crash('ScriptError')
             exit(1)
         except RequestHumanTakeover:
             logger.critical('Request human takeover')
             self.error_postprocess()
-            handle_notify(
-                self.config.Error_OnePushConfig,
-                system_notification=getattr(self.config, 'Error_SystemNotification', None),
-                title=f"AES <{self.config_name}> crashed",
-                content=f"<{self.config_name}> RequestHumanTakeover",
-            )
+            self.notify_crash('RequestHumanTakeover')
             exit(1)
         except Exception as e:
             logger.exception(e)
             self.error_postprocess()
             self.save_error_log()
-            handle_notify(
-                self.config.Error_OnePushConfig,
-                system_notification=getattr(self.config, 'Error_SystemNotification', None),
-                title=f"AES <{self.config_name}> crashed",
-                content=f"<{self.config_name}> Exception occured",
-            )
+            self.notify_crash('Exception occurred')
             exit(1)
         finally:
             if standalone:
-                progress.finish_task(inflection.camelize(command), success)
-                error = sys.exc_info()[1]
-                stopped = isinstance(error, KeyboardInterrupt) or (
-                    isinstance(error, SystemExit) and error.code in (None, 0)
-                )
-                state = 'stopped' if stopped else ('completed' if success else 'error')
-                progress.stop(state)
+                progress.finish_task(task, success)
+                progress.stop('stopped' if result is False else standalone_state(success))
 
     def save_error_log(self):
         """
@@ -200,20 +207,23 @@ class AzurLaneAutoScript:
             bool: True if wait finished, False if config changed.
         """
         future = future + timedelta(seconds=1)
-        self.config.start_watching()
         while 1:
-            if datetime.now() > future:
-                return True
-            if self.stop_event is not None:
-                if self.stop_event.is_set():
-                    logger.info("Update event detected")
-                    logger.info(f"[{self.config_name}] exited. Reason: Update")
-                    exit(0)
-
-            time.sleep(5)
-
+            if self.stop_event is not None and self.stop_event.is_set():
+                logger.info(f"[{self.config_name}] exited. Reason: Update")
+                exit(0)
             if self.config.should_reload():
                 return False
+            remaining = (future - datetime.now()).total_seconds()
+            if remaining <= 0:
+                return True
+            interval = min(remaining, 5)
+            if self.stop_event is None:
+                time.sleep(interval)
+            else:
+                self.stop_event.wait(interval)
+
+    def consume_manual_task(self):
+        return None
 
     def get_next_task(self):
         """
@@ -221,6 +231,10 @@ class AzurLaneAutoScript:
             str: Name of the next task.
         """
         while 1:
+            # A request can arrive while waiting for the next scheduled task.
+            manual_task = self.consume_manual_task()
+            if manual_task is not None:
+                return manual_task
             task = self.config.get_next()
             self.execution_progress.update_pending(
                 [pending.command for pending in self.config.pending_task],
@@ -236,7 +250,7 @@ class AzurLaneAutoScript:
             if task.next_run > datetime.now():
                 logger.info(f'Wait until {task.next_run} for task `{task.command}`')
                 self.is_first_task = False
-                method = self.config.Optimization_WhenTaskQueueEmpty
+                method = self.task_config.Optimization.WhenTaskQueueEmpty
                 from tasks.dungeon.runtime import (
                     background_repeat_combat_requires_game_client,
                 )
@@ -244,13 +258,13 @@ class AzurLaneAutoScript:
                 combat_requires_game = background_repeat_combat_requires_game_client(
                     self.config
                 )
-                if combat_requires_game and method in {'close_game', 'close_emulator'}:
+                if combat_requires_game and method in {'stop_game', 'stop_device'}:
                     logger.info(
                         'Combat client-managed background session active, '
                         'override wait behavior to goto_main'
                     )
                     method = 'goto_main'
-                if method == 'close_game':
+                if method == 'stop_game':
                     logger.info('Close game during wait')
                     self.run('stop')
                     release_resources()
@@ -259,7 +273,7 @@ class AzurLaneAutoScript:
                         del_cached_property(self, 'config')
                         continue
                     if task.command != 'Restart':
-                        self.config.task_call('Restart')
+                        self.task_config.task_call('Restart')
                         del_cached_property(self, 'config')
                         continue
                 elif method == 'goto_main':
@@ -277,15 +291,16 @@ class AzurLaneAutoScript:
                     if not self.wait_until(task.next_run):
                         del_cached_property(self, 'config')
                         continue
-                elif method == 'close_emulator':
+                elif method == 'stop_device':
                     logger.info('Close emulator during wait')
                     self.run('stop')
                     release_resources()
                     self.device.release_during_wait()
-                    # 关闭模拟器
                     try:
-                        self.device.emulator_stop()
-                        logger.info('Emulator stopped successfully')
+                        if self.device.emulator_stop():
+                            logger.info('Emulator stopped successfully')
+                        else:
+                            logger.warning('Emulator shutdown was not confirmed')
                     except Exception as e:
                         logger.warning(f'Failed to stop emulator: {e}')
                     if not self.wait_until(task.next_run):
@@ -298,7 +313,7 @@ class AzurLaneAutoScript:
                         continue
                     # 重新启动模拟器
                     if task.command != 'Restart':
-                        self.config.task_call('Restart')
+                        self.task_config.task_call('Restart')
                         del_cached_property(self, 'config')
                         del_cached_property(self, 'device')
                         continue
@@ -339,7 +354,7 @@ class AzurLaneAutoScript:
                     # So update it once recovered
                     del_cached_property(self, 'config')
                     logger.info('Server or network is recovered. Restart game client')
-                    self.config.task_call('Restart')
+                    self.task_config.task_call('Restart')
                 # Get task
                 task = self.get_next_task()
                 # Init device and change server
@@ -348,7 +363,7 @@ class AzurLaneAutoScript:
                 # Skip first restart
                 if self.is_first_task and task == 'Restart':
                     logger.info('Skip task `Restart` at scheduler start')
-                    self.config.task_delay(server_update=True)
+                    self.task_config.for_task('Restart').task_delay(server_update=True)
                     del_cached_property(self, 'config')
                     continue
 
@@ -358,7 +373,11 @@ class AzurLaneAutoScript:
                 self.device.click_record_clear()
                 logger.hr(task, level=0)
                 self.execution_progress.start_task(task)
-                success = self.run(inflection.underscore(task))
+                self.set_running_task(task)
+                try:
+                    success = self.run(inflection.underscore(task))
+                finally:
+                    self.set_running_task(None)
                 self.execution_progress.finish_task(task, success)
                 logger.info(f'Scheduler: End task `{task}`')
                 self.is_first_task = False
@@ -374,12 +393,7 @@ class AzurLaneAutoScript:
                     logger.critical("Possible reason #2: There is a problem with this task. "
                                     "Please contact developers or try to fix it yourself.")
                     logger.critical('Request human takeover')
-                    handle_notify(
-                        self.config.Error_OnePushConfig,
-                        system_notification=getattr(self.config, 'Error_SystemNotification', None),
-                        title=f"AES <{self.config_name}> crashed",
-                        content=f"<{self.config_name}> RequestHumanTakeover\nTask `{task}` failed 3 or more times.",
-                    )
+                    self.notify_crash(f'RequestHumanTakeover\nTask `{task}` failed 3 or more times.')
                     exit(1)
 
                 if success:
@@ -398,6 +412,7 @@ class AzurLaneAutoScript:
                 final_state = 'error'
             raise
         finally:
+            self.set_running_task(None)
             self._scheduler_active = False
             self.execution_progress.stop(final_state)
 

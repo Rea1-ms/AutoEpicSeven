@@ -1,6 +1,125 @@
 {
   "version": 1,
   "fixtures": {
+    "royal-maid-claim-ready": {
+      "path": "tests/fixtures/historical/global_cn/royal_maid_2026_11_26/royal-maid-claim-ready.png",
+      "sha256": "0ebcd8f0a73efe015846ad97fdd95a6dde82acd49bb13f00b93d8ae8bba0315c",
+      "source_sha256": "9c4fb2d8b34a525b674dbce3ceb4b2f2d021a8d89db0f3504d53102a79c3278f",
+      "server": "global_cn",
+      "scene": "eleven-rewards-available",
+      "event_id": "royal_maid_2026_11_26",
+      "source": "2026-11-26 international Chinese emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_royal_maid.RoyalMaidTests.test_claim_once_and_confirm_all_eleven_receipts",
+        "tests.activity.test_royal_maid.RoyalMaidTests.test_partial_rewards_skip_received_and_leave_unearned_slots_alone",
+        "tests.activity.test_royal_maid.RoyalMaidTests.test_missing_earned_receipt_never_clicks_a_second_slot",
+        "tests.activity.test_royal_maid.RoyalMaidTests.test_dropped_claim_can_retry_same_slot"
+      ]
+    },
+    "royal-maid-claim-received": {
+      "path": "tests/fixtures/historical/global_cn/royal_maid_2026_11_26/royal-maid-claim-received.png",
+      "sha256": "12cb813b6a8d1036d9d9e3211e632e5bd9985f3e10b663821394c9e7c0fb7043",
+      "source_sha256": "edf6e4968c9ae6c159c44dfb8fe0bb1cff1cb21bdc9a494ff99cf5d121c52bc3",
+      "server": "global_cn",
+      "scene": "eleven-rewards-received",
+      "event_id": "royal_maid_2026_11_26",
+      "source": "2026-11-26 international Chinese emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_royal_maid.RoyalMaidTests.test_claim_once_and_confirm_all_eleven_receipts",
+        "tests.activity.test_royal_maid.RoyalMaidTests.test_already_received_finishes_without_clicking",
+        "tests.activity.test_royal_maid.RoyalMaidTests.test_partial_rewards_skip_received_and_leave_unearned_slots_alone",
+        "tests.activity.test_royal_maid.RoyalMaidTests.test_missing_earned_receipt_never_clicks_a_second_slot",
+        "tests.activity.test_royal_maid.RoyalMaidTests.test_dropped_claim_can_retry_same_slot",
+        "tests.activity.test_royal_maid.RoyalMaidTests.test_already_received_notice_then_verify",
+        "tests.activity.test_royal_maid.RoyalMaidTests.test_calendar_scope_and_battle_recheck_use_the_saved_option"
+      ]
+    },
+    "royal-maid-reward-notice": {
+      "path": "tests/fixtures/historical/global_cn/royal_maid_2026_11_26/royal-maid-reward-notice.png",
+      "sha256": "a193797b9794eb65fb1e4cde14a546e37e83edb50f00dff2b784d250e4af3483",
+      "source_sha256": "c9d4846c16de5ab8d888acbd53ea467893758fdb3d04e0aca8ee3372e5d5f489",
+      "server": "global_cn",
+      "scene": "already-received-notice",
+      "event_id": "royal_maid_2026_11_26",
+      "source": "2026-11-26 international Chinese emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_royal_maid.RoyalMaidTests.test_already_received_notice_then_verify"
+      ]
+    },
+    "royal-maid-exchange-page": {
+      "path": "tests/fixtures/historical/global_cn/royal_maid_2026_11_26/royal-maid-exchange-page.png",
+      "sha256": "e56953f02261c12639b344fb7a43aad49abc74863519daa48d128d61bd5b842d",
+      "source_sha256": "9c35eb626af63322232f7775cde393260197efa52c3f2f9df2dc3c691e13e516",
+      "server": "global_cn",
+      "scene": "unrelated-exchange",
+      "event_id": "royal_maid_2026_11_26",
+      "source": "2026-11-26 international Chinese emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_royal_maid.RoyalMaidTests.test_exchange_page_is_never_clicked"
+      ]
+    },
+    "gear-start-available": {
+      "path": "tests/fixtures/historical/global_cn/repeat_combat/gear-start-available.png",
+      "sha256": "e13642c0b6b83b6f064b0e46b3523b953664be0be807435f81522d65f87a4092",
+      "server": "global_cn",
+      "capture_type": "emulator_screenshot",
+      "scene": "gear-start-available",
+      "source": "2026-11-22_09-35-59-280974.png",
+      "source_sha256": "5595a5800762ab9c16c548d09ffcd331b72a345b709852f28e0124fa46d9f2f2",
+      "privacy_redaction": [[0, 680, 180, 720]],
+      "used_by": [
+        "tests.combat.test_repeat_leif_count.RepeatLeifTests.test_repeat_start_stops_on_equipment_inventory_full"
+      ]
+    },
+    "equipment-inventory-full": {
+      "path": "tests/fixtures/historical/global_cn/repeat_combat/equipment-inventory-full.png",
+      "sha256": "f9d7de34ea799d88a7f00f2a7a1d8d8fcd1e0640db28af321e80f980e069966f",
+      "server": "global_cn",
+      "capture_type": "emulator_screenshot",
+      "scene": "equipment-inventory-full",
+      "source": "Scrcpy-20261122-124622-449.png",
+      "source_sha256": "1804362f30eac737804c7e5643986faf8d0e3b0f9e08c8e7710535aadf33c4b8",
+      "privacy_redaction": [[0, 680, 180, 720]],
+      "used_by": [
+        "tests.combat.test_repeat_leif_count.RepeatLeifTests.test_repeat_start_stops_on_equipment_inventory_full"
+      ]
+    },
     "gift-shelf-10": {
       "path": "tests/fixtures/historical/global_cn/friendship_gift/gift-shelf-10.png",
       "sha256": "3b45e8a0d52ddfff45ffe1e0278dbe43f651c0983f1504d25bcd6b01ffbedf35",
@@ -373,6 +492,101 @@
         "tests.captured.test_huche_discount_batch.ScreenshotTests.test_unreadable_non_target_name_still_blocks_absence"
       ]
     },
+    "huche-20261119-lobby": {
+      "path": "tests/fixtures/historical/global_cn/huche_shop/huche-20261119-lobby.png",
+      "sha256": "e398c757e70434b5f4b295e6774e2f0c19330b2bb2fdac8579f90903555afec9",
+      "server": "global_cn",
+      "capture_type": "emulator_screenshot",
+      "scene": "huche_shop_2026_11_19/lobby",
+      "used_by": ["tests.captured.test_huche_shop_2026_11_19.CurrentScreenshotTests.test_entry_and_same_price_offers_in_current_captures"],
+      "source": "Scrcpy-20261119-183238-892.png",
+      "source_sha256": "d9df7b0c41c7530e22d877fffe384bd5d41ee6c669655e731104810b9e9f4521",
+      "privacy_redaction": [
+        [
+          0,
+          0,
+          285,
+          112
+        ],
+        [
+          660,
+          0,
+          970,
+          62
+        ]
+      ]
+    },
+    "huche-20261119-rotating": {
+      "path": "tests/fixtures/historical/global_cn/huche_shop/huche-20261119-rotating.png",
+      "sha256": "1e9368fba9fcde0a758a19df0ad909c3ac1eb487ba70340e913d21e79028b2f5",
+      "server": "global_cn",
+      "capture_type": "emulator_screenshot",
+      "scene": "huche_shop_2026_11_19/rotating",
+      "used_by": ["tests.captured.test_huche_shop_2026_11_19.CurrentScreenshotTests.test_entry_and_same_price_offers_in_current_captures"],
+      "source": "Scrcpy-20261119-183244-597.png",
+      "source_sha256": "6eefe8f3f92b163659a6104a7427a78e75120ac2bc3ee81b12dafe278e6d2a47",
+      "privacy_redaction": [
+        [
+          695,
+          0,
+          972,
+          63
+        ]
+      ]
+    },
+    "huche-20261119-regular": {
+      "path": "tests/fixtures/historical/global_cn/huche_shop/huche-20261119-regular.png",
+      "sha256": "fe143db2441c1138d21da1ab3feef66679f233b1a0cbc60c2c03098c164b4e9a",
+      "server": "global_cn",
+      "capture_type": "emulator_screenshot",
+      "scene": "huche_shop_2026_11_19/regular",
+      "used_by": [
+        "tests.captured.test_huche_shop_2026_11_19.CurrentScreenshotTests.test_entry_and_same_price_offers_in_current_captures",
+        "tests.captured.test_huche_shop_2026_11_19.CurrentScreenshotTests.test_regular_list_overlap_is_verified_in_both_directions"
+      ],
+      "source": "Scrcpy-20261119-183258-935.png",
+      "source_sha256": "1100ba91585e54b306fc2305ed414793102af13b3c53197d805546724a08dd81",
+      "privacy_redaction": [
+        [
+          695,
+          0,
+          972,
+          63
+        ]
+      ]
+    },
+    "huche-20261119-partial": {
+      "path": "tests/fixtures/historical/global_cn/huche_shop/huche-20261119-partial.png",
+      "sha256": "3a778f69c570f2cf8a01dc096542702fc8dd4e1ef37e8d0a87f35881ed6d6c6e",
+      "server": "global_cn",
+      "capture_type": "emulator_screenshot",
+      "scene": "huche_shop_2026_11_19/partial",
+      "used_by": [
+        "tests.captured.test_huche_shop_2026_11_19.CurrentScreenshotTests.test_entry_and_same_price_offers_in_current_captures",
+        "tests.captured.test_huche_shop_2026_11_19.CurrentScreenshotTests.test_regular_list_overlap_is_verified_in_both_directions"
+      ],
+      "source": "Scrcpy-20261119-183310-183.png",
+      "source_sha256": "74b72d2157f41e354e9effd6c2ad180c95b7f3c871f18fd1bb47d6a13382281c",
+      "privacy_redaction": [
+        [
+          695,
+          0,
+          972,
+          63
+        ]
+      ]
+    },
+    "huche-20261119-rotating-sold-out": {
+      "path": "tests/fixtures/historical/global_cn/huche_shop/huche-20261119-rotating-sold-out.png",
+      "sha256": "034fd5f034b83ba19a9e4ba8cb1d825de8778c99529efde49b19914bc9bde794",
+      "server": "global_cn",
+      "capture_type": "emulator_screenshot",
+      "scene": "huche_shop_2026_11_19/reordered_rotating_sellout",
+      "used_by": ["tests.captured.test_huche_shop_2026_11_19.CurrentScreenshotTests.test_reordered_rotating_sellout_requires_the_label"],
+      "source": "Scrcpy-20261119-220437-097.png",
+      "source_sha256": "d1785898c25b663cfbfa230469ed0fa2b9f05353e6fa7091a7c8d2e956f54c4b",
+      "privacy_redaction": [[695, 0, 972, 63]]
+    },
     "legacy-huche-shop-main": {
       "path": "tests/fixtures/historical/global_cn/huche_shop/legacy-huche-shop-main.png",
       "sha256": "d90888838b41aed20cefe1cde6a0ccf1b2d3059a467b9ed074aa92c96444c81f",
@@ -541,7 +755,8 @@
       ],
       "used_by": [
         "tests.captured.test_urgent_tasks.ManualChecks.test_urgent_task_recognition_and_exchange",
-        "tests.captured.test_urgent_tasks_hint.HintScreenshotTests.test_all_supplied_hint_screenshots_are_detected_without_ocr"
+        "tests.captured.test_urgent_tasks_hint.HintScreenshotTests.test_all_supplied_hint_screenshots_are_detected_without_ocr",
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_tower_exit_ignores_ordinary_combat_prepare"
       ]
     },
     "legacy-urgent-tasks-prepare-times-hint": {
@@ -564,6 +779,18 @@
         "tests.captured.test_fast_combat_counter.ScreenshotCounterTests.test_existing_fast_combat_screenshots",
         "tests.captured.test_urgent_tasks.ManualChecks.test_urgent_task_recognition_and_exchange",
         "tests.captured.test_urgent_tasks_hint.HintScreenshotTests.test_all_supplied_hint_screenshots_are_detected_without_ocr"
+      ]
+    },
+    "urgent-tasks-detail-no-attempts": {
+      "path": "tests/fixtures/historical/global_cn/urgent_tasks/urgent-tasks-detail-no-attempts.png",
+      "sha256": "8266f4ac65ecc1ad711f783b5e1dacbb5505732a4a45e08c7a00154dc463b857",
+      "source_sha256": "2e92dee4415d2a3651c85c5db62ccc20b35a9ca1c381f475cc48c38201b15a17",
+      "server": "global_cn",
+      "capture_type": "emulator_screenshot",
+      "scene": "urgent_tasks/detail-no-attempts",
+      "source": "2026-11-30 international Chinese emulator capture",
+      "used_by": [
+        "tests.captured.test_urgent_tasks.ManualChecks.test_exhausted_detail_does_not_exchange_with_fifty_currency"
       ]
     },
     "legacy-urgent-tasks-superior-detail": {
@@ -3884,7 +4111,8 @@
         "tests.activity.test_alencia_handbook.HandbookReplayTests.test_logged_80_progress_with_missing_status_returns_without_swiping",
         "tests.activity.test_alencia_handbook.HandbookReplayTests.test_logged_missing_parentheses_and_status_return_on_first_frame",
         "tests.activity.test_alencia_handbook.HandbookReplayTests.test_chapters_at_top_finish_immediately_without_claim_or_swipe",
-        "tests.activity.test_alencia_handbook.HandbookReplayTests.test_unreadable_top_never_completes_from_lower_chapter_tasks"
+        "tests.activity.test_alencia_handbook.HandbookReplayTests.test_unreadable_top_never_completes_from_lower_chapter_tasks",
+        "tests.activity.test_alencia_handbook.HandbookRecognitionTests.test_real_18_of_18_progress_and_incomplete_page_remain_distinct"
       ]
     },
     "000524-767": {
@@ -4018,7 +4246,8 @@
         "tests.activity.test_alencia_handbook.HandbookReplayTests.test_either_unfinished_top_daily_returns_without_scanning_other_tier",
         "tests.activity.test_alencia_handbook.HandbookReplayTests.test_logged_80_progress_with_missing_status_returns_without_swiping",
         "tests.activity.test_alencia_handbook.HandbookReplayTests.test_logged_missing_parentheses_and_status_return_on_first_frame",
-        "tests.activity.test_alencia_handbook.HandbookReplayTests.test_chapters_at_top_finish_immediately_without_claim_or_swipe"
+        "tests.activity.test_alencia_handbook.HandbookReplayTests.test_chapters_at_top_finish_immediately_without_claim_or_swipe",
+        "tests.activity.test_alencia_handbook.HandbookReplayTests.test_18_of_18_marks_event_complete_and_stops_future_checks"
       ]
     },
     "000545-575": {
@@ -4054,7 +4283,8 @@
         "tests.activity.test_alencia_handbook.HandbookReplayTests.test_either_unfinished_top_daily_returns_without_scanning_other_tier",
         "tests.activity.test_alencia_handbook.HandbookReplayTests.test_logged_80_progress_with_missing_status_returns_without_swiping",
         "tests.activity.test_alencia_handbook.HandbookReplayTests.test_logged_missing_parentheses_and_status_return_on_first_frame",
-        "tests.activity.test_alencia_handbook.HandbookReplayTests.test_chapters_at_top_finish_immediately_without_claim_or_swipe"
+        "tests.activity.test_alencia_handbook.HandbookReplayTests.test_chapters_at_top_finish_immediately_without_claim_or_swipe",
+        "tests.activity.test_alencia_handbook.HandbookReplayTests.test_18_of_18_marks_event_complete_and_stops_future_checks"
       ]
     },
     "000555-014": {
@@ -5271,6 +5501,126 @@
         "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_delayed_popup_and_receipt_never_replay_tab_or_claim"
       ],
       "event_id": "epic_path_2026_10_29"
+    },
+    "e7-activity-1112-1": {
+      "path": "tests/fixtures/historical/global_cn/carrot_reward_2026_11_12/e7-activity-1112-1.png",
+      "sha256": "ce17bdd6b1bf40360a3d9b1a915e59b0fe995172e8ea3304d587c81f29a5e2e8",
+      "source_sha256": "ce17bdd6b1bf40360a3d9b1a915e59b0fe995172e8ea3304d587c81f29a5e2e8",
+      "server": "global_cn",
+      "scene": "anniversary-cake-no-reward",
+      "event_id": "anniversary_party_2026_11_12",
+      "source": "user-provided e7-activity-1112-1.png",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [],
+      "used_by": [
+        "tests.activity.test_carrot_reward.CarrotRewardTests.test_real_pages_and_four_independent_tier_states",
+        "tests.activity.test_carrot_reward.CarrotRewardTests.test_cake_and_comparison_rules_are_never_claimed",
+        "tests.activity.test_carrot_reward.CarrotRewardTests.test_real_sidebar_selection_then_claim_never_repeats_tab"
+      ]
+    },
+    "e7-activity-1112-2": {
+      "path": "tests/fixtures/historical/global_cn/carrot_reward_2026_11_12/e7-activity-1112-2.png",
+      "sha256": "0b4ec2e520b9e1fc2a83a87daeb1c64a0b2ef89d67a3d35f94eb5da112cf7025",
+      "source_sha256": "0b4ec2e520b9e1fc2a83a87daeb1c64a0b2ef89d67a3d35f94eb5da112cf7025",
+      "server": "global_cn",
+      "scene": "comparison-rules-overlay",
+      "event_id": "carrot_reward_2026_11_12",
+      "source": "user-provided e7-activity-1112-2.png",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [],
+      "used_by": [
+        "tests.activity.test_carrot_reward.CarrotRewardTests.test_real_pages_and_four_independent_tier_states",
+        "tests.activity.test_carrot_reward.CarrotRewardTests.test_cake_and_comparison_rules_are_never_claimed"
+      ]
+    },
+    "e7-activity-1112-3": {
+      "path": "tests/fixtures/historical/global_cn/carrot_reward_2026_11_12/e7-activity-1112-3.png",
+      "sha256": "d6ef32b27de2d3b02ca345a3926d34445166b5fdd227977658d2b63c460afdc1",
+      "source_sha256": "d6ef32b27de2d3b02ca345a3926d34445166b5fdd227977658d2b63c460afdc1",
+      "server": "global_cn",
+      "scene": "four-tiers-available",
+      "event_id": "carrot_reward_2026_11_12",
+      "source": "user-provided e7-activity-1112-3.png",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [],
+      "used_by": [
+        "tests.activity.test_carrot_reward.CarrotRewardTests.test_real_pages_and_four_independent_tier_states",
+        "tests.activity.test_carrot_reward.CarrotRewardTests.test_real_ocr_reads_complete_points_and_sidebar_name",
+        "tests.activity.test_carrot_reward.CarrotRewardTests.test_claim_once_popup_and_all_four_receipts",
+        "tests.activity.test_carrot_reward.CarrotRewardTests.test_receipts_before_popup_do_not_complete_pending_claim",
+        "tests.activity.test_carrot_reward.CarrotRewardTests.test_dropped_claim_and_close_retry_only_their_own_action",
+        "tests.activity.test_carrot_reward.CarrotRewardTests.test_partial_receipts_keep_tier_identity",
+        "tests.activity.test_carrot_reward.CarrotRewardTests.test_zero_and_unfinished_points_keep_battle_recheck",
+        "tests.activity.test_carrot_reward.CarrotRewardTests.test_unknown_points_and_eligible_missing_controls_never_finish",
+        "tests.activity.test_carrot_reward.CarrotRewardTests.test_missing_reward_popup_cannot_complete_or_extend_deadline",
+        "tests.activity.test_carrot_reward.CarrotRewardTests.test_network_popup_does_not_acknowledge_reward",
+        "tests.activity.test_carrot_reward.CarrotRewardTests.test_slow_repeated_claim_frames_still_respect_original_deadline",
+        "tests.activity.test_carrot_reward.CarrotRewardTests.test_real_sidebar_selection_then_claim_never_repeats_tab",
+        "tests.activity.test_carrot_reward.CarrotRewardTests.test_real_common_batch_dispatches_claim_and_preserves_page_search"
+      ]
+    },
+    "e7-activity-1112-4": {
+      "path": "tests/fixtures/historical/global_cn/carrot_reward_2026_11_12/e7-activity-1112-4.png",
+      "sha256": "db9f1f1b2ba5e33671c9bad4488654c33116c2b98b8fdba7b6c9d1e6927688a7",
+      "source_sha256": "db9f1f1b2ba5e33671c9bad4488654c33116c2b98b8fdba7b6c9d1e6927688a7",
+      "server": "global_cn",
+      "scene": "actual-reward-popup",
+      "event_id": "carrot_reward_2026_11_12",
+      "source": "user-provided e7-activity-1112-4.png",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [],
+      "used_by": [
+        "tests.activity.test_carrot_reward.CarrotRewardTests.test_real_pages_and_four_independent_tier_states",
+        "tests.activity.test_carrot_reward.CarrotRewardTests.test_claim_once_popup_and_all_four_receipts",
+        "tests.activity.test_carrot_reward.CarrotRewardTests.test_receipts_before_popup_do_not_complete_pending_claim",
+        "tests.activity.test_carrot_reward.CarrotRewardTests.test_dropped_claim_and_close_retry_only_their_own_action",
+        "tests.activity.test_carrot_reward.CarrotRewardTests.test_partial_receipts_keep_tier_identity",
+        "tests.activity.test_carrot_reward.CarrotRewardTests.test_recovery_from_existing_reward_popup",
+        "tests.activity.test_carrot_reward.CarrotRewardTests.test_network_popup_does_not_acknowledge_reward",
+        "tests.activity.test_carrot_reward.CarrotRewardTests.test_real_sidebar_selection_then_claim_never_repeats_tab",
+        "tests.activity.test_carrot_reward.CarrotRewardTests.test_real_common_batch_dispatches_claim_and_preserves_page_search"
+      ]
+    },
+    "e7-activity-1112-5": {
+      "path": "tests/fixtures/historical/global_cn/carrot_reward_2026_11_12/e7-activity-1112-5.png",
+      "sha256": "6f76a034a883e3d826cd91780c0d68ee7d7141371dd2ed67eefa98ed67b97ba8",
+      "source_sha256": "6f76a034a883e3d826cd91780c0d68ee7d7141371dd2ed67eefa98ed67b97ba8",
+      "server": "global_cn",
+      "scene": "four-tiers-received",
+      "event_id": "carrot_reward_2026_11_12",
+      "source": "user-provided e7-activity-1112-5.png",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [],
+      "used_by": [
+        "tests.activity.test_carrot_reward.CarrotRewardTests.test_real_pages_and_four_independent_tier_states",
+        "tests.activity.test_carrot_reward.CarrotRewardTests.test_claim_once_popup_and_all_four_receipts",
+        "tests.activity.test_carrot_reward.CarrotRewardTests.test_already_received_finishes_without_clicks",
+        "tests.activity.test_carrot_reward.CarrotRewardTests.test_receipts_before_popup_do_not_complete_pending_claim",
+        "tests.activity.test_carrot_reward.CarrotRewardTests.test_dropped_claim_and_close_retry_only_their_own_action",
+        "tests.activity.test_carrot_reward.CarrotRewardTests.test_partial_receipts_keep_tier_identity",
+        "tests.activity.test_carrot_reward.CarrotRewardTests.test_missing_reward_popup_cannot_complete_or_extend_deadline",
+        "tests.activity.test_carrot_reward.CarrotRewardTests.test_recovery_from_existing_reward_popup",
+        "tests.activity.test_carrot_reward.CarrotRewardTests.test_network_popup_does_not_acknowledge_reward",
+        "tests.activity.test_carrot_reward.CarrotRewardTests.test_independent_navigation_confirms_carrot_target",
+        "tests.activity.test_carrot_reward.CarrotRewardTests.test_calendar_boundaries_server_support_and_batch_registration",
+        "tests.activity.test_carrot_reward.CarrotRewardTests.test_archived_claim_preserves_daily_receipt_without_battle_recheck",
+        "tests.activity.test_carrot_reward.CarrotRewardTests.test_real_sidebar_selection_then_claim_never_repeats_tab",
+        "tests.activity.test_carrot_reward.CarrotRewardTests.test_real_common_batch_dispatches_claim_and_preserves_page_search"
+      ]
+    },
+    "alencia-handbook-20261115-completed": {
+      "path": "tests/fixtures/historical/global_cn/alencia_handbook_2026_11_01/alencia-handbook-20261115-completed.png",
+      "sha256": "43bfac42461dcbc83676e9089f70ffa2dc4c57cab831fcd7c61d06ec1eabc0a3",
+      "server": "global_cn",
+      "capture_type": "emulator_screenshot",
+      "scene": "alencia-handbook-completed-18-of-18",
+      "source": "2026-11-15_18-29-37-603993.png",
+      "source_sha256": "43bfac42461dcbc83676e9089f70ffa2dc4c57cab831fcd7c61d06ec1eabc0a3",
+      "privacy_redaction": [],
+      "used_by": [
+        "tests.activity.test_alencia_handbook.HandbookRecognitionTests.test_real_18_of_18_progress_and_incomplete_page_remain_distinct",
+        "tests.activity.test_alencia_handbook.HandbookReplayTests.test_18_of_18_marks_event_complete_and_stops_future_checks"
+      ]
     }
   },
   "aliases": {
@@ -5289,6 +5639,7 @@
     "huche_shop/sold_out_bottom.png": "legacy-huche-shop-sold-out-bottom",
     "urgent_tasks/battle-auto-on.png": "legacy-urgent-tasks-battle-auto-on",
     "urgent_tasks/battle-result.png": "legacy-urgent-tasks-battle-result",
+    "urgent_tasks/detail-no-attempts.png": "urgent-tasks-detail-no-attempts",
     "urgent_tasks/normal-prepare-large.png": "legacy-urgent-tasks-normal-prepare-large",
     "urgent_tasks/normal-prepare.png": "legacy-urgent-tasks-normal-prepare",
     "urgent_tasks/prepare-times-hint.png": "legacy-urgent-tasks-prepare-times-hint",

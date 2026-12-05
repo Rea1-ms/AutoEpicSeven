@@ -122,11 +122,12 @@
         "group": "DailyActivity",
         "arg": "Total",
         "dt": "input-int",
-        "value": 100
+        "value": 100,
+        "ge": 0
       }
     },
     "ArenaRank": {
-      "_info": {"group": "ArenaRank", "arg": "_info", "dashboard": "Total", "dashboard_color": "#9879D3"},
+      "_info": {"group": "ArenaRank", "arg": "_info", "dashboard": "DynamicTotal", "dashboard_color": "#9879D3"},
       "Time": {
         "task": "Dashboard",
         "group": "ArenaRank",
@@ -139,10 +140,18 @@
         "task": "Dashboard",
         "group": "ArenaRank",
         "arg": "Value",
+        "i18ngroup": "DashboardAmount",
         "dt": "input-int",
         "value": 0,
-        "ge": 0,
-        "le": 38
+        "ge": 0
+      },
+      "Total": {
+        "task": "Dashboard",
+        "group": "ArenaRank",
+        "arg": "Total",
+        "dt": "input-int",
+        "value": 38,
+        "ge": 0
       }
     },
     "ArenaFlag": {
@@ -195,7 +204,7 @@
       }
     },
     "ShadowCommission": {
-      "_info": {"group": "ShadowCommission", "arg": "_info", "dashboard": "Total", "dashboard_color": "#75899A"},
+      "_info": {"group": "ShadowCommission", "arg": "_info", "dashboard": "DynamicTotal", "dashboard_color": "#75899A"},
       "Time": {
         "task": "Dashboard",
         "group": "ShadowCommission",
@@ -208,10 +217,18 @@
         "task": "Dashboard",
         "group": "ShadowCommission",
         "arg": "Value",
+        "i18ngroup": "DashboardAmount",
         "dt": "input-int",
         "value": 0,
-        "ge": 0,
-        "le": 30
+        "ge": 0
+      },
+      "Total": {
+        "task": "Dashboard",
+        "group": "ShadowCommission",
+        "arg": "Total",
+        "dt": "input-int",
+        "value": 30,
+        "ge": 0
       }
     },
     "TeamBattle": {

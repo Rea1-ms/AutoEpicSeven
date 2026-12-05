@@ -1,4 +1,5 @@
 from module.base.timer import Timer
+from module.config_alasio.task_config import TaskConfigMixin
 from module.exception import RequestHumanTakeover
 from module.logger import logger
 from tasks.base.resource_scheduling import ResourceCoordinator
@@ -36,7 +37,7 @@ def detect_auto_combat_state(appear):
     return None
 
 
-class CombatExecuteMixin:
+class CombatExecuteMixin(TaskConfigMixin):
     AUTO_COMBAT_ENTER_SECONDS = 2
     AUTO_COMBAT_CLICK_INTERVAL_SECONDS = 2
     AUTO_COMBAT_UNKNOWN_WARN_SECONDS = 15
@@ -225,7 +226,7 @@ class CombatExecuteMixin:
                     # action. Persist invalidation before dispatch so a dropped
                     # acknowledgement or a crash cannot revive the pre-battle
                     # balance. Merely opening this loop must keep it valid.
-                    ResourceCoordinator(self.config).invalidate("stamina", "leif")
+                    ResourceCoordinator(self.task_config).invalidate("stamina", "leif")
                     self.device.click(COMBAT_START)
                     logger.info("Combat: start normal foreground battle")
                     stage = "battle"
@@ -306,7 +307,7 @@ class CombatExecuteMixin:
                     # Keep successful preparation reads until a start click is
                     # actually issued, including when no affordable run exists.
                     # Invalidate before the click, never after result handling.
-                    ResourceCoordinator(self.config).invalidate("stamina", "leif")
+                    ResourceCoordinator(self.task_config).invalidate("stamina", "leif")
                     self.device.click(COMBAT_START)
                     logger.info("Combat: start fast combat")
                     stage = "pending"

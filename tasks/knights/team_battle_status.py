@@ -4,6 +4,8 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta
 from typing import ClassVar
 
+from module.config_alasio.dashboard_storage import dashboard_item
+from module.config_alasio.task_config import bind_task_config
 from module.logger import logger
 from module.notify import handle_notify
 
@@ -63,7 +65,7 @@ class KnightsTeamBattleStatusMixin:
         self._team_battle_next_delay_target = None
 
     def _set_team_battle_dashboard_value(self, value: str) -> None:
-        self.config.stored.TeamBattle.value = value
+        dashboard_item(self.config, 'TeamBattle').value = value
 
     def _update_team_battle_dashboard_locked(self) -> None:
         logger.attr("TeamBattleStatus", self.TEAM_BATTLE_DASHBOARD_LOCKED_TEXT)
@@ -84,8 +86,8 @@ class KnightsTeamBattleStatusMixin:
         logger.attr("TeamBattleStatus", status.to_counter())
         self._set_team_battle_dashboard_value(status.to_counter())
 
-    def _get_team_battle_reminder_lead_minutes(self) -> int:
-        value = self.config.KnightsTeamBattle_ReminderLeadMinutes
+    @staticmethod
+    def _get_team_battle_reminder_lead_minutes(value) -> int:
         try:
             return max(int(value), 0)
         except (TypeError, ValueError):
@@ -95,7 +97,9 @@ class KnightsTeamBattleStatusMixin:
     def _send_or_schedule_team_battle_reminder(self, status: TeamBattleCrestStatus) -> None:
         self._team_battle_next_delay_target = None
 
-        if not self.config.KnightsTeamBattle_Reminder:
+        config = bind_task_config(self.config, 'Knights')
+        settings = config.KnightsTeamBattle
+        if not settings.Reminder:
             return
         if not status.is_valid():
             return
@@ -110,10 +114,10 @@ class KnightsTeamBattleStatusMixin:
             return
 
         # Guild war OCR x/y is remaining_attacks / total_attacks.
-        lead = timedelta(minutes=self._get_team_battle_reminder_lead_minutes())
+        lead = timedelta(minutes=self._get_team_battle_reminder_lead_minutes(settings.ReminderLeadMinutes))
         reminder_time = end_time - lead
         end_text = end_time.strftime("%Y-%m-%d %H:%M:%S")
-        last_end = self.config.KnightsTeamBattle_ReminderLastEnd or ""
+        last_end = settings.ReminderLastEnd
 
         if last_end == end_text:
             logger.info(f"Team battle reminder already sent for war ending at {end_text}")
@@ -131,13 +135,13 @@ class KnightsTeamBattleStatusMixin:
             f"本轮团战将在 {end_text} 结束，请尽快处理。"
         )
         if handle_notify(
-            self.config.Error_OnePushConfig,
-            system_notification=getattr(self.config, 'Error_SystemNotification', None),
+            config.Error.OnePushConfig,
+            system_notification=config.Notifications.SystemNotification,
             title=title,
             content=content,
         ):
             logger.info("Team battle reminder sent")
-            self.config.KnightsTeamBattle_ReminderLastEnd = end_text
+            settings.ReminderLastEnd = end_text
         else:
             logger.warning("Team battle reminder notify failed")
 

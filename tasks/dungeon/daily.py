@@ -1,13 +1,15 @@
 """Split configured daily combat allowances at verified mission boundaries."""
 
+from module.config_alasio.task_config import TaskConfigMixin
 from module.logger import logger
 from tasks.activity.scheduling import schedule_activity_after_battle
 from tasks.base.resource_scheduling import ResourceCoordinator
+from tasks.knights.world_boss_resources import world_boss_stamina_reserve
 from tasks.mission_reward.planning import DailyBudget
 from tasks.mission_reward.scheduling import should_schedule_mission_reward
 
 
-class DailyCombatMixin:
+class DailyCombatMixin(TaskConfigMixin):
     def _new_daily_combat_budget(self):
         return DailyBudget(
             self.config,
@@ -19,23 +21,23 @@ class DailyCombatMixin:
         )
 
     def _daily_combat_review(self, budget):
-        ResourceCoordinator(self.config).request("Combat", keys=("stamina",))
+        ResourceCoordinator(self.task_config).request("Combat", keys=("stamina",))
         if budget.needs_daily:
             budget.request_review()
-        if should_schedule_mission_reward(self.config):
-            self.config.task_call("MissionReward", force_call=False)
+        if should_schedule_mission_reward(self.task_config):
+            self.task_config.task_call("MissionReward", force_call=False)
         schedule_activity_after_battle(self.config)
 
     def _daily_combat_delay(self, budget, resource_need=None):
         if budget.needs_daily or budget.has_remaining or budget.pending is not None:
-            self.config.task_delay(minute=budget.retry_minutes)
+            self.task_config.task_delay(minute=budget.retry_minutes)
             if resource_need is not None and budget.pending is None:
-                ResourceCoordinator(self.config).wait("Combat", "stamina", resource_need)
+                ResourceCoordinator(self.task_config).wait("Combat", "stamina", resource_need)
         else:
-            self.config.task_delay(server_update=True)
+            self.task_config.task_delay(server_update=True)
 
     def _settle_daily_repeat_budget(self, session):
-        ResourceCoordinator(self.config).request("Combat", keys=("stamina",))
+        ResourceCoordinator(self.task_config).request("Combat", keys=("stamina",))
         budget = self._daily_combat_budget
         if not budget.active:
             return
@@ -84,7 +86,7 @@ class DailyCombatMixin:
                     return success and returned
                 if status == "failed":
                     self._leave_to_main(skip_first_screenshot=True)
-                    self.config.task_delay(success=False)
+                    self.task_config.task_delay(success=False)
                     return False
                 budget.observe_capacity("fast", 0)
 
@@ -98,17 +100,26 @@ class DailyCombatMixin:
             min(50, leif + (stamina // 80 if self._repeat_prioritize_stamina() else 0))
             if original else stamina // 80
         )
+        protected = world_boss_stamina_reserve(self.config) > 0
+        if protected and original and self._repeat_prioritize_stamina():
+            # The game may take a partial owned-stamina unit before leaves.
+            # With a protected balance, choose a wholly affordable owned batch
+            # or a wholly leaf-funded batch; do not mix them and spend reserve.
+            affordable = min(50, max(leif, stamina // 80))
         decision = budget.choose("repeat", affordable, stamina_per_unit=80)
         choices.append(decision.reason)
         if decision.reason == "run":
+            prioritize_stamina = True if decision.extra else None
+            if protected and not decision.extra and self._repeat_prioritize_stamina():
+                prioritize_stamina = decision.count <= stamina // 80
             prepared = self._prepare_repeat_combat(
                 leif_count=decision.count,
-                prioritize_stamina=True if decision.extra else None,
+                prioritize_stamina=prioritize_stamina,
                 skip_first_screenshot=True,
             )
             if not prepared:
                 self._leave_to_main(skip_first_screenshot=True)
-                self.config.task_delay(success=False)
+                self.task_config.task_delay(success=False)
                 return False
             count = self._repeat_combat_prepared_leif_count
             budget.reserve("repeat", count, extra=decision.extra)
@@ -119,7 +130,7 @@ class DailyCombatMixin:
             session["daily_reservation"] = budget.pending
             self._combat_runtime_set(session)
             if not self._run_repeat_combat(skip_first_screenshot=True):
-                self.config.task_delay(success=False)
+                self.task_config.task_delay(success=False)
                 return False
             accepted = self._combat_runtime_build()
             accepted["daily_reservation"] = budget.pending
@@ -129,7 +140,7 @@ class DailyCombatMixin:
             return returned
 
         if "review" in choices:
-            self.config.task_call("MissionReward", force_call=False)
+            self.task_config.task_call("MissionReward", force_call=False)
         returned = self._leave_to_main(skip_first_screenshot=True)
         needs = []
         if "review" not in choices and "uncertain" not in choices:

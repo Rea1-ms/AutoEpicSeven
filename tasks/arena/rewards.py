@@ -2,6 +2,8 @@ from datetime import datetime, timedelta
 
 from module.base.timer import Timer
 from module.config.server import server_family
+from module.config_alasio.dashboard_storage import dashboard_item
+from module.config_alasio.task_config import TaskConfigMixin
 from module.game_info.catalog import load_info
 from module.logger import logger
 from tasks.arena.assets.assets_arena import (
@@ -31,7 +33,7 @@ def next_battle_pass_recheck(recorded_at: datetime, next_change: datetime | None
     return recheck
 
 
-class ArenaRewardsMixin:
+class ArenaRewardsMixin(TaskConfigMixin):
     ARENA_WEEKLY_BATTLE_REWARDS_COLOR_THRESHOLD = 30
     ARENA_WEEKLY_BATTLE_REWARDS_TIMEOUT_SECONDS = 6
     ARENA_WEEKLY_BATTLE_REWARDS_CONFIRM_SECONDS = 1
@@ -87,7 +89,7 @@ class ArenaRewardsMixin:
         Do not treat one click as success immediately.
         Only return success after reward state is consumed on arena page.
         """
-        if not getattr(self.config, "Arena_ClaimWeeklyBattleRewards", True):
+        if not getattr(self.task_config.Arena, "ClaimWeeklyBattleRewards", True):
             return False
 
         timeout = Timer(
@@ -172,10 +174,10 @@ class ArenaRewardsMixin:
             click once -> handle touch to close -> multi-frame clear confirm
             click BACK -> return arena page
         """
-        if not getattr(self.config, "Arena_ClaimBattlePassRewards", True):
+        if not getattr(self.task_config.Arena, "ClaimBattlePassRewards", True):
             return False
 
-        arena_rank = self.config.stored.ArenaRank
+        arena_rank = dashboard_item(self.task_config, "ArenaRank")
         info = load_info()
         family = server_family(self.config.Emulator_PackageName)
         maximum = info.level_cap("arena_pass", family)

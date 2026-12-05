@@ -25,11 +25,11 @@ class EquipmentInventory(a.DashboardDynamicTotal):
 
 
 class DailyActivity(a.DashboardDynamicTotal):
-    Total: int = 100
+    Total: a.T_INT_GE0 = 100
 
 
-class ArenaRank(a.DashboardTotal):
-    Value: e.Annotated[int, m.Meta(ge=0, le=38)] = 0
+class ArenaRank(a.DashboardDynamicTotal):
+    Total: a.T_INT_GE0 = 38
 
 
 class ArenaFlag(a.DashboardDynamicTotal):
@@ -40,8 +40,8 @@ class ConquestPoint(a.DashboardAmount):
     pass
 
 
-class ShadowCommission(a.DashboardTotal):
-    Value: e.Annotated[int, m.Meta(ge=0, le=30)] = 0
+class ShadowCommission(a.DashboardDynamicTotal):
+    Total: a.T_INT_GE0 = 30
 
 
 class TeamBattle(a.DashboardText):

@@ -45,6 +45,7 @@ class SpecialActivity(SummonResultRecorder, UI):
     Epic Seven Special Activity
     """
 
+    TASK_NAME = "SpecialActivity"
     SIGNIN_RATE_REWARD_LUMA_SIMILARITY = 0.8
     SIGNIN_RATE_REWARD_COLOR_THRESHOLD = 30
     GET_ENERGY_DRINK_FLOW_TIMEOUT_SECONDS = 30
@@ -410,10 +411,11 @@ class SpecialActivity(SummonResultRecorder, UI):
 
         self.ui_goto(page_special_activity)
 
-        run_get_daily_reward = self.config.SpecialActivity_GetDailyReward
-        run_get_task_reward = self.config.SpecialActivity_GetTaskReward
-        run_free_gacha = self.config.SpecialActivity_GetFreeGacha
-        run_get_energy_drink = self.config.SpecialActivity_GetEnergyDrink
+        options = self.task_config.SpecialActivity
+        run_get_daily_reward = options.GetDailyReward
+        run_get_task_reward = options.GetTaskReward
+        run_free_gacha = options.GetFreeGacha
+        run_get_energy_drink = options.GetEnergyDrink
 
         if not any(
             [
@@ -424,7 +426,7 @@ class SpecialActivity(SummonResultRecorder, UI):
             ]
         ):
             logger.warning("SpecialActivity: all sub tasks disabled")
-            self.config.task_delay(server_update=True)
+            self.task_config.task_delay(server_update=True)
             return True
 
         success = True
@@ -439,7 +441,7 @@ class SpecialActivity(SummonResultRecorder, UI):
 
         if success:
             self.ui_goto(page_main, skip_first_screenshot=True)
-            self.config.task_delay(server_update=True)
+            self.task_config.task_delay(server_update=True)
         else:
-            self.config.task_delay(success=False)
+            self.task_config.task_delay(success=False)
         return success

@@ -1,8 +1,10 @@
+from module.config_alasio.dashboard_storage import dashboard_item
+from module.config_alasio.task_config import TaskConfigMixin
 from module.logger import logger
 from tasks.base.resource_scheduling import ResourceCoordinator
 
 
-class ArenaBurnoutMixin:
+class ArenaBurnoutMixin(TaskConfigMixin):
     """
     Burnout mode for the Arena task.
 
@@ -22,7 +24,7 @@ class ArenaBurnoutMixin:
     ARENA_BURNOUT_RECHECK_MINUTES = 1
 
     def _arena_burnout_enabled(self) -> bool:
-        mode = getattr(self.config, "Arena_BurnoutMode", "Daily")
+        mode = getattr(self.task_config.Arena, "BurnoutMode", "Daily")
         return mode is True or mode == "Burnout"
 
     def _arena_burnout_schedule(self) -> bool:
@@ -40,7 +42,7 @@ class ArenaBurnoutMixin:
         """
         if not self._arena_burnout_enabled():
             return False
-        if not getattr(self.config, "Arena_NPCCombat", False):
+        if not getattr(self.task_config.Arena, "NPCCombat", False):
             logger.info(
                 "Arena burnout: NPC combat disabled so nothing consumes flags, "
                 "fallback to daily scheduling"
@@ -52,7 +54,7 @@ class ArenaBurnoutMixin:
         # maintained a per-round estimate during NPC combat.
         self._update_arena_dashboard_snapshot(skip_first_screenshot=False)
 
-        flag = self.config.stored.ArenaFlag
+        flag = dashboard_item(self.task_config, "ArenaFlag")
         if flag.total <= 0:
             logger.warning("Arena burnout: stored arena flag is unknown, fallback to daily scheduling")
             return False
@@ -62,13 +64,13 @@ class ArenaBurnoutMixin:
 
         if predicted >= flag.total:
             logger.info("Arena burnout: flags already full, run again shortly")
-            self.config.task_delay(minute=self.ARENA_BURNOUT_RECHECK_MINUTES)
+            self.task_config.task_delay(minute=self.ARENA_BURNOUT_RECHECK_MINUTES)
             return True
 
         target = flag.predict_reach_time(flag.total)
         logger.info(f"Arena burnout: flags {predicted} -> {flag.total}, wait until {target}")
-        self.config.task_delay(target=target)
-        ResourceCoordinator(self.config).wait("Arena", "arena_flag", flag.total)
+        self.task_config.task_delay(target=target)
+        ResourceCoordinator(self.task_config).wait("Arena", "arena_flag", flag.total)
         return True
 
     def _arena_delay_after_run(self) -> None:
@@ -77,4 +79,4 @@ class ArenaBurnoutMixin:
         """
         if self._arena_burnout_schedule():
             return
-        self.config.task_delay(server_update=True)
+        self.task_config.task_delay(server_update=True)

@@ -9,7 +9,11 @@ from unittest.mock import Mock, call, patch
 from module.alas import AzurLaneAutoScript
 from module.config.config import TaskEnd
 from module.exception import HandledError, ScriptError
-from module.execution_progress import ExecutionProgress
+from module.execution_progress import (
+    ExecutionProgress,
+    report_task_progress,
+    run_tool_with_progress,
+)
 from module.runtime_events import RuntimeEvents
 
 
@@ -163,6 +167,38 @@ class SchedulerProgressIntegrationTests(unittest.TestCase):
                     ['running', 'running', 'completed'],
                 )
         self.notify.assert_not_called()
+
+    def test_task_details_are_scoped_to_the_current_command(self):
+        runner = self.runner()
+        runner._scheduler_active = True
+        runner.execution_progress.update_pending(['SecretShop', 'Mail'])
+        runner.execution_progress.start_task('SecretShop')
+
+        def shop():
+            report_task_progress('Episode', stages=(3, None))
+            report_task_progress('SecretShop', refreshes=(2, 10))
+            report_task_progress('SecretShop', refreshes=(2, 10))
+
+        runner.secret_shop = shop
+        self.assertTrue(runner.run('secret_shop'))
+        report_task_progress('SecretShop', refreshes=(3, 10))
+        details = [kwargs['task_detail'] for _, kwargs in self.events.publish_progress.call_args_list
+                   if 'task_detail' in kwargs]
+        self.assertEqual(details, [{'standalone': False, 'metrics': {'refreshes': (2, 10)}}])
+        runner.execution_progress.start_task('Mail')
+        self.events.publish_progress.assert_called_with('offline-test', 'running', completed=0, total=2, task='Mail')
+
+    def test_custom_tool_keeps_last_detail_when_it_stops_early(self):
+        def tower(_config_name):
+            report_task_progress('AutomatonTower', floor=(18, None))
+            return False
+
+        with patch('module.execution_progress.runtime_events', self.events):
+            self.assertFalse(run_tool_with_progress('offline-test', 'AutomatonTower', tower))
+        self.events.publish_progress.assert_called_with(
+            'offline-test', 'stopped', completed=0, total=1, task='AutomatonTower',
+            task_detail={'standalone': True, 'metrics': {'floor': (18, None)}},
+        )
 
     def test_standalone_fatal_error_and_keyboard_interrupt_do_not_claim_completion(self):
         for ending, propagated, state in (

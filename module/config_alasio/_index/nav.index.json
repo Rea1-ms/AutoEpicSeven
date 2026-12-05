@@ -53,6 +53,15 @@
         "zh-TW": "臨期郵件設定"
       }
     },
+    "card-RedeemCode-RedeemCode": {
+      "scheduler": true,
+      "i18n": {
+        "zh-CN": "礼包码兑换",
+        "en-US": "Redeem Gift Codes",
+        "ja-JP": "ギフトコード交換",
+        "zh-TW": "禮包碼兌換"
+      }
+    },
     "card-CommunityAio-CommunityAio": {
       "scheduler": true,
       "i18n": {
@@ -200,7 +209,6 @@
       }
     },
     "card-CommunityAuth-CommunityAuth": {
-      "scheduler": true,
       "i18n": {
         "zh-CN": "社区登录",
         "en-US": "Community Login",
@@ -242,6 +250,15 @@
         "en-US": "Story progression",
         "ja-JP": "ストーリー進行",
         "zh-TW": "劇情推進"
+      }
+    },
+    "card-AutomatonTower-AutomatonTower": {
+      "scheduler": true,
+      "i18n": {
+        "zh-CN": "欧多马顿塔",
+        "en-US": "Automaton Tower",
+        "ja-JP": "オートマトン・タワー",
+        "zh-TW": "歐多馬頓塔"
       }
     }
   }

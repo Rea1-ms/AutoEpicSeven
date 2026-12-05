@@ -1,5 +1,6 @@
 """Small, best-effort local bridge between task processes and open interfaces."""
 
+import json
 import logging
 import os
 import sqlite3
@@ -68,13 +69,25 @@ class RuntimeEvents:
                     task TEXT NOT NULL,
                     updated_at REAL NOT NULL,
                     pid INTEGER NOT NULL,
-                    process_created REAL NOT NULL
+                    process_created REAL NOT NULL,
+                    task_detail TEXT
                 );
             """)
+            if not self._has_task_detail(connection):
+                # The WebUI and its worker can open a pre-upgrade database
+                # concurrently. Recheck after acquiring the write lock.
+                with connection:
+                    connection.execute('BEGIN IMMEDIATE')
+                    if not self._has_task_detail(connection):
+                        connection.execute('ALTER TABLE progress ADD COLUMN task_detail TEXT')
         except Exception:
             connection.close()
             raise
         return connection
+
+    @staticmethod
+    def _has_task_detail(connection):
+        return any(row['name'] == 'task_detail' for row in connection.execute('PRAGMA table_info(progress)'))
 
     @staticmethod
     def _prune(connection, now):
@@ -145,7 +158,7 @@ class RuntimeEvents:
         return [dict(row, id=str(row['id'])) for row in rows]
 
     @_best_effort(lambda: False)
-    def publish_progress(self, config_name, state, completed=0, total=None, task=''):
+    def publish_progress(self, config_name, state, completed=0, total=None, task='', *, task_detail=None):
         if state not in PROGRESS_STATES:
             return False
         completed = max(0, int(completed))
@@ -154,10 +167,10 @@ class RuntimeEvents:
         with closing(self._connect()) as connection, connection:
             connection.execute(
                 'INSERT OR REPLACE INTO progress '
-                '(config_name, state, completed, total, task, updated_at, pid, process_created) '
-                'VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+                '(config_name, state, completed, total, task, updated_at, pid, process_created, task_detail) '
+                'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
                 (str(config_name), state, completed, total, str(task), self.clock(),
-                 process.pid, process.create_time()),
+                 process.pid, process.create_time(), json.dumps(task_detail) if task_detail is not None else None),
             )
         return True
 
@@ -175,7 +188,13 @@ class RuntimeEvents:
 
     @_best_effort(lambda: None)
     def get_progress(self, config_name):
-        with closing(self._connect()) as connection:
+        # An idle overview must not create a telemetry database or acquire a
+        # schema write lock. Older databases have the same counters but no detail.
+        if not self.path.is_file():
+            return None
+        uri = self.path.resolve().as_uri() + '?mode=ro'
+        with closing(sqlite3.connect(uri, uri=True, timeout=0.25)) as connection:
+            connection.row_factory = sqlite3.Row
             row = connection.execute(
                 'SELECT * FROM progress WHERE config_name = ?', (str(config_name),)
             ).fetchone()
@@ -184,12 +203,15 @@ class RuntimeEvents:
         result = dict(row)
         pid = result.pop('pid')
         created = result.pop('process_created')
+        detail = result.pop('task_detail', None)
         # Task durations are unknown: a long battle is not a stale worker.
         # Check process identity instead of expiring progress by wall time.
         # Completed/error are explicit terminal results and survive process exit.
         if result['state'] in {'running', 'waiting'} and not self._process_alive(pid, created):
             result['state'] = 'stopped'
             result['task'] = ''
+        elif detail is not None:
+            result['task_detail'] = json.loads(detail)
         return result
 
 

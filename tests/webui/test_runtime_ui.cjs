@@ -36,13 +36,25 @@ function fakeWindow({permission = 'default', secure = true, electron = false, en
     };
     win.parent = electron || embedded ? {postMessage: (message, origin) => sent.push({message, origin})} : win;
     const runtime = createRuntime(win, {electron, chinese: true});
-    const ready = (origin = 'null', source = win.parent, supported = true) => listeners.message({
-        source, origin, data: {source: 'aes-runtime-host', type: 'ready', notificationSupported: supported},
+    const ready = (origin = 'null', source = win.parent, supported = true, windowFocused) => listeners.message({
+        source, origin, data: {source: 'aes-runtime-host', type: 'ready', notificationSupported: supported, windowFocused},
     });
     return {win, runtime, controls, sent, notifications, ready, listeners};
 }
 const running = {config_name: 'aes', state: 'running', completed: 2, total: 5, task: 'Mail', task_label: '收取邮件'};
 const notice = {id: 7, title: '完成', content: '测试正文'};
+
+test('only a trusted desktop host can change whether the log view is focused', () => {
+    const {win, ready} = fakeWindow({electron: true});
+    const focus = [];
+    win.aesLog = {setHostFocused: focused => focus.push(focused)};
+    ready('https://example.com', win.parent, true, false);
+    ready('null', {}, true, true);
+    ready('null', win.parent, true, false);
+    ready('null', win.parent, true, true);
+    ready();
+    assert.deepEqual(focus, [false, true]);
+});
 
 test('real progress updates title and header; waiting restores title and page replacement works', () => {
     const {win, runtime} = fakeWindow();
@@ -53,6 +65,71 @@ test('real progress updates title and header; waiting restores title and page re
     assert.equal(win.document.title, '[运行中] AES');
     runtime.update({...running, state: 'waiting'}, []);
     assert.equal(win.document.title, 'AES');
+    runtime.stop();
+});
+
+test('standalone tools show a percentage only when their own total is known', () => {
+    const {win, runtime, ready, sent} = fakeWindow({electron: true});
+    ready();
+    const tool = {...running, completed: 0, total: 1, task: 'AutomatonTower', task_label: '欧多马顿塔'};
+    const status = () => win.document.getElementById('aes-runtime-progress').textContent;
+    runtime.update({...tool, task_detail: {standalone: true, metrics: {floor: [18, null]}}}, []);
+    assert.equal(win.document.title, '[运行中] AES');
+    assert.equal(status(), '欧多马顿塔 · 第 18 层');
+    assert.equal(sent.at(-1).message.progress.total, null);
+
+    runtime.update({...tool, task: 'Episode', task_label: '剧情推进',
+        task_detail: {standalone: true, metrics: {stages: [5, null]}}}, []);
+    assert.equal(win.document.title, '[运行中] AES');
+    assert.equal(status(), '剧情推进 · 已完成 5 个剧情节点');
+
+    runtime.update({...tool, task: 'DimensionalExploration', task_label: '次元探查',
+        task_detail: {standalone: true, metrics: {runs: [2, 3]}}}, []);
+    assert.equal(win.document.title, '[66%] AES');
+    assert.equal(status(), '次元探查 · 已结算 2/3 轮 (66%)');
+
+    const reroll = {...tool, task: 'EquipmentReroll', task_label: '装备副属性刷新',
+        task_detail: {standalone: true, metrics: {points: [60, 200]}}};
+    runtime.update(reroll, []);
+    assert.equal(win.document.title, '[30%] AES');
+    assert.equal(status(), '装备副属性刷新 · 已消耗 60/200 点 (30%)');
+    assert.equal(sent.at(-1).message.progress.completed, 60);
+    assert.equal(sent.at(-1).message.progress.total, 200);
+    runtime.update({...reroll, state: 'completed'}, []);
+    assert.equal(win.document.title, 'AES');
+    assert.match(status(), /60\/200 点 \(30%\)/);
+    runtime.stop();
+});
+
+test('shop purchase goals appear separately while the batch total stays in the title', () => {
+    const {win, runtime} = fakeWindow();
+    runtime.update({...running, task: 'SecretShop', task_label: '秘密商店',
+        task_detail: {standalone: false, metrics: {covenant: [11, 10], mystic: [1, 2]}}}, []);
+    assert.equal(win.document.title, '[40%] AES');
+    assert.equal(win.document.getElementById('aes-runtime-progress').textContent,
+        '已处理 2/5 项任务 · 秘密商店 · 圣约书签购买 11/10 次 (100%) · 神秘奖牌购买 1/2 次 (50%)');
+    runtime.stop();
+});
+
+test('fixed task details appear in the desktop web view alongside scheduler progress', () => {
+    const {win, runtime, ready, sent} = fakeWindow({electron: true});
+    ready();
+    const cases = [
+        ['Arena', '竞技场', {battles: [5, 10]}, '已结算 5/10 场 (50%)'],
+        ['Gacha', '召唤', {summons: [10, 20]}, '已召唤 10/20 抽 (50%)'],
+        ['SanctuaryMonthly', '圣域月常', {deposits: [2, 5], purifies_remaining: [39, null]},
+            '保管箱已存 2/5 格 (40%) · 还可净化 39 次'],
+        ['SanctuaryMonthly', '圣域月常', {deposits: [2, 5], purifies_remaining: [0, null]},
+            '保管箱已存 2/5 格 (40%) · 还可净化 0 次'],
+    ];
+    for (const [task, task_label, metrics, label] of cases) {
+        runtime.update({...running, task, task_label, task_detail: {standalone: false, metrics}}, []);
+        assert.equal(win.document.title, '[40%] AES');
+        assert.equal(win.document.getElementById('aes-runtime-progress').textContent,
+            '已处理 2/5 项任务 · ' + task_label + ' · ' + label);
+        assert.equal(sent.at(-1).message.progress.completed, 2);
+        assert.equal(sent.at(-1).message.progress.total, 5);
+    }
     runtime.stop();
 });
 

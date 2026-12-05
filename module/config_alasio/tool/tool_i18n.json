@@ -19,6 +19,26 @@
       }
     }
   },
+  "AutomatonTower": {
+    "_info": {
+      "zh-CN": {
+        "name": "欧多马顿塔",
+        "help": "在国服或国际服简体中文手动挑战月塔。每次启动读取当前账号的装置方案和行动力设置。"
+      },
+      "en-US": {
+        "name": "Automaton Tower",
+        "help": "Start a manual tower run on the CN server or on Global with Simplified Chinese. Each run uses the current account's device profile and stamina settings."
+      },
+      "ja-JP": {
+        "name": "オートマトン・タワー",
+        "help": "中国版または簡体字中国語のグローバル版で手動開始します。開始時に、このアカウントの装置設定とスタミナ設定を読み込みます。"
+      },
+      "zh-TW": {
+        "name": "歐多馬頓塔",
+        "help": "在國服或國際服簡體中文手動挑戰月塔。每次啟動時讀取目前帳號的裝置方案與行動力設定。"
+      }
+    }
+  },
   "CommunityAuth": {
     "_info": {
       "zh-CN": {

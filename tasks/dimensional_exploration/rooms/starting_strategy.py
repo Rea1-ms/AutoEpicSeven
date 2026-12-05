@@ -17,7 +17,7 @@ STRATEGIES = {
 
 class StartingStrategyMixin:
     def handle_start_supply(self, vision):
-        strategy = getattr(self.config, "DimensionalExploration_StartStrategy", "雇佣契约")
+        strategy = getattr(self.task_config.DimensionalExploration, "StartStrategy", "雇佣契约")
         if strategy not in STRATEGIES:
             self.require_human(f"Unsupported starting strategy: {strategy}. Select a supported starting strategy.")
         button, offset = STRATEGIES[strategy]

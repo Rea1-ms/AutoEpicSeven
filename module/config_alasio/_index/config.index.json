@@ -6,8 +6,8 @@
       "aes/aes_i18n.json"
     ],
     "config": {
-      "task": ["Alas", "Restart"],
-      "group": []
+      "task": ["Restart"],
+      "group": [["Alas", "Game"]]
     }
   },
   "daily": {
@@ -19,7 +19,7 @@
     ],
     "config": {
       "task": ["MissionReward", "Mail", "SanctuaryDaily", "Arena", "Store", "Gacha", "Pets", "LimitedActivity"],
-      "group": [["CommunityAio", "Scheduler"], ["DataUpdate", "Scheduler"], ["Knights", "Knights"], ["Knights", "KnightsShopMonthly"], ["Knights", "KnightsShopWeekly"], ["Knights", "KnightsTeamBattle"], ["Knights", "Scheduler"], ["PetsGift", "Scheduler"], ["SecretShop", "Scheduler"], ["SecretShop", "SecretShop"], ["Combat", "Combat"], ["Combat", "Scheduler"], ["SpecialActivity", "Scheduler"], ["SpecialActivity", "SpecialActivity"]]
+      "group": [["RedeemCode", "Scheduler"], ["CommunityAio", "Scheduler"], ["DataUpdate", "Scheduler"], ["Knights", "Knights"], ["Knights", "KnightsShopMonthly"], ["Knights", "KnightsShopWeekly"], ["Knights", "KnightsTeamBattle"], ["Knights", "Scheduler"], ["PetsGift", "Scheduler"], ["SecretShop", "Scheduler"], ["SecretShop", "SecretShop"], ["Combat", "Combat"], ["Combat", "Scheduler"], ["SpecialActivity", "Scheduler"], ["SpecialActivity", "SpecialActivity"]]
     }
   },
   "dashboard": {
@@ -60,13 +60,12 @@
   "tool": {
     "file": "tool/tool_config.json",
     "i18n": [
-      "alasio/alasio_i18n.json",
       "aes/aes_i18n.json",
       "tool/tool_i18n.json"
     ],
     "config": {
-      "task": ["CommunityAuth", "BuyPenguins", "EquipmentReroll", "Episode"],
-      "group": [["DimensionalExploration", "DimensionalExploration"], ["DimensionalExploration", "Scheduler"]]
+      "task": ["BuyPenguins", "EquipmentReroll", "Episode", "AutomatonTower"],
+      "group": [["CommunityAuth", "CommunityAuth"], ["DimensionalExploration", "DimensionalExploration"], ["DimensionalExploration", "Scheduler"]]
     }
   }
 }

@@ -4,9 +4,7 @@
 
 ## 1. 构建实际前端
 
-先在 Alasio 仓库的 `frontend` 目录构建实际界面。后端会从
-`toolkit/Lib/site-packages/frontend/build` 提供这些文件；缺少时桌面端虽然能够打开，
-但进入主界面后只会显示 `Not Found`。
+先在 Alasio 仓库的 `frontend` 目录构建实际界面。发行包中的后端按资源清单读取网页文件。
 
 ```powershell
 pnpm install --frozen-lockfile
@@ -29,9 +27,7 @@ pnpm exec electron-builder --win dir
 
 构建结果应位于 `webapp/release/win-unpacked`，并至少包含 `Alasio.exe` 和 `resources/app.asar`。
 
-这里必须先运行 `pnpm build`，由构建后的 CSP 修正步骤更新全部内联脚本哈希，再运行
-electron-builder。直接执行 `vite build` 后紧接 electron-builder，会让 SvelteKit 启动脚本被
-CSP 拦截，最终表现为桌面端白屏。Alasio 的 `pnpm package` 已按相同顺序执行这两个步骤。
+`pnpm build` 会校验内容安全策略和桌面归档，完成后再运行 electron-builder 生成展开目录。
 
 ## 3. 组装发行目录
 
@@ -53,16 +49,17 @@ pwsh -File .\deploy\Windows\build_release.ps1 `
 
 当前的 `config/deploy.yaml`、`config/aes.db` 和 `config/gui.db` 不会打包。两个部署模板会保留，首次运行可据此生成实际配置。
 
-`FrontendPath` 必须指向 Alasio 已构建的 `frontend/build`。组装脚本会将它复制到
-`toolkit/Lib/site-packages/frontend/build`，并把整棵目录的 SHA-256 写入发行清单；
-更新脚本会在覆盖程序文件前重新核对。
+`FrontendPath` 指向 Alasio 已构建的 `frontend/build`。组装时，网页复制到
+`toolkit/Lib/site-packages/alasio/deploy_data/frontend`，框架会生成同级资源清单
+`frontend-manifest.pack`。脚本用随包后端读取首页和一个脚本，核对响应内容。
+桌面端和框架更新器使用同一份 `app.asar`。
 
 `WebAppPath` 和 `FrontendPath` 必须来自同一个 Alasio 仓库。组装脚本拒绝未提交的已跟踪改动，
-并把当前 Alasio 提交号与 AutoEpicSeven 提交号一起写入发行清单，确保产物能够追溯到两侧源码。
+并核对已安装框架与前端源码的提交号。两侧源码提交号都会写入发行清单。
 
 ## 4. 更新并启动现有发行目录
 
-先关闭 AutoEpicSeven 和 Alasio 桌面端，再使用新发行目录更新现有安装目录：
+先关闭 AutoEpicSeven 和 Alasio 桌面端，再从新发行目录运行更新脚本。新版脚本支持第 2 版和第 3 版发行清单。
 
 ```powershell
 pwsh -File .\deploy\Windows\update_release.ps1 `
@@ -98,5 +95,4 @@ Windows ACL 和文件属性，任一变化都会终止并报错。新发行目�
 - 桌面端能够读取原端口、密码和任务配置；圣域日常任务已在模拟器中完整运行成功。
 - Alasio 桌面端已修正顶部拖拽区域：语言、主题和左侧配置卡可以点击，中部标题空白区仍可拖动窗口。
 
-Alasio 的 `pnpm package` 会先执行 CSP 修正，再运行 electron-builder；不要拆开或调换这两个步骤。
-后续仍需按任务分批进行实机回归，当前结果不代表所有任务都已验证。
+后续仍需按任务分批进行实机回归。

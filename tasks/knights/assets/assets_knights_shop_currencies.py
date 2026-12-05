@@ -1,7 +1,7 @@
 from module.base.button import Button, ButtonWrapper
 
 # This file was auto-generated, do not modify it manually. To generate:
-# ``` python -m dev_tools.button_extract ```
+# ``` python -m dev_tools.assets.button_extract ```
 
 ARMBAND_BALANCE_ICON = ButtonWrapper(
     name='ARMBAND_BALANCE_ICON',
@@ -34,13 +34,22 @@ ARMBAND_ICON = ButtonWrapper(
 )
 BRAVE_CREST_BALANCE_ICON = ButtonWrapper(
     name='BRAVE_CREST_BALANCE_ICON',
-    share=Button(
-        file='./assets/share/knights/shop/currencies/BRAVE_CREST_BALANCE_ICON.png',
-        area=(1056, 81, 1079, 103),
-        search=(1036, 61, 1099, 123),
-        color=(97, 49, 48),
-        button=(1056, 81, 1079, 103),
-    ),
+    share=[
+        Button(
+            file='./assets/share/knights/shop/currencies/BRAVE_CREST_BALANCE_ICON.png',
+            area=(1056, 81, 1079, 103),
+            search=(1036, 61, 1099, 123),
+            color=(97, 49, 48),
+            button=(1056, 81, 1079, 103),
+        ),
+        Button(
+            file='./assets/share/knights/shop/currencies/BRAVE_CREST_BALANCE_ICON.2.png',
+            area=(1055, 81, 1078, 103),
+            search=(1035, 61, 1098, 123),
+            color=(97, 50, 49),
+            button=(1055, 81, 1078, 103),
+        ),
+    ],
 )
 BRAVE_CREST_ICON = ButtonWrapper(
     name='BRAVE_CREST_ICON',

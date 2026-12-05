@@ -27,6 +27,7 @@ from module.base.button import ClickButton
 from module.base.timer import Timer
 from module.base.utils import color_similar, get_color
 from module.exception import GameStuckError, RequestHumanTakeover
+from module.execution_progress import report_task_progress
 from module.logger import logger
 from module.ocr.ocr import Duration, OcrWhiteLetterOnComplexBackground
 from tasks.base.popup import PopupHandler
@@ -84,6 +85,7 @@ class SecretShop(ResourceBarMixin, PopupHandler):
     使用 *_STABLE assets 固定位置检测画面稳定。
     """
 
+    TASK_NAME = 'SecretShop'
     # 滚动参数
     SCROLL_AREA = (960, 550, 960, 300)
     # 稳定检测：连续 N 帧检测到固定位置 BUY 按钮才认为稳定
@@ -105,19 +107,23 @@ class SecretShop(ResourceBarMixin, PopupHandler):
         self.mystic_bought = 0
         self.refresh_count = 0
         # 配置
-        self.only_free = getattr(config, 'SecretShop_OnlyFree', True)
-        self.max_refresh = getattr(config, 'SecretShop_MaxRefresh', 10)
-        self.buy_covenant = getattr(config, 'SecretShop_BuyCovenantBookmark', True)
-        self.buy_mystic = getattr(config, 'SecretShop_BuyMysticMedal', True)
+        settings = self.task_config.SecretShop
+        self.only_free = settings.OnlyFree
+        self.max_refresh = settings.MaxRefresh
+        self.buy_covenant = settings.BuyCovenantBookmark
+        self.buy_mystic = settings.BuyMysticMedal
         # Free-only scans the current assortment according to the buy toggles.
         # Its hidden goal remains saved for later paid runs, but must not make
         # a zero target silently disable buying or resume a paid goal session.
-        self.completion_mode = getattr(config, 'SecretShop_CompletionMode', 'RefreshCount')
+        self.completion_mode = getattr(settings, 'CompletionMode', 'RefreshCount')
         if self.only_free:
             self.completion_mode = 'RefreshCount'
-        self.target_covenant = max(0, int(getattr(config, 'SecretShop_TargetCovenant', 10)))
-        self.target_mystic = max(0, int(getattr(config, 'SecretShop_TargetMystic', 10)))
+        self.target_covenant = max(0, int(getattr(settings, 'TargetCovenant', 10)))
+        self.target_mystic = max(0, int(getattr(settings, 'TargetMystic', 10)))
         # 状态
+        # This selects the section to scan, not the observed scroll position.
+        # Entry may retain the previous bottom position, and a swipe may fail.
+        # Only the matching stable anchor permits scanning that section.
         self._scrolled = False
         self._stable_count = 0
         self._payment: ShopPayment | None = None
@@ -135,7 +141,7 @@ class SecretShop(ResourceBarMixin, PopupHandler):
         self._mystic_purchased_this_round = False
 
     def _refresh_ocr_lang(self) -> str:
-        lang = getattr(self.config, 'Emulator_GameLanguage', 'cn')
+        lang = self.task_config.Game.GameLanguage
         if lang in ('auto', '', None, 'cn', 'global_cn', 'zh', 'zh_cn'):
             return 'cn'
         if lang in ('en', 'global_en', 'en_us'):
@@ -210,7 +216,7 @@ class SecretShop(ResourceBarMixin, PopupHandler):
             logger.warning(
                 f'Secret shop auto refresh OCR failed, fallback to {self.AUTO_REFRESH_FALLBACK_MINUTES} minutes'
             )
-            self.config.task_delay(minute=self.AUTO_REFRESH_FALLBACK_MINUTES)
+            self.task_config.task_delay(minute=self.AUTO_REFRESH_FALLBACK_MINUTES)
             return
 
         buffer_seconds = (
@@ -223,7 +229,7 @@ class SecretShop(ResourceBarMixin, PopupHandler):
             f'Secret shop delay to auto refresh: remain={remain}, '
             f'buffer={buffer_seconds}s, target={target.replace(microsecond=0)}'
         )
-        self.config.task_delay(target=target)
+        self.task_config.task_delay(target=target)
 
     def _is_shop_stable(self) -> bool:
         """
@@ -255,6 +261,30 @@ class SecretShop(ResourceBarMixin, PopupHandler):
     def _reset_stable(self):
         """重置稳定计数器，用于滚动/刷新/购买后"""
         self._stable_count = 0
+
+    def handle_scan_scroll(self) -> bool:
+        """Recover the expected list position on an already usable shop page."""
+        stable_asset = BUY_BOTTOM_STABLE if self._scrolled else BUY_TOP_STABLE
+        if self.appear(stable_asset):
+            # A visible anchor still needs the existing consecutive-frame
+            # check. Do not move it again while that check is in progress.
+            return False
+        interval_key = 'secret_shop_scroll_bottom' if self._scrolled else 'secret_shop_scroll_top'
+        if not self.interval_is_reached(interval_key, interval=2):
+            return False
+        start = (self.SCROLL_AREA[0], self.SCROLL_AREA[1])
+        end = (self.SCROLL_AREA[2], self.SCROLL_AREA[3])
+        if not self._scrolled:
+            start, end = end, start
+        self.interval_reset(interval_key, interval=2)
+        self.device.swipe(start, end, duration=(0.4, 0.6))
+        self._reset_stable()
+        self._reset_balance_evidence()
+        # Retrying a position must not renew the observation deadline or clear
+        # confirmed purchases. Never use this recovery during a pending debit:
+        # its original section and payment evidence must remain authoritative.
+        logger.info(f'Secret shop scroll recovery: scrolled={self._scrolled}')
+        return True
 
     def _match_target_item(self, asset, item_type: str, image) -> ClickButton | None:
         """
@@ -464,10 +494,10 @@ class SecretShop(ResourceBarMixin, PopupHandler):
         return self.buy_covenant if kind == 'covenant' else self.buy_mystic
 
     def _purchase_goals(self):
-        return [(bought, target) for enabled, bought, target in (
-            (self.buy_covenant, self.covenant_bought, self.target_covenant),
-            (self.buy_mystic, self.mystic_bought, self.target_mystic),
-        ) if enabled and target > 0]
+        return {kind: (bought, target) for kind, enabled, bought, target in (
+            ('covenant', self.buy_covenant, self.covenant_bought, self.target_covenant),
+            ('mystic', self.buy_mystic, self.mystic_bought, self.target_mystic),
+        ) if enabled and target > 0}
 
     def _goal_complete(self):
         if self.completion_mode == 'PurchaseCount':
@@ -475,7 +505,7 @@ class SecretShop(ResourceBarMixin, PopupHandler):
             # Zero means "not an exit goal", not "do not buy". An empty goal
             # set is invalid, rather than vacuously complete; run() rejects it
             # before navigation so this mode can never refresh without a goal.
-            return bool(goals) and all(bought >= target for bought, target in goals)
+            return bool(goals) and all(bought >= target for bought, target in goals.values())
         return not any(self._needs_item(kind) for kind in ITEM_GOLD_COST)
 
     def _goal_signature(self):
@@ -484,10 +514,18 @@ class SecretShop(ResourceBarMixin, PopupHandler):
 
     def _save_progress(self):
         if self.completion_mode == 'PurchaseCount':
-            self.config.SecretShopRuntime_Session = {
+            self.task_config.set_json('SecretShopRuntime', 'Session', {
                 'goal': self._goal_signature(), 'covenant': self.covenant_bought,
                 'mystic': self.mystic_bought, 'refresh': self.refresh_count,
-            }
+            })
+            report_task_progress('SecretShop', **self._purchase_goals())
+        elif not self.only_free:
+            report_task_progress('SecretShop', refreshes=(self.refresh_count, self.max_refresh or None))
+        else:
+            purchases = {kind: (bought, None) for kind, bought in (
+                ('covenant', self.covenant_bought), ('mystic', self.mystic_bought),
+            ) if self._needs_item(kind)}
+            report_task_progress('SecretShop', **purchases)
 
     def handle_network_error(self, interval=5):
         if self.appear(NETWORK_ERROR_DISCONNECT):
@@ -641,14 +679,17 @@ class SecretShop(ResourceBarMixin, PopupHandler):
 
             if timeout.reached():
                 logger.warning('Secret shop observation timeout; defer without spending')
-                self.config.task_delay(minute=10)
+                self.task_config.task_delay(minute=10)
                 return False
             if self.completion_mode != 'PurchaseCount' and self._goal_complete():
                 return True
             if self.appear(BUY_CONFIRM) or self.appear(REFRESH_CONFIRM):
                 self._stop_uncertain_payment('dialog without a known pre-payment balance')
-            if not self._shop_is_ready() or not self._is_shop_stable():
+            shop_ready = self._shop_is_ready()
+            if not shop_ready or not self._is_shop_stable():
                 self._reset_balance_evidence()
+                if shop_ready and self.handle_scan_scroll():
+                    continue
                 if self.handle_network_error():
                     continue
                 continue
@@ -684,6 +725,7 @@ class SecretShop(ResourceBarMixin, PopupHandler):
 
             if not self._scrolled:
                 self._goods_before_refresh = self._capture_goods()
+                self.interval_reset('secret_shop_scroll_bottom', interval=2)
                 self.device.swipe(
                     (self.SCROLL_AREA[0], self.SCROLL_AREA[1]),
                     (self.SCROLL_AREA[2], self.SCROLL_AREA[3]),
@@ -728,12 +770,14 @@ class SecretShop(ResourceBarMixin, PopupHandler):
             Login(self.config, device=self.device).app_start()
         UI(self.config, device=self.device).ui_goto(page_secret_shop)
         if self.completion_mode == 'PurchaseCount':
-            session = getattr(self.config, 'SecretShopRuntime_Session', {})
+            # A damaged purchase receipt cannot establish how many paid
+            # refreshes already occurred. Leave it intact for inspection.
+            session = self.task_config.get_json('SecretShopRuntime', 'Session', {}, strict=True)
             if session.get('goal') == self._goal_signature():
                 self.covenant_bought = session.get('covenant', 0)
                 self.mystic_bought = session.get('mystic', 0)
                 self.refresh_count = session.get('refresh', 0)
-            self._save_progress()
+        self._save_progress()
         logger.hr('Secret Shop Bookmark Farming', level=1)
         logger.info(f'Secret shop goal: mode={self.completion_mode}, refresh={self.max_refresh}, '
                     f'covenant={self.target_covenant}, mystic={self.target_mystic}; free only: {self.only_free}')
@@ -742,7 +786,7 @@ class SecretShop(ResourceBarMixin, PopupHandler):
                     f'covenant={self.covenant_bought}, mystic={self.mystic_bought}')
         if result:
             if self.completion_mode == 'PurchaseCount':
-                self.config.SecretShopRuntime_Session = {}
+                self.task_config.set_json('SecretShopRuntime', 'Session', {})
             self._delay_to_auto_refresh()
         return result
 

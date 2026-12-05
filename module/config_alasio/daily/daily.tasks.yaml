@@ -10,6 +10,16 @@ Mail:
     Mail: null
   displays: flat
 
+RedeemCode:
+  groups:
+    Scheduler: AesScheduler
+    RedeemCodeRuntime: null
+  displays:
+  - info: RedeemCode
+    groups:
+      task: RedeemCode
+      group: Scheduler
+
 CommunityAio:
   groups:
     Scheduler: AesScheduler

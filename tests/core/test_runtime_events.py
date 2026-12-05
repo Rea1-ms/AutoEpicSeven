@@ -1,7 +1,9 @@
 """Local progress and system notifications without accounts or external delivery."""
 
+import sqlite3
 import unittest
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
 from datetime import datetime, timezone
 from pathlib import Path
 from threading import Barrier
@@ -53,6 +55,29 @@ class RuntimeEventsTests(unittest.TestCase):
         )
         self.assertEqual(reader.get_progress('offline-b')['state'], 'waiting')
         self.assertIsNone(reader.get_progress('offline-missing'))
+
+    def test_task_details_upgrade_the_existing_progress_table(self):
+        with closing(sqlite3.connect(self.path)) as connection, connection:
+            connection.execute('''
+                CREATE TABLE progress (
+                    config_name TEXT PRIMARY KEY, state TEXT NOT NULL, completed INTEGER NOT NULL,
+                    total INTEGER, task TEXT NOT NULL, updated_at REAL NOT NULL,
+                    pid INTEGER NOT NULL, process_created REAL NOT NULL
+                )
+            ''')
+            connection.execute('INSERT INTO progress VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+                               ('old-config', 'completed', 1, 1, '', 0, 0, 0))
+        reader = self.reader()
+        self.assertEqual(reader.get_progress('old-config')['completed'], 1)
+        self.assertNotIn('task_detail', reader.get_progress('old-config'))
+
+        detail = {'standalone': True, 'metrics': {'points': [60, 200]}}
+        self.assertTrue(self.events.publish_progress('new-config', 'running', task='EquipmentReroll', task_detail=detail))
+        self.assertEqual(reader.get_progress('new-config')['task_detail'], detail)
+        with patch.object(reader, '_process_alive', return_value=False):
+            self.assertNotIn('task_detail', reader.get_progress('new-config'))
+        self.events.publish_progress('new-config', 'running', task='Mail')
+        self.assertNotIn('task_detail', reader.get_progress('new-config'))
 
     def test_desktop_priority_and_concurrent_consumption_deliver_exactly_once(self):
         self.assertTrue(self.events.register_client('desktop-old', 'electron'))

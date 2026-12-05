@@ -314,7 +314,7 @@ page_main.link(MAIN_GOTO_SECRET_SHOP, destination=page_secret_shop, match_before
 # before clicking: the entry disappears when the campaign is closed.
 if server_.lang == "global_cn":
     from tasks.base.assets.assets_base_page import BACK
-    from tasks.activity.assets.assets_activity_huche_shop_26_9_17 import (
+    from tasks.activity.assets.assets_activity_huche_shop import (
         HUCHE_SHOP_CHECK,
         MAIN_GOTO_HUCHE_SHOP,
     )
@@ -463,6 +463,7 @@ page_combat_season.link(COMMON_ENTRY, destination=page_combat_common)
 page_combat_common.link(SEASON_ENTRY, destination=page_combat_season)
 page_combat_urgent.link(COMMON_ENTRY, destination=page_combat_common)
 page_combat_urgent.link(SEASON_ENTRY, destination=page_combat_season)
+
 page_menu.link(MENU_GOTO_COMBAT, destination=page_combat)
 page_menu.link(MENU_GOTO_COMBAT, destination=page_combat_season)
 page_menu.link(MENU_GOTO_COMBAT, destination=page_combat_common)

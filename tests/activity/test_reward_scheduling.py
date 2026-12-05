@@ -3,10 +3,12 @@ from module.config import server as _test_server
 
 _test_server.set_lang("global_cn")
 
+import json
 import subprocess
 import sys
 import unittest
-from datetime import datetime
+from contextlib import contextmanager
+from datetime import datetime, timedelta
 from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 
@@ -20,6 +22,100 @@ from tasks.activity.legacy.summer_2026_06_25.scheduling import (
 )
 from tasks.mission_reward.scheduling import should_schedule_mission_reward
 from tests.support.offline import ROOT
+
+
+class ActivityConfigReloadTests(unittest.TestCase):
+    @contextmanager
+    def memory_config(self):
+        from module.config.config import AzurLaneConfig
+        from module.config.config_updater import ConfigUpdater
+
+        now = datetime.now().replace(microsecond=0)
+        data = {
+            "Alas": {"Emulator": {"PackageName": "OVERSEA-Play", "GameLanguage": "cn"}},
+            "SecretShop": {"Scheduler": {
+                "Enable": True, "Command": "SecretShop", "NextRun": now - timedelta(minutes=1),
+            }},
+        }
+        for task in calendar.ACTIVITY_TASK_MODES:
+            data[task] = {"Scheduler": {
+                "Enable": True, "Command": task, "NextRun": now - timedelta(minutes=1),
+            }}
+        saved = [json.dumps(data, default=str)]
+        config = AzurLaneConfig("template-activity-reload-offline")
+
+        def read_config(*args, **kwargs):
+            return ConfigUpdater().config_update(json.loads(saved[0]))
+
+        def write_config(name, data):
+            saved[0] = json.dumps(data, default=str)
+
+        # Replace only account I/O. Real delay/update/load/override/binding and
+        # queue partitioning must run together: checking task_delay's arguments
+        # alone cannot catch a future target being reset during config reload.
+        with patch.object(config, "read_file", side_effect=read_config), \
+                patch.object(config, "write_file", side_effect=write_config), \
+                patch.object(AzurLaneConfig, "is_hoarding_task", False):
+            config.load()
+            config.bind("SpecialActivity")
+            config.auto_update = True
+            yield config
+
+    def test_completed_handbook_stays_waiting_after_delay_and_reloads(self):
+        with self.memory_config() as config:
+            now = datetime.now(calendar.EVENT_TIMEZONE).replace(microsecond=0)
+            event = calendar.ActivityWindow(
+                "completed_handbook", "Completed handbook", "alencia_handbook", "OVERSEA",
+                now - timedelta(days=1), now + timedelta(days=24),
+            )
+            scheduling.mark_activity_completed(config, event.event_id)
+            target = event.end.astimezone().replace(tzinfo=None)
+            with patch.object(scheduling, "active_activities", return_value=(event,)), \
+                    patch.object(scheduling, "next_activity_start", return_value=None):
+                scheduling.delay_next_activity_check(config)
+            for _ in range(3):
+                config.load()
+                self.assertEqual(config.cross_get("SpecialActivity.Scheduler.NextRun"), target)
+                self.assertTrue(scheduling.is_activity_completed(config, event.event_id))
+                config.get_next_task()
+                self.assertNotIn("SpecialActivity", [task.command for task in config.pending_task])
+                self.assertIn("SecretShop", [task.command for task in config.pending_task])
+                self.assertIn("SpecialActivity", [task.command for task in config.waiting_task])
+
+    def test_future_activity_launch_survives_reload_for_both_tasks(self):
+        with self.memory_config() as config:
+            target = datetime.now(calendar.EVENT_TIMEZONE).replace(microsecond=0) + timedelta(days=10)
+            for task in calendar.ACTIVITY_TASK_MODES:
+                with self.subTest(task=task), \
+                        patch.object(scheduling, "active_activities", return_value=()), \
+                        patch.object(scheduling, "next_activity_start", return_value=target):
+                    scheduling.delay_next_activity_check(config, task=task)
+                    config.load()
+                    self.assertEqual(
+                        config.cross_get(f"{task}.Scheduler.NextRun"),
+                        target.astimezone().replace(tzinfo=None),
+                    )
+                    config.get_next_task()
+                    self.assertNotIn(task, [item.command for item in config.pending_task])
+                    self.assertIn(task, [item.command for item in config.waiting_task])
+
+    def test_daily_and_monthly_stale_timestamp_limits_are_preserved(self):
+        from module.config.deep import deep_set
+
+        with self.memory_config() as config:
+            now = datetime.now().replace(microsecond=0)
+            for task, valid_days, stale_days in (("SecretShop", 0.5, 2), ("SanctuaryMonthly", 35, 41)):
+                with self.subTest(task=task):
+                    valid = now + timedelta(days=valid_days)
+                    deep_set(config.data, f"{task}.Scheduler.NextRun", valid)
+                    config.config_override()
+                    self.assertEqual(config.cross_get(f"{task}.Scheduler.NextRun"), valid)
+                    deep_set(config.data, f"{task}.Scheduler.NextRun", now + timedelta(days=stale_days))
+                    config.config_override()
+                    self.assertLessEqual(
+                        config.cross_get(f"{task}.Scheduler.NextRun"),
+                        datetime.now(),
+                    )
 
 
 class RewardSchedulingTest(unittest.TestCase):
@@ -66,23 +162,23 @@ class LimitedActivitySchedulingTests(unittest.TestCase):
         server.set_lang("global_cn")
         from tests.support.meirin_reward import Config
         self.config = Config()
-        self.config.LimitedActivity_GetDetectiveSearch = True
         self.config.LimitedActivity_GetEpicPathDailyReward = True
-        self.now = datetime.fromisoformat("2026-10-29T21:00:00+08:00")
+        self.config.LimitedActivity_GetRoyalMaidReward = True
+        self.now = datetime.fromisoformat("2026-11-26T16:00:00+08:00")
 
     def test_new_events_are_international_only_and_have_end_boundaries(self):
         events = calendar.active_activities(self.config, self.now, task="LimitedActivity")
-        self.assertEqual({e.mode for e in events}, {"support_reward", "completion_record", "detective_search", "epic_path"})
+        self.assertEqual({e.mode for e in events}, {"support_reward", "completion_record", "epic_path", "royal_maid"})
         for event in events:
             self.assertFalse(event.contains(event.end))
         self.config.Emulator_PackageName = "com.zlongame.cn.epicseven"
         server.set_lang("cn")
-        self.assertFalse(any(e.mode in ("completion_record", "detective_search", "epic_path")
+        self.assertFalse(any(e.mode in ("completion_record", "epic_path", "royal_maid")
                              for e in calendar.active_activities(self.config, self.now)))
 
     def test_battle_and_arena_wake_each_unfinished_event_and_stop_after_receipt(self):
         events = calendar.active_activities(self.config, self.now, task="LimitedActivity")
-        for mode, option in (("detective_search", "GetDetectiveSearch"), ("epic_path", "GetEpicPathDailyReward")):
+        for mode, option in (("epic_path", "GetEpicPathDailyReward"), ("royal_maid", "GetRoyalMaidReward")):
             event = next(e for e in events if e.mode == mode)
             with patch.object(scheduling, "active_activities", side_effect=lambda config, *, task, event=event: (event,) if task == "LimitedActivity" else ()):
                 for arena in (False, True):
@@ -92,10 +188,10 @@ class LimitedActivitySchedulingTests(unittest.TestCase):
                 self.config.values[f"LimitedActivity.LimitedActivity.{option}"] = False
                 self.assertFalse(scheduling.should_schedule_after_battle(self.config))
                 self.config.values[f"LimitedActivity.LimitedActivity.{option}"] = True
-                self.config.values[scheduling._checked_path(self.config, event.event_id)] = datetime(2026, 10, 29, 21)
-                with patch.object(scheduling, "get_server_last_update", return_value=datetime(2026, 10, 29, 2)):
+                self.config.values[scheduling._checked_path(self.config, event.event_id)] = datetime(2026, 11, 26, 16)
+                with patch.object(scheduling, "get_server_last_update", return_value=datetime(2026, 11, 26, 2)):
                     self.assertFalse(scheduling.should_schedule_after_battle(self.config))
-                with patch.object(scheduling, "get_server_last_update", return_value=datetime(2026, 10, 30, 2)):
+                with patch.object(scheduling, "get_server_last_update", return_value=datetime(2026, 11, 27, 2)):
                     self.assertTrue(scheduling.should_schedule_after_battle(self.config))
 
     def test_attendance_does_not_wake_after_battle_and_flags_are_registered(self):

@@ -1,5 +1,6 @@
 from datetime import datetime, timedelta
 
+from module.config_alasio.task_config import TaskConfigMixin
 from module.logger import logger
 from tasks.base.resource_bar import RESOURCE_BAR_LAYOUT_MAIN
 from tasks.base.resource_scheduling import (
@@ -9,6 +10,7 @@ from tasks.base.resource_scheduling import (
     local_now,
 )
 from tasks.dungeon.episode_materials import EPISODE_STAMINA_COST
+from tasks.knights.world_boss_resources import world_boss_stamina_reserve
 
 SERVER_REPEAT_LEIF_STAMINA = 80
 
@@ -34,7 +36,7 @@ ALTAR_STAMINA_COST = {
 }
 
 
-class CombatBurnoutMixin:
+class CombatBurnoutMixin(TaskConfigMixin):
     """
     Burnout mode for the daily Combat task.
 
@@ -54,12 +56,22 @@ class CombatBurnoutMixin:
 
     COMBAT_BURNOUT_RECHECK_MINUTES = 1
 
+    def _combat_stamina_reserve(self):
+        return world_boss_stamina_reserve(self.config)
+
+    def _combat_available_stamina(self, stamina):
+        if stamina is None:
+            return None
+        reserved = self._combat_stamina_reserve()
+        logger.attr('WorldBossReservedStamina', reserved)
+        return max(0, stamina - reserved)
+
     def _combat_burnout_enabled(self) -> bool:
         if self._combat_is_farm_task():
             return False
         if self._dungeon_domain() == "UrgentTasks":
             return False
-        mode = getattr(self.config, "Combat_BurnoutMode", "Daily")
+        mode = getattr(self.task_config.Combat, "BurnoutMode", "Daily")
         return mode is True or mode == "Burnout"
 
     def _combat_stage_stamina_cost(self) -> int | None:
@@ -70,7 +82,7 @@ class CombatBurnoutMixin:
         """
         domain = self._dungeon_domain()
         if domain == "Episode4":
-            episode = getattr(self.config, "Combat_EpisodeNumber", 4)
+            episode = getattr(self.task_config.Combat, "EpisodeNumber", 4)
             return EPISODE_STAMINA_COST.get(int(episode))
         if domain == "Saint37":
             return SAINT37_STAMINA_COST
@@ -144,16 +156,19 @@ class CombatBurnoutMixin:
         if not self._combat_burnout_enabled():
             return False
 
-        need = self._combat_burnout_batch_need()
-        if need is None:
+        base_need = self._combat_burnout_batch_need()
+        if base_need is None:
             logger.info(
                 "Combat burnout: current target consumes leaves instead of stamina, "
                 "fallback to daily scheduling"
             )
             return False
 
+        reserve = self._combat_stamina_reserve()
+        need = base_need + reserve
+
         self._combat_burnout_refresh_status()
-        coordinator = ResourceCoordinator(self.config)
+        coordinator = ResourceCoordinator(self.task_config)
         now = local_now().replace(microsecond=0)
         observed = coordinator.observation("stamina", now=now)
         # Dashboard values are for display and can predate an entire combat
@@ -166,8 +181,8 @@ class CombatBurnoutMixin:
         ):
             logger.warning("Combat burnout: stamina or recovery cap unknown, request refresh and retry later")
             coordinator.request("Combat", keys=("stamina",))
-            self.config.task_delay(minute=RESOURCE_REFRESH_RETRY_MINUTES)
-            coordinator.wait("Combat", "stamina", need)
+            self.task_config.task_delay(minute=RESOURCE_REFRESH_RETRY_MINUTES)
+            coordinator.wait("Combat", "stamina", base_need)
             return True
 
         value = observed["value"]
@@ -178,15 +193,15 @@ class CombatBurnoutMixin:
             # Stockpiled stamina can afford the batch even above a small or
             # unknown natural cap. Check the fresh amount before cap limits.
             logger.info("Combat burnout: stamina already sufficient, run again shortly")
-            self.config.task_delay(minute=self.COMBAT_BURNOUT_RECHECK_MINUTES)
+            self.task_config.task_delay(minute=self.COMBAT_BURNOUT_RECHECK_MINUTES)
             return True
 
-        if self._uses_server_repeat_combat() and need > capacity:
+        if (self._uses_server_repeat_combat() or reserve) and need > capacity:
             # A low-level natural cap cannot form a server-repeat unit. Keep
             # the real 80-point gate for external gifts instead of waking on
             # a full but still unaffordable bar over and over.
-            self.config.task_delay(server_update=True)
-            coordinator.wait("Combat", "stamina", need)
+            self.task_config.task_delay(server_update=True)
+            coordinator.wait("Combat", "stamina", base_need)
             return True
 
         # Natural regeneration can never exceed the cap, so a batch larger
@@ -197,10 +212,10 @@ class CombatBurnoutMixin:
 
         if target <= now:
             logger.info("Combat burnout: stamina already sufficient, run again shortly")
-            self.config.task_delay(minute=self.COMBAT_BURNOUT_RECHECK_MINUTES)
+            self.task_config.task_delay(minute=self.COMBAT_BURNOUT_RECHECK_MINUTES)
             return True
 
         logger.info(f"Combat burnout: stamina {value} -> {need}, wait until {target}")
-        self.config.task_delay(target=target)
-        coordinator.wait("Combat", "stamina", need)
+        self.task_config.task_delay(target=target)
+        coordinator.wait("Combat", "stamina", base_need)
         return True

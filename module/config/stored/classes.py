@@ -3,7 +3,11 @@ from functools import cached_property as functools_cached_property
 
 from module.base.decorator import cached_property
 from module.config.deep import deep_get
-from module.config.utils import DEFAULT_TIME, get_server_last_monday_update, get_server_last_update
+from module.config.utils import (
+    DEFAULT_TIME,
+    get_server_last_monday_update,
+    get_server_last_update,
+)
 
 
 def now():
@@ -179,7 +183,7 @@ class StoredCounter(StoredBase):
         return stored
 
 
-class StoredNaturalRecoverCounter(StoredCounter):
+class NaturalRecovery:
     """
     Counter that recovers 1 point every RECOVER_SECONDS by natural regeneration.
 
@@ -250,6 +254,10 @@ class StoredNaturalRecoverCounter(StoredCounter):
             wait -= (current - record).total_seconds() % self.RECOVER_SECONDS
             wait = max(wait, 0)
         return (current + timedelta(seconds=wait)).replace(microsecond=0)
+
+
+class StoredNaturalRecoverCounter(NaturalRecovery, StoredCounter):
+    pass
 
 
 class StoredStamina(StoredNaturalRecoverCounter):

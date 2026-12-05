@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "source": "../../../tests/fixtures/automaton_tower/cn/MuMu-20261115-222020-688.png",
+  "suite": "automaton_tower_cn",
+  "case": "mumu-20261115-222020-688",
+  "items": [
+    {
+      "name": "AUTOMATON_TOWER_SPEED_2X",
+      "namespace": "cn",
+      "module": "automaton_tower",
+      "box": [
+        1046,
+        8,
+        1088,
+        54
+      ],
+      "kind": "base",
+      "frame": 2
+    }
+  ]
+}

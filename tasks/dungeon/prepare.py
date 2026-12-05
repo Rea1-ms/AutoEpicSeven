@@ -1,4 +1,5 @@
 from module.base.timer import Timer
+from module.config_alasio.task_config import TaskConfigMixin
 from module.logger import logger
 from module.ocr.ocr import Digit, DigitCounter
 from tasks.dungeon.assets.assets_dungeon_fast_combat import (
@@ -37,7 +38,7 @@ class CombatPrepareCounter(DigitCounter):
         return super().after_process(result)
 
 
-class CombatPrepare:
+class CombatPrepare(TaskConfigMixin):
     COMBAT_COUNT_TIMEOUT_SECONDS = 18
     COMBAT_FAST_ENABLE_TIMEOUT_SECONDS = 3
     COMBAT_COUNT_CLICK_INTERVAL_SECONDS = 0.8
@@ -56,7 +57,7 @@ class CombatPrepare:
 
     def _combat_fast_count(self) -> int:
         return self._sanitize_combat_count(
-            getattr(self.config, "Combat_FastCombatCount", self.COMBAT_DEFAULT_FAST_COUNT),
+            getattr(self.task_config.Combat, "FastCombatCount", self.COMBAT_DEFAULT_FAST_COUNT),
             default=self.COMBAT_DEFAULT_FAST_COUNT,
             max_value=self.COMBAT_MAX_FAST_COUNT,
             name="FastCombatCount",

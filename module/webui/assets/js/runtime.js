@@ -68,6 +68,7 @@
         hostOrigin = event.origin;
         hostSeen = Date.now();
         hostSupported = data.notificationSupported;
+        if (typeof data.windowFocused === 'boolean') win.aesLog?.setHostFocused(data.windowFocused);
         if (currentProgress && !closed) sendProgress(currentProgress);
         renderControls();
     }
@@ -94,12 +95,11 @@
             if (!status) {
                 status = doc.createElement('div');
                 status.setAttribute('data-aes-notification-status', '');
-                status.style.cssText = 'font-size:.85rem;margin:.5rem 0;opacity:.8';
                 container.appendChild(status);
                 if (!desktop) {
                     const button = doc.createElement('button');
                     button.setAttribute('type', 'button');
-                    button.className = 'btn btn-secondary';
+                    button.className = 'btn btn-secondary btn-sm';
                     button.setAttribute('data-aes-notification-enable', '');
                     button.textContent = text('启用系统通知', 'Enable system notifications');
                     button.addEventListener('click', enableNotifications);
@@ -133,19 +133,45 @@
         }
     }
 
+    function reportedCounts(progress) {
+        if (!progress.task_detail?.standalone) return [progress.completed, progress.total];
+        const metrics = Object.values(progress.task_detail.metrics);
+        if (metrics.length !== 1 || !metrics[0][1]) return [0, null];
+        const [current, total] = metrics[0];
+        return [Math.min(current, total), total];
+    }
+
     function sendProgress(progress) {
+        const [completed, total] = reportedCounts(progress);
         sendHost({type: 'progress', progress: {
             config_name: progress.config_name, state: progress.state,
-            completed: progress.completed, total: progress.total, task: progress.task,
+            completed, total, task: progress.task,
         }});
+    }
+
+    const metricText = {
+        battles: count => text(`已结算 ${count} 场`, `${count} battles settled`),
+        summons: count => text(`已召唤 ${count} 抽`, `${count} summons`),
+        deposits: count => text(`保管箱已存 ${count} 格`, `${count} deposit slots filled`),
+        purifies_remaining: count => text(`还可净化 ${count} 次`, `${count} purifications remaining`),
+        floor: count => text(`第 ${count} 层`, `Floor ${count}`),
+        stages: count => text(`已完成 ${count} 个剧情节点`, `${count} story nodes completed`),
+        runs: count => text(`已结算 ${count} 轮`, `${count} runs settled`),
+        points: count => text(`已消耗 ${count} 点`, `${count} points spent`),
+        refreshes: count => text(`已刷新 ${count} 次`, `${count} refreshes`),
+        covenant: count => text(`圣约书签购买 ${count} 次`, `${count} Covenant Bookmark purchases`),
+        mystic: count => text(`神秘奖牌购买 ${count} 次`, `${count} Mystic Medal purchases`),
+    };
+
+    function percentOf(current, total) {
+        return Math.floor(100 * Math.min(current, total) / total);
     }
 
     function renderProgress(progress) {
         const active = progress.state === 'running';
-        const known = Number.isFinite(progress.total) && progress.total > 0
-            && Number.isFinite(progress.completed) && progress.completed >= 0;
-        const completed = known ? Math.min(progress.completed, progress.total) : 0;
-        const percent = known ? Math.floor(100 * completed / progress.total) : null;
+        const [current, total] = reportedCounts(progress);
+        const known = Number.isFinite(total) && total > 0 && Number.isFinite(current) && current >= 0;
+        const percent = known ? percentOf(current, total) : null;
         const running = text('运行中', 'Running');
         doc.title = active ? (known ? `[${percent}%] ` : `[${running}] `) + originalTitle : originalTitle;
         const parent = doc.getElementById('pywebio-scope-header_title');
@@ -154,14 +180,30 @@
             if (!status) {
                 status = doc.createElement('div');
                 status.id = 'aes-runtime-progress';
-                status.style.cssText = 'font-size:.75rem;text-align:center;opacity:.8;max-width:32rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
+                status.style.cssText = 'font-size:.75rem;text-align:center;opacity:.8;max-width:32rem';
                 status.setAttribute('role', 'status');
                 parent.appendChild(status);
             }
             const stateText = {waiting: text('等待调度', 'Waiting'), error: text('执行中断', 'Interrupted'),
+                stopped: progress.task_detail?.standalone ? text('已停止', 'Stopped') : '',
                 completed: text('本轮执行结束', 'Current run finished')}[progress.state] || '';
-            const count = known ? text(`已处理 ${completed}/${progress.total} 项任务`, `${completed}/${progress.total} tasks processed`) : running;
-            status.textContent = active ? count + (progress.task_label ? ` · ${progress.task_label}` : '') : stateText;
+            const details = [];
+            if (active || progress.task_detail?.standalone) {
+                for (const [key, [value, limit]] of Object.entries(progress.task_detail?.metrics ?? {})) {
+                    if (!Object.hasOwn(metricText, key)) continue;
+                    const count = limit > 0 ? `${value}/${limit}` : value;
+                    const percentLabel = limit > 0 ? ` (${percentOf(value, limit)}%)` : '';
+                    details.push(metricText[key](count) + percentLabel);
+                }
+            }
+            const standalone = progress.task_detail?.standalone;
+            const batchCount = known
+                ? text(`已处理 ${Math.min(current, total)}/${total} 项任务`, `${Math.min(current, total)}/${total} tasks processed`)
+                : running;
+            const showTask = active || standalone;
+            const statusText = active ? (standalone ? '' : batchCount) : stateText;
+            status.textContent = [statusText, showTask ? progress.task_label : '', ...details]
+                .filter(Boolean).join(' · ') || (active ? running : '');
             status.hidden = !status.textContent;
         }
     }

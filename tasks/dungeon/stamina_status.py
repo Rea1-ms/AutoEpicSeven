@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 
 from module.base.timer import Timer
+from module.config_alasio.task_config import TaskConfigMixin
 from module.logger import logger
 from tasks.base.assets.assets_base_popup import AD_BUFF_X_CLOSE
 from tasks.base.resource_bar import (
@@ -42,7 +43,7 @@ class PetRepeatResourceInspectResult:
     icon_matches: list[str]
 
 
-class CombatStaminaStatusMixin:
+class CombatStaminaStatusMixin(TaskConfigMixin):
     def _ocr_pet_repeat_resources(self) -> PetRepeatResourceInspectResult:
         """Read four fixed resource fields from the pet-repeat panel."""
         icon_matches = []
@@ -134,7 +135,7 @@ class CombatStaminaStatusMixin:
                     if inspected.values is not None:
                         from tasks.base.resource_scheduling import ResourceCoordinator
 
-                        ResourceCoordinator(self.config).observe(inspected.values, "pet_repeat")
+                        ResourceCoordinator(self.task_config).observe(inspected.values, "pet_repeat")
                         parsed = inspected.values
                         close_pending = True
                     elif ocr_timeout.started() and ocr_timeout.reached():

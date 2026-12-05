@@ -20,6 +20,7 @@ DevicePage:
             group: Error,
             args: [HandleError, SaveError, ScreenshotLength],
           }
+        - { task: Alas, group: Notifications, args: [SystemNotification] }
     - info: RuntimeOptimization
       groups:
         - {

@@ -3,11 +3,16 @@ from datetime import datetime, timedelta
 import module.config.server as server
 from module.base.button import ButtonWrapper, ClickButton
 from module.base.timer import Timer
+from module.config_alasio.task_config import TaskConfigMixin
 from module.exception import RequestHumanTakeover
 from module.logger import logger
 from module.ocr.ocr import Digit, DigitCounter, Duration
 from tasks.base.assets.assets_base_page import BACK
-from tasks.base.assets.assets_base_popup import AD_BUFF_X_CLOSE, POPUP_CONFIRM, TOUCH_TO_CLOSE
+from tasks.base.assets.assets_base_popup import (
+    AD_BUFF_X_CLOSE,
+    POPUP_CONFIRM,
+    TOUCH_TO_CLOSE,
+)
 from tasks.base.page import Page
 from tasks.base.resource_bar import (
     RESOURCE_KIND_INT,
@@ -74,7 +79,7 @@ from tasks.dungeon.assets.assets_dungeon_repeat_settlement import (
 )
 from tasks.dungeon.burnout import SERVER_REPEAT_LEIF_STAMINA
 from tasks.dungeon.repeat_progress import read_repeat_combat_progress
-
+from tasks.knights.world_boss_resources import world_boss_stamina_reserve
 
 SERVER_REPEAT_RESOURCE_SPECS = {
     "stamina": ResourceBarSpec(key="stamina", kind=RESOURCE_KIND_INT),
@@ -143,7 +148,7 @@ class RepeatCombatCounter(DigitCounter):
         return super().after_process(result)
 
 
-class CombatRepeatMixin:
+class CombatRepeatMixin(TaskConfigMixin):
     REPEAT_MENU_TIMEOUT_SECONDS = 30
     REPEAT_SETTING_COLOR_THRESHOLD = 12
     REPEAT_AVAILABILITY_COLOR_THRESHOLD = 8
@@ -170,7 +175,7 @@ class CombatRepeatMixin:
         return 1
 
     def _repeat_combat_leif_count(self) -> int:
-        value = getattr(self.config, "Combat_RepeatCombatLeifCount", 1)
+        value = getattr(self.task_config.Combat, "RepeatCombatLeifCount", 1)
         count = self._sanitize_combat_count(
             value,
             default=1,
@@ -187,7 +192,7 @@ class CombatRepeatMixin:
     def _repeat_prioritize_stamina(self) -> bool:
         if self._uses_server_repeat_combat() and self._combat_burnout_enabled() and self._repeat_leif_step() == 1:
             return True
-        return bool(getattr(self.config, "Combat_RepeatCombatPrioritizeStamina", True))
+        return bool(getattr(self.task_config.Combat, "RepeatCombatPrioritizeStamina", True))
 
     def _repeat_owned_resource_label(self) -> str:
         if self._dungeon_domain() == "Hunt" and self._combat_grade() == "Dimensional":
@@ -197,6 +202,9 @@ class CombatRepeatMixin:
     def _server_repeat_target_leif_count(self, stamina: int | None) -> int:
         if self._combat_burnout_enabled() and self._repeat_leif_step() == 1 and stamina is not None:
             return calculate_server_repeat_leif_count(stamina)
+        if (self._repeat_leif_step() == 1 and self._repeat_prioritize_stamina()
+                and world_boss_stamina_reserve(self.config) and stamina is not None):
+            return min(self._repeat_combat_leif_count(), calculate_server_repeat_leif_count(stamina))
         return self._repeat_combat_leif_count()
 
     def _server_repeat_stamina_budget(
@@ -216,7 +224,7 @@ class CombatRepeatMixin:
         )
 
     def _repeat_gear_mode(self) -> str:
-        value = str(getattr(self.config, "Combat_RepeatCombatGearMode", "Extract"))
+        value = str(getattr(self.task_config.Combat, "RepeatCombatGearMode", "Extract"))
         if value not in ("Sell", "Extract"):
             logger.warning(
                 f"Combat: invalid RepeatCombatGearMode={value}, fallback to Extract"
@@ -234,7 +242,7 @@ class CombatRepeatMixin:
         return self._repeat_setting_int("RepeatCombatLegendarySpeed", 4)
 
     def _repeat_setting_int(self, name: str, default: int) -> int:
-        value = getattr(self.config, f"Combat_{name}", default)
+        value = getattr(self.task_config.Combat, name, default)
         try:
             return int(value)
         except (TypeError, ValueError):
@@ -687,7 +695,7 @@ class CombatRepeatMixin:
 
             if stage == "hero_filter":
                 enabled = bool(
-                    getattr(self.config, "Combat_RepeatCombatHeroSpeedFilter", True)
+                    getattr(self.task_config.Combat, "RepeatCombatHeroSpeedFilter", True)
                 )
                 if self._ensure_repeat_toggle(
                     enabled,
@@ -711,7 +719,7 @@ class CombatRepeatMixin:
             if stage == "legendary_filter":
                 enabled = bool(
                     getattr(
-                        self.config, "Combat_RepeatCombatLegendarySpeedFilter", True
+                        self.task_config.Combat, "RepeatCombatLegendarySpeedFilter", True
                     )
                 )
                 if self._ensure_repeat_toggle(
@@ -736,7 +744,7 @@ class CombatRepeatMixin:
             if stage == "flat_main_stat":
                 enabled = bool(
                     getattr(
-                        self.config, "Combat_RepeatCombatFlatMainStatExceptSpeed", True
+                        self.task_config.Combat, "RepeatCombatFlatMainStatExceptSpeed", True
                     )
                 )
                 if self._ensure_repeat_toggle(
@@ -751,8 +759,8 @@ class CombatRepeatMixin:
             if stage == "otherworld_legendary":
                 enabled = bool(
                     getattr(
-                        self.config,
-                        "Combat_RepeatCombatExcludeOtherworldLegendary",
+                        self.task_config.Combat,
+                        "RepeatCombatExcludeOtherworldLegendary",
                         False,
                     )
                 )
@@ -804,7 +812,7 @@ class CombatRepeatMixin:
                     # Preparation is read-only with respect to currencies.
                     # Only this potentially consuming action invalidates the
                     # snapshot, before dispatch so interrupted runs stay safe.
-                    ResourceCoordinator(self.config).invalidate("stamina", "leif")
+                    ResourceCoordinator(self.task_config).invalidate("stamina", "leif")
                     self.device.click(REPEAT_START)
                     logger.info("Combat: request server repeat combat")
                     start_clicked = True
@@ -814,7 +822,7 @@ class CombatRepeatMixin:
             if self.appear(POPUP_CONFIRM, interval=1):
                 # A resumed invocation may begin at the confirmation dialog
                 # without seeing its original start click in this process.
-                ResourceCoordinator(self.config).invalidate("stamina", "leif")
+                ResourceCoordinator(self.task_config).invalidate("stamina", "leif")
                 self.device.click(POPUP_CONFIRM)
                 logger.info("Combat: confirm server repeat combat")
                 start_clicked = True
@@ -1108,13 +1116,13 @@ class CombatRepeatMixin:
 
     def _delay_running_repeat_combat(self) -> None:
         if not self._uses_server_repeat_combat():
-            self.config.task_delay(minute=self.COMBAT_BACKGROUND_CHECK_MINUTES)
+            self.task_config.task_delay(minute=self.COMBAT_BACKGROUND_CHECK_MINUTES)
             return
 
         target = self._repeat_combat_future_finish()
         if target is not None:
             logger.attr("CombatRepeatExpectedFinishAt", target)
-            self.config.task_delay(target=target)
+            self.task_config.task_delay(target=target)
             return
 
-        self.config.task_delay(minute=self.COMBAT_BACKGROUND_CHECK_MINUTES)
+        self.task_config.task_delay(minute=self.COMBAT_BACKGROUND_CHECK_MINUTES)

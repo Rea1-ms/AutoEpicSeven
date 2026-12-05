@@ -1,0 +1,96 @@
+zh-CN:
+  tower: 月塔装置方案
+  help: 按账号保存，下次启动月塔时使用。
+  legacy: 始终选第一张装置
+  select: 选择方案
+  activate: 使用所选方案
+  import: 导入并使用方案
+  export: 导出所选方案
+  edit: 复制并编辑
+  save: 保存副本并使用
+  choose: 请先选择一个装置方案。
+  refill: 行动力不足时使用叶子补充（国际服简中）
+  reserve: 至少保留的叶子数量
+  debug: 记录装置调试截图
+  unavailable: 无法读取
+  invalid: 无法完成操作，请检查输入和本地文件。
+  community: 国服社区授权
+  community_help: 此处读取本账号已有的本地授权文件。打开官网可登录社区，网页版登录不会更新此文件。
+  community_link: 打开官方社区
+  missing: 未找到本地授权文件。
+  valid: 本地授权信息可用。
+  expired: 本地授权已过期。
+  expires: '到期时间（UTC） {0}'
+  refresh: 刷新状态
+en-US:
+  tower: Automaton Tower device profiles
+  help: These settings apply to this account on its next tower run.
+  legacy: Always choose the first device
+  select: Device profile
+  activate: Use selected profile
+  import: Import and use profile
+  export: Export selected profile
+  edit: Edit a copy
+  save: Save and use copy
+  choose: Select a device profile first.
+  refill: Use leifs to refill energy (Global, Simplified Chinese)
+  reserve: Minimum leifs to keep
+  debug: Save device selection screenshots
+  unavailable: Unavailable
+  invalid: Could not complete this action. Check your input and local files.
+  community: CN community authorization
+  community_help: Status comes from this account’s existing local authorization file. Signing in to the official website does not update that file.
+  community_link: Open official community
+  missing: No local authorization file found.
+  valid: Local authorization is available.
+  expired: Local authorization has expired.
+  expires: 'Expires (UTC) {0}'
+  refresh: Refresh status
+ja-JP:
+  tower: オートマトンタワーの装置設定
+  help: このアカウントに保存し、次回のタワー開始時に使用します。
+  legacy: 常に最初の装置を選ぶ
+  select: 装置設定を選択
+  activate: 選択した設定を使う
+  import: 設定を読み込んで使用
+  export: 選択した設定を書き出す
+  edit: コピーを編集
+  save: コピーを保存して使用
+  choose: 先に装置設定を選択してください。
+  refill: 行動力が不足したら生命の葉で補充（グローバル版・簡体字）
+  reserve: 残しておく生命の葉の数
+  debug: 装置選択のスクリーンショットを記録
+  unavailable: 読み込み不可
+  invalid: 操作できませんでした。入力内容とローカルファイルを確認してください。
+  community: 中国サーバーのコミュニティ認証
+  community_help: このアカウントのローカル認証ファイルの状態を表示します。公式サイトにログインしてもこのファイルは更新されません。
+  community_link: 公式コミュニティを開く
+  missing: ローカル認証ファイルがありません。
+  valid: ローカル認証情報は有効です。
+  expired: ローカル認証の期限が切れています。
+  expires: '有効期限（UTC） {0}'
+  refresh: 状態を更新
+zh-TW:
+  tower: 月塔裝置方案
+  help: 依帳號儲存，下次啟動月塔時使用。
+  legacy: 一律選擇第一張裝置
+  select: 選擇方案
+  activate: 使用所選方案
+  import: 匯入並使用方案
+  export: 匯出所選方案
+  edit: 複製並編輯
+  save: 儲存副本並使用
+  choose: 請先選擇一個裝置方案。
+  refill: 行動力不足時使用葉子補充（國際服簡中）
+  reserve: 至少保留的葉子數量
+  debug: 記錄裝置偵錯截圖
+  unavailable: 無法讀取
+  invalid: 無法完成操作，請檢查輸入與本機檔案。
+  community: 國服社群授權
+  community_help: 此處讀取本帳號現有的本機授權檔案。開啟官網可登入社群，網頁登入不會更新此檔案。
+  community_link: 開啟官方社群
+  missing: 找不到本機授權檔案。
+  valid: 本機授權資訊可用。
+  expired: 本機授權已過期。
+  expires: '到期時間（UTC） {0}'
+  refresh: 重新整理狀態

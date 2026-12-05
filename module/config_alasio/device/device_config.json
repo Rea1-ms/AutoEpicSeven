@@ -23,15 +23,14 @@
         "task": "Device",
         "group": "EmulatorInfo",
         "arg": "Name",
-        "dt": "textarea",
-        "value": "",
-        "layout": "vert"
+        "dt": "input",
+        "value": ""
       },
       "Path": {
         "task": "Device",
         "group": "EmulatorInfo",
         "arg": "Path",
-        "dt": "textarea",
+        "dt": "input-line",
         "value": "",
         "layout": "vert"
       }
@@ -115,6 +114,15 @@
         "arg": "ScreenshotLength",
         "dt": "input-int",
         "value": 1
+      }
+    },
+    "Notifications": {
+      "SystemNotification": {
+        "task": "Alas",
+        "group": "Notifications",
+        "arg": "SystemNotification",
+        "dt": "checkbox",
+        "value": false
       }
     }
   },

@@ -1,4 +1,6 @@
 from module.base.timer import Timer
+from module.config_alasio.task_config import TaskConfigMixin
+from module.execution_progress import report_task_progress
 from module.logger import logger
 from module.ocr.ocr import DigitCounter
 from tasks.arena.assets.assets_arena import (
@@ -28,7 +30,7 @@ class OcrFastBattleTimes(DigitCounter):
         return result
 
 
-class ArenaNpcCombatMixin:
+class ArenaNpcCombatMixin(TaskConfigMixin):
     ARENA_NPC_ROUND_TIMEOUT_SECONDS = 90
     ARENA_NPC_CHALLENGE_LUMA_SIMILARITY = 0.8
     ARENA_NPC_CHALLENGE_COLOR_THRESHOLD = 30
@@ -550,13 +552,13 @@ class ArenaNpcCombatMixin:
 
         self._arena_npc_completed_rounds = 0
         self._arena_daily_stop_reason = None
-        self._arena_daily_budget = DailyBudget(
-            self.config, "Arena", {"arena": getattr(self.config, "Arena_NPCCombatCount", 5)}
-        )
+        config = self.task_config
+        raw_count = getattr(config.Arena, "NPCCombatCount", 5)
+        self._arena_daily_budget = DailyBudget(config, "Arena", {"arena": raw_count})
         # Server-managed repeat sessions keep their runtime record active while
         # arena fast battle remains available. Honor the user's setting here;
         # each round checks the actual lock and remaining uses on the prepare page.
-        use_fast_battle = getattr(self.config, "Arena_NPCCombatFastBattle", True)
+        use_fast_battle = getattr(config.Arena, "NPCCombatFastBattle", True)
         # Manual play can invalidate either a positive or zero cached balance.
         # A task starts with a live reading; an unreadable counter cannot make
         # the old estimate current again. The first prepare page checks once
@@ -593,7 +595,6 @@ class ArenaNpcCombatMixin:
                 f"Arena NPC: burnout target={target_count or 'until exhausted'}"
             )
         else:
-            raw_count = getattr(self.config, "Arena_NPCCombatCount", 5)
             try:
                 target_count = max(0, int(raw_count))
             except (TypeError, ValueError):
@@ -606,6 +607,15 @@ class ArenaNpcCombatMixin:
 
         if self._arena_daily_budget.active:
             target_count = daily_target
+
+        progress_completed = 0
+        progress_total = target_count
+        if self._arena_daily_budget.active and not decision.extra:
+            # A runnable daily batch has no unresolved reservation. The used
+            # allowance therefore represents rounds already confirmed today.
+            progress_total = self._arena_daily_budget.limits["arena"]
+            progress_completed = progress_total - self._arena_daily_budget.remaining("arena")
+        report_task_progress("Arena", battles=(progress_completed, progress_total))
 
         logger.info(
             f"Arena NPC: target={target_count or 'until exhausted'}, fast_battle={use_fast_battle}"
@@ -627,6 +637,7 @@ class ArenaNpcCombatMixin:
                 completed += 1
                 self._arena_npc_completed_rounds = completed
                 self._consume_stored_arena_flags(1)
+                report_task_progress("Arena", battles=(progress_completed + completed, progress_total))
                 logger.info(f"Arena NPC round finished: {completed}/{target_count}")
                 flag_status = self._stored_arena_flag_status()
                 if (

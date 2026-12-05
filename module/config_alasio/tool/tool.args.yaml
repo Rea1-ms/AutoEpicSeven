@@ -1,5 +1,7 @@
 CombatFarm: null
 
+AutomatonTower: null
+
 CommunityAuth:
   args:
     CredentialsFile:

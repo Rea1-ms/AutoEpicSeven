@@ -218,35 +218,32 @@ if ($LASTEXITCODE -ne 0) {
     throw "uv pip sync failed. Partial outputs were kept in: $OutputRoot"
 }
 
-$frontendPackageRoot = Join-Path $toolkitPath "Lib\site-packages\frontend"
-$frontendDestination = Join-Path $frontendPackageRoot "build"
-New-Item -ItemType Directory -Path $frontendPackageRoot -Force | Out-Null
-Write-Host "Copying the Alasio frontend build"
-Copy-Item -LiteralPath $frontendSource -Destination $frontendDestination -Recurse
+$deployData = Join-Path $toolkitPath "Lib\site-packages\alasio\deploy_data"
+$frontendDestination = Join-Path $deployData "frontend"
+Write-Host "Installing and verifying the Alasio frontend"
+& $releasePython -I (Join-Path $releasePath "deploy\Windows\build_release_assets.py") $frontendSource $alasioCommit
+if ($LASTEXITCODE -ne 0) {
+    throw "The portable Alasio backend could not serve the supplied frontend."
+}
 
 $webAppDestination = Join-Path $toolkitPath "WebApp"
 Write-Host "Copying the Alasio desktop build"
 Copy-Item -LiteralPath $webAppSource -Destination $webAppDestination -Recurse
-
-$manifestPath = Join-Path $releasePath "release-manifest.json"
-[ordered]@{
-    SchemaVersion = 2
-    ProjectCommit = $projectCommit
-    AlasioCommit = $alasioCommit
-    PythonVersion = $pythonVersion
-    Architecture = $pythonInfo.architecture
-    WebAppSHA256 = (Get-FileHash -LiteralPath (Join-Path $webAppDestination "Alasio.exe") -Algorithm SHA256).Hash
-} | ConvertTo-Json | Set-Content -LiteralPath $manifestPath -Encoding utf8NoBOM
+$bundledWebApp = New-Item -ItemType Directory -Path (Join-Path $deployData "webapp") -Force
+Copy-Item -LiteralPath $webAppAsar -Destination (Join-Path $bundledWebApp.FullName "app.asar") -Force
 
 $requiredReleaseFiles = @(
     "gui.py",
-    "release-manifest.json",
+    "module\config\_index\mod_entry.yaml",
+    "module\config_alasio\_index\mod_entry.py",
     "config\deploy.template.yaml",
     "config\deploy.template-cn.yaml",
     "toolkit\python.exe",
     "toolkit\uv.exe",
     "toolkit\Lib\site-packages\adbutils\binaries\adb.exe",
-    "toolkit\Lib\site-packages\frontend\build\index.html",
+    "toolkit\Lib\site-packages\alasio\deploy_data\frontend\index.html",
+    "toolkit\Lib\site-packages\alasio\deploy_data\frontend-manifest.pack",
+    "toolkit\Lib\site-packages\alasio\deploy_data\webapp\app.asar",
     "toolkit\WebApp\Alasio.exe",
     "toolkit\WebApp\resources\app.asar"
 )
@@ -272,7 +269,7 @@ finally {
 }
 
 $manifest = [ordered]@{
-    schema_version = 2
+    schema_version = 3
     project = "AutoEpicSeven"
     project_commit = $projectCommit
     alasio_commit = $alasioCommit
@@ -284,6 +281,7 @@ $manifest = [ordered]@{
     requirements_sha256 = (Get-FileHash -LiteralPath $requirementsPath -Algorithm SHA256).Hash.ToLowerInvariant()
     uv_lock_sha256 = (Get-FileHash -LiteralPath (Join-Path $releasePath "uv.lock") -Algorithm SHA256).Hash.ToLowerInvariant()
     frontend_tree_sha256 = Get-DirectoryTreeHash $frontendDestination
+    frontend_manifest_sha256 = (Get-FileHash -LiteralPath (Join-Path $deployData "frontend-manifest.pack") -Algorithm SHA256).Hash.ToLowerInvariant()
     webapp_executable_sha256 = (Get-FileHash -LiteralPath (Join-Path $webAppDestination "Alasio.exe") -Algorithm SHA256).Hash.ToLowerInvariant()
     webapp_asar_sha256 = (Get-FileHash -LiteralPath (Join-Path $webAppDestination "resources\app.asar") -Algorithm SHA256).Hash.ToLowerInvariant()
 }

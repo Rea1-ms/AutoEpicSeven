@@ -5,6 +5,7 @@ from dataclasses import asdict
 
 from module.base.timer import Timer
 from module.config.utils import get_server_last_update
+from module.config_alasio.dashboard_storage import dashboard_item
 from module.logger import logger
 from module.ocr.ocr import Digit
 from tasks.base.page import page_main
@@ -15,7 +16,7 @@ from tasks.mission_reward.assets.assets_mission_reward_ocr import OCR_MISSION_PO
 from tasks.mission_reward.current import CurrentMissionReward
 from tasks.mission_reward.daily import DailyMissionMixin
 from tasks.mission_reward.planning import acknowledge_daily_review
-from tasks.mission_reward.scheduling import DAILY_PLAN_PATH, daily_snapshot_context
+from tasks.mission_reward.scheduling import daily_snapshot_context
 
 
 class DailyPointsOcr(Digit):
@@ -105,11 +106,12 @@ class DailyMissionReward(DailyMissionMixin, CurrentMissionReward):
 
             Login(self.config, device=self.device).app_start()
 
-        context = daily_snapshot_context(self.config)
-        day = get_server_last_update(self.config.Scheduler_ServerUpdate).isoformat()
+        config = self.task_config
+        context = daily_snapshot_context(config)
+        day = get_server_last_update(config.server_update).isoformat()
         # Invalidate before touching the UI. A crash, reset or unreadable list
         # must not leave an older complete/partial plan eligible for scheduling.
-        self.config.cross_set(DAILY_PLAN_PATH, {})
+        config.set_json("MissionReward", "DailyPlan", {})
         self._enter_mission_reward(skip_first_screenshot=False)
         points = self._read_daily_points()
         rewards_claimed, clicked = self._claim_daily_rewards_verified()
@@ -119,9 +121,9 @@ class DailyMissionReward(DailyMissionMixin, CurrentMissionReward):
             if points is not None and points < 100:
                 missions = self._scan_daily_missions(skip_first_screenshot=True)
 
-        current_day = get_server_last_update(self.config.Scheduler_ServerUpdate).isoformat()
+        current_day = get_server_last_update(config.server_update).isoformat()
         valid = (points is not None and day == current_day
-                 and context == daily_snapshot_context(self.config))
+                 and context == daily_snapshot_context(config))
         plan = {}
         if valid:
             plan = {
@@ -131,23 +133,23 @@ class DailyMissionReward(DailyMissionMixin, CurrentMissionReward):
                 "rewards_claimed": rewards_claimed,
                 "missions": [asdict(mission) for mission in missions] if missions is not None else [],
             }
-        with self.config.multi_set():
-            self.config.cross_set(DAILY_PLAN_PATH, plan)
+        with config.batch_set():
+            config.set_json("MissionReward", "DailyPlan", plan)
             if valid:
-                self.config.stored.DailyActivity.set(points)
+                dashboard_item(config, "DailyActivity").set(points)
 
         self.ui_goto(page_main, skip_first_screenshot=True)
         if clicked and rewards_claimed:
-            self.config.task_call("DataUpdate", force_call=False)
+            config.task_call("DataUpdate", force_call=False)
 
         if valid and rewards_claimed and (points >= 100 or missions is not None):
-            acknowledge_daily_review(self.config)
+            acknowledge_daily_review(config)
             if points >= 100:
                 logger.info("Daily goal complete: 100 activity and all available rewards claimed")
             else:
                 logger.info(f"Daily activity {points}/100; prioritize enabled tasks when due")
-            self.config.task_delay(server_update=True)
+            config.task_delay(server_update=True)
             return True
         logger.warning("Daily observation incomplete; retry without dispatching an old plan")
-        self.config.task_delay(minute=self.DAILY_RETRY_MINUTES)
+        config.task_delay(minute=self.DAILY_RETRY_MINUTES)
         return False

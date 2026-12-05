@@ -1,3 +1,4 @@
+from module.config_alasio.dashboard_storage import dashboard_item
 from module.game_info.context import level_cap
 from module.logger import logger
 from module.ocr.ocr import Digit, DigitCounter
@@ -40,6 +41,7 @@ class E7DigitCounter(DigitCounter):
 
 
 class DataUpdate(ArenaEntryMixin, ArenaDashboardMixin, UI):
+    TASK_NAME = "DataUpdate"
     DATAUPDATE_COMBAT_RESOURCE_BAR_TIMEOUT_SECONDS = 1
     DATAUPDATE_COMBAT_RESOURCE_BAR_TIMEOUT_COUNT = 2
 
@@ -62,7 +64,7 @@ class DataUpdate(ArenaEntryMixin, ArenaDashboardMixin, UI):
 
         updated = False
         if total > 0:
-            self.config.stored.EquipmentInventory.set(current, total)
+            dashboard_item(self.task_config, 'EquipmentInventory').set(current, total)
             updated = True
 
         self.ui_goto(page_main, skip_first_screenshot=True)
@@ -77,7 +79,8 @@ class DataUpdate(ArenaEntryMixin, ArenaDashboardMixin, UI):
         logger.attr("ShadowCommissionLevel", level)
         maximum = level_cap(self.config, "shadow_commission")
         if 0 < level <= maximum:
-            self.config.stored.ShadowCommission.set(level, maximum)
+            config = getattr(self, 'task_config', self.config)
+            dashboard_item(config, 'ShadowCommission').set(level, maximum)
         return level
 
     def _update_combat_status(self, skip_first_screenshot=True) -> bool:
@@ -98,7 +101,7 @@ class DataUpdate(ArenaEntryMixin, ArenaDashboardMixin, UI):
         return updated
 
     def _update_arena_status(self, skip_first_screenshot=True) -> bool:
-        if not self.config.is_task_enabled("Arena"):
+        if not self.task_config.is_task_enabled("Arena"):
             logger.info("DataUpdate: arena task disabled, skip arena snapshot")
             return False
 
@@ -110,7 +113,7 @@ class DataUpdate(ArenaEntryMixin, ArenaDashboardMixin, UI):
 
     def run(self):
         logger.hr("Data Update", level=1)
-        coordinator = ResourceCoordinator(self.config)
+        coordinator = ResourceCoordinator(self.task_config)
         # Login can reach home and satisfy the pending read itself. Preserve
         # why this invocation was queued before login clears that evidence;
         # otherwise a cheap refresh unexpectedly becomes a full page tour.
@@ -138,10 +141,10 @@ class DataUpdate(ArenaEntryMixin, ArenaDashboardMixin, UI):
         self.ui_goto(page_main, skip_first_screenshot=True)
 
         if updated_any:
-            self.config.task_delay(server_update=True)
+            self.task_config.task_delay(server_update=True)
             coordinator.finish_refresh(full=True)
             return True
 
-        self.config.task_delay(success=False)
+        self.task_config.task_delay(success=False)
         coordinator.finish_refresh(full=True)
         return False

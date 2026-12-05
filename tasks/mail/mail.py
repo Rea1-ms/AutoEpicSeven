@@ -9,7 +9,7 @@ Pages:
     out: page_main
 """
 from dataclasses import dataclass
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 import re
 
 import module.config.server as server
@@ -32,6 +32,7 @@ from tasks.mail.assets.assets_mail import (
     OCR_REMAINING_MAIL,
     OCR_REMAINING_TIME,
     POPUP_WINDOW,
+    PREVIEW_LINK_CLOSE,
     RECEIVE,
     RECEIVE_CONFIRM,
     RECEIVE_CONFIRM_LINK,
@@ -106,6 +107,8 @@ class OcrMailRemainingCount(OcrWhiteLetterOnComplexBackground):
 
 
 class Mail(UI):
+    TASK_NAME = 'Mail'
+
     SORT_TIMEOUT_SECONDS = 20
     RECEIVE_FLOW_TIMEOUT_SECONDS = 45
     RECEIVE_DONE_CONFIRM_SECONDS = 1.5
@@ -138,7 +141,7 @@ class Mail(UI):
         return resolve_ocr_lang(self.config)
 
     def _mail_threshold(self) -> str:
-        return getattr(self.config, "Mail_CollectWithin", "1h")
+        return self.task_config.Mail.CollectWithin
 
     @staticmethod
     def _button_available(button) -> bool:
@@ -164,14 +167,14 @@ class Mail(UI):
         return not Mail._button_available(GOTO_LINK)
 
     def _record_remaining_observation(self, normalized_text: str, now: datetime | None = None) -> None:
-        now = (now or datetime.now()).replace(microsecond=0)
-        last_text = getattr(self.config, "Mail_LastRemainingText", "")
-        last_since = getattr(self.config, "Mail_LastRemainingSince", None)
+        now = (now or datetime.now(timezone.utc)).astimezone(timezone.utc).replace(microsecond=0)
+        config = self.task_config
+        last_text = config.Mail.LastRemainingText
+        last_since = config.Mail.LastRemainingSince.astimezone(timezone.utc)
 
         if (
             normalized_text
             and normalized_text == last_text
-            and isinstance(last_since, datetime)
             and now >= last_since
             and now - last_since <= self.SAME_LABEL_RECORD_VALIDITY
         ):
@@ -179,27 +182,25 @@ class Mail(UI):
         else:
             same_since = now
 
-        with self.config.multi_set():
-            self.config.Mail_LastCheckAt = now
-            self.config.Mail_LastRemainingText = normalized_text
-            self.config.Mail_LastRemainingSince = same_since
+        with config.batch_set():
+            config.Mail.LastCheckAt = now
+            config.Mail.LastRemainingText = normalized_text
+            config.Mail.LastRemainingSince = same_since
 
     def _clear_remaining_observation(self) -> None:
-        now = datetime.now().replace(microsecond=0)
-        with self.config.multi_set():
-            self.config.Mail_LastCheckAt = now
-            self.config.Mail_LastRemainingText = ""
-            self.config.Mail_LastRemainingSince = now
+        now = datetime.now(timezone.utc).replace(microsecond=0)
+        config = self.task_config
+        with config.batch_set():
+            config.Mail.LastCheckAt = now
+            config.Mail.LastRemainingText = ""
+            config.Mail.LastRemainingSince = now
 
     def _same_label_age(self, normalized_text: str, now: datetime | None = None) -> timedelta | None:
-        now = (now or datetime.now()).replace(microsecond=0)
-        last_text = getattr(self.config, "Mail_LastRemainingText", "")
-        last_since = getattr(self.config, "Mail_LastRemainingSince", None)
-
-        if normalized_text != last_text:
+        now = (now or datetime.now(timezone.utc)).astimezone(timezone.utc).replace(microsecond=0)
+        mail = self.task_config.Mail
+        if normalized_text != mail.LastRemainingText:
             return None
-        if not isinstance(last_since, datetime):
-            return None
+        last_since = mail.LastRemainingSince.astimezone(timezone.utc)
         if last_since > now:
             return None
         age = now - last_since
@@ -425,7 +426,7 @@ class Mail(UI):
         if not state.valid or state.unlimited:
             return None
 
-        now = datetime.now().replace(microsecond=0)
+        now = datetime.now(timezone.utc).replace(microsecond=0)
         threshold = self._mail_threshold()
 
         def cap_target(target: datetime) -> datetime:
@@ -461,28 +462,24 @@ class Mail(UI):
 
     def _schedule_after_no_receive(self) -> None:
         logger.info("Mail: no RECEIVE button, wait for next server update")
-        self._clear_remaining_observation()
-        self.config.task_delay(server_update=True)
+        with self.task_config.batch_set():
+            self._clear_remaining_observation()
+            self.task_config.task_delay(server_update=True)
 
     def _schedule_after_ineligible(self, state: MailRemainingState) -> None:
-        now = datetime.now().replace(microsecond=0)
+        now = datetime.now(timezone.utc).replace(microsecond=0)
         target = self._predict_next_check_target(state)
-        self._record_remaining_observation(state.normalized_text, now=now)
-
-        if target is None:
-            logger.info("Mail: remaining time not collectible yet, fallback to next server update")
-            self.config.task_delay(server_update=True)
-            return
-
-        logger.info(
-            f"Mail: top mail not within threshold {self._mail_threshold()}, "
-            f"delay to {target} from {state.raw_text}"
-        )
-        self.config.task_delay(target=target)
-
-    def _android_back(self) -> None:
-        logger.info("Mail: send Android back keyevent")
-        self.device.adb_shell(["input", "keyevent", "4"])
+        with self.task_config.batch_set():
+            self._record_remaining_observation(state.normalized_text, now=now)
+            if target is None:
+                logger.info("Mail: remaining time not collectible yet, fallback to next server update")
+                self.task_config.task_delay(server_update=True)
+            else:
+                logger.info(
+                    f"Mail: top mail not within threshold {self._mail_threshold()}, "
+                    f"delay to {target.astimezone()} from {state.raw_text}"
+                )
+                self.task_config.task_delay(target=target)
 
     def _handle_mail_reward_flow(
         self,
@@ -494,9 +491,8 @@ class Mail(UI):
         timeout = Timer(self.RECEIVE_FLOW_TIMEOUT_SECONDS, count=120).start()
         done_confirm = Timer(self.RECEIVE_DONE_CONFIRM_SECONDS, count=4).start()
         popup_idle = Timer(self.RECEIVE_POPUP_IDLE_SECONDS, count=18).start()
-        pending_android_back = False
-        android_back_timer = Timer(1.2, count=3)
-        goto_link_done = False
+        preview_requested = False
+        preview_close_requested = False
 
         while 1:
             if skip_first_screenshot:
@@ -508,13 +504,12 @@ class Mail(UI):
                 logger.warning("Mail: receive reward flow timeout")
                 return False
 
-            if pending_android_back and android_back_timer.reached():
-                self._android_back()
-                pending_android_back = False
-                goto_link_done = True
-                timeout.reset()
-                done_confirm.reset()
-                popup_idle.reset()
+            if preview_requested and self.appear(PREVIEW_LINK_CLOSE):
+                if self.interval_is_reached(PREVIEW_LINK_CLOSE, interval=self.CLICK_INTERVAL_SECONDS):
+                    logger.info("Mail: close preview link")
+                    self.device.click(PREVIEW_LINK_CLOSE)
+                    self.interval_reset(PREVIEW_LINK_CLOSE, interval=self.CLICK_INTERVAL_SECONDS)
+                    preview_close_requested = True
                 continue
 
             normal_confirm_open = self.appear(RECEIVE_CONFIRM, interval=0)
@@ -522,11 +517,16 @@ class Mail(UI):
             if self._button_available(RECEIVE_CONFIRM_LINK):
                 link_confirm_open = self.appear(RECEIVE_CONFIRM_LINK, interval=0)
 
+            if preview_requested and not link_confirm_open:
+                # Loading frames have no close button. Keep waiting for the
+                # browser or the mail popup without clicking through them.
+                continue
+
             popup_open = normal_confirm_open or link_confirm_open or self._mail_popup_open()
             if not popup_open:
                 popup_idle.reset()
 
-            if link_confirm_open and not goto_link_done:
+            if link_confirm_open and not preview_close_requested:
                 if self._skip_goto_link_recognition() or not self._mail_has_link_asset():
                     logger.warning(
                         f"Mail: preview popup requires GOTO_LINK, but asset is unavailable for {server.lang}"
@@ -535,14 +535,19 @@ class Mail(UI):
 
                 if self.appear_then_click(GOTO_LINK, interval=self.CLICK_INTERVAL_SECONDS):
                     logger.info("Mail: open preview link before receive confirm")
-                    pending_android_back = True
-                    android_back_timer.reset()
-                    timeout.reset()
+                    if not preview_requested:
+                        timeout.reset()
+                    preview_requested = True
                     done_confirm.reset()
                     popup_idle.reset()
                     continue
 
-            if link_confirm_open and goto_link_done:
+            if link_confirm_open and preview_close_requested:
+                # The template also matches the disabled button before the
+                # preview opens. Confirm the enabled state before claiming.
+                if not self.match_color(RECEIVE_CONFIRM_LINK, threshold=30):
+                    continue
+                preview_requested = False
                 if self.interval_is_reached(RECEIVE_CONFIRM_LINK, interval=self.CLICK_INTERVAL_SECONDS):
                     logger.info("Mail: confirm link receive popup")
                     self.device.click(RECEIVE_CONFIRM_LINK)
@@ -652,7 +657,7 @@ class Mail(UI):
             if receive_available and self.interval_is_reached(RECEIVE, interval=self.CLICK_INTERVAL_SECONDS):
                 from tasks.base.resource_scheduling import ResourceCoordinator
 
-                ResourceCoordinator(self.config).request("Mail")
+                ResourceCoordinator(self.task_config).request("Mail")
                 logger.info("Mail: click RECEIVE on top mail")
                 self.device.click(RECEIVE)
                 claimed = True
@@ -691,7 +696,7 @@ class Mail(UI):
 
         if not self._ensure_remaining_time_ascending(skip_first_screenshot=True):
             self.ui_goto(page_main, skip_first_screenshot=True)
-            self.config.task_delay(success=False)
+            self.task_config.task_delay(success=False)
             return False
 
         while 1:
@@ -716,6 +721,6 @@ class Mail(UI):
             self._clear_remaining_observation()
             if not self._claim_top_mail(state=state, skip_first_screenshot=True):
                 self.ui_goto(page_main, skip_first_screenshot=True)
-                self.config.task_delay(success=False)
+                self.task_config.task_delay(success=False)
                 return False
             self._clear_click_history_after_claim_progress()

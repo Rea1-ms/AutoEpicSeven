@@ -45,6 +45,11 @@ queue:
     en-US: Mail
     ja-JP: メール
     zh-TW: 郵件
+  RedeemCode:
+    zh-CN: 礼包码兑换
+    en-US: Redeem Gift Codes
+    ja-JP: ギフトコード交換
+    zh-TW: 禮包碼兌換
   CommunityAio:
     zh-CN: 社区 AIO
     en-US: Community AIO
@@ -145,3 +150,8 @@ queue:
     en-US: Story progression
     ja-JP: ストーリー進行
     zh-TW: 劇情推進
+  AutomatonTower:
+    zh-CN: 欧多马顿塔
+    en-US: Automaton Tower
+    ja-JP: オートマトン・タワー
+    zh-TW: 歐多馬頓塔

@@ -71,6 +71,8 @@ PurchasePopupLayout = Literal['unknown', 'single', 'multi']
 
 
 class CurrentStore(FriendshipGiftMixin, UI):
+    TASK_NAME = "Store"
+
     CONFIRM_SIMILARITY = 0.85
     INHERITANCE_SCROLL_START = (1060, 392)
     INHERITANCE_SCROLL_END = (720, 392)
@@ -99,21 +101,21 @@ class CurrentStore(FriendshipGiftMixin, UI):
             ItemPurchasePlan(
                 name='daily_free_item',
                 asset=DAILY_FREE_ITEM,
-                desired_quantity=1 if self.config.StoreDaily_BuyDailyFreeItem else 0,
+                desired_quantity=1 if self.task_config.StoreDaily.BuyDailyFreeItem else 0,
                 direct_click=True,
                 requires_reward_popup=True,
             ),
             ItemPurchasePlan(
                 name='free_mobility_40',
                 asset=MOBILITY_40,
-                desired_quantity=1 if self.config.StoreDaily_BuyFriendshipMobility40 else 0,
+                desired_quantity=1 if self.task_config.StoreDaily.BuyFriendshipMobility40 else 0,
                 quantity_strategy='once',
                 direct_click=True,
             ),
             ItemPurchasePlan(
                 name='free_arena_flag',
                 asset=ARENA_FLAG,
-                desired_quantity=1 if self.config.StoreDaily_BuyFriendshipArenaFlag else 0,
+                desired_quantity=1 if self.task_config.StoreDaily.BuyFriendshipArenaFlag else 0,
                 quantity_strategy='once',
                 direct_click=True,
             ),
@@ -123,7 +125,7 @@ class CurrentStore(FriendshipGiftMixin, UI):
                 # Keep using the legacy friendship field until the shared store
                 # config schema can be renamed for the new oversea UI.
                 desired_quantity=normalize_config_purchase_quantity(
-                    self.config.StoreWeekly_BuyFriendshipArtifactEnhancementStone,
+                    self.task_config.StoreWeekly.BuyFriendshipArtifactEnhancementStone,
                     maximum=3,
                 ),
                 quantity_strategy='target',
@@ -142,7 +144,7 @@ class CurrentStore(FriendshipGiftMixin, UI):
                 name='friendship_gift_selection_chest',
                 asset=FRIENDSHIP_GIFT_ITEM,
                 desired_quantity=(normalize_config_purchase_quantity(
-                    self.config.StoreWeekly_BuyFriendshipGiftSelectionChest, maximum=10)
+                    self.task_config.StoreWeekly.BuyFriendshipGiftSelectionChest, maximum=10)
                     if server.is_oversea_server(self.config.Emulator_PackageName)
                     and server.lang == 'global_cn'
                     else 0),
@@ -159,7 +161,7 @@ class CurrentStore(FriendshipGiftMixin, UI):
                 name='inheritance_potential_fragments',
                 asset=POTENTIAL_FRAGMENTS,
                 desired_quantity=normalize_config_purchase_quantity(
-                    self.config.StoreWeekly_BuyInheritancePotentialFragments,
+                    self.task_config.StoreWeekly.BuyInheritancePotentialFragments,
                     maximum=2,
                 ),
                 quantity_strategy='target',
@@ -179,7 +181,7 @@ class CurrentStore(FriendshipGiftMixin, UI):
                 asset=EQUIPMENT_REFORGING_STONE_SELECTION_CHEST,
                 desired_quantity=(
                     1
-                    if self.config.StoreWeekly_BuyInheritanceEquipmentReforgingStoneSelectionChest
+                    if self.task_config.StoreWeekly.BuyInheritanceEquipmentReforgingStoneSelectionChest
                     else 0
                 ),
                 quantity_strategy='once',
@@ -189,7 +191,7 @@ class CurrentStore(FriendshipGiftMixin, UI):
                 name='inheritance_morogora',
                 asset=MOROGORA,
                 desired_quantity=normalize_config_purchase_quantity(
-                    self.config.StoreWeekly_BuyInheritanceMorogora,
+                    self.task_config.StoreWeekly.BuyInheritanceMorogora,
                     maximum=2,
                 ),
                 quantity_strategy='target',
@@ -208,7 +210,7 @@ class CurrentStore(FriendshipGiftMixin, UI):
                 name='inheritance_lesser_artifact_charm',
                 asset=LESSER_ARTIFACT_CHARM,
                 desired_quantity=normalize_config_purchase_quantity(
-                    self.config.StoreWeekly_BuyInheritanceLesserArtifactCharm,
+                    self.task_config.StoreWeekly.BuyInheritanceLesserArtifactCharm,
                     maximum=3,
                 ),
                 quantity_strategy='target',
@@ -227,7 +229,7 @@ class CurrentStore(FriendshipGiftMixin, UI):
                 name='inheritance_greater_artifact_charm',
                 asset=GREATER_ARTIFACT_CHARM,
                 desired_quantity=(
-                    1 if self.config.StoreWeekly_BuyInheritanceGreaterArtifactCharm else 0
+                    1 if self.task_config.StoreWeekly.BuyInheritanceGreaterArtifactCharm else 0
                 ),
                 quantity_strategy='once',
                 direct_click=True,
@@ -236,7 +238,7 @@ class CurrentStore(FriendshipGiftMixin, UI):
                 name='inheritance_lesser_accessory_charm',
                 asset=LESSER_ACCESSORY_CHARM,
                 desired_quantity=normalize_config_purchase_quantity(
-                    self.config.StoreWeekly_BuyInheritanceLesserAccessoryCharm,
+                    self.task_config.StoreWeekly.BuyInheritanceLesserAccessoryCharm,
                     maximum=3,
                 ),
                 quantity_strategy='target',
@@ -255,7 +257,7 @@ class CurrentStore(FriendshipGiftMixin, UI):
                 name='inheritance_greater_accessory_charm',
                 asset=GREATER_ACCESSORY_CHARM,
                 desired_quantity=(
-                    1 if self.config.StoreWeekly_BuyInheritanceGreaterAccessoryCharm else 0
+                    1 if self.task_config.StoreWeekly.BuyInheritanceGreaterAccessoryCharm else 0
                 ),
                 quantity_strategy='once',
                 direct_click=True,
@@ -267,7 +269,7 @@ class CurrentStore(FriendshipGiftMixin, UI):
             ItemPurchasePlan(
                 name='conquest_morogora',
                 asset=MOROGORA,
-                desired_quantity=1 if self.config.StoreWeekly_BuyConquestMorogora else 0,
+                desired_quantity=1 if self.task_config.StoreWeekly.BuyConquestMorogora else 0,
                 quantity_strategy='once',
                 direct_click=True,
             ),
@@ -275,7 +277,7 @@ class CurrentStore(FriendshipGiftMixin, UI):
                 name='conquest_mobility_40',
                 asset=MOBILITY_40,
                 desired_quantity=normalize_config_purchase_quantity(
-                    self.config.StoreDaily_BuyConquestMobility40,
+                    self.task_config.StoreDaily.BuyConquestMobility40,
                     maximum=3,
                 ),
                 quantity_strategy='target',
@@ -601,7 +603,7 @@ class CurrentStore(FriendshipGiftMixin, UI):
     def _purchase_item(self, item: ItemPurchasePlan) -> PurchaseResult:
         from tasks.base.resource_scheduling import ResourceCoordinator
 
-        ResourceCoordinator(self.config).request("Store")
+        ResourceCoordinator(self.task_config).request("Store")
         logger.info(f'Purchase {item.name}')
         if item.single_purchase:
             return self._purchase_friendship_gift(item)
@@ -1232,17 +1234,17 @@ class CurrentStore(FriendshipGiftMixin, UI):
             enter=self._enter_free_store,
             items=self._build_free_store_items(),
         ):
-            self.config.task_delay(success=False)
+            self.task_config.task_delay(success=False)
             return False
         if not self._run_inheritance_store():
-            self.config.task_delay(success=False)
+            self.task_config.task_delay(success=False)
             return False
         if not self._run_store_page_items(
             name='conquest points store',
             enter=self._enter_conquest_points_store,
             items=self._build_conquest_store_items(),
         ):
-            self.config.task_delay(success=False)
+            self.task_config.task_delay(success=False)
             return False
 
         if self.purchase_stats:
@@ -1251,5 +1253,5 @@ class CurrentStore(FriendshipGiftMixin, UI):
                 logger.attr(name, quantity)
 
         self.ui_goto(page_main, skip_first_screenshot=True)
-        self.config.task_delay(server_update=True)
+        self.task_config.task_delay(server_update=True)
         return True

@@ -1,6 +1,23 @@
 {
   "version": 1,
   "fixtures": {
+    "Scrcpy-20261201-115431-120": {
+      "path": "tests/fixtures/knights/shop/Scrcpy-20261201-115431-120.png",
+      "sha256": "7ce36da8f9727e3b973df5635d13d380d2ef6a11d32b4c090f32c5d66c8cdff9",
+      "server": "global_cn",
+      "scene": "molagora_full_stock_and_alternate_brave_crest_balance_icon",
+      "capture_type": "emulator_screenshot",
+      "used_by": [
+        "tests.knights.test_shop.CapturedShopTests.test_molagora_balance_requires_one_crest_icon",
+        "tests.knights.test_shop.ShopReplayTests.test_multiple_purchase_handles_second_confirmation_before_stock_proof"
+      ],
+      "source": "user-provided Scrcpy-20261201-115431-120.png",
+      "privacy_redaction": [
+        [0, 0, 1280, 25],
+        [0, 665, 580, 720],
+        [704, 665, 1280, 720]
+      ]
+    },
     "20261102-225245-730": {
       "path": "tests/fixtures/knights/shop/MuMu-20261102-225245-730.png",
       "sha256": "256572c15771e66d850b7ffbb1703e80dfabddfdfba7365dca62185b7acb5d68",
@@ -474,7 +491,8 @@
       ],
       "used_by": [
         "tests.knights.test_shop.CapturedShopTests.test_mystic_is_recognized_beside_sold_out_molagora_by_image",
-        "tests.knights.test_shop.CapturedShopTests.test_four_digit_crest_balance_moves_the_whole_header"
+        "tests.knights.test_shop.CapturedShopTests.test_four_digit_crest_balance_moves_the_whole_header",
+        "tests.knights.test_shop.ShopReplayTests.test_multiple_purchase_handles_second_confirmation_before_stock_proof"
       ]
     },
     "20261003-110323-175": {
@@ -600,6 +618,21 @@
           1280,
           720
         ]
+      ]
+    },
+    "20261123-021229-063930": {
+      "path": "tests/fixtures/knights/weekly_task/MuMu-20261123-021229-063930.png",
+      "sha256": "e15c8ea0cc27269b2af750f5f0c71c85977cc328ab33eded067fd95d58a42831",
+      "server": "global_cn",
+      "scene": "weekly_task_zero_points_navigation_stuck",
+      "used_by": [
+        "tests.knights.test_weekly_task.KnightsWeeklyPageTests.test_weekly_identity_recognizes_zero_points"
+      ],
+      "source": "local error capture at 2026-11-23 02:12:29",
+      "privacy_redaction": [
+        [0, 0, 1280, 25],
+        [0, 665, 580, 720],
+        [704, 665, 1280, 720]
       ]
     },
     "20261018-141840-024": {
@@ -1045,6 +1078,41 @@
           645
         ]
       ]
+    },
+    "world-boss-attempts-20261107": {
+      "path": "tests/fixtures/knights/world_boss/world-boss-attempts-20261107.png",
+      "sha256": "36c1125badc81ee0c929a8a265e4715c4d8b2e81a3fb7469b1045f63def84685",
+      "server": "global_cn",
+      "scene": "world-boss-attempts-20261107",
+      "capture_type": "emulator_screenshot",
+      "used_by": [
+        "tests.knights.test_world_boss.WorldBossCaptureTests.test_real_entry_reads_two_attempts_and_six_stamina",
+        "tests.knights.test_world_boss.WorldBossCaptureTests.test_missing_denominator_is_unknown_after_a_valid_read",
+        "tests.knights.test_world_boss.WorldBossCaptureTests.test_stamina_popup_has_specific_cancel_and_rejects_entry"
+      ],
+      "source": "user-provided e7-knight-boss-times.png",
+      "source_sha256": "fafbce39c48c53391959a5afa1d9b193f6aed9a7da0c7650164b1c52c128ba58",
+      "privacy_redaction": [
+        [
+          0,
+          185,
+          430,
+          415
+        ]
+      ]
+    },
+    "world-boss-no-stamina-20261107": {
+      "path": "tests/fixtures/knights/world_boss/world-boss-no-stamina-20261107.png",
+      "sha256": "60f38911209bf2cdb30feca12512d35c7a053fbc5751e548516922d1b3006e3b",
+      "server": "global_cn",
+      "scene": "world-boss-no-stamina-20261107",
+      "capture_type": "emulator_screenshot",
+      "used_by": [
+        "tests.knights.test_world_boss.WorldBossCaptureTests.test_stamina_popup_has_specific_cancel_and_rejects_entry"
+      ],
+      "source": "user-provided e7-stamina-stuck.png",
+      "source_sha256": "6ad3274e6b4262e6fb812758ec7cfce3bb56e7f803959af7bac5ba7fbd84b2d4",
+      "privacy_redaction": []
     }
   }
 }

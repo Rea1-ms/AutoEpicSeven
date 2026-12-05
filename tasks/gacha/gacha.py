@@ -15,6 +15,7 @@ Epic Seven 召唤模块
 """
 from module.base.timer import Timer
 from module.exception import GameStuckError
+from module.execution_progress import report_task_progress
 from module.logger import logger
 from tasks.base.page import page_gacha
 from tasks.base.ui import UI
@@ -47,6 +48,8 @@ class Gacha(SummonResultRecorder, UI):
     TAB_SWIPE_START = (105, 600)
     TAB_SWIPE_END = (105, 300)
     GOLDEN_INHERITANCE_TIMEOUT_SECONDS = 6
+
+    TASK_NAME = "Gacha"
 
     @staticmethod
     def _should_schedule_mission_reward_after_free_summon(free_summon_completed: bool) -> bool:
@@ -146,6 +149,9 @@ class Gacha(SummonResultRecorder, UI):
         capture = SummonResultCaptureGate()
         ten_pull_collector = None
         pending_draw_count = None
+        completed = 0
+        target = None
+        result_counted = False
         returning_to_gacha = False
         # _start_summon only sends input; the same free button may still be
         # visible after a missed tap. Retry it until a summon state is observed,
@@ -163,6 +169,7 @@ class Gacha(SummonResultRecorder, UI):
                     raise GameStuckError('Summon flow did not reach a verified return')
 
                 if returning_to_gacha and self.ui_page_appear(page_gacha):
+                    report_task_progress("Gacha", summons=(completed, target or completed))
                     break
 
                 new = self.appear(SUMMON_NEW)
@@ -188,7 +195,16 @@ class Gacha(SummonResultRecorder, UI):
                     self._draw_count = pending_draw_count
                     pending_draw_count = None
                     ten_pull_collector = None
+                    result_counted = False
                     logger.attr("SummonResultCount", self._draw_count)
+
+                # A next-page action may advance within the same summon. Only
+                # a confirmed free-continue transition opens another draw.
+                if back and not result_counted:
+                    completed += self._draw_count
+                    result_counted = True
+                    if target is not None or not free_continue:
+                        report_task_progress("Gacha", summons=(completed, target))
 
                 # 1) New overlay
                 if new and self.interval_is_reached(SUMMON_NEW, interval=1):
@@ -222,11 +238,16 @@ class Gacha(SummonResultRecorder, UI):
                     else:
                         capture.save_once(self, tag="result")
                     if pending_draw_count is None:
-                        pending_draw_count = self._read_next_free_summon_count(
+                        remaining = self._read_remaining_free_summons(
                             self.device.image
                         )
-                        if pending_draw_count is None:
+                        if remaining is None:
+                            report_task_progress("Gacha", summons=(completed, target))
                             continue
+                        pending_draw_count = 10 if remaining >= 10 else 1
+                        target = max(target or 0, completed + remaining)
+                        report_task_progress("Gacha", summons=(completed, target))
+                        logger.attr("NextSummonCount", pending_draw_count)
                     if self.interval_is_reached(SUMMON_FREE_CONTINUE, interval=1):
                         self.device.click(SUMMON_FREE_CONTINUE)
                         self.interval_reset(SUMMON_FREE_CONTINUE, interval=1)
@@ -261,7 +282,7 @@ class Gacha(SummonResultRecorder, UI):
 
 
     def _collect_golden_inheritance_full(self, skip_first_screenshot=True) -> bool:
-        if not getattr(self.config, "Gacha_CollectGoldenInheritance", True):
+        if not self.task_config.Gacha.CollectGoldenInheritance:
             return False
 
         logger.info("Collect golden inheritance if full")
@@ -309,15 +330,15 @@ class Gacha(SummonResultRecorder, UI):
         if not self._start_summon():
             if self._no_free:
                 self._collect_golden_inheritance_full(skip_first_screenshot=True)
-                self.config.task_delay(server_update=True)
+                self.task_config.task_delay(server_update=True)
                 return True
             return False
         self._handle_summon_flow()
         self._collect_golden_inheritance_full(skip_first_screenshot=True)
         if (
             self._should_schedule_mission_reward_after_free_summon(self._draw_free)
-            and should_schedule_mission_reward(self.config)
+            and should_schedule_mission_reward(self.task_config)
         ):
-            self.config.task_call("MissionReward", force_call=False)
-        self.config.task_delay(server_update=True)
+            self.task_config.task_call("MissionReward", force_call=False)
+        self.task_config.task_delay(server_update=True)
         return True

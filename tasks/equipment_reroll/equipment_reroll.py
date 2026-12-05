@@ -9,6 +9,7 @@ import cv2
 from module.base.button import ClickButton, match_template
 from module.base.utils import crop, extract_white_letters
 from module.exception import RequestHumanTakeover
+from module.execution_progress import report_task_progress
 from module.logger import logger
 from module.ocr.ocr import Ocr
 from tasks.base.popup import PopupHandler
@@ -60,23 +61,25 @@ class SubstatOcr(Ocr):
 
 
 class EquipmentReroll(PopupHandler):
+    TASK_NAME = 'EquipmentReroll'
     ACTION_TIMEOUT = 20
     STABLE_FRAMES = 2
     ROW_STEP = 47
 
     def _policy_from_config(self):
+        settings = self.task_config.EquipmentReroll
         targets = []
         for index in range(1, 5):
-            kind = getattr(self.config, f"EquipmentReroll_Stat{index}")
-            value = getattr(self.config, f"EquipmentReroll_Value{index}")
+            kind = getattr(settings, f"Stat{index}")
+            value = getattr(settings, f"Value{index}")
             try:
                 targets.append(Target(kind, value))
             except ValueError as exc:
                 raise ValueError(f"Invalid target {index} ({kind} {value}): {exc}") from exc
         return RerollPolicy(tuple(targets)), RefreshBudget(
-            self.config.EquipmentReroll_MaxRefresh,
-            self.config.EquipmentReroll_MaxPoints,
-            self.config.EquipmentReroll_ReservePoints,
+            settings.MaxRefresh,
+            settings.MaxPoints,
+            settings.ReservePoints,
         )
 
     def _is_ready(self):
@@ -437,6 +440,7 @@ class EquipmentReroll(PopupHandler):
         previous = None
         stable = 0
         initial_locks_checked = False
+        point_total = None
         last_valid = monotonic()
         next_action_at = 0
         while 1:
@@ -481,6 +485,12 @@ class EquipmentReroll(PopupHandler):
                         logger.critical(f"EquipmentReroll: {exc}. Please adjust the initial locks or target order.")
                         raise RequestHumanTakeover from exc
                     initial_locks_checked = True
+                    # Freeze the denominator at the initial verified balance.
+                    # An unlimited configured budget still has a finite pool
+                    # after preserving the requested reserve.
+                    spendable = max(0, snapshot.points - budget.reserve_points)
+                    point_total = budget.max_points or spendable or None
+                    report_task_progress('EquipmentReroll', points=(budget.spent, point_total))
                 if pending is not None:
                     try:
                         confirmed = self._confirm_pending(pending, snapshot, budget)
@@ -494,6 +504,7 @@ class EquipmentReroll(PopupHandler):
                         if pending.kind == "refresh":
                             if self._point_estimate.unchecked_refreshes >= PointBalanceEstimate.CHECK_EVERY:
                                 self._audit_points()
+                            report_task_progress('EquipmentReroll', points=(budget.spent, point_total))
                             # This screen intentionally stays open across many
                             # paid rerolls. Clear framework histories only after
                             # changed balance glyphs and preserved locks prove progress;
@@ -582,7 +593,7 @@ class EquipmentReroll(PopupHandler):
 
     def run(self):
         logger.hr("Equipment substat reroll", level=1)
-        lang = self.config.Emulator_GameLanguage
+        lang = self.task_config.Game.GameLanguage
         if lang not in (None, "", "auto", "cn"):
             logger.critical(
                 f"EquipmentReroll: only Simplified Chinese is supported, configured language: {lang}. "

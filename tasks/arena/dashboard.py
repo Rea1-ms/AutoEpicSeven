@@ -1,3 +1,4 @@
+from module.config_alasio.dashboard_storage import dashboard_item
 from module.game_info.context import level_cap
 from module.logger import logger
 from module.ocr.ocr import Digit
@@ -55,7 +56,7 @@ class ArenaDashboardMixin(ResourceBarMixin):
         level = ocr.ocr_single_line(self.device.image)
         logger.attr("ArenaRank", level)
         if 0 < level <= maximum:
-            self.config.stored.ArenaRank.set(level, maximum)
+            dashboard_item(getattr(self, "task_config", self.config), "ArenaRank").set(level, maximum)
         return level
 
     def _ocr_arena_resource_bar(self, skip_first_screenshot=True):
@@ -97,13 +98,13 @@ class ArenaDashboardMixin(ResourceBarMixin):
         return self.write_resource_bar_status(parsed)
 
     def _stored_arena_flag_status(self) -> tuple[int, int] | None:
-        stored = self.config.stored.ArenaFlag
+        stored = dashboard_item(self.task_config, "ArenaFlag")
         if stored.total <= 0:
             return None
         return stored.value, stored.total
 
     def _consume_stored_arena_flags(self, consumed: int) -> bool:
-        stored = self.config.stored.ArenaFlag
+        stored = dashboard_item(self.task_config, "ArenaFlag")
         estimated = estimate_remaining_arena_flags(
             current=stored.value,
             total=stored.total,
@@ -120,6 +121,6 @@ class ArenaDashboardMixin(ResourceBarMixin):
         stored.set(value, total)
         from tasks.base.resource_scheduling import ResourceCoordinator
 
-        ResourceCoordinator(self.config).invalidate("arena_flag")
+        ResourceCoordinator(self.task_config).invalidate("arena_flag")
         logger.attr("ArenaFlagEstimated", f"{value}/{total}")
         return True

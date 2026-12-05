@@ -89,17 +89,18 @@ class AlasioMergeTests(unittest.TestCase):
 
     def test_manual_request_is_consumed_before_device_creation(self):
         from aes import AutoEpicSeven
-        from module.alas import AzurLaneAutoScript
 
         for name in AutoEpicSeven.MANUAL_TOOL_TASKS:
             app = AutoEpicSeven.__new__(AutoEpicSeven)
             app.config = SimpleNamespace(
                 cross_get=Mock(side_effect=lambda path, default=False: path == f'{name}.Scheduler.Enable'),
                 cross_set=Mock(), bind=Mock(),
+                get_next=Mock(side_effect=AssertionError('Daily selection used')),
             )
             app.execution_progress = Mock()
-            with self.subTest(task=name), patch.object(AzurLaneAutoScript, 'get_next_task', side_effect=AssertionError('Daily selection used')):
+            with self.subTest(task=name):
                 self.assertEqual(app.get_next_task(), name)
+                app.config.get_next.assert_not_called()
                 app.config.cross_set.assert_called_once_with(f'{name}.Scheduler.Enable', False)
                 app.config.bind.assert_called_once_with(name)
                 self.assertEqual(app.config.task.command, name)

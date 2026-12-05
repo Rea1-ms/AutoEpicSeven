@@ -79,9 +79,7 @@ class AzurLaneConfig(AesSqliteAdapter, ManualConfig):
                 deep_set(self.data, keys=path, value=value)
                 super().__setattr__(key, value)
                 return
-            self.modified[path] = value
-            if self.auto_update:
-                self.update()
+            self.cross_set(path, value)
         else:
             super().__setattr__(key, value)
 
@@ -137,11 +135,16 @@ class AzurLaneConfig(AesSqliteAdapter, ManualConfig):
         self.save()
 
     def load(self):
-        self.data = self.read_file(self.config_name)
+        self.data = self.read_file(self.config_name, is_template=self.is_template_config)
         self.config_override()
+        self._apply_modified()
 
+    def _apply_modified(self):
+        # load() and save() may replay the same batch. A dict shared between
+        # data and modified would let an earlier child edit mutate the final
+        # replacement on replay, reviving receipts the caller just replaced.
         for path, value in self.modified.items():
-            deep_set(self.data, keys=path, value=value)
+            deep_set(self.data, keys=path, value=copy.deepcopy(value))
 
     def bind(self, func, func_list=None):
         """
@@ -181,11 +184,10 @@ class AzurLaneConfig(AesSqliteAdapter, ManualConfig):
 
     @property
     def hoarding(self):
-        minutes = int(
-            deep_get(
-                self.data, keys="Alas.Optimization.TaskHoardingDuration", default=0
-            )
-        )
+        from module.config_alasio.task_config import bind_task_config
+
+        config = bind_task_config(self, 'Alas')
+        minutes = int(config.cross_get('Device', 'Optimization', 'TaskHoardingDuration', default=0))
         return timedelta(minutes=max(minutes, 0))
 
     @property
@@ -213,6 +215,30 @@ class AzurLaneConfig(AesSqliteAdapter, ManualConfig):
             del_cached_property(value, '_stored')
         return stored
 
+    def _scheduled_functions(self):
+        from module.config_alasio.injected_config import InjectedTaskConfig
+        from module.config_alasio.task_config import bind_task_config
+
+        config = bind_task_config(self, 'Alas')
+        if isinstance(config, InjectedTaskConfig):
+            # Templates and injected configurations expose their current work
+            # in memory. Only an initialized account owns a native DB snapshot.
+            for name, data in self.data.items():
+                func = Function(data)
+                if func.enable and name not in self.MANUAL_ONLY_TOOLS:
+                    yield func
+            return
+
+        # Use the same model defaults, validation and task list as the WebUI.
+        # Only the E7 idle/hoarding policy needs local wall-clock values.
+        pending, waiting = config.get_task_schedule()
+        now = datetime.now().replace(microsecond=0)
+        for item in (*pending, *waiting):
+            func = name_to_function(item.TaskName)
+            local = item.NextRun.astimezone().replace(tzinfo=None)
+            func.next_run = self._checked_next_run(func.command, local, now)
+            yield func
+
     def get_next_task(self):
         """
         Calculate tasks, set pending_task and waiting_task
@@ -220,12 +246,14 @@ class AzurLaneConfig(AesSqliteAdapter, ManualConfig):
         pending = []
         waiting = []
         error = []
+        functions = list(self._scheduled_functions())
         now = datetime.now()
         if AzurLaneConfig.is_hoarding_task:
             now -= self.hoarding
-        for func in self.data.values():
-            func = Function(func)
-            if not func.enable:
+        for func in functions:
+            if func.command in self.MANUAL_ONLY_TOOLS:
+                continue
+            if func.command == "RedeemCode" and server_.is_oversea_server(self.Emulator_PackageName):
                 continue
             if not isinstance(func.next_run, datetime):
                 error.append(func)
@@ -278,14 +306,17 @@ class AzurLaneConfig(AesSqliteAdapter, ManualConfig):
         if not self.modified:
             return False
 
-        for path, value in self.modified.items():
-            deep_set(self.data, keys=path, value=value)
+        self._apply_modified()
 
         logger.info(
             f"Save config {self.config_name}, {dict_to_kv(self.modified)}"
         )
-        # Persist BEFORE clearing modified, _persist needs the modified paths
-        self._persist(self.config_name, self.modified)
+        if self.is_template_config:
+            # Offline tools can supply an in-memory snapshot store for templates.
+            self.write_file(self.config_name, self.data)
+        else:
+            # Account writes only persist the changed paths.
+            self._persist(self.config_name, self.modified)
         # Don't use self.modified = {}, that will create a new object.
         self.modified.clear()
         del_cached_property(self, 'stored')
@@ -298,7 +329,11 @@ class AzurLaneConfig(AesSqliteAdapter, ManualConfig):
 
     def config_override(self):
         now = datetime.now().replace(microsecond=0)
-        limited = set()
+        # Activity tasks may sleep until a future campaign opens or a completed
+        # event ends. These calendar-owned targets legitimately exceed one day.
+        # Exempt them on every reload: resetting the target to now otherwise
+        # requeues a completed event immediately after task_delay saves it,
+        # causing an endless run/skip/save cycle with no device interaction.
         package = deep_get(
             self.data,
             keys='Alas.Emulator.PackageName',
@@ -310,21 +345,18 @@ class AzurLaneConfig(AesSqliteAdapter, ManualConfig):
             if deep_get(self.data, keys=f'{task}.Scheduler.ServerUpdate', default=None) is not None:
                 deep_set(self.data, keys=f'{task}.Scheduler.ServerUpdate', value=server_update)
 
-        def limit_next_run(tasks, limit):
-            for task in tasks:
-                if task in limited:
-                    continue
-                limited.add(task)
-                next_run = deep_get(
-                    self.data, keys=f"{task}.Scheduler.NextRun", default=None
-                )
-                if isinstance(next_run, datetime) and next_run > limit:
-                    deep_set(self.data, keys=f"{task}.Scheduler.NextRun", value=now)
+        for task in self.args:
+            path = f"{task}.Scheduler.NextRun"
+            value = deep_get(self.data, keys=path, default=None)
+            if isinstance(value, datetime) and self._checked_next_run(task, value, now) != value:
+                deep_set(self.data, keys=path, value=now)
 
-        # Sanctuary monthly may delay to the next month reset, so clamp obviously
-        # stale future timestamps when old configs are loaded into newer schemas.
-        limit_next_run(['SanctuaryMonthly'], limit=now + timedelta(days=40, seconds=-1))
-        limit_next_run(self.args.keys(), limit=now + timedelta(hours=24, seconds=-1))
+    @staticmethod
+    def _checked_next_run(task, value, now):
+        if task in {'SpecialActivity', 'LimitedActivity'}:
+            return value
+        days = 40 if task == 'SanctuaryMonthly' else 1
+        return now if value > now + timedelta(days=days, seconds=-1) else value
 
     def override(self, **kwargs):
         """
@@ -383,7 +415,12 @@ class AzurLaneConfig(AesSqliteAdapter, ManualConfig):
         Returns:
             Any:
         """
-        self.modified[keys] = value
+        if isinstance(keys, list):
+            keys = tuple(keys)
+        # Reassigning a whole record after changing a child replaces that
+        # child. Keep the latest write in its actual position within the batch.
+        self.modified.pop(keys, None)
+        self.modified[keys] = copy.deepcopy(value) if isinstance(value, (dict, list)) else value
         if self.auto_update:
             self.update()
 
@@ -467,6 +504,9 @@ class AzurLaneConfig(AesSqliteAdapter, ManualConfig):
         Returns:
             bool: If called.
         """
+        if task in self.MANUAL_ONLY_TOOLS:
+            logger.info(f"Task call: {task} (skipped because it is a manual tool)")
+            return False
         if deep_get(self.data, keys=f"{task}.Scheduler.NextRun", default=None) is None:
             raise ScriptError(f"Task to call: `{task}` does not exist in user config")
 
@@ -528,7 +568,9 @@ class AzurLaneConfig(AesSqliteAdapter, ManualConfig):
             self.task_stop(message=message)
 
     def is_task_enabled(self, task):
-        return bool(self.cross_get(keys=[task, 'Scheduler', 'Enable'], default=False))
+        return task not in self.MANUAL_ONLY_TOOLS and bool(
+            self.cross_get(keys=[task, 'Scheduler', 'Enable'], default=False)
+        )
 
     @property
     def DEVICE_SCREENSHOT_METHOD(self):
@@ -597,5 +639,7 @@ class MultiSetWrapper:
 
     def __exit__(self, exc_type, exc_val, exc_tb):
         if not self.in_wrapper:
-            self.main.update()
-            self.main.auto_update = True
+            try:
+                self.main.update()
+            finally:
+                self.main.auto_update = True

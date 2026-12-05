@@ -21,12 +21,10 @@ DailyActivity:
     Total: 100
 
 ArenaRank:
-  parent: DashboardTotal
+  parent: DashboardDynamicTotal
   dashboard_color: '#9879D3'
   args:
-    Value:
-      value: 0
-      range: 0~38
+    Total: 38
 
 ArenaFlag:
   parent: DashboardDynamicTotal
@@ -37,12 +35,10 @@ ConquestPoint:
   dashboard_color: '#58A6E7'
 
 ShadowCommission:
-  parent: DashboardTotal
+  parent: DashboardDynamicTotal
   dashboard_color: '#75899A'
   args:
-    Value:
-      value: 0
-      range: 0~30
+    Total: 30
 
 TeamBattle:
   parent: DashboardText

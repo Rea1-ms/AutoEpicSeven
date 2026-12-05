@@ -12,6 +12,7 @@ _SCHEDULER_TASKS = (
     'Restart',
     'MissionReward',
     'Mail',
+    'RedeemCode',
     'CommunityAio',
     'DataUpdate',
     'SanctuaryDaily',
@@ -46,6 +47,12 @@ STATIC_HIDE_TARGETS = frozenset({
     'CommunityAuth.CommunityAuth.CredentialsFile',
     'SpecialActivity.ActivityRuntime.TaskRewardClaimedAt',
     'SpecialActivity.ActivityRuntime.FreeGacha20CheckedAt',
+    # Archived events have no live calendar entry. Keep their stored options
+    # addressable for existing profiles and hide them for every server.
+    'LimitedActivity.LimitedActivity.GetFreeGacha',
+    'LimitedActivity.LimitedActivity.GetDetectiveSearch',
+    'LimitedActivity.LimitedActivity.GetCarrotReward',
+    'SpecialActivity.SpecialActivity.BuyHucheMysticMedals',
 })
 
 _COMBAT_HIDE_FIELDS = (
@@ -75,10 +82,9 @@ DYNAMIC_HIDE_TARGETS = STATIC_HIDE_TARGETS | frozenset({
     *(f'{task}.Combat.{arg}' for task in ('Combat', 'CombatFarm') for arg in _COMBAT_HIDE_FIELDS),
     'Combat.UrgentTasks.Difficulty',
     *(f'LimitedActivity.LimitedActivity.{arg}' for arg in (
-        'GetFreeGacha', 'GetMeirinReward', 'GetSupportReward',
-        'GetCompletionRecord', 'GetDetectiveSearch', 'GetEpicPathDailyReward')),
+        'GetMeirinReward', 'GetSupportReward', 'GetCompletionRecord', 'GetEpicPathDailyReward',
+        'GetRoyalMaidReward')),
     'SpecialActivity.SpecialActivity.GetAlenciaDailyReward',
-    'SpecialActivity.SpecialActivity.BuyHucheMysticMedals',
 })
 
 DYNAMIC_HIDE_DEPENDENCIES = frozenset({

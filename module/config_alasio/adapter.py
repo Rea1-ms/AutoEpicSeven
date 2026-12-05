@@ -9,6 +9,7 @@ Write path: modified paths -> ConfigSetEvent -> Mod.config_batch_set()
 """
 import json
 import os
+from copy import deepcopy
 from datetime import datetime, timezone
 
 from module.base.decorator import cached_property
@@ -33,7 +34,7 @@ _DASHBOARD_ITEMS = (
     'ConquestPoint', 'ShadowCommission', 'TeamBattle',
 )
 _DASHBOARD_DYNAMIC_TOTAL = frozenset({
-    'Stamina', 'EquipmentInventory', 'ArenaFlag',
+    'Stamina', 'EquipmentInventory', 'ArenaFlag', 'ArenaRank', 'ShadowCommission',
 })
 _DASHBOARD_OVERFLOW_TOTAL = {
     # Claiming several completed missions at once can legitimately raise the
@@ -41,10 +42,6 @@ _DASHBOARD_OVERFLOW_TOTAL = {
     # Keep the threshold in a separate Total field so Value is not validated
     # against it as a hard upper bound.
     'DailyActivity': 100,
-}
-_DASHBOARD_FIXED_TOTAL = {
-    'ArenaRank': 38,
-    'ShadowCommission': 30,
 }
 # Groups whose fields are JSON-encoded strings in the new model but dicts in old code
 _STORED_DICT_FIELDS = {
@@ -55,6 +52,7 @@ _STORED_DICT_FIELDS = {
     'DimensionalExplorationRuntime': frozenset({'Session', 'EventHistory'}),
     'ActivityRuntime': frozenset({'CheckedEvents'}),
     'ResourceRuntime': frozenset({'State'}),
+    'RedeemCodeRuntime': frozenset({'Results'}),
 }
 # Per-group field renames, old name -> new name (applied after group remap on write)
 # Old device code reads/writes EmulatorInfo_name / EmulatorInfo_path (lowercase),
@@ -87,6 +85,16 @@ class ConfigAdapterError(RuntimeError):
     """Raised when legacy config cannot be represented or persisted safely."""
 
 
+def _write_errors(events):
+    # A rejected batch also returns the valid events it rolled back.
+    details = []
+    for event in events:
+        if event.error is not None:
+            message = getattr(event.error, 'msg', str(event.error))
+            details.append(f'{event.task}.{event.group}.{event.arg}: {message}')
+    return '; '.join(details) or 'unknown validation error'
+
+
 def _to_naive_local(dt):
     if not isinstance(dt, datetime):
         return dt
@@ -117,7 +125,20 @@ def _parse_legacy_datetime(value):
 def _ensure_env():
     from alasio.ext import env
     if not env.PROJECT_ROOT:
-        env.set_project_root(env.ALASIO_ROOT)
+        from module.config_alasio.const import entry
+        env.set_project_root(entry.root)
+
+
+def check_config_owner(config_name):
+    _ensure_env()
+    from alasio.config.table.key import AlasioKeyTable
+    from module.config_alasio.const import entry
+
+    owner = AlasioKeyTable(config_name).mod_get()
+    if owner and owner != entry.name:
+        raise ConfigAdapterError(
+            f'Config {config_name!r} belongs to mod {owner!r}, expected {entry.name!r}'
+        )
 
 
 class AesSqliteAdapter:
@@ -125,7 +146,7 @@ class AesSqliteAdapter:
 
     config_name = 'alas'
     start_mtime = DEFAULT_TIME
-    redirection = []
+    redirection = ()
     # The new framework has no equivalent setting. Keep the former default as
     # a non-persisted compatibility value for any remaining legacy consumer.
     Error_Restart = 'game'
@@ -168,11 +189,12 @@ class AesSqliteAdapter:
         if raw is None:
             return {}
 
+        from msgspec import DecodeError
         from msgspec.msgpack import decode
 
         try:
             data = decode(raw)
-        except Exception as e:
+        except (DecodeError, TypeError) as e:
             logger.warning(f'Cannot decode legacy dashboard row: {e}')
             return {}
         if not isinstance(data, dict):
@@ -243,35 +265,82 @@ class AesSqliteAdapter:
         an item has a new row, all reads and writes use that row exclusively,
         so compatibility never becomes a permanent dual-write scheme.
         """
-        legacy = self._decode_legacy_dashboard(
-            dict_row.get(('DataUpdate', 'Dashboard')))
-        if not legacy:
+        from alasio.config.table.config import AlasioConfigTable
+
+        source = ('DataUpdate', 'Dashboard')
+        legacy = self._decode_legacy_dashboard(dict_row.get(source))
+        if not any(('Dashboard', name) not in dict_row for name in legacy):
             return False
 
-        migrated = False
-        for name, value in legacy.items():
-            if ('Dashboard', name) in dict_row:
-                continue
-            events = self._dashboard_events(name, value)
-            if not events:
-                continue
-            ok, result = self._mod.config_batch_set(config_name, events)
-            if ok:
-                migrated = True
-                self._broadcast_config_events(result)
-                continue
-            errors = []
-            for event in result:
-                if event.error is not None:
-                    message = getattr(event.error, 'msg', str(event.error))
-                    errors.append(f'{event.arg}: {message}')
-            detail = '; '.join(errors) or 'unknown validation error'
-            logger.warning(f'Cannot migrate legacy dashboard item {name}: {detail}')
-        return migrated
+        published = []
+        table = AlasioConfigTable(config_name)
+        with table.exclusive_transaction() as cursor:
+            # A worker may have recorded a fresh value or the GUI may have
+            # reset an item since the caller's scan. An empty saved group also
+            # owns its default value. Never overwrite it with the legacy copy.
+            row = table.select_one(task=source[0], group=source[1], _cursor_=cursor)
+            legacy = self._decode_legacy_dashboard(row.value if row is not None else None)
+            existing = {row.group for row in table.select(task='Dashboard', _cursor_=cursor)}
+            for name, value in legacy.items():
+                if name in existing:
+                    continue
+                events = self._dashboard_events(name, value)
+                if not events:
+                    continue
+                ok, result = self._mod.config_batch_set(config_name, events, _cursor_=cursor)
+                if ok:
+                    published.extend(result)
+                else:
+                    logger.warning(f'Cannot migrate legacy dashboard item {name}: {_write_errors(result)}')
+        self._broadcast_config_events(published)
+        # A concurrent writer can satisfy every destination before we take the
+        # lock. The caller still needs to reload its earlier snapshot in that case.
+        return True
 
     # --- Read ---
 
-    def _migrate_activity_settings(self, config_name, dict_row):
+    def _migrate_system_notification(self, table, dict_row=None):
+        """Keep a legacy local opt-in until the user saves an explicit switch."""
+        from msgspec import DecodeError
+        from msgspec.msgpack import decode, encode
+
+        from module.notify.config import has_system_provider
+
+        source = ('Device', 'Error')
+        target = ('Alas', 'Notifications')
+        if dict_row is None:
+            dict_row = {
+                (row.task, row.group): row.value
+                for row in table.read_task_rows([], [source, target])
+            }
+        if target in dict_row or source not in dict_row:
+            return False
+        raw = dict_row[source]
+        try:
+            error_settings = decode(raw)
+        except DecodeError:
+            return False
+        if not isinstance(error_settings, dict) or not has_system_provider(error_settings.get('OnePushConfig')):
+            return False
+
+        # Compare the source and insert only a missing destination in the
+        # same statement. A concurrent settings edit always takes priority.
+        with table.exclusive_transaction() as cursor:
+            cursor.execute(
+                'INSERT OR IGNORE INTO "config" ("task", "group", "value") '
+                'SELECT ?, ?, ? FROM "config" WHERE "task"=? AND "group"=? AND "value"=?',
+                (*target, encode({'SystemNotification': True}), *source, raw),
+            )
+            inserted = cursor.rowcount
+        if inserted:
+            from alasio.config.entry.model import ConfigSetEvent
+
+            self._broadcast_config_events([ConfigSetEvent(
+                task=target[0], group=target[1], arg='SystemNotification', value=True)])
+        return True
+
+    @staticmethod
+    def _activity_redirects(dict_row):
         """Fill missing successor fields from saved values, never defaults.
 
         A saved destination row also owns its omitted default fields: the
@@ -312,14 +381,36 @@ class AesSqliteAdapter:
                 continue
             task, group, arg = target.split('.')
             saved = saved_group(task, group)
-            if (task, group) in dict_row:
-                if not (arg == 'GetMeirinReward' and 'GetKoharuRaffleReward' in saved
-                        and arg not in saved):
-                    continue
+            if (task, group) in dict_row and not (
+                arg == 'GetMeirinReward' and 'GetKoharuRaffleReward' in saved and arg not in saved
+            ):
+                continue
             modified[target] = value
-        if not modified:
+        return modified
+
+    def _migrate_activity_settings(self, config_name, dict_row):
+        from alasio.config.table.config import AlasioConfigTable
+
+        if not self._activity_redirects(dict_row):
             return False
-        self._persist(config_name, modified)
+        table = AlasioConfigTable(config_name)
+        published = []
+        with table.exclusive_transaction() as cursor:
+            # Re-evaluate both source generations and their destinations under
+            # the write lock. A GUI edit after the first scan owns its row even
+            # when the explicit edit stored an empty map of default values.
+            current = {
+                (row.task, row.group): row.value
+                for task in ('SpecialActivity', 'LimitedActivity')
+                for row in table.select(task=task, _cursor_=cursor)
+            }
+            modified = self._activity_redirects(current)
+            if modified:
+                events = self._build_events(modified)
+                ok, published = self._mod.config_batch_set(config_name, events, _cursor_=cursor)
+                if not ok:
+                    raise ConfigAdapterError(f'Config write rejected: {_write_errors(published)}')
+        self._broadcast_config_events(published)
         return True
 
     def read_file(self, config_name, is_template=False):
@@ -332,11 +423,13 @@ class AesSqliteAdapter:
         if not is_template:
             from alasio.config.table.config import AlasioConfigTable
 
+            check_config_owner(config_name)
             table = AlasioConfigTable(config_name)
             for row in table.select():
                 dict_row[(row.task, row.group)] = row.value
             migrated = self._migrate_legacy_dashboard(config_name, dict_row)
             migrated = self._migrate_activity_settings(config_name, dict_row) or migrated
+            migrated = self._migrate_system_notification(table, dict_row) or migrated
             if migrated:
                 dict_row.clear()
                 for row in table.select():
@@ -428,6 +521,7 @@ class AesSqliteAdapter:
         for gn in ('EmulatorInfo', 'Error', 'Optimization'):
             if gn in device_groups:
                 alas[gn] = device_groups[gn]
+        alas.setdefault('Error', {}).update(alas.pop('Notifications', {}))
 
         dashboard_info = self._task_index.get('Dashboard')
         if dashboard_info:
@@ -448,8 +542,6 @@ class AesSqliteAdapter:
                         value['total'] = group_data.get('Total', 0)
                     elif name in _DASHBOARD_OVERFLOW_TOTAL:
                         value['total'] = _DASHBOARD_OVERFLOW_TOTAL[name]
-                    elif name in _DASHBOARD_FIXED_TOTAL:
-                        value['total'] = _DASHBOARD_FIXED_TOTAL[name]
                 else:
                     # A malformed legacy item may fail migration. Keep exposing
                     # its old value to the task code instead of silently losing it.
@@ -457,6 +549,9 @@ class AesSqliteAdapter:
                 dashboard[name] = value
             out.setdefault('DataUpdate', {})['Dashboard'] = dashboard
 
+        # Only the actual provider can authorize opening this account's DB.
+        # Replay tools may construct AzurLaneConfig with their own read_file.
+        self._native_account = None if is_template else config_name
         return out
 
     # --- Write ---
@@ -469,6 +564,8 @@ class AesSqliteAdapter:
                 group = 'Game'
             else:
                 task = 'Device'
+        elif (task, group, arg) == ('Alas', 'Error', 'SystemNotification'):
+            group = 'Notifications'
         elif task == 'Alas' and group in _DEVICE_GROUPS:
             task = 'Device'
         ren = _FIELD_RENAME.get(group)
@@ -536,25 +633,80 @@ class AesSqliteAdapter:
             events.append(ConfigSetEvent(task=task, group=group, arg=arg, value=value))
         return events
 
-    def _persist(self, config_name, modified):
-        events = self._build_events(modified)
-        if not events:
-            return
+    def _merge_stored_paths(self, modified, table, cursor):
+        """Apply partial edits to the latest saved JSON field inside its write transaction."""
+        from msgspec.msgpack import decode
 
-        ok, result = self._mod.config_batch_set(config_name, events)
+        merged = {}
+        for path, value in modified.items():
+            if len(path) <= 3:
+                merged[path] = deepcopy(value) if isinstance(value, dict) else value
+                continue
+            field = path[:3]
+            task, group, arg = field
+            if arg not in _STORED_DICT_FIELDS.get(group, ()):
+                raise ConfigAdapterError(f'Invalid config path: {path!r}')
+
+            # CheckedEvents contains receipts for all campaigns and servers.
+            # A second worker may have saved a sibling since our last load,
+            # so start from the locked row unless this batch replaced the field.
+            if field not in merged:
+                row = table.select_one(task=task, group=group, _cursor_=cursor)
+                saved = decode(row.value) if row else {}
+                if not isinstance(saved, dict):
+                    raise ConfigAdapterError(f'Invalid saved config group: {task}.{group}')
+                merged[field] = saved.get(arg, {})
+            record = merged[field]
+            if isinstance(record, str):
+                try:
+                    record = json.loads(record) if record else {}
+                except ValueError as exc:
+                    raise ConfigAdapterError(f'Invalid JSON at {".".join(field)}') from exc
+            if not isinstance(record, dict):
+                raise ConfigAdapterError(f'Expected a record at {".".join(field)}')
+            deep_set(record, path[3:], deepcopy(value))
+            merged[field] = record
+        return merged
+
+    def _persist(self, config_name, modified, *, inherited_fields=()):
+        check_config_owner(config_name)
+        paths = {
+            tuple(path.split('.') if isinstance(path, str) else path): value
+            for path, value in modified.items()
+        }
+        if inherited_fields or any(len(path) > 3 for path in paths):
+            from alasio.config.table.config import AlasioConfigTable
+            table = AlasioConfigTable(config_name)
+            with table.exclusive_transaction() as cursor:
+                merged = self._merge_stored_paths(paths, table, cursor)
+                events = self._build_events(merged)
+                # A redirected JSON option only fills a missing destination.
+                # Even an empty saved row owns its default-valued fields.
+                if inherited_fields:
+                    target_groups = {(task, group) for task, group, _ in inherited_fields}
+                    existing = {
+                        (task, group) for task, group in target_groups
+                        if table.select_one(task=task, group=group, _cursor_=cursor) is not None
+                    }
+                    events = [event for event in events if (event.task, event.group) not in existing
+                              or (event.task, event.group, event.arg) not in inherited_fields]
+                if not events:
+                    return []
+                ok, result = self._mod.config_batch_set(config_name, events, _cursor_=cursor)
+        else:
+            events = self._build_events(paths)
+            if not events:
+                return []
+            ok, result = self._mod.config_batch_set(config_name, events)
         if not ok:
-            # rollback list also contains valid events dragged down by the batch, they have no error
-            errors = []
-            for e in result:
-                if e.error is not None:
-                    message = getattr(e.error, 'msg', str(e.error))
-                    errors.append(f'{e.task}.{e.group}.{e.arg}: {message}')
-            detail = '; '.join(errors) or 'unknown validation error'
-            raise ConfigAdapterError(f'Config write rejected: {detail}')
+            raise ConfigAdapterError(f'Config write rejected: {_write_errors(result)}')
         self._broadcast_config_events(result)
+        return events
 
     @staticmethod
     def write_file(config_name, data, mod_name='alas'):
+        if config_name.startswith('template'):
+            return
         modified = {}
         for task, groups in data.items():
             for group, fields in groups.items():
@@ -574,7 +726,7 @@ class AesSqliteAdapter:
 
     def start_watching(self):
         self._watcher.init()
-        self.start_mtime = self._watcher.mtime or DEFAULT_TIME
+        self.start_mtime = self.get_mtime()
 
     def get_mtime(self):
         _ensure_env()

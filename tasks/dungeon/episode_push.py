@@ -8,6 +8,7 @@ from module.base.timer import Timer
 from module.base.utils import rgb2luma
 from module.config import server
 from module.exception import RequestHumanTakeover
+from module.execution_progress import report_task_progress
 from module.logger import logger
 from module.ocr.language import resolve_ocr_lang
 from module.ocr.ocr import Ocr
@@ -84,6 +85,7 @@ def parse_story_stamina(text):
 
 
 class Episode(SideStoryPushMixin, StorySkipMixin, EpisodeNavigateMixin, CombatEntryMixin, UI):
+    TASK_NAME = "Episode"
     ACTION_INTERVAL = 2
     NAVIGATION_TIMEOUT = EpisodeNavigateMixin.EPISODE_NAVIGATE_TIMEOUT_SECONDS
     COMBAT_CHECK_SIMILARITY = 0.8
@@ -179,8 +181,9 @@ class Episode(SideStoryPushMixin, StorySkipMixin, EpisodeNavigateMixin, CombatEn
         if server.lang not in ('cn', 'global_cn'):
             logger.info(f'Episode: unsupported asset language {server.lang}')
             return False
-        mode = self.config.Episode_Mode
-        limit = int(self.config.Episode_MaxStages)
+        options = self.task_config.Episode
+        mode = options.Mode
+        limit = int(options.MaxStages)
         if mode not in ('Main', 'Side') or limit < 0:
             raise ValueError('Episode: invalid story mode or stage limit')
         if mode == 'Side' and server.lang != 'global_cn':
@@ -190,6 +193,7 @@ class Episode(SideStoryPushMixin, StorySkipMixin, EpisodeNavigateMixin, CombatEn
         logger.attr('EpisodeAssetLanguage', server.lang)
         self.device.screenshot()
         self.completed_stages = 0
+        report_task_progress('Episode', stages=(self.completed_stages, None))
         if self.is_in_main(interval=0):
             logger.info('Episode: open the desired story list before starting this tool')
             self.stop_reason = 'wrong_start_page'
@@ -333,6 +337,7 @@ class Episode(SideStoryPushMixin, StorySkipMixin, EpisodeNavigateMixin, CombatEn
                 if pending is not None and result_seen:
                     completed.add(pending)
                     self.completed_stages += 1
+                    report_task_progress('Episode', stages=(self.completed_stages, None))
                     pending, entered, result_seen = None, False, False
                     timeout.reset()
                     scrolls, last_signature = 0, None

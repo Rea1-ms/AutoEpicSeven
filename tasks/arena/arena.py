@@ -22,13 +22,15 @@ class Arena(
 ):
     """Run arena entry, dashboard, rewards, NPC combat, and scheduling."""
 
+    TASK_NAME = "Arena"
+
     @staticmethod
     def _should_schedule_mission_reward_after_npc(rounds_completed: int) -> bool:
         return rounds_completed > 0
 
     def run(self) -> bool:
         logger.hr("Arena", level=1)
-        ResourceCoordinator(self.config).begin("Arena")
+        ResourceCoordinator(self.task_config).begin("Arena")
 
         if not self.device.app_is_running():
             from tasks.login.login import Login
@@ -43,7 +45,7 @@ class Arena(
         # Fast-path: if task starts inside arena/NPC context, do not force return to main page.
         # This keeps manual "already in arena" starts seamless while preserving
         # the settlement capability flag used to suppress unavailable rewards.
-        if getattr(self.config, "Arena_NPCCombat", False):
+        if getattr(self.task_config.Arena, "NPCCombat", False):
             if self._is_npc_combat_context():
                 logger.info("Arena: detected NPC combat context, skip goto main")
                 status = "settling_npc" if is_arena_settling_period() else "entered"
@@ -53,7 +55,7 @@ class Arena(
 
         if status in {"entered", "settling_npc"}:
             self._update_arena_dashboard_snapshot(skip_first_screenshot=True)
-            if getattr(self.config, "Arena_NPCCombat", False):
+            if getattr(self.task_config.Arena, "NPCCombat", False):
                 success = self._run_npc_combat(skip_first_screenshot=True)
 
                 if success and status == "entered":
@@ -67,31 +69,31 @@ class Arena(
                     budget = getattr(self, "_arena_daily_budget", None)
                     if budget is not None and budget.needs_daily:
                         budget.request_review()
-                    if should_schedule_mission_reward(self.config):
-                        self.config.task_call("MissionReward", force_call=False)
+                    if should_schedule_mission_reward(self.task_config):
+                        self.task_config.task_call("MissionReward", force_call=False)
                     schedule_activity_after_battle(self.config, arena=True)
                 budget = getattr(self, "_arena_daily_budget", None)
                 if budget is not None and budget.active:
                     reason = getattr(self, "_arena_daily_stop_reason", None)
                     if reason == "review":
-                        self.config.task_call("MissionReward", force_call=False)
+                        self.task_config.task_call("MissionReward", force_call=False)
                     if budget.pending is not None:
                         logger.warning("Arena: unresolved daily round; do not repeat consumption")
                     if budget.needs_daily or budget.has_remaining or budget.pending is not None:
-                        ResourceCoordinator(self.config).request("Arena", keys=("arena_flag",))
-                        self.config.task_delay(minute=budget.retry_minutes)
+                        ResourceCoordinator(self.task_config).request("Arena", keys=("arena_flag",))
+                        self.task_config.task_delay(minute=budget.retry_minutes)
                         flags = self._stored_arena_flag_status()
                         if (reason == "wait" and flags is not None and flags[0] == 0
                                 and budget.pending is None and success):
-                            ResourceCoordinator(self.config).wait("Arena", "arena_flag", 1)
+                            ResourceCoordinator(self.task_config).wait("Arena", "arena_flag", 1)
                         return success
                 if not success:
-                    self.config.task_delay(success=False)
+                    self.task_config.task_delay(success=False)
                     return False
 
-            ResourceCoordinator(self.config).request("Arena", keys=("arena_flag",))
+            ResourceCoordinator(self.task_config).request("Arena", keys=("arena_flag",))
             self._arena_delay_after_run()
             return True
 
-        self.config.task_delay(success=False)
+        self.task_config.task_delay(success=False)
         return False

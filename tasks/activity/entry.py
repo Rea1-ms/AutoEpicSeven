@@ -1,3 +1,4 @@
+from module.config_alasio.task_config import bind_task_config
 from module.logger import logger
 from tasks.activity.calendar import ACTIVITY_OPTIONS, ACTIVITY_TASK_MODES, active_activities
 from tasks.activity.common_activity import CommonActivityBatch
@@ -17,6 +18,7 @@ class SpecialActivityEntry:
         self.config = config
         self.device = device
         self.task = task or self.SCHEDULER_TASK
+        self.task_config = bind_task_config(config, self.task)
 
     def run(self) -> bool:
         """Run this task's active entrances, then return to main once.
@@ -41,16 +43,18 @@ class SpecialActivityEntry:
                 logger.info(f"{self.SCHEDULER_TASK}: reward already checked this period")
                 continue
             option = self.COMMON_ACTIVITY_OPTIONS.get(event.mode)
-            if option is not None and not getattr(self.config, option):
-                logger.info(f"{self.SCHEDULER_TASK}: {event.event_id} reward disabled")
-                continue
+            if option is not None:
+                group, field = option.split("_", 1)
+                enabled = getattr(getattr(self.task_config, group), field)
+                if not enabled:
+                    logger.info(f"{self.SCHEDULER_TASK}: {event.event_id} reward disabled")
+                    continue
             runnable.append(event)
 
         common_activities = [event for event in runnable if event.mode in CommonActivityBatch.ACTIVITIES]
         last_activity = None
         common_done = False
         for event in runnable:
-            option = self.COMMON_ACTIVITY_OPTIONS.get(event.mode)
             if event.mode in CommonActivityBatch.ACTIVITIES:
                 if common_done:
                     continue
@@ -77,17 +81,6 @@ class SpecialActivityEntry:
                     return False
                 last_activity = activity
                 continue
-            elif event.mode == "huche_shop":
-                # Retained for explicit historical replay only. The production
-                # mode and option registries exclude this retired entrance.
-                from tasks.activity.legacy.huche_shop_2026_09_17.huche_shop import HucheShop
-
-                activity = HucheShop(
-                    config=self.config,
-                    device=self.device,
-                    task=self.task,
-                    activity_id=event.event_id,
-                )
             else:
                 from tasks.activity.legacy.summer_2026_06_25.special_activity import SpecialActivity
 
@@ -96,17 +89,11 @@ class SpecialActivityEntry:
                     device=self.device,
                     task=self.task,
                 )
-            # Every tab uses the same device and its latest screenshot, even
-            # when the entry was constructed without a device. A skipped tab
-            # must not create a client or take ownership of final navigation.
             self.device = activity.device
             if not activity.run():
                 return False
-            # Modern flows leave a verified page for the next activity. The
-            # legacy flow owns its separate page and already returns to main.
-            # Keep failure handling in the failing flow; never overwrite its
-            # retry schedule or hide its unresolved popup by continuing.
-            last_activity = activity if option is not None else None
+            # The historical summer flow returns to main itself.
+            last_activity = None
 
         if last_activity is not None:
             logger.info(f"{self.SCHEDULER_TASK}: all activity rewards checked, return to main")
@@ -121,12 +108,12 @@ class SpecialActivityEntry:
             in: page_main
             out: page_main
         """
-        if not self.config.is_task_enabled("SpecialActivity"):
+        if not self.task_config.is_task_enabled("SpecialActivity"):
             return True
         if not any(event.mode == "legacy" for event in active_activities(self.config)):
             logger.info("SpecialActivity: active rewards use normal scheduling")
             return True
-        if not self.config.SpecialActivity_GetDailyReward:
+        if not self.task_config.SpecialActivity.GetDailyReward:
             return True
 
         from tasks.activity.legacy.summer_2026_06_25.special_activity import SpecialActivity

@@ -57,7 +57,7 @@ class InteractionReplay:
         if self.index >= len(self.frames):
             raise AssertionError('Interaction replay exhausted before a verified exit or recovery')
         self.clock.advance(self.frame.get('seconds', 0.5))
-        self.image = self.frame
+        self.image = self.frame.get('image', self.frame)
         record_frame(f'interaction-synthetic:{self.index}')
 
     def appear(self, button, interval=0, **kwargs):

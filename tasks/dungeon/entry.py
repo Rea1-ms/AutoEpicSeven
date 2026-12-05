@@ -1,5 +1,6 @@
 from module.base.button import ButtonWrapper
 from module.base.timer import Timer
+from module.config_alasio.dashboard_storage import dashboard_item
 from module.exception import RequestHumanTakeover
 from module.game_info.context import level_cap
 from module.logger import logger
@@ -106,8 +107,7 @@ class CombatEntryMixin:
     def _raise_if_package_full(self) -> None:
         if self.appear(PACKAGE_FULL, interval=0):
             logger.critical(
-                "Combat: package full detected after COMBAT_START. "
-                "Please clear inventory before starting combat again."
+                "Combat: inventory is full. Clear space before starting combat again."
             )
             raise RequestHumanTakeover
 
@@ -120,7 +120,7 @@ class CombatEntryMixin:
         logger.attr("ShadowCommissionLevel", level)
         maximum = level_cap(self.config, "shadow_commission")
         if 0 < level <= maximum:
-            self.config.stored.ShadowCommission.set(level, maximum)
+            dashboard_item(self.config, "ShadowCommission").set(level, maximum)
         return level
 
     def _update_combat_dashboard_snapshot(self, skip_first_screenshot=True) -> bool:

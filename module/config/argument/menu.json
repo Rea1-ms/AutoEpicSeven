@@ -13,6 +13,7 @@
     "tasks": [
       "MissionReward",
       "Mail",
+      "RedeemCode",
       "CommunityAio",
       "DataUpdate",
       "SanctuaryDaily",
@@ -36,7 +37,8 @@
       "DimensionalExploration",
       "CommunityAuth",
       "EquipmentReroll",
-      "Episode"
+      "Episode",
+      "AutomatonTower"
     ]
   },
   "Monthly": {

@@ -5,12 +5,13 @@ from module.base.timer import Timer
 from module.base.utils import *
 from module.base.utils import color_mask
 from module.config.config import AzurLaneConfig
+from module.config_alasio.task_config import TaskConfigMixin
 from module.device.device import Device
 from module.device.method.utils import HierarchyButton
 from module.logger import logger
 
 
-class ModuleBase:
+class ModuleBase(TaskConfigMixin):
     config: AzurLaneConfig
     device: Device
 
@@ -27,10 +28,9 @@ class ModuleBase:
                 Bind a task only for dev purpose. Usually to be None for auto task scheduling.
                 If None, use default configs.
         """
+        self._task_config_name = task
         if isinstance(config, AzurLaneConfig):
             self.config = config
-            if task is not None:
-                self.config.init_task(task)
         elif isinstance(config, str):
             self.config = AzurLaneConfig(config, task=task)
         else:

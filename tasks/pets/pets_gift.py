@@ -1,6 +1,8 @@
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
+import module.config.server as server_
 from module.base.timer import Timer
+from module.config.utils import get_server_next_update
 from module.logger import logger
 from tasks.base.page import page_main, page_menu
 from tasks.base.ui import UI
@@ -10,6 +12,8 @@ class PetsGift(UI):
     """
     Collect the periodic pets gift from menu.
     """
+
+    TASK_NAME = "PetsGift"
 
     PETS_GIFT_COOLDOWN = timedelta(hours=22)
     PETS_GIFT_BUFFER = timedelta(minutes=5)
@@ -69,11 +73,8 @@ class PetsGift(UI):
                 return claimed
 
     def _get_last_claim_at(self) -> datetime | None:
-        last_claim = getattr(self.config, "PetsGift_LastClaimAt", None)
-        if not isinstance(last_claim, datetime):
-            return None
-
-        now = datetime.now()
+        last_claim = self.task_config.PetsGift.LastClaimAt.astimezone(timezone.utc)
+        now = datetime.now(timezone.utc)
         if last_claim > now + self.PETS_GIFT_FUTURE_TOLERANCE:
             logger.warning(f"Pets gift last claim is in the future, ignore: {last_claim}")
             return None
@@ -89,15 +90,19 @@ class PetsGift(UI):
         return (last_claim + self.PETS_GIFT_COOLDOWN + self.PETS_GIFT_BUFFER).replace(microsecond=0)
 
     def _schedule_after_claim(self, claim_time: datetime) -> None:
+        claim_time = claim_time.astimezone(timezone.utc).replace(microsecond=0)
         target = self._get_next_ready_time(claim_time)
         logger.attr("PetsGiftLastClaimAt", claim_time)
         logger.attr("PetsGiftNextReady", target)
-        with self.config.multi_set():
-            self.config.PetsGift_LastClaimAt = claim_time
-            self.config.task_delay(target=target)
+        config = self.task_config
+        # The queue listener can reopen the database as soon as it receives
+        # the schedule event, so persist the claim and its deadline together.
+        with config.batch_set():
+            config.PetsGift.LastClaimAt = claim_time
+            config.Scheduler.NextRun = target
 
     def _schedule_after_miss(self) -> None:
-        now = datetime.now()
+        now = datetime.now(timezone.utc)
         last_claim = self._get_last_claim_at()
         target = self._get_next_ready_time(last_claim)
 
@@ -105,7 +110,7 @@ class PetsGift(UI):
             logger.info("Pets gift not ready yet, keep waiting for predicted ready time")
             logger.attr("PetsGiftLastClaimAt", last_claim)
             logger.attr("PetsGiftNextReady", target)
-            self.config.task_delay(target=target)
+            self.task_config.task_delay(target=target)
             return
 
         if target is not None:
@@ -113,7 +118,10 @@ class PetsGift(UI):
             logger.attr("PetsGiftLastClaimAt", last_claim)
             logger.attr("PetsGiftPredictedReady", target)
 
-        self.config.task_delay(server_update=True)
+        # The reset hour is chosen at runtime from the E7 package. The
+        # persisted scheduler default is shared by both game servers.
+        reset = server_.get_server_update(self.task_config.Game.PackageName)
+        self.task_config.task_delay(target=get_server_next_update(reset))
 
     def run(self):
         logger.hr("Pets Gift", level=1)
@@ -124,14 +132,14 @@ class PetsGift(UI):
             Login(self.config, device=self.device).app_start()
 
         if not self._enter_menu(skip_first_screenshot=True):
-            self.config.task_delay(success=False)
+            self.task_config.task_delay(minute=30)
             return False
 
         claimed = self._claim_menu_pets_gift(skip_first_screenshot=True)
 
         if claimed:
             self.ui_goto(page_main, skip_first_screenshot=True)
-            self._schedule_after_claim(datetime.now().replace(microsecond=0))
+            self._schedule_after_claim(datetime.now(timezone.utc))
         else:
             self._schedule_after_miss()
 

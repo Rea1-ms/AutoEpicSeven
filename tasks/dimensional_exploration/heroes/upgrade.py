@@ -95,7 +95,7 @@ class UpgradeMixin:
     def validate_upgrade_priority(self):
         try:
             return parse_upgrade_priority(
-                getattr(self.config, "DimensionalExploration_UpgradePriority", ""), self.hero_priorities(""))
+                getattr(self.task_config.DimensionalExploration, "UpgradePriority", ""), self.hero_priorities(""))
         except ValueError as error:
             from module.exception import RequestHumanTakeover
             logger.error(str(error))

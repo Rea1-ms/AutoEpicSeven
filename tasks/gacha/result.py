@@ -1,12 +1,14 @@
 import json
 import re
 from datetime import datetime
+from functools import cached_property
 from pathlib import Path
 
 import numpy as np
 
 from module.base.timer import Timer
 from module.base.utils import crop, save_image
+from module.config_alasio.task_config import bind_task_config
 from module.logger import logger
 from module.ocr.language import resolve_ocr_lang
 from module.ocr.ocr import Ocr
@@ -179,11 +181,16 @@ class SummonResultRecorder:
 
     RESULT_LOG_ROOT = Path("log/gacha")
 
+    @cached_property
+    def _recording_options(self):
+        # Event summons use the same recording preferences as regular summons.
+        return bind_task_config(self.config, "Gacha").GachaResult
+
     def _save_result_screenshot_enabled(self) -> bool:
-        return self.config.GachaResult_SaveScreenshot
+        return self._recording_options.SaveScreenshot
 
     def _ocr_result_enabled(self) -> bool:
-        return self.config.GachaResult_OcrResult
+        return self._recording_options.OcrResult
 
     def _result_recording_enabled(self) -> bool:
         return self._save_result_screenshot_enabled() or self._ocr_result_enabled()
@@ -245,7 +252,7 @@ class SummonResultRecorder:
         logger.attr("TenPullResultNames", names)
         return names
 
-    def _read_next_free_summon_count(self, image) -> int | None:
+    def _read_remaining_free_summons(self, image) -> int | None:
         raw_text = Ocr(
             OCR_REMAINING_GACHA_TIMES,
             lang=self._ocr_lang(),
@@ -257,10 +264,8 @@ class SummonResultRecorder:
         if matched:
             remaining, total = (int(value) for value in matched.groups())
             if total > 0 and 0 < remaining <= total:
-                next_count = 10 if remaining >= 10 else 1
                 logger.attr("RemainingGachaTimes", f"{remaining}/{total}")
-                logger.attr("NextSummonCount", next_count)
-                return next_count
+                return remaining
 
         logger.warning("Unable to read remaining free summons from result page")
         return None

@@ -87,6 +87,37 @@
       }
     }
   },
+  "card-RedeemCode-RedeemCode": {
+    "_info": {"group": "RedeemCode", "arg": "_info", "card": "card-RedeemCode-RedeemCode"},
+    "Scheduler": {
+      "Enable": {
+        "task": "RedeemCode",
+        "group": "Scheduler",
+        "arg": "Enable",
+        "cls": "AesScheduler",
+        "dt": "enable",
+        "value": false,
+        "option": ["true", "false"]
+      },
+      "NextRun": {
+        "task": "RedeemCode",
+        "group": "Scheduler",
+        "arg": "NextRun",
+        "cls": "AesScheduler",
+        "dt": "datetime",
+        "value": "2020-01-01T00:00:00Z"
+      },
+      "ServerUpdate": {
+        "task": "RedeemCode",
+        "group": "Scheduler",
+        "arg": "ServerUpdate",
+        "cls": "AesScheduler",
+        "i18ngroup": "AesScheduler",
+        "dt": "input",
+        "value": "02:00"
+      }
+    }
+  },
   "card-CommunityAio-CommunityAio": {
     "_info": {"group": "CommunityAio", "arg": "_info", "card": "card-CommunityAio-CommunityAio"},
     "Scheduler": {
@@ -1115,6 +1146,13 @@
         "arg": "GetAlenciaDailyReward",
         "dt": "checkbox",
         "value": true
+      },
+      "BuyHucheMysticMedals": {
+        "task": "SpecialActivity",
+        "group": "SpecialActivity",
+        "arg": "BuyHucheMysticMedals",
+        "dt": "checkbox",
+        "value": false
       }
     }
   },
@@ -1181,6 +1219,20 @@
         "task": "LimitedActivity",
         "group": "LimitedActivity",
         "arg": "GetEpicPathDailyReward",
+        "dt": "checkbox",
+        "value": true
+      },
+      "GetCarrotReward": {
+        "task": "LimitedActivity",
+        "group": "LimitedActivity",
+        "arg": "GetCarrotReward",
+        "dt": "checkbox",
+        "value": true
+      },
+      "GetRoyalMaidReward": {
+        "task": "LimitedActivity",
+        "group": "LimitedActivity",
+        "arg": "GetRoyalMaidReward",
         "dt": "checkbox",
         "value": true
       }

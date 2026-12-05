@@ -2,7 +2,7 @@
 
 import unittest
 from types import SimpleNamespace
-from unittest.mock import Mock
+from unittest.mock import Mock, call, patch
 
 from tasks.arena.arena import Arena
 from tasks.base.resource_scheduling import ResourceCoordinator
@@ -60,7 +60,8 @@ class ArenaDailyBatchTests(DailyPlanningCase, unittest.TestCase):
         task._npc_combat_once = Mock(side_effect=round_once)
         return task
 
-    def test_ten_fixed_rounds_split_into_five_and_five_without_restarting_total(self):
+    @patch("tasks.arena.npc_combat.report_task_progress")
+    def test_ten_fixed_rounds_split_into_five_and_five_without_restarting_total(self, progress):
         self.config.Arena_NPCCombatCount = 10
         self.set("Arena.Arena.NPCCombatCount", 10)
         task = self.task()
@@ -81,6 +82,10 @@ class ArenaDailyBatchTests(DailyPlanningCase, unittest.TestCase):
         self.assertEqual(task._npc_combat_once.call_count, 10)
         self.assertEqual(self.config.Arena_NPCCombatCount, 10)
         self.assertEqual(task._consume_stored_arena_flags.call_count, 10)
+        self.assertEqual(
+            progress.call_args_list,
+            [call("Arena", battles=(count, 10)) for count in (*range(6), *range(5, 11))],
+        )
 
     def test_start_retries_reserve_the_same_round_once(self):
         task = self.task()
@@ -92,7 +97,8 @@ class ArenaDailyBatchTests(DailyPlanningCase, unittest.TestCase):
         self.assertEqual(task._arena_daily_budget.remaining("arena"), 4)
         self.assertEqual(task._arena_daily_budget.pending["count"], 1)
 
-    def test_partial_failure_schedules_review_and_pending_round_is_not_replayed(self):
+    @patch("tasks.arena.npc_combat.report_task_progress")
+    def test_partial_failure_schedules_review_and_pending_round_is_not_replayed(self, progress):
         task = self.task()
         completed = task._npc_combat_once.side_effect
         calls = 0
@@ -114,6 +120,7 @@ class ArenaDailyBatchTests(DailyPlanningCase, unittest.TestCase):
         acknowledge_daily_review(self.config)
         self.assertTrue(task.run())
         self.assertEqual(task._npc_combat_once.call_count, 3)
+        self.assertEqual(progress.call_args_list, [call("Arena", battles=(count, 5)) for count in range(3)])
 
     def test_wait_then_add_only_when_other_executor_is_no_longer_available(self):
         task = self.task()

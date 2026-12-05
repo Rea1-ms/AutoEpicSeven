@@ -85,7 +85,6 @@ $requiredPackageFiles = @(
     "gui.py",
     "release-manifest.json",
     "toolkit\python.exe",
-    "toolkit\Lib\site-packages\frontend\build\index.html",
     "toolkit\WebApp\Alasio.exe",
     "toolkit\WebApp\resources\app.asar"
 )
@@ -104,7 +103,7 @@ catch {
     throw "Release manifest is invalid: $manifestPath"
 }
 if (
-    $manifest.schema_version -ne 2 -or
+    $manifest.schema_version -notin @(2, 3) -or
     $manifest.project -ne "AutoEpicSeven" -or
     $manifest.python_distribution -ne "portable"
 ) {
@@ -128,6 +127,28 @@ $manifestFiles = [ordered]@{
     webapp_executable_sha256 = "toolkit\WebApp\Alasio.exe"
     webapp_asar_sha256 = "toolkit\WebApp\resources\app.asar"
 }
+$frontendRelative = "toolkit\Lib\site-packages\frontend\build"
+if ($manifest.schema_version -eq 3) {
+    $deployData = "toolkit\Lib\site-packages\alasio\deploy_data"
+    $frontendRelative = "$deployData\frontend"
+    $manifestFiles["frontend_manifest_sha256"] = "$deployData\frontend-manifest.pack"
+    foreach ($relativePath in @("module\config\_index\mod_entry.yaml", "module\config_alasio\_index\mod_entry.py")) {
+        if (-not (Test-Path -LiteralPath (Join-Path $packageRoot $relativePath) -PathType Leaf)) {
+            throw "Release package is incomplete, missing: $relativePath"
+        }
+    }
+    $bundledAsar = Join-Path $packageRoot "$deployData\webapp\app.asar"
+    if (-not (Test-Path -LiteralPath $bundledAsar -PathType Leaf)) {
+        throw "Release package is incomplete, missing: $bundledAsar"
+    }
+    if ((Get-FileHash -LiteralPath $bundledAsar -Algorithm SHA256).Hash -ne $manifest.webapp_asar_sha256) {
+        throw "Release package hash mismatch: $bundledAsar"
+    }
+}
+$packageFrontend = Join-Path $packageRoot $frontendRelative
+if (-not (Test-Path -LiteralPath (Join-Path $packageFrontend "index.html") -PathType Leaf)) {
+    throw "Release package is incomplete, missing: $frontendRelative\index.html"
+}
 foreach ($entry in $manifestFiles.GetEnumerator()) {
     $manifestProperty = $manifest.PSObject.Properties[$entry.Key]
     if ($null -eq $manifestProperty -or [string]::IsNullOrWhiteSpace($manifestProperty.Value)) {
@@ -147,10 +168,9 @@ $frontendTreeProperty = $manifest.PSObject.Properties["frontend_tree_sha256"]
 if ($null -eq $frontendTreeProperty -or [string]::IsNullOrWhiteSpace($frontendTreeProperty.Value)) {
     throw "Release manifest is missing hash: frontend_tree_sha256"
 }
-$packageFrontend = Join-Path $packageRoot "toolkit\Lib\site-packages\frontend\build"
 $frontendTreeHash = Get-DirectoryTreeHash $packageFrontend
 if (-not $frontendTreeHash.Equals($frontendTreeProperty.Value, [System.StringComparison]::OrdinalIgnoreCase)) {
-    throw "Release package hash mismatch: toolkit\Lib\site-packages\frontend\build"
+    throw "Release package hash mismatch: $frontendRelative"
 }
 
 $protectedRelativePaths = @(

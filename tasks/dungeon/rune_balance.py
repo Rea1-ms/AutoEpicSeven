@@ -5,6 +5,8 @@ from fractions import Fraction
 from math import isfinite
 from typing import Mapping
 
+from module.config_alasio.task_config import TaskConfigMixin
+
 
 RUNE_ELEMENTS = ("Dark", "Light", "Water", "Fire", "Nature")
 RUNE_REQUIREMENTS = (45, 22, 16)
@@ -154,10 +156,10 @@ def choose_rune_target(
     )
 
 
-class RuneBalanceMixin:
+class RuneBalanceMixin(TaskConfigMixin):
     def _rune_balance_enabled(self) -> bool:
         return self._dungeon_domain() == "SpiritAltar" and bool(
-            getattr(self.config, "Combat_AltarBalance", False)
+            getattr(self.task_config.Combat, "AltarBalance", False)
         )
 
     def _prepare_rune_balance_target(self) -> None:

@@ -2,7 +2,10 @@
 
 
 def resolve_ocr_lang(config) -> str:
-    lang = getattr(config, "Emulator_GameLanguage", "cn")
+    return normalize_ocr_lang(getattr(config, "Emulator_GameLanguage", "cn"))
+
+
+def normalize_ocr_lang(lang) -> str:
     if lang in ("auto", "", None, "cn", "global_cn", "zh", "zh_cn"):
         return "cn"
     if lang in ("en", "global_en", "en_us"):

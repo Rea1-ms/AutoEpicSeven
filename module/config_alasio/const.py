@@ -1,42 +1,82 @@
-from alasio.config.entry.const import ConfigConst as ConfigConst_, ModEntryInfo
-from alasio.config_dev.gen_index import IndexGenerator
-from alasio.ext import env
-from alasio.ext.path import PathStr
-from alasio.logger import logger
+import sys
+from pathlib import Path
+from textwrap import dedent
 
+from alasio.config.entry.mod_entry import ModEntry, ModEntryModel
+
+if __name__ == '__main__' and not __package__:
+    sys.path[0] = str(Path(__file__).resolve().parents[2])
+
+from module.config import server
+from module.config.config_manual import ManualConfig
 from module.config.visibility import (
     DYNAMIC_HIDE_DEPENDENCIES,
     DYNAMIC_HIDE_TARGETS,
+    iter_hidden_args,
 )
-from module.config_alasio.adapter import AesSqliteAdapter
 
-entry = ModEntryInfo(
-    name='aes',
-    path_config='module/config_alasio',
-    asset_lang=dict.fromkeys(['cn', 'global_cn', 'global_en']),
-    gui_language=dict.fromkeys(['zh-CN', 'en-US', 'ja-JP', 'zh-TW']),
-)
-entry.root = PathStr.new(__file__).uppath(3)
+entry = ModEntry.create(__file__, uppath=3)
 
 
-class ConfigConst(ConfigConst_):
+class ConfigConst:
     GUI_CONFIG_HIDDEN_TARGETS = DYNAMIC_HIDE_TARGETS
     GUI_CONFIG_HIDDEN_DEPENDENCIES = DYNAMIC_HIDE_DEPENDENCIES
+    SCHEDULER_PRIORITY = ManualConfig.SCHEDULER_PRIORITY
 
     @staticmethod
     def gui_config_hidden(data):
-        return AesSqliteAdapter().get_hidden_args(data)
+        return set(iter_hidden_args(data))
 
-    SCHEDULER_PRIORITY = """
-    RestartDevice > RestartGame > Restart > MissionReward > Gacha > SanctuaryDaily > Mail > Store > PetsGift
-    > DataUpdate > Arena > Combat > SanctuaryMonthly > Knights
-    > SecretShop > Pets > CommunityAio
-    > LimitedActivity > SpecialActivity
-    """
+    @staticmethod
+    def gui_overview_sections(root, lang):
+        from module.game_info.dashboard import sections
+        return sections(root, lang)
+
+    @staticmethod
+    def gui_overview_progress(root, config_name, lang):
+        from module.game_info.dashboard import progress
+        return progress(root, config_name, lang)
+
+
+def generation_entry():
+    """Declare the mod for generation, including before its first index exists."""
+    data = ModEntryModel.build(
+        name='aes',
+        path_config='module/config_alasio',
+        asset_lang=list(server.VALID_LANG),
+        gui_language=['zh-CN', 'en-US', 'ja-JP', 'zh-TW'],
+        gui_hide_tasks={
+            'Alas.Game.PackageName': {
+                name: ['RedeemCode', 'CommunityAio', 'CommunityAuth']
+                for name in ('auto', *server.VALID_SERVER) if not server.is_cn_server(name)
+            },
+        },
+        scheduler_priority=dedent(ManualConfig.SCHEDULER_PRIORITY).strip(),
+        exclude_tasks={
+            'Alas.Game.PackageName': {
+                name: ['RedeemCode'] for name in server.VALID_SERVER if server.is_oversea_server(name)
+            },
+        },
+        # The game reads these earlier schemas on first use. Background
+        # repair can run before a worker opens the profile for migration.
+        repair_preserve_rows={
+            'DataUpdate': ['Dashboard'],
+            'LimitedActivity': ['LimitedActivity'],
+            'SpecialActivity': ['SpecialActivity'],
+        },
+        provide_wheel=(),
+    )
+    return ModEntry(root=entry.root, data=data)
+
+
+def generate():
+    from alasio.ext import env
+
+    from module.config_alasio.gen_i18n import AesIndexGenerator
+
+    env.set_project_root(entry.root)
+    AesIndexGenerator(generation_entry())._generate(gitadd=None)
 
 
 if __name__ == '__main__':
-    env.set_project_root(env.ALASIO_ROOT)
-    logger.info(f'ModEntry: {entry}')
-    self = IndexGenerator(entry)
-    self.generate()
+    generate()

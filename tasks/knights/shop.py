@@ -11,6 +11,7 @@ from module.base.timer import Timer
 from module.base.utils import color_similar, crop, get_color
 from module.config import server
 from module.config.utils import server_time_offset
+from module.config_alasio.task_config import bind_task_config
 from module.exception import RequestHumanTakeover
 from module.logger import logger
 from module.ocr.ocr import Ocr
@@ -92,9 +93,15 @@ ITEMS = (
 
 def enabled_purchases(config):
     """Read only this task's bound options; old configurations default to zero."""
-    return [(item, quantity) for item in ITEMS if (quantity := normalize_config_purchase_quantity(
-        getattr(config, item.option, 0), maximum=item.limit
-    )) > 0]
+    config = bind_task_config(config, 'Knights')
+    purchases = []
+    for item in ITEMS:
+        group, field = item.option.split('_', 1)
+        option = getattr(getattr(config, group), field, 0)
+        quantity = normalize_config_purchase_quantity(option, maximum=item.limit)
+        if quantity > 0:
+            purchases.append((item, quantity))
+    return purchases
 
 
 def shop_period(item, now, daily_trigger, offset):
@@ -151,6 +158,7 @@ class PurchaseAttempt:
 class KnightsShopMixin:
     """Search both rows independently of the order of active/sold-out cards."""
 
+    TASK_NAME = 'Knights'
     SCROLL_START = (1060, 392)
     SCROLL_END = (788, 392)
     SCROLL_LIMIT = 32
@@ -160,15 +168,25 @@ class KnightsShopMixin:
     QUANTITY_POST_CLICK_SETTLE_SECONDS = 0.6
 
     def _shop_record_context(self):
-        package = getattr(self.config, 'Emulator_PackageName', '')
-        trigger = getattr(self.config, 'Scheduler_ServerUpdate', server.get_server_update(package))
-        trigger = trigger.split(',')[0].strip()
+        package = getattr(self.task_config.Game, 'PackageName', '')
+        trigger = self.task_config.server_update.split(',')[0].strip()
         return f'{server.normalize_server(package)}|{trigger}', trigger, server_time_offset()
 
+    def _shop_records(self):
+        config = self.task_config
+        if config.legacy is not None:
+            # Historical in-memory providers may hold a non-dict placeholder.
+            # In that case the existing flow reads the actual game stock.
+            records = config.get_json('KnightsShopRuntime', 'Purchases')
+            return records if isinstance(records, dict) else {}
+        return config.read_receipt('KnightsShopRuntime', 'Purchases', default={})
+
     def _pending_shop_purchases(self, now=None):
-        purchases = enabled_purchases(self.config)
-        records = getattr(self.config, 'KnightsShopRuntime_Purchases', {})
-        if not purchases or not isinstance(records, dict) or not records:
+        purchases = enabled_purchases(self.task_config)
+        if not purchases:
+            return purchases
+        records = self._shop_records()
+        if not records:
             return purchases
         now = now or datetime.now()
         scope, trigger, offset = self._shop_record_context()
@@ -195,18 +213,20 @@ class KnightsShopMixin:
         return pending
 
     def _record_shop_purchase(self, item, purchased, checked_at):
-        # Replace the bound dictionary to trigger normal config persistence;
-        # mutating it in place would only update this process's memory. Save
-        # each item's observed total, including manual purchases, so a higher
-        # target in the same period can still request the missing quantity.
-        records = getattr(self.config, 'KnightsShopRuntime_Purchases', {})
-        records = dict(records) if isinstance(records, dict) else {}
         scope, trigger, offset = self._shop_record_context()
-        records[item.option] = dict(
-            scope=scope, period=shop_period(item, checked_at, trigger, offset),
-            purchased=purchased, checked_at=checked_at.isoformat(),
-        )
-        self.config.KnightsShopRuntime_Purchases = records
+        record = {
+            'scope': scope, 'period': shop_period(item, checked_at, trigger, offset),
+            'purchased': purchased, 'checked_at': checked_at.isoformat(),
+        }
+        config = self.task_config
+        if config.legacy is not None:
+            records = self._shop_records().copy()
+            records[item.option] = record
+            config.set_json('KnightsShopRuntime', 'Purchases', records)
+        else:
+            # Other workers can confirm a different product after this task's
+            # last stock scan. Merge just this game's observed product total.
+            config.write_receipt('KnightsShopRuntime', 'Purchases', item.option, record)
 
     def _text(self, area, name):
         return Ocr(ClickButton(area, name=name), lang=resolve_ocr_lang(self.config)).ocr_single_line(self.device.image)
@@ -320,6 +340,7 @@ class KnightsShopMixin:
         for currency, icon in BALANCE_ICONS.items():
             hits = self._shop_matches(icon, SHOP_BALANCE_SEARCH.area)
             if len(hits) != 1:
+                logger.attr('GuildShopBalance', f'expected one {icon.name}, found {len(hits)}')
                 return None
             positions.append((currency, hits[0].area))
         if not all(left[1][2] < right[1][0] for left, right in zip(positions, positions[1:])):
@@ -754,7 +775,7 @@ class KnightsShopMixin:
         purchases = self._pending_shop_purchases()
         if not purchases:
             return True
-        if not server.is_oversea_server(self.config.Emulator_PackageName) or server.lang != 'global_cn':
+        if not server.is_oversea_server(self.task_config.Game.PackageName) or server.lang != 'global_cn':
             logger.info('Knights shop: supported captures are overseas Chinese only')
             return True
         from tasks.base.page import page_knights_shop

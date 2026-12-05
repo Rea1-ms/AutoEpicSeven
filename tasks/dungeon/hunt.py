@@ -2,6 +2,7 @@
 
 from module.base.button import ButtonWrapper
 from module.base.utils import color_similar, get_color
+from module.config_alasio.task_config import TaskConfigMixin
 from tasks.dungeon.assets.assets_dungeon_configs_combat_hunt_boss import (
     AZIMANAK,
     BANSHEE,
@@ -32,12 +33,12 @@ HUNT_BOSS_ELEMENTS = {
 }
 
 
-class HuntNavigateMixin:
+class HuntNavigateMixin(TaskConfigMixin):
     def _hunt_element(self) -> str:
         return HUNT_BOSS_ELEMENTS[self._hunt_boss()]
 
     def _hunt_boss(self) -> str:
-        return getattr(self.config, "Combat_HuntBoss", "Wyvern")
+        return getattr(self.task_config.Combat, "HuntBoss", "Wyvern")
 
     def _hunt_boss_button(self) -> ButtonWrapper:
         button = HUNT_BOSSES[self._hunt_boss()]

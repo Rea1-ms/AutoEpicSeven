@@ -7,9 +7,10 @@ CombatFarm:
 
 CommunityAuth:
   groups:
-    Scheduler: AesScheduler
+    Scheduler: ManualRequest
     CommunityAuth: null
-  displays: flat
+  displays:
+  - group: CommunityAuth
 
 BuyPenguins:
   groups:
@@ -55,3 +56,12 @@ Episode:
     - task: Episode
       group: Scheduler
     - Episode
+
+AutomatonTower:
+  groups:
+    Scheduler: ManualRequest
+  displays:
+  - info: AutomatonTower
+    groups:
+    - task: AutomatonTower
+      group: Scheduler

@@ -1,12 +1,23 @@
 from module.base.timer import Timer
+from module.config_alasio.task_config import TaskConfigMixin, bind_task_config
 from module.logger import logger
 from tasks.base.assets.assets_base_page import BACK
 
 
-BACKGROUND_REPEAT_COMBAT_RUNTIME_PATHS = (
-    "Combat.CombatRuntime.Session.active",
-    "CombatFarm.CombatRuntime.Session.active",
-)
+def _active_repeat_sessions(config):
+    owner = bind_task_config(config, "Combat")
+    for task in ("Combat", "CombatFarm"):
+        view = owner.for_task(task)
+        session = view.get_json("CombatRuntime", "Session", default=None)
+        if session is None and view.legacy is not None:
+            # Older callers can expose individual session fields without
+            # implementing whole-record reads. Keep that read-only contract.
+            session = {
+                "active": view.cross_get(task, "CombatRuntime", "Session.active", default=False),
+                "mode": view.cross_get(task, "CombatRuntime", "Session.mode", default=None),
+            }
+        if isinstance(session, dict) and session.get("active"):
+            yield session
 
 
 def is_background_repeat_combat_active(config) -> bool:
@@ -16,7 +27,7 @@ def is_background_repeat_combat_active(config) -> bool:
     The game does not allow another fast battle while a background repeat
     combat session is active, so all later battles must use normal combat.
     """
-    return any(config.cross_get(path, default=False) for path in BACKGROUND_REPEAT_COMBAT_RUNTIME_PATHS)
+    return any(_active_repeat_sessions(config))
 
 
 def background_repeat_combat_requires_game_client(config) -> bool:
@@ -28,29 +39,19 @@ def background_repeat_combat_requires_game_client(config) -> bool:
     recognized mode, must keep the game alive so an upgrade or malformed
     runtime record cannot silently interrupt an active battle.
     """
-    for active_path in BACKGROUND_REPEAT_COMBAT_RUNTIME_PATHS:
-        if not config.cross_get(active_path, default=False):
-            continue
-        mode_path = active_path.removesuffix(".active") + ".mode"
-        if config.cross_get(mode_path, default=None) != "repeat_server":
-            return True
-    return False
+    return any(session.get("mode") != "repeat_server" for session in _active_repeat_sessions(config))
 
 
-class CombatRuntimeMixin:
-    def _combat_runtime_path(self) -> str:
-        task = getattr(getattr(self.config, "task", None), "command", "Combat")
-        return f"{task}.CombatRuntime.Session"
-
+class CombatRuntimeMixin(TaskConfigMixin):
     def _combat_runtime_session(self) -> dict:
-        session = self.config.cross_get(self._combat_runtime_path(), default={})
+        session = self.task_config.get_json("CombatRuntime", "Session", default={})
         return session if isinstance(session, dict) else {}
 
     def _combat_runtime_active(self) -> bool:
         return bool(self._combat_runtime_session().get("active"))
 
     def _combat_runtime_set(self, session: dict) -> None:
-        self.config.cross_set(self._combat_runtime_path(), session)
+        self.task_config.set_json("CombatRuntime", "Session", session)
 
     def _combat_runtime_clear(self) -> None:
         self._combat_runtime_set({})

@@ -1,23 +1,23 @@
-from datetime import datetime
+from datetime import datetime, timezone
 
 import module.config.server as server_
 from module.config.utils import get_server_last_update
+from module.config_alasio.task_config import bind_task_config
 from module.logger import logger
-
 
 TASK_REWARD_CLAIMED_AT = "SpecialActivity.ActivityRuntime.TaskRewardClaimedAt"
 
 
 def _task_reward_claimed_at(config) -> datetime | None:
-    value = config.cross_get(TASK_REWARD_CLAIMED_AT, default=None)
-    if isinstance(value, datetime):
-        return value
+    value = config.ActivityRuntime.TaskRewardClaimedAt
     if isinstance(value, str):
         try:
-            return datetime.fromisoformat(value)
+            value = datetime.fromisoformat(value.replace("Z", "+00:00"))
         except ValueError:
             return None
-    return None
+    if not isinstance(value, datetime):
+        return None
+    return value.astimezone().replace(tzinfo=None) if value.tzinfo is not None else value
 
 
 def is_task_reward_claimed_today(config) -> bool:
@@ -28,20 +28,17 @@ def is_task_reward_claimed_today(config) -> bool:
     configured server update makes process restarts safe without needing a
     separate reset task that could run after Arena or Combat by priority.
     """
-    claimed_at = _task_reward_claimed_at(config)
+    settings = bind_task_config(config, "SpecialActivity")
+    claimed_at = _task_reward_claimed_at(settings)
     if claimed_at is None:
         return False
 
-    server_update = config.cross_get(
-        "SpecialActivity.Scheduler.ServerUpdate",
-        default=config.Scheduler_ServerUpdate,
-    )
-    return claimed_at >= get_server_last_update(server_update)
+    return claimed_at >= get_server_last_update(settings.server_update)
 
 
 def mark_task_reward_claimed(config) -> None:
-    claimed_at = datetime.now().replace(microsecond=0)
-    config.cross_set(TASK_REWARD_CLAIMED_AT, claimed_at)
+    claimed_at = datetime.now(timezone.utc).replace(microsecond=0)
+    bind_task_config(config, "SpecialActivity").ActivityRuntime.TaskRewardClaimedAt = claimed_at
     logger.info(f"SpecialActivity: task reward locked for today at {claimed_at}")
 
 
@@ -51,7 +48,7 @@ def should_schedule_after_battle(config) -> bool:
     # task rewards through battles.
     if not server_.is_cn_server(config.Emulator_PackageName):
         return False
-    if not config.SpecialActivity_GetTaskReward:
+    if not bind_task_config(config, "SpecialActivity").SpecialActivity.GetTaskReward:
         logger.info("SpecialActivity: task reward disabled, skip task call")
         return False
     if is_task_reward_claimed_today(config):

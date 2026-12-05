@@ -5,17 +5,13 @@ from tasks.activity.assets.assets_activity_common import COMMON_ACTIVITY_LIST
 from tasks.activity.assets.assets_activity_completion_record import (
     COMPLETION_RECORD_CHECK,
 )
-from tasks.activity.assets.assets_activity_detective_search import (
-    DETECTIVE_SEARCH_CHECK,
-)
 from tasks.activity.assets.assets_activity_epic_path import EPIC_PATH_CHECK
-from tasks.activity.assets.assets_activity_special_26_8_27 import FREE_20_GACHA_SELECTED
+from tasks.activity.assets.assets_activity_royal_maid import ROYAL_MAID_CHECK
 from tasks.activity.assets.assets_activity_special_26_10_19 import SUPPORT_GATE_CHECK
 from tasks.activity.completion_record import CompletionRecord
-from tasks.activity.detective_search import DetectiveSearch
 from tasks.activity.epic_path import EpicPath
-from tasks.activity.free_gacha_20 import FreeGacha20
 from tasks.activity.navigation import ActivityNavigationMixin
+from tasks.activity.royal_maid import ROYAL_MAID_TITLE, RoyalMaid
 from tasks.activity.support_reward import SupportReward
 from tasks.base.page import page_common_activity
 from tasks.base.ui import UI
@@ -24,12 +20,12 @@ from tasks.base.ui import UI
 class CommonActivityBatch(ActivityNavigationMixin, UI):
     """Handle visible pending events before moving the shared sidebar."""
 
+    TASK_NAME = "LimitedActivity"
     ACTIVITIES = {
-        "free_gacha_20": ("INFINITY", FREE_20_GACHA_SELECTED, FreeGacha20),
         "support_reward": ("应援任务", SUPPORT_GATE_CHECK, SupportReward),
         "completion_record": ("完成记录", COMPLETION_RECORD_CHECK, CompletionRecord),
-        "detective_search": ("名侦探的每日搜查", DETECTIVE_SEARCH_CHECK, DetectiveSearch),
         "epic_path": ("史诗之路", EPIC_PATH_CHECK, EpicPath),
+        "royal_maid": (ROYAL_MAID_TITLE, ROYAL_MAID_CHECK, RoyalMaid),
     }
 
     def run(self, activities) -> bool:
@@ -56,7 +52,7 @@ class CommonActivityBatch(ActivityNavigationMixin, UI):
         self.ui_goto(page_common_activity, skip_first_screenshot=True)
         success = self._run_pending(pending)
         if not success:
-            self.config.task_delay(success=False)
+            self.task_config.task_delay(success=False)
         return success
 
     def _run_pending(self, pending, skip_first_screenshot=True) -> bool:

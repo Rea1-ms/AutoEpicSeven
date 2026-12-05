@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta
 
 from module.config.utils import server_time_offset
+from module.config_alasio.task_config import bind_task_config
 from module.logger import logger
 from module.notify import handle_notify
 
@@ -40,20 +41,24 @@ def monthly_reminder_window(
 
 
 class SanctuaryMonthlyReminderMixin:
+    @property
+    def monthly_config(self):
+        return bind_task_config(self.config, 'SanctuaryMonthly')
+
     def _monthly_reminder_window(self, now: datetime) -> MonthlyReminderWindow:
-        value = self.config.SanctuaryMonthly_ReminderLeadDays
+        value = self.monthly_config.SanctuaryMonthly.ReminderLeadDays
         try:
             lead_days = max(1, min(int(value), 7))
         except (TypeError, ValueError):
             logger.warning("Invalid monthly reminder lead days, using 3")
             lead_days = 3
         return monthly_reminder_window(
-            now, self.config.Scheduler_ServerUpdate, server_time_offset(), lead_days,
+            now, self.monthly_config.server_update, server_time_offset(), lead_days,
         )
 
     def _send_monthly_reward_reminder(self) -> None:
         """Check the current heart page before purification can fail or change it."""
-        if not getattr(self.config, "SanctuaryMonthly_Reminder", False):
+        if not getattr(self.monthly_config.SanctuaryMonthly, 'Reminder', False):
             return
         now = datetime.now()
         window = self._monthly_reminder_window(now)
@@ -62,7 +67,7 @@ class SanctuaryMonthlyReminderMixin:
         if self._is_monthly_claimed():
             logger.info("Monthly reward reminder skipped: reward already claimed")
             return
-        if self.config.SanctuaryMonthly_ReminderLastSent == window.day_key:
+        if self.monthly_config.SanctuaryMonthly.ReminderLastSent == window.day_key:
             logger.info("Monthly reward reminder already sent for this server day")
             return
 
@@ -76,22 +81,22 @@ class SanctuaryMonthlyReminderMixin:
             "请进入圣域 → 欧勒毕斯之心，检查保管箱并手动选择、领取本月奖励，避免过期。"
         )
         if handle_notify(
-            self.config.Error_OnePushConfig,
-            system_notification=getattr(self.config, 'Error_SystemNotification', None),
+            self.monthly_config.for_task("Device").Error.OnePushConfig,
+            system_notification=getattr(self.monthly_config.for_task("Alas").Notifications, "SystemNotification", None),
             title=f"AES <{config_name}> 圣域月常领取提醒",
             content=content,
         ):
             # Any accepted destination completes this reminder; a local result
             # means queued, not confirmed display. Retry only when all enabled
             # destinations failed, otherwise one broken channel causes spam.
-            self.config.SanctuaryMonthly_ReminderLastSent = window.day_key
+            self.monthly_config.SanctuaryMonthly.ReminderLastSent = window.day_key
             logger.info("Monthly reward reminder sent")
         else:
             logger.warning("Monthly reward reminder delivery failed; leaving it eligible for retry")
 
     def _monthly_reminder_delay(self, target: datetime) -> datetime:
         """Prevent weekly purification scheduling from skipping the claim window."""
-        if not getattr(self.config, "SanctuaryMonthly_Reminder", False):
+        if not getattr(self.monthly_config.SanctuaryMonthly, 'Reminder', False):
             return target
         now = datetime.now()
         window = self._monthly_reminder_window(now)

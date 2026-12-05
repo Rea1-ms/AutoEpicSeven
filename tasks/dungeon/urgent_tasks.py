@@ -1,15 +1,16 @@
-from datetime import datetime
+from datetime import datetime, timezone
 
 import module.config.server as server
 from module.base.timer import Timer
 from module.config.utils import get_server_last_update
+from module.config_alasio.task_config import TaskConfigMixin
 from module.logger import logger
 from module.ocr.ocr import DigitCounter
 from tasks.base.assets.assets_base_page import BACK, MAIN_GOTO_COMBAT
 from tasks.base.resource_bar import (
-    RESOURCE_KIND_INT,
     RESOURCE_BAR_ICONS,
     RESOURCE_BAR_SPECS,
+    RESOURCE_KIND_INT,
     ResourceBarSpec,
 )
 from tasks.dungeon.assets.assets_dungeon_action import URGENT_TASKS_REWARD_EXCHANGE
@@ -31,7 +32,7 @@ from tasks.dungeon.assets.assets_dungeon_configs_urgent_tasks import (
 )
 from tasks.dungeon.assets.assets_dungeon_fast_combat import FAST_COMBAT_RESULT_CLOSE
 from tasks.dungeon.assets.assets_dungeon_state import COMBAT_PREPARE_PET_EMPTY
-
+from tasks.knights.world_boss_resources import world_boss_stamina_reserve
 
 URGENT_TASKS_DETAIL_RESOURCE_LAYOUT = ("currency", "stamina", "skystone")
 URGENT_TASKS_PREPARE_RESOURCE_LAYOUT = (
@@ -48,10 +49,9 @@ URGENT_TASKS_RESOURCE_SPECS = {
     **RESOURCE_BAR_SPECS,
     "currency": ResourceBarSpec(key="currency", kind=RESOURCE_KIND_INT),
 }
-URGENT_TASKS_LAST_CHECK_AT_PATH = "Combat.UrgentTasks.LastCheckAt"
 
 
-class UrgentTasksNavigateMixin:
+class UrgentTasksNavigateMixin(TaskConfigMixin):
     URGENT_TASKS_NAVIGATE_TIMEOUT_SECONDS = 35
     URGENT_TASKS_DAILY_TOTAL = 5
     URGENT_TASKS_PREPARE_PENDING_SECONDS = 3
@@ -66,44 +66,35 @@ class UrgentTasksNavigateMixin:
     def _urgent_tasks_enabled(self) -> bool:
         if self._combat_is_farm_task():
             return False
-        return bool(getattr(self.config, "UrgentTasks_Enable", True))
+        return getattr(self.task_config.UrgentTasks, "Enable", True)
 
     def _urgent_tasks_last_check_at(self) -> datetime | None:
-        value = self.config.cross_get(
-            URGENT_TASKS_LAST_CHECK_AT_PATH,
-            default=None,
-        )
-        if isinstance(value, datetime):
-            return value
+        value = getattr(self.task_config.UrgentTasks, "LastCheckAt", None)
         if isinstance(value, str):
             try:
-                return datetime.fromisoformat(value)
+                value = datetime.fromisoformat(value)
             except ValueError:
                 return None
-        return None
+        return value.astimezone(timezone.utc) if isinstance(value, datetime) else None
 
     def _urgent_tasks_checked_today(self) -> bool:
         """Return whether Urgent Tasks settled in this server-day window."""
         checked_at = self._urgent_tasks_last_check_at()
         if checked_at is None:
             return False
-        server_update = self.config.cross_get(
-            "Combat.Scheduler.ServerUpdate",
-            default=self.config.Scheduler_ServerUpdate,
-        )
-        return checked_at >= get_server_last_update(server_update)
+        last_update = get_server_last_update(self.task_config.server_update)
+        return checked_at >= last_update.astimezone(timezone.utc)
 
     def _mark_urgent_tasks_checked(self) -> None:
-        checked_at = datetime.now().replace(microsecond=0)
-        self.config.cross_set(URGENT_TASKS_LAST_CHECK_AT_PATH, checked_at)
+        checked_at = datetime.now(timezone.utc).replace(microsecond=0)
+        self.task_config.UrgentTasks.LastCheckAt = checked_at
         logger.info(f"UrgentTasks: checked for this server day at {checked_at}")
 
     def _urgent_tasks_difficulty(self) -> str:
-        difficulty = getattr(
-            self.config,
-            "UrgentTasks_Difficulty",
-            getattr(self.config, "Combat_UrgentTasksDifficulty", "Superior"),
-        )
+        config = self.task_config
+        difficulty = getattr(config.UrgentTasks, "Difficulty", None)
+        if difficulty is None:
+            difficulty = getattr(config.Combat, "UrgentTasksDifficulty", "Superior")
         if difficulty not in ("Normal", "Superior"):
             logger.warning(
                 f"UrgentTasks: invalid difficulty={difficulty}, fallback to Superior"
@@ -222,7 +213,10 @@ class UrgentTasksNavigateMixin:
             icons=URGENT_TASKS_RESOURCE_ICONS,
             specs=URGENT_TASKS_RESOURCE_SPECS,
             icon_similarity=0.8,
-            segment_left_paddings={"currency": 0},
+            # The template anchors inside the coin, so its right edge still
+            # leaves part of the rim in the OCR crop. That rim can turn 50
+            # into 950 and incorrectly authorize a batch of exchanges.
+            segment_left_paddings={"currency": -5},
         )
         if inspected.final is None:
             return None
@@ -570,6 +564,14 @@ class UrgentTasksNavigateMixin:
                 return False, completed
 
             stamina = self._read_urgent_tasks_stamina(skip_first_screenshot=True)
+            reserve = world_boss_stamina_reserve(self.config)
+            if reserve and stamina is None:
+                # Without a current owned amount, neither foreground nor
+                # server repeat can prove that the protected balance survives.
+                logger.warning("UrgentTasks: stamina unknown, retain world boss reserve and retry later")
+                return False, completed
+            if stamina is not None:
+                stamina = max(0, stamina - reserve)
             stamina_cost = self._combat_stage_stamina_cost()
 
             # A gray repeat button on first entry may mean this stage lacks a
@@ -645,7 +647,7 @@ class UrgentTasksNavigateMixin:
             repeat_ready = has_pet and not self._is_repeat_combat_unavailable()
             if repeat_ready and remaining > 1:
                 target_leif_count = self._server_repeat_target_leif_count(stamina)
-                if self._prepare_repeat_combat(
+                if target_leif_count > 0 and self._prepare_repeat_combat(
                     leif_count=target_leif_count,
                     skip_first_screenshot=True,
                 ) and self._run_repeat_combat(skip_first_screenshot=True):

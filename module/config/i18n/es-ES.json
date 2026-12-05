@@ -34,6 +34,10 @@
       "name": "Correo por vencer",
       "help": "Ordena el buzón por el tiempo restante mostrado y recoge los correos que muestran 1 hora o 1 día restantes. Como el juego redondea la visualización a horas o días enteros, esto equivale aproximadamente a 2 horas o 2 días reales antes del vencimiento."
     },
+    "RedeemCode": {
+      "name": "Canjear códigos de regalo",
+      "help": "Comprueba a diario los códigos activos de la versión china y canjea los que este perfil aún no ha procesado."
+    },
     "CommunityAio": {
       "name": "Comunidad AIO",
       "help": "Ejecuta el script de la API de comunidad (check-in, tareas e intercambio) con credenciales locales."
@@ -105,6 +109,10 @@
     "Episode": {
       "name": "Progreso de historia",
       "help": "Abre la lista de historia principal o secundaria antes de iniciar. Usa el equipo actual, omite diálogos y restaura el combate automático. Se detiene por derrota o energía insuficiente sin recargarla. Las capturas secundarias cubren Global en chino simplificado."
+    },
+    "AutomatonTower": {
+      "name": "Torre automática",
+      "help": "Entra desde la pestaña de temporada y completa la torre mensual con combate automático. Se elige el primer dispositivo de mejora. Solo chino simplificado internacional."
     },
     "SanctuaryMonthly": {
       "name": "Santuario - Mensual",
@@ -1127,6 +1135,14 @@
     "GetEpicPathDailyReward": {
       "name": "Reclamar recompensas diarias de Ruta épica",
       "help": "Solo misiones diarias. Revisa tras combate o arena hasta recibirlas todas. No opera misiones de temporada ni intercambios."
+    },
+    "GetCarrotReward": {
+      "name": "Recoger recompensas diarias de zanahorias",
+      "help": "Solo chino global: recoge los niveles alcanzados de 200/400/600/800. Revisa tras combate o arena hasta recibir los cuatro niveles. No acumula puntos ni recoge las recompensas globales de la tarta."
+    },
+    "GetRoyalMaidReward": {
+      "name": "Recoger recompensas del evento de la doncella real",
+      "help": "Solo en chino global. Recoge de una vez las recompensas de puntos obtenidas y vuelve a comprobar tras el combate o la arena."
     }
   },
   "SpecialActivity": {
@@ -1139,8 +1155,8 @@
       "help": "Solo chino simplificado del servidor global. Entra desde el inicio y recoge solo las misiones de 200/400 de energía. Un toque recoge ambas si están listas. Revisa tras los combates hasta recibir las dos."
     },
     "BuyHucheMysticMedals": {
-      "name": "Comprar medallas místicas en la tienda de Huche",
-      "help": "Solo servidor internacional en chino simplificado. Compra únicamente medallas místicas según las existencias y el saldo de piedras celestiales. El primer lote cambia cada 12 horas y no siempre incluye medallas. Compra la oferta de 160 cuando aparezca; si una revisión completa no encuentra medallas, espera al próximo lote. La oferta normal de 200 tiene un cupo fijo de 4 para todo el evento; al agotarse, revisa solo el primer lote rotativo. Revisa a las 11:00 y 23:00 UTC+8. Desactivado por defecto; al activarlo se gastan piedras celestiales."
+      "name": "Comprar medallas místicas en la tienda ambulante",
+      "help": "Solo servidor internacional en chino simplificado. Compra únicamente medallas místicas. Ambas ofertas dan 50 medallas por 160 piedras celestiales. La oferta rotativa con el icono de reloj admite 2 compras y puede no aparecer. La oferta marcada como especial desaparece tras 4 compras. Una vez revisada toda la lista y confirmada su ausencia, solo se revisa la oferta rotativa durante el resto del evento. Revisa a las 11:00 y 23:00, hora de Pekín (UTC+8). Desactivado por defecto; al activarlo se gastan piedras celestiales."
     }
   },
   "Episode": {
@@ -1258,6 +1274,16 @@
       "help": "Conserva los registros diarios guardados por versiones anteriores."
     }
   },
+  "RedeemCodeRuntime": {
+    "_info": {
+      "name": "Historial de códigos de regalo",
+      "help": "Guarda el resultado de cada código en este perfil."
+    },
+    "Results": {
+      "name": "Resultados del canje",
+      "help": "Resultados confirmados por el juego."
+    }
+  },
   "ResourceRuntime": {
     "_info": {
       "name": "Estado de recursos",
@@ -1356,6 +1382,25 @@
       "Setting": "Ajustes",
       "AddAlas": "Añadir"
     },
+    "ActivityCalendar": {
+      "CN": "China",
+      "OVERSEA": "Internacional",
+      "Ongoing": "En curso",
+      "Upcoming": "Próximo",
+      "Estimated": "Estimado",
+      "History": "Eventos y temporadas anteriores",
+      "Empty": "No hay eventos en curso ni previstos.",
+      "Unavailable": "No se pudo cargar el calendario de eventos."
+    },
+    "RedeemCodes": {
+      "Redeem": "Abrir la página oficial de canje global",
+      "Empty": "No hay códigos activos confirmados.",
+      "Unavailable": "No se pudieron cargar los códigos.",
+      "Server": "Servidor",
+      "Expires": "Caduca (UTC+8)",
+      "CN": "China",
+      "OVERSEA": "Global"
+    },
     "Button": {
       "Start": "Iniciar",
       "Stop": "Detener",
@@ -1389,7 +1434,9 @@
       "Translate": "Traducir",
       "Update": "Actualizador",
       "Remote": "Acceso remoto",
-      "Utils": "Utilidades"
+      "Utils": "Utilidades",
+      "RedeemCodes": "Códigos",
+      "ActivityCalendar": "Calendario de eventos"
     },
     "Overview": {
       "Scheduler": "Planificador",

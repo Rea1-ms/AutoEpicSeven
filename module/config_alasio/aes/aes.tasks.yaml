@@ -2,6 +2,7 @@ Alas:
   global_bind: true
   groups:
     Game:
+    Notifications:
   displays:
     - { group: Game, args: [GameLanguage] }
 

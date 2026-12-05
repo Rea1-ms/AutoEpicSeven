@@ -19,7 +19,7 @@ dependencies = [
     "prettytable==2.2.1",
     "psutil==5.9.3",
     "pydantic>=2.4",
-    "pyyaml==6.0",
+    "pyyaml>=6.0.3,<7",
     "rich>=14.1.0,<=15.0.0",
     "scipy==1.10.1",
     "tqdm==4.65.0",
@@ -36,4 +36,11 @@ test = [
     "coverage==7.10.7",
     "pywebio==1.8.3",
     "uvicorn==0.17.6",
+]
+dev = [
+    "coverage==7.10.7",
+    "pynput>=1.8.2",
+    "ruff>=0.17.5",
+    "setuptools==79.0.1",
+    "ty>=0.0.104",
 ]

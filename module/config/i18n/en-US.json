@@ -34,6 +34,10 @@
       "name": "Expiring Mail",
       "help": "Sort the mailbox by displayed remaining time and collect mails showing 1 hour or 1 day left. Because the game rounds the display down to whole hours or days, this is effectively about 2 real hours or 2 real days before expiration."
     },
+    "RedeemCode": {
+      "name": "Redeem Gift Codes",
+      "help": "Check daily for active CN gift codes from official announcements and redeem codes that this profile has not processed yet."
+    },
     "CommunityAio": {
       "name": "Community AIO",
       "help": "Run the community API script (check-in, tasks, exchange) with local credentials."
@@ -105,6 +109,10 @@
     "Episode": {
       "name": "Story progression",
       "help": "Open the desired main or side-story list before starting. Use the current team, skip dialogue and restore auto combat. Stop on defeat or insufficient stamina without refilling. Side-story captures currently cover Global Simplified Chinese."
+    },
+    "AutomatonTower": {
+      "name": "Automaton Tower",
+      "help": "Enter the season page and clear the monthly Automaton Tower with auto combat. The first enhancement device is selected. Overseas Simplified Chinese only."
     },
     "SanctuaryMonthly": {
       "name": "Sanctuary Monthly",
@@ -1127,6 +1135,14 @@
     "GetEpicPathDailyReward": {
       "name": "Claim Epic Path daily rewards",
       "help": "Claim daily tasks only. Recheck after combat or arena until received. Leave season tasks and reward exchanges untouched. Global Chinese UI only."
+    },
+    "GetCarrotReward": {
+      "name": "Claim daily carrot rewards",
+      "help": "Global Chinese only: claim earned 200/400/600/800 tiers in Collect Carrots Together. Recheck after combat or arena until all four tiers are received. Do not farm points or claim the cake-page server rewards."
+    },
+    "GetRoyalMaidReward": {
+      "name": "Claim Royal Maid event rewards",
+      "help": "Global Chinese UI only. Claim all earned point rewards at once and recheck after combat or arena."
     }
   },
   "SpecialActivity": {
@@ -1139,8 +1155,8 @@
       "help": "Overseas Simplified Chinese only. Enter the event hub from home and claim only the 200/400 stamina dailies. One tap collects both when ready. Recheck after battles until both are received."
     },
     "BuyHucheMysticMedals": {
-      "name": "Buy Huche Shop Mystic Medals",
-      "help": "Overseas Simplified Chinese only. Buy only Mystic Medals within stock and skystone balance limits. The leading stock rotates every 12 hours; medals are not guaranteed. Buy the 160-skystone offer when present, otherwise wait for the next batch after a complete scan. The 200-skystone offer has a fixed quota of 4 for the entire event; once sold out, inspect only the leading rotating batch. Recheck at 11:00 and 23:00 UTC+8. Disabled by default; enabling spends skystones."
+      "name": "Buy Wandering Shop Mystic Medals",
+      "help": "Overseas Simplified Chinese only. Buys only Mystic Medals. Both offers cost 160 Skystones for 50 medals. The rotating offer with a clock icon is limited to 2 purchases and may not appear. The Special Item offer disappears after 4 purchases. Once a full scan confirms it is absent, only the rotating offer is checked for the rest of the event. Rechecks at 11:00 and 23:00 Beijing time (UTC+8). Disabled by default; enabling spends Skystones."
     }
   },
   "Episode": {
@@ -1258,6 +1274,16 @@
       "help": "Preserve daily check records from earlier versions."
     }
   },
+  "RedeemCodeRuntime": {
+    "_info": {
+      "name": "Gift Code History",
+      "help": "Stores the result for each code in this profile."
+    },
+    "Results": {
+      "name": "Code Results",
+      "help": "Confirmed in-game redemption results."
+    }
+  },
   "ResourceRuntime": {
     "_info": {
       "name": "Resource runtime",
@@ -1356,6 +1382,25 @@
       "Setting": "Settings",
       "AddAlas": "Add"
     },
+    "ActivityCalendar": {
+      "CN": "China",
+      "OVERSEA": "International",
+      "Ongoing": "Ongoing",
+      "Upcoming": "Upcoming",
+      "Estimated": "Estimated",
+      "History": "Past events and seasons",
+      "Empty": "No ongoing or upcoming events.",
+      "Unavailable": "Could not load the event calendar."
+    },
+    "RedeemCodes": {
+      "Redeem": "Open the official global redemption page",
+      "Empty": "No confirmed active codes.",
+      "Unavailable": "Could not load the redemption codes.",
+      "Server": "Server",
+      "Expires": "Expires (UTC+8)",
+      "CN": "China",
+      "OVERSEA": "Global"
+    },
     "Button": {
       "Start": "Start",
       "Stop": "Stop",
@@ -1389,7 +1434,9 @@
       "Translate": "Translate",
       "Update": "Updater",
       "Remote": "Remote access",
-      "Utils": "Utils"
+      "Utils": "Utils",
+      "RedeemCodes": "Codes",
+      "ActivityCalendar": "Event calendar"
     },
     "Overview": {
       "Scheduler": "Scheduler",

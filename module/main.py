@@ -7,10 +7,11 @@ Alasio spawns a worker process and runs:
 By the time this file is imported, cwd and sys.path[0] are the AES repo root and
 env.PROJECT_ROOT points at the Alasio project root (where config DBs live).
 
-This file bridges Alasio's worker protocol to the legacy AES scheduler:
+This file connects Alasio's worker protocol to the E7 scheduler:
 - BackendBridge.scheduler_stopping -> AzurLaneAutoScript.stop_event / AzurLaneConfig.stop_event
 - legacy 'alas' logger records      -> BackendBridge.send_log() GUI stream
 - wait_until()                      -> send_worker_state('scheduler-waiting' / 'running')
+- on_task_running()                 -> TaskRunning event for the WebUI queue
 """
 import logging
 import re
@@ -79,13 +80,14 @@ def install_log_bridge(backend):
 
 
 class Scheduler:
-    """Entry class required by alasio.backend.worker.bridge.mod_entry()."""
+    """Entry class loaded by the Alasio worker for a named configuration."""
 
     def __init__(self, config_name):
         self.config_name = config_name
 
     def run(self):
         from alasio.backend.worker.bridge import BackendBridge
+        from alasio.backend.worker.event import ConfigEvent
         backend = BackendBridge()
 
         install_log_bridge(backend)
@@ -94,7 +96,25 @@ class Scheduler:
         from module.config.config import AzurLaneConfig
 
         class BridgeAES(AutoEpicSeven):
+            # Each finished task discards its configuration object. Keep the one
+            # worker repair request on the scheduler, across those replacements.
+            _repair_requested = False
+
+            def _request_config_repair(self):
+                if not self._repair_requested and not self.config.is_template_config:
+                    self.task_config.request_repair()
+                    self._repair_requested = True
+
+            def get_next_task(self):
+                task = super().get_next_task()
+                self._request_config_repair()
+                return task
+
+            def on_task_running(self, task):
+                backend.send(ConfigEvent(t='TaskRunning', v=task))
+
             def wait_until(self, future):
+                self._request_config_repair()
                 backend.send_worker_state('scheduler-waiting')
                 try:
                     return super().wait_until(future)

@@ -1,7 +1,10 @@
+import cv2
+
 import module.config.server as server_
 from module.base.button import ButtonWrapper
 from module.base.decorator import run_once
 from module.base.timer import Timer
+from module.base.utils import crop, extract_white_letters
 from module.exception import GameNotRunningError, GamePageUnknownError
 from module.logger import logger
 from module.ocr.language import resolve_ocr_lang
@@ -234,10 +237,12 @@ class UI(ResourceBarMixin, MainPage):
             ) or self.appear(KNIGHTS_NOT_ENOUGH_PEOPLE, interval=interval)
         return self._ui_process_appear(page.check_button, interval=interval)
 
-    def ui_get_current_page(self, skip_first_screenshot=True):
+    def ui_get_current_page(self, skip_first_screenshot=True, *, recover=None):
         """
         Args:
             skip_first_screenshot:
+            recover: Optional callback that can leave a task-specific screen
+                before the current screenshot is scanned for shared pages.
 
         Returns:
             Page:
@@ -283,6 +288,9 @@ class UI(ResourceBarMixin, MainPage):
             if timeout.reached():
                 break
 
+            if recover is not None:
+                recover()
+
             # Known pages
             for page in Page.iter_pages():
                 if page.check_button is None:
@@ -320,11 +328,13 @@ class UI(ResourceBarMixin, MainPage):
         logger.critical("Please switch to a supported page before starting AES")
         raise GamePageUnknownError
 
-    def ui_goto(self, destination, skip_first_screenshot=True):
+    def ui_goto(self, destination, skip_first_screenshot=True, *, recover=None):
         """
         Args:
             destination (Page):
             skip_first_screenshot:
+            recover: Optional callback returning True after leaving a
+                task-specific screen on a freshly identified shared page.
         """
         # Create connection
         Page.init_connection(destination, extra_links=self._ui_build_dynamic_links())
@@ -346,6 +356,18 @@ class UI(ResourceBarMixin, MainPage):
 
             if self.handle_ui_recovery():
                 continue
+
+            if recover is not None:
+                try:
+                    recovered = recover()
+                except Exception:
+                    Page.clear_connection()
+                    raise
+                if recovered:
+                    # The callback has already confirmed the new page. A
+                    # pending transition from before the handoff is now stale.
+                    pending_source = pending_target = None
+                    entry_wait_route = None
 
             # Destination page
             if self.ui_page_appear(destination):
@@ -423,31 +445,32 @@ class UI(ResourceBarMixin, MainPage):
         # Reset connection
         Page.clear_connection()
 
-    def ui_ensure(self, destination, acquire_lang_checked=True, skip_first_screenshot=True):
+    def ui_ensure(self, destination, acquire_lang_checked=True, skip_first_screenshot=True, *, recover=None):
         """
         Args:
             destination (Page):
             acquire_lang_checked:
             skip_first_screenshot:
+            recover: Optional task-specific recovery for scanning and routing.
 
         Returns:
             bool: If UI switched.
         """
         logger.hr("UI ensure")
-        self.ui_get_current_page(skip_first_screenshot=skip_first_screenshot)
+        self.ui_get_current_page(skip_first_screenshot=skip_first_screenshot, recover=recover)
 
         self.ui_leave_special()
 
         if acquire_lang_checked:
             if self.acquire_lang_checked():
-                self.ui_get_current_page(skip_first_screenshot=skip_first_screenshot)
+                self.ui_get_current_page(skip_first_screenshot=skip_first_screenshot, recover=recover)
 
         if self.ui_current == destination:
             logger.info("Already at %s" % destination)
             return False
         else:
             logger.info("Goto %s" % destination)
-            self.ui_goto(destination, skip_first_screenshot=True)
+            self.ui_goto(destination, skip_first_screenshot=True, recover=recover)
             return True
 
     def ui_ensure_index(
@@ -585,17 +608,32 @@ class UI(ResourceBarMixin, MainPage):
             return False
 
         if server_.is_oversea_server(self.config.Emulator_PackageName) and server_.lang == 'global_cn':
+            # Require visible white strokes as well as the complete phrase.
+            # Faded/blinking text waits for its bright frame; OCR confidence
+            # alone does not distinguish dim popup backgrounds from readiness.
+            if not self.image_color_count(OCR_LOGIN_START, color=(255, 255, 255), threshold=30, count=50):
+                return False
+            # Recovery visits this check on ordinary task frames too. A white
+            # pixel count alone admits unrelated arena labels, causing OCR and
+            # its logs on every frame. Compare only the bright glyphs against
+            # the existing text asset so changing splash artwork is discarded.
+            # This is a current-frame candidate filter, never a readiness cache
+            # or polling interval: a newly visible title must proceed at once.
+            # OCR still validates the full phrase, and popup checks below still
+            # decide whether the background title is safe to interact with.
+            observed = crop(self.device.image, OCR_LOGIN_START.area, copy=False)
+            template = OCR_LOGIN_START.matched_button.image
+            observed = cv2.inRange(extract_white_letters(observed, threshold=255), 0, 29)
+            template = cv2.inRange(extract_white_letters(template, threshold=255), 0, 29)
+            similarity = cv2.minMaxLoc(cv2.matchTemplate(observed, template, cv2.TM_CCOEFF_NORMED))[1]
+            if similarity <= 0.85:
+                return False
             # OCR can still read the title through a dim overlay. Popup presence
             # is checked without action intervals: a close request in cooldown
             # must not grant permission to click the background title.
             if any(self.appear(button, interval=0) for button in (
                 ANNOUNCEMENT_CLOSE, NETWORK_ERROR_DISCONNECT, NETWORK_ERROR_ABNORMAL, TOUCH_TO_CLOSE,
             )):
-                return False
-            # Require visible white strokes as well as the complete phrase.
-            # Faded/blinking text waits for its bright frame; OCR confidence
-            # alone does not distinguish dim popup backgrounds from readiness.
-            if not self.image_color_count(OCR_LOGIN_START, color=(255, 255, 255), threshold=30, count=50):
                 return False
             appear = OcrWhiteLetterOnComplexBackground(
                 OCR_LOGIN_START, lang=resolve_ocr_lang(self.config), name='LoginStart',
@@ -613,8 +651,8 @@ class UI(ResourceBarMixin, MainPage):
 
         return appear
 
-    def ui_goto_main(self):
-        return self.ui_ensure(destination=page_main)
+    def ui_goto_main(self, *, recover=None):
+        return self.ui_ensure(destination=page_main, recover=recover)
 
     def ui_additional(self) -> bool:
         """

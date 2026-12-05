@@ -13,6 +13,16 @@ MissionReward:
       hide: true
       advanced: true
 
+RedeemCode: null
+
+RedeemCodeRuntime:
+  args:
+    Results:
+      value: '{}'
+      dt: textarea
+      hide: true
+      advanced: true
+
 Mail:
   args:
     CollectWithin:
@@ -349,10 +359,7 @@ SpecialActivity:
       hide: true
       advanced: true
     GetAlenciaDailyReward: true
-    BuyHucheMysticMedals:
-      value: false
-      hide: true
-      advanced: true
+    BuyHucheMysticMedals: false
 
 ActivityRuntime:
   args:
@@ -559,6 +566,8 @@ LimitedActivity:
     GetCompletionRecord: true
     GetDetectiveSearch: true
     GetEpicPathDailyReward: true
+    GetCarrotReward: true
+    GetRoyalMaidReward: true
 
 ResourceRuntime:
   args:

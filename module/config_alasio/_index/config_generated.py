@@ -2,7 +2,7 @@ import typing as t
 
 from alasio.config.base import AlasioConfigBase
 
-from ..const import entry
+from .mod_entry import MOD_ENTRY
 
 if t.TYPE_CHECKING:
     from ..aes import aes_model as aes
@@ -19,13 +19,14 @@ class ConfigGenerated(AlasioConfigBase):
     """
     A generated config struct to fool IDE's type-predict and auto-complete
     """
-    entry = entry
+    entry = MOD_ENTRY
 
     """
     ========== nav: aes ==========
     """
     # ----- Alas -----
     Game: "aes.Game"
+    Notifications: "aes.Notifications"
 
     # ----- Restart -----
     # Scheduler: "aes.AesScheduler"
@@ -40,6 +41,10 @@ class ConfigGenerated(AlasioConfigBase):
     # ----- Mail -----
     # Scheduler: "aes.AesScheduler"
     Mail: "daily.Mail"
+
+    # ----- RedeemCode -----
+    # Scheduler: "aes.AesScheduler"
+    RedeemCodeRuntime: "daily.RedeemCodeRuntime"
 
     # ----- CommunityAio -----
     # Scheduler: "aes.AesScheduler"
@@ -117,7 +122,7 @@ class ConfigGenerated(AlasioConfigBase):
     # CombatRuntime: "daily.CombatRuntime"
 
     # ----- CommunityAuth -----
-    # Scheduler: "aes.AesScheduler"
+    # Scheduler: "aes.ManualRequest"
     CommunityAuth: "tool.CommunityAuth"
 
     # ----- BuyPenguins -----
@@ -136,6 +141,9 @@ class ConfigGenerated(AlasioConfigBase):
     # ----- Episode -----
     # Scheduler: "aes.ManualRequest"
     Episode: "tool.Episode"
+
+    # ----- AutomatonTower -----
+    # Scheduler: "aes.ManualRequest"
 
     """
     ========== nav: device ==========

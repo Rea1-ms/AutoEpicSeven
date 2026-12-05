@@ -1,3 +1,6 @@
+import json
+from pathlib import Path
+
 import module.config.server as server
 
 
@@ -6,11 +9,16 @@ class ManualConfig:
     def LANG(self):
         return server.lang
 
+    MANUAL_TOOL_TASKS = tuple(json.loads(
+        (Path(__file__).resolve().parents[1] / 'manual_tasks.json').read_bytes()
+    ))
+    MANUAL_ONLY_TOOLS = frozenset((*MANUAL_TOOL_TASKS, 'CommunityAuth'))
+
     # Keep task order here for both normal runs and daily mission reviews.
     # Daily budgets decide how much a task does, never reorder the due queue.
-    # Manual tools use their own entry points and do not belong in this table.
+    # Manual-only tools use their own entry points; scheduled tools remain here.
     SCHEDULER_PRIORITY = """
-    RestartDevice > RestartGame > Restart > MissionReward > Gacha > SanctuaryDaily > Mail > Store > PetsGift
+    RestartDevice > RestartGame > Restart > MissionReward > Gacha > SanctuaryDaily > RedeemCode > Mail > Store > PetsGift
     > DataUpdate > Arena > Combat > SanctuaryMonthly > Knights
     > SecretShop > Pets > CommunityAio
     > LimitedActivity > SpecialActivity

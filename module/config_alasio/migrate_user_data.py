@@ -11,18 +11,18 @@ Rehearse into a scratch dir first:
         --json ../AutoEpicSeven/config/cn.json \
         --project-root C:/some/scratch/dir --verify
 
-Real run (DB lands in the Alasio project root, default PROJECT_ROOT):
+Real run (DB lands in the AES project's config folder):
     python module/config_alasio/migrate_user_data.py \
         --json ../AutoEpicSeven/config/cn.json
 
-Needs alasio importable: run with the Alasio venv python, or any python
-while the Alasio repo is on PYTHONPATH.
+Use the project's Python with its installed Alasio dependency.
 """
 import argparse
 import json
 import os
 import re
 import sys
+from copy import deepcopy
 from datetime import datetime
 
 # Bootstrap: make the AES repo root importable when run as a script
@@ -48,6 +48,7 @@ def verify_native_fields(adapter, config_name, events):
     """Verify every migrated value directly against its native SQLite row."""
     from alasio.config.table.config import AlasioConfigTable
     from msgspecerror import load_msgpack_with_default
+
     from module.config_alasio.adapter import ConfigAdapterError
 
     refs = {}
@@ -84,6 +85,9 @@ def verify_native_fields(adapter, config_name, events):
 
         actual = getattr(decoded[key], event.arg)
         if actual != event.value:
+            if (event.task, event.group, event.arg) == ('Device', 'Error', 'OnePushConfig'):
+                failures.append('Device.Error.OnePushConfig: saved notification configuration differs')
+                continue
             failures.append(
                 f'{event.task}.{event.group}.{event.arg}: '
                 f'expected {event.value!r}, got {actual!r}'
@@ -104,17 +108,34 @@ def main():
         env.set_project_root(args.project_root)
         os.makedirs(os.path.join(args.project_root, 'config'), exist_ok=True)
     elif not env.PROJECT_ROOT:
-        env.set_project_root(env.ALASIO_ROOT)
+        env.set_project_root(_REPO_ROOT)
 
+    from module.config.config_updater import ConfigUpdater
+    from module.config.deep import deep_get
     from module.config_alasio.adapter import (
+        _DASHBOARD_ITEMS,
         AesSqliteAdapter,
         ConfigAdapterError,
-        _DASHBOARD_ITEMS,
     )
 
     name = args.name or os.path.splitext(os.path.basename(args.json))[0]
     with open(args.json, encoding='utf-8') as f:
         old = json.load(f)
+
+    # A pre-split profile can keep options under their former activity name.
+    # Use the same precedence and mode conversions as an upgrade in the old
+    # client. Import only saved values, so a partial export stays partial.
+    updater = ConfigUpdater()
+    # Notification inference is done against the saved destination row after
+    # import. An existing opt-out is valid even when stored as an empty row.
+    updater.redirection = [row for row in updater.redirection if row[1] != 'Alas.Error.SystemNotification']
+    original = old
+    old = updater.config_redirect(original, deepcopy(original))
+    redirected_sources = {row[0] for row in updater.redirection if row[0] != row[1]}
+    inherited_fields = {
+        AesSqliteAdapter._remap_path(*target.split('.')) for source, target, *_ in updater.redirection
+        if source != target and deep_get(original, target) is None and deep_get(old, target) is not None
+    }
 
     adapter = AesSqliteAdapter()
 
@@ -166,7 +187,7 @@ def main():
                 new_task, new_group, new_arg = adapter._remap_path(task, group, arg)
                 valid = adapter._valid_fields.get((new_task, new_group))
                 if valid is None or new_arg not in valid:
-                    if adapter._is_ignored_legacy_field(task, group, arg):
+                    if path in redirected_sources or adapter._is_ignored_legacy_field(task, group, arg):
                         skipped_paths.append(path)
                         continue
                     unmapped_paths.append(path)
@@ -201,7 +222,11 @@ def main():
 
     if args.dry_run:
         for e in events:
-            print(f'  set: {e.task}.{e.group}.{e.arg} = {e.value!r}')
+            action = 'fill missing group' if (e.task, e.group, e.arg) in inherited_fields else 'set'
+            if (e.task, e.group, e.arg) == ('Device', 'Error', 'OnePushConfig'):
+                print('  set: Device.Error.OnePushConfig = <redacted>')
+            else:
+                print(f'  {action}: {e.task}.{e.group}.{e.arg} = {e.value!r}')
         return 0
 
     # The write is atomic: schema or value errors leave the target unchanged.
@@ -210,13 +235,18 @@ def main():
     from alasio.logger import logger as alasio_logger
     alasio_logger.mute(all=True)
     try:
-        adapter._persist(name, modified)
+        events = adapter._persist(name, modified, inherited_fields=inherited_fields)
+        if 'Alas.Error.OnePushConfig' in modified and 'Alas.Error.SystemNotification' not in modified:
+            from alasio.config.table.config import AlasioConfigTable
+
+            adapter._migrate_system_notification(AlasioConfigTable(name))
     finally:
         alasio_logger.mute_clear()
     print(f'Batch write OK, {len(events)} fields')
 
     # Bind the config to the aes mod, so the Alasio GUI scan picks it up
     from alasio.config.table.key import AlasioKeyTable
+
     from module.config_alasio.const import entry
     AlasioKeyTable(name).mod_set(entry.name)
     print(f'Mod binding written: {name} -> {entry.name}')

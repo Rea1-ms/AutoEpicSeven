@@ -13,7 +13,7 @@ import json
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
-from unittest.mock import patch
+from unittest.mock import Mock, call, patch
 
 import numpy as np
 
@@ -21,7 +21,11 @@ import numpy as np
 WORKTREE = Path(__file__).resolve().parents[2]
 PROJECT_ROOT = WORKTREE
 
-from tasks.gacha.assets.assets_gacha import SUMMON_RESULT_BACK  # noqa: E402
+from tasks.gacha.assets.assets_gacha import (  # noqa: E402
+    SUMMON_FREE_CONTINUE,
+    SUMMON_RESULT_BACK,
+    SUMMON_SKIP,
+)
 from tasks.gacha.gacha import Gacha  # noqa: E402
 from tasks.gacha.result import (  # noqa: E402
     TEN_PULL_CARD_AREAS,
@@ -123,6 +127,40 @@ class GachaResultTest(unittest.TestCase):
             gacha._handle_summon_flow()
 
         collector.assert_not_called()
+
+    @patch("tasks.gacha.gacha.report_task_progress")
+    def test_summon_progress_counts_retried_results_once(self, progress):
+        first_result = (SUMMON_RESULT_BACK, SUMMON_FREE_CONTINUE)
+        frames = iter((first_result, first_result, first_result, (SUMMON_SKIP,),
+                       (SUMMON_RESULT_BACK,), (SUMMON_RESULT_BACK,), ("pool",)))
+        gacha = object.__new__(Gacha)
+        device = SimpleNamespace(image=(), click=Mock(), screenshot_interval_set=Mock())
+        device.screenshot = lambda: setattr(device, "image", next(frames))
+        gacha.device = device
+        gacha.config = SimpleNamespace(GachaResult_SaveScreenshot=False, GachaResult_OcrResult=False)
+        gacha._draw_count = 10
+        gacha._save_result = Mock()
+        gacha.appear = lambda button: button in device.image
+        gacha.interval_is_reached = lambda *_args, **_kwargs: True
+        gacha.interval_reset = lambda *_args, **_kwargs: None
+        gacha.ui_page_appear = lambda _page: device.image == ("pool",)
+        gacha.ui_additional = lambda: False
+        gacha.handle_network_error = lambda: False
+        gacha._read_remaining_free_summons = Mock(side_effect=(None, 1))
+
+        gacha._handle_summon_flow()
+
+        self.assertEqual(device.click.call_args_list, [
+            call(SUMMON_FREE_CONTINUE), call(SUMMON_FREE_CONTINUE), call(SUMMON_SKIP),
+            call(SUMMON_RESULT_BACK), call(SUMMON_RESULT_BACK),
+        ])
+        self.assertEqual(progress.call_args_list[:3], [
+            call("Gacha", summons=(10, None)), call("Gacha", summons=(10, 11)),
+            call("Gacha", summons=(11, 11)),
+        ])
+        self.assertTrue(all(call_ == call("Gacha", summons=(11, 11))
+                            for call_ in progress.call_args_list[3:]))
+        self.assertEqual(gacha._read_remaining_free_summons.call_count, 2)
 
     def test_capture_gate_keeps_one_record_while_click_retries(self):
         recorder = SimpleNamespace(_save_result=lambda tag: saved.append(tag))

@@ -4,8 +4,7 @@ import json
 import os
 import time
 
-from module.config.config import AzurLaneConfig
-from module.config.deep import deep_get
+from module.config_alasio.task_config import TaskConfig
 from module.logger import logger
 
 
@@ -22,19 +21,16 @@ class CommunityAuth:
         out: WebUI Tool page
     """
 
-    def __init__(self, config):
+    def __init__(self, config: TaskConfig):
         self.config = config
 
     @staticmethod
-    def _credentials_path(config) -> str:
+    def _credentials_path(config: TaskConfig) -> str:
         from community.aio import get_default_credentials_path
 
-        configured_path = str(
-            getattr(config, "CommunityAuth_CredentialsFile", "")
-            or getattr(config, "CommunityAio_CredentialsFile", "")
-            or deep_get(config.data, "CommunityAio.CommunityAio.CredentialsFile", default="")
-            or ""
-        ).strip()
+        configured_path = config.CommunityAuth.CredentialsFile.strip()
+        if not configured_path:
+            configured_path = config.for_task("CommunityAio").CommunityAio.CredentialsFile.strip()
         return configured_path or get_default_credentials_path(config.config_name)
 
     @staticmethod
@@ -81,7 +77,7 @@ class CommunityAuth:
         logger.hr("Community Auth", level=1)
         credentials_path = self._credentials_path(self.config)
         signal_path = self._signal_path(self.config)
-        wait_timeout = int(getattr(self.config, "CommunityAuth_WaitTimeout", 300) or 300)
+        wait_timeout = self.config.CommunityAuth.WaitTimeout
         logger.attr("WaitTimeout", f"{wait_timeout}s")
 
         # Clean stale signal so we only react to this session's result
@@ -111,5 +107,5 @@ class CommunityAuth:
 
 
 def run_tool(config_name: str) -> bool:
-    config = AzurLaneConfig(config_name, task="CommunityAuth")
+    config = TaskConfig(config_name, task="CommunityAuth")
     return CommunityAuth(config).run()

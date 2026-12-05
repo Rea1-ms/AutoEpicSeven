@@ -16,6 +16,8 @@ class CommunityAio(ModuleBase):
     This task is intentionally script-driven (no in-game UI operations).
     """
 
+    TASK_NAME = "CommunityAio"
+
     @staticmethod
     def _next_midnight() -> object:
         # Use server-time utilities so scheduler behavior remains consistent with ALAS.
@@ -59,10 +61,11 @@ class CommunityAio(ModuleBase):
                 resolve_credentials_inputs,
             )
 
-            credentials_file = str(getattr(self.config, "CommunityAio_CredentialsFile", "") or "").strip()
+            config = self.task_config
+            credentials_file = config.CommunityAio.CredentialsFile.strip()
             user_id, auth_token, pd_did, pd_dvid, jsessionid = resolve_credentials_inputs(
                 credentials_file=credentials_file or None,
-                config_name=self.config.config_name,
+                config_name=config.config_name,
             )
             token_expiry = get_token_expiry(auth_token)
             if token_expiry is not None and token_expiry <= int(time.time()):
@@ -96,11 +99,11 @@ class CommunityAio(ModuleBase):
             raise
         except ValueError as exc:
             logger.error(f"CommunityAio: {exc}")
-            self.config.task_delay(success=False)
+            self.task_config.task_delay(success=False)
             return False
-        except Exception:
+        except Exception:  # noqa: BLE001 - unexpected client failures also need a retry time
             logger.exception("CommunityAio failed")
-            self.config.task_delay(success=False)
+            self.task_config.task_delay(success=False)
             return False
 
         logger.attr("CommunityAioSign", summary.get("sign_message"))
@@ -108,5 +111,5 @@ class CommunityAio(ModuleBase):
             logger.attr("CommunityAioSkipped", summary["skipped_reason"])
 
         # Business requirement: run once per day at 00:00.
-        self.config.task_delay(target=self._next_midnight())
+        self.task_config.task_delay(target=self._next_midnight())
         return True

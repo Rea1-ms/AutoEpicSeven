@@ -46,6 +46,8 @@ class Combat(
     CombatPrepare,
     UI,
 ):
+    TASK_NAME = "Combat"
+    TASK_ALIASES = ("CombatFarm",)
     COMBAT_RESOURCE_BAR_TIMEOUT_SECONDS = 1
     COMBAT_RESOURCE_BAR_TIMEOUT_COUNT = 2
     COMBAT_CHECK_SIMILARITY = 0.8
@@ -87,7 +89,7 @@ class Combat(
         return completed_sessions > 0
 
     def _configured_dungeon_domain(self) -> str:
-        domain = getattr(self.config, "Combat_Domain", "Hunt")
+        domain = getattr(self.task_config.Combat, "Domain", "Hunt")
         # Urgent Tasks used to be a regular domain option during initial
         # development.  Treat that persisted value as Hunt after the feature
         # moved into its own daily section, so an upgraded profile still has a
@@ -104,10 +106,7 @@ class Combat(
         return COMBAT_PLANS.get(self._dungeon_domain(), HUNT_PLAN)
 
     def _combat_is_farm_task(self) -> bool:
-        return (
-            getattr(getattr(self.config, "task", None), "command", "Combat")
-            == "CombatFarm"
-        )
+        return self.task_config.task == "CombatFarm"
 
     def _combat_element(self) -> str:
         if self._dungeon_domain() == "Hunt":
@@ -115,7 +114,7 @@ class Combat(
         target = getattr(self, "_rune_balance_target", None)
         if self._rune_balance_enabled() and target is not None:
             return target.element
-        return getattr(self.config, "Combat_Element", "Water")
+        return getattr(self.task_config.Combat, "Element", "Water")
 
     def _combat_grade(self) -> str:
         domain = self._dungeon_domain()
@@ -129,13 +128,13 @@ class Combat(
             target = getattr(self, "_rune_balance_target", None)
             if self._rune_balance_enabled() and target is not None:
                 return target.grade
-            return getattr(self.config, "Combat_AltarGrade", "Hell")
+            return getattr(self.task_config.Combat, "AltarGrade", "Hell")
         if domain == "Hunt" and self._hunt_boss() == "Ogre":
             return "Dimensional"
-        return getattr(self.config, "Combat_HuntGrade", "Hell")
+        return getattr(self.task_config.Combat, "HuntGrade", "Hell")
 
     def _combat_fast_enabled(self) -> bool:
-        return bool(getattr(self.config, "Combat_FastCombat", True))
+        return bool(getattr(self.task_config.Combat, "FastCombat", True))
 
     def _combat_supports_fast_combat(self) -> bool:
         """
@@ -168,14 +167,14 @@ class Combat(
             self._daily_combat_delay(budget)
             return
         if self._combat_is_farm_task():
-            self.config.task_delay(minute=self.COMBAT_BACKGROUND_CHECK_MINUTES)
+            self.task_config.task_delay(minute=self.COMBAT_BACKGROUND_CHECK_MINUTES)
             return
         # Burnout mode schedules the next run by stamina regeneration. It
         # only applies to fully settled runs; failure paths keep the normal
         # failure retry interval.
         if self._combat_burnout_schedule():
             return
-        self.config.task_delay(server_update=True)
+        self.task_config.task_delay(server_update=True)
 
     def _combat_should_call_mission_reward(self) -> bool:
         return not self._combat_is_farm_task()
@@ -184,7 +183,7 @@ class Combat(
         if self._uses_server_repeat_combat():
             return False
         return self._combat_is_saint37() and bool(
-            getattr(self.config, "Combat_Saint37AutoRecycle", False)
+            getattr(self.task_config.Combat, "Saint37AutoRecycle", False)
         )
 
     def _update_standard_prepare_resource_snapshot(self, skip_first_screenshot=True):
@@ -259,6 +258,11 @@ class Combat(
     def _is_background_repeat_check_page(self, page) -> bool:
         return bool(getattr(page, "background_repeat_check", False))
 
+    def _tower_exit_recovery(self):
+        from tasks.automaton_tower.entry import AutomatonTowerEntry
+
+        return AutomatonTowerEntry(self.config, device=self.device).leave_tower
+
     def _prepare_background_repeat_check_context(self) -> None:
         """
         Normalize to a safe page before checking for an old background run.
@@ -301,7 +305,10 @@ class Combat(
         if self._uses_server_repeat_combat() and self._is_repeat_result_window():
             return
 
-        current = self.ui_get_current_page(skip_first_screenshot=True)
+        # The inventory's BACK can restore a tower screen after this scan.
+        # Keep the same opt-in recovery through the entire route to main.
+        recover = self._tower_exit_recovery()
+        current = self.ui_get_current_page(skip_first_screenshot=True, recover=recover)
         if self._is_supporter_page():
             # The side-story choose-team page is already deep inside the local
             # dungeon flow. It does not expose the stable top-right background
@@ -311,7 +318,7 @@ class Combat(
             logger.info(
                 "Combat: goto main before checking background repeat combat from supporter page"
             )
-            self.ui_goto_main()
+            self.ui_goto_main(recover=recover)
             self.device.screenshot()
             return
 
@@ -323,7 +330,7 @@ class Combat(
         logger.info(
             "Combat: current page is unsafe for background repeat precheck, goto main"
         )
-        self.ui_goto_main()
+        self.ui_goto_main(recover=recover)
         self.device.screenshot()
 
     def _dungeon_navigate(self, skip_first_screenshot=True) -> bool:
@@ -361,7 +368,7 @@ class Combat(
 
         if self._rune_balance_enabled() and server.lang != "global_cn":
             logger.warning("Rune balance currently supports global-server Chinese only")
-            self.config.task_delay(server_update=True)
+            self.task_config.task_delay(server_update=True)
             return True
 
         if (
@@ -372,7 +379,7 @@ class Combat(
                 "Combat: the new global-server repeat flow currently supports Chinese assets only; "
                 f"skip language={server.lang}"
             )
-            self.config.task_delay(server_update=True)
+            self.task_config.task_delay(server_update=True)
             return True
 
         if not self.device.app_is_running():
@@ -382,8 +389,8 @@ class Combat(
 
         self._daily_combat_budget = self._new_daily_combat_budget()
         if not self._combat_is_farm_task():
-            ResourceCoordinator(self.config).begin("Combat")
-        ResourceCoordinator(self.config).invalidate("stamina")
+            ResourceCoordinator(self.task_config).begin("Combat")
+        ResourceCoordinator(self.task_config).invalidate("stamina")
 
         if not hasattr(self.device, "image") or self.device.image is None:
             self.device.screenshot()
@@ -411,7 +418,7 @@ class Combat(
                 and not self.is_in_main(interval=0)
             ):
                 # Return to main so the session can keep running in background.
-                self.ui_goto_main()
+                self.ui_goto_main(recover=self._tower_exit_recovery())
 
             status = self._watch_repeat_combat(skip_first_screenshot=True)
             if status == "finished":
@@ -478,7 +485,7 @@ class Combat(
             self._combat_domain_override = None
             if not urgent_success:
                 self._leave_to_main(skip_first_screenshot=True)
-                self.config.task_delay(success=False)
+                self.task_config.task_delay(success=False)
                 return False
         elif urgent_tasks_checked:
             logger.info("Combat: Urgent Tasks already checked this server day")
@@ -498,8 +505,8 @@ class Combat(
                 )
             )
             if should_schedule_reward:
-                if should_schedule_mission_reward(self.config):
-                    self.config.task_call("MissionReward", force_call=False)
+                if should_schedule_mission_reward(self.task_config):
+                    self.task_config.task_call("MissionReward", force_call=False)
                 schedule_activity_after_battle(self.config)
             self._combat_delay_after_settled()
             return True
@@ -599,7 +606,7 @@ class Combat(
             success = prepare_resources is not None
             if prepare_resources is not None:
                 stamina = prepare_resources.get("stamina")
-                current_stamina = stamina.value if stamina is not None else None
+                current_stamina = self._combat_available_stamina(stamina.value if stamina is not None else None)
 
         if (
             success
@@ -631,7 +638,7 @@ class Combat(
                         if self._leave_to_main(skip_first_screenshot=True):
                             self._combat_delay_after_settled()
                             return True
-                        self.config.task_delay(success=False)
+                        self.task_config.task_delay(success=False)
                         return False
                     else:
                         success = fast_prepare == "ready"
@@ -717,7 +724,7 @@ class Combat(
                         success = prepare_resources is not None
                         if prepare_resources is not None:
                             stamina = prepare_resources.get("stamina")
-                            current_stamina = stamina.value if stamina is not None else None
+                            current_stamina = self._combat_available_stamina(stamina.value if stamina is not None else None)
 
             if success and repeat_combat_planned:
                 if server_repeat_available:
@@ -780,7 +787,7 @@ class Combat(
                             repeat_combat_started = success
 
         if completed_sessions:
-            ResourceCoordinator(self.config).request("Combat", keys=("stamina",))
+            ResourceCoordinator(self.task_config).request("Combat", keys=("stamina",))
         if success and (not repeat_combat_started or server_repeat_requested):
             success = self._leave_to_main(skip_first_screenshot=True)
 
@@ -795,8 +802,8 @@ class Combat(
                 )
             )
             if should_schedule_reward:
-                if should_schedule_mission_reward(self.config):
-                    self.config.task_call("MissionReward", force_call=False)
+                if should_schedule_mission_reward(self.task_config):
+                    self.task_config.task_call("MissionReward", force_call=False)
                 schedule_activity_after_battle(self.config)
             if repeat_combat_started:
                 self._combat_runtime_set(self._combat_runtime_build())
@@ -818,8 +825,8 @@ class Combat(
             )
         )
         if should_schedule_reward:
-            if should_schedule_mission_reward(self.config):
-                self.config.task_call("MissionReward", force_call=False)
+            if should_schedule_mission_reward(self.task_config):
+                self.task_config.task_call("MissionReward", force_call=False)
             schedule_activity_after_battle(self.config)
-        self.config.task_delay(success=False)
+        self.task_config.task_delay(success=False)
         return False

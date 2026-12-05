@@ -1,14 +1,13 @@
 """Coordinate observed resources with waits owned by their consumers."""
 
 import json
-from contextlib import nullcontext
 from copy import deepcopy
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 from module.config import server
-from module.config.deep import deep_get
+from module.config_alasio.task_config import bind_task_config
 from module.logger import logger
-from module.ocr.language import resolve_ocr_lang
+from module.ocr.language import normalize_ocr_lang
 
 RESOURCE_STATE_PATH = "DataUpdate.ResourceRuntime.State"
 RESOURCE_RECOVERY_SECONDS = {"arena_flag": 3600, "stamina": 240}
@@ -19,17 +18,6 @@ RESOURCE_REFRESH_RETRY_MINUTES = 30
 def local_now():
     """Use the scheduler's local naive timestamps with an explicit local zone."""
     return datetime.now().astimezone().replace(tzinfo=None)
-
-
-def config_value(config, path, default=None):
-    """Include unflushed writes inside the config's existing transaction."""
-    for key, value in getattr(config, "modified", {}).items():
-        if path == key:
-            return value
-        if path.startswith(key + "."):
-            return deep_get(value, path[len(key) + 1:], default)
-    reader = getattr(config, "cross_get", None)
-    return reader(path, default=default) if callable(reader) else default
 
 
 def _date(value):
@@ -44,22 +32,33 @@ def _date(value):
     return None
 
 
-def _batch(config):
-    method = getattr(config, "multi_set", None)
-    return method() if callable(method) else nullcontext()
+def _next_run(config):
+    value = getattr(config.Scheduler, "NextRun", None)
+    if isinstance(value, datetime) and value.tzinfo is not None:
+        return value.astimezone().replace(tzinfo=None)
+    return _date(value)
 
 
 class ResourceCoordinator:
     def __init__(self, config):
-        self.config = config
+        self.config = bind_task_config(config, task="DataUpdate")
         # Recognition-only consumers may have no writable task configuration.
         # They can still render counters, but cannot create scheduling evidence.
-        self.available = callable(getattr(config, "cross_set", None))
-        self.server = server.normalize_server(getattr(config, "Emulator_PackageName", ""))
-        self.language = resolve_ocr_lang(config)
+        legacy = self.config.legacy
+        self.available = config is not None and (legacy is None or callable(getattr(legacy, "cross_set", None)))
+        # Device overrides select the actual game for this run without editing
+        # the profile. Its resource evidence belongs to that game and language.
+        overrides = getattr(self.config.runtime_config, "overridden", {})
+        if not isinstance(overrides, dict):
+            overrides = {}
+        package = overrides.get("Emulator_PackageName", getattr(self.config.Game, "PackageName", ""))
+        language = overrides.get("Emulator_GameLanguage", getattr(self.config.Game, "GameLanguage", "cn"))
+        self.server = server.normalize_server(package)
+        self.language = normalize_ocr_lang(language)
 
     def _load(self):
-        root = deepcopy(config_value(self.config, RESOURCE_STATE_PATH, {}))
+        saved = self.config.get_json("ResourceRuntime", "State", {}) if self.available else {}
+        root = deepcopy(saved)
         if not isinstance(root, dict) or root.get("version", 1) != 1:
             raise ValueError("Unknown resource runtime schema")
         root.setdefault("version", 1)
@@ -72,18 +71,18 @@ class ResourceCoordinator:
             bucket["waits"] = {}
         for name in ("observations", "pending", "waits"):
             bucket.setdefault(name, {})
-        if self.available and root != config_value(self.config, RESOURCE_STATE_PATH, {}):
+        if self.available and root != saved:
             self._save(root)
         return root, bucket
 
     def _save(self, root):
         if self.available:
-            self.config.cross_set(RESOURCE_STATE_PATH, root)
+            self.config.set_json("ResourceRuntime", "State", root)
 
     def _signature(self, task):
-        groups = ("Arena",) if task == "Arena" else ("Combat", "UrgentTasks")
-        return json.dumps({name: config_value(self.config, f"{task}.{name}", {})
-                           for name in groups}, sort_keys=True, default=str)
+        groups = {"Arena": ("Arena",), "Knights": ("Knights",)}.get(task, ("Combat", "UrgentTasks"))
+        view = self.config.for_task(task)
+        return json.dumps({name: view.get_group_dict(name) for name in groups}, sort_keys=True, default=str)
 
     @property
     def pending(self):
@@ -115,11 +114,11 @@ class ResourceCoordinator:
             return
         root, bucket = self._load()
         now = local_now().replace(microsecond=0)
-        with _batch(self.config):
+        with self.config.batch_set():
             for key in keys:
                 bucket["pending"].setdefault(key, {"source": source, "at": now.isoformat()})
-            if config_value(self.config, "DataUpdate.Scheduler.Enable", False):
-                current = _date(config_value(self.config, "DataUpdate.Scheduler.NextRun"))
+            if self.config.is_task_enabled("DataUpdate"):
+                current = _next_run(self.config)
                 # Keep an existing refresh failure cooldown. Repeated claims
                 # coalesce into that request instead of moving it to now again.
                 queued = _date(bucket.get("refresh_run"))
@@ -127,7 +126,7 @@ class ResourceCoordinator:
                     bucket["full_due"] = (current or now).isoformat()
                     target = min(current or now, now)
                     bucket["refresh_run"] = target.isoformat()
-                    self.config.cross_set("DataUpdate.Scheduler.NextRun", target)
+                    self.config.Scheduler.NextRun = target.astimezone(timezone.utc)
             self._save(root)
 
     def observe(self, parsed, source):
@@ -135,7 +134,7 @@ class ResourceCoordinator:
             return
         root, bucket = self._load()
         now = local_now().replace(microsecond=0)
-        with _batch(self.config):
+        with self.config.batch_set():
             for key, value in parsed.items():
                 previous = bucket["observations"].get(key, {})
                 changed = (previous.get("value") != value.value
@@ -164,11 +163,10 @@ class ResourceCoordinator:
     def _restore_full_schedule(self, bucket):
         if bucket["pending"]:
             return
-        current = _date(config_value(self.config, "DataUpdate.Scheduler.NextRun"))
         queued = _date(bucket.pop("refresh_run", None))
         full = _date(bucket.pop("full_due", None))
-        if full and queued == current:
-            self.config.cross_set("DataUpdate.Scheduler.NextRun", full)
+        if full and queued == _next_run(self.config):
+            self.config.Scheduler.NextRun = full.astimezone(timezone.utc)
 
     def begin(self, task):
         if not self.available:
@@ -181,7 +179,7 @@ class ResourceCoordinator:
         """Record only a known resource wait, after its scheduler time is set."""
         if not self.available:
             return
-        target = _date(config_value(self.config, f"{task}.Scheduler.NextRun"))
+        target = _next_run(self.config.for_task(task))
         if not target or need <= 0:
             return
         root, bucket = self._load()
@@ -192,11 +190,12 @@ class ResourceCoordinator:
         self._save(root)
 
     def _blocked(self, task):
-        if task == "Combat" and any(config_value(
-            self.config, f"{name}.CombatRuntime.Session.active", False
-        ) for name in ("Combat", "CombatFarm")):
+        if task == "Combat" and any(
+            self.config.for_task(name).get_json("CombatRuntime", "Session", {}).get("active")
+            for name in ("Combat", "CombatFarm")
+        ):
             return True
-        budgets = config_value(self.config, "MissionReward.MissionReward.DailyBudget", {})
+        budgets = self.config.for_task("MissionReward").get_json("MissionReward", "DailyBudget", {})
         for bucket in budgets.get("contexts", {}).values():
             if (bucket.get("server") == self.server
                     and bucket.get("executors", {}).get(task, {}).get("pending") is not None):
@@ -205,8 +204,9 @@ class ResourceCoordinator:
 
     def _reconcile(self, bucket, parsed, now):
         for task, wait in list(bucket["waits"].items()):
-            current = _date(config_value(self.config, f"{task}.Scheduler.NextRun"))
-            if (not config_value(self.config, f"{task}.Scheduler.Enable", False)
+            consumer = self.config.for_task(task)
+            current = _next_run(consumer)
+            if (not self.config.is_task_enabled(task)
                     or current != _date(wait["next_run"])
                     or wait["signature"] != self._signature(task)):
                 bucket["waits"].pop(task)
@@ -216,6 +216,12 @@ class ResourceCoordinator:
                 continue
             value = parsed[key]
             need = wait["need"]
+            if task == 'Combat' and key == 'stamina':
+                from tasks.knights.world_boss_resources import (
+                    world_boss_stamina_reserve,
+                )
+
+                need += world_boss_stamina_reserve(self.config)
             if value.value >= need:
                 target = now
             elif (bucket["observations"][key].get("capacity", value.total) >= need
@@ -227,30 +233,31 @@ class ResourceCoordinator:
                 continue
             if target < current:
                 logger.info(f"Resource sync: {task} {key}={value.value}, next run {current} -> {target}")
-                self.config.cross_set(f"{task}.Scheduler.NextRun", target)
+                consumer.Scheduler.NextRun = target.astimezone(timezone.utc)
                 wait["next_run"] = target.isoformat()
 
     def lightweight_refresh(self):
         _, bucket = self._load()
         full = _date(bucket.get("full_due"))
-        current = _date(config_value(self.config, "DataUpdate.Scheduler.NextRun"))
+        current = _next_run(self.config)
         return bool(bucket["pending"] and full and full > local_now()
                     and current == _date(bucket.get("refresh_run")))
 
     def finish_refresh(self, *, full=False):
         if not self.available:
             return
-        root, bucket = self._load()
-        if full:
-            due = _date(config_value(self.config, "DataUpdate.Scheduler.NextRun"))
-            bucket["full_due"] = due.isoformat() if due else None
-        if bucket["pending"]:
-            target = local_now().replace(microsecond=0) + timedelta(minutes=RESOURCE_REFRESH_RETRY_MINUTES)
-            due = _date(bucket.get("full_due"))
-            if due and due > local_now():
-                target = min(target, due)
-            bucket["refresh_run"] = target.isoformat()
-            self.config.cross_set("DataUpdate.Scheduler.NextRun", target)
-        else:
-            self._restore_full_schedule(bucket)
-        self._save(root)
+        with self.config.batch_set():
+            root, bucket = self._load()
+            if full:
+                due = _next_run(self.config)
+                bucket["full_due"] = due.isoformat() if due else None
+            if bucket["pending"]:
+                target = local_now().replace(microsecond=0) + timedelta(minutes=RESOURCE_REFRESH_RETRY_MINUTES)
+                due = _date(bucket.get("full_due"))
+                if due and due > local_now():
+                    target = min(target, due)
+                bucket["refresh_run"] = target.isoformat()
+                self.config.Scheduler.NextRun = target.astimezone(timezone.utc)
+            else:
+                self._restore_full_schedule(bucket)
+            self._save(root)

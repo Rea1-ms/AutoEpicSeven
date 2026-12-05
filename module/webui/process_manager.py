@@ -8,6 +8,7 @@ from typing import Dict, List, Union
 import inflection
 from rich.console import Console, ConsoleRenderable
 
+from module.execution_progress import DETAILED_TOOLS, run_tool_with_progress
 from module.logger import logger, set_file_logger, set_func_logger
 from module.webui.fake import get_config_mod, mod_instance
 from module.webui.setting import State
@@ -22,7 +23,8 @@ class ProcessManager:
         self._renderable_queue: queue.Queue[ConsoleRenderable] = State.manager.Queue()
         self.renderables: List[ConsoleRenderable] = []
         self.renderables_max_length = 400
-        self.renderables_reduce_length = 80
+        self._log_lock = threading.Lock()
+        self._log_end = 0
         self._process: Process = None
         self._process_locks: Dict[str, threading.Lock] = {}
         self.thd_log_queue_handler: threading.Thread = None
@@ -64,7 +66,7 @@ class ProcessManager:
         with lock:
             if self.alive:
                 self._process.kill()
-                self.renderables.append(
+                self._append_log(
                     f"[{self.config_name}] exited. Reason: Manual stop\n"
                 )
             if self.thd_log_queue_handler is not None:
@@ -81,10 +83,23 @@ class ProcessManager:
                 log = self._renderable_queue.get(timeout=1)
             except queue.Empty:
                 continue
-            self.renderables.append(log)
-            if len(self.renderables) > self.renderables_max_length:
-                self.renderables = self.renderables[self.renderables_reduce_length :]
+            self._append_log(log)
         logger.info("End of log queue handler loop")
+
+    def _append_log(self, log: ConsoleRenderable) -> None:
+        with self._log_lock:
+            self.renderables.append(log)
+            self._log_end += 1
+            if len(self.renderables) > self.renderables_max_length:
+                del self.renderables[0]
+
+    def get_logs(self, cursor: int, *, batch_size: int, catch_up_limit: int):
+        """Read a bounded batch using a cursor that survives trimming and task restarts."""
+        with self._log_lock:
+            oldest = self._log_end - len(self.renderables)
+            start = max(cursor, oldest, self._log_end - catch_up_limit)
+            index = start - oldest
+            return start, self.renderables[index:index + batch_size]
 
     @property
     def alive(self) -> bool:
@@ -155,7 +170,10 @@ class ProcessManager:
                     AzurLaneAutoScript.stop_event = e
                 AutoEpicSeven(config_name=config_name).loop()
             elif (tool_runner := get_tool_runner(func)) is not None:
-                tool_runner(config_name)
+                if func in DETAILED_TOOLS:
+                    run_tool_with_progress(config_name, func, tool_runner)
+                else:
+                    tool_runner(config_name)
             elif func in get_available_func():
                 from aes import AutoEpicSeven
 

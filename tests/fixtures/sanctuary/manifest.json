@@ -150,6 +150,7 @@
         ]
       ],
       "used_by": [
+        "tests.core.test_missed_clicks.SanctuaryMissedClickTests.test_monthly_entry_retries_until_positive_destination",
         "tests.sanctuary.test_captured_sanctuary.CapturedMonthlyTests.test_monthly_controls_and_popup_in_captured_frames",
         "tests.sanctuary.test_captured_sanctuary.CapturedMonthlyTests.test_monthly_deposit_slots_in_captured_frames",
         "tests.sanctuary.test_captured_sanctuary.CapturedMonthlyTests.test_resource_balance_ocr_in_captured_frames"
