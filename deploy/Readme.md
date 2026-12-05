@@ -1,14 +1,6 @@
-# Deploy
+# Windows deployment
 
-This directory holds the Alas installer.
+From the project root, run `python installer.py` to start the Windows installer. It applies the deployment settings for the repository, Python dependencies, desktop app and Android device connection.
 
-Install Alas by running `python -m deploy.installer` in Alas root folder.
-
-
-
-# Launcher
-
-Launcher `Alas.exe` is a `.bat` file converted to `.exe` file by [Bat To Exe Converter](https://f2ko.de/programme/bat-to-exe-converter/).
-
-If you have warnings from your anti-virus software, replace `alas.exe` with `deploy/launcher/Alas.bat`. They should do the same thing.
+To run AutoEpicSeven from a source checkout, follow the [source installation and web startup steps](../README_en.md#installation).
 

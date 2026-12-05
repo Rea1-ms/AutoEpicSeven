@@ -34,7 +34,16 @@ EpicSeven auto script | 第七史诗脚本，基于第二代 Alas 框架，由 [
 
 ## 安装
 
-源码运行需要先安装 uv（依赖管理工具），在项目根目录执行 `uv sync --locked --no-dev`（按锁文件安装运行依赖），会自动准备 Python 3.10（解释器）和虚拟环境。
+使用桌面版时，可从自建平台上成功的构建记录下载 64 位视窗系统便携包。下载、启动和自行构建的方法见[桌面版说明](webapp/README.md)。
+
+先安装 uv（依赖管理工具），打开项目根目录，执行以下两行命令。第一行准备 Python 3.10（解释器）、虚拟环境和运行依赖，第二行启动本机网页服务。
+
+```shell
+uv sync --locked --no-dev
+uv run --no-sync gui.py --host 127.0.0.1
+```
+
+保持终端打开，在浏览器访问 [本机网页](http://127.0.0.1:22669)。如果改过端口，使用启动日志中显示的端口。
 
 [设备支持文档](https://github.com/LmeSzinc/AzurLaneAutoScript/wiki/Emulator_cn)，支持 Windows / Mac / Linux 以及各种骚方式运行。
 

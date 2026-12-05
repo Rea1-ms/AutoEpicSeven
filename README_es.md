@@ -23,6 +23,17 @@ Script de automatización para Epic Seven, basado en la segunda generación del 
 
 ## Instalación
 
+Para usar la aplicación portátil de Windows de 64 bits, descarga el paquete de una compilación completada con éxito en tu propia instancia de Forgejo. Consulta la [guía de escritorio](webapp/README.md) para descargar, iniciar o compilar la aplicación.
+
+Instala `uv` y ejecuta estos comandos desde la carpeta raíz del proyecto para instalar las dependencias e iniciar la interfaz web local.
+
+```shell
+uv sync --locked --no-dev
+uv run --no-sync gui.py --host 127.0.0.1
+```
+
+Mantén la terminal abierta y visita [la interfaz web local](http://127.0.0.1:22669). Si cambiaste el puerto, usa el que aparece en el registro de inicio.
+
 [Guía de dispositivos compatibles](https://github.com/LmeSzinc/AzurLaneAutoScript/wiki/Emulator_cn), compatible con Windows, Mac, Linux y diversas formas de ejecutar el script.
 
 > **¿Por qué usar un emulador?** Al ejecutar el script en el cliente de escritorio, la ventana del juego debe permanecer en primer plano. Probablemente no quieras perder el uso del ratón y el teclado mientras se ejecuta, por eso se recomienda usar un emulador.
