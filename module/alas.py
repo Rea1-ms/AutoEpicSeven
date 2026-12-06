@@ -217,10 +217,13 @@ class AzurLaneAutoScript:
             if remaining <= 0:
                 return True
             interval = min(remaining, 5)
-            if self.stop_event is None:
-                time.sleep(interval)
-            else:
-                self.stop_event.wait(interval)
+            self.wait_for_wakeup(interval)
+
+    def wait_for_wakeup(self, interval):
+        if self.stop_event is None:
+            time.sleep(interval)
+        else:
+            self.stop_event.wait(interval)
 
     def consume_manual_task(self):
         return None
@@ -372,7 +375,10 @@ class AzurLaneAutoScript:
                 self.device.stuck_record_clear()
                 self.device.click_record_clear()
                 logger.hr(task, level=0)
-                self.execution_progress.start_task(task)
+                # Manual selection starts progress before connecting the device.
+                # Starting it twice would replace the tool's own progress with the batch count.
+                if self.execution_progress.task != task:
+                    self.execution_progress.start_task(task)
                 self.set_running_task(task)
                 try:
                     success = self.run(inflection.underscore(task))

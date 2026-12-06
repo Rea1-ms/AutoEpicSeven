@@ -12,10 +12,12 @@ This file connects Alasio's worker protocol to the E7 scheduler:
 - legacy 'alas' logger records      -> BackendBridge.send_log() GUI stream
 - wait_until()                      -> send_worker_state('scheduler-waiting' / 'running')
 - on_task_running()                 -> TaskRunning event for the WebUI queue
+- worker preview requests           -> the next screenshot taken by the game
 """
 import logging
 import re
 import time
+from functools import cached_property
 
 # Strip rich markup like [bold]...[/bold] when a record was logged with extra={'markup': True}
 _RICH_MARKUP = re.compile(r'\[/?[a-z][^\]]*\]')
@@ -55,6 +57,49 @@ class BackendLogHandler(logging.Handler):
             pass
 
 
+class PreviewPublisher:
+    """Publish a task screenshot or service a preview while the scheduler waits."""
+
+    def __init__(self, backend, config_name):
+        self.backend = backend
+        self.config_name = config_name
+        self._warned = False
+
+    def send(self, image=None, *, waiting=False):
+        backend = self.backend
+        if not backend.inited or backend.config_name != self.config_name or (image is None and not waiting):
+            return
+        if not backend.preview_requested.get_and_clear():
+            return
+        try:
+            from alasio.backend.worker.event import ConfigEvent
+            from alasio.base.image.impreview import image_preview, image_preview_stop
+
+            if waiting:
+                from alasio.ext import env
+
+                from module.device.idle_preview import capture_idle_preview
+
+                data = capture_idle_preview(env.PROJECT_ROOT, self.config_name) or image_preview_stop()
+            else:
+                # Use the RGB array already captured by the task.
+                data = image_preview(image)
+            backend.send(ConfigEvent(t='Preview', v=data))
+            self._warned = False
+        except Exception as exc:  # noqa: BLE001 - optional display must not interrupt the task
+            if not self._warned:
+                logging.getLogger('alas').warning('Failed to publish emulator preview (%s)', type(exc).__name__)
+                self._warned = True
+
+    def wait_for_wakeup(self, interval):
+        # Service preview requests on this thread, so a parked worker never
+        # captures concurrently with a task that just became due.
+        deadline = time.monotonic() + interval
+        while not self.backend.scheduler_stopping.is_set() and time.monotonic() < deadline:
+            self.send(waiting=True)
+            self.backend.scheduler_stopping.wait(min(0.2, max(0, deadline - time.monotonic())))
+
+
 def install_log_bridge(backend):
     """
     Attach GUI forwarding to the legacy logger.
@@ -89,6 +134,7 @@ class Scheduler:
         from alasio.backend.worker.bridge import BackendBridge
         from alasio.backend.worker.event import ConfigEvent
         backend = BackendBridge()
+        preview = PreviewPublisher(backend, self.config_name)
 
         install_log_bridge(backend)
 
@@ -99,6 +145,12 @@ class Scheduler:
             # Each finished task discards its configuration object. Keep the one
             # worker repair request on the scheduler, across those replacements.
             _repair_requested = False
+
+            @cached_property
+            def device(self):
+                device = super().device
+                device.on_screenshot = preview.send
+                return device
 
             def _request_config_repair(self):
                 if not self._repair_requested and not self.config.is_template_config:
@@ -112,6 +164,9 @@ class Scheduler:
 
             def on_task_running(self, task):
                 backend.send(ConfigEvent(t='TaskRunning', v=task))
+
+            def wait_for_wakeup(self, interval):
+                preview.wait_for_wakeup(interval)
 
             def wait_until(self, future):
                 self._request_config_repair()

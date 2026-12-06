@@ -25,7 +25,7 @@ class AutoEpicSeven(AzurLaneAutoScript):
                 requests.cross_set(name, 'Scheduler', 'Enable', False)
                 self.config.task = name_to_function(name)
                 self.config.bind(name)
-                self.execution_progress.update_pending([name])
+                self.execution_progress.start_task(name, standalone=True)
                 return name
         return None
 

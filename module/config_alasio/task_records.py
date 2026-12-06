@@ -7,6 +7,7 @@ from module.config_alasio.adapter import (
     _STORED_DICT_FIELDS,
     AesSqliteAdapter,
     ConfigAdapterError,
+    merge_receipt_fields,
 )
 from module.logger import logger
 
@@ -61,16 +62,18 @@ class TaskRecordsMixin:
                 raise ConfigAdapterError(f'Expected a receipt dictionary at {".".join(path)}')
         return deepcopy(deep_get(raw, keys, default) if keys else raw)
 
-    def write_receipt(self, group, arg, keys, value):
+    def write_receipt(self, group, arg, keys, value, *, merge=False):
         """Commit an observed outcome immediately, independently of pending task settings."""
         path = (self.task, group, arg)
         keys = (keys,) if isinstance(keys, str) else tuple(keys)
+        if merge and (not keys or not isinstance(value, dict)):
+            raise ValueError('Merging a receipt requires a record key and a mapping')
         if self.legacy is None and not self.is_template_config:
             if path in self._modified:
                 raise ConfigAdapterError(f'Pending replacement of receipt field: {".".join(path)}')
             # The adapter reads the latest row under the SQLite write lock.
             # Only this key is merged, and no pending scheduler edits are flushed.
-            AesSqliteAdapter()._persist(self.config_name, {(*path, *keys): value})
+            AesSqliteAdapter()._persist(self.config_name, {(*path, *keys): value}, merge_receipt=merge)
             return
         if not keys:
             self.cross_set(*path, value)
@@ -79,8 +82,13 @@ class TaskRecordsMixin:
         if record is None and self.legacy is not None:
             write = getattr(self.legacy, 'cross_set', None)
             if write is not None and getattr(self.legacy, 'is_template_config', False) is not True:
+                if merge:
+                    previous = self.read_receipt(group, arg, *keys, default={})
+                    value = merge_receipt_fields(previous, value)
                 write('.'.join((*path, *keys)), value)
                 return
         record = {} if record is None else record
+        if merge:
+            value = merge_receipt_fields(deep_get(record, keys, {}), value)
         deep_set(record, keys, deepcopy(value))
         self.set_json(group, arg, record)

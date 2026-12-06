@@ -61,6 +61,7 @@ def show_function_call():
 
 class Device(Screenshot, Control, AppControl):
     _screen_size_checked = False
+    on_screenshot = None
     detect_record = set()
     click_record = collections.deque(maxlen=30)
     stuck_timer = Timer(60, count=60).start()
@@ -182,6 +183,8 @@ class Device(Screenshot, Control, AppControl):
             else:
                 raise
 
+        if self.on_screenshot is not None:
+            self.on_screenshot(self.image)
         return self.image
 
     def dump_hierarchy(self) -> etree._Element:

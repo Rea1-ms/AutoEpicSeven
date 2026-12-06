@@ -101,6 +101,7 @@ class ExecutionProgress:
         for command in pending:
             self._queue_task(command)
         self.task = ''
+        self.standalone = False
         self.details = {}
         self._publish('running')
         return False
@@ -135,6 +136,7 @@ class ExecutionProgress:
 
     def waiting(self):
         self.task = ''
+        self.standalone = False
         self.details = {}
         self._publish('waiting')
 

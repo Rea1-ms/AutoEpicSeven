@@ -114,6 +114,14 @@
         "arg": "ScreenshotLength",
         "dt": "input-int",
         "value": 1
+      },
+      "OnePushConfig": {
+        "task": "Device",
+        "group": "Error",
+        "arg": "OnePushConfig",
+        "dt": "textarea",
+        "value": "provider: null",
+        "layout": "vert"
       }
     },
     "Notifications": {

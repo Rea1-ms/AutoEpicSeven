@@ -4,7 +4,7 @@ import numpy as np
 
 from module.base.decorator import cached_property
 from module.base.timer import Timer
-from module.config.server import SERVER_FAMILY_CN, is_cn_server
+from module.config.server import is_cn_server
 from module.game_info.catalog import aware_time
 from module.game_info.redeem_codes import load_redeem_codes
 from module.logger import logger
@@ -256,7 +256,7 @@ class RedeemCode(UI):
             return False
 
         results = config.read_receipt("RedeemCodeRuntime", "Results", default={})
-        pending = [row for row in codes if row.server == SERVER_FAMILY_CN and row.code not in results]
+        pending = [row for row in codes if row.needs_redemption(results)]
         if not pending:
             logger.info("RedeemCode: no unprocessed CN code")
             config.task_delay(server_update=True)
@@ -276,6 +276,10 @@ class RedeemCode(UI):
             for row in pending:
                 if row.expires_at <= aware_time():
                     continue
+                # The player can mark a code while the worker is opening the
+                # form or redeeming an earlier code in the same list.
+                if not row.needs_redemption(config.read_receipt("RedeemCodeRuntime", "Results", default={})):
+                    continue
                 result = self._redeem(row.code, cooldown)
                 if result is None:
                     success = False
@@ -288,6 +292,7 @@ class RedeemCode(UI):
                 config.write_receipt(
                     "RedeemCodeRuntime", "Results", (row.code,),
                     {"status": result.value, "checked_at": aware_time().isoformat()},
+                    merge=True,
                 )
 
         if self._close_web_panel():

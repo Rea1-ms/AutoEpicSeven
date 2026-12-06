@@ -122,16 +122,22 @@ class RuntimeEvents:
             connection.execute('DELETE FROM notifications WHERE client_id = ?', (client_id,))
 
     @_best_effort(lambda: False)
-    def notify(self, title, content):
+    def notify(self, title, content, *, client_id=None):
         """Return whether queued for one live interface, not whether displayed."""
         now = self.clock()
         with closing(self._connect()) as connection, connection:
             connection.execute('BEGIN IMMEDIATE')
             self._prune(connection, now)
-            recipient = connection.execute(
-                "SELECT client_id FROM clients ORDER BY (kind = 'electron') DESC, "
-                'heartbeat DESC, client_id LIMIT 1'
-            ).fetchone()
+            if client_id is None:
+                recipient = connection.execute(
+                    "SELECT client_id FROM clients ORDER BY (kind = 'electron') DESC, "
+                    'heartbeat DESC, client_id LIMIT 1'
+                ).fetchone()
+            else:
+                # Test notifications belong to the window that requested them.
+                recipient = connection.execute(
+                    'SELECT client_id FROM clients WHERE client_id = ?', (client_id,)
+                ).fetchone()
             if recipient is None:
                 return False
             connection.execute(

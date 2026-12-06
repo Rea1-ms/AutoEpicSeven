@@ -4,12 +4,16 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
+from module.config.server import SERVER_FAMILY_CN
 from module.game_info.catalog import SERVER_FAMILIES, aware_time, load_info
 from module.game_info.redeem_codes import load_redeem_codes
 from module.runtime_events import PROGRESS_STATES, RuntimeEvents
 
 _LANGUAGES = ('zh-CN', 'en-US', 'ja-JP', 'zh-TW')
 _REDEMPTION_URL = 'https://epic7.onstove.com/en/coupon'
+_CODE_REDEEMED = ('已兑换', 'Redeemed', '交換済み', '已兌換')
+_CODE_NOT_FOUND = ('游戏提示兑换码不存在', 'Code not found in game', 'ゲーム内でコードが見つかりません', '遊戲提示兌換碼不存在')
+_CODE_RECORD_UNAVAILABLE = ('无法读取兑换记录', 'Redemption record unavailable', '交換記録を読み込めません', '無法讀取兌換紀錄')
 _METRICS = {
     'Arena': ('battles',),
     'Gacha': ('summons',),
@@ -81,7 +85,22 @@ def _calendar(root, now, labels):
     return groups
 
 
-def _codes(root, now, labels):
+def _code_row(code, labels, lang_index, results):
+    detail = f'{labels["Expires"]} · {code.expires_at:%Y-%m-%d %H:%M:%S}'
+    row = {'title': code.code, 'detail': detail, 'copy': code.code}
+    if results is None:
+        return row
+    receipt = results.get(code.code, {})
+    if not isinstance(receipt, dict):
+        row['detail'] = f'{detail} · {_CODE_RECORD_UNAVAILABLE[lang_index]}'
+        return row
+    row.update(check_id=code.check_id, checked=code.is_redeemed(results), check_label=_CODE_REDEEMED[lang_index])
+    if code.server == SERVER_FAMILY_CN and receipt.get('status') == 'not_found':
+        row['detail'] = f'{detail} · {_CODE_NOT_FOUND[lang_index]}'
+    return row
+
+
+def _codes(root, now, labels, lang_index, results):
     groups = []
     try:
         codes = load_redeem_codes(root / 'data' / 'redeem_codes.json', now=now)
@@ -89,11 +108,7 @@ def _codes(root, now, labels):
         groups.append({'title': labels['Unavailable'], 'rows': []})
     else:
         for family in SERVER_FAMILIES:
-            rows = [
-                {'title': code.code, 'detail': f'{labels["Expires"]} · {code.expires_at:%Y-%m-%d %H:%M:%S}',
-                 'copy': code.code}
-                for code in codes if code.server == family
-            ]
+            rows = [_code_row(code, labels, lang_index, results) for code in codes if code.server == family]
             if rows:
                 groups.append({'title': labels[family], 'rows': rows})
         if not groups:
@@ -102,14 +117,70 @@ def _codes(root, now, labels):
     return groups
 
 
-def sections(root, lang):
-    texts = _translations(lang if lang in _LANGUAGES else 'en-US')['Gui']
+def _redeem_profile(config_name):
+    from alasio.config.table.base import AlasioConfigDB
+    from alasio.config.table.key import AlasioKeyTable
+    from alasio.config.table.scan import validate_config_name
+
+    from module.config_alasio.const import entry
+    from module.config_alasio.task_config import TaskConfig
+
+    # TaskConfig may initialize a new database. The overview may only open an
+    # existing profile still bound to this game after a rename or removal.
+    if (validate_config_name(config_name)
+            or not Path(AlasioConfigDB.config_file(config_name)).is_file()
+            or AlasioKeyTable(config_name).mod_get() != entry.name):
+        raise ValueError('Redemption profile is unavailable')
+    return TaskConfig(config_name, task='RedeemCode')
+
+
+def set_code_checked(root, config_name, check_id, checked):
+    from module.config_alasio.adapter import ConfigAdapterError
+
+    if type(checked) is not bool:
+        raise ValueError('Invalid redemption checkbox state')
+    now = aware_time()
+    codes = load_redeem_codes(Path(root) / 'data' / 'redeem_codes.json', now=now)
+    code = next((code for code in codes if code.check_id == check_id), None)
+    if code is None:
+        raise ValueError('Redemption code is no longer available')
+    profile = _redeem_profile(config_name)
+    if code.server == SERVER_FAMILY_CN:
+        fields = {'status': 'manual' if checked else 'pending', 'checked_at': now.isoformat()}
+    else:
+        fields = {'oversea_checked': checked}
+    try:
+        profile.write_receipt('RedeemCodeRuntime', 'Results', (code.code,), fields, merge=True)
+    except ConfigAdapterError as exc:
+        raise ValueError('Cannot update this redemption record') from exc
+
+
+def sections(root, lang, *, config_name=None):
+    lang = lang if lang in _LANGUAGES else 'en-US'
+    texts = _translations(lang)['Gui']
     root, now = Path(root), aware_time()
+    results = None
+    if config_name is not None:
+        from msgspec import DecodeError
+
+        from module.config_alasio.adapter import ConfigAdapterError
+
+        try:
+            profile = _redeem_profile(config_name)
+            results = profile.read_receipt('RedeemCodeRuntime', 'Results', default={})
+        except (ConfigAdapterError, DecodeError, ValueError):
+            # A damaged receipt field or a profile renamed since subscription
+            # cannot make public dates and codes unavailable to the player.
+            pass
+    lang_index = _LANGUAGES.index(lang)
+    codes = _codes(root, now, texts['RedeemCodes'], lang_index, results)
+    if config_name is not None and results is None:
+        codes.append({'title': _CODE_RECORD_UNAVAILABLE[lang_index], 'rows': []})
     return {'sections': [
         {'title': texts['MenuDevelop']['ActivityCalendar'],
          'timezone_offset_minutes': int(now.utcoffset().total_seconds() // 60),
          'groups': _calendar(root, now, texts['ActivityCalendar'])},
-        {'title': texts['MenuDevelop']['RedeemCodes'], 'groups': _codes(root, now, texts['RedeemCodes'])},
+        {'title': texts['MenuDevelop']['RedeemCodes'], 'groups': codes},
     ]}
 
 

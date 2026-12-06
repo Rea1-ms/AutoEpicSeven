@@ -18,7 +18,7 @@ DevicePage:
         - {
             task: Device,
             group: Error,
-            args: [HandleError, SaveError, ScreenshotLength],
+            args: [HandleError, SaveError, ScreenshotLength, OnePushConfig],
           }
         - { task: Alas, group: Notifications, args: [SystemNotification] }
     - info: RuntimeOptimization

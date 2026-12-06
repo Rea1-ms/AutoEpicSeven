@@ -85,6 +85,12 @@ class ConfigAdapterError(RuntimeError):
     """Raised when legacy config cannot be represented or persisted safely."""
 
 
+def merge_receipt_fields(previous, fields):
+    if not isinstance(previous, dict):
+        raise ConfigAdapterError('Cannot merge fields into a damaged receipt')
+    return {**previous, **fields}
+
+
 def _write_errors(events):
     # A rejected batch also returns the valid events it rolled back.
     details = []
@@ -132,6 +138,7 @@ def _ensure_env():
 def check_config_owner(config_name):
     _ensure_env()
     from alasio.config.table.key import AlasioKeyTable
+
     from module.config_alasio.const import entry
 
     owner = AlasioKeyTable(config_name).mod_get()
@@ -633,7 +640,7 @@ class AesSqliteAdapter:
             events.append(ConfigSetEvent(task=task, group=group, arg=arg, value=value))
         return events
 
-    def _merge_stored_paths(self, modified, table, cursor):
+    def _merge_stored_paths(self, modified, table, cursor, merge_receipt=False):
         """Apply partial edits to the latest saved JSON field inside its write transaction."""
         from msgspec.msgpack import decode
 
@@ -659,16 +666,18 @@ class AesSqliteAdapter:
             record = merged[field]
             if isinstance(record, str):
                 try:
-                    record = json.loads(record) if record else {}
+                    record = json.loads(record) if record or merge_receipt else {}
                 except ValueError as exc:
                     raise ConfigAdapterError(f'Invalid JSON at {".".join(field)}') from exc
             if not isinstance(record, dict):
                 raise ConfigAdapterError(f'Expected a record at {".".join(field)}')
+            if merge_receipt:
+                value = merge_receipt_fields(deep_get(record, path[3:], {}), value)
             deep_set(record, path[3:], deepcopy(value))
             merged[field] = record
         return merged
 
-    def _persist(self, config_name, modified, *, inherited_fields=()):
+    def _persist(self, config_name, modified, *, inherited_fields=(), merge_receipt=False):
         check_config_owner(config_name)
         paths = {
             tuple(path.split('.') if isinstance(path, str) else path): value
@@ -678,7 +687,7 @@ class AesSqliteAdapter:
             from alasio.config.table.config import AlasioConfigTable
             table = AlasioConfigTable(config_name)
             with table.exclusive_transaction() as cursor:
-                merged = self._merge_stored_paths(paths, table, cursor)
+                merged = self._merge_stored_paths(paths, table, cursor, merge_receipt)
                 events = self._build_events(merged)
                 # A redirected JSON option only fills a missing destination.
                 # Even an empty saved row owns its default-valued fields.

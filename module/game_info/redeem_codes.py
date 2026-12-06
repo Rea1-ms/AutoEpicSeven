@@ -6,6 +6,7 @@ from datetime import datetime
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from module.config.server import SERVER_FAMILY_CN
 from module.game_info.catalog import INFO_TIMEZONE, SERVER_FAMILIES, aware_time
 
 REDEEM_CODES_PATH = Path(__file__).resolve().parents[2] / "data" / "redeem_codes.json"
@@ -16,6 +17,22 @@ class RedeemCode:
     code: str
     server: str
     expires_at: datetime
+
+    @property
+    def check_id(self) -> str:
+        return f"{self.server}:{self.code}"
+
+    def is_redeemed(self, results: dict) -> bool:
+        receipt = results.get(self.code, {})
+        if self.server == SERVER_FAMILY_CN:
+            return receipt.get("status") in ("success", "already_redeemed", "manual")
+        return receipt.get("oversea_checked") is True
+
+    def needs_redemption(self, results: dict) -> bool:
+        # A confirmed invalid CN code stays unchecked, but the worker must
+        # not submit it every day. An explicit uncheck makes it pending again.
+        receipt = results.get(self.code, {})
+        return self.server == SERVER_FAMILY_CN and isinstance(receipt, dict) and receipt.get("status") in (None, "pending")
 
 
 def _timestamp(value: object) -> datetime:

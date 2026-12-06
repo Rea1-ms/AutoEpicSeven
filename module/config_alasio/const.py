@@ -33,9 +33,34 @@ class ConfigConst:
         return sections(root, lang)
 
     @staticmethod
+    def gui_profile_overview_sections(root, config_name, lang):
+        from module.game_info.dashboard import sections
+        return sections(root, lang, config_name=config_name)
+
+    @staticmethod
+    def gui_set_overview_checked(root, config_name, check_id, checked):
+        from module.game_info.dashboard import set_code_checked
+        set_code_checked(root, config_name, check_id, checked)
+
+    @staticmethod
     def gui_overview_progress(root, config_name, lang):
         from module.game_info.dashboard import progress
         return progress(root, config_name, lang)
+
+    @staticmethod
+    def gui_runtime_notifications(root):
+        from module.runtime_events import RuntimeEvents
+        return RuntimeEvents(Path(root) / 'log' / 'runtime-events.sqlite3')
+
+    @staticmethod
+    def gui_idle_preview(project_root, config_name, *, expected_device_key=None):
+        from module.device.idle_preview import capture_idle_preview
+        return capture_idle_preview(project_root, config_name, expected_device_key=expected_device_key)
+
+    @staticmethod
+    def gui_idle_preview_device(project_root, config_name):
+        from module.device.idle_preview import preview_device_key
+        return preview_device_key(project_root, config_name)
 
 
 def generation_entry():
