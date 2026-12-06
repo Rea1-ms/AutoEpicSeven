@@ -1,7 +1,7 @@
 from module.base.button import Button, ButtonWrapper
 
 # This file was auto-generated, do not modify it manually. To generate:
-# ``` python -m dev_tools.button_extract ```
+# ``` python -m dev_tools.assets.button_extract ```
 
 GAME_UPGRADE_AVAILABLE = ButtonWrapper(
     name='GAME_UPGRADE_AVAILABLE',
@@ -40,6 +40,18 @@ LOGGED_OUT = ButtonWrapper(
         color=(254, 180, 166),
         button=(262, 270, 286, 299),
     ),
+    global_en=None,
+)
+LOGIN_AGE_RATING = ButtonWrapper(
+    name='LOGIN_AGE_RATING',
+    cn=Button(
+        file='./assets/cn/login/LOGIN_AGE_RATING.png',
+        area=(44, 45, 115, 127),
+        search=(24, 25, 135, 147),
+        color=(255, 192, 93),
+        button=(44, 45, 115, 127),
+    ),
+    global_cn=None,
     global_en=None,
 )
 LOGIN_AGREEMENT_UNCHECKED = ButtonWrapper(
@@ -147,7 +159,13 @@ LOGIN_LOADING = ButtonWrapper(
 )
 OCR_LOGIN_START = ButtonWrapper(
     name='OCR_LOGIN_START',
-    cn=None,
+    cn=Button(
+        file='./assets/cn/login/OCR_LOGIN_START.png',
+        area=(581, 583, 700, 605),
+        search=(561, 563, 720, 625),
+        color=(133, 133, 103),
+        button=(581, 583, 700, 605),
+    ),
     global_cn=Button(
         file='./assets/global_cn/login/OCR_LOGIN_START.png',
         area=(574, 580, 706, 612),

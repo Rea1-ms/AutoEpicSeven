@@ -408,8 +408,8 @@ class Login(UI):
                 main_confirm.reset()
                 continue
 
-            # CN LOGIN_CONFIRM recognizes the green check, but its BUTTON asset
-            # still targets empty space: clicking the check would revoke consent.
+            # Both the CN agreement check and the text-only title use the
+            # same empty click area: clicking the checkbox would revoke consent.
             if self.is_in_login_confirm(interval=2, use_luma=False):
                 self.device.click(LOGIN_CONFIRM)
                 logger.info('Clicking to enter game')
