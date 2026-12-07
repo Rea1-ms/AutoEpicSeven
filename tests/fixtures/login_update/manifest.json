@@ -601,6 +601,20 @@
         ]
       ]
     },
+    "login-network-error-10001-20261129": {
+      "path": "tests/fixtures/login_update/global_cn/login-network-error-10001-20261129.png",
+      "sha256": "e5d4898b514b134c82bca4597af3d436efd7e6695aa78bc22d88301d73fec24e",
+      "server": "global_cn",
+      "scene": "login_native_network_error_10001",
+      "capture_type": "emulator_screenshot",
+      "used_by": [
+        "tests.core.test_login_update.LoginStartFlowTests.test_native_network_error_10001_restarts_then_enters",
+        "tests.core.test_login_update.LoginStartFlowTests.test_native_network_error_10001_repeats_raise_after_one_restart",
+        "tests.core.test_login_update.LoginStartFlowTests.test_native_network_error_10001_requires_code_and_confirm"
+      ],
+      "source": "user-provided Scrcpy-20261129-232525-390.png recovered from the chat attachment preview",
+      "source_sha256": "240f2894d1c23bd9fa2f9b4729c3cfb7fac5385cbb2a5daa1f8bc9588b24831a"
+    },
     "login-start-default-20261105": {
       "path": "tests/fixtures/login_update/global_cn/login-start-default-20261105.png",
       "sha256": "309a8aa837bed93f4f4105918183f6ded8c014a5b843e1b190538773fac3a669",
@@ -624,6 +638,8 @@
         "tests.core.test_login_update.LoginStartFlowTests.test_announcement_flow_waits_through_close_cooldown_before_title",
         "tests.core.test_login_update.LoginStartFlowTests.test_logged_out_stops_without_clicking_readable_start_text",
         "tests.core.test_login_update.LoginStartFlowTests.test_second_login_error_stops_after_one_restart",
+        "tests.core.test_login_update.LoginStartFlowTests.test_native_network_error_10001_restarts_then_enters",
+        "tests.core.test_login_update.LoginStartFlowTests.test_native_network_error_10001_repeats_raise_after_one_restart",
         "tests.core.test_login_update.LoginUpdateFlowTests.test_long_patch_scan_and_download_wait_then_enter_main",
         "tests.core.test_login_update.LoginStartTests.test_recovery_checks_first_title_frame_after_unrelated_screen",
         "tests.core.test_login_update.LoginStartTests.test_start_glyph_filter_ignores_background_and_keeps_phrase_validation"

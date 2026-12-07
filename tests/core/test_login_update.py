@@ -50,6 +50,7 @@ CAPTURES = ('194637-390', '194638-366', '194640-422', '194642-189', '194645-647'
 CN_CAPTURES = ('220435-623', '220437-897', '220443-735', '220447-999', '220451-467',
                '221739-381', '221833-219', '221842-942', '222010-024', '222013-948', '222031-002')
 START_CAPTURES = ('login-start-default-20261105', 'login-start-event-20261105')
+NETWORK_ERROR_10001_CAPTURE = 'login-network-error-10001-20261129'
 
 
 class UpdateCaptureTests(unittest.TestCase):
@@ -714,6 +715,59 @@ class LoginStartFlowTests(unittest.TestCase):
         self.assertEqual(replay.actions, [])
         self.assertEqual(replay.lifecycle, [(1, 'app_stop'), (1, 'app_start'), (2, 'app_stop')])
         self.reward_type.assert_not_called()
+
+    def test_native_network_error_10001_restarts_then_enters(self):
+        error = scene(fixture=NETWORK_ERROR_10001_CAPTURE)
+        prefixes = (
+            ([], []),
+            ([scene(fixture=START_CAPTURES[0], overlay=(ANNOUNCEMENT_CLOSE,))],
+             [(1, 'ANNOUNCEMENT_CLOSE')]),
+        )
+        for prefix, actions in prefixes:
+            with self.subTest(after_announcement=bool(prefix)):
+                error_index = 1 + len(prefix)
+                replay = self.login([
+                    *prefix,
+                    error,
+                    error,
+                    scene(fixture=START_CAPTURES[0], seconds=5),
+                    *[scene(page='main')] * 6,
+                ])
+                self.assertTrue(replay.task._handle_app_login())
+                self.assertEqual(replay.actions, [*actions, (error_index + 2, 'LOGIN_CONFIRM')])
+                self.assertEqual(replay.lifecycle, [(error_index, 'app_stop'), (error_index, 'app_start')])
+                self.assertEqual(replay.frame['page'], 'main')
+
+    def test_native_network_error_10001_repeats_raise_after_one_restart(self):
+        error = scene(fixture=NETWORK_ERROR_10001_CAPTURE, seconds=6)
+        login_button = scene(fixture=START_CAPTURES[0], overlay=(LOGIN_ERROR,), seconds=6)
+        for first_error in (error, login_button):
+            with self.subTest(first_error=first_error['fixture']):
+                replay = self.login([first_error, error])
+                replay.task._delay_tasks_during_maintenance = Mock()
+                with self.assertRaisesRegex(GameNotRunningError, 'Login network error 10001'):
+                    replay.task._handle_app_login()
+                self.assertEqual(replay.actions, [])
+                self.assertEqual(replay.lifecycle, [(1, 'app_stop'), (1, 'app_start'), (2, 'app_stop')])
+                replay.task._delay_tasks_during_maintenance.assert_not_called()
+                self.reward_type.assert_not_called()
+
+    def test_native_network_error_10001_requires_code_and_confirm(self):
+        image = fixture_image(MANIFEST, NETWORK_ERROR_10001_CAPTURE)
+        other_code = image.copy()
+        # Copy the first zero over the last digit to form [10000].
+        other_code[268:298, 342:355] = image[268:298, 303:316]
+        without_confirm = image.copy()
+        without_confirm[357:382, 916:998] = image[356, 916]
+        for variant, frame in (('other_code', other_code), ('no_confirm', without_confirm)):
+            with self.subTest(variant=variant), patch('tests.support.login_update.fixture_image', return_value=frame):
+                replay = self.login([
+                    scene(fixture=NETWORK_ERROR_10001_CAPTURE, seconds=6),
+                    *[scene(page='main')] * 6,
+                ])
+                self.assertTrue(replay.task._handle_app_login())
+                self.assertEqual(replay.actions, [])
+                self.assertEqual(replay.lifecycle, [])
 
     def test_unknown_login_screen_keeps_bounded_timeout(self):
         replay = self.login([scene(seconds=1)] * 122, guards=False)

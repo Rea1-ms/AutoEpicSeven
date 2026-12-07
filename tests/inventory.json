@@ -25835,6 +25835,41 @@
           "reason": "真实标题图与更新反例；遮暗、隐藏文字、弹窗锚点叠加、重复帧、主页和国服协议状态明确模拟；保留生产计时与点击保护"
         },
         {
+          "id": "tests.core.test_login_update.LoginStartFlowTests.test_native_network_error_10001_restarts_then_enters",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "login-network-error-10001-20261129",
+            "login-start-default-20261105"
+          ],
+          "status": "已纳入",
+          "reason": "真实弹窗和标题截图，覆盖首次出现及公告关闭后出现，模拟重启过渡和主界面"
+        },
+        {
+          "id": "tests.core.test_login_update.LoginStartFlowTests.test_native_network_error_10001_repeats_raise_after_one_restart",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "login-network-error-10001-20261129",
+            "login-start-default-20261105"
+          ],
+          "status": "已纳入",
+          "reason": "真实弹窗重复及已有登录错误后出现弹窗，共用一次重启额度，再次失败抛出异常"
+        },
+        {
+          "id": "tests.core.test_login_update.LoginStartFlowTests.test_native_network_error_10001_requires_code_and_confirm",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "login-network-error-10001-20261129"
+          ],
+          "status": "已纳入",
+          "reason": "从真实弹窗分别模拟邻近错误码及缺少确认按钮，两种情况都不重启"
+        },
+        {
           "id": "tests.core.test_login_update.LoginStartFlowTests.test_unknown_login_screen_keeps_bounded_timeout",
           "category": "流程回放",
           "requires_device": false,

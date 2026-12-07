@@ -14,7 +14,7 @@ Epic Seven 登录模块
     启动游戏 → 等待5秒；恢复登录直接进入单循环轮询:
       终止条件: is_in_main() = True（主界面 + 无遮罩）
       - LOGGED_OUT → 掉登录了直接报错
-      - LOGIN_ERROR → 重启一次，再出现则报错
+      - LOGIN_ERROR / 网络错误 10001 → 重启一次，再出现则报错
       - 维护公告(ANNOUNCEMENT_CLOSE) → UNDER_MAINTENANCE → 调度 → 退出
       - GAME_UPGRADE_AVAILABLE → 跳转 Google Play → 更新 → 重启
       - PATCH_APPLY → 等待热更新完成
@@ -27,42 +27,41 @@ Epic Seven 登录模块
 """
 from datetime import datetime, timedelta
 
-from module.base.timer import Timer
-from module.config.deep import deep_get
-from module.config.config import TaskEnd
 import module.config.server as server_
-from module.exception import (
-    GameNotRunningError,
-    GameServerUnderMaintenance,
-    RequestHumanTakeover
-)
+from module.base.timer import Timer
+from module.config.config import TaskEnd
+from module.config.deep import deep_get
+from module.exception import GameNotRunningError, RequestHumanTakeover
 from module.logger import logger
 from module.ocr.ocr import Duration, OcrWhiteLetterOnComplexBackground
+from tasks.base.page import BACK
 from tasks.base.ui import UI
 from tasks.login.assets.assets_login import (
     GAME_UPGRADE_AVAILABLE,
+    LOGGED_OUT,
     LOGIN_AGREEMENT_UNCHECKED,
     LOGIN_ANNOUNCEMENT_CLOSE,
-    LOGGED_OUT,
+    LOGIN_CONFIRM,
     LOGIN_ERROR,
     LOGIN_LOADING,
     PATCH_APPLY,
     PATCH_PERCENT_SIGN,
-    LOGIN_CONFIRM,
     UNDER_MAINTENANCE,
-    VERIFYING
+    VERIFYING,
 )
 from tasks.login.assets.assets_login_maintenance import (
     ANNOUNCEMENT_CLOSE,
     OCR_MAINTENANCE_TIME,
 )
-from tasks.login.update import UpdateHandler
-from tasks.login.assets.assets_login_update import PATCH_CHECKING, PATCH_DOWNLOADING
-from tasks.base.page import BACK
 from tasks.login.assets.assets_login_popup import (
     ACTIVITY_2026SUMMER,
-    ADVERTISE_RHIANNALUCIELLA
+    ADVERTISE_RHIANNALUCIELLA,
+    LOGIN_NETWORK_ERROR_10001,
+    LOGIN_NETWORK_ERROR_CONFIRM,
 )
+from tasks.login.assets.assets_login_update import PATCH_CHECKING, PATCH_DOWNLOADING
+from tasks.login.update import UpdateHandler
+
 
 class Login(UI):
     """
@@ -98,12 +97,18 @@ class Login(UI):
         if self.appear(ANNOUNCEMENT_CLOSE, interval=0):
             return True
 
-        if server_.is_cn_server(self.config.Emulator_PackageName) and self.appear(
+        return server_.is_cn_server(self.config.Emulator_PackageName) and self.appear(
             LOGIN_ANNOUNCEMENT_CLOSE, interval=0
-        ):
-            return True
+        )
 
-        return False
+    def _is_login_network_error_10001(self) -> bool:
+        # The native dialog has a separate appearance from in-game network
+        # popups. Match the code itself tightly so adjacent codes do not restart.
+        return (
+            server_.lang == 'global_cn'
+            and self.appear(LOGIN_NETWORK_ERROR_10001, similarity=0.96)
+            and self.appear(LOGIN_NETWORK_ERROR_CONFIRM)
+        )
 
     def _is_login_progress_state(self) -> bool:
         return (
@@ -142,6 +147,7 @@ class Login(UI):
             None: login-domain popup not present.
             "handled": popup layer was resolved and flow advanced.
             "restart": popup flow stalled and login should be restarted.
+            "network_error_10001": a native login error interrupted the popup flow.
         """
         if not self._is_login_domain_popup_present():
             return None
@@ -154,6 +160,9 @@ class Login(UI):
                 skip_first_screenshot = False
             else:
                 self.device.screenshot()
+
+            if self._is_login_network_error_10001():
+                return 'network_error_10001'
 
             if self._handle_login_domain_popup(interval=1):
                 timeout.reset()
@@ -218,7 +227,7 @@ class Login(UI):
 
         Raises:
             GameNotRunningError: 游戏未运行或启动失败
-            GameServerUnderMaintenance: 服务器维护中
+            TaskEnd: 服务器维护中或网络弹窗反复出现
         """
         logger.hr('App login')
 
@@ -295,26 +304,24 @@ class Login(UI):
                 logger.critical('Account logged out, please log in again.')
                 raise RequestHumanTakeover
 
-            # 登录错误 / 外服的变相网络错误（无法登录）
-            if self.appear(LOGIN_ERROR, interval=5):
-                if error_retried:
-                    logger.error('Login error appeared twice, stopping')
-                    self.device.app_stop()
-                    raise GameNotRunningError('Login error')
-                else:
-                    logger.warning('Login error, restarting game')
-                    error_retried = True
-                    self.device.app_stop()
-                    self.device.app_start()
-                    startup_timer.reset()
-                    timeout.reset()
-                    main_confirm.reset()
-                    self.device.stuck_record_clear()
-                    continue
+            # Both login error screens share one restart allowance.
+            network_login_error = self._is_login_network_error_10001()
+            login_error = not network_login_error and self.appear(LOGIN_ERROR, interval=5)
+            popup_result = None
+            if not (network_login_error or login_error):
+                popup_result = self._handle_login_domain_popup_flow(skip_first_screenshot=True)
+                network_login_error = popup_result == 'network_error_10001'
 
-            # Login-only popup layer, including CN re-login announcement close.
-            popup_result = self._handle_login_domain_popup_flow(skip_first_screenshot=True)
-            if popup_result == 'restart':
+            if network_login_error or login_error:
+                reason = 'Login network error 10001' if network_login_error else 'Login error'
+                if error_retried:
+                    logger.error(f'{reason} after login restart, stopping')
+                    self.device.app_stop()
+                    raise GameNotRunningError(reason)
+                logger.warning(f'{reason}, restarting game')
+                error_retried = True
+
+            if network_login_error or login_error or popup_result == 'restart':
                 self.device.app_stop()
                 self.device.app_start()
                 start_success = False
