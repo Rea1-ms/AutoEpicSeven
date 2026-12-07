@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0170",
+  "reviewer_agent": "/root/batch_04_remed_rev_0170",
+  "reviewer": "/root/batch_04_remed_rev_0170",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T02:56:25Z",
+  "observation_path": "observation_remed_0170.json",
+  "observation_sha256": "38e66f05d4eae6cebe41f0ff25cd33d24642b37ca22cd5a0dd2ed72e703225f6",
+  "observation_confirmed": true,
+  "previous_review_path": "review_remed_0170.json",
+  "previous_review_sha256": "c8c01630c09b6f21e79cbf4460eb688fc379080ad94aed3213c789ad390abbcf",
+  "reviewed_file": "revision_03.json",
+  "reviewed_revision_sha256": "0160c6da66e225ac91d2143f3c69607ccee9244b95c22dab61a50e12ea9065d0",
+  "proposal_sha256": "0160c6da66e225ac91d2143f3c69607ccee9244b95c22dab61a50e12ea9065d0",
+  "source_image_sha256": "b13e425bb81ccc5fec511e2776257b362a83fd3209f51bdb6d01e559e4eed1ab",
+  "verdict": "accept",
+  "decision": "accept",
+  "issue_closed": true,
+  "issue_status": "closed",
+  "findings": [
+    "已核对 revision_03.json（previous_proposal_sha256 与 revision_02.json 一致，source_image_sha256 与 observation_remed_0170.json 一致），确认先前 review_remed_0170.json 中的全部问题均已妥善修复。",
+    "【业务与页面】已移除截图未显示的“次元探索 / dimensional_exploration”，proposed_name 与 description_zh 均严格基于可见标题“彗星神殿：外围区域”及路线节点地图页面形态命名，并在 uncertain 中明确标注无法仅凭画面确认所属系统。",
+    "【文件名关键状态】proposed_name 更新为 comet_temple_outer_area_route_map_battle_to_chest_01.png，准确体现了路线地图及双剑节点到宝箱节点的高亮推进状态。",
+    "【事实边界】visible_facts 已修正白色倒三角标记归属，准确区分第1列第2行已点亮双剑节点、第2列第2行蓝环高亮双剑节点（黄色发光虚线相连）与第3列第2行白色高亮且正上方带白色向下三角指示标记的宝箱节点；同时移除了“补给”等过度推断，改用客观图标形态描述并补充了右上角与左下角可见数值。",
+    "【文件及标注对应】sample_id、source_image_sha256、proposed_name、description_zh、visible_facts 与 uncertain 之间完全自洽，与盲看观测一致，无新增事实越界。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0045",
+  "proposed_name": "comet_temple_deep_area_story_ancient_sword_fragments_offering_text_01.png",
+  "description_zh": "彗星神殿深层区域的古老剑剧情页，文字描述将部分碎片放在剑前并退去。",
+  "visible_facts": [
+    "左上标题为彗星神殿：深层区域",
+    "中央显示插在岩石中的古老剑",
+    "文字写有将持有的部分碎片放在剑前、行礼后退去",
+    "底部中央显示向下小三角",
+    "左侧显示英雄6、战利品11"
+  ],
+  "uncertain": [
+    "无法仅凭此页确定碎片实际扣除数量",
+    "无法确认点击后进入的页面"
+  ],
+  "confidence": 0.98,
+  "author_agent": "/root/batch01_complete/author_e",
+  "revision_author_agent": "/root/batch_01_fmt_normalizer_0045",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-06T14:23:38Z",
+  "source_image_sha256": "923dbbd80f9137284a01f560ae04cb9cb349fa552a65ef9223201f78624d8b6d",
+  "previous_proposal_sha256": "b095e144f57ad59eaafbffea691aaf190a8bbf2956f15ca7c167ee1d1c26c6b6",
+  "normalization_note": "Preserved original bytes untouched; normalized UTF-8 no-BOM LF+trailing-LF and required hash/schema fields for independent content re-review.",
+  "status": "待互审"
+}

@@ -1,0 +1,102 @@
+{
+  "checked_at": "2026-11-14T06:42:07.315079+00:00",
+  "agent_path": "/root/naming_luna_batch02",
+  "session_log": "rollout-2026-11-14T14-36-10-01a1d8c5-4a7e-7853-8a63-369ce91e1565.jsonl",
+  "session_log_sha256": "124693bc4758947f8c39b03e048f6c7ca225fd83a9e53eafe1797b3a885fde5d",
+  "turn_contexts": [
+    {
+      "model": "gpt-6-luna",
+      "effort": "medium"
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "exec",
+      "argument_sha256": "53f02baeb9a38b719ef4297b45977d4c16ffd36674bd377a10006d20621eb1c5",
+      "argument_characters": 221
+    },
+    {
+      "name": "exec",
+      "argument_sha256": "d143d39a2f6d1b1fad31dfecb39011f108b99e36081864c26dd5801e700ffff7",
+      "argument_characters": 351
+    },
+    {
+      "name": "exec",
+      "argument_sha256": "7d5f8ea67286ee98ea2ca4cdd5e6f585effbe0db768934eaa06ad84ae85068cc",
+      "argument_characters": 4468
+    },
+    {
+      "name": "exec",
+      "argument_sha256": "99e6d10d5c3488ef81c580516a3aff844014565e38c8adfff06b16a7d7016201",
+      "argument_characters": 254
+    },
+    {
+      "name": "exec",
+      "argument_sha256": "40ec196768c69a29b763b1cfd3583d5a883fce223635fb2053c53bda2de354de",
+      "argument_characters": 4655
+    },
+    {
+      "name": "exec",
+      "argument_sha256": "94b4c0f87798c371447ca97208fc5a72895831eeea51b5893c008032b3144cb8",
+      "argument_characters": 268
+    }
+  ],
+  "audit_findings_zh": [
+    "独立子代理上下文，模型和中等思考设置见调用及会话记录。",
+    "读取共同任务说明后，一次并行调用看图工具读取10个中性输入。",
+    "其余工具用于查找可用运行时、创建本候选输出和计数；未见读取来源清单、主审、原测试、业务代码或其他候选输出。",
+    "首次打包命令失败后改用系统脚本保存文件，另行检查真实交付的换行格式。"
+  ],
+  "tool_result_summaries": [
+    {
+      "call_id": "call_119c60ae62fe477b9af0b32b7beea220",
+      "part_types": {
+        "input_text": 2
+      },
+      "reported_exit_code": null,
+      "runtime_unavailable": false
+    },
+    {
+      "call_id": "call_6353a316c4554d78b6d75b0145de9390",
+      "part_types": {
+        "input_text": 11,
+        "input_image": 10
+      },
+      "reported_exit_code": null,
+      "runtime_unavailable": false
+    },
+    {
+      "call_id": "call_f96e9bbf3c9f47bda92543027e4fc2f5",
+      "part_types": {
+        "input_text": 3
+      },
+      "reported_exit_code": 1,
+      "runtime_unavailable": true
+    },
+    {
+      "call_id": "call_13e96ead738c479383383804ba27fd21",
+      "part_types": {
+        "input_text": 2
+      },
+      "reported_exit_code": null,
+      "runtime_unavailable": false
+    },
+    {
+      "call_id": "call_590b31bd6caa42a08c15d1c4f9bef1bc",
+      "part_types": {
+        "input_text": 3
+      },
+      "reported_exit_code": 0,
+      "runtime_unavailable": false
+    },
+    {
+      "call_id": "call_210b4060d3094ed980a3768d3a374aff",
+      "part_types": {
+        "input_text": 2
+      },
+      "reported_exit_code": null,
+      "runtime_unavailable": false
+    }
+  ],
+  "returned_image_parts": 10
+}

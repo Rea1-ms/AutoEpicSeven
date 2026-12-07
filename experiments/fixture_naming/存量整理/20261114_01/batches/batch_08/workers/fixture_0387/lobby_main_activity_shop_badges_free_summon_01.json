@@ -1,0 +1,18 @@
+{
+  "sample_id": "fixture_0387",
+  "proposed_name": "lobby_main_activity_shop_badges_free_summon_01.png",
+  "description_zh": "红色环形天体背景的主界面，活动与商店入口带橙点，召唤入口显示免费1次。",
+  "visible_facts": [
+    "中央为红色环形天体背景。",
+    "左侧可见圣域、光辉里程碑、秘密商店、活动入口；活动入口旁有橙点。",
+    "右侧可见支线故事、战斗、竞技场、召唤、商店入口；召唤入口上方显示免费1次，商店旁有橙点。",
+    "右下可见德朗商店入口。"
+  ],
+  "uncertain": [
+    "服务器及语言分区未由该画面确认。",
+    "橙点对应的具体未处理内容无法从画面确认。"
+  ],
+  "confidence": 0.9,
+  "author_agent": "/root/author_0387",
+  "source_image_sha256": "2cdd814c8c65c82f72bab72e2a93030bdd87a59220f87a4c7f289cd314053dde"
+}

@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0305",
+  "image_file": "lobby_main_red_ring_dark_disc_01.png",
+  "description_zh": "主界面中央显示红色发光圆环和深色圆盘，左右两侧有功能入口。",
+  "visible_facts": [
+    "画面中央是红色光环包围的黑色圆形背景。",
+    "左侧显示圣域、光辉里程碑、秘密商店和活动入口。",
+    "右侧显示 Episode、支线故事、战斗、竞技场、召唤和商店入口。",
+    "右下角显示德朗商店入口和 E7WC 26 横幅。",
+    "左上角有黑色遮挡区域。"
+  ],
+  "uncertain": [
+    "无法仅凭画面确认背景的正式名称或当前是否存在隐藏弹窗。"
+  ],
+  "confidence": 0.94,
+  "source": null,
+  "server": null,
+  "language": null,
+  "captured_at": null,
+  "review_status": "pending",
+  "author": "/root/author_0305",
+  "image_sha256": "8c55172a10ffe26602ca435204423c2f13601a1a429c977738ee2cb028567ee4",
+  "proposal_sha256": "a8e2a01e63c6b8ff7a53e26319a0d183b9441ebc1152b9f3da7e6d4eddd11276",
+  "proposed_name": "lobby_main_red_ring_dark_disc_01.png"
+}

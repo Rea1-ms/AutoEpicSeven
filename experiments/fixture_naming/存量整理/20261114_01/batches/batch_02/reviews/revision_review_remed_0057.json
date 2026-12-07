@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0057",
+  "reviewer_agent": "/root/batch_02_remed_rev_0057",
+  "reviewer": "/root/batch_02_remed_rev_0057",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T01:53:01Z",
+  "observation_path": "observation_remed_0057.json",
+  "observation_sha256": "89b1728b7d1cf7774d43625fba3f6bdfaa21646ab704fc61a63e1497d93aa085",
+  "observation_confirmed": true,
+  "previous_review_path": "review_remed_0057.json",
+  "previous_review_sha256": "538c50f22831919e9dd87bcf4a48fd705feabf735d0e659bbaf4fc3a08045112",
+  "reviewed_file": "revision_05.json",
+  "reviewed_revision_sha256": "a26de231bfd47558b7d88dbf237927754b8050926e3d7d24cae2c3775b689809",
+  "proposal_sha256": "a26de231bfd47558b7d88dbf237927754b8050926e3d7d24cae2c3775b689809",
+  "source_image_sha256": "792343904a171a48ba1c49de2f4d809fffc9d2d9c0d47c09af62fbd71154e622",
+  "verdict": "accept",
+  "decision": "accept",
+  "issue_closed": true,
+  "issue_status": "closed",
+  "findings": [
+    "[业务与页面] revision_05.json 已移除画面未出现的 dimensional_exploration 前缀，改为严格依据可见标题“彗星神殿：外围区域”命名为 comet_temple_outer_area_map_...，并将顶层玩法模块名称归入 uncertain，页面与业务归属准确。",
+    "[文件名关键状态] proposed_name（comet_temple_outer_area_map_question_highlighted_target_indicator_01.png）完整体现了地图区域、问号节点蓝光高亮以及右侧目标节点倒三角指示这两项关键画面状态。",
+    "[事实边界] 先前指出的事实错误与越界推断已全部修正：第 4 列带倒三角节点已准确更正为“白色高亮带角/火焰状首领徽章节点”，不再误写为问号节点；左下角数字“4”已改为严格可见事实“左下角紫色圆环内显示数字4”，其业务含义移入 uncertain；visible_facts 也补齐了篝火、双剑/兽首双剑、宝箱、汇聚节点以及顶部状态栏数值；confidence 调整为 medium 更为合理。",
+    "[文件及标注对应] sample_id（fixture_0057）、source_image_sha256（792343904a171a48ba1c49de2f4d809fffc9d2d9c0d47c09af62fbd71154e622）及 previous_proposal_sha256 均准确对应，标注内容与原图一致。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

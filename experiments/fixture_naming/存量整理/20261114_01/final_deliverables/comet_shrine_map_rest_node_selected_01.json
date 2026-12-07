@@ -1,0 +1,30 @@
+{
+  "sample_id": "fixture_0588",
+  "batch_id": "batch_12",
+  "proposed_name": "comet_shrine_map_rest_node_selected_01.png",
+  "final_assigned_name": "comet_shrine_map_rest_node_selected_01.png",
+  "variant_adjusted": false,
+  "description_zh": "彗星神殿：中心区域节点地图页面，当前高亮选中左侧“休整”篝火节点，右侧详情面板显示“休整”说明（“可整顿队伍或进行英雄升阶。”）及底部“进入”按钮，中间列与右侧列可见多个未高亮的问号、交叉双剑及篝火后续节点。",
+  "visible_facts": [
+    "左上角显示返回箭头、“彗星神殿：中心区域”标题以及圆形问号图标。",
+    "右上角状态栏依次显示图标及数值：2、23、208、心形图标“3/3”、盾徽图标“13/16”及最右侧袋子图标。",
+    "地图区域左侧的篝火节点处于高亮选中状态，带有菱形光框与上方白色倒三角标记。",
+    "高亮篝火节点向右通过虚线连接中间列4个未高亮节点，自上而下依次为3个问号节点和1个交叉双剑节点。",
+    "地图右侧列可见4个未高亮节点，自上而下依次为交叉双剑节点、问号节点、篝火节点和问号节点，与中间列以虚线相连。",
+    "右侧信息面板顶部显示“休整”文字与篝火图标，下方正文为“可整顿队伍或进行英雄升阶。”，底部为紫底金框的“进入”按钮。",
+    "左下角显示带数字“4”的圆形徽章、“战利品 4”入口与“英雄 4”入口。"
+  ],
+  "uncertain": [
+    "左下角最边缘存在黑色矩形遮挡区域，被遮挡内容不可见。",
+    "右上角数值2、23、208对应的具体资源名称及最右侧袋子图标的具体功能名称在单帧中未标注。",
+    "左侧圆框数字“4”、心形“3/3”与盾徽“13/16”对应的具体系统术语在当前画面中未以文字标出。",
+    "右侧列之后的地图路径、具体英雄阵容与战利品列表内容在当前单帧中不可见。"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "12d56340348b66e0752fe944a85fc7567f976aeaadbf1d7b118f6a2e18460fa2",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\dimensional_exploration_preview_oct04\\rest.png"
+  ],
+  "current_draft_path": "batches/batch_12/workers/fixture_0588/proposal.json",
+  "current_draft_sha256": "8ee779a63aa92b51da9772f0b48be64e414e0a77500e8a0a2627a4aba1c71580"
+}

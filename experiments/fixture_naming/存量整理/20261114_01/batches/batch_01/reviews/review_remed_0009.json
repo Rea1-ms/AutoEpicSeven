@@ -1,0 +1,24 @@
+{
+  "sample_id": "fixture_0009",
+  "reviewer_agent": "/root/batch_01_remed_rev_0009",
+  "reviewer": "/root/batch_01_remed_rev_0009",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T14:26:31Z",
+  "observation_path": "observation_remed_0009.json",
+  "observation_sha256": "0cca215c2802510990e55cc3d55ab9513dd3698114816c0caf7283047f322a5d",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_01.json",
+  "reviewed_proposal_sha256": "2a996c2e96f98fe1ef89c34b43155d418c9b2648e3e422b132be24a2e31bce67",
+  "proposal_sha256": "2a996c2e96f98fe1ef89c34b43155d418c9b2648e3e422b132be24a2e31bce67",
+  "source_image_sha256": "6dcaddb6dd0b4257f54d89dc0b7a6bef13a9369ec84e048d2612bc46fdb2a7e0",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "业务与页面准确：proposed_name（arena_npc_opponents_*）与 description_zh 准确对应简体中文“竞技场”下选中右侧“NPC对战”标签后的“NPC交战对手”列表页。",
+    "文件名关键状态准确：arena_npc_opponents_three_rows_yellow_glow_challenge_dimmed_01.png 准确概括了该帧的核心视觉特征（3行NPC对手条目均覆盖强烈黄色光效、底部“挑战”按钮呈暗淡状态），命名规范且辨识度高。",
+    "事实边界严谨：未对黄色光效的触发/业务原因及挑战按钮暗淡的原因做主观臆测，并在 uncertain 中明确标注“黄色光效的业务含义无法由单帧确定”和“无法确认是否已进行挑战”，所有 visible_facts 均与盲看画面一致。",
+    "文件及标注对应一致：sample_id（fixture_0009）与 source_image_sha256（6dcaddb6dd0b4257f54d89dc0b7a6bef13a9369ec84e048d2612bc46fdb2a7e0）均与 observation_remed_0009.json 严格一致，各字段描述内部一致且与图像内容匹配。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

@@ -1,0 +1,13 @@
+{
+  "sample_id": "fixture_0302",
+  "reviewer_agent": "/root/author_0301",
+  "author_agent": "/root/author_0302",
+  "source_image_sha256": "c4f7198680e6d3512009c8b211659afa14cf7158ae4bfd0866a08ea3c22c06d5",
+  "proposal_sha256": "a27d6d5b4c9b5cf4f3926e7c83d6a64eb47742a6a2587aa6bc6a822376deadee",
+  "independent_observation": "independent_observation_root_author_0301_fixture_0302.json",
+  "differences": [
+    "独立观察采用较概括的页面名称；首稿进一步标明免费召唤、网页活动及绿色勾选状态，均有画面依据。",
+    "独立观察未记录召唤图标上的绿色勾，复核图片后确认首稿描述正确。"
+  ],
+  "conclusion": "通过：名称与说明符合可见内容，勾选含义保持未知。"
+}

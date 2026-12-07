@@ -1,0 +1,14 @@
+{
+  "sample_id": "fixture_0084",
+  "reviewer_agent": "/root/review_0081",
+  "reviewed_proposal_path": "batches/batch_02/workers/fixture_0084/revision_01.json",
+  "reviewed_proposal_sha256": "46e024b9ee68df43f2df46b66d36e8c0196a14091ebcbbb033e0b3bb93be7f7f",
+  "source_sha256": "f1541ec5a776149f225f9744ce11f7c5429644a97baf44aae2311f03f43d3f75",
+  "source_sha256_matches_proposal": true,
+  "previous_review_path": "batches/batch_02/reviews/review_root_review_0081_fixture_0084.json",
+  "previous_issues_closed": true,
+  "closure_note": "已将右侧路修正为右侧岔路。",
+  "issues": [],
+  "decision": "accept",
+  "proposal_format_valid": true
+}

@@ -1,0 +1,27 @@
+{
+    "sample_id":  "fixture_0458",
+    "reviewer_agent":  "/root/b10_author_0457_339ef732",
+    "conversation_id":  "339ef732-26ae-4959-a7f7-6a4214098a67",
+    "observation_path":  "observation_ring_0458_by_0457.json",
+    "observation_sha256":  "ddd0d87ffa618efe360a289c49732eecc1784e86c50f0960effdd2da195f6153",
+    "reviewed_file":  "proposal.json",
+    "reviewed_proposal_sha256":  "e8c1a70160f14f7241531a383de89481f7608576a74e86141928367cafb761bb",
+    "source_image_sha256":  "03533d8b74abe3d393b37c650232f8d7914d82754a4bfb4acce7d79cc817518a",
+    "observation_confirmed":  true,
+    "verdict":  "accept",
+    "findings":  [
+                     "业务与页面准确：正确识别为骑士团活动“资源支援”列表页（guild_aid_list），左侧页签选中状态与主面板标题一致。",
+                     "文件名关键状态准确：guild_aid_list_own_request_aid_available_01.png 符合命名规范，准确概括了首条为本人请求且存在可支援条目的当前可见状态。",
+                     "事实边界严谨：今日支援上限（60/200）、4条列表项的材料名称、进度（4/4、4/8、4/20、3/5）、持有数量（8,438、703、23、169）及按钮文案与颜色均与画面一致；对灰暗按钮采用客观视觉描述，并将黑色遮挡区域及列表下方未展示内容归入 uncertain。",
+                     "文件及标注对应无误：sample_id（fixture_0458）与 source_image_sha256 与盲审观测记录一致，核心字段完整且互洽。"
+                 ],
+    "issues":  [
+
+               ],
+    "suggested_changes":  "",
+    "reviewer":  "/root/b10_author_0457_339ef732",
+    "recorder":  "/root",
+    "recorded_at_utc":  "2026-12-05T15:43:38Z",
+    "proposal_sha256":  "e8c1a70160f14f7241531a383de89481f7608576a74e86141928367cafb761bb",
+    "decision":  "accept"
+}

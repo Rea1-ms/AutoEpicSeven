@@ -1,0 +1,235 @@
+{
+  "created_utc": "2026-11-17T03:32:55.8569617Z",
+  "auditor": "/root/audit_affected_author_scope",
+  "scope": "本轮发现内容和事实边界问题的已知编号；静态文件审计，不看图",
+  "records": [
+    {
+      "problem_fixture": "fixture_0020",
+      "batch": 1.0,
+      "original_author_recorded": null,
+      "original_file": null,
+      "original_sha256": null,
+      "same_author_original_proposals": [],
+      "limitation": "原稿未记录作者，不能推测作者及其其他作品"
+    },
+    {
+      "problem_fixture": "fixture_0108",
+      "batch": 3.0,
+      "original_author_recorded": null,
+      "original_file": null,
+      "original_sha256": null,
+      "same_author_original_proposals": [],
+      "limitation": "原稿未记录作者，不能推测作者及其其他作品"
+    },
+    {
+      "problem_fixture": "fixture_0186",
+      "batch": 4.0,
+      "original_author_recorded": null,
+      "original_file": null,
+      "original_sha256": null,
+      "same_author_original_proposals": [],
+      "limitation": "原稿未记录作者，不能推测作者及其其他作品"
+    },
+    {
+      "problem_fixture": "fixture_0187",
+      "batch": 4.0,
+      "original_author_recorded": null,
+      "original_file": null,
+      "original_sha256": null,
+      "same_author_original_proposals": [],
+      "limitation": "原稿未记录作者，不能推测作者及其其他作品"
+    },
+    {
+      "problem_fixture": "fixture_0188",
+      "batch": 4.0,
+      "original_author_recorded": null,
+      "original_file": null,
+      "original_sha256": null,
+      "same_author_original_proposals": [],
+      "limitation": "原稿未记录作者，不能推测作者及其其他作品"
+    },
+    {
+      "problem_fixture": "fixture_0189",
+      "batch": 4.0,
+      "original_author_recorded": null,
+      "original_file": null,
+      "original_sha256": null,
+      "same_author_original_proposals": [],
+      "limitation": "原稿未记录作者，不能推测作者及其其他作品"
+    },
+    {
+      "problem_fixture": "fixture_0213",
+      "batch": 5.0,
+      "original_author_recorded": null,
+      "original_file": null,
+      "original_sha256": null,
+      "same_author_original_proposals": [],
+      "limitation": "原稿未记录作者，不能推测作者及其其他作品"
+    },
+    {
+      "problem_fixture": "fixture_0284",
+      "batch": 6.0,
+      "original_author_recorded": null,
+      "original_file": null,
+      "original_sha256": null,
+      "same_author_original_proposals": [],
+      "limitation": "原稿未记录作者，不能推测作者及其其他作品"
+    },
+    {
+      "problem_fixture": "fixture_0290",
+      "batch": 6.0,
+      "original_author_recorded": null,
+      "original_file": null,
+      "original_sha256": null,
+      "same_author_original_proposals": [],
+      "limitation": "原稿未记录作者，不能推测作者及其其他作品"
+    },
+    {
+      "problem_fixture": "fixture_0299",
+      "batch": 6.0,
+      "original_author_recorded": null,
+      "original_file": null,
+      "original_sha256": null,
+      "same_author_original_proposals": [],
+      "limitation": "原稿未记录作者，不能推测作者及其其他作品"
+    },
+    {
+      "problem_fixture": "fixture_0305",
+      "batch": 7.0,
+      "original_author_recorded": null,
+      "original_file": null,
+      "original_sha256": null,
+      "same_author_original_proposals": [],
+      "limitation": "原稿未记录作者，不能推测作者及其其他作品"
+    },
+    {
+      "problem_fixture": "fixture_0355",
+      "batch": 8.0,
+      "original_author_recorded": null,
+      "original_file": null,
+      "original_sha256": null,
+      "same_author_original_proposals": [],
+      "limitation": "原稿未记录作者，不能推测作者及其其他作品"
+    },
+    {
+      "problem_fixture": "fixture_0356",
+      "batch": 8.0,
+      "original_author_recorded": null,
+      "original_file": null,
+      "original_sha256": null,
+      "same_author_original_proposals": [],
+      "limitation": "原稿未记录作者，不能推测作者及其其他作品"
+    },
+    {
+      "problem_fixture": "fixture_0368",
+      "batch": 8.0,
+      "original_author_recorded": null,
+      "original_file": null,
+      "original_sha256": null,
+      "same_author_original_proposals": [],
+      "limitation": "原稿未记录作者，不能推测作者及其其他作品"
+    },
+    {
+      "problem_fixture": "fixture_0371",
+      "batch": 8.0,
+      "original_author_recorded": null,
+      "original_file": null,
+      "original_sha256": null,
+      "same_author_original_proposals": [],
+      "limitation": "原稿未记录作者，不能推测作者及其其他作品"
+    },
+    {
+      "problem_fixture": "fixture_0372",
+      "batch": 8.0,
+      "original_author_recorded": null,
+      "original_file": null,
+      "original_sha256": null,
+      "same_author_original_proposals": [],
+      "limitation": "原稿未记录作者，不能推测作者及其其他作品"
+    },
+    {
+      "problem_fixture": "fixture_0373",
+      "batch": 8.0,
+      "original_author_recorded": null,
+      "original_file": null,
+      "original_sha256": null,
+      "same_author_original_proposals": [],
+      "limitation": "原稿未记录作者，不能推测作者及其其他作品"
+    },
+    {
+      "problem_fixture": "fixture_0374",
+      "batch": 8.0,
+      "original_author_recorded": null,
+      "original_file": null,
+      "original_sha256": null,
+      "same_author_original_proposals": [],
+      "limitation": "原稿未记录作者，不能推测作者及其其他作品"
+    },
+    {
+      "problem_fixture": "fixture_0375",
+      "batch": 8.0,
+      "original_author_recorded": null,
+      "original_file": null,
+      "original_sha256": null,
+      "same_author_original_proposals": [],
+      "limitation": "原稿未记录作者，不能推测作者及其其他作品"
+    },
+    {
+      "problem_fixture": "fixture_0376",
+      "batch": 8.0,
+      "original_author_recorded": null,
+      "original_file": null,
+      "original_sha256": null,
+      "same_author_original_proposals": [],
+      "limitation": "原稿未记录作者，不能推测作者及其其他作品"
+    },
+    {
+      "problem_fixture": "fixture_0377",
+      "batch": 8.0,
+      "original_author_recorded": null,
+      "original_file": null,
+      "original_sha256": null,
+      "same_author_original_proposals": [],
+      "limitation": "原稿未记录作者，不能推测作者及其其他作品"
+    },
+    {
+      "problem_fixture": "fixture_0386",
+      "batch": 8.0,
+      "original_author_recorded": null,
+      "original_file": null,
+      "original_sha256": null,
+      "same_author_original_proposals": [],
+      "limitation": "原稿未记录作者，不能推测作者及其其他作品"
+    },
+    {
+      "problem_fixture": "fixture_0387",
+      "batch": 8.0,
+      "original_author_recorded": null,
+      "original_file": null,
+      "original_sha256": null,
+      "same_author_original_proposals": [],
+      "limitation": "原稿未记录作者，不能推测作者及其其他作品"
+    }
+  ],
+  "batch_findings": [
+    "第1批曾有0004和0011内容错误，另有0020数字推断；既有整批重审和作者扩查证据须逐项审计，0020新稿完整互审待完成。",
+    "第3批0108作者字段匹配0106至0110五稿，已有同一非作者对五图的旧逐图复核；该组非五名作者环形互审，不能单凭文件存在判定当前版本及内容回查齐全。",
+    "第4批0186至0189原作者字段缺失，无法据此确定不同原作者数或同作者范围；已有50张独立重审属于历史版本，现有修订需确认当前稿绑定及历史问题关闭。",
+    "第5批0213原作者未注明，既有修订者复核已另存；作者范围未知。",
+    "第6批0284、0290、0299分别记录不同作者，存在多个作者内容或事实边界错误；须核查并落实50张当前稿独立重审，勿把专项复核视作整批通过。",
+    "第7批0305背景问题使旧冻结失效；须按完整证据核查同作者与是否触发多个作者整批重审，并在完成后重新冻结抽查。",
+    "第8批0355及0375抽查先后发现不同作者内容错误，触发整批独立重审；50份重审记录存在，但修订链、元数据、身份与实际先后仍须逐项审计，旧冻结失效。"
+  ],
+  "cross_scene_limit": "中性输入及来源清单可提供编号、原字节哈希及来源关联，不能凭此可靠界定画面业务或同类场景；文本关键词仅筛出候选，不覆盖未命中画面。需要使用受控的逐图独立观察，扩查全范围或以证据说明边界。",
+  "tasks": [
+    "逐条核验同作者所有稿的当前版本、观察及非作者身份；原作者未知的不猜。",
+    "核对第1、4、6、7、8批历史与新增问题，标明每批整批重审的实际覆盖及缺口。",
+    "补齐条件通过的来源和标注元数据，保持未知项为空。",
+    "问题修订完成且证据闭环后另存新冻结及抽查，不覆盖失败记录。"
+  ],
+  "limits": [
+    "原稿作者字段是文件声明而非独立身份凭证；旧对话执行记录需另外核验。",
+    "同名复核文件仅是候选，未逐一验证哈希绑定、独立身份、问题关闭或读图先后。",
+    "本次没有读取图片，不能得出同类画面范围或内容是否正确的结论。"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "sample_id": "fixture_0103",
+  "reviewer_agent": "/root/review_0101",
+  "source_sha256": "9cd7f41a966d599a7a1924ed504f861c4db9f79047ff1966dcbe3aed2c90011c",
+  "reviewed_proposal_sha256": "af977ff10200c72ff78758b835a6cfc7db20243d4d6a99d9463b4227f8b5a97b",
+  "independent_observation_path": "batches/batch_03/reviews/observation_root_review_0101_fixture_0103.json",
+  "independent_observation_sha256": "33cbc903b9ef834315edb0135104186e8048d34cff4974605a731dc9313f1085",
+  "decision": "revise",
+  "differences": [
+    "名称和说明突出左侧火焰，遗漏更显著的蓝光问号节点及另一问号上方标记；标题实际为冒号。"
+  ],
+  "reason": "按截图可见内容核对，需修订并由本复核者重新核对。",
+  "review_scope": "内容互审，非批次最终验收；旧稿格式及作者身份另待核对"
+}

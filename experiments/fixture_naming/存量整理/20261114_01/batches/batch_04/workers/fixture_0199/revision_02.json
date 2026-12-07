@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0199",
+  "proposed_name": "dimensional_exploration_recruitment_six_hero_cards_unselected_02.png",
+  "description_zh": "次元探索招募英雄列表，显示六张英雄卡片，左侧显示无选择的英雄。",
+  "visible_facts": [
+    "页面标题显示“招募英雄”。",
+    "列表显示六张英雄卡片。",
+    "每张卡片可见等级数字、属性图标和绿色横条。",
+    "左侧区域显示“无选择的英雄”。",
+    "底部面板显示战利品5、英雄6。"
+  ],
+  "uncertain": [
+    "无法仅凭此单帧确定绿色横条的具体含义。",
+    "无法仅凭此单帧确认英雄是否已经招募或当前是否可招募。"
+  ],
+  "confidence": 0.99,
+  "author_agent": "/root/batch_04_legacy_author_0199",
+  "revision_author_agent": "/root/batch_04_fmt_normalizer_0199",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-07T02:47:21Z",
+  "source_image_sha256": "eb253ce4c3ae3cb87adcbe3f93df9e6a7dc96ece441ae6b88e479d097566129e",
+  "previous_proposal_sha256": "c931869685f94aebf42c6f80ae498c1a80ee5e0f38ddf57f6422f1dfd8aa912d",
+  "normalization_note": "Preserved original bytes untouched; normalized UTF-8 no-BOM LF+trailing-LF and required hash/schema fields for independent content re-review.",
+  "status": "待互审"
+}

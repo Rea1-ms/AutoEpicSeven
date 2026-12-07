@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0065",
+  "proposed_name": "dimensional_exploration_comet_temple_map_question_node_highlighted_02.png",
+  "description_zh": "彗星神殿深层区域的地图画面，左上方问号节点带蓝色高亮，右上方战斗节点上方可见白色向下三角指示。",
+  "visible_facts": [
+    "顶部标题为“彗星神殿：深层区域”",
+    "地图中可见问号、战斗、火焰、天平和其他事件图标节点",
+    "左上方问号节点带蓝色光效",
+    "右上方战斗图标节点上方可见白色向下三角指示",
+    "左下角显示第7层，底部显示战利品11和英雄5"
+  ],
+  "uncertain": [
+    "无法仅凭此帧确认高亮问号节点是否已被选择",
+    "无法确认白色三角指示对应的后续动作或路径"
+  ],
+  "confidence": 0.99,
+  "author_agent": "/root/batch02_author_lane_01",
+  "revision_author_agent": "/root/batch_02_fmt_normalizer_0065",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-07T01:48:30Z",
+  "source_image_sha256": "8297f165d06b1e8d12e5437bb83315ccc554c4765c73bb827870e9ce97101177",
+  "previous_proposal_sha256": "06650f09f2df806569149fb04ccdc46f7f8d92ead4af476db719d3062359ea18",
+  "normalization_note": "Preserved original bytes untouched; normalized UTF-8 no-BOM LF+trailing-LF and required hash/schema fields for independent content re-review.",
+  "status": "待互审"
+}

@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0172",
+  "reviewer_agent": "/root/batch_04_remed_rev_0172",
+  "reviewer": "/root/batch_04_remed_rev_0172",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T02:58:42Z",
+  "observation_path": "observation_remed_0172.json",
+  "observation_sha256": "b9e56f7c7bc8a936bbf5c588ee58a1b17cbe1ca9a4067146ec951b9eddbf8426",
+  "observation_confirmed": true,
+  "previous_review_path": "review_remed_0172.json",
+  "previous_review_sha256": "d4b48b54ae4d0c5f12f363349b86acc12cfbbf3bca76d4da5868714efa6f6e83",
+  "reviewed_file": "revision_03.json",
+  "reviewed_revision_sha256": "f68dfde97eb56c7f7a538fdff04fad13ed35978c8094b09ced994edae71aee29",
+  "proposal_sha256": "f68dfde97eb56c7f7a538fdff04fad13ed35978c8094b09ced994edae71aee29",
+  "source_image_sha256": "4fc3c1f887786f88bd50d9289b521a837283b58fa9ef1fde0a117ce1833c1231",
+  "verdict": "accept",
+  "decision": "accept",
+  "issue_closed": true,
+  "issue_status": "closed",
+  "findings": [
+    "revision_03.json 已完整解决上一轮复审提出的全部 5 项问题。",
+    "【业务与页面】已移除画面无依据的 dimensional_exploration / “次元探索”，以画面明确显示的标题“彗星神殿：外围区域”（comet_temple_outer_area）及路线地图界面为核心，并在 uncertain 中注明所属玩法模式名称无法仅凭截图确认。",
+    "【文件名关键状态】proposed_name 更新为 comet_temple_outer_area_map_chest_node_active_branch_selectable_01.png，准确反映“彗星神殿外围区域地图 + 当前宝箱节点高亮 + 右侧分支节点可选”的核心状态。",
+    "【事实边界】已将“补给箱/补给节点”更正为严格基于视觉的“宝箱节点（图标样式与左下角‘战利品’一致）”，明确区分了“怪物头骨配双剑节点”与“普通双剑节点”，并补全了右上角图标数值、左下角数字“3”等可见信息及对应 uncertain 边界，confidence 调整为 medium。",
+    "【文件及标注对应】sample_id、source_image_sha256、previous_proposal_sha256 均准确一致，proposed_name、description_zh、visible_facts 与 uncertain 之间高度对应。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0265",
+  "reviewer_agent": "/root/spot_batch_06_20261206_0265_03",
+  "reviewer": "/root/spot_batch_06_20261206_0265_03",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T00:41:40Z",
+  "observation_path": "observation_spot_20261206_0265_03.json",
+  "observation_sha256": "94ffa9d2311830a141eefa444a6e09566485c58584f30316c2bc41b38b34a8c2",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_03.json",
+  "reviewed_proposal_sha256": "16183871341f088649217b2f1e9e4538258011fdb227ea5c569fde4df2644346",
+  "proposal_sha256": "16183871341f088649217b2f1e9e4538258011fdb227ea5c569fde4df2644346",
+  "source_image_sha256": "f1304f0fa143bf7ae0888250febee599008a5b97e2ed8961c3c64820a250ca30",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "盲看观测文件 observation_spot_20261206_0265_03.json 的 observation、visible_facts、uncertain 与 Phase 1 输出逐字一致，确认无误。",
+    "【业务与页面】description_zh（“事件手册的成就奖励列表页面。”）及 proposed_name 前缀 handbook_achievement 准确对应截图中的事件手册成就奖励列表界面。",
+    "【文件名关键状态】proposed_name（handbook_achievement_daily_energy_200_of_200_claim_01.png）准确概括了页面类型与核心可交互状态（每日行动力 200/200 已达标且可点击“领取”），命名规范清晰。",
+    "【事实边界】visible_facts 与 uncertain 未出现捏造或过度推断；补充说明：左上角标题末字“雅”（名助手艾莲西雅的事件手册）在原图中实际清晰可辨，草案将其列为不确定属于偏保守表述而非事实错误，另未提及左下角黑色遮挡块，均不影响准确性与通过结论。",
+    "【文件及标注对应】sample_id（fixture_0265）及 source_image_sha256（f1304f0fa143bf7ae0888250febee599008a5b97e2ed8961c3c64820a250ca30）与观测文件完全一致，标注内容与图片一一对应。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

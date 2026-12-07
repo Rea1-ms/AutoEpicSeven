@@ -1,0 +1,23 @@
+{
+  "sample_id": "fixture_0208",
+  "proposed_name": "dimensional_exploration_reward_choice_recruit_or_loot_01.png",
+  "description_zh": "彗星神殿外围区域的奖励选择界面",
+  "visible_facts": [
+    "画面中央显示三名英雄和一个关闭的宝箱",
+    "右侧提供“招募英雄。”与“获得战利品。”两个选项",
+    "右下角有“离开”按钮",
+    "左下显示底部可见圆形标记数字3、战利品1、英雄3，顶部显示3/3和10/14"
+  ],
+  "uncertain": [
+    "无法仅凭单帧确定选择任一奖励后的具体内容"
+  ],
+  "confidence": 0.97,
+  "author_agent": "/root/batch_05_legacy_author_0208",
+  "revision_author_agent": "/root/batch_05_fmt_normalizer_0208",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-06T13:28:33Z",
+  "source_image_sha256": "6d394e0fd7edd7bf183edda568459dbbbf093a34b8fb08badfd39e2a3b4c8be8",
+  "previous_proposal_sha256": "c78c2a1c5137d6a20691937b86c88a940c716d3619678a57eb92e0436e33b842",
+  "normalization_note": "Preserved original bytes untouched; normalized UTF-8 no-BOM LF+trailing-LF and required hash/schema fields for independent content re-review.",
+  "status": "待互审"
+}

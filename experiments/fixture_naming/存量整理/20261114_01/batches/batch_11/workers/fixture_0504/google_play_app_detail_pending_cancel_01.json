@@ -1,0 +1,27 @@
+{
+  "sample_id": "fixture_0504",
+  "proposed_name": "google_play_app_detail_pending_cancel_01.png",
+  "description_zh": "Google Play 横屏深色模式下的 Epic Seven（Smilegate, Inc.）应用详情页，当前显示为 Pending... 等待状态：应用图标外圈带有蓝白分段进度环，图标右侧显示“Pending...”和绿色盾牌标识“Verified by Play Protect”，操作区左侧可见被截断的浅蓝色按钮“Up...”，右侧为灰色描边按钮“Cancel”；页面右侧栏显示“App support”（Website、Email：Help_epic7@smilegate.com、Privacy policy）与“About the developer”（Smilegate, Inc.）。",
+  "visible_facts": [
+    "顶部状态栏左侧显示时间 7:46，右侧显示 Wi-Fi、信号与电量图标",
+    "顶部应用栏显示返回箭头、“Google Play”标题及右侧三点菜单图标",
+    "左侧主内容区显示开发商“Smilegate, Inc.”与应用名称“Epic Seven”",
+    "圆形应用图标外围带有蓝白分段进度环，右侧显示“Pending...”及带绿色盾牌图标的“Verified by Play Protect”",
+    "背景变暗区域隐约可见“10M+”“Downloads”“16+”“Rated for 16+”以及被遮挡的评分与评论数信息",
+    "操作按钮行左侧有一个较窄的浅蓝色胶囊按钮显示“Up...”，右侧有一个较宽的深色描边胶囊按钮显示“Cancel”",
+    "按钮下方显示“Contains ads • In-app purchases”以及“Get items in this app or game with Play Points”",
+    "右侧栏显示“App support”（含 Website、Email 及地址 Help_epic7@smilegate.com、Privacy policy）与“About the developer”（含 Smilegate, Inc.）",
+    "底部导航栏显示 Games、Apps、Search、Books、You、Kids 六个标签，左下角边缘有一小块黑色遮挡区域"
+  ],
+  "uncertain": [
+    "左侧浅蓝色按钮文字被截断为“Up...”，无法仅凭单帧确认其完整文案，也无法确认本次等待操作是更新还是其他操作",
+    "“Pending...”与“Verified by Play Protect”文案叠压在下方变暗的评分数字与评论数上，具体评分数值及完整评论数被部分遮挡无法完全辨认",
+    "单帧画面无法判断等待状态后续是否进入下载、安装或取消流程"
+  ],
+  "confidence": "high",
+  "author_agent": "/root/batch_11_wf_author_0504",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-05T17:06:49Z",
+  "source_image_sha256": "d2f1d80719b0bff5d4a453c7d7360230b304d4b315fdd7c408dc98587db6fe26",
+  "status": "待互审"
+}

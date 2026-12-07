@@ -1,0 +1,19 @@
+{
+  "sample_id": "fixture_0356",
+  "reviewer": "/root/author_0360",
+  "hashes": {
+    "image": "ebcdaae8f5af301ad599511dc084b12bbf39a5d3ff14cf164d283a4eb9617246",
+    "original_proposal": "7e102fd62bfc9f21953f326e3093600a8e9435fdd4520d7830bffa394996f33e",
+    "prior_review": "1ff6d408ffbbf1ce67f1dfd43124b4083f5a80e9c0de557523d57dbec03a3a31",
+    "issue_review": "eb90123e68796df3cf75fd2aab05f74ad53d4f3e860c6c245edac8953211ffae",
+    "revision_evidence": "cab953996afae4577b788c95996f36d506010663c44eaf482368845fdb266d2c",
+    "revised_proposal": "88cc54e3730a85d93940bca61070daefd8f45e0cc5e373f8f72158c1c4c7cbaf",
+    "image_copy": "ebcdaae8f5af301ad599511dc084b12bbf39a5d3ff14cf164d283a4eb9617246",
+    "annotation": "88cc54e3730a85d93940bca61070daefd8f45e0cc5e373f8f72158c1c4c7cbaf"
+  },
+  "result": "accept",
+  "finding": "修订名称移除无法仅凭该画面确认的故事页面用途；标题插画、跳过提示和说明与原图一致。同名图片与原图一致，标注与修订稿字节一致。",
+  "prior_review_omission": "原互审未指出首稿名称中的故事页面用途缺乏单帧依据，此次予以更正。",
+  "closed_issue": "整批重审提出的文件名事实边界问题已解决。",
+  "limitation": "变体序号仍待统一分配。"
+}

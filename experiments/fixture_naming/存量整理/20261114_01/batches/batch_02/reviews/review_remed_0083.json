@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0083",
+  "reviewer_agent": "/root/batch_02_remed_rev_0083",
+  "reviewer": "/root/batch_02_remed_rev_0083",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T02:03:18Z",
+  "observation_path": "observation_remed_0083.json",
+  "observation_sha256": "76e1df728141e53539f5b1de8470d220d4f225aa295fc132194ee11f2913e775",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_02.json",
+  "reviewed_proposal_sha256": "8dfec8ebd6155da2960c780f6213c68fbf8ef3e7e9bac8a350299e62e5624ea6",
+  "proposal_sha256": "8dfec8ebd6155da2960c780f6213c68fbf8ef3e7e9bac8a350299e62e5624ea6",
+  "source_image_sha256": "6c6103e6bc7cf4c960f30278510559afb7063f9c91cddff08e5268dcf4eb8c96",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "已核对 observation_remed_0083.json（sha256: 76e1df728141e53539f5b1de8470d220d4f225aa295fc132194ee11f2913e775），其中的 observation、visible_facts 与 uncertain 与 Phase 1 盲观输出逐字一致。",
+    "文件及标注对应核对通过：revision_02.json 的 sample_id（fixture_0083）与 source_image_sha256（6c6103e6bc7cf4c960f30278510559afb7063f9c91cddff08e5268dcf4eb8c96）均与 observation_remed_0083.json 完全一致。",
+    "description_zh 与 visible_facts 对前景弹窗核心文本（“探险提灯”、绿色对勾、红色叉号、“所选战利品将消失”、“选择(1/1)”及效果数值）的记录基本准确。",
+    "业务与页面及文件名关键状态存在偏差：画面核心交互是“所选战利品将消失。”的战利品移除/弃置选择弹窗且已达“选择 (1/1)”状态，但 proposed_name 仅命名为 loot_selection_adventure_lantern_selected_01.png，遗漏了“移除/消失（remove/discard）”关键语义。",
+    "事实边界存在越界：proposed_name 引入了画面中未直接出现的业务前缀 dimensional_exploration，而画面实际可见的区域标题“彗星神殿：中心区域”未在 visible_facts 或 description_zh 中提及，且 confidence 高达 0.99。"
+  ],
+  "issues": [
+    "[文件名关键状态] proposed_name（dimensional_exploration_loot_selection_adventure_lantern_selected_01.png）未体现弹窗的关键业务语义“所选战利品将消失”（移除/弃置战利品，如 remove/discard），也未体现已满选“1/1”状态，易与常规的战利品获取选择界面混淆。",
+    "[业务与页面 / 事实边界] proposed_name 使用了 dimensional_exploration 前缀，但截图中未出现该玩法名称，仅顶部暗化栏可见“彗星神殿：中心区域”；提案既未在 visible_facts 中记录“彗星神殿：中心区域”，也未说明 dimensional_exploration 的依据或将其纳入 uncertain，同时 confidence 标为 0.99 明显偏高。",
+    "[事实边界] uncertain 仅列出“无法确认是否已提交或确认该选择”和“无法确认卡片效果是否会实际应用”——前景弹窗及“选择 (1/1)”按钮仍处于打开待确认态，前者与画面事实不符；同时遗漏了真实的视觉不确定项（如玩法大类名称未在画面标明、其余4个战利品具体名称不可见）。"
+  ],
+  "suggested_changes": "1. 修正 proposed_name：在页面与状态段明确体现“战利品移除/消失选择”及已选1/1状态（例如将 loot_selection 改为 loot_remove_selection 或 loot_discard_selection，并体现 selected_1_of_1），避免与获取战利品弹窗混淆；若项目命名规范中无已确立的 dimensional_exploration 业务前缀，应改用符合项目约定或基于可见信息（如彗星神殿相关模块/通用战利品移除弹窗）的前缀，或在依据明确后再保留并降低未证实部分的置信度。\n2. 补全 visible_facts 与 description_zh：补充背景顶部暗化文字“彗星神殿：中心区域”、右侧共5个战利品槽位及第1个黄色高亮边框等关键视觉事实，并将“选择(1/1)”与画面实际空格“选择 (1/1)”对齐。\n3. 修正 uncertain 与 confidence：移除与当前未提交待确认状态矛盾的条目，改为记录真实视觉边界（如画面未直接标明玩法大类名称、其余4个战利品名称及效果不可见、背景底部选项被遮挡），并相应调整 confidence。"
+}

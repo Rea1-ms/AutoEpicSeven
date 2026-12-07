@@ -1,0 +1,18 @@
+{
+  "reviewer": "gpt-6.1-sol-medium",
+  "sample_id": "fixture_0052",
+  "scores": {
+    "page_accuracy": 2,
+    "object_accuracy": 5,
+    "state_accuracy": 5,
+    "fact_boundary": 4,
+    "format": 3,
+    "overall": 3
+  },
+  "issues": [
+    "原图左上角标题是“彗星神殿：外围区域”，proposal 将其误写为“外国区域”，description_zh 和 proposed_name 中的 foreign_region 都应改为 outer_area。",
+    "proposed_name 使用了合法的小写下划线格式和序号，但缺少同批次常用的 dimensional_exploration 前缀；建议改为 dimensional_exploration_comet_temple_outer_area_coin_insufficient_01.png。",
+    "装置、失败提示、次元碎片不足状态及左右两个选项均与原图一致；uncertain 对后续结果和图标含义的限制基本合理。"
+  ],
+  "decision": "request_revision"
+}

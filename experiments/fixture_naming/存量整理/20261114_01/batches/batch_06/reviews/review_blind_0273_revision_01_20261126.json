@@ -1,0 +1,15 @@
+{
+  "sample_id": "fixture_0273",
+  "reviewer_agent": "/root/blind_0273",
+  "recorded_by": "/root, transcribed from reviewer after sandbox write denial",
+  "source_image_path": "inputs/fixture_0273.png",
+  "source_image_sha256": "0b4ec2e520b9e1fc2a83a87daeb1c64a0b2ef89d67a3d35f94eb5da112cf7025",
+  "proposal_path": "batches/batch_06/workers/fixture_0273/revision_01.json",
+  "proposal_sha256": "843377fa514d42103b998ffbcefa7f97750392c062cf60d1c963ed00e47801c3",
+  "independent_observation_path": "batches/batch_06/reviews/fixture_0273_independent_20261126_agent.txt",
+  "independent_observation_sha256": "ef53b1799ef5005f8601a6ea074bc784bbd0e590f7462e4dfc7e3b790df9977f",
+  "decision": "accept",
+  "comments": "独立观察经核对保存内容与原文一致。整图显示活动规则及胡萝卜获取规则，行动力例外、竞技场和光谱核心数量、关闭提示均与修订一致；背景暗化但仍可见一起收集胡萝卜页面。历史源文件归于胡萝卜奖励活动，支持该名称。正文标题标点原图为【胡萝卜获得规则】，提案写作[胡萝卜]获得规则，语义一致但非逐字转录。",
+  "authorship_note": "当前修订作者为 /root/revision_0273，历史审阅者为 /root/review_0271 和 /root/fixture_0155_author_retry2；本人未参与该提案或其历史审阅。",
+  "scope_note": "内容复核结论不代表历史身份已完全核实或整批最终验收。"
+}

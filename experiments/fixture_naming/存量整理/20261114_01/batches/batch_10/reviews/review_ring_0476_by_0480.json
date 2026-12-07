@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0476",
+  "reviewer_agent": "/root/batch_10_wf_author_0480",
+  "reviewer": "/root/batch_10_wf_author_0480",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-05T16:34:47Z",
+  "observation_path": "observation_ring_0476_by_0480.json",
+  "observation_sha256": "d1b2ef5b09ba2994c38540b2a1a7f16d51426b02024df05b4f9b206debec13f0",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "fd0fc513f9dc0e3a34b6c3077654d2c52f5a294c8741b397ee65e68924d16a6d",
+  "proposal_sha256": "fd0fc513f9dc0e3a34b6c3077654d2c52f5a294c8741b397ee65e68924d16a6d",
+  "source_image_sha256": "30b459fe271bcb39e4fd0fd39d4b7bfa28f3998b249aa0732f7c17ad908d44f7",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对保存的盲审观察文件 observation_ring_0476_by_0480.json，observation、visible_facts 与 uncertain 均与第一阶段盲审输出逐字一致。",
+    "业务与页面：提案准确识别为骑士团活动“团员商店”页面及其上方的“购买商品”二次确认弹窗（guild_member_shop），与单帧画面一致。",
+    "文件名关键状态：proposed_name 为 guild_member_shop_purchase_confirm_molagora_5_01.png，符合小写蛇形与 _01.png 规范，清晰表达了购买确认弹窗、目标道具魔罗戈拉及数量5等关键可见状态。",
+    "事实边界：description_zh、visible_facts 与 uncertain 均严格限定在单帧可见事实内，未推断点击或扣费结果，且对模糊遮挡背景与未标明名称的货币图标作了恰当的不确定性标注。",
+    "文件及标注对应：sample_id（fixture_0476）与 source_image_sha256（30b459fe271bcb39e4fd0fd39d4b7bfa28f3998b249aa0732f7c17ad908d44f7）均与盲审记录完全一致，各字段描述与图像内容吻合。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

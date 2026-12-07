@@ -1,0 +1,14 @@
+{
+  "sample_id": "fixture_0089",
+  "revision_author_agent": "/root/revision_0086",
+  "revision_path": "batches/batch_02/workers/fixture_0089/revision_01.json",
+  "revision_sha256": "6eff59c1bb6b206e288bd03c192fe53083b3594cc2fcb3da57115a606ddc123e",
+  "previous_path": "batches/batch_02/workers/fixture_0089/proposal.json",
+  "previous_sha256": "d085998c2f401e8b6a4651928b22a2917c536fecb6c8fb98054f27c135f86d24",
+  "image_path": "inputs/fixture_0089.png",
+  "image_sha256": "66da411b74627ea35e8b78597055f6688ffc0c3fb97896c62a6e4912a9d5d6e4",
+  "review_path": "batches/batch_02/reviews/review_root_review_0086_fixture_0089.json",
+  "review_sha256": "91bdcb94a41d2aa295232ea22c33112c847af2a85e973ae98db4535e8ec55dbd",
+  "change_reason": "在名称中体现弹窗中显示的守望者胸甲。",
+  "status": "待原复核者复核"
+}

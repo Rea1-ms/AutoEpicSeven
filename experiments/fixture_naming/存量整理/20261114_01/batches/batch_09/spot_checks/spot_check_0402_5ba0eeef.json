@@ -1,0 +1,28 @@
+{
+    "sample_id":  "fixture_0402",
+    "reviewer_agent":  "/root/spot_b09_0402_5ba0eeef",
+    "reviewer":  "/root/spot_b09_0402_5ba0eeef",
+    "conversation_id":  "5ba0eeef-09c9-44f6-9443-10d43bfe052a",
+    "recorder":  "/root",
+    "recorded_at_utc":  "2026-12-05T15:28:46Z",
+    "observation_path":  "observation_spot_0402_5ba0eeef.json",
+    "observation_sha256":  "9de42d30c26b7055e160f680702b264cf4841c65d19e606ebafd38eb9e8c276f",
+    "observation_confirmed":  true,
+    "reviewed_file":  "proposal.json",
+    "reviewed_proposal_sha256":  "bfd6fd303be5046dbce25b65769aa470a9ff1fd16ed3fb94517e412c6437cbf8",
+    "proposal_sha256":  "bfd6fd303be5046dbce25b65769aa470a9ff1fd16ed3fb94517e412c6437cbf8",
+    "source_image_sha256":  "a4c54c3464fe8e8aa0a800ebc7aaf10de5d0a7ac659578e63b37f94901b499a0",
+    "verdict":  "accept",
+    "decision":  "accept",
+    "findings":  [
+                     "已核对保存的盲审观察文件，observation、visible_facts、uncertain 三项内容与阶段一提交原文完全一致，source_image_sha256 一致。",
+                     "业务与页面准确：正确识别为“紧急任务上级”的“准备战斗”页面（urgent_mission_battle_preparation_upper）。",
+                     "文件名关键状态准确且规范：proposed_name 采用 lowercase_snake_case_01.png 格式，使用 quick_battle_3_of_5 中性概括快速战斗提示状态，未对 3/5 做主观方向推断。",
+                     "事实边界严谨：所有可见数字（723389、10、3/5、90/305、500、305/360、108482849、1299）与界面文案均与截图一致，未推断未展示的因果或计数方向，且在 uncertain 中如实保留了 3/5 含义、按钮可操作性及左下角黑色遮挡区域。",
+                     "文件及标注对应一致：sample_id、source_image_sha256、proposed_name、description_zh 与 visible_facts 相互对应。"
+                 ],
+    "issues":  [
+
+               ],
+    "suggested_changes":  ""
+}

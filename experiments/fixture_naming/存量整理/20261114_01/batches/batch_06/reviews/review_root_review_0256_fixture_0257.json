@@ -1,0 +1,16 @@
+{
+  "sample_id": "fixture_0257",
+  "reviewer_agent": "/root/review_0256",
+  "image_sha256": "cb7e746e4e117f8f3455f64bde55604292bd9d236d588fddd228a8dae3ad6813",
+  "proposal_path": "batches/batch_06/workers/fixture_0257/proposal.json",
+  "proposal_sha256": "a172e4a5c801a5d60bffded6025bcf8fbb205e58c65d147a57f5c143dcb8e29c",
+  "independent_observation_path": "batches/batch_06/reviews/observation_root_review_0256_fixture_0257.json",
+  "independent_observation_sha256": "2c3223d19fc7d545e3e369274abd9392032c1cddcb83a880793fe0ed93a60109",
+  "decision": "revision_required",
+  "differences": [
+    "名称未体现行动力II、III和光谱核心II的具体任务状态。",
+    "“滚动显示”及“滚动位置之前或之后”暗示操作过程，单帧只能说明当前可见列表。"
+  ],
+  "reason": "先独立看图保存观察，再核对当前稿；须修订并重新复核。",
+  "authorship_note": "本人未参与任一版本写作或修订；历史作者身份须另行核对。"
+}

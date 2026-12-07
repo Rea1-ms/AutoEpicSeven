@@ -1,0 +1,21 @@
+{
+  "sample_id": "fixture_0283",
+  "proposed_name": "shop_general_affinity_gift_selection_chest_weekly_8_of_10_01.png",
+  "description_zh": "商店一般页显示亲密度献礼选择箱，每周购买次数为8/10。",
+  "visible_facts": [
+    "左侧选中商店，顶部选中一般分类。",
+    "亲密度献礼选择箱商品显示每周购买、8/10，绿色价格栏显示800及绿色图标。",
+    "顶部显示亲密度献礼选择箱及数量1。",
+    "上排普琳每日免费商品显示0/1和8小时后可购买。",
+    "画面右上及左下存在黑色遮挡。"
+  ],
+  "uncertain": [
+    "无法从单帧确认此前购买或领取过程。",
+    "黑色遮挡下的内容不可见。",
+    "商品变体序号尚待统一分配。"
+  ],
+  "confidence": 0.95,
+  "author_agent": "/root/author_0283",
+  "source_image_sha256": "3eb80b0aa2a9410c5c4fab9ecd642a8b474644d825dc4e58b6fc1693612dac67",
+  "status": "待互审"
+}

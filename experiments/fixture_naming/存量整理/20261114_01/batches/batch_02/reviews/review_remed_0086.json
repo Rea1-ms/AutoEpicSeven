@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0086",
+  "reviewer_agent": "/root/batch_02_remed_rev_0086",
+  "reviewer": "/root/batch_02_remed_rev_0086",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T02:05:26Z",
+  "observation_path": "observation_remed_0086.json",
+  "observation_sha256": "3ac4808b689e0c441993bf08a53bc8e45b7c1ee87415d4b4a7b30600aac6b037",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_02.json",
+  "reviewed_proposal_sha256": "825b214a4c912a62d1d545f93c4be3630466cedcced557b06d739c9407fe065e",
+  "proposal_sha256": "825b214a4c912a62d1d545f93c4be3630466cedcced557b06d739c9407fe065e",
+  "source_image_sha256": "2b13b45d008015e84c8c971cc1e974fbb5e58089b22d2fc79174408a22e58e78",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "observation_remed_0086.json 与 Phase 1 盲审观察逐字一致，revision_02.json 的 sample_id（fixture_0086）及 source_image_sha256（2b13b45d008015e84c8c971cc1e974fbb5e58089b22d2fc79174408a22e58e78）均与原图和观察文件对应正确。",
+    "文件名中的页面与关键状态片段（hero_recruitment_no_selection_one_needs_revival）准确反映了“招募英雄”标题、“无选择的英雄。”未选中状态以及 4 张卡片中第 1 张呈“需要复活”状态的核心画面信息。",
+    "visible_facts 存在明确 OCR 事实错误：第 2 张英雄卡片实际文字为“罪戾的安洁莉卡”，草案误写为“罪民的安洁莉卡”。",
+    "proposed_name 使用了业务前缀 dimensional_exploration，但截图未显示玩法名称，且 description_zh 与 visible_facts 均未提及该业务归属，导致文件名与标注及可见事实边界不完全对应。",
+    "description_zh 与 visible_facts 将位于左侧面板旁（中左侧）的英雄列表表述为“右侧”，而画面右半部分实际为空白背景；uncertain 未覆盖画面真实不确定项（如第 1 张卡片英雄原名不可见、玩法名称未显示），且 confidence 为 0.99 偏高。"
+  ],
+  "issues": [
+    "【事实边界】visible_facts 第 3 条将截图中的“罪戾的安洁莉卡”误写为“罪民的安洁莉卡”，属于直接文字识别错误。",
+    "【业务与页面 / 文件及标注对应】proposed_name 包含 dimensional_exploration 前缀，但截图画面无对应玩法名称文字，且 description_zh 与 visible_facts 均未说明该业务归属，存在超出纯画面事实且文件名与中文描述不一致的问题。",
+    "【事实边界】“右侧一名英雄需要复活”“右侧首行显示需要复活”的空间描述不够准确（列表位于中左侧，右侧为空白背景）；uncertain 仅写操作后推演而遗漏真实画面不确定项（首张卡片英雄原名被“需要复活”替代、玩法名称未展示），confidence: 0.99 过高。"
+  ],
+  "suggested_changes": "1. 将 visible_facts 中的“罪民的安洁莉卡”修正为“罪戾的安洁莉卡”，并将“无选择的英雄”补全为“无选择的英雄。”。2. 核实 dimensional_exploration 是否为项目对该玩法界面的既定业务前缀：若确认属实，在 description_zh 中同步补充对应业务名称以保持文件名与标注一致；若无外部依据，则避免在文件名中写入画面未出现的玩法名称并在 uncertain 中说明。3. 将空间表述修改为“中左侧英雄列表首行显示‘需要复活’”，更新 uncertain 为画面真实不确定项（如首张“需要复活”卡片的英雄原名不可见、截图未显示玩法名称），并相应调整 confidence。"
+}

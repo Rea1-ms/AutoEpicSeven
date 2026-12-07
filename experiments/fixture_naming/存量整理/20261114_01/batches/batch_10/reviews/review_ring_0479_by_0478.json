@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0479",
+  "reviewer_agent": "/root/batch_10_wf_author_0478",
+  "reviewer": "/root/batch_10_wf_author_0478",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-05T16:34:47Z",
+  "observation_path": "observation_ring_0479_by_0478.json",
+  "observation_sha256": "d6b6dd9f007020c59021d8de99625e74774ad768c810f38249e7a349647c63c1",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "279281555313a0a774141eba93d2352a09a232dd444390f9f13f49c6f03b818b",
+  "proposal_sha256": "279281555313a0a774141eba93d2352a09a232dd444390f9f13f49c6f03b818b",
+  "source_image_sha256": "fab06bbfaac53956529a732154e16257d4f0821e1d2444b57948c37e75d148b9",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对已保存的盲看记录 observation_ring_0479_by_0478.json，observation、visible_facts、uncertain 三项内容与本人 Phase 1 输出逐字一致，且 image_sha256 与 proposal.json 中的 source_image_sha256 一致（fab06bbfaac53956529a732154e16257d4f0821e1d2444b57948c37e75d148b9）。",
+    "业务与页面：guild_member_shop 准确对应“骑士团活动-团员商店”页面。",
+    "文件名关键状态：guild_member_shop_molagora_sold_out_01.png 符合 lowercase_snake_case_01.png 规范，且准确突出当前视口内“魔罗戈拉”处于 0/5（28天后可购买）售罄冷却而其余完整可见商品均有可购次数的关键可见状态。",
+    "事实边界：description_zh 与 visible_facts 中所有文字、商品名称、剩余次数、限购周期、价格及货币数值均与单帧画面一致，无越界动作推断；第5列被裁切商品、视口外内容、未标注名称的货币图标及压暗背景均妥善归入 uncertain。",
+    "文件及标注对应：sample_id（fixture_0479）、source_image_sha256、proposed_name 与各项标注完全对应一致。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

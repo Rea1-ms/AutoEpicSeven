@@ -1,0 +1,14 @@
+{
+  "sample_id": "fixture_0301",
+  "reviewer": "/root/author_0305",
+  "proposal_path": "batches\\batch_07\\workers\\fixture_0301\\proposal_revision_01.json",
+  "proposal_sha256": "6ee23dcffb0f7ea3294f18582a264d65a336a1376342e5230042c73a3946e261",
+  "image_sha256": "1d94f2e486b8fd5e80a2d216bae7411a2c86b83b98283cd7aa0a35b36faed7da",
+  "prior_review_path": "batches\\batch_07\\reviews\\fixture_0301_by_author_0305_review.json",
+  "result": "pass",
+  "issue_status": "closed",
+  "findings": [
+    "修订稿将角色名统一为“梅铃”，与画面活动标题相符；原互审指出的问题已关闭。",
+    "奖励弹窗及可见物品描述与画面相符。"
+  ]
+}

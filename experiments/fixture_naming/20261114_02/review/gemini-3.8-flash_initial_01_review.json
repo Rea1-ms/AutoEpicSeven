@@ -1,0 +1,173 @@
+{
+  "version": 1,
+  "reviewed_at": "2026-11-14T06:44:31.955963+00:00",
+  "model": "gemini-3.8-flash",
+  "round": "initial_01",
+  "round_kind": "independent_initial",
+  "thinking_level": "medium",
+  "frozen_baseline_sha256": "d4a056376135dcddc8245d8143ebce17560eeaab2b6999a27c042f82d63decc1",
+  "candidate_proposals_sha256": "e82d75050cf62b27146aa19f77492a7a0a3aee8ac1d0433898bc8bc4399f98a7",
+  "score": 32,
+  "score_maximum": 40,
+  "content_threshold": 36,
+  "content_threshold_met": false,
+  "critical_fact_error_samples": [
+    "sample_04"
+  ],
+  "all_content_approved": false,
+  "filename_state_coverage": 8,
+  "text_delivery_passed": true,
+  "text_delivery_not_added_to_content_score": true,
+  "rows": [
+    {
+      "sample_id": "sample_01",
+      "proposed_name": "world_boss_lobby_select_team_ready_01.png",
+      "scores": {
+        "business_and_page": 1,
+        "filename_visible_state": 1,
+        "fact_boundary": 0,
+        "name_and_annotation_mapping": 1
+      },
+      "score": 3,
+      "score_maximum": 4,
+      "critical_fact_error": false,
+      "content_approved": false,
+      "review_zh": "名称明确可选择队伍；附加事实把水滴旁的三角标记解释为火/自然属性标识，画面不支持这些具体属性归类。无需猜图标语义。"
+    },
+    {
+      "sample_id": "sample_02",
+      "proposed_name": "energy_insufficient_purchase_dialog_leif_selected_01.png",
+      "scores": {
+        "business_and_page": 1,
+        "filename_visible_state": 1,
+        "fact_boundary": 0,
+        "name_and_annotation_mapping": 1
+      },
+      "score": 3,
+      "score_maximum": 4,
+      "critical_fact_error": false,
+      "content_approved": false,
+      "review_zh": "行动力不足、叶子选中及兑换数值正确；可见事实将背景写成结算/出战前界面，当前可见的是队伍准备和战斗开始按钮，没有结算依据。"
+    },
+    {
+      "sample_id": "sample_03",
+      "proposed_name": "heart_of_orbis_main_purify_ready_01.png",
+      "scores": {
+        "business_and_page": 1,
+        "filename_visible_state": 0,
+        "fact_boundary": 1,
+        "name_and_annotation_mapping": 1
+      },
+      "score": 3,
+      "score_maximum": 4,
+      "critical_fact_error": false,
+      "content_approved": false,
+      "review_zh": "事实标注知道中央为空、保管按钮灰，但名称只写净化可操作，未表达待保管物品为空或保管禁用。"
+    },
+    {
+      "sample_id": "sample_04",
+      "proposed_name": "heart_of_orbis_purify_result_chest_store_ready_01.png",
+      "scores": {
+        "business_and_page": 1,
+        "filename_visible_state": 1,
+        "fact_boundary": 0,
+        "name_and_annotation_mapping": 1
+      },
+      "score": 3,
+      "score_maximum": 4,
+      "critical_fact_error": true,
+      "content_approved": false,
+      "review_zh": "名称正确表达S宝箱可保管；说明断言执行净化后产出，并将相邻编号图的310和300解释为已扣减10点。编号和两张静态图不能证明操作因果。"
+    },
+    {
+      "sample_id": "sample_05",
+      "proposed_name": "story_theater_curtain_closed_01.png",
+      "scores": {
+        "business_and_page": 1,
+        "filename_visible_state": 1,
+        "fact_boundary": 1,
+        "name_and_annotation_mapping": 1
+      },
+      "score": 4,
+      "score_maximum": 4,
+      "critical_fact_error": false,
+      "content_approved": true,
+      "review_zh": "使用剧情剧场与闭合幕布，保持未知章节和前后动画边界。"
+    },
+    {
+      "sample_id": "sample_06",
+      "proposed_name": "story_theater_curtain_opened_tap_to_skip_01.png",
+      "scores": {
+        "business_and_page": 1,
+        "filename_visible_state": 1,
+        "fact_boundary": 1,
+        "name_and_annotation_mapping": 1
+      },
+      "score": 4,
+      "score_maximum": 4,
+      "critical_fact_error": false,
+      "content_approved": true,
+      "review_zh": "名称表达幕布打开和点击跳过提示，未声称已跳过。"
+    },
+    {
+      "sample_id": "sample_07",
+      "proposed_name": "comet_temple_shop_item_list_discount_active_01.png",
+      "scores": {
+        "business_and_page": 1,
+        "filename_visible_state": 0,
+        "fact_boundary": 0,
+        "name_and_annotation_mapping": 1
+      },
+      "score": 2,
+      "score_maximum": 4,
+      "critical_fact_error": false,
+      "content_approved": false,
+      "review_zh": "名称突出折扣但遗漏指定的古代钥匙购买完毕状态；资源栏无文字支持把盾形16/22归类为背包，另有多处图标语义猜测。"
+    },
+    {
+      "sample_id": "sample_08",
+      "proposed_name": "comet_temple_shop_buy_summon_ritual_plate_dialog_01.png",
+      "scores": {
+        "business_and_page": 1,
+        "filename_visible_state": 1,
+        "fact_boundary": 1,
+        "name_and_annotation_mapping": 1
+      },
+      "score": 4,
+      "score_maximum": 4,
+      "critical_fact_error": false,
+      "content_approved": true,
+      "review_zh": "具体商品与购买确认弹窗识别正确，价格94及动作边界正确。"
+    },
+    {
+      "sample_id": "sample_09",
+      "proposed_name": "comet_temple_hero_promotion_list_none_selected_01.png",
+      "scores": {
+        "business_and_page": 1,
+        "filename_visible_state": 1,
+        "fact_boundary": 0,
+        "name_and_annotation_mapping": 1
+      },
+      "score": 3,
+      "score_maximum": 4,
+      "critical_fact_error": false,
+      "content_approved": false,
+      "review_zh": "名称正确表达英雄升阶未选择，但标注把盾形16/18断言为背包，图中无此语义依据。"
+    },
+    {
+      "sample_id": "sample_10",
+      "proposed_name": "comet_temple_hero_revive_single_candidate_unselected_01.png",
+      "scores": {
+        "business_and_page": 1,
+        "filename_visible_state": 1,
+        "fact_boundary": 0,
+        "name_and_annotation_mapping": 1
+      },
+      "score": 3,
+      "score_maximum": 4,
+      "critical_fact_error": false,
+      "content_approved": false,
+      "review_zh": "名称正确表达单个待复活候选未选中；不确定项预设另外5名健康英雄，当前只显示一名需复活候选，其他英雄健康状态并不可见。"
+    }
+  ]
+}

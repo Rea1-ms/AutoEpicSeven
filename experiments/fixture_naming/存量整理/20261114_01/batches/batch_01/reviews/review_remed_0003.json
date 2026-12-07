@@ -1,0 +1,30 @@
+{
+  "sample_id": "fixture_0003",
+  "reviewer_agent": "/root/batch_01_remed_rev_0003",
+  "reviewer": "/root/batch_01_remed_rev_0003",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T14:24:44Z",
+  "observation_path": "observation_remed_0003.json",
+  "observation_sha256": "91be72c0ebebad5aac5ce2a8cfab66dc2ed99ad3b0b652fd0919bc7cd7378b90",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_01.json",
+  "reviewed_proposal_sha256": "aa343ffd468d7f2c91703ca5798da64f2fe764a1fe961ea02ea94c96b58896f8",
+  "proposal_sha256": "aa343ffd468d7f2c91703ca5798da64f2fe764a1fe961ea02ea94c96b58896f8",
+  "source_image_sha256": "cc145c6b2c1d2a669b9d4fe557fc62ab5ff2354d270efffaf5a03f5395774973",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "已核对 observation_remed_0003.json，其中 observation、visible_facts、uncertain 与 Phase 1 盲看记录逐字一致，sample_id（fixture_0003）与 source_image_sha256（cc145c6b2c1d2a669b9d4fe557fc62ab5ff2354d270efffaf5a03f5395774973）均匹配。",
+    "页面实际为简体中文《第七史诗》竞技场 NPC 对战准备（编队出战前）界面：左侧选中“竞技场2队”，对手为“萝菲之梦”（带 N 图标与“NPC对战 奖励 10”），底部开启了快速对战状态（显示“本日快速对战剩余次数 9/10”、主按钮“1/9 快速对战”及右侧白底闪电切换按钮），右侧为我方英雄选择列表（按能力值筛选、含搜索框与“+”上阵按钮）。",
+    "当前草稿 revision_01.json 在事实准确性、文件名关键状态表达及事实边界上存在多处明显错误，需退回修订。"
+  ],
+  "issues": [
+    "[事实边界/业务与页面] visible_facts 第3条称“右侧为对手列表，包含角色头像与数值”与画面不符：右侧实际为我方英雄选择/编队列表（顶部有“能力值”筛选和“搜索”框，当前选中卡片“蕾诺娅”带有黄色“+”号与锁图标），而非对手列表。",
+    "[事实边界] proposed_name（arena_global_cn_03.png）包含无截图依据的服务器推测“global”（国际服）；画面仅可确认界面语言为简体中文（cn），无法仅凭截图判定所属服务器。",
+    "[事实边界] uncertain 第1条称“无法仅凭截图确认具体对手名称和角色名称”与画面不符：敌方对手名称“萝菲之梦”（NPC）明确显示在敌方阵型下方，且右侧英雄列表中可见多个英雄名称（仅中央双方8名上阵立绘未标出文字名称）。",
+    "[文件名关键状态] proposed_name（arena_global_cn_03.png）使用无语义编号“_03”，缺失关键页面与状态信息，未体现这是“NPC对战准备/编队页”及“快速对战已开启（剩余9/10、旗帜充足9/5）”等核心测试状态。",
+    "[业务与页面] description_zh 与 visible_facts 均遗漏了“NPC对战”（“萝菲之梦”、N图标、“NPC对战 奖励 10”、“该对战不会对连胜造成影响。”）以及“本日快速对战剩余次数 9/10”、顶部旗帜“9/5”等关键业务状态。",
+    "[文件及标注对应] proposed_name 中的“global”在 description_zh 与 visible_facts 中均无对应依据，文件名与标注内容脱节。"
+  ],
+  "suggested_changes": "1. 修正 proposed_name：移除无依据的“global”与无语义编号“_03”，改为反映页面与关键状态的名称，例如 `arena_npc_battle_prep_quick_battle_cn.png`（或按项目统一命名规范体现 `arena`、`npc`、`battle_prep`/`team_select`、`quick_battle`、`cn`）。\n2. 修正 description_zh：明确描述为简体中文《第七史诗》竞技场 NPC 对战准备（编队）界面，体现对手为 NPC（萝菲之梦）、当前开启快速对战模式（本日剩余9/10次）及“快速对战”按钮等关键状态。\n3. 修正 visible_facts：\n   - 将“右侧为对手列表”更正为“右侧为我方英雄选择列表（按能力值排序，带搜索框，当前选中蕾诺娅及+号/锁图标）”。\n   - 补充 NPC 对战相关可见事实：对手名称“萝菲之梦”及 N 图标、“NPC对战 奖励 10”、“该对战不会对连胜造成影响。”。\n   - 补充关键资源与次数：顶部旗帜“9/5”、“本日快速对战剩余次数 9/10”、主按钮“1/9 快速对战”及右侧闪电图标按钮、左下角玩家名位置存在黑色遮挡条。\n4. 修正 uncertain：将“无法确认具体对手名称和角色名称”改为准确表述（例如：仅中央双方8名上阵角色的文字名称未标出，左下角黑色遮挡条下的玩家名称不可见等）。"
+}

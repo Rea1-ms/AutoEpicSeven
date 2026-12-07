@@ -1,0 +1,110 @@
+{
+  "batch_id": "batch_05",
+  "created_at_utc": "2026-12-06T13:36:44Z",
+  "freeze_manifest": "freeze_manifest.json",
+  "freeze_manifest_sha256": "2c30f70c9dab3f31f6eef9e90621623f0c752c8831a0b104282d3d8df159c20c",
+  "seed": 2026120605,
+  "spot_check_count": 10,
+  "assignments": [
+    {
+      "sample_id": "fixture_0204",
+      "current_version": "revision_05.json",
+      "current_sha256": "8ca8bb39a990117d373898663d83d45ce4db02c998999592d7eaf08852d4c3cc",
+      "source_image_sha256": "40b62e1fa57e2fb1d58bfa6e00201b183de0d02b61995e3d7dec0ec3ae32ffb7",
+      "proposed_name": "hero_revive_single_hero_selected_button_bright_01.png",
+      "assigned_name": "hero_revive_single_hero_selected_button_bright_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_05_remed_reviser_0204"
+    },
+    {
+      "sample_id": "fixture_0207",
+      "current_version": "revision_03.json",
+      "current_sha256": "77e02e68a3310b8c32b5c0d4de6f20b8dd042ee543d96749ca85f59fd3c39054",
+      "source_image_sha256": "78b719054c7e59276c2ea9bbf4dd758ba04b8b7367792e9c53ca30315e6ab011",
+      "proposed_name": "comet_temple_outer_area_observatory_telescope_lens_new_card_popup_01.png",
+      "assigned_name": "comet_temple_outer_area_observatory_telescope_lens_new_card_popup_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_05_remed_reviser_0207"
+    },
+    {
+      "sample_id": "fixture_0213",
+      "current_version": "revision_04.json",
+      "current_sha256": "3f57ab4587000fdc5cb57ba3ed364c4a3dfed0995c13f37bfe4b122aca08dcfa",
+      "source_image_sha256": "5e0e4f98f201d166250f59e4961bd6b62cdad26cd19b1b0f0bd3c0ff612bceee",
+      "proposed_name": "dimensional_exploration_central_area_loot_and_soul_weaver_ticket_01.png",
+      "assigned_name": "dimensional_exploration_central_area_loot_and_soul_weaver_ticket_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_05_legacy_author_0213"
+    },
+    {
+      "sample_id": "fixture_0220",
+      "current_version": "proposal.json",
+      "current_sha256": "71570e96b567b0fb5c74b1c387c5a9a754c6f76a00e63f895a2a34d929f72830",
+      "source_image_sha256": "ed094e42380d6205c6eb2adbb69f9dc3784cc9b6a9f2c2b0113ce9887664f8a3",
+      "proposed_name": "comet_temple_central_area_stellar_empire_painting_exploration_exp_bonus_01.png",
+      "assigned_name": "comet_temple_central_area_stellar_empire_painting_exploration_exp_bonus_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/author_0220"
+    },
+    {
+      "sample_id": "fixture_0221",
+      "current_version": "proposal.json",
+      "current_sha256": "066b9a870679dc5e76a84f43dbdae8902f11671d779462ed014d82100b94908f",
+      "source_image_sha256": "b0c600d6a7aa7a8a28a90c773ab5a57882843037bac0c49b3236cc761f9d82d4",
+      "proposed_name": "comet_temple_central_area_dimensional_crystal_pillar_detail_01.png",
+      "assigned_name": "comet_temple_central_area_dimensional_crystal_pillar_detail_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/author_0221"
+    },
+    {
+      "sample_id": "fixture_0228",
+      "current_version": "proposal.json",
+      "current_sha256": "0f5d151f29c687e21aa449853b2c1daf014ee636438d895a9e43626abd68b9da",
+      "source_image_sha256": "6c9c53732ccef327e37b0efabafafb1b906879aad11c6e0d1d0bcbe10150ca4c",
+      "proposed_name": "comet_temple_central_area_restore_vital_signs_purchase_confirmation_01.png",
+      "assigned_name": "comet_temple_central_area_restore_vital_signs_purchase_confirmation_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/author_0228"
+    },
+    {
+      "sample_id": "fixture_0232",
+      "current_version": "proposal.json",
+      "current_sha256": "483fa384a9d5373b92b30f7dc370e2b52efc773583378b882032808ec83b225a",
+      "source_image_sha256": "f2a8eb9640976732f6d16beebb18b5159527cdf263edefddd44c8335611e4ee8",
+      "proposed_name": "comet_temple_deep_area_shop_two_items_purchased_01.png",
+      "assigned_name": "comet_temple_deep_area_shop_two_items_purchased_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/author_0232_retry"
+    },
+    {
+      "sample_id": "fixture_0239",
+      "current_version": "revision_01.json",
+      "current_sha256": "58e40b25ced3c7ae5f65d1c60417628542e5c42c33e09ba48e5dd0b8ec307b1f",
+      "source_image_sha256": "d7afc956a4bd6e3b7c383987672bb9b8119f75aea43c5614bb9d68055cdb4aba",
+      "proposed_name": "steel_workshop_substat_comparison_speed_locked_keep_or_replace_01.png",
+      "assigned_name": "steel_workshop_substat_comparison_speed_locked_keep_or_replace_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/author_0239"
+    },
+    {
+      "sample_id": "fixture_0242",
+      "current_version": "proposal.json",
+      "current_sha256": "dc5336750ea1a081c428352edd158fa71aa72d2aa66c11ed403abf02b5a1190b",
+      "source_image_sha256": "53a784956c5ea6e8cba58f9b772aea9c83efded0d5aefbd6f96e3bce28252020",
+      "proposed_name": "steel_workshop_substat_change_apply_confirmation_speed_4_01.png",
+      "assigned_name": "steel_workshop_substat_change_apply_confirmation_speed_4_02.png",
+      "variant_adjusted": true,
+      "author_agent": "/root/author_0242"
+    },
+    {
+      "sample_id": "fixture_0250",
+      "current_version": "proposal.json",
+      "current_sha256": "597dbe3d3af2789b747d4590ffb0ef6225cbd1423f05b4874289e2dbcfafa78f",
+      "source_image_sha256": "5e5046c622212c6191e22077686fe71d0010322ede1b83cc14614d5bcfd2bdf4",
+      "proposed_name": "steel_workshop_substat_comparison_left_score_26_right_score_30_speed_3_locked_01.png",
+      "assigned_name": "steel_workshop_substat_comparison_left_score_26_right_score_30_speed_3_locked_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/author_0250"
+    }
+  ]
+}

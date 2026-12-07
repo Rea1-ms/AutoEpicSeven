@@ -1,0 +1,11 @@
+{
+  "sample_id": "fixture_0143",
+  "reviewer_agent": "/root/author_0142",
+  "source_sha256": "d94bb25bd1c75dc84827ffb409c838002138b596ae0eecee0d7f489a3a57cf33",
+  "reviewed_proposal_sha256": "e3fc0c7dad0743ecccf385685310a4d2e5746a142fcb6311d922f62b507c7502",
+  "independent_observation_path": "batches/batch_03/reviews/independent_observation_root_author_0142_fixture_0143.json",
+  "independent_observation_sha256": "82583d3c514fbe8ea7997e1e3e1840ba5216a4ee7d0e54ff1e06e22afe84bdd3",
+  "decision": "accept",
+  "issues": [],
+  "comparison": "页面、武器库剧情、两个选项及随机战利品数量与画面一致。"
+}

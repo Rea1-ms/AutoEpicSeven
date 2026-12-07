@@ -1,0 +1,17 @@
+{
+  "sample_id": "fixture_0093",
+  "reviewer_agent": "/root/review_0091",
+  "reviewed_proposal_path": "batches/batch_02/workers/fixture_0093/revision_01.json",
+  "reviewed_proposal_sha256": "384e0d7460857e5f2ee5d17ec0bb816de69e475b188016186700fa616b3ae444",
+  "source_sha256": "9d08b4066049de817a4613e0a6c4e2dd1adff1c5ad30702f36dc8e99b6b822b2",
+  "source_sha256_matches_proposal": true,
+  "revision_of_matches_original": true,
+  "prior_review_path": "batches/batch_02/reviews/review_root_review_0091_fixture_0093.json",
+  "prior_issues_closed": true,
+  "issues": [
+    "描述中“眼球缓慢转动”与原图文字“眼球缓慢眨动”及同稿可见事实不符，需修正。原审查指出的视线对象问题已关闭。"
+  ],
+  "decision": "revise",
+  "proposal_format_valid": true,
+  "note": "原审查者对修订稿结合原图复核；保留原审查记录。"
+}

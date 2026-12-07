@@ -1,0 +1,19 @@
+{
+  "sample_id": "fixture_0178",
+  "reviewer_agent": "/root/batch04_independent_reconcile",
+  "reviewed_proposal": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_04/workers/fixture_0178/revision_01.json",
+  "reviewed_proposal_sha256": "be985a6f6bd82c47300b4274a2f900d534e79eefae3e097b3d4b82e7c607b996",
+  "independent_observations": [
+    "深层区域首领战斗详情；一名60级敌人，未展示奖励栏；进入；底部数字8英雄7战利品15，上方生命样1/3、22/24"
+  ],
+  "scores": {
+    "visible_accuracy": 4,
+    "evidence_boundary": 4,
+    "name_specificity": 4,
+    "total": 12,
+    "max": 12
+  },
+  "issues": [],
+  "suggested_changes": [],
+  "decision": "accept"
+}

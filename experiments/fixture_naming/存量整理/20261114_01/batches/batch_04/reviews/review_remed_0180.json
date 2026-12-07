@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0180",
+  "reviewer_agent": "/root/batch_04_remed_rev_0180",
+  "reviewer": "/root/batch_04_remed_rev_0180",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T03:00:19Z",
+  "observation_path": "observation_remed_0180.json",
+  "observation_sha256": "402f4fb793b9a750890a84394028a3b2a1a439df47903a507e71b5d713709f3b",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_02.json",
+  "reviewed_proposal_sha256": "b7322a845f46cb767c6058d66d57ab1477d5a856490704e4a6bf13c7d6b4da73",
+  "proposal_sha256": "b7322a845f46cb767c6058d66d57ab1477d5a856490704e4a6bf13c7d6b4da73",
+  "source_image_sha256": "171c7c1152b5e746c007602b15e43b554f4d976aff0a6fc2852c8cda88dc769c",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "观察核对：已逐字核对 observation_remed_0180.json，其 observation、visible_facts、uncertain 与 Phase 1 盲审观察完全一致，且 source_image_sha256 (171c7c1152b5e746c007602b15e43b554f4d976aff0a6fc2852c8cda88dc769c) 与 revision_02.json 完全一致。",
+    "业务与页面：页面识别为“彗星神殿：中心区域”节点地图界面且当前选中“休整”节点并显示“进入”按钮，整体页面类型判断正确；但 proposed_name 使用了业务前缀 dimensional_exploration，画面与 description_zh 均未出现“次元探索”相关依据，而可见标题“彗星神殿”未体现在文件名中。",
+    "文件名关键状态：map、central_area、rest_node 准确反映了当前地图页、中心区域及选中休整节点的关键状态。",
+    "事实边界：description_zh 与 visible_facts 基本符合可见事实，但 proposed_name 引入了无画面依据的 dimensional_exploration 业务前缀；此外画面右侧已明确写出“可整顿队伍或进行英雄升阶。”，visible_facts 未记录该文本，而 uncertain 仅称“无法仅凭单帧确定点击‘进入’后的具体休整效果”，表述略显不完整。",
+    "文件及标注对应：sample_id (fixture_0180)、source_image_sha256 及主要描述内容均与目标图片一一对应。"
+  ],
+  "issues": [
+    "[业务与页面 / 事实边界] proposed_name 中的业务前缀 dimensional_exploration 缺乏画面依据（截图左上角标题为“彗星神殿：中心区域”，description_zh 与 visible_facts 也均未提及“次元探索”），且未保留可见标题“彗星神殿”标识，存在超出可见事实臆测业务模块名的风险。",
+    "[事实边界] 右侧详情栏可见说明文字“可整顿队伍或进行英雄升阶。”未收入 visible_facts，导致 uncertain 中“无法仅凭单帧确定点击‘进入’后的具体休整效果”与画面已给出的文字说明不够衔接。",
+    "[表述准确性（次要）] description_zh 与 visible_facts 将节点图标称为“火焰节点”，实际视觉为带木柴的篝火图标（对应“休整”），表述为“篝火节点”更准确。"
+  ],
+  "suggested_changes": "1. 修正 proposed_name 的业务前缀：若无仓库既有规范强制要求使用 dimensional_exploration，建议改为基于可见标题的命名（如 comet_temple_central_area_map_rest_node_01.png）；若确为仓库既有模块前缀，请在修订中补充明确依据并将未在画面体现的系统全称记入 uncertain。\\n2. 在 visible_facts 中补充右侧面板说明文字“可整顿队伍或进行英雄升阶。”，并将 uncertain 调整为“无法仅凭单帧确定点击‘进入’后的具体交互界面与数值效果”。\\n3. 建议将 description_zh 与 visible_facts 中的“火焰节点”微调为“篝火节点”。"
+}

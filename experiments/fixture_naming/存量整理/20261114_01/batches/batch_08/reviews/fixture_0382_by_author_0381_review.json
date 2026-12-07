@@ -1,0 +1,16 @@
+{
+  "sample_id": "fixture_0382",
+  "reviewer_agent": "/root/author_0381",
+  "image_sha256": "31c37f03592867de3e355d63a730341705b17afb80a361389b0b8ee6eebed8e1",
+  "observation_sha256": "b2009f3aec13132d2ea7c8afe0b375eaf49af51fab196662c22cce0b5e165cab",
+  "proposal_sha256": "117aaec474109908b2fc406cec6da948e852a2627b3fc7b320c38970c82765a2",
+  "observation_file": "fixture_0382_by_author_0381_observation.json",
+  "proposal_file": "../workers/fixture_0382/proposal.json",
+  "decision": "revision_requested",
+  "issues": [
+    "画面显示第6集和标题，但未明确显示所属业务；文件名中的 story 含义无法单凭画面确定，建议改为中性标题画面描述。"
+  ],
+  "accepted_facts": [
+    "第6集、被掩盖的历史及红金装饰框与画面相符。"
+  ]
+}

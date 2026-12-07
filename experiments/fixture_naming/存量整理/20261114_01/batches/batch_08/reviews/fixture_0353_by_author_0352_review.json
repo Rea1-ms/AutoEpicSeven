@@ -1,0 +1,16 @@
+{
+  "sample_id": "fixture_0353",
+  "reviewer_agent": "/root/author_0352",
+  "image_sha256": "e69eca00551eeed2693358c47ebe3ee5920548aa12746936283fcaca5ad4703c",
+  "observation_path": "batches/batch_08/reviews/fixture_0353_by_author_0352_observation.json",
+  "observation_sha256": "55fd7413e7a34c16083192dd948880ddd7e6474ac90257b2031856d7558a107d",
+  "reviewed_proposal_path": "batches/batch_08/workers/fixture_0353/proposal.json",
+  "reviewed_proposal_sha256": "b5b7bb16a0d2c197349aaf1f4356b4e8edea9246b5ff10099ec5e79707eb8130",
+  "verdict": "accept",
+  "findings": [
+    "深色背景、红色幕布及中间较暗区域与画面一致，业务与页面未知的表述有依据。",
+    "观察中“向中间合拢”描述静态位置，稿件所说左右分开指中央可见间隙；单帧不推断运动过程。",
+    "建议名称包含画面对象及可见状态，暂定序号待统一分配。"
+  ],
+  "issues": []
+}

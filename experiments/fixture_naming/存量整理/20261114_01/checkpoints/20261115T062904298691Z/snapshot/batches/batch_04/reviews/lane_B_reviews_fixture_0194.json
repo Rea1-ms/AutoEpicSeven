@@ -1,0 +1,17 @@
+{
+  "reviewer": "lane_B",
+  "sample_id": "fixture_0194",
+  "scores": {
+    "page_accuracy": 1.0,
+    "object_accuracy": 0.98,
+    "state_accuracy": 0.99,
+    "fact_boundary": 0.91,
+    "format": 1.0,
+    "overall": 0.96
+  },
+  "issues": [
+    "底部圆形数字被称为“区域编号”，单帧未提供该语义标签；请改为“底部左侧圆形指示显示数字7”，保留中性可见事实。",
+    "“可招募英雄”未由单帧确认，且绿色横条的含义不明确，建议改为“英雄卡片”和“绿色横条”，与 uncertain 中的事实边界一致。"
+  ],
+  "decision": "revise"
+}

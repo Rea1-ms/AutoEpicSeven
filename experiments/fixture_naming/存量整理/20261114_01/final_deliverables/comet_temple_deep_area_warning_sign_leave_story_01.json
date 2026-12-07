@@ -1,0 +1,24 @@
+{
+  "sample_id": "fixture_0126",
+  "batch_id": "batch_03",
+  "proposed_name": "comet_temple_deep_area_warning_sign_leave_story_01.png",
+  "final_assigned_name": "comet_temple_deep_area_warning_sign_leave_story_01.png",
+  "variant_adjusted": false,
+  "description_zh": "彗星神殿深层区域显示探查队遵循告示牌警告、远离告示牌的剧情文字。",
+  "visible_facts": [
+    "页面标题为“彗星神殿：深层区域”。",
+    "画面中央显示带红色痕迹的木制告示牌。",
+    "剧情文字写明模糊文字无法辨认，禁止标记清晰，探查队牢记警告的含义并远离告示牌。",
+    "左侧显示英雄4、战利品9。"
+  ],
+  "uncertain": [
+    "告示牌模糊文字的具体内容，以及后续画面。"
+  ],
+  "confidence": 0.96,
+  "source_image_sha256": "67915925d602903b68633677ec01f09d417043f2d2c02c545e0eab0b28d066b4",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\events\\sample-20261004-180911-3d6c716f-after-01-event.png"
+  ],
+  "current_draft_path": "batches/batch_03/workers/fixture_0126/proposal.json",
+  "current_draft_sha256": "75ae6a3793919736864bb444d888e5b55701bfe1695985f8f4c56e7733eb6d44"
+}

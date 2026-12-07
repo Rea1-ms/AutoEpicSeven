@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0010",
+  "reviewer_agent": "/root/batch_01_remed_rev_0010",
+  "reviewer": "/root/batch_01_remed_rev_0010",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T14:26:54Z",
+  "observation_path": "observation_remed_0010.json",
+  "observation_sha256": "4117ec427c13f70cf813739269b055ff09a379dea36fa68b11e0497642e9d383",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_02.json",
+  "reviewed_proposal_sha256": "e41a9a295d0c4b8d902815ce39b06f57e93d0ae1d776b72120ac37fa67b702b8",
+  "proposal_sha256": "e41a9a295d0c4b8d902815ce39b06f57e93d0ae1d776b72120ac37fa67b702b8",
+  "source_image_sha256": "8e01c8fd3334d5791057470322f913f7dd088dc346cb4a1ff1039851d0756f80",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "盲审观察核验：observation_remed_0010.json 中的 observation、visible_facts（8条）与 uncertain（3条）与 Phase 1 输出逐字一致，image_sha256 与 revision_02.json 的 source_image_sha256（8e01c8fd3334d5791057470322f913f7dd088dc346cb4a1ff1039851d0756f80）完全匹配。",
+    "业务与页面：准确识别为「竞技场」下的 NPC 对战 /「NPC交战对手」列表页，业务域与页面层级无误。",
+    "文件名关键状态：proposed_name（arena_npc_opponents_outer_space_contestant_selected_01.png）准确表达了竞技场、NPC交战对手页面以及「外太空参赛者」条目被选中的关键状态，命名规范且无多余推测。",
+    "事实边界：description_zh（竞技场的NPC交战对手列表，外太空参赛者条目高亮，挑战按钮可见。）与文件名均严格限定在画面可见事实内，未臆断难度档位、隐藏滚动项或角色名；仅 visible_facts 第 1 条将右侧标签文案「NPC对战」误写为「NPC交战」（与中间标题「NPC交战对手」混淆），属轻微文案笔误，不影响命名与业务判断。",
+    "文件及标注对应：sample_id（fixture_0010）、source_image_sha256、proposed_name 与 description_zh 均与实际图片内容一致。"
+  ],
+  "issues": [],
+  "suggested_changes": "非阻塞微调建议：如后续顺手润色，可将 visible_facts 第 1 条中的「右侧NPC交战栏目处于选中状态」改为「右侧NPC对战栏目处于选中状态」，以与界面右侧标签实际文案完全一致。"
+}

@@ -1,0 +1,11 @@
+{
+  "sample_id": "fixture_0226",
+  "reviewer": "/root/author_0225",
+  "image_sha256": "58194b569a18e2d766b906359a650e5f65806e9e9ff7ad3d38a286ecd3f43ce8",
+  "observation": {
+    "page": "彗星神殿：中心区域的商品界面，弹出购买商品确认框",
+    "object": "战利品召唤仪式盘",
+    "state": "询问是否购买；购买按钮显示资源图标和94，旁边有取消按钮；背景提示商品基本价格下降20%",
+    "uncertain": "是否已经发生购买或扣费"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "reviewer": "lane_B",
+  "sample_id": "fixture_0170",
+  "scores": {
+    "page_accuracy": 0.82,
+    "object_accuracy": 0.96,
+    "state_accuracy": 0.91,
+    "fact_boundary": 0.82,
+    "format": 1.0,
+    "overall": 0.86
+  },
+  "issues": [
+    "visible_facts 将顶部页面写为“普星神殿：外围区域”，原图实际显示“彗星神殿：外围区域”，页面名称需要更正。",
+    "底部左侧圆形数字3更像地图阶段或层级指示，不能在单帧事实中直接称为“回合计数3”；建议改为“底部左侧显示数字3的阶段指示”。"
+  ],
+  "decision": "revise"
+}

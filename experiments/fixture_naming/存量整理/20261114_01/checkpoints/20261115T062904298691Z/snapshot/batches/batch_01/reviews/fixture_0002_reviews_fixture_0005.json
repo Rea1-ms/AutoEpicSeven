@@ -1,0 +1,16 @@
+{
+  "reviewer": "fixture_0002",
+  "sample_id": "fixture_0005",
+  "scores": {
+    "page_accuracy": 5,
+    "object_accuracy": 5,
+    "state_accuracy": 4,
+    "fact_boundary": 5,
+    "format": 5,
+    "overall": 5
+  },
+  "issues": [
+    "提案未明确说明这是竞技场界面上的角色立绘弹窗状态；但现有描述和事实均与截图一致。"
+  ],
+  "decision": "accept"
+}

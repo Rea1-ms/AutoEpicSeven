@@ -1,0 +1,15 @@
+{
+  "fixture_id": "fixture_0363",
+  "observer_agent": "/root/author_0362",
+  "image_sha256": "f7f5ebb13e8434ac64742fcec3045fa33b761d4827aa558162e7bb43a922ed56",
+  "page": "深色背景上的红金装饰画面",
+  "object": "中央红色幕布、金色吊饰和放大镜图案",
+  "visible_state": [
+    "幕布向两侧分开，中央可见红色背景和淡色放大镜图案。",
+    "右上方显示跳过及两个灰色图标。",
+    "底部显示“再次点击画面即可跳过。”"
+  ],
+  "uncertainty": [
+    "所属业务和前后状态无法确认。"
+  ]
+}

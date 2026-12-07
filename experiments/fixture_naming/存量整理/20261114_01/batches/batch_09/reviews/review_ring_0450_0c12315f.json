@@ -1,0 +1,28 @@
+{
+    "sample_id":  "fixture_0450",
+    "reviewer_agent":  "/root/ring_rev_0450_0c12315f",
+    "reviewer":  "/root/ring_rev_0450_0c12315f",
+    "conversation_id":  "0c12315f-8988-446e-b739-c5b91e985d44",
+    "recorder":  "/root",
+    "recorded_at_utc":  "2026-12-05T15:21:48Z",
+    "observation_path":  "observation_ring_0450_0c12315f.json",
+    "observation_sha256":  "105eea003ea6c7659eba8d7ab720734956fde640076c3472a9b4ba6a60efed1b",
+    "observation_confirmed":  true,
+    "reviewed_file":  "revision_01.json",
+    "reviewed_proposal_sha256":  "3d3ae651dfd9ca41b7d69afb5bd111b9fe3b58040705e1ff3ea86354c4c3d1d7",
+    "proposal_sha256":  "3d3ae651dfd9ca41b7d69afb5bd111b9fe3b58040705e1ff3ea86354c4c3d1d7",
+    "source_image_sha256":  "537b77222025d565b2c8bff3a303cbe0dcb304b14827178f8ca97aa5585847a0",
+    "verdict":  "accept",
+    "decision":  "accept",
+    "findings":  [
+                     "已核对保存的盲审观察记录（observation_ring_0450_0c12315f.json），observation、visible_facts 与 uncertain 均逐字一致，image_sha256 与 revision_01.json 的 source_image_sha256 一致。",
+                     "业务与页面：准确识别为讨伐（hunt）入口页及右侧可进入的地下城列表（dungeon_list），与画面中的“讨伐”主标题及“可进入的地下城”栏位一致。",
+                     "文件名关键状态：hunt_dungeon_list_ogre_highlighted_border_01.png 符合 lowercase_snake_case_01.png 规范，清晰表达了讨伐地下城列表与讨伐食人魔卡片亮色边框这一核心视觉状态。",
+                     "事实边界：描述与 visible_facts 严格基于单帧可见内容，对“讨伐食人魔”使用“亮色边框/highlighted_border”而非推断“已选中”，对“讨伐异界”仅陈述“显示绿色勾选与完成”而未推断已领取或周期状态，未臆测未展示的列表项。",
+                     "文件及标注对应：proposed_name、description_zh、visible_facts、uncertain 相互一致，且与图像事实对应完整。"
+                 ],
+    "issues":  [
+
+               ],
+    "suggested_changes":  ""
+}

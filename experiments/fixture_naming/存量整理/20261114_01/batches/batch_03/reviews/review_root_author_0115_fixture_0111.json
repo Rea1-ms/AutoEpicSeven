@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0111",
+  "reviewer_agent": "/root/author_0115",
+  "source_sha256": "4631bb610e73e1a5d1015f7e4fb2e6fa0a88487b25e14166abe6b1cfc0003ab0",
+  "reviewed_proposal_sha256": "c7b466ad1620d2d932830462159973e28fdfd48985082cbb2709d6d9c9ddf76a",
+  "independent_observation": {
+    "sample_id": "fixture_0111",
+    "reviewer_agent": "/root/author_0115",
+    "image_sha256": "4631bb610e73e1a5d1015f7e4fb2e6fa0a88487b25e14166abe6b1cfc0003ab0",
+    "page": "彗星神殿：中心区域",
+    "object": "地面上的发光脚印与探查队剧情文字",
+    "visible_state": [
+      "蓝色发光脚印出现在地面。",
+      "文字称探查队铺平湿润泥土，用落叶与残骸掩去诡异的脚印，确认未留痕迹后为避免与身份不明的存在相遇而改变方向离开。",
+      "左侧显示英雄5、战利品5；上方显示等级5、120/270和+50。",
+      "右上显示3、53、404、4/4、16/21。"
+    ],
+    "uncertain": [
+      "画面外的后续情节和具体可操作选项。"
+    ]
+  },
+  "independent_observation_path": "batches/batch_03/reviews/independent_root_author_0115_fixture_0111/independent_observation.json",
+  "independent_observation_sha256": "b9240e9165a0e29f100b42ff3c0ee72ac12dc4bbe9a2839db127a420de776811",
+  "decision": "accept",
+  "issues": [],
+  "comparison": "名称和说明准确反映画面标题、发光脚印及文字所述剧情；未发现无依据的结论。上方进度与数值未列入标注，但不影响当前场景识别。",
+  "scope": "内容互审；名称变体序号仍待集中分配，尚非最终验收。"
+}

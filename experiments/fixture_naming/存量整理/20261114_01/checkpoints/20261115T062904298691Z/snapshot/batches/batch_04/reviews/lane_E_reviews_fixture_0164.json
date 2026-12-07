@@ -1,0 +1,16 @@
+{
+  "reviewer": "lane_E",
+  "sample_id": "fixture_0164",
+  "scores": {
+    "page_accuracy": 5,
+    "object_accuracy": 5,
+    "state_accuracy": 5,
+    "fact_boundary": 5,
+    "format": 5,
+    "overall": 5
+  },
+  "issues": [
+    "三个选项的核心动作与原图一致；第一、第二选项原文还包含“无视警告”，proposal 省略了该前缀，但不影响选项对象和状态判断。"
+  ],
+  "decision": "accept"
+}

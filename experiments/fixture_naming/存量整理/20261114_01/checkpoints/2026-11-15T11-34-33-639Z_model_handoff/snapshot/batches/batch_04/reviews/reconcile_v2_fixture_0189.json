@@ -1,0 +1,23 @@
+{
+  "sample_id": "fixture_0189",
+  "reviewer_agent": "/root/batch04_independent_reconcile",
+  "reviewed_proposal": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_04/workers/fixture_0189/revision_01.json",
+  "reviewed_proposal_sha256": "97d2a99e2c8709975da8e95a51614b361fb5ba09cac01521b8c9f12cf132cdeb",
+  "independent_observations": [
+    "全职业招募券；无选择的英雄，招募英雄灰暗；列表有圣炎的艾庭、新绿的艾庭、冒险家拉斯、黑暗的科尔布思等，左边一列仅露局部；英雄5战利品10、数字7"
+  ],
+  "scores": {
+    "visible_accuracy": 2,
+    "evidence_boundary": 4,
+    "name_specificity": 2,
+    "total": 8,
+    "max": 12
+  },
+  "issues": [
+    "冒险家拉斯被误写为冒险家拉兹。"
+  ],
+  "suggested_changes": [
+    "visible_facts：将冒险家拉兹改为冒险家拉斯。"
+  ],
+  "decision": "revise"
+}

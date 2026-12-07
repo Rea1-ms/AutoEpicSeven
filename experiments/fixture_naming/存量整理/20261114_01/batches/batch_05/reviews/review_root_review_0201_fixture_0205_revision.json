@@ -1,0 +1,14 @@
+{
+  "sample_id": "fixture_0205",
+  "reviewer_agent": "/root/review_0201",
+  "image_sha256": "c489d1466f5534ae388b416d35b6da843ecb68ab8caf51b2ccb4d2682cdb1725",
+  "proposal_path": "batches/batch_05/workers/fixture_0205/revision_02.json",
+  "proposal_sha256": "f86bbb050f3ba04d80e08d444118ea778a205972958c58e57d34d58955216ee7",
+  "independent_observation_path": "batches/batch_05/reviews/observation_root_review_0201_fixture_0205.json",
+  "independent_observation_sha256": "a3069f5517fc5c17c7199cede9fdda579dae0794943b45b7fa74f6988736597c",
+  "previous_review_path": "batches/batch_05/reviews/review_root_review_0201_fixture_0205.json",
+  "previous_review_sha256": "b11d61f7980f3efca35ae85be13921f1a391a75dcd9d0e2459a7a2eacfa3fa34",
+  "decision": "accept",
+  "differences": [],
+  "reason": "对照图片复核，先前问题已修正；作者谱系及流程偏差仍须单独处理。"
+}

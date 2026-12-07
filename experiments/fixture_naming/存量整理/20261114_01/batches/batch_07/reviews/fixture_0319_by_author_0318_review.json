@@ -1,0 +1,15 @@
+{
+  "sample_id": "fixture_0319",
+  "reviewer": "/root/author_0318",
+  "author": "/root/author_0319",
+  "image_sha256": "59e042eb1c9134319d97d2656c9012085aa35eaeca2823755fd7910a9669b3cc",
+  "observation_path": "batches/batch_07/reviews/fixture_0319_by_author_0318_observation.json",
+  "observation_sha256": "85da420058c5df28842cb103fa6108733e75e879b01d442392c7e8a475dfdd0e",
+  "proposal_path": "batches/batch_07/workers/fixture_0319/proposal.json",
+  "proposal_sha256": "130d98d30b94e8222d9601407a31b189ea404cced4b2284d91cbc7e7e2c7ed37",
+  "verdict": "pass",
+  "result": "通过",
+  "comments": [
+    "页面、奖励节点与微光指引石为0均与画面一致，未知内容没有过度推断。"
+  ]
+}

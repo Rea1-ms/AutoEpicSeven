@@ -1,0 +1,16 @@
+{
+  "sample_id": "fixture_0352",
+  "reviewer_agent": "/root/author_0351",
+  "author_agent": "/root/author_0352",
+  "image_sha256": "4cfdfb9f38321820ef55d59ecf336759a0bd1ac7c715ee57cde95d6a1029c29c",
+  "observation_file": "fixture_0352_by_author_0351_observation.json",
+  "observation_sha256": "66d91398870e205e39a60a28988dc79578df7c4c71b012969e65781ed27aa88d",
+  "proposal_file": "../workers/fixture_0352/proposal.json",
+  "proposal_sha256": "b166ed91a7cbb0a1f63580536995eb8c193e27508344f40a37a06215823e4cf3",
+  "verdict": "accept",
+  "notes": [
+    "名称与可见的故事、章节、选中条目和按钮数字相符。",
+    "事实及不确定项未超出画面证据。"
+  ],
+  "issues": []
+}

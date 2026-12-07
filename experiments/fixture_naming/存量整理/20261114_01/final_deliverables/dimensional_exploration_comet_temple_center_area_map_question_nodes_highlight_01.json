@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0184",
+  "batch_id": "batch_04",
+  "proposed_name": "dimensional_exploration_comet_temple_center_area_map_question_nodes_highlight_03.png",
+  "final_assigned_name": "dimensional_exploration_comet_temple_center_area_map_question_nodes_highlight_01.png",
+  "variant_adjusted": true,
+  "description_zh": "彗星神殿中心区域的地图界面，多个问号节点高亮，黄色虚线路径连接火焰与问号节点。",
+  "visible_facts": [
+    "顶部标题显示“彗星神殿：中心区域”。",
+    "地图主体为带虚线路径的区域地图，可见火焰、问号和怪物节点。",
+    "左侧可见火焰节点，中央上方两个问号节点带蓝色高亮，其中右侧问号上方有白色指示箭头。",
+    "黄色虚线路径连接左侧火焰节点与上方高亮问号节点。",
+    "底部显示可见数字5、战利品4和英雄4。",
+    "顶部资源栏显示3、58、407、3/4和13/18等计数。"
+  ],
+  "uncertain": [
+    "无法仅凭单帧确定当前指示箭头对应的问号事件内容。",
+    "无法确定其他问号和火焰节点的可进入状态。",
+    "无法确定顶部各图标计数的具体资源名称。"
+  ],
+  "confidence": 0.96,
+  "source_image_sha256": "3d4e35d0b115c13be4df3c1fee81908cb53c7888966212d620e9ed7bedcb69d2",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\map\\MuMu-20261004-214924-687.png"
+  ],
+  "current_draft_path": "batches/batch_04/workers/fixture_0184/revision_03.json",
+  "current_draft_sha256": "3ab8a0c8bd708c5e104ebe2afbac94a28e9dc51a53dc7ba516f95554913557a9"
+}

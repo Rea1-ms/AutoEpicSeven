@@ -1,0 +1,8 @@
+{
+  "reviewer_agent": "/root/batch01_reviewer_c_probe",
+  "sample_id": "fixture_0009",
+  "reviewed_proposal_sha256": "4b89bec5e988d11a38c41baf0bfaa8fcd4563845ce5d591b09f382ad32f42352",
+  "independent_observations": "竞技场的NPC交战对手页，右侧NPC对战标签高亮；中央标题为NPC交战对手。三行对手卡片区域均被强烈黄色光效覆盖，底部挑战按钮呈暗淡不可用状态。左侧显示2026-4赛季及赛季奖励进度。",
+  "issues": [],
+  "decision": "accept"
+}

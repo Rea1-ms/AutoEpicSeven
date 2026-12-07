@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0062",
+  "reviewer_agent": "/root/batch_02_remed_rev_0062",
+  "reviewer": "/root/batch_02_remed_rev_0062",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T01:54:11Z",
+  "observation_path": "observation_remed_0062.json",
+  "observation_sha256": "ee7cfe063aff5d88c39855043a4753aae02f8b572c45b508df7d27c4b5be3730",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_02.json",
+  "reviewed_proposal_sha256": "c58a496629b9bbeeac0fb7eb6a18a20d01ba4728bea5fb80aca4440e8ce7f657",
+  "proposal_sha256": "c58a496629b9bbeeac0fb7eb6a18a20d01ba4728bea5fb80aca4440e8ce7f657",
+  "source_image_sha256": "045213bb95b29230e001edf48ecc5734bde7e42a160087ce8d75c722d7792b39",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "已核对 observation_remed_0062.json，其 observation、visible_facts、uncertain 与本人 Phase 1 盲审记录逐字一致，且与 revision_02.json 中的 sample_id（fixture_0062）及 source_image_sha256（045213bb95b29230e001edf48ecc5734bde7e42a160087ce8d75c722d7792b39）完全对应。",
+    "【业务与页面】revision_02.json 将页面识别为“彗星神殿：中心区域”分支节点地图，与画面顶部标题和主体布局吻合；但文件名前缀 dimensional_exploration（次元探索）在截图中并无可见文字依据，需依赖外部业务知识核验。",
+    "【文件名关键状态】proposed_name（dimensional_exploration_comet_temple_map_question_node_highlighted_01.png）体现了“彗星神殿地图”和“问号节点高亮”这一最显眼的视觉特征，但未区分区域副标题（中心区域）及第 3 列顶部双剑节点上方白色倒三角指示标记。",
+    "【事实边界】visible_facts 中“左下角显示第4层”超出了画面可见事实——左下角紫色圆环内仅显示数字“4”，并无“第”“层”字样；此外 description_zh 与 visible_facts 将蓝色高亮的“?”节点描述为“左中部”，实际该节点位于画面中偏左上方（第 2 列顶部），画面左中部对应的是第 1 列高亮篝火节点。",
+    "【文件及标注对应】sample_id、source_image_sha256 与观察记录一致，proposed_name 与 description_zh、visible_facts 的主体描述基本对应，但 visible_facts 含越界推断且 confidence 高达 0.99。"
+  ],
+  "issues": [
+    "事实边界越界：visible_facts 第 5 条将左下角圆环内的裸数字“4”直接写为“左下角显示第4层”，画面中并无“层”字样，属于将推测写入可见事实。",
+    "位置描述不准确：description_zh 与 visible_facts 第 3 条将蓝色高亮的“?”节点称为“左中部问号节点”，实际其位于画面偏左上方（第 2 列最上方），左中部实为第 1 列的高亮篝火节点。",
+    "系统前缀未在画面中体现：proposed_name 使用了 dimensional_exploration 前缀，但截图仅显示“彗星神殿：中心区域”，未说明该前缀的外部来源，且未在 uncertain 中注明系统名称无法仅凭画面确认。"
+  ],
+  "suggested_changes": "1. 修正 visible_facts 第 5 条，改为客观可见描述，例如：“左下角紫色圆环内显示数字4，右侧显示“战利品 5”和“英雄 4””，并将数字“4”的具体含义（如层级/进度）移入 uncertain。\n2. 修正 description_zh 与 visible_facts 第 3 条中问号节点的位置表述，将“左中部问号节点”改为“偏左上方（第2列顶部）的问号节点”，避免与左中部的篝火节点混淆。\n3. 核验 proposed_name 中的业务前缀 dimensional_exploration 是否与仓库既有命名规范严格一致；若仅凭单帧无法确认玩法系统名，建议在 uncertain 中补充说明并适当回调过高的 confidence（0.99）。"
+}

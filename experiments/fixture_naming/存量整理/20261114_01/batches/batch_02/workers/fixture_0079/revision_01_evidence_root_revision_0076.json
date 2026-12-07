@@ -1,0 +1,16 @@
+{
+  "sample_id": "fixture_0079",
+  "revision_agent": "/root/revision_0076",
+  "original_author": "/root/batch02_author_lane_01",
+  "previous_path": "batches/batch_02/workers/fixture_0079/proposal.json",
+  "previous_sha256": "7f80cb9ee1ea3bdd63213bd7f875e646dfa757542a7544b26044f08c4df68663",
+  "revision_path": "batches/batch_02/workers/fixture_0079/revision_01.json",
+  "revision_sha256": "35af33c53e6c954eb49a8df98df413a969a60408bef73b3ee45e5af0aefa4d86",
+  "source_sha256": "61cc23aeab9b869d3c2fe7d0444699037bb658f24c8d89a98995ecfbbe4f189b",
+  "review_path": "batches/batch_02/reviews/review_root_review_0076_fixture_0079.json",
+  "review_sha256": "90a90f2f4c85f46374d0d10b5f46a6e993239465aea2ef085afcc411ab32afde",
+  "change_basis": [
+    "可见事实将“仿佛要吞噬一切痕迹”写成“仍在吞噬一切痕迹”，将比喻写成既成事实，应按画面措辞修正。"
+  ],
+  "status": "待原复核者复核"
+}

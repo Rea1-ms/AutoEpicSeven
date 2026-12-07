@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0468",
+  "reviewer_agent": "/root/batch_10_wf_author_0467",
+  "reviewer": "/root/batch_10_wf_author_0467",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-05T16:29:30Z",
+  "observation_path": "observation_ring_0468_by_0467.json",
+  "observation_sha256": "85aef928b683ca400414bcc7cd765768b3e53d1c3c54c4b9f16cc91483604f17",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "6ef40fa80ae20beeaa4ae82b50a570a4d1a10231fed921ad1f69ae39e59bb83f",
+  "proposal_sha256": "6ef40fa80ae20beeaa4ae82b50a570a4d1a10231fed921ad1f69ae39e59bb83f",
+  "source_image_sha256": "65e5fabb3148d8c7c17f97eccd570a81ac5c0a45099a17bf60dc16ce3d5b0c32",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对保存的盲看记录 observation_ring_0468_by_0467.json，observation、visible_facts 与 uncertain 均与本人 Phase 1 输出逐字一致。",
+    "业务与页面：proposal 准确识别为骑士团团战争霸赛冠军骑士团全屏公告/展示界面（guild_war_championship_champion_announcement）。",
+    "文件名关键状态：guild_war_championship_champion_announcement_tap_to_close_01.png 符合 lowercase_snake_case_01.png 规范，清晰表达业务、页面与“点击关闭”可见状态。",
+    "事实边界：description_zh 与 visible_facts 严格限定在单帧可见内容内，未臆断来源页面、点击跳转或额外交互；uncertain 合理列出模糊背景与未知跳转路径。",
+    "文件及标注对应：sample_id（fixture_0468）与 source_image_sha256（65e5fabb3148d8c7c17f97eccd570a81ac5c0a45099a17bf60dc16ce3d5b0c32）与目标图一致，标题、2026-2赛季文案、白拳头红金桂冠团徽、名称“刀剑神域”及底部“点击关闭”标注均准确对应。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

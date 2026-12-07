@@ -1,0 +1,20 @@
+{
+  "fixture": "fixture_0260",
+  "reviewer": "/root/batch06_reaudit_0260",
+  "reviewed_at_utc": "2026-11-17T04:29:48.1028019Z",
+  "image_sha256": "ec0edf89db9fb19b1bd44a409aa968730599689904ace5a29d0f51fa0cab83ef",
+  "proposal_file": "batches/batch_06/workers/fixture_0260/revision_02.json",
+  "proposal_sha256": "51a6bd3d0cf8eb175b7035f39308dc34d135b18fc4e7685e4a03afc3b90249d5",
+  "annotation_file": "batches/batch_06/workers/fixture_0260/activity_infinity_anniversary_free_summon_20_checked_web_event_checked_01.json",
+  "annotation_sha256": "4bebd2bab0409f4d99d5041626366fa24b82c84747934b45aa693124ec90c3c5",
+  "copy_image_file": "batches/batch_06/workers/fixture_0260/activity_infinity_anniversary_free_summon_20_checked_web_event_checked_01.png",
+  "copy_image_sha256": "ec0edf89db9fb19b1bd44a409aa968730599689904ace5a29d0f51fa0cab83ef",
+  "pair_record_file": "batches/batch_06/workers/fixture_0260/annotation_01_record.json",
+  "pair_record_sha256": "38cccb48ebff40580c5aa191ab955e8ddc9458291d4bd6495b933a47c06aa0e0",
+  "result": "accept_pair",
+  "conclusion": "图片副本与原图校验一致；六字段与当前稿一致，标注包含正确原图校验值，配对记录六项校验值和文本格式均已核对。来源、服务器、语言及采集时间留空待核实，状态为待复核。",
+  "limitations": [
+    "原作者身份及历史流程仍待核实。",
+    "此复核不代表整批或最终验收。"
+  ]
+}

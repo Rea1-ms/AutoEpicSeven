@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0544",
+  "reviewer_agent": "/root/batch_11_wf_author_0543",
+  "reviewer": "/root/batch_11_wf_author_0543",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T04:47:20Z",
+  "observation_path": "observation_ring_0544_by_0543.json",
+  "observation_sha256": "b54b219a0a5343b203058c258fde69934cc0cd755ecb1345d410ee1565d94548",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "33e39b706b08589ccc6e129f2177eaacffd5bd793a8e770c6afd6b628f9b6c9c",
+  "proposal_sha256": "33e39b706b08589ccc6e129f2177eaacffd5bd793a8e770c6afd6b628f9b6c9c",
+  "source_image_sha256": "b5ee0f2ba226d7535d71dd19310befcb8e5e94b5560f692e5e145dc78d12d908",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对已保存盲看观察文件 observation_ring_0544_by_0543.json，其中 observation、visible_facts 与 uncertain 与 Phase 1 盲看结果逐字一致。",
+    "业务与页面准确：提案正确识别为秘密商店主列表页（secret_shop_list），与左上角“秘密商店”标题及商店列表布局一致。",
+    "文件名关键状态清晰合规：secret_shop_list_mystic_medal_sold_out_banner_01.png 符合 lowercase_snake_case_01.png 规范，准确概括了神秘奖牌首行 0/1 暗色状态（sold_out）与顶部悬浮横幅（banner）两个核心可见特征。",
+    "事实边界严谨：description_zh 与 visible_facts 严格限定在单帧可见内容内，未臆测点击购买或交互过程；对右上角黑条遮挡、悬浮横幅遮挡第1行、第5行底部截断以及单帧不可观测的交互过程均归入 uncertain。",
+    "文件及标注对应无误：sample_id（fixture_0544）与 source_image_sha256（b5ee0f2ba226d7535d71dd19310befcb8e5e94b5560f692e5e145dc78d12d908）与观察记录完全一致，各字段描述与图像内容吻合。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

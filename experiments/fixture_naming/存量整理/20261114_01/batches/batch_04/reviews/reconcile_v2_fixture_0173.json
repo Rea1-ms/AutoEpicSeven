@@ -1,0 +1,19 @@
+{
+  "sample_id": "fixture_0173",
+  "reviewer_agent": "/root/batch04_independent_reconcile",
+  "reviewed_proposal": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_04/workers/fixture_0173/revision_01.json",
+  "reviewed_proposal_sha256": "d5ae6da32c73418754f59cc06aa99f7ade68426c37d2355ad634c9ac45827f41",
+  "independent_observations": [
+    "外围地图事件详情；问号节点方框白三角，右侧事件、无法得知即将发生什么、进入按钮；英雄4战利品1"
+  ],
+  "scores": {
+    "visible_accuracy": 4,
+    "evidence_boundary": 4,
+    "name_specificity": 4,
+    "total": 12,
+    "max": 12
+  },
+  "issues": [],
+  "suggested_changes": [],
+  "decision": "accept"
+}

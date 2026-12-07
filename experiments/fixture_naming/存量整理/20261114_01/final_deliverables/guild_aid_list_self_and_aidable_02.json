@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0457",
+  "batch_id": "batch_10",
+  "proposed_name": "guild_aid_list_self_and_aidable_01.png",
+  "final_assigned_name": "guild_aid_list_self_and_aidable_02.png",
+  "variant_adjusted": true,
+  "description_zh": "骑士团活动“资源支援”列表页，今日支援上限显示30/200，首行为本人请求的下级精灵之花（4/4，按钮显示“本人”），下方可见3条带绿色支援按钮的团员支援请求（初始企鹅2条、生命符文1条）。",
+  "visible_facts": [
+    "左侧导航栏标题为“骑士团活动”，包含“资源支援”“团员商店”“每周任务”三项，当前“资源支援”高亮选中",
+    "主面板左上角标题为“资源支援”，顶部右侧显示“今日支援上限 30/200”及深色“+ 请求支援”按钮",
+    "列表第1行为“英雄升级材料 / 下级精灵之花”，进度条满格并显示“4/4”，右侧显示“持有：8,438”及灰暗的“本人”按钮",
+    "列表第2行为“英雄升等材料 / 初始企鹅”，进度显示“4/8”，右侧显示“持有：705”及绿色“支援2个”按钮",
+    "列表第3行为“英雄升等材料 / 初始企鹅”，进度显示“4/8”，右侧显示“持有：705”及绿色“支援2个”按钮",
+    "列表第4行为“符文 / 生命符文”，进度显示“4/20”，右侧显示“持有：23”及绿色“支援4个”按钮",
+    "列表中部团员昵称区域及画面左下角存在黑色矩形遮挡",
+    "画面底部居中显示“× 点击关闭”提示"
+  ],
+  "uncertain": [
+    "列表中4条请求对应的团员昵称区域被黑色矩形遮挡，无法读取",
+    "画面左下角被黑色矩形遮挡，原内容不可见"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "5346e481cd5d63cd68b92d83f2a74ec3e039b7527271f8299c2f6e00a8a9ceef",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\knights\\donate\\MuMu-20261018-142110-919.png"
+  ],
+  "current_draft_path": "batches/batch_10/workers/fixture_0457/proposal.json",
+  "current_draft_sha256": "e610133fa012d4abba709d9870a5648037d7506dd8ca01bbd51d44e759ef8d2a"
+}

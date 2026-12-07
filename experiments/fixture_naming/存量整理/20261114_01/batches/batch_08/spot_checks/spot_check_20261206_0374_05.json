@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0374",
+  "reviewer_agent": "/root/spot_batch_08_20261206_0374_05",
+  "reviewer": "/root/spot_batch_08_20261206_0374_05",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T12:57:43Z",
+  "observation_path": "observation_spot_20261206_0374_05.json",
+  "observation_sha256": "3dc83f2559f8a9c84a542fe16f05cb0de79384d54c0b01042b7954057d992471",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal_revision_01.json",
+  "reviewed_proposal_sha256": "042ec4fb097bc5f537b9c14dd90397abb50b39aecab870b2eec19b7c26d83708",
+  "proposal_sha256": "042ec4fb097bc5f537b9c14dd90397abb50b39aecab870b2eec19b7c26d83708",
+  "source_image_sha256": "1dbb42466b590ae3c35ebadaf0ce49bae6263c588f3d46478c5ab7934caa8b96",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "盲观察记录核对一致：observation_spot_20261206_0374_05.json 中的 observation、visible_facts 与 uncertain 与 Phase 1 提交内容逐字一致，且 image_sha256 与提案的 source_image_sha256 均为 1dbb42466b590ae3c35ebadaf0ce49bae6263c588f3d46478c5ab7934caa8b96。",
+    "业务与页面：准确识别为剧情对话界面（story_dialog），中文描述“实力派黑手党在大厅背景中的对话画面”符合画面实际。",
+    "文件名关键状态：proposed_name 为 story_dialog_shilipai_heishoudang_baohu_laoda_01.png，清晰体现页面类型（剧情对话）、说话人（实力派黑手党）及核心台词（保护……老大……），无弹窗或分支选项等额外状态遗漏。",
+    "事实边界：visible_facts 仅陈述画面可见角色、涂鸦气泡、台词与右上角“跳过”按钮，uncertain 明确排除未显示的活动、故事名称及前后情节，无越界推测。",
+    "文件及标注对应：sample_id（fixture_0374）、source_image_sha256、文件名、中文描述及可见事实彼此一致，与输入图片完全对应。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

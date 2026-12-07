@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0191",
+  "reviewer_agent": "/root/batch_04_remed_rev_0191",
+  "reviewer": "/root/batch_04_remed_rev_0191",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T04:48:10Z",
+  "observation_path": "observation_remed_0191.json",
+  "observation_sha256": "50a9cc40d52bde553553f4aedada607f283e3737be4dfa5e47a44266134f67bb",
+  "observation_confirmed": true,
+  "previous_review_path": "review_remed_0191.json",
+  "previous_review_sha256": "ea6c723706af7dc9796b16c389e7b1448113ac78870b4c85c50ac590abeafdff",
+  "reviewed_file": "revision_03.json",
+  "reviewed_revision_sha256": "63857c6137915755ab98c0522ccbe29662cb16056dd1f7c1dc0e9a4c35197446",
+  "proposal_sha256": "63857c6137915755ab98c0522ccbe29662cb16056dd1f7c1dc0e9a4c35197446",
+  "source_image_sha256": "17ec2ef48c704a5cfe74c27212c4854913a79cb6e8be5ef6b1e684d94664c799",
+  "verdict": "accept",
+  "decision": "accept",
+  "issue_closed": true,
+  "issue_status": "closed",
+  "findings": [
+    "1. 业务与页面：`proposed_name`（`dimensional_exploration_recruitment_mage_selected_01.png`）与画面所示魔导士招募券英雄选择界面一致，且 `uncertain` 已明确说明 `dimensional_exploration` 为既定业务前缀而非截图直出文字。",
+    "2. 文件名关键状态：`recruitment`、`mage`、`selected` 完整准确地表达了招募券页面、魔导士职业及已选中智武的核心状态。",
+    "3. 事实边界：`description_zh` 与 `visible_facts` 已将全部 3 处“魔导师”更正为与画面完全一致的“魔导士”；原笼统条目已替换为具体可见事实（顶部“筛选”“搜索”按钮、“4/4”“15/20”计数、战斗力227,194、+30神器、SSS印记、3个+5技能图标），均与盲看事实完全吻合，无越界推断。",
+    "4. 文件及标注对应：`sample_id`（`fixture_0191`）、`source_image_sha256`（`17ec2ef48c704a5cfe74c27212c4854913a79cb6e8be5ef6b1e684d94664c799`）及 `previous_proposal_sha256` 均对应准确，上一轮所有问题已关闭。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

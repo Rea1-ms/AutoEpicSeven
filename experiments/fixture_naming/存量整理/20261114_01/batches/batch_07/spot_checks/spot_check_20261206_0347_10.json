@@ -1,0 +1,27 @@
+{
+  "sample_id": "fixture_0347",
+  "reviewer_agent": "/root/spot_batch_07_20261206_0347_10",
+  "reviewer": "/root/spot_batch_07_20261206_0347_10",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T11:59:53Z",
+  "observation_path": "observation_spot_20261206_0347_10.json",
+  "observation_sha256": "429cd9aea2db54b7f4b0932ddc0ffb14909a317ed76a83f025b98ffe7abcd402",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "e8fa5933ca3c8d2c76ff2967517a94db2ac7a00d3abb2d8d16e83bbc2ea605a8",
+  "proposal_sha256": "e8fa5933ca3c8d2c76ff2967517a94db2ac7a00d3abb2d8d16e83bbc2ea605a8",
+  "source_image_sha256": "c8d40e0a4fd7941103aec6efa231fe3df65ea29d7bdf6a9d315c67134fe4ee1f",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "盲审观察记录已核对，`observation_spot_20261206_0347_10.json` 中的 observation、visible_facts 与 uncertain 内容与 Phase 1 输出逐字一致，且 `sample_id`（fixture_0347）与 `source_image_sha256`（c8d40e0a4fd7941103aec6efa231fe3df65ea29d7bdf6a9d315c67134fe4ee1f）均与 `proposal.json` 对应一致。",
+    "【业务与页面】提案准确识别了战斗通关（CLEAR）结算瞬间画面，并将无法仅凭截图确认的关卡/活动归属及右侧人物身份合理归入 uncertain。",
+    "【文件名关键状态】提案文件名 `battle_clear_bunny_detective_laimeng_01.png` 体现了 `battle_clear` 状态，但其中角色拼音 `laimeng` 源于对画面文字的误读（画面实为“兔女郎名侦探莱萝”，而非“莱梦”）。",
+    "【事实边界】提案中关于中央 `CLEAR` 与橙色图案、等级 `60`、血量 `19512/19512`、左上角 `1/1` 及右侧手持长柄武器人物的描述符合可见事实，但 `description_zh` 与 `visible_facts` 均将左下角角色名“兔女郎名侦探莱萝”误写为“兔女郎名侦探莱梦”。",
+    "【文件及标注对应】`sample_id` 与 `source_image_sha256` 匹配正确，提案内部各字段虽彼此一致，但因共享同一误读（`莱梦` / `laimeng`），与原图可见文字不符。"
+  ],
+  "issues": [
+    "事实错误（文字误读）：原图左下角显示的简体中文角色名为“兔女郎名侦探莱萝”（末字为“萝”，草字头+罗），但提案的 `proposed_name`（`laimeng`）、`description_zh`（`兔女郎名侦探莱梦`）和 `visible_facts`（`兔女郎名侦探莱梦`）均误写为“莱梦”。"
+  ],
+  "suggested_changes": "1. 将 `description_zh` 和 `visible_facts` 中的“兔女郎名侦探莱梦”更正为“兔女郎名侦探莱萝”。\n2. 将 `proposed_name` 中的 `laimeng` 更正为 `lailuo`（例如 `battle_clear_bunny_detective_lailuo_01.png`），或若角色名非该夹具的关键状态，则按仓库命名规范改为聚焦战斗通关关键状态的命名。"
+}

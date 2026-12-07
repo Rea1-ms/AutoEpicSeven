@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0191",
+  "batch_id": "batch_04",
+  "proposed_name": "dimensional_exploration_recruitment_mage_selected_01.png",
+  "final_assigned_name": "dimensional_exploration_recruitment_mage_selected_01.png",
+  "variant_adjusted": false,
+  "description_zh": "魔导士招募券界面，英雄列表中选中智武，左侧显示其等级、技能/神器图标和属性详情。",
+  "visible_facts": [
+    "顶部标题显示“魔导士招募券”，顶部栏可见“筛选”“搜索”按钮，右上角显示“4/4”和“15/20”计数。",
+    "中央区域按多列显示魔导士英雄卡片，列表中的“智武”卡片带金色边框高亮。",
+    "左侧详情面板显示选中英雄“智武”、Lv. Max /60、六颗星、战斗力227,194及攻击力、防御力、生命值、速度等属性数值。",
+    "左侧详情面板中可见+30神器图标、SSS印记图标及3个+5技能图标。",
+    "右下角显示“招募英雄”按钮。",
+    "底部圆形标记显示数字6，右侧依次显示“战利品 8”和“英雄 5”。"
+  ],
+  "uncertain": [
+    "画面未直接标注所属大玩法名称（dimensional_exploration 仅作为既定业务前缀，非截图直出文字）。",
+    "选中英雄是否已经招募无法从当前画面确定。",
+    "招募按钮的具体消耗和结果无法仅凭截图确定。"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "17ec2ef48c704a5cfe74c27212c4854913a79cb6e8be5ef6b1e684d94664c799",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\recruitment\\MuMu-20260926-181057-614.png"
+  ],
+  "current_draft_path": "batches/batch_04/workers/fixture_0191/revision_03.json",
+  "current_draft_sha256": "63857c6137915755ab98c0522ccbe29662cb16056dd1f7c1dc0e9a4c35197446"
+}

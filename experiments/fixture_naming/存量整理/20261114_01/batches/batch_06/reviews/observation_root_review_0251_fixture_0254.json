@@ -1,0 +1,10 @@
+{
+  "sample_id": "fixture_0254",
+  "reviewer_agent": "/root/review_0251",
+  "image_sha256": "faf1897bc208a5262eb515ae884c08a6bedeabb1a079bb501c2c9b110d2ed5e5",
+  "observation": {
+    "page": "欧勒毕斯指南三姐妹日记",
+    "visible": "积分25，10及20宝箱旁有橙点；每日行动力0/50、光谱核心0/1、竞技场0/5，均显示前往。"
+  },
+  "saved_before_proposal_read": true
+}

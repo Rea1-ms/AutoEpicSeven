@@ -1,0 +1,16 @@
+{
+  "fixture": "fixture_0376",
+  "reviewer": "/root/batch08_reaudit_0376",
+  "author": "/root/author_0376",
+  "reviewed_at_utc": "2026-11-16T19:14:48.7930795Z",
+  "image_sha256": "992bf728b62f5e30cab146f54d0a5c35792ab4c045f2f486288c491a60b397a8",
+  "observation_file": "fixture_0376_full_reaudit_observation.json",
+  "observation_sha256": "70de60f3093522881c2f5d0628b0f4312c0cf235ffa1431c05bfc40a81ddf535",
+  "proposal_file": "batches/batch_08/workers/fixture_0376/proposal_revision_01.json",
+  "proposal_sha256": "591bfc5410d3b5f4cb06a36504c459b1a315dc7aba5d02cb8d7013d4327e5fee",
+  "copied_image_sha256": "992bf728b62f5e30cab146f54d0a5c35792ab4c045f2f486288c491a60b397a8",
+  "annotation_sha256": "591bfc5410d3b5f4cb06a36504c459b1a315dc7aba5d02cb8d7013d4327e5fee",
+  "result": "needs_independent_review",
+  "conclusion": "读稿前观察未能确定角色名称末字；当前稿及文件名写莱梦，需新身份独立看图确认。生命值、角色数量和 3/3 描述与画面一致；图像副本和标注哈希分别与原图和当前稿一致。",
+  "limitation": "名字末字未确认，不能作为内容通过。"
+}

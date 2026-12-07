@@ -1,0 +1,15 @@
+{
+  "sample_id": "fixture_0308",
+  "reviewer_agent": "/root/author_0307",
+  "image_sha256": "fb2ff98331dcc4fb1af6fcead504445c105c1b79cd24b3ea54a00e5f4fc8161e",
+  "observation_path": "batches/batch_07/reviews/fixture_0308_by_author_0307_observation.json",
+  "observation_sha256": "07ec415175bd02a1977f1a073a172c126b6075ff81c504e97cd018a85106742d",
+  "proposal_path": "batches/batch_07/workers/fixture_0308/proposal.json",
+  "proposal_sha256": "41d2df29f24414ebf21199d65bf5d4e81c5798f4a99e1aac9f49e4462689dc61",
+  "verdict": "pass",
+  "findings": [
+    "页面、三个任务及可见进度与图片相符，文件名包含主要任务和未完成状态。",
+    "未发现无依据的领取、操作成功或服务器推断。"
+  ],
+  "issues": []
+}

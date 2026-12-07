@@ -1,0 +1,16 @@
+{
+  "sample_id": "fixture_0079",
+  "revision_author_agent": "/root/revision_0076",
+  "original_author": "/root/batch02_author_lane_01",
+  "previous_path": "batches/batch_02/workers/fixture_0079/revision_01.json",
+  "previous_sha256": "35af33c53e6c954eb49a8df98df413a969a60408bef73b3ee45e5af0aefa4d86",
+  "revision_path": "batches/batch_02/workers/fixture_0079/revision_02.json",
+  "revision_sha256": "82b5e6e5868fdf72e772fdba264328a45dcae067d7a28a0efec7afd253820cdb",
+  "source_sha256": "61cc23aeab9b869d3c2fe7d0444699037bb658f24c8d89a98995ecfbbe4f189b",
+  "review_path": "batches/batch_02/reviews/review_root_review_0076_revision_01_fixture_0079.json",
+  "review_sha256": "581e650337355bb7a03318a568101b06f2bfb499780a156e19bf21c494120529",
+  "change_basis": [
+    "“狂风仿佛要吞噬一切痕迹，并将模糊标记留在身后”语法上让狂风成为后半句主体；原图是探查队将标记留在身后，应分句写明主体。"
+  ],
+  "status": "待原复核者复核"
+}

@@ -1,0 +1,13 @@
+{
+  "sample_id": "fixture_0279",
+  "reviewer_agent": "/root/author_0278",
+  "image_sha256": "7f01001e3927ceed7a53c11b5004caaa8b42df2c7c9f04b5bdcfb74db3ac343b",
+  "observation": {
+    "page": "商店中的购买商品确认弹窗",
+    "object": "亲密度献礼选择箱（亲密度礼物箱）",
+    "state": "剩余可购买8次，绿色购买按钮显示800和绿色心形图标；另有取消及价格信息按钮，说明价格随购买次数变化。",
+    "uncertain": [
+      "是否已购买、扣费以及按钮点击后的结果"
+    ]
+  }
+}

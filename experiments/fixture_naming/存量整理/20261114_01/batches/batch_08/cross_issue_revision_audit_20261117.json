@@ -1,0 +1,450 @@
+{
+  "created_at_utc": "2026-11-17T03:26:39.838Z",
+  "auditor": "/root/audit_cross_issue_completion",
+  "scope": "只读文档哈希审计，不看图；未自动判定最新稿、真实身份或过程先后",
+  "rows": [
+    {
+      "fixture": "0020",
+      "issue_revision": {
+        "file": "batches/batch_01/reviews/fixture_0020_cross_wave_revision_review.json",
+        "exists": true,
+        "sha256": "e17140a7e2e599bc66fb1725f353abf128122474505953ffdce392bc0d4ceb53",
+        "reviewer": "/root/cross_issue_0020",
+        "result": "accept_issue_revision",
+        "links": {
+          "image": {
+            "file": "inputs/fixture_0020.png",
+            "expected": "50c883a8c2a54adedbe0828205d8b24c7e25480dbb8572ade6406616a7648e1e",
+            "match": true
+          },
+          "proposal": {
+            "file": null,
+            "expected": "82aaa86e64212dd00374126ceef4dacfeca6544dfd1bb6b23273315ab0fa986f",
+            "match": null
+          },
+          "observation": {
+            "file": null,
+            "expected": "38aef0353bf284f1cce7c8cde1938abcc49d0a52647c2e8d987924ad9dfbee3f",
+            "match": null
+          },
+          "issue": {
+            "file": null,
+            "expected": "0316293a16f30aeaef20047fc1f543ebeebec97b8789c3488f180d0dc78c439f",
+            "match": null
+          }
+        }
+      },
+      "original_peer_revision": null,
+      "limitation": "原作者不可用；当前稿需完整互审"
+    },
+    {
+      "fixture": "0108",
+      "issue_revision": {
+        "file": "batches/batch_03/reviews/fixture_0108_cross_issue_revision_review.json",
+        "exists": true,
+        "sha256": "7acd47b3fb7be95f903c4193e73ae1f1fad4ac9d79fa4f4717975620dc05c5b6",
+        "reviewer": "/root/cross_issue_0108",
+        "result": "accept",
+        "links": {
+          "image": {
+            "file": "inputs/fixture_0108.png",
+            "expected": "0c2922d085b76334b195c451f15807bc8d783a353eaac642dfb408f64829972a",
+            "match": true
+          },
+          "proposal": {
+            "file": "batches/batch_03/workers/fixture_0108/revision_01.json",
+            "expected": "ce9f09e5c454eacc39218e85c3ef690eec9a5e3d4b9a2d1a0ca685789ec26ba7",
+            "match": true
+          },
+          "observation": {
+            "file": null,
+            "expected": "5b88ce74262c34b70588c7d4fc6e7bcb322223bcffc305fb3d0025491975f186",
+            "match": null
+          },
+          "issue": {
+            "file": null,
+            "expected": "01f6eabbf992afe1d856ad48ccfa1d30cd49f1b93d288500e85e1a86d8ae3472",
+            "match": null
+          }
+        }
+      },
+      "original_peer_revision": {
+        "file": "batches/batch_03/reviews/review_root_review_0106_fixture_0108_revision_01.json",
+        "exists": true,
+        "sha256": "f39b1dd2e77e06689a6d356aa81333021c35d7d86b151200d8e64e516bf545c4",
+        "reviewer": null,
+        "result": null,
+        "links": {}
+      },
+      "limitation": "同作者其他稿及第三批既有流程缺口须另核"
+    },
+    {
+      "fixture": "0186",
+      "issue_revision": {
+        "file": "batches/batch_04/reviews/fixture_0186_cross_wave_revision_review.json",
+        "exists": true,
+        "sha256": "2bcab1edf6431cf5fd8753bb4325f708913473b6f9235b7d44459c140ba649bf",
+        "reviewer": "/root/cross_issue_0186",
+        "result": "accept_scoped",
+        "links": {
+          "image": {
+            "file": "inputs/fixture_0186.png",
+            "expected": "eef68ad3c4e369af3b7640dfd80cb93358e2f3e433d480fe719bcd376016fcc1",
+            "match": true
+          },
+          "revision": {
+            "file": "batches/batch_04/workers/fixture_0186/proposal_revision_01.json",
+            "expected": "d05d7813a31d312b2720f7f08dbd8543704ee6574f31c30f7b6c6952be2596f4",
+            "match": true
+          },
+          "observation": {
+            "file": null,
+            "expected": "200d254a0afb148c0d7ca72ff18be4fad01621af1851f2496a061c02e88b126c",
+            "match": null
+          }
+        }
+      },
+      "original_peer_revision": null,
+      "limitation": "原作者不明，需完整互审"
+    },
+    {
+      "fixture": "0187",
+      "issue_revision": {
+        "file": "batches/batch_04/reviews/fixture_0187_names_independent_revision_review.json",
+        "exists": true,
+        "sha256": "d46a741d649b5601449c42592b274b6aee3306ef90b4efdcd85f1710e9c2f76e",
+        "reviewer": "/root/review_0187_names",
+        "result": "accept_for_name_and_bottom_issue",
+        "links": {
+          "image": {
+            "file": "inputs/fixture_0187.png",
+            "expected": "c71b627c6ae3da4ff6e5716904a9538024f38ec8e36c5baf8bead96ef8d8a19e",
+            "match": true
+          },
+          "proposal": {
+            "file": "batches/batch_04/workers/fixture_0187/revision_03.json",
+            "expected": "c182a620c04807348d3b9f58c3870d0956a3caa1bd69b3fcc72c18138aa1d0bd",
+            "match": true
+          },
+          "observation": {
+            "file": null,
+            "expected": "6074fdf13decd33448f5bf4cf49392967bd2f918a8476a7b3f8f5525bdc2953f",
+            "match": null
+          },
+          "issue": {
+            "file": null,
+            "expected": "f74059ef9b2c3b29ce9e06c07249b367f8bec9754afd35cdc49387d9b4798879",
+            "match": null
+          }
+        }
+      },
+      "original_peer_revision": null,
+      "limitation": "数字专项复核绑定第二版，最新第三版仅明确复核姓名及底部；数字内容须核对或复核"
+    },
+    {
+      "fixture": "0188",
+      "issue_revision": {
+        "file": "batches/batch_04/reviews/fixture_0188_cross_wave_revision_review.json",
+        "exists": true,
+        "sha256": "c98b357313f4746a4769b59478388b0215ae637cf96f011c106fa506a1cd7db3",
+        "reviewer": "/root/cross_issue_0188",
+        "result": "专项修订通过",
+        "links": {
+          "image": {
+            "file": "inputs/fixture_0188.png",
+            "expected": "5b38c7b296a9ce5a234d66ec1245a15f3fac2a0c4bf369b8cd94cc703359e258",
+            "match": true
+          },
+          "revision": {
+            "file": "batches/batch_04/workers/fixture_0188/revision_02.json",
+            "expected": "6b57fa129f695e39f63aa8874c0ed37066f696de88f63eb6df3dcbd9a3ed1ed3",
+            "match": true
+          },
+          "observation": {
+            "file": null,
+            "expected": "3cf40e943d620bfd911d076c1c7dd6bacc0a6ed947d370219abfd9ad21b842b5",
+            "match": null
+          },
+          "issue": {
+            "file": null,
+            "expected": "4afe228eb42d145498b724afcca9706527b814b00fd627f4cbdc8a0c64c062a3",
+            "match": null
+          }
+        }
+      },
+      "original_peer_revision": null,
+      "limitation": "原作者不明，需完整互审"
+    },
+    {
+      "fixture": "0189",
+      "issue_revision": {
+        "file": "batches/batch_04/reviews/fixture_0189_cross_wave_revision_review.json",
+        "exists": true,
+        "sha256": "037bfdc2a21f25fcc6c2bb52494a23fb0d1ec7d718e59cf66a8241e1cf475f86",
+        "reviewer": "/root/cross_issue_0189",
+        "result": "专项复核通过",
+        "links": {
+          "image": {
+            "file": "inputs/fixture_0189.png",
+            "expected": "b2f89cd1c383b24d08790ac8858d406138d7338f3c29fa88bc75d662f1641262",
+            "match": true
+          },
+          "proposal": {
+            "file": "batches/batch_04/workers/fixture_0189/revision_02.json",
+            "expected": "f05d5710005ca9775caab3b8007456892ce1677bca62188acbf6eb6521e159e1",
+            "match": true
+          },
+          "observation": {
+            "file": null,
+            "expected": "19a3052e54d09c1b4fedda185faed07f7898f43aee3df99820a45cf101a975be",
+            "match": null
+          },
+          "issue": {
+            "file": null,
+            "expected": "9ce90036ed7a77b6b0f8f91690d145347bfa89cfe69e381841cf140132dca2bf",
+            "match": null
+          }
+        }
+      },
+      "original_peer_revision": null,
+      "limitation": "原作者不明，需完整互审"
+    },
+    {
+      "fixture": "0213",
+      "issue_revision": {
+        "file": "batches/batch_05/reviews/fixture_0213_cross_wave_revision_review.json",
+        "exists": true,
+        "sha256": "03d19b30fa1b4bd569674554bd811ea47a78b4fa0c3ee949f780f31d47f1da51",
+        "reviewer": "/root/cross_issue_0213",
+        "result": "accept",
+        "links": {
+          "image": {
+            "file": "inputs/fixture_0213.png",
+            "expected": "5e0e4f98f201d166250f59e4961bd6b62cdad26cd19b1b0f0bd3c0ff612bceee",
+            "match": true
+          },
+          "proposal": {
+            "file": null,
+            "expected": "c11790eaf89af7419df5017ca33d515100459536e6da6cc3d15516a1d90259f0",
+            "match": null
+          },
+          "observation": {
+            "file": null,
+            "expected": "4a8810c06d567d865ac4487bae61732e2f96d88fb2a6cdce9acca421bac48284",
+            "match": null
+          },
+          "issue": {
+            "file": null,
+            "expected": "00e5488351092a2f1700da1f9cf3618e296dea0939f2cfb987cd439e1c4c2d54",
+            "match": null
+          }
+        }
+      },
+      "original_peer_revision": null,
+      "limitation": "原作者不明；既有复核者 review_0211 对新版本的复核未发现，需核实"
+    },
+    {
+      "fixture": "0284",
+      "issue_revision": {
+        "file": "batches/batch_06/reviews/fixture_0284_cross_wave_revision_review.json",
+        "exists": true,
+        "sha256": "4c2fa037a2ce34f3aef80e58345ce156aa0fa34f394924fcc4c08217dcba6ce1",
+        "reviewer": "/root/cross_issue_0284",
+        "result": "accept",
+        "links": {
+          "image": {
+            "file": "inputs/fixture_0284.png",
+            "expected": "0a6a89fc6d4d2e484af839671a302a41fbd21b28adf3edbea0a0104e82567ae5",
+            "match": true
+          },
+          "proposal": {
+            "file": "batches/batch_06/workers/fixture_0284/revision_01.json",
+            "expected": "e725d7553ba79b57694f934bff519672a64ff9315371eb9578360a4994048f4e",
+            "match": true
+          },
+          "observation": {
+            "file": "batches/batch_06/reviews/fixture_0284_cross_wave_observation.json",
+            "expected": "b6d585919bd19645fa849fc120f13efd340a3c2944072fcb498feebc35db1049",
+            "match": true
+          },
+          "issue": {
+            "file": "batches/batch_06/reviews/fixture_0284_cross_wave_review.json",
+            "expected": "35a3b70291c8cb16ee25b6e3f91a42ddeb203ac935016ad8306511e66b31a461",
+            "match": true
+          }
+        }
+      },
+      "original_peer_revision": {
+        "file": "batches/batch_06/reviews/review_root_author_0283_fixture_0284_revision_01.json",
+        "exists": true,
+        "sha256": "25c9fdf6cfeb67acb8240529dfd2a069708a4faa23c07703e569e263ade444a3",
+        "reviewer": null,
+        "result": null,
+        "links": {
+          "image": {
+            "file": null,
+            "expected": "0a6a89fc6d4d2e484af839671a302a41fbd21b28adf3edbea0a0104e82567ae5",
+            "match": null
+          },
+          "proposal": {
+            "file": null,
+            "expected": "e725d7553ba79b57694f934bff519672a64ff9315371eb9578360a4994048f4e",
+            "match": null
+          },
+          "issue": {
+            "file": null,
+            "expected": "35a3b70291c8cb16ee25b6e3f91a42ddeb203ac935016ad8306511e66b31a461",
+            "match": null
+          }
+        }
+      },
+      "limitation": "专项通过不代表整图验收"
+    },
+    {
+      "fixture": "0290",
+      "issue_revision": {
+        "file": "batches/batch_06/reviews/fixture_0290_cross_issue_revision_review.json",
+        "exists": true,
+        "sha256": "cd831ebceefe5bf1a9d33c0ae002d8952ca3bac7c0a756a153d8dbfb443d54a3",
+        "reviewer": "/root/cross_issue_0290",
+        "result": "accept",
+        "links": {
+          "image": {
+            "file": "inputs/fixture_0290.png",
+            "expected": "d90888838b41aed20cefe1cde6a0ccf1b2d3059a467b9ed074aa92c96444c81f",
+            "match": true
+          },
+          "revision": {
+            "file": null,
+            "expected": "d11a9a30bec4c2a51a2de01b878a7ac5cd8f2f25e4fb48bdfcc81bdef80cf517",
+            "match": null
+          },
+          "observation": {
+            "file": null,
+            "expected": "8a6bec6d040bc23f09743672a9860604af0c7c2a021a3c56b5645e981be1982f",
+            "match": null
+          },
+          "issue": {
+            "file": null,
+            "expected": "c89c785fec36e33573aeb43443bbec5fdeb927f5a2c9404f8261ba678dc2cc27",
+            "match": null
+          }
+        }
+      },
+      "original_peer_revision": {
+        "file": "batches/batch_06/reviews/review_root_author_0289_fixture_0290_revision_01.json",
+        "exists": true,
+        "sha256": "974b2d5e2be4479c9c1a5c591477687378d9abe37be627cb41c896629f981e6b",
+        "reviewer": null,
+        "result": null,
+        "links": {
+          "issue": {
+            "file": null,
+            "expected": "c89c785fec36e33573aeb43443bbec5fdeb927f5a2c9404f8261ba678dc2cc27",
+            "match": null
+          }
+        }
+      },
+      "limitation": "同作者及同类范围需核查"
+    },
+    {
+      "fixture": "0299",
+      "issue_revision": {
+        "file": "batches/batch_06/reviews/fixture_0299_cross_issue_revision_review.json",
+        "exists": true,
+        "sha256": "205035499957696242eb03d2a076c0f976621e33e87989a819d04d29838a947e",
+        "reviewer": "/root/cross_issue_0299",
+        "result": "accept",
+        "links": {
+          "image": {
+            "file": "inputs/fixture_0299.png",
+            "expected": "cbabef187b6ba13c80ed1b093d36557b8a7d58b1ef87d4819000feb2efb59d37",
+            "match": true
+          },
+          "proposal": {
+            "file": "batches/batch_06/workers/fixture_0299/revision_01.json",
+            "expected": "92120d223e7f3f860b3420a64ef7c31af764742bfceb5106f9169879e46e2895",
+            "match": true
+          },
+          "observation": {
+            "file": null,
+            "expected": "37696324a2c395b96e34df972d9e2c73ee0f8b6d8861233b35586f4ec0e2d731",
+            "match": null
+          },
+          "issue": {
+            "file": null,
+            "expected": "05727d96e1e93ad9cf7a8d72c2d09da786413d808ff590ed73893eacb90de9dd",
+            "match": null
+          }
+        }
+      },
+      "original_peer_revision": {
+        "file": "batches/batch_06/reviews/review_root_author_0298_fixture_0299_revision_01.json",
+        "exists": true,
+        "sha256": "bbca9b7742c1b3523194954e9bc5f33d064c29e43b82c53fb900e9f8099094e0",
+        "reviewer": null,
+        "result": null,
+        "links": {
+          "image": {
+            "file": null,
+            "expected": "cbabef187b6ba13c80ed1b093d36557b8a7d58b1ef87d4819000feb2efb59d37",
+            "match": null
+          },
+          "proposal": {
+            "file": null,
+            "expected": "92120d223e7f3f860b3420a64ef7c31af764742bfceb5106f9169879e46e2895",
+            "match": null
+          },
+          "issue": {
+            "file": null,
+            "expected": "05727d96e1e93ad9cf7a8d72c2d09da786413d808ff590ed73893eacb90de9dd",
+            "match": null
+          }
+        }
+      },
+      "limitation": "同作者及同类范围需核查"
+    },
+    {
+      "fixture": "0305",
+      "issue_revision": {
+        "file": "batches/batch_07/reviews/fixture_0305_cross_issue_revision_review.json",
+        "exists": true,
+        "sha256": "0ca488c681ff5c0e341c1911053ac74a0def2541e4fd4eeee97ccb570036470e",
+        "reviewer": "/root/cross_issue_0305",
+        "result": "content_issue_resolved_metadata_pending",
+        "links": {
+          "image": {
+            "file": "inputs/fixture_0305.png",
+            "expected": "8c55172a10ffe26602ca435204423c2f13601a1a429c977738ee2cb028567ee4",
+            "match": true
+          },
+          "proposal": {
+            "file": "batches/batch_07/workers/fixture_0305/proposal_revision_01.json",
+            "expected": "a8e2a01e63c6b8ff7a53e26319a0d183b9441ebc1152b9f3da7e6d4eddd11276",
+            "match": true
+          },
+          "issue": {
+            "file": null,
+            "expected": "60141b50723edf9849fa15f9969b51768f7afec458252bd7829e76712e57f446",
+            "match": null
+          }
+        }
+      },
+      "original_peer_revision": {
+        "file": "batches/batch_07/reviews/fixture_0305_by_author_0304_cross_revision_review.json",
+        "exists": true,
+        "sha256": "7a4c7e3eef023982a3500c71b25c07f61a5aa9e6752c9973fd6e8ef396aca281",
+        "reviewer": "/root/author_0304",
+        "result": null,
+        "links": {}
+      },
+      "limitation": "第二版标注有单独复核；来源元数据待核实，旧冻结失效"
+    }
+  ],
+  "limitations": [
+    "不能把专项通过当作完整互审或最终验收。",
+    "未知作者无法证明身份独立；已知身份亦不能单凭文件内容证实实际执行者。",
+    "未解析的字段和未写路径的校验值显示 null，不能当作通过。",
+    "跨组同类和受影响作者其余稿的审查证据尚不完整；候选关键词筛选无法证明覆盖所有同类画面。"
+  ]
+}

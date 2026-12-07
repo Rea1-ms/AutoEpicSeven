@@ -1,0 +1,30 @@
+{
+  "sample_id": "fixture_0210",
+  "reviewer_agent": "/root/batch_05_remed_rev_0210",
+  "reviewer": "/root/batch_05_remed_rev_0210",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T13:31:27Z",
+  "observation_path": "observation_remed_0210.json",
+  "observation_sha256": "cb130f8ee9cd37b8b3425e1d096d2ac0fd04c6ee67ec9a2cde915f4b266463d5",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_02.json",
+  "reviewed_proposal_sha256": "8d84f7004423d77ad431ed94228151762256e76461b5972d7248994cacab489f",
+  "proposal_sha256": "8d84f7004423d77ad431ed94228151762256e76461b5972d7248994cacab489f",
+  "source_image_sha256": "a891ae358a26d0ba088d3f01d5b9eb0ce4b493162b05ab73b7aaaff8a13f3759",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "已核对保存的盲看记录 observation_remed_0210.json，与第一阶段盲看输出逐字一致（observation_confirmed = true）。",
+    "【业务与页面】前景实际为简体中文“选择战利品”三选一弹窗（叠加在压暗的 VICTORY 结算背景之上）；草案文件名使用 dimensional_exploration_victory_loot，一方面未明确前景是“战利品选择弹窗”（loot_select），另一方面业务前缀 dimensional_exploration 仅在压暗遮挡的背景中隐约可见残缺字样（“次元…”“探查中…”），画面内无法直接完整确认玩法正式名称。",
+    "【文件名关键状态】草案文件名将三张具体随机卡片名（persecution_era_revival_comet_altar）写入文件名，导致过拟合单次随机词条且冗余，反而缺失页面关键测试状态：未选中卡片/底部“选择战利品”呈灰暗态（unselected），以及支持“重新抽取”（每卡消耗1，右上角持有2，reroll_available）。",
+    "【事实边界】visible_facts 对三张卡片名称与效果、VICTORY 背景、消耗1的重新抽取按钮、灰色“选择战利品”按钮及右上角“2”的记录基本准确；但文件名前缀 dimensional_exploration 超出画面清晰可见的事实边界，且未在 uncertain 中标注玩法名称不确定，同时 confidence 设为 0.98 偏高。",
+    "【文件及标注对应】proposed_name 中的 dimensional_exploration 在 description_zh 与 visible_facts 中均无任何对应依据；description_zh 也遗漏了“选择战利品”弹窗、未选中灰态按钮及“重新抽取”（余量2）等核心可见状态。"
+  ],
+  "issues": [
+    "文件名业务前缀 dimensional_exploration 缺乏画面直接完整文字支撑，且在 description_zh、visible_facts、uncertain 中均未提及，存在事实边界越界与文件/标注不对应问题。",
+    "文件名用三张具体卡片名（persecution_era_revival_comet_altar）替代了关键交互状态，未体现“战利品选择弹窗（loot_select）”“未选中/按钮灰态（unselected）”“可重新抽取（reroll）”等核心测试夹具状态。",
+    "description_zh 过于简略，仅描述三张卡名与胜利背景，未涵盖前景“选择战利品”弹窗、按钮灰态及重新抽取按钮与右上角余量 2。",
+    "在玩法前缀存在推断成分的前提下，confidence 标为 0.98 过高，且未将完整玩法/模式名称列入 uncertain。"
+  ],
+  "suggested_changes": "1. 调整 proposed_name：去掉未经画面完整证实的 dimensional_exploration 前缀（或仅在确认业务命名规范且标注依据时使用），聚焦前景页面与关键状态，例如改为 `victory_loot_select_unselected_reroll_01.png` 或 `loot_select_unselected_reroll_available_01.png`（去除具体三张随机卡片名）。\n2. 补全 description_zh：明确前景为战斗胜利后的“选择战利品”三选一弹窗，三张卡（石板：迫害时代、骰子：复苏、石板：彗星祭坛）均无选中高亮，每卡下方有消耗1的“重新抽取”按钮、右上角余量为2，底部“选择战利品”按钮呈灰暗态。\n3. 修正事实边界与 uncertain：在 uncertain 中补充“背景被遮挡压暗，无法仅凭画面确认完整玩法/副本名称（仅隐约可见‘次元…’‘探查中…’残缺字样）”，并相应下调 confidence。"
+}

@@ -1,0 +1,22 @@
+{
+  "fixture": "fixture_0251",
+  "reviewer": "/root/batch06_reaudit_0251",
+  "reviewed_at_utc": "2026-11-17T03:37:53.4715927Z",
+  "image_path": "inputs/fixture_0251.png",
+  "image_sha256": "765d7b669311da60d4fd35518a360b1ac49ee250f9eb7c17227fec1c1a6290f7",
+  "observation_path": "batches/batch_06/reviews/fixture_0251_full_reaudit_observation.json",
+  "observation_sha256": "37c6d05c11364081f0fb13494f43ecbf926bd11d10ce2f82a67ae7e24328d2a7",
+  "proposal_path": "batches/batch_06/workers/fixture_0251/revision_02.json",
+  "proposal_sha256": "e82285b393202ae023c92a795adee2244fcfbe139a02e084fc293496e179a5ca",
+  "known_original_author": "/root/fixture_0151_author_retry",
+  "revision_author": "/root/revision_0251",
+  "existing_reviewer": "/root/review_0251",
+  "identity_note": "本复核身份不同于恢复记录所列原作者、第二版修订者及已有复核者；历史其他参与者仍需审计。",
+  "result": "conditional",
+  "findings": [
+    "页面标题、两侧效果命中与速度、锁形图标、分数、持有点数及按钮描述均有画面依据；对锁形图标规则和操作结果的未知说明合理。",
+    "在本运行目录按建议名称检索未找到同名图片或结构化标注，不能验证配对或标注内容；需要作者或协调者补齐并核对。",
+    "原作者曾批量处理 0251 至 0255，历史修订者非原作者的流程偏差与批次验收仍待审计。"
+  ],
+  "ordering_note": "独立观察先于检索稿件和输出文件名保存；时间记录和内容不单独证明执行过程。"
+}

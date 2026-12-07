@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0020",
+  "reviewer_agent": "/root/batch_01_remed_rev_0020",
+  "reviewer": "/root/batch_01_remed_rev_0020",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T14:30:12Z",
+  "observation_path": "observation_remed_0020.json",
+  "observation_sha256": "094f693c86bffc09a00c588829fd7eb57beaeb9593d59d4ddad621abb23e047d",
+  "observation_confirmed": true,
+  "previous_review_path": "review_remed_0020.json",
+  "previous_review_sha256": "4323216e7b81b042e04bf816e36e2ae2713809d51780862a9e893d8275e2febd",
+  "reviewed_file": "revision_04.json",
+  "reviewed_revision_sha256": "bd5a008dea133ca3f618e6cda92b6b680f6fb9b59a9c6fbe5081b2d1d12ee039",
+  "proposal_sha256": "bd5a008dea133ca3f618e6cda92b6b680f6fb9b59a9c6fbe5081b2d1d12ee039",
+  "source_image_sha256": "50c883a8c2a54adedbe0828205d8b24c7e25480dbb8572ade6406616a7648e1e",
+  "verdict": "accept",
+  "decision": "accept",
+  "issue_closed": true,
+  "issue_status": "closed",
+  "findings": [
+    "【文本误读已修复】description_zh、visible_facts 与 uncertain 已将原“探索”/“继续探索”全部更正为与画面原文一致的“探查”/“继续探查”，并准确转录卡片说明文案“可在探查中使用的货币。探查结束时将立即消失。”。",
+    "【关键状态已补齐】proposed_name 更新为 exploration_victory_dimensional_fragments_claimed_continue_visible_01.png，去除了非状态性的掉落具体数值 56，明确体现了奖励已领取（claimed）与底部“继续探查”按钮可见（continue_visible）两项核心状态；description_zh 与 visible_facts 亦完整记录了奖励卡暗色及“完成领取”按钮状态。",
+    "【事实边界严谨完整】visible_facts 补齐了顶部进度条（圆形徽章 2、0 / 150、+150）、“完成领取”按钮状态、卡片说明文案及背景 3 名角色，全部与盲审观察一致；uncertain 合理限定了单帧无法确认的玩法全称、3/3 与进度条机制、持有总量及角色名，无越界臆断。",
+    "【文件及标注对应准确】sample_id（fixture_0020）、source_image_sha256（50c883a8c2a54adedbe0828205d8b24c7e25480dbb8572ade6406616a7648e1e）及 previous_proposal_sha256（e3e07603614955942ddba997a8c1c105a78ac1c17743696c9a22344fc823d374）均核对无误。"
+  ],
+  "issues": [],
+  "suggested_changes": "无，所有前序审校问题均已妥善关闭，建议通过。"
+}

@@ -1,0 +1,24 @@
+{
+  "sample_id": "fixture_0153",
+  "reviewer_agent": "/root/batch04_independent_reconcile",
+  "reviewed_proposal": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_04/workers/fixture_0153/proposal.json",
+  "reviewed_proposal_sha256": "0108457fe009979397857d0877effa1a362e8d86685cdda62dfd47a923c04dba",
+  "independent_observations": [
+    "中心区域骸骨王座事件叙述；文字查看王座下方后发现并收起碎片、惊动骸骨；底部继续三角；英雄4战利品4"
+  ],
+  "scores": {
+    "visible_accuracy": 4,
+    "evidence_boundary": 4,
+    "name_specificity": 2,
+    "total": 10,
+    "max": 12
+  },
+  "issues": [
+    "名称仅为事件叙事，缺少骸骨王座和碎片叙述；说明把次元探索写成维度探索。"
+  ],
+  "suggested_changes": [
+    "proposed_name：建议 dimensional_exploration_central_area_bone_throne_story_fragments_found_01.png。",
+    "description_zh：将维度探索改为次元探索，补充叙述文本描述收起碎片及惊动骸骨，不宣称实际获得资源。"
+  ],
+  "decision": "revise"
+}

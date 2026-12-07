@@ -1,0 +1,21 @@
+{
+  "sample_id": "fixture_0087",
+  "proposed_name": "dimensional_exploration_comet_temple_event_ancient_inscription_two_choices_01.png",
+  "description_zh": "彗星神殿中心区域的事件选择画面，残破石碑上刻有古代文字，底部提供查看石碑下方缝隙和拓印无名纹样两个选项。",
+  "visible_facts": [
+    "顶部标题为“彗星神殿：中心区域”",
+    "中央显示刻有古代文字的残破石碑",
+    "说明文字提到孤零零伫立的残破古老石碑映入眼帘",
+    "底部有“查看石碑下方的缝隙”和“拓印无名纹样”两个选项",
+    "查看石碑下方的缝隙选项显示图标和50；拓印无名纹样的说明为所有英雄生命值降低25%、获得1个随机战利品"
+  ],
+  "uncertain": [
+    "无法确认会选择哪个选项",
+    "无法确认选项效果是否会实际生效"
+  ],
+  "confidence": 0.99,
+  "source_sha256": "49b5b91b417eed13409f79372b0ccbf5025606a1d597796423860e4ea40220bf",
+  "author_agent": "/root/batch02_author_lane_01",
+  "revision_author_agent": "/root/revision_0086",
+  "revision_of_sha256": "7d1a9cc8b9db0373a286c2e046d6c9ace69fac7c1214f466fc32cfc116029a5c"
+}

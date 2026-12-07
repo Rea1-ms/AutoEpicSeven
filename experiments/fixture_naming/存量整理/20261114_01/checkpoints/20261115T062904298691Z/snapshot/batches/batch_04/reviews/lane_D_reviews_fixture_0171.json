@@ -1,0 +1,16 @@
+{
+  "reviewer": "lane_D",
+  "sample_id": "fixture_0171",
+  "scores": {
+    "page_accuracy": 4,
+    "object_accuracy": 5,
+    "state_accuracy": 5,
+    "fact_boundary": 5,
+    "format": 5,
+    "overall": 4
+  },
+  "issues": [
+    "visible_facts 中标题误写为“普星神殿：外围区域”，原图为“彗星神殿：外围区域”；description_zh 的“次元探索外围区域”也建议统一为彗星神殿外围区域。"
+  ],
+  "decision": "accept_with_minor_revision"
+}

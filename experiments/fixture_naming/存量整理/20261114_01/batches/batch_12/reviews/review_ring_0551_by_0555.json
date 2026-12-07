@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0551",
+  "reviewer_agent": "/root/batch_12_wf_author_0555",
+  "reviewer": "/root/batch_12_wf_author_0555",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-05T17:07:58Z",
+  "observation_path": "observation_ring_0551_by_0555.json",
+  "observation_sha256": "53bec71dc36230af518d44bcafbbbbc38d418e0daf2249b04d56a571c2fefce4",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "1275e3cf080e5f3a5813358e496921a91a015e2974f0969aa1cc7b8a5dcb1f22",
+  "proposal_sha256": "1275e3cf080e5f3a5813358e496921a91a015e2974f0969aa1cc7b8a5dcb1f22",
+  "source_image_sha256": "062bda1711b0f82ddfa41fc2b22c7f4c372bcac19a388a132842e980a30a08f6",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对保存的盲评观察文件 observation_ring_0551_by_0555.json，observation、visible_facts、uncertain 与本人 Phase 1 输出完全一致，且 source_image_sha256（062bda1711b0f82ddfa41fc2b22c7f4c372bcac19a388a132842e980a30a08f6）与 proposal.json 完全匹配。",
+    "业务与页面准确：正确识别为秘密商店主列表界面（secret_shop_list），无弹窗遮挡。",
+    "文件名关键状态准确：proposed_name（secret_shop_list_heroes_and_equipment_unpurchased_01.png）符合 lowercase_snake_case_01.png 规范，准确概括了当前可见列表为英雄与装备且均为未购买（1/1 购买）状态。",
+    "事实边界严谨：金币（195,880,384）、天空石（1,343）、NPC对话、商店等级13与倒计时59分、前4项商品名称与价格均与单帧画面一致；未臆测点击/购买/滚动结果，且在 uncertain 中如实记录了底部裁切、列表外未知商品与右上角黑色遮挡条（注：第5项名称末字底部略有裁切，但不影响整体命名与关键状态判断）。",
+    "文件及标注对应完整：sample_id、sha256、proposed_name、description_zh、visible_facts 与 uncertain 之间高度自洽。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

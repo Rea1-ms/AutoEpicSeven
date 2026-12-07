@@ -1,0 +1,11 @@
+{
+  "sample_id": "fixture_0240",
+  "reviewer_agent": "/root/author_0244",
+  "source_sha256": "24e8990fdf5a2a477125623077a69bbb6834f62ee68697dae5b8c98252cd7ca2",
+  "reviewed_proposal_sha256": "7fd5ec7303b4b24ed6fe96a516d26b7201de61c67a0c7b41cf1b0a9e37e5ebaa",
+  "independent_observation_path": "batches/batch_05/reviews/observation_root_author_0244_fixture_0240_bound.json",
+  "independent_observation_sha256": "f8871e975a7d5202d8f170fb0338b9b1be68d6b524b76eb784164eae623672b8",
+  "decision": "accept",
+  "differences": "页面、效果命中、四项数值、开锁图标和装备分数与画面一致；绿色按钮仅记为可见，不推断操作结果。",
+  "status": "内容可接受，待批次验收"
+}

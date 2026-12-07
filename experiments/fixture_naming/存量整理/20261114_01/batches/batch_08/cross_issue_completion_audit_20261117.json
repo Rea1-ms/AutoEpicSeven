@@ -1,0 +1,1684 @@
+{
+  "created_at_utc": "2026-11-17T03:23:34.984Z",
+  "auditor": "/root/audit_cross_issue_completion",
+  "source": "batches/batch_08/cross_batch_same_issue_candidates_20261117_v3.json",
+  "source_sha256": "b5d56ae4fb724ed53ef978c2bd5f0728f0c7323e0cb2b7a363ee2036a979ba47",
+  "scope": "只读文件证据审计，不看图片",
+  "candidate_count": 28,
+  "entries": [
+    {
+      "fixture": "fixture_0020",
+      "matched": [
+        "wave"
+      ],
+      "records": [
+        {
+          "file": "batches/batch_01/reviews/fixture_0020_cross_wave_observation.json",
+          "sha256": "38aef0353bf284f1cce7c8cde1938abcc49d0a52647c2e8d987924ad9dfbee3f",
+          "reviewer": "/root/cross_issue_0020",
+          "author": null,
+          "prior_reviewer": null,
+          "result": null,
+          "checks": {
+            "image": {
+              "expected": "50c883a8c2a54adedbe0828205d8b24c7e25480dbb8572ade6406616a7648e1e",
+              "file": "inputs/fixture_0020.png",
+              "match": true
+            }
+          }
+        },
+        {
+          "file": "batches/batch_01/reviews/fixture_0020_cross_wave_review.json",
+          "sha256": "0316293a16f30aeaef20047fc1f543ebeebec97b8789c3488f180d0dc78c439f",
+          "reviewer": "/root/cross_issue_0020",
+          "author": "/root/batch01_complete/author_e",
+          "prior_reviewer": null,
+          "result": "needs_revision",
+          "checks": {
+            "image": {
+              "expected": "50c883a8c2a54adedbe0828205d8b24c7e25480dbb8572ade6406616a7648e1e",
+              "file": "inputs/fixture_0020.png",
+              "match": true
+            },
+            "observation": {
+              "expected": "38aef0353bf284f1cce7c8cde1938abcc49d0a52647c2e8d987924ad9dfbee3f",
+              "file": null,
+              "match": null
+            },
+            "proposal": {
+              "expected": "a4e36fb91cd1f8e5248f3b692bc8466761701de5935b78966f5cd5f893c909c3",
+              "file": null,
+              "match": null
+            }
+          }
+        },
+        {
+          "file": "batches/batch_01/reviews/fixture_0020_cross_wave_revision_review.json",
+          "sha256": "e17140a7e2e599bc66fb1725f353abf128122474505953ffdce392bc0d4ceb53",
+          "reviewer": "/root/cross_issue_0020",
+          "author": null,
+          "prior_reviewer": null,
+          "result": "accept_issue_revision",
+          "checks": {
+            "image": {
+              "expected": "50c883a8c2a54adedbe0828205d8b24c7e25480dbb8572ade6406616a7648e1e",
+              "file": "inputs/fixture_0020.png",
+              "match": true
+            },
+            "observation": {
+              "expected": "38aef0353bf284f1cce7c8cde1938abcc49d0a52647c2e8d987924ad9dfbee3f",
+              "file": null,
+              "match": null
+            },
+            "proposal": {
+              "expected": "82aaa86e64212dd00374126ceef4dacfeca6544dfd1bb6b23273315ab0fa986f",
+              "file": null,
+              "match": null
+            },
+            "issue": {
+              "expected": "0316293a16f30aeaef20047fc1f543ebeebec97b8789c3488f180d0dc78c439f",
+              "file": null,
+              "match": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "fixture_0108",
+      "matched": [
+        "background"
+      ],
+      "records": [
+        {
+          "file": "batches/batch_03/reviews/fixture_0108_cross_issue_observation.json",
+          "sha256": "5b88ce74262c34b70588c7d4fc6e7bcb322223bcffc305fb3d0025491975f186",
+          "reviewer": "/root/cross_issue_0108",
+          "author": null,
+          "prior_reviewer": null,
+          "result": null,
+          "checks": {
+            "image": {
+              "expected": "0c2922d085b76334b195c451f15807bc8d783a353eaac642dfb408f64829972a",
+              "file": "inputs/fixture_0108.png",
+              "match": true
+            }
+          }
+        },
+        {
+          "file": "batches/batch_03/reviews/fixture_0108_cross_issue_review.json",
+          "sha256": "01f6eabbf992afe1d856ad48ccfa1d30cd49f1b93d288500e85e1a86d8ae3472",
+          "reviewer": "/root/cross_issue_0108",
+          "author": "/root/author_0106",
+          "prior_reviewer": null,
+          "result": "needs_revision",
+          "checks": {
+            "image": {
+              "expected": "0c2922d085b76334b195c451f15807bc8d783a353eaac642dfb408f64829972a",
+              "file": "inputs/fixture_0108.png",
+              "match": true
+            },
+            "observation": {
+              "expected": "5b88ce74262c34b70588c7d4fc6e7bcb322223bcffc305fb3d0025491975f186",
+              "file": "batches/batch_03/reviews/fixture_0108_cross_issue_observation.json",
+              "match": true
+            },
+            "proposal": {
+              "expected": "a2a44dfdfd3891c0d6c0f1cbe849c93864dc467dc67f304571dbe020a1a9b918",
+              "file": "batches/batch_03/workers/fixture_0108/proposal.json",
+              "match": true
+            }
+          }
+        },
+        {
+          "file": "batches/batch_03/reviews/fixture_0108_cross_issue_revision_review.json",
+          "sha256": "7acd47b3fb7be95f903c4193e73ae1f1fad4ac9d79fa4f4717975620dc05c5b6",
+          "reviewer": "/root/cross_issue_0108",
+          "author": null,
+          "prior_reviewer": null,
+          "result": "accept",
+          "checks": {
+            "image": {
+              "expected": "0c2922d085b76334b195c451f15807bc8d783a353eaac642dfb408f64829972a",
+              "file": "inputs/fixture_0108.png",
+              "match": true
+            },
+            "observation": {
+              "expected": "5b88ce74262c34b70588c7d4fc6e7bcb322223bcffc305fb3d0025491975f186",
+              "file": null,
+              "match": null
+            },
+            "proposal": {
+              "expected": "ce9f09e5c454eacc39218e85c3ef690eec9a5e3d4b9a2d1a0ca685789ec26ba7",
+              "file": "batches/batch_03/workers/fixture_0108/revision_01.json",
+              "match": true
+            },
+            "issue": {
+              "expected": "01f6eabbf992afe1d856ad48ccfa1d30cd49f1b93d288500e85e1a86d8ae3472",
+              "file": null,
+              "match": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "fixture_0175",
+      "matched": [
+        "wave"
+      ],
+      "records": [
+        {
+          "file": "batches/batch_04/reviews/fixture_0175_cross_wave_observation.json",
+          "sha256": "f76ea0d0f9ee0c045fc9077c332e1e03bb465ee107e5e2370adc7c1b32cb6bc5",
+          "reviewer": "/root/cross_issue_0175",
+          "author": null,
+          "prior_reviewer": null,
+          "result": null,
+          "checks": {
+            "image": {
+              "expected": "5aec204de17b58efd49655b9be2f34c303981fd348c31918338bcd2302733343",
+              "file": "inputs/fixture_0175.png",
+              "match": true
+            }
+          }
+        },
+        {
+          "file": "batches/batch_04/reviews/fixture_0175_cross_wave_review.json",
+          "sha256": "10bc8a142082a5ee19c7e929722b2a4e4fd5b5a4d7eae9e9e62882a6a4bdd3df",
+          "reviewer": "/root/cross_issue_0175",
+          "author": null,
+          "prior_reviewer": null,
+          "result": "accept_for_numeric_scope",
+          "checks": {
+            "image": {
+              "expected": "5aec204de17b58efd49655b9be2f34c303981fd348c31918338bcd2302733343",
+              "file": "inputs/fixture_0175.png",
+              "match": true
+            },
+            "observation": {
+              "expected": "f76ea0d0f9ee0c045fc9077c332e1e03bb465ee107e5e2370adc7c1b32cb6bc5",
+              "file": "fixture_0175_cross_wave_observation.json",
+              "match": true
+            },
+            "proposal": {
+              "expected": "8c4e6fc9e8f6794be8a6a67a496453904166c5a8c39afda8b0170f7a8fe4bf38",
+              "file": "batches/batch_04/workers/fixture_0175/revision_02.json",
+              "match": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "fixture_0177",
+      "matched": [
+        "wave"
+      ],
+      "records": [
+        {
+          "file": "batches/batch_04/reviews/fixture_0177_cross_wave_observation.json",
+          "sha256": "c2c22ab52a1910b740a15221f15faaa6d043b364f024087e486ad966b84b0c0a",
+          "reviewer": "/root/cross_issue_0177",
+          "author": null,
+          "prior_reviewer": null,
+          "result": null,
+          "checks": {
+            "image": {
+              "expected": "95da5ad37b67bae12b44f69f3f88aa1cba9646ebf82c9a927f33dc00f2d7be2a",
+              "file": "inputs/fixture_0177.png",
+              "match": true
+            }
+          }
+        },
+        {
+          "file": "batches/batch_04/reviews/fixture_0177_cross_wave_review.json",
+          "sha256": "db2fff9b2074d41bf09eeb22af1188f3a1300d267949d4295e67194779daa5cc",
+          "reviewer": "/root/cross_issue_0177",
+          "author": null,
+          "prior_reviewer": null,
+          "result": "accept_scoped",
+          "checks": {
+            "image": {
+              "expected": "95da5ad37b67bae12b44f69f3f88aa1cba9646ebf82c9a927f33dc00f2d7be2a",
+              "file": "inputs/fixture_0177.png",
+              "match": true
+            },
+            "observation": {
+              "expected": "c2c22ab52a1910b740a15221f15faaa6d043b364f024087e486ad966b84b0c0a",
+              "file": "fixture_0177_cross_wave_observation.json",
+              "match": true
+            },
+            "proposal": {
+              "expected": "1a7b5ab8035c5802176058fa03eaed3d4bb50a7e63b3a5f288dfdef109a83480",
+              "file": "batches/batch_04/workers/fixture_0177/revision_01.json",
+              "match": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "fixture_0179",
+      "matched": [
+        "wave"
+      ],
+      "records": [
+        {
+          "file": "batches/batch_04/reviews/fixture_0179_cross_wave_observation.json",
+          "sha256": "533b059206e6654a850a9f928fbda7bc23c39982adcd4bf9bab15d48d25c06d1",
+          "reviewer": "/root/cross_issue_0179",
+          "author": null,
+          "prior_reviewer": null,
+          "result": null,
+          "checks": {
+            "image": {
+              "expected": "1dd9ce1257f8e957312b24e54335fcfd9d53c2ed4a1b0313d8b3c7c6732f9ecb",
+              "file": "inputs/fixture_0179.png",
+              "match": true
+            }
+          }
+        },
+        {
+          "file": "batches/batch_04/reviews/fixture_0179_cross_wave_review.json",
+          "sha256": "cb5e7fbdfa9b2669927ca2117906c5aaa51683d7115d0f8c9dec448db51eec1d",
+          "reviewer": "/root/cross_issue_0179",
+          "author": null,
+          "prior_reviewer": "/root/batch04_independent_reconcile",
+          "result": "专项通过",
+          "checks": {
+            "image": {
+              "expected": "1dd9ce1257f8e957312b24e54335fcfd9d53c2ed4a1b0313d8b3c7c6732f9ecb",
+              "file": "inputs/fixture_0179.png",
+              "match": true
+            },
+            "observation": {
+              "expected": "533b059206e6654a850a9f928fbda7bc23c39982adcd4bf9bab15d48d25c06d1",
+              "file": "batches/batch_04/reviews/fixture_0179_cross_wave_observation.json",
+              "match": true
+            },
+            "proposal": {
+              "expected": "66c8ad4ad2211e56898a0d47932ffca81eb98818964bc65f4c617edca070e6d8",
+              "file": "batches/batch_04/workers/fixture_0179/revision_01.json",
+              "match": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "fixture_0180",
+      "matched": [
+        "wave"
+      ],
+      "records": [
+        {
+          "file": "batches/batch_04/reviews/fixture_0180_cross_wave_observation.json",
+          "sha256": "d71cb60aaf03b8e469d0d64312c7b2ce61126793991ef112f678a614a03a8fd7",
+          "reviewer": "/root/cross_issue_0180",
+          "author": null,
+          "prior_reviewer": null,
+          "result": null,
+          "checks": {
+            "image": {
+              "expected": "171c7c1152b5e746c007602b15e43b554f4d976aff0a6fc2852c8cda88dc769c",
+              "file": "inputs/fixture_0180.png",
+              "match": true
+            }
+          }
+        },
+        {
+          "file": "batches/batch_04/reviews/fixture_0180_cross_wave_review.json",
+          "sha256": "3f1df92da384227747d73de389491100cd9bc8237f99a353f714c20bb81f62ef",
+          "reviewer": "/root/cross_issue_0180",
+          "author": null,
+          "prior_reviewer": null,
+          "result": "accept_for_number_semantics",
+          "checks": {
+            "image": {
+              "expected": "171c7c1152b5e746c007602b15e43b554f4d976aff0a6fc2852c8cda88dc769c",
+              "file": "inputs/fixture_0180.png",
+              "match": true
+            },
+            "observation": {
+              "expected": "d71cb60aaf03b8e469d0d64312c7b2ce61126793991ef112f678a614a03a8fd7",
+              "file": "fixture_0180_cross_wave_observation.json",
+              "match": true
+            },
+            "proposal": {
+              "expected": "293c91377d5ed8552fbb20cb66ea82f75a4d1f07388efc32b66afbd68d5ba91f",
+              "file": "batches/batch_04/workers/fixture_0180/revision_01.json",
+              "match": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "fixture_0185",
+      "matched": [
+        "wave"
+      ],
+      "records": [
+        {
+          "file": "batches/batch_04/reviews/fixture_0185_cross_wave_observation.json",
+          "sha256": "db2f8be4d85d07cdba109caf98b526c24d9e52f4312a9a132747f0447e0a5992",
+          "reviewer": "/root/cross_issue_0185",
+          "author": null,
+          "prior_reviewer": null,
+          "result": null,
+          "checks": {
+            "image": {
+              "expected": "ede44fdd277f9ad53f5bfe57291508584d2d68d473fabdf7c4343fec4700ebdf",
+              "file": "inputs/fixture_0185.png",
+              "match": true
+            }
+          }
+        },
+        {
+          "file": "batches/batch_04/reviews/fixture_0185_cross_wave_review.json",
+          "sha256": "f5bf9f51c4e0cd708ada8af34c8c521aabf48a6f5d97ae68b91985756c27c56a",
+          "reviewer": "/root/cross_issue_0185",
+          "author": null,
+          "prior_reviewer": null,
+          "result": "accept_scoped",
+          "checks": {
+            "image": {
+              "expected": "ede44fdd277f9ad53f5bfe57291508584d2d68d473fabdf7c4343fec4700ebdf",
+              "file": "inputs/fixture_0185.png",
+              "match": true
+            },
+            "observation": {
+              "expected": "db2f8be4d85d07cdba109caf98b526c24d9e52f4312a9a132747f0447e0a5992",
+              "file": "batches/batch_04/reviews/fixture_0185_cross_wave_observation.json",
+              "match": true
+            },
+            "proposal": {
+              "expected": "bfb4e45e8b970791cf09974bbdb499e7198ea20c62b156aa230133a43f49e457",
+              "file": "batches/batch_04/workers/fixture_0185/revision_01.json",
+              "match": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "fixture_0186",
+      "matched": [
+        "wave"
+      ],
+      "records": [
+        {
+          "file": "batches/batch_04/reviews/fixture_0186_cross_wave_observation.json",
+          "sha256": "200d254a0afb148c0d7ca72ff18be4fad01621af1851f2496a061c02e88b126c",
+          "reviewer": "/root/cross_issue_0186",
+          "author": null,
+          "prior_reviewer": null,
+          "result": null,
+          "checks": {
+            "image": {
+              "expected": "eef68ad3c4e369af3b7640dfd80cb93358e2f3e433d480fe719bcd376016fcc1",
+              "file": "inputs/fixture_0186.png",
+              "match": true
+            }
+          }
+        },
+        {
+          "file": "batches/batch_04/reviews/fixture_0186_cross_wave_review.json",
+          "sha256": "b9470765559f3cbff031463e298d3dcb4f41c555718e5780c5e8c8de58ac405b",
+          "reviewer": "/root/cross_issue_0186",
+          "author": "原稿未注明",
+          "prior_reviewer": null,
+          "result": "needs_revision",
+          "checks": {
+            "image": {
+              "expected": "eef68ad3c4e369af3b7640dfd80cb93358e2f3e433d480fe719bcd376016fcc1",
+              "file": "inputs/fixture_0186.png",
+              "match": true
+            },
+            "observation": {
+              "expected": "200d254a0afb148c0d7ca72ff18be4fad01621af1851f2496a061c02e88b126c",
+              "file": "fixture_0186_cross_wave_observation.json",
+              "match": true
+            },
+            "proposal": {
+              "expected": "902e105dbb9c6304887685d4206226ae5693f689103594428355e57070a9fb75",
+              "file": "batches/batch_04/workers/fixture_0186/proposal.json",
+              "match": true
+            }
+          }
+        },
+        {
+          "file": "batches/batch_04/reviews/fixture_0186_cross_wave_revision_review.json",
+          "sha256": "2bcab1edf6431cf5fd8753bb4325f708913473b6f9235b7d44459c140ba649bf",
+          "reviewer": "/root/cross_issue_0186",
+          "author": null,
+          "prior_reviewer": null,
+          "result": "accept_scoped",
+          "checks": {
+            "image": {
+              "expected": "eef68ad3c4e369af3b7640dfd80cb93358e2f3e433d480fe719bcd376016fcc1",
+              "file": "inputs/fixture_0186.png",
+              "match": true
+            },
+            "observation": {
+              "expected": "200d254a0afb148c0d7ca72ff18be4fad01621af1851f2496a061c02e88b126c",
+              "file": null,
+              "match": null
+            },
+            "revision": {
+              "expected": "d05d7813a31d312b2720f7f08dbd8543704ee6574f31c30f7b6c6952be2596f4",
+              "file": "batches/batch_04/workers/fixture_0186/proposal_revision_01.json",
+              "match": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "fixture_0187",
+      "matched": [
+        "wave"
+      ],
+      "records": [
+        {
+          "file": "batches/batch_04/reviews/fixture_0187_cross_wave_observation.json",
+          "sha256": "f7eb6880a2079818b26728a9c77266d8f909c3b2c2888c903ca7a394386629c7",
+          "reviewer": "/root/cross_issue_0187",
+          "author": null,
+          "prior_reviewer": null,
+          "result": null,
+          "checks": {
+            "image": {
+              "expected": "c71b627c6ae3da4ff6e5716904a9538024f38ec8e36c5baf8bead96ef8d8a19e",
+              "file": "inputs/fixture_0187.png",
+              "match": true
+            }
+          }
+        },
+        {
+          "file": "batches/batch_04/reviews/fixture_0187_cross_wave_review.json",
+          "sha256": "f78a604fea85b3db543a54881eaa4953ed1157da6d0b1e64627a9982934b9b31",
+          "reviewer": "/root/cross_issue_0187",
+          "author": null,
+          "prior_reviewer": null,
+          "result": "needs_revision",
+          "checks": {
+            "image": {
+              "expected": "c71b627c6ae3da4ff6e5716904a9538024f38ec8e36c5baf8bead96ef8d8a19e",
+              "file": "inputs/fixture_0187.png",
+              "match": true
+            },
+            "observation": {
+              "expected": "f7eb6880a2079818b26728a9c77266d8f909c3b2c2888c903ca7a394386629c7",
+              "file": "batches/batch_04/reviews/fixture_0187_cross_wave_observation.json",
+              "match": true
+            },
+            "proposal": {
+              "expected": "94f9ede5932d60728ff1895e2856c776b85fe722ba96f55def07785f96668d91",
+              "file": "batches/batch_04/workers/fixture_0187/revision_01.json",
+              "match": true
+            }
+          }
+        },
+        {
+          "file": "batches/batch_04/reviews/fixture_0187_cross_wave_revision_review.json",
+          "sha256": "f787b876610d7152e0c0cc8a556aff25baec0473f59bf26874da0a81bf30d5d6",
+          "reviewer": "/root/cross_issue_0187",
+          "author": null,
+          "prior_reviewer": null,
+          "result": "needs_revision",
+          "checks": {
+            "image": {
+              "expected": "c71b627c6ae3da4ff6e5716904a9538024f38ec8e36c5baf8bead96ef8d8a19e",
+              "file": "inputs/fixture_0187.png",
+              "match": true
+            },
+            "observation": {
+              "expected": "f7eb6880a2079818b26728a9c77266d8f909c3b2c2888c903ca7a394386629c7",
+              "file": null,
+              "match": null
+            },
+            "proposal": {
+              "expected": "ef631339d001e7c8c78097db74f03e011e1a2c656ad1eb329912740ea797b866",
+              "file": "batches/batch_04/workers/fixture_0187/revision_02.json",
+              "match": true
+            },
+            "issue": {
+              "expected": "f78a604fea85b3db543a54881eaa4953ed1157da6d0b1e64627a9982934b9b31",
+              "file": null,
+              "match": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "fixture_0188",
+      "matched": [
+        "wave"
+      ],
+      "records": [
+        {
+          "file": "batches/batch_04/reviews/fixture_0188_cross_wave_observation.json",
+          "sha256": "3cf40e943d620bfd911d076c1c7dd6bacc0a6ed947d370219abfd9ad21b842b5",
+          "reviewer": "/root/cross_issue_0188",
+          "author": null,
+          "prior_reviewer": null,
+          "result": null,
+          "checks": {
+            "image": {
+              "expected": "5b38c7b296a9ce5a234d66ec1245a15f3fac2a0c4bf369b8cd94cc703359e258",
+              "file": "inputs/fixture_0188.png",
+              "match": true
+            }
+          }
+        },
+        {
+          "file": "batches/batch_04/reviews/fixture_0188_cross_wave_review.json",
+          "sha256": "4afe228eb42d145498b724afcca9706527b814b00fd627f4cbdc8a0c64c062a3",
+          "reviewer": "/root/cross_issue_0188",
+          "author": null,
+          "prior_reviewer": null,
+          "result": "待修订",
+          "checks": {
+            "image": {
+              "expected": "5b38c7b296a9ce5a234d66ec1245a15f3fac2a0c4bf369b8cd94cc703359e258",
+              "file": "inputs/fixture_0188.png",
+              "match": true
+            },
+            "observation": {
+              "expected": "3cf40e943d620bfd911d076c1c7dd6bacc0a6ed947d370219abfd9ad21b842b5",
+              "file": "fixture_0188_cross_wave_observation.json",
+              "match": true
+            },
+            "proposal": {
+              "expected": "3964a0524276279e807d563ef3bd328573c5f52845b9e1ff65fd2af25491a952",
+              "file": null,
+              "match": null
+            }
+          }
+        },
+        {
+          "file": "batches/batch_04/reviews/fixture_0188_cross_wave_revision_review.json",
+          "sha256": "c98b357313f4746a4769b59478388b0215ae637cf96f011c106fa506a1cd7db3",
+          "reviewer": "/root/cross_issue_0188",
+          "author": null,
+          "prior_reviewer": null,
+          "result": "专项修订通过",
+          "checks": {
+            "image": {
+              "expected": "5b38c7b296a9ce5a234d66ec1245a15f3fac2a0c4bf369b8cd94cc703359e258",
+              "file": "inputs/fixture_0188.png",
+              "match": true
+            },
+            "observation": {
+              "expected": "3cf40e943d620bfd911d076c1c7dd6bacc0a6ed947d370219abfd9ad21b842b5",
+              "file": null,
+              "match": null
+            },
+            "revision": {
+              "expected": "6b57fa129f695e39f63aa8874c0ed37066f696de88f63eb6df3dcbd9a3ed1ed3",
+              "file": "batches/batch_04/workers/fixture_0188/revision_02.json",
+              "match": true
+            },
+            "issue": {
+              "expected": "4afe228eb42d145498b724afcca9706527b814b00fd627f4cbdc8a0c64c062a3",
+              "file": null,
+              "match": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "fixture_0189",
+      "matched": [
+        "wave"
+      ],
+      "records": [
+        {
+          "file": "batches/batch_04/reviews/fixture_0189_cross_wave_observation.json",
+          "sha256": "19a3052e54d09c1b4fedda185faed07f7898f43aee3df99820a45cf101a975be",
+          "reviewer": "/root/cross_issue_0189",
+          "author": null,
+          "prior_reviewer": null,
+          "result": null,
+          "checks": {
+            "image": {
+              "expected": "b2f89cd1c383b24d08790ac8858d406138d7338f3c29fa88bc75d662f1641262",
+              "file": "inputs/fixture_0189.png",
+              "match": true
+            }
+          }
+        },
+        {
+          "file": "batches/batch_04/reviews/fixture_0189_cross_wave_review.json",
+          "sha256": "9ce90036ed7a77b6b0f8f91690d145347bfa89cfe69e381841cf140132dca2bf",
+          "reviewer": "/root/cross_issue_0189",
+          "author": null,
+          "prior_reviewer": null,
+          "result": "待修订",
+          "checks": {
+            "image": {
+              "expected": "b2f89cd1c383b24d08790ac8858d406138d7338f3c29fa88bc75d662f1641262",
+              "file": "inputs/fixture_0189.png",
+              "match": true
+            },
+            "observation": {
+              "expected": "19a3052e54d09c1b4fedda185faed07f7898f43aee3df99820a45cf101a975be",
+              "file": "fixture_0189_cross_wave_observation.json",
+              "match": true
+            },
+            "proposal": {
+              "expected": "97d2a99e2c8709975da8e95a51614b361fb5ba09cac01521b8c9f12cf132cdeb",
+              "file": "batches/batch_04/workers/fixture_0189/revision_01.json",
+              "match": true
+            }
+          }
+        },
+        {
+          "file": "batches/batch_04/reviews/fixture_0189_cross_wave_revision_review.json",
+          "sha256": "037bfdc2a21f25fcc6c2bb52494a23fb0d1ec7d718e59cf66a8241e1cf475f86",
+          "reviewer": "/root/cross_issue_0189",
+          "author": null,
+          "prior_reviewer": null,
+          "result": "专项复核通过",
+          "checks": {
+            "image": {
+              "expected": "b2f89cd1c383b24d08790ac8858d406138d7338f3c29fa88bc75d662f1641262",
+              "file": "inputs/fixture_0189.png",
+              "match": true
+            },
+            "observation": {
+              "expected": "19a3052e54d09c1b4fedda185faed07f7898f43aee3df99820a45cf101a975be",
+              "file": null,
+              "match": null
+            },
+            "proposal": {
+              "expected": "f05d5710005ca9775caab3b8007456892ce1677bca62188acbf6eb6521e159e1",
+              "file": "batches/batch_04/workers/fixture_0189/revision_02.json",
+              "match": true
+            },
+            "issue": {
+              "expected": "9ce90036ed7a77b6b0f8f91690d145347bfa89cfe69e381841cf140132dca2bf",
+              "file": null,
+              "match": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "fixture_0194",
+      "matched": [
+        "wave"
+      ],
+      "records": [
+        {
+          "file": "batches/batch_04/reviews/fixture_0194_cross_wave_observation.json",
+          "sha256": "10436225b34eaf2bc2ccc331f0584522e601c107acc1899dfea1959ee46dcbd5",
+          "reviewer": "/root/cross_issue_0194",
+          "author": null,
+          "prior_reviewer": null,
+          "result": null,
+          "checks": {
+            "image": {
+              "expected": "41719c884fd408599636b246ff9090626922c961d54f9f1cf7c3ad8f8d819536",
+              "file": "inputs/fixture_0194.png",
+              "match": true
+            }
+          }
+        },
+        {
+          "file": "batches/batch_04/reviews/fixture_0194_cross_wave_review.json",
+          "sha256": "d2a8d275214059079fc0c2a83105d68f569fdb325d5ed48cd05d47639ccb633e",
+          "reviewer": "/root/cross_issue_0194",
+          "author": null,
+          "prior_reviewer": null,
+          "result": "accept_scope_limited",
+          "checks": {
+            "image": {
+              "expected": "41719c884fd408599636b246ff9090626922c961d54f9f1cf7c3ad8f8d819536",
+              "file": "inputs/fixture_0194.png",
+              "match": true
+            },
+            "observation": {
+              "expected": "10436225b34eaf2bc2ccc331f0584522e601c107acc1899dfea1959ee46dcbd5",
+              "file": "fixture_0194_cross_wave_observation.json",
+              "match": true
+            },
+            "proposal": {
+              "expected": "fdde3a145e940f5788e0438c4376b0393b6cb4692250b07acdd82d0d8020a60f",
+              "file": "batches/batch_04/workers/fixture_0194/revision_01.json",
+              "match": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "fixture_0208",
+      "matched": [
+        "wave"
+      ],
+      "records": [
+        {
+          "file": "batches/batch_05/reviews/fixture_0208_cross_wave_observation.json",
+          "sha256": "2a7ad41ba06cdd4dbff4886ed2a048a3513a4d412cea91013923e1cd257184da",
+          "reviewer": "/root/cross_issue_0208",
+          "author": null,
+          "prior_reviewer": null,
+          "result": null,
+          "checks": {
+            "image": {
+              "expected": "6d394e0fd7edd7bf183edda568459dbbbf093a34b8fb08badfd39e2a3b4c8be8",
+              "file": "inputs/fixture_0208.png",
+              "match": true
+            }
+          }
+        },
+        {
+          "file": "batches/batch_05/reviews/fixture_0208_cross_wave_review.json",
+          "sha256": "35fc2d12e2c09cd859cfd338ce1db749d0dc8bebf7a48fe95f72c3fc04d9ce5e",
+          "reviewer": "/root/cross_issue_0208",
+          "author": null,
+          "prior_reviewer": null,
+          "result": "accept_scoped",
+          "checks": {
+            "image": {
+              "expected": "6d394e0fd7edd7bf183edda568459dbbbf093a34b8fb08badfd39e2a3b4c8be8",
+              "file": "inputs/fixture_0208.png",
+              "match": true
+            },
+            "observation": {
+              "expected": "2a7ad41ba06cdd4dbff4886ed2a048a3513a4d412cea91013923e1cd257184da",
+              "file": null,
+              "match": null
+            },
+            "proposal": {
+              "expected": "c78c2a1c5137d6a20691937b86c88a940c716d3619678a57eb92e0436e33b842",
+              "file": null,
+              "match": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "fixture_0209",
+      "matched": [
+        "wave"
+      ],
+      "records": [
+        {
+          "file": "batches/batch_05/reviews/fixture_0209_cross_wave_observation.json",
+          "sha256": "bf135da52024b38d9922fbcb14ab6468fba667072fd4c9297b3bda40d7184439",
+          "reviewer": "/root/cross_issue_0209",
+          "author": null,
+          "prior_reviewer": null,
+          "result": null,
+          "checks": {
+            "image": {
+              "expected": "2ed955a4d69bd3f331ba638166bb3e90363aaf9e4e69cb7de8c0ecb2043ca09a",
+              "file": "inputs/fixture_0209.png",
+              "match": true
+            }
+          }
+        },
+        {
+          "file": "batches/batch_05/reviews/fixture_0209_cross_wave_review.json",
+          "sha256": "cb8f20b4b7882a8ed50871ceb8a537fc7610a92f0f5d06055b4d6c2e4bcace5c",
+          "reviewer": "/root/cross_issue_0209",
+          "author": null,
+          "prior_reviewer": null,
+          "result": "专项通过",
+          "checks": {
+            "image": {
+              "expected": "2ed955a4d69bd3f331ba638166bb3e90363aaf9e4e69cb7de8c0ecb2043ca09a",
+              "file": "inputs/fixture_0209.png",
+              "match": true
+            },
+            "observation": {
+              "expected": "bf135da52024b38d9922fbcb14ab6468fba667072fd4c9297b3bda40d7184439",
+              "file": "batches/batch_05/reviews/fixture_0209_cross_wave_observation.json",
+              "match": true
+            },
+            "proposal": {
+              "expected": "c7c34b14c4cf4ed54df49341828d23f4d8a3c409c60086f28002d8f1a66589fb",
+              "file": "batches/batch_05/workers/fixture_0209/revision_02.json",
+              "match": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "fixture_0213",
+      "matched": [
+        "wave"
+      ],
+      "records": [
+        {
+          "file": "batches/batch_05/reviews/fixture_0213_cross_wave_observation.json",
+          "sha256": "4a8810c06d567d865ac4487bae61732e2f96d88fb2a6cdce9acca421bac48284",
+          "reviewer": "/root/cross_issue_0213",
+          "author": null,
+          "prior_reviewer": null,
+          "result": null,
+          "checks": {
+            "image": {
+              "expected": "5e0e4f98f201d166250f59e4961bd6b62cdad26cd19b1b0f0bd3c0ff612bceee",
+              "file": "inputs/fixture_0213.png",
+              "match": true
+            }
+          }
+        },
+        {
+          "file": "batches/batch_05/reviews/fixture_0213_cross_wave_review.json",
+          "sha256": "00e5488351092a2f1700da1f9cf3618e296dea0939f2cfb987cd439e1c4c2d54",
+          "reviewer": "/root/cross_issue_0213",
+          "author": null,
+          "prior_reviewer": "/root/review_0211",
+          "result": "needs_revision",
+          "checks": {
+            "image": {
+              "expected": "5e0e4f98f201d166250f59e4961bd6b62cdad26cd19b1b0f0bd3c0ff612bceee",
+              "file": "inputs/fixture_0213.png",
+              "match": true
+            },
+            "observation": {
+              "expected": "4a8810c06d567d865ac4487bae61732e2f96d88fb2a6cdce9acca421bac48284",
+              "file": null,
+              "match": null
+            },
+            "proposal": {
+              "expected": "8547681565eb06856a8bdad9395b829aa3b84e2f3c66faee63de91e50c44435d",
+              "file": null,
+              "match": null
+            }
+          }
+        },
+        {
+          "file": "batches/batch_05/reviews/fixture_0213_cross_wave_revision_review.json",
+          "sha256": "03d19b30fa1b4bd569674554bd811ea47a78b4fa0c3ee949f780f31d47f1da51",
+          "reviewer": "/root/cross_issue_0213",
+          "author": null,
+          "prior_reviewer": null,
+          "result": "accept",
+          "checks": {
+            "image": {
+              "expected": "5e0e4f98f201d166250f59e4961bd6b62cdad26cd19b1b0f0bd3c0ff612bceee",
+              "file": "inputs/fixture_0213.png",
+              "match": true
+            },
+            "observation": {
+              "expected": "4a8810c06d567d865ac4487bae61732e2f96d88fb2a6cdce9acca421bac48284",
+              "file": null,
+              "match": null
+            },
+            "proposal": {
+              "expected": "c11790eaf89af7419df5017ca33d515100459536e6da6cc3d15516a1d90259f0",
+              "file": null,
+              "match": null
+            },
+            "issue": {
+              "expected": "00e5488351092a2f1700da1f9cf3618e296dea0939f2cfb987cd439e1c4c2d54",
+              "file": null,
+              "match": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "fixture_0281",
+      "matched": [
+        "wave"
+      ],
+      "records": [
+        {
+          "file": "batches/batch_06/reviews/fixture_0281_cross_wave_observation.json",
+          "sha256": "9fd804c0dda7002d74eadbb8fb33c4a98e22b40183e720c9a6bf27d4a9ef4b00",
+          "reviewer": "/root/cross_issue_0281",
+          "author": null,
+          "prior_reviewer": null,
+          "result": null,
+          "checks": {
+            "image": {
+              "expected": "3b45e8a0d52ddfff45ffe1e0278dbe43f651c0983f1504d25bcd6b01ffbedf35",
+              "file": "inputs/fixture_0281.png",
+              "match": true
+            }
+          }
+        },
+        {
+          "file": "batches/batch_06/reviews/fixture_0281_cross_wave_review.json",
+          "sha256": "508f10e85de461690b3de8d45d47e25ff489b49ba1e8590148722fb80a6d3137",
+          "reviewer": "/root/cross_issue_0281",
+          "author": "/root/author_0281",
+          "prior_reviewer": "/root/author_0285",
+          "result": "accept_scoped",
+          "checks": {
+            "image": {
+              "expected": "3b45e8a0d52ddfff45ffe1e0278dbe43f651c0983f1504d25bcd6b01ffbedf35",
+              "file": "inputs/fixture_0281.png",
+              "match": true
+            },
+            "observation": {
+              "expected": "9fd804c0dda7002d74eadbb8fb33c4a98e22b40183e720c9a6bf27d4a9ef4b00",
+              "file": "fixture_0281_cross_wave_observation.json",
+              "match": true
+            },
+            "proposal": {
+              "expected": "4030a7c58fa2564622f7575488a4c12ac397cdedabc949785ac99d68e69fdcb4",
+              "file": "batches/batch_06/workers/fixture_0281/proposal.json",
+              "match": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "fixture_0282",
+      "matched": [
+        "wave"
+      ],
+      "records": [
+        {
+          "file": "batches/batch_06/reviews/fixture_0282_cross_wave_observation.json",
+          "sha256": "d46adc359ad28eb69403fea91cb460b56e6347710626fda6af3c337f0d6564a8",
+          "reviewer": "/root/cross_issue_0282",
+          "author": null,
+          "prior_reviewer": null,
+          "result": null,
+          "checks": {
+            "image": {
+              "expected": "76a0daeaf357949b3f0af37c5a44927c91a08336f0aeb1f9e19e8e5131dae2f3",
+              "file": "inputs/fixture_0282.png",
+              "match": true
+            }
+          }
+        },
+        {
+          "file": "batches/batch_06/reviews/fixture_0282_cross_wave_review.json",
+          "sha256": "5901c908299cd8895632d3788fa1bb5d8f88acc3f801307b6d33a3ca2c204e2d",
+          "reviewer": "/root/cross_issue_0282",
+          "author": "/root/author_0282",
+          "prior_reviewer": "/root/author_0281",
+          "result": "accept_for_scoped_check",
+          "checks": {
+            "image": {
+              "expected": "76a0daeaf357949b3f0af37c5a44927c91a08336f0aeb1f9e19e8e5131dae2f3",
+              "file": "inputs/fixture_0282.png",
+              "match": true
+            },
+            "observation": {
+              "expected": "d46adc359ad28eb69403fea91cb460b56e6347710626fda6af3c337f0d6564a8",
+              "file": "fixture_0282_cross_wave_observation.json",
+              "match": true
+            },
+            "proposal": {
+              "expected": "7035582a8687d0ebaf7f4e485b7ed0f457b3578b459c18ac962577d801fac025",
+              "file": "batches/batch_06/workers/fixture_0282/proposal.json",
+              "match": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "fixture_0284",
+      "matched": [
+        "wave"
+      ],
+      "records": [
+        {
+          "file": "batches/batch_06/reviews/fixture_0284_cross_wave_observation.json",
+          "sha256": "b6d585919bd19645fa849fc120f13efd340a3c2944072fcb498feebc35db1049",
+          "reviewer": "/root/cross_issue_0284",
+          "author": null,
+          "prior_reviewer": null,
+          "result": null,
+          "checks": {
+            "image": {
+              "expected": "0a6a89fc6d4d2e484af839671a302a41fbd21b28adf3edbea0a0104e82567ae5",
+              "file": "inputs/fixture_0284.png",
+              "match": true
+            }
+          }
+        },
+        {
+          "file": "batches/batch_06/reviews/fixture_0284_cross_wave_review.json",
+          "sha256": "35a3b70291c8cb16ee25b6e3f91a42ddeb203ac935016ad8306511e66b31a461",
+          "reviewer": "/root/cross_issue_0284",
+          "author": "/root/author_0284",
+          "prior_reviewer": "/root/author_0283",
+          "result": "needs_revision",
+          "checks": {
+            "image": {
+              "expected": "0a6a89fc6d4d2e484af839671a302a41fbd21b28adf3edbea0a0104e82567ae5",
+              "file": "inputs/fixture_0284.png",
+              "match": true
+            },
+            "observation": {
+              "expected": "b6d585919bd19645fa849fc120f13efd340a3c2944072fcb498feebc35db1049",
+              "file": "batches/batch_06/reviews/fixture_0284_cross_wave_observation.json",
+              "match": true
+            },
+            "proposal": {
+              "expected": "e2657c6a245149bea9e69eed733029cffec24439d227ce18e3c6a6a047370c76",
+              "file": "batches/batch_06/workers/fixture_0284/proposal.json",
+              "match": true
+            }
+          }
+        },
+        {
+          "file": "batches/batch_06/reviews/fixture_0284_cross_wave_revision_review.json",
+          "sha256": "4c2fa037a2ce34f3aef80e58345ce156aa0fa34f394924fcc4c08217dcba6ce1",
+          "reviewer": "/root/cross_issue_0284",
+          "author": "/root/author_0284",
+          "prior_reviewer": null,
+          "result": "accept",
+          "checks": {
+            "image": {
+              "expected": "0a6a89fc6d4d2e484af839671a302a41fbd21b28adf3edbea0a0104e82567ae5",
+              "file": "inputs/fixture_0284.png",
+              "match": true
+            },
+            "observation": {
+              "expected": "b6d585919bd19645fa849fc120f13efd340a3c2944072fcb498feebc35db1049",
+              "file": "batches/batch_06/reviews/fixture_0284_cross_wave_observation.json",
+              "match": true
+            },
+            "proposal": {
+              "expected": "e725d7553ba79b57694f934bff519672a64ff9315371eb9578360a4994048f4e",
+              "file": "batches/batch_06/workers/fixture_0284/revision_01.json",
+              "match": true
+            },
+            "issue": {
+              "expected": "35a3b70291c8cb16ee25b6e3f91a42ddeb203ac935016ad8306511e66b31a461",
+              "file": "batches/batch_06/reviews/fixture_0284_cross_wave_review.json",
+              "match": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "fixture_0290",
+      "matched": [
+        "background"
+      ],
+      "records": [
+        {
+          "file": "batches/batch_06/reviews/fixture_0290_cross_issue_observation.json",
+          "sha256": "8a6bec6d040bc23f09743672a9860604af0c7c2a021a3c56b5645e981be1982f",
+          "reviewer": "/root/cross_issue_0290",
+          "author": null,
+          "prior_reviewer": null,
+          "result": null,
+          "checks": {
+            "image": {
+              "expected": "d90888838b41aed20cefe1cde6a0ccf1b2d3059a467b9ed074aa92c96444c81f",
+              "file": "inputs/fixture_0290.png",
+              "match": true
+            }
+          }
+        },
+        {
+          "file": "batches/batch_06/reviews/fixture_0290_cross_issue_review.json",
+          "sha256": "c89c785fec36e33573aeb43443bbec5fdeb927f5a2c9404f8261ba678dc2cc27",
+          "reviewer": "/root/cross_issue_0290",
+          "author": "/root/author_0290",
+          "prior_reviewer": null,
+          "result": "needs_revision",
+          "checks": {
+            "image": {
+              "expected": "d90888838b41aed20cefe1cde6a0ccf1b2d3059a467b9ed074aa92c96444c81f",
+              "file": "inputs/fixture_0290.png",
+              "match": true
+            },
+            "observation": {
+              "expected": "8a6bec6d040bc23f09743672a9860604af0c7c2a021a3c56b5645e981be1982f",
+              "file": null,
+              "match": null
+            },
+            "proposal": {
+              "expected": "6ad80e371c6ce873f8dba947761eb95878afb76750ce583f7454d5e91d0455aa",
+              "file": null,
+              "match": null
+            }
+          }
+        },
+        {
+          "file": "batches/batch_06/reviews/fixture_0290_cross_issue_revision_review.json",
+          "sha256": "cd831ebceefe5bf1a9d33c0ae002d8952ca3bac7c0a756a153d8dbfb443d54a3",
+          "reviewer": "/root/cross_issue_0290",
+          "author": "/root/author_0290",
+          "prior_reviewer": null,
+          "result": "accept",
+          "checks": {
+            "image": {
+              "expected": "d90888838b41aed20cefe1cde6a0ccf1b2d3059a467b9ed074aa92c96444c81f",
+              "file": "inputs/fixture_0290.png",
+              "match": true
+            },
+            "observation": {
+              "expected": "8a6bec6d040bc23f09743672a9860604af0c7c2a021a3c56b5645e981be1982f",
+              "file": null,
+              "match": null
+            },
+            "revision": {
+              "expected": "d11a9a30bec4c2a51a2de01b878a7ac5cd8f2f25e4fb48bdfcc81bdef80cf517",
+              "file": null,
+              "match": null
+            },
+            "issue": {
+              "expected": "c89c785fec36e33573aeb43443bbec5fdeb927f5a2c9404f8261ba678dc2cc27",
+              "file": null,
+              "match": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "fixture_0293",
+      "matched": [
+        "wave"
+      ],
+      "records": [
+        {
+          "file": "batches/batch_06/reviews/fixture_0293_cross_wave_observation.json",
+          "sha256": "20474c194498c97d47631d6fd7cc41b903be4b2f785d2e3d8e7f1806e60526dc",
+          "reviewer": "/root/cross_issue_0293",
+          "author": null,
+          "prior_reviewer": null,
+          "result": null,
+          "checks": {
+            "image": {
+              "expected": "1acebc203734a264e7a00117097c2e2069eccb740609be57f1632b56d7a42ac5",
+              "file": "inputs/fixture_0293.png",
+              "match": true
+            }
+          }
+        },
+        {
+          "file": "batches/batch_06/reviews/fixture_0293_cross_wave_review.json",
+          "sha256": "9968045c534a8219d4aeda3cd1090cf2419f63c152cb598ae41ff94cfc726d64",
+          "reviewer": "/root/cross_issue_0293",
+          "author": "/root/author_0293",
+          "prior_reviewer": "/root/author_0292",
+          "result": "accept",
+          "checks": {
+            "image": {
+              "expected": "1acebc203734a264e7a00117097c2e2069eccb740609be57f1632b56d7a42ac5",
+              "file": "inputs/fixture_0293.png",
+              "match": true
+            },
+            "observation": {
+              "expected": "20474c194498c97d47631d6fd7cc41b903be4b2f785d2e3d8e7f1806e60526dc",
+              "file": "batches/batch_06/reviews/fixture_0293_cross_wave_observation.json",
+              "match": true
+            },
+            "proposal": {
+              "expected": "3b00fa675d01d19c34378bd3a7f69939ea797db0986e437a4e062404b89768ae",
+              "file": "batches/batch_06/workers/fixture_0293/proposal.json",
+              "match": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "fixture_0299",
+      "matched": [
+        "background"
+      ],
+      "records": [
+        {
+          "file": "batches/batch_06/reviews/fixture_0299_cross_issue_observation.json",
+          "sha256": "37696324a2c395b96e34df972d9e2c73ee0f8b6d8861233b35586f4ec0e2d731",
+          "reviewer": "/root/cross_issue_0299",
+          "author": null,
+          "prior_reviewer": null,
+          "result": null,
+          "checks": {
+            "image": {
+              "expected": "cbabef187b6ba13c80ed1b093d36557b8a7d58b1ef87d4819000feb2efb59d37",
+              "file": "inputs/fixture_0299.png",
+              "match": true
+            }
+          }
+        },
+        {
+          "file": "batches/batch_06/reviews/fixture_0299_cross_issue_review.json",
+          "sha256": "05727d96e1e93ad9cf7a8d72c2d09da786413d808ff590ed73893eacb90de9dd",
+          "reviewer": "/root/cross_issue_0299",
+          "author": "/root/author_0299",
+          "prior_reviewer": null,
+          "result": "needs_revision",
+          "checks": {
+            "image": {
+              "expected": "cbabef187b6ba13c80ed1b093d36557b8a7d58b1ef87d4819000feb2efb59d37",
+              "file": "inputs/fixture_0299.png",
+              "match": true
+            },
+            "observation": {
+              "expected": "37696324a2c395b96e34df972d9e2c73ee0f8b6d8861233b35586f4ec0e2d731",
+              "file": "fixture_0299_cross_issue_observation.json",
+              "match": true
+            },
+            "proposal": {
+              "expected": "eb77d152a016891e09ddefdd88e720ce9865a7cf0e9d0a824e517313fab731ee",
+              "file": "batches/batch_06/workers/fixture_0299/proposal.json",
+              "match": true
+            }
+          }
+        },
+        {
+          "file": "batches/batch_06/reviews/fixture_0299_cross_issue_revision_review.json",
+          "sha256": "205035499957696242eb03d2a076c0f976621e33e87989a819d04d29838a947e",
+          "reviewer": "/root/cross_issue_0299",
+          "author": "/root/author_0299",
+          "prior_reviewer": null,
+          "result": "accept",
+          "checks": {
+            "image": {
+              "expected": "cbabef187b6ba13c80ed1b093d36557b8a7d58b1ef87d4819000feb2efb59d37",
+              "file": "inputs/fixture_0299.png",
+              "match": true
+            },
+            "observation": {
+              "expected": "37696324a2c395b96e34df972d9e2c73ee0f8b6d8861233b35586f4ec0e2d731",
+              "file": null,
+              "match": null
+            },
+            "proposal": {
+              "expected": "92120d223e7f3f860b3420a64ef7c31af764742bfceb5106f9169879e46e2895",
+              "file": "batches/batch_06/workers/fixture_0299/revision_01.json",
+              "match": true
+            },
+            "issue": {
+              "expected": "05727d96e1e93ad9cf7a8d72c2d09da786413d808ff590ed73893eacb90de9dd",
+              "file": null,
+              "match": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "fixture_0305",
+      "matched": [
+        "background"
+      ],
+      "records": [
+        {
+          "file": "batches/batch_07/reviews/fixture_0305_cross_issue_observation.json",
+          "sha256": "115552e6de32e7d5e0066edb5a66fa241e376ca52ca8d44a5d5c25d957bade6e",
+          "reviewer": "/root/cross_issue_0305",
+          "author": null,
+          "prior_reviewer": null,
+          "result": null,
+          "checks": {
+            "image": {
+              "expected": "8c55172a10ffe26602ca435204423c2f13601a1a429c977738ee2cb028567ee4",
+              "file": "inputs/fixture_0305.png",
+              "match": true
+            }
+          }
+        },
+        {
+          "file": "batches/batch_07/reviews/fixture_0305_cross_issue_review.json",
+          "sha256": "60141b50723edf9849fa15f9969b51768f7afec458252bd7829e76712e57f446",
+          "reviewer": "/root/cross_issue_0305",
+          "author": "/root/author_0305",
+          "prior_reviewer": null,
+          "result": "needs_revision",
+          "checks": {
+            "image": {
+              "expected": "8c55172a10ffe26602ca435204423c2f13601a1a429c977738ee2cb028567ee4",
+              "file": "inputs/fixture_0305.png",
+              "match": true
+            },
+            "observation": {
+              "expected": "115552e6de32e7d5e0066edb5a66fa241e376ca52ca8d44a5d5c25d957bade6e",
+              "file": "fixture_0305_cross_issue_observation.json",
+              "match": true
+            },
+            "proposal": {
+              "expected": "47dac8332b400fd0c3a748c97c86a0e37e2caf812a0e39b6757f8c1f4a385d34",
+              "file": "batches/batch_07/workers/fixture_0305/proposal.json",
+              "match": true
+            }
+          }
+        },
+        {
+          "file": "batches/batch_07/reviews/fixture_0305_cross_issue_revision_review.json",
+          "sha256": "0ca488c681ff5c0e341c1911053ac74a0def2541e4fd4eeee97ccb570036470e",
+          "reviewer": "/root/cross_issue_0305",
+          "author": "/root/author_0305",
+          "prior_reviewer": null,
+          "result": "content_issue_resolved_metadata_pending",
+          "checks": {
+            "image": {
+              "expected": "8c55172a10ffe26602ca435204423c2f13601a1a429c977738ee2cb028567ee4",
+              "file": "inputs/fixture_0305.png",
+              "match": true
+            },
+            "proposal": {
+              "expected": "a8e2a01e63c6b8ff7a53e26319a0d183b9441ebc1152b9f3da7e6d4eddd11276",
+              "file": "batches/batch_07/workers/fixture_0305/proposal_revision_01.json",
+              "match": true
+            },
+            "issue": {
+              "expected": "60141b50723edf9849fa15f9969b51768f7afec458252bd7829e76712e57f446",
+              "file": null,
+              "match": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "fixture_0341",
+      "matched": [
+        "name"
+      ],
+      "records": [
+        {
+          "file": "batches/batch_07/reviews/fixture_0341_cross_issue_observation.json",
+          "sha256": "032f923c02185ec4ef3f056c6373c8506812066d12b7af141e0cabfb3f4143e5",
+          "reviewer": "/root/cross_issue_0341",
+          "author": null,
+          "prior_reviewer": null,
+          "result": null,
+          "checks": {
+            "image": {
+              "expected": "54b3d01ad5d44a2250a8456e09cca8de4cd9ad83ea8bbdfff431e73f77240cfb",
+              "file": "inputs/fixture_0341.png",
+              "match": true
+            }
+          }
+        },
+        {
+          "file": "batches/batch_07/reviews/fixture_0341_cross_issue_review.json",
+          "sha256": "62eab02615c0bb69d360b1a08e632e40098915ac8f37a7b6cda172450deaa199",
+          "reviewer": "/root/cross_issue_0341",
+          "author": "/root/author_0341",
+          "prior_reviewer": "/root/author_0345",
+          "result": "pass",
+          "checks": {
+            "image": {
+              "expected": "54b3d01ad5d44a2250a8456e09cca8de4cd9ad83ea8bbdfff431e73f77240cfb",
+              "file": "inputs/fixture_0341.png",
+              "match": true
+            },
+            "observation": {
+              "expected": "032f923c02185ec4ef3f056c6373c8506812066d12b7af141e0cabfb3f4143e5",
+              "file": "fixture_0341_cross_issue_observation.json",
+              "match": true
+            },
+            "proposal": {
+              "expected": "1e2181cd9e867b8020185eae313c96ec315cbef0297ca263e775b7c39ea63897",
+              "file": "batches/batch_07/workers/fixture_0341/proposal_revision_01.json",
+              "match": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "fixture_0343",
+      "matched": [
+        "name"
+      ],
+      "records": [
+        {
+          "file": "batches/batch_07/reviews/fixture_0343_cross_issue_observation.json",
+          "sha256": "91992b724bf69a54689f4b3fdd2b13d28cb0216172b3cf40f0f4ce9b5c3dac9e",
+          "reviewer": "/root/cross_issue_0343",
+          "author": null,
+          "prior_reviewer": null,
+          "result": null,
+          "checks": {
+            "image": {
+              "expected": "0f47447d7548d1c606d5b6616ac5ca4464eb6cc5c0e29416fcf675843fe27fbd",
+              "file": "inputs/fixture_0343.png",
+              "match": true
+            }
+          }
+        },
+        {
+          "file": "batches/batch_07/reviews/fixture_0343_cross_issue_review.json",
+          "sha256": "0e80252f1dba07b098d02dd5b81df021d77f4eb833a305d3cac0269217e05fb7",
+          "reviewer": "/root/cross_issue_0343",
+          "author": "/root/author_0343",
+          "prior_reviewer": "/root/author_0342",
+          "result": "accept",
+          "checks": {
+            "image": {
+              "expected": "0f47447d7548d1c606d5b6616ac5ca4464eb6cc5c0e29416fcf675843fe27fbd",
+              "file": "inputs/fixture_0343.png",
+              "match": true
+            },
+            "observation": {
+              "expected": "91992b724bf69a54689f4b3fdd2b13d28cb0216172b3cf40f0f4ce9b5c3dac9e",
+              "file": "batches/batch_07/reviews/fixture_0343_cross_issue_observation.json",
+              "match": true
+            },
+            "proposal": {
+              "expected": "d8e3db27fe7375e5cff005e900ed5c9138f20d44e4b37878e84ac6f48668ff22",
+              "file": "batches/batch_07/workers/fixture_0343/proposal.json",
+              "match": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "fixture_0344",
+      "matched": [
+        "name"
+      ],
+      "records": [
+        {
+          "file": "batches/batch_07/reviews/fixture_0344_cross_issue_observation.json",
+          "sha256": "098589be85c465a203297d4e4ce09e587bee19cd887be1a2fae5c572d069fccb",
+          "reviewer": "/root/cross_issue_0344",
+          "author": null,
+          "prior_reviewer": null,
+          "result": null,
+          "checks": {
+            "image": {
+              "expected": "68195611915dcaf8303bff05dccf2307ce9794a2cbbe846d0fd0ca01826493b6",
+              "file": "inputs/fixture_0344.png",
+              "match": true
+            }
+          }
+        },
+        {
+          "file": "batches/batch_07/reviews/fixture_0344_cross_issue_review.json",
+          "sha256": "0ffb36a8ae7241922df81ad435ad9ce56ce41e29af32f8f31f20751a5e297a08",
+          "reviewer": "/root/cross_issue_0344",
+          "author": "/root/author_0344",
+          "prior_reviewer": null,
+          "result": "accept_for_character_name",
+          "checks": {
+            "image": {
+              "expected": "68195611915dcaf8303bff05dccf2307ce9794a2cbbe846d0fd0ca01826493b6",
+              "file": "inputs/fixture_0344.png",
+              "match": true
+            },
+            "observation": {
+              "expected": "098589be85c465a203297d4e4ce09e587bee19cd887be1a2fae5c572d069fccb",
+              "file": "fixture_0344_cross_issue_observation.json",
+              "match": true
+            },
+            "proposal": {
+              "expected": "2b81852d91855d574479d1856a56feb131745c5409838b44ddee57f606c1f7cf",
+              "file": "batches/batch_07/workers/fixture_0344/proposal.json",
+              "match": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "fixture_0345",
+      "matched": [
+        "name"
+      ],
+      "records": [
+        {
+          "file": "batches/batch_07/reviews/fixture_0345_cross_issue_observation.json",
+          "sha256": "e710e630d0b4334c0abb6422b7903e89c1d38d83063c789114595997caf43d6a",
+          "reviewer": "/root/cross_issue_0345",
+          "author": null,
+          "prior_reviewer": null,
+          "result": null,
+          "checks": {
+            "image": {
+              "expected": "f1dfcb1d66f1f0152f441eae55063ad511dba5b95bd22587354a736fb8b78637",
+              "file": "inputs/fixture_0345.png",
+              "match": true
+            }
+          }
+        },
+        {
+          "file": "batches/batch_07/reviews/fixture_0345_cross_issue_review.json",
+          "sha256": "3f33df32e48fd15104730e194a606f6d49411695a08d358f8e00fde14ebb73ff",
+          "reviewer": "/root/cross_issue_0345",
+          "author": "/root/author_0345",
+          "prior_reviewer": null,
+          "result": "accept",
+          "checks": {
+            "image": {
+              "expected": "f1dfcb1d66f1f0152f441eae55063ad511dba5b95bd22587354a736fb8b78637",
+              "file": "inputs/fixture_0345.png",
+              "match": true
+            },
+            "observation": {
+              "expected": "e710e630d0b4334c0abb6422b7903e89c1d38d83063c789114595997caf43d6a",
+              "file": "fixture_0345_cross_issue_observation.json",
+              "match": true
+            },
+            "proposal": {
+              "expected": "b5585eb5ad1678ef1b00742a9254db7d2eb4a7e462c784ca33d6d2bad9e27b2d",
+              "file": "batches/batch_07/workers/fixture_0345/proposal_revision_01.json",
+              "match": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "fixture_0346",
+      "matched": [
+        "name"
+      ],
+      "records": [
+        {
+          "file": "batches/batch_07/reviews/fixture_0346_cross_issue_observation.json",
+          "sha256": "5d70588481331b0a23bebdb70a2a9b894028f559f89cbe465871fe7208bbf88e",
+          "reviewer": "/root/cross_issue_0346",
+          "author": null,
+          "prior_reviewer": null,
+          "result": null,
+          "checks": {
+            "image": {
+              "expected": "4930237a59202981ab7f8e26c71e89021b783799775a91b8755217798771277b",
+              "file": "inputs/fixture_0346.png",
+              "match": true
+            }
+          }
+        },
+        {
+          "file": "batches/batch_07/reviews/fixture_0346_cross_issue_review.json",
+          "sha256": "15023fda0edacf20f8b7852d14efe1b56f42b03924462c46325df03a8e8ec03c",
+          "reviewer": "/root/cross_issue_0346",
+          "author": "/root/author_0346",
+          "prior_reviewer": "/root/author_0350",
+          "result": "pass",
+          "checks": {
+            "image": {
+              "expected": "4930237a59202981ab7f8e26c71e89021b783799775a91b8755217798771277b",
+              "file": "inputs/fixture_0346.png",
+              "match": true
+            },
+            "observation": {
+              "expected": "5d70588481331b0a23bebdb70a2a9b894028f559f89cbe465871fe7208bbf88e",
+              "file": "fixture_0346_cross_issue_observation.json",
+              "match": true
+            },
+            "proposal": {
+              "expected": "c5d4434784c2fd8601fa816a384bb0de402f4c131f65ec51ecad40a90f9d8de4",
+              "file": "workers/fixture_0346/proposal.json",
+              "match": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "fixture_0347",
+      "matched": [
+        "name"
+      ],
+      "records": [
+        {
+          "file": "batches/batch_07/reviews/fixture_0347_cross_issue_observation.json",
+          "sha256": "273b2bd74bb169ddd54b65469a8489e18f5b83acd827467409270232598aace7",
+          "reviewer": "/root/cross_issue_0347",
+          "author": null,
+          "prior_reviewer": null,
+          "result": null,
+          "checks": {
+            "image": {
+              "expected": "c8d40e0a4fd7941103aec6efa231fe3df65ea29d7bdf6a9d315c67134fe4ee1f",
+              "file": "inputs/fixture_0347.png",
+              "match": true
+            }
+          }
+        },
+        {
+          "file": "batches/batch_07/reviews/fixture_0347_cross_issue_review.json",
+          "sha256": "c3cc0f942b00207577d9851a1410248473144c4b7965f43bfe39b4c83d952bcd",
+          "reviewer": "/root/cross_issue_0347",
+          "author": "/root/author_0347",
+          "prior_reviewer": null,
+          "result": "accept",
+          "checks": {
+            "image": {
+              "expected": "c8d40e0a4fd7941103aec6efa231fe3df65ea29d7bdf6a9d315c67134fe4ee1f",
+              "file": "inputs/fixture_0347.png",
+              "match": true
+            },
+            "observation": {
+              "expected": "273b2bd74bb169ddd54b65469a8489e18f5b83acd827467409270232598aace7",
+              "file": "fixture_0347_cross_issue_observation.json",
+              "match": true
+            },
+            "proposal": {
+              "expected": "e8fa5933ca3c8d2c76ff2967517a94db2ac7a00d3abb2d8d16e83bbc2ea605a8",
+              "file": "batches/batch_07/workers/fixture_0347/proposal.json",
+              "match": true
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "仅根据现有记录、文件和哈希核对；文件存在与身份声明不证明实际看图顺序或历史真实身份。",
+    "受影响版本须核对对应新稿及原互审者记录；缺少路径字段时不擅自推断绑定。专项复核不代表整图互审或批次验收。",
+    "原作者身份未明的第1、4、5批样本无法证明复核者与所有历史作者不同；0020 原作者不可用，0186–0189 和 0213 原作者身份缺口保留。",
+    "0108、0290、0299、0305、0284 有作者修订及原互审者复核记录；0305 的第二版结构化标注与来源仍须最终整合核实。",
+    "第七批 0305 修订使旧冻结不再代表当前版本，应处理全部问题后重新冻结及抽查。",
+    "候选由历史及现稿关键词筛选，无法发现未命中或无稿同类图片，也不涵盖所有同作者作品；需依据作者身份和同类场景扩查。",
+    "第4批原作者身份缺口使同作者范围无法完整确定；需先恢复身份证据，不能按编号猜测。第3、6、7批受影响作者其他作品需以完整作者清单与逐项记录核实，不能以本候选集代替。",
+    "跨批内容问题涉及多个作者，受影响批次须按规则核查是否触发整批独立重审及问题修订后抽查；不宣布任何批次验收。"
+  ]
+}

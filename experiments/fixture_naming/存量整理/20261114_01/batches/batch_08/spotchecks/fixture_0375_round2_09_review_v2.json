@@ -1,0 +1,40 @@
+{
+  "sample_id": "fixture_0375",
+  "reviewer_agent": "/root/batch08_round2_09",
+  "author": "/root/author_0375",
+  "revision_authors": [
+    "/root/author_0375"
+  ],
+  "prior_reviewers": [
+    "/root/author_0374",
+    "/root/review_0375_scene"
+  ],
+  "observation_path": "batches/batch_08/reviews/fixture_0375_round2_09_observation.json",
+  "observation_sha256": "6b4da0a698ea8fafe9d953079cc697b60d8b61fbab76661b068b0b4ceaa986dd",
+  "image_path": "inputs/fixture_0375.png",
+  "image_sha256": "a9c5e8afbf42265afb0826f45d747d0a0caa0bd9235f044067858601a3ff3bf2",
+  "freeze_path": "batches/batch_08/freeze_after_0355_revision_20261117.json",
+  "freeze_sha256": "cdeeaa43d21cb254640d3bbfeffc284bc58ad1e3332fa5cb4503c0094dcb9467",
+  "plan_path": "batches/batch_08/spotcheck_plan_after_0355_revision_20261117.json",
+  "plan_sha256": "334312eefb4afb31ea7bb028a4ab0b11af495a3bb7af24ea3164e268a14a9bdd",
+  "proposal_path": "batches/batch_08/workers/fixture_0375/proposal_revision_01.json",
+  "proposal_sha256": "9892ce4a68ac6166536591a51c94f7689ac9544a699c4ed6c36f7316d90b2c8f",
+  "annotation_path": "batches/batch_08/workers/fixture_0375/revision_01/story_skip_dialog_mafia_dialogue_visible_01.json",
+  "annotation_sha256": "9892ce4a68ac6166536591a51c94f7689ac9544a699c4ed6c36f7316d90b2c8f",
+  "copy_image_path": "batches/batch_08/workers/fixture_0375/revision_01/story_skip_dialog_mafia_dialogue_visible_01.png",
+  "copy_image_sha256": "a9c5e8afbf42265afb0826f45d747d0a0caa0bd9235f044067858601a3ff3bf2",
+  "decision": "needs_revision",
+  "issues": [
+    "稿件将背景对话写作“保祐”，独立观察为“保护”；放大后仍可见“保护”，需作者核对并修订或提供依据。"
+  ],
+  "checks": {
+    "page_and_subject": "跳过故事确认弹窗、人物和称谓可见",
+    "name_and_state": "文件名描述可见弹窗和对话背景",
+    "fact_boundary": "背景对话逐字转写存在差异",
+    "file_correspondence": "图片、稿件、同名标注和图片副本均与冻结清单一致"
+  },
+  "evidence_crop_path": "batches/batch_08/reviews/fixture_0375_round2_09_text_crop.png",
+  "evidence_crop_sha256": "f73bda83e83be6f5c8ca23473b14e24a7087866c67486ebc5064ee2490710244",
+  "note": "先保存独立观察再读取计划、冻结清单和稿件；局部放大图在读稿后生成，用于核实字形。初次写入因 PowerShell 别名冲突形成缺失哈希的记录，此为完整另存副本，原文件保留。",
+  "reviewed_at": "2026-11-16T18:04:08.2391303Z"
+}

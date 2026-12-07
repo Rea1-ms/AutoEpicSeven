@@ -1,0 +1,14 @@
+{
+  "sample_id": "fixture_0358",
+  "reviewer_agent": "/root/author_0387",
+  "image_sha256": "4f96b43d016b49fd5de3caf262ba60143afa29fde3a4fd5025b332fdc37e776d",
+  "observation_sha256": "41e0be0c2d56abe19d6f54fded63533c4120034e766fc6a5d7e31a73c48950ee",
+  "proposal_sha256": "00e6c1799c771e974bea16dff5467729a11e861195338c5702a0cd7d7f93f883",
+  "freeze_sha256": "31c531042198e6ebaa613b68324d99872dc879f127724577fd30658616eb5b7b",
+  "plan_sha256": "fd475c4ba9e11720b3caca57e3f4ab504294b959acb0b68848551a2f30ba4a50",
+  "annotation_sha256": "00e6c1799c771e974bea16dff5467729a11e861195338c5702a0cd7d7f93f883",
+  "copy_image_sha256": "4f96b43d016b49fd5de3caf262ba60143afa29fde3a4fd5025b332fdc37e776d",
+  "decision": "accepted",
+  "issues": [],
+  "note": "先独立观察再检查冻结稿，页面、对象、状态和事实边界相符；图片副本与标注校验通过。变体序号仍为暂定。"
+}

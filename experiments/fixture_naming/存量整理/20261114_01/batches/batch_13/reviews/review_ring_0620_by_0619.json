@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0620",
+  "reviewer_agent": "/root/batch_13_wf_author_0619",
+  "reviewer": "/root/batch_13_wf_author_0619",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T06:29:33Z",
+  "observation_path": "observation_ring_0620_by_0619.json",
+  "observation_sha256": "da9c98a604c3f0a0bb4d0588f5739e732a9c04a70dd54823812775801c2b30b7",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "64c0b93c91530d97946f8e6fa3e252808d600fe04ebb403e8a7347eb7f527d93",
+  "proposal_sha256": "64c0b93c91530d97946f8e6fa3e252808d600fe04ebb403e8a7347eb7f527d93",
+  "source_image_sha256": "1f91bb68eb6e8674c4bfb8ad0e1009d42d1800457e071e546d47a54ddf79a492",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "已核对保存的盲看记录 observation_ring_0620_by_0619.json，observation、visible_facts 与 uncertain 均与 Phase 1 盲看输出逐字一致，且 image_sha256 与 proposal.json 中的 source_image_sha256（1f91bb68eb6e8674c4bfb8ad0e1009d42d1800457e071e546d47a54ddf79a492）完全对应。",
+    "事实边界方面，提案正确识别了画布绝大部分为纯黑遮罩、仅偏左上存在单个无数字角标的方形图标且无任何周边UI与页面标题，未臆测所属页面或购买状态。",
+    "业务与对象识别存在明显误判：图中图标为《第七史诗》的召唤货币“神秘奖牌”（深蓝星空圆盘、粉红/红光环纹与挂绳、深蓝暗纹方框），而非装备系统的“项链/挂坠”（equipment / necklace）。",
+    "该误判连锁导致 proposed_name（equipment_masked_necklace_icon_only_01.png）、description_zh、visible_facts（“呈项链/挂坠造型”）及 uncertain（“所属装备套装、品级、强化等级”）均偏离了真实道具语义。"
+  ],
+  "issues": [
+    "[业务与页面] 将道具图标误判为装备项链（equipment / necklace），实际可见对象为召唤道具“神秘奖牌”（Mystic Medal）。",
+    "[文件名关键状态] proposed_name 使用了错误的业务前缀 equipment 与对象名 necklace，未能准确表达“纯黑遮罩下仅可见神秘奖牌图标”的关键状态。",
+    "[事实边界] visible_facts 与 uncertain 中沿用了装备语境的推断表述（如“呈项链/挂坠造型”“所属装备套装、品级、强化等级”），与实际神秘奖牌图标不符。"
+  ],
+  "suggested_changes": "1. 将对象与业务更正为神秘奖牌（召唤货币），修改 proposed_name 为例如 summon_masked_mystic_medal_icon_only_01.png（或 item_masked_mystic_medal_icon_only_01.png），保留“纯黑遮罩/仅孤立图标”的可见状态，不臆测未出现的页面名称（如秘密商店）。\n2. 更新 description_zh 与 visible_facts，将“圆形挂坠/项链状物品”更正为“神秘奖牌道具图标（深蓝色星空圆盘、粉红光环纹与浅色挂绳，深蓝暗纹方框底，无数量角标）”。\n3. 更新 uncertain，移除“装备套装、品级、强化等级”等装备语义项，改为说明“图标外区域全黑导致所属页面（如秘密商店列表、背包或弹窗）及具体数量、价格或可购买状态无法从单帧确认”。"
+}

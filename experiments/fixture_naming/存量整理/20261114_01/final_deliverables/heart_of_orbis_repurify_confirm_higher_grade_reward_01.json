@@ -1,0 +1,27 @@
+{
+  "sample_id": "fixture_0528",
+  "batch_id": "batch_11",
+  "proposed_name": "heart_of_orbis_repurify_confirm_higher_grade_reward_01.png",
+  "final_assigned_name": "heart_of_orbis_repurify_confirm_higher_grade_reward_01.png",
+  "variant_adjusted": false,
+  "description_zh": "欧勒毕斯之心页面中央弹出“重新净化”确认弹窗，提示“出现了更高级别的奖励。是否不保管并继续净化？”，底部提供“取消”与“净化”两个按钮；背景处于压暗状态，可见等级11、底部“300/10 净化”与“保管”按钮及“距离欧勒毕斯之心重置 剩余1个月”等信息。",
+  "visible_facts": [
+    "顶部栏左侧可见返回箭头、“欧勒毕斯之心”页面标题与问号图标，右侧可见资源数值 300、194,917,522、1,326 及带数字角标 3、4 的通知与功能图标",
+    "画面中央显示“重新净化”横幅确认弹窗，正文为两行文字：“出现了更高级别的奖励。是否不保管并继续净化？”",
+    "弹窗底部左侧为棕金色“取消”按钮，右侧为蓝色“净化”按钮",
+    "压暗背景中右上可见“等级 11”及部分被遮挡的“欧勒毕斯之心成长”字样，左下可见“300/10 净化”按钮与“保管 >>”按钮，右下可见“选择保管物品”、“距离欧勒毕斯之心重置 剩余1个月”及“获得奖励”按钮",
+    "画面左上与右上存在黑色矩形遮挡块"
+  ],
+  "uncertain": [
+    "画面左上与右上黑色矩形遮挡块下方的内容不可见",
+    "半透明弹窗遮罩后方的奖励物品详情、保管箱内物品及右侧次数分母等压暗区域文字无法清晰完整辨认",
+    "单帧画面无法确认当前弹窗触发前的具体操作以及点击“取消”或“净化”后的后续状态变化"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "2145600014fbf1649da2ccb4e40f63832d7e1fcb571ed8e6303f09fcd5e6ad3d",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\sanctuary\\global_cn\\monthly_custody\\MuMu-20261001-160544-910.png"
+  ],
+  "current_draft_path": "batches/batch_11/workers/fixture_0528/proposal.json",
+  "current_draft_sha256": "4dfe125f7e048d2fe0f2c2171b1d077785c2551dcfee01af08d463cac3f146b3"
+}

@@ -1,0 +1,14 @@
+{
+  "reviewer": "lane_B",
+  "sample_id": "fixture_0152",
+  "scores": {
+    "page_accuracy": 0.99,
+    "object_accuracy": 0.98,
+    "state_accuracy": 0.98,
+    "fact_boundary": 0.97,
+    "format": 1.0,
+    "overall": 0.98
+  },
+  "issues": [],
+  "decision": "accept"
+}

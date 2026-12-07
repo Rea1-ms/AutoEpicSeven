@@ -1,0 +1,34 @@
+{
+  "sample_id": "fixture_0358",
+  "reviewer_agent": "/root/batch08_round2_07",
+  "author": "/root/author_0358",
+  "revision_authors": [],
+  "prior_reviewers": [
+    "/root/author_0357"
+  ],
+  "observation_path": "batches/batch_08/reviews/fixture_0358_round2_07_observation.json",
+  "observation_sha256": "c051e80d0e35dde6de7d1e0d207e384befed9fab2192cf0c9fd02fa7754db625",
+  "corrected_observation_path": "batches/batch_08/reviews/fixture_0358_round2_07_observation_v2.json",
+  "corrected_observation_sha256": "41ae7f9aef3c382e26db79e23b41339da90b5da7260718a3fc5056b232ce8a83",
+  "image_path": "inputs/fixture_0358.png",
+  "image_sha256": "4f96b43d016b49fd5de3caf262ba60143afa29fde3a4fd5025b332fdc37e776d",
+  "freeze_path": "batches/batch_08/freeze_after_0355_revision_20261117.json",
+  "freeze_sha256": "cdeeaa43d21cb254640d3bbfeffc284bc58ad1e3332fa5cb4503c0094dcb9467",
+  "plan_path": "batches/batch_08/spotcheck_plan_after_0355_revision_20261117.json",
+  "plan_sha256": "334312eefb4afb31ea7bb028a4ab0b11af495a3bb7af24ea3164e268a14a9bdd",
+  "proposal_path": "batches/batch_08/workers/fixture_0358/proposal.json",
+  "proposal_sha256": "00e6c1799c771e974bea16dff5467729a11e861195338c5702a0cd7d7f93f883",
+  "annotation_path": "batches/batch_08/workers/fixture_0358/story_chapter2_rensheng_jiushi_yichang_haodu_watch_20_of_37_01.json",
+  "annotation_sha256": "00e6c1799c771e974bea16dff5467729a11e861195338c5702a0cd7d7f93f883",
+  "copy_image_path": "batches/batch_08/workers/fixture_0358/story_chapter2_rensheng_jiushi_yichang_haodu_watch_20_of_37_01.png",
+  "copy_image_sha256": "4f96b43d016b49fd5de3caf262ba60143afa29fde3a4fd5025b332fdc37e776d",
+  "decision": "accepted",
+  "issues": [],
+  "checks": {
+    "page_and_subject": "观看故事、第2章和故事标题可见",
+    "name_and_state": "高亮、观看按钮及20/37符合画面",
+    "fact_boundary": "资源含义与后续结果未作推断，奖励与提示的可见文字符合画面",
+    "file_correspondence": "稿件、同名标注及图片与冻结记录的校验值一致"
+  },
+  "note": "先保存初版独立观察再读稿。读取稿件后重看原图发现观察中的提示名称笔误，另存更正副本，初版保留；更正副本不作为读稿前独立观察。本人不同于作者、修订者和原互审者。"
+}

@@ -1,0 +1,19 @@
+{
+  "sample_id": "fixture_0162",
+  "reviewer_agent": "/root/batch04_independent_reconcile",
+  "reviewed_proposal": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_04/workers/fixture_0162/proposal.json",
+  "reviewed_proposal_sha256": "73191a148775826b2c0aed1a7168b15e4007b2aa67f6663038189c9c925c32ef",
+  "independent_observations": [
+    "深层区域警告牌事件叙述；遵循警告转身离开，远离告示牌；底部继续三角；英雄5战利品9"
+  ],
+  "scores": {
+    "visible_accuracy": 4,
+    "evidence_boundary": 4,
+    "name_specificity": 4,
+    "total": 12,
+    "max": 12
+  },
+  "issues": [],
+  "suggested_changes": [],
+  "decision": "accept"
+}

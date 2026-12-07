@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0252",
+  "proposed_name": "steel_workshop_substat_compare_scores_26_30_res7_spd3_locked_01.png",
+  "description_zh": "钢铁工坊“选择副能力值”步骤的副能力值对比界面，左右两栏装备分数分别为26和30，右栏效果抗性7%与速度3均显示灰色闭锁图标及灰底行，另含暴击率3%与生命值8%，底部提供保留、替换及变更副能力值按钮。",
+  "visible_facts": [
+    "页面左上角标题显示“钢铁工坊”，右侧步骤标签显示“选择副能力值”及“持有点数 90,143”。",
+    "左右两栏主属性均为效果命中12%，装备分数分别为26和30。",
+    "左栏4条副能力值（效果抗性7%、攻击力39、暴击率3%、速度3）左侧均显示白色开锁图标。",
+    "右栏效果抗性7%和速度3均为灰底行且左侧显示灰色闭锁图标；暴击率3%旁为白色循环箭头图标，生命值8%旁为黄色循环箭头图标。",
+    "底部显示“保留”“替换”按钮及“20 | 变更副能力值”按钮，右下角显示“确定制作装备”按钮。"
+  ],
+  "uncertain": [
+    "无法仅凭单帧图像确认灰色闭锁图标与灰底行的具体交互规则。",
+    "无法仅凭单帧图像确定右侧副能力值是否已最终替换应用。"
+  ],
+  "confidence": "high",
+  "author_agent": "/root/batch_06_remed_reviser_0252",
+  "revision_author_agent": "/root/batch_06_remed_reviser_0252",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-07T00:34:50Z",
+  "source_image_sha256": "1b58aad6133e26ed5448059bd8cd0881873b5f98787bac42454d7568528171a7",
+  "previous_proposal_sha256": "3bd05316a4125331c628e9aa38f30ca4bb80753cf0f910ba1a9cd5ddec9b77af",
+  "prior_review_sha256": "a4460dd6c9434a172118cf699523b0a573a8f9aa2955f4b4d991d78184093434",
+  "status": "待复核"
+}

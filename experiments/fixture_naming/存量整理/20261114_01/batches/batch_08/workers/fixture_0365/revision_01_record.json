@@ -1,0 +1,12 @@
+{
+  "sample_id": "fixture_0365",
+  "revision_author": "/root/author_0365",
+  "revision_kind": "newline_normalization_only",
+  "image_sha256": "87987c67602e9394282be33c38945e77e3c6f02abef4aad007f73b3b05972aad",
+  "original_proposal_sha256": "92dcdf9cb5a2a1c3ec9f2dcd060ee1a1c4b5fd6ff41576422af8870cec666e14",
+  "revised_proposal_sha256": "28351aa294e4074de0d09a8bd973c6e7ddfead0b9e6e86ebfffdd100275c4784",
+  "original_review_sha256": "2dc2da39aa68ced94b54dd98e9beed70b0a138c0d99ce77d0a8683603b5b27cd",
+  "mechanical_check": "Removing CR and LF from original and revision yields identical text; revised file has LF and exactly one final newline.",
+  "original_review_applies_to": "original_proposal_only",
+  "status": "pending_independent_reverification"
+}

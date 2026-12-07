@@ -1,0 +1,520 @@
+{
+  "batch_id": "batch_01",
+  "frozen_at_utc": "2026-12-06T14:37:32Z",
+  "recorder": "/root",
+  "sample_count": 50,
+  "variant_adjustments": [
+    {
+      "sample_id": "fixture_0046",
+      "current_version": "revision_02.json",
+      "current_sha256": "7ff62da93064f11254e2e3139863bf4dbcd34fea392c69e7648a209be7512c46",
+      "source_image_sha256": "cbc291a348331b0b6855b07d8811ef60352687d8ea1faa4b82ce836f891e58c0",
+      "proposed_name": "comet_temple_deep_event_mimic_comfort_or_leave_choices_01.png",
+      "assigned_name": "comet_temple_deep_event_mimic_comfort_or_leave_choices_02.png",
+      "variant_adjusted": true,
+      "author_agent": "/root/batch01_complete/author_a"
+    }
+  ],
+  "samples": [
+    {
+      "sample_id": "fixture_0001",
+      "current_version": "revision_02.json",
+      "current_sha256": "d15a7e7ac5224b4d2eeaaa9f08a7cbba6d517c0435f478d870519b1a08fa6a28",
+      "source_image_sha256": "1c13f893d61f2e1887ac37f61f5106db012e89fbbf600a835c4c60995e48fb33",
+      "proposed_name": "arena_npc_opponents_unselected_01.png",
+      "assigned_name": "arena_npc_opponents_unselected_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_01_remed_reviser_0001"
+    },
+    {
+      "sample_id": "fixture_0002",
+      "current_version": "revision_03.json",
+      "current_sha256": "9bc972f1e6def895b1eee295722f73890203934218648c05f2a735f2203bf0b4",
+      "source_image_sha256": "001b81adb03e873dc9dd37f0dc46fb81e8f763921ad132c520cb60943f51972d",
+      "proposed_name": "arena_npc_battle_first_row_highlight_challenge_button_green_01.png",
+      "assigned_name": "arena_npc_battle_first_row_highlight_challenge_button_green_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_01_remed_reviser_0002"
+    },
+    {
+      "sample_id": "fixture_0003",
+      "current_version": "revision_02.json",
+      "current_sha256": "34ca0b3dbb3f648a2b9a8b0cf74c71fcfae0f02591e0247f09a331bac41d795a",
+      "source_image_sha256": "cc145c6b2c1d2a669b9d4fe557fc62ab5ff2354d270efffaf5a03f5395774973",
+      "proposed_name": "arena_npc_battle_prep_quick_battle_cn_01.png",
+      "assigned_name": "arena_npc_battle_prep_quick_battle_cn_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_01_remed_reviser_0003"
+    },
+    {
+      "sample_id": "fixture_0004",
+      "current_version": "revision_04.json",
+      "current_sha256": "e5f42ec210e74fa7cdffa183b1c9832f81a8a14673fdd20b913b1ef4b4d8d8fc",
+      "source_image_sha256": "a8d8473665fbc19e1b371836ce6203cd5c62d72d466507f87b4d4065958a9b26",
+      "proposed_name": "arena_npc_battle_prep_quick_battle_01.png",
+      "assigned_name": "arena_npc_battle_prep_quick_battle_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_01_remed_reviser_0004"
+    },
+    {
+      "sample_id": "fixture_0005",
+      "current_version": "revision_02.json",
+      "current_sha256": "925dcfe028e815c194d213fc81f54d15392c84e7d5a2a7ca7594abbd6665a99d",
+      "source_image_sha256": "c289c032cc3aee6fe387d83d42886be0f294ed71d1db5caa4d1d1f943922deae",
+      "proposed_name": "arena_npc_chibi_flame_overlay_01.png",
+      "assigned_name": "arena_npc_chibi_flame_overlay_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_01_remed_reviser_0005"
+    },
+    {
+      "sample_id": "fixture_0006",
+      "current_version": "revision_01.json",
+      "current_sha256": "6ec5ee7ef1696416d47d74aeb55fce0d2062ccbad1175a329b4af3d6c301dece",
+      "source_image_sha256": "4739bf36068e71aeb1c3c98379c2f45146c87201b80602930f9988ea5f1945a0",
+      "proposed_name": "arena_lobby_purple_white_effect_overlay_01.png",
+      "assigned_name": "arena_lobby_purple_white_effect_overlay_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch01_complete/author_a"
+    },
+    {
+      "sample_id": "fixture_0007",
+      "current_version": "revision_01.json",
+      "current_sha256": "1d276966a5698daa61782b968ae7c5db561268a77f08d915e55166f6b88ee953",
+      "source_image_sha256": "75a647ccf0306cd6798c42d260fa3ae547d79e25c8fcde98f0373f43fc464315",
+      "proposed_name": "arena_result_victory_score_4992_01.png",
+      "assigned_name": "arena_result_victory_score_4992_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch01_complete/author_b"
+    },
+    {
+      "sample_id": "fixture_0008",
+      "current_version": "revision_01.json",
+      "current_sha256": "20a2ffc8ab4e3b8bc4b8504e52882e6e8cd4085f68d89adfa27fabcf4559d312",
+      "source_image_sha256": "1b93ac5f4b598bfc28eea1d3c87452c3956292d37b93fb6690a5d010b0f0f276",
+      "proposed_name": "arena_result_victory_enemy_team_crossed_out_01.png",
+      "assigned_name": "arena_result_victory_enemy_team_crossed_out_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch01_complete/author_c"
+    },
+    {
+      "sample_id": "fixture_0009",
+      "current_version": "revision_01.json",
+      "current_sha256": "2a996c2e96f98fe1ef89c34b43155d418c9b2648e3e422b132be24a2e31bce67",
+      "source_image_sha256": "6dcaddb6dd0b4257f54d89dc0b7a6bef13a9369ec84e048d2612bc46fdb2a7e0",
+      "proposed_name": "arena_npc_opponents_three_rows_yellow_glow_challenge_dimmed_01.png",
+      "assigned_name": "arena_npc_opponents_three_rows_yellow_glow_challenge_dimmed_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch01_complete/author_d"
+    },
+    {
+      "sample_id": "fixture_0010",
+      "current_version": "revision_02.json",
+      "current_sha256": "e41a9a295d0c4b8d902815ce39b06f57e93d0ae1d776b72120ac37fa67b702b8",
+      "source_image_sha256": "8e01c8fd3334d5791057470322f913f7dd088dc346cb4a1ff1039851d0756f80",
+      "proposed_name": "arena_npc_opponents_outer_space_contestant_selected_01.png",
+      "assigned_name": "arena_npc_opponents_outer_space_contestant_selected_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch01_complete/author_e"
+    },
+    {
+      "sample_id": "fixture_0011",
+      "current_version": "revision_02.json",
+      "current_sha256": "8bf6ab49d2dcf6ac2449695f85bfd0058190178a5d3fcbe58348ebc323576dad",
+      "source_image_sha256": "678d4af2255618be0d207b2d0ab7bd07adfece4047323b4eac4f91da536cb02f",
+      "proposed_name": "lobby_home_red_black_orb_background_01.png",
+      "assigned_name": "lobby_home_red_black_orb_background_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch01_complete/author_a"
+    },
+    {
+      "sample_id": "fixture_0012",
+      "current_version": "revision_01.json",
+      "current_sha256": "e49fc87249229b884bb6d15e75f0d3129976ac687dfb24308df90d57b2332889",
+      "source_image_sha256": "52e231180f1f2d265e58dfd917b604648072850be3364c95ed063f2ada15c7e8",
+      "proposed_name": "arena_lobby_e7wc_2026_winners_top16_day1_banner_01.png",
+      "assigned_name": "arena_lobby_e7wc_2026_winners_top16_day1_banner_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch01_complete/author_b"
+    },
+    {
+      "sample_id": "fixture_0013",
+      "current_version": "revision_01.json",
+      "current_sha256": "ed5263f64ca1ac3001924a3cff4b6bd5fa1e5978308a63cb7a58ca5c23c0f2a4",
+      "source_image_sha256": "896762837a2ecc1e638f1874bcf1e4a6556840483d700ea0d0d2a9e68cbbe3b3",
+      "proposed_name": "arena_weekly_reward_choice_unselected_claim_disabled_01.png",
+      "assigned_name": "arena_weekly_reward_choice_unselected_claim_disabled_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch01_complete/author_c"
+    },
+    {
+      "sample_id": "fixture_0014",
+      "current_version": "revision_01.json",
+      "current_sha256": "e34c90d32b2abdba010bed045382614a8a01001819b965e524a3c769de6fbe42",
+      "source_image_sha256": "4ee1eceedd87b8df22c4b2ce1aeba2cc97869f87da8b43e82e5f6f7f65f21981",
+      "proposed_name": "arena_weekly_reward_selection_right_145_reward_selected_01.png",
+      "assigned_name": "arena_weekly_reward_selection_right_145_reward_selected_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch01_complete/author_d"
+    },
+    {
+      "sample_id": "fixture_0015",
+      "current_version": "revision_02.json",
+      "current_sha256": "11194ad4f03a999e89bd7256fce51cd1e1a51cec5d3ae595eff7489333ef9dfe",
+      "source_image_sha256": "2530d2b0e1177a6b2d2b8eba0ae338b0081aec4671f25a76d286cf418eb76878",
+      "proposed_name": "arena_weekly_reward_selection_blue_crystal_800_selected_01.png",
+      "assigned_name": "arena_weekly_reward_selection_blue_crystal_800_selected_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch01_complete/author_e"
+    },
+    {
+      "sample_id": "fixture_0016",
+      "current_version": "revision_02.json",
+      "current_sha256": "d948e638525f8b5e4b82a7d717400b69d3b691b1f6c6a219d5ea91712bfbda00",
+      "source_image_sha256": "4b900cb4e05363e1dd29e19c1ea342455dbb4fdbecf9cf40c2bfad364436f104",
+      "proposed_name": "arena_team_npc_quick_battle_one_remaining_01.png",
+      "assigned_name": "arena_team_npc_quick_battle_one_remaining_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_01_remed_reviser_0016"
+    },
+    {
+      "sample_id": "fixture_0017",
+      "current_version": "revision_01.json",
+      "current_sha256": "522a055edf71d64cedc71ac67ff0caa8cf702b377e20f78546a933be02837e1e",
+      "source_image_sha256": "b7664ec7894de2789e6b3553d35689006acdd3d5e7ca3cc81ad9a8c90df473d3",
+      "proposed_name": "battle_team_setup_three_heroes_one_empty_slot_01.png",
+      "assigned_name": "battle_team_setup_three_heroes_one_empty_slot_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch01_complete/author_b"
+    },
+    {
+      "sample_id": "fixture_0018",
+      "current_version": "revision_01.json",
+      "current_sha256": "7691ee1e7f7c41b5d6ca7a8c7b5adf3aca6dad9285fc36aa8463be9a1185e823",
+      "source_image_sha256": "eee65ef01afcb8bc72a19b00b892713b3c35d43d445953dd9fd41f50ba6af2d3",
+      "proposed_name": "battle_field_sinful_angelica_skills_single_enemy_visible_01.png",
+      "assigned_name": "battle_field_sinful_angelica_skills_single_enemy_visible_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch01_complete/author_c"
+    },
+    {
+      "sample_id": "fixture_0019",
+      "current_version": "revision_01.json",
+      "current_sha256": "4a2d38529dd89ded30c5e015143e81788d71cadeb582c98fffb7d87cb2a30bbf",
+      "source_image_sha256": "e8197f6b62f552267185e1313cc3a7354b8acfe81b40a6223ba5732bae447f8a",
+      "proposed_name": "battle_skill_animation_nurse_yulha_rebirth_caption_visible_01.png",
+      "assigned_name": "battle_skill_animation_nurse_yulha_rebirth_caption_visible_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch01_complete/author_d"
+    },
+    {
+      "sample_id": "fixture_0020",
+      "current_version": "revision_04.json",
+      "current_sha256": "bd5a008dea133ca3f618e6cda92b6b680f6fb9b59a9c6fbe5081b2d1d12ee039",
+      "source_image_sha256": "50c883a8c2a54adedbe0828205d8b24c7e25480dbb8572ade6406616a7648e1e",
+      "proposed_name": "exploration_victory_dimensional_fragments_claimed_continue_visible_01.png",
+      "assigned_name": "exploration_victory_dimensional_fragments_claimed_continue_visible_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_01_remed_reviser_0020"
+    },
+    {
+      "sample_id": "fixture_0021",
+      "current_version": "revision_01.json",
+      "current_sha256": "b61f3eaf82570979176d6200f0a36d4ffafd7337e146bd3adb9ee2ca2f999d54",
+      "source_image_sha256": "c1596e1e7408373f5a266b0fa394b16295cf98967c703b66b3310bbc263cd0bc",
+      "proposed_name": "battle_general_menu_labyrinth_progress_93_percent_01.png",
+      "assigned_name": "battle_general_menu_labyrinth_progress_93_percent_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch01_complete/author_a"
+    },
+    {
+      "sample_id": "fixture_0022",
+      "current_version": "revision_01.json",
+      "current_sha256": "258aabc8dfc78d3399df39b3a8e9b90ee538992e5b23492431e57e296ed79154",
+      "source_image_sha256": "b3120ab9a97690c5a59003c93657234918dfb67f519554dcd458ed469c7a4d8e",
+      "proposed_name": "dimensional_exploration_title_star_journey_return_level20_enter_visible_01.png",
+      "assigned_name": "dimensional_exploration_title_star_journey_return_level20_enter_visible_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch01_complete/author_b"
+    },
+    {
+      "sample_id": "fixture_0023",
+      "current_version": "revision_01.json",
+      "current_sha256": "485c276864c20ece34e1a90e42a53dfe5abe377a673d796be7dff059a38b8e56",
+      "source_image_sha256": "cc77a47a4a884b5e9ca02dd9f55b50685797b529915ade2fcd130d26834a5e3a",
+      "proposed_name": "dimension_exploration_selection_star_journey_homecoming_visible_01.png",
+      "assigned_name": "dimension_exploration_selection_star_journey_homecoming_visible_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch01_complete/author_c"
+    },
+    {
+      "sample_id": "fixture_0024",
+      "current_version": "revision_01.json",
+      "current_sha256": "d6044d6be765071b5259e9d2c338e76e5f24828d2723fe676dcf45f733b9278d",
+      "source_image_sha256": "e66f555d51207010d74f010729d3a1b34e40746865fd27c9b74330af1f76fd3d",
+      "proposed_name": "dimensional_exploration_hub_stage_4_start_exploration_visible_01.png",
+      "assigned_name": "dimensional_exploration_hub_stage_4_start_exploration_visible_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch01_complete/author_d"
+    },
+    {
+      "sample_id": "fixture_0025",
+      "current_version": "revision_02.json",
+      "current_sha256": "034cce16423e90a03b8bf82089a1bd475dd47ffc0bd8351e784b54fd6fd0bc7c",
+      "source_image_sha256": "2542e15b4d03c36f491764e84616d4e772335c9c6039ef25a9e5c16985f18a2b",
+      "proposed_name": "comet_temple_outer_area_effect_selection_no_card_highlighted_01.png",
+      "assigned_name": "comet_temple_outer_area_effect_selection_no_card_highlighted_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch01_complete/author_e"
+    },
+    {
+      "sample_id": "fixture_0026",
+      "current_version": "revision_02.json",
+      "current_sha256": "d74d2f4ba301d545f150f16f4a585617dfe3964d4fe236da4137a1cdea6db88a",
+      "source_image_sha256": "1c3caee40c27c4f0f2a2767a4e7e449b3bd45d95da5b89d272106c93825444b9",
+      "proposed_name": "comet_temple_outer_area_heavy_baggage_highlighted_01.png",
+      "assigned_name": "comet_temple_outer_area_heavy_baggage_highlighted_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch01_complete/author_a"
+    },
+    {
+      "sample_id": "fixture_0027",
+      "current_version": "revision_01.json",
+      "current_sha256": "d7fcd1a2ae3f490409e1e809e7b905fd141344fc5d01f0612ecb4b2fc8bfe42a",
+      "source_image_sha256": "f190190c22bc30c6d066d9ebb862abf6086b4a6fbc844d8d9f8742750686166f",
+      "proposed_name": "dimensional_exploration_hub_stage4_continue_visible_01.png",
+      "assigned_name": "dimensional_exploration_hub_stage4_continue_visible_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch01_complete/author_b"
+    },
+    {
+      "sample_id": "fixture_0028",
+      "current_version": "revision_01.json",
+      "current_sha256": "f933b426ca6513da501389e90af80d8c30c1bace69fbd73d8d39b51a2eb5aaef",
+      "source_image_sha256": "40303b73b8f1bf1d9f552b35064f7c3defd7933d7d22a81ce3304013045b4cc1",
+      "proposed_name": "dimension_exploration_abandon_dialog_cancel_confirm_visible_01.png",
+      "assigned_name": "dimension_exploration_abandon_dialog_cancel_confirm_visible_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch01_complete/author_c"
+    },
+    {
+      "sample_id": "fixture_0029",
+      "current_version": "revision_01.json",
+      "current_sha256": "80c119af5b1b6591d78333b0d64c6c01e7bb831049e3204a9a14ccf9a1876bde",
+      "source_image_sha256": "efcd12b6f95fbabf1a5bed97404466c8d5d42d8950f1c6b2447a334f9fc0627b",
+      "proposed_name": "comet_temple_center_fire_event_retry_or_retreat_choices_01.png",
+      "assigned_name": "comet_temple_center_fire_event_retry_or_retreat_choices_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch01_complete/author_d"
+    },
+    {
+      "sample_id": "fixture_0030",
+      "current_version": "revision_02.json",
+      "current_sha256": "a8f011f672247cb0899ba932cf0a4a4e6ecb976596211f61fb3f25127ea3f09c",
+      "source_image_sha256": "382e5c56aa422d4fef06a6cb742bc0bee7d15e2a616c4f5665084b78272cff87",
+      "proposed_name": "comet_temple_center_area_story_small_flame_departure_text_01.png",
+      "assigned_name": "comet_temple_center_area_story_small_flame_departure_text_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch01_complete/author_e"
+    },
+    {
+      "sample_id": "fixture_0031",
+      "current_version": "revision_03.json",
+      "current_sha256": "0c9578f683cc7dff9bc72cb2c72af2ac1395aaa03715f6575273ba11a840e5d0",
+      "source_image_sha256": "6816f00ce3a90c1f438d43e0a8abdb835b75181124f99407707c36edbc8d0ce1",
+      "proposed_name": "comet_temple_center_map_question_node_blue_glow_01.png",
+      "assigned_name": "comet_temple_center_map_question_node_blue_glow_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_01_remed_reviser_0031"
+    },
+    {
+      "sample_id": "fixture_0032",
+      "current_version": "revision_01.json",
+      "current_sha256": "9cf22f57c43cdb56b95392c76410bc7525e515eaf2a48a7bdccf3d4bdf89c726",
+      "source_image_sha256": "e285f57a4ed8adaf3c15262cffc31499d328df0a96170ccaa92201bdb0204b1c",
+      "proposed_name": "comet_temple_outer_event_observatory_coin_or_leave_choices_01.png",
+      "assigned_name": "comet_temple_outer_event_observatory_coin_or_leave_choices_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch01_complete/author_b"
+    },
+    {
+      "sample_id": "fixture_0033",
+      "current_version": "revision_01.json",
+      "current_sha256": "38c080776532db1768af5425675f5910b81e9c2d3220c32c77406b68f01797e4",
+      "source_image_sha256": "9f9d3542a2de58320e1c7722806607d89145f63bb2901d8267da13522848445f",
+      "proposed_name": "comet_temple_outer_event_broken_observatory_narrative_visible_01.png",
+      "assigned_name": "comet_temple_outer_event_broken_observatory_narrative_visible_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch01_complete/author_c"
+    },
+    {
+      "sample_id": "fixture_0034",
+      "current_version": "revision_01.json",
+      "current_sha256": "58953bd7e00e4f79e7c3ff6af6261b4457b851521aa237c7d5f56e300dcfb688",
+      "source_image_sha256": "774dd626d7fca5a2ca4aa0744505039794944d1150f46b9b878c480b5f160c2c",
+      "proposed_name": "comet_temple_center_broken_candlestick_event_three_choices_01.png",
+      "assigned_name": "comet_temple_center_broken_candlestick_event_three_choices_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch01_complete/author_d"
+    },
+    {
+      "sample_id": "fixture_0035",
+      "current_version": "revision_01.json",
+      "current_sha256": "82d65250839d687b1998a164f2391f182cdf4f096f0ee16b67b2031f7aaf26df",
+      "source_image_sha256": "cf434fdcd7a0a5991a38def38fc960a881f87aaacbf5c821cf9383824dbd9f4f",
+      "proposed_name": "comet_temple_center_area_courtyard_event_three_choices_01.png",
+      "assigned_name": "comet_temple_center_area_courtyard_event_three_choices_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch01_complete/author_e"
+    },
+    {
+      "sample_id": "fixture_0036",
+      "current_version": "revision_02.json",
+      "current_sha256": "c62c0432f298aa4dc2b3c20c4137ca99a6c883795a87bd78b2060251ca46737c",
+      "source_image_sha256": "a7a0fbbfbc9796fb9617cfe52c8bc6b95884658ebc70e0d12ab4b8234c051c58",
+      "proposed_name": "comet_temple_deep_event_abandoned_backpack_choices_visible_01.png",
+      "assigned_name": "comet_temple_deep_event_abandoned_backpack_choices_visible_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch01_complete/author_a"
+    },
+    {
+      "sample_id": "fixture_0037",
+      "current_version": "revision_01.json",
+      "current_sha256": "63775331a95029b9818ce0f962c435c720b47f969b1f3cd641527b3f84532005",
+      "source_image_sha256": "8d95b49f29a63b1e11df8da91b4a89fef7fa533adc78cc4026296bde0da0df7d",
+      "proposed_name": "comet_temple_deep_event_mimic_comfort_or_leave_choices_01.png",
+      "assigned_name": "comet_temple_deep_event_mimic_comfort_or_leave_choices_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch01_complete/author_b"
+    },
+    {
+      "sample_id": "fixture_0038",
+      "current_version": "revision_01.json",
+      "current_sha256": "4e407c42f62e5a7f864ecb12c7ad2ec1b1c0d6a9eb85278f7a8ec3726496a861",
+      "source_image_sha256": "60fb8340fae34c0a4678facdff83b910f67d877d7a5ef7141fe01be5d199f633",
+      "proposed_name": "comet_temple_deep_event_pond_two_choices_visible_01.png",
+      "assigned_name": "comet_temple_deep_event_pond_two_choices_visible_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch01_complete/author_c"
+    },
+    {
+      "sample_id": "fixture_0039",
+      "current_version": "revision_01.json",
+      "current_sha256": "8eb3da51492e9c8c16ca46668eb543fecddb0572ceabbcc3ab89acd58dd272e6",
+      "source_image_sha256": "4bb17b14bf2a50096fcf50d0b290ef550d3dd688d5bec2107ea3b528a5477be5",
+      "proposed_name": "comet_temple_outer_embedded_sword_event_three_choices_01.png",
+      "assigned_name": "comet_temple_outer_embedded_sword_event_three_choices_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch01_complete/author_d"
+    },
+    {
+      "sample_id": "fixture_0040",
+      "current_version": "revision_01.json",
+      "current_sha256": "3f5b613794e40b992070e671e7804a6c0bfeb99d5e5743c0f3e2ad054ebc2c68",
+      "source_image_sha256": "72ed0630e1a97cc89a5ee34a8b635effa50bd283ebdaad577d13a2631eed882e",
+      "proposed_name": "comet_temple_outer_area_ritual_robe_event_discard_loot_insufficient_01.png",
+      "assigned_name": "comet_temple_outer_area_ritual_robe_event_discard_loot_insufficient_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch01_complete/author_e"
+    },
+    {
+      "sample_id": "fixture_0041",
+      "current_version": "revision_02.json",
+      "current_sha256": "bce678ef441c88ce787a8f164398d8132311ebc1e4bf5fcca50f1f28c2620bc8",
+      "source_image_sha256": "d106f8b527ea52729aa492c6bb1a6065e3891f04c30f5f523efee66aac3906f1",
+      "proposed_name": "comet_temple_outer_event_ritual_cloth_discard_insufficient_loot_01.png",
+      "assigned_name": "comet_temple_outer_event_ritual_cloth_discard_insufficient_loot_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch01_complete/author_a"
+    },
+    {
+      "sample_id": "fixture_0042",
+      "current_version": "revision_01.json",
+      "current_sha256": "b3d48ee999ec79f5f971592f1c1328f9db2e8bccf05338c40f265a51ca49e118",
+      "source_image_sha256": "4d8aa92cdcb16e052864456ce2ac0855f9fe7c28be362d3f9b213711ef9208d1",
+      "proposed_name": "comet_temple_deep_event_passage_ranger_thief_mage_recruit_choices_01.png",
+      "assigned_name": "comet_temple_deep_event_passage_ranger_thief_mage_recruit_choices_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch01_complete/author_b"
+    },
+    {
+      "sample_id": "fixture_0043",
+      "current_version": "revision_01.json",
+      "current_sha256": "06cb9339c41396b441c66496ade75c2c78cc2f9470a9ccc598a8a2f4c57a7620",
+      "source_image_sha256": "800406bc9b1021dcc57fad3317cb68809bfc18e3f613bc102339019495c87f9e",
+      "proposed_name": "comet_temple_deep_event_wind_passage_adventurer_join_narrative_01.png",
+      "assigned_name": "comet_temple_deep_event_wind_passage_adventurer_join_narrative_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch01_complete/author_c"
+    },
+    {
+      "sample_id": "fixture_0044",
+      "current_version": "revision_01.json",
+      "current_sha256": "86fc6f4d6af4728b124057333de4dc158d4ff00b1ab95efd97413d8f7582e593",
+      "source_image_sha256": "5eb7c762fa64b294b27cf259b455469ad452c695d8a4eb4bd7f798fac85cb49b",
+      "proposed_name": "comet_temple_depths_embedded_sword_event_three_choices_01.png",
+      "assigned_name": "comet_temple_depths_embedded_sword_event_three_choices_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch01_complete/author_d"
+    },
+    {
+      "sample_id": "fixture_0045",
+      "current_version": "revision_01.json",
+      "current_sha256": "de161c596a566f40d0f0e4fc48f344870cf24540004d4c5860a2dcaa43874f2f",
+      "source_image_sha256": "923dbbd80f9137284a01f560ae04cb9cb349fa552a65ef9223201f78624d8b6d",
+      "proposed_name": "comet_temple_deep_area_story_ancient_sword_fragments_offering_text_01.png",
+      "assigned_name": "comet_temple_deep_area_story_ancient_sword_fragments_offering_text_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch01_complete/author_e"
+    },
+    {
+      "sample_id": "fixture_0046",
+      "current_version": "revision_02.json",
+      "current_sha256": "7ff62da93064f11254e2e3139863bf4dbcd34fea392c69e7648a209be7512c46",
+      "source_image_sha256": "cbc291a348331b0b6855b07d8811ef60352687d8ea1faa4b82ce836f891e58c0",
+      "proposed_name": "comet_temple_deep_event_mimic_comfort_or_leave_choices_01.png",
+      "assigned_name": "comet_temple_deep_event_mimic_comfort_or_leave_choices_02.png",
+      "variant_adjusted": true,
+      "author_agent": "/root/batch01_complete/author_a"
+    },
+    {
+      "sample_id": "fixture_0047",
+      "current_version": "revision_01.json",
+      "current_sha256": "f2b31131ea0f3b8abd2e08a95c28c358d0b3d28fab35fcb5172967d9ffc70c96",
+      "source_image_sha256": "491ce74a962afd1d3dc4a890e6a9547ed17da43653f976287cde12d11483a561",
+      "proposed_name": "comet_temple_deep_event_mimic_leave_narrative_visible_01.png",
+      "assigned_name": "comet_temple_deep_event_mimic_leave_narrative_visible_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch01_complete/author_b"
+    },
+    {
+      "sample_id": "fixture_0048",
+      "current_version": "revision_01.json",
+      "current_sha256": "292b6ad5f0e970e76486709087ef56694e8e3b33c854a4572e8cdc1109cfff90",
+      "source_image_sha256": "82a97c83f0be7f6d71ad643570fd9d09b7487203c7682ff9876efad16c5f4544",
+      "proposed_name": "comet_temple_deep_event_withered_courtyard_three_choices_01.png",
+      "assigned_name": "comet_temple_deep_event_withered_courtyard_three_choices_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch01_complete/author_c"
+    },
+    {
+      "sample_id": "fixture_0049",
+      "current_version": "revision_01.json",
+      "current_sha256": "b7e2ef30c18e06b3bc98e5809bf73c9bbe511100ebf034222c25b0b5487e41e1",
+      "source_image_sha256": "717fe8c8eb9669207977ef225b858a2bd4017cd727bf3e007958a32596846309",
+      "proposed_name": "comet_temple_depths_rest_event_all_heroes_hp_recovery_20_percent_text_01.png",
+      "assigned_name": "comet_temple_depths_rest_event_all_heroes_hp_recovery_20_percent_text_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch01_complete/author_d"
+    },
+    {
+      "sample_id": "fixture_0050",
+      "current_version": "revision_01.json",
+      "current_sha256": "b58ed25973d48911757123d4a38e502c59a922369e6de1fb52e91e0c7419a796",
+      "source_image_sha256": "3d587bfe14859816a3132c84f9fb7845d857cbe5c43fcc71a2335cfb674969e7",
+      "proposed_name": "comet_temple_deep_area_story_courtyard_fireflies_departure_text_01.png",
+      "assigned_name": "comet_temple_deep_area_story_courtyard_fireflies_departure_text_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch01_complete/author_e"
+    }
+  ]
+}

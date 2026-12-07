@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0036",
+  "reviewer_agent": "/root/batch_01_remed_rev_0036",
+  "reviewer": "/root/batch_01_remed_rev_0036",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T14:35:39Z",
+  "observation_path": "observation_remed_0036.json",
+  "observation_sha256": "832d0d9deab7d05341fc2e9311c51f0deb27b8327f1ae9e8dee650b2f2b60198",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_02.json",
+  "reviewed_proposal_sha256": "c62c0432f298aa4dc2b3c20c4137ca99a6c883795a87bd78b2060251ca46737c",
+  "proposal_sha256": "c62c0432f298aa4dc2b3c20c4137ca99a6c883795a87bd78b2060251ca46737c",
+  "source_image_sha256": "a7a0fbbfbc9796fb9617cfe52c8bc6b95884658ebc70e0d12ab4b8234c051c58",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "盲审观察记录确认：observation_remed_0036.json 中的 observation、visible_facts、uncertain 与 Phase 1 盲审输出逐字一致，source_image_sha256（a7a0fbbfbc9796fb9617cfe52c8bc6b95884658ebc70e0d12ab4b8234c051c58）与 revision_02.json 一致。",
+    "业务与页面：proposed_name 与 description_zh 准确识别页面为“彗星神殿：深层区域”的无主背包事件选择页，并准确概括两个选项（拿走补给品、收殓遗骸）。",
+    "文件名关键状态：comet_temple_deep_event_abandoned_backpack_choices_visible_01.png 准确覆盖区域、事件主题与双选项可见状态，命名清晰规范。",
+    "事实边界：核心可见文本与选项效果（英雄6、战利品10、生命值降低25%并获得探险家指南针、经验+100）均符合画面事实，未虚构弹窗或隐藏状态；仅存在两处不影响判定的轻微细节差异——页标题原文标点为“彗星神殿：深层区域”（草案作“·”），以及将插画前景长条/卷状物直接表述为“卷起的地图”略带结合剧情文案的推断。",
+    "文件及标注对应：sample_id（fixture_0036）、source_image_sha256、proposed_name、description_zh 及各项标注与原图完全对应且自洽。"
+  ],
+  "issues": [],
+  "suggested_changes": "无需返工；若后续顺带润色，可将 visible_facts 中的“彗星神殿·深层区域”改为原文“彗星神殿：深层区域”，并将“卷起的地图”表述调整为更严格贴合像素的外观描述（如“缠带短棍/卷状物”）。"
+}

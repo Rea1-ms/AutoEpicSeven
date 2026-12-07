@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0175",
+  "reviewer_agent": "/root/batch_04_remed_rev_0175",
+  "reviewer": "/root/batch_04_remed_rev_0175",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T02:58:37Z",
+  "observation_path": "observation_remed_0175.json",
+  "observation_sha256": "b92d24ebee9243908fe83fead1a46310b89ac380367c40cc46b50214225f1be2",
+  "observation_confirmed": true,
+  "previous_review_path": "review_remed_0175.json",
+  "previous_review_sha256": "b8e44344638862fe60a32448ea9498f2f2a2337891f63a0c0e59a7d5dc6d8774",
+  "reviewed_file": "revision_04.json",
+  "reviewed_revision_sha256": "598aeb90fcb7bdb6a0f81035d7e6761a506320f53a1c5d14204921fd0dc8e6c2",
+  "proposal_sha256": "598aeb90fcb7bdb6a0f81035d7e6761a506320f53a1c5d14204921fd0dc8e6c2",
+  "source_image_sha256": "5aec204de17b58efd49655b9be2f34c303981fd348c31918338bcd2302733343",
+  "verdict": "accept",
+  "decision": "accept",
+  "issue_closed": true,
+  "issue_status": "closed",
+  "findings": [
+    "已对照 Phase 1 盲视观察与 review_remed_0175.json 的全部问题逐项核验 revision_04.json，所有问题均已关闭。",
+    "[业务与页面] proposed_name 收敛为 comet_temple_outer_area_map_blue_halo_and_indicator_node_01.png，严格依据画面可见标题“彗星神殿：外围区域”与节点地图页面命名，并将原草案中画面未显示的玩法前缀移入 uncertain 说明。",
+    "[文件名关键状态] 文件名中的 blue_halo_and_indicator_node 与 description_zh 准确覆盖了第 3 列上方蓝色发光光环节点与第 4 列右侧带发光倒三角指示标的高亮节点，且未越界断言未证实的交互状态。",
+    "[事实边界] 已修正原草案“各问号节点”的复数误差，准确写明第 2 列第 2 行仅有 1 个暗色“?”节点；清晰区分了宝箱、怪物双剑、问号、天平、交叉双剑及第 4 列特殊/首领样式节点，并完整补充了金色发光虚线通路与右上角/左下角可见数值。",
+    "[文件及标注对应] proposed_name、description_zh、visible_facts 与 uncertain 四者高度一致，无遗漏或矛盾。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

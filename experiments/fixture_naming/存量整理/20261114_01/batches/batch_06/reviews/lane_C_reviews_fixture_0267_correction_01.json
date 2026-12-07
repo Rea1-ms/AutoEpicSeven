@@ -1,0 +1,21 @@
+{
+  "reviewer": "lane_C",
+  "reviewer_agent": "/root/fixture_0155_author_retry2",
+  "sample_id": "fixture_0267",
+  "reviewed_proposal": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\experiments\\fixture_naming\\存量整理\\20261114_01\\batches\\batch_06\\workers\\fixture_0267\\proposal.json",
+  "reviewed_proposal_sha256": "654c0b5c9c804bbc15c25d26da3698a9f94c9eff657164d2a759900a48aadca9",
+  "correction_reason": "此前复核漏检专名错字，本记录更正此前通过结论，旧记录保留。",
+  "scores": {
+    "page_accuracy": 4,
+    "object_accuracy": 4,
+    "state_accuracy": 5,
+    "fact_boundary": 4,
+    "format": 5,
+    "overall": 4
+  },
+  "issues": [
+    "description_zh 将专名“艾莲西雅”写成“艾莲西亚”，应修正错字。",
+    "visible_facts 所引标题将“名助手艾莲西雅的事件手册”写成“名助手艾莲西亚的事件手册”，与原图不符。"
+  ],
+  "decision": "revise"
+}

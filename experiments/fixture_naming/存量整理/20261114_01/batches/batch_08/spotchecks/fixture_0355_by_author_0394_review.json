@@ -1,0 +1,17 @@
+{
+  "sample_id": "fixture_0355",
+  "reviewer_agent": "/root/author_0394",
+  "image_sha256": "0c4d780a673e674d50448af32671f62564ad8b19a883bb15400efb9f8b230133",
+  "observation_sha256": "66cd704b99690881f3fffdf86be9edddbe963d9ae5ceb7d15365e826d74b3e63",
+  "proposal_sha256": "d62771ef85b54a1c8ded94912bfcbb39c671726d08fd871a2d3edaf1db8bb688",
+  "freeze_sha256": "31c531042198e6ebaa613b68324d99872dc879f127724577fd30658616eb5b7b",
+  "plan_sha256": "fd475c4ba9e11720b3caca57e3f4ab504294b959acb0b68848551a2f30ba4a50",
+  "decision": "needs_revision",
+  "issues": [
+    "稿件 page 和 description_zh 将背景称为“故事画面”，但当前画面仅能确认跳过故事的确认弹窗，背景内容不可辨认；建议改为“跳过故事确认弹窗”并避免推断背景页面。"
+  ],
+  "notes": [
+    "弹窗文字、取消及确认按钮与画面相符。",
+    "图片副本及同名标注的冻结校验值与清单一致。"
+  ]
+}

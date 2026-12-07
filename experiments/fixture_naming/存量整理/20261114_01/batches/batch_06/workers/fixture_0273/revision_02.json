@@ -1,0 +1,24 @@
+{
+  "sample_id": "fixture_0273",
+  "proposed_name": "event_collect_carrots_acquisition_rules_popup_01.png",
+  "description_zh": "一起收集胡萝卜活动页面的规则弹窗，显示胡萝卜获得规则。",
+  "visible_facts": [
+    "弹窗标题为“活动规则”，正文标题为“[胡萝卜]获得规则”。",
+    "消耗1点行动力获得1个胡萝卜，购买货币时的消耗除外。",
+    "畅玩世界竞技场1次获得120个，畅玩竞技场1次获得70个，消耗1点光谱核心获得160个。",
+    "底部显示“点击关闭”和向下箭头。",
+    "背景为“一起收集胡萝卜”页面，画面处于暗化遮罩下。"
+  ],
+  "uncertain": [
+    "无法确认规则文本是否包含其他未显示的获取途径。"
+  ],
+  "confidence": 0.99,
+  "author_agent": "/root/batch_06_legacy_author_0273",
+  "revision_author_agent": "/root/batch_06_fmt_normalizer_0273",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-07T00:33:17Z",
+  "source_image_sha256": "0b4ec2e520b9e1fc2a83a87daeb1c64a0b2ef89d67a3d35f94eb5da112cf7025",
+  "previous_proposal_sha256": "843377fa514d42103b998ffbcefa7f97750392c062cf60d1c963ed00e47801c3",
+  "normalization_note": "Preserved original bytes untouched; normalized UTF-8 no-BOM LF+trailing-LF and required hash/schema fields for independent content re-review.",
+  "status": "待互审"
+}

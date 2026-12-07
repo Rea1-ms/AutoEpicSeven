@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0268",
+  "reviewer_agent": "/root/batch_06_remed_rev_0268",
+  "reviewer": "/root/batch_06_remed_rev_0268",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T00:39:22Z",
+  "observation_path": "observation_remed_0268.json",
+  "observation_sha256": "a41da38f44038bf9abbddfd251e5f997920f0ea173d588bb1884d9b923c3a700",
+  "observation_confirmed": true,
+  "previous_review_path": "review_remed_0268.json",
+  "previous_review_sha256": "9f5ea4878bf87e848a669158a9a1585bec575c9f7eac605fb57f17c2f6293a52",
+  "reviewed_file": "revision_03.json",
+  "reviewed_revision_sha256": "7ec3fee1f6ab0b13e4af97f37b45eaef8a8d102d571835a85bf93fac4933c273",
+  "proposal_sha256": "7ec3fee1f6ab0b13e4af97f37b45eaef8a8d102d571835a85bf93fac4933c273",
+  "source_image_sha256": "a98d291517fe616f89b9d02d2a5ec8510ebc9d69d685fd92312d812c3705240b",
+  "verdict": "accept",
+  "decision": "accept",
+  "issue_closed": true,
+  "issue_status": "closed",
+  "findings": [
+    "proposed_name 已修正为 alencia_handbook_achievement_list_no_claimable_01.png，移除误导性的 chapter3 限定词，准确体现活动统一成就奖励列表及当前视野无可领取项的关键状态。",
+    "description_zh 已修正为“名助手艾莲西雅的事件手册成就奖励列表（进行中与已完成状态，当前视野无可领取项）”，与实际页面归属及混合条目状态一致。",
+    "visible_facts 已逐项补充并校正：准确区分前2条“进行中”的第3章任务与下方3条置灰已完成任务（含每日成就无数量数字、第1章两条分别标注数量5与3、右侧均为灰色圆角白色对勾、视野内无“领取”按钮），并补全左下角纯黑遮挡块事实。",
+    "uncertain 已明确标注视野外列表内容与左下角遮挡区域不可确认，严守事实边界；sample_id、source_image_sha256 及 previous_proposal_sha256 均对应无误。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

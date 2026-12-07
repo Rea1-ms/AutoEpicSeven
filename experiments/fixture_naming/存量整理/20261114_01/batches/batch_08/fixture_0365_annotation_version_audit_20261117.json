@@ -1,0 +1,22 @@
+{
+  "operator": "/root/audit_batch08",
+  "created_at_utc": "2026-11-16T16:55:18.038Z",
+  "sample_id": "fixture_0365",
+  "hashes": {
+    "input": "87987c67602e9394282be33c38945e77e3c6f02abef4aad007f73b3b05972aad",
+    "image": "87987c67602e9394282be33c38945e77e3c6f02abef4aad007f73b3b05972aad",
+    "original": "92dcdf9cb5a2a1c3ec9f2dcd060ee1a1c4b5fd6ff41576422af8870cec666e14",
+    "revision": "28351aa294e4074de0d09a8bd973c6e7ddfead0b9e6e86ebfffdd100275c4784",
+    "annotation": "28351aa294e4074de0d09a8bd973c6e7ddfead0b9e6e86ebfffdd100275c4784",
+    "revision_record": "e7c2f6548d5c9ce3a5ff6da8379c2b2e12f90484a7a4db69f701ce8d6c2b9d06"
+  },
+  "checks": {
+    "input_image_byte_equal": true,
+    "original_crlf_to_lf_equals_revision": true,
+    "annotation_equals_revision": true,
+    "annotation_values_equal_original": true,
+    "record_binds_original_and_revision": true,
+    "annotation_format_valid": true
+  },
+  "note": "Existing files preserved; comparison does not establish a new review binding."
+}

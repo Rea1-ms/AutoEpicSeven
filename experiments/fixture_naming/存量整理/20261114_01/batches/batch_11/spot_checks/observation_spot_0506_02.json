@@ -1,0 +1,26 @@
+{
+  "sample_id": "fixture_0506",
+  "observer": "/root/spot_batch_11_0506_02",
+  "reviewer_agent": "/root/spot_batch_11_0506_02",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T04:48:59Z",
+  "image_sha256": "ab5562c5f0bc645a224fcc95afaae5a10ba55e294fc433089517b62d5e0f187c",
+  "source_image_sha256": "ab5562c5f0bc645a224fcc95afaae5a10ba55e294fc433089517b62d5e0f187c",
+  "observation": "横屏深色模式的英文版 Google Play 商店应用详情页（Epic Seven），页面左侧显示应用标题、评分下载量信息以及“Update”和“Uninstall”两个按钮（表明应用已安装且显示更新按钮），右侧滚动/展开显示“App support”与“About the developer”区域，底部为 Google Play 导航栏，左下角有一小块黑色矩形遮挡了“Games”图标下缘。",
+  "visible_facts": [
+    "Android 横屏界面，深色主题，界面语言为英文。",
+    "顶部系统状态栏左上角显示时间“7:46”，右上角显示 Wi-Fi、信号及电池图标。",
+    "应用顶栏左侧为返回箭头与“Google Play”标题，右侧为竖排三点菜单图标。",
+    "主区域左栏上方依次显示蓝色开发商名“Smilegate, Inc.”与白色大标题“Epic Seven”。",
+    "左栏中部左侧为 Epic Seven 应用图标，右侧依次显示“4.6 ★ / 40K reviews”、“10M+ / Downloads”、“16+ / Rated for 16+”。",
+    "左栏操作按钮区并排显示两个胶囊形按钮：左侧浅蓝色填充主按钮“Update”，右侧深色描边按钮“Uninstall”。",
+    "按钮下方显示“Contains ads • In-app purchases”，其下方带彩色菱形图标及文字“Get items in this app or game with Play Points”。",
+    "主区域右栏显示“App support”区块，包含“Website”、“Email（Help_epic7@smilegate.com）”、“Privacy policy”；下方显示“About the developer”及“Smilegate, Inc.”。",
+    "底部导航栏从左到右包含 6 个标签：“Games”、“Apps”、“Search”、“Books”、“You”、“Kids”，其中左下角存在一小块纯黑矩形遮挡“Games”图标底部。"
+  ],
+  "uncertain": [
+    "未显示当前已安装版本号、待更新版本号或更新包大小，无法确认具体版本差异。",
+    "未显示登录的 Google 账号及商店所属地区/服务器信息。",
+    "左下角覆盖在“Games”图标下方的纯黑色小矩形无法确定是打码遮挡还是模拟器/截屏渲染异常。"
+  ]
+}

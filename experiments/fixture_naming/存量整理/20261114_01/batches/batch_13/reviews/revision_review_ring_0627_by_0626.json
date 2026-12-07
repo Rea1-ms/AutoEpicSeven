@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0627",
+  "reviewer_agent": "/root/batch_13_wf_author_0626",
+  "reviewer": "/root/batch_13_wf_author_0626",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T06:35:07Z",
+  "observation_path": "observation_ring_0627_by_0626.json",
+  "observation_sha256": "c7c0fb688a817c8afd4454664637c2859ef752985d75e636a987236a5dcbeb76",
+  "observation_confirmed": true,
+  "previous_review_path": "review_ring_0627_by_0626.json",
+  "previous_review_sha256": "6e3ba453cf95bca45656cce937b6a7dd9f8af2e8a05cf83ea5a1ec56a3936eb0",
+  "reviewed_file": "revision_01.json",
+  "reviewed_revision_sha256": "cdb4d3ff1cea9620f0a4e1966e5f522e875ffa6d042bd45199b26b606e54d33f",
+  "proposal_sha256": "cdb4d3ff1cea9620f0a4e1966e5f522e875ffa6d042bd45199b26b606e54d33f",
+  "source_image_sha256": "6a02a9c2cc7b448aa029454382f5a2d5e341ea951f9272e79eea39e18652130a",
+  "verdict": "accept",
+  "decision": "accept",
+  "issue_closed": true,
+  "issue_status": "closed",
+  "findings": [
+    "已核对 revision_01.json，source_image_sha256 与盲看记录一致，proposed_name 保持为 battle_screen_ally_turn_skill1_selected_01.png，符合业务页面与关键状态命名规范。",
+    "原评审问题 1 已闭环：description_zh、visible_facts 与 uncertain 均已准确补充战场右侧共可见 6 名鼠型敌方单位（5 名头顶带红色编号 2 至 6 与 80 级绿色血条，最右侧另有 1 名无头顶编号与血条的红巾鼠型敌人），并与顶部状态栏对应关系的不确定项保持一致。",
+    "原评审问题 2 已闭环：uncertain 中已将“持续 1 回合的蓝色增益图标”修订为“标有数字 1 的蓝色增益图标（数字代表回合数或层数及具体效果文字）”，严格守住单帧事实边界。",
+    "四项评审标准（业务与页面、文件名关键状态、事实边界、文件及标注对应）均已满足，无剩余问题。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

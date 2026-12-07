@@ -1,0 +1,13 @@
+{
+  "sample_id": "fixture_0291",
+  "reviewer_agent": "/root/blind_0291",
+  "recorded_by": "/root, transcribed from reviewer after sandbox write denial",
+  "image_sha256": "55a5d1faad8f27738f44f794b87cf514cd10114555871635f64a2485543ff742",
+  "proposal_path": "batches/batch_06/workers/fixture_0291/proposal.json",
+  "proposal_sha256": "f200b3a23dcc7f7dffafd5cfe5f7ac461670cf802455d3aacd2ba668f1087a49",
+  "independent_observation_path": "fixture_0291_independent_20261127.txt",
+  "independent_observation_sha256": "f2a3a023b4a40f55d3869669aa0711efc9256dc59c103e7a7e95e2ec04113719",
+  "decision": "accept",
+  "differences": [],
+  "reason": "整图显示德朗商店、觉醒的灵药购买栏 1/1 和多项商品售罄，与提案一致；available 仅指显示购买按钮及剩余数量，不推断实际购买成功。历史文件名为 legacy-huche-shop-sold-out-bottom.png，历史名称不改变画面所示页面身份。"
+}

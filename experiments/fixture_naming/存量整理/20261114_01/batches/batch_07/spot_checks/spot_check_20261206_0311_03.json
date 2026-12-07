@@ -1,0 +1,27 @@
+{
+  "sample_id": "fixture_0311",
+  "reviewer_agent": "/root/spot_batch_07_20261206_0311_03",
+  "reviewer": "/root/spot_batch_07_20261206_0311_03",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T11:59:56Z",
+  "observation_path": "observation_spot_20261206_0311_03.json",
+  "observation_sha256": "300dea8dfa544ba01538ceba34d612d980434aa74970efb50caaf8f019c4b389",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "6cfc8753ffb505b317890f049617e7e84cf7a9e82fa072c1334ae3de5739b462",
+  "proposal_sha256": "6cfc8753ffb505b317890f049617e7e84cf7a9e82fa072c1334ae3de5739b462",
+  "source_image_sha256": "fb42dc3fe27da8709430b98e88fec6adbd9a6547224a6ced2e02a4628cdcea32",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "盲审观察记录 observation_spot_20261206_0311_03.json 与 Phase 1 原始观察逐字一致，sample_id（fixture_0311）及 source_image_sha256（fb42dc3fe27da8709430b98e88fec6adbd9a6547224a6ced2e02a4628cdcea32）均与提案一致。",
+    "业务与页面判断准确：正确识别为“欧勒毕斯指南”下的“三姐妹日记”页签及每日任务列表（圣约召唤、使用行动力Ⅱ/Ⅲ）。",
+    "事实边界把控良好：visible_facts 准确记录了 160 点数、6 个里程碑宝箱及橙点、三条任务的满进度与右侧勾号以及顶部截断的 5/5 条目，uncertain 项克制合理，无过度推断。",
+    "文件及标注对应准确：sample_id 与图片哈希对应无误，提案内字段均指向同一截图。"
+  ],
+  "issues": [
+    "文件名关键状态不完整且不够精确：proposed_name（orbis_guide_three_sisters_diary_daily_summon_and_energy_progress_full_01.png）遗漏了画面顶部最核心的可交互状态——进度 160 且 10/20/30/50/80/100 共 6 个里程碑宝箱均带橙点（未领取）；同时仅用 progress_full 描述任务，未体现可见任务右侧按钮均为灰色对勾（已完成/已领）这一关键按钮状态，容易与“进度满但未领任务奖励”混淆。",
+    "description_zh（“欧勒毕斯指南的三姐妹日记页面，可见每日圣约召唤及使用行动力任务进度已满。”）同样遗漏了顶部 160 点数与 6 个带橙点的里程碑宝箱，以及任务右侧已显示勾号的状态，未能与 visible_facts 中的关键状态保持一致。"
+  ],
+  "suggested_changes": "建议在 proposed_name 中补充顶部宝箱带橙点/待领及任务已勾选的状态，例如改为 `orbis_guide_three_sisters_diary_chests_claimable_tasks_checked_01.png` 或 `orbis_guide_three_sisters_diary_milestone_chests_dot_daily_tasks_checked_01.png`；同时更新 description_zh，明确写出“顶部进度160且6个里程碑宝箱均带橙点，下方可见的每日圣约召唤及使用行动力Ⅱ/Ⅲ任务进度已满且右侧显示勾号”。"
+}

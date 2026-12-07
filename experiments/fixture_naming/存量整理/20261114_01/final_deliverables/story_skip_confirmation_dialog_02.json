@@ -1,0 +1,24 @@
+{
+  "sample_id": "fixture_0414",
+  "batch_id": "batch_09",
+  "proposed_name": "story_skip_confirmation_dialog_01.png",
+  "final_assigned_name": "story_skip_confirmation_dialog_02.png",
+  "variant_adjusted": true,
+  "description_zh": "故事画面上显示跳过故事的确认弹窗，提供取消和确认按钮。",
+  "visible_facts": [
+    "弹窗文字为“确定要跳过故事吗？”",
+    "下方有“取消”和“确认”按钮",
+    "右上角显示“跳过”",
+    "背景可见昏暗的雪地和人物身影"
+  ],
+  "uncertain": [
+    "无法仅凭画面确定故事所属章节或后续操作结果"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "2437a08d2283c7015c806df4a73b575efa69dcbe37b00b2984a59cf7e79fded5",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261019-202152-519.png"
+  ],
+  "current_draft_path": "batches/batch_09/workers/fixture_0414/proposal.json",
+  "current_draft_sha256": "96c39cf211e5d885521baf1199afcc9f7fe8673254ad9d27afe0a2d6d4853f85"
+}

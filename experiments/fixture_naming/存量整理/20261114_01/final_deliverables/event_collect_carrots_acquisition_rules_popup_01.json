@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0273",
+  "batch_id": "batch_06",
+  "proposed_name": "event_collect_carrots_acquisition_rules_popup_01.png",
+  "final_assigned_name": "event_collect_carrots_acquisition_rules_popup_01.png",
+  "variant_adjusted": false,
+  "description_zh": "一起收集胡萝卜活动页面的规则弹窗，显示胡萝卜获得规则。",
+  "visible_facts": [
+    "弹窗标题为“活动规则”，正文标题为“【胡萝卜获得规则】”。",
+    "消耗1点行动力获得1个胡萝卜，购买货币时的消耗除外。",
+    "畅玩世界竞技场1次获得120个，畅玩竞技场1次获得70个，消耗1点光谱核心获得160个。",
+    "底部显示“点击关闭”和向下箭头。",
+    "背景为“一起收集胡萝卜”页面，画面处于暗化遮罩下。"
+  ],
+  "uncertain": [
+    "无法确认规则文本是否包含其他未显示的获取途径。"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "0b4ec2e520b9e1fc2a83a87daeb1c64a0b2ef89d67a3d35f94eb5da112cf7025",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\carrot_reward_2026_11_12\\e7-activity-1112-2.png"
+  ],
+  "current_draft_path": "batches/batch_06/workers/fixture_0273/revision_03.json",
+  "current_draft_sha256": "0cc989ea1a7a151e1821dd1c44f013d04f3cdc5f6d919a82d3900afb220054b2"
+}

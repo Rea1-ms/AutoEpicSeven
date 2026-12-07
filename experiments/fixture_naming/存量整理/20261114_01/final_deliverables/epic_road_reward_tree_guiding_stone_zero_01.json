@@ -1,0 +1,26 @@
+{
+  "sample_id": "fixture_0326",
+  "batch_id": "batch_07",
+  "proposed_name": "epic_road_reward_tree_guiding_stone_zero_01.png",
+  "final_assigned_name": "epic_road_reward_tree_guiding_stone_zero_01.png",
+  "variant_adjusted": false,
+  "description_zh": "史诗之路奖励树页面，微光指引石数量为 0，当前显示多项奖励及对应消耗。",
+  "visible_facts": [
+    "左侧选中“史诗之路”，页面展示分支相连的奖励格。",
+    "微光指引石数量显示为 0。",
+    "画面中的奖励格标有 20、30、40 和 200 等消耗数值；右侧四个奖励各显示 200。",
+    "下方显示“任务”按钮。"
+  ],
+  "uncertain": [
+    "奖励图标的具体名称及领取状态无法仅凭该画面确认。",
+    "无法判断数量为 0 的原因或此前操作。",
+    "服务器、采集时间及测试用途无法从画面确认。"
+  ],
+  "confidence": "高",
+  "source_image_sha256": "40f20c4c415c7e35cb2a0835e50f5e3c00af7fbe14a7a4f43abbde476734eb73",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\october_2026_10_29\\MuMu-20261029-213319-743.png"
+  ],
+  "current_draft_path": "batches/batch_07/workers/fixture_0326/proposal_revision_01.json",
+  "current_draft_sha256": "d783bc788a5ec6accdcecaa105e082a4d387eaff6add5fb7da5cbf53760fada4"
+}

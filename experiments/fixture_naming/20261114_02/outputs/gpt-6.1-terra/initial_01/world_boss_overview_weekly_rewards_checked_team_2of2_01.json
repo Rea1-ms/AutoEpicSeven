@@ -1,0 +1,16 @@
+{
+  "sample_id": "sample_01",
+  "proposed_name": "world_boss_overview_weekly_rewards_checked_team_2of2_01.png",
+  "description_zh": "世界首领战总览，周贡献奖励图标带勾，选择队伍显示2/2。",
+  "visible_facts": [
+    "首领名称为行星捕食者卡尔卡顿",
+    "周贡献度为53,290,952",
+    "两个奖励图标带绿色勾",
+    "选择队伍显示2/2"
+  ],
+  "uncertain": [
+    "勾的具体含义",
+    "遮挡区域内容"
+  ],
+  "confidence": 0.98
+}

@@ -1,0 +1,22 @@
+{
+  "sample_id": "fixture_0247",
+  "proposed_name": "steel_workshop_substat_comparison_left_26_right_32_01.png",
+  "description_zh": "钢铁工坊副能力值对比界面，左侧装备分数26，右侧分数32，保留与替换按钮可见。",
+  "visible_facts": [
+    "页面标题为钢铁工坊，右侧显示选择副能力值。",
+    "左右主能力值均为效果命中12%。",
+    "左侧副能力值为攻击力38、速度4、攻击力6%、防御力33，四行旁均显示开放的锁图标，装备分数26。",
+    "右侧副能力值为攻击力7%、防御力8%、暴击率5%、生命值5%，装备分数32。",
+    "保留和替换按钮可见，变更副能力值显示20，确定制作装备按钮呈暗色。",
+    "持有点数为91463。"
+  ],
+  "uncertain": [
+    "按钮是否可操作及实际操作后的结果。",
+    "服务器、语言之外的来源和采集时间。"
+  ],
+  "confidence": 0.94,
+  "author": "/root/author_0247",
+  "source_image_sha256": "6ccc6d4c837968103750ca2da3c7b394c8637387d5a72ae5e8fe3c0df9fdf145",
+  "status": "待复核",
+  "revision_author_agent": "/root/author_0247"
+}

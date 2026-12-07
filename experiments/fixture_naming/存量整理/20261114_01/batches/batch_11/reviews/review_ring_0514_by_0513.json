@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0514",
+  "reviewer_agent": "/root/batch_11_wf_author_0513",
+  "reviewer": "/root/batch_11_wf_author_0513",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-05T17:10:11Z",
+  "observation_path": "observation_ring_0514_by_0513.json",
+  "observation_sha256": "4dddc4a495c84e6782f91cff8c9b179e8c03e6df61a0c3c40676a4460de64ac9",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "f5c34d164a879972ba66599ab2ed6c59f2a3084ea1aea0f4890cec73ff93a379",
+  "proposal_sha256": "f5c34d164a879972ba66599ab2ed6c59f2a3084ea1aea0f4890cec73ff93a379",
+  "source_image_sha256": "45be8a7edba4385dcd9b64f6211bc18f86a5e1f153c826dc0ef54aedda629482",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对保存的盲审观察文件 observation_ring_0514_by_0513.json，observation、visible_facts 与 uncertain 均与本人 Phase 1 输出逐字一致。",
+    "业务与页面：提案 launch_title_downloading_resources_01.png 及中文描述准确对应《第七史诗》启动/标题界面。",
+    "文件名关键状态：downloading_resources 精准概括画面核心可见状态（“正在下载资源”、进度条 0MB/514MB 及 0%），且严格符合 lowercase_snake_case_01.png 规范。",
+    "事实边界：visible_facts 仅陈述单帧可见信息（标志、角色背景、正在下载资源、0MB/514MB、0%、版权信息、左下角黑色遮挡），无越界推断；uncertain 合理列出遮挡区域、网络/推进状态及未显示的服务器/版本/账号状态。",
+    "文件及标注对应：sample_id 为 fixture_0514，source_image_sha256 (45be8a7edba4385dcd9b64f6211bc18f86a5e1f153c826dc0ef54aedda629482) 与盲审观察记录完全一致。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

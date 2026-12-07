@@ -1,0 +1,31 @@
+{
+  "sample_id": "fixture_0004",
+  "reviewer_agent": "/root/batch_01_remed_rev_0004",
+  "reviewer": "/root/batch_01_remed_rev_0004",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T14:24:46Z",
+  "observation_path": "observation_remed_0004.json",
+  "observation_sha256": "1503bc588d7bd86879c7dae55aa3bc728350103ce42deae24cef2339dbf3ee49",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_03.json",
+  "reviewed_proposal_sha256": "96535b794e3f51a34b81845d188009d210603586dd70bfb11bbf86463614482d",
+  "proposal_sha256": "96535b794e3f51a34b81845d188009d210603586dd70bfb11bbf86463614482d",
+  "source_image_sha256": "a8d8473665fbc19e1b371836ce6203cd5c62d72d466507f87b4d4065958a9b26",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "已核对 observation_remed_0004.json，observation、visible_facts、uncertain 与 Phase 1 盲审记录逐字一致。",
+    "已核对 revision_03.json 的 sample_id（fixture_0004）及 source_image_sha256（a8d8473665fbc19e1b371836ce6203cd5c62d72d466507f87b4d4065958a9b26），与盲审记录及目标图片一致。",
+    "【业务与页面】草案识别出“竞技场”及“快速对战”，但遗漏了最核心的“NPC对战”业务属性（画面明确显示“萝菲之梦 [N]”、“NPC对战奖励 10”、“该对战不会对连胜造成影响。”），且将右侧己方英雄编队选择列表误判为“对手列表”。",
+    "【文件名关键状态】proposed_name（arena_team_02_battle_preview_quick_match_01.png）未体现“NPC对战”这一关键业务类型，且对页面功能的概括（battle_preview）弱化了战前编队/出战准备状态。",
+    "【事实边界】草案存在明显事实错误（把右侧带黄色“+”加号与锁定图标的己方英雄列表说成“对手列表”及“对手条目”），另有一处文案摘录偏差（画面为“本日快速对战剩余次数”，草案写为“今日快速对战剩余次数”），且缺少“NPC对战奖励”、“萝菲之梦”、“1/9 快速对战”按钮、旗帜数“9/5”及玩家名黑色遮挡等关键可见事实。",
+    "【文件及标注对应】元数据哈希对应正确，但 description_zh、visible_facts、uncertain 与图片实际内容存在偏差，0.98 的置信度偏高。"
+  ],
+  "issues": [
+    "事实错误：visible_facts 称“右侧有对手列表及角色信息”，uncertain 称“右侧部分对手条目和数值被画面边缘截断”；实际右侧是己方英雄编队选择列表（顶部为“能力值”与“搜索”，选中项“蕾诺娅”带黄色“+”上阵按钮，角色带锁头与强化等级标识），并非对手列表。",
+    "关键业务缺失：proposed_name、description_zh 与 visible_facts 均遗漏了“NPC对战”属性（画面可见“萝菲之梦”及“N”标识、“NPC对战奖励 10”、“该对战不会对连胜造成影响。”）。",
+    "文案不准确：画面底部原文为“本日快速对战剩余次数 9/10”，草案误写为“今日快速对战剩余次数9/10”。",
+    "关键状态与可见事实不完整：未记录底部主操作按钮“1/9 快速对战”及右侧白色闪电切换按钮、顶部竞技场旗帜“9/5”、以及“S.Rank.20”下方存在黑色遮挡条等重要画面事实。"
+  ],
+  "suggested_changes": "1. 修正文件名（proposed_name）：体现竞技场 NPC 对战战前编队与快速对战状态，例如 `arena_npc_battle_prep_quick_battle_01.png`（或按项目命名规范调整 `npc` 与 `quick_battle` / `team_setup` 词段）。\n2. 修正 description_zh：明确说明这是“竞技场 NPC 对战（萝菲之梦）战前编队页面，当前选中竞技场2队且已开启/显示快速对战入口”。\n3. 修正 visible_facts：\n   - 删除“右侧有对手列表及角色信息”，更正为“右侧为己方英雄选择列表（含能力值筛选、搜索框，当前高亮选中‘蕾诺娅’并显示黄色‘+’上阵按钮）”；\n   - 将“今日快速对战剩余次数9/10”更正为原文“本日快速对战剩余次数 9/10”；\n   - 补充“对手信息显示‘萝菲之梦’与方形‘N’标识及‘NPC对战奖励 10’”、“底部提示‘该对战不会对连胜造成影响。’”、“底部操作按钮显示‘1/9 快速对战’且右侧有白底闪电图标按钮”、“顶部显示竞技场旗帜 9/5”以及“‘S.Rank.20’下方玩家名被黑色矩形遮挡”。\n4. 修正 uncertain：删除“对手条目”误述，改为如实记录未显示的画面信息（例如“S.Rank.20”下方被黑条遮挡的玩家名称、上阵角色未显示文本名称及部分职业图标被特效遮挡、方形“N”与闪电图标无文字说明等）。"
+}

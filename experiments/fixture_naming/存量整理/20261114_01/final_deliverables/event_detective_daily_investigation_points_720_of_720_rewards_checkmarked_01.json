@@ -1,0 +1,27 @@
+{
+  "sample_id": "fixture_0322",
+  "batch_id": "batch_07",
+  "proposed_name": "event_detective_daily_investigation_points_720_of_720_rewards_checkmarked_01.png",
+  "final_assigned_name": "event_detective_daily_investigation_points_720_of_720_rewards_checkmarked_01.png",
+  "variant_adjusted": false,
+  "description_zh": "活动中“名侦探的每日搜查”页面，今日获得点数为 720/720，四档奖励均显示勾号。",
+  "visible_facts": [
+    "左侧活动菜单选中“名侦探的每日搜查”。",
+    "今日获得点数显示 720/720。",
+    "奖励档位分别显示 180、360、540、720，每档奖励图标和下方区域均显示勾号。",
+    "右上角显示剩余 20 天 14 小时 20 分。"
+  ],
+  "uncertain": [
+    "奖励图标的具体物品名称。",
+    "勾号出现的操作过程及采集时间。",
+    "服务器信息。"
+  ],
+  "confidence": 0.96,
+  "source_image_sha256": "a6a23111112cc5cfeb0e61bde5b0ffa871db570ee5de81e60e72e0277069d900",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\october_2026_10_29\\MuMu-20261029-203908-514.png",
+    "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\october_events_20261029\\203908-514.png"
+  ],
+  "current_draft_path": "batches/batch_07/workers/fixture_0322/proposal.json",
+  "current_draft_sha256": "b1c00fc321a0bdba1db3b89e951b85391cd952ea1e72e9d6cdcd420142105e49"
+}

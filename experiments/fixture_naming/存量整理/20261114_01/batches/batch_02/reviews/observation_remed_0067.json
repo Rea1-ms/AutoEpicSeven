@@ -1,0 +1,27 @@
+{
+  "sample_id": "fixture_0067",
+  "observer": "/root/batch_02_remed_rev_0067",
+  "reviewer_agent": "/root/batch_02_remed_rev_0067",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T01:55:49Z",
+  "image_sha256": "8acbcd751b44031570ed754ca418366f44ef2456f56813213a2a095ea360cf71",
+  "source_image_sha256": "8acbcd751b44031570ed754ca418366f44ef2456f56813213a2a095ea360cf71",
+  "observation": "Simplified Chinese game screen titled \"彗星神殿：外围区域\" showing a dark atmospheric scene with a glowing cyan/teal central mass surrounded by swirling grey and teal energy/wind effects. The center-bottom displays a two-line narrative text describing an adventurer joining the exploration party, with a small downward-pointing triangle indicator at the bottom center and no visible choice or action buttons. Top-left has a back button and two side panels (\"英雄 5\" and dimmed \"战利品 -\"), while top-right shows five resource/status counters (3, 52, 140, 4/4, 15/15) and a scroll-and-quill icon.",
+  "visible_facts": [
+    "UI language is Simplified Chinese (zh-CN).",
+    "Top-left displays a white left-pointing back chevron \"<\" next to the white title text \"彗星神殿：外围区域\".",
+    "Upper-left vertical sidebar contains two rounded dark panels: the top panel shows \"英雄\", the number \"5\", and a white helmet/hero emblem icon; the bottom panel is dimmed/darker, showing \"战利品\", a faint \"-\" below it, and a greyed-out chest icon.",
+    "Top-right status bar displays, from left to right: a bronze/gold polyhedron (d20-like) icon with \"3\", a purple/blue star-orb icon with \"52\", a blue crystal/shard icon with \"140\", a cyan heart-shaped icon with \"4/4\", a grey/silver emblem icon with \"15/15\", and a white map/scroll-with-quill icon on the far right.",
+    "Center background features a glowing cyan/turquoise crystal/rock-like silhouette surrounded by swirling dark grey, black, and teal mist/wind strokes and small white specks against a mostly black background.",
+    "Center-bottom shows a semi-transparent dark text area with a thin horizontal decorative line and small sparkle above it, containing two centered lines of white text: \"顶着狂风深入通道后，一名倚靠在石墙上的冒险家显露了身影。独自观察风向寻找出\" and \"口的冒险家发现自己与探查队目的地相同后，加入了队伍。\".",
+    "Near the bottom center edge is a small light-grey/white downward-pointing triangle indicator (▼).",
+    "No option/choice buttons, confirm/cancel buttons, hero portraits, or reward item cards are visible on the screen."
+  ],
+  "uncertain": [
+    "Exact game mode or feature name to which \"彗星神殿：外围区域\" belongs (not stated on screen).",
+    "Official names/meanings of the top-right resource/status icons (d20-like icon 3, purple/blue orb 52, blue shard 140, cyan heart 4/4, silver emblem 15/15, and far-right scroll/quill icon).",
+    "Whether this narrative screen is an event outcome/resolution after a choice, an automatic encounter/story transition, or a lead-in to a hero recruitment selection screen.",
+    "Whether the dimmed \"战利品\" button (with a faint \"-\" beneath it) indicates zero loot currently held, a locked/disabled state, or UI dimming during the text overlay.",
+    "Whether the swirling visual effect in the background is static artwork or captured mid-animation/transition."
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0310",
+  "reviewer_agent": "/root/batch_07_remed_rev_0310",
+  "reviewer": "/root/batch_07_remed_rev_0310",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T11:57:19Z",
+  "observation_path": "observation_remed_0310.json",
+  "observation_sha256": "a6d2a10b3c16731bed520e756b3c1cbb06e3825f9d4fac001df7a0959946729d",
+  "observation_confirmed": true,
+  "previous_review_path": "review_remed_0310.json",
+  "previous_review_sha256": "4e40d1e6f8f2eb60e42b876359222b809b6f94ae0e5478bb2a70b25e137e1d8a",
+  "reviewed_file": "revision_01.json",
+  "reviewed_revision_sha256": "e40ce6520e8bd3792995faee40b21fcbe9c4d577db524357eccc99955f0a018a",
+  "proposal_sha256": "e40ce6520e8bd3792995faee40b21fcbe9c4d577db524357eccc99955f0a018a",
+  "source_image_sha256": "ba6f3e4b901ae18c655644b182ce0831db2d107540befa106fb3d02a969a6468",
+  "verdict": "accept",
+  "decision": "accept",
+  "issue_closed": true,
+  "issue_status": "closed",
+  "findings": [
+    "文件名关键状态已补全：proposed_name 更新为 orbis_guide_three_sisters_diary_chests_dot_visible_tasks_checked_01.png，准确涵盖顶部宝箱提示点（chests_dot）与下方可见任务对勾（visible_tasks_checked）两项核心可见状态。",
+    "业务与页面准确：继续正确对应“欧勒毕斯指南（orbis_guide）”下的“三姐妹日记（three_sisters_diary）”。",
+    "事实边界严谨：visible_facts 各项数值、任务标题与界面细节与盲观记录完全一致，uncertain 明确排除了对实际领取状态、滚动区域外/截断任务及服务器的过度推断。",
+    "文件及标注对应完整：sample_id、source_image_sha256 及 previous_proposal_sha256 均准确对应；description_zh 已同时涵盖顶部点数 160、满格绿色进度条、6 个带橙点宝箱与下方可见每日任务满格带对勾状态，visible_facts 中“六个未开启宝箱”与“任务列表顶部”表述均已修正到位。"
+  ],
+  "issues": [],
+  "suggested_changes": "无。上一轮复核指出的两项问题均已完整解决，建议通过。"
+}

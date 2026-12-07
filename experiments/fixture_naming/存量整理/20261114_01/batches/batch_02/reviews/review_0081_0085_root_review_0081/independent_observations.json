@@ -1,0 +1,30 @@
+{
+  "reviewer": "/root/review_0081",
+  "observations": [
+    {
+      "sample_id": "fixture_0081",
+      "image_sha256": "240798ef77f407a2228dc527c4413e5c5e00f685722df6231d4c5b29a3d813fc",
+      "observation": "招募英雄页，左侧无选择的英雄；四项英雄中一项红色显示需要复活，其余三项显示姓名和生命条；底部战利品5、英雄4。"
+    },
+    {
+      "sample_id": "fixture_0082",
+      "image_sha256": "a343fa769ea5c61f7b3c711aa94bcc5ed255c1ce8fc8aaf6e20599212185eb82",
+      "observation": "彗星神殿中心区域的战利品选择界面，探险提灯说明生命值与防御力降低30%、攻击力提升100%；下方待消失槽为空，选择0/1。"
+    },
+    {
+      "sample_id": "fixture_0083",
+      "image_sha256": "6c6103e6bc7cf4c960f30278510559afb7063f9c91cddff08e5268dcf4eb8c96",
+      "observation": "战利品选择界面，探险提灯有绿色勾选并出现在待消失槽；选择1/1，说明生命值与防御力降低30%、攻击力提升100%。"
+    },
+    {
+      "sample_id": "fixture_0084",
+      "image_sha256": "f1541ec5a776149f225f9744ce11f7c5429644a97baf44aae2311f03f43d3f75",
+      "observation": "彗星神殿中心区域事件叙述，画面显示所有英雄生命值恢复100%，文字描述右侧岔路献上战利品后的恢复；战利品4、英雄4。"
+    },
+    {
+      "sample_id": "fixture_0085",
+      "image_sha256": "0a9de9a7747e2e0f7ce9a4a3ab30b492b6bdccb5148b982e7871b444cbee702c",
+      "observation": "彗星神殿中心区域事件叙述，文字称未选择道路逐渐隐没、来时岔路消失，探查队朝所选道路前进；画面战利品4、英雄4。"
+    }
+  ]
+}

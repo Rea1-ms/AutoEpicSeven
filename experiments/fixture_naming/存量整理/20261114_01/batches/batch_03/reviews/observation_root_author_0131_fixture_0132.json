@@ -1,0 +1,14 @@
+{
+  "sample_id": "fixture_0132",
+  "reviewer": "/root/author_0131",
+  "image_sha256": "cd450703bdf7ee0e8c87940a5d2bbc20876d1c7545bc36a09e3e01682dd6fdf0",
+  "independent_observation": {
+    "page": "彗星神殿：深层区域",
+    "object": "光芒照入的古老回廊及剧情文字",
+    "state": "探查队发现藏在崩塌阶梯下的冒险家，清理残骸后冒险家决定同行；剧情称探查队在光芒消失前离开回廊",
+    "facts": [
+      "左侧英雄5，战利品9",
+      "下方有向下箭头"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "reviewer": "fixture_0052",
+  "sample_id": "fixture_0053",
+  "page_accuracy": 1,
+  "object_accuracy": 4,
+  "state_accuracy": 4,
+  "fact_boundary": 4,
+  "format": 5,
+  "overall": 2,
+  "issues": [
+    "截图左上角标题为“彗星神殿：外国区域”，作者提案写成“外围区域”，页面识别错误。",
+    "因此 proposed_name 中的 outer_area 页面片段不准确，应改为 foreign_region 或与实际标题一致的页面描述。"
+  ],
+  "decision": "reject"
+}

@@ -1,0 +1,15 @@
+{
+  "fixture": "fixture_0347",
+  "reviewer": "/root/cross_issue_0347",
+  "author": "/root/author_0347",
+  "original_peer_reviewer": "/root/author_0346",
+  "reviewed_at_utc": "2026-11-16T20:36:55.0525812Z",
+  "image_sha256": "c8d40e0a4fd7941103aec6efa231fe3df65ea29d7bdf6a9d315c67134fe4ee1f",
+  "observation_file": "fixture_0347_cross_issue_observation.json",
+  "observation_sha256": "273b2bd74bb169ddd54b65469a8489e18f5b83acd827467409270232598aace7",
+  "proposal_file": "batches/batch_07/workers/fixture_0347/proposal.json",
+  "proposal_sha256": "e8fa5933ca3c8d2c76ff2967517a94db2ac7a00d3abb2d8d16e83bbc2ea605a8",
+  "result": "accept",
+  "conclusion": "原图左下角角色名可辨为兔女郎名侦探莱梦，与当前稿及名称拼写相符；先保存独立观察再读取稿件。",
+  "scope": "角色名跨批扩查，不代表整批最终验收。"
+}

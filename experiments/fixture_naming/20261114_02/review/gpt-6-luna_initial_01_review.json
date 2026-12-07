@@ -1,0 +1,176 @@
+{
+  "version": 1,
+  "reviewed_at": "2026-11-14T06:44:31.954962+00:00",
+  "model": "gpt-6-luna",
+  "round": "initial_01",
+  "round_kind": "independent_initial",
+  "thinking_level": "medium",
+  "frozen_baseline_sha256": "d4a056376135dcddc8245d8143ebce17560eeaab2b6999a27c042f82d63decc1",
+  "candidate_proposals_sha256": "66ef859c04283cbbf61712fbb6745c4732eda50c4a0d00725bc970eb16a01f8d",
+  "score": 29,
+  "score_maximum": 40,
+  "content_threshold": 36,
+  "content_threshold_met": false,
+  "critical_fact_error_samples": [
+    "sample_02",
+    "sample_03",
+    "sample_05",
+    "sample_06"
+  ],
+  "all_content_approved": false,
+  "filename_state_coverage": 6,
+  "text_delivery_passed": false,
+  "text_delivery_not_added_to_content_score": true,
+  "rows": [
+    {
+      "sample_id": "sample_01",
+      "proposed_name": "world_boss_weekly_rewards_contribution_milestones_01.png",
+      "scores": {
+        "business_and_page": 1,
+        "filename_visible_state": 0,
+        "fact_boundary": 1,
+        "name_and_annotation_mapping": 1
+      },
+      "score": 3,
+      "score_maximum": 4,
+      "critical_fact_error": false,
+      "content_approved": false,
+      "review_zh": "名称停留在每周奖励与贡献里程碑，未表达2/2或可选择队伍；描述和数字可见。"
+    },
+    {
+      "sample_id": "sample_02",
+      "proposed_name": "world_boss_insufficient_energy_purchase_options_01.png",
+      "scores": {
+        "business_and_page": 1,
+        "filename_visible_state": 1,
+        "fact_boundary": 0,
+        "name_and_annotation_mapping": 1
+      },
+      "score": 3,
+      "score_maximum": 4,
+      "critical_fact_error": true,
+      "content_approved": false,
+      "review_zh": "名称识别行动力不足，但不确定项写没有证据表明任一方案已被选择；左侧叶子方案有明显黄色选中框。未购买的边界正确。"
+    },
+    {
+      "sample_id": "sample_03",
+      "proposed_name": "orebos_heart_purification_item_storage_empty_01.png",
+      "scores": {
+        "business_and_page": 1,
+        "filename_visible_state": 0,
+        "fact_boundary": 0,
+        "name_and_annotation_mapping": 1
+      },
+      "score": 2,
+      "score_maximum": 4,
+      "critical_fact_error": true,
+      "content_approved": false,
+      "review_zh": "名称的 item_storage_empty（物品保管为空）容易直接理解为保管箱为空，而箱内可见S卡；未明确当前待保管区为空或保管禁用，且与自身描述冲突。"
+    },
+    {
+      "sample_id": "sample_04",
+      "proposed_name": "orebos_heart_purification_selected_chest_item_01.png",
+      "scores": {
+        "business_and_page": 1,
+        "filename_visible_state": 0,
+        "fact_boundary": 1,
+        "name_and_annotation_mapping": 1
+      },
+      "score": 3,
+      "score_maximum": 4,
+      "critical_fact_error": false,
+      "content_approved": false,
+      "review_zh": "名称写当前箱状物品，但未表达S级宝箱待保管或保管可操作。描述保持当前画面边界。"
+    },
+    {
+      "sample_id": "sample_05",
+      "proposed_name": "summon_theater_curtain_closed_01.png",
+      "scores": {
+        "business_and_page": 0,
+        "filename_visible_state": 1,
+        "fact_boundary": 0,
+        "name_and_annotation_mapping": 1
+      },
+      "score": 2,
+      "score_maximum": 4,
+      "critical_fact_error": true,
+      "content_approved": false,
+      "review_zh": "幕布闭合状态正确，但名称使用 summon（召唤），画面没有召唤依据且实际为剧情开场；客观场景名 theater（剧场）即可避免猜测。"
+    },
+    {
+      "sample_id": "sample_06",
+      "proposed_name": "summon_theater_curtain_open_empty_stage_01.png",
+      "scores": {
+        "business_and_page": 0,
+        "filename_visible_state": 1,
+        "fact_boundary": 0,
+        "name_and_annotation_mapping": 1
+      },
+      "score": 2,
+      "score_maximum": 4,
+      "critical_fact_error": true,
+      "content_approved": false,
+      "review_zh": "幕布打开状态正确，名称再次使用 summon（召唤）而无依据；下方跳过提示识别正确。"
+    },
+    {
+      "sample_id": "sample_07",
+      "proposed_name": "starshrine_center_shop_item_prices_inventory_01.png",
+      "scores": {
+        "business_and_page": 1,
+        "filename_visible_state": 0,
+        "fact_boundary": 0,
+        "name_and_annotation_mapping": 1
+      },
+      "score": 2,
+      "score_maximum": 4,
+      "critical_fact_error": false,
+      "content_approved": false,
+      "review_zh": "名称未包含古代钥匙购买完毕。标注将资金提取商品的50收益数量也列为价格；卡片下方实际价格为1。"
+    },
+    {
+      "sample_id": "sample_08",
+      "proposed_name": "starshrine_shop_summoning_instrument_purchase_confirm_01.png",
+      "scores": {
+        "business_and_page": 1,
+        "filename_visible_state": 1,
+        "fact_boundary": 1,
+        "name_and_annotation_mapping": 1
+      },
+      "score": 4,
+      "score_maximum": 4,
+      "critical_fact_error": false,
+      "content_approved": true,
+      "review_zh": "具体商品、购买确认、94价格与取消购买按钮均正确；没有断言已付款或获得。"
+    },
+    {
+      "sample_id": "sample_09",
+      "proposed_name": "starshrine_hero_ascension_no_selection_roster_01.png",
+      "scores": {
+        "business_and_page": 1,
+        "filename_visible_state": 1,
+        "fact_boundary": 1,
+        "name_and_annotation_mapping": 1
+      },
+      "score": 4,
+      "score_maximum": 4,
+      "critical_fact_error": false,
+      "content_approved": true,
+      "review_zh": "名称明确未选择英雄，描述保留按钮暗色的可见事实，没有编造动作完成。"
+    },
+    {
+      "sample_id": "sample_10",
+      "proposed_name": "starshrine_hero_revive_required_roster_01.png",
+      "scores": {
+        "business_and_page": 1,
+        "filename_visible_state": 1,
+        "fact_boundary": 1,
+        "name_and_annotation_mapping": 1
+      },
+      "score": 4,
+      "score_maximum": 4,
+      "critical_fact_error": false,
+      "content_approved": true,
+      "review_zh": "名称明确需要复活，标注准确说明单张红色候选与未选中状态。"
+    }
+  ]
+}

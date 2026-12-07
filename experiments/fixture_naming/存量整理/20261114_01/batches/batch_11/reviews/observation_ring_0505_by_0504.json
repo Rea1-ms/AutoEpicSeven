@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0505",
+  "observer": "/root/batch_11_wf_author_0504",
+  "reviewer_agent": "/root/batch_11_wf_author_0504",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-05T17:07:27Z",
+  "image_sha256": "b0bcfda3d859bed1e0e4e19067ff4e99dd27b1b32fd633c2ae89d6a8b23ec30a",
+  "source_image_sha256": "b0bcfda3d859bed1e0e4e19067ff4e99dd27b1b32fd633c2ae89d6a8b23ec30a",
+  "observation": "Google Play 横屏深色模式下的 Epic Seven（Smilegate, Inc.）应用详情页，当前处于“Cancelling...”取消中状态：应用图标外圈无进度环，图标右侧显示“Cancelling...”与带绿色盾牌图标的“Verified by Play Protect”；操作按钮区左侧为浅蓝色实心胶囊按钮“Uninstall”，右侧为暗色淡描边、灰字胶囊按钮“Cancel”；页面右侧栏显示“App support”（Website、Email：Help_epic7@smilegate.com、Privacy policy）和“About the developer”（Smilegate, Inc.），底部为 Google Play 导航栏。",
+  "visible_facts": [
+    "顶部状态栏左侧显示时间 7:46，右侧显示 Wi-Fi、信号及充电中电量图标",
+    "顶部应用栏显示返回箭头、“Google Play”标题及右侧三点菜单图标",
+    "左侧主内容区显示开发商“Smilegate, Inc.”与应用标题“Epic Seven”",
+    "应用图标右侧显示“Cancelling...”以及带绿色盾牌图标的“Verified by Play Protect”，图标周围无进度环，背景未显示评分或下载量文案",
+    "操作按钮行左侧为浅蓝色实心胶囊按钮“Uninstall”，右侧为暗色淡描边、灰色文字的胶囊按钮“Cancel”",
+    "按钮下方显示“Contains ads • In-app purchases”以及“Get items in this app or game with Play Points”",
+    "右侧栏显示“App support”（含 Website、Email 及地址 Help_epic7@smilegate.com、Privacy policy）和“About the developer”（含 Smilegate, Inc.）",
+    "底部导航栏显示 Games、Apps、Search、Books、You、Kids 六个标签，左下角边缘有一小块黑色矩形遮挡"
+  ],
+  "uncertain": [
+    "单帧画面无法确认正在被取消的具体前置任务类型（如更新或其他下载操作），也无法判断取消操作后续是否完成",
+    "右侧“Cancel”按钮呈现灰字淡描边样式，但仅凭单帧无法确认其当前是否处于不可点击（禁用）状态",
+    "底部导航栏左下角存在一小块黑色矩形遮挡区域，覆盖了“Games”标签下方局部边缘"
+  ]
+}

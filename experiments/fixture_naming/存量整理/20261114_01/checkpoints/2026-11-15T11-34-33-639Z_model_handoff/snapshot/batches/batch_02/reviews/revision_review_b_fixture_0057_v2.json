@@ -1,0 +1,30 @@
+{
+  "sample_id": "fixture_0057",
+  "reviewer_agent": "/root/batch01_reviewer_b",
+  "reviewed_revision": {
+    "sample_id": "fixture_0057",
+    "proposed_name": "dimensional_exploration_comet_temple_map_question_node_highlighted_01.png",
+    "description_zh": "彗星神殿外围区域的地图画面，路径节点分布在场景中，中央偏下的问号节点以蓝色高亮显示，右侧另一问号节点上方可见白色向下三角指示。",
+    "visible_facts": [
+      "顶部标题为“彗星神殿：外围区域”",
+      "地图中可见多个战斗、问号和战利品图标节点",
+      "中央偏下的问号节点带蓝色光效；右侧另一问号节点上方可见白色向下三角指示",
+      "左下角显示第4层，底部显示战利品3和英雄3"
+    ],
+    "uncertain": [
+      "无法仅凭此帧确认高亮节点是否已被选择或即将触发的事件",
+      "无法确认地图路径的后续走向"
+    ],
+    "confidence": 0.99,
+    "source_sha256": "792343904a171a48ba1c49de2f4d809fffc9d2d9c0d47c09af62fbd71154e622",
+    "author_agent": "/root/batch02_author_lane_01",
+    "revision_of_proposal_sha256": "02fbf1af34db31fcd37ccb063aa60d9b6027ba663ab77023930e25c195ddaa5c",
+    "revision_note": "根据 review_b 修正白色向下三角的可见位置：位于右侧另一问号节点上方，不归属于中央偏下蓝色问号节点。"
+  },
+  "reviewed_revision_sha256": "2bee2900b48712e7bb2ed7f6463d6c9968b20b4725957563ce3bb18e6eedf72b",
+  "independent_observations": "原图中央偏下蓝色问号节点无三角；右侧另一问号节点上方明确有白色向下三角。revision_02 已准确区分两者，标题、节点事实、楼层4、战利品3和英雄3均与原图一致。",
+  "issues": [],
+  "decision": "accept",
+  "source_sha256": "792343904a171a48ba1c49de2f4d809fffc9d2d9c0d47c09af62fbd71154e622",
+  "source_sha256_matches_revision": true
+}

@@ -1,0 +1,19 @@
+{
+  "fixture": "fixture_0257",
+  "reviewer": "/root/batch06_reaudit_0257",
+  "reviewed_at_utc": "2026-11-17T04:16:16.3736455Z",
+  "image_sha256": "cb7e746e4e117f8f3455f64bde55604292bd9d236d588fddd228a8dae3ad6813",
+  "proposal_sha256": "8ee7ebf3890ea0f8ed6ccc76fb54a906c56f1a5736d226aa64a62c543b1adbb3",
+  "annotation_path": "batches/batch_06/workers/fixture_0257/orbis_guide_daily_energy_ii_0of100_iii_0of150_core_ii_0of2_01.json",
+  "annotation_sha256": "c886f622cd995e54431f8fb31ddaa64a07d75c882ce3c1e4cc7e5559a9d794d4",
+  "image_copy_path": "batches/batch_06/workers/fixture_0257/orbis_guide_daily_energy_ii_0of100_iii_0of150_core_ii_0of2_01.png",
+  "image_copy_sha256": "cb7e746e4e117f8f3455f64bde55604292bd9d236d588fddd228a8dae3ad6813",
+  "record_path": "batches/batch_06/workers/fixture_0257/annotation_01_record.json",
+  "record_sha256": "d739dba05d71ebd061dda86dbdd98d17d7d3b7e09fbc16f0af3e53a9b8a7a693",
+  "result": "accept_pair",
+  "conclusion": "同名图片与输入内容校验值一致；六字段与当前稿一致，标注内原图校验值正确，六项记录哈希均核对通过。标注无字节顺序标记、无回车、末尾单换行。",
+  "limitations": [
+    "真实来源、服务器、语言、采集时间留空待核实，复核状态暂为待定。",
+    "原作者身份不明，历史流程及整批验收尚待核实。"
+  ]
+}

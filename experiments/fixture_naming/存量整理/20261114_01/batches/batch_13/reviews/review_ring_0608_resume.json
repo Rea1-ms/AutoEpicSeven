@@ -1,0 +1,27 @@
+{
+  "sample_id": "fixture_0608",
+  "reviewer_agent": "/root/batch_13_wf_resume_rev_0608",
+  "reviewer": "/root/batch_13_wf_resume_rev_0608",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T06:24:51Z",
+  "observation_path": "observation_ring_0608_resume.json",
+  "observation_sha256": "d3f75d87e724feb3859816f3245afc8da494f070a67f350cef509529a06ea9f7",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "98d35da1cb8d3e0ca5792b87897403bb9d9fbac3b64b7d0ffa9b53f6362a40c4",
+  "proposal_sha256": "98d35da1cb8d3e0ca5792b87897403bb9d9fbac3b64b7d0ffa9b53f6362a40c4",
+  "source_image_sha256": "5e013504ab5a06f770d03e561b005f6ea57c4fbed9dc386c453b7f8f3800d07a",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "[观察核对] observation_ring_0608_resume.json 中的 observation、visible_facts、uncertain 与盲看输出逐字一致，image_sha256/source_image_sha256（5e013504ab5a06f770d03e561b005f6ea57c4fbed9dc386c453b7f8f3800d07a）与 proposal.json 完全一致。",
+    "[业务与页面] 准确识别为讨伐首领列表（hunt_boss_list），三张卡片的文字“讨伐双足飞龙”“讨伐魔像”“讨伐报丧妖”及副标题“讨伐异界”均识别准确。",
+    "[文件及标注对应] sample_id（fixture_0608）、source_image_sha256 与三张卡片的顺序、裁切位置、纯黑区域及无导航栏/详情面板等可见事实均与原图一致。",
+    "[事实边界与文件名关键状态] proposal.json 的 visible_facts 与 uncertain 边界划分清晰，明确指出“左侧与顶部纯黑区域是人为遮罩还是画面加载/过渡黑屏无法仅凭单帧确认”，但 proposed_name 中使用了“masked”（遮罩），与自身 uncertain 存在自相矛盾。"
+  ],
+  "issues": [
+    "[事实边界 / 文件名关键状态] proposed_name（hunt_boss_list_masked_wyvern_golem_banshee_01.png）中的“masked”隐含了“人为遮罩”的成因推断，与 proposal.json 自身 uncertain 中“是人为遮罩还是画面加载/过渡黑屏无法仅凭单帧确认”的判断矛盾。",
+    "[事实边界（轻微）] description_zh 中将底部被严重裁切、仅露顶端的蓝色图标直接表述为“水属性图标”，略超出单帧严格可见边界（visible_facts 中写为“蓝色图标仅部分可见”更严谨）。"
+  ],
+  "suggested_changes": "1. 将 proposed_name 中的“masked”改为中性的视觉状态描述（不预判成因），例如 `hunt_boss_list_black_bg_wyvern_golem_banshee_01.png` 或 `hunt_boss_list_right_only_wyvern_golem_banshee_01.png`。\n2. 建议将 description_zh 中的“火属性图标/木属性图标/水属性图标仅露上部”调整为与 visible_facts 一致的直观视觉描述（如“红色火焰图标/绿色树形图标/右下角蓝色图标仅露上部”），使正文与事实边界完全统一。"
+}

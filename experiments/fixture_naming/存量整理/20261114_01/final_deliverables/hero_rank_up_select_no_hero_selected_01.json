@@ -1,0 +1,30 @@
+{
+  "sample_id": "fixture_0590",
+  "batch_id": "batch_12",
+  "proposed_name": "hero_rank_up_select_no_hero_selected_01.png",
+  "final_assigned_name": "hero_rank_up_select_no_hero_selected_01.png",
+  "variant_adjusted": false,
+  "description_zh": "英雄升阶选择页面，左侧详情面板显示“无选择的英雄。”，中间纵向列出5名候选英雄（罪戾的安洁莉卡、起源拉斯、转学生艾庭、智武、保健室老师律荷），每名英雄均显示向上箭头“1”、属性图标、满格绿色条及“+15”标识；右上角显示0、21、361、3/3、16/18等计数与袋子图标，左下角显示“5”、“战利品 4”、“英雄 5”及一处黑色遮挡块，右下角显示文字呈灰暗样式的“英雄升阶”按钮。",
+  "visible_facts": [
+    "左上角显示返回箭头与页面标题“英雄升阶”",
+    "左侧边框面板内居中显示提示文字“无选择的英雄。”",
+    "中间偏左区域纵向排列5张英雄卡片，名称依次为：罪戾的安洁莉卡、起源拉斯、转学生艾庭、智武、保健室老师律荷",
+    "5张英雄卡片均显示职业图标、带向上箭头的数字“1”、属性图标、绿色条和橙色“+15”标签，其中起源拉斯头像处另带有一个蓝色徽记图标",
+    "右上角状态栏从左到右依次显示数值0、21、361、3/3、16/18及一个袋子图标",
+    "左下角显示圆形数字“5”、带宝箱图标的“战利品 4”、带头盔图标的“英雄 5”，最左下角存在一块纯黑矩形遮挡",
+    "右下角显示“英雄升阶”按钮，其按钮文字呈较暗的灰色外观"
+  ],
+  "uncertain": [
+    "当前界面所属的具体玩法/活动模块名称未在画面中显示",
+    "左下角黑色矩形遮挡区域下的原始内容不可见",
+    "右上角各数值图标（0、21、361、3/3、16/18、袋子图标）及左下角圆形数字“5”的具体名称未在画面中标注",
+    "英雄列表是否存在更多可滚动条目及右下角“英雄升阶”按钮的实际可点击状态无法仅从单帧画面确认"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "aa7054af18bdfb0e44583f04f64f58b6747600b5ac3b0103ac813cb161daaf14",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\dimensional_exploration_upgrade_oct04\\rank_field.png"
+  ],
+  "current_draft_path": "batches/batch_12/workers/fixture_0590/proposal.json",
+  "current_draft_sha256": "e5bca71c94a50a2c57193beaf922aae052eaf05f5effad7733b9b5fad7932395"
+}

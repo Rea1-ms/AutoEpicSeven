@@ -1,0 +1,15 @@
+{
+  "fixture_id": "fixture_0361",
+  "reviewer_agent": "/root/author_0365",
+  "image_sha256": "57f209cc6144f60294a415034bb7eaf70ef773b5d7ac58a05eb0acb259d3abdc",
+  "observation_file": "fixture_0361_by_author_0365_observation.json",
+  "observation_sha256": "2b5e6f87a16595d31b6fd66f73b0fb6e88de8a96537956bd57bce3d92d1a1894",
+  "proposal_file": "proposal.json",
+  "proposal_sha256": "0d9e6d273178260674156887a6298497e0c32dda0e7ee561af1a3bbebcbf9b27",
+  "verdict": "accept",
+  "findings": [
+    "页面、队伍、可见角色数量、按钮旁数值与画面相符。",
+    "未将数值含义或战斗结果作为已确认事实。"
+  ],
+  "sequence_note": "01 为暂定序号，仍待统一分配。"
+}

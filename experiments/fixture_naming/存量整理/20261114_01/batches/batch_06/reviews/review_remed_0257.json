@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0257",
+  "reviewer_agent": "/root/batch_06_remed_rev_0257",
+  "reviewer": "/root/batch_06_remed_rev_0257",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T00:36:05Z",
+  "observation_path": "observation_remed_0257.json",
+  "observation_sha256": "fbeed78043ff31a2906f742bf61ac09a5ab9a8beb94985d6116a0d066536f675",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_03.json",
+  "reviewed_proposal_sha256": "8b7ee8db1b3ade9a640536518907e7640ced127d1c98943b32fb5c4c0e53681b",
+  "proposal_sha256": "8b7ee8db1b3ade9a640536518907e7640ced127d1c98943b32fb5c4c0e53681b",
+  "source_image_sha256": "cb7e746e4e117f8f3455f64bde55604292bd9d236d588fddd228a8dae3ad6813",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "已核对 observation_remed_0257.json，其 observation、visible_facts、uncertain 与 Phase 1 盲审提交内容逐字一致（observation_confirmed=true），source_image_sha256 与 revision_03.json 一致。",
+    "业务与页面：画面为简体中文“欧勒毕斯指南”弹窗内当前选中的“三姐妹日记”页签；revision_03.json 的文件名使用 orbis_guide_daily_ 指向大致模块，但 description_zh 未提及“欧勒毕斯指南”，且两者对页面定位不够统一。",
+    "文件名关键状态：当前文件名 orbis_guide_daily_energy_ii_0of100_iii_0of150_core_ii_0of2_01.png 过度罗列了当前滚动位置下 3 条具体任务的进度分母，却完全遗漏了页面最核心的关键状态——顶部当前进度 25、10 与 20 节点宝箱高亮且带橙红点（以及 30/50/80/100 宝箱为暗色），以及可见任务均为未完成且按钮为“前往”。",
+    "事实边界：revision_03.json 的 visible_facts 所列数值与画面一致，未发现捏造或越界推断；uncertain 仅写了泛化的“无法仅凭此单帧确认画面之外的内容”，未具体指出底部第 4 条任务被截断及列表上下滚动区域状态未知。",
+    "文件及标注对应：sample_id 与 source_image_sha256 对应准确，但 proposed_name、description_zh 与 visible_facts 之间重点脱节——visible_facts 首条即强调进度 25 与 10/20 宝箱橙点及“前往”按钮，但 proposed_name 和 description_zh 均未覆盖这些关键状态。"
+  ],
+  "issues": [
+    "[文件名关键状态] proposed_name 遗漏了顶部进度 25、10/20 节点宝箱高亮带橙红点（可领提示）以及任务按钮均为“前往”（未完成）等核心页面状态，反而堆砌了 3 条任务的局部计数细节（energy_ii_0of100_iii_0of150_core_ii_0of2）。",
+    "[文件及标注对应] description_zh（“三姐妹日记显示行动力和光谱核心任务。”）过于简略，未体现“欧勒毕斯指南”父页面、顶部进度 25、10/20 宝箱橙红点及任务均未完成/前往状态，与 visible_facts 关键信息不对应。",
+    "[事实边界] uncertain 表述过于笼统，未指出“【每日】使用光谱核心 III”底部截断导致进度不可见、列表滚动范围外任务状态未知等具体不确定项。"
+  ],
+  "suggested_changes": "1. 修改 proposed_name，突出页面与核心可操作状态而非罗列多条任务分母，例如：orbis_guide_three_sisters_diary_pts25_chests_10_20_dot_tasks_go_01.png（或 orbis_guide_daily_pts25_chests_10_20_dot_tasks_uncompleted_01.png）。\n2. 补充 description_zh，完整对齐页面与关键状态，例如：“欧勒毕斯指南-三姐妹日记页面，当前进度25，10与20刻度宝箱高亮并带橙红点，可见的行动力与光谱核心每日任务均未完成（按钮为前往）。”\n3. 细化 uncertain，明确记录第4条任务“【每日】使用光谱核心 III”因底部截断无法读取进度，以及列表上下滚出区域是否存在其他任务无法从单帧确认。"
+}

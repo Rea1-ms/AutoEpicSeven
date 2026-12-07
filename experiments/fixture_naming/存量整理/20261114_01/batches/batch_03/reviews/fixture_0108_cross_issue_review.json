@@ -1,0 +1,20 @@
+{
+  "fixture": "fixture_0108",
+  "reviewer": "/root/cross_issue_0108",
+  "author": "/root/author_0106",
+  "original_reviewer": "/root/review_0106",
+  "reviewed_at_utc": "2026-11-16T20:38:24.707Z",
+  "image_sha256": "0c2922d085b76334b195c451f15807bc8d783a353eaac642dfb408f64829972a",
+  "observation_file": "batches/batch_03/reviews/fixture_0108_cross_issue_observation.json",
+  "observation_sha256": "5b88ce74262c34b70588c7d4fc6e7bcb322223bcffc305fb3d0025491975f186",
+  "proposal_file": "batches/batch_03/workers/fixture_0108/proposal.json",
+  "proposal_sha256": "a2a44dfdfd3891c0d6c0f1cbe849c93864dc467dc67f304571dbe020a1a9b918",
+  "result": "needs_revision",
+  "issues": [
+    "当前稿将多个红色圆形图案认定为天体；画面叙述虽提及另一颗星辰，但没有直接标明这些图案的物理性质，建议使用红色发光边缘的暗色圆形图案等可见描述。",
+    "稿件称画面显示祭坛，文字确实提及祭坛，但没有明确标识画面中哪个结构是祭坛，建议区分叙述文字与画面物件。",
+    "文字为叙述内容，命名和描述中的剧情属性缺少明确画面标注，建议按可见文字描述或说明判断依据。"
+  ],
+  "scope": "背景与页面用途跨批核查；未对整稿或批次最终验收作结论",
+  "independence": "本代理不同于所列作者及原互审者；原记录表明该图为同作者五图组，不满足五位作者环形互审。"
+}

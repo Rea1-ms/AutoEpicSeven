@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0545",
+  "reviewer_agent": "/root/spot_batch_11_0545_09",
+  "reviewer": "/root/spot_batch_11_0545_09",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T04:49:33Z",
+  "observation_path": "observation_spot_0545_09.json",
+  "observation_sha256": "21a7e60d2af5e6b1de86e73c1a6f37390547370e657337a8f8bc945784496ca1",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "4a4981b203fc085d7b53fda7ffd5c1ce16959cc9a1c3ab6e0640cde6582cbafc",
+  "proposal_sha256": "4a4981b203fc085d7b53fda7ffd5c1ce16959cc9a1c3ab6e0640cde6582cbafc",
+  "source_image_sha256": "a7d9b5699b1c96e87fca417561ced43eb8f398035569c64d4f180e94bbf4b333",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "盲审记录核验：observation_spot_0545_09.json 中的 observation、visible_facts 与 uncertain 与 Phase 1 盲审输出逐字一致。",
+    "业务与页面：准确识别为简体中文界面下的秘密商店主列表页（secret_shop_list），左侧等级/倒计时/立即更新按钮及右侧商品列表结构描述完整准确。",
+    "文件名关键状态：proposed_name（secret_shop_list_mystic_medals_sold_out_01.png）准确概括了页面类型及核心状态特征（第1行神秘奖牌呈置灰且按钮显示“0/1 购买”）。",
+    "事实边界：所有数值（金币196,064,384、天空石1,364、角标10与4、等级13、59分、3天空石刷新、各商品名称与价格）、右上角黑色遮挡条以及第5行底部截断情况均严格基于画面可见事实，并对截断文字、遮挡区域、屏外商品及先前操作过程作了恰当的不确定性边界声明，无越界推断。",
+    "文件及标注对应：sample_id（fixture_0545）与 source_image_sha256（a7d9b5699b1c96e87fca417561ced43eb8f398035569c64d4f180e94bbf4b333）与盲审记录完全一致，各字段标注与原图精准对应。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

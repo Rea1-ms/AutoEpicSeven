@@ -1,0 +1,13 @@
+{
+  "sample_id": "fixture_0296",
+  "reviewer_agent": "/root/blind_0296",
+  "recorder_agent": "/root",
+  "source_image_sha256": "bfa74654abc4cb07b9e65a4af767eb02bf1a9d2b519ff66e63e7e387cc13435b",
+  "proposal_sha256": "944240fb46dee3ff69d878fb4dab98ceb917bb3fd8548838d220faa563a444ad",
+  "independent_observation_path": "batches/batch_06/reviews/fixture_0296_independent_20261127_codex.txt",
+  "independent_observation_sha256": "616fd64b52ed72f8ce8c83086a5f6d734f5d6cb1d720bf94493e2e2c974bcaaa",
+  "decision": "accept",
+  "differences": [],
+  "review": "独立观察后对照当前提案与既有复核：画面右下德朗商店旁可见橙色 N 标记，页面入口、数值、背景及遮挡描述与图片一致；标记具体内容和领取状态无法从图片确定。提案内容可接受。",
+  "status": "内容可接受，待批次验收"
+}

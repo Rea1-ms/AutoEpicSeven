@@ -1,0 +1,15 @@
+{
+  "sample_id": "fixture_0338",
+  "reviewer_agent": "/root/author_0337",
+  "image_sha256": "89c7c80cb5c083dd65cbe5fded6bcae24b325d66e9c8afdacd29a2ea66c49849",
+  "page": "观看故事，第1章",
+  "target": "钢管舞舞者的秘密",
+  "visible_facts": [
+    "该条目旁显示蓝色交叉剑图标；下方被掩盖的历史带锁，上方四项带绿色勾号。",
+    "右下角准备战斗按钮旁显示20/96，顶部显示97/360。",
+    "左下显示故事奖励图标。"
+  ],
+  "uncertain": [
+    "资源含义、战斗是否开始及奖励是否领取无法由画面确认。"
+  ]
+}

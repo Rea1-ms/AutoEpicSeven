@@ -1,0 +1,12 @@
+{
+  "sample_id": "fixture_0231",
+  "reviewer_agent": "/root/author_0230",
+  "author_agent": "/root/author_0231",
+  "source_image_sha256": "f584abd443454e727541f48f6f63fa7e24c3dc0f86f44fa032a9b11c0334ef52",
+  "proposal_sha256": "209349076f5d42876911114ca09b0416c7b0d376c6d1e364c625e3d5e409f0f1",
+  "independent_observation_path": "batches/batch_05/reviews/observation_root_author_0230_fixture_0231.json",
+  "independent_observation_sha256": "c08f92a2332d3c6d5556c89c2dcd43c48cdcf0826ce6275140206b8b48a96308",
+  "decision": "accept",
+  "differences": [],
+  "reason": "商店标题、商品、价格与折扣和计数均与画面一致；可购买性及购买结果保留未知。"
+}

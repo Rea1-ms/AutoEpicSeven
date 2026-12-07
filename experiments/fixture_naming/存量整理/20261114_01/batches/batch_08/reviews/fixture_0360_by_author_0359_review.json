@@ -1,0 +1,11 @@
+{
+  "sample_id": "fixture_0360",
+  "reviewer_agent": "/root/author_0359",
+  "image_sha256": "648d48e3a4038fa0773440e6514b0baf597b1ee56d0604c5735d35ccd3b56681",
+  "observation_file": "fixture_0360_by_author_0359_observation.json",
+  "observation_sha256": "e436c65f81bece763b103e1e8d4608118666091e026891d0f5575a695ca8f39e",
+  "proposal_sha256": "4248425096ad341a988968604264e3fa37d86be1845efc6e6769547f0b8e35e5",
+  "verdict": "accept",
+  "review_zh": "独立观察与首稿所述页面、选中条目、按钮及数字一致；名称和说明未将单帧画面推断为已完成操作。变体序号待统一分配。",
+  "issues": []
+}

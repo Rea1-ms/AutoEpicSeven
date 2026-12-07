@@ -1,0 +1,11 @@
+{
+  "sample_id": "fixture_0405",
+  "reviewer_agent": "/root/review_0405",
+  "recorded_by": "/root，按复核者报告代存",
+  "independent_observation_path": "batches/batch_09/reviews/observation_review_0405.json",
+  "source_image_sha256": "ce9532e5eb072078a1e4e7fa83dccb559a95d3a54f2bd331d6cade2dc7569550",
+  "proposal_sha256": "ce9532e5eb072078a1e4e7fa83dccb559a95d3a54f2bd331d6cade2dc7569550",
+  "same_name_image_sha256": "ce9532e5eb072078a1e4e7fa83dccb559a95d3a54f2bd331d6cade2dc7569550",
+  "decision": "accept",
+  "conclusion": "先独立观察并保存可见事实，再核对首稿和同名图文。名称、描述及可见事实与画面一致；同名图片与中性原图内容及 SHA256 校验一致。"
+}

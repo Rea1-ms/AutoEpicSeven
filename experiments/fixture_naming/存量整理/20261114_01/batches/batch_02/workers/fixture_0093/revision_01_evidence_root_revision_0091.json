@@ -1,0 +1,14 @@
+{
+  "sample_id": "fixture_0093",
+  "revision_author_agent": "/root/revision_0091",
+  "revision_path": "batches/batch_02/workers/fixture_0093/revision_01.json",
+  "revision_sha256": "384e0d7460857e5f2ee5d17ec0bb816de69e475b188016186700fa616b3ae444",
+  "previous_path": "batches/batch_02/workers/fixture_0093/proposal.json",
+  "previous_sha256": "13d883bd26f3268dc8510deaaa3b5b4b134e7dc27d816ca020d7ad4ade5b16c4",
+  "image_path": "inputs/fixture_0093.png",
+  "image_sha256": "9d08b4066049de817a4613e0a6c4e2dd1adff1c5ad30702f36dc8e99b6b822b2",
+  "review_path": "batches/batch_02/reviews/review_root_review_0091_fixture_0093.json",
+  "review_sha256": "9082c7b223bebd30bb7cd5f10fe4270ed2abc04305b85fa7b97e0bb768b22ae1",
+  "change_reason": "依据画面原文将视线对象改为“你的身上”。",
+  "status": "待原复核者复核"
+}

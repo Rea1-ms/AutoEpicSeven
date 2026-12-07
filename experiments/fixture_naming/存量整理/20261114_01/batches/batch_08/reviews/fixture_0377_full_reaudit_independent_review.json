@@ -1,0 +1,18 @@
+{
+  "fixture": "fixture_0377",
+  "reviewer": "/root/batch08_reaudit_0377_independent",
+  "author": "/root/author_0377",
+  "original_reviewer": "/root/author_0376",
+  "first_reaudit_reviewer": "/root/batch08_reaudit_0377",
+  "reviewed_at_utc": "2026-11-16T19:24:57.3234781Z",
+  "image_sha256": "7521be1ae5f6f6c3536463653ae1a59a7df20ae7145d490c4141e801705f7775",
+  "observation_file": "fixture_0377_full_reaudit_independent_observation.json",
+  "observation_sha256": "23c90e0c53e2488805bc1c8a2c9fd50897d6762692e7d7c349a658c3eea87875",
+  "proposal_file": "batches/batch_08/workers/fixture_0377/proposal.json",
+  "proposal_sha256": "025b1df2bbc397246acdce324cc51022e080ccf24ee21f0ffa64485ea6de0ca0",
+  "copied_image_sha256": "7521be1ae5f6f6c3536463653ae1a59a7df20ae7145d490c4141e801705f7775",
+  "annotation_sha256": "a699d9e1d6c4710f02adbbb9b862af4ed918eeef168b1680502da34dbdad465e",
+  "result": "needs_revision",
+  "conclusion": "独立观察与局部放大读到角色名为兔女郎名侦探莱萝，稿件和文件名写莱梦，建议作者核对并修订。其余所列可见内容与画面一致，图片副本校验一致；标注包含稿件的可见内容子集，字节哈希与稿件不同。",
+  "note": "先保存观察后读取稿件；局部放大图保留。"
+}

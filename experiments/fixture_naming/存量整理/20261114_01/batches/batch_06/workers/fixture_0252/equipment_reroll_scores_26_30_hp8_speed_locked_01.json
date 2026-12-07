@@ -1,0 +1,26 @@
+{
+  "sample_id": "fixture_0252",
+  "image_file": "equipment_reroll_scores_26_30_hp8_speed_locked_01.png",
+  "description_zh": "钢铁工坊的副能力值比较界面，左侧装备分数26、右侧30，右侧显示生命值8%及速度锁定图标。",
+  "visible_facts": [
+    "页面标题显示“钢铁工坊”。",
+    "左右两栏效果命中均为12%，装备分数分别为26和30。",
+    "右栏效果抗性7%和速度3旁显示闭锁图标，生命值为8%。",
+    "右侧显示持有点数90,143。",
+    "底部显示“保留”“替换”和“变更副能力值”控件。"
+  ],
+  "uncertain": [
+    "无法仅凭图像确定锁定图标的具体交互规则。",
+    "无法确定右侧副能力值是否已最终应用。"
+  ],
+  "confidence": 0.96,
+  "source": null,
+  "server": null,
+  "language": null,
+  "captured_at": null,
+  "review_status": "pending",
+  "author": "/root/revision_0251",
+  "image_sha256": "1b58aad6133e26ed5448059bd8cd0881873b5f98787bac42454d7568528171a7",
+  "proposal_sha256": "be26c28409ce609671d23e8257ae0f308b883e081046100c4fdf30b26c70ad66",
+  "proposed_name": "equipment_reroll_scores_26_30_hp8_speed_locked_01.png"
+}

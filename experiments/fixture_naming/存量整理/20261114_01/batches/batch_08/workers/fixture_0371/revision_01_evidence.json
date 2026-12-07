@@ -1,0 +1,12 @@
+{
+  "sample_id": "fixture_0371",
+  "revision_author": "/root/author_0371",
+  "image_sha256": "b9fc33bbf3fe8a6de36498336f25e06895452cf4010db3b4198d88ad2ec032bc",
+  "original_proposal_sha256": "384a23e04aa097aa3b68ecb6199c2de407536cfc3b262fbdc1f5640416fd9324",
+  "review_sha256": "166a8c90e286343b99aec4b111f72c4c736f1f96b41f41f90aaac0a74212d064",
+  "revised_proposal_sha256": "d88e1b5ad3debd6def3b2ed6764cc5f14d35777ce608b81aa14be429ab08291c",
+  "revision_image_sha256": "b9fc33bbf3fe8a6de36498336f25e06895452cf4010db3b4198d88ad2ec032bc",
+  "revision_annotation_sha256": "d88e1b5ad3debd6def3b2ed6764cc5f14d35777ce608b81aa14be429ab08291c",
+  "change": "将无正面依据的战斗波次描述改为交叉武器图标旁显示 3/3，并明确具体含义未知。",
+  "original_preserved": true
+}

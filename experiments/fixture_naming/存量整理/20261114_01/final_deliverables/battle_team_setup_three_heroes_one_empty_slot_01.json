@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0017",
+  "batch_id": "batch_01",
+  "proposed_name": "battle_team_setup_three_heroes_one_empty_slot_01.png",
+  "final_assigned_name": "battle_team_setup_three_heroes_one_empty_slot_01.png",
+  "variant_adjusted": false,
+  "description_zh": "准备一般战斗页面中队伍有三名英雄与一个空位。",
+  "visible_facts": [
+    "左上角显示准备一般战斗",
+    "中央显示三名60级英雄及一个无人站立的蓝色位置",
+    "队伍战斗力显示361992，右下角有开始战斗按钮",
+    "右侧英雄列表突出显示起源拉斯"
+  ],
+  "uncertain": [
+    "无法从画面确定所属业务或关卡",
+    "无法确认空位能否在当前规则下添加英雄"
+  ],
+  "confidence": 0.96,
+  "source_image_sha256": "b7664ec7894de2789e6b3553d35689006acdd3d5e7ca3cc81ad9a8c90df473d3",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\combat\\MuMu-20260922-081423-319.png"
+  ],
+  "current_draft_path": "batches/batch_01/workers/fixture_0017/revision_01.json",
+  "current_draft_sha256": "522a055edf71d64cedc71ac67ff0caa8cf702b377e20f78546a933be02837e1e"
+}

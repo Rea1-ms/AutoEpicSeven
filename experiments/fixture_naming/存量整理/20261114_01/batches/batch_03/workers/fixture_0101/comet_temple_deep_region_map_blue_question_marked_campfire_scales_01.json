@@ -1,0 +1,27 @@
+{
+  "sample_id": "fixture_0101",
+  "proposed_name": "comet_temple_deep_region_map_blue_question_marked_campfire_scales_01.png",
+  "description_zh": "彗星神殿：深层区域地图页面，中央问号节点呈蓝光高亮，其右侧带白色向下三角标记的篝火节点与天平节点处于亮色状态。",
+  "visible_facts": [
+    "左上角显示返回箭头、标题‘彗星神殿：深层区域’以及问号帮助图标",
+    "主区域为虚线连接的多列节点地图，中央一个问号节点呈蓝光高亮并带圆形光环，其左侧可见亮色篝火节点、亮色问号节点及亮色虚线连线",
+    "蓝光问号节点右侧有亮色虚线分别连向一个亮色篝火节点和一个亮色天平节点，这两个节点上方各有一个白色向下三角标记，地图其余节点（问号、篝火、天平、双剑及怪兽双剑图标）呈暗色",
+    "顶部右侧栏依次显示三个图标及对应数值7、58、601，心形图标旁显示4/4计数，盾牌/徽记图标旁显示19/20计数，最右侧为一个袋子图标",
+    "左下角显示圆圈内数字6，以及‘战利品 8’和‘英雄 6’两个按钮"
+  ],
+  "uncertain": [
+    "画面未给出‘彗星神殿：深层区域’所属的上级玩法或模式名称",
+    "无法从单帧确定蓝光问号节点对应的具体事件内容或当前交互状态",
+    "无法从单帧确定顶部各图标的名称，以及心形图标旁4/4、盾牌/徽记图标旁19/20计数与最右侧袋子图标的具体含义",
+    "无法从单帧确定左下角圆圈数字‘6’的含义，也无法判断带三角标记的篝火与天平节点是否可直接点击进入或当前地图的整体探索状态"
+  ],
+  "confidence": "medium",
+  "author_agent": "/root/batch_03_remed_reviser_0101",
+  "revision_author_agent": "/root/batch_03_remed_reviser_0101",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-06T13:17:08Z",
+  "source_image_sha256": "a4d213bd510faccbe6fda201ae377fe4d74fae11d5650332a8bb2dd761418f0d",
+  "previous_proposal_sha256": "41edf8bbf3cbb6561f2fef98fe65ab4858aac9795e6e3c105211c09fd4dd0e6f",
+  "prior_review_sha256": "236cced0c5c189df2451fffc971becaff9cd14ece1fd375cf17dcb17fa105cf9",
+  "status": "待复核"
+}

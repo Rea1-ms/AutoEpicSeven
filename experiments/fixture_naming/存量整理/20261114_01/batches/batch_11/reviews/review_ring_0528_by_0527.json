@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0528",
+  "reviewer_agent": "/root/batch_11_wf_author_0527",
+  "reviewer": "/root/batch_11_wf_author_0527",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T04:42:08Z",
+  "observation_path": "observation_ring_0528_by_0527.json",
+  "observation_sha256": "0323b2f9852777a01bad2fe9e612b875570d24bed3f7347bc3539dc13abe0be2",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "4dfe125f7e048d2fe0f2c2171b1d077785c2551dcfee01af08d463cac3f146b3",
+  "proposal_sha256": "4dfe125f7e048d2fe0f2c2171b1d077785c2551dcfee01af08d463cac3f146b3",
+  "source_image_sha256": "2145600014fbf1649da2ccb4e40f63832d7e1fcb571ed8e6303f09fcd5e6ad3d",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对 observation_ring_0528_by_0527.json，其中的 observation、visible_facts 与 uncertain 与 Phase 1 盲看记录逐字一致。",
+    "业务与页面：proposal 准确识别业务为欧勒毕斯之心（heart_of_orbis），页面/弹窗主体为“重新净化”二次确认弹窗（repurify_confirm），与画面顶部标题及中央弹窗完全一致。",
+    "文件名关键状态：proposed_name 为 heart_of_orbis_repurify_confirm_higher_grade_reward_01.png，符合小写英文、数字、下划线与 _01.png 规范，精准提炼了“重新净化确认弹窗 + 出现更高级别奖励提示”的核心可见状态。",
+    "事实边界：description_zh 与 visible_facts 均严格基于单帧可见元素，未推断点击、消耗或跳转结果；uncertain 合理列出了黑色遮挡块、半透明遮罩后背景细节及单帧交互边界。",
+    "文件及标注对应：sample_id（fixture_0528）与 source_image_sha256（2145600014fbf1649da2ccb4e40f63832d7e1fcb571ed8e6303f09fcd5e6ad3d）与已保存盲看观察文件完全一致，各项字段自洽且对应正确。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

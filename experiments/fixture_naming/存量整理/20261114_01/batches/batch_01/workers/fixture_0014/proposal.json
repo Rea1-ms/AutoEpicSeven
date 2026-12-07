@@ -1,0 +1,17 @@
+{
+  "uncertain": [
+    "右侧奖励名称未显示。",
+    "无法确认是否已领取奖励。"
+  ],
+  "source_sha256": "4ee1eceedd87b8df22c4b2ce1aeba2cc97869f87da8b43e82e5f6f7f65f21981",
+  "visible_facts": [
+    "弹窗标题为每周排名选择奖励。",
+    "左侧奖励数量800，持有902；右侧奖励数量145，持有509。",
+    "右侧奖励带黄色边框，下方显示领取选择的奖励按钮。"
+  ],
+  "proposed_name": "arena_weekly_reward_selection_right_145_reward_selected_01.png",
+  "description_zh": "竞技场每周排名选择奖励弹窗，右侧数量145的奖励带黄色选中框。",
+  "confidence": 0.98,
+  "sample_id": "fixture_0014",
+  "author_agent": "/root/batch01_complete/author_d"
+}

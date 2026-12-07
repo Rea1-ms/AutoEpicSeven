@@ -1,0 +1,24 @@
+{
+  "sample_id": "fixture_0185",
+  "reviewer_agent": "/root/batch04_independent_reconcile",
+  "reviewed_proposal": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_04/workers/fixture_0185/revision_01.json",
+  "reviewed_proposal_sha256": "bfb4e45e8b970791cf09974bbdb499e7198ea20c62b156aa230133a43f49e457",
+  "independent_observations": [
+    "外围区域招募券选择；骑士、战士、精灵师、盗贼四卡及各自招募英雄按钮；下方返回、进入探查灰暗；上方0/13、3/3、底部数字1"
+  ],
+  "scores": {
+    "visible_accuracy": 2,
+    "evidence_boundary": 4,
+    "name_specificity": 2,
+    "total": 8,
+    "max": 12
+  },
+  "issues": [
+    "底部仅可见圆形数字1，没有战利品4和英雄4面板；这是画面不存在的计数。名称未表达四职业招募券及进入探查灰暗状态。"
+  ],
+  "suggested_changes": [
+    "visible_facts：将底部左侧显示可见数字1和战利品4、英雄4替换为底部左侧圆形标记显示数字1。",
+    "proposed_name：建议 dimensional_exploration_four_class_recruitment_tickets_enter_disabled_01.png。"
+  ],
+  "decision": "revise"
+}

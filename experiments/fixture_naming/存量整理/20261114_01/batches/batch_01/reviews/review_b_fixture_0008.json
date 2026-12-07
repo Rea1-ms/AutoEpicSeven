@@ -1,0 +1,26 @@
+{
+  "sample_id": "fixture_0008",
+  "reviewer_agent": "/root/batch01_reviewer_b",
+  "reviewed_proposal": {
+    "sample_id": "fixture_0008",
+    "proposed_name": "arena_result_victory_enemy_team_crossed_out_01.png",
+    "description_zh": "竞技场对战结果显示胜利，右侧队伍四名角色头像均带红叉。",
+    "visible_facts": [
+      "中央显示胜利英文标题。",
+      "左侧积分为4992，右侧四名角色头像有红叉。",
+      "下方两个图标数量分别为10和12，底部有战斗结果与确认按钮。"
+    ],
+    "uncertain": [
+      "单帧无法确认奖励是否已经计入持有数量。"
+    ],
+    "confidence": 0.94,
+    "author_agent": "/root/batch01_complete/author_c",
+    "source_sha256": "1b93ac5f4b598bfc28eea1d3c87452c3956292d37b93fb6690a5d010b0f0f276"
+  },
+  "reviewed_proposal_sha256": "5ab24281d08713e4ce02d580bcea084027bc898f004c99ec6a9d9c4481f9b525",
+  "independent_observations": "画面中央显示 Victory 胜利结果；左侧队伍积分为 4,992，右侧四名角色头像均带红色叉号；下方有数量 10 和 12 的奖励图标，以及“战斗结果”“确认”按钮。",
+  "issues": [],
+  "decision": "accept",
+  "source_sha256": "1b93ac5f4b598bfc28eea1d3c87452c3956292d37b93fb6690a5d010b0f0f276",
+  "source_sha256_matches_proposal": true
+}

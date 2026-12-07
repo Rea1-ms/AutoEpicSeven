@@ -1,0 +1,19 @@
+{
+  "sample_id": "fixture_0115",
+  "reviewer_agent": "/root/author_0114",
+  "source_sha256": "e66da653fbd3ac4c69280940d05fe1d834e9841ab33ec8d1427af7b6996d9c47",
+  "reviewed_proposal_sha256": "0926b9916dbf0270ec9a4cff05aa2d7cc3a277e35c6d4fb2c3258b7a31114246",
+  "independent_observation_path": "batches/batch_03/reviews/review_root_author_0114_fixture_0115/independent_observation.json",
+  "independent_observation_sha256": "6c1a1361abbf6db8fc400385e89dbbfd30aba409ef56b2990cedcb940fcc3448",
+  "independent_observations": {
+    "page": "彗星神殿：深层区域的路线节点画面",
+    "object": "路线中的问号节点和营火图标节点",
+    "visible_state": "左侧营火图标发亮，中上方一个问号节点发亮，右侧上下两个问号节点上方各有三角标记；其他多处交叉剑、营火、怪物和天平图标呈暗色。节点间有虚线和黄色亮点。底部显示战利品8、英雄6及圆形数字7。",
+    "uncertain": "问号节点的具体事件、数字7的含义，以及各节点是否可选择，单帧无法确认。"
+  },
+  "decision": "accept",
+  "issues": [],
+  "comparison": "页面、发亮问号节点及三角标记、左侧火焰、战利品与英雄数量均与独立观察一致；名称区分该画面主要可见状态。未发现无依据的操作结果推断。",
+  "format_check": "UTF-8 无 BOM，LF，恰好一个末尾换行",
+  "draft_format_verified": true
+}

@@ -1,0 +1,16 @@
+{
+  "sample_id": "fixture_0205",
+  "proposed_name": "dimensional_exploration_hero_promotion_selection_01.png",
+  "description_zh": "英雄升阶界面，列出可进行升阶的英雄",
+  "visible_facts": [
+    "左上角标题为“英雄升阶”",
+    "中央列出赛玛兰特、罪辰的安洁莉卡、起源拉斯、保健室老师蒂荷等英雄卡片",
+    "每张卡片显示属性图标、等级/阶段与+15标记",
+    "左侧提示“无选择的英雄”，右下角英雄升阶按钮处于不可用状态",
+    "底部显示地图层数4、战利品4、英雄4"
+  ],
+  "uncertain": [
+    "无法仅凭单帧确定升阶所需资源及后续结果"
+  ],
+  "confidence": 0.97
+}

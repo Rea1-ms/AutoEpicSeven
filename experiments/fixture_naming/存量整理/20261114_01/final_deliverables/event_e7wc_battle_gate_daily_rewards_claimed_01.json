@@ -1,0 +1,32 @@
+{
+  "sample_id": "fixture_0593",
+  "batch_id": "batch_12",
+  "proposed_name": "event_e7wc_battle_gate_daily_rewards_claimed_01.png",
+  "final_assigned_name": "event_e7wc_battle_gate_daily_rewards_claimed_01.png",
+  "variant_adjusted": false,
+  "description_zh": "活动界面中选中左侧「E7WC 2026」分类下的「激战门扉」活动页；右侧显示活动剩余时间「14天 23小时 55分」、副标题「关注继承者们在选拔赛中的精彩表现，为他们应援吧！」，「每日奖励」下方2个奖励图标均带绿色对勾标记，服务器下拉框当前显示「亚洲服务器」，下方展示第1名至第2名（并列）共3条完整排名条目及「查看资料」按钮。",
+  "visible_facts": [
+    "左上角显示返回箭头与标题「活动」",
+    "左侧菜单包含「8周年庆典」（INFINITY∞、璀璨时刻、强化支援活动）、「E7WC 2026」（带N标记的「E7WC选拔赛开幕！」、橙色高亮选中项「激战门扉」）及「失乐园」（未知开拓者佛里蒂丝）",
+    "右上角显示倒计时图标及文字「剩余 14天 23小时 55分」",
+    "右侧标题为「激战门扉」，副标题为「关注继承者们在选拔赛中的精彩表现，为他们应援吧！」",
+    "右侧左上方「每日奖励」区域展示2个奖励图标：左侧为标有数字「2」的绿色叶片状图标，右侧为红金色图标，两者表面均覆盖绿色对勾标记",
+    "「每日奖励」下方有一个带向下箭头的下拉选择框，当前文字为「亚洲服务器」",
+    "下方排名列表可见3条完整条目：第1名 OctoP（BONG，Chowayo~，积分1,221）、第2名 애개（Aussie，Fire the balance team.，积分1,200）、第2名 CoCowen（CanduKW，Fans Renoa sejak tahun 1969，积分1,200），每条右侧均有蓝色「查看资料」按钮，最底部露出第4条目的顶部边缘",
+    "画面左下角边缘存在一块黑色遮挡区域"
+  ],
+  "uncertain": [
+    "「每日奖励」右侧第2个红金色图标的具体道具名称与数量（未显示数字且部分被绿色对勾遮挡）",
+    "排名列表第3条下方仅露出顶部边框的后续条目内容",
+    "左下角黑色遮挡块覆盖区域的内容及左侧活动列表下方未展示条目",
+    "「亚洲服务器」折叠下拉菜单内的其他可选服务器列表",
+    "「激战门扉」在英文客户端中的官方译名（当前未见英文文本）"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "3977f1f97704fb082971673b1cebd9d51f3de0377b2d361c469f3dea52a31892",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\e7wc_battle_gate\\battle_gate_received.png"
+  ],
+  "current_draft_path": "batches/batch_12/workers/fixture_0593/proposal.json",
+  "current_draft_sha256": "0ed6072ac36434f4742cb852c5ee12488303814ab41d4262b13460fd0362fd86"
+}

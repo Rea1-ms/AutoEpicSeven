@@ -1,0 +1,7 @@
+{
+  "fixture": "fixture_0302",
+  "observer_agent": "/root/review_0302_independent",
+  "image_sha256": "c4f7198680e6d3512009c8b211659afa14cf7158ae4bfd0866a08ea3c22c06d5",
+  "observation": "活动页左侧选中八周年庆典下的 INFINITY，右侧显示第七史诗八周年庆典插画，剩余 13 天 8 小时 32 分，免费圣约召唤 +20 次奖励图标带绿色勾选，底部网页活动按钮带绿色勾选。画面显示共发放 1260 次圣约召唤。",
+  "uncertainty": "仅依据单帧描述勾选及显示文字，不推断领取过程或按钮后续动作。"
+}

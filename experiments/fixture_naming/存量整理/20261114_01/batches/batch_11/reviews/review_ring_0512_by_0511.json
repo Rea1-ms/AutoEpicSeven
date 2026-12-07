@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0512",
+  "reviewer_agent": "/root/batch_11_wf_author_0511",
+  "reviewer": "/root/batch_11_wf_author_0511",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-05T17:10:11Z",
+  "observation_path": "observation_ring_0512_by_0511.json",
+  "observation_sha256": "bea697fac3ab94946e767bf9e9bfa0d31cb1c8eeef2a1a5743a4cb2265d23656",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "d828764b0f7e0d3545676aacd7cbc7ab9000a65d025d68bc0309a11785c48482",
+  "proposal_sha256": "d828764b0f7e0d3545676aacd7cbc7ab9000a65d025d68bc0309a11785c48482",
+  "source_image_sha256": "60e2de870865695793e6e853ebd02b43f65bbd70509484c182d07871566c96eb",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对 observation_ring_0512_by_0511.json 中的 observation、visible_facts 与 uncertain，与阶段一盲看记录逐字一致，且 image_sha256 与 proposal.json 的 source_image_sha256 一致（60e2de870865695793e6e853ebd02b43f65bbd70509484c182d07871566c96eb）。",
+    "业务与页面准确：startup_patch_update 准确对应《第七史诗》启动标题画面叠加“更新补丁”全宽半透明遮罩面板。",
+    "文件名关键状态准确：scanning_files 精准概括当前“正在扫描待下载文件 (20%)”的关键可见状态，命名格式符合小写英文、下划线与 _01.png 规范。",
+    "事实边界严谨：description_zh 与 visible_facts 仅陈述单帧可见元素（标题、提示语、百分比、补丁大小 8.3 GB、无交互按钮及左下角黑块遮挡），并将遮挡区原内容、区服/登录状态及后续流转正确归入 uncertain。",
+    "文件及标注对应一致：sample_id 为 fixture_0512，所有字段与图像内容完全对应。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

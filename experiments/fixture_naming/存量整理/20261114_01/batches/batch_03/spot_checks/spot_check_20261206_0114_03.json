@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0114",
+  "reviewer_agent": "/root/spot_batch_03_20261206_0114_03",
+  "reviewer": "/root/spot_batch_03_20261206_0114_03",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T13:20:28Z",
+  "observation_path": "observation_spot_20261206_0114_03.json",
+  "observation_sha256": "c1ed54adc176bc7cb29d624fe57fa11fad7d9518e9d565635b05d49cca3bb862",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "55a5e820bc91ec81ac870a4f2923771fd5c655d90f5b2b70f8315513dbebbc23",
+  "proposal_sha256": "55a5e820bc91ec81ac870a4f2923771fd5c655d90f5b2b70f8315513dbebbc23",
+  "source_image_sha256": "90b80b04c7c49d93f881f9c2712fefdec03e2b755b3dfc034aa044c4d5885039",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对 observation_spot_20261206_0114_03.json，其中 observation、visible_facts、uncertain 与盲审阶段提交内容逐字一致，sample_id 与 source_image_sha256 均匹配。",
+    "业务与页面：proposed_name（comet_temple_deep_area_altar_prayer_story_01.png）与 description_zh 准确对应截图左上角标题“彗星神殿：深层区域”以及画面中祭坛祈祷后的剧情文字展示界面，未臆测未显示的玩法模式名。",
+    "文件名关键状态：文件名完整包含区域（comet_temple_deep_area）、事件主题（altar_prayer）与页面形态（story），符合当前仅展示叙述文本且无选项/结算弹窗的界面状态。",
+    "事实边界：visible_facts 所列标题、场景元素、叙述文本内容及左侧“英雄6、战利品8”均严格来自画面可见信息，uncertain 合理界定了后续画面与可操作选项，未对右上角无文字标注的图标或前后置流程做越界推断。",
+    "文件及标注对应：sample_id（fixture_0114）与 source_image_sha256（90b80b04c7c49d93f881f9c2712fefdec03e2b755b3dfc034aa044c4d5885039）与盲审观察记录完全一致，文件名、中文描述与事实列表前后自洽。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

@@ -1,0 +1,14 @@
+{
+  "sample_id": "fixture_0273",
+  "revision_author_agent": "/root/revision_0273",
+  "source_image_path": "inputs/fixture_0273.png",
+  "source_image_sha256": "0b4ec2e520b9e1fc2a83a87daeb1c64a0b2ef89d67a3d35f94eb5da112cf7025",
+  "previous_proposal_path": "batches/batch_06/workers/fixture_0273/proposal.json",
+  "previous_proposal_sha256": "7942ec60f49e2dd675b6fa507c02293db57907f35ab18bd5045ef623ac801dae",
+  "revision_path": "batches/batch_06/workers/fixture_0273/revision_01.json",
+  "revision_sha256": "843377fa514d42103b998ffbcefa7f97750392c062cf60d1c963ed00e47801c3",
+  "review_path": "batches/batch_06/reviews/review_root_review_0271_fixture_0273_proposal.json",
+  "review_sha256": "f45cfce66a852f1209be70c5fda89d3cf3645424325f044ec4c09afe3236898a",
+  "rationale": "对照图片与互审意见更正背景页面，补充购买货币消耗例外及光谱核心消耗数量；名称末尾序号暂定。",
+  "workflow_deviation": "历史原作者不可复用，本版由新代理修订，不冒充原作者；仍需非作者复核。"
+}

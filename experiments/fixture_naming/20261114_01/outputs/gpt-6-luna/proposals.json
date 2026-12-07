@@ -1,0 +1,74 @@
+[
+  {
+    "sample_id": "sample_01",
+    "proposed_name": "arena_npc_opponent_list_01.png",
+    "description_zh": "竞技场的NPC对战页面，显示多个对手队伍和挑战按钮。",
+    "visible_facts": [
+      "页面标题为NPC交战对手。",
+      "右侧选中NPC对战入口。",
+      "中央显示三组对手及角色头像。",
+      "底部显示挑战按钮。"
+    ],
+    "uncertain": [
+      "无法确认是否已发起挑战。"
+    ],
+    "confidence": 0.96
+  },
+  {
+    "sample_id": "sample_02",
+    "proposed_name": "secret_shop_item_list_01.png",
+    "description_zh": "秘密商店页面，列出英雄、装备和召唤道具及购买按钮。",
+    "visible_facts": [
+      "页面标题为秘密商店。",
+      "多个商品行显示价格、数量和购买按钮。",
+      "左侧显示商店等级与立即更新按钮。"
+    ],
+    "uncertain": [
+      "无法确认任何商品是否已购买。"
+    ],
+    "confidence": 0.96
+  },
+  {
+    "sample_id": "sample_03",
+    "proposed_name": "event_carrot_reward_milestones_01.png",
+    "description_zh": "活动页面显示胡萝卜收集数量和多个阶段奖励。",
+    "visible_facts": [
+      "活动标题为一起收集胡萝卜。",
+      "今日获得胡萝卜数量显示为880。",
+      "奖励阶段标有200、400、600和800。",
+      "各阶段下方均显示领取按钮。"
+    ],
+    "uncertain": [
+      "无法确认这些奖励是否已经领取。"
+    ],
+    "confidence": 0.95
+  },
+  {
+    "sample_id": "sample_04",
+    "proposed_name": "equipment_substat_change_confirmation_01.png",
+    "description_zh": "装备副能力值变更确认弹窗，展示候选属性和取消、应用按钮。",
+    "visible_facts": [
+      "弹窗标题为变更副能力值。",
+      "候选属性显示效果命中12%、攻击力38、速度4、攻击力6%和防御力33。",
+      "底部有取消和应用按钮。"
+    ],
+    "uncertain": [
+      "无法确认是否已点击应用或属性已实际变更。"
+    ],
+    "confidence": 0.94
+  },
+  {
+    "sample_id": "sample_05",
+    "proposed_name": "app_update_notice_retry_prompt_01.png",
+    "description_zh": "应用程序更新通知页面，提示有新更新并显示点击重试。",
+    "visible_facts": [
+      "标题为应用程序更新通知。",
+      "正文提示有新的应用程序更新并建议点击跳转至商店。",
+      "页面下方显示点击重试。"
+    ],
+    "uncertain": [
+      "无法确认更新是否可用、下载或安装成功。"
+    ],
+    "confidence": 0.95
+  }
+]

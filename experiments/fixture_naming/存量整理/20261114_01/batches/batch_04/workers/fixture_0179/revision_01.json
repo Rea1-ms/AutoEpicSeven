@@ -1,0 +1,21 @@
+{
+  "sample_id": "fixture_0179",
+  "proposed_name": "dimensional_exploration_outer_area_rest_node_entry_01.png",
+  "description_zh": "彗星神殿外围区域的休整节点详情界面",
+  "visible_facts": [
+    "左上角标题为“彗星神殿：外围区域”",
+    "右侧详情标题为“休整”，说明可整顿队伍或进行英雄升阶",
+    "地图中休整图标节点被高亮并显示右侧详情面板",
+    "右下角提供“进入”按钮",
+    "左下显示可见数字3、英雄3，顶部显示3/3和10/14等计数"
+  ],
+  "uncertain": [
+    "无法仅凭单帧确认进入休整节点后的可用操作和消耗"
+  ],
+  "confidence": 0.97,
+  "author_agent": "/root",
+  "revision_of": "proposal.json",
+  "revision_of_sha256": "16d8cfb9e5ada2597798cd17d90f4d49754e0e8cef935c2fdf64de5cb14c84af",
+  "revision_reason": "统一事实边界：底部数字没有字段含义证据，移除区域编号和地图层数的断言，保留原数字。",
+  "status": "待非作者复核"
+}

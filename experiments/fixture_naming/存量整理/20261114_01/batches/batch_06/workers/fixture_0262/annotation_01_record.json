@@ -1,0 +1,15 @@
+{
+  "sample_id": "fixture_0262",
+  "author": "/root/revision_0261",
+  "proposal_path": "batches/batch_06/workers/fixture_0262/revision_01.json",
+  "proposal_sha256": "79cab698f324b51402baa17e2bfb837b966ae6ad039fb78f49d553ca0875e0d1",
+  "issue_path": "batches/batch_06/reviews/fixture_0262_full_reaudit_review.json",
+  "issue_sha256": "bbcb266a97e9eeaebb6ad189b84fbedaf463c0573c4d352f35bb09c15deae7a9",
+  "input_path": "inputs/fixture_0262.png",
+  "input_sha256": "63e2c26bbf03ea5356330e2cb3e3fbf264dd27abd0147c177d166562b93d4797",
+  "image_path": "batches/batch_06/workers/fixture_0262/home_secret_rabbit_den_entry_visible_01.png",
+  "image_sha256": "63e2c26bbf03ea5356330e2cb3e3fbf264dd27abd0147c177d166562b93d4797",
+  "annotation_path": "batches/batch_06/workers/fixture_0262/home_secret_rabbit_den_entry_visible_01.json",
+  "annotation_sha256": "dab59301a86805ee9d7415a9eb6323a9b37bb4ebcfe96fccca96105dd5e2e3ae",
+  "note": "依据重审问题补充原字节图片及同名标注；未知元数据留空，待独立复核。"
+}

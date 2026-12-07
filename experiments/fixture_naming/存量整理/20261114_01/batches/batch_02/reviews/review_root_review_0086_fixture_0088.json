@@ -1,0 +1,40 @@
+{
+  "sample_id": "fixture_0088",
+  "reviewer_agent": "/root/review_0086",
+  "reviewed_proposal_path": "batches/batch_02/workers/fixture_0088/proposal.json",
+  "reviewed_proposal": {
+    "sample_id": "fixture_0088",
+    "proposed_name": "dimensional_exploration_hero_recruitment_list_no_selection_03.png",
+    "description_zh": "招募英雄页面显示三名可选英雄卡片，左侧提示尚未选择英雄。",
+    "visible_facts": [
+      "页面标题为“招募英雄”",
+      "左侧区域显示“无选择的英雄”",
+      "右侧可见三名英雄卡片及其属性图标和等级标记",
+      "底部显示战利品3和英雄3"
+    ],
+    "uncertain": [
+      "无法从当前画面可靠确认所有英雄姓名",
+      "无法确认会选择哪名英雄"
+    ],
+    "confidence": 0.95,
+    "source_sha256": "204d5974dfe5a3faeef477bdb17bcee2d518d9b55e5cc4a03378d82cf88c549b",
+    "author_agent": "/root/batch02_author_lane_01"
+  },
+  "reviewed_proposal_sha256": "2d08df88fb9791743592b8d03077e27d1e2630923484fac4d7845654de777537",
+  "independent_observations": {
+    "id": "fixture_0088",
+    "page": "招募英雄",
+    "object": "英雄列表",
+    "state": "无选择的英雄；列表三名英雄，底部英雄3、战利品3。",
+    "image_sha256": "204d5974dfe5a3faeef477bdb17bcee2d518d9b55e5cc4a03378d82cf88c549b"
+  },
+  "independent_observations_path": "batches/batch_02/reviews/review_0086_0090_root_review_0086/independent_observations.json",
+  "issues": [
+    "画面中三名英雄名称可辨，“无法从当前画面可靠确认所有英雄姓名”过于笼统，应记录可见姓名并核对。"
+  ],
+  "decision": "revise",
+  "source_sha256": "204d5974dfe5a3faeef477bdb17bcee2d518d9b55e5cc4a03378d82cf88c549b",
+  "source_sha256_matches_proposal": true,
+  "proposal_format_valid": false,
+  "format_note": "格式不合格，需另存规范化版本并保留旧版及校验对应"
+}

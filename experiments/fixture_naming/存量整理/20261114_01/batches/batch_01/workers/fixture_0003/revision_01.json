@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0003",
+  "proposed_name": "arena_global_cn_03.png",
+  "description_zh": "《第七史诗》竞技场队伍对战界面，显示双方角色阵容、队伍战斗力和快速对战按钮。",
+  "visible_facts": [
+    "界面标题为竞技场，左侧选中竞技场2队",
+    "中央显示双方各四名角色及VS标志",
+    "右侧为对手列表，包含角色头像与数值",
+    "底部显示队伍战斗力624078、积分4992和快速对战按钮",
+    "界面文字为中文"
+  ],
+  "uncertain": [
+    "无法仅凭截图确认具体对手名称和角色名称",
+    "无法确认该截图对应的完整游戏版本或时间点"
+  ],
+  "confidence": 0.98,
+  "author_agent": "/root/batch_01_legacy_author_0003",
+  "revision_author_agent": "/root/batch_01_fmt_normalizer_0003",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-06T14:23:37Z",
+  "source_image_sha256": "cc145c6b2c1d2a669b9d4fe557fc62ab5ff2354d270efffaf5a03f5395774973",
+  "previous_proposal_sha256": "1c3fbec6a451bc9ba5aa3756778d9fc5dd292bdcc0d645f734a408d0cefc19f2",
+  "normalization_note": "Preserved original bytes untouched; normalized UTF-8 no-BOM LF+trailing-LF and required hash/schema fields for independent content re-review.",
+  "status": "待互审"
+}

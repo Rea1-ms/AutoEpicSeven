@@ -1,0 +1,11 @@
+{
+  "sample_id": "fixture_0310",
+  "reviewer_agent": "/root/author_0309",
+  "image_sha256": "ba6f3e4b901ae18c655644b182ce0831db2d107540befa106fb3d02a969a6468",
+  "proposal_sha256": "55fa45c50fbaa987689664ccd36b3231ba81fe299058427278e8f90577ef327e",
+  "observation_sha256": "f5028239bec047c58011ab284a97c89e2fc9bdc64aff5c83a6c5caf10f73be12",
+  "prior_review_sha256": "1b8188762060bdfd68fb6759284667e1a0e0d9b89546a047401f59a584483b09",
+  "verdict": "pass",
+  "issue_closed": true,
+  "comment": "修订名称限定可见每日任务进度已满，避免将画面范围扩大到全部每日任务；画面中三项完整显示的任务进度和勾号与说明相符。"
+}

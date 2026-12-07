@@ -1,0 +1,27 @@
+{
+    "sample_id":  "fixture_0459",
+    "reviewer_agent":  "/root/b10_author_0458_c6fbc03b",
+    "conversation_id":  "c6fbc03b-8a62-4063-9fb6-f9020764364a",
+    "observation_path":  "observation_ring_0459_by_0458.json",
+    "observation_sha256":  "ff2922ffe183a2d1dde4bccc1f4224a7ad7b5627ea451443c5ca38514d3a5ce4",
+    "reviewed_file":  "proposal.json",
+    "reviewed_proposal_sha256":  "c6fc516501497ee013761b1c49bd66cd28a6740156eeda20600f0249ed269008",
+    "source_image_sha256":  "c2456b165371157456d89eeb219360155881a6c400b5631b2b5a66b2c4f810e0",
+    "observation_confirmed":  true,
+    "verdict":  "request_revision",
+    "findings":  [
+                     "业务与页面识别准确：正确识别为骑士团活动“资源支援”列表页（guild_aid_list）。",
+                     "事实边界与细节核对完全准确：今日支援上限（90/200）、4条列表项名称与类别、进度（4/4、4/20、3/5、2/8）、持有数量（8,438、23、169、701）、按钮样式（暗色“本人”、绿色“支援4个”“支援1个”、灰暗带勾选图标按钮）、黑色遮挡块及“× 点击关闭”均与盲看观察一致，无越界推测。",
+                     "文件及标注对应无误：sample_id 与 source_image_sha256 对应正确，文件名格式符合小写下划线及 _01.png 规范。",
+                     "文件名关键状态过于笼统：proposed_name 中的 mixed_states 属于泛化表述，未能直接体现画面中最关键的可见状态组合（存在绿色可支援按钮与灰暗勾选条目，以及本人请求）。"
+                 ],
+    "issues":  [
+                   "proposed_name 使用 mixed_states 过于抽象，未明确表达当前页面具体的可见状态（包含可支援条目与带勾选图标的灰暗条目，以及本人条目）。"
+               ],
+    "suggested_changes":  "建议将 proposed_name 中的 mixed_states 替换为更具体的可见状态描述，例如 guild_aid_list_aidable_and_checked_01.png 或 guild_aid_list_own_aidable_and_checked_01.png，其余字段保持不变。",
+    "reviewer":  "/root/b10_author_0458_c6fbc03b",
+    "recorder":  "/root",
+    "recorded_at_utc":  "2026-12-05T15:43:38Z",
+    "proposal_sha256":  "c6fc516501497ee013761b1c49bd66cd28a6740156eeda20600f0249ed269008",
+    "decision":  "request_revision"
+}

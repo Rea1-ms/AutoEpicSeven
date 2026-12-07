@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0150",
+  "reviewer_agent": "/root/spot_batch_03_20261206_0150_10",
+  "reviewer": "/root/spot_batch_03_20261206_0150_10",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T13:20:41Z",
+  "observation_path": "observation_spot_20261206_0150_10.json",
+  "observation_sha256": "c32e2ff4c48c91827b556a29cd92e331dc7d47a01fde503089e00280e2c429b8",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "e4f51eaea0aa179434040a2756c7f03c62c46f99bad623107fd1822d8af4c6c6",
+  "proposal_sha256": "e4f51eaea0aa179434040a2756c7f03c62c46f99bad623107fd1822d8af4c6c6",
+  "source_image_sha256": "3a8ab251c89f2a195d8303e3cab54004b76955ee455055ae6e8035f6e232b3c6",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "盲视观察核验：observation_spot_20261206_0150_10.json 中的 observation、visible_facts、uncertain 与 Phase 1 盲视输出逐字一致，source_image_sha256 一致（3a8ab251c89f2a195d8303e3cab54004b76955ee455055ae6e8035f6e232b3c6）。",
+    "业务与页面：proposed_name（comet_temple_outer_area_adventurer_joins_story_01.png）与 description_zh 准确对应左上角可见区域标题“彗星神殿：外围区域”以及纯剧情叙事画面类型，未臆造画面未出现的玩法名称。",
+    "文件名关键状态：文件名完整表达了区域（comet_temple_outer_area）、核心剧情事件（adventurer_joins）及页面形态（story），与画面无选项按钮、仅展示叙事文本并等待继续的状态一致。",
+    "事实边界：description_zh、visible_facts 与 uncertain 严格基于画面可见文字与元素，无过度推断或编造后续奖励/弹窗内容。",
+    "文件及标注对应：sample_id（fixture_0150）、source_image_sha256、proposed_name、description_zh 与标注字段之间完全对应一致；可选补充底部倒三角继续提示及右上角状态栏信息到 visible_facts，但不影响通过。"
+  ],
+  "issues": [],
+  "suggested_changes": "无必须修改项。"
+}

@@ -1,0 +1,26 @@
+{
+  "sample_id": "fixture_0190",
+  "proposed_name": "dimensional_exploration_recruitment_all_jobs_unselected_01.png",
+  "description_zh": "全职业招募券界面，英雄列表显示多个职业角色，当前没有选择英雄。",
+  "visible_facts": [
+    "顶部标题显示“全职业招募券”。",
+    "右上方有筛选和搜索按钮。",
+    "中央区域按多列显示多个英雄卡片及职业、属性、星级和强化标记。",
+    "左侧面板显示“无选择的英雄”。",
+    "右下角显示“招募英雄”按钮。",
+    "底部圆形标记显示数字6，战利品9和英雄4。"
+  ],
+  "uncertain": [
+    "各英雄卡片的具体招募条件无法仅凭截图确定。",
+    "招募按钮的可用性和点击结果无法从当前画面确定。"
+  ],
+  "confidence": 0.95,
+  "author_agent": "/root/batch_04_legacy_author_0190",
+  "revision_author_agent": "/root/batch_04_fmt_normalizer_0190",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-07T02:47:21Z",
+  "source_image_sha256": "da8737700e46a59cc6341e88a2adbab92d4322643f436f3c3a798c50e3cd7fc2",
+  "previous_proposal_sha256": "af3e0a6e5f39a6b51262c172d68b03a0805325c52f55771e7946bcb2ef56fb1e",
+  "normalization_note": "Preserved original bytes untouched; normalized UTF-8 no-BOM LF+trailing-LF and required hash/schema fields for independent content re-review.",
+  "status": "待互审"
+}

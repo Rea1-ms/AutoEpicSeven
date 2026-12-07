@@ -1,0 +1,20 @@
+{
+  "sample_id": "fixture_0089",
+  "proposed_name": "dimensional_exploration_loot_watchers_breastplate_effect_popup_01.png",
+  "description_zh": "战利品效果弹窗显示“守望者胸甲”，说明精灵师英雄速度提升20%、效果抗性提升100%。",
+  "visible_facts": [
+    "中央弹窗标题为“守望者胸甲”",
+    "弹窗效果文字显示精灵师英雄速度提升20%",
+    "弹窗效果文字显示效果抗性提升100%",
+    "底部提示“点击关闭”"
+  ],
+  "uncertain": [
+    "无法确认该物品是否已被选择或装备",
+    "无法确认效果是否已实际应用"
+  ],
+  "confidence": 0.99,
+  "source_sha256": "66da411b74627ea35e8b78597055f6688ffc0c3fb97896c62a6e4912a9d5d6e4",
+  "author_agent": "/root/batch02_author_lane_01",
+  "revision_author_agent": "/root/revision_0086",
+  "revision_of_sha256": "d085998c2f401e8b6a4651928b22a2917c536fecb6c8fb98054f27c135f86d24"
+}

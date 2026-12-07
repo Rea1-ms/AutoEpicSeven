@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0065",
+  "reviewer_agent": "/root/batch_02_remed_rev_0065",
+  "reviewer": "/root/batch_02_remed_rev_0065",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T01:55:26Z",
+  "observation_path": "observation_remed_0065.json",
+  "observation_sha256": "cb38d68e53155ca4836a109a8839bcf9b74a83042289a111482d00322531304f",
+  "observation_confirmed": true,
+  "previous_review_path": "review_remed_0065.json",
+  "previous_review_sha256": "95291985fce1a08e541f586313974905e3a5bb92dfc4b6e40a3028bfadb6afdd",
+  "reviewed_file": "revision_03.json",
+  "reviewed_revision_sha256": "05783b98cddb29c7011531656522a49a9aaef58c2db5c3df722b57d759e3026b",
+  "proposal_sha256": "05783b98cddb29c7011531656522a49a9aaef58c2db5c3df722b57d759e3026b",
+  "source_image_sha256": "8297f165d06b1e8d12e5437bb83315ccc554c4765c73bb827870e9ce97101177",
+  "verdict": "accept",
+  "decision": "accept",
+  "issue_closed": true,
+  "issue_status": "closed",
+  "findings": [
+    "业务与页面：proposed_name 已移除无图面依据的 dimensional_exploration_ 前缀，改用与截图标题“彗星神殿：深层区域”一致的 comet_temple_deep_area_map，并在 uncertain 中说明所属玩法大类与业务前缀无法仅凭本图确认。",
+    "文件名关键状态：proposed_name（comet_temple_deep_area_map_question_node_highlighted_battle_node_indicator_01.png）完整覆盖了区域地图页面以及画面中两个最核心的视觉状态（蓝色光环高亮的问号节点与带白色倒三角指示的交叉双剑节点）。",
+    "事实边界：visible_facts 已修正“第7层”与“其他事件图标节点”等越界推断，改为严格基于可见外观的客观描述（圆形数字“7”、带弯月的篝火、问号、交叉双剑、天平、带交叉双剑的兽首面具图标），且在 uncertain 中清晰列出未标注术语与单帧不可证实的交互状态，confidence 也已下调至 medium。",
+    "文件及标注对应：sample_id（fixture_0065）、source_image_sha256、previous_proposal_sha256 均核对无误，proposed_name、description_zh 与 visible_facts 之间相互一致。"
+  ],
+  "issues": [],
+  "suggested_changes": "无，所有前序审校问题均已关闭，建议接收。"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "fixture_0350",
+  "reviewer_agent": "/root/author_0349",
+  "author_agent": "/root/author_0350",
+  "image_sha256": "9544a776ffb10b5b544dcdef5e2621c7ce471a98197a23a3553269e11d576698",
+  "observation_file": "fixture_0350_by_author_0349_observation.json",
+  "observation_sha256": "63f9edea77a3c10b1eba566f1bcb0be425673684e0d4b4ed836ff3183e8594f6",
+  "proposal_file": "../workers/fixture_0350/proposal.json",
+  "proposal_sha256": "131170349723f6f6925768e8335181058dc79123a768fabebcf488f1cb50f427",
+  "verdict": "pass",
+  "findings": [
+    "名称与标注中的章节标题、提示和画面一致，未发现无依据推断。"
+  ],
+  "observation_before_proposal": true
+}

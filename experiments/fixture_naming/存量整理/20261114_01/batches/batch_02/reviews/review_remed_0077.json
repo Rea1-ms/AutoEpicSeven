@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0077",
+  "reviewer_agent": "/root/batch_02_remed_rev_0077",
+  "reviewer": "/root/batch_02_remed_rev_0077",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T02:00:15Z",
+  "observation_path": "observation_remed_0077.json",
+  "observation_sha256": "dbd657913def8469682e65c18e510bf695c4181ec8a73bee9536bd783612c38f",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_02.json",
+  "reviewed_proposal_sha256": "796aa14243ec239de4cfdcbf28b6f36cdb5ae6d37d966380c8da7c65b2e57a0e",
+  "proposal_sha256": "796aa14243ec239de4cfdcbf28b6f36cdb5ae6d37d966380c8da7c65b2e57a0e",
+  "source_image_sha256": "8e696fd92dfde6e47c7f652f907c0802bef710324a53ad1aeb0b1d8459c39d66",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已逐字核对 observation_remed_0077.json，其 observation、visible_facts、uncertain 及 source_image_sha256（8e696fd92dfde6e47c7f652f907c0802bef710324a53ad1aeb0b1d8459c39d66）均与第一阶段盲看结果完全一致。",
+    "【业务与页面】proposed_name（dimensional_exploration_comet_temple_event_ancient_wall_mark_two_choices_01.png）与 description_zh 准确对应“彗星神殿：外围区域”中的事件抉择页面。",
+    "【文件名关键状态】文件名包含事件主题（ancient_wall_mark）与关键交互状态（two_choices），清晰区分底部两个事件选项的呈现状态，命名规范一致。",
+    "【事实边界】草稿未臆测选择结果或隐藏状态，核心可见信息（标题“彗星神殿：外围区域”、左侧“英雄4/战利品1”、底部两项选项文案及“消耗30个次元碎片，有50%的几率获得2倍”）均与截图事实相符；仅存在极轻微表述瑕疵：中央插画实际仅可见灰蓝色岩壁/悬崖，“古老标记”出自下方叙事文本而非插画中清晰可见元素，且原文为“狂风从崖底猛烈吹来”而非“刮来”，但不影响页面与状态判定。",
+    "【文件及标注对应】sample_id（fixture_0077）与 source_image_sha256（8e696fd92dfde6e47c7f652f907c0802bef710324a53ad1aeb0b1d8459c39d66）与原图及盲看记录严格一致，文件与标注完全对应。"
+  ],
+  "issues": [],
+  "suggested_changes": "无阻塞性修改项。若后续需要微调文本严谨度，可将 visible_facts 中的“中央显示岩壁和古老标记场景”改为“中央显示岩石悬崖插画”，并将“狂风从崖底刮来”按画面原文写作“狂风从崖底猛烈吹来”。"
+}

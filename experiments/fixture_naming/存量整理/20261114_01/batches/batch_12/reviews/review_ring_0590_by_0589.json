@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0590",
+  "reviewer_agent": "/root/batch_12_wf_author_0589",
+  "reviewer": "/root/batch_12_wf_author_0589",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T06:16:25Z",
+  "observation_path": "observation_ring_0590_by_0589.json",
+  "observation_sha256": "3cd0c2a9e0a6e4a8da9531b648face4dc42e92ee7bb8050863eb0054c7d99342",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "e5bca71c94a50a2c57193beaf922aae052eaf05f5effad7733b9b5fad7932395",
+  "proposal_sha256": "e5bca71c94a50a2c57193beaf922aae052eaf05f5effad7733b9b5fad7932395",
+  "source_image_sha256": "aa7054af18bdfb0e44583f04f64f58b6747600b5ac3b0103ac813cb161daaf14",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对 observation_ring_0590_by_0589.json，其中的 observation、visible_facts 与 uncertain 与第一阶段盲看记录逐字一致。",
+    "业务与页面：准确识别为“英雄升阶”选择界面，未臆造画面外上级玩法名称，并将其归入 uncertain。",
+    "文件名关键状态：proposed_name 为 hero_rank_up_select_no_hero_selected_01.png，符合小写英文、数字、下划线及 _01.png 规范，清晰表达页面与“无选择的英雄。”关键可见状态。",
+    "事实边界：description_zh 与 visible_facts 严格限定在单帧可见事实内，未推断交互结果、消耗或滚动状态，并将左下角黑色遮挡块、未标注名称的图标、上级模块名及按钮实际可点击性妥善归入 uncertain。",
+    "文件及标注对应：sample_id（fixture_0590）与 source_image_sha256（aa7054af18bdfb0e44583f04f64f58b6747600b5ac3b0103ac813cb161daaf14）完全一致，5名英雄名称、卡片标记、顶部与底部数值及界面文案均与原图逐项吻合。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

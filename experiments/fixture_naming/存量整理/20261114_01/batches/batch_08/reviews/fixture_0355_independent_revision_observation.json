@@ -1,0 +1,6 @@
+{
+  "reviewer": "/root/review_0355_revision",
+  "fixture": "fixture_0355",
+  "image_sha256": "0C4D780A673E674D50448AF32671F62564AD8B19A883BB15400EFB9F8B230133",
+  "observation": "画面中央是“确定要跳过故事吗？”确认弹窗，有“取消”和“确认”按钮；右上方隐约可见“跳过”。背景很暗，仅能看到装饰框，无法确定背景页面所属业务或内容。"
+}

@@ -1,0 +1,19 @@
+{
+  "sample_id": "fixture_0248",
+  "reviewer_agent": "/root/author_0247",
+  "source_sha256": "3f975b2d76778d4e19e409543a0cf4349ab43c595ba9e832bc1a78251937ec13",
+  "reviewed_proposal_sha256": "9b490f4c4bf856c9832cf02c26295b7c819cb4d7e934701d5bcb3f9c213fbcac",
+  "independent_observation_path": "batches/batch_05/reviews/observation_root_author_0247_fixture_0248.json",
+  "independent_observation_sha256": "78b5b2eafa3525d92cf38e739b98a277763bf3dd97c7a228e7f2e573194ce403",
+  "independent_observation": {
+    "page": "钢铁工坊副能力值比较",
+    "object": "85级装备",
+    "visible_state": "右侧候选有蓝色边框，左右装备分数分别为32与26"
+  },
+  "decision": "request_revision",
+  "differences": [
+    "右侧候选区域有明显蓝色边框，稿件没有记录该可见状态；请核查并补充，不推断点击已经发生。"
+  ],
+  "content_checks": "页面、能力值、分数及按钮文字与画面一致。",
+  "status": "待作者修订"
+}

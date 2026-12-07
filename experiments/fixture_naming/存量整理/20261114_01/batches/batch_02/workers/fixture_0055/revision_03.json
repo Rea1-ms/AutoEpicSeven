@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0055",
+  "proposed_name": "dimensional_exploration_comet_temple_outer_area_supplies_or_bury_remains_choice_01.png",
+  "description_zh": "彗星神殿外围区域的事件选择画面，提供拿走补给品或收殓遗骸的选项。",
+  "visible_facts": [
+    "顶部标题显示“彗星神殿：外围区域”。",
+    "中央插图为地面上的背包、骷髅头和棍棒。",
+    "说明文字显示无主的背包与破旧地图散落在地，探险家没能回来但痕迹仍留在这里。",
+    "底部选项为“拿走补给品。”和“收殓遗骸。”。",
+    "拿走补给品的选项说明所有英雄生命值降低25%，获得探险家指南针；收殓遗骸选项旁显示经验100。",
+    "左侧显示英雄3和战利品2。"
+  ],
+  "uncertain": [
+    "无法仅凭此帧确认后续操作及结果。"
+  ],
+  "confidence": 0.94,
+  "author_agent": "/root/batch_02_legacy_author_0055",
+  "revision_author_agent": "/root/batch_02_fmt_normalizer_0055",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-07T01:48:29Z",
+  "source_image_sha256": "c5b913e5a7b99ff4fd4fa74c8a7a6ff3fb2685995e0d6821708ae31c4fc9c54d",
+  "previous_proposal_sha256": "f478c0feb9c8a1050f1f9a7f497e78c8bdb8d2e3e4a8e636502e5ebed29dae9b",
+  "normalization_note": "Preserved original bytes untouched; normalized UTF-8 no-BOM LF+trailing-LF and required hash/schema fields for independent content re-review.",
+  "status": "待互审"
+}

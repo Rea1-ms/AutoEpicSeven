@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0004",
+  "reviewer_agent": "/root/batch01_audit_03",
+  "decision": "request_revision",
+  "current_revision_sha256": "08706ccbe44e4f446f5c4ce2b99e36956a7fd70a821df6d50fb6b874b6b35e27",
+  "source_sha256": "a8d8473665fbc19e1b371836ce6203cd5c62d72d466507f87b4d4065958a9b26",
+  "independent_observation": {
+    "page": "竞技场页面",
+    "target_object": "竞技场队伍对战预览及快速对战入口；当前选中的左侧队伍为竞技场2队",
+    "visible_state": [
+      "顶部标题显示“竞技场”，左侧“竞技场2队”处于高亮状态。",
+      "中央显示双方各四名角色和VS标志，底部显示队伍战斗力624,078。",
+      "左下显示S.Rank.20和积分4,992；底部显示今日快速对战剩余次数9/10。",
+      "右侧显示对手列表及角色、数值信息，列表下部在图片边缘处被截断。"
+    ]
+  },
+  "issues": [
+    {
+      "category": "filename_key_status",
+      "severity": "high",
+      "detail": "当前稿文件名为arena_global_cn_team_04.png，但图片中高亮的是“竞技场2队”；team_04与可见队伍编号不一致，无法作为该图的关键状态。建议改为与竞技场2队对应的team_02。"
+    },
+    {
+      "category": "fact_boundary",
+      "severity": "medium",
+      "detail": "文件名中的global_cn服务器标识无法仅由截图确认；截图能确认中文界面和竞技场2队，但不能确认服务器归属。若命名要求服务器字段，应补充外部绑定依据或改用不作服务器断言的名称。"
+    }
+  ]
+}

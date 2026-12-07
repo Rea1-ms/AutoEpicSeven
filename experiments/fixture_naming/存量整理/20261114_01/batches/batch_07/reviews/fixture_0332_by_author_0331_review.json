@@ -1,0 +1,13 @@
+{
+  "sample_id": "fixture_0332",
+  "reviewer_agent": "/root/author_0331",
+  "author_agent": "/root/author_0332",
+  "image_sha256": "c90ae185c6f511cc6e6b04d3b590d27f7ba4df95b00538482f96874d40bdd084",
+  "observation_path": "fixture_0332_by_author_0331_observation.json",
+  "observation_sha256": "b915ba802c46c96ef547d66b8edc89907ac1df906471c7b57fa3ef4907e1c2fd",
+  "proposal_path": "../workers/fixture_0332/proposal.json",
+  "proposal_sha256": "fe68df8695e6783ac7d12cc3ea48ac4f65774df195b023b761cbd89a57793c4f",
+  "verdict": "pass",
+  "conclusion": "名称与说明符合可见页面、两项商品价格和顶部数量；未将购买结果当成事实。",
+  "issues": []
+}

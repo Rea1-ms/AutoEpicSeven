@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0081",
+  "reviewer_agent": "/root/batch_02_remed_rev_0081",
+  "reviewer": "/root/batch_02_remed_rev_0081",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T02:04:00Z",
+  "observation_path": "observation_remed_0081.json",
+  "observation_sha256": "3c2395b333d19662858b5fb165deb321e63fb79c6af00a99b83e7287856ef9fa",
+  "observation_confirmed": true,
+  "previous_review_path": "review_remed_0081.json",
+  "previous_review_sha256": "ddf8602a1f8edc9bb5a5ee5017957f6a9a5d11fc939bf258ca97245edfb2d665",
+  "reviewed_file": "revision_03.json",
+  "reviewed_revision_sha256": "4800535fca5e26cef16d0e96fc6e18c5df311d5d56ba844b81b61e64f6ef125a",
+  "proposal_sha256": "4800535fca5e26cef16d0e96fc6e18c5df311d5d56ba844b81b61e64f6ef125a",
+  "source_image_sha256": "240798ef77f407a2228dc527c4413e5c5e00f685722df6231d4c5b29a3d813fc",
+  "verdict": "accept",
+  "decision": "accept",
+  "issue_closed": true,
+  "issue_status": "closed",
+  "findings": [
+    "已核对 revision_03.json 的 sample_id（fixture_0081）、source_image_sha256（240798ef77f407a2228dc527c4413e5c5e00f685722df6231d4c5b29a3d813fc）及 previous_proposal_sha256（1649ec6166eb578e06943094060231a0d848b17438aee6e7d9f36cddb89683b3），均与原图、盲看观察及前版草案一致。",
+    "文件及标注对应已修复：第2张卡片角色名已由“罪民的安洁莉卡”更正为“罪戾的安洁莉卡”，左侧提示已补全原文句号“无选择的英雄。”，卡片位置准确表述为中左部（右半屏为暗色空白背景）。",
+    "业务与页面及文件名关键状态准确：proposed_name 改为 hero_recruitment_list_no_selection_needs_revive_01.png，去除了无文字依据的玩法前缀，同时清晰覆盖“招募英雄列表”“未选中英雄”与“含需要复活阵亡卡片”三项关键可见状态；description_zh 与 visible_facts 清晰区分了第1张红色“需要复活”状态卡片（空血条、未显示角色名）与其余3张具名英雄卡片及不同剩余血量。",
+    "事实边界清晰：uncertain 完整记录了玩法名称未以文字标出、第1张卡片角色名未显示以及图标/数值业务含义未文字说明等真实静态不确定项，confidence 调整为 medium，无越界推断。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

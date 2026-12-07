@@ -1,0 +1,21 @@
+{
+  "reviewer": "lane_C",
+  "reviewer_agent": "/root/fixture_0155_author_retry2",
+  "sample_id": "fixture_0270",
+  "reviewed_proposal": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\experiments\\fixture_naming\\存量整理\\20261114_01\\batches\\batch_06\\workers\\fixture_0270\\revision_01.json",
+  "reviewed_proposal_sha256": "63121227f1e66614182d6504349e8fd774096d1931eb5ce83d0bc2b248e169b3",
+  "verified_checks": [
+    "与已实际查看的对应原图及独立观察逐项对照，页面、对象、状态和事实边界一致。",
+    "专名已统一为“艾莲西雅”，不再出现“艾莲西亚”。"
+  ],
+  "scores": {
+    "page_accuracy": 5,
+    "object_accuracy": 5,
+    "state_accuracy": 5,
+    "fact_boundary": 5,
+    "format": 5,
+    "overall": 5
+  },
+  "issues": [],
+  "decision": "accept"
+}

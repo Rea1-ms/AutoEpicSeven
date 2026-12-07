@@ -1,0 +1,40 @@
+{
+  "sample_id": "fixture_0077",
+  "reviewer_agent": "/root/review_0076",
+  "reviewed_proposal_path": "batches/batch_02/workers/fixture_0077/proposal.json",
+  "reviewed_proposal": {
+    "sample_id": "fixture_0077",
+    "proposed_name": "dimensional_exploration_comet_temple_event_ancient_wall_mark_two_choices_01.png",
+    "description_zh": "彗星神殿外围区域的事件选择画面，狂风从崖底刮来，对面墙壁刻有古老标记，底部提供投掷硬币或转身离开两个选项。",
+    "visible_facts": [
+      "顶部标题为“彗星神殿：外围区域”",
+      "中央显示岩壁和古老标记场景",
+      "说明文字提到悬崖挡住去路、狂风从崖底刮来",
+      "底部有“朝标记投掷硬币”和“不投硬币，转身离开”两个选项",
+      "左侧显示英雄4、战利品1"
+    ],
+    "uncertain": [
+      "无法确认会选择哪个选项",
+      "无法确认投掷硬币选项的实际消耗或结果"
+    ],
+    "confidence": 0.99,
+    "source_sha256": "8e696fd92dfde6e47c7f652f907c0802bef710324a53ad1aeb0b1d8459c39d66",
+    "author_agent": "/root/batch02_author_lane_01"
+  },
+  "reviewed_proposal_sha256": "42a42f565e9ba83ef1baa195c50e6ef5b08eea942948ba7277e2caea29fe5784",
+  "independent_observations": {
+    "object": "悬崖标记投币事件",
+    "sample_id": "fixture_0077",
+    "state": "可选朝标记投掷硬币或不投离开；前者显示消耗30个次元碎片，有50%的几率获得2倍。",
+    "page": "彗星神殿：外围区域"
+  },
+  "independent_observations_path": "batches/batch_02/reviews/review_0076_0080_root_review_0076/independent_observations.json",
+  "issues": [
+    "画面明确显示投掷选项消耗30个次元碎片、50%几率获得2倍；事实遗漏这些可见条件。无法确认实际执行结果不等于无法读取选项显示的消耗。"
+  ],
+  "decision": "revise",
+  "source_sha256": "8e696fd92dfde6e47c7f652f907c0802bef710324a53ad1aeb0b1d8459c39d66",
+  "source_sha256_matches_proposal": true,
+  "proposal_format_valid": false,
+  "format_note": "格式不合格，需另存规范化版本并保留旧版及校验对应"
+}

@@ -1,0 +1,27 @@
+{
+  "sample_id": "fixture_0439",
+  "batch_id": "batch_09",
+  "proposed_name": "story_episode5_chapter10_first_stage_selected_01.png",
+  "final_assigned_name": "story_episode5_chapter10_first_stage_selected_01.png",
+  "variant_adjusted": false,
+  "description_zh": "第五部第十章地图页面，左侧选中第一关前往目的地，右侧显示故事与奖励，底部显示24/24及准备战斗按钮。",
+  "visible_facts": [
+    "左上显示 Episode 5 和第10章 不完整的意义",
+    "左侧第一关前往目的地高亮，前四个关卡旁均有绿色勾选标记",
+    "背景是一幅雪山地图",
+    "右侧显示故事文字及三个奖励图标",
+    "底部显示24/24，7、13、24三个奖励节点带绿色勾选标记",
+    "右下角显示准备战斗按钮"
+  ],
+  "uncertain": [
+    "绿色勾选标记的具体业务含义无法仅凭画面确定",
+    "无法确认点击准备战斗后的状态"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "fa22007103f37253d482b5e682fdc7f9f008e667fcc7634adffc367d13b63d19",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode_materials\\MuMu-20261028-161745-685.png"
+  ],
+  "current_draft_path": "batches/batch_09/workers/fixture_0439/proposal.json",
+  "current_draft_sha256": "92887074df0448a462b5488eff91c49a17873492f51c620e1294d4ff940a6907"
+}

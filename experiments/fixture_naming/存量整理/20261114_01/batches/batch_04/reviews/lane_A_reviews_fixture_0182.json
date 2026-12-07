@@ -1,0 +1,9 @@
+{
+  "reviewer": "lane_A",
+  "sample_id": "fixture_0182",
+  "scores": {"page_accuracy": 5,"object_accuracy": 5,"state_accuracy": 4,"fact_boundary": 4,"format": 5,"overall": 4},
+  "issues": [
+    "图中可见火焰节点、蓝色高亮交叉剑节点及黄色虚线，但“当前起点”和“当前路线从……通往……”对节点时序作了单帧无法确认的推断；建议仅描述节点和连线。"
+  ],
+  "decision": "accept"
+}

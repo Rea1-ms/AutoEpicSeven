@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0027",
+  "reviewer_agent": "/root/spot_batch_01_0027_06_r2",
+  "reviewer": "/root/spot_batch_01_0027_06_r2",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T23:37:59Z",
+  "observation_path": "observation_spot_0027_06_r2.json",
+  "observation_sha256": "dfcb6367916af7aa7ac132cb6fcac2cb309849ce7d8638322fcbbec21b5b61d2",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_01.json",
+  "reviewed_proposal_sha256": "d7fcd1a2ae3f490409e1e809e7b905fd141344fc5d01f0612ecb4b2fc8bfe42a",
+  "proposal_sha256": "d7fcd1a2ae3f490409e1e809e7b905fd141344fc5d01f0612ecb4b2fc8bfe42a",
+  "source_image_sha256": "f190190c22bc30c6d066d9ebb862abf6086b4a6fbc844d8d9f8742750686166f",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "盲审观察确认：observation_spot_0027_06_r2.json 中的 observation、visible_facts、uncertain 与 Phase 1 盲审输出逐字一致。",
+    "业务与页面准确：proposed_name（dimensional_exploration_hub_stage4_continue_visible_01.png）与 description_zh 准确对应“次元探查”主界面（内部区域/基地总览页，无弹窗遮挡）。",
+    "文件名关键状态准确：文件名提炼了核心业务（dimensional_exploration）、页面（hub）及关键可见状态（stage4、continue_visible），与画面右下角“第4阶段”及“继续/放弃”状态一致。",
+    "事实边界清晰：visible_facts 仅陈述画面明确可见元素（标题、四个入口名称、舰桥黄色菱形数字3、第4阶段/放弃/继续、主题等级Lv.22），uncertain 明确界定了数字3的业务含义及继续按钮对应的具体关卡内容无法确认，无臆测或越界推断。",
+    "文件及标注对应无误：sample_id（fixture_0027）与 source_image_sha256（f190190c22bc30c6d066d9ebb862abf6086b4a6fbc844d8d9f8742750686166f）均与盲审记录完全一致，文件名、中文描述与事实列表互相吻合。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

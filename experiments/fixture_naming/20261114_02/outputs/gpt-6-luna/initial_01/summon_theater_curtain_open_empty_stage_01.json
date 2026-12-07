@@ -1,0 +1,16 @@
+{
+  "sample_id": "sample_06",
+  "proposed_name": "summon_theater_curtain_open_empty_stage_01.png",
+  "description_zh": "红色装饰幕布已打开，中央舞台区域为空，底部提示再次点击画面即可跳过。",
+  "visible_facts": [
+    "红色舞台幕布向两侧打开",
+    "幕布内部为红色背景且未见角色或物品",
+    "底部文字为再次点击画面即可跳过",
+    "右上角可见跳过字样与箭头"
+  ],
+  "uncertain": [
+    "幕布打开前后的过程无法由单帧完全确认",
+    "未显示最终结果或具体内容"
+  ],
+  "confidence": 0.94
+}

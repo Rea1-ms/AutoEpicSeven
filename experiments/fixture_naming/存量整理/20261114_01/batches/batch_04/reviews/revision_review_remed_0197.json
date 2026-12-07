@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0197",
+  "reviewer_agent": "/root/batch_04_remed_rev_0197",
+  "reviewer": "/root/batch_04_remed_rev_0197",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T04:51:09Z",
+  "observation_path": "observation_remed_0197.json",
+  "observation_sha256": "56e5bd8c966cef71025347554f76b529df6af12b592ba22c428232d78ef63a75",
+  "observation_confirmed": true,
+  "previous_review_path": "review_remed_0197.json",
+  "previous_review_sha256": "c995f0db7215cb5b55093c74a9889aa5f9dd03c44a05e54c0087f703a39c632f",
+  "reviewed_file": "revision_02.json",
+  "reviewed_revision_sha256": "466d8bf0bef05cff1a2e831b404124665e53217f55661c9056f67bb132029cf3",
+  "proposal_sha256": "466d8bf0bef05cff1a2e831b404124665e53217f55661c9056f67bb132029cf3",
+  "source_image_sha256": "e0464d02695e137d532505bc8ffd3e707095d947341d110874e2388a435687b7",
+  "verdict": "accept",
+  "decision": "accept",
+  "issue_closed": true,
+  "issue_status": "closed",
+  "findings": [
+    "[观察核对] 盲看记录 observation_remed_0197.json 与原图及 revision_02.json 的 source_image_sha256（e0464d02695e137d532505bc8ffd3e707095d947341d110874e2388a435687b7）完全一致，previous_proposal_sha256 与 revision_01.json 一致。",
+    "[业务与页面] 页面标题已准确修正为“射手招募券”，description_zh 与 proposed_name 均准确反映“射手招募券”页面，并在 uncertain 中明确说明“维度探索”为基于 UI 风格的上下文归属而非画面直出文字。",
+    "[文件名关键状态] proposed_name 已更新为 dimensional_exploration_archer_recruitment_ticket_unselected_partial_dimmed_01.png，准确涵盖招募券页面、未选择英雄及部分卡片灰暗的关键状态。",
+    "[事实边界] visible_facts 已修正“射手招募券”“无选择的英雄。”等画面文字转写，并完整补充顶部白底“筛选”/黑底“搜索”按钮、“4/4”“13/15”、前4张高亮卡片白色“2”（前3张 SP、第4张 +10）与其余11张灰暗卡片红色“3/4”、左下角紫色圆圈“2”及右下角暗色“招募英雄”按钮等可见事实；uncertain 边界清晰，confidence 已下调为 medium。",
+    "[文件及标注对应] sample_id、哈希链、proposed_name、description_zh、visible_facts 与 uncertain 之间完全对齐，review_remed_0197.json 所提全部 4 项问题均已关闭。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

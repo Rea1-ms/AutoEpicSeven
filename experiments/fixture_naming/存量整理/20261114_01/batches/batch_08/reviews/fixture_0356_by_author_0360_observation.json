@@ -1,0 +1,15 @@
+{
+  "sample_id": "fixture_0356",
+  "observer": "/root/author_0360",
+  "image_sha256": "ebcdaae8f5af301ad599511dc084b12bbf39a5d3ff14cf164d283a4eb9617246",
+  "page": "标题插画画面",
+  "target_object": "秘密♥狡兔窟标题",
+  "visible_state": "多名人物插画，左上和下方显示标题，右上有跳过",
+  "visible_facts": [
+    "左上显示“秘密♥狡兔窟”标识，画面下方同样显示标题。",
+    "画面中央与两侧显示多名人物插画，右上角显示“跳过”。"
+  ],
+  "uncertain": [
+    "画面前后状态与是否已经执行跳过无法确认。"
+  ]
+}

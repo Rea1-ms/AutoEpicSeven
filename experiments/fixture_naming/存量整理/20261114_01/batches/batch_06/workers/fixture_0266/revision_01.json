@@ -1,0 +1,20 @@
+{
+  "sample_id": "fixture_0266",
+  "proposed_name": "alencia_handbook_event_reward_popup_01.png",
+  "description_zh": "名助手艾莲西雅的事件手册奖励弹窗",
+  "visible_facts": [
+    "顶部标题为“获得事件手册奖励！”",
+    "正文显示已解决事件并获得成就奖励",
+    "中央展示一个蓝色手持镜样式奖励图标",
+    "底部提示点击关闭并有向下箭头"
+  ],
+  "uncertain": [
+    "无法仅凭单帧确认奖励图标的具体名称"
+  ],
+  "confidence": 0.97,
+  "author_agent": "/root",
+  "revision_of": "proposal.json",
+  "revision_of_sha256": "345b1af69db4b597ed355d41602854456cc1ed3725fcaad4ad6017b6d65d34af",
+  "revision_reason": "独立复核及主代理核图确认专名为艾莲西雅，修正原稿的西亚错字。",
+  "status": "待非作者复核"
+}

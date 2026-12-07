@@ -1,0 +1,110 @@
+{
+  "batch_id": "batch_01",
+  "sample_count": 5,
+  "author_proposals": 5,
+  "revision_count": 1,
+  "review_records": 7,
+  "per_sample": {
+    "fixture_0001": {
+      "proposal_files": [
+        "proposal.json"
+      ],
+      "review_records": [
+        {
+          "review_file": "fixture_0001_reviews_fixture_0002.json",
+          "reviewer": "gpt-6.1-sol-medium",
+          "decision": {
+            "fixture_0001": "accept",
+            "fixture_0002": "accept_with_minor_revision"
+          }
+        },
+        {
+          "review_file": "fixture_0005_reviews_fixture_0001.json",
+          "reviewer": "fixture_0005",
+          "decision": "approve"
+        }
+      ]
+    },
+    "fixture_0002": {
+      "proposal_files": [
+        "proposal.json",
+        "revision_01.json"
+      ],
+      "review_records": [
+        {
+          "review_file": "fixture_0001_reviews_fixture_0002.json",
+          "reviewer": "gpt-6.1-sol-medium",
+          "decision": {
+            "fixture_0001": "accept",
+            "fixture_0002": "accept_with_minor_revision"
+          }
+        },
+        {
+          "review_file": "fixture_0002_reviews_fixture_0003.json",
+          "reviewer": "fixture_0002",
+          "decision": "accept"
+        },
+        {
+          "review_file": "fixture_0002_reviews_fixture_0005.json",
+          "reviewer": "fixture_0002",
+          "decision": "accept"
+        },
+        {
+          "review_file": "fixture_0002_revision_review.json",
+          "reviewer": "gpt-6.1-sol-medium",
+          "decision": "approve"
+        }
+      ]
+    },
+    "fixture_0003": {
+      "proposal_files": [
+        "proposal.json"
+      ],
+      "review_records": [
+        {
+          "review_file": "fixture_0002_reviews_fixture_0003.json",
+          "reviewer": "fixture_0002",
+          "decision": "accept"
+        },
+        {
+          "review_file": "fixture_0003_reviews_fixture_0004.json",
+          "reviewer": "gpt-6.1-sol-medium",
+          "decision": "approve_both"
+        }
+      ]
+    },
+    "fixture_0004": {
+      "proposal_files": [
+        "proposal.json"
+      ],
+      "review_records": [
+        {
+          "review_file": "fixture_0003_reviews_fixture_0004.json",
+          "reviewer": "gpt-6.1-sol-medium",
+          "decision": "approve_both"
+        }
+      ]
+    },
+    "fixture_0005": {
+      "proposal_files": [
+        "proposal.json"
+      ],
+      "review_records": [
+        {
+          "review_file": "fixture_0002_reviews_fixture_0005.json",
+          "reviewer": "fixture_0002",
+          "decision": "accept"
+        },
+        {
+          "review_file": "fixture_0005_reviews_fixture_0001.json",
+          "reviewer": "fixture_0005",
+          "decision": "approve"
+        }
+      ]
+    }
+  },
+  "status": "approved_after_revision",
+  "notes": [
+    "fixture_0002 的首稿未写出首行高亮和绿色挑战按钮，revision_01 已补充并由非作者复核通过；首稿与旧评审记录均保留。"
+  ]
+}

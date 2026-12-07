@@ -1,0 +1,14 @@
+{
+  "sample_id": "fixture_0260",
+  "revision_author_agent": "/root/revision_0256",
+  "prior_path": "proposal.json",
+  "prior_sha256": "b4ad5ab9f92e8d0037b3dcc9be83a2d10a0ff301171130161341ed1d908cadeb",
+  "revision_path": "revision_01.json",
+  "revision_sha256": "ab85860f3f370eec298e2b32e1aeb4bfd2e4428a32a7ebf27088dea177358882",
+  "image_sha256": "ec0edf89db9fb19b1bd44a409aa968730599689904ace5a29d0f51fa0cab83ef",
+  "review_path": "batches/batch_06/reviews/review_root_review_0256_fixture_0260.json",
+  "review_sha256": "d4de67ce46b34a2e0f0033f03b688f06f6ad18da883788985f5b621f8118d733",
+  "observation_path": "batches/batch_06/reviews/observation_root_review_0256_fixture_0260.json",
+  "observation_sha256": "03bafe0405298531b19c4b5f55ee7301fd1e275c2330e2f8d5165575ecafc1bd",
+  "process_deviation": "本次由新代理修订，非历史原作者；历史原作者不可复用，存在流程偏差。"
+}

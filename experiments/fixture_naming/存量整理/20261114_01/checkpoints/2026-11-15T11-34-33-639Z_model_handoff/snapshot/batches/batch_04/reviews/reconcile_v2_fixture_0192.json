@@ -1,0 +1,24 @@
+{
+  "sample_id": "fixture_0192",
+  "reviewer_agent": "/root/batch04_independent_reconcile",
+  "reviewed_proposal": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_04/workers/fixture_0192/revision_01.json",
+  "reviewed_proposal_sha256": "e8a9fe6c78ff3ec0a263701ecaf8f1a09b3bb757e4c97721a5b199f15a179d1b",
+  "independent_observations": [
+    "射手招募券；无选择的英雄；招募英雄灰暗；14张可见角色卡，英雄5战利品10数字7、4/4及17/22"
+  ],
+  "scores": {
+    "visible_accuracy": 3,
+    "evidence_boundary": 3,
+    "name_specificity": 4,
+    "total": 10,
+    "max": 12
+  },
+  "issues": [
+    "招募按钮灰暗清楚可见，不应笼统将可用性未知而省略其可见状态。"
+  ],
+  "suggested_changes": [
+    "visible_facts：补充右下角招募英雄按钮呈灰紫色、文字灰暗。",
+    "uncertain：将可用性和点击结果无法确定改为点击结果无法确定。"
+  ],
+  "decision": "revise"
+}

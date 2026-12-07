@@ -1,0 +1,12 @@
+{
+  "sample_id": "fixture_0215",
+  "reviewer_agent": "/root/author_0219",
+  "image_sha256": "9dd9962770bd9c0d5ffb305ca82d6e3149fafac5ccd48661f8d41d1d5673e1e5",
+  "proposal_sha256": "7a021056726b21d40ca3d36e0e425576df193f970e66c878190bcf51c7e54db7",
+  "independent_observation_path": "batches/batch_05/reviews/observation_root_author_0219_fixture_0215.json",
+  "independent_observation_sha256": "92e04f07841bfcbd0f6411c98e52ba6df3d427689742abafd38d42f4a9cfeebc",
+  "decision": "accept",
+  "differences": [],
+  "rationale": "页面、票券、按钮及左侧计数与画面一致；未推断招募结果。",
+  "review_scope": "逐图内容互审，非整批最终验收"
+}

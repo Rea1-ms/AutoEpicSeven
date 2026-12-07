@@ -1,0 +1,26 @@
+{
+  "sample_id": "fixture_0306",
+  "batch_id": "batch_07",
+  "proposed_name": "lobby_menu_achievement_badge_3_shop_indicator_01.png",
+  "final_assigned_name": "lobby_menu_achievement_badge_3_shop_indicator_01.png",
+  "variant_adjusted": false,
+  "description_zh": "大厅菜单展开，成就图标显示数字3，商店入口显示橙点。",
+  "visible_facts": [
+    "右侧展开菜单，显示成就、英雄、图鉴等入口。",
+    "成就图标左上方有数字3标记。",
+    "商店入口左侧有橙色标记。",
+    "左侧显示圣域、光辉里程碑、秘密商店和活动入口。"
+  ],
+  "uncertain": [
+    "数字标记对应的具体内容和状态。",
+    "橙色标记对应的具体原因。",
+    "服务器、采集时间及此前操作。"
+  ],
+  "confidence": 0.94,
+  "source_image_sha256": "8683a87c47addd0a566309d38f2aacf73d73d525dcc27a86130bace03c6a4f0a",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\mission_reward\\20261017-004552-856.png"
+  ],
+  "current_draft_path": "batches/batch_07/workers/fixture_0306/proposal.json",
+  "current_draft_sha256": "67ac0c14145cd28aad371c2102057b28c0b22402bb641a7bbe4d6f7b37aa189c"
+}

@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0071",
+  "reviewer_agent": "/root/batch_02_remed_rev_0071",
+  "reviewer": "/root/batch_02_remed_rev_0071",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T01:58:24Z",
+  "observation_path": "observation_remed_0071.json",
+  "observation_sha256": "cad1edbf45837771d6e21dc80ace5a861bbc627986008697d69fc14ff92856fa",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_02.json",
+  "reviewed_proposal_sha256": "bda103c5962da990d5e36461ff9108a8c64ff853c6c761ae031cfb858dc12ef3",
+  "proposal_sha256": "bda103c5962da990d5e36461ff9108a8c64ff853c6c761ae031cfb858dc12ef3",
+  "source_image_sha256": "1f90d403c1f87489dc25952e074c89a26a6e08af5263649574cf0d79dab9ef82",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "已核对 observation_remed_0071.json，其中 observation、visible_facts、uncertain 与 Phase 1 盲看输出逐字一致（observation_confirmed = true）。",
+    "revision_02.json 的 sample_id（fixture_0071）与 source_image_sha256（1f90d403c1f87489dc25952e074c89a26a6e08af5263649574cf0d79dab9ef82）与观察记录一致。",
+    "截图为“彗星神殿：中心区域”中的纯文本旁白/事件叙事界面，背景为黑色与多只红眼，无选项卡片，底部中央有向下继续提示三角，左侧显示“英雄 6”“战利品 5”，右上角显示资源与进度状态栏（3、52、378、4/4、18/19 等）。"
+  ],
+  "issues": [
+    "【事实边界 / 文件及标注对应】description_zh 将画面文案“但直到探索结束，都从未有过那道视线已经移开的感觉”误写为“且视线移开的感觉始终存在”，语义完全相反，且与其自身 visible_facts 第 4 条（“仍感觉视线未移开”）自相矛盾。",
+    "【事实边界】description_zh 与 visible_facts 第 3 条均写入“探查队”（以及“探查结束前”），但画面原文为“一直以来凝视着你的”“这个次元本身早已在注视着你”“直到探索结束”，并未出现“探查队”字样，属于未经画面证实的推断。",
+    "【文件名关键状态 / 业务与页面】proposed_name（dimensional_exploration_comet_temple_story_eyes_vanish_after_watch_01.png）偏重剧情细节描述，未能清晰表达页面的关键 UI 状态（如无选项纯旁白/点击继续页），且漏掉了标题中的子区域“中心区域”；此外大类前缀 dimensional_exploration 在截面上并无直接标题标注。",
+    "【文件及标注对应】visible_facts 遗漏了界面中明确可见的关键状态元素（顶部返回箭头、右上角资源与进度栏 3/52/378/4/4/18/19 及最右侧图标、底部中央向下三角形继续提示、当前无选项按钮），且在存在明显文案反转与推断越界的情况下给出 confidence=0.99 过高。"
+  ],
+  "suggested_changes": "1. 修正 description_zh 的语义错误与越界用词：改为忠实于画面原文的表述，例如：“彗星神殿：中心区域的纯文本剧情/事件旁白界面，黑色背景布满多只红色眼睛，无选项按钮且底部有继续提示三角；文字叙述并非只有一只眼睛在凝视你、这个次元本身早已在注视你，所有眼睛消失得无影无踪，但直到探索结束都从未有过那道视线已经移开的感觉。”\n2. 修正并补全 visible_facts：将“探查队”改回原文“你”（或直接引用原文），补充左上角返回箭头、右上角状态/资源栏（3、52、378、4/4、18/19 及最右侧书页/卷轴图标）、无选项按钮及底部中央向下继续三角等可见事实。\n3. 调整 proposed_name 以体现页面类型与关键 UI 状态（并视项目命名规范保留业务前缀与子区域），例如：`dimensional_exploration_comet_temple_center_story_continue_01.png` 或 `comet_temple_center_narration_eyes_continue_01.png`（若项目约定统一使用 `dimensional_exploration_` 前缀，建议在 uncertain 中注明大玩法名未在画面直接显示）。\n4. 视修改后的确定性合理下调 confidence，并在 uncertain 中补充“画面未直接标注大玩法名称及右上角各图标的官方名称”。"
+}

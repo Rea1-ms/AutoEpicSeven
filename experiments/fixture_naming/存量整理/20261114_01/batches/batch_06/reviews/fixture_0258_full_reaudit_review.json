@@ -1,0 +1,29 @@
+{
+  "fixture": "fixture_0258",
+  "reviewer": "/root/batch06_reaudit_0258",
+  "reviewed_at_utc": "2026-11-17T04:18:10.4553500Z",
+  "image_file": "inputs/fixture_0258.png",
+  "image_sha256": "5cc4392686de5b3eea4ce2c06ab9232ae49c496934607e1a4fe2572e4ec67168",
+  "observation_file": "batches/batch_06/reviews/fixture_0258_full_reaudit_observation.json",
+  "observation_sha256": "7ecda4d79b0a7e8f265716b326a9dddb498b9fa966ad1aaf8f0ad812ee7b0398",
+  "proposal_file": "batches/batch_06/workers/fixture_0258/revision_02.json",
+  "proposal_sha256": "eee535efc16a1301ec07dca571f313fdcdd7b16d9dfc907e9c5a17f6c18a9dba",
+  "known_revision_authors": [
+    "/root/revision_0256",
+    "/root"
+  ],
+  "known_reviewers": [
+    "/root/review_0256",
+    "/root/review_0256_independent",
+    "lane_C"
+  ],
+  "original_author": "首稿未注明，身份待核实",
+  "identity_note": "本人不同于上述已记录修订者和复核者；原作者未知，无法确认已排除。",
+  "result": "conditional",
+  "content_review": "页面、任务名称、数字及宝箱橙点与画面一致；未断言宝箱领取状态或操作历史。",
+  "pair_review": "在运行目录按建议名称检索未找到同名图片及结构化标注，需补齐并独立核验。",
+  "limitations": [
+    "历史作者身份、非原作者修订流程仍需审计。",
+    "来源及整批最终验收待核实。"
+  ]
+}

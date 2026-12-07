@@ -1,0 +1,12 @@
+{
+  "sample_id": "fixture_0283",
+  "reviewer_agent": "/root/author_0282",
+  "source_sha256": "3eb80b0aa2a9410c5c4fab9ecd642a8b474644d825dc4e58b6fc1693612dac67",
+  "reviewed_proposal_sha256": "c7826888ccdffe4903da86f6dade7f59f6d94d5fdd2faaabae95f3ae32af712c",
+  "independent_observation_path": "batches/batch_06/reviews/observation_root_author_0282_fixture_0283.json",
+  "independent_observation_sha256": "2a00d2a193fefddab46ea44ba8616c608811d07188586290b4af3bee51e56dd7",
+  "decision": "accept",
+  "issues": [],
+  "comparison": "商品、次数、提示及遮挡均与图片一致；名称描述可见商品状态，未推断此前操作。",
+  "scope": "当前版本内容互审，未进行批末验收"
+}

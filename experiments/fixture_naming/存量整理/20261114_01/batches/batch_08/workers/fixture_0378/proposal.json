@@ -1,0 +1,20 @@
+{
+  "sample_id": "fixture_0378",
+  "proposed_name": "story_chapter2_heishoudang_de_mimi_selected_currency_notice_01.png",
+  "description_zh": "观看故事页面第2章选中“黑手党的秘密”，上方显示光辉精髓20提示。",
+  "visible_facts": [
+    "右侧第2章列表中“黑手党的秘密”高亮。",
+    "右下角显示观看按钮及20/43。",
+    "画面上方显示“货币 光辉精髓”及20。",
+    "左下方故事奖励图标下显示2。",
+    "列表中“追踪恐怖袭击犯”旁显示锁图标。"
+  ],
+  "uncertain": [
+    "20/43所对应资源的具体含义及提示出现的原因无法由此画面确认。",
+    "服务器、语言配置和采集时间未知。"
+  ],
+  "confidence": 0.95,
+  "author_agent": "/root/author_0378",
+  "source_image_sha256": "3aa7dcffe4c81a58e54a2a17869d25ab786d5f1a778a3bb3180f6042f73e5c66",
+  "status": "pending_peer_review"
+}

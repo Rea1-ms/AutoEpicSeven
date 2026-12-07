@@ -1,0 +1,17 @@
+{
+  "sample_id": "fixture_0376",
+  "proposed_name": "battle_scene_laimeng_hp_13722_of_19512_wave_3_of_3_01.png",
+  "description_zh": "战斗画面中，兔女郎名侦探莱梦生命值为 13722/19512，左上显示 3/3。",
+  "visible_facts": [
+    "左下角显示兔女郎名侦探莱梦及生命值 13722/19512。",
+    "左上交叉武器图标旁显示 3/3。",
+    "画面左侧有两名角色，右侧有一名角色。"
+  ],
+  "uncertain": [
+    "无法仅凭画面确认所属活动、战斗结果及前后操作。",
+    "画面中其余角色身份未确认。"
+  ],
+  "confidence": 0.94,
+  "author_agent": "/root/author_0376",
+  "source_image_sha256": "992bf728b62f5e30cab146f54d0a5c35792ab4c045f2f486288c491a60b397a8"
+}

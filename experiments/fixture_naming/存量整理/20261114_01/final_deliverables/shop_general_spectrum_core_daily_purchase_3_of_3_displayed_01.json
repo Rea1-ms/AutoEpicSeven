@@ -1,0 +1,27 @@
+{
+  "sample_id": "fixture_0284",
+  "batch_id": "batch_06",
+  "proposed_name": "shop_general_spectrum_core_daily_purchase_3_of_3_displayed_01.png",
+  "final_assigned_name": "shop_general_spectrum_core_daily_purchase_3_of_3_displayed_01.png",
+  "variant_adjusted": false,
+  "description_zh": "商店一般分页的光谱核心商品卡显示每日购买和3/3，价格栏显示行动力图标及160。",
+  "visible_facts": [
+    "商店的一般分页处于选中状态。",
+    "上排光谱核心商品卡显示每日购买和3/3，价格栏显示行动力图标及160。",
+    "同排80点行动力显示价格1，亲密度献礼选择箱显示9/10、每周购买和价格400。",
+    "普琳每日免费商品及40点行动力均显示0/1和8小时后可购买。",
+    "下排另有光谱核心、老练企鹅、混沌票券和下级神器强化石。"
+  ],
+  "uncertain": [
+    "截图右侧部分商品被画面边缘裁切，顶部及左下角存在黑色遮挡。",
+    "无法仅凭截图确认此前购买行为或实际购买结果。",
+    "画面未以文字明确说明商品卡上3/3的具体含义。"
+  ],
+  "confidence": 0.94,
+  "source_image_sha256": "0a6a89fc6d4d2e484af839671a302a41fbd21b28adf3edbea0a0104e82567ae5",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\friendship_gift\\gift-shelf-9.png"
+  ],
+  "current_draft_path": "batches/batch_06/workers/fixture_0284/revision_01.json",
+  "current_draft_sha256": "e725d7553ba79b57694f934bff519672a64ff9315371eb9578360a4994048f4e"
+}

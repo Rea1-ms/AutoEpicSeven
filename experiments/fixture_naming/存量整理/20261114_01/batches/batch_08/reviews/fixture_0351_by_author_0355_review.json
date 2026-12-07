@@ -1,0 +1,16 @@
+{
+  "sample_id": "fixture_0351",
+  "reviewer_agent": "/root/author_0355",
+  "author_agent": "/root/author_0351",
+  "image_sha256": "e06f18d63dfa61174f5e67b5e410625402032a47a5dfc175509662726f212b6b",
+  "observation_file": "fixture_0351_by_author_0355_observation.json",
+  "observation_sha256": "bd8316ade344166a416824ca452de6bdad28aa8fd4d79bc1b5aa750d9c7ff104",
+  "proposal_file": "workers/fixture_0351/proposal.json",
+  "proposal_sha256": "ec411dc0bb72816ffb14915709db1c782651c98650d7a245c48753259308d431",
+  "decision": "accept",
+  "notes": [
+    "画面为第6集背景上的跳过故事确认弹窗，取消与确认按钮可见。",
+    "名称和说明与画面相符，未见无依据推断。"
+  ],
+  "observation_before_proposal": true
+}

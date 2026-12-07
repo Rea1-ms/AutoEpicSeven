@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0491",
+  "reviewer_agent": "/root/spot_batch_10_0491_09",
+  "reviewer": "/root/spot_batch_10_0491_09",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-05T16:53:49Z",
+  "observation_path": "observation_spot_0491_09.json",
+  "observation_sha256": "2f31e0727e85e880ef2000f265e9f2531449a3b7b966d49a0d55809803e8c6f6",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "6e8acafc84d27728b44dae109946498c8027b9e578bce4bd4e26a4d7a536ee22",
+  "proposal_sha256": "6e8acafc84d27728b44dae109946498c8027b9e578bce4bd4e26a4d7a536ee22",
+  "source_image_sha256": "4e4e5395bac2e3d1e0a82f5ec9cae755cf0cda5389c982b3912fd95c3ea781ab",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对 observation_spot_0491_09.json，与第一阶段盲看记录的 observation、visible_facts、uncertain 逐字一致，且 source_image_sha256（4e4e5395bac2e3d1e0a82f5ec9cae755cf0cda5389c982b3912fd95c3ea781ab）与 proposal.json 完全一致。",
+    "【业务与页面】proposal 将该图归类为游戏启动更新资源下载页面（startup_update_downloading_01.png），与全屏宴会庆祝插画+底部资源下载进度条（16.75MB/79.29MB）无弹窗/按钮的页面特征相符。",
+    "【文件名关键状态】文件名 startup_update_downloading_01.png 准确表达了启动更新下载中这一关键状态，未包含画面无法证实的区服、语言或版本号等过度推断信息。",
+    "【事实边界】proposal 严格区分了可见事实与不确定项：准确提取了“16.75MB/79.29MB”、蓝色进度条及左下角黑色矩形遮挡后仅露出“ng”的事实，未臆断被遮挡单词的完整拼写，也将区服/版本/登录状态及静态帧无法确认下载是否暂停明确列为 uncertain。",
+    "【文件及标注对应】sample_id（fixture_0491）、source_image_sha256、proposed_name、description_zh 与 visible_facts/uncertain 之间对应一致。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

@@ -1,0 +1,21 @@
+{
+  "fixture": "fixture_0187",
+  "reviewer": "/root/review_0187_names",
+  "reviewed_at_utc": "2026-11-16T21:25:11.3911876Z",
+  "image_sha256": "c71b627c6ae3da4ff6e5716904a9538024f38ec8e36c5baf8bead96ef8d8a19e",
+  "observation_file": "fixture_0187_names_independent_observation.json",
+  "observation_sha256": "6074fdf13decd33448f5bf4cf49392967bd2f918a8476a7b3f8f5525bdc2953f",
+  "proposal_file": "batches/batch_04/workers/fixture_0187/revision_02.json",
+  "proposal_sha256": "ef631339d001e7c8c78097db74f03e011e1a2c656ad1eb329912740ea797b866",
+  "result": "needs_revision",
+  "findings": [
+    "图中第二名为“保健室老师律荷”，稿件写“保健室老师倩荷”。",
+    "图中第三名为“罪戾的安洁莉卡”，稿件写“罪臣的安洁莉卡”。",
+    "底部可见数字1，未辨认到稿件所说的战利品和英雄数量面板；应核对或标明不确定。",
+    "顶部图标和数字的客观描述与画面一致。"
+  ],
+  "limitations": [
+    "本记录核对角色名和可见事实，不代替整图互审；原作者身份未确认。"
+  ],
+  "observation_before_proposal": true
+}

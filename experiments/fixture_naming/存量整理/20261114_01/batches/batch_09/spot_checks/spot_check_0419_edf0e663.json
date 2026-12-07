@@ -1,0 +1,28 @@
+{
+    "sample_id":  "fixture_0419",
+    "reviewer_agent":  "/root/spot_b09_0419_edf0e663",
+    "reviewer":  "/root/spot_b09_0419_edf0e663",
+    "conversation_id":  "edf0e663-1e93-4750-9cba-f062071f16f3",
+    "recorder":  "/root",
+    "recorded_at_utc":  "2026-12-05T15:28:46Z",
+    "observation_path":  "observation_spot_0419_edf0e663.json",
+    "observation_sha256":  "773a5b99815ab248d8f092fbcb9081370ce5392a217a1588af4c748cba8cc942",
+    "observation_confirmed":  true,
+    "reviewed_file":  "revision_01.json",
+    "reviewed_proposal_sha256":  "5cf272b37fb7c1370ed6c9209b20c6b003b21ed883013667580b7c703b91f4c3",
+    "proposal_sha256":  "5cf272b37fb7c1370ed6c9209b20c6b003b21ed883013667580b7c703b91f4c3",
+    "source_image_sha256":  "615a8afedd7c659d64cea7455f22199d998a0032f886cbb1249bc855251e08ce",
+    "verdict":  "accept",
+    "decision":  "accept",
+    "findings":  [
+                     "已核对保存的盲审观察文件，observation、visible_facts、uncertain 与本人 Phase 1 输出完全一致。",
+                     "业务与页面准确：正确识别为 Episode 6 故事页面上的星星奖励“获得奖励”弹窗。",
+                     "文件名关键状态合规：story_episode6_star_reward_popup_01.png 符合 lowercase_snake_case_01.png 规范，完整涵盖业务（story）、页面（episode6）与核心可见状态（star_reward_popup）。",
+                     "事实边界严谨：所有引用的文字与数字（Episode 6、6/15、获得奖励、获得星星奖励已正常发放。、88、点击关闭）均与单帧画面一致，未臆断装备具体名称、属性或弹窗前置操作，并在 uncertain 中明确声明。",
+                     "文件及标注对应一致：proposed_name、description_zh、visible_facts、uncertain 及 source_image_sha256 均与原图及彼此保持一致。"
+                 ],
+    "issues":  [
+
+               ],
+    "suggested_changes":  ""
+}

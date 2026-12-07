@@ -1,0 +1,15 @@
+{
+  "sample_id": "fixture_0325",
+  "reviewer_agent": "/root/author_0324",
+  "image_sha256": "a01c715fad89910e0c1e2ff37c9055d2465f6ac2274baed3547fb178b6549047",
+  "observation_file": "fixture_0325_by_author_0324_observation.json",
+  "observation_sha256": "50561f798501a71a8cd3740eed49b093010218b45700daf1ecb9b2a507ffd2c8",
+  "proposal_file": "workers/fixture_0325/proposal.json",
+  "proposal_sha256": "bfc73dd5258cb0a468ff3fe52f65641985b9c349ccc8a9d542bceb61039010fb",
+  "verdict": "通过",
+  "findings": [
+    "名称体现竞技场进度为零及消耗行动力进度为 40；具体任务分母与按钮等画面事实均在标注中准确记录。",
+    "未发现单帧无法支持的确定性判断。"
+  ],
+  "issues": []
+}

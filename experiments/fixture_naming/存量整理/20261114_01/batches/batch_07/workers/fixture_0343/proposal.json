@@ -1,0 +1,20 @@
+{
+  "sample_id": "fixture_0343",
+  "proposed_name": "battle_bunny_detective_vs_dancer_skill_unusable_01.png",
+  "description_zh": "战斗画面中，兔女郎名侦探莱梦面对兔女郎舞者伊莉娜芙，右下方一个技能显示无法使用。",
+  "visible_facts": [
+    "顶部显示兔女郎舞者伊莉娜芙，等级 60，绿色血条可见。",
+    "左下显示兔女郎名侦探莱梦，生命值为 18114/19512。",
+    "战斗画面左右各有一名角色，右下技能栏最右侧图标标有“无法使用”。",
+    "左上显示 1/1，右上显示 2 倍速图标。"
+  ],
+  "uncertain": [
+    "具体关卡、服务器和语言版本的来源未知。",
+    "技能无法使用的原因及此前战斗过程无法从单帧确定。"
+  ],
+  "confidence": "高",
+  "author_agent": "/root/author_0343",
+  "source_image_sha256": "0f47447d7548d1c606d5b6616ac5ca4464eb6cc5c0e29416fcf675843fe27fbd",
+  "status": "待独立互审",
+  "sequence_note": "末尾序号暂定，待统一分配。"
+}

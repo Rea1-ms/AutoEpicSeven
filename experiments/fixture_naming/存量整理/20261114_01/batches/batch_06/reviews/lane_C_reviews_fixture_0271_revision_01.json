@@ -1,0 +1,21 @@
+{
+  "reviewer": "lane_C",
+  "reviewer_agent": "/root/fixture_0155_author_retry2",
+  "sample_id": "fixture_0271",
+  "reviewed_proposal": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\experiments\\fixture_naming\\存量整理\\20261114_01\\batches\\batch_06\\workers\\fixture_0271\\revision_01.json",
+  "reviewed_proposal_sha256": "c02a081f284dd8eaa420d2208dce59143e94696ebe7e161aa7c5d6b2cfe1f881",
+  "verified_checks": [
+    "与已实际查看的对应原图及独立观察逐项对照，页面、对象、状态和事实边界一致。",
+    "业务归属已改为主界面，已移除彗星神殿入口断言；左右可见导航及New Substory标记与原图一致。"
+  ],
+  "scores": {
+    "page_accuracy": 5,
+    "object_accuracy": 5,
+    "state_accuracy": 5,
+    "fact_boundary": 5,
+    "format": 5,
+    "overall": 5
+  },
+  "issues": [],
+  "decision": "accept"
+}

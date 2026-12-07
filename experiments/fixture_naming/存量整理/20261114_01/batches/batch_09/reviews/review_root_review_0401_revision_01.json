@@ -1,0 +1,17 @@
+{
+  "sample_id": "fixture_0401",
+  "reviewer_agent": "/root/review_0401",
+  "source_image_sha256": "c18e41086cd9408f1aefc38d93fba1f820260a37ab03436fa1810d353e7873c0",
+  "previous_review_path": "batches/batch_09/reviews/review_root_review_0401.json",
+  "previous_review_sha256": "c53bf93ab31ac99bfaf2a5abe8ee2151ab7d6ae3c488d048744e2eb7195e6100",
+  "proposal_path": "batches/batch_09/workers/fixture_0401/revision_01.json",
+  "proposal_sha256": "9be73d8a36753658e714de38e7d4ae987ce53912a3e0351279778e338351da91",
+  "revision_evidence_path": "batches/batch_09/workers/fixture_0401/revision_01_evidence.json",
+  "revision_evidence_sha256": "d7483139b920ed221925d3b539c80a50cfaf91a3dfdefd381f6e8bda2bef04f4",
+  "annotation_path": "batches/batch_09/workers/fixture_0401/revision_01/urgent_mission_battle_preparation_upper_daily_4_of_5_01.json",
+  "annotation_sha256": "9be73d8a36753658e714de38e7d4ae987ce53912a3e0351279778e338351da91",
+  "image_copy_sha256": "c18e41086cd9408f1aefc38d93fba1f820260a37ab03436fa1810d353e7873c0",
+  "decision": "accept",
+  "conclusion": "首稿将回车换行转换为单换行后与修订稿逐字一致。修订稿及同名标注无字节顺序标记、无回车，末尾恰有一个换行，二者字节一致；图片副本与输入字节一致。原互审接受的画面内容未变化，本次接受该修订。",
+  "scope": "原互审者的格式修订复核，待批次验收。"
+}

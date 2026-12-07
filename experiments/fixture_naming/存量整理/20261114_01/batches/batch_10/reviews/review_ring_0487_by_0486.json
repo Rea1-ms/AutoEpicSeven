@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0487",
+  "reviewer_agent": "/root/batch_10_wf_author_0486",
+  "reviewer": "/root/batch_10_wf_author_0486",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-05T16:50:17Z",
+  "observation_path": "observation_ring_0487_by_0486.json",
+  "observation_sha256": "c75b9323a194f82d3f9381e4c9f08b1c1118a50696399e1201c3259a76a5d76d",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "e7b7b714345155fb073f7e03532a9ef6486fd2a780487bc5e4f8caf7c552c282",
+  "proposal_sha256": "e7b7b714345155fb073f7e03532a9ef6486fd2a780487bc5e4f8caf7c552c282",
+  "source_image_sha256": "b60befa335341d0830c1ed8b82aeff91be7d7a79b83901d7c7b5ea3d527c3da8",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对保存的盲审记录 observation_ring_0487_by_0486.json，observation、visible_facts 与 uncertain 均与本人 Phase 1 盲审输出逐字一致。",
+    "业务与页面：proposed_name 中的 guild_weekly_mission 与 description_zh 准确对应“骑士团活动-每周任务”弹窗页面。",
+    "文件名关键状态：guild_weekly_mission_in_progress_01.png 符合 lowercase_snake_case_01.png 规范，in_progress 准确概括了点数1845处于进度中、已达档位打勾且可见三条任务均未完成并显示“前往”的画面状态。",
+    "事实边界：description_zh、visible_facts 与 uncertain 严格限定在单帧可见事实内，所有文字、数字及状态（1845、13小时、500/1000/1500打勾、8/20、0/15、0/3等）均与图像一致，未做越界推断，且妥善将列表下方未显示项、未标注道具名及遮挡背景放入 uncertain。",
+    "文件及标注对应：sample_id（fixture_0487）与 source_image_sha256（b60befa335341d0830c1ed8b82aeff91be7d7a79b83901d7c7b5ea3d527c3da8）与盲审记录完全一致，图文标注对应准确。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

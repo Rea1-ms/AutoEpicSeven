@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0009",
+  "reviewer_agent": "/root/spot_batch_01_0009_02_r2",
+  "reviewer": "/root/spot_batch_01_0009_02_r2",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T23:38:07Z",
+  "observation_path": "observation_spot_0009_02_r2.json",
+  "observation_sha256": "e321f17e0f97b1d161b6a37e5c9fe5c456972e070b67e9bf46a00a2862607051",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_01.json",
+  "reviewed_proposal_sha256": "2a996c2e96f98fe1ef89c34b43155d418c9b2648e3e422b132be24a2e31bce67",
+  "proposal_sha256": "2a996c2e96f98fe1ef89c34b43155d418c9b2648e3e422b132be24a2e31bce67",
+  "source_image_sha256": "6dcaddb6dd0b4257f54d89dc0b7a6bef13a9369ec84e048d2612bc46fdb2a7e0",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "盲看记录核验一致：observation_spot_0009_02_r2.json 中的 observation、visible_facts、uncertain 与 Phase 1 盲看输出逐字一致，且 source_image_sha256（6dcaddb6dd0b4257f54d89dc0b7a6bef13a9369ec84e048d2612bc46fdb2a7e0）与 revision_01.json 一致。",
+    "业务与页面准确：正确识别为竞技场（arena）下右侧选中“NPC对战”标签的“NPC交战对手”（npc_opponents）页面。",
+    "文件名关键状态完整且克制：arena_npc_opponents_three_rows_yellow_glow_challenge_dimmed_01.png 准确概括了三行NPC对手区域被亮黄色光效覆盖、底部“挑战”按钮呈暗淡状态这两个核心可见状态。",
+    "事实边界清晰：visible_facts 仅陈述画面直接可见内容，uncertain 明确标注“黄色光效的业务含义无法由单帧确定”及“无法确认是否已进行挑战”，未对特效触发原因或按钮暗淡的业务原因做过度推断。",
+    "文件及标注对应无误：sample_id、source_image_sha256、proposed_name、description_zh、visible_facts 与 uncertain 之间相互一致，且与 fixture_0009.png 画面内容完全对应。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

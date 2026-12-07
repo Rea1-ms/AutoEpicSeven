@@ -1,0 +1,27 @@
+{
+  "sample_id": "fixture_0341",
+  "reviewer_agent": "/root/spot_batch_07_20261206_0341_09",
+  "reviewer": "/root/spot_batch_07_20261206_0341_09",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T12:00:03Z",
+  "observation_path": "observation_spot_20261206_0341_09.json",
+  "observation_sha256": "ee67a46c8298d671c94447c7755b02900cb04f84d410f6e8a537a72e2591ed66",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal_revision_01.json",
+  "reviewed_proposal_sha256": "1e2181cd9e867b8020185eae313c96ec315cbef0297ca263e775b7c39ea63897",
+  "proposal_sha256": "1e2181cd9e867b8020185eae313c96ec315cbef0297ca263e775b7c39ea63897",
+  "source_image_sha256": "54b3d01ad5d44a2250a8456e09cca8de4cd9ad83ea8bbdfff431e73f77240cfb",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "已核对 observation_spot_20261206_0341_09.json，observation、visible_facts 与 uncertain 内容与第一阶段盲看输出逐字一致（observation_confirmed = true）。",
+    "文件与元数据对应方面：proposal_revision_01.json 中的 sample_id（fixture_0341）与 source_image_sha256（54b3d01ad5d44a2250a8456e09cca8de4cd9ad83ea8bbdfff431e73f77240cfb）与观测记录一致。",
+    "业务与页面及文件名关键状态方面：proposed_name（battle_skill_bunny_ilynav_unyielding_strike_01.png）准确反映了“战斗中技能施放（兔女郎舞者伊莉娜芙—不屈一击）”这一核心可见状态，未在文件名中臆测具体玩法模式或胜负结果。",
+    "事实边界与标注对应方面存在明显文字识别错误：画面中上方红色提示文字实际为“伊莉娜芙毫不犹豫地向茉萝发动攻击。”，但提案在 description_zh 与 visible_facts 中均误写为“莱梦”。"
+  ],
+  "issues": [
+    "事实边界/标注对应错误：description_zh 将画面红字中的“茉萝”误写为“莱梦”（“中央显示向莱梦发动攻击的文字”）。",
+    "事实边界/标注对应错误：visible_facts 第 2 条将画面原文“伊莉娜芙毫不犹豫地向茉萝发动攻击。”误录为“伊莉娜芙毫不犹豫地向莱梦发动攻击。”。"
+  ],
+  "suggested_changes": "将 description_zh 中的“莱梦”更正为“茉萝”，并将 visible_facts 第 2 条更正为“画面中上方显示“伊莉娜芙毫不犹豫地向茉萝发动攻击。””。proposed_name（battle_skill_bunny_ilynav_unyielding_strike_01.png）与 uncertain 边界划分无需修改。"
+}

@@ -1,0 +1,25 @@
+{
+  "fixture": "fixture_0264",
+  "reviewer": "/root/batch06_reaudit_0264",
+  "reviewed_at_utc": "2026-11-17T04:46:20.2067168Z",
+  "image_file": "inputs/fixture_0264.png",
+  "image_sha256": "9d0979052d9c5e32e5d433a9fea9eed57cd4715a37cf336c3c6aac7e4e8b5da2",
+  "observation_file": "batches/batch_06/reviews/fixture_0264_full_reaudit_observation.json",
+  "observation_sha256": "04918639ef98b4dc0963249dcb994e3518b98514a9c61dd3678c57c083fa53b8",
+  "proposal_file": "batches/batch_06/workers/fixture_0264/revision_01.json",
+  "proposal_sha256": "1dc04cd46fcc65bc91dae7da1fc03bcb05842864d949ca8d2a5e33aa39c2959a",
+  "author": "首稿未注明，身份待核实",
+  "revision_author": "/root/revision_0261",
+  "previous_reviewer": "/root/review_0261",
+  "identity_note": "本人不同于所列修订者和复核者；原作者及 lane_B 身份未核实，不能证明排除。",
+  "result": "needs_revision",
+  "issues": [
+    "左下黑色区域遮挡了文字，稿件将残余文字认定为活动剩余时间，但画面未说明其用途；建议仅客观描述可见部分并注明未知。",
+    "问号标记被称作线索标记，画面未直接说明每个问号的含义，建议客观描述。",
+    "运行目录按建议名称未找到同名图片与结构化标注，需补齐并复核。"
+  ],
+  "observation_note": "读稿前观察标题末字误记为亚；既有复核指出为雅，本次不以读稿后的更正冒充盲观察。",
+  "limitations": [
+    "原作者身份及历史流程仍待核实；本记录不代表整批验收。"
+  ]
+}

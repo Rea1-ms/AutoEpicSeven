@@ -1,0 +1,9 @@
+{
+  "sample_id": "fixture_0328",
+  "reviewer_agent": "/root/author_0327",
+  "image_sha256": "3841e856c3b1a77036da4085be726844445bedffff0ddd951f7124879ef817ce",
+  "page": "获得奖励弹窗，背景可见任务列表",
+  "target_object": "中央奖励图标",
+  "visible_state": "弹窗写有已获得奖励，中央一枚星光椭圆图标下显示20，底部提示点击关闭。背景隐约可见行动力任务200/200。",
+  "uncertain": ["奖励具体名称和产生奖励的操作无法仅凭画面确认。"]
+}

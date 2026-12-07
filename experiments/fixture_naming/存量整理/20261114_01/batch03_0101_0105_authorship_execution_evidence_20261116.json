@@ -1,0 +1,143 @@
+{
+  "scope": "第3批0101–0105历史身份和字节核查",
+  "limits": "现存文件校验值仅用于后续对比；除明确重建的版本外，历史写入内容与当前字节是否一致未知。实际最后写入者不自动证明原始首稿作者身份。没有完成验收。",
+  "rows": [
+    {
+      "sample_id": "fixture_0101",
+      "last_proposal_writer": "/root/batch_coordinator_03_pilot/fixture_0101",
+      "author_source_session": "C:\\Users\\rea1m\\.codex\\sessions\\2026\\11\\15\\rollout-2026-11-15T00-16-05-01a1dad8-3721-74b0-b3ae-eaccca946fe9.jsonl",
+      "session_sha256": "facc13274ab108bf34954f3b9d4962b5a657ca58ccfb839e9d8d2a69483e167f",
+      "write_command_line": 62,
+      "write_exit_code": 0,
+      "versions": [
+        {
+          "file": "experiments\\fixture_naming\\存量整理\\20261114_01\\batches\\batch_03\\workers\\fixture_0101\\proposal.json",
+          "current_sha256": "2078c07f32c708ea1c6ec11274fe641ffb4c9c6db9ef669b5287ec220a463b74",
+          "historical_byte_match": null,
+          "reason": "未能独立重建当时的输入字节或序列化过程。"
+        }
+      ]
+    },
+    {
+      "sample_id": "fixture_0102",
+      "last_proposal_writer": "/root/fixture_0102_author_retry",
+      "author_source_session": "C:\\Users\\rea1m\\.codex\\sessions\\2026\\11\\15\\rollout-2026-11-15T00-20-08-01a1dadb-ec92-7e31-ab69-092c538b325f.jsonl",
+      "session_sha256": "5e27e59c1557f4e0874939c309660fdf368fe4964fc8df85db882ccd8c9f9d5d",
+      "write_command_line": 53,
+      "write_exit_code": 0,
+      "versions": [
+        {
+          "file": "experiments\\fixture_naming\\存量整理\\20261114_01\\batches\\batch_03\\workers\\fixture_0102\\proposal.json",
+          "current_sha256": "ed311eee37859f9f682aea2f2508c27521e3f1809ddd922ad17a73079b4c20d2",
+          "historical_byte_match": null,
+          "reason": "未能独立重建当时的输入字节或序列化过程。"
+        }
+      ],
+      "earlier_write": {
+        "agent": "/root/batch_coordinator_03_pilot/fixture_0102",
+        "session": "2026/11/15/rollout-2026-11-15T00-16-11-01a1dad8-4e27-7802-a873-4d5c47bb9802.jsonl",
+        "line": 56,
+        "exit_code": 0,
+        "note": "在重试作者成功写入之前已有写入，需保留覆盖历史；未证明两版字节一致。"
+      }
+    },
+    {
+      "sample_id": "fixture_0103",
+      "last_proposal_writer": "/root/fixture_0103_author_retry",
+      "author_source_session": "C:\\Users\\rea1m\\.codex\\sessions\\2026\\11\\15\\rollout-2026-11-15T00-21-33-01a1dadd-3780-71e0-b7d7-cb3ae91d7cf8.jsonl",
+      "session_sha256": "7959d822a5b4f929ad67a8ff535e7a77b8a983a29ef431f312539ca9852a2649",
+      "write_command_line": 76,
+      "write_exit_code": 0,
+      "versions": [
+        {
+          "file": "experiments\\fixture_naming\\存量整理\\20261114_01\\batches\\batch_03\\workers\\fixture_0103\\proposal.json",
+          "current_sha256": "d3142da4ea58fcfacd7002b39d7f043d3e631aea0f529cc0bd21ded7a786a25b",
+          "historical_byte_match": null,
+          "reason": "未能独立重建当时的输入字节或序列化过程。"
+        },
+        {
+          "file": "experiments\\fixture_naming\\存量整理\\20261114_01\\batches\\batch_03\\workers\\fixture_0103\\revision_01.json",
+          "current_sha256": "af977ff10200c72ff78758b835a6cfc7db20243d4d6a99d9463b4227f8b5a97b",
+          "historical_byte_match": true,
+          "reconstructed_sha256": "af977ff10200c72ff78758b835a6cfc7db20243d4d6a99d9463b4227f8b5a97b",
+          "method": "只解析历史命令中的字面常量，按其 JSON 参数和 Windows 文本换行重建；未执行原命令。"
+        }
+      ],
+      "legacy_revision": {
+        "writer": "旧主会话 01a1d5b2-775a-74c2-a05a-3e5e8940410e 协调代理",
+        "session": "C:\\Users\\rea1m\\.codex\\sessions\\2026\\11\\14\\rollout-2026-11-14T00-16-45-01a1d5b2-775a-74c2-a05a-3e5e8940410e.jsonl",
+        "session_sha256": "495db48ab1e4f07011503c7b25779988ccadf56a0d58afd2ef9dd2ca85072645",
+        "line": 3202,
+        "exit_code": 0,
+        "deviation": "由协调代理修订，偏离原作者按意见修订的约定。"
+      }
+    },
+    {
+      "sample_id": "fixture_0104",
+      "last_proposal_writer": "/root/fixture_0104_author_retry",
+      "author_source_session": "C:\\Users\\rea1m\\.codex\\sessions\\2026\\11\\15\\rollout-2026-11-15T00-24-38-01a1dae0-08e8-7133-a196-1b456b84c1d4.jsonl",
+      "session_sha256": "385735abb62d5cd66a3fd5ae6349f60e4315474adb560b9e7c5c98ccec8fbdf3",
+      "write_command_line": 67,
+      "write_exit_code": 0,
+      "versions": [
+        {
+          "file": "experiments\\fixture_naming\\存量整理\\20261114_01\\batches\\batch_03\\workers\\fixture_0104\\proposal.json",
+          "current_sha256": "84675362e002b47576446a960c21baea7793ff11d43096498aa3dc944a78cb88",
+          "historical_byte_match": null,
+          "reason": "未能独立重建当时的输入字节或序列化过程。"
+        },
+        {
+          "file": "experiments\\fixture_naming\\存量整理\\20261114_01\\batches\\batch_03\\workers\\fixture_0104\\revision_01.json",
+          "current_sha256": "f66dcdcbc3e4dae7609671f9358798eda1b440d0d8243c956cc96f1166663e85",
+          "historical_byte_match": null,
+          "reason": "未能独立重建当时的输入字节或序列化过程。"
+        }
+      ],
+      "earlier_write": {
+        "agent": "/root/batch_coordinator_03_pilot/fixture_0104",
+        "session": "2026/11/15/rollout-2026-11-15T00-17-21-01a1dad9-612f-7e30-ba19-7f3bf89e3fa9.jsonl",
+        "line": 92,
+        "exit_code": 0,
+        "note": "此前已有写入；重试作者第53行命令失败，第67行成功。未证明各版字节一致。"
+      },
+      "legacy_revision": {
+        "writer": "旧主会话 01a1d5b2-775a-74c2-a05a-3e5e8940410e 协调代理",
+        "session": "C:\\Users\\rea1m\\.codex\\sessions\\2026\\11\\14\\rollout-2026-11-14T00-16-45-01a1d5b2-775a-74c2-a05a-3e5e8940410e.jsonl",
+        "session_sha256": "495db48ab1e4f07011503c7b25779988ccadf56a0d58afd2ef9dd2ca85072645",
+        "line": 3305,
+        "exit_code": 0,
+        "deviation": "由协调代理修订，偏离原作者按意见修订的约定。"
+      }
+    },
+    {
+      "sample_id": "fixture_0105",
+      "last_proposal_writer": "/root/fixture_0105_author_retry",
+      "author_source_session": "C:\\Users\\rea1m\\.codex\\sessions\\2026\\11\\15\\rollout-2026-11-15T00-27-02-01a1dae2-3d79-7741-8ba9-f5ec0132b691.jsonl",
+      "session_sha256": "d1bf7f7b4bbe741fb0117a9c66e51528154028dd4f97e4418b73acd2a6103c61",
+      "write_command_line": 60,
+      "write_exit_code": 0,
+      "versions": [
+        {
+          "file": "experiments\\fixture_naming\\存量整理\\20261114_01\\batches\\batch_03\\workers\\fixture_0105\\proposal.json",
+          "current_sha256": "62769eb792c79d749ecc39cde18ac96510650b9b9e44a862de97982158236df0",
+          "historical_byte_match": null,
+          "reason": "未能独立重建当时的输入字节或序列化过程。"
+        },
+        {
+          "file": "experiments\\fixture_naming\\存量整理\\20261114_01\\batches\\batch_03\\workers\\fixture_0105\\revision_01.json",
+          "current_sha256": "3f7dd93f061411d093d8ca0dbccebdc454d9c59062ef9a770dc92e446a37fd96",
+          "historical_byte_match": null,
+          "reason": "未能独立重建当时的输入字节或序列化过程。"
+        }
+      ],
+      "legacy_revision": {
+        "writer": "旧主会话 01a1d5b2-775a-74c2-a05a-3e5e8940410e 协调代理",
+        "session": "C:\\Users\\rea1m\\.codex\\sessions\\2026\\11\\14\\rollout-2026-11-14T00-16-45-01a1d5b2-775a-74c2-a05a-3e5e8940410e.jsonl",
+        "session_sha256": "495db48ab1e4f07011503c7b25779988ccadf56a0d58afd2ef9dd2ca85072645",
+        "line": 3372,
+        "exit_code": 0,
+        "deviation": "由协调代理修订，偏离原作者按意见修订的约定。"
+      }
+    }
+  ]
+}

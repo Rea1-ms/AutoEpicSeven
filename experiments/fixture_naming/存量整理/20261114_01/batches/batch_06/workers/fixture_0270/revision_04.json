@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0270",
+  "proposed_name": "secret_rabbit_den_home_01.png",
+  "description_zh": "“秘密♥狡兔窟”入口页面",
+  "visible_facts": [
+    "左上方标题为“秘密♥狡兔窟”，右侧横幅写有“兔女郎♥阵容”",
+    "画面显示多名人物插画",
+    "底部可见“活动”“支线故事”“事件手册”“特别礼包”和“兔族特别任务”入口",
+    "支线故事旁显示88%，事件手册旁显示0/3，兔族特别任务旁显示2/4",
+    "左下方文字部分被黑色区域遮挡，可见“时54分”"
+  ],
+  "uncertain": [
+    "无法仅凭截图确认页面所属活动期次及各入口点击后的内容",
+    "左下角被遮挡文字的完整内容及遮挡原因未知"
+  ],
+  "confidence": 0.95,
+  "author_agent": "未知",
+  "revision_author_agent": "/root/batch_06_fmt_normalizer_0270",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-07T00:33:17Z",
+  "source_image_sha256": "d9823af1eb3d636a2b1c89f54058974651b4e2f59ed0b5fba15d1a05d75def30",
+  "previous_proposal_sha256": "64ad9802c4b06726a6f7cf77acdbab5d433a24be62f9460980eb10c276fbefdf",
+  "normalization_note": "Preserved original bytes untouched; normalized UTF-8 no-BOM LF+trailing-LF and required hash/schema fields for independent content re-review.",
+  "status": "待互审"
+}

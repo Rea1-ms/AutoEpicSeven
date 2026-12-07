@@ -1,0 +1,17 @@
+{
+  "sample_id": "fixture_0347",
+  "author_agent": "/root/author_0347",
+  "source_image_sha256": "c8d40e0a4fd7941103aec6efa231fe3df65ea29d7bdf6a9d315c67134fe4ee1f",
+  "proposed_name": "battle_clear_bunny_detective_laimeng_01.png",
+  "description_zh": "战斗画面中央显示通关字样，兔女郎名侦探莱梦位于左侧。",
+  "visible_facts": [
+    "画面中央显示 CLEAR 字样和橙色图案。",
+    "左侧角色名称显示兔女郎名侦探莱梦，等级为 60，生命值显示 19512/19512。",
+    "右侧可见手持长柄武器的人物，左上角显示 1/1。"
+  ],
+  "uncertain": [
+    "具体关卡、活动归属和右侧人物身份无法仅凭画面确认。",
+    "画面未显示后续奖励及返回状态。"
+  ],
+  "confidence": "高"
+}

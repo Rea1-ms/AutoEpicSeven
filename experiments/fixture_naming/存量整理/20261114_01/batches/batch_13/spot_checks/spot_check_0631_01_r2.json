@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0631",
+  "reviewer_agent": "/root/spot_batch_13_0631_01_r2",
+  "reviewer": "/root/spot_batch_13_0631_01_r2",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T11:38:47Z",
+  "observation_path": "observation_spot_0631_01_r2.json",
+  "observation_sha256": "56ea1fb280a94ed5fb8284c23678a87e72489eb2e134c961ba51e5f646dfb158",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "2582a41b70158dd42e75bee8a2cb76429926fe19ded1716755cc9f51cde6d147",
+  "proposal_sha256": "2582a41b70158dd42e75bee8a2cb76429926fe19ded1716755cc9f51cde6d147",
+  "source_image_sha256": "01b737bba4e64dd33d9a6eae04ae0e31ace59dece8e7433917ec42f0271a27f1",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "盲观察核验一致：observation_spot_0631_01_r2.json 中的 observation、visible_facts 与 uncertain 与 Phase 1 原始输出逐字一致。",
+    "业务与页面准确：正确识别为“紧急任务（紧急任务一般）”的“准备战斗”页面（urgent_mission_battle_prepare），编队、资源、右侧关卡信息与按钮区域描述均与图像相符。",
+    "文件名关键状态恰当：urgent_mission_battle_prepare_daily_limit_5_5_tooltip_01.png 准确概括了“战斗开始”按钮上方弹出“5/5 一天可完成5次。”白色提示气泡这一核心状态，且未越界推断“5/5”是剩余还是已完成。",
+    "事实边界清晰：对“15/6”体力显示、“5/5”语义、被气泡遮挡的奖励区、未知金色硬币名称及被遮挡职业图标均作出了克制的事实陈述与不确定性标注，未编造未见信息。",
+    "文件及标注对应无误：sample_id（fixture_0631）与 source_image_sha256（01b737bba4e64dd33d9a6eae04ae0e31ace59dece8e7433917ec42f0271a27f1）与盲观察记录完全一致，文件名与中文描述及事实清单内部自洽。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

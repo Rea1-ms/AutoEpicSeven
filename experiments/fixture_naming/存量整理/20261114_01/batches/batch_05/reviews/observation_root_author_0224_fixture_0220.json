@@ -1,0 +1,10 @@
+{
+  "sample_id": "fixture_0220",
+  "reviewer_agent": "/root/author_0224",
+  "image_sha256": "ed094e42380d6205c6eb2adbb69f9dc3784cc9b6a9f2c2b0113ce9887664f8a3",
+  "observation": {
+    "page": "彗星神殿：中心区域，中央显示物品卡片",
+    "object": "绘画：盛极一时的星辰帝国，卡片左上角为N标记",
+    "visible_state": "卡片显示探查经验值获得量提升20%，底部显示点击关闭；背景地图变暗，战利品为5、英雄为6。"
+  }
+}

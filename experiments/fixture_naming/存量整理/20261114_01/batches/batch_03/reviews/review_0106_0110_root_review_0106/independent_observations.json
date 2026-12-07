@@ -1,0 +1,31 @@
+{
+  "reviewer_agent": "/root/review_0106",
+  "phase": "先独立看图，尚未读取作者稿",
+  "observations": [
+    {
+      "sample_id": "fixture_0106",
+      "image_sha256": "7a1296ccc5cd563074383905fb145fae5e1ed32637ab760dc27ea83cee647a54",
+      "observation": "彗星神殿：中心区域路线图；发光问号节点向右连接三处有箭头的问号、火焰、天平图标；底部战利品5、英雄6。"
+    },
+    {
+      "sample_id": "fixture_0107",
+      "image_sha256": "0e873d84e009bd05a9465baf07f16ce9abce6b0f854ac376b4665efca9c2cee8",
+      "observation": "彗星神殿：中心区域故事选项；黑暗中锋利牙齿要求交出右手；伸出右手选项标明消耗1个战利品获得200个次元碎片，另有远离选项。"
+    },
+    {
+      "sample_id": "fixture_0108",
+      "image_sha256": "0c2922d085b76334b195c451f15807bc8d783a353eaac642dfb408f64829972a",
+      "observation": "彗星神殿：深层区域剧情；祭坛画面与文字描述重新封闭祭坛裂缝，另一颗星辰的视线短暂停留后消失；下方有继续标识。"
+    },
+    {
+      "sample_id": "fixture_0109",
+      "image_sha256": "d482675b0a7571528d81686046aff42469b4f51120304e16dcf0c1feed028754",
+      "observation": "彗星神殿：深层区域路线图；左侧火焰图标经虚线连接发光问号节点，右侧问号有向下箭头；底部战利品8、英雄7。"
+    },
+    {
+      "sample_id": "fixture_0110",
+      "image_sha256": "cd6371c93b502821d905270032b146a6ae5eba7036b408bcf06b869701ecba05",
+      "observation": "彗星神殿：深层区域祭坛选项；献上光明、接纳黑暗、维持封印三项；前两项均显示1名随机英雄生命值降低99%，分别获得霜月圣杯、黑暗月蚀碎片。"
+    }
+  ]
+}

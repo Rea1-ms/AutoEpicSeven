@@ -1,0 +1,12 @@
+{
+  "sample_id": "fixture_0228",
+  "reviewer_agent": "/root/author_0227",
+  "source_sha256": "6c9c53732ccef327e37b0efabafafb1b906879aad11c6e0d1d0bcbe10150ca4c",
+  "reviewed_proposal_sha256": "0f5d151f29c687e21aa449853b2c1daf014ee636438d895a9e43626abd68b9da",
+  "independent_observation_path": "batches/batch_05/reviews/observation_root_author_0227_fixture_0228.json",
+  "independent_observation_sha256": "b56e32e2662275a0807f0b05d1012f38e6b96aa68b661bcfd5dcddfbdec550a5",
+  "decision": "accept",
+  "issues": [],
+  "comparison": "购买确认弹窗、恢复生命体征、价格44及画面数量与当前稿一致；背景折扣未写入不影响关键状态。",
+  "review_scope": "当前稿内容互审，非批次最终验收"
+}

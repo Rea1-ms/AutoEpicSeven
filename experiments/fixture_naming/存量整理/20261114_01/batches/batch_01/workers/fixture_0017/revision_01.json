@@ -1,0 +1,24 @@
+{
+  "sample_id": "fixture_0017",
+  "proposed_name": "battle_team_setup_three_heroes_one_empty_slot_01.png",
+  "description_zh": "准备一般战斗页面中队伍有三名英雄与一个空位。",
+  "visible_facts": [
+    "左上角显示准备一般战斗",
+    "中央显示三名60级英雄及一个无人站立的蓝色位置",
+    "队伍战斗力显示361992，右下角有开始战斗按钮",
+    "右侧英雄列表突出显示起源拉斯"
+  ],
+  "uncertain": [
+    "无法从画面确定所属业务或关卡",
+    "无法确认空位能否在当前规则下添加英雄"
+  ],
+  "confidence": 0.96,
+  "author_agent": "/root/batch01_complete/author_b",
+  "revision_author_agent": "/root/batch_01_fmt_normalizer_0017",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-06T14:23:38Z",
+  "source_image_sha256": "b7664ec7894de2789e6b3553d35689006acdd3d5e7ca3cc81ad9a8c90df473d3",
+  "previous_proposal_sha256": "0b8281c9819d0f7ff9e29d6f9bfd5cdee6265c612fc9e07d4da56b922ba772cb",
+  "normalization_note": "Preserved original bytes untouched; normalized UTF-8 no-BOM LF+trailing-LF and required hash/schema fields for independent content re-review.",
+  "status": "待互审"
+}

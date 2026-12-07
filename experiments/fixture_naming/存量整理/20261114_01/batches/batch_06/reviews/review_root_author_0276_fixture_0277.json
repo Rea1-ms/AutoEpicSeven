@@ -1,0 +1,13 @@
+{
+  "sample_id": "fixture_0277",
+  "reviewer_agent": "/root/author_0276",
+  "source_image_sha256": "3c17bb1eba508f8eef7d73c1d0b2b119bd19d2d96f95d5cf306cceb802fbe488",
+  "proposal_sha256": "8edad607be3a451239bd0d4dfdb924ed0bf509f67d64d98a2ae51eb037c08205",
+  "independent_observation_path": "batches/batch_06/reviews/observation_root_author_0276_fixture_0277.json",
+  "independent_observation_sha256": "4e262ffef14512b85b7e794df93c29f59085d18827e9bf34418ac0b29ef9fa0d",
+  "decision": "revision_required",
+  "differences": [
+    "两枚每日奖励图标左上均有橙色圆点，首稿未记录这一可见标记；建议补充事实及考虑名称体现，不能仅凭圆点推断可领取。"
+  ],
+  "reviewed_author": "/root/author_0277"
+}

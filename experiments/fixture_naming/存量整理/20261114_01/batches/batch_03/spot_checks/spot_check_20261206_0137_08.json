@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0137",
+  "reviewer_agent": "/root/spot_batch_03_20261206_0137_08",
+  "reviewer": "/root/spot_batch_03_20261206_0137_08",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T13:20:34Z",
+  "observation_path": "observation_spot_20261206_0137_08.json",
+  "observation_sha256": "2755e0e82c29d9691e9210a561c5788464f0ff15df4254e10516e3cdd9e433f9",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "0f81fe07c45e5c5813eae6f2370b37f6d725c8a8504ea99072de2b77ead71ed5",
+  "proposal_sha256": "0f81fe07c45e5c5813eae6f2370b37f6d725c8a8504ea99072de2b77ead71ed5",
+  "source_image_sha256": "ca101e0cea1c3e62f6551db397262696dba1445d64186faf75267dbb77273c91",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对已保存的盲审观察文件 observation_spot_20261206_0137_08.json，observation、visible_facts、uncertain 内容与 Phase 1 观察结果逐字一致。",
+    "业务与页面：proposed_name（comet_temple_outer_area_inscribed_stone_battle_or_fragment_01.png）与 description_zh 准确对应“彗星神殿：外围区域”刻字石板事件选择页。",
+    "文件名关键状态：文件名完整涵盖区域（comet_temple_outer_area）、核心事件视觉主体（inscribed_stone）以及双分支选项关键状态（battle_or_fragment），命名清晰且无冗余臆测。",
+    "事实边界：visible_facts 逐条均可在截图直接核实（标题、石板刻字与红色痕迹及愤怒叙述、左右选项文案及“招募额度提升1”/“40”、左侧英雄3与战利品横线），uncertain 恰当保留了碎片图标对应资源名及点击后结果等未确认边界，无越界推断。",
+    "文件及标注对应：sample_id（fixture_0137）与 source_image_sha256（ca101e0cea1c3e62f6551db397262696dba1445d64186faf75267dbb77273c91）与盲审观察记录完全一致，文件名、中文描述与事实标注彼此对应。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

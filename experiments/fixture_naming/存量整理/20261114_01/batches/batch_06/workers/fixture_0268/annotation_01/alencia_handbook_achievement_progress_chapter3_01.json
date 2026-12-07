@@ -1,0 +1,21 @@
+{
+  "sample_id": "fixture_0268",
+  "proposed_name": "alencia_handbook_achievement_progress_chapter3_01.png",
+  "description_zh": "名助手艾莲西雅事件手册第3章成就进度列表",
+  "visible_facts": [
+    "顶部标题为“名助手艾莲西雅的事件手册”",
+    "左侧显示角色立绘和成就奖励进度2/18",
+    "右侧可见第3章线索搜集10次、完成第3章等任务，进度为0/10和0/1",
+    "下方部分已完成任务显示满进度、绿色勾选和奖励数量"
+  ],
+  "uncertain": [
+    "无法仅凭单帧确认列表未显示部分任务内容"
+  ],
+  "confidence": 0.97,
+  "image_sha256": "a98d291517fe616f89b9d02d2a5ec8510ebc9d69d685fd92312d812c3705240b",
+  "source": "",
+  "server": "",
+  "language": "",
+  "capture_time": "",
+  "review_status": "待复核"
+}

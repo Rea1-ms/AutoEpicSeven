@@ -1,0 +1,20 @@
+{
+  "sample_id": "fixture_0064",
+  "proposed_name": "dimensional_exploration_comet_temple_story_prayer_inscription_aftermath_01.png",
+  "description_zh": "彗星神殿深层区域的剧情结果画面，文字叙述诵读祈祷文字后感受到无名忏悔者的悔恨与决意，石塔上的微光变弱并继续赶路。",
+  "visible_facts": [
+    "顶部标题为“彗星神殿：深层区域”",
+    "中央显示叠放的石块和石塔",
+    "底部文字提到诵读祈祷文字后感受到无名忏悔者留下的悔恨与决意",
+    "底部文字提到石塔上的祈祷文字失去微弱光芒、四周再次笼罩寂静",
+    "底部文字提到探查队将无名忏悔者的愿望留在身后并继续赶路",
+    "左侧显示英雄5、战利品11"
+  ],
+  "uncertain": [
+    "无法仅凭此帧确认此前选择的具体选项",
+    "无法确认继续赶路后的下一处地图节点"
+  ],
+  "confidence": 0.99,
+  "source_sha256": "77cdd9cbe03a08d609598ab65e3331a46cfe3d721f96c2dc14cfebe87b084d4d",
+  "author_agent": "/root/batch02_author_lane_01"
+}

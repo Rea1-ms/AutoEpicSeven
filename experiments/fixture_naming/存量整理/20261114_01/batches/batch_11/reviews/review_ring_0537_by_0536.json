@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0537",
+  "reviewer_agent": "/root/batch_11_wf_author_0536",
+  "reviewer": "/root/batch_11_wf_author_0536",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T04:45:29Z",
+  "observation_path": "observation_ring_0537_by_0536.json",
+  "observation_sha256": "74876a4308d7c192eac12fb4821dadf9890108462f2cbf293f54362256751e87",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "ede6c7e537e704c8a53c38bd4a0eb39f182e2715a816a2a6a50f721f81201958",
+  "proposal_sha256": "ede6c7e537e704c8a53c38bd4a0eb39f182e2715a816a2a6a50f721f81201958",
+  "source_image_sha256": "895baf49124c8d7d149801bdbf38c0e2a87709e3a57f02b27f81c97523b6208b",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对保存的盲看记录，observation、visible_facts 与 uncertain 逐字一致，source_image_sha256 与提案文件完全匹配（895baf49124c8d7d149801bdbf38c0e2a87709e3a57f02b27f81c97523b6208b）。",
+    "业务与页面：提案准确识别为秘密商店商品列表页（secret_shop_list）。",
+    "文件名关键状态：secret_shop_list_covenant_bookmark_banner_0_of_1_01.png 符合 lowercase_snake_case_01.png 规范，精准提炼了上方圣约书签提示横幅与第4行0/1置灰两个关键单帧状态，且避免使用过程性推断词。",
+    "事实边界：description_zh、visible_facts 与 uncertain 严格限定在单帧可见事实内，准确记录了各行商品、金币与天空石数值、黑条遮挡、横幅遮挡及底边缘裁切，无越界推断。",
+    "文件及标注对应：sample_id（fixture_0537）、命名、中文描述及可见事实之间完全对应且与盲看结果一致。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

@@ -1,0 +1,12 @@
+{
+  "sample_id": "fixture_0236",
+  "reviewer_agent": "/root/author_0235",
+  "author_agent": "/root/author_0236",
+  "source_image_sha256": "46f52b1cc777b5891391c9f9f8d9f27f03e950f68a1ce6a420fe1d9df7dd7bdb",
+  "proposal_sha256": "844e18502774282bdb685ad78f18c61cae36d9d141df7a64882511461a9c850e",
+  "independent_observation_path": "batches/batch_05/reviews/observation_root_author_0235_fixture_0236.json",
+  "independent_observation_sha256": "326407c34d7783425779ab888a717e04937aac1bee799a3482618343523e54d8",
+  "decision": "accept",
+  "differences": [],
+  "reason": "装备副能力对比、数值、按钮和暗色确认状态与画面一致；没有推断实际选择或制作完成。"
+}

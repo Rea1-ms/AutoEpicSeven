@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0254",
+  "proposed_name": "orbis_guide_three_sisters_diary_chests_claimable_tasks_unstarted_01.png",
+  "description_zh": "欧勒毕斯指南三姐妹日记页面，当前积分25，10与20档位宝箱高亮带红点可领取（30/50/80/100档位呈暗色未解锁），下方完整可见的3条每日任务进度均为0并显示“前往”按钮。",
+  "visible_facts": [
+    "界面左侧标题为“欧勒毕斯指南”，“三姐妹日记”标签处于选中状态且带橙红圆点提示，下方显示“7小时”。",
+    "顶部左侧圆形徽章显示当前积分“25”，右侧绿色进度条延伸至20与30刻度之间。",
+    "顶部6个里程碑宝箱均完整可见：10和20刻度宝箱高亮且左上角带橙红圆点，30、50、80、100刻度宝箱呈暗色且无红点。",
+    "下方完整可见3条每日任务：“【每日】使用行动力Ⅰ（0 / 50，积分20）”、“【每日】使用光谱核心Ⅰ（0 / 1，积分20）”和“【每日】自我修炼Ⅰ/进行竞技场（0 / 5，积分30）”，右侧均显示“前往”按钮。",
+    "列表底部第4条任务“【每日】誓约召唤”仅部分露出，其进度条与具体积分数值被裁切。"
+  ],
+  "uncertain": [
+    "无法从单帧确认列表下方未显示区域及底部被裁切的第4条任务“【每日】誓约召唤”的进度。",
+    "无法从单帧确认各里程碑宝箱内的具体奖励内容。"
+  ],
+  "confidence": "high",
+  "author_agent": "/root/batch_06_remed_reviser_0254",
+  "revision_author_agent": "/root/batch_06_remed_reviser_0254",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-07T00:34:33Z",
+  "source_image_sha256": "faf1897bc208a5262eb515ae884c08a6bedeabb1a079bb501c2c9b110d2ed5e5",
+  "previous_proposal_sha256": "3b1307b908eb22350ce6cc0278d798c09d061c2e0d6923dd3da81527b6959dfb",
+  "prior_review_sha256": "cfcb16df2cedefda46f1f99917b2012f4271fe6898505eb6df87337cb6f7eb8f",
+  "status": "待复核"
+}

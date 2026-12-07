@@ -1,0 +1,14 @@
+{
+  "sample_id": "fixture_0299",
+  "reviewer_agent": "/root/author_0298",
+  "author_agent": "/root/author_0299",
+  "image_sha256": "cbabef187b6ba13c80ed1b093d36557b8a7d58b1ef87d4819000feb2efb59d37",
+  "proposal_sha256": "eb77d152a016891e09ddefdd88e720ce9865a7cf0e9d0a824e517313fab731ee",
+  "independent_observation_path": "batches/batch_06/reviews/observation_root_author_0298_fixture_0299.json",
+  "independent_observation_sha256": "1e01afe78411e6d1f1165a8cf7f6d295c5799abe1e4c3763f3201d0d1da41d06",
+  "decision": "accept",
+  "differences": [
+    "独立观察另记活动入口旁橙点；当前名称的德朗商店入口明确可见，该遗漏不改变命名状态。"
+  ],
+  "conclusion": "页面、德朗商店入口、背景与可见数值一致，内容可接受。"
+}

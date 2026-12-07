@@ -1,0 +1,24 @@
+{
+  "sample_id": "fixture_0188",
+  "proposed_name": "dimensional_exploration_all_classes_recruitment_heroes_unselected_button_dimmed_01.png",
+  "description_zh": "全职业招募券的英雄列表界面，当前未选中英雄。",
+  "visible_facts": [
+    "顶部标题显示“全职业招募券”。",
+    "右侧显示多列英雄卡片，可见亚敏、贝洛妮卡、吉祥物海兹、拉兹等名称。",
+    "左侧详情面板显示“无选择的英雄”。",
+    "顶部有“筛选”和“搜索”控件，右下角“招募英雄”按钮呈灰紫色。",
+    "底部显示数字 7、战利品 10 和英雄 5。",
+    "顶部蓝色图标旁显示 3/3，灰色图标旁显示 16/22。"
+  ],
+  "uncertain": [
+    "无法仅凭单帧确定列表排序和未选中英雄的原因。",
+    "无法仅凭画面确认“招募英雄”按钮是否可用及其可用条件。",
+    "顶部两个图标旁数字的具体含义无法确认。"
+  ],
+  "confidence": 0.98,
+  "author_agent": "/root/revise_0188",
+  "revision_of": "revision_01.json",
+  "revision_of_sha256": "3964a0524276279e807d563ef3bd328573c5f52845b9e1ff65fd2af25491a952",
+  "revision_reason": "按画面客观记录顶部数字，名称补充未选英雄及按钮灰暗状态。",
+  "status": "待非作者复核"
+}

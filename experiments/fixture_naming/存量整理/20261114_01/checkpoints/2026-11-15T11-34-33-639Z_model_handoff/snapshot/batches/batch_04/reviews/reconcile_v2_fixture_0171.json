@@ -1,0 +1,19 @@
+{
+  "sample_id": "fixture_0171",
+  "reviewer_agent": "/root/batch04_independent_reconcile",
+  "reviewed_proposal": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_04/workers/fixture_0171/revision_01.json",
+  "reviewed_proposal_sha256": "fb092659dbed0b289fa868ecb315db024bf622c0a7fc25eaad54cd2909b41144",
+  "independent_observations": [
+    "外围区域地图补给详情；文字可招募英雄或获得战利品；宝箱节点有方框与白三角；右下进入；英雄3战利品1，数字3"
+  ],
+  "scores": {
+    "visible_accuracy": 4,
+    "evidence_boundary": 4,
+    "name_specificity": 4,
+    "total": 12,
+    "max": 12
+  },
+  "issues": [],
+  "suggested_changes": [],
+  "decision": "accept"
+}

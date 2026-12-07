@@ -1,0 +1,10 @@
+{
+  "sample_id": "fixture_0257",
+  "reviewer_agent": "/root/review_0256",
+  "image_sha256": "cb7e746e4e117f8f3455f64bde55604292bd9d236d588fddd228a8dae3ad6813",
+  "independent_observation": [
+    "同页25点，10、20宝箱有橙点。",
+    "使用行动力II为0/100、III为0/150，使用光谱核心II为0/2，均显示前往。"
+  ],
+  "stage": "独立看图，尚未读取稿件"
+}

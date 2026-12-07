@@ -1,0 +1,26 @@
+{
+  "sample_id": "fixture_0062",
+  "proposed_name": "comet_temple_central_area_map_question_node_highlighted_01.png",
+  "description_zh": "彗星神殿：中心区域的路线地图画面，偏左上方（第2列顶部）的问号节点带蓝色高亮，顶部偏右（第3列顶部）的双剑节点上方可见白色向下三角指示，左中部（第1列）为高亮篝火节点。",
+  "visible_facts": [
+    "顶部左侧显示返回箭头、标题“彗星神殿：中心区域”和问号图标，顶部右侧显示多项资源数值与“2/4”、“13/22”等计数",
+    "地图区域由多列图标节点与点状连线组成，可见篝火、问号、双剑、天平等图标，左中部（第1列）为高亮篝火节点",
+    "偏左上方（第2列顶部）的问号节点带有明显蓝色高亮光效，并由明亮虚线连接左侧篝火节点与右上方双剑节点",
+    "顶部偏右（第3列顶部）的双剑图标节点呈高亮状态，其正上方可见白色向下三角指示",
+    "左下角紫色圆环内显示数字“4”，其右侧显示“战利品 5”和“英雄 4”"
+  ],
+  "uncertain": [
+    "无法仅凭单帧画面确认该玩法所属的完整系统名称或业务前缀（画面仅显示“彗星神殿：中心区域”）",
+    "无法确认左下角紫色圆环内数字“4”的具体业务含义（如层级、阶段或进度）",
+    "无法仅凭此帧确认偏左上方蓝色高亮问号节点与顶部偏右双剑节点的当前选中或可前往状态，以及白色向下三角指示的具体含义"
+  ],
+  "confidence": "medium",
+  "author_agent": "/root/batch_02_remed_reviser_0062",
+  "revision_author_agent": "/root/batch_02_remed_reviser_0062",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-07T01:54:50Z",
+  "source_image_sha256": "045213bb95b29230e001edf48ecc5734bde7e42a160087ce8d75c722d7792b39",
+  "previous_proposal_sha256": "c58a496629b9bbeeac0fb7eb6a18a20d01ba4728bea5fb80aca4440e8ce7f657",
+  "prior_review_sha256": "2b1f819ec0744e29fc6f78cc2cadc4fa85bd3e0b314b2e88ca7cfab991ec4125",
+  "status": "待复核"
+}

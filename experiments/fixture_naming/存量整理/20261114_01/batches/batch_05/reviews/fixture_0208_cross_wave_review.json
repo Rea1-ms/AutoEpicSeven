@@ -1,0 +1,14 @@
+{
+  "fixture": "fixture_0208",
+  "reviewer": "/root/cross_issue_0208",
+  "reviewed_at_utc": "2026-11-17T02:50:36.2843082Z",
+  "image_sha256": "6d394e0fd7edd7bf183edda568459dbbbf093a34b8fb08badfd39e2a3b4c8be8",
+  "observation_path": "batches/batch_05/reviews/fixture_0208_cross_wave_observation.json",
+  "observation_sha256": "2a7ad41ba06cdd4dbff4886ed2a048a3513a4d412cea91013923e1cd257184da",
+  "proposal_path": "batches/batch_05/workers/fixture_0208/revision_01.json",
+  "proposal_sha256": "c78c2a1c5137d6a20691937b86c88a940c716d3619678a57eb92e0436e33b842",
+  "result": "accept_scoped",
+  "conclusion": "当前修订仅说顶部显示 3/3 和 10/14，画面确有这些数字，未推断波次或数字具体含义。专项通过，不代表整图或整批通过。",
+  "identity_note": "当前稿及原稿未注明作者或修订者，旧互审标记 lane_A，另有 /root/review_0206；本人与已明示复核者不同，但不能证明与未注明的作者及修订者不同。",
+  "sequence": "先保存独立观察，再读取稿件和旧复核。"
+}

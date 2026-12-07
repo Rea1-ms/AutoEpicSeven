@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0377",
+  "reviewer_agent": "/root/batch_08_remed_rev_0377",
+  "reviewer": "/root/batch_08_remed_rev_0377",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T12:51:39Z",
+  "observation_path": "observation_remed_0377.json",
+  "observation_sha256": "538ab686d15e3fccc93b58dd5a78bfacdedeab9a89175ed62db33a0c8fc091c9",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal_revision_01.json",
+  "reviewed_proposal_sha256": "4bef0d588e2aa921b82a9750f7b69f1ff3f0f77de553839c057d146047e7da95",
+  "proposal_sha256": "4bef0d588e2aa921b82a9750f7b69f1ff3f0f77de553839c057d146047e7da95",
+  "source_image_sha256": "7521be1ae5f6f6c3536463653ae1a59a7df20ae7145d490c4141e801705f7775",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对 observation_remed_0377.json，其 observation、visible_facts、uncertain 与 Phase 1 盲看记录逐字一致。",
+    "【业务与页面】proposed_name 以 battle_clear 开头，description_zh 准确描述为战斗通关（CLEAR 覆盖层）画面，未臆测画面未展示的具体副本/活动入口，并在 uncertain 中明确声明，符合要求。",
+    "【文件名关键状态】battle_clear_detective_hp_13722_of_19512_counter_3_of_3_01.png 准确体现核心状态 battle_clear 及画面可见区分要素（detective、13722/19512、3/3）；其中 hp_13722_of_19512 属具体瞬时数值略显冗长，但事实准确且无误导，不构成阻塞问题。",
+    "【事实边界】description_zh 与 visible_facts 均严格基于可见内容，未将低对比度下存在辨认分歧的角色名末尾字、未显示的玩法/关卡归属及 3/3 的具体业务语义作为确定事实写入，事实边界清晰严谨。",
+    "【文件及标注对应】sample_id（fixture_0377）与 source_image_sha256（7521be1ae5f6f6c3536463653ae1a59a7df20ae7145d490c4141e801705f7775）均与盲看记录一致；文件名各字段（battle_clear、detective、hp_13722_of_19512、counter_3_of_3、01）与 description_zh、visible_facts、uncertain 及 variant_note 一一对应。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

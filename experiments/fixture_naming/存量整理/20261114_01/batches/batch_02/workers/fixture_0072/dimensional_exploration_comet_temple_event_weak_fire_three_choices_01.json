@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0072",
+  "proposed_name": "dimensional_exploration_comet_temple_event_weak_fire_three_choices_01.png",
+  "description_zh": "彗星神殿中心区域的事件选择画面，岩壁间有一簇微弱火光，说明文字提到火焰缓慢跳动且不足以照亮黑暗，底部提供三个选项。",
+  "visible_facts": [
+    "顶部标题为“彗星神殿：中心区域”",
+    "中央显示岩壁间的一簇橙色火光",
+    "说明文字写明微弱火光没有熄灭、缓慢摆动且照亮黑暗不足",
+    "底部有“在火光旁稍作休息”“调查火光的源头”“将手伸入火光之中”三个选项",
+    "选项下方可见生命恢复、生命降低及获得道具等效果文字"
+  ],
+  "uncertain": [
+    "无法仅凭此帧确认会选择哪个选项",
+    "无法确认选项下方效果是否会实际生效"
+  ],
+  "confidence": 0.99,
+  "author_agent": "/root/batch02_author_lane_01",
+  "revision_author_agent": "/root/batch_02_fmt_normalizer_0072",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-07T01:48:30Z",
+  "source_image_sha256": "56e315f65eb54bf8d884652bb0e4ed0c426e2e6b4cc9c006f6c84c1dc926ac20",
+  "previous_proposal_sha256": "ba452e5db2ad63c1330f850831da2116b0d824763ba782385a23070956f4fbd3",
+  "normalization_note": "Preserved original bytes untouched; normalized UTF-8 no-BOM LF+trailing-LF and required hash/schema fields for independent content re-review.",
+  "status": "待互审"
+}

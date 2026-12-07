@@ -1,0 +1,11 @@
+{
+  "sample_id": "fixture_0280",
+  "reviewer_agent": "/root/author_0279",
+  "source_sha256": "12a4e4c1f02d990f6340533461cedaf958218ab599c3f27b73b9c55f34b498f4",
+  "reviewed_proposal_sha256": "4c023f62175091bdda93eaacdc56f8592247c834c4e0e9eb541361f384a84710",
+  "independent_observation_path": "batches/batch_06/reviews/observation_root_author_0279_fixture_0280.json",
+  "independent_observation_sha256": "d8e8ccf602a44f36b1d9903b5e3a28f342d055dca6c9e538a25bc08b05616c29",
+  "decision": "accept",
+  "differences": [],
+  "conclusion": "页面、价格各行、第三行高亮和遮挡边界均与画面一致；内容可接受。"
+}

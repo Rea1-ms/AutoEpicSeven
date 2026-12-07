@@ -1,0 +1,10 @@
+{
+  "fixture": "fixture_0376",
+  "observer": "/root/batch08_reaudit_0376_independent",
+  "observed_at_utc": "2026-11-16T19:16:17.124Z",
+  "image_file": "inputs/fixture_0376.png",
+  "image_sha256": "992bf728b62f5e30cab146f54d0a5c35792ab4c045f2f486288c491a60b397a8",
+  "observation": "画面为战斗界面，红色室内背景，左侧两名人物，右侧一名人物。左上图标旁显示 0、交叉武器旁显示 3/3。左下显示角色立绘和名称，放大观察读为“兔女郎名侦探莱萝”，下方显示 13722/19512；底部有蓝色图标，右下两个头像，顶部有倍速、自动和暂停等图标。角色名末字经局部放大辨认为“萝”。",
+  "uncertainty": "单帧无法确认交叉武器旁数字的具体含义、战斗进程和前后状态。",
+  "crop": "C:/Users/rea1m/.codex/visualizations/2026/11/15/01a1df04-817c-7e23-9a45-0cdaff15ee8a/fixture_0376_name_independent.png"
+}

@@ -1,0 +1,27 @@
+{
+  "sample_id": "fixture_0070",
+  "proposed_name": "dimensional_exploration_comet_temple_story_many_eyes_watch_01.png",
+  "description_zh": "彗星神殿：中心区域的剧情叙述画面，黑暗背景中遍布红色眼睛，下方文字叙述一道视线分裂成两道、数十道，数不清的眼睛从次元裂隙的各个角落俯视着你，底部居中带有继续提示小三角，当前无选项按钮。",
+  "visible_facts": [
+    "左上角显示白色返回箭头及标题文字“彗星神殿：中心区域”",
+    "左侧栏显示“英雄 6”和“战利品 5”两个信息入口",
+    "右上角状态栏依次显示图标及数值：3、52、378、4/4、18/19，最右侧另有一个卷轴样式图标",
+    "画面主体为黑暗背景中遍布的多个红色眼睛图像，中上方有一只较大的红色眼睛",
+    "画面下方居中显示叙述文字：“原本只有一道的视线变成两道，两道又分裂成数十道。不知不觉间，数不清的眼睛已经从次元裂隙的各个角落俯视着你。”",
+    "当前画面无任何选项按钮，底部正中有一个向下的小三角继续提示符"
+  ],
+  "uncertain": [
+    "画面未直接显示玩法或模式的正式名称（仅见区域标题“彗星神殿：中心区域”及叙述中的“次元裂隙”），无法仅凭单帧确认命名前缀对应的正式玩法名称",
+    "无法仅凭单帧判断该段叙述属于事件开场、分支结果还是过场剧情",
+    "无法仅凭此帧确认画面中的眼睛是否对应具体敌人，也无法确认后续是否会触发战斗、选项或其他事件"
+  ],
+  "confidence": "medium",
+  "author_agent": "/root/batch_02_remed_reviser_0070",
+  "revision_author_agent": "/root/batch_02_remed_reviser_0070",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-07T01:56:48Z",
+  "source_image_sha256": "964dd4abc0f7afec66f0ea20e167aacf87ecb14147896f39097f7abdeddaae59",
+  "previous_proposal_sha256": "d5cfe93cfc8825ffcf930df4d92e8403b4c987901a761b8b8a7f38cb489d2c54",
+  "prior_review_sha256": "27033d475c759b502526a6a624a2063248d2e937de06a21d26b068c70f3d9ba6",
+  "status": "待复核"
+}

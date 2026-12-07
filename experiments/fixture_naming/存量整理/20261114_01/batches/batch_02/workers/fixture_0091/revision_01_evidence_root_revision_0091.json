@@ -1,0 +1,14 @@
+{
+  "sample_id": "fixture_0091",
+  "revision_author_agent": "/root/revision_0091",
+  "revision_path": "batches/batch_02/workers/fixture_0091/revision_01.json",
+  "revision_sha256": "895d6884b355494533f86a8bf12e11349a705bd9d15c018f1fab65c3724b3146",
+  "previous_path": "batches/batch_02/workers/fixture_0091/proposal.json",
+  "previous_sha256": "4053e4969cf44694362bc67b6b046525b79f8c4b57de85aa318bb17f8a1e2840",
+  "image_path": "inputs/fixture_0091.png",
+  "image_sha256": "df1e77324b87001c3dbe9ac58f5f76bbe5993c14d94cbbb1050ee855847076be",
+  "review_path": "batches/batch_02/reviews/review_root_review_0091_fixture_0091.json",
+  "review_sha256": "74a68b5630fa1b6472427bb39eb00103ffb0c099813abb7138137a5a4f4ba37d",
+  "change_reason": "依据画面补充可辨的三名英雄姓名，移除笼统的姓名不确定项。",
+  "status": "待原复核者复核"
+}

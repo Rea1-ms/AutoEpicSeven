@@ -1,0 +1,623 @@
+{
+  "version": 1,
+  "batch_id": "batch_09",
+  "sample_count": 50,
+  "samples": [
+    {
+      "sample_id": "fixture_0401",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\urgent_tasks\\legacy-urgent-tasks-superior-fast-off.png",
+      "relative_to_worktree": "tests/fixtures/historical/global_cn/urgent_tasks/legacy-urgent-tasks-superior-fast-off.png",
+      "bytes": 610310,
+      "sha256": "c18e41086cd9408f1aefc38d93fba1f820260a37ab03436fa1810d353e7873c0",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\urgent_tasks\\legacy-urgent-tasks-superior-fast-off.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0402",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\urgent_tasks\\legacy-urgent-tasks-superior-fast-on.png",
+      "relative_to_worktree": "tests/fixtures/historical/global_cn/urgent_tasks/legacy-urgent-tasks-superior-fast-on.png",
+      "bytes": 603695,
+      "sha256": "a4c54c3464fe8e8aa0a800ebc7aaf10de5d0a7ac659578e63b37f94901b499a0",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\urgent_tasks\\legacy-urgent-tasks-superior-fast-on.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0403",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\urgent_tasks\\legacy-urgent-tasks-superior-prepare.png",
+      "relative_to_worktree": "tests/fixtures/historical/global_cn/urgent_tasks/legacy-urgent-tasks-superior-prepare.png",
+      "bytes": 625917,
+      "sha256": "f08714a8b4873fae1c06e286d238e9c5e6a9238df3d470109b665b7090ab4c12",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\urgent_tasks\\legacy-urgent-tasks-superior-prepare.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0404",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261019-201915-057.png",
+      "relative_to_worktree": "tests/fixtures/historical/input/episode/MuMu-20261019-201915-057.png",
+      "bytes": 998540,
+      "sha256": "85ce1cd253defaa16fd82283f8f6231acbb5acbbe535d167a0c83f91d97a8d45",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261019-201915-057.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0405",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261019-201919-177.png",
+      "relative_to_worktree": "tests/fixtures/historical/input/episode/MuMu-20261019-201919-177.png",
+      "bytes": 1053636,
+      "sha256": "ce9532e5eb072078a1e4e7fa83dccb559a95d3a54f2bd331d6cade2dc7569550",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261019-201919-177.png",
+        "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\episode_20261019\\201919-177.png"
+      ],
+      "source_alias_count": 2
+    },
+    {
+      "sample_id": "fixture_0406",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261019-201922-561.png",
+      "relative_to_worktree": "tests/fixtures/historical/input/episode/MuMu-20261019-201922-561.png",
+      "bytes": 714779,
+      "sha256": "f5426b155905f0d50fa060d68b85d86c807c5a46ce50cda3d92881de4ff3a73b",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261019-201922-561.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0407",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261019-201925-028.png",
+      "relative_to_worktree": "tests/fixtures/historical/input/episode/MuMu-20261019-201925-028.png",
+      "bytes": 770220,
+      "sha256": "b7bb3ffc73a9a1d090c983d9f1e3099aed1229823a89ed9d706baad767f1b24b",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261019-201925-028.png",
+        "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\episode_20261019\\201925-028.png"
+      ],
+      "source_alias_count": 2
+    },
+    {
+      "sample_id": "fixture_0408",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261019-201930-080.png",
+      "relative_to_worktree": "tests/fixtures/historical/input/episode/MuMu-20261019-201930-080.png",
+      "bytes": 31317,
+      "sha256": "25984c8d91bb87e75d7560f40078f1b86e2c445c2b63bc7c53c7406e3ea2b496",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261019-201930-080.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0409",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261019-201935-800.png",
+      "relative_to_worktree": "tests/fixtures/historical/input/episode/MuMu-20261019-201935-800.png",
+      "bytes": 11108,
+      "sha256": "8e2cd9db327459686bca890c4b08b1a1b819a492dd064f43cde0ab84cf746a99",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261019-201935-800.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0410",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261019-201941-878.png",
+      "relative_to_worktree": "tests/fixtures/historical/input/episode/MuMu-20261019-201941-878.png",
+      "bytes": 648500,
+      "sha256": "17bc40a54ec69818c769ed880842592ab7c807f428d9a36b28c428342533ffab",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261019-201941-878.png",
+        "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\episode_20261019\\201941-878.png"
+      ],
+      "source_alias_count": 2
+    },
+    {
+      "sample_id": "fixture_0411",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261019-201943-776.png",
+      "relative_to_worktree": "tests/fixtures/historical/input/episode/MuMu-20261019-201943-776.png",
+      "bytes": 283313,
+      "sha256": "f10ceaacadf5b9697c833f8898a5ce50baf46db6ade3bd4cca48478043dac273",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261019-201943-776.png",
+        "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\episode_20261019\\201943-776.png"
+      ],
+      "source_alias_count": 2
+    },
+    {
+      "sample_id": "fixture_0412",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261019-201947-654.png",
+      "relative_to_worktree": "tests/fixtures/historical/input/episode/MuMu-20261019-201947-654.png",
+      "bytes": 1016099,
+      "sha256": "b5781f369ba2510f2c10ef69830721a2f98956a90f34913796231576cc732efc",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261019-201947-654.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0413",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261019-202147-227.png",
+      "relative_to_worktree": "tests/fixtures/historical/input/episode/MuMu-20261019-202147-227.png",
+      "bytes": 1212547,
+      "sha256": "7fd99faeb3bdfedac26db6c1f0378815249d2148116ae1bd00c86705df0a350f",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261019-202147-227.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0414",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261019-202152-519.png",
+      "relative_to_worktree": "tests/fixtures/historical/input/episode/MuMu-20261019-202152-519.png",
+      "bytes": 447612,
+      "sha256": "2437a08d2283c7015c806df4a73b575efa69dcbe37b00b2984a59cf7e79fded5",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261019-202152-519.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0415",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261019-202154-364.png",
+      "relative_to_worktree": "tests/fixtures/historical/input/episode/MuMu-20261019-202154-364.png",
+      "bytes": 1214957,
+      "sha256": "941c0a2a7144d57695ffa62bf0168a76b6c33ecc61118d710cba4cc36da8f020",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261019-202154-364.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0416",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261019-202155-839.png",
+      "relative_to_worktree": "tests/fixtures/historical/input/episode/MuMu-20261019-202155-839.png",
+      "bytes": 872138,
+      "sha256": "88f84700e483999becbb927cbce8cf4fd9873194764fa6a4e6d017f4e8345868",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261019-202155-839.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0417",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261019-202159-255.png",
+      "relative_to_worktree": "tests/fixtures/historical/input/episode/MuMu-20261019-202159-255.png",
+      "bytes": 723018,
+      "sha256": "e1fa361f2a4ca675f7e7b1c434ac40794a764d3a6a5399fe383f010662bf53e8",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261019-202159-255.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0418",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261019-202201-945.png",
+      "relative_to_worktree": "tests/fixtures/historical/input/episode/MuMu-20261019-202201-945.png",
+      "bytes": 624899,
+      "sha256": "f3415bb876aa574c0322ef1144d8c52a8215f46a2b7d3a0f558781baffa67136",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261019-202201-945.png",
+        "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\episode_20261019\\202201-945.png"
+      ],
+      "source_alias_count": 2
+    },
+    {
+      "sample_id": "fixture_0419",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261019-202204-254.png",
+      "relative_to_worktree": "tests/fixtures/historical/input/episode/MuMu-20261019-202204-254.png",
+      "bytes": 410847,
+      "sha256": "615a8afedd7c659d64cea7455f22199d998a0032f886cbb1249bc855251e08ce",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261019-202204-254.png",
+        "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\episode_20261019\\202204-254.png"
+      ],
+      "source_alias_count": 2
+    },
+    {
+      "sample_id": "fixture_0420",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261019-221856-229.png",
+      "relative_to_worktree": "tests/fixtures/historical/input/episode/MuMu-20261019-221856-229.png",
+      "bytes": 465896,
+      "sha256": "10d153fd9718bee1c80501fa438c844c793156dd3bbe53489a8c4678ad8a11d8",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261019-221856-229.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0421",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261019-222835-132.png",
+      "relative_to_worktree": "tests/fixtures/historical/input/episode/MuMu-20261019-222835-132.png",
+      "bytes": 739433,
+      "sha256": "1f5204c0f0677dee4ff58d6f65197b8312a6b3b0656cd6fde67e1105075cee62",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261019-222835-132.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0422",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261019-224016-279.png",
+      "relative_to_worktree": "tests/fixtures/historical/input/episode/MuMu-20261019-224016-279.png",
+      "bytes": 813742,
+      "sha256": "4604c1bc188e64a8a246b996691dc2c7d9fabc6ad33d334872eaeb677cfd7ff3",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261019-224016-279.png",
+        "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\episode\\clear_20261019.png"
+      ],
+      "source_alias_count": 2
+    },
+    {
+      "sample_id": "fixture_0423",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261019-225007-086.png",
+      "relative_to_worktree": "tests/fixtures/historical/input/episode/MuMu-20261019-225007-086.png",
+      "bytes": 966082,
+      "sha256": "b5e41f29102f5cb523de218d2c2aeaafbc47e6f440bc91ba16dd7c96d0f68c4c",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261019-225007-086.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0424",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261019-225009-755.png",
+      "relative_to_worktree": "tests/fixtures/historical/input/episode/MuMu-20261019-225009-755.png",
+      "bytes": 476760,
+      "sha256": "83dbc424e64a3818394fe8d2cc1567edc8452e2b1ca43d21cef623872b38a225",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261019-225009-755.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0425",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261019-225011-385.png",
+      "relative_to_worktree": "tests/fixtures/historical/input/episode/MuMu-20261019-225011-385.png",
+      "bytes": 719620,
+      "sha256": "e6d128c302c2c2c59ec36cef2fb66156d4a08c19bfe42be37ad394a2486c70f4",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261019-225011-385.png",
+        "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\episode\\story_team_20261019.png"
+      ],
+      "source_alias_count": 2
+    },
+    {
+      "sample_id": "fixture_0426",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261019-225014-473.png",
+      "relative_to_worktree": "tests/fixtures/historical/input/episode/MuMu-20261019-225014-473.png",
+      "bytes": 734520,
+      "sha256": "855fb16f8ac1d1627648b50a1868c171d597dffc2041c2ab1e97fac7f501f040",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261019-225014-473.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0427",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261021-180926-061.png",
+      "relative_to_worktree": "tests/fixtures/historical/input/episode/MuMu-20261021-180926-061.png",
+      "bytes": 481156,
+      "sha256": "adced1097a07e6421f109abf2e9b5fc23b64587e0e3bf102bff82667a0177d27",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261021-180926-061.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0428",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261021-193325-307.png",
+      "relative_to_worktree": "tests/fixtures/historical/input/episode/MuMu-20261021-193325-307.png",
+      "bytes": 966809,
+      "sha256": "9cb679840f5bd2e80bca74fdbadfbf3a1b96c550cb2f43e9e15739c392f14a83",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261021-193325-307.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0429",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261021-193327-115.png",
+      "relative_to_worktree": "tests/fixtures/historical/input/episode/MuMu-20261021-193327-115.png",
+      "bytes": 473394,
+      "sha256": "5019faf607e3e15db0961711b4682e73c9743a02b899a65f1c78fa19d42e07b1",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261021-193327-115.png",
+        "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\episode\\choose_team_20261021_193327.png"
+      ],
+      "source_alias_count": 2
+    },
+    {
+      "sample_id": "fixture_0430",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261021-194836-087.png",
+      "relative_to_worktree": "tests/fixtures/historical/input/episode/MuMu-20261021-194836-087.png",
+      "bytes": 702916,
+      "sha256": "5a8349e0ac1bd64d6960da24d59f16da63d80ad609ffb85fc11eb2f83e957c64",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261021-194836-087.png",
+        "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\episode\\story_team_sidebar_20261021_194836.png"
+      ],
+      "source_alias_count": 2
+    },
+    {
+      "sample_id": "fixture_0431",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261021-200843-005.png",
+      "relative_to_worktree": "tests/fixtures/historical/input/episode/MuMu-20261021-200843-005.png",
+      "bytes": 474416,
+      "sha256": "472bb8a8eef4daeabd1e7453a1a08795967aff74255544c780082c20e512881f",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261021-200843-005.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0432",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261021-200846-129.png",
+      "relative_to_worktree": "tests/fixtures/historical/input/episode/MuMu-20261021-200846-129.png",
+      "bytes": 675999,
+      "sha256": "1896a21b567ce748e05c7a5434fc2d2515d876805b1b2bee30f56b676503618c",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261021-200846-129.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0433",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261021-200850-486.png",
+      "relative_to_worktree": "tests/fixtures/historical/input/episode/MuMu-20261021-200850-486.png",
+      "bytes": 608793,
+      "sha256": "4b0922bc0b1489f6cb3b31d3e584d4bad2146bfa681c21726a9fa15608a47a22",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261021-200850-486.png",
+        "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\episode\\last_star_condition_20261021.png"
+      ],
+      "source_alias_count": 2
+    },
+    {
+      "sample_id": "fixture_0434",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261021-202808-776.png",
+      "relative_to_worktree": "tests/fixtures/historical/input/episode/MuMu-20261021-202808-776.png",
+      "bytes": 1113198,
+      "sha256": "1d15350830780b14c3bdda3c560f657f5c0aaa96730fa188b050975d5efb6340",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261021-202808-776.png",
+        "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\episode\\auto_combat_unavailable_20261021.png"
+      ],
+      "source_alias_count": 2
+    },
+    {
+      "sample_id": "fixture_0435",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261021-203153-292.png",
+      "relative_to_worktree": "tests/fixtures/historical/input/episode/MuMu-20261021-203153-292.png",
+      "bytes": 736230,
+      "sha256": "7103307de05a7314d04f2d97be3ad5b7a54c8812fc52aea06fe8113adab24799",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261021-203153-292.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0436",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261021-211204-367.png",
+      "relative_to_worktree": "tests/fixtures/historical/input/episode/MuMu-20261021-211204-367.png",
+      "bytes": 1100503,
+      "sha256": "329621214591a663f7fd04f92879c34b4829bccc90b7153ec0bb3df475fc5c04",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261021-211204-367.png",
+        "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\episode\\exploration_stage_20261021.png"
+      ],
+      "source_alias_count": 2
+    },
+    {
+      "sample_id": "fixture_0437",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode_fast_combat\\MuMu-20261028-174355-065.png",
+      "relative_to_worktree": "tests/fixtures/historical/input/episode_fast_combat/MuMu-20261028-174355-065.png",
+      "bytes": 364915,
+      "sha256": "1238e9bf9c2b4fb60ae265da5112f4075638633328f02e9a2f61d7b5bb3d2db9",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode_fast_combat\\MuMu-20261028-174355-065.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0438",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode_fast_combat\\MuMu-20261028-174449-194.png",
+      "relative_to_worktree": "tests/fixtures/historical/input/episode_fast_combat/MuMu-20261028-174449-194.png",
+      "bytes": 815761,
+      "sha256": "0005f0c9b5ad3520cfcb0fce6ad1bd1d550f25e2a1909e97f7b6f356f2188a9e",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode_fast_combat\\MuMu-20261028-174449-194.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0439",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode_materials\\MuMu-20261028-161745-685.png",
+      "relative_to_worktree": "tests/fixtures/historical/input/episode_materials/MuMu-20261028-161745-685.png",
+      "bytes": 930644,
+      "sha256": "fa22007103f37253d482b5e682fdc7f9f008e667fcc7634adffc367d13b63d19",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode_materials\\MuMu-20261028-161745-685.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0440",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode_materials\\MuMu-20261028-161748-124.png",
+      "relative_to_worktree": "tests/fixtures/historical/input/episode_materials/MuMu-20261028-161748-124.png",
+      "bytes": 655107,
+      "sha256": "a4d614d0366694c6a81e2c9563074c543f9e691942194aff251f52ed999b5341",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode_materials\\MuMu-20261028-161748-124.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0441",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode_navigation\\MuMu-20261021-220726-466.png",
+      "relative_to_worktree": "tests/fixtures/historical/input/episode_navigation/MuMu-20261021-220726-466.png",
+      "bytes": 943553,
+      "sha256": "e56b36834f225f4c6873fe1ba180639181e0e005a6a401a469fa0a9f111a4750",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode_navigation\\MuMu-20261021-220726-466.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0442",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode_navigation\\MuMu-20261021-220728-697.png",
+      "relative_to_worktree": "tests/fixtures/historical/input/episode_navigation/MuMu-20261021-220728-697.png",
+      "bytes": 987113,
+      "sha256": "541f02df9ae3778947b10f0e366019b552493b2c5d25ace83bef1e1657e10286",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode_navigation\\MuMu-20261021-220728-697.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0443",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode_navigation\\MuMu-20261021-220732-535.png",
+      "relative_to_worktree": "tests/fixtures/historical/input/episode_navigation/MuMu-20261021-220732-535.png",
+      "bytes": 1009388,
+      "sha256": "a33a93da754d0d5f04d257268e18796e6d72c08370fe8cd06fb007321dccd7d7",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode_navigation\\MuMu-20261021-220732-535.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0444",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode_navigation\\MuMu-20261021-220734-052.png",
+      "relative_to_worktree": "tests/fixtures/historical/input/episode_navigation/MuMu-20261021-220734-052.png",
+      "bytes": 1007716,
+      "sha256": "012ceb64510a042d6a7171d7bfc0feb1da4f9aa83b4455e83f6131f5d0416ca9",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode_navigation\\MuMu-20261021-220734-052.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0445",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode_navigation\\MuMu-20261021-220735-802.png",
+      "relative_to_worktree": "tests/fixtures/historical/input/episode_navigation/MuMu-20261021-220735-802.png",
+      "bytes": 1026606,
+      "sha256": "879a64e74b85c147e757244ee3005f4a3ede8a3db0780245e2712b7ccf6f5b4b",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode_navigation\\MuMu-20261021-220735-802.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0446",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode_navigation\\MuMu-20261021-220737-336.png",
+      "relative_to_worktree": "tests/fixtures/historical/input/episode_navigation/MuMu-20261021-220737-336.png",
+      "bytes": 1032158,
+      "sha256": "08ee8cb294216ab3466b067f24d0bc622dce368d5d7d719d2e3dc1feca319cd7",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode_navigation\\MuMu-20261021-220737-336.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0447",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode_navigation\\MuMu-20261021-220738-490.png",
+      "relative_to_worktree": "tests/fixtures/historical/input/episode_navigation/MuMu-20261021-220738-490.png",
+      "bytes": 1032417,
+      "sha256": "f2d457fdcec785007e7f81854d7a446bad054b03b1f9cb557bad3a6af12b7f7a",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode_navigation\\MuMu-20261021-220738-490.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0448",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode_navigation\\MuMu-20261021-220739-548.png",
+      "relative_to_worktree": "tests/fixtures/historical/input/episode_navigation/MuMu-20261021-220739-548.png",
+      "bytes": 1040534,
+      "sha256": "b33ddb543caa2792b5398f893570792c5a9d1a3782c6e536ae75b7aae575608c",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode_navigation\\MuMu-20261021-220739-548.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0449",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode_navigation\\MuMu-20261021-220740-914.png",
+      "relative_to_worktree": "tests/fixtures/historical/input/episode_navigation/MuMu-20261021-220740-914.png",
+      "bytes": 1008078,
+      "sha256": "95179a40c43b40e1a92df01878bdf4e8e1e394ef54801b75c55b2317d2c6e1da",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode_navigation\\MuMu-20261021-220740-914.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0450",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\shared\\hunt_boss\\MuMu-20261003-175150-414.png",
+      "relative_to_worktree": "tests/fixtures/historical/shared/hunt_boss/MuMu-20261003-175150-414.png",
+      "bytes": 1148608,
+      "sha256": "537b77222025d565b2c8bff3a303cbe0dcb304b14827178f8ca97aa5585847a0",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\shared\\hunt_boss\\MuMu-20261003-175150-414.png",
+        "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\hunt_boss\\azimanak_caides_ogre.png",
+        "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\hunt_boss\\ogre_dimensional_entry.png"
+      ],
+      "source_alias_count": 3
+    }
+  ],
+  "status": "ready"
+}

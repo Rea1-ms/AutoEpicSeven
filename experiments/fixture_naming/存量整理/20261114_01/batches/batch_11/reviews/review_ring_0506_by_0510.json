@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0506",
+  "reviewer_agent": "/root/batch_11_wf_author_0510",
+  "reviewer": "/root/batch_11_wf_author_0510",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-05T17:08:56Z",
+  "observation_path": "observation_ring_0506_by_0510.json",
+  "observation_sha256": "f22801eabf8f0ae42d73d4598d88723637c3392521688cb6166e12ac4368d4d4",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "e8c054ba9578bb59f20fae86d0055c56b6d994ab544bb9dc8d17fb2b28af16ae",
+  "proposal_sha256": "e8c054ba9578bb59f20fae86d0055c56b6d994ab544bb9dc8d17fb2b28af16ae",
+  "source_image_sha256": "ab5562c5f0bc645a224fcc95afaae5a10ba55e294fc433089517b62d5e0f187c",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对 observation_ring_0506_by_0510.json 中的 observation、visible_facts 与 uncertain，与阶段一盲看输出逐字一致，且 source_image_sha256 与 proposal.json 一致（ab5562c5f0bc645a224fcc95afaae5a10ba55e294fc433089517b62d5e0f187c）。",
+    "业务与页面：google_play_app_detail_update_button_01.png 及中文描述准确识别了 Google Play 商店中 Epic Seven 应用详情页，符合小写下划线及 _01.png 命名规范。",
+    "文件名关键状态：update_button 准确反映了画面中最核心的可见交互状态（并排显示蓝底 Update 主按钮与 Uninstall 按钮）。",
+    "事实边界：description_zh 与 visible_facts 严格限定在单帧可见文字与界面元素内，未臆断点击、下载或滚动操作，并将版本号缺失、左下角黑色遮挡块及静态单帧不可判定项归入 uncertain。",
+    "文件及标注对应：sample_id（fixture_0506）、哈希值、文件名、描述与事实列表高度一致，无错配或遗漏。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

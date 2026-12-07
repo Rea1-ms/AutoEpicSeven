@@ -1,0 +1,12 @@
+{
+  "sample_id": "fixture_0121",
+  "reviewer_agent": "/root/author_0125",
+  "source_sha256": "d8c029764b597d0a21a8161b77449e4ce347d3b92d2ecfb2d8bc77c353b378b3",
+  "reviewed_proposal_sha256": "28a448e7b3d106c401ba8bbeccaca8163f4bf0fe850efbdb8a575edd30e496a1",
+  "independent_observation_path": "batches/batch_03/reviews/observation_root_author_0125_fixture_0121.json",
+  "independent_observation_sha256": "7b38d70992ec3c798ec4c5db07137581b6d15626b3052e685466654bb61eadc1",
+  "decision": "accept",
+  "issues": [],
+  "comparison": "页面标题、问号节点蓝光、右侧火焰节点指示标记、连线及数值与图片一致；名称体现主要可见状态。",
+  "review_scope": "独立内容互审；名称序号尚待批次统一确定，未代表最终验收。"
+}

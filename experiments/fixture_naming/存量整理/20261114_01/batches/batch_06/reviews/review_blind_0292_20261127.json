@@ -1,0 +1,12 @@
+{
+  "sample_id": "fixture_0292",
+  "reviewer_agent": "/root/blind_0292",
+  "recorded_by": "/root, transcribed from reviewer after sandbox write denial",
+  "source_image_sha256": "6402d49d4f0aea7a7d3f3d3c4f2312afeefec4c277bb7e028346820f477d2371",
+  "proposal_path": "batches/batch_06/workers/fixture_0292/proposal.json",
+  "proposal_sha256": "2782663682155bb71c53a64c5beed733b1075af0896105e94b0b4979c2ee8301",
+  "independent_observation_path": "batches/batch_06/reviews/fixture_0292_independent_20261127.md",
+  "independent_observation_sha256": "5fe78673dca636d472c50bf194ba1f552991f0b0255e4ba78f34e4df4dccf51d",
+  "decision": "accept",
+  "review": "独立观察记录内容与原文一致。整图显示德朗商店、圣约书签可购买及神秘奖牌售罄，提案名称与描述符合画面；历史身份为 huche_shop/sold_out，清单图片哈希与输入一致。画面不能证明售罄原因或先前购买行为。"
+}

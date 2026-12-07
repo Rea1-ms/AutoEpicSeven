@@ -1,0 +1,30 @@
+{
+  "sample_id": "fixture_0618",
+  "batch_id": "batch_13",
+  "proposed_name": "heart_of_orbis_main_purify_ready_reward_disabled_01.png",
+  "final_assigned_name": "heart_of_orbis_main_purify_ready_reward_disabled_03.png",
+  "variant_adjusted": true,
+  "description_zh": "欧勒毕斯之心主界面（等级11）：中央蓝色菱形净化区域为空，左下“净化”按钮亮起且显示170/10，“保管”按钮暗色不可用；右侧保管箱内可见5个均标有S评级的物品与“整理保管箱”按钮；下方“净化次数”显示绿色对勾、“选择保管物品”显示“-”、距离重置剩余9天，右下“获得奖励”按钮呈暗色未激活状态。",
+  "visible_facts": [
+    "左上角显示返回箭头、页面标题“欧勒毕斯之心”与帮助问号图标",
+    "顶部状态栏显示净化货币170、金币153,438,840、天空石1,234，右上角可见带红点数字5的铃铛、带数字4的邮件及聊天悬浮气泡“Ambarry :syal”",
+    "左侧中央为发光蓝色菱形图案且中心圆盘为空，上方有两条“召唤了+9 已净化的遗物项链。”播报文字",
+    "左下角“净化”按钮为绿色亮起状态并标有“170/10”，相邻“保管”按钮呈暗色未激活状态",
+    "右上角显示“等级 11”、“欧勒毕斯之心成长”按钮及“欧勒毕斯之心已升级成长！”文字",
+    "右侧“保管箱”内显示5个S评级物品槽位（依次为标有30的橙色碎片、3件标有88的装备及1个书本图标）与“整理保管箱”按钮",
+    "保管箱下方“净化次数”显示绿色对勾，“选择保管物品”显示“-”，“距离欧勒毕斯之心重置”显示“剩余9天”",
+    "右下角“获得奖励”按钮呈暗色未激活状态"
+  ],
+  "uncertain": [
+    "左下角存在黑色矩形遮挡区域，下方内容不可见",
+    "保管箱内5件物品的具体名称与详细属性未展开，仅可见图标、部分装备的88等级标识/图标及S评级",
+    "保管箱总容量上限及当前是否可继续收纳更多物品在单帧中无法完全确认"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "20512cace062c0a49ef1b645925e7219326d677f6e03d6494bcf4f9f13574187",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\sanctuary_monthly\\full_s_20260921.png"
+  ],
+  "current_draft_path": "batches/batch_13/workers/fixture_0618/proposal.json",
+  "current_draft_sha256": "b16860948813d89f2e62ebe7768c26ff53c4c62369ce5a2f78683101235676ae"
+}

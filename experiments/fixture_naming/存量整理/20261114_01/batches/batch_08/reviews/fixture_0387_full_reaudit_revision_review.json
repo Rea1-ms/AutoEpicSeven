@@ -1,0 +1,18 @@
+{
+  "fixture": "fixture_0387",
+  "reviewer": "/root/batch08_reaudit_0387",
+  "author": "/root/author_0387",
+  "reviewed_at_utc": "2026-11-16T20:00:28.7011919Z",
+  "image_sha256": "2cdd814c8c65c82f72bab72e2a93030bdd87a59220f87a4c7f289cd314053dde",
+  "observation_file": "fixture_0387_full_reaudit_observation.json",
+  "observation_sha256": "477b3f715805810a0867ee89bbbf79debdc7c6743570bcacf0f0e74b22409234",
+  "issue_file": "fixture_0387_full_reaudit_review.json",
+  "issue_sha256": "93dbb16f0fb2eefdcf260935e842a3d9f701e835b1469e98d90aa0384d2bcd10",
+  "proposal_file": "batches/batch_08/workers/fixture_0387/proposal_revision_01.json",
+  "proposal_sha256": "530186ec21336ff9260be7e5b3069bcb9f8fdcb3ebf43d123d8f356cb7719487",
+  "annotation_sha256": "530186ec21336ff9260be7e5b3069bcb9f8fdcb3ebf43d123d8f356cb7719487",
+  "copied_image_sha256": "2cdd814c8c65c82f72bab72e2a93030bdd87a59220f87a4c7f289cd314053dde",
+  "result": "accept_content",
+  "conclusion": "修订改为红色发光环形背景，避免推断天体，其他描述符合原图；同名图片与原图、标注与修订稿哈希分别一致。",
+  "note": "来源路径、服务器、语言、采集时间与复核状态等元数据仍待整合核实；本记录不替代原互审者复核。"
+}

@@ -1,0 +1,19 @@
+{
+  "sample_id": "fixture_0388",
+  "proposed_name": "e7wc_support_missions_daily_arena_0_of_10_weekly_ticket_0_of_1_0_of_3_01.png",
+  "description_zh": "E7WC应援任务页显示每日畅玩竞技场0/10、每周应援券持有天数0/1和0/3。",
+  "visible_facts": [
+    "活动页选中应援任务，标题为E7WC应援任务。",
+    "每日畅玩竞技场进度为0/10，奖励图标标注500，右侧显示立即前往。",
+    "两项每周应援券持有天数分别为0/1和0/3，右侧均显示立即前往。",
+    "三项可见奖励图标右上角均有锁形标记，第三项奖励图标标注10。",
+    "页面右上角显示剩余41天13小时56分。"
+  ],
+  "uncertain": [
+    "奖励图标对应的物品名称无法从画面确认。",
+    "单帧无法确认此前操作和后续结果。"
+  ],
+  "confidence": "high",
+  "author_agent": "/root/author_0388",
+  "source_image_sha256": "0226193c56a57e17a38bdebea22c5c870e29a8cc3c98a2ceb07a2f52b638cb00"
+}

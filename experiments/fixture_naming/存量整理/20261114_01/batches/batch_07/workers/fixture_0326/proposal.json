@@ -1,0 +1,19 @@
+{
+  "sample_id": "fixture_0326",
+  "proposed_name": "epic_pass_reward_tree_guiding_stone_zero_01.png",
+  "description_zh": "史诗之路奖励树页面，微光指引石数量为 0，当前显示多项奖励及对应消耗。",
+  "visible_facts": [
+    "左侧选中“史诗之路”，页面展示分支相连的奖励格。",
+    "微光指引石数量显示为 0。",
+    "画面中的奖励格标有 20、30、40 和 200 等消耗数值；右侧四个奖励各显示 200。",
+    "下方显示“任务”按钮。"
+  ],
+  "uncertain": [
+    "奖励图标的具体名称及领取状态无法仅凭该画面确认。",
+    "无法判断数量为 0 的原因或此前操作。",
+    "服务器、采集时间及测试用途无法从画面确认。"
+  ],
+  "confidence": "高",
+  "author_agent": "/root/author_0326",
+  "source_image_sha256": "40f20c4c415c7e35cb2a0835e50f5e3c00af7fbe14a7a4f43abbde476734eb73"
+}

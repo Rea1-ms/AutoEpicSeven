@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0531",
+  "reviewer_agent": "/root/batch_11_wf_author_0535",
+  "reviewer": "/root/batch_11_wf_author_0535",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T04:43:52Z",
+  "observation_path": "observation_ring_0531_by_0535.json",
+  "observation_sha256": "a33c4c3cd40710278d9588332dd3bb135deb46556122e09464ebc5a239e3eef2",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "203be7fd07745a3056e231872850e7437178c669bf6ed902d978f950d5349a73",
+  "proposal_sha256": "203be7fd07745a3056e231872850e7437178c669bf6ed902d978f950d5349a73",
+  "source_image_sha256": "63512a6b470167a806cc5b5edbce847c103d45e1ae51697a2e7ec1772ab9365d",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已逐字核对 observation_ring_0531_by_0535.json，保存的 observation、visible_facts、uncertain 与 Phase 1 盲看记录完全一致。",
+    "业务与页面准确：正确识别为“欧勒毕斯之心”主页面（heart_of_orbis_main）。",
+    "文件名关键状态准确规范：heart_of_orbis_main_rank_a_item_two_stored_01.png 符合 lowercase_snake_case_01.png 格式，清晰表达中央 A 级物品与保管箱已存 2 件物品的可见状态。",
+    "事实边界严谨：description_zh 与 visible_facts 均严格停留在单帧可见元素，未臆测未显示文字的道具/货币名称或按钮交互结果，并将三处黑色遮挡块、无名图标及不可验证交互均妥善归入 uncertain。",
+    "文件及标注对应一致：sample_id（fixture_0531）及 source_image_sha256（63512a6b470167a806cc5b5edbce847c103d45e1ae51697a2e7ec1772ab9365d）与盲看记录完全匹配，命名、中文描述与事实列表前后一致。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

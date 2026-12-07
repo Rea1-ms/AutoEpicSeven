@@ -1,0 +1,17 @@
+{
+  "sample_id": "fixture_0173",
+  "proposed_name": "dimensional_exploration_map_event_panel_visible_01.png",
+  "description_zh": "次元探索外围区域地图打开未知事件说明面板。",
+  "visible_facts": [
+    "标题显示“普星神殿：外围区域”。",
+    "右侧面板标题为“事件”，说明为“无法得知即将发生什么”。",
+    "地图中的问号节点被高亮并带有向下三角标记。",
+    "右下角显示“进入”按钮。",
+    "底部显示战利品1和英雄4。"
+  ],
+  "uncertain": [
+    "无法仅凭截图确认进入后会出现的事件类型或选项。",
+    "无法确认问号节点是否已经被选择。"
+  ],
+  "confidence": 0.98
+}

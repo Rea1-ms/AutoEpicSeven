@@ -1,0 +1,13 @@
+{
+  "sample_id": "fixture_0367",
+  "reviewer_agent": "/root/author_0366",
+  "image_sha256": "bf055eaa33788b13806a9a75d37b43e3f68c563932e067beda1e757ac664bd96",
+  "observation_file": "fixture_0367_by_author_0366_observation.json",
+  "observation_sha256": "a70580c22bce36ccd91de7951ab08795504bc3da13c02fe01f7a72c3d7873916",
+  "proposal_sha256": "6cb3943eb671894d5c28328424acea68e7e4a2307ade17e673fa4e8f65021c75",
+  "verdict": "accept",
+  "findings": [
+    "先保存独立观察，再读取首稿；名称和说明与画面中的遭遇提示、标题一致，未知内容未作推断。"
+  ],
+  "issues": []
+}

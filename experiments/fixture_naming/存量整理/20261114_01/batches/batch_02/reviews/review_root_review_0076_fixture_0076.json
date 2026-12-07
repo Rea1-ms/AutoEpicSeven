@@ -1,0 +1,36 @@
+{
+  "sample_id": "fixture_0076",
+  "reviewer_agent": "/root/review_0076",
+  "reviewed_proposal_path": "batches/batch_02/workers/fixture_0076/proposal.json",
+  "reviewed_proposal": {
+    "sample_id": "fixture_0076",
+    "proposed_name": "dimensional_exploration_network_dialog_retry_button_visible_01.png",
+    "description_zh": "画面中央显示网络连接异常提示，并在下方显示“点击重试”按钮。",
+    "visible_facts": [
+      "中央提示文字为“网络连接异常，请重新连接。”",
+      "提示下方可见“点击重试”文字和向下箭头按钮",
+      "背景隐约可见彗星神殿中心区域画面"
+    ],
+    "uncertain": [
+      "无法确认是否点击了重试按钮",
+      "无法确认网络是否已经恢复"
+    ],
+    "confidence": 0.99,
+    "source_sha256": "196e30eff29741e8e29b74a9fb958736176732fbc765c915a07b9d904a519267",
+    "author_agent": "/root/batch02_author_lane_01"
+  },
+  "reviewed_proposal_sha256": "85a60c21bd26a31a850fdd65a41ba3b7a51e0859edfd2a2a872f67fb549bc803",
+  "independent_observations": {
+    "object": "网络连接异常提示",
+    "sample_id": "fixture_0076",
+    "state": "画面显示“网络连接异常，请重新连接。”及“点击重试”；背景被遮暗。",
+    "page": "彗星神殿：中心区域"
+  },
+  "independent_observations_path": "batches/batch_02/reviews/review_0076_0080_root_review_0076/independent_observations.json",
+  "issues": [],
+  "decision": "accept",
+  "source_sha256": "196e30eff29741e8e29b74a9fb958736176732fbc765c915a07b9d904a519267",
+  "source_sha256_matches_proposal": true,
+  "proposal_format_valid": false,
+  "format_note": "格式不合格，需另存规范化版本并保留旧版及校验对应"
+}

@@ -1,0 +1,27 @@
+{
+  "sample_id": "fixture_0483",
+  "reviewer_agent": "/root/batch_10_wf_author_0482",
+  "reviewer": "/root/batch_10_wf_author_0482",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-05T16:36:14Z",
+  "observation_path": "observation_ring_0483_by_0482.json",
+  "observation_sha256": "975190eb87c8462a13120d66d2c2db00ea34826474c287a6b7309f6e11638b0e",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "9fddf3e382ffd37a0cdf8148a729e1e3038a11832cae9709a788f696af061eeb",
+  "proposal_sha256": "9fddf3e382ffd37a0cdf8148a729e1e3038a11832cae9709a788f696af061eeb",
+  "source_image_sha256": "51587ad07a949e4542e7fdd8566f62e29c60b548d9cf3ee192b4f97014e11c26",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "已核对 observation_ring_0483_by_0482.json，其中的 observation、visible_facts、uncertain 与盲看阶段输出逐字一致。",
+    "业务与页面准确：正确识别为骑士团活动弹窗中的“团员商店”页签，左侧导航高亮状态及货币数值（275、335、69,417）无误。",
+    "文件名关键状态合理：guild_member_shop_items_in_stock_01.png 符合 lowercase_snake_case_01.png 规范，准确概括了业务、页面与可见商品均有余量/未售罄状态。",
+    "文件及元数据对应正确：sample_id 为 fixture_0483，source_image_sha256 与观测记录一致，uncertain 边界处理恰当，未出现跨帧或交互推断。",
+    "逐项核对卡片文字时发现一处事实记录错误：visible_facts 第4条将第二行最右侧商品“上级转换石选择箱”的限购周期误写为“一周可购买1次”，而原图实际显示为“一个月可购买1次”。"
+  ],
+  "issues": [
+    "事实边界/文件及标注对应错误：visible_facts 中将“上级转换石选择箱”的限购说明误记为“一周可购买1次”（原图实际文字为“一个月可购买1次”）。"
+  ],
+  "suggested_changes": "将 proposal.json 中 visible_facts 第4条里的“上级转换石选择箱（1/1，一周可购买1次，200）”更正为“上级转换石选择箱（1/1，一个月可购买1次，200）”。proposed_name、description_zh、uncertain 及其他字段无问题，可保持不变。"
+}

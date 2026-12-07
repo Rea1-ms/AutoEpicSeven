@@ -1,0 +1,13 @@
+{
+  "sample_id": "sample_03",
+  "proposed_name": "event_carrot_collection_rewards_claim_buttons_01.png",
+  "description_zh": "一起收集胡萝卜活动页面显示四档奖励。",
+  "visible_facts": [
+    "今日获得胡萝卜显示 880",
+    "200、400、600、800 四档奖励下均显示领取按钮"
+  ],
+  "uncertain": [
+    "无法仅凭画面确认奖励是否已领取或按钮实际是否可用"
+  ],
+  "confidence": 0.98
+}

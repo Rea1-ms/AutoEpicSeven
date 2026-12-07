@@ -1,0 +1,17 @@
+{
+  "fixture": "fixture_0187",
+  "revision_agent": "/root/revise_0187",
+  "original_author": "未注明",
+  "created_at_utc": "2026-11-16T21:21:46.739Z",
+  "image_file": "inputs/fixture_0187.png",
+  "image_sha256": "c71b627c6ae3da4ff6e5716904a9538024f38ec8e36c5baf8bead96ef8d8a19e",
+  "previous_file": "revision_01.json",
+  "previous_sha256": "94f9ede5932d60728ff1895e2856c776b85fe722ba96f55def07785f96668d91",
+  "issue_file": "batches/batch_04/reviews/fixture_0187_cross_wave_review.json",
+  "issue_sha256": "f78a604fea85b3db543a54881eaa4953ed1157da6d0b1e64627a9982934b9b31",
+  "revision_file": "revision_02.json",
+  "revision_sha256": "ef631339d001e7c8c78097db74f03e011e1a2c656ad1eb329912740ea797b866",
+  "copied_image_sha256": "c71b627c6ae3da4ff6e5716904a9538024f38ec8e36c5baf8bead96ef8d8a19e",
+  "annotation_sha256": "ef631339d001e7c8c78097db74f03e011e1a2c656ad1eb329912740ea797b866",
+  "note": "仅修正数字含义，原作者身份待核实，其他内容须独立全面互审。"
+}

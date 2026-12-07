@@ -1,0 +1,19 @@
+{
+  "sample_id": "fixture_0212",
+  "proposed_name": "dimensional_exploration_loot_selection_forgotten_legend_bright_border_01.png",
+  "description_zh": "战斗胜利后的战利品选择画面，左侧“被遗忘的传说”绘画卡片边框发亮。",
+  "visible_facts": [
+    "顶部显示“VICTORY”，右上计数为2。",
+    "三张卡片为“绘画：被遗忘的传说”“绘画：以守护星之名”“绘画：通往天空之门的路”；左卡边框发亮、上部呈橙色。",
+    "左卡描述获得2个随机战利品，首领战利品除外。",
+    "中卡描述额外攻击、反击、夹攻时使属性值降低5。",
+    "右卡描述在自身回合攻击时，使目标的弱化效果延长1回合，2回合仅能发动1次。",
+    "每张卡下方显示消耗1的“重新抽取”，底部显示“选择战利品”。"
+  ],
+  "uncertain": [
+    "无法从单帧确认最终选择哪张卡片及后续效果。",
+    "亮色边框是否表示已完成选择无法确认。"
+  ],
+  "confidence": 0.98,
+  "revision_author_agent": "/root/revision_0211"
+}

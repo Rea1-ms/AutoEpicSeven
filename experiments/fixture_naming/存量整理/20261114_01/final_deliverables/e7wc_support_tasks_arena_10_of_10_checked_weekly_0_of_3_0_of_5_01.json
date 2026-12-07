@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0390",
+  "batch_id": "batch_08",
+  "proposed_name": "e7wc_support_tasks_arena_10_of_10_checked_weekly_0_of_3_0_of_5_01.png",
+  "final_assigned_name": "e7wc_support_tasks_arena_10_of_10_checked_weekly_0_of_3_0_of_5_01.png",
+  "variant_adjusted": false,
+  "description_zh": "应援任务页显示每日畅玩竞技场 10/10 并带勾号，每周应援券持有天数分别为 0/3 和 0/5。",
+  "visible_facts": [
+    "页面标题为“E7WC应援任务”。",
+    "每日畅玩竞技场显示 10/10，右侧按钮区域显示勾号，奖励图标旁标有 500。",
+    "每周应援券持有天数分别显示 0/3、0/5，各有“立即前往”按钮。",
+    "两项每周任务的奖励图标旁分别显示 10 和 2，图标上方可见锁形标记。"
+  ],
+  "uncertain": [
+    "无法仅凭此图确认奖励物品名称、此前操作或后续变化。",
+    "无法确认服务器和采集时间。"
+  ],
+  "confidence": 0.98,
+  "source_image_sha256": "8a5f706b707950b3581b7fc1e14e869b308aa57ef6b5bc50abc63cd26bc2f505",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\support_reward\\support-reward-received.png"
+  ],
+  "current_draft_path": "batches/batch_08/workers/fixture_0390/proposal.json",
+  "current_draft_sha256": "b480c7fbef995f33b45d972c7bab4eb327c352634a1a19973d4746f8098f44d1"
+}

@@ -1,0 +1,13 @@
+{
+  "sample_id": "fixture_0288",
+  "reviewer_agent": "/root/blind_0288",
+  "recorded_by": "/root, transcribed from reviewer after sandbox write denial",
+  "source_sha256": "d8c53da37229a70787b178b4ff59e2409974d9a4d23a74893bfc851b91ca76c4",
+  "proposal_path": "batches/batch_06/workers/fixture_0288/proposal.json",
+  "reviewed_proposal_sha256": "e9cda8fb650436ab02ed7ec42dd284370cf9bda40ebdac499aaebf37f97b75b7",
+  "independent_observation_path": "batches/batch_06/reviews/fixture_0288_independent_20261127.md",
+  "independent_observation_sha256": "3a3fd0d6443af08d4918c179e2378d520274727cb655425a25b72ddbb7360c2b",
+  "decision": "accept",
+  "differences": [],
+  "conclusion": "整图显示德朗商店、五折5星神器召唤券及其他商品，提案名称和描述与画面一致。历史身份为 legacy-huche-shop-inertia-boundary，登记场景为 huche_shop/inertia_boundary；惯性边界属于历史测试语境，不能仅凭静态画面判断。未显示购买结果。"
+}

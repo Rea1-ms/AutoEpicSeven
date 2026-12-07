@@ -1,0 +1,13 @@
+{
+  "sample_id": "fixture_0294",
+  "reviewer_agent": "/root/blind_0294",
+  "recorded_by": "/root, transcribed from reviewer after sandbox write denial",
+  "source_sha256": "0b253d793c7d909d80fe00f95a6de5478e0ac49daaeef8a8496aa4899069e886",
+  "proposal_path": "batches/batch_06/workers/fixture_0294/proposal.json",
+  "reviewed_proposal_sha256": "933166d9f9499634fd781adf39d6be090e87e700dbed08c1ae3dd1666d0574c0",
+  "independent_observation_path": "batches/batch_06/reviews/fixture_0294_independent_20261127_01.md",
+  "independent_observation_sha256": "d3800ad2fb8b57e8f240ff8c53cfa2c8231acf7561edffea69caa9178b7ecb66",
+  "decision": "accept",
+  "differences": ["提案的活动、竞技场进度及领取按钮与整图一致；历史身份为小春抽奖券可领取画面，与提案相符。"],
+  "limitations": ["绿色图标名称、提示点含义及领取后的状态不能由画面确定；本结论仅针对所绑定版本。"]
+}

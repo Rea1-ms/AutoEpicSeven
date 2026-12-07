@@ -1,0 +1,27 @@
+{
+    "sample_id":  "fixture_0460",
+    "reviewer_agent":  "/root/b10_author_0459_0465d92e",
+    "conversation_id":  "0465d92e-9b98-40f7-bd22-23cb5b337ab2",
+    "observation_path":  "observation_ring_0460_by_0459.json",
+    "observation_sha256":  "29b50ccc3d8e2af0867cf983af8c083824449c5949c55ff65812362cb1f9450a",
+    "reviewed_file":  "proposal.json",
+    "reviewed_proposal_sha256":  "c07a12fac124e92f299901ab8ff2cfacf382394468ca38f0e7ff971e6065cd7e",
+    "source_image_sha256":  "21af4bf0c1a8260a55df1f6150fee7a38bcf2cbce4c97c2afc983a5369046f9a",
+    "observation_confirmed":  true,
+    "verdict":  "accept",
+    "findings":  [
+                     "已核对保存的盲看记录文件，observation、visible_facts 与 uncertain 均逐字一致。",
+                     "业务与页面识别准确：骑士团活动-资源支援列表页对应 guild_aid_list，命名格式符合小写蛇形与 _01.png 规范。",
+                     "文件名关键状态覆盖到位：supportable_request_disabled 准确概括了存在绿色支援按钮且右上角“+ 请求支援”呈暗色置灰的可见状态。",
+                     "事实边界严谨：所有数值（90/200、4/4、0/8、2/4、4/8、持有数 8,474 与 701）、物品名称、按钮颜色/样式及黑色遮挡块均与单帧画面完全一致，未作越界推断；sample_id 与图片哈希对应正确。"
+                 ],
+    "issues":  [
+
+               ],
+    "suggested_changes":  "",
+    "reviewer":  "/root/b10_author_0459_0465d92e",
+    "recorder":  "/root",
+    "recorded_at_utc":  "2026-12-05T15:43:38Z",
+    "proposal_sha256":  "c07a12fac124e92f299901ab8ff2cfacf382394468ca38f0e7ff971e6065cd7e",
+    "decision":  "accept"
+}

@@ -1,0 +1,54 @@
+{
+  "fixture": "fixture_0265",
+  "reviewer": "/root/batch06_0265_title_fresh（OpenAI Codex，GPT-6）",
+  "result": "标题分歧处理及同名图文核对通过；整图验收待办",
+  "bindings": [
+    {
+      "path": "inputs/fixture_0265.png",
+      "sha256": "f1304f0fa143bf7ae0888250febee599008a5b97e2ed8961c3c64820a250ca30"
+    },
+    {
+      "path": "batches/batch_06/reviews/fixture_0265_fresh_title_observation.json",
+      "sha256": "a834ae0c17d251d59a74c58a06c025847272ce15b2de2e42e56121f74d549f3b"
+    },
+    {
+      "path": "batches/batch_06/reviews/fixture_0265_fresh_title_review.json",
+      "sha256": "ba876cb38b5e531b11664f893ed11dc6628d0b7febe89406aeb4b8177051d097"
+    },
+    {
+      "path": "batches/batch_06/reviews/fixture_0265_full_reaudit_observation.json",
+      "sha256": "3b90b2da3df598f1fea2a6f81f2b86e52495d8aca25e8f657b7f0be3e289eefb"
+    },
+    {
+      "path": "batches/batch_06/reviews/fixture_0265_full_reaudit_review.json",
+      "sha256": "ece0337d80d1df2343e1bdc437955755ba4668499fb706821c8300618e630194"
+    },
+    {
+      "path": "batches/batch_06/workers/fixture_0265/revision_01.json",
+      "sha256": "6c9344e4c59bf21fb043c6a7acef633f67410679a83f4575ffe6f78408b3a5bb"
+    },
+    {
+      "path": "batches/batch_06/workers/fixture_0265/revision_02.json",
+      "sha256": "2ab68d094adbbcf53075027bd83a7f5f71c5fc9337cf3de584484965292478be"
+    },
+    {
+      "path": "batches/batch_06/workers/fixture_0265/revision_02_evidence.json",
+      "sha256": "e3fbbd59cb2953e8c58ec877b8f995aa3fb8aa76f85b8762e2b607b557495537"
+    },
+    {
+      "path": "batches/batch_06/workers/fixture_0265/handbook_achievement_daily_energy_200_of_200_claim_01.png",
+      "sha256": "f1304f0fa143bf7ae0888250febee599008a5b97e2ed8961c3c64820a250ca30"
+    },
+    {
+      "path": "batches/batch_06/workers/fixture_0265/handbook_achievement_daily_energy_200_of_200_claim_01.json",
+      "sha256": "7590bab49f681385375e2f7dfbc800e1f27947748867d9d694cbf0e7b25d7152"
+    }
+  ],
+  "title_review": "本人独立观察读为“亚”，另一份整图观察读为“雅”；最新稿省略末字并在不确定项记录分歧，符合现有证据。",
+  "pair_review": "同名图片与原图的 SHA-256（摘要校验值）一致；同名标注的 sample_id、proposed_name、description_zh、visible_facts、uncertain、confidence 六字段与 revision_02 完全一致。标注内置 image_sha256 与原图一致，proposal_sha256 与最新稿一致；修订证据中问题、图片、稿件、标注的摘要均与实际一致。",
+  "identity": "已知修订者为 /root/revision_0261；历史首稿作者身份未知，无法证明复核者与其不同。",
+  "limitations": [
+    "本次复核针对标题分歧处理及同名图文，不构成整图最终验收。",
+    "整图验收仍待完成。"
+  ]
+}

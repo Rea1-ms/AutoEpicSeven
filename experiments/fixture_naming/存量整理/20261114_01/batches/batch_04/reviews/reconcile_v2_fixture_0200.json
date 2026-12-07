@@ -1,0 +1,24 @@
+{
+  "sample_id": "fixture_0200",
+  "reviewer_agent": "/root/batch04_independent_reconcile",
+  "reviewed_proposal": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_04/workers/fixture_0200/revision_02.json",
+  "reviewed_proposal_sha256": "15feb6e80a9d0dff35c275c37359dbd9c5b6ae2602b10d2aeed06bad92063fa1",
+  "independent_observations": [
+    "中心区域营地帐篷篝火，四个角色均显示60和绿色条；右侧英雄升阶亮、复活英雄/恢复生命体征/英雄生命恢复50%灰暗，离开按钮紫色；英雄5战利品4数字5"
+  ],
+  "scores": {
+    "visible_accuracy": 3,
+    "evidence_boundary": 3,
+    "name_specificity": 3,
+    "total": 9,
+    "max": 12
+  },
+  "issues": [
+    "名称与正文只写四个选项可见，遗漏英雄升阶亮、其余三项灰暗这一关键状态。"
+  ],
+  "suggested_changes": [
+    "proposed_name：建议 dimensional_exploration_central_rest_hero_upgrade_bright_three_options_dimmed_01.png。",
+    "visible_facts：补充进行英雄升阶选项较亮，复活、恢复生命体征、恢复50%生命值三选项文字及底色灰暗。"
+  ],
+  "decision": "revise"
+}

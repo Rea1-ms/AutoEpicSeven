@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0513",
+  "batch_id": "batch_11",
+  "proposed_name": "login_patch_update_popup_download_confirm_01.png",
+  "final_assigned_name": "login_patch_update_popup_download_confirm_01.png",
+  "variant_adjusted": false,
+  "description_zh": "《第七史诗》启动/标题界面上方弹出“更新补丁”确认弹窗，提示检测到新的补丁并询问是否进行下载，显示补丁大小为513.6 MB（建议使用WIFI下载）及后台下载与完成推送提示，底部并排提供“取消”与“进行”两个绿色按钮；画面左下角有黑色矩形遮挡。",
+  "visible_facts": [
+    "背景为《第七史诗》启动/标题界面，半透明遮罩后可见“第七史诗”标志与角色插画，底部中央显示“© Smilegate. All Rights Reserved.”",
+    "画面中央显示横向全宽半透明深色弹窗，标题为“更新补丁”，下方有细分隔线",
+    "弹窗正文显示“检测到新的补丁，要进行下载吗？”",
+    "弹窗中部显示“补丁大小：513.6 MB”及“(建议使用WIFI下载)”",
+    "弹窗中下部显示“可在后台进行下载。下载完成后将推送通知。”",
+    "弹窗底部并排显示两个绿色圆角按钮，左侧为“取消”，右侧为“进行”",
+    "画面左下角存在黑色矩形遮挡区域"
+  ],
+  "uncertain": [
+    "画面左下角被黑色矩形遮挡的具体内容（如版本号或标识信息）不可见",
+    "当前服务器、账号登录状态及网络连接类型无法从单帧画面确认"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "19474e1011f30a75b62b6bba6e6a8755d6164cf1725355f47749639d81b22a3a",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\login_update\\global_cn\\MuMu-20261029-194905-434.png",
+    "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\login_update_20261029\\update_194905_434.png"
+  ],
+  "current_draft_path": "batches/batch_11/workers/fixture_0513/proposal.json",
+  "current_draft_sha256": "bf6c4ed398ace9ca59f700fe9bb397d728dc79ec997a65b545eaaa8388250260"
+}

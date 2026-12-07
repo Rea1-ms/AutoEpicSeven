@@ -1,0 +1,24 @@
+{
+  "sample_id": "fixture_0129",
+  "batch_id": "batch_03",
+  "proposed_name": "comet_temple_deep_area_soul_weaver_recruitment_ticket_hero_recruit_button_01.png",
+  "final_assigned_name": "comet_temple_deep_area_soul_weaver_recruitment_ticket_hero_recruit_button_01.png",
+  "variant_adjusted": false,
+  "description_zh": "彗星神殿深层区域显示精灵师招募券及招募英雄按钮。",
+  "visible_facts": [
+    "页面标题为“彗星神殿：深层区域”。",
+    "中央卡片显示“精灵师招募券”，说明为“可招募精灵师英雄的票券”。",
+    "卡片上显示“招募英雄”按钮，底部显示“继续探查”按钮。",
+    "左侧显示英雄4、战利品9。"
+  ],
+  "uncertain": [
+    "招募英雄按钮操作后的画面和结果。"
+  ],
+  "confidence": 0.95,
+  "source_image_sha256": "947419ab8c1b61ee5ebac78e7cec385495a4347324cabc265c4f02364b0a290b",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\events\\sample-20261004-181002-d240f890-after-01-resume_rewards.png"
+  ],
+  "current_draft_path": "batches/batch_03/workers/fixture_0129/proposal.json",
+  "current_draft_sha256": "23913c4bd17ea862b56a2831c7beaadb7c02951c15dc13bf07aad4df8c7103d7"
+}

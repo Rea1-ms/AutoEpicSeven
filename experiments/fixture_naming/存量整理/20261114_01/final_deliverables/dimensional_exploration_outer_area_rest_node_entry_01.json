@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0179",
+  "batch_id": "batch_04",
+  "proposed_name": "dimensional_exploration_outer_area_rest_node_entry_01.png",
+  "final_assigned_name": "dimensional_exploration_outer_area_rest_node_entry_01.png",
+  "variant_adjusted": false,
+  "description_zh": "彗星神殿外围区域的休整节点详情界面",
+  "visible_facts": [
+    "左上角标题为“彗星神殿：外围区域”",
+    "右侧详情标题为“休整”，说明可整顿队伍或进行英雄升阶",
+    "地图中休整图标节点被高亮并显示右侧详情面板",
+    "右下角提供“进入”按钮",
+    "左下显示可见数字3、英雄3，顶部显示3/3和10/14等计数"
+  ],
+  "uncertain": [
+    "无法仅凭单帧确认进入休整节点后的可用操作和消耗"
+  ],
+  "confidence": 0.97,
+  "source_image_sha256": "1dd9ce1257f8e957312b24e54335fcfd9d53c2ed4a1b0313d8b3c7c6732f9ecb",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\map\\MuMu-20260925-113034-953.png"
+  ],
+  "current_draft_path": "batches/batch_04/workers/fixture_0179/revision_02.json",
+  "current_draft_sha256": "8444656d74d20e4d26bcd2b39f9259df8d5076e2861cfec9a6cde5b1e8d121b7"
+}

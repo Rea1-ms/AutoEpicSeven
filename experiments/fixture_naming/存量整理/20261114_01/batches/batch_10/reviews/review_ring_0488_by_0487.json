@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0488",
+  "reviewer_agent": "/root/batch_10_wf_author_0487",
+  "reviewer": "/root/batch_10_wf_author_0487",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-05T16:50:17Z",
+  "observation_path": "observation_ring_0488_by_0487.json",
+  "observation_sha256": "ddd53a7e0e7152e9ca21954e5ee6770c0ee55214163ff990eca23c3fb539ef2d",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "0834013465da832555c18d7cf9c4113ec50fc427eabb4f96627f5c5e75fbbb77",
+  "proposal_sha256": "0834013465da832555c18d7cf9c4113ec50fc427eabb4f96627f5c5e75fbbb77",
+  "source_image_sha256": "36c1125badc81ee0c929a8a265e4715c4d8b2e81a3fb7469b1045f63def84685",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对 observation_ring_0488_by_0487.json，observation、visible_facts、uncertain 与 Phase 1 盲审记录逐字一致，且 source_image_sha256（36c1125badc81ee0c929a8a265e4715c4d8b2e81a3fb7469b1045f63def84685）与 proposal.json 一致。",
+    "业务与页面：world_boss_main 准确对应左上角“世界首领战”主界面及首领“行星捕食者卡尔卡顿”。",
+    "文件名关键状态：world_boss_main_select_team_2_of_2_01.png 符合 lowercase_snake_case_01.png 规范，准确体现了右下角带“2/2”标识的绿色“选择队伍”按钮状态。",
+    "事实边界：description_zh 与 visible_facts 严格限定在单帧可见事实内，未推断点击、领取、消耗规则或遮挡区内容，并将黑色矩形遮挡区、视图外档位及交互结果合理列入 uncertain。",
+    "文件及标注对应：sample_id、sha256、proposed_name、description_zh 与 visible_facts 彼此一致，与目标截图完全对应。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

@@ -1,0 +1,12 @@
+{
+  "sample_id": "fixture_0328",
+  "reviewer_agent": "/root/author_0327",
+  "author_agent": "/root/author_0328",
+  "image_sha256": "3841e856c3b1a77036da4085be726844445bedffff0ddd951f7124879ef817ce",
+  "observation_file": "fixture_0328_by_author_0327_observation.json",
+  "observation_sha256": "145316bacd72db2d72189d2054242b83fc8adea6b6e1a4b557930bec91351c1b",
+  "proposal_file": "../workers/fixture_0328/proposal.json",
+  "proposal_sha256": "8b46de73a5e80defad8f75aba0064cb9448449bcc68873e431ac35316fc14b40",
+  "verdict": "pass",
+  "findings": "名称、说明及可见事实与奖励弹窗相符；未凭画面推断奖励名称或领取来源。"
+}

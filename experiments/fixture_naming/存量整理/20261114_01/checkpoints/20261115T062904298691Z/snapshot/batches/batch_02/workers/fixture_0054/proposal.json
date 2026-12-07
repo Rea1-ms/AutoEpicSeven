@@ -1,0 +1,17 @@
+{
+  "sample_id": "fixture_0054",
+  "proposed_name": "dimensional_exploration_foreign_region_glowing_flower_story_01.png",
+  "description_zh": "彗星神殿外国区域的剧情场景，中央可见一朵发出蓝绿色光芒的巨大花朵，底部显示剧情文字。",
+  "visible_facts": [
+    "左上角标题为“彗星神殿：外国区域”",
+    "画面中央是一朵带尖瓣的巨大花朵，发出蓝绿色光芒",
+    "底部半透明文本框显示三行中文剧情文字",
+    "左侧可见“英雄 3”和“战利品”入口",
+    "顶部资源栏显示 3、48、119 以及 4/4、10/12 等数值"
+  ],
+  "uncertain": [
+    "无法仅凭此帧确定剧情文字对应的具体事件名称",
+    "右上角各图标的具体资源含义未明"
+  ],
+  "confidence": 0.95
+}

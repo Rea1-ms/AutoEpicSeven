@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0154",
+  "reviewer_agent": "/root/spot_batch_04_20261206_0154_01",
+  "reviewer": "/root/spot_batch_04_20261206_0154_01",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T04:52:06Z",
+  "observation_path": "observation_spot_20261206_0154_01.json",
+  "observation_sha256": "79ce43c7c87d0b7492c6c3ea28b74c17cd0ab68e811a09511694243ef511f9ef",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_03.json",
+  "reviewed_proposal_sha256": "fa5aff897f7821a14393a0ff601d7f734c04e21ae8a53263fe0dc43aa703dd8d",
+  "proposal_sha256": "fa5aff897f7821a14393a0ff601d7f734c04e21ae8a53263fe0dc43aa703dd8d",
+  "source_image_sha256": "63a397c64fafbf2e9cca25aa5c8db32bf593c9b7422b73adce54c35e6e3f502e",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "盲看观察确认：observation_spot_20261206_0154_01.json 中的 observation、visible_facts、uncertain 与 Phase 1 盲看输出逐字一致。",
+    "业务与页面：proposed_name（comet_shrine_central_area_map_question_node_glow_indicator_01.png）与 description_zh 准确对应“彗星神殿：中心区域”节点路径地图界面，未臆测画面未显示的玩法模块名称。",
+    "文件名关键状态：文件名提炼了区域地图（comet_shrine_central_area_map）与核心可见状态（question_node_glow_indicator），采用发光与指示标等纯视觉特征，避免对未知交互语义做过度推断。",
+    "事实边界：visible_facts 覆盖左上角标题与图标、4 列节点布局、第 1 列篝火至第 2 列发光问号及第 3 列带倒三角指示标问号的高亮差异、其余暗色节点、底部与右上角数值及图标，全部与盲看事实吻合；uncertain 恰当界定了图标含义、发光与倒三角交互语义及所属玩法名称等不可仅凭单帧确认的内容，无越界臆断。",
+    "文件及标注对应：sample_id（fixture_0154）与 source_image_sha256（63a397c64fafbf2e9cca25aa5c8db32bf593c9b7422b73adce54c35e6e3f502e）均与观察记录完全一致，文件名、中文描述及各项标注前后自洽。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

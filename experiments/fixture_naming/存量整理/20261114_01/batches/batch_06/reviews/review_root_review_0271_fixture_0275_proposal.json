@@ -1,0 +1,13 @@
+{
+  "sample_id": "fixture_0275",
+  "reviewer_agent": "/root/review_0271",
+  "source_image_path": "inputs/fixture_0275.png",
+  "source_image_sha256": "db9f1f1b2ba5e33671c9bad4488654c33116c2b98b8fdba7b6c9d1e6927688a7",
+  "proposal_path": "batches/batch_06/workers/fixture_0275/proposal.json",
+  "proposal_sha256": "81794bb54039c637a234addd05c817e2f0c295ff55600acf35ad44e7cdcc444e",
+  "independent_observation_path": "batches/batch_06/reviews/observation_root_review_0271_fixture_0275.json",
+  "independent_observation_sha256": "5bc16dd8f907c6e4fd5b5bec2b76003d380ae6a9eb4e93b8932f7187542a29c7",
+  "decision": "accept",
+  "comments": "弹窗文字、五种图标及数量2和4与图片一致；背景可见部分勾号，但无法单凭此图确定该弹窗对应的领取门槛。",
+  "authorship_note": "本人未参与所审稿件写作或修订；内容复核不代表整批最终验收。"
+}

@@ -1,0 +1,25 @@
+{
+  "fixture": "fixture_0263",
+  "reviewer": "/root/batch06_reaudit_0263",
+  "reviewed_at_utc": "2026-11-17T04:40:38.6681484Z",
+  "image_file": "inputs/fixture_0263.png",
+  "image_sha256": "98c568c0a535ab1af69d7c6031f3a935c49849c3a677337bb193563bef86df0c",
+  "observation_file": "batches/batch_06/reviews/fixture_0263_full_reaudit_observation.json",
+  "observation_sha256": "b22714859794b2bafb783f68a03437c6cdf6460566ae403699c9461d50b3ce03",
+  "proposal_file": "batches/batch_06/workers/fixture_0263/revision_01.json",
+  "proposal_sha256": "328e992bed69caf23d1f5ef99654326c60262274fd66b0d7a399df553ba35e76",
+  "original_author": "首稿未注明，身份待核实",
+  "revision_author": "/root/revision_0261",
+  "known_reviewers": [
+    "/root/review_0261",
+    "lane_B"
+  ],
+  "identity_note": "本人不同于已知修订者和可核实复核者；原作者及 lane_B 实际身份未证实，不能宣称排除。",
+  "result": "needs_revision",
+  "content_review": "标题、各入口及88%、0/3、2/4的描述有画面依据。左下文字部分被黑色区域遮挡，只有时55分可见；稿件称剩余时间及被画面裁切，具体用途与遮挡原因无法仅凭此图确认，建议客观说明文字被遮挡且完整内容无法确认。",
+  "pair_review": "在本运行目录按建议名称检索未找到同名图片或结构化标注，需补齐并独立核验。",
+  "limitations": [
+    "原作者身份及历史修订流程待审计。",
+    "此重审不代表整批或最终验收。"
+  ]
+}

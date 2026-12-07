@@ -1,0 +1,9 @@
+{
+  "reviewer": "lane_A",
+  "sample_id": "fixture_0175",
+  "scores": {"page_accuracy": 5,"object_accuracy": 5,"state_accuracy": 4,"fact_boundary": 4,"format": 5,"overall": 4},
+  "issues": [
+    "图片确实显示蓝色高亮战斗节点，但“表示当前选中位置”属于状态推断，建议改为仅描述节点带蓝色高亮；“当前位于战斗节点路径”也应避免暗示已处于或完成该节点。"
+  ],
+  "decision": "accept"
+}

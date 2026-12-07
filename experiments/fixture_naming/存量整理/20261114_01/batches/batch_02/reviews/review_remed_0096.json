@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0096",
+  "reviewer_agent": "/root/batch_02_remed_rev_0096",
+  "reviewer": "/root/batch_02_remed_rev_0096",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T02:09:51Z",
+  "observation_path": "observation_remed_0096.json",
+  "observation_sha256": "6b92c17078716f6dcaeb5c9459f7d253c4a398fc1f95d2fbf773d7893b88e68c",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_01.json",
+  "reviewed_proposal_sha256": "06ab5f47003bddec98624effe84bf19a0dcfa8516b9bc128cfe5821027a74765",
+  "proposal_sha256": "06ab5f47003bddec98624effe84bf19a0dcfa8516b9bc128cfe5821027a74765",
+  "source_image_sha256": "68f043d3c25639de580f97209ebd2f168c9e62600cac87f9d8a058f5f2b30634",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "[观测确认] observation_remed_0096.json 中的 observation、visible_facts、uncertain 与 Phase 1 盲看输出逐字一致，image_sha256 与 source_image_sha256 均为 68f043d3c25639de580f97209ebd2f168c9e62600cac87f9d8a058f5f2b30634。",
+    "[业务与页面] proposed_name 与 description_zh 准确识别了“彗星神殿：中心区域”及老妇人怀抱襁褓的剧情叙事界面，未臆断界面未展示的玩法总称或前置事件名。",
+    "[文件名关键状态] comet_temple_central_area_old_woman_story_01.png 清晰表达了区域（comet_temple_central_area）与核心画面/页面类型（old_woman_story），与无选项的纯叙事剧情态相符。",
+    "[事实边界] visible_facts 4条均为截图直接可见信息，uncertain 诚实声明了“后续画面和可操作选项”不可确认，未出现越界推测或编造。",
+    "[文件及标注对应] sample_id（fixture_0096）与 source_image_sha256 与原图完全一致，文件名、中文描述、可见事实与画面内容一一对应。"
+  ],
+  "issues": [],
+  "suggested_changes": "无必须修改项。如需在后续批量规范中进一步细化，可在 description_zh 或 visible_facts 中补充“底部居中显示向下三角继续提示、无分支选项按钮”的交互态信息，以与带选项的事件界面更好区分。"
+}

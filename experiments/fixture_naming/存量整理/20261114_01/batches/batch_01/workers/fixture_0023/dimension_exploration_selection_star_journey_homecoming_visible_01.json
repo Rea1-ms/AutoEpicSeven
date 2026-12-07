@@ -1,0 +1,23 @@
+{
+  "sample_id": "fixture_0023",
+  "proposed_name": "dimension_exploration_selection_star_journey_homecoming_visible_01.png",
+  "description_zh": "次元探查选择页显示星之旅程归途入口，其余可见节点标为未发现。",
+  "visible_facts": [
+    "左上标题为次元探查。",
+    "左上球形入口标有星之旅程，下方为归途。",
+    "其余可见球形节点显示未发现及锁形图标。",
+    "顶部资源数量为1154。"
+  ],
+  "uncertain": [
+    "无法从画面确认星之旅程入口点击后的进入条件。"
+  ],
+  "confidence": 0.98,
+  "author_agent": "/root/batch01_complete/author_c",
+  "revision_author_agent": "/root/batch_01_fmt_normalizer_0023",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-06T14:23:38Z",
+  "source_image_sha256": "cc77a47a4a884b5e9ca02dd9f55b50685797b529915ade2fcd130d26834a5e3a",
+  "previous_proposal_sha256": "47a62dbe488899891466b9b9623a3da4e5cf3c5589db4c4aa6a7e9a073e4cdaf",
+  "normalization_note": "Preserved original bytes untouched; normalized UTF-8 no-BOM LF+trailing-LF and required hash/schema fields for independent content re-review.",
+  "status": "待互审"
+}

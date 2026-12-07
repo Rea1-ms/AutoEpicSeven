@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0079",
+  "proposed_name": "dimensional_exploration_comet_temple_story_leave_ancient_mark_01.png",
+  "description_zh": "彗星神殿外围区域的剧情结果画面，文字叙述探查队没有投掷硬币而从悬崖边撤离，在狂风中将模糊标记留在身后并寻找安全道路。",
+  "visible_facts": [
+    "顶部标题为“彗星神殿：外围区域”",
+    "中央显示岩壁和古老标记场景",
+    "底部文字写明没有投掷硬币而从无尽悬崖边撤离",
+    "底部文字写明狂风仿佛要吞噬一切痕迹；探查队将模糊标记留在身后",
+    "底部文字提到开始寻找安全道路",
+    "左侧显示英雄4、战利品1"
+  ],
+  "uncertain": [
+    "无法仅凭此帧确认安全道路的具体方向",
+    "无法确认撤离是否改变了地图节点状态"
+  ],
+  "confidence": 0.99,
+  "source_sha256": "61cc23aeab9b869d3c2fe7d0444699037bb658f24c8d89a98995ecfbbe4f189b",
+  "author_agent": "/root/batch02_author_lane_01",
+  "revision_agent": "/root/revision_0076",
+  "revision_basis": "batches/batch_02/reviews/review_root_review_0076_revision_01_fixture_0079.json",
+  "previous_proposal_sha256": "35af33c53e6c954eb49a8df98df413a969a60408bef73b3ee45e5af0aefa4d86",
+  "revision_status": "待原复核者复核",
+  "revision_author_agent": "/root/revision_0076"
+}

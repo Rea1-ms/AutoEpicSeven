@@ -1,0 +1,18 @@
+{
+  "sample_id": "fixture_0318",
+  "proposed_name": "guild_war_map_three_fortresses_counts_8_9_8_01.png",
+  "description_zh": "骑士团团战地图显示三个要塞及各自数字。",
+  "visible_facts": [
+    "页面标题为骑士团团战，左上显示团战结束倒数0小时。",
+    "地图上蜂刺要塞显示8/10、黑森要塞显示9/10、漩涡要塞显示8/10。",
+    "右上方的紫色图标旁显示0/3，右下方交叉剑选项高亮。",
+    "左侧两组徽章及部分被黑色遮挡的区域可见。"
+  ],
+  "uncertain": [
+    "三个要塞数字的具体含义、实际战斗结果及可执行动作无法从本帧确认。",
+    "无法确认服务器、采集时间及遮挡区域内容。"
+  ],
+  "confidence": "high",
+  "author_agent": "/root/author_0318",
+  "source_image_sha256": "69b77ad4925b3a36d667ff69f108a77d362b6e5323c23874fd3da447ee2e836a"
+}

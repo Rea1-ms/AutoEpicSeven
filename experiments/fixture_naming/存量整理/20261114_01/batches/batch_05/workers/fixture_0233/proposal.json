@@ -1,0 +1,23 @@
+{
+  "sample_id": "fixture_0233",
+  "proposed_name": "comet_temple_central_area_shop_price_increase_discounted_scales_01.png",
+  "description_zh": "彗星神殿中心区域的商品界面显示价格上涨，地下怪兽鳞片正在折价出售。",
+  "visible_facts": [
+    "左上角显示“彗星神殿：中心区域”。",
+    "左下提示“商品基本价格上升了10%”。",
+    "地下怪兽鳞片标记 SALE，价格由149变为108。",
+    "恢复生命体征的价格57显示为灰色。",
+    "未来投资、盗贼招募券、神殿灯盏、次元核和星辰之书分别显示价格50、85、183、180和143。",
+    "资金提取显示50，底部价格为1；右下角有离开按钮。",
+    "底部显示战利品5、英雄4。"
+  ],
+  "uncertain": [
+    "商品价格上涨与折价同时显示的计算规则。",
+    "灰色恢复生命体征当前不可操作的原因。",
+    "服务器、语言以外的来源与采集时间。"
+  ],
+  "confidence": 0.95,
+  "author_agent": "/root/author_0233",
+  "source_image_sha256": "e2b5bde262de6529f1d525949851dbbcc6601ec905ce0d07b2b9ae4b0264daa4",
+  "status": "待互审"
+}

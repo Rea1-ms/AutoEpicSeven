@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0478",
+  "reviewer_agent": "/root/batch_10_wf_author_0477",
+  "reviewer": "/root/batch_10_wf_author_0477",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-05T16:34:47Z",
+  "observation_path": "observation_ring_0478_by_0477.json",
+  "observation_sha256": "07bfd4649975d38ce1027beef9d2b4e68d65a7b178b11f63aa67256d1b0aa774",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "4bbece1e0a6963b08e890934368bdc024b6d6f610a43778cd926c3a045a2c159",
+  "proposal_sha256": "4bbece1e0a6963b08e890934368bdc024b6d6f610a43778cd926c3a045a2c159",
+  "source_image_sha256": "ce068f0578bfa60a291b8ce00dcb6ca751aac40e830449bfc0d644d681234c90",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对已保存的盲审观察文件 observation_ring_0478_by_0477.json，其中的 observation、visible_facts 与 uncertain 与 Phase 1 输出逐字一致。",
+    "业务与页面：proposed_name 中的 guild_member_shop 准确对应“骑士团活动-团员商店”弹窗页面。",
+    "文件名关键状态：right_end_partial_sold_out 准确概括了商品列表右端区域（下行最右侧为空位）且含部分售罄/冷却状态（右上角“装备炼制石选择箱”0/5、“28天后可购买”，其余6项为绿色价格按钮）的关键视觉特征，命名格式符合小写英文、数字、下划线与 _01.png 规范。",
+    "事实边界：description_zh 与 visible_facts 严格基于单帧可见事实，所有商品名称、限购次数、价格与顶部资源数值均核对无误，未推断点击、支付、领取或滚动动作；左边界裁切卡片、货币名称、红点含义及模糊背景均妥善归入 uncertain。",
+    "文件及标注对应：sample_id（fixture_0478）与 source_image_sha256（ce068f0578bfa60a291b8ce00dcb6ca751aac40e830449bfc0d644d681234c90）与盲审记录完全一致，文件名与中文描述及事实列表高度对应。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

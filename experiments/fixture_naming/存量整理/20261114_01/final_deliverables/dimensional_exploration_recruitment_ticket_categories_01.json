@@ -1,0 +1,27 @@
+{
+  "sample_id": "fixture_0185",
+  "batch_id": "batch_04",
+  "proposed_name": "dimensional_exploration_recruitment_ticket_categories_01.png",
+  "final_assigned_name": "dimensional_exploration_recruitment_ticket_categories_01.png",
+  "variant_adjusted": false,
+  "description_zh": "彗星神殿外围区域的英雄招募类别选择界面，显示四种职业招募券。",
+  "visible_facts": [
+    "顶部标题显示“彗星神殿：外围区域”。",
+    "中央横向排列骑士、战士、精灵师和盗贼四种招募券卡片。",
+    "每张卡片下方都有“招募英雄”按钮，并说明可招募对应职业英雄的票券。",
+    "底部左侧显示一个带有数字1的圆形徽章。",
+    "底部右侧并列显示“返回”按钮与呈灰紫色不可用状态的“进入探查”按钮。",
+    "顶部资源栏显示2、21、30、3/3和0/13等计数。"
+  ],
+  "uncertain": [
+    "无法仅凭单帧确定各职业招募券的实际消耗或可招募数量。",
+    "无法确定“进入探查”按钮不可用的具体原因。"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "ede44fdd277f9ad53f5bfe57291508584d2d68d473fabdf7c4343fec4700ebdf",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\recruitment\\MuMu-20260922-081258-807.png"
+  ],
+  "current_draft_path": "batches/batch_04/workers/fixture_0185/revision_03.json",
+  "current_draft_sha256": "3d9077f21f10534c6eafed1f0c7a4c1cc3f53c7de2a7e8cf0ce23494b9d166b1"
+}

@@ -1,0 +1,20 @@
+{
+  "fixture": "fixture_0357",
+  "reviewer": "/root/batch08_reaudit_0357",
+  "author": "/root/author_0357",
+  "prior_reviewers": [
+    "/root/author_0356",
+    "/root/review_0357_scene"
+  ],
+  "reviewed_at_utc": "2026-11-16T18:21:39.6931155Z",
+  "image_sha256": "64f6581bbae6d6bf35e092ff9a0a567ed1818c92c2d598eecb62617319660ac1",
+  "observation_file": "fixture_0357_full_reaudit_observation.json",
+  "observation_sha256": "04a90b6ff1453a6ba7e57bd26a0d995dda46e1125173bc5e83bc5f3e51348d3a",
+  "proposal_file": "batches/batch_08/workers/fixture_0357/proposal.json",
+  "proposal_sha256": "d6f4d07b558850527e0b7a1d04801bf14b147587d1bab81158f8b3d8d2f3d832",
+  "annotation_file": "secret_rabbit_den_story_skip_confirmation_dialog_01.json",
+  "annotation_sha256": "d6f4d07b558850527e0b7a1d04801bf14b147587d1bab81158f8b3d8d2f3d832",
+  "copied_image_sha256": "64f6581bbae6d6bf35e092ff9a0a567ed1818c92c2d598eecb62617319660ac1",
+  "verdict": "accept",
+  "conclusion": "弹窗提示、按钮、背景标题和插画均有可见依据；未发现页面、对象、状态、文字或事实边界错误。图片副本与输入、同名标注与稿件的校验值分别一致。编号待统一分配。"
+}

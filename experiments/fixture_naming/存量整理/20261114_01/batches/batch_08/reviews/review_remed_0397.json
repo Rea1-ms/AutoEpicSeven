@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0397",
+  "reviewer_agent": "/root/batch_08_remed_rev_0397",
+  "reviewer": "/root/batch_08_remed_rev_0397",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T12:56:56Z",
+  "observation_path": "observation_remed_0397.json",
+  "observation_sha256": "c6a2a80a78b0b445fea94339a1da617c4480b940380cd3e1df984f022460eb96",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "1333a5f8d04780cf0939072fc23163b6a49137d4c955027f8eed3933afca3a87",
+  "proposal_sha256": "1333a5f8d04780cf0939072fc23163b6a49137d4c955027f8eed3933afca3a87",
+  "source_image_sha256": "a7d9caac0e52ce5d233aa30169c379dd5e8d7a94b7af6c3fffbd70624e919f00",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已逐字核对 observation_remed_0397.json 中的 observation、visible_facts 与 uncertain，与 Phase 1 盲看记录完全一致，且 source_image_sha256 与 proposal.json 完全一致。",
+    "业务与页面准确：文件名 emergency_mission_battle_preparation_no_task_3_of_5_01.png 及中文描述准确对应“紧急任务（紧急任务一般）”的“准备战斗”页面。",
+    "文件名关键状态恰当：提炼了画面中最具区分度的可见状态（no_task 对应“没有可执行的任务。”，3_of_5 对应“3/5 一天可完成5次。”气泡提示），且采用中性表述 3_of_5，避免主观推断计数方向。",
+    "事实边界严格：visible_facts 均为画面直接可见信息，uncertain 明确界定了 3/5 含义、角色/敌人/奖励名称及按钮可点性等不可由单图确认的边界，无幻觉或过度推理。",
+    "文件及标注对应一致：sample_id（fixture_0397）、source_image_sha256、proposed_name、description_zh 与 visible_facts 之间完全对应。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

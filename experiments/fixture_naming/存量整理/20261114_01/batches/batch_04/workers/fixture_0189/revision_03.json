@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0189",
+  "proposed_name": "dimensional_exploration_recruitment_all_classes_heroes_unselected_02.png",
+  "description_zh": "全职业招募券的英雄列表界面，左侧显示无选择的英雄。",
+  "visible_facts": [
+    "顶部标题显示“全职业招募券”。",
+    "右侧显示全职业英雄卡片，包括圣炎的艾庭、新绿的艾庭、冒险家拉兹、光之瑞儿和伯里安等。",
+    "左侧详情面板显示“无选择的英雄”。",
+    "顶部有“筛选”和“搜索”控件，右下角“招募英雄”按钮呈灰紫色。",
+    "底部显示可见数字7、战利品10和英雄5。",
+    "右上角蓝色图标旁显示 3/3，灰色图标旁显示 16/22。"
+  ],
+  "uncertain": [
+    "无法仅凭单帧确定列表滚动位置或排序规则。",
+    "无法确定各英雄卡片的具体招募消耗。",
+    "无法仅凭灰紫色外观确定“招募英雄”按钮的可用状态或变为可用的条件。",
+    "无法确定右上角两个图标旁数字的具体含义。"
+  ],
+  "confidence": 0.97,
+  "author_agent": "/root",
+  "revision_author_agent": "/root/batch_04_fmt_normalizer_0189",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-07T02:47:21Z",
+  "source_image_sha256": "b2f89cd1c383b24d08790ac8858d406138d7338f3c29fa88bc75d662f1641262",
+  "previous_proposal_sha256": "f05d5710005ca9775caab3b8007456892ce1677bca62188acbf6eb6521e159e1",
+  "normalization_note": "Preserved original bytes untouched; normalized UTF-8 no-BOM LF+trailing-LF and required hash/schema fields for independent content re-review.",
+  "status": "待互审"
+}

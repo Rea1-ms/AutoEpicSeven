@@ -1,0 +1,14 @@
+{
+  "sample_id": "fixture_0081",
+  "revision_author_agent": "/root/revision_0081",
+  "revision_path": "batches/batch_02/workers/fixture_0081/revision_01.json",
+  "revision_sha256": "a4056d3d94fb8bf8b7d8485a20a2d5b0256e00b1779b4c8682ba48f0a8f0564f",
+  "previous_path": "batches/batch_02/workers/fixture_0081/proposal.json",
+  "previous_sha256": "c7bdc4d94dd04633d7ea452879a3e7cf7d417e3474cd3a8269de04efb6be25c1",
+  "image_path": "inputs/fixture_0081.png",
+  "image_sha256": "240798ef77f407a2228dc527c4413e5c5e00f685722df6231d4c5b29a3d813fc",
+  "review_path": "batches/batch_02/reviews/review_root_review_0081_fixture_0081.json",
+  "review_sha256": "3121e39bc28b0bc389d48998adfa8b7d46d3f27dfde5da8af8ee64f08c7edd76",
+  "change_reason": "根据画面纠正两名英雄姓名。",
+  "status": "待原复核者复核"
+}

@@ -1,0 +1,12 @@
+{
+  "sample_id": "fixture_0401",
+  "operator": "/root/author_0401",
+  "original_path": "proposal.json",
+  "original_sha256": "bc324fd3e3417095ce3af12a7d3fedfd3732b8863afb661f574da8f1392eb6fc",
+  "revision_path": "revision_01.json",
+  "revision_sha256": "9be73d8a36753658e714de38e7d4ae987ce53912a3e0351279778e338351da91",
+  "source_image_sha256": "c18e41086cd9408f1aefc38d93fba1f820260a37ab03436fa1810d353e7873c0",
+  "change": "仅将换行规范化为 LF，解析后的 JSON 内容逐项一致",
+  "validation": "无 BOM，无 CR，恰好一个末尾 LF；同名标注与修订字节一致，图片副本与输入字节一致",
+  "status": "待独立互审"
+}

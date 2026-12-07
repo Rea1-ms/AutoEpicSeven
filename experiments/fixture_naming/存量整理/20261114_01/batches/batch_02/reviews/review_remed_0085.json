@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0085",
+  "reviewer_agent": "/root/batch_02_remed_rev_0085",
+  "reviewer": "/root/batch_02_remed_rev_0085",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T02:03:01Z",
+  "observation_path": "observation_remed_0085.json",
+  "observation_sha256": "f0ad67a4a8c2afea5147abac20b37823b7ad966c2827c7ed946ef130a80848a6",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_02.json",
+  "reviewed_proposal_sha256": "01fc1771fb2f6e1998105f6be18d4bf0478ff9695c0a1d3e324cac7f79b21269",
+  "proposal_sha256": "01fc1771fb2f6e1998105f6be18d4bf0478ff9695c0a1d3e324cac7f79b21269",
+  "source_image_sha256": "0a9de9a7747e2e0f7ce9a4a3ab30b492b6bdccb5148b982e7871b444cbee702c",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "盲审观察核对：observation_remed_0085.json 中的 observation、visible_facts、uncertain 与 Phase 1 盲审输出逐字一致，image_sha256 与 revision_02.json 的 source_image_sha256（0a9de9a7747e2e0f7ce9a4a3ab30b492b6bdccb5148b982e7871b444cbee702c）完全匹配。",
+    "业务与页面：proposed_name（dimensional_exploration_comet_temple_story_unselected_path_fades_01.png）与 description_zh 准确对应“彗星神殿：中心区域”的岔路选择后剧情过渡画面，未误判为选项分支页或战斗/结算页。",
+    "文件名关键状态：文件名采用规范小写蛇形命名，清晰体现了场景（comet_temple）、页面类型（story）以及当前无选项按钮、展示“未选择的道路逐渐隐没在迷雾中”旁白的关键状态（unselected_path_fades）。",
+    "事实边界：description_zh 与全部 5 条 visible_facts 均严格基于画面可见文字与元素（标题“彗星神殿：中心区域”、左右两条洞穴通路、底部两句旁白、左侧“英雄4 / 战利品4”），uncertain 如实列出了无法确认所选道路方向及后续场景的边界，无过度推断或编造。",
+    "文件及标注对应：sample_id（fixture_0085）、source_image_sha256 与目标图片及盲审记录完全一致，文件名、中文描述、可见事实与不确定项彼此吻合。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

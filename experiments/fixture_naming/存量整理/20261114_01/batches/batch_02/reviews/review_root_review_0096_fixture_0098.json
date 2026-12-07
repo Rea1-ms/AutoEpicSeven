@@ -1,0 +1,37 @@
+{
+  "sample_id": "fixture_0098",
+  "reviewer_agent": "/root/review_0096",
+  "reviewed_proposal_path": "batches/batch_02/workers/fixture_0098/proposal.json",
+  "reviewed_proposal": {
+    "sample_id": "fixture_0098",
+    "proposed_name": "comet_temple_deep_area_ranger_recruitment_ticket_reward_01.png",
+    "description_zh": "彗星神殿深层区域显示射手招募券及招募英雄按钮。",
+    "visible_facts": [
+      "卡片显示“射手招募券”和“可招募射手英雄的票券”。",
+      "卡片上显示“招募英雄”，下方显示“继续探查”。"
+    ],
+    "uncertain": [
+      "实际招募结果。"
+    ],
+    "confidence": "medium",
+    "author": "/root/author_0096",
+    "source_image_sha256": "aec3095a4b7ec77a835da33ab1fab8dec55576a81b3d40c423afcf00f2ada436",
+    "status": "待互审"
+  },
+  "reviewed_proposal_sha256": "a3454b0772a652c36ddfc38e826a84187a7c5f24aeea71455e2b8eba172d7c24",
+  "independent_observations": {
+    "image_sha256": "aec3095a4b7ec77a835da33ab1fab8dec55576a81b3d40c423afcf00f2ada436",
+    "observation": "彗星神殿：深层区域；射手招募券卡片，说明可招募射手英雄，显示招募英雄与继续探查按钮。",
+    "id": "fixture_0098"
+  },
+  "independent_observations_path": "batches/batch_02/reviews/review_0096_0100_root_review_0096/independent_observations.json",
+  "issues": [
+    "名称中的 reward 将票券描述为奖励，当前画面未明确标示奖励；建议改为射手招募券卡片及招募英雄按钮可见，避免推断。"
+  ],
+  "decision": "revise",
+  "source_sha256": "aec3095a4b7ec77a835da33ab1fab8dec55576a81b3d40c423afcf00f2ada436",
+  "source_sha256_matches_proposal": true,
+  "proposal_format_valid": true,
+  "format_note": "已检查无 BOM、无 CR、恰好一个末尾 LF",
+  "reviewer_independence": "未参与该图片任何版本的写作或修订"
+}

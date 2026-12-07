@@ -1,0 +1,33 @@
+{
+  "sample_id": "fixture_0026",
+  "reviewer_agent": "/root/batch01_reviewer_b",
+  "reviewed_proposal": {
+    "sample_id": "fixture_0026",
+    "proposed_name": "wisdom_temple_outer_area_heavy_baggage_highlighted_01.png",
+    "description_zh": "慧星神殿外围区域的卡片选择页，沉重包袱卡片以金色边框高亮。",
+    "visible_facts": [
+      "页标题显示慧星神殿·外围区域。",
+      "可见雇佣契约、痛苦机械装置、沉重包袱和基础锻炼铁锤卡片。",
+      "沉重包袱卡片金色高亮，文字显示战斗胜利时探查货币获得量提升20%。",
+      "右下显示选择按钮。"
+    ],
+    "uncertain": [
+      "无法确认是否已经按下选择按钮。",
+      "右侧未完整显示的卡片内容不确定。"
+    ],
+    "confidence": 0.97,
+    "author_agent": "/root/batch01_complete/author_a",
+    "source_sha256": "1c3caee40c27c4f0f2a2767a4e7e449b3bd45d95da5b89d272106c93825444b9"
+  },
+  "reviewed_proposal_sha256": "6ad3535c28d2ea726cd4d45cad4872f480bd379de0334dab75df323a7130c0ac",
+  "independent_observations": "画面标题实际为“彗星神殿：外围区域”；可见雇佣契约、痛苦机械装置、沉重包袱、基础锻炼铁锤卡片；沉重包袱以金色边框高亮，说明战斗胜利时探查货币获得量提升20%，右下有“选择”按钮。",
+  "issues": [
+    "提案标题将画面中的“彗星神殿”误写为“慧星神殿”"
+  ],
+  "decision": "request_revision",
+  "suggested_changes": [
+    "将 description_zh、visible_facts 和 proposed_name 中的“慧星神殿”更正为“彗星神殿”。"
+  ],
+  "source_sha256": "1c3caee40c27c4f0f2a2767a4e7e449b3bd45d95da5b89d272106c93825444b9",
+  "source_sha256_matches_proposal": true
+}

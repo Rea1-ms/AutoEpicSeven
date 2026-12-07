@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0193",
+  "observer": "/root/batch_04_final_rev_0193",
+  "reviewer_agent": "/root/batch_04_final_rev_0193",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T05:53:41Z",
+  "image_sha256": "2b76a5f044208ba81b60e81baaef0ea5e13eaadefb1043ababed2d0de805dfee",
+  "source_image_sha256": "2b76a5f044208ba81b60e81baaef0ea5e13eaadefb1043ababed2d0de805dfee",
+  "observation": "Simplified Chinese Epic Seven screenshot showing a hero recruitment selection screen titled \"射手招募券\". The left panel displays detailed stats and skills for the currently selected hero, \"海边的维尔罗娜\" (Lv. Max /60, 战斗力 213,878), while the center-right area shows a scrollable multi-column list of Ranger heroes (14 hero cards visible across 3 columns, with the 3rd column slightly clipped on the right). \"海边的维尔罗娜\" in column 3 row 2 is highlighted with a glowing gold selection border. The top bar contains a back button, \"筛选\" (highlighted white) and \"搜索\" buttons, plus resource/status counters (4/4 and 17/22). The bottom bar shows a level/stage circle \"7\", \"战利品 10\", \"英雄 5\", and a prominent \"招募英雄\" button on the bottom right.",
+  "visible_facts": [
+    "Top-left header shows a back arrow and title \"射手招募券\".",
+    "Top bar has a white-highlighted \"筛选\" button with a filter icon and a dark \"搜索\" button with a magnifying glass icon.",
+    "Top-right displays counters \"4/4\" next to a cyan heart-like icon, \"17/22\" next to a silver emblem icon, and a pouch/bag icon.",
+    "Left detail panel shows hero \"海边的维尔罗娜\", \"Lv. Max /60\", 6 awakened stars, Ice element icon, and Ranger class icon.",
+    "Left detail panel shows an artifact icon (+30), a skill/equipment icon marked \"I\", a locked slot with a padlock icon, and three skill icons marked \"+2\", \"+1\", \"+3\".",
+    "Left detail panel stats: 战斗力 213,878, 攻击力 4,709, 防御力 1,131, 生命值 14,104, 速度 193, 暴击率 100.0%, 暴击伤害 319.0%, 效果命中 67.0%, 效果抗性 42.0%, 夹攻率 3.0%, plus two red set icons at the bottom.",
+    "Hero grid displays 14 Ranger hero cards in 3 columns: Col 1 (尤贝乌斯 SP/2, 贝洛妮卡 SP/2, 莉珈 SP/2, 灰光森林的伊赛丽亚 +15/4, 司令官帕贝尔 +15/4); Col 2 (海上幽灵佛里蒂丝 4, 小恶魔路雅 +2/4, 伊赛丽亚 +8/3, 兰蒂 +7/3, 萨若米亚 +15/3); Col 3 (露易莎 +15/3, 海边的维尔罗娜 +6/3, 奥芙 +15/3, 尤贝乌斯 +10/2).",
+    "\"海边的维尔罗娜\" (column 3, row 2) is currently selected with a glowing gold border.",
+    "\"海上幽灵佛里蒂丝\" and \"小恶魔路雅\" have a small yellow star icon on the top-left corner of their cards.",
+    "Bottom-left bar shows a circle with \"7\", \"战利品 10\", and \"英雄 5\".",
+    "Bottom-right shows a purple button labeled \"招募英雄\"."
+  ],
+  "uncertain": [
+    "The specific game mode name (e.g., roguelike/expedition/draft mode) is not textually labeled on the screen.",
+    "The right edge of the third column is slightly cropped, so whether additional columns exist off-screen to the right is not directly visible.",
+    "The exact text names of the equipped artifact, exclusive equipment/badge \"I\", equipment sets, and top-right/bottom-left icons (such as \"7\", \"4/4\", \"17/22\") are not labeled in text."
+  ]
+}

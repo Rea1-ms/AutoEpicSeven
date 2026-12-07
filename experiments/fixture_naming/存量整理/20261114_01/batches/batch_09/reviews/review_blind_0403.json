@@ -1,0 +1,11 @@
+{
+  "sample_id": "fixture_0403",
+  "reviewer_agent": "/root/blind_0403",
+  "recorded_by": "/root，按复核者报告代存",
+  "independent_observation_path": "batches/batch_09/reviews/observation_blind_0403.json",
+  "independent_observation_sha256": "927d0ec19d8f265b1d4b599d8e8183411104ee11f7072b31a6b6b73101c7d76c",
+  "proposal_sha256": "9efd79fb3dcd5afdb5d99aeb0cc6173e4feb37e46b27c7640c9ae8fe0f2f36a4",
+  "source_image_sha256": "f08714a8b4873fae1c06e286d238e9c5e6a9238df3d470109b665b7090ab4c12",
+  "decision": "accept",
+  "conclusion": "先独立观察并确认代存内容，再核对首稿。名称、描述及事实与画面一致，首稿与同名标注一致，图片副本与原图校验一致。"
+}

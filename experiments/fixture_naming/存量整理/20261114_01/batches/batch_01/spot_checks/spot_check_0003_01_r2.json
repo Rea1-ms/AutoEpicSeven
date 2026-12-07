@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0003",
+  "reviewer_agent": "/root/spot_batch_01_0003_01_r2",
+  "reviewer": "/root/spot_batch_01_0003_01_r2",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T23:38:20Z",
+  "observation_path": "observation_spot_0003_01_r2.json",
+  "observation_sha256": "9dc251c4e1cc3dc6bf72c989b579d219725d34d49f758b94191c7225848b1203",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_02.json",
+  "reviewed_proposal_sha256": "34ca0b3dbb3f648a2b9a8b0cf74c71fcfae0f02591e0247f09a331bac41d795a",
+  "proposal_sha256": "34ca0b3dbb3f648a2b9a8b0cf74c71fcfae0f02591e0247f09a331bac41d795a",
+  "source_image_sha256": "cc145c6b2c1d2a669b9d4fe557fc62ab5ff2354d270efffaf5a03f5395774973",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对 observation_spot_0003_01_r2.json，observation、visible_facts、uncertain 与第一阶段盲看记录逐字一致。",
+    "业务与页面：准确定位为简体中文竞技场 NPC 对战战前准备（编队）界面，关键页面层级与要素完整。",
+    "文件名关键状态：arena_npc_battle_prep_quick_battle_cn_01.png 准确涵盖了竞技场、NPC对战、战前准备、快速对战模式与简体中文等核心状态，无冗余或臆测标签。",
+    "事实边界：description_zh 与 visible_facts 中的全部文字、数值（如 9/5、10,703、220,292,617、1,007、624,078、S.Rank.20、积分4,992、萝菲之梦、NPC对战奖励 10、9/10、1/9 快速对战及右侧英雄列表名称）均与截图实见一致；uncertain 恰当界定了服务器区域、上阵角色未标注文本名及玩家昵称黑色遮挡等不可见信息。",
+    "文件及标注对应：sample_id（fixture_0003）与 source_image_sha256（cc145c6b2c1d2a669b9d4fe557fc62ab5ff2354d270efffaf5a03f5395774973）与盲看观测记录完全一致，图文与命名对应无误。"
+  ],
+  "issues": [],
+  "suggested_changes": "无需修改。"
+}

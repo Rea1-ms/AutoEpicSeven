@@ -1,0 +1,26 @@
+{
+  "sample_id": "fixture_0195",
+  "proposed_name": "dimensional_exploration_warrior_recruitment_ticket_unselected_01.png",
+  "description_zh": "战士招募券列表页（按界面样式归类为次元探查），当前未选择英雄，左侧显示“无选择的英雄。”，右下角“招募英雄”按钮呈置灰外观。",
+  "visible_facts": [
+    "页面左上角返回箭头旁标题显示“战士招募券”。",
+    "顶部显示“筛选”和“搜索”控件，右上角显示“1/4”与“10/22”计数及行囊图标。",
+    "左侧区域显示“无选择的英雄。”。",
+    "右侧三列网格共展示11名带有战士职业图标的英雄卡片（前两列各5名，第三列1名）。",
+    "底部左侧依次显示数字“4”圆形徽章、“战利品 4”和“英雄 3”，右下角“招募英雄”按钮文字呈暗灰色（未选择英雄时的置灰外观）。"
+  ],
+  "uncertain": [
+    "画面未直接出现“次元探查”等所属玩法名称文字，玩法归类基于界面样式推断。",
+    "无法仅凭此单帧确定列表下方是否还有可滚动显示的更多候选英雄。",
+    "右下角“招募英雄”按钮虽呈暗灰色置灰外观，但无法仅凭单帧验证点击后的实际交互反馈。"
+  ],
+  "confidence": "medium",
+  "author_agent": "/root/batch_04_remed_reviser_0195",
+  "revision_author_agent": "/root/batch_04_remed_reviser_0195",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-07T04:47:56Z",
+  "source_image_sha256": "b54d5c2a975f947191e93c4071416634cd46157cd8ef931b74f0bc2fa170308d",
+  "previous_proposal_sha256": "57d768a6a78ec18f840c8a2d81ae3856e439d3bb18eb72bfe0332ab5a9dac30d",
+  "prior_review_sha256": "bd26ca75de25077ffe2fbfc5e0a871aeb18c15a762803426127f7fd6f2076154",
+  "status": "待复核"
+}

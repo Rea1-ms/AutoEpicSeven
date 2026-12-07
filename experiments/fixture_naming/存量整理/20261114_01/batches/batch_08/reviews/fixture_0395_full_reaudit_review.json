@@ -1,0 +1,18 @@
+{
+  "fixture": "fixture_0395",
+  "reviewer": "/root/batch08_reaudit_0395",
+  "author": "/root/author_0395",
+  "prior_peer_reviewer": "/root/author_0394",
+  "reviewed_at_utc": "2026-11-16T20:15:34.9478005Z",
+  "image_sha256": "9ebf7790375c93f9c863a6bba81723d095199d19dc2aa0c169c5d84da76f43f0",
+  "observation_file": "fixture_0395_full_reaudit_observation.json",
+  "observation_sha256": "ebc97d9fd9ac1d6419327ba210ff741d08cc807073dee0566c76595cc2a2b157",
+  "proposal_file": "batches/batch_08/workers/fixture_0395/proposal.json",
+  "proposal_sha256": "fb053f441897bf502829a2d128aa8bb1bd7a9edbd04c50a854ea5902c4095048",
+  "annotation_sha256": "1fd832cc55e2f6cd89a9b6a491ca26ab844e8f1b36a34df4805b7063f846c7fd",
+  "copied_image_sha256": "9ebf7790375c93f9c863a6bba81723d095199d19dc2aa0c169c5d84da76f43f0",
+  "result": "conditional_accept",
+  "conclusion": "画面、角色名称与生命值、敌方名称和等级、灵魂提示及不确定范围均有画面依据；原图与副本校验一致，标注六项共享内容与稿件一致，字节不同。",
+  "remaining": "同名标注缺来源、图片校验、服务器、语言、采集时间及复核状态字段，待整合时核实补充，未知项留空。",
+  "independence": "本人不同于作者与原互审者；先保存观察再读取稿件。"
+}

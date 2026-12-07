@@ -1,0 +1,8 @@
+{
+  "reviewer_agent": "/root/batch01_reviewer_c_probe",
+  "sample_id": "fixture_0034",
+  "reviewed_proposal_sha256": "7b1056144b0fb05b22509b4534116d0bae575904427105fe04ef141d8e21017d",
+  "independent_observations": "彗星神殿·中心区域的破碎烛台事件画面，中央为破碎烛台与绿色烛泪，提示文字说明烛台仍残留温度。底部有三个选项：查看烛泪流淌的方向（消耗1个战利品，获得300点探查经验值）、重新燃起残留的火种（1名随机英雄生命值降低40%，获得160点探查经验值）、修好烛台并将其放回原位（经验值60）。",
+  "issues": [],
+  "decision": "accept"
+}

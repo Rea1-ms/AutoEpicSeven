@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0464",
+  "reviewer_agent": "/root/batch_10_wf_author_0463",
+  "reviewer": "/root/batch_10_wf_author_0463",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-05T16:28:07Z",
+  "observation_path": "observation_ring_0464_by_0463.json",
+  "observation_sha256": "a261fd4a92b9d0d4843125ffbd45b82392b8bac324b3e2453968629cd9f347d0",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "9cdb445b863b0ba753fde53faac440c08e5aa84425dcc41f9c444364a14fa79d",
+  "proposal_sha256": "9cdb445b863b0ba753fde53faac440c08e5aa84425dcc41f9c444364a14fa79d",
+  "source_image_sha256": "6b46182366fe06b7b349bae63e71fef059ea883eeb487500c47e331c4e21b1f6",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "盲审记录核对一致：observation_ring_0464_by_0463.json 中的 observation、visible_facts、uncertain 与本人第一阶段盲看输出逐字一致，且 image_sha256 与 proposal.json 的 source_image_sha256 均为 6b46182366fe06b7b349bae63e71fef059ea883eeb487500c47e331c4e21b1f6。",
+    "业务与页面准确：guild_aid 准确对应“骑士团活动”弹窗中的“资源支援”页签页面，中文描述与画面一致。",
+    "文件名关键状态准确：self_request_only 清晰概括了列表仅展示一条“本人”资源支援条目且其余列表为空的核心可见状态，命名符合小写英文、数字、下划线及 _01.png 规范。",
+    "事实边界清晰：visible_facts 严格限定在单帧可见文字与界面元素内（今日支援上限 0/200、下级精灵之花 0/4、持有 6,694、“本人”按钮及黑色遮挡块），并将遮挡内容、按钮实际交互状态及是否存在未显示条目合理归入 uncertain，无越界推断。",
+    "文件及标注对应完整：sample_id、source_image_sha256、proposed_name、description_zh 与标注字段前后自洽，与目标图片 fixture_0464.png 完全对应。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0534",
+  "reviewer_agent": "/root/spot_batch_11_0534_07",
+  "reviewer": "/root/spot_batch_11_0534_07",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T04:49:27Z",
+  "observation_path": "observation_spot_0534_07.json",
+  "observation_sha256": "b014011d0472b4bf8e2bbf94659e3d92a04f6165e8e53b065f084870b7bcdb34",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "a15ab315841f491f612a7ebfaee7c8b990a428adfbfbe79ca3236d8bb37eb3ba",
+  "proposal_sha256": "a15ab315841f491f612a7ebfaee7c8b990a428adfbfbe79ca3236d8bb37eb3ba",
+  "source_image_sha256": "f0c1e4397991ed124d5b12e2fe26646f63e2d3bda2533d28a0aaf61999e50c10",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对 observation_spot_0534_07.json 中的 observation、visible_facts 与 uncertain，与阶段一盲测输出逐字一致。",
+    "业务与页面：提案准确识别为“钢铁工坊（steel_workshop）”最底部页签下的“选择副能力值（substat_select）”界面，页面与业务归属准确。",
+    "文件名关键状态：proposed_name（steel_workshop_substat_select_keep_replace_01.png）准确涵盖了页面、制作阶段与核心交互状态（出现“保留/替换”对比选择），辨识度高。",
+    "事实边界：description_zh 与 visible_facts 中的全部文字、主副属性数值、装备分数（29 vs 22）、点数（87,953 与 20）及遮挡区域均与原图完全吻合；uncertain 合理界定了遮挡内容与按钮实际可点击状态。仅 visible_facts 中对“体力/金币/天空石”及“速度套装图标”采用了游戏通用常识名称（画面未以文字标注），属轻微无害细节，不构成事实错误。",
+    "文件及标注对应：sample_id（fixture_0534）与 source_image_sha256（f0c1e4397991ed124d5b12e2fe26646f63e2d3bda2533d28a0aaf61999e50c10）均与原图及盲测记录一致，命名与描述完全对应。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

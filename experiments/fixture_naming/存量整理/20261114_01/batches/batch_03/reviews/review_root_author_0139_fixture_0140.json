@@ -1,0 +1,12 @@
+{
+  "sample_id": "fixture_0140",
+  "reviewer_agent": "/root/author_0139",
+  "source_sha256": "5da14fb0a1ad587e66580a28093820350cc3615ba74142454eff3f5c02b12e95",
+  "reviewed_proposal_sha256": "9d803882dd91535c14d9fc9a84293530aec8736416cf3a0d4cc9723180d9b6f5",
+  "independent_observation_path": "batches/batch_03/reviews/observation_root_author_0139_fixture_0140.json",
+  "independent_observation_sha256": "73b2f111c26be484ff74c0c48eaab49f0b9ded1fc423c970bf8e126de882c325",
+  "decision": "accept",
+  "differences": [],
+  "reason": "画面场景、两个选项及其显示效果与稿件一致；未知项未超出单帧证据。",
+  "review_scope": "内容互审，非批次最终验收"
+}

@@ -1,0 +1,11 @@
+{
+  "sample_id": "fixture_0124",
+  "reviewer_agent": "/root/author_0123",
+  "source_sha256": "8e00cc2dc9646bbc597994976933dfc726e52d23485b0f84100609b6b940cd05",
+  "reviewed_revision_sha256": "bb1c2278a1e8283d289f021350d92cab3ca6967695a60742f2ce8e764b7585f4",
+  "previous_review_path": "batches/batch_03/reviews/review_root_author_0123_fixture_0124.json",
+  "previous_review_sha256": "9f0e22ed1b3ba77fcb46999e56d8959ec44194877cd32e773287464020e1446a",
+  "decision": "accept",
+  "issues": [],
+  "resolution": "名称改为带标记的节点，不再推断可以选择；与画面中右侧剑和火焰节点上方的标记一致。原问题关闭，其他可见事实仍与图片一致。文本格式检查通过。"
+}

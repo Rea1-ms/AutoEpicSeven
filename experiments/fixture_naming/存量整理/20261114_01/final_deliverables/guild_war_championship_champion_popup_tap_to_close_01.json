@@ -1,0 +1,27 @@
+{
+  "sample_id": "fixture_0469",
+  "batch_id": "batch_10",
+  "proposed_name": "guild_war_championship_champion_popup_tap_to_close_01.png",
+  "final_assigned_name": "guild_war_championship_champion_popup_tap_to_close_01.png",
+  "variant_adjusted": false,
+  "description_zh": "骑士团团战争霸赛冠军骑士团全屏展示弹窗，正中展示2026-2赛季冠军骑士团“Paladia”（全球）的纹章与祝贺文案，底部显示“点击关闭”提示。",
+  "visible_facts": [
+    "顶部居中显示标题“骑士团团战争霸赛冠军骑士团”，上方有扇形点线装饰，下方有带菱形端点的水平分割装饰线",
+    "标题下方显示三行文案：“问鼎2026-2赛季最强之位的骑士团诞生！”、“衷心祝贺力压群雄登顶的冠军骑士团！”、“让我们铭记这一刻，胜利的荣耀属于他们！”",
+    "画面中央展示红底金边、中心为白色星形符号的骑士团纹章，外围环绕青色发光几何圆环",
+    "纹章下方深色铭牌内显示文字“Paladia”，铭牌下方带地球图标显示“全球”",
+    "画面底部细水平线下方显示“点击关闭”文字及一枚向下箭头图标",
+    "全屏背景为左蓝右红的模糊底图叠加半透明斜向几何遮罩，无其他操作按钮可见"
+  ],
+  "uncertain": [
+    "背景左右两侧的蓝红色插画高度模糊，无法辨识具体人物或底层页面内容",
+    "单帧无法确定触发该弹窗的前置入口页面以及关闭后将进入的目标界面"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "6292c49296de6ff60f1ef919b6cc7e95347a57bef8ac0e376e6fd58ab8807b44",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\knights\\popups\\MuMu-20261020-211849-489.png"
+  ],
+  "current_draft_path": "batches/batch_10/workers/fixture_0469/proposal.json",
+  "current_draft_sha256": "56b27e945645cf6a9b5ec5f7ecd26a2ab35faabee5aef5e004b11463f661bc40"
+}

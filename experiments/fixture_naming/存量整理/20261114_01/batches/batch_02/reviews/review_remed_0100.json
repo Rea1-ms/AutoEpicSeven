@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0100",
+  "reviewer_agent": "/root/batch_02_remed_rev_0100",
+  "reviewer": "/root/batch_02_remed_rev_0100",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T02:09:33Z",
+  "observation_path": "observation_remed_0100.json",
+  "observation_sha256": "7795ab4fc84310e1a28d989ad195c4658159f6cd6cdea238a75062c5927459db",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_01.json",
+  "reviewed_proposal_sha256": "2af9ebf8cf71cc354c82d414894e6ec6b80a1fa9b1d519cf26490ea7f014b023",
+  "proposal_sha256": "2af9ebf8cf71cc354c82d414894e6ec6b80a1fa9b1d519cf26490ea7f014b023",
+  "source_image_sha256": "e375baf987b9d8dfce0707f9db28bc19d2355e8e0c27663b5cf35254b8fafab2",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "盲看记录校验：observation_remed_0100.json 的 observation、visible_facts、uncertain 与 Phase 1 盲看输出逐字一致。",
+    "业务与页面：proposed_name（comet_temple_deep_area_adventurer_joins_story_01.png）与 description_zh 准确对应左上角可见标题“彗星神殿：深层区域”及纯剧情叙述页面形态，未臆测未展示的玩法系统名。",
+    "文件名关键状态：文件名完整体现了区域标题（comet_temple_deep_area）与核心画面状态（adventurer_joins_story，冒险家加入队伍的剧情文字），命名规范清晰。",
+    "事实边界：description_zh、visible_facts 与 uncertain 均严格基于截图可见内容，未虚构未出现的选项、奖励或后续页面，事实边界清晰。",
+    "文件及标注对应：sample_id（fixture_0100）与 source_image_sha256（e375baf987b9d8dfce0707f9db28bc19d2355e8e0c27663b5cf35254b8fafab2）与盲看记录完全一致，各字段语义相互吻合。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0269",
+  "proposed_name": "handbook_hall_red_question_symbols_01.png",
+  "description_zh": "事件手册大厅画面，场景中有红色问号图案",
+  "visible_facts": [
+    "顶部可见“名助手艾莲西…的事件手册”，人名末字存在不同读法",
+    "大厅场景中可见人物、桌台、心形背景和多个红色问号图案",
+    "左侧可见“事件手册”及“成就奖励”，右上显示“线索搜集现状”和 4/14",
+    "桌台上方可见绿色勾形图案"
+  ],
+  "uncertain": [
+    "标题人名末字存在“亚／雅”分歧，暂不能可靠确认",
+    "红色问号图案的用途和是否可互动无法仅凭截图确认",
+    "左下文字部分被黑色区域遮挡，完整内容及遮挡原因未知"
+  ],
+  "confidence": 0.9,
+  "author_agent": "/root",
+  "revision_author_agent": "/root/batch_06_fmt_normalizer_0269",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-07T00:33:17Z",
+  "source_image_sha256": "1e37dda6c10e769cac37ba7ea909be3063d0470e21a3657398125411f27f7e97",
+  "previous_proposal_sha256": "8aad4325fd0fb44eedab8e8715584a14285ead3dfe483f78a9ecca6fca542b72",
+  "normalization_note": "Preserved original bytes untouched; normalized UTF-8 no-BOM LF+trailing-LF and required hash/schema fields for independent content re-review.",
+  "status": "待互审"
+}

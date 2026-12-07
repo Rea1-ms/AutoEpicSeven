@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0202",
+  "proposed_name": "hero_promotion_hero_selected_button_bright_01.png",
+  "description_zh": "英雄升阶页面已选中起源拉斯，左侧显示其属性详情，右下角“英雄升阶”按钮呈亮色。",
+  "visible_facts": [
+    "左上角页面标题显示“英雄升阶”。",
+    "中间英雄列表中“起源拉斯”卡片以金色边框高亮选中，列表可见5名英雄。",
+    "左侧详情面板显示“起源拉斯”、“Lv. Max /60”以及“战斗力 140,977”等属性数值。",
+    "右下角“英雄升阶”按钮文字呈亮色。",
+    "底部显示数字“5”、“战利品 4”和“英雄 5”。"
+  ],
+  "uncertain": [
+    "画面未直接显示所属玩法文字名称，无法仅凭单帧确认具体玩法归属。",
+    "无法仅凭单帧确认“英雄升阶”按钮实际能否点击及点击后的后续结果。"
+  ],
+  "confidence": "high",
+  "author_agent": "/root/batch_05_remed_reviser_0202",
+  "revision_author_agent": "/root/batch_05_remed_reviser_0202",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-06T13:29:58Z",
+  "source_image_sha256": "d63b3f7a52d53e2e6e0c16c500df86d6d17fc58889629be398e05cddbcd860cc",
+  "previous_proposal_sha256": "a44216a9cd85c09eb69889a01d5a8425a89e525e0fea091f638b8d7e7cf6ad4c",
+  "prior_review_sha256": "8e80cbcb5f3d210fd63398b4d7d141786536d741fb039fb8b6eb10d803693eda",
+  "status": "待复核"
+}

@@ -1,0 +1,13 @@
+{
+  "sample_id": "fixture_0270",
+  "reviewer_agent": "/root/review_0266",
+  "source_image_path": "inputs/fixture_0270.png",
+  "source_image_sha256": "d9823af1eb3d636a2b1c89f54058974651b4e2f59ed0b5fba15d1a05d75def30",
+  "proposal_path": "batches/batch_06/workers/fixture_0270/revision_01.json",
+  "proposal_sha256": "63121227f1e66614182d6504349e8fd774096d1931eb5ce83d0bc2b248e169b3",
+  "independent_observation_path": "batches/batch_06/reviews/observation_root_review_0266_fixture_0270.json",
+  "independent_observation_sha256": "dfa5729de4391afc89eac5a7e6bad847b2eeb34e5294e33bf90382b200aa9c51",
+  "decision": "accept",
+  "comments": "活动主页标题及支线故事 88%、事件手册 0/3、兔族特别任务 2/4 一致。",
+  "authorship_note": "本人未参与稿件修订；内容复核通过不代表整批最终验收。"
+}

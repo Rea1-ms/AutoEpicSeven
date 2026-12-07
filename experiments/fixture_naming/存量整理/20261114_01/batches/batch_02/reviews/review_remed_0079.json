@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0079",
+  "reviewer_agent": "/root/batch_02_remed_rev_0079",
+  "reviewer": "/root/batch_02_remed_rev_0079",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T02:00:28Z",
+  "observation_path": "observation_remed_0079.json",
+  "observation_sha256": "320e2aaf6e5ee777435caa0f4fcce32ff1e505bd4b1dcb2d5fa9807d7b94b9dd",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_03.json",
+  "reviewed_proposal_sha256": "5a40511ebb1f7359a770446226e84f50cdf7c3cdf198e9cd2373b5159d08a924",
+  "proposal_sha256": "5a40511ebb1f7359a770446226e84f50cdf7c3cdf198e9cd2373b5159d08a924",
+  "source_image_sha256": "61cc23aeab9b869d3c2fe7d0444699037bb658f24c8d89a98995ecfbbe4f189b",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "[观察核对] observation_remed_0079.json 与 Phase 1 盲测记录逐字一致，sample_id（fixture_0079）与 source_image_sha256（61cc23aeab9b869d3c2fe7d0444699037bb658f24c8d89a98995ecfbbe4f189b）均与 revision_03.json 一致。",
+    "[业务与页面] description_zh 准确概括了“彗星神殿：外围区域”的剧情/事件结果叙述界面及核心文本内容（未投掷硬币、从悬崖边撤离、将模糊标记留在身后并寻找安全道路）。",
+    "[文件名关键状态] proposed_name 中的 ancient_mark 无画面和文本依据：截图中既未画出标记图案，文本也仅写“对面模糊的标记”而无“古老”一词，且未能准确反映“未投掷硬币/撤离悬崖”的核心状态。",
+    "[事实边界] visible_facts 第 2 条“中央显示岩壁和古老标记场景”超出可见事实边界，中央插画仅可见深黑背景上的灰蓝色岩石悬崖，无法看到“古老标记”。",
+    "[文件及标注对应] proposed_name（ancient_mark）与 visible_facts（“古老标记”）和 description_zh（“模糊标记”）内部自相矛盾；此外 visible_facts 未记录判定页面状态的关键可见元素（底部居中倒三角继续提示、无选项/结算弹窗、右上角状态栏数值）。"
+  ],
+  "issues": [
+    "事实边界违规：visible_facts 声称“中央显示岩壁和古老标记场景”，但插画中仅见灰蓝色岩石悬崖，无可见“古老标记”，文本亦仅提及“模糊的标记”而非“古老标记”。",
+    "文件名关键状态及内部一致性问题：proposed_name 使用了无依据的 ancient_mark，既不符合截图文本（“没有投掷硬币……从无尽的悬崖边撤离”“模糊的标记”），也与 description_zh 中的“模糊标记”冲突。",
+    "页面状态事实遗漏：visible_facts 缺少底部居中倒三角（▼）继续提示图标、无选项按钮/无弹窗，以及右上角数值栏（3、52、80、4/4、13/15）等关键界面状态事实。"
+  ],
+  "suggested_changes": "1. 修改 proposed_name，移除无依据的 ancient_mark，改为贴合画面可见文本与状态的命名（如 dimensional_exploration_comet_temple_story_leave_cliff_01.png 或 dimensional_exploration_comet_temple_story_no_coin_retreat_01.png）。\n2. 将 visible_facts 中的“中央显示岩壁和古老标记场景”更正为客观可见描述（如“中央为深黑背景上的灰蓝色岩石悬崖插画”），删除“古老标记”臆断。\n3. 在 visible_facts 中补充页面状态关键事实：底部居中可见向下倒三角（▼）继续提示图标、画面无选项按钮或奖励结算弹窗、右上角显示资源与进度栏（3、52、80、4/4、13/15）。\n4. 精简 uncertain，将“安全道路的具体方向”等剧情脑补项替换为界面事实边界（如右上角各图标名称未标注、点击继续后的跳转画面无法仅凭单帧确认）。"
+}

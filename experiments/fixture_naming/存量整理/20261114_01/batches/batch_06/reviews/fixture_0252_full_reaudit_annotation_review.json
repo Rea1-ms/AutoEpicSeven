@@ -1,0 +1,28 @@
+{
+  "fixture": "fixture_0252",
+  "reviewer": "/root/batch06_reaudit_0252",
+  "reviewed_at_utc": "2026-11-17T03:45:36.9132210Z",
+  "files": {
+    "image": "inputs/fixture_0252.png",
+    "copy": "batches/batch_06/workers/fixture_0252/equipment_reroll_scores_26_30_hp8_speed_locked_01.png",
+    "proposal": "batches/batch_06/workers/fixture_0252/revision_01.json",
+    "annotation": "batches/batch_06/workers/fixture_0252/equipment_reroll_scores_26_30_hp8_speed_locked_01.json",
+    "author_record": "batches/batch_06/workers/fixture_0252/annotation_01_record.json",
+    "prior_review": "batches/batch_06/reviews/fixture_0252_full_reaudit_review.json"
+  },
+  "sha256": {
+    "image": "1b58aad6133e26ed5448059bd8cd0881873b5f98787bac42454d7568528171a7",
+    "copy": "1b58aad6133e26ed5448059bd8cd0881873b5f98787bac42454d7568528171a7",
+    "proposal": "be26c28409ce609671d23e8257ae0f308b883e081046100c4fdf30b26c70ad66",
+    "annotation": "d9bfc7f18c632ba6625419bce088e5374bf993996df8128e43c128854e67d19b",
+    "author_record": "f986b0606e124c21f7c72762d50559eccf3dbc2a1c79723c5e2fbbd61f77ceb7",
+    "prior_review": "9029af2a61edcd28227f6d6f38a081533b65c7ad143d4ebd99d24c9b2bd97f69"
+  },
+  "result": "accept_pair",
+  "findings": [
+    "原图与同名图片字节校验一致。",
+    "结构化标注六项字段与当前修订稿一致，建议名称与图片同名；图片和稿件校验字段及作者记录均经核对。",
+    "来源、服务器、语言、采集时间为空，复核状态为待定；正式来源与元数据需由协调者核实。"
+  ],
+  "limitations": "本项只复核当前稿的新增图文配对，历史作者身份、修订流程和整批验收仍需单独核实。"
+}

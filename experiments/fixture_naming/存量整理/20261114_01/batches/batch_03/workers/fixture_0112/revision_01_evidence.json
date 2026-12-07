@@ -1,0 +1,11 @@
+{
+  "sample_id": "fixture_0112",
+  "revision_author_agent": "/root/author_0112",
+  "source_image_sha256": "6e59788e3f3c10364342055e97fb5b9aee5eee5769e0a0adaa08082d0a7d205f",
+  "previous_proposal_sha256": "1c7f633bd68722f834c8098e3ac4f1474fb23e1ef2b00dce844e5d17a939c5b5",
+  "revision_sha256": "d30a5416d441c1ccb299c354e9a174dea47d275393603370c298142a14e24a81",
+  "review_path": "batches/batch_03/reviews/review_root_author_0111_fixture_0112.json",
+  "review_sha256": "01e631e05894be904322aa6ce06f9cb99822044f373b63079c58f7e502b893f2",
+  "change": "对照图片和互审意见，在建议名称中补充问号节点发光状态。",
+  "status": "待原复核者复核"
+}

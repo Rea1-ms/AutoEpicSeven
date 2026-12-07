@@ -1,0 +1,16 @@
+{
+  "sample_id": "sample_10",
+  "proposed_name": "comet_temple_hero_revive_no_hero_selected_needs_revive_01.png",
+  "description_zh": "复活英雄界面有一名标记需要复活的英雄，左侧提示无选择的英雄。",
+  "visible_facts": [
+    "标题为复活英雄",
+    "一名英雄卡片显示需要复活",
+    "左侧显示无选择的英雄",
+    "右下角复活英雄按钮呈灰暗"
+  ],
+  "uncertain": [
+    "角色名称未显示",
+    "灰暗按钮的实际可用性"
+  ],
+  "confidence": 0.97
+}

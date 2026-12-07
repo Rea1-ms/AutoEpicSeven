@@ -1,0 +1,23 @@
+{
+  "sample_id": "fixture_0169",
+  "reviewer_agent": "/root/batch04_independent_reconcile",
+  "reviewed_proposal": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_04/workers/fixture_0169/proposal.json",
+  "reviewed_proposal_sha256": "a15001364db0408f7ea5c4d074fec4b10981c16c545e2a6d5782ea1b7edb5f92",
+  "independent_observations": [
+    "外围区域地图右侧一般战斗详情；两敌人头像均60；一奖励图标、进入按钮；选中下方交叉剑，左上问号蓝圈；英雄3战利品1"
+  ],
+  "scores": {
+    "visible_accuracy": 3,
+    "evidence_boundary": 3,
+    "name_specificity": 2,
+    "total": 8,
+    "max": 12
+  },
+  "issues": [
+    "说明将次元探索误写维度探索。"
+  ],
+  "suggested_changes": [
+    "description_zh：将维度探索改为次元探索。"
+  ],
+  "decision": "revise"
+}

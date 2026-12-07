@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0391",
+  "reviewer_agent": "/root/batch_08_remed_rev_0391",
+  "reviewer": "/root/batch_08_remed_rev_0391",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T12:52:28Z",
+  "observation_path": "observation_remed_0391.json",
+  "observation_sha256": "53dff05bd23fc672633904461c6c8a61d4758985f47139d38548af01f5869cd6",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "75c0bc3f1db6f344666039905c505ef7c2ecb9dfc0964d57b1335bb9fd49e91e",
+  "proposal_sha256": "75c0bc3f1db6f344666039905c505ef7c2ecb9dfc0964d57b1335bb9fd49e91e",
+  "source_image_sha256": "d90a751b4ad8e679a676e912b073b4ce721eca3babaf66f4a811b69e68862ae2",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "盲视观察文件 observation_remed_0391.json 内容与 Phase 1 观察结果逐字一致，且 source_image_sha256 (d90a751b4ad8e679a676e912b073b4ce721eca3babaf66f4a811b69e68862ae2) 与 proposal.json 完全匹配。",
+    "业务与页面：proposed_name 中的 e7wc_support_tasks 与 description_zh、visible_facts 准确对应画面中的“E7WC应援任务”页面及左侧选中项“应援任务”。",
+    "文件名关键状态：weekly_ticket_days_zero 准确提炼了画面中可见三条“【每周】应援券持有天数”进度均为 0（0/1、0/3、0/5）的核心状态。",
+    "事实边界：proposal.json 仅陈述画面可见信息（标题、选中项、0/1、0/3、0/5 进度、锁形标记、立即前往按钮及数量 10/2），未臆测奖励道具名称、锁图标机制或被截断/遮挡内容，uncertain 边界声明合理。",
+    "文件及标注对应：sample_id (fixture_0391)、source_image_sha256、proposed_name、description_zh 与 visible_facts 之间一致且与目标截图严格对应。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

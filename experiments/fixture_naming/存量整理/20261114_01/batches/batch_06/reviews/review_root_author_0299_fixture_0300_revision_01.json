@@ -1,0 +1,13 @@
+{
+  "sample_id": "fixture_0300",
+  "reviewer_agent": "/root/author_0299",
+  "author_agent": "/root/author_0300",
+  "image_sha256": "30b4be9d6121d4a9281350085f42dc8566d98a262c8de3480aab1f9ec1df8464",
+  "proposal_sha256": "8c7db91d61b435132bc4f71eac07bb39b045706f20b7691833e59bbc3be4706c",
+  "independent_observation_path": "observation_root_author_0299_fixture_0300.json",
+  "independent_observation_sha256": "64a9396c05970a294946ff453584c2f40f77c8d1da8f11b0c36e0f9171302a22",
+  "previous_review_path": "review_root_author_0299_fixture_0300.json",
+  "previous_review_sha256": "14c77189b68bb2f5dcfa8948253cd9e745ccb34121a20dd5d1c120aab418d221",
+  "decision": "accept",
+  "conclusion": "已对照图片复核，名称和事实改为白色菱形图案，含义列为未知；原问题关闭。"
+}

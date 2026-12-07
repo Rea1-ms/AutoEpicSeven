@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0199",
+  "reviewer_agent": "/root/batch_04_remed_rev_0199",
+  "reviewer": "/root/batch_04_remed_rev_0199",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T04:49:58Z",
+  "observation_path": "observation_remed_0199.json",
+  "observation_sha256": "9b240f81aa3c5190d3b9bbcafc0941e68e086298457b3d7ad7cf13fa3d4b3a2b",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_02.json",
+  "reviewed_proposal_sha256": "6c70430e0f8e34eba25d01698a1aa9c3ec5452e46e6ac11820076c758cdfde93",
+  "proposal_sha256": "6c70430e0f8e34eba25d01698a1aa9c3ec5452e46e6ac11820076c758cdfde93",
+  "source_image_sha256": "eb253ce4c3ae3cb87adcbe3f93df9e6a7dc96ece441ae6b88e479d097566129e",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "盲看记录核对一致：observation_remed_0199.json 中的 observation、visible_facts、uncertain 与阶段 1 输出完全逐字一致，image_sha256（eb253ce4c3ae3cb87adcbe3f93df9e6a7dc96ece441ae6b88e479d097566129e）亦一致。",
+    "业务与页面：proposed_name（dimensional_exploration_recruitment_six_hero_cards_unselected_02.png）与 description_zh（次元探索招募英雄列表，显示六张英雄卡片，左侧显示无选择的英雄。）准确对应左上角标题“招募英雄”及次元探索玩法界面。",
+    "文件名关键状态：文件名完整表达了业务模块（dimensional_exploration）、页面（recruitment）、核心视觉数量（six_hero_cards）及未选中状态（unselected），与画面中6张英雄卡片、左侧“无选择的英雄。”状态高度吻合。",
+    "事实边界：description_zh 与 visible_facts 整体克制准确，未对英雄是否已招募、绿色横条含义等画面未明示信息做过度推断，且在 uncertain 中明确声明了边界（仅“等级数字”对三角形+数字1/3的称呼略有语义化、引号内略去句末句号，属非阻塞细节）。",
+    "文件及标注对应：sample_id（fixture_0199）与 source_image_sha256 与原图及盲看记录完全一致，文件名、中文描述、可见事实与不确定项彼此自洽且与截图内容一一对应。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

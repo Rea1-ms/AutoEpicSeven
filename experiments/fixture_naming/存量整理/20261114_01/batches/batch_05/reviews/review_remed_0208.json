@@ -1,0 +1,30 @@
+{
+  "sample_id": "fixture_0208",
+  "reviewer_agent": "/root/batch_05_remed_rev_0208",
+  "reviewer": "/root/batch_05_remed_rev_0208",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T13:32:46Z",
+  "observation_path": "observation_remed_0208.json",
+  "observation_sha256": "b6061364e3fac0e3583bae8d414f531f5ff17ad11f33d52b08d7c553f00b3081",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_02.json",
+  "reviewed_proposal_sha256": "6197b54ba03517a923ce4f2649612cbfe2ddff9452e9309292815a3baae98305",
+  "proposal_sha256": "6197b54ba03517a923ce4f2649612cbfe2ddff9452e9309292815a3baae98305",
+  "source_image_sha256": "6d394e0fd7edd7bf183edda568459dbbbf093a34b8fb08badfd39e2a3b4c8be8",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "盲看观察核对：已读取 observation_remed_0208.json，其 observation、visible_facts 与 uncertain 字段与本人在 Phase 1 提交的盲看观察逐字一致，且 source_image_sha256（6d394e0fd7edd7bf183edda568459dbbbf093a34b8fb08badfd39e2a3b4c8be8）与 revision_02.json 完全一致。",
+    "[业务与页面] description_zh 准确点出了画面标题“彗星神殿：外围区域”及宝箱/选项交互场景，但 proposed_name 使用了“dimensional_exploration”作为业务前缀，画面中并无“次元探索/dimensional exploration”字样，且该前缀在 description_zh、visible_facts 与 uncertain 中均未提及或说明依据。",
+    "[文件名关键状态] proposed_name（dimensional_exploration_reward_choice_recruit_or_loot_01.png）体现了核心选项“招募英雄”与“获得战利品”，但“recruit_or_loot”中的“or”隐含二选一的互斥逻辑，单帧静态画面无法确认两个选项是二选一还是可依次执行。",
+    "[事实边界] visible_facts 存在多处表述不严谨或遗漏：1）未记录左上角明确可见的页面标题“彗星神殿：外围区域”；2）“画面中央显示三名英雄和一个关闭的宝箱”位置描述不够准确（3名角色位于石台左侧，仅关闭的宝箱位于中央偏下）；3）“左下显示底部可见圆形标记数字3、战利品1、英雄3，顶部显示3/3和10/14”存在明显语病（“左下显示底部可见”），且顶部状态栏漏记了“2”“21”“148”等可见数值；4）uncertain 未覆盖玩法/模式名称不可见及选项是否互斥的不确定项，confidence 给出 0.97 偏高。",
+    "[文件及标注对应] sample_id（fixture_0208）与 source_image_sha256 均与原图及观察文件严格对应，但 proposed_name 的业务前缀（dimensional_exploration）与 description_zh（彗星神殿外围区域）及 visible_facts 之间缺乏清晰映射。"
+  ],
+  "issues": [
+    "业务前缀缺乏画面依据且与标注脱节：proposed_name 中的“dimensional_exploration”在图中不可见，也未在 description_zh、visible_facts 或 uncertain 中体现对应关系。",
+    "文件名隐含未经证实的互斥关系：“recruit_or_loot”中的“or”超出了单帧可见事实（无法仅凭静态图确认是二选一），且未在 uncertain 中说明。",
+    "visible_facts 存在语病、位置偏差与关键可见文字遗漏：“左下显示底部可见……”表述不通顺；3名角色实际位于石台左侧而非画面中央；漏记了左上角标题“彗星神殿：外围区域”及右上角其余可见数值（2、21、148）。",
+    "uncertain 过于简略且 confidence（0.97）偏高：未记录模式正式名称不可见、右侧选项是否互斥以及右上角/左下角无标签图标含义不明等客观不确定项。"
+  ],
+  "suggested_changes": "1. 核实并统一业务前缀与标注对应关系：若项目规范确实将“彗星神殿：外围区域”所属玩法定名为 dimensional_exploration，请在 description_zh 或备注/uncertain 中明确与“彗星神殿：外围区域”的对应关系（否则建议改用与可见标题或规范一致的业务前缀）；同时将文件名中的“recruit_or_loot”调整为不预设互斥语义的表述（如“recruit_and_loot”或“recruit_loot_options”），或在 uncertain 中明确说明无法从单帧确认是否互斥。\n2. 修正 visible_facts：补充左上角可见标题“彗星神殿：外围区域”；将角色位置修正为“石台左侧站立3名角色，中央偏下放置1个关闭的蓝金色宝箱”；修正“左下显示底部可见……”语病为“左下角显示圆形数字3、战利品1、英雄3”，并补全右上角可见数值（2、21、148、3/3、10/14）。\n3. 完善 uncertain 并酌情下调 confidence：补充画面未标注玩法正式名称、无法仅凭单帧确认两个选项是否互斥，以及无文字标签图标的具体系统名称不可仅凭本图确认。"
+}

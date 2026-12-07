@@ -1,0 +1,27 @@
+{
+  "sample_id": "fixture_0294",
+  "reviewer_agent": "/root/spot_batch_06_20261206_0294_09",
+  "reviewer": "/root/spot_batch_06_20261206_0294_09",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T00:41:43Z",
+  "observation_path": "observation_spot_20261206_0294_09.json",
+  "observation_sha256": "72f8cdfc9be372bca0df0a3379a233456ce61b33c6f0e999befd2fd9150f7935",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "933166d9f9499634fd781adf39d6be090e87e700dbed08c1ae3dd1666d0574c0",
+  "proposal_sha256": "933166d9f9499634fd781adf39d6be090e87e700dbed08c1ae3dd1666d0574c0",
+  "source_image_sha256": "0b253d793c7d909d80fe00f95a6de5478e0ac49daaeef8a8496aa4899069e886",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "观察核对：已逐字核对 observation_spot_20261206_0294_09.json，与第一阶段盲看观察结果完全一致，且 source_image_sha256 与提案文件一致（0b253d793c7d909d80fe00f95a6de5478e0ac49daaeef8a8496aa4899069e886）。",
+    "业务与页面：提案准确识别了“事件”下“与小春收集抽奖券”活动页面及核心任务列表布局，中文描述准确。",
+    "文件名关键状态：proposed_name 中的 event、ticket_collection、daily_arena_5of5、claim_visible 准确反映了当前页面的核心可测试状态（每日畅玩竞技场 5/5 且显示“领取”按钮）。",
+    "事实边界：description_zh、visible_facts 与 uncertain 整体克制且贴合可见画面（如未臆测绿色叶片道具名，未推测点击领取后的结果）；但 proposed_name 中将中文“小春”转写为日文读音 koharu，画面中并未出现该英文/日文译名，属于超出可见事实边界的译名臆测。",
+    "文件及标注对应：sample_id（fixture_0294）、source_image_sha256 与画面内容、描述和可见事实一一对应，无错配。"
+  ],
+  "issues": [
+    "[事实边界 / 业务与页面] proposed_name 使用了 \"koharu\" 指代画面中的“小春”，但截图中仅出现中文“小春”，没有任何英文或日文名依据；直接臆测日文读音 koharu 超出事实边界，且存在与角色官方英文译名不符的风险。"
+  ],
+  "suggested_changes": "将 proposed_name 中的 \"koharu\" 修改为忠实于画面可见中文的拼音 \"xiaochun\"（例如改为 event_xiaochun_ticket_collection_daily_arena_5of5_claim_visible_01.png），或省略未确认的角色外文译名；其余 description_zh、visible_facts 与 uncertain 内容可保持不变（可选补充第5条底部截断任务“【赛季】与小春在竞技场胜利5次 (0/5)”作为可见事实，但不作强制要求）。"
+}

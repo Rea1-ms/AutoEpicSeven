@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0310",
+  "reviewer_agent": "/root/batch_07_remed_rev_0310",
+  "reviewer": "/root/batch_07_remed_rev_0310",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T11:56:32Z",
+  "observation_path": "observation_remed_0310.json",
+  "observation_sha256": "a6d2a10b3c16731bed520e756b3c1cbb06e3825f9d4fac001df7a0959946729d",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal_revision_01.json",
+  "reviewed_proposal_sha256": "55fa45c50fbaa987689664ccd36b3231ba81fe299058427278e8f90577ef327e",
+  "proposal_sha256": "55fa45c50fbaa987689664ccd36b3231ba81fe299058427278e8f90577ef327e",
+  "source_image_sha256": "ba6f3e4b901ae18c655644b182ce0831db2d107540befa106fb3d02a969a6468",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "盲观记录核对：observation_remed_0310.json 中的 observation、visible_facts、uncertain 与 Phase 1 盲观输出逐字一致，image_sha256 / source_image_sha256 与提案文件中的 source_image_sha256（ba6f3e4b901ae18c655644b182ce0831db2d107540befa106fb3d02a969a6468）完全匹配。",
+    "业务与页面：准确识别为“欧勒毕斯指南（orbis_guide）”下的“三姐妹日记（three_sisters_diary）”页面。",
+    "文件名关键状态：存在关键状态遗漏。画面最显著的可见状态有两处——顶部点数 160、0-100 进度条全满且全部 6 个里程碑宝箱左上角带橙红点，以及下方可见每日任务右侧均显示灰色对勾。当前文件名 orbis_guide_three_sisters_diary_visible_daily_tasks_progress_full_01.png 完全遗漏了顶部宝箱红/橙点状态，且仅写 progress_full 也未体现可见任务右侧的对勾状态。",
+    "事实边界：控制良好，未对可视区域外的任务状态、服务器或对勾是否等同于已领奖做过度推断。",
+    "文件及标注对应：sample_id 与 source_image_sha256 对应正确；但 description_zh 完全未提及顶部 160 点数、满格进度条及 6 个带橙点宝箱，visible_facts 中“多个宝箱旁有橙点”表述偏模糊（实际为全部 6 个宝箱均带橙点），“页面上方另有一条任务”表述易与顶部进度条混淆（实为任务列表顶部被截断条目）。"
+  ],
+  "issues": [
+    "【文件名关键状态】proposed_name 遗漏了画面顶部“进度条满格且全部 6 个宝箱带橙点”这一核心状态，且未体现可见每日任务右侧带对勾的状态，仅写 visible_daily_tasks_progress_full 区分度不足。",
+    "【文件及标注对应】description_zh 未覆盖顶部点数 160、满格进度条及 6 个带橙点宝箱；visible_facts 中“多个宝箱旁有橙点”不够精确，“页面上方”指代不够清晰（应为“任务列表顶部”）。"
+  ],
+  "suggested_changes": "1. 调整 proposed_name，体现顶部宝箱带提示点与可见每日任务带对勾这两个关键可见状态（保持事实边界，不推断不可见区域），例如：orbis_guide_three_sisters_diary_chests_dot_visible_tasks_checked_01.png。\n2. 补充 description_zh，同时涵盖顶部进度条已满（点数 160）且 6 个宝箱均带橙色提示点，以及下方可见每日任务进度满格且右侧显示对勾。\n3. 微调 visible_facts：将“多个宝箱旁有橙点”明确为“10、20、30、50、80、100 六个未开启宝箱左上角均带有橙色提示点，进度条呈绿色填满”；将“页面上方另有一条任务”改为“任务列表顶部另有一条被截断的任务，可见进度 1/1 与点数 25”。"
+}

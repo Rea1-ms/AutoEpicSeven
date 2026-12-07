@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0606",
+  "reviewer_agent": "/root/spot_batch_13_0606_09_r2",
+  "reviewer": "/root/spot_batch_13_0606_09_r2",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T11:38:41Z",
+  "observation_path": "observation_spot_0606_09_r2.json",
+  "observation_sha256": "74836d6ef27599695768b38887ea1fa2774bd16c47251f9a74c306c8d1a56ad7",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "53a8d7cef0830c8cc646abf3528f08c6291f49b9bbee0cc47b90f7a4af4c33b0",
+  "proposal_sha256": "53a8d7cef0830c8cc646abf3528f08c6291f49b9bbee0cc47b90f7a4af4c33b0",
+  "source_image_sha256": "363ba245f41c469fb1bae3e00d29748f69fea83f947c6941ed4b93eab83ce3f1",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "盲观察记录 observation_spot_0606_09_r2.json 与 Phase 1 输出完全逐字一致。",
+    "业务与页面：准确判定为简体中文版主大厅界面，无弹窗遮挡，采用暗红黑发光球体与星云风格背景。",
+    "文件名关键状态：lobby_main_illustration_bg_idle_01.png 准确体现主大厅页面、插画风格背景变体与无弹窗空闲状态，无过度推测。",
+    "事实边界：描述严格基于单帧可见内容，未臆测自定义背景出处、左下角黑色遮挡内容、右下角无字横幅活动名及未标文字图标的具体功能，均妥善放入 uncertain。",
+    "文件及标注对应：sample_id（fixture_0606）与 source_image_sha256（363ba245f41c469fb1bae3e00d29748f69fea83f947c6941ed4b93eab83ce3f1）与原图及观察记录完全一致；轻微遗漏（非错误、不影响通过）：光辉里程碑、史诗通行券、活动及战斗处亦可见橙点角标，提案未逐一提及，但未做相反断言。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

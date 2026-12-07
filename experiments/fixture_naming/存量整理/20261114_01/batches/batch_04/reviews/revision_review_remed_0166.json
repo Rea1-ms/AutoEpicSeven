@@ -1,0 +1,30 @@
+{
+  "sample_id": "fixture_0166",
+  "reviewer_agent": "/root/batch_04_remed_rev_0166",
+  "reviewer": "/root/batch_04_remed_rev_0166",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T02:56:19Z",
+  "observation_path": "observation_remed_0166.json",
+  "observation_sha256": "508b149c42f5d8385958170757b1835ced878f25e9180c6f4f646b7b371b5762",
+  "observation_confirmed": true,
+  "previous_review_path": "review_remed_0166.json",
+  "previous_review_sha256": "41e47b9b0d00a22c2b42174ab90f64491f65219ed36f47688e6b7538f8f0befb",
+  "reviewed_file": "revision_02.json",
+  "reviewed_revision_sha256": "c08e7d60e129e3e82ab542a4f88e758646e04da95df0a86e4363a703128784a4",
+  "proposal_sha256": "c08e7d60e129e3e82ab542a4f88e758646e04da95df0a86e4363a703128784a4",
+  "source_image_sha256": "cd4cf973e51516868352d48a5f4b5c2a560d519e15b9c904c675c203585a4212",
+  "verdict": "accept",
+  "decision": "accept",
+  "issue_closed": true,
+  "issue_status": "closed",
+  "findings": [
+    "All 4 issues from review_remed_0166.json have been cleanly resolved in revision_02.json.",
+    "proposed_name was updated to \"comet_temple_outer_map_first_battle_node_01.png\", aligning with the visible area title \"彗星神殿：外围区域\" and accurately capturing the key visual state (the single highlighted leftmost crossed-swords node on the branching map).",
+    "Unverified mode naming (\"dimensional_exploration\" / \"维度探索\") was removed, the missing mode prefix is explicitly documented in uncertain, and confidence was appropriately calibrated to \"medium\".",
+    "visible_facts now strictly reports visible text and icons: top-right counters (2, 21, 30, 3/3, 10/10, bag icon), dimmed downstream nodes (crossed-swords, \"?\", campfire), and the unlabeled bottom-left circular \"1\" badge.",
+    "description_zh and uncertain are fully consistent, avoiding unsupported claims about node selection state.",
+    "File correspondence and lineage hashes (sample_id fixture_0166, source_image_sha256, previous_proposal_sha256) match accurately."
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

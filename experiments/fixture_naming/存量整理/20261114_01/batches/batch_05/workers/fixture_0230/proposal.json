@@ -1,0 +1,19 @@
+{
+  "sample_id": "fixture_0230",
+  "proposed_name": "comet_temple_central_area_shop_leave_with_purchasable_items_confirmation_01.png",
+  "description_zh": "彗星神殿中心区域的商店显示离开确认，提示尚有可购买商品。",
+  "visible_facts": [
+    "页面标题为彗星神殿：中心区域。",
+    "提示文字为“尚有可购买的商品。是否仍要离开商店？”",
+    "提示框显示取消和确认按钮。",
+    "背景可见商店商品列表，部分商品显示购买完毕。",
+    "底部显示战利品9、英雄5。"
+  ],
+  "uncertain": [
+    "确认或取消后的画面及后续操作结果。"
+  ],
+  "confidence": 0.98,
+  "author_agent": "/root/author_0230",
+  "source_image_sha256": "68a92af76a69b374e044d03693e652fc5f42799eb5d2edd6db70832b70147a39",
+  "status": "待互审"
+}

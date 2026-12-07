@@ -1,0 +1,18 @@
+{
+  "fixture": "fixture_0374",
+  "reviewer": "/root/batch08_reaudit_0374",
+  "author": "/root/author_0374",
+  "reviewed_at_utc": "2026-11-16T19:10:36.7374396Z",
+  "image_sha256": "1dbb42466b590ae3c35ebadaf0ce49bae6263c588f3d46478c5ab7934caa8b96",
+  "observation_file": "fixture_0374_full_reaudit_observation.json",
+  "observation_sha256": "63a85c47bc73eaebe1e127f96043573a12e5f85227776bd6435e76a30a21bdf6",
+  "issue_file": "fixture_0374_full_reaudit_review.json",
+  "issue_sha256": "684b2e86ac311e2f345730e7ccad238b1c2460ffac2f26ebc4f5a0d096762bc2",
+  "proposal_file": "batches/batch_08/workers/fixture_0374/proposal_revision_01.json",
+  "proposal_sha256": "042ec4fb097bc5f537b9c14dd90397abb50b39aecab870b2eec19b7c26d83708",
+  "copied_image_sha256": "1dbb42466b590ae3c35ebadaf0ce49bae6263c588f3d46478c5ab7934caa8b96",
+  "annotation_sha256": "042ec4fb097bc5f537b9c14dd90397abb50b39aecab870b2eec19b7c26d83708",
+  "result": "accept",
+  "conclusion": "修订的对白为“保护……老大……”，与原图和先前独立观察一致；文件名同步更正，图片及标注副本校验一致。",
+  "note": "提出问题的整批重审者复核，不替代原互审者对修订的复核。"
+}

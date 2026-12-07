@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0565",
+  "reviewer_agent": "/root/batch_12_wf_author_0564",
+  "reviewer": "/root/batch_12_wf_author_0564",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-05T17:11:26Z",
+  "observation_path": "observation_ring_0565_by_0564.json",
+  "observation_sha256": "18cb30457394d50de4b12d027582ec172cdf5c73b1ce84197be5443f5236f123",
+  "observation_confirmed": true,
+  "previous_review_path": "review_ring_0565_by_0564.json",
+  "previous_review_sha256": "21dc5b323e3397de2bae49dcd4cc8264502fc087c957db6b8d7fb443a4b68208",
+  "reviewed_file": "revision_01.json",
+  "reviewed_revision_sha256": "0a7561a15eec6fcc0ca9341ffef06d6e333a3a9b77bb7b541bdb1d337471f143",
+  "proposal_sha256": "0a7561a15eec6fcc0ca9341ffef06d6e333a3a9b77bb7b541bdb1d337471f143",
+  "source_image_sha256": "d7e9c7b53c15e262eee003506033cf8b89e6a9cfdac59688207059e7e481c7fb",
+  "verdict": "accept",
+  "decision": "accept",
+  "issue_closed": true,
+  "issue_status": "closed",
+  "findings": [
+    "已复核 revision_01.json，所有先前提出的问题均已准确修复并闭环。",
+    "事实边界已严格收紧：description_zh 已删除“当前位于挑战模式”的推断，改为客观描述“底部右侧可见带双向循环箭头的蓝色‘挑战模式’按钮”，并在 uncertain 中明确列出该切换按钮文字可能表示当前模式或目标模式的单帧歧义。",
+    "文件名关键状态合理且规范：proposed_name 已调整为 brawl_lobby_challenge_mode_btn_no_battle_free_entry_01.png，准确反映业务、页面与可见关键状态且不超出单帧事实边界。",
+    "文件及标注对应一致：sample_id 为 fixture_0565，source_image_sha256（d7e9c7b53c15e262eee003506033cf8b89e6a9cfdac59688207059e7e481c7fb）与盲审观测记录一致，previous_proposal_sha256 与 prior_review_sha256 亦对应无误。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

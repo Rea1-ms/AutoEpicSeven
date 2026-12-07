@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0353",
+  "reviewer_agent": "/root/batch08_reaudit_0353",
+  "author_agent": "/root/author_0353",
+  "prior_peer_reviewer": "/root/author_0352",
+  "image_path": "inputs/fixture_0353.png",
+  "image_sha256": "e69eca00551eeed2693358c47ebe3ee5920548aa12746936283fcaca5ad4703c",
+  "observation_path": "batches/batch_08/reviews/fixture_0353_full_reaudit_observation.json",
+  "observation_sha256": "699777c7507cb89e4a0d345fbc26583a3f97910116a05a2e4b26a4c43409d637",
+  "reviewed_proposal_path": "batches/batch_08/workers/fixture_0353/proposal_revision_01.json",
+  "reviewed_proposal_sha256": "5c5fd895962926765c4031a9e327a2c5afb42f45f4405dbf5d149584ff79406c",
+  "annotation_path": "batches/batch_08/workers/fixture_0353/unknown_screen_red_curtain_parted_center_01.json",
+  "annotation_sha256": "5c5fd895962926765c4031a9e327a2c5afb42f45f4405dbf5d149584ff79406c",
+  "image_copy_path": "batches/batch_08/workers/fixture_0353/unknown_screen_red_curtain_parted_center_01.png",
+  "image_copy_sha256": "e69eca00551eeed2693358c47ebe3ee5920548aa12746936283fcaca5ad4703c",
+  "verdict": "accept",
+  "findings": [
+    "画面、幕布、中央深红色区域及两个图标的描述有可见依据；具体页面及幕布变化保持未知。",
+    "原图和同名图片校验值一致；同名标注与当前稿内容一致。"
+  ],
+  "checks": {
+    "source_image_hash_matches_proposal": true,
+    "image_copy_matches": true,
+    "annotation_matches_proposal": true,
+    "independent_identity": true
+  },
+  "reviewed_at": "2026-11-16T18:11:22.046Z"
+}

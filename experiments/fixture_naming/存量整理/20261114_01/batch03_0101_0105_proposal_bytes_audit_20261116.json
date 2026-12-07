@@ -1,0 +1,150 @@
+{
+  "scope": "第3批0101–0105首稿历史字节核验",
+  "results": [
+    {
+      "sample_id": "fixture_0101",
+      "current_sha256": "2078c07f32c708ea1c6ec11274fe641ffb4c9c6db9ef669b5287ec220a463b74",
+      "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T00-16-05-01a1dad8-3721-74b0-b3ae-eaccca946fe9.jsonl",
+      "session_sha256": "facc13274ab108bf34954f3b9d4962b5a657ca58ccfb839e9d8d2a69483e167f",
+      "command_line": 62,
+      "method": "从命令字符串提取单引号块，按块内换行和 Set-Content 追加末尾换行重建不同候选；未执行旧命令。",
+      "candidates": [
+        {
+          "newline": "CRLF",
+          "sha256": "1fa5ede14bfb0522992d48d5444db117239dc2b2d2c63459d70aef2f92952329",
+          "byte_equal": false
+        },
+        {
+          "newline": "LF",
+          "sha256": "317e34d418acaec57f0031e91473c7bae34905c33dad688b56f51c4961a76132",
+          "byte_equal": false
+        },
+        {
+          "newline": "内部 LF，末尾 CRLF",
+          "sha256": "2078c07f32c708ea1c6ec11274fe641ffb4c9c6db9ef669b5287ec220a463b74",
+          "byte_equal": true
+        }
+      ],
+      "byte_equal": true,
+      "limitation": "匹配意味着所述候选字节一致，不证明文件此后未被相同内容改写。"
+    },
+    {
+      "sample_id": "fixture_0102",
+      "current_sha256": "ed311eee37859f9f682aea2f2508c27521e3f1809ddd922ad17a73079b4c20d2",
+      "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T00-20-08-01a1dadb-ec92-7e31-ab69-092c538b325f.jsonl",
+      "session_sha256": "5e27e59c1557f4e0874939c309660fdf368fe4964fc8df85db882ccd8c9f9d5d",
+      "command_line": 53,
+      "method": "命令执行完成输出包含 Get-Content -Raw 结果；仅比较输出去除末尾零至四个字符的候选，输出层换行可能不等于原文件字节。",
+      "candidates": [
+        {
+          "trimmed_characters": 0,
+          "sha256": "05c1fc1131ce90122da8529a11cae11dc2850dc6f9e78b62caa5bb55b1065155",
+          "byte_equal": false
+        },
+        {
+          "trimmed_characters": 1,
+          "sha256": "e9967d810d1ba936a86f799ae95e32b41fc3a75af41e9f47d37c681899d99c81",
+          "byte_equal": false
+        },
+        {
+          "trimmed_characters": 2,
+          "sha256": "ed311eee37859f9f682aea2f2508c27521e3f1809ddd922ad17a73079b4c20d2",
+          "byte_equal": true
+        },
+        {
+          "trimmed_characters": 3,
+          "sha256": "29819639d74005706af99ede470b04bd05db3b8d7f25bcd955dfd2c311f2f53d",
+          "byte_equal": false
+        },
+        {
+          "trimmed_characters": 4,
+          "sha256": "026eabfcdfe5c88dbd2b3ccd0b0e22d8589645a44e3aef593b62f15c31c4c1cf",
+          "byte_equal": false
+        }
+      ],
+      "byte_equal": true,
+      "limitation": "输出显示匹配只支持字节对照，不能证明没有后续相同内容改写。"
+    },
+    {
+      "sample_id": "fixture_0103",
+      "current_sha256": "d3142da4ea58fcfacd7002b39d7f043d3e631aea0f529cc0bd21ded7a786a25b",
+      "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T00-21-33-01a1dadd-3780-71e0-b7d7-cb3ae91d7cf8.jsonl",
+      "session_sha256": "7959d822a5b4f929ad67a8ff535e7a77b8a983a29ef431f312539ca9852a2649",
+      "command_line": 76,
+      "method": "从命令字符串提取单引号块，按块内换行和 Set-Content 追加末尾换行重建不同候选；未执行旧命令。",
+      "candidates": [
+        {
+          "newline": "CRLF",
+          "sha256": "39d64dc6367ff32d306f484fe28ad69854ea8320c9084cd28579e5412c400dd1",
+          "byte_equal": false
+        },
+        {
+          "newline": "LF",
+          "sha256": "755a8b2bbeed9cdcdfb57975a8e7368883fdf503e611216dcf0c4a8fe033f746",
+          "byte_equal": false
+        },
+        {
+          "newline": "内部 LF，末尾 CRLF",
+          "sha256": "d3142da4ea58fcfacd7002b39d7f043d3e631aea0f529cc0bd21ded7a786a25b",
+          "byte_equal": true
+        }
+      ],
+      "byte_equal": true,
+      "limitation": "匹配意味着所述候选字节一致，不证明文件此后未被相同内容改写。"
+    },
+    {
+      "sample_id": "fixture_0104",
+      "current_sha256": "84675362e002b47576446a960c21baea7793ff11d43096498aa3dc944a78cb88",
+      "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T00-24-38-01a1dae0-08e8-7133-a196-1b456b84c1d4.jsonl",
+      "session_sha256": "385735abb62d5cd66a3fd5ae6349f60e4315474adb560b9e7c5c98ccec8fbdf3",
+      "command_line": 67,
+      "method": "从命令字符串提取单引号块，按块内换行和 Set-Content 追加末尾换行重建不同候选；未执行旧命令。",
+      "candidates": [
+        {
+          "newline": "CRLF",
+          "sha256": "93352e8d3eb13d8c6d22f760cdbfb6dedf26f594ee7c25e07b571818e1a35a65",
+          "byte_equal": false
+        },
+        {
+          "newline": "LF",
+          "sha256": "708fc1ef17108fc0920f79b283162728a845ef3962a3056e4f0b4a89b8d57bbf",
+          "byte_equal": false
+        },
+        {
+          "newline": "内部 LF，末尾 CRLF",
+          "sha256": "84675362e002b47576446a960c21baea7793ff11d43096498aa3dc944a78cb88",
+          "byte_equal": true
+        }
+      ],
+      "byte_equal": true,
+      "limitation": "匹配意味着所述候选字节一致，不证明文件此后未被相同内容改写。"
+    },
+    {
+      "sample_id": "fixture_0105",
+      "current_sha256": "62769eb792c79d749ecc39cde18ac96510650b9b9e44a862de97982158236df0",
+      "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T00-27-02-01a1dae2-3d79-7741-8ba9-f5ec0132b691.jsonl",
+      "session_sha256": "d1bf7f7b4bbe741fb0117a9c66e51528154028dd4f97e4418b73acd2a6103c61",
+      "command_line": 60,
+      "method": "从命令字符串提取单引号块，按块内换行和 Set-Content 追加末尾换行重建不同候选；未执行旧命令。",
+      "candidates": [
+        {
+          "newline": "CRLF",
+          "sha256": "50d6df7fa1433675cde2323589f5fbb60a32243c8668cc2cbd24bccf74057226",
+          "byte_equal": false
+        },
+        {
+          "newline": "LF",
+          "sha256": "6ba894acfc0b3797c0fbef6010d3f7a843de96ee592df8c4e1fa714bac27ebec",
+          "byte_equal": false
+        },
+        {
+          "newline": "内部 LF，末尾 CRLF",
+          "sha256": "62769eb792c79d749ecc39cde18ac96510650b9b9e44a862de97982158236df0",
+          "byte_equal": true
+        }
+      ],
+      "byte_equal": true,
+      "limitation": "匹配意味着所述候选字节一致，不证明文件此后未被相同内容改写。"
+    }
+  ]
+}

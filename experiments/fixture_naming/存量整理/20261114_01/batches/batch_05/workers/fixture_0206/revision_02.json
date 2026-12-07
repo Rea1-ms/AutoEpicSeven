@@ -1,0 +1,23 @@
+{
+  "sample_id": "fixture_0206",
+  "proposed_name": "dimensional_exploration_victory_level_2_recruitment_capacity_10_to_12_01.png",
+  "description_zh": "胜利背景上显示升级至2，招募额度提升10至12。",
+  "visible_facts": [
+    "画面中央显示“升级”和数字2。",
+    "背景顶部可见 VICTORY（胜利）。",
+    "招募额度提升显示10至12。",
+    "底部显示点击关闭。"
+  ],
+  "uncertain": [
+    "升级对应的具体对象。"
+  ],
+  "confidence": 0.97,
+  "author_agent": "/root/batch_05_legacy_author_0206",
+  "revision_author_agent": "/root/batch_05_fmt_normalizer_0206",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-06T13:28:33Z",
+  "source_image_sha256": "511d5258d3369cb2f3baf44e2df3ab88fcb1fb969809171df84780b2f4e95151",
+  "previous_proposal_sha256": "5ab9a7343fd01a92e0ff6342818b1a82fca77c200cb0a0996084396b356fb33f",
+  "normalization_note": "Preserved original bytes untouched; normalized UTF-8 no-BOM LF+trailing-LF and required hash/schema fields for independent content re-review.",
+  "status": "待互审"
+}

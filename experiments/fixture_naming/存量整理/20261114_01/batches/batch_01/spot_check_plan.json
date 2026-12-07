@@ -1,0 +1,159 @@
+{
+  "batch_id": "batch_01",
+  "seed": 2026111501,
+  "algorithm": "System.Random(seed) then Fisher-Yates-equivalent Sort-Object random key; first 10 unique sample IDs",
+  "candidates": 50,
+  "sample_ids": [
+    "fixture_0049",
+    "fixture_0050",
+    "fixture_0004",
+    "fixture_0005",
+    "fixture_0011",
+    "fixture_0037",
+    "fixture_0041",
+    "fixture_0018",
+    "fixture_0048",
+    "fixture_0032"
+  ],
+  "assignments": [
+    {
+      "ordinal": 1,
+      "sample_id": "fixture_0049",
+      "reviewer_agent": "/root/batch01_audit_01"
+    },
+    {
+      "ordinal": 2,
+      "sample_id": "fixture_0050",
+      "reviewer_agent": "/root/batch01_audit_02"
+    },
+    {
+      "ordinal": 3,
+      "sample_id": "fixture_0004",
+      "reviewer_agent": "/root/batch01_audit_03"
+    },
+    {
+      "ordinal": 4,
+      "sample_id": "fixture_0005",
+      "reviewer_agent": "/root/batch01_audit_04"
+    },
+    {
+      "ordinal": 5,
+      "sample_id": "fixture_0011",
+      "reviewer_agent": "/root/batch01_audit_05"
+    },
+    {
+      "ordinal": 6,
+      "sample_id": "fixture_0037",
+      "reviewer_agent": "/root/batch01_audit_06"
+    },
+    {
+      "ordinal": 7,
+      "sample_id": "fixture_0041",
+      "reviewer_agent": "/root/batch01_audit_07"
+    },
+    {
+      "ordinal": 8,
+      "sample_id": "fixture_0018",
+      "reviewer_agent": "/root/batch01_audit_08"
+    },
+    {
+      "ordinal": 9,
+      "sample_id": "fixture_0048",
+      "reviewer_agent": "/root/batch01_audit_09"
+    },
+    {
+      "ordinal": 10,
+      "sample_id": "fixture_0032",
+      "reviewer_agent": "/root/batch01_audit_10"
+    }
+  ],
+  "status": "completed_with_rechecks",
+  "created_at_utc": "2026-11-15T08:22:56.1491929Z",
+  "completed_at_utc": "2026-11-15T10:00:09.9540696Z",
+  "primary_results": [
+    {
+      "ordinal": 1,
+      "sample_id": "fixture_0049",
+      "file": "batches/batch_01/spot_checks/spot_check_01_fixture_0049.json",
+      "decision": "accept",
+      "resolved": true
+    },
+    {
+      "ordinal": 2,
+      "sample_id": "fixture_0050",
+      "file": "batches/batch_01/spot_checks/spot_check_02_fixture_0050.json",
+      "decision": "accept",
+      "resolved": true
+    },
+    {
+      "ordinal": 3,
+      "sample_id": "fixture_0004",
+      "file": "batches/batch_01/spot_checks/spot_check_03_fixture_0004.json",
+      "decision": "request_revision",
+      "resolved": false
+    },
+    {
+      "ordinal": 4,
+      "sample_id": "fixture_0005",
+      "file": "batches/batch_01/spot_checks/spot_check_04_fixture_0005.json",
+      "decision": "accept",
+      "resolved": true
+    },
+    {
+      "ordinal": 5,
+      "sample_id": "fixture_0011",
+      "file": "batches/batch_01/spot_checks/spot_check_05_fixture_0011.json",
+      "decision": "revise",
+      "resolved": false
+    },
+    {
+      "ordinal": 6,
+      "sample_id": "fixture_0037",
+      "file": "batches/batch_01/spot_checks/spot_check_06_fixture_0037.json",
+      "decision": "approve",
+      "resolved": true
+    },
+    {
+      "ordinal": 7,
+      "sample_id": "fixture_0041",
+      "file": "batches/batch_01/spot_checks/spot_check_07_fixture_0041.json",
+      "decision": "pass",
+      "resolved": true
+    },
+    {
+      "ordinal": 8,
+      "sample_id": "fixture_0018",
+      "file": "batches/batch_01/spot_checks/spot_check_08_fixture_0018.json",
+      "decision": "accept",
+      "resolved": true
+    },
+    {
+      "ordinal": 9,
+      "sample_id": "fixture_0048",
+      "file": "batches/batch_01/spot_checks/spot_check_09_fixture_0048.json",
+      "decision": "pass",
+      "resolved": true
+    },
+    {
+      "ordinal": 10,
+      "sample_id": "fixture_0032",
+      "file": "batches/batch_01/spot_checks/spot_check_10_fixture_0032.json",
+      "decision": "accept",
+      "resolved": true
+    }
+  ],
+  "rechecks": [
+    {
+      "sample_id": "fixture_0004",
+      "file": "batches/batch_01/spot_checks/spot_check_11_fixture_0004_revision_02.json",
+      "decision": "accept",
+      "trigger": "primary spot check request_revision"
+    },
+    {
+      "sample_id": "fixture_0011",
+      "file": "batches/batch_01/spot_checks/spot_check_12_fixture_0011_revision_01.json",
+      "decision": "approve",
+      "trigger": "primary spot check revise"
+    }
+  ]
+}

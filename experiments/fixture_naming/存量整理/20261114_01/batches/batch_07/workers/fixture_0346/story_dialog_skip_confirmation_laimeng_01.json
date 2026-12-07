@@ -1,0 +1,20 @@
+{
+  "sample_id": "fixture_0346",
+  "author_agent": "/root/author_0346",
+  "source_image_sha256": "4930237a59202981ab7f8e26c71e89021b783799775a91b8755217798771277b",
+  "target_object": "故事跳过确认弹窗",
+  "page": "故事对话画面",
+  "visible_state": "跳过故事确认提示及取消、确认按钮显示",
+  "proposed_name": "story_dialog_skip_confirmation_laimeng_01.png",
+  "description_zh": "故事画面显示跳过故事确认弹窗，背景可见兔女郎名侦探莱梦。",
+  "visible_facts": [
+    "弹窗文字为“确定要跳过故事吗？”",
+    "弹窗显示“取消”和“确认”按钮。",
+    "背景对话角色名显示“兔女郎名侦探莱梦”。"
+  ],
+  "uncertain": [
+    "故事所属活动或章节无法从画面确认。",
+    "无法判断弹窗后续操作和结果。"
+  ],
+  "confidence": "高"
+}

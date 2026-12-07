@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0585",
+  "reviewer_agent": "/root/batch_12_wf_author_0584",
+  "reviewer": "/root/batch_12_wf_author_0584",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T06:14:49Z",
+  "observation_path": "observation_ring_0585_by_0584.json",
+  "observation_sha256": "1be3b795e74288cc537733f90eb1f23922217ac070ec998d3a114b1d60ae6e44",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "ed14d58f2856de087675953fc210bbe785e9fa01ee8e9074241582c87b989f84",
+  "proposal_sha256": "ed14d58f2856de087675953fc210bbe785e9fa01ee8e9074241582c87b989f84",
+  "source_image_sha256": "21f2f0061292b46bb6e0ea57f1d3dfded460ce7587fcbc8368a2e7f49a15b72f",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对 observation_ring_0585_by_0584.json，其中 observation、visible_facts 与 uncertain 与 Phase 1 盲看记录逐字一致，且 source_image_sha256 与 proposal.json 完全一致。",
+    "业务与页面：proposed_name（comet_temple_map_normal_battle_selected_01.png）与 description_zh 准确对应“彗星神殿：外围区域”分支节点地图页面。",
+    "文件名关键状态：normal_battle_selected 准确概括了当前地图选中“一般战斗”节点并展示右侧战斗详情栏与“进入”按钮的关键可见状态，命名符合 lowercase_snake_case_01.png 规范。",
+    "事实边界：description_zh 与 visible_facts 严格限定于单帧可见内容，未推断点击、消耗或后续行为；左下角黑色遮挡、未标注文字的敌人名/资源名/奖励名及数字“2”徽章均妥善归入 uncertain。",
+    "文件及标注对应：sample_id（fixture_0585）、哈希值及各项字段描述与图像内容高度一致，无错配或自相矛盾之处。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

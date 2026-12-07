@@ -1,0 +1,14 @@
+{
+  "sample_id": "fixture_0405",
+  "reviewer_agent": "/root/review_0405",
+  "correction": "原复核记录的 proposal_sha256 错填为图片哈希。原记录还错误称观察先保存后核对首稿；实际先查看原图形成观察，随后读取首稿及同名图文，最后才保存观察。",
+  "proposal_sha256_current": "9b76f21be067cb257b4880a57b9b89099a801d8c95dc7c3c5a76bd6495c25d02",
+  "same_name_json_sha256_current": "9b76f21be067cb257b4880a57b9b89099a801d8c95dc7c3c5a76bd6495c25d02",
+  "observation_sha256_current": "77de9ae4a4e3cbcee0ceb8d8fe4228c5e1c20140c7b8c7eecd79def28ab55f86",
+  "source_image_sha256_current": "ce9532e5eb072078a1e4e7fa83dccb559a95d3a54f2bd331d6cade2dc7569550",
+  "same_name_image_sha256_current": "ce9532e5eb072078a1e4e7fa83dccb559a95d3a54f2bd331d6cade2dc7569550",
+  "original_review_sha256": "368158579b857f08f6106e3c273ab7f27118b940f030bb4e1fa7572bc913d43e",
+  "evidence_limit": "当前首稿文本与当时工具输出一致，但当时未计算首稿文件哈希，不能证明当时文件字节与当前完全一致。观察记录在读取首稿后才保存，不能作为先保存的独立盲审证据。",
+  "decision": "accept",
+  "conclusion": "当前首稿与同名标注字节相同；原图和同名图片哈希相同。名称及描述与所见画面一致。"
+}

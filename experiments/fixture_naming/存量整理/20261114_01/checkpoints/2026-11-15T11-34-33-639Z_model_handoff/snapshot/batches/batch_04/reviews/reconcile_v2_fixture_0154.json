@@ -1,0 +1,23 @@
+{
+  "sample_id": "fixture_0154",
+  "reviewer_agent": "/root/batch04_independent_reconcile",
+  "reviewed_proposal": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_04/workers/fixture_0154/revision_01.json",
+  "reviewed_proposal_sha256": "ee17882cbe59a4b797e3dfe43cb99abb362c20e731b70eef77928e8753241f9c",
+  "independent_observations": [
+    "中心区域地图；中左蓝圈问号，右侧问号白三角；亮篝火与黄虚线；底部数字5；英雄4战利品4"
+  ],
+  "scores": {
+    "visible_accuracy": 4,
+    "evidence_boundary": 4,
+    "name_specificity": 2,
+    "total": 10,
+    "max": 12
+  },
+  "issues": [
+    "修订已正确移除底部数字的区域含义断言；但名称只写问号节点，未表达蓝圈和白三角。"
+  ],
+  "suggested_changes": [
+    "proposed_name：建议 dimensional_exploration_central_area_map_question_node_blue_ring_white_triangle_01.png。"
+  ],
+  "decision": "revise"
+}

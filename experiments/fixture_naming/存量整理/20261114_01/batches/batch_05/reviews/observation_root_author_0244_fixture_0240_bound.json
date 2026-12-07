@@ -1,0 +1,10 @@
+{
+  "sample_id": "fixture_0240",
+  "reviewer_agent": "/root/author_0244",
+  "source_sha256": "24e8990fdf5a2a477125623077a69bbb6834f62ee68697dae5b8c98252cd7ca2",
+  "independent_observation": {
+    "page": "钢铁工坊，选择副能力值",
+    "object": "等级 85 装备，效果命中 12%",
+    "state": "攻击力 38、速度 4、攻击力 6%、防御力 33 四行旁均显示开锁图标；装备分数 26，变更副能力值旁显示 20，确定制作装备按钮呈绿色。持有点数 91,483。"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "sample_id": "fixture_0286",
+  "reviewer_agent": "/root/author_0290",
+  "source_sha256": "d4bcfd6da3f525f2682582eaaa23e387f629bfa686d6e88f99ca45fd67283c6a",
+  "reviewed_proposal_sha256": "eac550fcc0fc6487cadae27258ca07e8a763d394c47c898601d3d8d6bd64f457",
+  "independent_observation_path": "batches/batch_06/reviews/observation_root_author_0290_fixture_0286.json",
+  "independent_observation_sha256": "b645548bb5fe21cdb8c31c0bd89ba1636d90687ba9d94f4381c3bed96ceda9b8",
+  "decision": "accept",
+  "issues": [],
+  "comparison": "页面、商品、数量、价格、剩余次数及按钮均与图一致；名称与可见状态相符。",
+  "reviewer_independence": "未参与该图任一版本的写作或修订。"
+}

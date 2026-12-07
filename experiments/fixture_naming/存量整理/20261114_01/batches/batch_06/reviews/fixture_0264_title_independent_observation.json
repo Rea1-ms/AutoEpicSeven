@@ -1,0 +1,10 @@
+{
+  "fixture": "fixture_0264",
+  "observer": "/root/batch06_0264_title_independent",
+  "observed_at_utc": "2026-11-17T04:51:44.4206412Z",
+  "image_file": "inputs/fixture_0264.png",
+  "image_sha256": "9d0979052d9c5e32e5d433a9fea9eed57cd4715a37cf336c3c6aac7e4e8b5da2",
+  "title": "名助手艾莲西雅的事件手册",
+  "observation": "左上角标题文字；使用局部放大副本核对。",
+  "crop": "C:\\Users\\rea1m\\.codex\\visualizations\\2026\\11\\15\\01a1df04-817c-7e23-9a45-0cdaff15ee8a\\fixture_0264_title_independent.png"
+}

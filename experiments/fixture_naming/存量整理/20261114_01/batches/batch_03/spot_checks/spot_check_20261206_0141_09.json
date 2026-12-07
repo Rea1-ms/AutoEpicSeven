@@ -1,0 +1,24 @@
+{
+  "sample_id": "fixture_0141",
+  "reviewer_agent": "/root/spot_batch_03_20261206_0141_09",
+  "reviewer": "/root/spot_batch_03_20261206_0141_09",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T13:20:45Z",
+  "observation_path": "observation_spot_20261206_0141_09.json",
+  "observation_sha256": "56a34d0b3e94fd6d6fbb24e2f34274e19650188aacbc25d6362f59a90f886f8e",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "9a419c08073f43ce3994c57fabc93e0148d6ed0d5602a256291f1440656d1adb",
+  "proposal_sha256": "9a419c08073f43ce3994c57fabc93e0148d6ed0d5602a256291f1440656d1adb",
+  "source_image_sha256": "e93bc9f521e8b7903ed7c4fdb0ac64ed1d9b18d765a0115a7fdeb00a2852b49f",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "盲看观察核对一致：observation_spot_20261206_0141_09.json 中的 observation、visible_facts、uncertain 与 Phase 1 盲看输出逐字一致，且 image_sha256（e93bc9f521e8b7903ed7c4fdb0ac64ed1d9b18d765a0115a7fdeb00a2852b49f）与 proposal.json 的 source_image_sha256 完全匹配。",
+    "业务与页面准确：proposed_name（comet_temple_central_area_armory_departure_story_01.png）与 description_zh 准确对应左上角可见标题“彗星神殿：中心区域”及武器库离开剧情页面，未臆测未显示的玩法模式名。",
+    "文件名关键状态清晰：文件名同时体现了区域（comet_temple_central_area）、场景（armory）与当前阶段状态（departure_story），能与含选项或战斗状态区分。",
+    "事实边界与标注对应良好：主要可见事实、不确定项与图片内容一致，sample_id 与哈希对应无误。轻微细节提示：visible_facts 中“两侧铁门敞开”的材质偏向木质色调（描述为“栅栏门”更稳妥），且未额外提及“无选项按钮、底部存在向下继续三角”，但不影响命名与核心语义判断。"
+  ],
+  "issues": [],
+  "suggested_changes": "无需强制修改；若后续微调元数据，可将 visible_facts 中的“两侧铁门敞开”改为更中性的“两侧栅栏门敞开”，并补充“画面无选项按钮、底部居中显示向下继续三角”。"
+}

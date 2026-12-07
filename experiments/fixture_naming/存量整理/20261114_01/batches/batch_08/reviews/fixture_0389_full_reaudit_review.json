@@ -1,0 +1,21 @@
+{
+  "fixture": "fixture_0389",
+  "reviewer": "/root/batch08_reaudit_0389",
+  "author": "/root/author_0389",
+  "previous_peer_reviewer": "/root/author_0388",
+  "reviewed_at_utc": "2026-11-16T20:05:26.4133129Z",
+  "image_sha256": "a1ca493797c069a8e6c9cc0913fc10bbb0032a75e9f3438595866ad3c6a26df0",
+  "observation_file": "fixture_0389_full_reaudit_observation.json",
+  "observation_sha256": "4f97ccb0152df0f4deb4dfcd2e4d746c4fe6920372be317cad5cd11addcb1135",
+  "proposal_file": "batches/batch_08/workers/fixture_0389/proposal.json",
+  "proposal_sha256": "a2592f5528762db21be14749eafa1229dd72b56f83a4850beb63262ba762b27d",
+  "copied_image_sha256": "a1ca493797c069a8e6c9cc0913fc10bbb0032a75e9f3438595866ad3c6a26df0",
+  "annotation_sha256": "a2592f5528762db21be14749eafa1229dd72b56f83a4850beb63262ba762b27d",
+  "result": "conditional_accept",
+  "findings": [
+    "奖励弹窗、蓝色图标和 500 数量及背景每周任务描述均可见；物品名称和取得条件保留未知。",
+    "原图与副本校验一致，标注与稿件字节一致。",
+    "标注缺少真实来源路径、服务器、语言、采集时间及复核状态等结构化字段，待整合核实补充，未知信息留空。"
+  ],
+  "note": "先保存中性图独立观察，再读取稿件；本人非作者或原互审者。"
+}

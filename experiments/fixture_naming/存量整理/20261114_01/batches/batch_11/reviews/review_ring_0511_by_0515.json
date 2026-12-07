@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0511",
+  "reviewer_agent": "/root/batch_11_wf_author_0515",
+  "reviewer": "/root/batch_11_wf_author_0515",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-05T17:10:11Z",
+  "observation_path": "observation_ring_0511_by_0515.json",
+  "observation_sha256": "5e4bb01b15b684acb6166e41191d55ce7059c316028e869ab62ba055d68c0ee6",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "b50f10e3a9a1b9a14ed1fd3154a3b95dbb28bf2462db397768d06583cb0b2e1d",
+  "proposal_sha256": "b50f10e3a9a1b9a14ed1fd3154a3b95dbb28bf2462db397768d06583cb0b2e1d",
+  "source_image_sha256": "c4c4f94d7c3942146d269ea79515ce8a74f75573fe39e79817471f5f144eafc6",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对 observation_ring_0511_by_0515.json，其中的 observation、visible_facts 与 uncertain 与 Phase 1 盲审提交内容完全逐字一致。",
+    "业务与页面准确：startup_patch_update 准确对应《第七史诗》启动标题画面上的“更新补丁”全宽半透明提示遮罩层。",
+    "文件名关键状态准确：checking_info 准确区分当前“正在收集更新下载信息…… / 正在检查更新信息 (1%)”的检查信息阶段，且命名符合 lowercase_snake_case_01.png 规范。",
+    "事实边界清晰：description_zh、visible_facts 与 uncertain 严格限定在单帧可见事实内，无推断点击或后续下载结果，并如实记录左下角纯黑色矩形遮挡及后续进度不可知。",
+    "文件及标注对应一致：sample_id 为 fixture_0511，proposal.json 的 source_image_sha256 (c4c4f94d7c3942146d269ea79515ce8a74f75573fe39e79817471f5f144eafc6) 与盲审记录完全一致，confidence 标注合理。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

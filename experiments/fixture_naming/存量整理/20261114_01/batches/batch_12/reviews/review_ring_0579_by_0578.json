@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0579",
+  "reviewer_agent": "/root/batch_12_wf_author_0578",
+  "reviewer": "/root/batch_12_wf_author_0578",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T06:13:18Z",
+  "observation_path": "observation_ring_0579_by_0578.json",
+  "observation_sha256": "14125b2b350123104217143aabc7dfe5d9d21b33c36b7ef9ba943ee0f5542518",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "2d692add508558ddcf281fd91cd19ed3abc441899c15012cb07a2c1418ac3a7b",
+  "proposal_sha256": "2d692add508558ddcf281fd91cd19ed3abc441899c15012cb07a2c1418ac3a7b",
+  "source_image_sha256": "2ca6d5dead65e350dd1c4afb511170f1f509c836277c5e77b10486d74519adf0",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对 observation_ring_0579_by_0578.json，其中 observation、visible_facts、uncertain 与 Phase 1 盲审记录逐字一致，且 image_sha256/source_image_sha256 均为 2ca6d5dead65e350dd1c4afb511170f1f509c836277c5e77b10486d74519adf0。",
+    "业务与页面准确：正确识别为大乱斗（一般）第 7 回合战前准备界面（brawl_prep）。",
+    "文件名关键状态清晰合规：brawl_prep_hero_selected_full_slots_01.png 符合 lowercase_snake_case_01.png 规范，准确概括了右侧英雄卡片蓝色高亮选中及 5/5 满槽位的核心可见状态。",
+    "事实边界严谨：description_zh 与 visible_facts 严格限定于单帧可见信息，未臆测点击/滚动/按钮效果；左下黑块遮挡、第 2 张卡片名称上半部遮挡及未标注文字的功能项均妥善归入 uncertain。",
+    "文件及标注对应一致：sample_id（fixture_0579）与 source_image_sha256 完全匹配，画面数值（Round 7、金币 145、蓝色货币 0、Lv.4、5/5、10 项协同计数等）及卡片信息核对无误。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

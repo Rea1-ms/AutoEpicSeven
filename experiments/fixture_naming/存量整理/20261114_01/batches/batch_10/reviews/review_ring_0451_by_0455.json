@@ -1,0 +1,26 @@
+{
+    "sample_id":  "fixture_0451",
+    "reviewer_agent":  "/root/b10_author_0455_c286e879",
+    "conversation_id":  "c286e879-2c1b-4233-a257-6fcee11b9c31",
+    "observation_path":  "observation_ring_0451_by_0455.json",
+    "observation_sha256":  "d2d59d8d99088d0d6bf699f176660e799b1764eb9b94aec48480a4dcb3cece70",
+    "reviewed_file":  "proposal.json",
+    "reviewed_proposal_sha256":  "5f1547c0b2e5ccbcf0ca03bf4d09328b8a5eac89c91e2a04b715375f87c25e77",
+    "source_image_sha256":  "19539d71c04403d7c3011c4426442854c5c31ea9e5e25b401764eae1cd33f7af",
+    "observation_confirmed":  true,
+    "verdict":  "request_revision",
+    "findings":  [
+                     "业务与页面识别准确：讨伐（hunt）地下城列表页，proposed_name 为 hunt_dungeon_list_otherworldly_completed_01.png，命名规范且准确体现“讨伐异界 ✓ 完成”的核心状态。",
+                     "绝大部分可见文字、数值（199/360、197,829,064、1,341、2、3）、左下角黑色遮挡及界面元素（含“攻掠情报”原字）均与画面一致。",
+                     "存在一处事实边界越界：右侧列表第3项“讨伐报丧妖”底部在标题下方即被画面边缘截断，画面中并未显示其副标题；但 proposal 的 description_zh 写了“（均标注讨伐异界）”，visible_facts 第6条写了“三项副标题均为‘讨伐异界’”，属于根据前两项进行的推断。"
+                 ],
+    "issues":  [
+                   "事实边界越界：右侧“可进入的地下城”第3项“讨伐报丧妖”的副标题已被画面底边截断不可见，不应在 description_zh 中写“均标注讨伐异界”或在 visible_facts 中写“三项副标题均为‘讨伐异界’”。"
+               ],
+    "suggested_changes":  "保留 proposed_name（hunt_dungeon_list_otherworldly_completed_01.png）不变；将 description_zh 和 visible_facts 中关于第3项“讨伐报丧妖”副标题的表述修正为仅前两项可见副标题“讨伐异界”，第3项“讨伐报丧妖”底部截断导致副标题不可见（并可在 uncertain 中注明第3项副标题及属性图标不可见）。",
+    "reviewer":  "/root/b10_author_0455_c286e879",
+    "recorder":  "/root",
+    "recorded_at_utc":  "2026-12-05T15:43:38Z",
+    "proposal_sha256":  "5f1547c0b2e5ccbcf0ca03bf4d09328b8a5eac89c91e2a04b715375f87c25e77",
+    "decision":  "request_revision"
+}

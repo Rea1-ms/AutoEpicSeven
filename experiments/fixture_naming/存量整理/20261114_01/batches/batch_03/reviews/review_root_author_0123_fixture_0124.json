@@ -1,0 +1,13 @@
+{
+  "sample_id": "fixture_0124",
+  "reviewer_agent": "/root/author_0123",
+  "source_sha256": "8e00cc2dc9646bbc597994976933dfc726e52d23485b0f84100609b6b940cd05",
+  "reviewed_proposal_sha256": "217d3ec552a504e567983f636afbd227112a29007b1388639e5584d6e8902a8e",
+  "independent_observation_path": "batches/batch_03/reviews/observation_root_author_0123_fixture_0124.json",
+  "independent_observation_sha256": "8d713a669da8061d61b8dd57276aa4612c0b88e3495e7cee1dab9e899216f700",
+  "decision": "request_revision",
+  "issues": [
+    "名称中的 choices 暗示节点可供选择，但截图只能确认两个节点有标记，建议改为 marked_nodes（有标记的节点），避免推断可操作性。"
+  ],
+  "comparison": "标题、蓝光问号节点、剑和火焰上方三角标记与画面一致；格式为 UTF-8 无 BOM、LF，恰好一个末尾换行。"
+}

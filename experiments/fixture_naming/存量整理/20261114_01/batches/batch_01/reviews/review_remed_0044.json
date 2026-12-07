@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0044",
+  "reviewer_agent": "/root/batch_01_remed_rev_0044",
+  "reviewer": "/root/batch_01_remed_rev_0044",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T14:36:35Z",
+  "observation_path": "observation_remed_0044.json",
+  "observation_sha256": "9e2be30315ebd7494eb6b3081a54f8aebbd8e29965fde0c97290b41102042b17",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_01.json",
+  "reviewed_proposal_sha256": "86fc6f4d6af4728b124057333de4dc158d4ff00b1ab95efd97413d8f7582e593",
+  "proposal_sha256": "86fc6f4d6af4728b124057333de4dc158d4ff00b1ab95efd97413d8f7582e593",
+  "source_image_sha256": "5eb7c762fa64b294b27cf259b455469ad452c695d8a4eb4bd7f798fac85cb49b",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "[观察记录核对] observation_remed_0044.json 中的 observation、visible_facts、uncertain 与 Phase 1 盲看提交逐字一致，source_image_sha256 一致。",
+    "[业务与页面] proposed_name（comet_temple_depths_embedded_sword_event_three_choices_01.png）与 description_zh 准确反映“彗星神殿：深层区域”的古剑事件及三选项界面，未臆造画面外的总玩法名称。",
+    "[文件名关键状态] 文件名准确体现场景（comet_temple_depths）、事件主体（embedded_sword_event）和页面关键状态（three_choices），命名规范清晰。",
+    "[事实边界] visible_facts 与 description_zh 中的三个选项及效果说明均与画面文字一致，未对右上角无标签资源图标或选项执行结果作越界推断；仅有一处非阻塞标点差异：visible_facts 第一条写作“彗星神殿·深层区域”，画面实际标点为全角冒号“彗星神殿：深层区域”。",
+    "[文件及标注对应] sample_id（fixture_0044）与 source_image_sha256（5eb7c762fa64b294b27cf259b455469ad452c695d8a4eb4bd7f798fac85cb49b）均与盲看记录完全一致，图文标注对应无误。"
+  ],
+  "issues": [],
+  "suggested_changes": "无需修改即可通过（若后续再编辑，可将 visible_facts 首条中的“彗星神殿·深层区域”顺手改为与画面一致的“彗星神殿：深层区域”）。"
+}

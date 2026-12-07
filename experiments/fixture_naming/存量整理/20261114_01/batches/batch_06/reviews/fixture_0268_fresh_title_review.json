@@ -1,0 +1,13 @@
+{
+  "reviewer": "OpenAI Codex (GPT-6), agent /root/batch06_0268_title_fresh",
+  "image": "inputs/fixture_0268.png",
+  "image_sha256": "a98d291517fe616f89b9d02d2a5ec8510ebc9d69d685fd92312d812c3705240b",
+  "observation": "batches/batch_06/reviews/fixture_0268_fresh_title_observation.json",
+  "observation_sha256": "3b82bd8c6be0be2c6ff3c06ff958a6b1dc187f27261d54028078efea9b9ef852",
+  "draft": "batches/batch_06/workers/fixture_0268/revision_01.json",
+  "draft_sha256": "2cfa18ed91aa6de20d104799608cf5a69bfd193e4d0bb070426de7d789a09ee9",
+  "observed_title": "名助手艾莲西雅的事件手册",
+  "draft_title": "名助手艾莲西雅的事件手册",
+  "title_comparison": "一致",
+  "scope": "仅核对顶部标题"
+}

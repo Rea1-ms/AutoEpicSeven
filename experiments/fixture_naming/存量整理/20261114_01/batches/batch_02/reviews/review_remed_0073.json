@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0073",
+  "reviewer_agent": "/root/batch_02_remed_rev_0073",
+  "reviewer": "/root/batch_02_remed_rev_0073",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T01:58:30Z",
+  "observation_path": "observation_remed_0073.json",
+  "observation_sha256": "11dbb1226800e581dd9616c485eb56ebaf73b651e35fa0309ba2529fbe014ee1",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_02.json",
+  "reviewed_proposal_sha256": "e93059c1d07a26d3d77477082cb9c4e0ae809dca8265a51e86224e83b5c2e93a",
+  "proposal_sha256": "e93059c1d07a26d3d77477082cb9c4e0ae809dca8265a51e86224e83b5c2e93a",
+  "source_image_sha256": "1ee301d94499f1a67b8492304d8d49498a2d2ac135909216a44e3684b23e4b50",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "盲审观察文件 observation_remed_0073.json 的 observation、visible_facts 与 uncertain 与 Phase 1 盲审输出逐字一致，source_image_sha256（1ee301d94499f1a67b8492304d8d49498a2d2ac135909216a44e3684b23e4b50）一致。",
+    "业务与页面：description_zh 准确界定为“彗星神殿中心区域的剧情结果画面”，与左上角“彗星神殿：中心区域”标题及无选项、仅展示结算效果与剧情文本的页面状态相符。",
+    "文件名关键状态：proposed_name（dimensional_exploration_comet_temple_story_fire_rest_healing_displayed_01.png）准确体现了区域（comet_temple）、剧情页类型（story）以及火光休整触发生命值恢复结果展示（fire_rest_healing_displayed）的核心状态。",
+    "事实边界：revision_02.json 的 description_zh 与 5 条 visible_facts 均有画面直接依据，引用“【所有英雄】生命值恢复15%”、火焰画面、休整与前往下一条通道的叙述及左侧“英雄6、战利品5”准确无越界，uncertain 项合理边界化了不可推断内容。",
+    "文件及标注对应：sample_id（fixture_0073）、source_image_sha256、proposed_name、description_zh 与 visible_facts 之间完全对应一致。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

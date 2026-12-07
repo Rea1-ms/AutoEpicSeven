@@ -1,0 +1,26 @@
+{
+  "sample_id": "fixture_0260",
+  "batch_id": "batch_06",
+  "proposed_name": "activity_infinity_anniversary_free_summon_20_checked_web_event_checked_01.png",
+  "final_assigned_name": "activity_infinity_anniversary_free_summon_20_checked_web_event_checked_01.png",
+  "variant_adjusted": false,
+  "description_zh": "活动页面选中INFINITY∞八周年庆典，显示庆典主视觉和网页活动入口。",
+  "visible_facts": [
+    "左侧INFINITY∞入口以橙色高亮选中。",
+    "主画面显示第七史诗8周年庆典视觉和角色插画。",
+    "右上角显示活动剩余时间10天9小时39分。",
+    "右侧显示共发放1,260次圣约召唤，免费圣约召唤+20次图标上有绿色勾选标记。",
+    "网页活动入口图标上有绿色勾选标记。"
+  ],
+  "uncertain": [
+    "无法仅凭此单帧确认画面之外的内容。"
+  ],
+  "confidence": 0.99,
+  "source_image_sha256": "ec0edf89db9fb19b1bd44a409aa968730599689904ace5a29d0f51fa0cab83ef",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\activity_navigation\\infinity-page-selected-20261018.png",
+    "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\activity_navigation\\infinity_page_selected_20261018.png"
+  ],
+  "current_draft_path": "batches/batch_06/workers/fixture_0260/revision_03.json",
+  "current_draft_sha256": "7f9b5598fd7c4819d970eafaf0b6f9a876ce6b3ce9237fb0c9228a85ab7893df"
+}

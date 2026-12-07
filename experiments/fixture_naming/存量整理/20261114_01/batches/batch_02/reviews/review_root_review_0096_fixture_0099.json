@@ -1,0 +1,36 @@
+{
+  "sample_id": "fixture_0099",
+  "reviewer_agent": "/root/review_0096",
+  "reviewed_proposal_path": "batches/batch_02/workers/fixture_0099/proposal.json",
+  "reviewed_proposal": {
+    "sample_id": "fixture_0099",
+    "proposed_name": "comet_temple_deep_area_unselected_reward_warning_01.png",
+    "description_zh": "彗星神殿深层区域显示尚未选择奖励的确认提示。",
+    "visible_facts": [
+      "提示“有尚未选择的奖励。未选择的奖励无法再次获得。”",
+      "弹窗显示取消与确认按钮。",
+      "背景可见射手招募券卡片及继续探查按钮。"
+    ],
+    "uncertain": [
+      "选择按钮后的结果。"
+    ],
+    "confidence": "medium",
+    "author": "/root/author_0096",
+    "source_image_sha256": "a7eb7bf51f3231395a6120898288ed5fccc5d8157d5734b7531ba0ac25d8b9ca",
+    "status": "待互审"
+  },
+  "reviewed_proposal_sha256": "606a08ec45eac8917125a49fb2d3be41702cbd460b2c2f59947299bf8a014320",
+  "independent_observations": {
+    "image_sha256": "a7eb7bf51f3231395a6120898288ed5fccc5d8157d5734b7531ba0ac25d8b9ca",
+    "observation": "未选择奖励的确认提示：有尚未选择的奖励，未选择的奖励无法再次获得；取消和确认按钮，后方隐约可见招募券卡片。",
+    "id": "fixture_0099"
+  },
+  "independent_observations_path": "batches/batch_02/reviews/review_0096_0100_root_review_0096/independent_observations.json",
+  "issues": [],
+  "decision": "accept",
+  "source_sha256": "a7eb7bf51f3231395a6120898288ed5fccc5d8157d5734b7531ba0ac25d8b9ca",
+  "source_sha256_matches_proposal": true,
+  "proposal_format_valid": true,
+  "format_note": "已检查无 BOM、无 CR、恰好一个末尾 LF",
+  "reviewer_independence": "未参与该图片任何版本的写作或修订"
+}

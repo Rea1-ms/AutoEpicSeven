@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0200",
+  "reviewer_agent": "/root/batch_04_remed_rev_0200",
+  "reviewer": "/root/batch_04_remed_rev_0200",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T04:50:55Z",
+  "observation_path": "observation_remed_0200.json",
+  "observation_sha256": "8f8977b5cbc2e938c17ab6894055d33b4793cde59f81b2e461ec6120453d173c",
+  "observation_confirmed": true,
+  "previous_review_path": "review_remed_0200.json",
+  "previous_review_sha256": "3112374e5a7884b2f7667586ad7c11f9c1be6fc4275d1b7383a1e1a7f1d2f1a5",
+  "reviewed_file": "revision_04.json",
+  "reviewed_revision_sha256": "50f066804ebfbc2371a1898cb9ac28dddfd68d278d094bf89e86cd5f9de3a38c",
+  "proposal_sha256": "50f066804ebfbc2371a1898cb9ac28dddfd68d278d094bf89e86cd5f9de3a38c",
+  "source_image_sha256": "9df7c115a52a9653bddaac5dc3d4a941a2b5cf2ca05a4bfc68e4d2d718375b81",
+  "verdict": "accept",
+  "decision": "accept",
+  "issue_closed": true,
+  "issue_status": "closed",
+  "findings": [
+    "已核对 revision_04.json 与 review_remed_0200.json 及盲审观察记录（observation_remed_0200.json），sample_id（fixture_0200）、source_image_sha256（9df7c115a52a9653bddaac5dc3d4a941a2b5cf2ca05a4bfc68e4d2d718375b81）及 previous_proposal_sha256 均对应无误。",
+    "【业务与页面】proposed_name 更新为 comet_temple_central_area_camp_promote_only_01.png，去除了单图无法确认的 dimensional_exploration 前缀，改为基于可见标题“彗星神殿：中心区域”与营地页面命名，并在 uncertain 中说明了玩法总称无法仅凭单图确认。",
+    "【文件名关键状态】新文件名通过 camp_promote_only 准确表达了“仅第一项‘进行英雄升阶。’亮色高亮、其余三项暗色置灰”的关键状态，解决了原文件名 rest_options_visible 过于泛化的问题。",
+    "【事实边界】description_zh 与 visible_facts 完整补充了选项亮暗状态对比、4名角色60级徽标（1黄3紫）与满血条、右上角资源与状态栏（0、21、361、心形3/3、徽章16/18、背包图标）及左下角圆形“5”等全部关键可见事实；uncertain 边界清晰，confidence 已调整为 medium，无越界推断。",
+    "【文件及标注对应】proposed_name、description_zh、visible_facts 与 uncertain 四者高度一致，且严格对应图像内容，原审查意见中的所有问题均已闭环。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

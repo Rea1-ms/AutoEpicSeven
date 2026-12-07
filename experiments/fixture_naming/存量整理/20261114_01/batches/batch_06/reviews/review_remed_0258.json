@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0258",
+  "reviewer_agent": "/root/batch_06_remed_rev_0258",
+  "reviewer": "/root/batch_06_remed_rev_0258",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T00:36:02Z",
+  "observation_path": "observation_remed_0258.json",
+  "observation_sha256": "4c15e55d42969789739260e38b584a75f864757f5da7eca945835aaa3d6769a0",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_03.json",
+  "reviewed_proposal_sha256": "230106b736ea24e017675dffb1f4be4ec41d59aeddd608ec6dd6f30ae2d7880a",
+  "proposal_sha256": "230106b736ea24e017675dffb1f4be4ec41d59aeddd608ec6dd6f30ae2d7880a",
+  "source_image_sha256": "5cc4392686de5b3eea4ce2c06ab9232ae49c496934607e1a4fe2572e4ec67168",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "盲审记录 observation_remed_0258.json 与 Phase 1 盲审观察结果逐字一致，且与 revision_03.json 的 source_image_sha256 (5cc4392686de5b3eea4ce2c06ab9232ae49c496934607e1a4fe2572e4ec67168) 及 sample_id (fixture_0258) 完全匹配。",
+    "【业务与页面】revision_03 正确识别了“欧勒毕斯指南”下的“三姐妹日记”每日任务页面，但 description_zh 未点明上级页面“欧勒毕斯指南”与左侧标签状态。",
+    "【事实边界】visible_facts 中的三条描述（顶部进度25、10/20宝箱带橙点；三条任务进度及前往按钮；底部裁切的自我修炼II）均严格符合画面可见事实，无编造内容。",
+    "【文件名关键状态与标注对应】proposed_name 过度枚举具体任务文案与0进度数值（energy_iii_0of150_core_ii_0of2_iii_0of3），却遗漏了本帧最核心的 UI 状态——顶部点数25、10与20两档宝箱高亮带橙点（可领取）以及可见任务均仅显示“前往”按钮；description_zh 也同样遗漏了宝箱可领和任务按钮状态，与 visible_facts 脱节。"
+  ],
+  "issues": [
+    "文件名关键状态缺失且冗余：proposed_name（orbis_guide_daily_energy_iii_0of150_core_ii_0of2_iii_0of3_01.png）未体现“进度25、10/20宝箱带橙点可领取、可见任务均为前往”这一核心测试状态，反而塞入了过于琐碎的单条任务标题与进度枚举。",
+    "中文描述与可见事实脱节：description_zh（“三姐妹日记显示行动力和光谱核心任务。”）未说明主界面为“欧勒毕斯指南”，也未提及顶部进度25、10/20宝箱有橙点可领取及任务按钮均为“前往”等关键状态。",
+    "不确定项过于笼统：uncertain 仅为通用套话（“无法仅凭此单帧确认画面之外的内容。”），未指出本图具体的可视边界（如列表外是否存在可领取任务、第4条“自我修炼Ⅱ”被底部裁切的进度与奖励点数）。"
+  ],
+  "suggested_changes": "1. 修改 proposed_name，以页面+核心可测状态命名，去除冗长的具体任务枚举，例如：`orbis_guide_three_sisters_diary_pts25_chests_10_20_claimable_tasks_go_01.png`（或精简版 `orbis_guide_daily_pts25_chests_claimable_tasks_go_01.png`）。\n2. 完善 description_zh，完整概括页面层级与核心状态，例如：“欧勒毕斯指南-三姐妹日记页面，当前点数25，10与20档宝箱高亮带橙点（可领取），30至100档未达成；可见每日任务进度均为0且右侧均为前往按钮。”\n3. 将 uncertain 细化为本图具体的事实边界，例如说明“列表可视区外是否存在已完成/可领取任务无法确认”、“第4条【每日】自我修炼Ⅱ的进度与奖励数值被底部裁切无法确认”。"
+}

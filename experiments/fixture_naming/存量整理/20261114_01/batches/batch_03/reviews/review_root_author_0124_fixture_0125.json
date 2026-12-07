@@ -1,0 +1,12 @@
+{
+  "sample_id": "fixture_0125",
+  "reviewer_agent": "/root/author_0124",
+  "source_sha256": "d41e3d02f58b7db5b1de3dc8482a713fa9513330b2d7fe86e388111b7a43c3e0",
+  "reviewed_proposal_sha256": "22daff307238dfa8dbd9d45dec0872d83201cca674e67945e87a5e9351e2f148",
+  "independent_observation_path": "batches/batch_03/reviews/review_0125_root_author_0124/independent_observation.json",
+  "independent_observation_sha256": "4221ad64e49156c3b96ca80f5383b8c715f06417e4510221bbf2c722f66b4e13",
+  "decision": "accept",
+  "issues": [],
+  "comparison": "页面、石面描述、两个选项及可见数值与独立观察一致；未从图标推断资源名或实际结果。",
+  "status": "内容可接受，待批次验收"
+}

@@ -1,0 +1,11 @@
+{
+  "sample_id": "fixture_0145",
+  "reviewer_agent": "/root/author_0144",
+  "image_sha256": "5c94e7a1d9b33f29fe8e1f820d9407f670ce7f25e66611c9a34c138444c604e7",
+  "independent_observation": {
+    "page": "彗星神殿：外围区域地图",
+    "objects": "左侧亮起的交叉剑节点、中央发蓝光的问号节点、右侧上下两个带倒三角标记且亮起的问号节点，以及灰暗节点和连接线。",
+    "visible_state": "左下圆形数字2，英雄3，战利品横线；右上显示4/4、10/12及资源数字。",
+    "uncertain": "节点是否可操作及先前动作不能从单帧确认。"
+  }
+}

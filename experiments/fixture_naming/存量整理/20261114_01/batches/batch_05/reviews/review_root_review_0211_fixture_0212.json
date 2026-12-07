@@ -1,0 +1,15 @@
+{
+  "sample_id": "fixture_0212",
+  "reviewer_agent": "/root/review_0211",
+  "image_sha256": "5b6c473e566d7b46f263663982f717d739de76d527a836c86caf78b58d1b2868",
+  "proposal_path": "batches/batch_05/workers/fixture_0212/proposal.json",
+  "proposal_sha256": "c58b78cf97fb59d2a1068a6cca2df505adf99c6fc8d7983e4827f0815771631c",
+  "independent_observation_path": "batches/batch_05/reviews/observation_root_review_0211_fixture_0212.json",
+  "independent_observation_sha256": "be5bdc19ebfd03b2d400eaca808d6a2ec382e116853bb14c5fdf12366aedddde",
+  "decision": "revision_required",
+  "differences": [
+    "左侧“被遗忘的传说”卡片有明显亮色边框和橙色上部，名称和事实遗漏该可见状态。",
+    "三张卡片的具体效果可读，稿件却称无法确定增益差异是否完整显示。"
+  ],
+  "reason": "独立看图后核对当前稿，需修订并重新复核。"
+}

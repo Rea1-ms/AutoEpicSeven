@@ -1,0 +1,30 @@
+{
+  "reviewer": "/root/review_0256_independent",
+  "observations": [
+    {
+      "sample_id": "fixture_0256",
+      "image_sha256": "5b2e49dea9961d41e74f7e299a958f4740bc0b41e92322d9c853ab43e9482cef",
+      "observation": "欧勒毕斯指南三姐妹日记，25点，10与20宝箱带橙点；培育精灵之花、英雄升等、强化装备均0/1并显示前往，底部部分行动力II。"
+    },
+    {
+      "sample_id": "fixture_0257",
+      "image_sha256": "cb7e746e4e117f8f3455f64bde55604292bd9d236d588fddd228a8dae3ad6813",
+      "observation": "三姐妹日记25点；使用行动力II为0/100、III为0/150，光谱核心II为0/2，各有前往按钮；底部部分光谱核心III。"
+    },
+    {
+      "sample_id": "fixture_0258",
+      "image_sha256": "5cc4392686de5b3eea4ce2c06ab9232ae49c496934607e1a4fe2572e4ec67168",
+      "observation": "三姐妹日记25点；使用行动力III为0/150，光谱核心II为0/2、III为0/3；下方部分自我修炼II。"
+    },
+    {
+      "sample_id": "fixture_0259",
+      "image_sha256": "1b1e2bee667288bae6fd176e31a155d19e5e64d2f21105acac760a7371fcf324",
+      "observation": "三姐妹日记25点；光谱核心III为0/3，自我修炼II进行竞技场0/10；每日登录1/1，右侧灰色勾。"
+    },
+    {
+      "sample_id": "fixture_0260",
+      "image_sha256": "ec0edf89db9fb19b1bd44a409aa968730599689904ace5a29d0f51fa0cab83ef",
+      "observation": "第七史诗8周年活动页面，显示共发放1260次圣约召唤、免费圣约召唤+20次；奖励图标及网页活动入口各有绿色勾，剩余10天9小时39分。"
+    }
+  ]
+}

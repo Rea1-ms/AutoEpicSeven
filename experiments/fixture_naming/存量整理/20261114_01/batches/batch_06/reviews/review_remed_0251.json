@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0251",
+  "reviewer_agent": "/root/batch_06_remed_rev_0251",
+  "reviewer": "/root/batch_06_remed_rev_0251",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T00:34:09Z",
+  "observation_path": "observation_remed_0251.json",
+  "observation_sha256": "a3fd7945540bdba3c6d57c7cd03bbf66cd9f6e9cf04f1262d197a2a23e36f4f3",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_03.json",
+  "reviewed_proposal_sha256": "5522940032b8570455445939945ada3861bb0e2dfc8eb24079d3f0f6fd56bdd4",
+  "proposal_sha256": "5522940032b8570455445939945ada3861bb0e2dfc8eb24079d3f0f6fd56bdd4",
+  "source_image_sha256": "765d7b669311da60d4fd35518a360b1ac49ee250f9eb7c17227fec1c1a6290f7",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已逐字核对 observation_remed_0251.json，与 Phase 1 盲审输出完全一致，且 source_image_sha256 (765d7b669311da60d4fd35518a360b1ac49ee250f9eb7c17227fec1c1a6290f7) 与 revision_03.json 严格匹配。",
+    "业务与页面：准确识别为“钢铁工坊”的副能力值变更/比较界面（equipment_reroll），与画面中的“钢铁工坊”“选择副能力值”“保留”“替换”“变更副能力值”等元素一致。",
+    "文件名关键状态：equipment_reroll_speed_locked_scores_26_23_01.png 准确提炼了核心场景与关键可见状态（两侧速度为3且均带闭锁图标、左右装备分数26与23），具备良好的测试区分度。",
+    "事实边界：description_zh 与全部5条 visible_facts 均严格忠于截图可见内容，未过度推断未知交互机制或活动名称，且在 uncertain 中明确声明了锁形图标交互规则及按钮后续结果无法仅凭截图确认。",
+    "文件及标注对应：sample_id (fixture_0251)、source_image_sha256、proposed_name、description_zh 与 visible_facts 之间一一对应且无矛盾。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

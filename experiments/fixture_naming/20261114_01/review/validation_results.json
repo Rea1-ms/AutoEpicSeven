@@ -1,0 +1,314 @@
+{
+  "version": 1,
+  "validated_at": "2026-11-14T03:50:13.824665+00:00",
+  "status": "passed_for_reviewer_approved_copies",
+  "scope": "five_image_naming_experiment",
+  "rounds": [
+    {
+      "round": "initial",
+      "file_count": 11,
+      "pairs": [
+        {
+          "sample_id": "sample_01",
+          "name": "arena_npc_opponent_list_01.png",
+          "sha256": "001b81adb03e873dc9dd37f0dc46fb81e8f763921ad132c520cb60943f51972d",
+          "dimensions": [
+            1280,
+            720
+          ],
+          "annotation_matches": true
+        },
+        {
+          "sample_id": "sample_02",
+          "name": "secret_shop_item_list_01.png",
+          "sha256": "b932328ee1fe8b14da48f43fe0f21f4bd02980ab586f1b9bc7190d0e53d1d5e6",
+          "dimensions": [
+            1280,
+            720
+          ],
+          "annotation_matches": true
+        },
+        {
+          "sample_id": "sample_03",
+          "name": "event_carrot_reward_milestones_01.png",
+          "sha256": "d6ef32b27de2d3b02ca345a3926d34445166b5fdd227977658d2b63c460afdc1",
+          "dimensions": [
+            1280,
+            720
+          ],
+          "annotation_matches": true
+        },
+        {
+          "sample_id": "sample_04",
+          "name": "equipment_substat_change_confirmation_01.png",
+          "sha256": "f58b01ca7a4aa63926bcdef62ac4da9f25b676205ae29a0ae9f1af7d221fdccd",
+          "dimensions": [
+            1280,
+            720
+          ],
+          "annotation_matches": true
+        },
+        {
+          "sample_id": "sample_05",
+          "name": "app_update_notice_retry_prompt_01.png",
+          "sha256": "fa461d2649681d6f055047636add8f5d02e3f2e138610aa82c1079ef7d629e4a",
+          "dimensions": [
+            1280,
+            720
+          ],
+          "annotation_matches": true
+        }
+      ]
+    },
+    {
+      "round": "revision_01",
+      "file_count": 11,
+      "pairs": [
+        {
+          "sample_id": "sample_01",
+          "name": "arena_npc_opponent_challenge_button_visible_01.png",
+          "sha256": "001b81adb03e873dc9dd37f0dc46fb81e8f763921ad132c520cb60943f51972d",
+          "dimensions": [
+            1280,
+            720
+          ],
+          "annotation_matches": true
+        },
+        {
+          "sample_id": "sample_02",
+          "name": "secret_shop_purchase_buttons_visible_01.png",
+          "sha256": "b932328ee1fe8b14da48f43fe0f21f4bd02980ab586f1b9bc7190d0e53d1d5e6",
+          "dimensions": [
+            1280,
+            720
+          ],
+          "annotation_matches": true
+        },
+        {
+          "sample_id": "sample_03",
+          "name": "event_carrot_rewards_claim_buttons_visible_01.png",
+          "sha256": "d6ef32b27de2d3b02ca345a3926d34445166b5fdd227977658d2b63c460afdc1",
+          "dimensions": [
+            1280,
+            720
+          ],
+          "annotation_matches": true
+        },
+        {
+          "sample_id": "sample_04",
+          "name": "equipment_substat_change_confirmation_01.png",
+          "sha256": "f58b01ca7a4aa63926bcdef62ac4da9f25b676205ae29a0ae9f1af7d221fdccd",
+          "dimensions": [
+            1280,
+            720
+          ],
+          "annotation_matches": true
+        },
+        {
+          "sample_id": "sample_05",
+          "name": "app_update_notice_retry_prompt_01.png",
+          "sha256": "fa461d2649681d6f055047636add8f5d02e3f2e138610aa82c1079ef7d629e4a",
+          "dimensions": [
+            1280,
+            720
+          ],
+          "annotation_matches": true
+        }
+      ]
+    },
+    {
+      "round": "accepted",
+      "file_count": 11,
+      "pairs": [
+        {
+          "sample_id": "sample_01",
+          "name": "arena_npc_list_opponent_selected_challenge_ready_01.png",
+          "sha256": "001b81adb03e873dc9dd37f0dc46fb81e8f763921ad132c520cb60943f51972d",
+          "dimensions": [
+            1280,
+            720
+          ],
+          "annotation_matches": true
+        },
+        {
+          "sample_id": "sample_02",
+          "name": "secret_shop_list_covenant_bookmarks_purchasable_01.png",
+          "sha256": "b932328ee1fe8b14da48f43fe0f21f4bd02980ab586f1b9bc7190d0e53d1d5e6",
+          "dimensions": [
+            1280,
+            720
+          ],
+          "annotation_matches": true
+        },
+        {
+          "sample_id": "sample_03",
+          "name": "event_carrot_rewards_claim_buttons_visible_01.png",
+          "sha256": "d6ef32b27de2d3b02ca345a3926d34445166b5fdd227977658d2b63c460afdc1",
+          "dimensions": [
+            1280,
+            720
+          ],
+          "annotation_matches": true
+        },
+        {
+          "sample_id": "sample_04",
+          "name": "equipment_substat_change_confirmation_01.png",
+          "sha256": "f58b01ca7a4aa63926bcdef62ac4da9f25b676205ae29a0ae9f1af7d221fdccd",
+          "dimensions": [
+            1280,
+            720
+          ],
+          "annotation_matches": true
+        },
+        {
+          "sample_id": "sample_05",
+          "name": "app_update_notice_retry_prompt_01.png",
+          "sha256": "fa461d2649681d6f055047636add8f5d02e3f2e138610aa82c1079ef7d629e4a",
+          "dimensions": [
+            1280,
+            720
+          ],
+          "annotation_matches": true
+        }
+      ]
+    }
+  ],
+  "preserved_candidate_artifact_count": 22,
+  "candidate_artifacts_unchanged": true,
+  "production_tracked_files_unchanged": true,
+  "planning_document_copied_byte_identically": true,
+  "planning_source_retained": true,
+  "acceptance_baseline_unchanged": true,
+  "task_spec_unchanged": true,
+  "duplicate_names_within_each_round": false,
+  "accepted_image_count": 5,
+  "accepted_text_checks_passed": true,
+  "known_retained_candidate_text_failures": [
+    {
+      "path": "experiments/fixture_naming/20261114_01/outputs/gpt-6-luna/app_update_notice_retry_prompt_01.json",
+      "checks": {
+        "utf8": true,
+        "no_bom": true,
+        "lf_only": false,
+        "single_terminal_newline": true,
+        "no_trailing_whitespace": true
+      }
+    },
+    {
+      "path": "experiments/fixture_naming/20261114_01/outputs/gpt-6-luna/arena_npc_opponent_list_01.json",
+      "checks": {
+        "utf8": true,
+        "no_bom": true,
+        "lf_only": false,
+        "single_terminal_newline": true,
+        "no_trailing_whitespace": true
+      }
+    },
+    {
+      "path": "experiments/fixture_naming/20261114_01/outputs/gpt-6-luna/equipment_substat_change_confirmation_01.json",
+      "checks": {
+        "utf8": true,
+        "no_bom": true,
+        "lf_only": false,
+        "single_terminal_newline": true,
+        "no_trailing_whitespace": true
+      }
+    },
+    {
+      "path": "experiments/fixture_naming/20261114_01/outputs/gpt-6-luna/event_carrot_reward_milestones_01.json",
+      "checks": {
+        "utf8": true,
+        "no_bom": true,
+        "lf_only": false,
+        "single_terminal_newline": true,
+        "no_trailing_whitespace": true
+      }
+    },
+    {
+      "path": "experiments/fixture_naming/20261114_01/outputs/gpt-6-luna/proposals.json",
+      "checks": {
+        "utf8": true,
+        "no_bom": true,
+        "lf_only": false,
+        "single_terminal_newline": true,
+        "no_trailing_whitespace": true
+      }
+    },
+    {
+      "path": "experiments/fixture_naming/20261114_01/outputs/gpt-6-luna/revision_01/app_update_notice_retry_prompt_01.json",
+      "checks": {
+        "utf8": true,
+        "no_bom": true,
+        "lf_only": false,
+        "single_terminal_newline": true,
+        "no_trailing_whitespace": true
+      }
+    },
+    {
+      "path": "experiments/fixture_naming/20261114_01/outputs/gpt-6-luna/revision_01/arena_npc_opponent_challenge_button_visible_01.json",
+      "checks": {
+        "utf8": true,
+        "no_bom": true,
+        "lf_only": false,
+        "single_terminal_newline": true,
+        "no_trailing_whitespace": true
+      }
+    },
+    {
+      "path": "experiments/fixture_naming/20261114_01/outputs/gpt-6-luna/revision_01/equipment_substat_change_confirmation_01.json",
+      "checks": {
+        "utf8": true,
+        "no_bom": true,
+        "lf_only": false,
+        "single_terminal_newline": true,
+        "no_trailing_whitespace": true
+      }
+    },
+    {
+      "path": "experiments/fixture_naming/20261114_01/outputs/gpt-6-luna/revision_01/event_carrot_rewards_claim_buttons_visible_01.json",
+      "checks": {
+        "utf8": true,
+        "no_bom": true,
+        "lf_only": false,
+        "single_terminal_newline": true,
+        "no_trailing_whitespace": true
+      }
+    },
+    {
+      "path": "experiments/fixture_naming/20261114_01/outputs/gpt-6-luna/revision_01/proposals.json",
+      "checks": {
+        "utf8": true,
+        "no_bom": true,
+        "lf_only": false,
+        "single_terminal_newline": true,
+        "no_trailing_whitespace": true
+      }
+    },
+    {
+      "path": "experiments/fixture_naming/20261114_01/outputs/gpt-6-luna/revision_01/secret_shop_purchase_buttons_visible_01.json",
+      "checks": {
+        "utf8": true,
+        "no_bom": true,
+        "lf_only": false,
+        "single_terminal_newline": true,
+        "no_trailing_whitespace": true
+      }
+    },
+    {
+      "path": "experiments/fixture_naming/20261114_01/outputs/gpt-6-luna/secret_shop_item_list_01.json",
+      "checks": {
+        "utf8": true,
+        "no_bom": true,
+        "lf_only": false,
+        "single_terminal_newline": true,
+        "no_trailing_whitespace": true
+      }
+    }
+  ],
+  "trace_audit_passed_for_observed_tool_calls": true,
+  "all_new_text_utf8_without_bom": true,
+  "new_files_before_this_report": 50,
+  "business_tests_run": false,
+  "device_connected": false,
+  "git_commit_or_push_performed": false
+}

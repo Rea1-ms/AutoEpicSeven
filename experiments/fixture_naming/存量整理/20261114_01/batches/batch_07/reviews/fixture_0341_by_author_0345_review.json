@@ -1,0 +1,13 @@
+{
+  "sample_id": "fixture_0341",
+  "reviewer": "/root/author_0345",
+  "image_sha256": "54b3d01ad5d44a2250a8456e09cca8de4cd9ad83ea8bbdfff431e73f77240cfb",
+  "observation_file": "fixture_0341_by_author_0345_observation.json",
+  "observation_sha256": "6edc11b83013621d1a2641c12514b5203968a888c75116ef82cdc542483e3d7a",
+  "proposal_sha256": "9d5b3e3eff45a9bfa83a7fafc521d1f22274ad73dac0a1043b8b8b44c558a604",
+  "verdict": "needs_revision",
+  "issues": [
+    "中央文字中的攻击对象看作“莱梦”，首稿写为“莱萝”，请作者核对图片并修订或注明不确定。"
+  ],
+  "other_assessment": "技能名称、角色名称和生命值与画面一致。"
+}

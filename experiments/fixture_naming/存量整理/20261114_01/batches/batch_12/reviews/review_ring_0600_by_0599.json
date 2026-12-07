@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0600",
+  "reviewer_agent": "/root/batch_12_wf_author_0599",
+  "reviewer": "/root/batch_12_wf_author_0599",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T06:20:20Z",
+  "observation_path": "observation_ring_0600_by_0599.json",
+  "observation_sha256": "f9a06a938dfefb172f2c5d4b5773546ffa96ba79ed5ab4ff423eb2987cb97e9d",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "938e04db5d6ce6e6a6686a1968074a9f7c6f23fadfdb8b4b00dbf818b6af9d2a",
+  "proposal_sha256": "938e04db5d6ce6e6a6686a1968074a9f7c6f23fadfdb8b4b00dbf818b6af9d2a",
+  "source_image_sha256": "29c2a22ef1954ae0751bd0ef8786b0e2bcc8238b1f8019ad9e0055423517b919",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对已保存的盲审记录 observation_ring_0600_by_0599.json，其中 observation、visible_facts 与 uncertain 与 Phase 1 盲看输出逐字一致。",
+    "业务与页面：proposed_name 中的 comet_shrine_shop 准确对应画面左上角标题“彗星神殿：中心区域”及2×4商品网格商店页面。",
+    "文件名关键状态：price_up_sale 准确提炼了左侧红色提示“商品基本价格上升了10%。”与右下卡片“地下怪兽鳞片”带“SALE”折扣（149→108）两项核心可见状态，命名符合 lowercase_snake_case_01.png 规范。",
+    "事实边界：description_zh、visible_facts 中的标题、8张商品名称与价格、顶部与底部数值均与单帧画面一致；未展开的“i”说明、未标名的货币图标、左下角黑色遮挡及“恢复生命体征”按钮变暗原因均已合理归入 uncertain，无越界推测。",
+    "文件及标注对应：sample_id（fixture_0600）及 source_image_sha256（29c2a22ef1954ae0751bd0ef8786b0e2bcc8238b1f8019ad9e0055423517b919）与盲审记录及目标截图完全一致。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

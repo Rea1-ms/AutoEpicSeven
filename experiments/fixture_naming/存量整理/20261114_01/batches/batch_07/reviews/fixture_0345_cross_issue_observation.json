@@ -1,0 +1,8 @@
+{
+  "fixture": "fixture_0345",
+  "observer": "/root/cross_issue_0345",
+  "observed_at_utc": "2026-11-16T20:33:43.4208388Z",
+  "image_sha256": "f1dfcb1d66f1f0152f441eae55063ad511dba5b95bd22587354a736fb8b78637",
+  "observation": "画面中央有红发兔耳人物手持酒杯；底部人物名显示“兔女郎名侦探莱梦”，下方为对白，右上角显示“跳过”。",
+  "uncertainty": "未判断业务归属或前后情节。"
+}

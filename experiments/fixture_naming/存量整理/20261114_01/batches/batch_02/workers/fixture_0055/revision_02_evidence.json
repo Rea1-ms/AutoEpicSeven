@@ -1,0 +1,13 @@
+{
+  "sample_id": "fixture_0055",
+  "revision_author_agent": "/root/revision_0051",
+  "input_path": "inputs/fixture_0055.png",
+  "input_sha256": "c5b913e5a7b99ff4fd4fa74c8a7a6ff3fb2685995e0d6821708ae31c4fc9c54d",
+  "previous_path": "batches/batch_02/workers/fixture_0055/revision_01.json",
+  "previous_sha256": "d668fcb54a65a4a974013b9cf293f84c6eec9ad0de39d1da29e2a5e1a81e5a9f",
+  "revision_path": "batches/batch_02/workers/fixture_0055/revision_02.json",
+  "revision_sha256": "f478c0feb9c8a1050f1f9a7f497e78c8bdb8d2e3e4a8e636502e5ebed29dae9b",
+  "review_path": "batches/batch_02/reviews/review_root_review_0051_fixture_0055.json",
+  "review_sha256": "e6caba71f80d75bba4b0b028c16e5168ba086e4617c86f4c70f4744900afc99e",
+  "basis": "对照中性输入图片及互审意见修订，旧稿保留。"
+}

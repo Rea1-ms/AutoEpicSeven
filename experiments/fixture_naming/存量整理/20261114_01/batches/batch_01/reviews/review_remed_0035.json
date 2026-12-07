@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0035",
+  "reviewer_agent": "/root/batch_01_remed_rev_0035",
+  "reviewer": "/root/batch_01_remed_rev_0035",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T14:33:40Z",
+  "observation_path": "observation_remed_0035.json",
+  "observation_sha256": "9a7cb674037329e326d1b04ae4af454057e6e78b77178862897dcfba7403bfde",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_01.json",
+  "reviewed_proposal_sha256": "82d65250839d687b1998a164f2391f182cdf4f096f0ee16b67b2031f7aaf26df",
+  "proposal_sha256": "82d65250839d687b1998a164f2391f182cdf4f096f0ee16b67b2031f7aaf26df",
+  "source_image_sha256": "cf434fdcd7a0a5991a38def38fc960a881f87aaacbf5c821cf9383824dbd9f4f",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "盲审记录核对：observation_remed_0035.json 中的 observation、visible_facts 与 uncertain 与 Phase 1 盲审输出逐字一致，且 image_sha256/source_image_sha256 与 revision_01.json 的 source_image_sha256（cf434fdcd7a0a5991a38def38fc960a881f87aaacbf5c821cf9383824dbd9f4f）完全一致。",
+    "业务与页面：proposed_name（comet_temple_center_area_courtyard_event_three_choices_01.png）与 description_zh 准确对应“彗星神殿：中心区域”中的“枯萎的庭院”三选项事件页，未编造界面未显示的玩法名称。",
+    "文件名关键状态：文件名完整涵盖区域（comet_temple_center_area）、事件场景（courtyard_event）及核心页面状态（three_choices），格式规范且未引入未出现的选中或结果状态。",
+    "事实边界：visible_facts 列出的左上标题、枯萎庭院蓝光画面、三项效果说明（随机英雄阶级提升概率、经验120、全体英雄生命值恢复20%）以及左侧“英雄5、战利品4”均与截图严格相符；uncertain 保持在合理事实边界内，无过度推断。",
+    "文件及标注对应：sample_id（fixture_0035）、source_image_sha256、文件名及中文标注彼此一致，准确对应目标截图。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

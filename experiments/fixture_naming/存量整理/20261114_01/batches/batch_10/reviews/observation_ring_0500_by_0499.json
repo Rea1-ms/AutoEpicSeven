@@ -1,0 +1,27 @@
+{
+  "sample_id": "fixture_0500",
+  "observer": "/root/batch_10_wf_author_0499",
+  "reviewer_agent": "/root/batch_10_wf_author_0499",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-05T16:52:27Z",
+  "image_sha256": "b65b6c9e4804156ab6388f4fd27a5e90a2458d2edfe06c9bb94a0175fc4cd290",
+  "source_image_sha256": "b65b6c9e4804156ab6388f4fd27a5e90a2458d2edfe06c9bb94a0175fc4cd290",
+  "observation": "《第七史诗》简体中文版启动标题界面，当前处于资源下载进行中状态，屏幕下方居中显示“Downloading Resources”，左侧显示“55MB / 838MB”与速率“4MB/s”，右侧显示“6%”，横向进度条左侧已填充一小段青蓝色进度；左上角为“16+ CADPA 适龄提示”，顶部为健康游戏忠告与版号备案信息，右下角有一个圆形列表图标按钮，左下角存在纯黑色矩形遮挡。",
+  "visible_facts": [
+    "画面中央显示“第七7史诗”游戏标志，背景为全屏角色立绘插画",
+    "左上角显示“16+ CADPA 适龄提示”标识",
+    "顶部居中显示健康游戏忠告、著作权人（Super Creative Inc.）、著作权登记号、审批文号、出版物号（ISBN 978-7-498-09874-0）、出版单位与 APP 备案号文字",
+    "画面下方居中显示“Downloading Resources”提示文字",
+    "进度条上方左侧显示“55MB / 838MB”以及速率“4MB/s”",
+    "进度条上方右侧显示“6%”，横向进度条最左侧可见一小段青蓝色已填充进度",
+    "右下角有一个圆形半透明深色按钮，内含列表样式图标",
+    "底部居中显示版权信息“© Smilegate. All Rights Reserved. and Tianjin Qunyi Technology Co.,Ltd.”",
+    "左下角存在一块纯黑色矩形遮挡区域"
+  ],
+  "uncertain": [
+    "左下角被纯黑色矩形遮挡，无法确认其下方原本显示的版本号、区服或其他文字信息",
+    "右下角圆形列表图标按钮的具体菜单内容与功能在当前单帧中未展开，无法确认",
+    "无法仅凭单帧确认后续下载是否会完成或是否会出现报错中断",
+    "无法仅凭单帧确认当前账号登录状态或所连服务器信息"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0080",
+  "reviewer_agent": "/root/batch_02_remed_rev_0080",
+  "reviewer": "/root/batch_02_remed_rev_0080",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T02:01:16Z",
+  "observation_path": "observation_remed_0080.json",
+  "observation_sha256": "43b8d32e919f5171e18c5c44b731226017f90430536138d17c7b9b5b9d94e62b",
+  "observation_confirmed": true,
+  "previous_review_path": "review_remed_0080.json",
+  "previous_review_sha256": "b0f5bdfa1cd652249128fc08266d58ff322c96ae1cea9830d2e086bcc68e9ab0",
+  "reviewed_file": "revision_03.json",
+  "reviewed_revision_sha256": "cd3fb5fba8365480258402f15332348b7850e0ada428fd634776829c07dcbbb7",
+  "proposal_sha256": "cd3fb5fba8365480258402f15332348b7850e0ada428fd634776829c07dcbbb7",
+  "source_image_sha256": "500ffb073bf1468e39060d2128574f9477f07f0875c875e4a70d68f5307d4dff",
+  "verdict": "accept",
+  "decision": "accept",
+  "issue_closed": true,
+  "issue_status": "closed",
+  "findings": [
+    "已核对 revision_03.json 与 observation_remed_0080.json、review_remed_0080.json 的一致性，sample_id（fixture_0080）、source_image_sha256（500ffb073bf1468e39060d2128574f9477f07f0875c875e4a70d68f5307d4dff）与 previous_proposal_sha256 均准确对应。",
+    "【业务与页面】proposed_name 已移除无画面依据的 dimensional_exploration_ 前缀，更新为 comet_temple_central_area_fork_choice_01.png，准确对应截图中的“彗星神殿：中心区域”与双岔路选择页面。",
+    "【文件名关键状态】文件名完整体现区域（comet_temple_central_area）与核心页面状态（fork_choice），语义清晰且无冗余臆测。",
+    "【事实边界】description_zh 与 7 条 visible_facts 均严格基于截图可见事实，统一采用屏幕原词“岔路”；uncertain 已补充玩法总名称未显示、右上角图标/数值确切含义无法仅凭单帧确认及后续选择结果未知，confidence 亦调整为 medium，事实边界严谨。",
+    "【文件及标注对应】proposed_name、description_zh、visible_facts 与 uncertain 彼此一一对应，并补充了左侧“英雄 4”“战利品 5”及右上角“3”“52”“391”“3/4”“13/21”等界面状态信息，前序 review_remed_0080.json 中的全部问题均已闭环解决。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

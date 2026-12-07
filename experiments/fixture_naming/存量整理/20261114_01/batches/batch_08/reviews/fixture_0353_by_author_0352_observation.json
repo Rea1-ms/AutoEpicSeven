@@ -1,0 +1,18 @@
+{
+  "sample_id": "fixture_0353",
+  "observer_agent": "/root/author_0352",
+  "image_sha256": "e69eca00551eeed2693358c47ebe3ee5920548aa12746936283fcaca5ad4703c",
+  "page": "无法确认所属页面",
+  "objects": [
+    "深色背景中央带金色装饰的红色帷幕图案",
+    "右上角两个灰色图标"
+  ],
+  "visible_state": [
+    "帷幕两侧向中间合拢，中间有较暗的竖向区域",
+    "没有可见标题或文字"
+  ],
+  "uncertain": [
+    "图案所属业务、用途及前后状态",
+    "右上角图标功能"
+  ]
+}

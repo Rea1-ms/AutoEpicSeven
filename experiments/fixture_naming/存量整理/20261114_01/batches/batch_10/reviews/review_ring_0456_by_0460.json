@@ -1,0 +1,28 @@
+{
+    "sample_id":  "fixture_0456",
+    "reviewer_agent":  "/root/b10_author_0460_8ae0b085",
+    "conversation_id":  "8ae0b085-b7c0-415f-9dd6-68735c7e3dcd",
+    "observation_path":  "observation_ring_0456_by_0460.json",
+    "observation_sha256":  "97e9a48c468bb3e05104ffbf260f31cbc159b3860e397355265526e258586e76",
+    "reviewed_file":  "proposal.json",
+    "reviewed_proposal_sha256":  "9efefc66cb9e7f1986a602da9b67451f05508234c27e07591331b11b3180ea78",
+    "source_image_sha256":  "26353a42a0297b56cb6cb569a711dd5d1bea96b80e1b40ddc70e6eec7d1520b7",
+    "observation_confirmed":  true,
+    "verdict":  "accept",
+    "findings":  [
+                     "盲审观察文件 observation_ring_0456_by_0460.json 中的 observation、visible_facts、uncertain 与本人原始记录完全一致。",
+                     "业务与页面定位准确：准确识别为骑士团活动-资源支援（guild_aid）页面上的“获得奖励”弹窗（reward_popup）。",
+                     "文件名格式与关键状态合规：guild_aid_reward_popup_daily_limit_30_200_01.png 符合小写英文、数字、下划线及两位后缀格式，准确体现了奖励弹窗及“今日支援上限 30/200”等关键可见状态。",
+                     "事实边界严格：所有可见文字与数字（30/200、30、点击关闭等）核对无误；对未显示文字名称的金色纹章图标及黑色遮挡区域均如实归入 uncertain，未越界臆断。",
+                     "文件及标注对应一致：sample_id、source_image_sha256 及各项字段与图片内容一一对应。"
+                 ],
+    "issues":  [
+
+               ],
+    "suggested_changes":  "",
+    "reviewer":  "/root/b10_author_0460_8ae0b085",
+    "recorder":  "/root",
+    "recorded_at_utc":  "2026-12-05T15:43:38Z",
+    "proposal_sha256":  "9efefc66cb9e7f1986a602da9b67451f05508234c27e07591331b11b3180ea78",
+    "decision":  "accept"
+}

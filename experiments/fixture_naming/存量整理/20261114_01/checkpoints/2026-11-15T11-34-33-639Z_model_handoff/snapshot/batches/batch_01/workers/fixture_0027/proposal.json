@@ -1,0 +1,18 @@
+{
+  "author_agent": "/root/batch01_complete/author_b",
+  "visible_facts": [
+    "标题为次元探查",
+    "页面提供舰桥、研究、次元核共鸣、探查记录档案入口",
+    "舰桥上方黄色菱形标记为3",
+    "右下角显示第4阶段、放弃和继续，左下角主题等级为Lv.22"
+  ],
+  "proposed_name": "dimensional_exploration_hub_stage4_continue_visible_01.png",
+  "sample_id": "fixture_0027",
+  "uncertain": [
+    "数字3的业务含义无法确认",
+    "无法确认继续按钮对应的具体关卡内容"
+  ],
+  "source_sha256": "f190190c22bc30c6d066d9ebb862abf6086b4a6fbc844d8d9f8742750686166f",
+  "confidence": 0.98,
+  "description_zh": "次元探查内部区域页面显示第4阶段与继续按钮，舰桥有数字3标记。"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "fixture_0322",
+  "reviewer_agent": "/root/author_0321",
+  "image_sha256": "a6a23111112cc5cfeb0e61bde5b0ffa871db570ee5de81e60e72e0277069d900",
+  "observation_file": "fixture_0322_by_author_0321_observation.json",
+  "observation_sha256": "6ee2e2a0120026c04f5bf51231960fb5114e6ac762d0ae005231d9e687587cbd",
+  "proposal_file": "../workers/fixture_0322/proposal.json",
+  "proposal_sha256": "b1c00fc321a0bdba1db3b89e951b85391cd952ea1e72e9d6cdcd420142105e49",
+  "verdict": "通过",
+  "findings": [
+    "名称体现页面、720/720 点数和奖励勾号；描述与画面一致。",
+    "没有发现须修订的内容。"
+  ],
+  "review_scope": "独立观察后核对当前稿；本结论不是批次最终验收。"
+}

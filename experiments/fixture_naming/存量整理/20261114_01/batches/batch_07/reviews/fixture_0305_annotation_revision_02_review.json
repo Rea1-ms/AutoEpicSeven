@@ -1,0 +1,14 @@
+{
+  "fixture": "fixture_0305",
+  "reviewer": "/root/cross_issue_0305",
+  "reviewed_at_utc": "2026-11-16T20:59:42.614Z",
+  "image_sha256": "8c55172a10ffe26602ca435204423c2f13601a1a429c977738ee2cb028567ee4",
+  "image_copy_sha256": "8c55172a10ffe26602ca435204423c2f13601a1a429c977738ee2cb028567ee4",
+  "proposal_sha256": "a8e2a01e63c6b8ff7a53e26319a0d183b9441ebc1152b9f3da7e6d4eddd11276",
+  "annotation_sha256": "0ab926f368f9e5f27588b0c46e9ef0a5ff1a6110b9999f83fe2bd76bc29cf8f3",
+  "text_sha256": "26ec1147af5835e1fe7be0ee0b48fc1cd3268e801751900890485f6da3be7dda",
+  "previous_issue_sha256": "805e3f24b7460597b6222cc596e5704762d5c99ab45cd570c9de7dbb7440e204",
+  "result": "accept_content_and_six_fields",
+  "conclusion": "六项字段与修订稿一致；原图和副本校验一致，同名文字与中文说明一致。背景描述与之前独立观察吻合。来源、服务器、语言和采集时间留空，复核状态待定；实际来源及其他元数据仍需整合核实。",
+  "note": "原互审者复核及批次最终验收另行完成。"
+}

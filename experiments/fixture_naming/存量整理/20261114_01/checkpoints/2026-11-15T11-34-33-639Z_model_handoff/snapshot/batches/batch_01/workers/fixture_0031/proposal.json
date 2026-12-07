@@ -1,0 +1,19 @@
+{
+  "sample_id": "fixture_0031",
+  "proposed_name": "wisdom_temple_center_map_question_mark_nodes_visible_01.png",
+  "description_zh": "慧星神殿中心区域地图显示多个问号节点，其中左上节点发蓝光。",
+  "visible_facts": [
+    "页标题显示慧星神殿·中心区域。",
+    "地图中可见问号、交叉双剑和篝火形状节点。",
+    "左上方问号节点呈蓝色发光状态，另一问号节点上方有白色三角标记。",
+    "左下显示战利品4、英雄5。",
+    "右上两项计数显示4/4和16/16。"
+  ],
+  "uncertain": [
+    "无法确认问号节点具体事件内容。",
+    "无法单凭单帧确认节点可通行状态及三角标记含义。"
+  ],
+  "confidence": 0.97,
+  "author_agent": "/root/batch01_complete/author_a",
+  "source_sha256": "6816f00ce3a90c1f438d43e0a8abdb835b75181124f99407707c36edbc8d0ce1"
+}

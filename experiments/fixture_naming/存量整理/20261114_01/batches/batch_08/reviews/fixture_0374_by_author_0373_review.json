@@ -1,0 +1,15 @@
+{
+  "fixture_id": "fixture_0374",
+  "reviewer_agent": "/root/author_0373",
+  "image_sha256": "1dbb42466b590ae3c35ebadaf0ce49bae6263c588f3d46478c5ab7934caa8b96",
+  "observation_sha256": "ec74d4e3441544e0585979089697bed9f32bf8d468836da2383e6eed3550dc1c",
+  "proposal_sha256": "20c39cc7b6c5dfcfa5a10ffcd86c4651019ee96f4ca80213ddb92f8f583fc95a",
+  "proposal_path": "batches/batch_08/workers/fixture_0374/proposal.json",
+  "decision": "accept",
+  "review_notes": [
+    "画面、角色、对话及名称描述与可见内容相符；未知的所属活动及上下文没有推断。",
+    "独立观察时对“保祐”二字读法不确定，重新核看原图后，作者稿“保祐”与画面相符，保留原观察。"
+  ],
+  "issues": [],
+  "status": "peer_review_passed"
+}

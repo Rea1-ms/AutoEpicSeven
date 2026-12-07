@@ -1,0 +1,23 @@
+{
+  "sample_id": "fixture_0009",
+  "proposed_name": "arena_npc_opponents_three_rows_yellow_glow_challenge_dimmed_01.png",
+  "description_zh": "竞技场的NPC交战对手列表，三行对手区域覆盖黄色光效，下方挑战按钮暗淡。",
+  "visible_facts": [
+    "右侧NPC对战标签选中，中央标题为NPC交战对手。",
+    "三行对手区域均呈现强烈黄色光效。",
+    "底部挑战按钮文字和底色暗淡。"
+  ],
+  "uncertain": [
+    "黄色光效的业务含义无法由单帧确定。",
+    "无法确认是否已进行挑战。"
+  ],
+  "confidence": 0.93,
+  "author_agent": "/root/batch01_complete/author_d",
+  "revision_author_agent": "/root/batch_01_fmt_normalizer_0009",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-06T14:23:38Z",
+  "source_image_sha256": "6dcaddb6dd0b4257f54d89dc0b7a6bef13a9369ec84e048d2612bc46fdb2a7e0",
+  "previous_proposal_sha256": "4b89bec5e988d11a38c41baf0bfaa8fcd4563845ce5d591b09f382ad32f42352",
+  "normalization_note": "Preserved original bytes untouched; normalized UTF-8 no-BOM LF+trailing-LF and required hash/schema fields for independent content re-review.",
+  "status": "待互审"
+}

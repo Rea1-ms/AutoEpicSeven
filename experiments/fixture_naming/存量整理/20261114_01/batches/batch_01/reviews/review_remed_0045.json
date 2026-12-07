@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0045",
+  "reviewer_agent": "/root/batch_01_remed_rev_0045",
+  "reviewer": "/root/batch_01_remed_rev_0045",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T14:36:29Z",
+  "observation_path": "observation_remed_0045.json",
+  "observation_sha256": "8e519fbfb8152d09de00bf5b332abf61066d6134fb633b81587b04b810386787",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_01.json",
+  "reviewed_proposal_sha256": "de161c596a566f40d0f0e4fc48f344870cf24540004d4c5860a2dcaa43874f2f",
+  "proposal_sha256": "de161c596a566f40d0f0e4fc48f344870cf24540004d4c5860a2dcaa43874f2f",
+  "source_image_sha256": "923dbbd80f9137284a01f560ae04cb9cb349fa552a65ef9223201f78624d8b6d",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对保存的盲审观察文件 observation_remed_0045.json，与 Phase 1 输出的 observation、visible_facts、uncertain 逐字一致。",
+    "业务与页面：proposed_name（comet_temple_deep_area_story_ancient_sword_fragments_offering_text_01.png）与 description_zh 准确对应左上角可见标题“彗星神殿：深层区域”及中央残破古老大剑的纯文本剧情页，无业务归属偏差。",
+    "文件名关键状态：文件名包含区域（comet_temple_deep_area）、场景（story_ancient_sword）以及当前页面所处的特定分支纯文本状态（fragments_offering_text），能清晰区分于选项页或其他分支页面。",
+    "事实边界：proposed_name、description_zh 与 visible_facts 均严格基于画面可见文字与视觉元素，未臆测隐藏的玩法内部名、碎片扣除数或后续跳转目标，并在 uncertain 中明确标注了无法确认的边界。",
+    "文件及标注对应：sample_id（fixture_0045）与 source_image_sha256（923dbbd80f9137284a01f560ae04cb9cb349fa552a65ef9223201f78624d8b6d）与观察记录完全一致，文件名、中文描述与可见事实内部自洽。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

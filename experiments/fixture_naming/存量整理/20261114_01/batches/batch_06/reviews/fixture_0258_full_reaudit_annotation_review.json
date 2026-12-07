@@ -1,0 +1,39 @@
+{
+  "fixture": "fixture_0258",
+  "reviewer": "/root/batch06_reaudit_0258",
+  "reviewed_at_utc": "2026-11-17T04:20:14.7195936Z",
+  "record_file": "batches/batch_06/workers/fixture_0258/annotation_01_record.json",
+  "record_sha256": "e8241e630005105cf5132ef373116cd7984c84c731da3487bda38117ffebe8a3",
+  "files": [
+    {
+      "path": "inputs/fixture_0258.png",
+      "sha256": "5cc4392686de5b3eea4ce2c06ab9232ae49c496934607e1a4fe2572e4ec67168"
+    },
+    {
+      "path": "batches/batch_06/workers/fixture_0258/revision_02.json",
+      "sha256": "eee535efc16a1301ec07dca571f313fdcdd7b16d9dfc907e9c5a17f6c18a9dba"
+    },
+    {
+      "path": "batches/batch_06/reviews/fixture_0258_full_reaudit_review.json",
+      "sha256": "797130bddfa572f9383af26b7af66ee670034566fa0621e8c972099a00e0c312"
+    },
+    {
+      "path": "batches/batch_06/reviews/fixture_0258_full_reaudit_observation.json",
+      "sha256": "7ecda4d79b0a7e8f265716b326a9dddb498b9fa966ad1aaf8f0ad812ee7b0398"
+    },
+    {
+      "path": "batches/batch_06/workers/fixture_0258/orbis_guide_daily_energy_iii_0of150_core_ii_0of2_iii_0of3_01.png",
+      "sha256": "5cc4392686de5b3eea4ce2c06ab9232ae49c496934607e1a4fe2572e4ec67168"
+    },
+    {
+      "path": "batches/batch_06/workers/fixture_0258/orbis_guide_daily_energy_iii_0of150_core_ii_0of2_iii_0of3_01.json",
+      "sha256": "d11c3f42b297beb8b155e3fd0d02f9964a936c0b65c209c3988698cfc8fcf12f"
+    }
+  ],
+  "result": "accept_pair",
+  "conclusion": "六字段与当前稿一致；原图与副本哈希一致，标注内原图校验值及记录六项哈希正确，文本格式合格。",
+  "limitations": [
+    "来源、服务器、语言和采集时间留空待核实。",
+    "首稿作者身份未知，历史流程与整批验收仍待核实。"
+  ]
+}

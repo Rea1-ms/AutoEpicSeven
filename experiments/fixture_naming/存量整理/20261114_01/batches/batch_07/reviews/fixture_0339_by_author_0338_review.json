@@ -1,0 +1,14 @@
+{
+  "sample_id": "fixture_0339",
+  "reviewer": "/root/author_0338",
+  "image_sha256": "6d4adf311cf1909c9a96bfbe19d4e3d9ef48f318350bfe3a33f0e14e92ca2fd6",
+  "observation_file": "fixture_0339_by_author_0338_observation.json",
+  "observation_sha256": "8f05ae167d1ee2721cbfffc5ceafa0621e53a48a605abcfc51c29fdcfe62592b",
+  "proposal_file": "proposal.json",
+  "proposal_sha256": "1bec45a7029c09abfed8079b01c5927b5806aa487b7e5f1273a705b69f19769b",
+  "verdict": "pass",
+  "findings": [
+    "名称与标注符合画面可见事实，具体页面及业务保留未知。"
+  ],
+  "review_order": "先保存独立观察，再读取作者稿。"
+}

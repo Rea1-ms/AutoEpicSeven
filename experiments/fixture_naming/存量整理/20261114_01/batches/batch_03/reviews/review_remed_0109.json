@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0109",
+  "reviewer_agent": "/root/batch_03_remed_rev_0109",
+  "reviewer": "/root/batch_03_remed_rev_0109",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T13:18:29Z",
+  "observation_path": "observation_remed_0109.json",
+  "observation_sha256": "69681013fd36ac7a211b452f14c1be4554adc9be0072024003d0dbcfb2442f76",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "912755c8495f41e26b47b8b5ce36fede92912aa5facf996b88f58473ee656719",
+  "proposal_sha256": "912755c8495f41e26b47b8b5ce36fede92912aa5facf996b88f58473ee656719",
+  "source_image_sha256": "d482675b0a7571528d81686046aff42469b4f51120304e16dcf0c1feed028754",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对 observation_remed_0109.json，与盲看阶段记录的 observation、visible_facts、uncertain 完全逐字一致，source_image_sha256 一致。",
+    "业务与页面：proposed_name（comet_temple_deep_area_map_question_node_marked_01.png）及 description_zh 准确对应画面左上角“彗星神殿：深层区域”的横向分支节点地图页面。",
+    "文件名关键状态：question_node_marked 准确抓住了当前地图的关键视觉状态（上方问号节点高亮、其右侧问号节点上方有白色倒三角标记），命名清晰且具区分度。",
+    "事实边界：description_zh、visible_facts 与 uncertain 严格停留在可见事实层面（标题、高亮与带三角标记的问号节点、左侧篝火/火焰节点、底部战利品8与英雄7），未臆测未标注的资源名或节点后续结果。",
+    "文件及标注对应：sample_id（fixture_0109）、source_image_sha256（d482675b0a7571528d81686046aff42469b4f51120304e16dcf0c1feed028754）及命名、描述、可见事实相互一致。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

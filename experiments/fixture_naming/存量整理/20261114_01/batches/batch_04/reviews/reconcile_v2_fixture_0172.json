@@ -1,0 +1,24 @@
+{
+  "sample_id": "fixture_0172",
+  "reviewer_agent": "/root/batch04_independent_reconcile",
+  "reviewed_proposal": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_04/workers/fixture_0172/revision_01.json",
+  "reviewed_proposal_sha256": "bc4a442db23754fa0feab2953af7e7562adda043440299649ce1cf0d8fa070dc",
+  "independent_observations": [
+    "外围地图宝箱蓝圈；右上尖角交叉剑和问号各白三角；英雄4战利品1，底部数字3，上方12/14"
+  ],
+  "scores": {
+    "visible_accuracy": 4,
+    "evidence_boundary": 3,
+    "name_specificity": 2,
+    "total": 9,
+    "max": 12
+  },
+  "issues": [
+    "名称只写路线节点可见，缺少蓝圈宝箱与两个白三角状态；说明中的后续暗含路线先后用途，画面只证明位置和连线。"
+  ],
+  "suggested_changes": [
+    "proposed_name：建议 dimensional_exploration_outer_map_chest_blue_ring_two_nodes_white_triangles_01.png。",
+    "description_zh：改为外围区域地图，宝箱节点蓝圈、右侧两个节点白三角同时可见；去掉后续。"
+  ],
+  "decision": "revise"
+}

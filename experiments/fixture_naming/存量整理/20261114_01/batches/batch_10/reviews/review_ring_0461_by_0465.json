@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0461",
+  "reviewer_agent": "/root/batch_10_wf_author_0465",
+  "reviewer": "/root/batch_10_wf_author_0465",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-05T16:28:07Z",
+  "observation_path": "observation_ring_0461_by_0465.json",
+  "observation_sha256": "38fe3779bfc0e55f9cf52c391e5c19eb49572af03691aa8937f6044e52be6a75",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "dc9e91f799f546ea0b988a3986a7ef4a95535e8eeacaa92b3dc904dc3bd7ddab",
+  "proposal_sha256": "dc9e91f799f546ea0b988a3986a7ef4a95535e8eeacaa92b3dc904dc3bd7ddab",
+  "source_image_sha256": "485c20999472cb5dc01d3942e97c3809b921030514aa7e356fe500841f6ac5c7",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对 observation_ring_0461_by_0465.json，其中的 observation、visible_facts、uncertain 与 Phase 1 盲看记录逐字一致，且 source_image_sha256 与 proposal.json 一致（485c20999472cb5dc01d3942e97c3809b921030514aa7e356fe500841f6ac5c7）。",
+    "业务与页面：提案准确识别为骑士团活动-资源支援（guild_resource_aid）及其上方的“获得奖励”横幅弹窗。",
+    "文件名关键状态：guild_resource_aid_reward_popup_01.png 符合小写英文、数字、下划线及 _01.png 规范，清晰准确地概括了“业务_页面_关键可见状态”。",
+    "事实边界：description_zh 与 visible_facts 严格限定在单帧可见元素内，无推断性操作或脑补道具名称，并将未显示文字名的纹章图标、右侧及左下角黑色遮挡块、变暗的背景列表条目正确归入 uncertain。",
+    "文件及标注对应：sample_id（fixture_0461）、source_image_sha256、命名及中文标注之间完全一致，与目标截图内容对应无误。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

@@ -1,0 +1,24 @@
+{
+  "sample_id": "fixture_0495",
+  "observer": "/root/batch_10_wf_author_0494",
+  "reviewer_agent": "/root/batch_10_wf_author_0494",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-05T16:51:12Z",
+  "image_sha256": "d0c26d87e7b53d85786f2e76e306d0df6aaaff0522754962f3cc4a91306e2f10",
+  "source_image_sha256": "d0c26d87e7b53d85786f2e76e306d0df6aaaff0522754962f3cc4a91306e2f10",
+  "observation": "《第七史诗》启动/标题界面上方叠加全宽深色半透明“更新补丁”遮罩层，正文显示“Collecting update download information...”、“Scanning for download targets (20%)”以及“补丁大小 : 8.4 GB”，未显示确认或取消按钮；背景可见左上角“16+ CADPA 适龄提示”标识、顶部健康游戏忠告与版号备案信息、底部版权声明及右下角圆形列表图标按钮。",
+  "visible_facts": [
+    "画面中央叠加一层全宽深色半透明遮罩，顶部标题为“更新补丁”，标题下方有一条带两端菱形装饰的细分隔线。",
+    "遮罩中部依次显示英文提示“Collecting update download information...”、“Scanning for download targets (20%)”以及中文提示“补丁大小 : 8.4 GB”。",
+    "遮罩层上未出现任何确认、取消或重试按钮。",
+    "背景为《第七史诗》启动标题画面插图，画面中央偏下隐约可见被遮罩覆盖的“第七史诗”标志。",
+    "背景左上角显示“16+”“CADPA”“适龄提示”标识；顶部显示健康游戏忠告、著作权人 Super Creative Inc.、审批文号国新出审[2022]1648 号、ISBN 978-7-498-09874-0 及 APP 备案号沪ICP备16028938号-5A 等文字。",
+    "画面底部中央显示版权文字“© Smilegate. All Rights Reserved. and Tianjin Qunyi Technology Co.,Ltd.”，右下角有一个半透明圆形列表图标按钮，左下角存在一块纯黑色矩形遮挡区域。"
+  ],
+  "uncertain": [
+    "无法从单帧确认扫描进度后续是否完成、实际下载速度或网络连接状态。",
+    "无法确认当前客户端具体版本号、所在服务器及账号登录状态。",
+    "无法确认左下角纯黑色矩形遮挡区域原本显示的内容。",
+    "无法确认右下角圆形列表图标按钮对应的具体功能或菜单内容。"
+  ]
+}

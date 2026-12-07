@@ -1,0 +1,12 @@
+{
+  "sample_id": "fixture_0316",
+  "reviewer_agent": "/root/author_0320",
+  "image_sha256": "7efdbbfeb59ec43fc9584c5027bfb5a906d7980f68ffa20f617083617c6cf574",
+  "page": "无法识别页面",
+  "target_object": "无可辨认对象",
+  "visible_state": "整幅画面呈黑色，未见文字、图标或其他可辨认元素",
+  "uncertain": [
+    "所属业务、页面及画面为黑色的原因无法从图中确认"
+  ],
+  "observation_saved_before_reading_proposal": true
+}

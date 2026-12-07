@@ -1,0 +1,23 @@
+{
+  "fixture": "fixture_0262",
+  "reviewer": "/root/batch06_reaudit_0262",
+  "reviewed_at_utc": "2026-11-17T04:38:32.2680004Z",
+  "image_file": "inputs/fixture_0262.png",
+  "image_sha256": "63e2c26bbf03ea5356330e2cb3e3fbf264dd27abd0147c177d166562b93d4797",
+  "proposal_file": "batches/batch_06/workers/fixture_0262/revision_01.json",
+  "proposal_sha256": "79cab698f324b51402baa17e2bfb837b966ae6ad039fb78f49d553ca0875e0d1",
+  "issue_file": "batches/batch_06/reviews/fixture_0262_full_reaudit_review.json",
+  "issue_sha256": "bbcb266a97e9eeaebb6ad189b84fbedaf463c0573c4d352f35bb09c15deae7a9",
+  "copied_image_file": "batches/batch_06/workers/fixture_0262/home_secret_rabbit_den_entry_visible_01.png",
+  "copied_image_sha256": "63e2c26bbf03ea5356330e2cb3e3fbf264dd27abd0147c177d166562b93d4797",
+  "annotation_file": "batches/batch_06/workers/fixture_0262/home_secret_rabbit_den_entry_visible_01.json",
+  "annotation_sha256": "dab59301a86805ee9d7415a9eb6323a9b37bb4ebcfe96fccca96105dd5e2e3ae",
+  "pair_record_file": "batches/batch_06/workers/fixture_0262/annotation_01_record.json",
+  "pair_record_sha256": "a9ecc2ce23d3225c47e7bb1b4164760db7304ca9cab99e9c6bdd4bcab38ba281",
+  "result": "accept_pair",
+  "conclusion": "图片与原图一致，六字段与当前稿一致，标注内图片校验及配对记录校验正确；文本无字节顺序标记、单换行且末尾恰好一个换行。",
+  "limitations": [
+    "来源、服务器、语言、采集时间留空待核实；复核状态待更新。",
+    "首稿作者身份及整批验收仍待核实。"
+  ]
+}

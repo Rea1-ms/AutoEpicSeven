@@ -1,0 +1,12 @@
+{
+  "sample_id": "fixture_0362",
+  "observer_agent": "/root/author_0361",
+  "image_sha256": "83a9b1ba0467faa111b5242e93df90868d802021d5803c8ad251d21920711ced",
+  "observation": [
+    "深色背景中央为红色幕布和金色装饰框，幕布中央有窄缝。",
+    "右上角可见两个图标。"
+  ],
+  "uncertain": [
+    "仅凭当前画面无法确认所属业务及前后状态。"
+  ]
+}

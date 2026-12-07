@@ -1,0 +1,586 @@
+{
+  "scope": "第6批0251–0275历史身份及版本核查",
+  "limitations": "命令退出码0不自动保证每张文件的当前字节等同原写入；0251–0255存在不同代理覆盖，原稿已按既有证据恢复。早期修订未知身份者保留未知；不推断流程符合要求、不代表最终验收。",
+  "recovery_record_sha256": "a46adc0fe90272ab332247bb93145cc32e1a61e40b6b07b251cc524bc5498996",
+  "rows": [
+    {
+      "sample_id": "fixture_0251",
+      "original_author_execution": {
+        "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T01-00-38-01a1db00-fe96-7ba3-95bd-c5686321b2e6.jsonl",
+        "session_sha256": "308a38a19186fe05a09b2fc3198911df584bbfe70d5da5e69394e060d1f0b0b5",
+        "agent": "/root/fixture_0151_author_retry",
+        "session_id": "01a1db00-fe96-7ba3-95bd-c5686321b2e6",
+        "command_line": 1432,
+        "exit_code": 0
+      },
+      "proposal": {
+        "file": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_06/workers/fixture_0251/proposal.json",
+        "current_sha256": "1fab11245d87b1e6186fc49aa8221d5406744f044b55948dbb8f154fec659e88",
+        "historical_byte_match": null,
+        "note": "后续代理执行同路径写入；原稿已从成功执行记录恢复另存，现存 proposal 不可视为原作者首稿。",
+        "overwritten_by": {
+          "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T01-09-51-01a1db09-70d2-7921-88f0-7d9f0dac2c30.jsonl",
+          "session_sha256": "47548d38fd7fc03a7dc6bde4a1075b111c5d299fefb6d3bd68860250dbae27e8",
+          "agent": "/root/fixture_0153_author_retry2",
+          "session_id": "01a1db09-70d2-7921-88f0-7d9f0dac2c30",
+          "command_line": 807,
+          "exit_code": 0
+        }
+      },
+      "original_recovered": {
+        "file": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_06/workers/fixture_0251/original_proposal_recovered.json",
+        "sha256": "22f11fe3aad1f1ae75e1504486000793994028e81a6ac6cd2e26516e08c1cf36",
+        "matches_recovery_record": true,
+        "recovery_record": "experiments/fixture_naming/存量整理/20261114_01/original_proposal_recovery.json",
+        "method": "直接解析成功命令中的 PowerShell 单引号 here-string 原文；未执行日志代码，未重新生成内容。原命令以 UTF-8 无 BOM 写入，不额外追加换行。"
+      },
+      "legacy_revision": {
+        "snapshot_file": "experiments/fixture_naming/存量整理/20261114_01/checkpoints/2026-11-15T11-34-33-639Z_model_handoff/snapshot/batches/batch_06/workers/fixture_0251/revision_01.json",
+        "snapshot_sha256": "28fe049852c4fcd8c08bf3ad53b5c0a703d809eba832a2bd8ccae6c694986a18",
+        "current_file": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_06/workers/fixture_0251/revision_01.json",
+        "current_sha256": "28fe049852c4fcd8c08bf3ad53b5c0a703d809eba832a2bd8ccae6c694986a18",
+        "matches_handoff_snapshot": true,
+        "original_writer": {
+          "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T01-00-38-01a1db00-fe96-7ba3-95bd-c5686321b2e6.jsonl",
+          "session_sha256": "308a38a19186fe05a09b2fc3198911df584bbfe70d5da5e69394e060d1f0b0b5",
+          "agent": "/root/fixture_0151_author_retry",
+          "session_id": "01a1db00-fe96-7ba3-95bd-c5686321b2e6",
+          "command_line": 1483,
+          "exit_code": 0
+        },
+        "limitation": "历史执行记录已发现，尚未从命令独立重建字节。"
+      }
+    },
+    {
+      "sample_id": "fixture_0252",
+      "original_author_execution": {
+        "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T01-00-38-01a1db00-fe96-7ba3-95bd-c5686321b2e6.jsonl",
+        "session_sha256": "308a38a19186fe05a09b2fc3198911df584bbfe70d5da5e69394e060d1f0b0b5",
+        "agent": "/root/fixture_0151_author_retry",
+        "session_id": "01a1db00-fe96-7ba3-95bd-c5686321b2e6",
+        "command_line": 1432,
+        "exit_code": 0
+      },
+      "proposal": {
+        "file": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_06/workers/fixture_0252/proposal.json",
+        "current_sha256": "dd6d30f30c3c4e7fe4e839e913ce6f54a23fe93d7de286caa3fbe0b52b97a751",
+        "historical_byte_match": null,
+        "note": "后续代理执行同路径写入；原稿已从成功执行记录恢复另存，现存 proposal 不可视为原作者首稿。",
+        "overwritten_by": {
+          "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T01-09-51-01a1db09-70d2-7921-88f0-7d9f0dac2c30.jsonl",
+          "session_sha256": "47548d38fd7fc03a7dc6bde4a1075b111c5d299fefb6d3bd68860250dbae27e8",
+          "agent": "/root/fixture_0153_author_retry2",
+          "session_id": "01a1db09-70d2-7921-88f0-7d9f0dac2c30",
+          "command_line": 807,
+          "exit_code": 0
+        }
+      },
+      "original_recovered": {
+        "file": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_06/workers/fixture_0252/original_proposal_recovered.json",
+        "sha256": "acbf725f9a618057e465ad8024972ba6a1843f9d569fdb370c20a2ef56455761",
+        "matches_recovery_record": true,
+        "recovery_record": "experiments/fixture_naming/存量整理/20261114_01/original_proposal_recovery.json",
+        "method": "直接解析成功命令中的 PowerShell 单引号 here-string 原文；未执行日志代码，未重新生成内容。原命令以 UTF-8 无 BOM 写入，不额外追加换行。"
+      }
+    },
+    {
+      "sample_id": "fixture_0253",
+      "original_author_execution": {
+        "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T01-00-38-01a1db00-fe96-7ba3-95bd-c5686321b2e6.jsonl",
+        "session_sha256": "308a38a19186fe05a09b2fc3198911df584bbfe70d5da5e69394e060d1f0b0b5",
+        "agent": "/root/fixture_0151_author_retry",
+        "session_id": "01a1db00-fe96-7ba3-95bd-c5686321b2e6",
+        "command_line": 1432,
+        "exit_code": 0
+      },
+      "proposal": {
+        "file": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_06/workers/fixture_0253/proposal.json",
+        "current_sha256": "244b233426bc235fd3e54a063a5f19859ba1655ce6329db4cc44e5a92fb7c231",
+        "historical_byte_match": null,
+        "note": "后续代理执行同路径写入；原稿已从成功执行记录恢复另存，现存 proposal 不可视为原作者首稿。",
+        "overwritten_by": {
+          "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T01-09-51-01a1db09-70d2-7921-88f0-7d9f0dac2c30.jsonl",
+          "session_sha256": "47548d38fd7fc03a7dc6bde4a1075b111c5d299fefb6d3bd68860250dbae27e8",
+          "agent": "/root/fixture_0153_author_retry2",
+          "session_id": "01a1db09-70d2-7921-88f0-7d9f0dac2c30",
+          "command_line": 807,
+          "exit_code": 0
+        }
+      },
+      "original_recovered": {
+        "file": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_06/workers/fixture_0253/original_proposal_recovered.json",
+        "sha256": "b493fd2a8b349c176e626e602756b3c9ee0a344fbaf90ce1fcf1ce1f474ef1e7",
+        "matches_recovery_record": true,
+        "recovery_record": "experiments/fixture_naming/存量整理/20261114_01/original_proposal_recovery.json",
+        "method": "直接解析成功命令中的 PowerShell 单引号 here-string 原文；未执行日志代码，未重新生成内容。原命令以 UTF-8 无 BOM 写入，不额外追加换行。"
+      }
+    },
+    {
+      "sample_id": "fixture_0254",
+      "original_author_execution": {
+        "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T01-00-38-01a1db00-fe96-7ba3-95bd-c5686321b2e6.jsonl",
+        "session_sha256": "308a38a19186fe05a09b2fc3198911df584bbfe70d5da5e69394e060d1f0b0b5",
+        "agent": "/root/fixture_0151_author_retry",
+        "session_id": "01a1db00-fe96-7ba3-95bd-c5686321b2e6",
+        "command_line": 1432,
+        "exit_code": 0
+      },
+      "proposal": {
+        "file": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_06/workers/fixture_0254/proposal.json",
+        "current_sha256": "a2a4039b58cc9d01c23fd08c44b448f64f03d3d7b77f53d1a7e63f5ef9f2cc4b",
+        "historical_byte_match": null,
+        "note": "后续代理执行同路径写入；原稿已从成功执行记录恢复另存，现存 proposal 不可视为原作者首稿。",
+        "overwritten_by": {
+          "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T01-09-51-01a1db09-70d2-7921-88f0-7d9f0dac2c30.jsonl",
+          "session_sha256": "47548d38fd7fc03a7dc6bde4a1075b111c5d299fefb6d3bd68860250dbae27e8",
+          "agent": "/root/fixture_0153_author_retry2",
+          "session_id": "01a1db09-70d2-7921-88f0-7d9f0dac2c30",
+          "command_line": 807,
+          "exit_code": 0
+        }
+      },
+      "original_recovered": {
+        "file": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_06/workers/fixture_0254/original_proposal_recovered.json",
+        "sha256": "72b3d8ca74d7c90be14d8e60f3837416626708dced45de6811a6b8f159f5418a",
+        "matches_recovery_record": true,
+        "recovery_record": "experiments/fixture_naming/存量整理/20261114_01/original_proposal_recovery.json",
+        "method": "直接解析成功命令中的 PowerShell 单引号 here-string 原文；未执行日志代码，未重新生成内容。原命令以 UTF-8 无 BOM 写入，不额外追加换行。"
+      }
+    },
+    {
+      "sample_id": "fixture_0255",
+      "original_author_execution": {
+        "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T01-00-38-01a1db00-fe96-7ba3-95bd-c5686321b2e6.jsonl",
+        "session_sha256": "308a38a19186fe05a09b2fc3198911df584bbfe70d5da5e69394e060d1f0b0b5",
+        "agent": "/root/fixture_0151_author_retry",
+        "session_id": "01a1db00-fe96-7ba3-95bd-c5686321b2e6",
+        "command_line": 1432,
+        "exit_code": 0
+      },
+      "proposal": {
+        "file": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_06/workers/fixture_0255/proposal.json",
+        "current_sha256": "5c743f17b1208546f47d06158fb04529cab4b37b3fedb7e73d5ef32bb3f47a96",
+        "historical_byte_match": null,
+        "note": "后续代理执行同路径写入；原稿已从成功执行记录恢复另存，现存 proposal 不可视为原作者首稿。",
+        "overwritten_by": {
+          "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T01-09-51-01a1db09-70d2-7921-88f0-7d9f0dac2c30.jsonl",
+          "session_sha256": "47548d38fd7fc03a7dc6bde4a1075b111c5d299fefb6d3bd68860250dbae27e8",
+          "agent": "/root/fixture_0153_author_retry2",
+          "session_id": "01a1db09-70d2-7921-88f0-7d9f0dac2c30",
+          "command_line": 807,
+          "exit_code": 0
+        }
+      },
+      "original_recovered": {
+        "file": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_06/workers/fixture_0255/original_proposal_recovered.json",
+        "sha256": "00f4d06bc3d139b53215a8bf0d20d20c764648b9b982e6060d9be2d1a3e451c6",
+        "matches_recovery_record": true,
+        "recovery_record": "experiments/fixture_naming/存量整理/20261114_01/original_proposal_recovery.json",
+        "method": "直接解析成功命令中的 PowerShell 单引号 here-string 原文；未执行日志代码，未重新生成内容。原命令以 UTF-8 无 BOM 写入，不额外追加换行。"
+      }
+    },
+    {
+      "sample_id": "fixture_0256",
+      "original_author_execution": {
+        "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T01-09-51-01a1db09-70d2-7921-88f0-7d9f0dac2c30.jsonl",
+        "session_sha256": "47548d38fd7fc03a7dc6bde4a1075b111c5d299fefb6d3bd68860250dbae27e8",
+        "agent": "/root/fixture_0153_author_retry2",
+        "session_id": "01a1db09-70d2-7921-88f0-7d9f0dac2c30",
+        "command_line": 733,
+        "exit_code": 0
+      },
+      "proposal": {
+        "file": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_06/workers/fixture_0256/proposal.json",
+        "current_sha256": "dc5a4cfedb25ce10a496dc33efae5ee5e72a1e53bf2c4435595fdcb14b488a48",
+        "historical_byte_match": null,
+        "note": "历史写入未独立绑定此当前文件校验值，身份与字节绑定仍需核验。"
+      }
+    },
+    {
+      "sample_id": "fixture_0257",
+      "original_author_execution": {
+        "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T01-09-51-01a1db09-70d2-7921-88f0-7d9f0dac2c30.jsonl",
+        "session_sha256": "47548d38fd7fc03a7dc6bde4a1075b111c5d299fefb6d3bd68860250dbae27e8",
+        "agent": "/root/fixture_0153_author_retry2",
+        "session_id": "01a1db09-70d2-7921-88f0-7d9f0dac2c30",
+        "command_line": 733,
+        "exit_code": 0
+      },
+      "proposal": {
+        "file": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_06/workers/fixture_0257/proposal.json",
+        "current_sha256": "a172e4a5c801a5d60bffded6025bcf8fbb205e58c65d147a57f5c143dcb8e29c",
+        "historical_byte_match": null,
+        "note": "历史写入未独立绑定此当前文件校验值，身份与字节绑定仍需核验。"
+      }
+    },
+    {
+      "sample_id": "fixture_0258",
+      "original_author_execution": {
+        "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T01-09-51-01a1db09-70d2-7921-88f0-7d9f0dac2c30.jsonl",
+        "session_sha256": "47548d38fd7fc03a7dc6bde4a1075b111c5d299fefb6d3bd68860250dbae27e8",
+        "agent": "/root/fixture_0153_author_retry2",
+        "session_id": "01a1db09-70d2-7921-88f0-7d9f0dac2c30",
+        "command_line": 733,
+        "exit_code": 0
+      },
+      "proposal": {
+        "file": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_06/workers/fixture_0258/proposal.json",
+        "current_sha256": "212bf9eddba4ca887f19b3b47e1f1d8bf006beb8230bfb68d7cf6cba975c0486",
+        "historical_byte_match": null,
+        "note": "历史写入未独立绑定此当前文件校验值，身份与字节绑定仍需核验。"
+      }
+    },
+    {
+      "sample_id": "fixture_0259",
+      "original_author_execution": {
+        "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T01-09-51-01a1db09-70d2-7921-88f0-7d9f0dac2c30.jsonl",
+        "session_sha256": "47548d38fd7fc03a7dc6bde4a1075b111c5d299fefb6d3bd68860250dbae27e8",
+        "agent": "/root/fixture_0153_author_retry2",
+        "session_id": "01a1db09-70d2-7921-88f0-7d9f0dac2c30",
+        "command_line": 733,
+        "exit_code": 0
+      },
+      "proposal": {
+        "file": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_06/workers/fixture_0259/proposal.json",
+        "current_sha256": "b5ee9d0c84549a53ce116fa5352cc7d8e4d88b8c533c0f436a04bc6a7ca41620",
+        "historical_byte_match": null,
+        "note": "历史写入未独立绑定此当前文件校验值，身份与字节绑定仍需核验。"
+      }
+    },
+    {
+      "sample_id": "fixture_0260",
+      "original_author_execution": {
+        "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T01-09-51-01a1db09-70d2-7921-88f0-7d9f0dac2c30.jsonl",
+        "session_sha256": "47548d38fd7fc03a7dc6bde4a1075b111c5d299fefb6d3bd68860250dbae27e8",
+        "agent": "/root/fixture_0153_author_retry2",
+        "session_id": "01a1db09-70d2-7921-88f0-7d9f0dac2c30",
+        "command_line": 733,
+        "exit_code": 0
+      },
+      "proposal": {
+        "file": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_06/workers/fixture_0260/proposal.json",
+        "current_sha256": "b4ad5ab9f92e8d0037b3dcc9be83a2d10a0ff301171130161341ed1d908cadeb",
+        "historical_byte_match": null,
+        "note": "历史写入未独立绑定此当前文件校验值，身份与字节绑定仍需核验。"
+      }
+    },
+    {
+      "sample_id": "fixture_0261",
+      "original_author_execution": {
+        "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T01-13-30-01a1db0c-c686-70c2-b314-3e5cbd6767cd.jsonl",
+        "session_sha256": "5bfe38f0d1cfcf4d021e4835ee38fdf756b24418fd3df380c5b57f5504fe4821",
+        "agent": "/root/fixture_0155_author_retry2",
+        "session_id": "01a1db0c-c686-70c2-b314-3e5cbd6767cd",
+        "command_line": 608,
+        "exit_code": 0
+      },
+      "proposal": {
+        "file": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_06/workers/fixture_0261/proposal.json",
+        "current_sha256": "102ab51ca26669c4e8bf8b6281bfe7d64c8067c977c00dea9ac0c92d24948b96",
+        "historical_byte_match": null,
+        "note": "历史写入未独立绑定此当前文件校验值，身份与字节绑定仍需核验。"
+      }
+    },
+    {
+      "sample_id": "fixture_0262",
+      "original_author_execution": {
+        "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T01-13-30-01a1db0c-c686-70c2-b314-3e5cbd6767cd.jsonl",
+        "session_sha256": "5bfe38f0d1cfcf4d021e4835ee38fdf756b24418fd3df380c5b57f5504fe4821",
+        "agent": "/root/fixture_0155_author_retry2",
+        "session_id": "01a1db0c-c686-70c2-b314-3e5cbd6767cd",
+        "command_line": 608,
+        "exit_code": 0
+      },
+      "proposal": {
+        "file": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_06/workers/fixture_0262/proposal.json",
+        "current_sha256": "c35860ed5e92c79892374c40e45e4eec1dc991d6cb120ab44411ecee63a47f2d",
+        "historical_byte_match": null,
+        "note": "历史写入未独立绑定此当前文件校验值，身份与字节绑定仍需核验。"
+      }
+    },
+    {
+      "sample_id": "fixture_0263",
+      "original_author_execution": {
+        "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T01-13-30-01a1db0c-c686-70c2-b314-3e5cbd6767cd.jsonl",
+        "session_sha256": "5bfe38f0d1cfcf4d021e4835ee38fdf756b24418fd3df380c5b57f5504fe4821",
+        "agent": "/root/fixture_0155_author_retry2",
+        "session_id": "01a1db0c-c686-70c2-b314-3e5cbd6767cd",
+        "command_line": 608,
+        "exit_code": 0
+      },
+      "proposal": {
+        "file": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_06/workers/fixture_0263/proposal.json",
+        "current_sha256": "3c335eb9de628972e5559ea2d76a467c617bd94c7e91ebbaa492a3b72db781cd",
+        "historical_byte_match": null,
+        "note": "历史写入未独立绑定此当前文件校验值，身份与字节绑定仍需核验。"
+      }
+    },
+    {
+      "sample_id": "fixture_0264",
+      "original_author_execution": {
+        "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T01-13-30-01a1db0c-c686-70c2-b314-3e5cbd6767cd.jsonl",
+        "session_sha256": "5bfe38f0d1cfcf4d021e4835ee38fdf756b24418fd3df380c5b57f5504fe4821",
+        "agent": "/root/fixture_0155_author_retry2",
+        "session_id": "01a1db0c-c686-70c2-b314-3e5cbd6767cd",
+        "command_line": 608,
+        "exit_code": 0
+      },
+      "proposal": {
+        "file": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_06/workers/fixture_0264/proposal.json",
+        "current_sha256": "f2d14d9f855f582e7df2f878e2dd9fda50e3db4d67e7c39dfc43e7bc2e0ec613",
+        "historical_byte_match": null,
+        "note": "历史写入未独立绑定此当前文件校验值，身份与字节绑定仍需核验。"
+      }
+    },
+    {
+      "sample_id": "fixture_0265",
+      "original_author_execution": {
+        "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T01-13-30-01a1db0c-c686-70c2-b314-3e5cbd6767cd.jsonl",
+        "session_sha256": "5bfe38f0d1cfcf4d021e4835ee38fdf756b24418fd3df380c5b57f5504fe4821",
+        "agent": "/root/fixture_0155_author_retry2",
+        "session_id": "01a1db0c-c686-70c2-b314-3e5cbd6767cd",
+        "command_line": 608,
+        "exit_code": 0
+      },
+      "proposal": {
+        "file": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_06/workers/fixture_0265/proposal.json",
+        "current_sha256": "d0e7daf1d1b36f27a54cfcf443ba65289f3313bafa2ffc51a72874eb062b331f",
+        "historical_byte_match": null,
+        "note": "历史写入未独立绑定此当前文件校验值，身份与字节绑定仍需核验。"
+      }
+    },
+    {
+      "sample_id": "fixture_0266",
+      "original_author_execution": {
+        "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T00-57-08-01a1dafd-c9b5-7e73-b755-95f4ab764a2a.jsonl",
+        "session_sha256": "3697e4ffea136254b7fe352ffe92b69f32741ee62472933805db57982c383991",
+        "agent": "/root/batch_coordinator_04_pilot/fixture_0151",
+        "session_id": "01a1dafd-c9b5-7e73-b755-95f4ab764a2a",
+        "command_line": 459,
+        "exit_code": 0
+      },
+      "proposal": {
+        "file": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_06/workers/fixture_0266/proposal.json",
+        "current_sha256": "345b1af69db4b597ed355d41602854456cc1ed3725fcaad4ad6017b6d65d34af",
+        "historical_byte_match": null,
+        "note": "历史写入未独立绑定此当前文件校验值，身份与字节绑定仍需核验。"
+      },
+      "legacy_revision": {
+        "snapshot_file": "experiments/fixture_naming/存量整理/20261114_01/checkpoints/2026-11-15T11-34-33-639Z_model_handoff/snapshot/batches/batch_06/workers/fixture_0266/revision_01.json",
+        "snapshot_sha256": "8802c64d463cf66fb70a08fe1f54c0bff251bd4ecab11747896d7b9384c30941",
+        "current_file": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_06/workers/fixture_0266/revision_01.json",
+        "current_sha256": "8802c64d463cf66fb70a08fe1f54c0bff251bd4ecab11747896d7b9384c30941",
+        "matches_handoff_snapshot": true,
+        "original_writer": null,
+        "limitation": "历史修订执行者和写入时哈希尚未独立确认，不能据作者字段推定。"
+      }
+    },
+    {
+      "sample_id": "fixture_0267",
+      "original_author_execution": {
+        "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T00-57-08-01a1dafd-c9b5-7e73-b755-95f4ab764a2a.jsonl",
+        "session_sha256": "3697e4ffea136254b7fe352ffe92b69f32741ee62472933805db57982c383991",
+        "agent": "/root/batch_coordinator_04_pilot/fixture_0151",
+        "session_id": "01a1dafd-c9b5-7e73-b755-95f4ab764a2a",
+        "command_line": 459,
+        "exit_code": 0
+      },
+      "proposal": {
+        "file": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_06/workers/fixture_0267/proposal.json",
+        "current_sha256": "654c0b5c9c804bbc15c25d26da3698a9f94c9eff657164d2a759900a48aadca9",
+        "historical_byte_match": null,
+        "note": "历史写入未独立绑定此当前文件校验值，身份与字节绑定仍需核验。"
+      },
+      "legacy_revision": {
+        "snapshot_file": "experiments/fixture_naming/存量整理/20261114_01/checkpoints/2026-11-15T11-34-33-639Z_model_handoff/snapshot/batches/batch_06/workers/fixture_0267/revision_01.json",
+        "snapshot_sha256": "63778ca39264fd801398cb4c08d65f3441e18cc0c8f8faf87ddd6de7f9f3298d",
+        "current_file": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_06/workers/fixture_0267/revision_01.json",
+        "current_sha256": "63778ca39264fd801398cb4c08d65f3441e18cc0c8f8faf87ddd6de7f9f3298d",
+        "matches_handoff_snapshot": true,
+        "original_writer": null,
+        "limitation": "历史修订执行者和写入时哈希尚未独立确认，不能据作者字段推定。"
+      }
+    },
+    {
+      "sample_id": "fixture_0268",
+      "original_author_execution": {
+        "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T00-57-08-01a1dafd-c9b5-7e73-b755-95f4ab764a2a.jsonl",
+        "session_sha256": "3697e4ffea136254b7fe352ffe92b69f32741ee62472933805db57982c383991",
+        "agent": "/root/batch_coordinator_04_pilot/fixture_0151",
+        "session_id": "01a1dafd-c9b5-7e73-b755-95f4ab764a2a",
+        "command_line": 459,
+        "exit_code": 0
+      },
+      "proposal": {
+        "file": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_06/workers/fixture_0268/proposal.json",
+        "current_sha256": "5f3bda9276ebd6fdf0eb0932132d9a2f5437a09bb81d5885ec8e85bcb177e5bc",
+        "historical_byte_match": null,
+        "note": "历史写入未独立绑定此当前文件校验值，身份与字节绑定仍需核验。"
+      },
+      "legacy_revision": {
+        "snapshot_file": "experiments/fixture_naming/存量整理/20261114_01/checkpoints/2026-11-15T11-34-33-639Z_model_handoff/snapshot/batches/batch_06/workers/fixture_0268/revision_01.json",
+        "snapshot_sha256": "2cfa18ed91aa6de20d104799608cf5a69bfd193e4d0bb070426de7d789a09ee9",
+        "current_file": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_06/workers/fixture_0268/revision_01.json",
+        "current_sha256": "2cfa18ed91aa6de20d104799608cf5a69bfd193e4d0bb070426de7d789a09ee9",
+        "matches_handoff_snapshot": true,
+        "original_writer": null,
+        "limitation": "历史修订执行者和写入时哈希尚未独立确认，不能据作者字段推定。"
+      }
+    },
+    {
+      "sample_id": "fixture_0269",
+      "original_author_execution": {
+        "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T00-57-08-01a1dafd-c9b5-7e73-b755-95f4ab764a2a.jsonl",
+        "session_sha256": "3697e4ffea136254b7fe352ffe92b69f32741ee62472933805db57982c383991",
+        "agent": "/root/batch_coordinator_04_pilot/fixture_0151",
+        "session_id": "01a1dafd-c9b5-7e73-b755-95f4ab764a2a",
+        "command_line": 459,
+        "exit_code": 0
+      },
+      "proposal": {
+        "file": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_06/workers/fixture_0269/proposal.json",
+        "current_sha256": "2d7c033af598d2ac714aac878a2d3f4a99a3bb79f49dc332eb3c37c791697a98",
+        "historical_byte_match": null,
+        "note": "历史写入未独立绑定此当前文件校验值，身份与字节绑定仍需核验。"
+      },
+      "legacy_revision": {
+        "snapshot_file": "experiments/fixture_naming/存量整理/20261114_01/checkpoints/2026-11-15T11-34-33-639Z_model_handoff/snapshot/batches/batch_06/workers/fixture_0269/revision_01.json",
+        "snapshot_sha256": "64bdce39b39e2d4259a57b1288b1c32972d701ba3f36ebdf80a6945fb3f82c10",
+        "current_file": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_06/workers/fixture_0269/revision_01.json",
+        "current_sha256": "64bdce39b39e2d4259a57b1288b1c32972d701ba3f36ebdf80a6945fb3f82c10",
+        "matches_handoff_snapshot": true,
+        "original_writer": null,
+        "limitation": "历史修订执行者和写入时哈希尚未独立确认，不能据作者字段推定。"
+      }
+    },
+    {
+      "sample_id": "fixture_0270",
+      "original_author_execution": {
+        "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T00-57-08-01a1dafd-c9b5-7e73-b755-95f4ab764a2a.jsonl",
+        "session_sha256": "3697e4ffea136254b7fe352ffe92b69f32741ee62472933805db57982c383991",
+        "agent": "/root/batch_coordinator_04_pilot/fixture_0151",
+        "session_id": "01a1dafd-c9b5-7e73-b755-95f4ab764a2a",
+        "command_line": 459,
+        "exit_code": 0
+      },
+      "proposal": {
+        "file": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_06/workers/fixture_0270/proposal.json",
+        "current_sha256": "a262b610709a1592194ddfe1345c9fc1476182aa3ccd121125b54be552bfffe1",
+        "historical_byte_match": null,
+        "note": "历史写入未独立绑定此当前文件校验值，身份与字节绑定仍需核验。"
+      },
+      "legacy_revision": {
+        "snapshot_file": "experiments/fixture_naming/存量整理/20261114_01/checkpoints/2026-11-15T11-34-33-639Z_model_handoff/snapshot/batches/batch_06/workers/fixture_0270/revision_01.json",
+        "snapshot_sha256": "63121227f1e66614182d6504349e8fd774096d1931eb5ce83d0bc2b248e169b3",
+        "current_file": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_06/workers/fixture_0270/revision_01.json",
+        "current_sha256": "63121227f1e66614182d6504349e8fd774096d1931eb5ce83d0bc2b248e169b3",
+        "matches_handoff_snapshot": true,
+        "original_writer": null,
+        "limitation": "历史修订执行者和写入时哈希尚未独立确认，不能据作者字段推定。"
+      }
+    },
+    {
+      "sample_id": "fixture_0271",
+      "original_author_execution": {
+        "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T01-38-33-01a1db23-b648-72a1-9178-f0249d26a240.jsonl",
+        "session_sha256": "27d620b8387bc5705fddc02e3c53b3a173a652a3c63356daf31fcb72159ab0e8",
+        "agent": "/root/lane_05_probe",
+        "session_id": "01a1db23-b648-72a1-9178-f0249d26a240",
+        "command_line": 613,
+        "exit_code": 0
+      },
+      "proposal": {
+        "file": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_06/workers/fixture_0271/proposal.json",
+        "current_sha256": "3abd352ad0f3483a625d779f07b3bf99c4784b1e03146e91c3b12c7a0320c9c1",
+        "historical_byte_match": null,
+        "note": "历史写入未独立绑定此当前文件校验值，身份与字节绑定仍需核验。"
+      },
+      "legacy_revision": {
+        "snapshot_file": "experiments/fixture_naming/存量整理/20261114_01/checkpoints/2026-11-15T11-34-33-639Z_model_handoff/snapshot/batches/batch_06/workers/fixture_0271/revision_01.json",
+        "snapshot_sha256": "c02a081f284dd8eaa420d2208dce59143e94696ebe7e161aa7c5d6b2cfe1f881",
+        "current_file": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_06/workers/fixture_0271/revision_01.json",
+        "current_sha256": "c02a081f284dd8eaa420d2208dce59143e94696ebe7e161aa7c5d6b2cfe1f881",
+        "matches_handoff_snapshot": true,
+        "original_writer": null,
+        "limitation": "历史修订执行者和写入时哈希尚未独立确认，不能据作者字段推定。"
+      }
+    },
+    {
+      "sample_id": "fixture_0272",
+      "original_author_execution": {
+        "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T01-38-33-01a1db23-b648-72a1-9178-f0249d26a240.jsonl",
+        "session_sha256": "27d620b8387bc5705fddc02e3c53b3a173a652a3c63356daf31fcb72159ab0e8",
+        "agent": "/root/lane_05_probe",
+        "session_id": "01a1db23-b648-72a1-9178-f0249d26a240",
+        "command_line": 613,
+        "exit_code": 0
+      },
+      "proposal": {
+        "file": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_06/workers/fixture_0272/proposal.json",
+        "current_sha256": "59964b1b5db80dbf5564d900b05ee0d843203fbc43bf67ce694189782dbe5b3a",
+        "historical_byte_match": null,
+        "note": "历史写入未独立绑定此当前文件校验值，身份与字节绑定仍需核验。"
+      }
+    },
+    {
+      "sample_id": "fixture_0273",
+      "original_author_execution": {
+        "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T01-38-33-01a1db23-b648-72a1-9178-f0249d26a240.jsonl",
+        "session_sha256": "27d620b8387bc5705fddc02e3c53b3a173a652a3c63356daf31fcb72159ab0e8",
+        "agent": "/root/lane_05_probe",
+        "session_id": "01a1db23-b648-72a1-9178-f0249d26a240",
+        "command_line": 613,
+        "exit_code": 0
+      },
+      "proposal": {
+        "file": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_06/workers/fixture_0273/proposal.json",
+        "current_sha256": "7942ec60f49e2dd675b6fa507c02293db57907f35ab18bd5045ef623ac801dae",
+        "historical_byte_match": null,
+        "note": "历史写入未独立绑定此当前文件校验值，身份与字节绑定仍需核验。"
+      }
+    },
+    {
+      "sample_id": "fixture_0274",
+      "original_author_execution": {
+        "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T01-38-33-01a1db23-b648-72a1-9178-f0249d26a240.jsonl",
+        "session_sha256": "27d620b8387bc5705fddc02e3c53b3a173a652a3c63356daf31fcb72159ab0e8",
+        "agent": "/root/lane_05_probe",
+        "session_id": "01a1db23-b648-72a1-9178-f0249d26a240",
+        "command_line": 613,
+        "exit_code": 0
+      },
+      "proposal": {
+        "file": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_06/workers/fixture_0274/proposal.json",
+        "current_sha256": "0231039470634eb54f05b826c538759ff7894baf2e22bcf2c9d57f1b13f41d0d",
+        "historical_byte_match": null,
+        "note": "历史写入未独立绑定此当前文件校验值，身份与字节绑定仍需核验。"
+      },
+      "legacy_revision": {
+        "snapshot_file": "experiments/fixture_naming/存量整理/20261114_01/checkpoints/2026-11-15T11-34-33-639Z_model_handoff/snapshot/batches/batch_06/workers/fixture_0274/revision_01.json",
+        "snapshot_sha256": "86db102c0386015473fb480a6663f43491ccfaf0a08b09784f7ec1eb210c9528",
+        "current_file": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_06/workers/fixture_0274/revision_01.json",
+        "current_sha256": "86db102c0386015473fb480a6663f43491ccfaf0a08b09784f7ec1eb210c9528",
+        "matches_handoff_snapshot": true,
+        "original_writer": null,
+        "limitation": "历史修订执行者和写入时哈希尚未独立确认，不能据作者字段推定。"
+      }
+    },
+    {
+      "sample_id": "fixture_0275",
+      "original_author_execution": {
+        "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T01-38-33-01a1db23-b648-72a1-9178-f0249d26a240.jsonl",
+        "session_sha256": "27d620b8387bc5705fddc02e3c53b3a173a652a3c63356daf31fcb72159ab0e8",
+        "agent": "/root/lane_05_probe",
+        "session_id": "01a1db23-b648-72a1-9178-f0249d26a240",
+        "command_line": 613,
+        "exit_code": 0
+      },
+      "proposal": {
+        "file": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_06/workers/fixture_0275/proposal.json",
+        "current_sha256": "81794bb54039c637a234addd05c817e2f0c295ff55600acf35ad44e7cdcc444e",
+        "historical_byte_match": null,
+        "note": "历史写入未独立绑定此当前文件校验值，身份与字节绑定仍需核验。"
+      }
+    }
+  ]
+}

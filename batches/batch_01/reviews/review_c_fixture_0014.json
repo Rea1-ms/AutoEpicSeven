@@ -1,0 +1,9 @@
+{
+  "reviewer_agent": "/root/batch01_reviewer_c_probe",
+  "sample_id": "fixture_0014",
+  "reviewed_proposal_sha256": "d85811566b34064f05b4b7ec41e1870d3d44a864a0052872ad25e193e0babcb4",
+  "independent_observations": "竞技场每周排名选择奖励弹窗，标题为每周排名选择奖励。中间有两个奖励选项：左侧数量800、持有902，右侧数量145、持有509；右侧选项带黄色边框表示已选中。底部显示领取选择的奖励按钮，背景页面被遮罩。",
+  "issues": [],
+  "decision": "accept"
+}
+

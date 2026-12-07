@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0026",
+  "batch_id": "batch_01",
+  "proposed_name": "comet_temple_outer_area_heavy_baggage_highlighted_01.png",
+  "final_assigned_name": "comet_temple_outer_area_heavy_baggage_highlighted_01.png",
+  "variant_adjusted": false,
+  "description_zh": "彗星神殿外围区域的卡片选择页，沉重包袱卡片以金色边框高亮。",
+  "visible_facts": [
+    "页标题显示彗星神殿·外围区域。",
+    "可见雇佣契约、痛苦机械装置、沉重包袱和基础锻炼铁锤卡片。",
+    "沉重包袱卡片金色高亮，文字显示战斗胜利时探查货币获得量提升20%。",
+    "右下显示选择按钮。"
+  ],
+  "uncertain": [
+    "无法确认是否已经按下选择按钮。",
+    "右侧未完整显示的卡片内容不确定。"
+  ],
+  "confidence": 0.97,
+  "source_image_sha256": "1c3caee40c27c4f0f2a2767a4e7e449b3bd45d95da5b89d272106c93825444b9",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\entry\\MuMu-20260922-081226-118.png"
+  ],
+  "current_draft_path": "batches/batch_01/workers/fixture_0026/revision_02.json",
+  "current_draft_sha256": "d74d2f4ba301d545f150f16f4a585617dfe3964d4fe236da4137a1cdea6db88a"
+}

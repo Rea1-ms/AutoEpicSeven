@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0082",
+  "reviewer_agent": "/root/batch_02_remed_rev_0082",
+  "reviewer": "/root/batch_02_remed_rev_0082",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T02:03:16Z",
+  "observation_path": "observation_remed_0082.json",
+  "observation_sha256": "f3380121ff7f36a3b0c595254e68ba6099edc0519444b9d6c7eaf915660721d0",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_02.json",
+  "reviewed_proposal_sha256": "1ebf35663950af7bbf13285afdfe489d6dc735fa2f2282356df7a74162195eae",
+  "proposal_sha256": "1ebf35663950af7bbf13285afdfe489d6dc735fa2f2282356df7a74162195eae",
+  "source_image_sha256": "a343fa769ea5c61f7b3c711aa94bcc5ed255c1ce8fc8aaf6e20599212185eb82",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "【观察核对】已核对 observation_remed_0082.json，其 observation、visible_facts、uncertain 与本人第一阶段盲看输出逐字一致（observation_confirmed=true）。",
+    "【业务与页面】草稿正确识别了前景为「战利品」选择弹窗、左侧展示「探险提灯」详情、右侧提示「所选战利品将消失」及底部「选择 (0/1)」，但完全遗漏了背景左上角明确可见的场景标题「彗星神殿：中心区域」，且未能准确点出该弹窗的核心业务语义是「消耗/移除战利品」选择（而非普通获取战利品选择）。",
+    "【文件名关键状态】proposed_name 为 dimensional_exploration_loot_selection_adventure_lantern_detail_01.png，仅体现了当前左侧预览的具体道具名（adventure_lantern_detail），未体现该界面最关键的交互状态：待消耗槽位为空（+ 号空槽位）、尚未选择（0/1 / unselected），以及「所选战利品将消失」的移除/消耗属性。",
+    "【事实边界】proposed_name 引入了画面中未直接出现的玩法前缀 dimensional_exploration，而 visible_facts 与 description_zh 均未记录背景标题「彗星神殿：中心区域」，导致该业务前缀缺乏图内事实支撑；同时 visible_facts 遗漏了「+」号空槽位、右侧共5个战利品槽位及背景「彗星神殿：中心区域」「英雄 4 / 战利品 5」等可见信息；uncertain 仅写了运行期推测性内容，未记录真正的不确定项（如玩法大类名称未明示、第4个槽位紫红边框是品质还是高亮等），confidence 给出 0.99 偏高。",
+    "【文件及标注对应】文件名中的 dimensional_exploration 在 description_zh 和 visible_facts 中完全没有对应表述；反过来，description_zh 中提到的「所选战利品将消失」和「选择(0/1)」这两个核心状态在文件名中未得到体现，文件名与标注侧重点存在错位。"
+  ],
+  "issues": [
+    "文件名前缀 dimensional_exploration 在图内不可见，且在 description_zh 与 visible_facts 中均无依据（图内仅可见「彗星神殿：中心区域」），违反事实边界与文件/标注对应要求。",
+    "文件名缺少关键交互状态（未选择/空槽位 0/1 及消耗/移除战利品语义），过度绑定单一预览道具名 adventure_lantern_detail。",
+    "visible_facts 遗漏关键可见元素：背景标题「彗星神殿：中心区域」、右侧「+」号空槽位、战利品列表数量（5个）等；uncertain 未准确反映视觉边界，confidence（0.99）虚高。"
+  ],
+  "suggested_changes": "1. 在 visible_facts 与 description_zh 中补充背景标题「彗星神殿：中心区域」、右侧5个战利品槽位及下方带「+」号的空槽位（尚未选入待消失战利品），明确这是「消耗/移除战利品选择弹窗（未选择 0/1）」状态。\n2. 调整 proposed_name：若 dimensional_exploration 非明确图内事实且无仓库既有命名映射支撑，应避免凭空断言（或改用与「彗星神殿」/通用探索战利品移除对应的保守前缀，并在描述中给出图内锚点）；同时在文件名中体现核心状态，例如 loot_discard_selection / loot_remove_selection 与 unselected（或 empty_0_of_1），不必把单一预览道具名 adventure_lantern_detail 作为主要状态标识（如保留也应置于关键状态之后）。\n3. 修订 uncertain 为真实的视觉不确定项（如玩法大类名称未在图中明示、第4个图标紫红边框是否为品质框、背景被遮挡文案等），并下调 confidence 至与实际确定度匹配的水平。"
+}

@@ -1,0 +1,17 @@
+{
+  "sample_id": "fixture_0310",
+  "author_agent": "/root/author_0310",
+  "source_image_sha256": "ba6f3e4b901ae18c655644b182ce0831db2d107540befa106fb3d02a969a6468",
+  "proposed_name": "orbis_guide_three_sisters_diary_visible_daily_tasks_progress_full_01.png",
+  "description_zh": "欧勒毕斯指南的三姐妹日记页面，所见每日任务进度均已填满，右侧显示勾号。",
+  "visible_facts": [
+    "左侧选中三姐妹日记，上方显示数值 160，奖励进度条标有 0、10、20、30、50、80、100，多个宝箱旁有橙点。",
+    "每日使用行动力任务显示 50/50，每日自我修炼任务显示 5/5，每日圣约召唤任务显示 1/1，三项右侧均显示勾号。",
+    "页面上方另有一条任务的进度显示 1/1，但标题未完整显示。"
+  ],
+  "uncertain": [
+    "不能仅凭勾号和进度判断奖励是否已经领取。",
+    "不能确定页面上未显示的其他任务状态，也不能确定服务器。"
+  ],
+  "confidence": "high"
+}

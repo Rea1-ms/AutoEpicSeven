@@ -1,0 +1,28 @@
+{
+    "sample_id":  "fixture_0402",
+    "reviewer_agent":  "/root/ring_rev_0402_fe5bbb8b",
+    "reviewer":  "/root/ring_rev_0402_fe5bbb8b",
+    "conversation_id":  "fe5bbb8b-7c91-48be-b3dd-c7003fba5df2",
+    "recorder":  "/root",
+    "recorded_at_utc":  "2026-12-05T15:21:48Z",
+    "observation_path":  "observation_ring_0402_fe5bbb8b.json",
+    "observation_sha256":  "2dff1554f19820da02158dc428c01d656ba7175e2bacaf06260bfa4a3882d384",
+    "observation_confirmed":  true,
+    "reviewed_file":  "proposal.json",
+    "reviewed_proposal_sha256":  "bfd6fd303be5046dbce25b65769aa470a9ff1fd16ed3fb94517e412c6437cbf8",
+    "proposal_sha256":  "bfd6fd303be5046dbce25b65769aa470a9ff1fd16ed3fb94517e412c6437cbf8",
+    "source_image_sha256":  "a4c54c3464fe8e8aa0a800ebc7aaf10de5d0a7ac659578e63b37f94901b499a0",
+    "verdict":  "accept",
+    "decision":  "accept",
+    "findings":  [
+                     "已核对保存的盲审观察文件 observation_ring_0402_fe5bbb8b.json，observation、visible_facts 与 uncertain 均与第一阶段原文完全一致，且 source_image_sha256 与提案一致。",
+                     "业务与页面准确：正确识别为“紧急任务上级”的“准备战斗”页面。",
+                     "文件名关键状态完整且规范：urgent_mission_battle_preparation_upper_quick_battle_3_of_5_01.png 符合 lowercase_snake_case_01.png 格式，准确涵盖业务、页面、难度与快速战斗 3/5 提示等核心可见状态，且未对 3/5 含义作过度推断。",
+                     "事实边界严谨：description_zh、visible_facts 中的全部文字与数字（723389、10、3/5、90/305、500、305/360、108482849、1299）均与画面一致，uncertain 也合理标注了 3/5 计数含义、按钮交互结果及左下角黑色遮挡区域。",
+                     "文件及标注对应一致：proposed_name、中文描述、可见事实与不确定项相互匹配，与截图内容无冲突。"
+                 ],
+    "issues":  [
+
+               ],
+    "suggested_changes":  ""
+}

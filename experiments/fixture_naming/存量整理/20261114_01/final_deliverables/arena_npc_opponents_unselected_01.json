@@ -1,0 +1,27 @@
+{
+  "sample_id": "fixture_0001",
+  "batch_id": "batch_01",
+  "proposed_name": "arena_npc_opponents_unselected_01.png",
+  "final_assigned_name": "arena_npc_opponents_unselected_01.png",
+  "variant_adjusted": false,
+  "description_zh": "竞技场NPC对战标签下的NPC交战对手列表界面，当前未选中任何NPC对手，底部挑战按钮呈置灰未激活状态，3组可见NPC对手均无冷却倒计时。",
+  "visible_facts": [
+    "左上角标题为“竞技场”，右侧导航中“NPC对战”处于选中高亮状态",
+    "顶部资源栏中竞技场旗帜显示为9/5",
+    "主区域标题为“NPC交战对手”，列表可见3个NPC条目：“萝菲之梦”“魔法人偶定期检查”“巴萨尔商团扩张计划”，每组右侧均显示4名60级角色头像",
+    "3个NPC条目均无选中高亮边框，也未显示冷却倒计时或遮罩",
+    "列表下方显示提示文字“在NPC对战中仅可获得一半通行券经验值。”",
+    "底部“挑战”按钮呈暗色置灰未激活状态"
+  ],
+  "uncertain": [
+    "无法从单帧确定列表中是否还有更多需向下滚动可见的NPC条目",
+    "无法从单帧确定该界面所属具体服务器或客户端版本"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "1c13f893d61f2e1887ac37f61f5106db012e89fbbf600a835c4c60995e48fb33",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\arena\\global_cn\\MuMu-20261015-165556-841.png"
+  ],
+  "current_draft_path": "batches/batch_01/workers/fixture_0001/revision_02.json",
+  "current_draft_sha256": "d15a7e7ac5224b4d2eeaaa9f08a7cbba6d517c0435f478d870519b1a08fa6a28"
+}

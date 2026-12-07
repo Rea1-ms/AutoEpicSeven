@@ -1,0 +1,17 @@
+{
+  "fixture": "fixture_0270",
+  "revision_agent": "/root/revise_0270",
+  "original_author": "未知",
+  "previous_file": "revision_02.json",
+  "previous_sha256": "7a6ab467efbf6607779ad745075f4d7421cde45a25becbda9ad5079f4d17cf24",
+  "previous_annotation_sha256": "68488f20535e914b1a09ae0cdb1abb39d845f9e9f75d6c4bb02f1d42dc8f2fe2",
+  "previous_review_file": "batches/batch_06/reviews/fixture_0270_revision_02_independent_review_reviewer.json",
+  "previous_review_sha256": "cca876593e1bf00c0fc872f4580d33de24d6d4a56b36b4a1fe35d82795a8ad33",
+  "revision_file": "revision_03.json",
+  "revision_sha256": "64ad9802c4b06726a6f7cf77acdbab5d433a24be62f9460980eb10c276fbefdf",
+  "annotation_file": "revision_03_pair/secret_rabbit_den_home_01.json",
+  "annotation_sha256": "1da19d4907e44d975fd8d947d8a7318cec730f4f6610eb45eca4de423b7cc64e",
+  "image_sha256": "d9823af1eb3d636a2b1c89f54058974651b4e2f59ed0b5fba15d1a05d75def30",
+  "copied_image_sha256": "d9823af1eb3d636a2b1c89f54058974651b4e2f59ed0b5fba15d1a05d75def30",
+  "note": "第二版作者字段无证据支持；原作者未知。本版仅修改作者和版本元数据，保留第二版及其复核。"
+}

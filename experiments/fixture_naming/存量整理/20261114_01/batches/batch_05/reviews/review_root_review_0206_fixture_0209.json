@@ -1,0 +1,14 @@
+{
+  "sample_id": "fixture_0209",
+  "reviewer_agent": "/root/review_0206",
+  "image_sha256": "2ed955a4d69bd3f331ba638166bb3e90363aaf9e4e69cb7de8c0ecb2043ca09a",
+  "proposal_path": "batches/batch_05/workers/fixture_0209/revision_01.json",
+  "proposal_sha256": "8183939a23c2c336d3b86d35865fe0e9831db24a32c81c6842a7e16fe7202f99",
+  "independent_observation_path": "batches/batch_05/reviews/observation_root_review_0206_fixture_0209.json",
+  "independent_observation_sha256": "680a7d73238e04b3d4dbd0313cf41f69ae82268710a30ce1b254665d7babcbb5",
+  "decision": "revision_required",
+  "differences": [
+    "获得战利品行只可确认未显示勾选，不能仅凭单帧断定仍未选中；招募行显示勾选，应谨慎使用已完成。"
+  ],
+  "reason": "独立看图后核对当前稿，需修订并重新复核。"
+}

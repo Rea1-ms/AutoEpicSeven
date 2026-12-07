@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0190",
+  "reviewer_agent": "/root/batch_04_remed_rev_0190",
+  "reviewer": "/root/batch_04_remed_rev_0190",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T04:45:07Z",
+  "observation_path": "observation_remed_0190.json",
+  "observation_sha256": "771899d77f53464e4e54647ad7c14d6947e87b9f5ef2a552983ed9edcf1d12ee",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_02.json",
+  "reviewed_proposal_sha256": "0e0c9efe256a3d5f3f73c924f4d1e7c7f02ab45e0e53d1454275ac39c7813a7d",
+  "proposal_sha256": "0e0c9efe256a3d5f3f73c924f4d1e7c7f02ab45e0e53d1454275ac39c7813a7d",
+  "source_image_sha256": "da8737700e46a59cc6341e88a2adbab92d4322643f436f3c3a798c50e3cd7fc2",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "盲观察记录核对：observation_remed_0190.json 中的 observation、visible_facts、uncertain 与 Phase 1 盲观察输出逐字完全一致，image_sha256 与 revision_02.json 的 source_image_sha256 均为 da8737700e46a59cc6341e88a2adbab92d4322643f436f3c3a798c50e3cd7fc2。",
+    "业务与页面：proposed_name（dimensional_exploration_recruitment_all_jobs_unselected_01.png）与 description_zh 准确对应“全职业招募券”英雄招募选择页面；虽画面文字未直接打印所属模式名，但 description_zh 与 visible_facts 未对此做越界文字断言。",
+    "文件名关键状态：文件名包含 recruitment、all_jobs 与 unselected，准确提炼了“全职业招募券”及“无选择的英雄”这一核心页面状态。",
+    "事实边界：visible_facts 列出的标题“全职业招募券”、筛选/搜索按钮、多列英雄卡片及职业/属性/星级/强化标记、“无选择的英雄”提示、“招募英雄”按钮及底部 6 / 战利品 9 / 英雄 4 均与截图可见事实一致；uncertain 合理说明了招募条件与按钮可用性/点击结果无法仅凭静态截图确定。",
+    "文件及标注对应：sample_id（fixture_0190）、source_image_sha256、proposed_name、description_zh 及标注字段之间对应关系完整准确。"
+  ],
+  "issues": [
+    "轻微非阻塞项：文件名中的业务前缀 dimensional_exploration 对应的模式名称未在截图文字中直接出现（仅可通过玩法 UI 风格归类），uncertain 中未显式注明模式归属为结合上下文/UI特征推断。",
+    "轻微非阻塞项：visible_facts 中“右上方有筛选和搜索按钮”位置略偏中右（最右上角为 2/3、13/20 与钱袋图标），且左侧原文为带句号的“无选择的英雄。”，不影响整体准确性。"
+  ],
+  "suggested_changes": "无需必须修改，可直接通过。若后续统一润色，可在 uncertain 中补充“画面未直接显示所属玩法模式名称”，并将“筛选和搜索按钮”位置微调为“顶部中右”。"
+}

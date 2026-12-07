@@ -1,0 +1,12 @@
+{
+  "fixture": "fixture_0284",
+  "observer": "/root/cross_issue_0284",
+  "observed_at_utc": "2026-11-17T03:14:14.7842900Z",
+  "image_file": "inputs/fixture_0284.png",
+  "image_sha256": "0a6a89fc6d4d2e484af839671a302a41fbd21b28adf3edbea0a0104e82567ae5",
+  "observation": [
+    "画面为商店，一般页签高亮。",
+    "左上商品卡写光谱核心、每日购买，右上角显示 3/3，底部显示 160。",
+    "其他商品卡显示 9/10、5/5 和 0/1 等数字；画面未对 3/3 的具体含义作文字解释。"
+  ]
+}

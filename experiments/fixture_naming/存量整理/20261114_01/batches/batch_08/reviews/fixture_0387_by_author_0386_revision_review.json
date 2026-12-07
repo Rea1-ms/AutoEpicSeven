@@ -1,0 +1,16 @@
+{
+  "sample_id": "fixture_0387",
+  "reviewer_agent": "/root/author_0386",
+  "image_sha256": "2cdd814c8c65c82f72bab72e2a93030bdd87a59220f87a4c7f289cd314053dde",
+  "prior_peer_review_sha256": "fa536c6b5c455c0cb7958c1ac557178cc3d9af6bcecc1e927633135b37691adf",
+  "issue_review_sha256": "93dbb16f0fb2eefdcf260935e842a3d9f701e835b1469e98d90aa0384d2bcd10",
+  "revision_record_sha256": "c6b4521b2816da99254d4324238aab50cb0851d2ba23314c9797b4877c7db200",
+  "proposal_sha256": "530186ec21336ff9260be7e5b3069bcb9f8fdcb3ebf43d123d8f356cb7719487",
+  "annotation_sha256": "530186ec21336ff9260be7e5b3069bcb9f8fdcb3ebf43d123d8f356cb7719487",
+  "copy_image_sha256": "2cdd814c8c65c82f72bab72e2a93030bdd87a59220f87a4c7f289cd314053dde",
+  "decision": "accepted",
+  "issues_closed": [
+    "背景描述改为红色发光环形背景，不再将其判断为天体。"
+  ],
+  "note": "原互审及本人独立观察均使用了天体表述，未指出缺少画面直接依据；此次依据原图复核修订稿，同名标注和图片副本校验一致。"
+}

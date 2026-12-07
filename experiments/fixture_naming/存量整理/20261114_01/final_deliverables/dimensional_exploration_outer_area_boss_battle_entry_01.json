@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0176",
+  "batch_id": "batch_04",
+  "proposed_name": "dimensional_exploration_outer_area_boss_battle_entry_01.png",
+  "final_assigned_name": "dimensional_exploration_outer_area_boss_battle_entry_01.png",
+  "variant_adjusted": false,
+  "description_zh": "彗星神殿外围区域的首领战斗节点详情界面",
+  "visible_facts": [
+    "左上角标题为“彗星神殿：外围区域”",
+    "右侧详情标题为“首领战斗”，说明胜利后可前往其他区域探索",
+    "右侧显示登场敌人头像及等级60，并列出可获得的三个奖励图标",
+    "右下角有“进入”按钮，地图中的首领节点被高亮",
+    "左下显示可见数字5、战利品3、英雄4"
+  ],
+  "uncertain": [
+    "无法仅凭单帧确认进入后战斗的具体敌人名称和奖励内容"
+  ],
+  "confidence": 0.97,
+  "source_image_sha256": "7abed97ac19cc21ce9fc536ee3482c1c12fbda64c7624d99b378ff8d2d7e442b",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\map\\MuMu-20260922-082932-782.png"
+  ],
+  "current_draft_path": "batches/batch_04/workers/fixture_0176/revision_02.json",
+  "current_draft_sha256": "b3c98531a5c2b411e0fcb14c320ab78b0e12aeaa55c2553d52f7572f2f118f0b"
+}

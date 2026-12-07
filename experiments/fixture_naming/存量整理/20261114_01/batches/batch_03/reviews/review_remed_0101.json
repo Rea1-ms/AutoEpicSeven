@@ -1,0 +1,30 @@
+{
+  "sample_id": "fixture_0101",
+  "reviewer_agent": "/root/batch_03_remed_rev_0101",
+  "reviewer": "/root/batch_03_remed_rev_0101",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T13:16:38Z",
+  "observation_path": "observation_remed_0101.json",
+  "observation_sha256": "d7f89f842d060c848e8ba6c1611fa4e1ba957cc3c1438cf5c7271b04244d3d2a",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_02.json",
+  "reviewed_proposal_sha256": "41edf8bbf3cbb6561f2fef98fe65ab4858aac9795e6e3c105211c09fd4dd0e6f",
+  "proposal_sha256": "41edf8bbf3cbb6561f2fef98fe65ab4858aac9795e6e3c105211c09fd4dd0e6f",
+  "source_image_sha256": "a4d213bd510faccbe6fda201ae377fe4d74fae11d5650332a8bb2dd761418f0d",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "已核对 observation_remed_0101.json，其中 observation、visible_facts、uncertain 与 Phase 1 盲看记录逐字一致，source_image_sha256（a4d213bd510faccbe6fda201ae377fe4d74fae11d5650332a8bb2dd761418f0d）与 revision_02.json 及 sample_id（fixture_0101）一致。",
+    "【业务与页面】description_zh 准确识别出页面为“彗星神殿深层区域地图”，但 proposed_name（dimensional_exploration_comet_temple_deep_region_blue_question_marked_nodes_01.png）添加了图中无文字依据的“dimensional_exploration_”前缀，且遗漏了页面类型“map”。",
+    "【文件名关键状态】proposed_name 中的“blue_question_marked_nodes”在英文词组结构上有歧义（易被理解为“带蓝光的问号标记节点”），未能清晰区分当前蓝光高亮的问号节点与右侧两个带倒三角标记（▼）的下一节点（篝火、天平）。",
+    "【事实边界】visible_facts 主体描述与图像相符，但将右上角心形图标旁的“4/4”与盾牌/徽记图标旁的“19/20”定性为“进度计数”略微超出可见事实边界；同时 proposed_name 引入了无画面文字支撑的“dimensional_exploration”业务名且未在 uncertain 中说明，confidence 0.98 偏高。",
+    "【文件及标注对应】sample_id 与 source_image_sha256 对应无误，但 proposed_name 与 description_zh 存在不对齐：proposed_name 多出“dimensional_exploration”且缺少“map”，而 description_zh 写了“地图”且未提及“dimensional_exploration”。"
+  ],
+  "issues": [
+    "【业务与页面 / 事实边界】proposed_name 包含无画面文字依据的“dimensional_exploration_”前缀，且未在 description_zh、visible_facts 或 uncertain 中体现或说明该归属。",
+    "【业务与页面 / 文件及标注对应】proposed_name 缺少页面类型词（如 map），与 description_zh 中的“地图”不对应。",
+    "【文件名关键状态】“blue_question_marked_nodes”表意含糊，未清晰表达“地图页面 + 当前蓝光问号节点 + 右侧带三角标记的可选节点（篝火/天平）”的关键视觉状态。",
+    "【事实边界】visible_facts 将“4/4”和“19/20”称为“进度计数”存在轻度推断（4/4 对应心形图标，未必表示进度），应改为中性表述（如“4/4 与 19/20 计数/比值”）。"
+  ],
+  "suggested_changes": "1. 移除 proposed_name 中无画面文字依据的 `dimensional_exploration_` 前缀（或若确属既定规范前缀，需在标注中明确依据并在不确定时保守命名），并在文件名中补齐页面类型 `map`。\n2. 优化文件名关键状态段以消除 `blue_question_marked_nodes` 的歧义，例如改为 `comet_temple_deep_region_map_blue_question_next_nodes_marked_01.png` 或 `comet_temple_deep_region_map_active_question_marked_campfire_scales_01.png`。\n3. 将 visible_facts 中“并显示4/4和19/20的进度计数”及 uncertain 中对应措辞改为中性描述（如“并显示心形图标旁4/4与盾牌/徽记图标旁19/20的计数”），避免将图标含义推断为“进度”。\n4. 同步对齐 proposed_name 与 description_zh，并在 uncertain 中补充“画面未给出‘彗星神殿：深层区域’所属上级玩法/模式名称及左下角圆圈数字‘6’的含义”，适当下调 confidence。"
+}

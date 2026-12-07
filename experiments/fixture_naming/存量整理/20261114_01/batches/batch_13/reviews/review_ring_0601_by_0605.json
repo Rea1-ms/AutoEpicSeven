@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0601",
+  "reviewer_agent": "/root/batch_13_wf_author_0605",
+  "reviewer": "/root/batch_13_wf_author_0605",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-05T17:08:04Z",
+  "observation_path": "observation_ring_0601_by_0605.json",
+  "observation_sha256": "506af254bec605b8b3a0e4a32ff6969fb6f18522d8c79fe5cc5ffd889d82aba4",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "4c41fb0019360cc196161b8af368cc4e133aff76724bbb9baa237001ba9fe636",
+  "proposal_sha256": "4c41fb0019360cc196161b8af368cc4e133aff76724bbb9baa237001ba9fe636",
+  "source_image_sha256": "3db77e7e04637c1c3ce428e821ca19453a5e182288864a562326752b74f96f57",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对 observation_ring_0601_by_0605.json，其中 observation、visible_facts 与 uncertain 与本人 Phase 1 盲审输出逐字一致。",
+    "业务与页面：提案准确识别业务为“彗星神殿：深层区域”（comet_shrine_deep_area），页面为分支路线节点地图（map），与画面左上角标题及中央布局完全一致。",
+    "文件名关键状态：proposed_name 为 comet_shrine_deep_area_map_question_node_highlighted_01.png，符合 lowercase_snake_case_01.png 规范，清晰表达了业务、页面及第3列顶部问号节点高亮并带倒三角指示的关键可见状态。",
+    "事实边界：description_zh 与 visible_facts 严格限定在单帧可见事实内，顶部数值（3、30、261、2/3、15/30）、4列节点图标及高亮/灰暗状态、左下角数值（8、战利品 8、英雄 5）与黑色遮挡均与盲审一致；未见文字标注的图标名称、后续事件与右侧延伸路线均恰当归入 uncertain。",
+    "文件及标注对应：sample_id 为 fixture_0601，source_image_sha256（3db77e7e04637c1c3ce428e821ca19453a5e182288864a562326752b74f96f57）与盲审记录一致，各字段表述前后吻合。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

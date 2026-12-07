@@ -1,0 +1,15 @@
+{
+  "sample_id": "fixture_0404",
+  "reviewer_agent": "/root/blind_0404_revision_01",
+  "recorded_by": "/root，按复核者报告代存",
+  "independent_observation_path": "batches/batch_09/reviews/observation_blind_0404.json",
+  "independent_observation_sha256": "faad84993c85a8c3e1d5b45eeba47df066cce8ab3ac091d74c6dca7c79d318e9",
+  "reviewed_revision": "batches/batch_09/workers/fixture_0404/revision_01.json",
+  "revision_sha256": "42748613a6c3381c2521f67669b1d1085a12a9843f6dd69cf74a3e8573640156",
+  "annotation_path": "batches/batch_09/workers/fixture_0404/revision_01/game_lobby_red_ring_dark_sphere_01.json",
+  "annotation_sha256": "42748613a6c3381c2521f67669b1d1085a12a9843f6dd69cf74a3e8573640156",
+  "source_image_sha256": "85ce1cd253defaa16fd82283f8f6231acbb5acbbe535d167a0c83f91d97a8d45",
+  "revision_image_sha256": "85ce1cd253defaa16fd82283f8f6231acbb5acbbe535d167a0c83f91d97a8d45",
+  "decision": "accept",
+  "conclusion": "先确认此前独立观察，再核对修订稿。black_hole 已移除，改为可从画面直接确认的 red_ring_dark_sphere；名称、描述、可见事实与图片一致，不确定项继续保留，未对中央球体作活动或专名推断。同名标注与修订稿内容一致，图片副本与原图 SHA-256 一致。"
+}

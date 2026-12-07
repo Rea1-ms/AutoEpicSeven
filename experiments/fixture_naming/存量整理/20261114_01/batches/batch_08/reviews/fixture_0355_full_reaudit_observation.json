@@ -1,0 +1,13 @@
+{
+  "fixture": "0355",
+  "observer": "/root/batch08_reaudit_0355",
+  "image_sha256": "0c4d780a673e674d50448af32671f62564ad8b19a883bb15400efb9f8b230133",
+  "observed_at_utc": "2026-11-16T18:14:36.1805097Z",
+  "observations": [
+    "画面中央弹窗写着“确定要跳过故事吗？”",
+    "弹窗底部左侧为“取消”，右侧为“确认”。",
+    "背景大面积压暗，中央可见装饰轮廓，右上角可见“跳过”和图标。",
+    "背景具体页面和故事内容无法辨认。"
+  ],
+  "before_reading_proposal": true
+}

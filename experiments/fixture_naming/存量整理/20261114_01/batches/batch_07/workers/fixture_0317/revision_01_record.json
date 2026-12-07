@@ -1,0 +1,13 @@
+{
+  "sample_id": "fixture_0317",
+  "revision_author": "/root/author_0317",
+  "reason": "修正首稿图片校验值中多余的一位",
+  "image_sha256": "3e76fa27937e8b7777fbc54bdf92c7faccca8c975ca1304d6a16b968e2eade22",
+  "old_proposal_path": "proposal.json",
+  "old_proposal_sha256": "39bea61ae1ebb4db0a6393553263cf18cf727412bf1f90d078257df529803a9e",
+  "new_proposal_path": "proposal_revision_01.json",
+  "new_proposal_sha256": "e7182d689f6f20d0ee1c2220302ec27e9a9f2b24a960aae2f4f819edbb9f5187",
+  "prior_review_path": "batches/batch_07/reviews/fixture_0317_by_author_0316_review.json",
+  "prior_review_sha256": "f25a3456976f58481f22aca04a1448c7cad8fa46c8fa8adda78a2dc618a8579e",
+  "verification": "仅替换 source_image_sha256 字段值，逆向替换后与首稿文本完全一致；原稿及原复核保留，修订待复核。"
+}

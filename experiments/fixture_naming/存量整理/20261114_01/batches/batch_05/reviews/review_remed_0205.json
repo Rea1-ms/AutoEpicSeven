@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0205",
+  "reviewer_agent": "/root/batch_05_remed_rev_0205",
+  "reviewer": "/root/batch_05_remed_rev_0205",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T13:29:30Z",
+  "observation_path": "observation_remed_0205.json",
+  "observation_sha256": "096436a45471f898783caa083e58b46ef4454d0fc98e83e2425aef20106f4976",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_03.json",
+  "reviewed_proposal_sha256": "f19a88417014d6e80fb78b6a63b717e66e99260be5b25599ffbae6a412fcac26",
+  "proposal_sha256": "f19a88417014d6e80fb78b6a63b717e66e99260be5b25599ffbae6a412fcac26",
+  "source_image_sha256": "c489d1466f5534ae388b416d35b6da843ecb68ab8caf51b2ccb4d2682cdb1725",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "已核对 observation_remed_0205.json，盲审观察内容与 Phase 1 输出完全一致（observation_confirmed=true），且 sample_id（fixture_0205）与 source_image_sha256（c489d1466f5534ae388b416d35b6da843ecb68ab8caf51b2ccb4d2682cdb1725）与草案一致。",
+    "【业务与页面】草案正确识别核心页面为“英雄升阶”及未选择英雄（“无选择的英雄。”）状态，但文件名直接使用了前缀 dimensional_exploration_，而截图中并无该玩法名称文字，且 description_zh、visible_facts、uncertain 均未提及或说明该玩法归属。",
+    "【文件名关键状态】文件名中的 hero_promotion_four_heroes_no_selection_button_dim 准确概括了页面标题、4名英雄列表、未选择英雄及底部按钮偏暗的核心可见状态，但前缀 dimensional_exploration_ 缺乏画面文字直接支撑。",
+    "【事实边界】草案将底部按钮谨慎描述为“文字呈灰色”并在 uncertain 中声明“无法仅凭单帧确认按钮实际能否操作或后续结果”，边界意识较好；但 visible_facts 中出现明显文本识别错误，将画面中的“罪戾的安洁莉卡”误写为“罪辰的安洁莉卡”，且未在 uncertain 中标注具体玩法名称及顶部/徽章图标含义的不确定性。",
+    "【文件及标注对应】source_image_sha256 与样本一致，但 proposed_name 中的业务域前缀 dimensional_exploration 与 description_zh/visible_facts 不对应，且 visible_facts 存在英雄名错字。"
+  ],
+  "issues": [
+    "visible_facts 第3条将“罪戾的安洁莉卡”误写为“罪辰的安洁莉卡”，与图像可见文字不符。",
+    "proposed_name 使用了截图中未出现的玩法前缀 dimensional_exploration_，而 description_zh、visible_facts 与 uncertain 均未提及或界定该玩法归属，存在事实边界外推及文件名与标注不对应问题。",
+    "uncertain 未覆盖画面中未显式标注的玩法模式名称以及顶部资源/英雄头像蓝色羽翼标记等无法仅凭单帧文字确认的元素。"
+  ],
+  "suggested_changes": "1. 将 visible_facts 中的“罪辰的安洁莉卡”修正为“罪戾的安洁莉卡”（并可将“无选择的英雄”补全为画面原文“无选择的英雄。”）。\n2. 处理玩法前缀与事实边界的一致性：若无项目内明确约定的玩法前缀依据，建议移除 proposed_name 中无画面文字支撑的 dimensional_exploration_（例如改为 hero_promotion_four_heroes_no_selection_button_dim_01.png 或按统一无臆测前缀命名）；若确有上游业务约定，需在 description_zh 中保持对应并在 uncertain 中注明截图本身未显示玩法名称。\n3. 在 uncertain 中补充说明：截图未直接标注所属具体玩法名称，且顶部计数图标与英雄头像上的蓝色羽翼标记等具体系统名称无法仅凭单帧文字确认。"
+}

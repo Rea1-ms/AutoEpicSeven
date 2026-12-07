@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0460",
+  "reviewer_agent": "/root/spot_batch_10_0460_02",
+  "reviewer": "/root/spot_batch_10_0460_02",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-05T16:53:32Z",
+  "observation_path": "observation_spot_0460_02.json",
+  "observation_sha256": "ceb03530a205b0a3d410c14f65743bbfc5721b2d76ffb4d03f3f07cb0fb3886c",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "c07a12fac124e92f299901ab8ff2cfacf382394468ca38f0e7ff971e6065cd7e",
+  "proposal_sha256": "c07a12fac124e92f299901ab8ff2cfacf382394468ca38f0e7ff971e6065cd7e",
+  "source_image_sha256": "21af4bf0c1a8260a55df1f6150fee7a38bcf2cbce4c97c2afc983a5369046f9a",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对 observation_spot_0460_02.json 中的 observation、visible_facts 与 uncertain，与 Phase 1 盲看输出完全逐字一致。",
+    "业务与页面：proposed_name（guild_aid_list_supportable_request_disabled_01.png）与 description_zh 准确对应“骑士团活动-资源支援”列表页。",
+    "文件名关键状态：supportable 准确反映列表存在可支援的绿色“支援2个/支援1个”按钮且今日支援上限 90/200 未满，request_disabled 准确反映右上角“+ 请求支援”按钮呈置灰不可点击状态。",
+    "事实边界：description_zh、visible_facts 中的全部文字与数值（90/200、4/4、0/8、2/4、4/8、持有 8,474 / 701、“英雄升级材料 下级精灵之花”与“英雄升等材料 初始企鹅”、“本人”、“× 点击关闭”）均与画面严格一致；未臆测“+ 请求支援”置灰原因或遮挡区域内容，并在 uncertain 中明确列出遮挡信息及列表是否可滚动等不可见项。",
+    "文件及标注对应：sample_id（fixture_0460）与 source_image_sha256（21af4bf0c1a8260a55df1f6150fee7a38bcf2cbce4c97c2afc983a5369046f9a）与观测记录完全一致，文件名、中文描述及事实列表彼此吻合。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

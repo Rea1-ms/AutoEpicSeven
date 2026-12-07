@@ -1,0 +1,17 @@
+{
+  "sample_id": "fixture_0372",
+  "observer_agent": "/root/author_0371",
+  "image_sha256": "31db1f1b4bbbbe705c94a97848fd79c5c8df55e3d89ad6acb10c4afe01642660",
+  "observation": {
+    "page": "战斗画面，波次 3/3",
+    "objects": [
+      "顶部兔女郎黑手党优芬妮，等级 60",
+      "左下兔女郎名侦探莱梦，生命 8559/19512"
+    ],
+    "state": [
+      "右下三个技能图标，右侧标示无法使用",
+      "底部显示 Burn! Tap to burn",
+      "右侧站立男性角色，右下有被烟雾遮挡的角色"
+    ]
+  }
+}

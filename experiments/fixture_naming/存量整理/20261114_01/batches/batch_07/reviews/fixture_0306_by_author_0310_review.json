@@ -1,0 +1,15 @@
+{
+  "sample_id": "fixture_0306",
+  "reviewer_agent": "/root/author_0310",
+  "author_agent": "/root/author_0306",
+  "image_sha256": "8683a87c47addd0a566309d38f2aacf73d73d525dcc27a86130bace03c6a4f0a",
+  "proposal_sha256": "67ac0c14145cd28aad371c2102057b28c0b22402bb641a7bbe4d6f7b37aa189c",
+  "observation_sha256": "215a7f3d0f6b50f3eda6fcf8e367e3d76e44d822279ba898660b9865fef2229b",
+  "observation_file": "fixture_0306_by_author_0310_observation.json",
+  "verdict": "pass",
+  "findings": [
+    "大厅菜单展开、成就数字 3 和商店橙点均可见，名称与说明相符。",
+    "对数字和橙点的原因保留不确定性，未将可见标记解释为已完成操作。"
+  ],
+  "issues": []
+}

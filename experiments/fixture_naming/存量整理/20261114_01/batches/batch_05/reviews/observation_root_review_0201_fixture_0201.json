@@ -1,0 +1,10 @@
+{
+  "sample_id": "fixture_0201",
+  "reviewer_agent": "/root/review_0201",
+  "image_sha256": "513a1522bd37b06418752d31c619541c41e9b7b0dcb0e6728350782d3817df84",
+  "independent_observation": [
+    "英雄升阶页面",
+    "未选择英雄；五名英雄列表；升阶按钮灰色",
+    "显示战利品4、英雄5"
+  ]
+}

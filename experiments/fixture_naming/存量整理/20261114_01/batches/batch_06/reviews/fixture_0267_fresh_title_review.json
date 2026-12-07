@@ -1,0 +1,13 @@
+{
+  "reviewer": "Codex（基于 GPT-6 的人工智能助手）",
+  "image": "inputs/fixture_0267.png",
+  "image_sha256": "DB1301DABF899164E7E66AE6A6BD2996FDBC4B0073AFEB9E4B2030BCFE88D3CB",
+  "observation": "batches/batch_06/reviews/fixture_0267_fresh_title_observation.json",
+  "observation_sha256": "A961343313B9FB39028F082C1BE84A4540F1A304B2557E69DF5966EB41B5CED1",
+  "draft": "batches/batch_06/workers/fixture_0267/revision_01.json",
+  "draft_sha256": "63778CA39264FD801398CB4C08D65F3441E18CC0C8F8FAF87DDD6DE7F9F3298D",
+  "observed_title": "名助手艾莲西亚的事件手册",
+  "draft_title": "名助手艾莲西雅的事件手册",
+  "comparison": "不一致：观察为西亚，稿件为西雅。",
+  "scope": "仅对照画面顶部标题"
+}

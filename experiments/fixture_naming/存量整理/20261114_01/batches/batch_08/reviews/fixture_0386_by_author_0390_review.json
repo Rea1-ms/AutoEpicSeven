@@ -1,0 +1,12 @@
+{
+  "sample_id": "fixture_0386",
+  "reviewer_agent": "/root/author_0390",
+  "image_sha256": "31488c7aacec21bbb380fac86c34b99ab89a75579ff8d5e4f7d462686a12c9aa",
+  "observation_sha256": "48ff75813634dddacfb7532fdf8d80321e33ec021ef3710d635758bfe8028421",
+  "proposal_sha256": "a36d36833fa352107d9617ba6b1409998e787a130b9c0fa3770299eaf266e761",
+  "decision": "accepted",
+  "findings": [
+    "主界面红色环形背景及活动入口橙点与画面相符；描述可见召唤免费次数和德朗商店，未推断橙点原因。"
+  ],
+  "note": "先保存独立观察，再读取稿件；未修改稿件。"
+}

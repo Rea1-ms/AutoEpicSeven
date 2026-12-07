@@ -1,0 +1,24 @@
+{
+  "sample_id": "fixture_0194",
+  "reviewer_agent": "/root/batch04_independent_reconcile",
+  "reviewed_proposal": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_04/workers/fixture_0194/revision_01.json",
+  "reviewed_proposal_sha256": "fdde3a145e940f5788e0438c4376b0393b6cb4692250b07acdd82d0d8020a60f",
+  "independent_observations": [
+    "招募英雄页；六张角色卡：亚敏、罪戾的安洁莉卡、起源拉斯、午时戏水芙兰、保健室老师律荷、雅咪德；无选择的英雄，右下无招募按钮；英雄6战利品7数字7"
+  ],
+  "scores": {
+    "visible_accuracy": 3,
+    "evidence_boundary": 3,
+    "name_specificity": 4,
+    "total": 10,
+    "max": 12
+  },
+  "issues": [
+    "卡片左侧数字没有等级文字标注，不能直接称等级；其余绿色条形保留中性描述正确。"
+  ],
+  "suggested_changes": [
+    "description_zh：将等级和绿色条形状态改为数字和绿色条形。",
+    "visible_facts：将等级数字改为图标旁数字。"
+  ],
+  "decision": "revise"
+}

@@ -1,0 +1,17 @@
+{
+  "sample_id": "sample_07",
+  "proposed_name": "comet_temple_center_shop_ancient_key_purchased_01.png",
+  "description_zh": "彗星神殿中心区域的商品界面，古代钥匙显示购买完毕。",
+  "visible_facts": [
+    "标题为彗星神殿：中心区域",
+    "显示八个商品",
+    "古代钥匙下方显示购买完毕",
+    "提示商品基本价格下降20%",
+    "右下角显示离开"
+  ],
+  "uncertain": [
+    "古代钥匙何时购买",
+    "其他商品的购买条件"
+  ],
+  "confidence": 0.98
+}

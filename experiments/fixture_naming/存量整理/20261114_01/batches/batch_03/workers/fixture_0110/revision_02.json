@@ -1,0 +1,23 @@
+{
+  "sample_id": "fixture_0110",
+  "proposed_name": "comet_temple_deep_area_altar_light_dark_seal_choices_01.png",
+  "description_zh": "彗星神殿深层区域的祭坛画面显示献上光明、接纳黑暗和维持封印三个选项。",
+  "visible_facts": [
+    "剧情文字提到露娜利思之光无法照及的边界和被封印的裂隙。",
+    "选项分别为“献上光明”、“接纳黑暗”和“维持封印”。",
+    "“献上光明”显示1名随机英雄生命值降低99%，获得黯月圣杯；“接纳黑暗”显示1名随机英雄生命值降低99%，获得黑暗月蚀碎片；“维持封印”未显示效果文字。",
+    "左侧显示英雄7、战利品8。"
+  ],
+  "uncertain": [
+    "选项执行后的实际结果。"
+  ],
+  "confidence": "high",
+  "author_agent": "/root/batch_03_remed_reviser_0110",
+  "revision_author_agent": "/root/batch_03_remed_reviser_0110",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-06T13:18:33Z",
+  "source_image_sha256": "cd6371c93b502821d905270032b146a6ae5eba7036b408bcf06b869701ecba05",
+  "previous_proposal_sha256": "550967c16fb867fc90225ffea622d4c6826328a7d5aba9beb74493b2a02004f8",
+  "prior_review_sha256": "277b8cdd0e21ae4e93bac97a11dac8ffd47b5e32ae1a5848e7ebef0e6bb7c69c",
+  "status": "待复核"
+}

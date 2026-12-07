@@ -1,0 +1,26 @@
+{
+  "sample_id": "fixture_0202",
+  "batch_id": "batch_05",
+  "proposed_name": "hero_promotion_hero_selected_button_bright_01.png",
+  "final_assigned_name": "hero_promotion_hero_selected_button_bright_01.png",
+  "variant_adjusted": false,
+  "description_zh": "英雄升阶页面已选中起源拉斯，左侧显示其属性详情，右下角“英雄升阶”按钮呈亮色。",
+  "visible_facts": [
+    "左上角页面标题显示“英雄升阶”。",
+    "中间英雄列表中“起源拉斯”卡片以金色边框高亮选中，列表可见5名英雄。",
+    "左侧详情面板显示“起源拉斯”、“Lv. Max /60”以及“战斗力 140,977”等属性数值。",
+    "右下角“英雄升阶”按钮文字呈亮色。",
+    "底部显示数字“5”、“战利品 4”和“英雄 5”。"
+  ],
+  "uncertain": [
+    "画面未直接显示所属玩法文字名称，无法仅凭单帧确认具体玩法归属。",
+    "无法仅凭单帧确认“英雄升阶”按钮实际能否点击及点击后的后续结果。"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "d63b3f7a52d53e2e6e0c16c500df86d6d17fc58889629be398e05cddbcd860cc",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\rest\\MuMu-20260923-232312-127.png"
+  ],
+  "current_draft_path": "batches/batch_05/workers/fixture_0202/revision_05.json",
+  "current_draft_sha256": "22add3c577c77cb95c28a55608a143adeb198562e416447de536823acce794ff"
+}

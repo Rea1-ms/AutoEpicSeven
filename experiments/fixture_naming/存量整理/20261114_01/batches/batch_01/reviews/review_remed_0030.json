@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0030",
+  "reviewer_agent": "/root/batch_01_remed_rev_0030",
+  "reviewer": "/root/batch_01_remed_rev_0030",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T14:32:29Z",
+  "observation_path": "observation_remed_0030.json",
+  "observation_sha256": "eed9b738050111c549eabfb51563cf85db3e7b1ea353d9cf11145d4cc14fefee",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_02.json",
+  "reviewed_proposal_sha256": "a8f011f672247cb0899ba932cf0a4a4e6ecb976596211f61fb3f25127ea3f09c",
+  "proposal_sha256": "a8f011f672247cb0899ba932cf0a4a4e6ecb976596211f61fb3f25127ea3f09c",
+  "source_image_sha256": "382e5c56aa422d4fef06a6cb742bc0bee7d15e2a616c4f5665084b78272cff87",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "盲审观察核对：observation_remed_0030.json 中的 observation、visible_facts 与 uncertain 与 Phase 1 盲审输出逐字一致，source_image_sha256 与 revision_02.json 完全匹配（382e5c56aa422d4fef06a6cb742bc0bee7d15e2a616c4f5665084b78272cff87）。",
+    "业务与页面：proposed_name（comet_temple_center_area_story_small_flame_departure_text_01.png）与 description_zh 准确对应左上标题“彗星神殿：中心区域”及无选项按钮的纯剧情叙述文字页形态，未臆测未在画面中出现的玩法模块名。",
+    "文件名关键状态：文件名完整涵盖区域（comet_temple_center_area）、页面类型（story / text）及当前核心画面与剧情状态（small_flame_departure，对应洞窟小火焰与“将小小火焰留在身后，前往下一条通道”），命名清晰规范。",
+    "事实边界：visible_facts 列出左上标题、洞穴中央橙色小火焰、关键引文、底部向下小三角及左侧“英雄 5、战利品 4”，均与画面严格一致；uncertain 恰当界定了点击后跳转页面未知的静态截图边界，无越界推断或虚构字段。",
+    "文件及标注对应：sample_id（fixture_0030）、source_image_sha256、文件名、中文描述及可见事实之间完全自洽并与源图一一对应。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

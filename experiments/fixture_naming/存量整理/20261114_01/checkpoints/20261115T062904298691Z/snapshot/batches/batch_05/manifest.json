@@ -1,0 +1,608 @@
+{
+  "version": 1,
+  "batch_id": "batch_05",
+  "sample_count": 50,
+  "samples": [
+    {
+      "sample_id": "fixture_0201",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\rest\\MuMu-20260923-232309-289.png",
+      "relative_to_worktree": "tests/fixtures/dimensional_exploration/rest/MuMu-20260923-232309-289.png",
+      "bytes": 1077975,
+      "sha256": "513a1522bd37b06418752d31c619541c41e9b7b0dcb0e6728350782d3817df84",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\rest\\MuMu-20260923-232309-289.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0202",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\rest\\MuMu-20260923-232312-127.png",
+      "relative_to_worktree": "tests/fixtures/dimensional_exploration/rest/MuMu-20260923-232312-127.png",
+      "bytes": 1140737,
+      "sha256": "d63b3f7a52d53e2e6e0c16c500df86d6d17fc58889629be398e05cddbcd860cc",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\rest\\MuMu-20260923-232312-127.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0203",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\rest\\MuMu-20260923-233115-192.png",
+      "relative_to_worktree": "tests/fixtures/dimensional_exploration/rest/MuMu-20260923-233115-192.png",
+      "bytes": 990567,
+      "sha256": "7d8415d3daee0997c147ac529e4db8d4769b076df86f14b995a535980458b290",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\rest\\MuMu-20260923-233115-192.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0204",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\rest\\MuMu-20260923-233117-847.png",
+      "relative_to_worktree": "tests/fixtures/dimensional_exploration/rest/MuMu-20260923-233117-847.png",
+      "bytes": 1068791,
+      "sha256": "40b62e1fa57e2fb1d58bfa6e00201b183de0d02b61995e3d7dec0ec3ae32ffb7",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\rest\\MuMu-20260923-233117-847.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0205",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\rest\\MuMu-20261004-151606-257.png",
+      "relative_to_worktree": "tests/fixtures/dimensional_exploration/rest/MuMu-20261004-151606-257.png",
+      "bytes": 1056105,
+      "sha256": "c489d1466f5534ae388b416d35b6da843ecb68ab8caf51b2ccb4d2682cdb1725",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\rest\\MuMu-20261004-151606-257.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0206",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\rewards\\MuMu-20260922-081507-280.png",
+      "relative_to_worktree": "tests/fixtures/dimensional_exploration/rewards/MuMu-20260922-081507-280.png",
+      "bytes": 529178,
+      "sha256": "511d5258d3369cb2f3baf44e2df3ab88fcb1fb969809171df84780b2f4e95151",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\rewards\\MuMu-20260922-081507-280.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0207",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\rewards\\MuMu-20260922-081544-299.png",
+      "relative_to_worktree": "tests/fixtures/dimensional_exploration/rewards/MuMu-20260922-081544-299.png",
+      "bytes": 565076,
+      "sha256": "78b719054c7e59276c2ea9bbf4dd758ba04b8b7367792e9c53ca30315e6ab011",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\rewards\\MuMu-20260922-081544-299.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0208",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\rewards\\MuMu-20260922-081730-252.png",
+      "relative_to_worktree": "tests/fixtures/dimensional_exploration/rewards/MuMu-20260922-081730-252.png",
+      "bytes": 1440938,
+      "sha256": "6d394e0fd7edd7bf183edda568459dbbbf093a34b8fb08badfd39e2a3b4c8be8",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\rewards\\MuMu-20260922-081730-252.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0209",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\rewards\\MuMu-20260922-081751-608.png",
+      "relative_to_worktree": "tests/fixtures/dimensional_exploration/rewards/MuMu-20260922-081751-608.png",
+      "bytes": 1434559,
+      "sha256": "2ed955a4d69bd3f331ba638166bb3e90363aaf9e4e69cb7de8c0ecb2043ca09a",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\rewards\\MuMu-20260922-081751-608.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0210",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\rewards\\MuMu-20260922-082448-905.png",
+      "relative_to_worktree": "tests/fixtures/dimensional_exploration/rewards/MuMu-20260922-082448-905.png",
+      "bytes": 671566,
+      "sha256": "a891ae358a26d0ba088d3f01d5b9eb0ce4b493162b05ab73b7aaaff8a13f3759",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\rewards\\MuMu-20260922-082448-905.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0211",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\rewards\\MuMu-20260922-082458-438.png",
+      "relative_to_worktree": "tests/fixtures/dimensional_exploration/rewards/MuMu-20260922-082458-438.png",
+      "bytes": 703134,
+      "sha256": "e5374bada03046d33c40627f2c48a2dce85e808c4e810190ee9f2ae584344b6a",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\rewards\\MuMu-20260922-082458-438.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0212",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\rewards\\MuMu-20260925-113419-624.png",
+      "relative_to_worktree": "tests/fixtures/dimensional_exploration/rewards/MuMu-20260925-113419-624.png",
+      "bytes": 919743,
+      "sha256": "5b6c473e566d7b46f263663982f717d739de76d527a836c86caf78b58d1b2868",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\rewards\\MuMu-20260925-113419-624.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0213",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\rewards\\MuMu-20260925-113540-999.png",
+      "relative_to_worktree": "tests/fixtures/dimensional_exploration/rewards/MuMu-20260925-113540-999.png",
+      "bytes": 439605,
+      "sha256": "5e0e4f98f201d166250f59e4961bd6b62cdad26cd19b1b0f0bd3c0ff612bceee",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\rewards\\MuMu-20260925-113540-999.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0214",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\rewards\\MuMu-20260926-202057-530.png",
+      "relative_to_worktree": "tests/fixtures/dimensional_exploration/rewards/MuMu-20260926-202057-530.png",
+      "bytes": 455682,
+      "sha256": "529457a1de390b6f0d5b4a4a407ca4867de9141d04783df3ca61a4fa8f1d46c4",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\rewards\\MuMu-20260926-202057-530.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0215",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\rewards\\MuMu-20260929-230259-128.png",
+      "relative_to_worktree": "tests/fixtures/dimensional_exploration/rewards/MuMu-20260929-230259-128.png",
+      "bytes": 400930,
+      "sha256": "9dd9962770bd9c0d5ffb305ca82d6e3149fafac5ccd48661f8d41d1d5673e1e5",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\rewards\\MuMu-20260929-230259-128.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0216",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\rewards\\MuMu-20260929-230320-094.png",
+      "relative_to_worktree": "tests/fixtures/dimensional_exploration/rewards/MuMu-20260929-230320-094.png",
+      "bytes": 595212,
+      "sha256": "dfce3082df068532028ce88e12208dd4bf7c0f186a441ea0aa0e0f8c329a9276",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\rewards\\MuMu-20260929-230320-094.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0217",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\rewards\\MuMu-20260929-230827-172.png",
+      "relative_to_worktree": "tests/fixtures/dimensional_exploration/rewards/MuMu-20260929-230827-172.png",
+      "bytes": 469634,
+      "sha256": "0ff6b251e47d2c18aafd2dc28c364b3da648ecd2301778601541683b116a8cc1",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\rewards\\MuMu-20260929-230827-172.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0218",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\rewards\\MuMu-20261001-143340-283.png",
+      "relative_to_worktree": "tests/fixtures/dimensional_exploration/rewards/MuMu-20261001-143340-283.png",
+      "bytes": 415733,
+      "sha256": "b8c97f9cfc400a90fe2ce96fb1556398e9ed166f33f8a54469cc7156f685dce8",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\rewards\\MuMu-20261001-143340-283.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0219",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\rewards\\MuMu-20261004-120450-584.png",
+      "relative_to_worktree": "tests/fixtures/dimensional_exploration/rewards/MuMu-20261004-120450-584.png",
+      "bytes": 628738,
+      "sha256": "960b980ee0b84bf21eb0a1e6fe423eb35212511dd5971e295647e7585a2f1f1d",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\rewards\\MuMu-20261004-120450-584.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0220",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\rewards\\MuMu-20261004-125521-108.png",
+      "relative_to_worktree": "tests/fixtures/dimensional_exploration/rewards/MuMu-20261004-125521-108.png",
+      "bytes": 804197,
+      "sha256": "ed094e42380d6205c6eb2adbb69f9dc3784cc9b6a9f2c2b0113ce9887664f8a3",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\rewards\\MuMu-20261004-125521-108.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0221",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\rewards\\MuMu-20261004-213359-426.png",
+      "relative_to_worktree": "tests/fixtures/dimensional_exploration/rewards/MuMu-20261004-213359-426.png",
+      "bytes": 598618,
+      "sha256": "b0c600d6a7aa7a8a28a90c773ab5a57882843037bac0c49b3236cc761f9d82d4",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\rewards\\MuMu-20261004-213359-426.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0222",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\settlement\\MuMu-20260923-233811-030.png",
+      "relative_to_worktree": "tests/fixtures/dimensional_exploration/settlement/MuMu-20260923-233811-030.png",
+      "bytes": 1016499,
+      "sha256": "c853e476bfc573aeb1a3efcab6914afb946b0e5ba4442b8cee937c8f4edde624",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\settlement\\MuMu-20260923-233811-030.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0223",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\settlement\\MuMu-20260923-233818-836.png",
+      "relative_to_worktree": "tests/fixtures/dimensional_exploration/settlement/MuMu-20260923-233818-836.png",
+      "bytes": 1568236,
+      "sha256": "3f15928e8d2c024db2e508777c9dcaba9242248d365d49743a40f4f2a67254d9",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\settlement\\MuMu-20260923-233818-836.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0224",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\settlement\\MuMu-20260924-091819-235.png",
+      "relative_to_worktree": "tests/fixtures/dimensional_exploration/settlement/MuMu-20260924-091819-235.png",
+      "bytes": 1519775,
+      "sha256": "38dc613413866233e7426c6f2bcf243c81601758cd1c670f339e9a4415ba1dc1",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\settlement\\MuMu-20260924-091819-235.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0225",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\shop\\MuMu-20260923-232839-814.png",
+      "relative_to_worktree": "tests/fixtures/dimensional_exploration/shop/MuMu-20260923-232839-814.png",
+      "bytes": 883372,
+      "sha256": "ad9d1e93b533db4556a2441d58f599b7794d38e7d670d7bc37be3fb7dd119f33",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\shop\\MuMu-20260923-232839-814.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0226",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\shop\\MuMu-20260923-232843-964.png",
+      "relative_to_worktree": "tests/fixtures/dimensional_exploration/shop/MuMu-20260923-232843-964.png",
+      "bytes": 549265,
+      "sha256": "58194b569a18e2d766b906359a650e5f65806e9e9ff7ad3d38a286ecd3f43ce8",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\shop\\MuMu-20260923-232843-964.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0227",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\shop\\MuMu-20260923-232848-721.png",
+      "relative_to_worktree": "tests/fixtures/dimensional_exploration/shop/MuMu-20260923-232848-721.png",
+      "bytes": 549515,
+      "sha256": "b343480fbec7b540b233e6aeac11ce3cf1d493edd760dd12317c942b538b5d34",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\shop\\MuMu-20260923-232848-721.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0228",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\shop\\MuMu-20260923-232858-477.png",
+      "relative_to_worktree": "tests/fixtures/dimensional_exploration/shop/MuMu-20260923-232858-477.png",
+      "bytes": 546562,
+      "sha256": "6c9c53732ccef327e37b0efabafafb1b906879aad11c6e0d1d0bcbe10150ca4c",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\shop\\MuMu-20260923-232858-477.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0229",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\shop\\MuMu-20260923-232904-541.png",
+      "relative_to_worktree": "tests/fixtures/dimensional_exploration/shop/MuMu-20260923-232904-541.png",
+      "bytes": 543323,
+      "sha256": "b4b0d08b77c8160b643bcffdd1fab6901c71032e94bf41af5a99a0d4ed6a5fe7",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\shop\\MuMu-20260923-232904-541.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0230",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\shop\\MuMu-20260923-232913-867.png",
+      "relative_to_worktree": "tests/fixtures/dimensional_exploration/shop/MuMu-20260923-232913-867.png",
+      "bytes": 396092,
+      "sha256": "68a92af76a69b374e044d03693e652fc5f42799eb5d2edd6db70832b70147a39",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\shop\\MuMu-20260923-232913-867.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0231",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\shop\\MuMu-20260925-231015-103.png",
+      "relative_to_worktree": "tests/fixtures/dimensional_exploration/shop/MuMu-20260925-231015-103.png",
+      "bytes": 888094,
+      "sha256": "f584abd443454e727541f48f6f63fa7e24c3dc0f86f44fa032a9b11c0334ef52",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\shop\\MuMu-20260925-231015-103.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0232",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\shop\\MuMu-20260925-231033-887.png",
+      "relative_to_worktree": "tests/fixtures/dimensional_exploration/shop/MuMu-20260925-231033-887.png",
+      "bytes": 894785,
+      "sha256": "f2a8eb9640976732f6d16beebb18b5159527cdf263edefddd44c8335611e4ee8",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\shop\\MuMu-20260925-231033-887.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0233",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\shop\\MuMu-20260926-192103-665.png",
+      "relative_to_worktree": "tests/fixtures/dimensional_exploration/shop/MuMu-20260926-192103-665.png",
+      "bytes": 903128,
+      "sha256": "e2b5bde262de6529f1d525949851dbbcc6601ec905ce0d07b2b9ae4b0264daa4",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\shop\\MuMu-20260926-192103-665.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0234",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\shop\\MuMu-20260928-214032-646.png",
+      "relative_to_worktree": "tests/fixtures/dimensional_exploration/shop/MuMu-20260928-214032-646.png",
+      "bytes": 894290,
+      "sha256": "a8deef3fdab49b033f8bad5541d9afccc2e7639ee56e1236b9384ac851aa401a",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\shop\\MuMu-20260928-214032-646.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0235",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\shop\\MuMu-20261001-011604-278.png",
+      "relative_to_worktree": "tests/fixtures/dimensional_exploration/shop/MuMu-20261001-011604-278.png",
+      "bytes": 885869,
+      "sha256": "e3747c9f4c0305e8e2f95ce83790fb35820cc7996a81d40efff3e5b67203b8c6",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\shop\\MuMu-20261001-011604-278.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0236",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\equipment_reroll\\critical_damage.png",
+      "relative_to_worktree": "tests/fixtures/equipment_reroll/critical_damage.png",
+      "bytes": 788041,
+      "sha256": "46f52b1cc777b5891391c9f9f8d9f27f03e950f68a1ce6a420fe1d9df7dd7bdb",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\equipment_reroll\\critical_damage.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0237",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\equipment_reroll\\initial.png",
+      "relative_to_worktree": "tests/fixtures/equipment_reroll/initial.png",
+      "bytes": 786358,
+      "sha256": "7174fcb30b99d1dfc0ba2c28b5c3a19b793dbb9795020016b057157a7622255d",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\equipment_reroll\\initial.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0238",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\equipment_reroll\\lock_speed.png",
+      "relative_to_worktree": "tests/fixtures/equipment_reroll/lock_speed.png",
+      "bytes": 786924,
+      "sha256": "a577addc30d1ea80b03a94a3d1594524f46fd24e794b587ec4a65a4577739ca5",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\equipment_reroll\\lock_speed.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0239",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\equipment_reroll\\one_lock.png",
+      "relative_to_worktree": "tests/fixtures/equipment_reroll/one_lock.png",
+      "bytes": 780754,
+      "sha256": "d7afc956a4bd6e3b7c383987672bb9b8119f75aea43c5614bb9d68055cdb4aba",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\equipment_reroll\\one_lock.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0240",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\equipment_reroll\\replace_applied.png",
+      "relative_to_worktree": "tests/fixtures/equipment_reroll/replace_applied.png",
+      "bytes": 787064,
+      "sha256": "24e8990fdf5a2a477125623077a69bbb6834f62ee68697dae5b8c98252cd7ca2",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\equipment_reroll\\replace_applied.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0241",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\equipment_reroll\\replace_confirm.png",
+      "relative_to_worktree": "tests/fixtures/equipment_reroll/replace_confirm.png",
+      "bytes": 359485,
+      "sha256": "f58b01ca7a4aa63926bcdef62ac4da9f25b676205ae29a0ae9f1af7d221fdccd",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\equipment_reroll\\replace_confirm.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0242",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\equipment_reroll\\replace_health_percent_four.png",
+      "relative_to_worktree": "tests/fixtures/equipment_reroll/replace_health_percent_four.png",
+      "bytes": 367888,
+      "sha256": "53a784956c5ea6e8cba58f9b772aea9c83efded0d5aefbd6f96e3bce28252020",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\equipment_reroll\\replace_health_percent_four.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0243",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\equipment_reroll\\speed_five_gold_animation.png",
+      "relative_to_worktree": "tests/fixtures/equipment_reroll/speed_five_gold_animation.png",
+      "bytes": 798614,
+      "sha256": "00e84989cca23cc91483f21af3227e29b1079aa1f3bed7b0e4920c613dcc289e",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\equipment_reroll\\speed_five_gold_animation.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0244",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\equipment_reroll\\speed_five_locked_roll.png",
+      "relative_to_worktree": "tests/fixtures/equipment_reroll/speed_five_locked_roll.png",
+      "bytes": 737666,
+      "sha256": "2828b45d44488249de3c22bf232a3e1ded10a360685228ff84c6a80d763ba82f",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\equipment_reroll\\speed_five_locked_roll.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0245",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\equipment_reroll\\speed_five_two_locks.png",
+      "relative_to_worktree": "tests/fixtures/equipment_reroll/speed_five_two_locks.png",
+      "bytes": 738140,
+      "sha256": "a1f27f6ec2261b22852e6486cd132eaf306bbd6356f2fd2bddd80bf810c4a21d",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\equipment_reroll\\speed_five_two_locks.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0246",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\equipment_reroll\\speed_four.png",
+      "relative_to_worktree": "tests/fixtures/equipment_reroll/speed_four.png",
+      "bytes": 787700,
+      "sha256": "095e68b78ecc7740ad813975ceff8d6d19a3c33f89d69c5984a0d791a7458fd7",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\equipment_reroll\\speed_four.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0247",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\equipment_reroll\\speed_four_current.png",
+      "relative_to_worktree": "tests/fixtures/equipment_reroll/speed_four_current.png",
+      "bytes": 782487,
+      "sha256": "6ccc6d4c837968103750ca2da3c7b394c8637387d5a72ae5e8fe3c0df9fdf145",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\equipment_reroll\\speed_four_current.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0248",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\equipment_reroll\\speed_four_percent_health.png",
+      "relative_to_worktree": "tests/fixtures/equipment_reroll/speed_four_percent_health.png",
+      "bytes": 753383,
+      "sha256": "3f975b2d76778d4e19e409543a0cf4349ab43c595ba9e832bc1a78251937ec13",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\equipment_reroll\\speed_four_percent_health.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0249",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\equipment_reroll\\speed_four_unlocked_roll.png",
+      "relative_to_worktree": "tests/fixtures/equipment_reroll/speed_four_unlocked_roll.png",
+      "bytes": 737191,
+      "sha256": "c99949f62925656025895d0fc516c3b80f56e56244b144287ab11bc7203b0ef2",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\equipment_reroll\\speed_four_unlocked_roll.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0250",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\equipment_reroll\\two_lock_roll.png",
+      "relative_to_worktree": "tests/fixtures/equipment_reroll/two_lock_roll.png",
+      "bytes": 789867,
+      "sha256": "5e5046c622212c6191e22077686fe71d0010322ede1b83cc14614d5bcfd2bdf4",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\equipment_reroll\\two_lock_roll.png"
+      ],
+      "source_alias_count": 1
+    }
+  ],
+  "status": "ready"
+}

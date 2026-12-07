@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0153",
+  "reviewer_agent": "/root/batch_04_remed_rev_0153",
+  "reviewer": "/root/batch_04_remed_rev_0153",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T02:49:23Z",
+  "observation_path": "observation_remed_0153.json",
+  "observation_sha256": "38d8d6dc81ab8b73b91a6af85959bde650a94809fc44c8b15555942882468b6c",
+  "observation_confirmed": true,
+  "previous_review_path": "review_remed_0153.json",
+  "previous_review_sha256": "f077b489cda5d8f90d1774a10bd38c637cfc3b9eb920f54b63473508a389a182",
+  "reviewed_file": "revision_02.json",
+  "reviewed_revision_sha256": "3bc2b580e50f3b30c7fca693fcd1e94d5f04d5fcde8a68603979272dac39ac4a",
+  "proposal_sha256": "3bc2b580e50f3b30c7fca693fcd1e94d5f04d5fcde8a68603979272dac39ac4a",
+  "source_image_sha256": "02c5aff948f3bce1fb52d70d2d97694a9f1d42e076892e851f16b74508b3342a",
+  "verdict": "accept",
+  "decision": "accept",
+  "issue_closed": true,
+  "issue_status": "closed",
+  "findings": [
+    "已逐项对照 review_remed_0153.json 与盲审观察文件 observation_remed_0153.json，核验 revision_02.json（source_image_sha256 为 02c5aff948f3bce1fb52d70d2d97694a9f1d42e076892e851f16b74508b3342a，previous_proposal_sha256 正确指向 revision_01.json）。",
+    "[业务与页面 & 事实边界] revision_02.json 已移除单帧不可见的“维度探索 / dimensional_exploration”推断，改为紧扣可见区域标题“彗星神殿：中心区域”（comet_temple_central）；uncertain 已明确声明玩法模式总名称在单帧中不可见，confidence 亦调整为 medium，完全符合单帧事实边界要求。",
+    "[文件名关键状态] proposed_name 已修改为 comet_temple_central_event_result_continue_01.png，去除了易引起歧义的 dialog，清晰表达了可见区域、事件结果叙事页以及待继续（continue）的关键页面状态（保留 _01 作为同状态样本序号合理）。",
+    "[文件及标注对应] description_zh、visible_facts 与 proposed_name 高度一致；visible_facts 已完整补齐左上角返回箭头、左右侧计数面板、右上角具体数值（5、59、391、4/4、14/18）与钱袋图标、完整两行事件结果叙事原文，以及“无事件选项按钮、底部正中向下倒三角继续提示图标”等关键状态要素。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

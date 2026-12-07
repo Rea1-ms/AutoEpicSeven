@@ -1,0 +1,13 @@
+{
+  "sample_id": "fixture_0346",
+  "reviewer": "/root/author_0350",
+  "author": "/root/author_0346",
+  "image_sha256": "4930237a59202981ab7f8e26c71e89021b783799775a91b8755217798771277b",
+  "observation_file": "fixture_0346_by_author_0350_observation.json",
+  "observation_sha256": "1ac9f5466723a4e24b44f3df1f42870b09c78fb7b4c2e8eb14752bb7c01f1978",
+  "proposal_file": "workers/fixture_0346/proposal.json",
+  "proposal_sha256": "c5d4434784c2fd8601fa816a384bb0de402f4c131f65ec51ecad40a90f9d8de4",
+  "result": "pass",
+  "comment": "名称与说明反映了画面中的故事跳过确认弹窗和背景角色，未发现超出画面证据的事实。",
+  "observation_before_proposal": true
+}

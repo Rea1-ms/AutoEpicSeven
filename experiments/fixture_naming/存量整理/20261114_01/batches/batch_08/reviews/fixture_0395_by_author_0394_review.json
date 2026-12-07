@@ -1,0 +1,12 @@
+{
+  "sample_id": "fixture_0395",
+  "reviewer_agent": "/root/author_0394",
+  "image_sha256": "9ebf7790375c93f9c863a6bba81723d095199d19dc2aa0c169c5d84da76f43f0",
+  "observation_sha256": "ec63cb05e5d308526f99b304e937520fe0191890d6c89519028e6e4be3bb7063",
+  "proposal_sha256": "fb053f441897bf502829a2d128aa8bb1bd7a9edbd04c50a854ea5902c4095048",
+  "decision": "accepted",
+  "notes": [
+    "画面中的角色名、生命值、敌方名称和灵魂提示与首稿一致。",
+    "所属业务及左上计数的含义未从单帧推断。"
+  ]
+}

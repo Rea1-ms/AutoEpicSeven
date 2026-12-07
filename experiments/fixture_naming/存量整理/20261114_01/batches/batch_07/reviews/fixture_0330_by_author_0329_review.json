@@ -1,0 +1,15 @@
+{
+  "sample_id": "fixture_0330",
+  "reviewer_agent": "/root/author_0329",
+  "author_agent": "/root/author_0330",
+  "image_sha256": "2a973f187ef6cfcc8534d76ca1672891ad384b07968e93956225159a7313c180",
+  "observation_path": "batches/batch_07/reviews/fixture_0330_by_author_0329_observation.json",
+  "observation_sha256": "42bf807aa937192dcc27883a85a556ff5ee84b0a3bf175c4f6d7edfcb6a693f0",
+  "proposal_path": "batches/batch_07/workers/fixture_0330/proposal.json",
+  "proposal_sha256": "4c1908e9716fc1a6db7d112d86bfd85da4c4b270378bc1b375067450e81fe981",
+  "verdict": "pass",
+  "findings": [
+    "名称体现微光指引石数量及首项奖励标价，说明与画面相符；橙点仅按可见事实描述，未推断其含义。"
+  ],
+  "status": "互审内容通过，待批次抽查与最终验收"
+}

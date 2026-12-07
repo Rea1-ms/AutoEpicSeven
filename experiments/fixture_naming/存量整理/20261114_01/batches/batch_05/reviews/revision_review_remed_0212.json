@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0212",
+  "reviewer_agent": "/root/batch_05_remed_rev_0212",
+  "reviewer": "/root/batch_05_remed_rev_0212",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T13:35:47Z",
+  "observation_path": "observation_remed_0212.json",
+  "observation_sha256": "9c1b7ce171df6b4cc3adc9d89145b10ffb3a3c30f8f4ab79170bb67a3c4f42eb",
+  "observation_confirmed": true,
+  "previous_review_path": "review_remed_0212.json",
+  "previous_review_sha256": "33de2a51dd2abf7c296fd60e5184c3abf597ac29eece0f80a3add8e4cc1a691b",
+  "reviewed_file": "revision_03.json",
+  "reviewed_revision_sha256": "6ac5342dd0095f2c43977d7c68c8f763fc72f08069e12935e31d10e532c0c106",
+  "proposal_sha256": "6ac5342dd0095f2c43977d7c68c8f763fc72f08069e12935e31d10e532c0c106",
+  "source_image_sha256": "5b6c473e566d7b46f263663982f717d739de76d527a836c86caf78b58d1b2868",
+  "verdict": "accept",
+  "decision": "accept",
+  "issue_closed": true,
+  "issue_status": "closed",
+  "findings": [
+    "已核对 revision_03.json（sample_id=fixture_0212，source_image_sha256=5b6c473e566d7b46f263663982f717d739de76d527a836c86caf78b58d1b2868，previous_proposal_sha256 与 revision_02.json 一致），文件及标注对应完全一致。",
+    "[业务与页面 / 事实边界] 已移除缺乏画面文字依据的 dimensional_exploration 前缀，改为贴合可见画面的 victory_loot_selection；并在 uncertain 中明确注明“具体所属玩法或模式名称无法仅凭单帧画面确认”，同时将 confidence 调整为 medium，事实边界严谨。",
+    "[文件名关键状态] proposed_name 更新为 victory_loot_selection_left_highlighted_reroll_01.png，去除了单局随机卡牌名与过细视觉词，清晰表达了胜利后战利品选择、左侧卡片高亮及可重新抽取等关键界面状态，且“left_highlighted”与 uncertain 中对高亮含义的审慎界定保持一致。",
+    "[文件及标注对应] description_zh 与 proposed_name 及 visible_facts 完全对齐；visible_facts 补充了金色多面体骰子图标（含“20”字样与计数“2”及消耗“1”）细节，三张卡牌标题与效果说明均逐字准确，无多余改写或越界推断。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

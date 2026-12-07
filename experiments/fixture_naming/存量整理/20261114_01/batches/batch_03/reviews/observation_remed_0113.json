@@ -1,0 +1,27 @@
+{
+  "sample_id": "fixture_0113",
+  "observer": "/root/batch_03_remed_rev_0113",
+  "reviewer_agent": "/root/batch_03_remed_rev_0113",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T13:19:13Z",
+  "image_sha256": "0f5c0a6bfbbc1774546571ae1f30d0989428d4ffc28a7052357f1b9854bb947d",
+  "source_image_sha256": "0f5c0a6bfbbc1774546571ae1f30d0989428d4ffc28a7052357f1b9854bb947d",
+  "observation": "A Simplified Chinese game UI screenshot showing an interactive event/choice screen inside \"彗星神殿：中心区域\". The center displays an illustration of glowing cyan footprints on muddy ground in a dark setting, followed by a single-sentence narrative prompt and three horizontal option cards at the bottom offering different outcomes (regular battle + recruit 1 random hero, elite battle + recruit 1 hero, or leave for exp +50). Top-left shows a back button and area title; below it on the left are \"英雄 5\" and \"战利品 5\" panels; top-right shows three resource counters (3, 53, 404), two fraction indicators (4/4 and 16/21), and a map/path icon.",
+  "visible_facts": [
+    "Language is Simplified Chinese (zh-CN).",
+    "Top-left has a left-pointing back arrow \"<\" and title text \"彗星神殿：中心区域\".",
+    "Left side below the title has two stacked rounded dark panels: \"英雄\" with \"5\" and a helmet icon; \"战利品\" with \"5\" and a treasure chest icon.",
+    "Top-right status bar displays: a gold icosahedron/die icon labeled \"20\" next to \"3\"; a multi-colored star/orb icon next to \"53\"; a blue-purple crystal icon next to \"404\"; a cyan heart icon with \"4/4\"; a silver/white crest icon with \"16/21\"; and a folded map/path icon at the far right.",
+    "Center artwork depicts glowing cyan footprints across brown muddy terrain surrounded by dark jagged rocks and floating blue specks.",
+    "Narrative text below the artwork reads: \"湿润的泥土上留着身份不明的脚印。方向虽然一致，步距却诡异地错乱。\"",
+    "Bottom displays three equally styled dark purple-grey option cards side by side, with none visually highlighted as selected.",
+    "Left option card reads \"追踪小脚印。\" with subtext \"战斗后，招募1名随机英雄\".",
+    "Middle option card reads \"追踪大脚印。\" with subtext \"精英战斗后，招募1名英雄\".",
+    "Right option card reads \"抹去痕迹并离开。\" with an \"exp +\" badge and \"50\"."
+  ],
+  "uncertain": [
+    "The top-level game mode or system name is not explicitly displayed on screen (only the area title \"彗星神殿：中心区域\" is shown).",
+    "The exact names of the three top-right resource icons (values 3, 53, 404), the heart-like icon (4/4), the crest icon (16/21), and the far-right map/scroll icon are not labeled with text.",
+    "The event's internal name or title is not shown; only its narrative text and three choices appear."
+  ]
+}

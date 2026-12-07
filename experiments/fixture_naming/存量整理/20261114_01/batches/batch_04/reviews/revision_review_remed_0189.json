@@ -1,0 +1,27 @@
+{
+  "sample_id": "fixture_0189",
+  "reviewer_agent": "/root/batch_04_remed_rev_0189",
+  "reviewer": "/root/batch_04_remed_rev_0189",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T04:45:25Z",
+  "observation_path": "observation_remed_0189.json",
+  "observation_sha256": "da683e4a07c1143d3cc6a41506892c7eaf9b778f0e3cf1197acdd58cdfc48105",
+  "observation_confirmed": true,
+  "previous_review_path": "review_remed_0189.json",
+  "previous_review_sha256": "3cb47566749bac3bd8099a5e2a114f461018e03d24de6b45e36ce1da16491900",
+  "reviewed_file": "revision_04.json",
+  "reviewed_revision_sha256": "7e2d45d4e4e6d3db9934d0e0d045561911ebb9baea35efaa6a6d56cfcabecd6e",
+  "proposal_sha256": "7e2d45d4e4e6d3db9934d0e0d045561911ebb9baea35efaa6a6d56cfcabecd6e",
+  "source_image_sha256": "b2f89cd1c383b24d08790ac8858d406138d7338f3c29fa88bc75d662f1641262",
+  "verdict": "accept",
+  "decision": "accept",
+  "issue_closed": true,
+  "issue_status": "closed",
+  "findings": [
+    "已核对 revision_04.json，所有在 review_remed_0189.json 中指出的问题均已准确修复且未引入新问题。",
+    "事实边界已闭合：visible_facts 第 2 条已将“冒险家拉兹”更正为“冒险家拉斯”，并补充说明完整卡片右下角可见图标与数字（2 或 4）；第 3 条已补全原文句号“无选择的英雄。”；uncertain 第 2 条已准确表述为无法仅凭界面文字确定数字（2/4）是否对应招募消耗及其具体机制含义。",
+    "业务与页面、文件名关键状态及文件标注对应均符合要求：proposed_name、description_zh、sample_id 与 source_image_sha256（b2f89cd1c383b24d08790ac8858d406138d7338f3c29fa88bc75d662f1641262）均与 fixture_0189.png 严格一致。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

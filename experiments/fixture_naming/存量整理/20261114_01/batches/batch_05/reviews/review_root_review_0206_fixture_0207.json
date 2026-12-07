@@ -1,0 +1,14 @@
+{
+  "sample_id": "fixture_0207",
+  "reviewer_agent": "/root/review_0206",
+  "image_sha256": "78b719054c7e59276c2ea9bbf4dd758ba04b8b7367792e9c53ca30315e6ab011",
+  "proposal_path": "batches/batch_05/workers/fixture_0207/proposal.json",
+  "proposal_sha256": "5cd3d6c1033c8a39ea12bbe9e2d141ddf9770a410bb33c6c9a677f7bc3b4ce40",
+  "independent_observation_path": "batches/batch_05/reviews/observation_root_review_0206_fixture_0207.json",
+  "independent_observation_sha256": "9db7182f3f342299d9b657f664c8dbf3d193d2e0b551f34dd27dfbd54e9b24bd",
+  "decision": "revision_required",
+  "differences": [
+    "画面显示物品详情卡，但未明确标示为奖励；名称及描述的奖励说法缺少画面依据。"
+  ],
+  "reason": "独立看图后核对当前稿，需修订并重新复核。"
+}

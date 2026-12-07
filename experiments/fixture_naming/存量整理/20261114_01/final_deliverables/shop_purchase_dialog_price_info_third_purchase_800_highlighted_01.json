@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0280",
+  "batch_id": "batch_06",
+  "proposed_name": "shop_purchase_dialog_price_info_third_purchase_800_highlighted_01.png",
+  "final_assigned_name": "shop_purchase_dialog_price_info_third_purchase_800_highlighted_01.png",
+  "variant_adjusted": false,
+  "description_zh": "商店购买确认界面展开各购买次数价格，第三次购买价格800高亮。",
+  "visible_facts": [
+    "界面标题为“购买商品”，说明商品价格会随购买次数变化。",
+    "价格信息显示第1次200、第2次400、第3次800、第4次1600、第5次3200，第6至10次均为6400。",
+    "第三次价格一行显示灰色高亮背景，价格旁均显示绿色心形图标。",
+    "购买确认界面可见宝箱图标、取消按钮和价格信息按钮。"
+  ],
+  "uncertain": [
+    "商品具体名称被价格信息面板遮挡，无法确认。",
+    "该画面不能证明购买或扣费已经完成。"
+  ],
+  "confidence": 0.95,
+  "source_image_sha256": "12a4e4c1f02d990f6340533461cedaf958218ab599c3f27b73b9c55f34b498f4",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\friendship_gift\\gift-price-info.png"
+  ],
+  "current_draft_path": "batches/batch_06/workers/fixture_0280/proposal.json",
+  "current_draft_sha256": "4c023f62175091bdda93eaacdc56f8592247c834c4e0e9eb541361f384a84710"
+}

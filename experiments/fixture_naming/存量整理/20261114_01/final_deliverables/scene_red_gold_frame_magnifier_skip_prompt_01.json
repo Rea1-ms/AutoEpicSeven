@@ -1,0 +1,24 @@
+{
+  "sample_id": "fixture_0363",
+  "batch_id": "batch_08",
+  "proposed_name": "scene_red_gold_frame_magnifier_skip_prompt_01.png",
+  "final_assigned_name": "scene_red_gold_frame_magnifier_skip_prompt_01.png",
+  "variant_adjusted": false,
+  "description_zh": "深色背景中央显示红金装饰框和放大镜图案，底部出现再次点击画面即可跳过的提示。",
+  "visible_facts": [
+    "中央是带红色帷幕和金色装饰的框，框内有放大镜图案。",
+    "右上角显示“跳过”。",
+    "底部显示“再次点击画面即可跳过。”"
+  ],
+  "uncertain": [
+    "所属业务和具体页面无法仅凭画面确认。",
+    "当前画面的前后状态及点击后的结果无法确认。"
+  ],
+  "confidence": 0.9,
+  "source_image_sha256": "f7f5ebb13e8434ac64742fcec3045fa33b761d4827aa558162e7bb43a922ed56",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\story_push\\20261029-212452-590.png"
+  ],
+  "current_draft_path": "batches/batch_08/workers/fixture_0363/proposal.json",
+  "current_draft_sha256": "c24257117763f99d32f185a86b05600c92c4d13a619320c193b69f276b08bddf"
+}

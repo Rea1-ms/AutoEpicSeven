@@ -1,0 +1,10 @@
+{
+  "sample_id": "fixture_0203",
+  "reviewer_agent": "/root/review_0201",
+  "image_sha256": "7d8415d3daee0997c147ac529e4db8d4769b076df86f14b995a535980458b290",
+  "independent_observation": [
+    "复活英雄页面",
+    "未选择英雄；一项红色需要复活；复活按钮灰色",
+    "战利品10、英雄6"
+  ]
+}

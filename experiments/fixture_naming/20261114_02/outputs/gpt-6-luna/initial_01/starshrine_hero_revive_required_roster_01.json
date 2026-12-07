@@ -1,0 +1,17 @@
+{
+  "sample_id": "sample_10",
+  "proposed_name": "starshrine_hero_revive_required_roster_01.png",
+  "description_zh": "复活英雄页面显示一张红色英雄卡片，卡片标注需要复活，左侧仍提示未选择英雄。",
+  "visible_facts": [
+    "页面标题为复活英雄",
+    "左侧提示无选择的英雄",
+    "右侧仅显示一张红色卡片",
+    "卡片文字为需要复活",
+    "底部有复活英雄按钮"
+  ],
+  "uncertain": [
+    "卡片角色名称无法确认",
+    "复活按钮是否可用无法仅凭颜色确认"
+  ],
+  "confidence": 0.96
+}

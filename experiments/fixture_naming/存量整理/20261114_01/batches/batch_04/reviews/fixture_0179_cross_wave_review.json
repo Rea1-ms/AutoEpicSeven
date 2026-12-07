@@ -1,0 +1,17 @@
+{
+  "fixture": "fixture_0179",
+  "reviewer": "/root/cross_issue_0179",
+  "reviewed_at_utc": "2026-11-16T21:11:24.1324789Z",
+  "image_file": "inputs/fixture_0179.png",
+  "image_sha256": "1dd9ce1257f8e957312b24e54335fcfd9d53c2ed4a1b0313d8b3c7c6732f9ecb",
+  "observation_file": "batches/batch_04/reviews/fixture_0179_cross_wave_observation.json",
+  "observation_sha256": "533b059206e6654a850a9f928fbda7bc23c39982adcd4bf9bab15d48d25c06d1",
+  "proposal_file": "batches/batch_04/workers/fixture_0179/revision_01.json",
+  "proposal_sha256": "66c8ad4ad2211e56898a0d47932ffca81eb98818964bc65f4c617edca070e6d8",
+  "original_author": "未注明",
+  "revision_author": "/root",
+  "prior_reviewer": "/root/batch04_independent_reconcile",
+  "result": "专项通过",
+  "conclusion": "当前修订稿仅记顶部 3/3 和 10/14 等计数，没有断言波次、进度或具体业务含义；截图未见文字明确说明其含义。",
+  "limitations": "原稿未注明作者，不能独立证明与原作者身份不同；本项仅核查数字含义，不替代当前稿全量互审和批次验收。"
+}

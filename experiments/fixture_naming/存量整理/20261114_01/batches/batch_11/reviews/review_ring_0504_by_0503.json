@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0504",
+  "reviewer_agent": "/root/batch_11_wf_author_0503",
+  "reviewer": "/root/batch_11_wf_author_0503",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-05T17:07:47Z",
+  "observation_path": "observation_ring_0504_by_0503.json",
+  "observation_sha256": "4decc1cff90ae2efed9e9ec55c4282afe6b556405599191d659d64c2d2f49383",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "0c73ec9c3dbc4dd80a5fab20d781bde111d3f7ed167334001f3b156a2627dd84",
+  "proposal_sha256": "0c73ec9c3dbc4dd80a5fab20d781bde111d3f7ed167334001f3b156a2627dd84",
+  "source_image_sha256": "d2f1d80719b0bff5d4a453c7d7360230b304d4b315fdd7c408dc98587db6fe26",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对保存的盲审观测文件 observation_ring_0504_by_0503.json，observation、visible_facts 与 uncertain 与 Phase 1 盲审输出完全一致。",
+    "业务与页面准确：proposed_name（google_play_app_detail_pending_cancel_01.png）及 description_zh 准确界定了 Google Play 横屏深色模式下的 Epic Seven 应用详情页。",
+    "文件名关键状态清晰合规：pending_cancel 准确反映单帧可见的“Pending...”等待态与“Cancel”按钮，且未对截断按钮“Up...”作过度推断，命名符合 lowercase_snake_case_01.png 规范。",
+    "事实边界严谨：description_zh、visible_facts 与 uncertain 严格限定在单帧可见事实内，对截断文案“Up...”、被叠压遮挡的评分/评论数以及后续流程均正确归入 uncertain。",
+    "文件及标注对应一致：sample_id（fixture_0504）及 source_image_sha256（d2f1d80719b0bff5d4a453c7d7360230b304d4b315fdd7c408dc98587db6fe26）与目标图片及盲审记录完全匹配。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

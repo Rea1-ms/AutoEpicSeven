@@ -1,0 +1,19 @@
+{
+  "sample_id": "fixture_0071",
+  "proposed_name": "dimensional_exploration_comet_temple_story_eyes_vanish_after_watch_01.png",
+  "description_zh": "彗星神殿中心区域的剧情画面，遍布的眼睛持续注视探查队，文字叙述眼睛在探查结束前消失且视线移开的感觉始终存在。",
+  "visible_facts": [
+    "顶部标题为“彗星神殿：中心区域”",
+    "画面中遍布多个红色眼睛图像",
+    "底部文字提到眼睛一直注视着探查队且不止一只眼睛",
+    "底部文字提到所有眼睛都消失得无影无踪，但直到探索结束仍感觉视线未移开",
+    "左侧显示英雄6、战利品5"
+  ],
+  "uncertain": [
+    "无法仅凭此帧确认眼睛消失后的实际场景变化",
+    "无法确认是否触发后续战斗或奖励"
+  ],
+  "confidence": 0.99,
+  "source_sha256": "1f90d403c1f87489dc25952e074c89a26a6e08af5263649574cf0d79dab9ef82",
+  "author_agent": "/root/batch02_author_lane_01"
+}

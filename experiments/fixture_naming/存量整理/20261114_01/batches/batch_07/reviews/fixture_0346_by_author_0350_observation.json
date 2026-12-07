@@ -1,0 +1,15 @@
+{
+  "sample_id": "fixture_0346",
+  "reviewer": "/root/author_0350",
+  "image_sha256": "4930237a59202981ab7f8e26c71e89021b783799775a91b8755217798771277b",
+  "page": "故事跳过确认弹窗",
+  "visible_facts": [
+    "中央显示“确定要跳过故事吗？”",
+    "弹窗显示“取消”和“确认”按钮。",
+    "背景对话角色名显示兔女郎名侦探莱梦。"
+  ],
+  "uncertain": [
+    "无法仅凭画面确认此前操作及后续选择。"
+  ],
+  "observation_before_proposal": true
+}

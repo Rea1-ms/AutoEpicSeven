@@ -1,0 +1,11 @@
+{
+  "sample_id": "fixture_0404",
+  "reviewer_agent": "/root/blind_0404",
+  "recorded_by": "/root，按复核者报告代存",
+  "independent_observation_path": "batches/batch_09/reviews/observation_blind_0404.json",
+  "independent_observation_sha256": "faad84993c85a8c3e1d5b45eeba47df066cce8ab3ac091d74c6dca7c79d318e9",
+  "proposal_sha256": "5a5e07bee237d4487085f7d4be1f41ca2fa8c99fe9d3a3cabb4baa7d6361a4b2",
+  "source_image_sha256": "85ce1cd253defaa16fd82283f8f6231acbb5acbbe535d167a0c83f91d97a8d45",
+  "decision": "request_revision",
+  "finding": "首稿描述和可见事实符合画面，但名称中的 black_hole 无法仅凭截图确认，也与首稿对中央球体名称的不确定说明矛盾。建议改为 game_lobby_red_ring_dark_sphere_01.png，其余内容可保留。"
+}

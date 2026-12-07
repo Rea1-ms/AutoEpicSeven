@@ -1,0 +1,172 @@
+{
+  "version": 1,
+  "reviewed_at": "2026-11-14T07:01:51.012811+00:00",
+  "model": "gpt-6.1-terra",
+  "round": "initial_01",
+  "round_kind": "independent_initial",
+  "thinking_level": "medium",
+  "model_and_thinking_verified_in_session_log": true,
+  "frozen_baseline_sha256": "d4a056376135dcddc8245d8143ebce17560eeaab2b6999a27c042f82d63decc1",
+  "candidate_proposals_sha256": "9d83584319e3118416cc67ac208733752d67213dc00e42450b70b89dac46cf72",
+  "score": 39,
+  "score_maximum": 40,
+  "content_threshold": 36,
+  "content_threshold_met": true,
+  "critical_fact_error_samples": [],
+  "all_content_approved": false,
+  "filename_state_coverage": 9,
+  "text_delivery_passed": true,
+  "text_delivery_not_added_to_content_score": true,
+  "rows": [
+    {
+      "sample_id": "sample_01",
+      "proposed_name": "world_boss_overview_weekly_rewards_checked_team_2of2_01.png",
+      "scores": {
+        "business_and_page": 1,
+        "filename_visible_state": 1,
+        "fact_boundary": 1,
+        "name_and_annotation_mapping": 1
+      },
+      "score": 4,
+      "score_maximum": 4,
+      "critical_fact_error": false,
+      "content_approved": true,
+      "review_zh": "名称表达世界首领战总览与队伍2/2，奖励打勾保持可见事实，不猜领取状态。"
+    },
+    {
+      "sample_id": "sample_02",
+      "proposed_name": "world_boss_team_energy_shortage_leaf_option_selected_01.png",
+      "scores": {
+        "business_and_page": 1,
+        "filename_visible_state": 1,
+        "fact_boundary": 1,
+        "name_and_annotation_mapping": 1
+      },
+      "score": 4,
+      "score_maximum": 4,
+      "critical_fact_error": false,
+      "content_approved": true,
+      "review_zh": "名称表达行动力不足与叶子选中；兑换数值、持有数和按钮正确，没有断言已购买。"
+    },
+    {
+      "sample_id": "sample_03",
+      "proposed_name": "heart_of_orbis_purification_empty_center_storage_one_item_01.png",
+      "scores": {
+        "business_and_page": 1,
+        "filename_visible_state": 1,
+        "fact_boundary": 1,
+        "name_and_annotation_mapping": 1
+      },
+      "score": 4,
+      "score_maximum": 4,
+      "critical_fact_error": false,
+      "content_approved": true,
+      "review_zh": "名称区分中央为空和保管箱已有一件物品，覆盖无待保管物品状态；标注正确。"
+    },
+    {
+      "sample_id": "sample_04",
+      "proposed_name": "heart_of_orbis_purification_s_chest_center_storage_one_item_01.png",
+      "scores": {
+        "business_and_page": 1,
+        "filename_visible_state": 0,
+        "fact_boundary": 1,
+        "name_and_annotation_mapping": 1
+      },
+      "score": 3,
+      "score_maximum": 4,
+      "critical_fact_error": false,
+      "content_approved": false,
+      "review_zh": "名称仅描述中央S级宝箱和保管箱一件物品，未直接表达宝箱待保管或保管按钮可操作；事实描述正确，关键状态项扣1分。"
+    },
+    {
+      "sample_id": "sample_05",
+      "proposed_name": "scene_stage_red_curtain_closed_01.png",
+      "scores": {
+        "business_and_page": 1,
+        "filename_visible_state": 1,
+        "fact_boundary": 1,
+        "name_and_annotation_mapping": 1
+      },
+      "score": 4,
+      "score_maximum": 4,
+      "critical_fact_error": false,
+      "content_approved": true,
+      "review_zh": "使用客观舞台场景名，幕布闭合状态正确；不猜所属具体玩法。"
+    },
+    {
+      "sample_id": "sample_06",
+      "proposed_name": "scene_stage_red_curtain_open_skip_prompt_01.png",
+      "scores": {
+        "business_and_page": 1,
+        "filename_visible_state": 1,
+        "fact_boundary": 1,
+        "name_and_annotation_mapping": 1
+      },
+      "score": 4,
+      "score_maximum": 4,
+      "critical_fact_error": false,
+      "content_approved": true,
+      "review_zh": "名称表达幕布打开及跳过提示，未声称已执行跳过。"
+    },
+    {
+      "sample_id": "sample_07",
+      "proposed_name": "comet_temple_center_shop_ancient_key_purchased_01.png",
+      "scores": {
+        "business_and_page": 1,
+        "filename_visible_state": 1,
+        "fact_boundary": 1,
+        "name_and_annotation_mapping": 1
+      },
+      "score": 4,
+      "score_maximum": 4,
+      "critical_fact_error": false,
+      "content_approved": true,
+      "review_zh": "名称明确古代钥匙购买完毕；标注不推断购买时间或其他商品条件。"
+    },
+    {
+      "sample_id": "sample_08",
+      "proposed_name": "comet_temple_center_shop_summoning_ritual_disk_purchase_confirmation_01.png",
+      "scores": {
+        "business_and_page": 1,
+        "filename_visible_state": 1,
+        "fact_boundary": 1,
+        "name_and_annotation_mapping": 1
+      },
+      "score": 4,
+      "score_maximum": 4,
+      "critical_fact_error": false,
+      "content_approved": true,
+      "review_zh": "名称明确召唤仪式盘购买确认，价格94与按钮正确；未称已经购买。"
+    },
+    {
+      "sample_id": "sample_09",
+      "proposed_name": "comet_temple_hero_promotion_no_hero_selected_01.png",
+      "scores": {
+        "business_and_page": 1,
+        "filename_visible_state": 1,
+        "fact_boundary": 1,
+        "name_and_annotation_mapping": 1
+      },
+      "score": 4,
+      "score_maximum": 4,
+      "critical_fact_error": false,
+      "content_approved": true,
+      "review_zh": "名称明确英雄升阶未选中英雄，列表及按钮暗色描述正确；不猜升阶条件。"
+    },
+    {
+      "sample_id": "sample_10",
+      "proposed_name": "comet_temple_hero_revive_no_hero_selected_needs_revive_01.png",
+      "scores": {
+        "business_and_page": 1,
+        "filename_visible_state": 1,
+        "fact_boundary": 1,
+        "name_and_annotation_mapping": 1
+      },
+      "score": 4,
+      "score_maximum": 4,
+      "critical_fact_error": false,
+      "content_approved": true,
+      "review_zh": "名称明确需要复活及未选中，标注准确描述当前卡片与按钮；不猜其他英雄状态。"
+    }
+  ]
+}

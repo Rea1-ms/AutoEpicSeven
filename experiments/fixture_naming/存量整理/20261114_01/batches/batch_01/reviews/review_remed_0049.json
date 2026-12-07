@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0049",
+  "reviewer_agent": "/root/batch_01_remed_rev_0049",
+  "reviewer": "/root/batch_01_remed_rev_0049",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T14:37:27Z",
+  "observation_path": "observation_remed_0049.json",
+  "observation_sha256": "e7420f6a1bfd63e7d813ac51b90073d787e5f92e41dc95bab8f8dee71d30efc1",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_01.json",
+  "reviewed_proposal_sha256": "b7e2ef30c18e06b3bc98e5809bf73c9bbe511100ebf034222c25b0b5487e41e1",
+  "proposal_sha256": "b7e2ef30c18e06b3bc98e5809bf73c9bbe511100ebf034222c25b0b5487e41e1",
+  "source_image_sha256": "717fe8c8eb9669207977ef225b858a2bd4017cd727bf3e007958a32596846309",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对 observation_remed_0049.json，其中 observation、visible_facts、uncertain 与 Phase 1 盲看记录逐字一致。",
+    "【业务与页面】proposed_name 与 description_zh 准确界定了“彗星神殿：深层区域”下的休整事件结果文字页，与画面无选项按钮、仅展示剧情正文与底部继续三角的界面形态一致。",
+    "【文件名关键状态】comet_temple_depths_rest_event_all_heroes_hp_recovery_20_percent_text_01.png 完整涵盖区域名称、休整事件、关键浮现效果（所有英雄生命值恢复20%）及文字结果页状态，命名具体且无冗余臆测。",
+    "【事实边界】description_zh、visible_facts 与 uncertain 均严格基于截图可见信息，未编造前置选项或未显示的后续结果。（注：visible_facts 中将左上角标点“彗星神殿：深层区域”写作“彗星神殿·深层区域”，属极轻微标点差异，不影响事实准确性。）",
+    "【文件及标注对应】sample_id（fixture_0049）与 source_image_sha256（717fe8c8eb9669207977ef225b858a2bd4017cd727bf3e007958a32596846309）均与盲看记录及目标截图一致。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

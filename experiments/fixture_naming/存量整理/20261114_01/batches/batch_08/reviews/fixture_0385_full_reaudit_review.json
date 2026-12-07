@@ -1,0 +1,19 @@
+{
+  "fixture": "fixture_0385",
+  "reviewer": "/root/batch08_reaudit_0385",
+  "author": "/root/author_0385",
+  "original_peer_reviewer": "/root/author_0384",
+  "reviewed_at_utc": "2026-11-16T19:50:29.7391600Z",
+  "image_sha256": "1e4385dcffc8c196e983e70f77d3f5ee82bd13e630d533755083b9527e080424",
+  "observation_file": "fixture_0385_full_reaudit_observation.json",
+  "observation_sha256": "1dd7f94f85b2001686902c03767efb7da49c5a579a774200a138da722ff5e9e2",
+  "proposal_file": "batches/batch_08/workers/fixture_0385/proposal.json",
+  "proposal_sha256": "e9eb40cce327cda69168501f43879fc4ff15f05058aba4c5d39833fd3c183bfe",
+  "annotation_file": "experiments\\fixture_naming\\存量整理\\20261114_01\\batches\\batch_08\\workers\\fixture_0385\\e7wc_support_tasks_daily_arena_10of10_claim_visible_01.json",
+  "annotation_sha256": "e9eb40cce327cda69168501f43879fc4ff15f05058aba4c5d39833fd3c183bfe",
+  "copied_image_file": "experiments\\fixture_naming\\存量整理\\20261114_01\\batches\\batch_08\\workers\\fixture_0385\\e7wc_support_tasks_daily_arena_10of10_claim_visible_01.png",
+  "copied_image_sha256": "1e4385dcffc8c196e983e70f77d3f5ee82bd13e630d533755083b9527e080424",
+  "result": "conditional_accept",
+  "conclusion": "先独立观察再读取稿件；标题、每日竞技场进度和领取按钮、两条每周任务数字均有画面依据，奖励名称与领取结果未推断。原图和图片副本、稿件和标注各自校验一致。",
+  "pending": "标注缺少真实来源路径、服务器、语言、采集时间和复核状态字段，待整合时核实补充，未知留空。"
+}

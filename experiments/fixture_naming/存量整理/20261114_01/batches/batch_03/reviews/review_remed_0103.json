@@ -1,0 +1,27 @@
+{
+  "sample_id": "fixture_0103",
+  "reviewer_agent": "/root/batch_03_remed_rev_0103",
+  "reviewer": "/root/batch_03_remed_rev_0103",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T13:16:24Z",
+  "observation_path": "observation_remed_0103.json",
+  "observation_sha256": "eca47d8ded0641b6f6a53f186c4814eeec47af6623495d3cc26a872c3f1ea894",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_03.json",
+  "reviewed_proposal_sha256": "3f3766cf9758b7ce708aa34e0482a7d33be55535d25cdaec7a6e79ab1d555c38",
+  "proposal_sha256": "3f3766cf9758b7ce708aa34e0482a7d33be55535d25cdaec7a6e79ab1d555c38",
+  "source_image_sha256": "9cd7f41a966d599a7a1924ed504f861c4db9f79047ff1966dcbe3aed2c90011c",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "已逐字核对 observation_remed_0103.json，与 Phase 1 盲测观察结果及 source_image_sha256（9cd7f41a966d599a7a1924ed504f861c4db9f79047ff1966dcbe3aed2c90011c）完全一致。",
+    "revision_03.json 的 description_zh、visible_facts 与画面可见信息基本吻合，准确识别了“彗星神殿：中心区域”、节点虚线地图、发光蓝色问号节点、带三角标记的问号节点、亮起篝火/火焰节点、底部“战利品 3”与“英雄 5”以及顶部数值（3、50、334、4/4、16/19）。",
+    "revision_03.json 的 proposed_name 引入了画面不可见且标注未提及的玩法前缀 dimensional_exploration_，同时省略了页面类型词（如 map / node_map）。"
+  ],
+  "issues": [
+    "[事实边界] proposed_name 使用了前缀 dimensional_exploration_，但截图中仅显示区域标题“彗星神殿：中心区域”，并未出现任何玩法/模式总名称；该前缀在无画面依据的情况下被直接写入文件名，且未在 uncertain 中说明，与 0.96 的高置信度不符。",
+    "[文件及标注对应] proposed_name 中的 dimensional_exploration_ 在 description_zh 和 visible_facts 中均无对应表述；同时 description_zh 明确指出这是“地图”，但 proposed_name 遗漏了页面类型（map / node_map）。",
+    "[文件名关键状态] blue_question_marked_question 缺少 node 或 map 语义锚点，可读性与状态指代略显含糊（建议明确体现地图页面及节点高亮/标记状态，如 node_map、blue_glow_question_node、triangle_marked_question_node 等更清晰的命名）。"
+  ],
+  "suggested_changes": "1. 移除 proposed_name 中画面不可见的玩法前缀 dimensional_exploration_（若确有外部规范要求统一模式前缀，需有明确依据并在标注中对齐；仅按画面事实命名建议以 comet_temple_center_area_map_... 开头）。\n2. 在 proposed_name 中补充页面类型词（如 map 或 node_map），并优化状态段可读性，例如：comet_temple_center_area_map_blue_question_node_triangle_marked_01.png。\n3. 在 uncertain 中补充“画面未显示所属玩法/模式总名称，仅可见区域标题‘彗星神殿：中心区域’”以及“带蓝光问号节点与带白色倒三角标记问号节点的确切交互状态无法仅凭静态截图确认”，并视需要适当下调 confidence。"
+}

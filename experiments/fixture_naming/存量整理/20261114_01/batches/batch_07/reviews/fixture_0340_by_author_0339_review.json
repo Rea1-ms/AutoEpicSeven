@@ -1,0 +1,13 @@
+{
+  "sample_id": "fixture_0340",
+  "reviewer_agent": "/root/author_0339",
+  "author_agent": "/root/author_0340",
+  "image_sha256": "b15c269d51f1da8a2acd6490bc3c887413f105ba08ff6b83569b851860c64185",
+  "observation_file": "fixture_0340_by_author_0339_observation.json",
+  "observation_sha256": "0817bf1464d1b83a7b9b3f56261baf4c6acb830d9d0a536c35b14f8eb821d560",
+  "proposal_file": "workers/fixture_0340/proposal.json",
+  "proposal_sha256": "36d42933122383c023591d1ce4770e244d6f00fd4c3d85ca70d7b4ad21e31c53",
+  "verdict": "pass",
+  "issues": [],
+  "reason": "名称明确故事跳过确认弹窗，按钮、文字和不确定边界与图片一致。"
+}

@@ -1,0 +1,31 @@
+{
+  "sample_id": "fixture_0167",
+  "reviewer_agent": "/root/batch_04_remed_rev_0167",
+  "reviewer": "/root/batch_04_remed_rev_0167",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T02:55:30Z",
+  "observation_path": "observation_remed_0167.json",
+  "observation_sha256": "f7847ff2528f421eed1401c584d705e5f41bebf0247a7659bbea6ec8e387ace4",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_01.json",
+  "reviewed_proposal_sha256": "4b6976abba011ffd567c1a3b3b6eb84380ff4a8167ca1cb64e89d303c7d4090a",
+  "proposal_sha256": "4b6976abba011ffd567c1a3b3b6eb84380ff4a8167ca1cb64e89d303c7d4090a",
+  "source_image_sha256": "bec9dae43705aae53ea0ec27efa91a8a403d779e3c5cb8dd80ecb792eec51dbf",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "已核对保存的盲审观测文件 observation_remed_0167.json，其 observation、visible_facts 与 uncertain 内容与 Phase 1 盲审输出逐字完全一致，且 sample_id（fixture_0167）与 source_image_sha256（bec9dae43705aae53ea0ec27efa91a8a403d779e3c5cb8dd80ecb792eec51dbf）与待审草稿 revision_01.json 一致。",
+    "【业务与页面】画面顶部仅明确显示区域标题“彗星神殿：外围区域”，未出现“维度探索”字样；草稿在文件名（dimensional_exploration）和中文描述（维度探索外围区域地图）中引入了画面未显示的玩法前缀，同时文件名 outer_map 遗漏了可见地名“彗星神殿”。",
+    "【文件名关键状态】proposed_name 中的 path_progress_01 偏泛化，未能准确体现该帧最核心的视觉状态：最左侧交叉双剑节点带蓝色发光光晕，第二列 3 个分支节点（问号、交叉双剑、篝火）高亮且顶部均带白色倒三角标记，右侧两列后续节点呈暗色未激活状态。",
+    "【事实边界】草稿在 visible_facts 和 description_zh 中将左下角无文字标签的紫色圆圈数字“2”直接定性为“阶段指示为2”，超出画面可见事实；此外将横向分叉地图的第二列三个并行分支节点描述为“地图中央竖直路径上”不准确，且在 visible_facts 中将交叉双剑图标直接写成“战斗”并漏掉了 3 个高亮节点上方醒目的白色倒三角指示标记。",
+    "【文件及标注对应】sample_id 与图片 sha256 对应无误，但 proposed_name、description_zh、visible_facts 与 uncertain 之间存在事实越界和遗漏（如未在 uncertain 中注明玩法官方名与左下角数字“2”含义不可仅凭单帧确认，confidence 0.97 亦偏高）。"
+  ],
+  "issues": [
+    "[业务与页面] 画面仅见标题“彗星神殿：外围区域”，未见“维度探索”，proposed_name 使用 dimensional_exploration 且丢弃了“彗星神殿”，缺乏画面依据。",
+    "[文件名关键状态] path_progress_01 未能准确反映“横向分叉节点地图、第二列3个高亮分支节点带倒三角指示”的关键页面状态。",
+    "[事实边界] visible_facts 与 description_zh 将左下角仅显示数字“2”的紫色圆环徽章写作“阶段指示为2”，属于未经画面文字证实的推断。",
+    "[事实边界] visible_facts 称“地图中央竖直路径上的问号、战斗和篝火节点带有蓝白高亮”，误将横向展开路径中的第二列3个并行分支写成“竖直路径”，遗漏节点正上方的白色倒三角标记，且将交叉双剑图标直接表述为“战斗”。",
+    "[事实边界/不确定项] uncertain 未列出玩法完整名称不明、左下角数字“2”含义不明以及右上角各计数图标具体名称不明等关键不确定项，且未体现右侧暗色未激活的后续节点列与右上角状态栏信息。"
+  ],
+  "suggested_changes": "1. 修正业务与页面命名：去除画面无依据的“维度探索 / dimensional_exploration”，或仅在有明确规范依据时使用；建议文件名围绕可见标题“彗星神殿：外围区域”及核心页面状态命名，例如 `comet_temple_outer_area_node_map_branch_select_01.png`（或按项目既有前缀规范保留 `comet_temple_outer_map` + 体现3分支高亮待选状态）。\n2. 修正 description_zh 与 visible_facts 的事实边界：\n   - 将“阶段指示为2”改为严格可见描述，如“左下角紫色圆环图标显示数字2”；\n   - 将“地图中央竖直路径上”更正为“横向从左向右展开的分叉节点地图中，第1列最左侧交叉双剑节点带蓝色发光光晕，虚线连接至第2列纵向排列的3个高亮节点（自上而下图标为问号、交叉双剑、篝火，且各节点正上方均带白色倒三角标记），第3、4列节点呈暗色未激活状态”；\n   - 补充顶部右上角状态/资源栏及左下角“战利品 -”“英雄 3”等关键可见元素。\n3. 补全 uncertain 并合理下调 confidence：在 uncertain 中明确说明该玩法完整官方名称、左下角数字“2”的具体含义、节点图标官方名称及右上角各图标名称无法仅凭此单帧确定。"
+}

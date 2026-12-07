@@ -1,0 +1,27 @@
+{
+  "sample_id": "fixture_0277",
+  "batch_id": "batch_06",
+  "proposed_name": "e7wc_2026_battle_gate_asia_rankings_daily_rewards_orange_dots_01.png",
+  "final_assigned_name": "e7wc_2026_battle_gate_asia_rankings_daily_rewards_orange_dots_01.png",
+  "variant_adjusted": false,
+  "description_zh": "活动激战门扉页面显示亚洲服务器排行榜与每日奖励。",
+  "visible_facts": [
+    "左侧活动分类显示 E7WC 2026，当前选中激战门扉。",
+    "页面上方显示每日奖励及两个物品图标，其中一个图标标有数量2。",
+    "服务器选择框显示亚洲服务器。",
+    "排行榜前三名的可见积分依次为1,709、1,705和1,677。",
+    "倒计时显示剩余12天21小时49分，排行列表中央部分被黑色区域遮挡。",
+    "两个每日奖励图标左上角各有橙色圆点。"
+  ],
+  "uncertain": [
+    "遮挡区域中的名称及其他内容。",
+    "每日奖励的领取状态及具体领取条件。"
+  ],
+  "confidence": 0.94,
+  "source_image_sha256": "3c17bb1eba508f8eef7d73c1d0b2b119bd19d2d96f95d5cf306cceb802fbe488",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\e7wc_battle_gate\\legacy-e7wc-battle-gate-battle-gate-available.png"
+  ],
+  "current_draft_path": "batches/batch_06/workers/fixture_0277/revision_01.json",
+  "current_draft_sha256": "da68570a35767ac92e9efa914c6040ae447428aaf2c47d2334dbfc716179b4fd"
+}

@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0097",
+  "reviewer_agent": "/root/batch_02_remed_rev_0097",
+  "reviewer": "/root/batch_02_remed_rev_0097",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T02:09:20Z",
+  "observation_path": "observation_remed_0097.json",
+  "observation_sha256": "03f84b4377a4124a65083a79fd07c4681a65ac3bef3fa2fe09597f7ad63da74c",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_01.json",
+  "reviewed_proposal_sha256": "b29d3290ac4da5edb45fa408b34490bb5a7334ea30a4d2189e83bdad8f1e3c15",
+  "proposal_sha256": "b29d3290ac4da5edb45fa408b34490bb5a7334ea30a4d2189e83bdad8f1e3c15",
+  "source_image_sha256": "e194305e93445660c55dd922b7b16b53b9490197eb48a7f8c9b839ed1d1d8822",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对 observation_remed_0097.json，与第一阶段盲看观察结果逐字一致，且 source_image_sha256 与 revision_01.json 完全匹配。",
+    "业务与页面：proposed_name（comet_temple_deep_area_hero_recruitment_limit_warning_01.png）与 description_zh 准确对应背景左上角可见的“彗星神殿：深层区域”及前景“招募英雄”确认弹窗，未臆造画面外的大类玩法名。",
+    "文件名关键状态：清晰体现了区域页面（comet_temple_deep_area）、功能主题（hero_recruitment）与核心状态（limit_warning），符合测试夹具命名粒度要求。",
+    "事实边界：description_zh、visible_facts 与 uncertain 均未超出截图可见事实，无虚构状态或越界推断（visible_facts 中未单独列举左上角“彗星神殿：深层区域”，但该标题确为画面清晰可见内容，不影响真实性）。",
+    "文件及标注对应：sample_id（fixture_0097）、source_image_sha256（e194305e93445660c55dd922b7b16b53b9490197eb48a7f8c9b839ed1d1d8822）、拟定文件名及中文描述彼此一致，对应准确。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

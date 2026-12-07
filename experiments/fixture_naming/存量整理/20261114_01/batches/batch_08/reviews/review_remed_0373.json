@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0373",
+  "reviewer_agent": "/root/batch_08_remed_rev_0373",
+  "reviewer": "/root/batch_08_remed_rev_0373",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T12:51:28Z",
+  "observation_path": "observation_remed_0373.json",
+  "observation_sha256": "db278c56763376643e62e70dbb7753b3ac3f3a2e45e536c57fd57f8d9050fef2",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal_revision_01.json",
+  "reviewed_proposal_sha256": "0c4d0afce90d0e6c051cdc1d5d7b15f75952bbce589ec85b4bd217b4b5f3305b",
+  "proposal_sha256": "0c4d0afce90d0e6c051cdc1d5d7b15f75952bbce589ec85b4bd217b4b5f3305b",
+  "source_image_sha256": "38b090aa03f52f423f576af25c3b524e449c55d05ead9e3eb084d274abaabc3f",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "观察核对：observation_remed_0373.json 中的 observation、visible_facts、uncertain 与 Phase 1 盲看结果逐字一致，image_sha256 为 38b090aa03f52f423f576af25c3b524e449c55d05ead9e3eb084d274abaabc3f。",
+    "业务与页面：准确识别为战斗技能演出画面（battle_skill），未臆断具体关卡或玩法模式。",
+    "文件名关键状态：proposed_name（battle_skill_lailuo_detective_trick_hp_8559_of_19512_01.png）准确涵盖了战斗技能画面、角色名（莱萝）、技能名（名侦探的妙招）、当前生命值（8559/19512）及暂定序号（01），命名规范且均为画面直接可见状态。",
+    "事实边界：description_zh、visible_facts 与 uncertain 严格限定在单帧可见事实范围内，准确核验了“兔女郎名侦探莱萝”、“名侦探的妙招”、“8559/19512”、“3/3”及纯黑背景技能演出等要素，并将所属关卡、技能是否结束及后续结果归入 uncertain，无越界推断。",
+    "文件及标注对应：sample_id（fixture_0373）与 source_image_sha256 与观察记录完全一致，文件名、中文描述、可见事实与 variant_sequence_note 之间对应清晰一致。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

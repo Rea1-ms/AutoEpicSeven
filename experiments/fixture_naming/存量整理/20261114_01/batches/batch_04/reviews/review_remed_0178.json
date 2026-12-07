@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0178",
+  "reviewer_agent": "/root/batch_04_remed_rev_0178",
+  "reviewer": "/root/batch_04_remed_rev_0178",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T02:59:40Z",
+  "observation_path": "observation_remed_0178.json",
+  "observation_sha256": "c32621718aef5b865443f06139ec815df575f69f84b14541a970bc5d5c52a1cd",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_02.json",
+  "reviewed_proposal_sha256": "c86e1547a70cabd8c22c95751637329e01e5771a1318f7727d6624174d184f02",
+  "proposal_sha256": "c86e1547a70cabd8c22c95751637329e01e5771a1318f7727d6624174d184f02",
+  "source_image_sha256": "c33c27696f2143052571bc4de08745c0d312b69d22bb2b8c2c3dac7d7d7e61ac",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "盲审记录核验：observation_remed_0178.json 中的 observation、visible_facts、uncertain 与 Phase 1 输出逐字一致，且 image_sha256 / source_image_sha256（c33c27696f2143052571bc4de08745c0d312b69d22bb2b8c2c3dac7d7d7e61ac）与 revision_02.json 完全一致。",
+    "业务与页面：description_zh（“彗星神殿深层区域的首领战斗节点详情界面”）与 proposed_name（dimensional_exploration_deep_area_boss_battle_entry_01.png）准确对应截图中的深层区域节点地图及右侧首领战斗详情页。",
+    "文件名关键状态：文件名准确包含深层区域（deep_area）及首领战斗入口/选中详情状态（boss_battle_entry），无多余或虚构状态。",
+    "事实边界：visible_facts 严格基于可见界面元素（标题、首领战斗说明、登场敌人等级60、选中状态与进入按钮、数字8/战利品15/英雄7及顶部1/3、22/24计数），未臆断数字8含义、敌人名称或资源名称，并合理标注 uncertain；仅将原文“胜利时可前往其他层域探查”概括为“说明胜利后可前往其他区域探索”，属合理转述。",
+    "文件及标注对应：sample_id（fixture_0178）、source_image_sha256、proposed_name、description_zh 与 visible_facts 之间一一对应、内部一致。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

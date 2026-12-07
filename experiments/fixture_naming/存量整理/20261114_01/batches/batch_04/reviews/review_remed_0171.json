@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0171",
+  "reviewer_agent": "/root/batch_04_remed_rev_0171",
+  "reviewer": "/root/batch_04_remed_rev_0171",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T02:57:28Z",
+  "observation_path": "observation_remed_0171.json",
+  "observation_sha256": "1d229b841b672b1a821bfd03fd1204281aa5c57c2e1820c530ba6f2b16c267c2",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_02.json",
+  "reviewed_proposal_sha256": "24a5b5d9ed1a414542b4f7454874f9e0e8cc53804f01fba1fc8b6c17cc27eed3",
+  "proposal_sha256": "24a5b5d9ed1a414542b4f7454874f9e0e8cc53804f01fba1fc8b6c17cc27eed3",
+  "source_image_sha256": "4291d814faad33216a039861ff5ab38dfb6426355e44afb797f13b4b60068856",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对 observation_remed_0171.json 中的 observation、visible_facts 与 uncertain，与 Phase 1 盲审输出逐字一致。",
+    "业务与页面：proposed_name（dimensional_exploration_comet_temple_outer_area_map_supply_panel_visible_01.png）与 description_zh（次元探索外围区域地图打开补给节点说明面板。）准确反映“彗星神殿：外围区域”节点地图及右侧打开“补给”说明面板的页面主体。",
+    "文件名关键状态：文件名完整包含具体区域地图（comet_temple_outer_area_map）与核心可见状态（supply_panel_visible），与当前选中宝箱补给节点、右侧显示“补给”面板及“进入”按钮的画面重点一致。",
+    "事实边界：visible_facts 5条内容（区域标题、高亮带标记的补给箱节点、右侧“补给”面板与说明文字、右下角“进入”按钮、底部战利品1与英雄3）均严格对应画面可见事实，uncertain 对静态截图无法确认的后续内容作了合理边界声明；仅需留意“次元探索”作为业务域前缀未直接以文字出现在截图中。",
+    "文件及标注对应：sample_id（fixture_0171）及 source_image_sha256（4291d814faad33216a039861ff5ab38dfb6426355e44afb797f13b4b60068856）与盲审记录完全一致，文件名、中文描述与事实列表彼此吻合。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

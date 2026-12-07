@@ -1,0 +1,20 @@
+{
+  "sample_id": "fixture_0246",
+  "proposed_name": "steel_workshop_substat_comparison_speed_4_replace_available_01.png",
+  "description_zh": "钢铁工坊副能力值比较界面，右侧显示速度4，可选择保留或替换。",
+  "visible_facts": [
+    "左右主能力值均为效果命中12%。",
+    "左侧副能力值为效果抗性7%、攻击力39、暴击率3%和速度3，每行旁显示开启的锁图标。",
+    "右侧副能力值为攻击力38、速度4、攻击力6%和防御力33；速度旁的循环箭头为黄色。",
+    "两侧装备分数均为26，并分别显示保留和替换按钮。",
+    "页面显示持有点数90123、变更副能力值需20点，确定制作装备按钮呈灰色。"
+  ],
+  "uncertain": [
+    "是否已选择任何副能力值、两侧能力值的生成过程以及后续操作结果。",
+    "服务器及游戏语言以外的来源信息。"
+  ],
+  "confidence": 0.94,
+  "author_agent": "/root/author_0246",
+  "source_image_sha256": "095e68b78ecc7740ad813975ceff8d6d19a3c33f89d69c5984a0d791a7458fd7",
+  "status": "待互审"
+}

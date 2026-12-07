@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0155",
+  "reviewer_agent": "/root/batch_04_remed_rev_0155",
+  "reviewer": "/root/batch_04_remed_rev_0155",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T02:48:21Z",
+  "observation_path": "observation_remed_0155.json",
+  "observation_sha256": "dfadb7b293f712e353d9d8790e746b3a87bd7bb67fc0eff349c8743a8c098e91",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_02.json",
+  "reviewed_proposal_sha256": "49c0265b290caab8ddb9163fea8fdc75b4e2cbb40bcb0a6fc7f196cffabe722e",
+  "proposal_sha256": "49c0265b290caab8ddb9163fea8fdc75b4e2cbb40bcb0a6fc7f196cffabe722e",
+  "source_image_sha256": "386c39faa124afde6009bc1aeeb3b3b256f1e367d16926c03852858acc423736",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "已核对 observation_remed_0155.json，其 observation、visible_facts、uncertain 与第一阶段盲看结果逐字一致，且 source_image_sha256 与 revision_02.json 完全一致（386c39faa124afde6009bc1aeeb3b3b256f1e367d16926c03852858acc423736）。",
+    "【业务与页面】草案正确识别了页面主体为事件选择界面（event_choice）及左上角可见区域名“彗星神殿：中心区域”（comet_temple_center_area），但额外加入了画面中并未出现的玩法前缀“次元探索”（dimensional_exploration）。",
+    "【文件名关键状态】event_choice_options_visible 基本准确表达了“事件选项可见”的页面状态；如需区分同区域内不同随机事件，可考虑补充场景主体（如 bone_throne）或选项数量（three_options）。",
+    "【事实边界】visible_facts 5 条均与画面可见内容一致，未见明显捏造；但 proposed_name 中的 dimensional_exploration 与 description_zh 中的“次元探索”在截图中无直接文字依据（画面仅出现“彗星神殿：中心区域”及第三选项文案中的“次元碎片”），且未在 uncertain 中说明该玩法名称为推断，超出事实边界。",
+    "【文件及标注对应】sample_id（fixture_0155）与 source_image_sha256 与待审图片一一对应，visible_facts 与截图内容相符，但 proposed_name 与 description_zh 中的“次元探索 / dimensional_exploration”缺少 visible_facts 支撑。"
+  ],
+  "issues": [
+    "事实边界越界：proposed_name 使用前缀 dimensional_exploration_、description_zh 使用“次元探索”，但截图中仅可见“彗星神殿：中心区域”与“次元碎片”，并无“次元探索”字样，属于未经画面证实的玩法名称推断。",
+    "uncertain 未记录玩法/活动正式名称不可见这一不确定项，且在包含未证实前缀的情况下 confidence 设为 0.98 偏高。"
+  ],
+  "suggested_changes": "1. 移除 proposed_name 与 description_zh 中未经画面证实的“dimensional_exploration_ / 次元探索”前缀，改为严格基于画面可见信息命名，例如 `comet_temple_center_area_event_choice_options_visible_01.png`（或 `comet_temple_center_area_bone_throne_event_choice_01.png`）。\n2. 将 description_zh 调整为基于可见事实的表述，例如：“彗星神殿：中心区域的骸骨王座事件选项界面，底部并排显示三个可选处理选项。”\n3. 在 uncertain 中补充说明“截图未显示所属玩法/活动的正式名称（仅见区域标题‘彗星神殿：中心区域’及选项文案‘次元碎片’）”，并相应校准 confidence。"
+}

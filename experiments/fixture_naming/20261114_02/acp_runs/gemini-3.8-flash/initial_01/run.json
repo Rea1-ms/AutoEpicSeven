@@ -1,0 +1,910 @@
+{
+  "version": 1,
+  "started_at": "2026-11-14T06:36:36.400215+00:00",
+  "requested_model": "gemini-3.8-flash",
+  "requested_thinking_level": "medium",
+  "round_kind": "independent_initial",
+  "client_source_sha256": "b04057cc0f3618fc902ebfccd014904be1fe92f9215b082950138ccc97a8bc58",
+  "mode": "multi_image_prompt",
+  "experiment_directory": "experiments/fixture_naming/20261114_02",
+  "sample_count": 10,
+  "status": "model_proposals_saved_pending_review",
+  "artifact_packaging_by": "client_not_model",
+  "protocol_sources": [
+    "https://antigravity.google/docs/cli/acp/",
+    "https://agentclientprotocol.com/protocol/v1/initialization.md",
+    "https://agentclientprotocol.com/protocol/v1/session-config-options.md",
+    "https://agentclientprotocol.com/protocol/v1/content.md"
+  ],
+  "initialization": {
+    "protocolVersion": 1,
+    "agentCapabilities": {
+      "loadSession": true,
+      "load_session": true,
+      "promptCapabilities": {
+        "image": true,
+        "audio": false,
+        "embeddedContext": true
+      },
+      "sessionCapabilities": {
+        "resume": {},
+        "close": {},
+        "load": {},
+        "list": {},
+        "additionalDirectories": {}
+      },
+      "session_capabilities": {
+        "resume": {},
+        "close": {},
+        "load": {},
+        "list": {},
+        "additionalDirectories": {}
+      },
+      "auth": {
+        "logout": {}
+      },
+      "_meta": {
+        "antigravity": {
+          "tier": true,
+          "systemPrompt": {
+            "append": true
+          }
+        }
+      }
+    },
+    "agentInfo": {
+      "name": "Antigravity ACP Server",
+      "version": "1.5.8"
+    },
+    "authMethods": [
+      {
+        "id": "oauth-personal",
+        "name": "Log in with Google",
+        "description": "Log in with your Google account"
+      },
+      {
+        "id": "oauth-business",
+        "name": "Log in with Gemini Enterprise",
+        "description": "Log in with your Gemini Enterprise account"
+      },
+      {
+        "id": "gemini-api-key",
+        "name": "Gemini API key",
+        "description": "Use an API key with Gemini Developer API"
+      },
+      {
+        "id": "agent-platform",
+        "name": "Gemini Enterprise Agent Platform",
+        "description": "Use Gemini Enterprise Agent Platform (formerly Vertex AI) with Application Default Credentials"
+      }
+    ]
+  },
+  "session_id": "db77c807-20ad-4dd6-b81c-68f8c851c71b",
+  "config_options": [
+    {
+      "id": "model",
+      "name": "Model",
+      "category": "model",
+      "type": "select",
+      "currentValue": "gemini-3.8-flash",
+      "options": [
+        {
+          "value": "gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash"
+        },
+        {
+          "value": "claude-sonnet-4-6",
+          "name": "Claude Sonnet 4.6 (Thinking)"
+        },
+        {
+          "value": "claude-opus-4-6-thinking",
+          "name": "Claude Opus 4.6 (Thinking)"
+        },
+        {
+          "value": "gpt-oss-120b-medium",
+          "name": "GPT-OSS 120B (Medium)"
+        }
+      ]
+    },
+    {
+      "id": "thought_level",
+      "name": "Thinking Level",
+      "category": "thought_level",
+      "type": "select",
+      "currentValue": "high",
+      "options": [
+        {
+          "value": "low",
+          "name": "Low"
+        },
+        {
+          "value": "medium",
+          "name": "Medium"
+        },
+        {
+          "value": "high",
+          "name": "High"
+        }
+      ]
+    },
+    {
+      "id": "mode",
+      "name": "Mode",
+      "category": "mode",
+      "type": "select",
+      "currentValue": "default",
+      "options": [
+        {
+          "value": "default",
+          "name": "Default",
+          "description": "Ask before edits and commands, per your permission settings."
+        },
+        {
+          "value": "accept-edits",
+          "name": "Accept edits",
+          "description": "Approve file edits in the workspace without asking."
+        },
+        {
+          "value": "auto",
+          "name": "Auto",
+          "description": "Approve edits and safe commands; ask before irreversible actions."
+        },
+        {
+          "value": "plan",
+          "name": "Plan",
+          "description": "Plan carefully before executing a task."
+        }
+      ]
+    }
+  ],
+  "selected_model": {
+    "value": "gemini-3.8-flash",
+    "name": "Gemini 3.8 Flash"
+  },
+  "model_selection_confirmed_by_server": true,
+  "selected_thinking_level": "medium",
+  "thinking_level_confirmed_by_server": true,
+  "config_options_after_selection": [
+    {
+      "id": "model",
+      "name": "Model",
+      "category": "model",
+      "type": "select",
+      "currentValue": "gemini-3.8-flash",
+      "options": [
+        {
+          "value": "gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash"
+        },
+        {
+          "value": "claude-sonnet-4-6",
+          "name": "Claude Sonnet 4.6 (Thinking)"
+        },
+        {
+          "value": "claude-opus-4-6-thinking",
+          "name": "Claude Opus 4.6 (Thinking)"
+        },
+        {
+          "value": "gpt-oss-120b-medium",
+          "name": "GPT-OSS 120B (Medium)"
+        }
+      ]
+    },
+    {
+      "id": "thought_level",
+      "name": "Thinking Level",
+      "category": "thought_level",
+      "type": "select",
+      "currentValue": "medium",
+      "options": [
+        {
+          "value": "low",
+          "name": "Low"
+        },
+        {
+          "value": "medium",
+          "name": "Medium"
+        },
+        {
+          "value": "high",
+          "name": "High"
+        }
+      ]
+    },
+    {
+      "id": "mode",
+      "name": "Mode",
+      "category": "mode",
+      "type": "select",
+      "currentValue": "default",
+      "options": [
+        {
+          "value": "default",
+          "name": "Default",
+          "description": "Ask before edits and commands, per your permission settings."
+        },
+        {
+          "value": "accept-edits",
+          "name": "Accept edits",
+          "description": "Approve file edits in the workspace without asking."
+        },
+        {
+          "value": "auto",
+          "name": "Auto",
+          "description": "Approve edits and safe commands; ask before irreversible actions."
+        },
+        {
+          "value": "plan",
+          "name": "Plan",
+          "description": "Plan carefully before executing a task."
+        }
+      ]
+    }
+  ],
+  "instruction_sha256": "6d01ad3523f9e9940ead6a9384bd6459a306efed6b2ee458818d53935dac4df4",
+  "images_sent": [
+    {
+      "sample_id": "sample_01",
+      "bytes": 952387,
+      "sha256": "36c1125badc81ee0c929a8a265e4715c4d8b2e81a3fb7469b1045f63def84685"
+    },
+    {
+      "sample_id": "sample_02",
+      "bytes": 435392,
+      "sha256": "60f38911209bf2cdb30feca12512d35c7a053fbc5751e548516922d1b3006e3b"
+    },
+    {
+      "sample_id": "sample_03",
+      "bytes": 825019,
+      "sha256": "d2a35857204e2d3d632cdd726d0295d1d55950a4f2231a34381e5f0ec25058c1"
+    },
+    {
+      "sample_id": "sample_04",
+      "bytes": 829011,
+      "sha256": "91bd9e0086cc4f85031cfb13572f93092dc01a57d49ad81bc9883bdc99d3716c"
+    },
+    {
+      "sample_id": "sample_05",
+      "bytes": 274502,
+      "sha256": "d44d30de80a9edda354fb3a37225e8699a29477c0ec4f2fa35c3663fc079e63c"
+    },
+    {
+      "sample_id": "sample_06",
+      "bytes": 280932,
+      "sha256": "a1272e74832bf8faeb792f283b1e6c6699526d2e563255199059a6bd3ac737e2"
+    },
+    {
+      "sample_id": "sample_07",
+      "bytes": 883372,
+      "sha256": "ad9d1e93b533db4556a2441d58f599b7794d38e7d670d7bc37be3fb7dd119f33"
+    },
+    {
+      "sample_id": "sample_08",
+      "bytes": 549265,
+      "sha256": "58194b569a18e2d766b906359a650e5f65806e9e9ff7ad3d38a286ecd3f43ce8"
+    },
+    {
+      "sample_id": "sample_09",
+      "bytes": 1077975,
+      "sha256": "513a1522bd37b06418752d31c619541c41e9b7b0dcb0e6728350782d3817df84"
+    },
+    {
+      "sample_id": "sample_10",
+      "bytes": 990567,
+      "sha256": "7d8415d3daee0997c147ac529e4db8d4769b076df86f14b995a535980458b290"
+    }
+  ],
+  "prompt_result": {
+    "stopReason": "end_turn",
+    "usage": {
+      "inputTokens": 21184,
+      "outputTokens": 7464,
+      "cachedReadTokens": 0,
+      "cachedWriteTokens": 0,
+      "thoughtTokens": 4447,
+      "totalTokens": 28648
+    }
+  },
+  "output_directory": "experiments/fixture_naming/20261114_02/outputs/gemini-3.8-flash/initial_01",
+  "events": [
+    {
+      "direction": "client_request",
+      "method": "initialize"
+    },
+    {
+      "direction": "client_request",
+      "method": "session/new"
+    },
+    {
+      "direction": "client_request",
+      "method": "session/set_config_option"
+    },
+    {
+      "direction": "client_request",
+      "method": "session/set_config_option"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "config_option_update"
+    },
+    {
+      "direction": "client_request",
+      "method": "session/prompt"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "config_option_update"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "available_commands_update"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "available_commands_update"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "available_commands_update"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "usage_update"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "user_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "user_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "user_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "user_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "user_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "user_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "user_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "user_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "user_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "user_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "user_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "session_info_update"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_thought_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_thought_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_thought_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_thought_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_thought_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_thought_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_thought_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_thought_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "agent_message_chunk"
+    },
+    {
+      "direction": "agent_update",
+      "kind": "usage_update"
+    }
+  ],
+  "stderr_bytes_discarded": 0,
+  "server_exit_code": 0,
+  "finished_at": "2026-11-14T06:37:43.456576+00:00"
+}

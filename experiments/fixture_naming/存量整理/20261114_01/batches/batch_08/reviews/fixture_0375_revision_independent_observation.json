@@ -1,0 +1,15 @@
+{
+  "fixture": "0375",
+  "observer": "/root/review_0375_revision_independent",
+  "image": "inputs/fixture_0375.png",
+  "image_sha256": "a9c5e8afbf42265afb0826f45d747d0a0caa0bd9235f044067858601a3ff3bf2",
+  "observations": [
+    "中央弹窗文字为“确定要跳过故事吗？”，下方有“取消”和“确认”按钮。",
+    "暗化背景中有白发人物立绘，右上可见“跳过”。",
+    "背景下方人物称谓为“实力派黑手党”，对白可辨“呃……”及“保护……老大……”。"
+  ],
+  "uncertainties": [
+    "具体故事归属无法仅凭画面确认。"
+  ],
+  "recorded_before_reading_proposal": true
+}

@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0257",
+  "reviewer_agent": "/root/batch_06_remed_rev_0257",
+  "reviewer": "/root/batch_06_remed_rev_0257",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T00:36:47Z",
+  "observation_path": "observation_remed_0257.json",
+  "observation_sha256": "fbeed78043ff31a2906f742bf61ac09a5ab9a8beb94985d6116a0d066536f675",
+  "observation_confirmed": true,
+  "previous_review_path": "review_remed_0257.json",
+  "previous_review_sha256": "1f846360f19ff2cf415b3ecab6cecb8877260384c1fb8a223b3c59d5bbd6d64c",
+  "reviewed_file": "revision_04.json",
+  "reviewed_revision_sha256": "bf4d1800f21cc59b190422ef33216fb4eff06f82522efa8eef22f86f127b067a",
+  "proposal_sha256": "bf4d1800f21cc59b190422ef33216fb4eff06f82522efa8eef22f86f127b067a",
+  "source_image_sha256": "cb7e746e4e117f8f3455f64bde55604292bd9d236d588fddd228a8dae3ad6813",
+  "verdict": "accept",
+  "decision": "accept",
+  "issue_closed": true,
+  "issue_status": "closed",
+  "findings": [
+    "已核对 revision_04.json（source_image_sha256 与原图及 observation_remed_0257.json 一致，previous_proposal_sha256 与 revision_03.json 一致），review_remed_0257.json 中的全部 3 项问题均已关闭。",
+    "业务与页面：proposed_name（orbis_guide_three_sisters_diary_pts25_chests_10_20_dot_tasks_go_01.png）与 description_zh 均准确且统一地定位到“欧勒毕斯指南-三姐妹日记”页面。",
+    "文件名关键状态：新文件名清晰涵盖了进度 25（pts25）、10 与 20 刻度宝箱带橙红点（chests_10_20_dot）以及可见任务均为前往状态（tasks_go），去除了冗余的局部任务分母堆砌。",
+    "事实边界：visible_facts 完整准确地覆盖了左侧页签、顶部进度与宝箱状态、3 条完整任务及第 4 条底部截断任务，无捏造或越界推断；uncertain 具体明确地列出了第 4 条截断数值、列表滚出区域及宝箱奖励内容等单帧不可确认项。",
+    "文件及标注对应：sample_id、source_image_sha256、proposed_name、description_zh、visible_facts 与 uncertain 之间前后高度一致。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

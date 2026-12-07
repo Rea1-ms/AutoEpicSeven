@@ -1,0 +1,22 @@
+{
+  "sample_id": "fixture_0319",
+  "author_agent": "/root/author_0319",
+  "source_image_sha256": "59e042eb1c9134319d97d2656c9012085aa35eaeca2823755fd7910a9669b3cc",
+  "target_object": "微光指引石与奖励节点",
+  "page": "活动：史诗之路",
+  "visible_state": "微光指引石数量为0，奖励树显示0、20、30、40及200等数值的节点",
+  "proposed_name": "epic_road_reward_tree_guidance_stones_zero_01.png",
+  "description_zh": "史诗之路活动奖励树页面，微光指引石显示为0。",
+  "visible_facts": [
+    "左侧选中史诗之路，主区域显示分支相连的奖励节点。",
+    "微光指引石数量显示为0，下方显示任务按钮。",
+    "起始节点显示0，后续节点显示20、30、40和200等数值。",
+    "右上角显示活动日期2026/10/29至2026/12/18。"
+  ],
+  "uncertain": [
+    "无法仅凭画面确认节点领取状态、解锁条件或之前是否发生操作。",
+    "无法确认奖励节点数值的具体含义及实际可操作性。"
+  ],
+  "confidence": 0.92,
+  "status": "待独立互审"
+}

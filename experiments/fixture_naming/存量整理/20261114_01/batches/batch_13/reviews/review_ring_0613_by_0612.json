@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0613",
+  "reviewer_agent": "/root/batch_13_wf_author_0612",
+  "reviewer": "/root/batch_13_wf_author_0612",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T06:27:59Z",
+  "observation_path": "observation_ring_0613_by_0612.json",
+  "observation_sha256": "bab2ab2849e58dadc4b3ae816df1b9a1e02ed7a11418eb2f54b97874400169c7",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "7bf2e1fc64a96d09d8475c2ca741ccc7c4504badfb858cbf3f6450f437ec7bb8",
+  "proposal_sha256": "7bf2e1fc64a96d09d8475c2ca741ccc7c4504badfb858cbf3f6450f437ec7bb8",
+  "source_image_sha256": "a45432f5348749f773b447948fa551ce48f5c2443ebf83bf47df8d14f95ca3f7",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已逐字核对 observation_ring_0613_by_0612.json 中的 observation、visible_facts 与 uncertain，与 Phase 1 盲看记录完全一致，且 source_image_sha256 与 proposal.json 一致（a45432f5348749f773b447948fa551ce48f5c2443ebf83bf47df8d14f95ca3f7）。",
+    "业务与页面：login_title_screen 准确对应国服《第七史诗》登录标题界面。",
+    "文件名关键状态：login_title_screen_agreement_unchecked_01.png 格式规范，准确提炼出复选框未勾选这一核心可见状态，description_zh 与 visible_facts 亦完整记录了“轻触画面开始”提示与未勾选状态。",
+    "事实边界：所有描述均严格限定在单帧可见事实内，未臆断按钮功能或账号/服务器状态，左下角遮挡及未标注图标按钮均已妥善归入 uncertain。",
+    "文件及标注对应：sample_id（fixture_0613）、图像哈希及各项界面元素标注均与目标图片严格一致。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

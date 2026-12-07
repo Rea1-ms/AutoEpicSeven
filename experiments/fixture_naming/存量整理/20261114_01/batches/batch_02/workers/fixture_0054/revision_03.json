@@ -1,0 +1,24 @@
+{
+  "sample_id": "fixture_0054",
+  "proposed_name": "dimensional_exploration_comet_temple_outer_area_flower_fading_evacuation_story_01.png",
+  "description_zh": "彗星神殿外围区域的花朵剧情画面，文字叙述队员获得力量、花瓣光芒暗淡及探查队撤离。",
+  "visible_facts": [
+    "左上角标题为“彗星神殿：外围区域”。",
+    "中央插图是一朵发出蓝绿色光芒的花。",
+    "剧情文字叙述陌生气息渗入靠近的探查队员体内，更强大的力量在体内萦绕。",
+    "文字描述蓝色花瓣光芒逐渐暗淡，探查队小心撤离以免伤到花。",
+    "左侧可见英雄3和战利品入口。"
+  ],
+  "uncertain": [
+    "无法仅凭此帧确认后续操作及结果。"
+  ],
+  "confidence": 0.96,
+  "author_agent": "/root/batch_02_legacy_author_0054",
+  "revision_author_agent": "/root/batch_02_fmt_normalizer_0054",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-07T01:48:29Z",
+  "source_image_sha256": "dde66b5e8ec32780142bccd6afa48680fa2c8e32d3311c88bb2a23842f903aa7",
+  "previous_proposal_sha256": "624e995225cf822738a20f35530395cc0d1e4a047d37a6464fd5bd67cfdb5eee",
+  "normalization_note": "Preserved original bytes untouched; normalized UTF-8 no-BOM LF+trailing-LF and required hash/schema fields for independent content re-review.",
+  "status": "待互审"
+}

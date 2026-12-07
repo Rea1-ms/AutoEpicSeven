@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0240",
+  "batch_id": "batch_05",
+  "proposed_name": "steel_workshop_equipment_substats_all_unlocked_01.png",
+  "final_assigned_name": "steel_workshop_equipment_substats_all_unlocked_01.png",
+  "variant_adjusted": false,
+  "description_zh": "钢铁工坊选择副能力值页面，四项副能力值旁均显示打开的锁。",
+  "visible_facts": [
+    "主能力值显示效果命中12%。",
+    "四项副能力值分别为攻击力38、速度4、攻击力6%和防御力33，旁边均显示打开的锁图标。",
+    "装备分数为26，持有点数为91483。",
+    "变更副能力值显示20，确定制作装备按钮可见。",
+    "中央装备图标显示85。"
+  ],
+  "uncertain": [
+    "无法从单张画面确认之前是否变更过副能力值或已消耗点数。"
+  ],
+  "confidence": 0.94,
+  "source_image_sha256": "24e8990fdf5a2a477125623077a69bbb6834f62ee68697dae5b8c98252cd7ca2",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\equipment_reroll\\replace_applied.png"
+  ],
+  "current_draft_path": "batches/batch_05/workers/fixture_0240/proposal.json",
+  "current_draft_sha256": "7fd5ec7303b4b24ed6fe96a516d26b7201de61c67a0c7b41cf1b0a9e37e5ebaa"
+}

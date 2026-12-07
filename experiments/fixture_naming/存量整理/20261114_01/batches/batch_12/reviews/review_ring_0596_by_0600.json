@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0596",
+  "reviewer_agent": "/root/batch_12_wf_author_0600",
+  "reviewer": "/root/batch_12_wf_author_0600",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T06:20:20Z",
+  "observation_path": "observation_ring_0596_by_0600.json",
+  "observation_sha256": "e145b80f193b0e6461c93928f999a6066d961ffe1ff47ef3a412229a83dbd6f4",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "3cf5d36dfb7c94dbc9233c7bb1f18fe2ae0300d3d20954d1fbfd686a9c44455b",
+  "proposal_sha256": "3cf5d36dfb7c94dbc9233c7bb1f18fe2ae0300d3d20954d1fbfd686a9c44455b",
+  "source_image_sha256": "1ef9320768f6e884397e408b98845624eb573a10af934c0fba8304273ca08a80",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对 observation_ring_0596_by_0600.json，其中 observation、visible_facts 与 uncertain 与第一阶段盲看记录逐字一致。",
+    "业务与页面：因整图绝大部分为纯黑遮罩且无文字或界面结构，提案以 unknown_masked_canvas 表达未知业务与遮罩画布状态，并将所属业务模块与页面列入 uncertain、置信度设为 low，未臆测业务归属，符合规范。",
+    "文件名关键状态：proposed_name 为 unknown_masked_canvas_green_checkmark_icon_01.png，符合小写英文、数字、下划线与 _01.png 命名格式，准确概括了遮罩画布与绿色对勾图标这一核心可见状态。",
+    "事实边界：description_zh 与 visible_facts 严格限定在单帧可见事实内（纯黑背景/遮罩、偏中上略靠左的小矩形可见区域、亮绿色对勾叠加于橙金色/棕褐色图标、无任何文字或按钮），并将底层图标类型及对勾业务语义明确归入 uncertain，无越界推断。",
+    "文件及标注对应：提案与盲看记录的 sample_id 均为 fixture_0596，source_image_sha256（1ef9320768f6e884397e408b98845624eb573a10af934c0fba8304273ca08a80）完全一致，图文描述高度吻合。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

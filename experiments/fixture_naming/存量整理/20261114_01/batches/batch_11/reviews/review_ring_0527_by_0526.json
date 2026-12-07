@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0527",
+  "reviewer_agent": "/root/batch_11_wf_author_0526",
+  "reviewer": "/root/batch_11_wf_author_0526",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T04:42:08Z",
+  "observation_path": "observation_ring_0527_by_0526.json",
+  "observation_sha256": "fbc8df3c0de56fbf88bdf4c34984423d081fd48a525933ddf0a28fa6686c58a9",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "9749f3440fcdbc28cdf044587620b0f47a35177ec394cb864d2ece03caa7f994",
+  "proposal_sha256": "9749f3440fcdbc28cdf044587620b0f47a35177ec394cb864d2ece03caa7f994",
+  "source_image_sha256": "91bd9e0086cc4f85031cfb13572f93092dc01a57d49ad81bc9883bdc99d3716c",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对 observation_ring_0527_by_0526.json，其中的 observation、visible_facts 与 uncertain 与 Phase 1 盲看结果逐字一致。",
+    "业务与页面：proposed_name（heart_of_orbis_main_s_reward_one_stored_claim_disabled_01.png）准确对应“欧勒毕斯之心”主界面（heart_of_orbis_main），符合小写英文+数字+下划线及 _01.png 命名规范。",
+    "文件名关键状态：文件名完整概括了左侧核心出现 S 级奖励、右侧保管箱已存 1 件物品及右下角获得奖励按钮灰暗不可用的核心状态，区分度良好。",
+    "事实边界：description_zh 与 visible_facts 严格限定在单帧可见元素内（等级11、净化次数10/40、货币300/194,917,522/1,326、蓝色双右箭头、两件S级物品图标等），并将三处黑色矩形遮挡、物品具体名称属性与按钮点击结果合理归入 uncertain，无跨帧或交互臆测。",
+    "文件及标注对应：sample_id（fixture_0527）与 source_image_sha256（91bd9e0086cc4f85031cfb13572f93092dc01a57d49ad81bc9883bdc99d3716c）与原图及观察记录完全一致，各字段前后呼应无矛盾。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

@@ -1,0 +1,13 @@
+{
+  "sample_id": "fixture_0102",
+  "revision_author_agent": "/root/revision_0101",
+  "previous_file": "proposal.json",
+  "previous_sha256": "ed311eee37859f9f682aea2f2508c27521e3f1809ddd922ad17a73079b4c20d2",
+  "revision_file": "revision_01.json",
+  "revision_sha256": "bc8f7b65743e56fb72d1fa7463e2a2672da9e4f9e8c87a85ce6c4d285b56f8ce",
+  "image_sha256": "522b8563c02fac55ffe0edd5747fce7be2d70bafaa8d787a00e23214b3d1ffe7",
+  "review_file": "batches/batch_03/reviews/review_root_review_0101_fixture_0102.json",
+  "review_sha256": "13a0cfeb6596632a07c767b7a9775994a995a7cc7bec8d482a285186ead51f6b",
+  "process_deviation": "历史原作者不可复用，本次由新代理修订；保留原作者及旧修订身份证据缺口，不能据此认定流程符合原约定。",
+  "status": "待原复核者复核"
+}

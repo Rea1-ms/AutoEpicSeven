@@ -1,0 +1,26 @@
+{
+  "sample_id": "fixture_0192",
+  "proposed_name": "dimensional_exploration_recruitment_shooter_unselected_01.png",
+  "description_zh": "射手招募券界面，显示多名射手英雄卡片，当前没有选择英雄。",
+  "visible_facts": [
+    "顶部标题显示“射手招募券”。",
+    "右上方筛选按钮处于白色高亮状态，旁边有搜索按钮。",
+    "中央区域显示多列射手英雄卡片及属性、星级和强化标记。",
+    "左侧面板显示“无选择的英雄”。",
+    "右下角显示“招募英雄”按钮。",
+    "底部圆形标记显示数字7，战利品10和英雄5。"
+  ],
+  "uncertain": [
+    "英雄卡片中的具体招募条件无法仅凭截图确定。",
+    "招募按钮的可用性和点击结果无法从当前画面确定。"
+  ],
+  "confidence": 0.96,
+  "author_agent": "/root/batch_04_legacy_author_0192",
+  "revision_author_agent": "/root/batch_04_fmt_normalizer_0192",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-07T02:47:21Z",
+  "source_image_sha256": "69e28174534330c0043ba1906b58cd59162ca37a36dea034e4f5bb92e9060b3f",
+  "previous_proposal_sha256": "e8a9fe6c78ff3ec0a263701ecaf8f1a09b3bb757e4c97721a5b199f15a179d1b",
+  "normalization_note": "Preserved original bytes untouched; normalized UTF-8 no-BOM LF+trailing-LF and required hash/schema fields for independent content re-review.",
+  "status": "待互审"
+}

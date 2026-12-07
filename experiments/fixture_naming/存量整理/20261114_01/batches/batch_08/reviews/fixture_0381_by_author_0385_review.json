@@ -1,0 +1,13 @@
+{
+  "fixture_id": "fixture_0381",
+  "reviewer_agent": "/root/author_0385",
+  "image_sha256": "a1272e74832bf8faeb792f283b1e6c6699526d2e563255199059a6bd3ac737e2",
+  "observation_path": "batches/batch_08/reviews/fixture_0381_by_author_0385_observation.json",
+  "observation_sha256": "1707b99167a2c3346de869a3fd1eb55dde07eae55fc77272a6eff8cb14a8b885",
+  "proposal_path": "batches/batch_08/workers/fixture_0381/proposal.json",
+  "proposal_sha256": "7141f4d9e7dabd8644f517823087f9c5e2c13df47f03e0a234453f8ee84d7341",
+  "verdict": "accept",
+  "findings": [
+    "名称、可见事实与画面相符，未知业务及前后状态未被推断。"
+  ]
+}

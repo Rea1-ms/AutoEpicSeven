@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0393",
+  "reviewer_agent": "/root/batch_08_remed_rev_0393",
+  "reviewer": "/root/batch_08_remed_rev_0393",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T12:54:46Z",
+  "observation_path": "observation_remed_0393.json",
+  "observation_sha256": "b91e7d3093e2f9ed9e2bc6d1223894847cd360c256927db44fd913f7b5e73aa9",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "7e355774a168f48b3aea26a5fca722de5849b40b92bc2f6bf86a5f4fea652de8",
+  "proposal_sha256": "7e355774a168f48b3aea26a5fca722de5849b40b92bc2f6bf86a5f4fea652de8",
+  "source_image_sha256": "97f1d326fe3f45a675fc0fe7fc85b36b726571b47231ae5ac7caaf8108673897",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "盲观一致确认：observation_remed_0393.json 中的 observation、visible_facts、uncertain 与 Phase 1 盲观结果逐字一致，且 source_image_sha256（97f1d326fe3f45a675fc0fe7fc85b36b726571b47231ae5ac7caaf8108673897）与 proposal.json 完全一致。",
+    "业务与页面：proposal 准确识别为战斗通关（battle_clear）过渡画面，未臆测无法确认的具体副本、玩法或关卡名称。",
+    "文件名关键状态：proposed_name（battle_clear_four_characters_01.png）包含核心状态 battle_clear，准确反映画面中央的 CLEAR 通关状态；附加的 four_characters 虽偏向场景元素而非 UI 状态，但符合可见事实且不产生误导。",
+    "事实边界：description_zh、visible_facts 与 uncertain 严格停留在可见事实边界内，未虚构关卡、服务器、角色身份、自动战斗/倍速开关状态或图标数字含义（仅略过右上角灰暗 HUD 图标与左下角黑色遮挡条等次要细节）。",
+    "文件及标注对应：sample_id（fixture_0393）、source_image_sha256、文件名与中英文标注彼此一致且与原图对应准确。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

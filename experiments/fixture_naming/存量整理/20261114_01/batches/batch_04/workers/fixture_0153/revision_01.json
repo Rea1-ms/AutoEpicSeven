@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0153",
+  "proposed_name": "dimensional_exploration_event_story_dialog_01.png",
+  "description_zh": "维度探索中心区域的事件叙事画面，中央显示骸骨王座，底部显示事件文字。",
+  "visible_facts": [
+    "顶部标题显示“彗星神殿：中心区域”。",
+    "画面中央可见发光的骸骨王座和骸骨装饰。",
+    "底部中央有一段中文叙事文本。",
+    "左侧显示“英雄 4”和“战利品 4”两个计数面板。",
+    "右上角显示多项资源或进度图标及数值。"
+  ],
+  "uncertain": [
+    "无法仅凭此单帧确定事件文字对应的后续操作或结果。",
+    "无法确定右上角各图标的具体资源名称。"
+  ],
+  "confidence": 0.96,
+  "author_agent": "/root/batch_04_legacy_author_0153",
+  "revision_author_agent": "/root/batch_04_fmt_normalizer_0153",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-07T02:47:20Z",
+  "source_image_sha256": "02c5aff948f3bce1fb52d70d2d97694a9f1d42e076892e851f16b74508b3342a",
+  "previous_proposal_sha256": "0108457fe009979397857d0877effa1a362e8d86685cdda62dfd47a923c04dba",
+  "normalization_note": "Preserved original bytes untouched; normalized UTF-8 no-BOM LF+trailing-LF and required hash/schema fields for independent content re-review.",
+  "status": "待互审"
+}

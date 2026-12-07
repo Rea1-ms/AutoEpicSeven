@@ -1,0 +1,10 @@
+{
+  "sample_id": "fixture_0390",
+  "reviewer_agent": "/root/author_0389",
+  "image_sha256": "8a5f706b707950b3581b7fc1e14e869b308aa57ef6b5bc50abc63cd26bc2f505",
+  "observation_sha256": "6e68315e1ff2a199adeb8756e2d2dd79d011260ddf47daad341e8bc4f648ea2f",
+  "proposal_sha256": "b480c7fbef995f33b45d972c7bab4eb327c352634a1a19973d4746f8098f44d1",
+  "decision": "accepted",
+  "issues": [],
+  "note": "先独立观察并保存，再核对首稿；名称、可见进度及事实边界与画面一致，未修改稿件。"
+}

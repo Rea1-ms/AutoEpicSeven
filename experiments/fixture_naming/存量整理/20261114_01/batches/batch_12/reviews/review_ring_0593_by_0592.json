@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0593",
+  "reviewer_agent": "/root/batch_12_wf_author_0592",
+  "reviewer": "/root/batch_12_wf_author_0592",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T06:18:36Z",
+  "observation_path": "observation_ring_0593_by_0592.json",
+  "observation_sha256": "77074e1faa656ae3298bb7a2ea475b2502382ec1f73d2eba79a248e2f58de331",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "0ed6072ac36434f4742cb852c5ee12488303814ab41d4262b13460fd0362fd86",
+  "proposal_sha256": "0ed6072ac36434f4742cb852c5ee12488303814ab41d4262b13460fd0362fd86",
+  "source_image_sha256": "3977f1f97704fb082971673b1cebd9d51f3de0377b2d361c469f3dea52a31892",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对 observation_ring_0593_by_0592.json，其中 observation、visible_facts、uncertain 与 Phase 1 盲审记录逐字一致。",
+    "业务与页面：proposed_name（event_e7wc_battle_gate_daily_rewards_claimed_01.png）及中文描述准确识别「活动」界面下「E7WC 2026」分组的「激战门扉」页签，命名符合 lowercase_snake_case_01.png 规范。",
+    "文件名关键状态：daily_rewards_claimed 准确概括了该帧的核心区分状态（每日奖励两个图标呈暗化并带有绿色对勾标记，与未勾选/带红点状态区分明确）。",
+    "事实边界：description_zh、visible_facts 与 uncertain 严格基于单帧可见信息，准确记录了倒计时「14天 23小时 55分」、亚洲服务器、第1名及并列第2名玩家/公会/积分数据、左下角黑色遮挡及绿色对勾视觉特征，未编造不可见内容或前置交互动作，不确定项（右侧图标具体名称数量、第4条以下内容、黑色遮挡区、下拉菜单未展开项、英文官方译名）均已如实归入 uncertain。",
+    "文件及标注对应：sample_id（fixture_0593）与 source_image_sha256（3977f1f97704fb082971673b1cebd9d51f3de0377b2d361c469f3dea52a31892）与盲审图像记录完全一致，所有标注内容均与画面一一对应。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

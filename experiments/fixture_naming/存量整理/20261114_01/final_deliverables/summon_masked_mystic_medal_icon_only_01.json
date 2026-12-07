@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0620",
+  "batch_id": "batch_13",
+  "proposed_name": "summon_masked_mystic_medal_icon_only_01.png",
+  "final_assigned_name": "summon_masked_mystic_medal_icon_only_01.png",
+  "variant_adjusted": false,
+  "description_zh": "全黑遮罩画面中，仅在中左偏上区域露出单个深蓝暗纹方框底的“神秘奖牌”道具图标（深蓝色星空圆盘、粉红光环纹与浅色挂绳），图标无数量角标，画面中无文字、价格、按钮或任何其他页面UI元素。",
+  "visible_facts": [
+    "画面绝大部分区域为纯黑色遮罩，不包含任何其他界面元素、按钮、文字或数值",
+    "中左偏上位置仅露出一个方形图标区域，底图为深蓝色暗纹方框背景",
+    "图标主体为“神秘奖牌”召唤道具图标，可见深蓝色星空圆盘、粉红色光环纹路与右侧浅色挂绳",
+    "图标上未显示数量角标、价格、外框高亮或选中状态"
+  ],
+  "uncertain": [
+    "图标外区域为纯黑遮罩，所属具体页面（如秘密商店列表、背包、奖励弹窗等）无法从单帧确认",
+    "该神秘奖牌在原界面中的具体数量、价格、槽位语义及可购买或可交互状态无法从单帧确认"
+  ],
+  "confidence": "medium",
+  "source_image_sha256": "1f91bb68eb6e8674c4bfb8ad0e1009d42d1800457e071e546d47a54ddf79a492",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\store\\inheritance-list-start-unused.png"
+  ],
+  "current_draft_path": "batches/batch_13/workers/fixture_0620/revision_01.json",
+  "current_draft_sha256": "6b538ccb69c020814331cb03cecbf25c9f2c7eb9c9d99b42096999e7791b5181"
+}

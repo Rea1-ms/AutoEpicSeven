@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0203",
+  "batch_id": "batch_05",
+  "proposed_name": "dimensional_exploration_hero_revive_no_hero_selected_button_dim_01.png",
+  "final_assigned_name": "dimensional_exploration_hero_revive_no_hero_selected_button_dim_01.png",
+  "variant_adjusted": false,
+  "description_zh": "复活英雄页面未选择英雄，一张卡片显示需要复活，按钮文字呈灰色。",
+  "visible_facts": [
+    "标题显示“复活英雄”。",
+    "左侧显示“无选择的英雄”。",
+    "右侧红色卡片显示“需要复活”。",
+    "右下角“复活英雄”按钮文字呈灰色。",
+    "底部显示战利品10和英雄6。"
+  ],
+  "uncertain": [
+    "无法仅凭单帧确认按钮实际能否操作或后续结果。"
+  ],
+  "confidence": 0.95,
+  "source_image_sha256": "7d8415d3daee0997c147ac529e4db8d4769b076df86f14b995a535980458b290",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\rest\\MuMu-20260923-233115-192.png"
+  ],
+  "current_draft_path": "batches/batch_05/workers/fixture_0203/revision_02.json",
+  "current_draft_sha256": "f50f25006ebc9f837cba1c8812d3790ffacb6f20fa6b1b7b857097a4e44103d0"
+}

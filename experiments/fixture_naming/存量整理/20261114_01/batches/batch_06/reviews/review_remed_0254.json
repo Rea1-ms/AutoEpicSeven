@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0254",
+  "reviewer_agent": "/root/batch_06_remed_rev_0254",
+  "reviewer": "/root/batch_06_remed_rev_0254",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T00:34:12Z",
+  "observation_path": "observation_remed_0254.json",
+  "observation_sha256": "48740fe7c0e260aa095e00e51b4d1e29debbfca9fc980fce5d9418101cdce8dc",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_02.json",
+  "reviewed_proposal_sha256": "3b1307b908eb22350ce6cc0278d798c09d061c2e0d6923dd3da81527b6959dfb",
+  "proposal_sha256": "3b1307b908eb22350ce6cc0278d798c09d061c2e0d6923dd3da81527b6959dfb",
+  "source_image_sha256": "faf1897bc208a5262eb515ae884c08a6bedeabb1a079bb501c2c9b110d2ed5e5",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "observation_remed_0254.json 与 Phase 1 盲看观察结果逐字一致，且 source_image_sha256 (faf1897bc208a5262eb515ae884c08a6bedeabb1a079bb501c2c9b110d2ed5e5) 与 revision_02.json 完全对应。",
+    "业务与页面：草案正确识别了“欧勒毕斯指南-三姐妹日记”每日任务页面。",
+    "文件名关键状态：proposed_name (orbis_guide_daily_energy_core_arena_zero_progress_01.png) 逐项罗列了3个具体任务名，却完全遗漏了画面顶部最显著的关键状态——当前积分25且10、20档位宝箱高亮带红点（可领取），易误导为整体每日进度为零且无可领奖励。",
+    "事实边界与标注对应：visible_facts 基本准确，但 description_zh 与 proposed_name 均未体现顶部25分及10/20宝箱红点状态，与 visible_facts 脱节；此外 uncertain 中“无法从单帧确定……宝箱领取状态”与画面中6个宝箱状态均清晰可见的事实略有偏差。"
+  ],
+  "issues": [
+    "[文件名关键状态] proposed_name 遗漏了顶部积分25及10/20档宝箱可领取（红点）这一关键测试状态，仅强调 zero_progress 会造成误解，且枚举三个具体任务名（energy_core_arena）较为冗长。",
+    "[文件及标注对应] description_zh 仅描述3条任务进度为零，遗漏了“当前积分25、10与20档位宝箱高亮带红点可领取”的关键页面状态，与自身 visible_facts 不完全对齐。",
+    "[事实边界] uncertain 中“无法从单帧确定其他未显示的任务或宝箱领取状态”表述不够准确：6个里程碑宝箱均完整可见（10/20亮起带红点、30/50/80/100暗色未解锁），真正不确定的应是下方未显示/被裁切任务的进度及宝箱内具体奖励内容。"
+  ],
+  "suggested_changes": "1. 修改 proposed_name，体现“欧勒毕斯指南-三姐妹日记”页面及“宝箱可领取（积分25/10与20档红点）+ 可见每日任务未完成”的核心状态，例如：orbis_guide_daily_points25_chests_claimable_01.png 或 orbis_guide_three_sisters_diary_chests_claimable_tasks_unstarted_01.png。\n2. 更新 description_zh，完整覆盖可见核心状态，例如：“欧勒毕斯指南三姐妹日记页面，当前积分25，10与20档位宝箱带红点可领取，下方可见的3条每日任务进度均为0并显示‘前往’按钮。”\n3. 修正 uncertain，明确为“无法从单帧确认列表下方未显示区域及底部被裁切的第4条任务‘誓约召唤’的进度，以及宝箱的具体奖励内容”。"
+}

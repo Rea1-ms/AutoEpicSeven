@@ -1,0 +1,550 @@
+{
+  "batch_id": "batch_11",
+  "frozen_at_utc": "2026-12-06T04:48:41Z",
+  "recorder": "/root",
+  "sample_count": 50,
+  "variant_adjustments": [
+    {
+      "sample_id": "fixture_0524",
+      "current_version": "proposal.json",
+      "current_sha256": "c2361536efbe52ceb557a31af8a4931f13e54a995371e535593d0dfa65a91038",
+      "source_image_sha256": "8ec4db0ad80ed4f32c6b9851e0ee316ff3d6f09344a1042a004accd783b7e0a4",
+      "proposed_name": "heart_of_orbis_main_purify_ready_unselected_01.png",
+      "assigned_name": "heart_of_orbis_main_purify_ready_unselected_02.png",
+      "variant_adjusted": true,
+      "author_agent": "/root/batch_11_wf_author_0524"
+    },
+    {
+      "sample_id": "fixture_0539",
+      "current_version": "proposal.json",
+      "current_sha256": "7d8ca7da56ead72babb0d32862572307aff194e9faae83a0d12c72fa28cb9da5",
+      "source_image_sha256": "faf7190efbee34f625ae84c63041e703c4c4f8953f28f4ef5a00ea67713483fd",
+      "proposed_name": "secret_shop_list_covenant_bookmark_sold_out_01.png",
+      "assigned_name": "secret_shop_list_covenant_bookmark_sold_out_02.png",
+      "variant_adjusted": true,
+      "author_agent": "/root/batch_11_wf_author_0539"
+    },
+    {
+      "sample_id": "fixture_0547",
+      "current_version": "proposal.json",
+      "current_sha256": "ec22a4faec7854a221cd805ee7a4f0b3394064cc43e3b3b65980998b70c06813",
+      "source_image_sha256": "1a5dc03165692d7adff8281c05b59b164bed4e804f4cef53ca24a817f5b90f8e",
+      "proposed_name": "secret_shop_list_covenant_bookmark_available_01.png",
+      "assigned_name": "secret_shop_list_covenant_bookmark_available_02.png",
+      "variant_adjusted": true,
+      "author_agent": "/root/batch_11_wf_author_0547"
+    },
+    {
+      "sample_id": "fixture_0550",
+      "current_version": "proposal.json",
+      "current_sha256": "0086102f18998a6bf1ecb9876fa91e6940d8324541c7b00e91c73354ad184e3e",
+      "source_image_sha256": "916d1e59a1f0af4ec7cc6123fcd171ecb0836690d4d21e9eb97fc1765775eb19",
+      "proposed_name": "secret_shop_refresh_confirm_dialog_01.png",
+      "assigned_name": "secret_shop_refresh_confirm_dialog_02.png",
+      "variant_adjusted": true,
+      "author_agent": "/root/batch_11_wf_author_0550"
+    }
+  ],
+  "samples": [
+    {
+      "sample_id": "fixture_0501",
+      "current_version": "proposal.json",
+      "current_sha256": "97d8dd91e260b91463ceaf2b59b050663edb74db5326090c375abbc98c1d9369",
+      "source_image_sha256": "309a8aa837bed93f4f4105918183f6ded8c014a5b843e1b190538773fac3a669",
+      "proposed_name": "login_title_screen_tap_to_start_asia_01.png",
+      "assigned_name": "login_title_screen_tap_to_start_asia_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_11_wf_author_0501"
+    },
+    {
+      "sample_id": "fixture_0502",
+      "current_version": "proposal.json",
+      "current_sha256": "55784b2d7b5335f2ff54885107985fabe704181f5e2e3450a1131073a54b4710",
+      "source_image_sha256": "1f8b1388ca9f572feaa4d73b35b604b79ce78b668e9cca7f637680a7d1fbf976",
+      "proposed_name": "login_title_screen_tap_to_start_01.png",
+      "assigned_name": "login_title_screen_tap_to_start_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_11_wf_author_0502"
+    },
+    {
+      "sample_id": "fixture_0503",
+      "current_version": "proposal.json",
+      "current_sha256": "b4091964327314017634ced2a0e100df18a3e2980119b40764077adc4dbc5ae2",
+      "source_image_sha256": "fa461d2649681d6f055047636add8f5d02e3f2e138610aa82c1079ef7d629e4a",
+      "proposed_name": "login_app_update_notice_store_redirect_retry_01.png",
+      "assigned_name": "login_app_update_notice_store_redirect_retry_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_11_wf_author_0503"
+    },
+    {
+      "sample_id": "fixture_0504",
+      "current_version": "proposal.json",
+      "current_sha256": "0c73ec9c3dbc4dd80a5fab20d781bde111d3f7ed167334001f3b156a2627dd84",
+      "source_image_sha256": "d2f1d80719b0bff5d4a453c7d7360230b304d4b315fdd7c408dc98587db6fe26",
+      "proposed_name": "google_play_app_detail_pending_cancel_01.png",
+      "assigned_name": "google_play_app_detail_pending_cancel_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_11_wf_author_0504"
+    },
+    {
+      "sample_id": "fixture_0505",
+      "current_version": "proposal.json",
+      "current_sha256": "924e05cd618c97c305bab944dc63f085a003b8b18aa028398d422a98b956afcd",
+      "source_image_sha256": "b0bcfda3d859bed1e0e4e19067ff4e99dd27b1b32fd633c2ae89d6a8b23ec30a",
+      "proposed_name": "google_play_app_detail_cancelling_01.png",
+      "assigned_name": "google_play_app_detail_cancelling_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_11_wf_author_0505"
+    },
+    {
+      "sample_id": "fixture_0506",
+      "current_version": "proposal.json",
+      "current_sha256": "e8c054ba9578bb59f20fae86d0055c56b6d994ab544bb9dc8d17fb2b28af16ae",
+      "source_image_sha256": "ab5562c5f0bc645a224fcc95afaae5a10ba55e294fc433089517b62d5e0f187c",
+      "proposed_name": "google_play_app_detail_update_button_01.png",
+      "assigned_name": "google_play_app_detail_update_button_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_11_wf_author_0506"
+    },
+    {
+      "sample_id": "fixture_0507",
+      "current_version": "proposal.json",
+      "current_sha256": "4a5e64e9ad3c0b0e7196ee6828e70340bdc598fb96db8345fc97c62f94fc7753",
+      "source_image_sha256": "1c69ca20be310cb32a9ba79bd99a798556e54a86db7eb4932cb217e9b8bef1af",
+      "proposed_name": "google_play_epic_seven_detail_pending_cancel_01.png",
+      "assigned_name": "google_play_epic_seven_detail_pending_cancel_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_11_wf_author_0507"
+    },
+    {
+      "sample_id": "fixture_0508",
+      "current_version": "proposal.json",
+      "current_sha256": "6180b9674d1410436f3a0d3f79068b40cd04438335e34813c5ca07f406edc4ad",
+      "source_image_sha256": "e95e6113aedb55f236baa0480c2e3504e5f83d1be8f9bb8920af0590379e84d9",
+      "proposed_name": "google_play_app_detail_downloading_01.png",
+      "assigned_name": "google_play_app_detail_downloading_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_11_wf_author_0508"
+    },
+    {
+      "sample_id": "fixture_0509",
+      "current_version": "proposal.json",
+      "current_sha256": "5c65c724fa32717479b583d30d8a4691aab5babb3f6a1b5a942e38fc1ecf9052",
+      "source_image_sha256": "84777525fefa09ddeaee14b60dde26944265c1a4be41cd744849e5f83820b036",
+      "proposed_name": "google_play_app_detail_play_uninstall_01.png",
+      "assigned_name": "google_play_app_detail_play_uninstall_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_11_wf_author_0509"
+    },
+    {
+      "sample_id": "fixture_0510",
+      "current_version": "proposal.json",
+      "current_sha256": "de3e77a37d12bafa31ff57852e2e09e651e562e1a3835fd951b55ba545ef959d",
+      "source_image_sha256": "f116fdde7bba054fd17c6f7daa88cb8352f94436fa5b72bfe90ddf66e84f2ca7",
+      "proposed_name": "startup_title_screen_logo_only_01.png",
+      "assigned_name": "startup_title_screen_logo_only_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_11_wf_author_0510"
+    },
+    {
+      "sample_id": "fixture_0511",
+      "current_version": "proposal.json",
+      "current_sha256": "b50f10e3a9a1b9a14ed1fd3154a3b95dbb28bf2462db397768d06583cb0b2e1d",
+      "source_image_sha256": "c4c4f94d7c3942146d269ea79515ce8a74f75573fe39e79817471f5f144eafc6",
+      "proposed_name": "startup_patch_update_checking_info_01.png",
+      "assigned_name": "startup_patch_update_checking_info_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_11_wf_author_0511"
+    },
+    {
+      "sample_id": "fixture_0512",
+      "current_version": "proposal.json",
+      "current_sha256": "d828764b0f7e0d3545676aacd7cbc7ab9000a65d025d68bc0309a11785c48482",
+      "source_image_sha256": "60e2de870865695793e6e853ebd02b43f65bbd70509484c182d07871566c96eb",
+      "proposed_name": "startup_patch_update_scanning_files_01.png",
+      "assigned_name": "startup_patch_update_scanning_files_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_11_wf_author_0512"
+    },
+    {
+      "sample_id": "fixture_0513",
+      "current_version": "proposal.json",
+      "current_sha256": "bf6c4ed398ace9ca59f700fe9bb397d728dc79ec997a65b545eaaa8388250260",
+      "source_image_sha256": "19474e1011f30a75b62b6bba6e6a8755d6164cf1725355f47749639d81b22a3a",
+      "proposed_name": "login_patch_update_popup_download_confirm_01.png",
+      "assigned_name": "login_patch_update_popup_download_confirm_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_11_wf_author_0513"
+    },
+    {
+      "sample_id": "fixture_0514",
+      "current_version": "proposal.json",
+      "current_sha256": "f5c34d164a879972ba66599ab2ed6c59f2a3084ea1aea0f4890cec73ff93a379",
+      "source_image_sha256": "45be8a7edba4385dcd9b64f6211bc18f86a5e1f153c826dc0ef54aedda629482",
+      "proposed_name": "launch_title_downloading_resources_01.png",
+      "assigned_name": "launch_title_downloading_resources_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_11_wf_author_0514"
+    },
+    {
+      "sample_id": "fixture_0515",
+      "current_version": "proposal.json",
+      "current_sha256": "a5f9d848a1cfcf0561c0fa16212e0508f34572cfd5495633e4cc82667d4a6549",
+      "source_image_sha256": "a6eb06f3392bd69516998fb53000aae7df0a4b971a385784f0e64908792ad2d3",
+      "proposed_name": "startup_title_screen_downloading_resources_01.png",
+      "assigned_name": "startup_title_screen_downloading_resources_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_11_wf_author_0515"
+    },
+    {
+      "sample_id": "fixture_0516",
+      "current_version": "proposal.json",
+      "current_sha256": "920c119823cb74a3a59b9be66c142684f46e632c6ef4e8adf5b25045669e56e6",
+      "source_image_sha256": "cb7c198225e32418925ec64f33be10258634f21d2928898cf9e9db2d2e0d9844",
+      "proposed_name": "forest_of_souls_main_all_countdown_care_0_of_3_01.png",
+      "assigned_name": "forest_of_souls_main_all_countdown_care_0_of_3_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_11_wf_author_0516"
+    },
+    {
+      "sample_id": "fixture_0517",
+      "current_version": "proposal.json",
+      "current_sha256": "7702776451e10a099724199d384eca07925d74ac27f556db3810c964372eeac9",
+      "source_image_sha256": "c1f3f30ae1a1d808ea498840fea6920ee83fa8e65405985f08e6227c5ec340d6",
+      "proposed_name": "forest_of_souls_growth_altar_purchase_popup_open_01.png",
+      "assigned_name": "forest_of_souls_growth_altar_purchase_popup_open_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_11_wf_author_0517"
+    },
+    {
+      "sample_id": "fixture_0518",
+      "current_version": "proposal.json",
+      "current_sha256": "1423c25f2fa9a86f885359e156a9de6250a738a8198313b3335dc8410bf1b033",
+      "source_image_sha256": "b3350dbee9be6b0480009ddbd6c8e395e71d740dedde1f776002c0e0c3225958",
+      "proposed_name": "growth_altar_purchase_dialog_penguin_nest_qty_1_of_50_01.png",
+      "assigned_name": "growth_altar_purchase_dialog_penguin_nest_qty_1_of_50_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_11_wf_author_0518"
+    },
+    {
+      "sample_id": "fixture_0519",
+      "current_version": "proposal.json",
+      "current_sha256": "13561d2a27af3dd1392dcff29438e257c89ffa88b98c51a9a45a9e0bc3761766",
+      "source_image_sha256": "603ec33589e8ef3481510a3bfa13046870fb07a47a9e4e81321a87468147c259",
+      "proposed_name": "growth_altar_purchase_modal_penguin_nest_50_of_50_01.png",
+      "assigned_name": "growth_altar_purchase_modal_penguin_nest_50_of_50_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_11_wf_author_0519"
+    },
+    {
+      "sample_id": "fixture_0520",
+      "current_version": "proposal.json",
+      "current_sha256": "dee54cee8279a943294aee128cf5c534037cf3565792edb6224ea71b45e16a52",
+      "source_image_sha256": "c43c90fb528881139226f6f3b97ed580c70e04dbfb61edc2d62e6c66ee813459",
+      "proposed_name": "penguin_nest_growth_complete_popup_01.png",
+      "assigned_name": "penguin_nest_growth_complete_popup_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_11_wf_author_0520"
+    },
+    {
+      "sample_id": "fixture_0521",
+      "current_version": "proposal.json",
+      "current_sha256": "a214071a39c4c73eff50e7c81dc6b28a4cc9aae15a5c21341da6c949d80d2c2c",
+      "source_image_sha256": "4ad0d722cd5938e5267591da828e580a688ff2a6a0723fc69a17c9c509282168",
+      "proposed_name": "heart_of_orbis_main_purify_ready_unselected_01.png",
+      "assigned_name": "heart_of_orbis_main_purify_ready_unselected_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_11_wf_author_0521"
+    },
+    {
+      "sample_id": "fixture_0522",
+      "current_version": "proposal.json",
+      "current_sha256": "9248d31e15a340bc64e157409ea8e2c282614e5f1b5c084cf302291eb4154d17",
+      "source_image_sha256": "9b7c13cfded19be8be11cc179c389c461a0eb1d1c10b77023b12ca6d54a6b1a8",
+      "proposed_name": "heart_of_orbis_main_purify_ready_storage_full_01.png",
+      "assigned_name": "heart_of_orbis_main_purify_ready_storage_full_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_11_wf_author_0522"
+    },
+    {
+      "sample_id": "fixture_0523",
+      "current_version": "proposal.json",
+      "current_sha256": "f70f59434ec3c5d4bf159088f5a2303f2a4427ca1673130c837c665c14177096",
+      "source_image_sha256": "972f723962bf6b711621bc6eeea4e3023e956423314f95b875e894371e2a383b",
+      "proposed_name": "heart_of_orbis_main_purify_ready_no_selection_01.png",
+      "assigned_name": "heart_of_orbis_main_purify_ready_no_selection_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_11_wf_author_0523"
+    },
+    {
+      "sample_id": "fixture_0524",
+      "current_version": "proposal.json",
+      "current_sha256": "c2361536efbe52ceb557a31af8a4931f13e54a995371e535593d0dfa65a91038",
+      "source_image_sha256": "8ec4db0ad80ed4f32c6b9851e0ee316ff3d6f09344a1042a004accd783b7e0a4",
+      "proposed_name": "heart_of_orbis_main_purify_ready_unselected_01.png",
+      "assigned_name": "heart_of_orbis_main_purify_ready_unselected_02.png",
+      "variant_adjusted": true,
+      "author_agent": "/root/batch_11_wf_author_0524"
+    },
+    {
+      "sample_id": "fixture_0525",
+      "current_version": "proposal.json",
+      "current_sha256": "7f8a9ab21eefcaf811240a52e66cc4e4472e953e984f09e4886221dc0fa13c66",
+      "source_image_sha256": "8c84a7104cdb5d7dba42fd63b95cd2adb2fb38cf1ca39fdebfeaf0172581c4ae",
+      "proposed_name": "forest_of_souls_main_all_rewards_claimable_01.png",
+      "assigned_name": "forest_of_souls_main_all_rewards_claimable_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_11_wf_author_0525"
+    },
+    {
+      "sample_id": "fixture_0526",
+      "current_version": "proposal.json",
+      "current_sha256": "23272728b686e541cfee88a89bd0c2d273681e5da0aebf7c9688f2e11a18f76d",
+      "source_image_sha256": "d2a35857204e2d3d632cdd726d0295d1d55950a4f2231a34381e5f0ec25058c1",
+      "proposed_name": "heart_of_orbis_main_purify_ready_one_stored_01.png",
+      "assigned_name": "heart_of_orbis_main_purify_ready_one_stored_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_11_wf_author_0526"
+    },
+    {
+      "sample_id": "fixture_0527",
+      "current_version": "proposal.json",
+      "current_sha256": "9749f3440fcdbc28cdf044587620b0f47a35177ec394cb864d2ece03caa7f994",
+      "source_image_sha256": "91bd9e0086cc4f85031cfb13572f93092dc01a57d49ad81bc9883bdc99d3716c",
+      "proposed_name": "heart_of_orbis_main_s_reward_one_stored_claim_disabled_01.png",
+      "assigned_name": "heart_of_orbis_main_s_reward_one_stored_claim_disabled_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_11_wf_author_0527"
+    },
+    {
+      "sample_id": "fixture_0528",
+      "current_version": "proposal.json",
+      "current_sha256": "4dfe125f7e048d2fe0f2c2171b1d077785c2551dcfee01af08d463cac3f146b3",
+      "source_image_sha256": "2145600014fbf1649da2ccb4e40f63832d7e1fcb571ed8e6303f09fcd5e6ad3d",
+      "proposed_name": "heart_of_orbis_repurify_confirm_higher_grade_reward_01.png",
+      "assigned_name": "heart_of_orbis_repurify_confirm_higher_grade_reward_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_11_wf_author_0528"
+    },
+    {
+      "sample_id": "fixture_0529",
+      "current_version": "proposal.json",
+      "current_sha256": "52ca67a6c56ea2fe16fa4f5a917fb36d5af52e55323fd60fbb9a6a738dabc364",
+      "source_image_sha256": "17dfab63e5b580470c4e93ccf99c31f38b605dae178e11f5bf192d7ad89b2341",
+      "proposed_name": "heart_of_orbis_main_purify_ready_two_stored_01.png",
+      "assigned_name": "heart_of_orbis_main_purify_ready_two_stored_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_11_wf_author_0529"
+    },
+    {
+      "sample_id": "fixture_0530",
+      "current_version": "proposal.json",
+      "current_sha256": "555076341fca0dc84341ea6e0e41b196f9e9712b6f21f755253bc72ae470e3d3",
+      "source_image_sha256": "1ec96b8f05edca282eb7e27342d001732a3f28b49fc2b3cbb3cfc1f354ab832a",
+      "proposed_name": "heart_of_orbis_main_grade_b_reward_unselected_01.png",
+      "assigned_name": "heart_of_orbis_main_grade_b_reward_unselected_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_11_wf_author_0530"
+    },
+    {
+      "sample_id": "fixture_0531",
+      "current_version": "proposal.json",
+      "current_sha256": "203be7fd07745a3056e231872850e7437178c669bf6ed902d978f950d5349a73",
+      "source_image_sha256": "63512a6b470167a806cc5b5edbce847c103d45e1ae51697a2e7ec1772ab9365d",
+      "proposed_name": "heart_of_orbis_main_rank_a_item_two_stored_01.png",
+      "assigned_name": "heart_of_orbis_main_rank_a_item_two_stored_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_11_wf_author_0531"
+    },
+    {
+      "sample_id": "fixture_0532",
+      "current_version": "proposal.json",
+      "current_sha256": "0f1327fc36579f1dafdb3203ed295034e13663011f969991e27c86da06c6da1b",
+      "source_image_sha256": "7584c3a0523d18b251f4070ec9cee19ee3cc5bdfb438670d6e65018fc15729bb",
+      "proposed_name": "heart_of_orbis_main_grade_a_storage_2_of_5_unselected_01.png",
+      "assigned_name": "heart_of_orbis_main_grade_a_storage_2_of_5_unselected_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_11_wf_author_0532"
+    },
+    {
+      "sample_id": "fixture_0533",
+      "current_version": "proposal.json",
+      "current_sha256": "d25358a34cf7d63633c79867b2bed3e80befc81ad077cdb9f76ba82c8605f98a",
+      "source_image_sha256": "b91b040fe915f8566f4a1bfa1353529983acbbf995501edb898d06bd33a5a6e9",
+      "proposed_name": "heart_of_orbis_main_purify_ready_storage_3_of_5_01.png",
+      "assigned_name": "heart_of_orbis_main_purify_ready_storage_3_of_5_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_11_wf_author_0533"
+    },
+    {
+      "sample_id": "fixture_0534",
+      "current_version": "proposal.json",
+      "current_sha256": "a15ab315841f491f612a7ebfaee7c8b990a428adfbfbe79ca3236d8bb37eb3ba",
+      "source_image_sha256": "f0c1e4397991ed124d5b12e2fe26646f63e2d3bda2533d28a0aaf61999e50c10",
+      "proposed_name": "steel_workshop_substat_select_keep_replace_01.png",
+      "assigned_name": "steel_workshop_substat_select_keep_replace_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_11_wf_author_0534"
+    },
+    {
+      "sample_id": "fixture_0535",
+      "current_version": "proposal.json",
+      "current_sha256": "7b9b4625ab9cd3d532aa795220748835b35e0924630eaf99f48633492b870f0e",
+      "source_image_sha256": "b932328ee1fe8b14da48f43fe0f21f4bd02980ab586f1b9bc7190d0e53d1d5e6",
+      "proposed_name": "secret_shop_list_covenant_bookmark_available_01.png",
+      "assigned_name": "secret_shop_list_covenant_bookmark_available_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_11_wf_author_0535"
+    },
+    {
+      "sample_id": "fixture_0536",
+      "current_version": "proposal.json",
+      "current_sha256": "3b341490fd1ce23b03d557603d520b89901dce04268e2c963166c385ef621f10",
+      "source_image_sha256": "5c19acef0a7da9c5b54da65261aa3485d848dea0fbb3b68044da7f29c1a76c41",
+      "proposed_name": "secret_shop_buy_confirm_covenant_bookmarks_01.png",
+      "assigned_name": "secret_shop_buy_confirm_covenant_bookmarks_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_11_wf_author_0536"
+    },
+    {
+      "sample_id": "fixture_0537",
+      "current_version": "proposal.json",
+      "current_sha256": "ede6c7e537e704c8a53c38bd4a0eb39f182e2715a816a2a6a50f721f81201958",
+      "source_image_sha256": "895baf49124c8d7d149801bdbf38c0e2a87709e3a57f02b27f81c97523b6208b",
+      "proposed_name": "secret_shop_list_covenant_bookmark_banner_0_of_1_01.png",
+      "assigned_name": "secret_shop_list_covenant_bookmark_banner_0_of_1_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_11_wf_author_0537"
+    },
+    {
+      "sample_id": "fixture_0538",
+      "current_version": "proposal.json",
+      "current_sha256": "b7920dad194109f4984252f0fd6bddd6f107430c2a3ffac43d225a60cc86ceca",
+      "source_image_sha256": "de549fdb9e5a8de62fbc5d9c8eea5a5bc90e374bbe0907985dcb0035609d2363",
+      "proposed_name": "secret_shop_list_covenant_bookmark_sold_out_01.png",
+      "assigned_name": "secret_shop_list_covenant_bookmark_sold_out_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_11_wf_author_0538"
+    },
+    {
+      "sample_id": "fixture_0539",
+      "current_version": "proposal.json",
+      "current_sha256": "7d8ca7da56ead72babb0d32862572307aff194e9faae83a0d12c72fa28cb9da5",
+      "source_image_sha256": "faf7190efbee34f625ae84c63041e703c4c4f8953f28f4ef5a00ea67713483fd",
+      "proposed_name": "secret_shop_list_covenant_bookmark_sold_out_01.png",
+      "assigned_name": "secret_shop_list_covenant_bookmark_sold_out_02.png",
+      "variant_adjusted": true,
+      "author_agent": "/root/batch_11_wf_author_0539"
+    },
+    {
+      "sample_id": "fixture_0540",
+      "current_version": "proposal.json",
+      "current_sha256": "7bc9e2486946261c8ef5166a8aa788802c196853070ba42bc813d1efe4d1188b",
+      "source_image_sha256": "7dbea7fef8919fce6ad0afef6529d4f7cf9f771a79fd1e83f9fd40c56794923e",
+      "proposed_name": "secret_shop_refresh_confirm_dialog_01.png",
+      "assigned_name": "secret_shop_refresh_confirm_dialog_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_11_wf_author_0540"
+    },
+    {
+      "sample_id": "fixture_0541",
+      "current_version": "proposal.json",
+      "current_sha256": "1aade6b7a43ed2120699806acef7ff3f498c10531856128d2e4759b2428c8018",
+      "source_image_sha256": "c1a1ca418f2866fa4f582056dad244c9c56dc7a0a9983d0db070f73bfd360619",
+      "proposed_name": "secret_shop_list_equip_hero_unpurchased_01.png",
+      "assigned_name": "secret_shop_list_equip_hero_unpurchased_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_11_wf_author_0541"
+    },
+    {
+      "sample_id": "fixture_0542",
+      "current_version": "proposal.json",
+      "current_sha256": "9542c0efc8d363c976b939b1f8a8051e2ffd65b80242478b5d423f485aeb0c5b",
+      "source_image_sha256": "b6a8175b64e69732502fd0ba42621fd9e87f52c2160a43d6ff521f13ee9e65c4",
+      "proposed_name": "secret_shop_item_list_mystic_medal_available_01.png",
+      "assigned_name": "secret_shop_item_list_mystic_medal_available_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_11_wf_author_0542"
+    },
+    {
+      "sample_id": "fixture_0543",
+      "current_version": "proposal.json",
+      "current_sha256": "af1bff9aeb9ede211851e1df6fbe6fb5ae46b10b7a0d17fe0012bfc031b6ab0d",
+      "source_image_sha256": "70a80cdfffb815f4030ee7d86ea53d01a6a97f1fc09d75be6fe029d852caa2b3",
+      "proposed_name": "secret_shop_buy_confirm_mystic_medal_01.png",
+      "assigned_name": "secret_shop_buy_confirm_mystic_medal_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_11_wf_author_0543"
+    },
+    {
+      "sample_id": "fixture_0544",
+      "current_version": "proposal.json",
+      "current_sha256": "33e39b706b08589ccc6e129f2177eaacffd5bd793a8e770c6afd6b628f9b6c9c",
+      "source_image_sha256": "b5ee0f2ba226d7535d71dd19310befcb8e5e94b5560f692e5e145dc78d12d908",
+      "proposed_name": "secret_shop_list_mystic_medal_sold_out_banner_01.png",
+      "assigned_name": "secret_shop_list_mystic_medal_sold_out_banner_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_11_wf_author_0544"
+    },
+    {
+      "sample_id": "fixture_0545",
+      "current_version": "proposal.json",
+      "current_sha256": "4a4981b203fc085d7b53fda7ffd5c1ce16959cc9a1c3ab6e0640cde6582cbafc",
+      "source_image_sha256": "a7d9b5699b1c96e87fca417561ced43eb8f398035569c64d4f180e94bbf4b333",
+      "proposed_name": "secret_shop_list_mystic_medals_sold_out_01.png",
+      "assigned_name": "secret_shop_list_mystic_medals_sold_out_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_11_wf_author_0545"
+    },
+    {
+      "sample_id": "fixture_0546",
+      "current_version": "proposal.json",
+      "current_sha256": "adc6a64156f94c9c1662532b542438472b931230a902fa65fef13dfb8492495e",
+      "source_image_sha256": "20b2c1617391ddfaf7b9e52cd2b2cb2078316ae27881fa7fd1d4574ea29cc2ea",
+      "proposed_name": "secret_shop_list_no_bookmark_visible_01.png",
+      "assigned_name": "secret_shop_list_no_bookmark_visible_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_11_wf_author_0546"
+    },
+    {
+      "sample_id": "fixture_0547",
+      "current_version": "proposal.json",
+      "current_sha256": "ec22a4faec7854a221cd805ee7a4f0b3394064cc43e3b3b65980998b70c06813",
+      "source_image_sha256": "1a5dc03165692d7adff8281c05b59b164bed4e804f4cef53ca24a817f5b90f8e",
+      "proposed_name": "secret_shop_list_covenant_bookmark_available_01.png",
+      "assigned_name": "secret_shop_list_covenant_bookmark_available_02.png",
+      "variant_adjusted": true,
+      "author_agent": "/root/batch_11_wf_author_0547"
+    },
+    {
+      "sample_id": "fixture_0548",
+      "current_version": "proposal.json",
+      "current_sha256": "f6ced366409ae3feb51ea528c6329dbfd58aabf367c39d7d3f6cac359220b675",
+      "source_image_sha256": "60c71d41b5e04ea4e7e956c98274521d234484ca61c2d0dbed2895e9f02d039e",
+      "proposed_name": "secret_shop_purchase_confirm_covenant_bookmarks_01.png",
+      "assigned_name": "secret_shop_purchase_confirm_covenant_bookmarks_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_11_wf_author_0548"
+    },
+    {
+      "sample_id": "fixture_0549",
+      "current_version": "proposal.json",
+      "current_sha256": "5c22a14c3c07d334dde61e636a84616655756e10fbaabdb623f71e8b50c5574d",
+      "source_image_sha256": "d0f845776eea2e03584b27dee3b29b377e5e0feb843caa8e3fc2ffcbf09c2f33",
+      "proposed_name": "secret_shop_list_covenant_bookmark_banner_sold_out_01.png",
+      "assigned_name": "secret_shop_list_covenant_bookmark_banner_sold_out_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_11_wf_author_0549"
+    },
+    {
+      "sample_id": "fixture_0550",
+      "current_version": "proposal.json",
+      "current_sha256": "0086102f18998a6bf1ecb9876fa91e6940d8324541c7b00e91c73354ad184e3e",
+      "source_image_sha256": "916d1e59a1f0af4ec7cc6123fcd171ecb0836690d4d21e9eb97fc1765775eb19",
+      "proposed_name": "secret_shop_refresh_confirm_dialog_01.png",
+      "assigned_name": "secret_shop_refresh_confirm_dialog_02.png",
+      "variant_adjusted": true,
+      "author_agent": "/root/batch_11_wf_author_0550"
+    }
+  ]
+}

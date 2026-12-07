@@ -1,0 +1,12 @@
+{
+  "sample_id": "fixture_0292",
+  "reviewer_agent": "/root/author_0291",
+  "source_image_sha256": "6402d49d4f0aea7a7d3f3d3c4f2312afeefec4c277bb7e028346820f477d2371",
+  "proposal_sha256": "2782663682155bb71c53a64c5beed733b1075af0896105e94b0b4979c2ee8301",
+  "independent_observation_path": "batches/batch_06/reviews/observation_root_author_0291_fixture_0292.json",
+  "independent_observation_sha256": "8207f9dba3dc861a73cd57097b4d60d63914291a0528e7dcdd6157a938b1d98c",
+  "decision": "accept",
+  "differences": [],
+  "review": "独立观察后核对，页面、书签与奖牌状态、数量和价格均与画面一致；名称表达当前显示状态，不表示购买已经发生。",
+  "status": "内容可接受，待批次验收"
+}

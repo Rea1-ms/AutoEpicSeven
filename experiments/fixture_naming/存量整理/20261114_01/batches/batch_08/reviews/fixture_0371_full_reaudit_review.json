@@ -1,0 +1,20 @@
+{
+  "fixture": "fixture_0371",
+  "reviewer": "/root/batch08_reaudit_0371",
+  "author": "/root/author_0371",
+  "original_peer_reviewer": "/root/author_0375",
+  "reviewed_at_utc": "2026-11-16T18:49:24.6816010Z",
+  "image_sha256": "b9fc33bbf3fe8a6de36498336f25e06895452cf4010db3b4198d88ad2ec032bc",
+  "observation_file": "fixture_0371_full_reaudit_observation.json",
+  "observation_sha256": "dacaf4c01f3d760de6fd04e2c9ef3d5db7345c840c4c077939a0d7a332c735d4",
+  "proposal_file": "batches/batch_08/workers/fixture_0371/proposal.json",
+  "proposal_sha256": "384a23e04aa097aa3b68ecb6199c2de407536cfc3b262fbdc1f5640416fd9324",
+  "copied_image_sha256": "b9fc33bbf3fe8a6de36498336f25e06895452cf4010db3b4198d88ad2ec032bc",
+  "annotation_sha256": "384a23e04aa097aa3b68ecb6199c2de407536cfc3b262fbdc1f5640416fd9324",
+  "result": "needs_revision",
+  "findings": [
+    "名称、角色名称、等级、技能提示、生命值及图文副本校验与画面一致。",
+    "画面显示交叉武器图标和 3/3，未见明确文字说明它是战斗波次；稿件直接称作战斗波次缺少单帧正面依据，建议改为图标旁显示 3/3。"
+  ],
+  "note": "先保存独立观察再读取稿件；本人不同于作者及原互审者。"
+}

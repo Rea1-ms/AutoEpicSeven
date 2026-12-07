@@ -1,0 +1,16 @@
+{
+  "sample_id": "fixture_0055",
+  "reviewer_agent": "/root/review_0051",
+  "reviewed_proposal_path": "batches/batch_02/workers/fixture_0055/revision_01.json",
+  "reviewed_proposal_sha256": "d668fcb54a65a4a974013b9cf293f84c6eec9ad0de39d1da29e2a5e1a81e5a9f",
+  "source_sha256": "c5b913e5a7b99ff4fd4fa74c8a7a6ff3fb2685995e0d6821708ae31c4fc9c54d",
+  "independent_observations_path": "batches/batch_02/reviews/review_0051_0055_root_review_0051/independent_observations.json",
+  "reviewer_independence": "未参与任一版本写作或修订；先看图并保存独立观察",
+  "issues": [
+    "选项原文为“收殓遗骸。”，稿件误写为“收捡遗骸。”。",
+    "生命降低25%的对象为所有英雄，建议明确并区分选项说明与已发生结果。"
+  ],
+  "decision": "revise",
+  "proposal_format_valid": false,
+  "scope": "内容互审，尚非最终验收"
+}

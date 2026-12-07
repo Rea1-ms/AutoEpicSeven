@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0166",
+  "batch_id": "batch_04",
+  "proposed_name": "comet_temple_outer_map_first_battle_node_01.png",
+  "final_assigned_name": "comet_temple_outer_map_first_battle_node_01.png",
+  "variant_adjusted": false,
+  "description_zh": "彗星神殿：外围区域分支节点地图，左侧高亮且带向下箭头指示的交叉剑节点可见，右侧其余交叉剑、问号与篝火节点均呈暗淡状态。",
+  "visible_facts": [
+    "顶部左侧显示返回箭头、标题“彗星神殿：外围区域”及问号图标。",
+    "顶部右侧显示多组图标与数值，包括 2、21、30、3/3、10/10 以及背包图标。",
+    "画面中央为虚线连接的分支节点地图，最左侧有单个高亮的交叉剑图标节点，其上方带有一个向下的白色三角箭头。",
+    "最左侧节点右侧的多列分支节点包含交叉剑、问号和篝火图标，均呈暗淡未高亮状态。",
+    "底部左侧有一个无文字标签的圆形数字“1”图标。",
+    "底部面板显示“战利品”下方为“-”，“英雄”下方为“3”。"
+  ],
+  "uncertain": [
+    "画面未显示所属玩法或模式名称，无法仅凭单帧确认“彗星神殿：外围区域”对应的具体玩法前缀。",
+    "无法仅凭此单帧确定左侧高亮交叉剑节点是否已被选中或处于等待进入状态。",
+    "底部左侧无文字标签的圆形数字“1”的具体语义无法仅凭单帧确认。",
+    "地图中的问号节点、篝火节点以及顶部部分资源图标的具体业务含义无法仅凭单帧确认。"
+  ],
+  "confidence": "medium",
+  "source_image_sha256": "cd4cf973e51516868352d48a5f4b5c2a560d519e15b9c904c675c203585a4212",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\map\\MuMu-20260922-081413-154.png"
+  ],
+  "current_draft_path": "batches/batch_04/workers/fixture_0166/revision_02.json",
+  "current_draft_sha256": "c08e7d60e129e3e82ab542a4f88e758646e04da95df0a86e4363a703128784a4"
+}

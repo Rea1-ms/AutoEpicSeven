@@ -1,0 +1,16 @@
+{
+  "sample_id": "fixture_0380",
+  "proposed_name": "unknown_scene_red_curtain_center_slit_01.png",
+  "description_zh": "深色背景中央有带金色装饰的红色幕布，幕布中间有一道窄缝。",
+  "visible_facts": [
+    "画面中央为带金色装饰的红色幕布，中间有一道深色窄缝。",
+    "背景为深蓝至黑色，右上方可见两个灰色图标及竖线。"
+  ],
+  "uncertain": [
+    "所属业务及页面未知。",
+    "幕布前后的画面变化与右上图标的具体作用无法从单帧确认。"
+  ],
+  "confidence": 0.9,
+  "author_agent": "/root/author_0380",
+  "source_image_sha256": "d44d30de80a9edda354fb3a37225e8699a29477c0ec4f2fa35c3663fc079e63c"
+}

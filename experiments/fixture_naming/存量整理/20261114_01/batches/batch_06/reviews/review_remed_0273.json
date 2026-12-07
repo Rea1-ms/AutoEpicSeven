@@ -1,0 +1,27 @@
+{
+  "sample_id": "fixture_0273",
+  "reviewer_agent": "/root/batch_06_remed_rev_0273",
+  "reviewer": "/root/batch_06_remed_rev_0273",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T00:40:11Z",
+  "observation_path": "observation_remed_0273.json",
+  "observation_sha256": "bbb798232fe698513896ea256be0a09da3a174d7c21163fd3e465ab7bb190971",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_02.json",
+  "reviewed_proposal_sha256": "5e20b66f23b3074abad4b85f58d8dee55129aaa703f31ac423c4d405c7f216e1",
+  "proposal_sha256": "5e20b66f23b3074abad4b85f58d8dee55129aaa703f31ac423c4d405c7f216e1",
+  "source_image_sha256": "0b4ec2e520b9e1fc2a83a87daeb1c64a0b2ef89d67a3d35f94eb5da112cf7025",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "已核对 observation_remed_0273.json，其中 observation、visible_facts、uncertain 与盲看阶段输出逐字一致，source_image_sha256 与 revision_02.json 一致（0b4ec2e520b9e1fc2a83a87daeb1c64a0b2ef89d67a3d35f94eb5da112cf7025）。",
+    "业务与页面：proposed_name（event_collect_carrots_acquisition_rules_popup_01.png）与 description_zh 准确对应“活动 -> 一起收集胡萝卜”页面上的“活动规则（胡萝卜获得规则）”弹窗。",
+    "文件名关键状态：文件名准确体现活动主题与规则弹窗核心状态，未臆测被遮罩压暗的背景卡片领取状态或未清晰可见的统计数值。",
+    "文件及标注对应：sample_id、source_image_sha256、文件名与中文描述相互对应，正文四条规则数值与底部“点击关闭”+向下箭头均与画面相符。",
+    "事实边界：visible_facts 第一条将画面中实际显示的“【胡萝卜获得规则】”误写为“[胡萝卜]获得规则”，括号类型与括起范围均与原图不符。"
+  ],
+  "issues": [
+    "[事实边界] visible_facts[0] 中引号内文本““[胡萝卜]获得规则””与图片实际显示不符，原图正文小标题为全称加六角括号的“【胡萝卜获得规则】”。"
+  ],
+  "suggested_changes": "将 visible_facts[0] 中的“正文标题为“[胡萝卜]获得规则””修正为“正文标题为“【胡萝卜获得规则】””，其余字段（包括 proposed_name、description_zh 及其他 visible_facts）保持不变。"
+}

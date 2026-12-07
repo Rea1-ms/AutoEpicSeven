@@ -1,0 +1,1087 @@
+{
+  "created_utc": "2026-11-17T03:34:26.042Z",
+  "auditor": "/root/audit_affected_author_scope",
+  "scope": "本轮发现内容和事实边界问题的已知编号；静态文件审计，不看图",
+  "records": [
+    {
+      "problem_fixture": "fixture_0020",
+      "batch": 1,
+      "original_author_recorded": "/root/batch01_complete/author_e",
+      "original_file": "batches/batch_01/workers/fixture_0020/proposal.json",
+      "original_sha256": "b949577fd92160f6844b979015a486358038fcf1253e53b749d8ed1e7494ea7c",
+      "same_author_original_proposals": [
+        {
+          "fixture": "fixture_0010",
+          "original_file": "batches/batch_01/workers/fixture_0010/proposal.json",
+          "original_sha256": "7714cb7bc85d9be9811d55fef38dd4377227d0c62da94df2089a103b9e5ace78",
+          "review_file_candidates": [
+            {
+              "file": "batches/batch_01/reviews/observation_fixture_0010.txt",
+              "sha256": "837ded3c741eee12708ccc41f92eb3de85b018270376b7fdb78bd55452080a68"
+            },
+            {
+              "file": "batches/batch_01/reviews/review_d_fixture_0010.json",
+              "sha256": "96bde86fe41b60eb010ba7bba72e1a57b029078edd48e3092925218b975250fc"
+            }
+          ],
+          "review_status": "文件仅为候选；未验证当前稿、身份及观察次序"
+        },
+        {
+          "fixture": "fixture_0015",
+          "original_file": "batches/batch_01/workers/fixture_0015/proposal.json",
+          "original_sha256": "11514eb0065ecbcf242bb21c0c3cb0024002443d223680c881ac5e16f27e3f63",
+          "review_file_candidates": [
+            {
+              "file": "batches/batch_01/reviews/observation_fixture_0015.txt",
+              "sha256": "7d977a2dce47a0bf8847d039eb05119f4fefbabb1b5d3e608e2cb6278904b20f"
+            },
+            {
+              "file": "batches/batch_01/reviews/review_d_fixture_0015.json",
+              "sha256": "5be5b523d70f89ba89387141e31003cb446c4d7fd1e1698c8dbf0965888c0a1c"
+            }
+          ],
+          "review_status": "文件仅为候选；未验证当前稿、身份及观察次序"
+        },
+        {
+          "fixture": "fixture_0020",
+          "original_file": "batches/batch_01/workers/fixture_0020/proposal.json",
+          "original_sha256": "b949577fd92160f6844b979015a486358038fcf1253e53b749d8ed1e7494ea7c",
+          "review_file_candidates": [
+            {
+              "file": "batches/batch_01/reviews/fixture_0020_cross_wave_observation.json",
+              "sha256": "38aef0353bf284f1cce7c8cde1938abcc49d0a52647c2e8d987924ad9dfbee3f"
+            },
+            {
+              "file": "batches/batch_01/reviews/fixture_0020_cross_wave_review.json",
+              "sha256": "0316293a16f30aeaef20047fc1f543ebeebec97b8789c3488f180d0dc78c439f"
+            },
+            {
+              "file": "batches/batch_01/reviews/fixture_0020_cross_wave_revision_review.json",
+              "sha256": "e17140a7e2e599bc66fb1725f353abf128122474505953ffdce392bc0d4ceb53"
+            },
+            {
+              "file": "batches/batch_01/reviews/observation_fixture_0020.txt",
+              "sha256": "504426102b088f3f558e331ec2c2a452bd30e4d6011f3d895f1fed15a1674693"
+            },
+            {
+              "file": "batches/batch_01/reviews/review_d_fixture_0020.json",
+              "sha256": "e0b95cf096cd62b7077359a6f24a0f614b5e624a17cb04dfa41891c666871258"
+            }
+          ],
+          "review_status": "文件仅为候选；未验证当前稿、身份及观察次序"
+        },
+        {
+          "fixture": "fixture_0025",
+          "original_file": "batches/batch_01/workers/fixture_0025/proposal.json",
+          "original_sha256": "90994af79c5897ab95d0cd344d99c3f2c3c9366a29fc9f3cb20a86b605af2e0e",
+          "review_file_candidates": [
+            {
+              "file": "batches/batch_01/reviews/observation_fixture_0025.txt",
+              "sha256": "92e38b26c5b115c19780a2e25bee2d0ee8ff1168d61eaa87f155e64b842c2264"
+            },
+            {
+              "file": "batches/batch_01/reviews/review_d_fixture_0025.json",
+              "sha256": "2745e155eeff4cac5858e6b1730be424ab30938c067e7afcb2beb3b8d58e56e4"
+            }
+          ],
+          "review_status": "文件仅为候选；未验证当前稿、身份及观察次序"
+        },
+        {
+          "fixture": "fixture_0030",
+          "original_file": "batches/batch_01/workers/fixture_0030/proposal.json",
+          "original_sha256": "fb6d1fdc0985924f3b4cd1e9fbe137b6d04dad3efc10ac22549f94e0e7a64bc7",
+          "review_file_candidates": [
+            {
+              "file": "batches/batch_01/reviews/observation_fixture_0030.txt",
+              "sha256": "6746265f2071e36c97857f747fcf2c3ce6cc0228b0d2a283bbd451ca66384503"
+            },
+            {
+              "file": "batches/batch_01/reviews/review_d_fixture_0030.json",
+              "sha256": "f76747d7e266b407a57306d80a48035447d460b891d4c7008b018f1ae84c7485"
+            }
+          ],
+          "review_status": "文件仅为候选；未验证当前稿、身份及观察次序"
+        },
+        {
+          "fixture": "fixture_0035",
+          "original_file": "batches/batch_01/workers/fixture_0035/proposal.json",
+          "original_sha256": "993c657017387886f73c6d5fc78c5f32188f4556bab31348564127904c4580aa",
+          "review_file_candidates": [
+            {
+              "file": "batches/batch_01/reviews/observation_fixture_0035.txt",
+              "sha256": "289f9f387acc3d90869e30cc10ffc8f0778cb905b4179d034985ec46d4045551"
+            },
+            {
+              "file": "batches/batch_01/reviews/review_d_fixture_0035.json",
+              "sha256": "c02589ff9bfc94e658bf69c1962c3c05447f0c4f9246bff2335404a74de1a0e6"
+            }
+          ],
+          "review_status": "文件仅为候选；未验证当前稿、身份及观察次序"
+        },
+        {
+          "fixture": "fixture_0040",
+          "original_file": "batches/batch_01/workers/fixture_0040/proposal.json",
+          "original_sha256": "405d397082243a2d384b39a9558e799b02af4a07fe3289fd2670375c12ba88ed",
+          "review_file_candidates": [
+            {
+              "file": "batches/batch_01/reviews/observation_fixture_0040.txt",
+              "sha256": "caa4a61e9485128bd74feed00c819d8a613a77319cda1844ad5326f153d43e69"
+            },
+            {
+              "file": "batches/batch_01/reviews/review_d_fixture_0040.json",
+              "sha256": "a9cbce6859a58ec21cd24c90cae70d4bc90295f3582d5a08f0fdf0cbb79ed348"
+            }
+          ],
+          "review_status": "文件仅为候选；未验证当前稿、身份及观察次序"
+        },
+        {
+          "fixture": "fixture_0045",
+          "original_file": "batches/batch_01/workers/fixture_0045/proposal.json",
+          "original_sha256": "b095e144f57ad59eaafbffea691aaf190a8bbf2956f15ca7c167ee1d1c26c6b6",
+          "review_file_candidates": [
+            {
+              "file": "batches/batch_01/reviews/observation_fixture_0045.txt",
+              "sha256": "cf230ec75fb2e442c4b323749b52820c559ffea69170c4daeaa1e1c8e81eae74"
+            },
+            {
+              "file": "batches/batch_01/reviews/review_d_fixture_0045.json",
+              "sha256": "dcdc3b4cf83aa41a42f68b3ab53ead7bbcdbb932baa382bc48dc397e04e73852"
+            }
+          ],
+          "review_status": "文件仅为候选；未验证当前稿、身份及观察次序"
+        },
+        {
+          "fixture": "fixture_0050",
+          "original_file": "batches/batch_01/workers/fixture_0050/proposal.json",
+          "original_sha256": "77aae07bcececcb52e30a912bb5e20c0cbaceb39eda53b0e34435288f1db36c5",
+          "review_file_candidates": [
+            {
+              "file": "batches/batch_01/reviews/observation_fixture_0050.txt",
+              "sha256": "bdd1ae9767da0f8e1bfa1609365a6ce7f579f2bbcf1fbb159400a23e53933651"
+            },
+            {
+              "file": "batches/batch_01/reviews/review_d_fixture_0050.json",
+              "sha256": "27d064c88d07c2fb999e46c77afdcd09212adec1a5ba130b1731145f3d366b26"
+            }
+          ],
+          "review_status": "文件仅为候选；未验证当前稿、身份及观察次序"
+        }
+      ],
+      "limitation": "按原稿字段匹配，不能证明真实身份或排除字段遗漏的其他稿"
+    },
+    {
+      "problem_fixture": "fixture_0108",
+      "batch": 3,
+      "original_author_recorded": "/root/author_0106",
+      "original_file": "batches/batch_03/workers/fixture_0108/proposal.json",
+      "original_sha256": "a2a44dfdfd3891c0d6c0f1cbe849c93864dc467dc67f304571dbe020a1a9b918",
+      "same_author_original_proposals": [
+        {
+          "fixture": "fixture_0106",
+          "original_file": "batches/batch_03/workers/fixture_0106/proposal.json",
+          "original_sha256": "967593ae1012be9f447f9bf95c7dc00b21ecc4f79253824efe995f3eb9031853",
+          "review_file_candidates": [
+            {
+              "file": "batches/batch_03/reviews/review_root_review_0106_fixture_0106.json",
+              "sha256": "77a22048404085318decd942b08a6bef204c2391ab23f22c559298da3f64e35b"
+            }
+          ],
+          "review_status": "文件仅为候选；未验证当前稿、身份及观察次序"
+        },
+        {
+          "fixture": "fixture_0107",
+          "original_file": "batches/batch_03/workers/fixture_0107/proposal.json",
+          "original_sha256": "8bd8894dc861d4ff055a7b107d9bf7f38b2be022126f657b5875997ada9631e7",
+          "review_file_candidates": [
+            {
+              "file": "batches/batch_03/reviews/review_root_review_0106_fixture_0107.json",
+              "sha256": "b1453b4f3222d040ce5b1f05712ba79cf9d90795ce55739054e0e6d6b2de0e61"
+            }
+          ],
+          "review_status": "文件仅为候选；未验证当前稿、身份及观察次序"
+        },
+        {
+          "fixture": "fixture_0108",
+          "original_file": "batches/batch_03/workers/fixture_0108/proposal.json",
+          "original_sha256": "a2a44dfdfd3891c0d6c0f1cbe849c93864dc467dc67f304571dbe020a1a9b918",
+          "review_file_candidates": [
+            {
+              "file": "batches/batch_03/reviews/fixture_0108_cross_issue_observation.json",
+              "sha256": "5b88ce74262c34b70588c7d4fc6e7bcb322223bcffc305fb3d0025491975f186"
+            },
+            {
+              "file": "batches/batch_03/reviews/fixture_0108_cross_issue_review.json",
+              "sha256": "01f6eabbf992afe1d856ad48ccfa1d30cd49f1b93d288500e85e1a86d8ae3472"
+            },
+            {
+              "file": "batches/batch_03/reviews/fixture_0108_cross_issue_revision_review.json",
+              "sha256": "7acd47b3fb7be95f903c4193e73ae1f1fad4ac9d79fa4f4717975620dc05c5b6"
+            },
+            {
+              "file": "batches/batch_03/reviews/review_root_review_0106_fixture_0108.json",
+              "sha256": "04c4b5b10b218d442e6ed098e159c385a32f11a4e3984d283ca8723307cbde66"
+            },
+            {
+              "file": "batches/batch_03/reviews/review_root_review_0106_fixture_0108_revision_01.json",
+              "sha256": "f39b1dd2e77e06689a6d356aa81333021c35d7d86b151200d8e64e516bf545c4"
+            }
+          ],
+          "review_status": "文件仅为候选；未验证当前稿、身份及观察次序"
+        },
+        {
+          "fixture": "fixture_0109",
+          "original_file": "batches/batch_03/workers/fixture_0109/proposal.json",
+          "original_sha256": "912755c8495f41e26b47b8b5ce36fede92912aa5facf996b88f58473ee656719",
+          "review_file_candidates": [
+            {
+              "file": "batches/batch_03/reviews/review_root_review_0106_fixture_0109.json",
+              "sha256": "5486a08e51a8834c48b5da5cbc1a18a8699314690cac879a9fab16a5aa5eeca8"
+            }
+          ],
+          "review_status": "文件仅为候选；未验证当前稿、身份及观察次序"
+        },
+        {
+          "fixture": "fixture_0110",
+          "original_file": "batches/batch_03/workers/fixture_0110/proposal.json",
+          "original_sha256": "9f804a620d0296764e2ea055ffc2155aa7457cebd21da35611dfc9bc2cbdac70",
+          "review_file_candidates": [
+            {
+              "file": "batches/batch_03/reviews/review_root_review_0106_fixture_0110.json",
+              "sha256": "b9522e94dbb448d1e27fe443f6d4aa927222722b827d2660deb363e06d7b4b3a"
+            },
+            {
+              "file": "batches/batch_03/reviews/review_root_review_0106_fixture_0110_revision_01.json",
+              "sha256": "9ea37a2fd9c0d32830338b3e1a64dde1c463970c8f560de6e92c088a9398980f"
+            }
+          ],
+          "review_status": "文件仅为候选；未验证当前稿、身份及观察次序"
+        }
+      ],
+      "limitation": "按原稿字段匹配，不能证明真实身份或排除字段遗漏的其他稿"
+    },
+    {
+      "problem_fixture": "fixture_0186",
+      "batch": 4,
+      "original_author_recorded": null,
+      "original_file": "batches/batch_04/workers/fixture_0186/proposal.json",
+      "original_sha256": "902e105dbb9c6304887685d4206226ae5693f689103594428355e57070a9fb75",
+      "same_author_original_proposals": [],
+      "limitation": "原稿未记录作者，不能推测作者及其他作品"
+    },
+    {
+      "problem_fixture": "fixture_0187",
+      "batch": 4,
+      "original_author_recorded": null,
+      "original_file": "batches/batch_04/workers/fixture_0187/proposal.json",
+      "original_sha256": "f26a12abf4c7998c306825711ac0e84350240c09bab51c3884b430e1d139248a",
+      "same_author_original_proposals": [],
+      "limitation": "原稿未记录作者，不能推测作者及其他作品"
+    },
+    {
+      "problem_fixture": "fixture_0188",
+      "batch": 4,
+      "original_author_recorded": null,
+      "original_file": "batches/batch_04/workers/fixture_0188/proposal.json",
+      "original_sha256": "6b8f69d1fccac62f33a0f6a4ba42ad7856eceec71a4a8ad9057f1fb8083bbe65",
+      "same_author_original_proposals": [],
+      "limitation": "原稿未记录作者，不能推测作者及其他作品"
+    },
+    {
+      "problem_fixture": "fixture_0189",
+      "batch": 4,
+      "original_author_recorded": null,
+      "original_file": "batches/batch_04/workers/fixture_0189/proposal.json",
+      "original_sha256": "d2bd3f589b4a15c1bb2c3902e31a29777c8ff752ae6a4588f17a6af2778a2bff",
+      "same_author_original_proposals": [],
+      "limitation": "原稿未记录作者，不能推测作者及其他作品"
+    },
+    {
+      "problem_fixture": "fixture_0213",
+      "batch": 5,
+      "original_author_recorded": null,
+      "original_file": "batches/batch_05/workers/fixture_0213/proposal.json",
+      "original_sha256": "32dba16fc9770e2a9981367e3329f3fc8b369ccf2712ce91d37435ddafcfa7bb",
+      "same_author_original_proposals": [],
+      "limitation": "原稿未记录作者，不能推测作者及其他作品"
+    },
+    {
+      "problem_fixture": "fixture_0284",
+      "batch": 6,
+      "original_author_recorded": "/root/author_0284",
+      "original_file": "batches/batch_06/workers/fixture_0284/proposal.json",
+      "original_sha256": "e2657c6a245149bea9e69eed733029cffec24439d227ce18e3c6a6a047370c76",
+      "same_author_original_proposals": [
+        {
+          "fixture": "fixture_0284",
+          "original_file": "batches/batch_06/workers/fixture_0284/proposal.json",
+          "original_sha256": "e2657c6a245149bea9e69eed733029cffec24439d227ce18e3c6a6a047370c76",
+          "review_file_candidates": [
+            {
+              "file": "batches/batch_06/reviews/fixture_0284_cross_wave_observation.json",
+              "sha256": "b6d585919bd19645fa849fc120f13efd340a3c2944072fcb498feebc35db1049"
+            },
+            {
+              "file": "batches/batch_06/reviews/fixture_0284_cross_wave_review.json",
+              "sha256": "35a3b70291c8cb16ee25b6e3f91a42ddeb203ac935016ad8306511e66b31a461"
+            },
+            {
+              "file": "batches/batch_06/reviews/fixture_0284_cross_wave_revision_review.json",
+              "sha256": "4c2fa037a2ce34f3aef80e58345ce156aa0fa34f394924fcc4c08217dcba6ce1"
+            },
+            {
+              "file": "batches/batch_06/reviews/observation_root_author_0283_fixture_0284.json",
+              "sha256": "29f83174111541de83df41b6c754243f9b86ea113844b36514a2f89c13e498bb"
+            },
+            {
+              "file": "batches/batch_06/reviews/review_root_author_0283_fixture_0284.json",
+              "sha256": "81dcb98cbaf38ee124ee7fc418a4407ddb544b17e61a99bc46f76923f5cfba39"
+            },
+            {
+              "file": "batches/batch_06/reviews/review_root_author_0283_fixture_0284_revision_01.json",
+              "sha256": "25c9fdf6cfeb67acb8240529dfd2a069708a4faa23c07703e569e263ade444a3"
+            }
+          ],
+          "review_status": "文件仅为候选；未验证当前稿、身份及观察次序"
+        }
+      ],
+      "limitation": "按原稿字段匹配，不能证明真实身份或排除字段遗漏的其他稿"
+    },
+    {
+      "problem_fixture": "fixture_0290",
+      "batch": 6,
+      "original_author_recorded": "/root/author_0290",
+      "original_file": "batches/batch_06/workers/fixture_0290/proposal.json",
+      "original_sha256": "6ad80e371c6ce873f8dba947761eb95878afb76750ce583f7454d5e91d0455aa",
+      "same_author_original_proposals": [
+        {
+          "fixture": "fixture_0290",
+          "original_file": "batches/batch_06/workers/fixture_0290/proposal.json",
+          "original_sha256": "6ad80e371c6ce873f8dba947761eb95878afb76750ce583f7454d5e91d0455aa",
+          "review_file_candidates": [
+            {
+              "file": "batches/batch_06/reviews/fixture_0290_cross_issue_observation.json",
+              "sha256": "8a6bec6d040bc23f09743672a9860604af0c7c2a021a3c56b5645e981be1982f"
+            },
+            {
+              "file": "batches/batch_06/reviews/fixture_0290_cross_issue_review.json",
+              "sha256": "c89c785fec36e33573aeb43443bbec5fdeb927f5a2c9404f8261ba678dc2cc27"
+            },
+            {
+              "file": "batches/batch_06/reviews/fixture_0290_cross_issue_revision_review.json",
+              "sha256": "cd831ebceefe5bf1a9d33c0ae002d8952ca3bac7c0a756a153d8dbfb443d54a3"
+            },
+            {
+              "file": "batches/batch_06/reviews/observation_root_author_0289_fixture_0290.json",
+              "sha256": "eaf77055435a49f535d91589471ead400f75363abff18ecc1d35fdec0c38cc25"
+            },
+            {
+              "file": "batches/batch_06/reviews/review_root_author_0289_fixture_0290.json",
+              "sha256": "4dcabdad83bcb959ea5235beefeaaec76a43fb68bd7abcd1ad9bc71e43cc512c"
+            },
+            {
+              "file": "batches/batch_06/reviews/review_root_author_0289_fixture_0290_revision_01.json",
+              "sha256": "974b2d5e2be4479c9c1a5c591477687378d9abe37be627cb41c896629f981e6b"
+            }
+          ],
+          "review_status": "文件仅为候选；未验证当前稿、身份及观察次序"
+        }
+      ],
+      "limitation": "按原稿字段匹配，不能证明真实身份或排除字段遗漏的其他稿"
+    },
+    {
+      "problem_fixture": "fixture_0299",
+      "batch": 6,
+      "original_author_recorded": "/root/author_0299",
+      "original_file": "batches/batch_06/workers/fixture_0299/proposal.json",
+      "original_sha256": "eb77d152a016891e09ddefdd88e720ce9865a7cf0e9d0a824e517313fab731ee",
+      "same_author_original_proposals": [
+        {
+          "fixture": "fixture_0299",
+          "original_file": "batches/batch_06/workers/fixture_0299/proposal.json",
+          "original_sha256": "eb77d152a016891e09ddefdd88e720ce9865a7cf0e9d0a824e517313fab731ee",
+          "review_file_candidates": [
+            {
+              "file": "batches/batch_06/reviews/fixture_0299_cross_issue_observation.json",
+              "sha256": "37696324a2c395b96e34df972d9e2c73ee0f8b6d8861233b35586f4ec0e2d731"
+            },
+            {
+              "file": "batches/batch_06/reviews/fixture_0299_cross_issue_review.json",
+              "sha256": "05727d96e1e93ad9cf7a8d72c2d09da786413d808ff590ed73893eacb90de9dd"
+            },
+            {
+              "file": "batches/batch_06/reviews/fixture_0299_cross_issue_revision_review.json",
+              "sha256": "205035499957696242eb03d2a076c0f976621e33e87989a819d04d29838a947e"
+            },
+            {
+              "file": "batches/batch_06/reviews/observation_root_author_0298_fixture_0299.json",
+              "sha256": "1e01afe78411e6d1f1165a8cf7f6d295c5799abe1e4c3763f3201d0d1da41d06"
+            },
+            {
+              "file": "batches/batch_06/reviews/review_root_author_0298_fixture_0299.json",
+              "sha256": "00d337e0ebebf23f32daed692cec5529c60b839250ae3d73d1f0e9ac6babf4a2"
+            },
+            {
+              "file": "batches/batch_06/reviews/review_root_author_0298_fixture_0299_revision_01.json",
+              "sha256": "bbca9b7742c1b3523194954e9bc5f33d064c29e43b82c53fb900e9f8099094e0"
+            }
+          ],
+          "review_status": "文件仅为候选；未验证当前稿、身份及观察次序"
+        }
+      ],
+      "limitation": "按原稿字段匹配，不能证明真实身份或排除字段遗漏的其他稿"
+    },
+    {
+      "problem_fixture": "fixture_0305",
+      "batch": 7,
+      "original_author_recorded": "/root/author_0305",
+      "original_file": "batches/batch_07/workers/fixture_0305/proposal.json",
+      "original_sha256": "47dac8332b400fd0c3a748c97c86a0e37e2caf812a0e39b6757f8c1f4a385d34",
+      "same_author_original_proposals": [
+        {
+          "fixture": "fixture_0305",
+          "original_file": "batches/batch_07/workers/fixture_0305/proposal.json",
+          "original_sha256": "47dac8332b400fd0c3a748c97c86a0e37e2caf812a0e39b6757f8c1f4a385d34",
+          "review_file_candidates": [
+            {
+              "file": "batches/batch_07/reviews/fixture_0304_reviews_fixture_0305.json",
+              "sha256": "1a8d7bac816805aa64119e06aab7fca3d6953422e4c83f1f66e6e46963b2f057"
+            },
+            {
+              "file": "batches/batch_07/reviews/fixture_0305_annotation_review.json",
+              "sha256": "805e3f24b7460597b6222cc596e5704762d5c99ab45cd570c9de7dbb7440e204"
+            },
+            {
+              "file": "batches/batch_07/reviews/fixture_0305_annotation_revision_02_review.json",
+              "sha256": "eb49f1b91efb1448abf82da819cde889dbb7541f5535ded14ffaf1a114f2e8b8"
+            },
+            {
+              "file": "batches/batch_07/reviews/fixture_0305_by_author_0304_cross_revision_review.json",
+              "sha256": "7a4c7e3eef023982a3500c71b25c07f61a5aa9e6752c9973fd6e8ef396aca281"
+            },
+            {
+              "file": "batches/batch_07/reviews/fixture_0305_cross_issue_observation.json",
+              "sha256": "115552e6de32e7d5e0066edb5a66fa241e376ca52ca8d44a5d5c25d957bade6e"
+            },
+            {
+              "file": "batches/batch_07/reviews/fixture_0305_cross_issue_review.json",
+              "sha256": "60141b50723edf9849fa15f9969b51768f7afec458252bd7829e76712e57f446"
+            },
+            {
+              "file": "batches/batch_07/reviews/fixture_0305_cross_issue_revision_review.json",
+              "sha256": "0ca488c681ff5c0e341c1911053ac74a0def2541e4fd4eeee97ccb570036470e"
+            },
+            {
+              "file": "batches/batch_07/reviews/fixture_0305_independent_observation.json",
+              "sha256": "bcf298060d7637474e50f758d024170d7816595b74dba24212ce76be7a7c5063"
+            },
+            {
+              "file": "batches/batch_07/reviews/fixture_0305_independent_review.json",
+              "sha256": "29c2c800bd2d8c56150ae041722406fc3a407cd2be74448cd81dfa883e5d8be9"
+            },
+            {
+              "file": "batches/batch_07/reviews/independent_observation_root_author_0304_fixture_0305.json",
+              "sha256": "871cfea6c8cc048f6288405ce50381ef87c899fefb4d31bf80dc21f666e6c2de"
+            }
+          ],
+          "review_status": "文件仅为候选；未验证当前稿、身份及观察次序"
+        }
+      ],
+      "limitation": "按原稿字段匹配，不能证明真实身份或排除字段遗漏的其他稿"
+    },
+    {
+      "problem_fixture": "fixture_0355",
+      "batch": 8,
+      "original_author_recorded": "/root/author_0355",
+      "original_file": "batches/batch_08/workers/fixture_0355/proposal.json",
+      "original_sha256": "d62771ef85b54a1c8ded94912bfcbb39c671726d08fd871a2d3edaf1db8bb688",
+      "same_author_original_proposals": [
+        {
+          "fixture": "fixture_0355",
+          "original_file": "batches/batch_08/workers/fixture_0355/proposal.json",
+          "original_sha256": "d62771ef85b54a1c8ded94912bfcbb39c671726d08fd871a2d3edaf1db8bb688",
+          "review_file_candidates": [
+            {
+              "file": "batches/batch_08/reviews/fixture_0355_by_author_0354_observation.json",
+              "sha256": "0672d1b857696590071d37ddc1947cc2f7bf43e9497b7c2016fe335031917fb0"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0355_by_author_0354_review.json",
+              "sha256": "064237303f33d47dd3fb2e7247e14f5ba262d4dd74518c1be6397122154bb06a"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0355_full_reaudit_observation.json",
+              "sha256": "230ab79b3c5da95e7c11d0d7bca769cdba6e4b8dd2f1c1c403ee93a4db4748e2"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0355_full_reaudit_review.json",
+              "sha256": "43601cc946d919bb449787b6bc3c18d2666b700ed9c3ed1888d6a1eb53ba1d1b"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0355_independent_revision_observation.json",
+              "sha256": "51be39af384c8ea57e816967bbbf9fe48ff1b46b5a896d0112b73ce5f6adb98f"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0355_independent_revision_observation_v2.json",
+              "sha256": "9e14a35589541013dec9705719cc2203177f95fea01de862ade88373cd088791"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0355_independent_revision_review.json",
+              "sha256": "189d66173a4b262214d0c44ed4381e90a7f111e718043d036e8f7f8b98659e1a"
+            }
+          ],
+          "review_status": "文件仅为候选；未验证当前稿、身份及观察次序"
+        }
+      ],
+      "limitation": "按原稿字段匹配，不能证明真实身份或排除字段遗漏的其他稿"
+    },
+    {
+      "problem_fixture": "fixture_0356",
+      "batch": 8,
+      "original_author_recorded": "/root/author_0356",
+      "original_file": "batches/batch_08/workers/fixture_0356/proposal.json",
+      "original_sha256": "7e102fd62bfc9f21953f326e3093600a8e9435fdd4520d7830bffa394996f33e",
+      "same_author_original_proposals": [
+        {
+          "fixture": "fixture_0356",
+          "original_file": "batches/batch_08/workers/fixture_0356/proposal.json",
+          "original_sha256": "7e102fd62bfc9f21953f326e3093600a8e9435fdd4520d7830bffa394996f33e",
+          "review_file_candidates": [
+            {
+              "file": "batches/batch_08/reviews/fixture_0356_by_author_0360_observation.json",
+              "sha256": "281a62c64e1df9bf97873d44e873111dbc237f389ec196c6a305961ccf05545d"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0356_by_author_0360_review.json",
+              "sha256": "1ff6d408ffbbf1ce67f1dfd43124b4083f5a80e9c0de557523d57dbec03a3a31"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0356_by_author_0360_revision_review.json",
+              "sha256": "76bd213348461dcb408dc3d2dc412c102084a96c9915a6254e65386a5c4e34de"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0356_full_reaudit_observation.json",
+              "sha256": "51d0ff9ebbf69e8a96e2cf9832efe2b1a67fcb457d532c547a36c83cc5735859"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0356_full_reaudit_review.json",
+              "sha256": "eb90123e68796df3cf75fd2aab05f74ad53d4f3e860c6c245edac8953211ffae"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0356_full_reaudit_revision_review.json",
+              "sha256": "3655c274f44e2e3438e3e3b40840b71a6e1bd5e8e80a536daf847dce1994a7cd"
+            }
+          ],
+          "review_status": "文件仅为候选；未验证当前稿、身份及观察次序"
+        }
+      ],
+      "limitation": "按原稿字段匹配，不能证明真实身份或排除字段遗漏的其他稿"
+    },
+    {
+      "problem_fixture": "fixture_0368",
+      "batch": 8,
+      "original_author_recorded": "/root/author_0368",
+      "original_file": "batches/batch_08/workers/fixture_0368/proposal.json",
+      "original_sha256": "3973cd9c02b8ecd03e583038d28b1cf270477fe6d4375c03a3519b185d872b01",
+      "same_author_original_proposals": [
+        {
+          "fixture": "fixture_0368",
+          "original_file": "batches/batch_08/workers/fixture_0368/proposal.json",
+          "original_sha256": "3973cd9c02b8ecd03e583038d28b1cf270477fe6d4375c03a3519b185d872b01",
+          "review_file_candidates": [
+            {
+              "file": "batches/batch_08/reviews/fixture_0368_by_author_0367_observation.json",
+              "sha256": "c6228b46dbe98321451a72027322c8c38779bbcb29ca4f4f932832c72ffde1c1"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0368_by_author_0367_review.json",
+              "sha256": "fc9348b185a7eb25d8ef3f9e8b3a11617a31cf19466060499fcd11e38ff383c4"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0368_by_author_0367_revision_review.json",
+              "sha256": "51d47552f27a0ab0a735b21cf0ecc250ad0aadaa1c69acd743493ee0ead74941"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0368_full_reaudit_independent_observation.json",
+              "sha256": "cb3503217aaf9ad232b01bf6e56999345dad0b54a0f1379b39270cddff29acd4"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0368_full_reaudit_independent_review.json",
+              "sha256": "bedfa1f081b5de41590758f5c529c6c9bb136ab9f0f985d9a1744e7d079e2297"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0368_full_reaudit_independent_revision_review.json",
+              "sha256": "922f840a7b1ca6f442150e8c44a268593d52bbeb60810b0095fced8bec07b455"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0368_full_reaudit_observation.json",
+              "sha256": "eeaeaa832089f452759637760bc637e7320960f849c6d74596e49c06134404ba"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0368_full_reaudit_review.json",
+              "sha256": "eb9a9b6f82ab220476e7b0096b2bbe51d4a084733587187144a2372f0dd0cba2"
+            }
+          ],
+          "review_status": "文件仅为候选；未验证当前稿、身份及观察次序"
+        }
+      ],
+      "limitation": "按原稿字段匹配，不能证明真实身份或排除字段遗漏的其他稿"
+    },
+    {
+      "problem_fixture": "fixture_0371",
+      "batch": 8,
+      "original_author_recorded": "/root/author_0371",
+      "original_file": "batches/batch_08/workers/fixture_0371/proposal.json",
+      "original_sha256": "384a23e04aa097aa3b68ecb6199c2de407536cfc3b262fbdc1f5640416fd9324",
+      "same_author_original_proposals": [
+        {
+          "fixture": "fixture_0371",
+          "original_file": "batches/batch_08/workers/fixture_0371/proposal.json",
+          "original_sha256": "384a23e04aa097aa3b68ecb6199c2de407536cfc3b262fbdc1f5640416fd9324",
+          "review_file_candidates": [
+            {
+              "file": "batches/batch_08/reviews/fixture_0371_by_author_0375_observation.json",
+              "sha256": "51957eb06590efb0a8c137c00d244df606ce91c5c247837254124d86940413ec"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0371_by_author_0375_review.json",
+              "sha256": "6b7574bd8e7e8f53f5f2d8b075fe32a6d4b94fb007461f8221449320b76d4b30"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0371_by_author_0375_revision_review.json",
+              "sha256": "b213864c4873e8527bdcf86e9a9603375e0e867737459868a8e897577efa2a54"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0371_full_reaudit_observation.json",
+              "sha256": "dacaf4c01f3d760de6fd04e2c9ef3d5db7345c840c4c077939a0d7a332c735d4"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0371_full_reaudit_review.json",
+              "sha256": "166a8c90e286343b99aec4b111f72c4c736f1f96b41f41f90aaac0a74212d064"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0371_full_reaudit_revision_review.json",
+              "sha256": "3d0359ea88a5a944bfcc47e65ef01d65fcb5a6b117c927ee453525dbe04a05be"
+            }
+          ],
+          "review_status": "文件仅为候选；未验证当前稿、身份及观察次序"
+        }
+      ],
+      "limitation": "按原稿字段匹配，不能证明真实身份或排除字段遗漏的其他稿"
+    },
+    {
+      "problem_fixture": "fixture_0372",
+      "batch": 8,
+      "original_author_recorded": "/root/author_0372",
+      "original_file": "batches/batch_08/workers/fixture_0372/proposal.json",
+      "original_sha256": "c6ada2b31be3c39b05f21b8c1c14a74bbebb8e460140f6455b893508faad6ca2",
+      "same_author_original_proposals": [
+        {
+          "fixture": "fixture_0372",
+          "original_file": "batches/batch_08/workers/fixture_0372/proposal.json",
+          "original_sha256": "c6ada2b31be3c39b05f21b8c1c14a74bbebb8e460140f6455b893508faad6ca2",
+          "review_file_candidates": [
+            {
+              "file": "batches/batch_08/reviews/fixture_0372_by_author_0371_observation.json",
+              "sha256": "3bd5da3feb9ec56558aba54438a92cc1670b7fec6b9b50b83179a21b3caf9f44"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0372_by_author_0371_review.json",
+              "sha256": "4fa992d0c6464f1b29b634849a209a90defab0915db5b557ead50092ce2d85f5"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0372_by_author_0371_revision_review.json",
+              "sha256": "ec82d94868818333379aa7cec7202d76d441c770c005a6338345e120c80f2980"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0372_full_reaudit_independent_observation.json",
+              "sha256": "75f7bd7d956db1d4cbf687c1a95e8846a34e8538343c8195c7535a6958930bd8"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0372_full_reaudit_independent_review.json",
+              "sha256": "f90e29a3032e43d9c68ee36e555c49ec87dbbea23b74d6c15f9c03b27fd24e2d"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0372_full_reaudit_independent_revision_review.json",
+              "sha256": "0e4f28510446b62e2eaa04f09396a74592ab5044b2626cbb105f4e42ded6df71"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0372_full_reaudit_observation.json",
+              "sha256": "1faec86c5142b4de1928bc4dc4aa2bac2a12a96734124577ce143e8d2de0b576"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0372_full_reaudit_review.json",
+              "sha256": "6ecf9ed38f7271c19b399861bf1835e5389b4d0434770960cecf713ef6fee0dd"
+            }
+          ],
+          "review_status": "文件仅为候选；未验证当前稿、身份及观察次序"
+        }
+      ],
+      "limitation": "按原稿字段匹配，不能证明真实身份或排除字段遗漏的其他稿"
+    },
+    {
+      "problem_fixture": "fixture_0373",
+      "batch": 8,
+      "original_author_recorded": "/root/author_0373",
+      "original_file": "batches/batch_08/workers/fixture_0373/proposal.json",
+      "original_sha256": "b2c5ae73dbdb4c2e0b53f51f134952bc241189c6a4d26d5edcca221902fd8d38",
+      "same_author_original_proposals": [
+        {
+          "fixture": "fixture_0373",
+          "original_file": "batches/batch_08/workers/fixture_0373/proposal.json",
+          "original_sha256": "b2c5ae73dbdb4c2e0b53f51f134952bc241189c6a4d26d5edcca221902fd8d38",
+          "review_file_candidates": [
+            {
+              "file": "batches/batch_08/reviews/fixture_0373_by_author_0372_observation.json",
+              "sha256": "55ce0f66a590fe12011882cbae3198fc1d645adde2324b4a86a044d76cda9b37"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0373_by_author_0372_review.json",
+              "sha256": "4465e88d7b18db8f6de48b5642656eb43ab1cb01424fe7794cef9efccb3231ad"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0373_by_author_0372_revision_review.json",
+              "sha256": "c01fe7d0446624bbd51601da0f6498dd36e44b2d7630ef629e5dca5638fcae3d"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0373_full_reaudit_independent_observation.json",
+              "sha256": "3d2eb6bc1a8ca4d1999b4673928eb61e6d7de7646c22ce664a233d5f127e46e0"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0373_full_reaudit_independent_review.json",
+              "sha256": "914811aad69a4713cf766b03f4da19076d6a685d78c4008f02806df6c691d3ac"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0373_full_reaudit_independent_revision_review.json",
+              "sha256": "ee265adabd4a62e3db564bf4d355f20e2da2a3b34e0f35cb5e0105a7daead58c"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0373_full_reaudit_observation.json",
+              "sha256": "3a646e8aead2d046ba6a1cac7e799e490e05aa2b7462bb3120bdf49c108d3867"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0373_full_reaudit_review.json",
+              "sha256": "0d665e361639738f58a840b69d67e1ab4fd3e4968b08594c69ead78591c3d75a"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0373_round2_05_observation.json",
+              "sha256": "a2f98428cf62356f4e8d83b6d4c17f4ddbb5dabd2aa4fdb49b0eafb813b6cbfb"
+            }
+          ],
+          "review_status": "文件仅为候选；未验证当前稿、身份及观察次序"
+        }
+      ],
+      "limitation": "按原稿字段匹配，不能证明真实身份或排除字段遗漏的其他稿"
+    },
+    {
+      "problem_fixture": "fixture_0374",
+      "batch": 8,
+      "original_author_recorded": "/root/author_0374",
+      "original_file": "batches/batch_08/workers/fixture_0374/proposal.json",
+      "original_sha256": "20c39cc7b6c5dfcfa5a10ffcd86c4651019ee96f4ca80213ddb92f8f583fc95a",
+      "same_author_original_proposals": [
+        {
+          "fixture": "fixture_0374",
+          "original_file": "batches/batch_08/workers/fixture_0374/proposal.json",
+          "original_sha256": "20c39cc7b6c5dfcfa5a10ffcd86c4651019ee96f4ca80213ddb92f8f583fc95a",
+          "review_file_candidates": [
+            {
+              "file": "batches/batch_08/reviews/fixture_0374_by_author_0373_observation.json",
+              "sha256": "ec74d4e3441544e0585979089697bed9f32bf8d468836da2383e6eed3550dc1c"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0374_by_author_0373_review.json",
+              "sha256": "70b76de5194fc38620b6c906e78ecda8bbd7fe9407ad194c3cef5ec80e85f5a6"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0374_by_author_0373_revision_01_review.json",
+              "sha256": "2bffeab07bb071e9c4183f99cd0501542ee98eea571db802ae66b70e7a0b3dd2"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0374_full_reaudit_observation.json",
+              "sha256": "63a85c47bc73eaebe1e127f96043573a12e5f85227776bd6435e76a30a21bdf6"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0374_full_reaudit_review.json",
+              "sha256": "684b2e86ac311e2f345730e7ccad238b1c2460ffac2f26ebc4f5a0d096762bc2"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0374_full_reaudit_revision_review.json",
+              "sha256": "269fb99f206df9a65aaf7efc0a94be7bb0a233a5444b418edb030efd44c9ae3e"
+            }
+          ],
+          "review_status": "文件仅为候选；未验证当前稿、身份及观察次序"
+        }
+      ],
+      "limitation": "按原稿字段匹配，不能证明真实身份或排除字段遗漏的其他稿"
+    },
+    {
+      "problem_fixture": "fixture_0375",
+      "batch": 8,
+      "original_author_recorded": "/root/author_0375",
+      "original_file": "batches/batch_08/workers/fixture_0375/proposal.json",
+      "original_sha256": "99009fc869fc0981a670c32335394e05861d07669f7924ce6678f8890e18a933",
+      "same_author_original_proposals": [
+        {
+          "fixture": "fixture_0375",
+          "original_file": "batches/batch_08/workers/fixture_0375/proposal.json",
+          "original_sha256": "99009fc869fc0981a670c32335394e05861d07669f7924ce6678f8890e18a933",
+          "review_file_candidates": [
+            {
+              "file": "batches/batch_08/reviews/fixture_0375_by_author_0374_observation.json",
+              "sha256": "df4763c7609387fe4e0fca7269a3ac44aacf8bccfe859481e146037c5a0f1855"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0375_by_author_0374_review.json",
+              "sha256": "562ad839f8b4e4a52653c964a99a5d8824dd6e2a183ebeda8efcd6fe4391a228"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0375_by_author_0374_revision_02_review.json",
+              "sha256": "830d2c2957fe66c45e84afec9e11baa88fe6a5c655b99c30ab30b9332ed8bb7d"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0375_full_reaudit_observation.json",
+              "sha256": "95924bb29e77918bc913a2091df4d5f51b15c153717b1a0a5591a4adb2f877b2"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0375_full_reaudit_review.json",
+              "sha256": "9fba1765e29f8f5fa4836d65a313f20297e23c7b2ada3bc30218d570409ad196"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0375_independent_scene_observation.json",
+              "sha256": "40662fd532643f502ac71ae62b0db2da3c11f8d932c92acd5c86329073cf76ca"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0375_independent_scene_review.json",
+              "sha256": "74fce7f1af183c7df9aecc659a3d01b1e8c9bff3c47139dbb14eb1ea7f027dd3"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0375_revision_independent_observation.json",
+              "sha256": "37dab0be91694b4aad10c78833103b0c0dddbf653289f40660c88997fb9d8b08"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0375_revision_independent_review.json",
+              "sha256": "546a6c16b8efcc848b4de826a1a5c6316f613af383ac856fb55be4b880a09501"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0375_round2_09_observation.json",
+              "sha256": "6b4da0a698ea8fafe9d953079cc697b60d8b61fbab76661b068b0b4ceaa986dd"
+            }
+          ],
+          "review_status": "文件仅为候选；未验证当前稿、身份及观察次序"
+        }
+      ],
+      "limitation": "按原稿字段匹配，不能证明真实身份或排除字段遗漏的其他稿"
+    },
+    {
+      "problem_fixture": "fixture_0376",
+      "batch": 8,
+      "original_author_recorded": "/root/author_0376",
+      "original_file": "batches/batch_08/workers/fixture_0376/proposal.json",
+      "original_sha256": "5d2000f07c12c9f1f4853d4d00b79bb3adc7dd9896bddecb5dc6c0cc28e6e548",
+      "same_author_original_proposals": [
+        {
+          "fixture": "fixture_0376",
+          "original_file": "batches/batch_08/workers/fixture_0376/proposal.json",
+          "original_sha256": "5d2000f07c12c9f1f4853d4d00b79bb3adc7dd9896bddecb5dc6c0cc28e6e548",
+          "review_file_candidates": [
+            {
+              "file": "batches/batch_08/reviews/fixture_0376_by_author_0380_observation.json",
+              "sha256": "c72f3c01a63587972e0e45f4edf16b9196b5075970d1be344b079009a197c625"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0376_by_author_0380_review.json",
+              "sha256": "744e6af6de9708d848abdf365efe53b45f345b3f33d0b5abd4103c8b0ce12643"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0376_by_author_0380_revision02_review.json",
+              "sha256": "87ee85daab6ba594d7cfb06b458c31f57631d3ec673b960e018929a17a825d6f"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0376_full_reaudit_independent_observation.json",
+              "sha256": "2db3f4b6c8bf04c617f3afb83a08d2b260f33653a7acee505af855f3870524f3"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0376_full_reaudit_independent_review.json",
+              "sha256": "03da544247413f2795da13ca43d904d7ca52dddda8ccd93122a2db5122e61241"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0376_full_reaudit_independent_revision_review.json",
+              "sha256": "8fb6e22afc9857bb73a488d6b064a060e7d32a939823560058b17c1083290f78"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0376_full_reaudit_observation.json",
+              "sha256": "70de60f3093522881c2f5d0628b0f4312c0cf235ffa1431c05bfc40a81ddf535"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0376_full_reaudit_review.json",
+              "sha256": "57c2fdcdd419e61c228c02230a684bbc39f9bce1d394bd15fdf9eb08d5b3b8b2"
+            }
+          ],
+          "review_status": "文件仅为候选；未验证当前稿、身份及观察次序"
+        }
+      ],
+      "limitation": "按原稿字段匹配，不能证明真实身份或排除字段遗漏的其他稿"
+    },
+    {
+      "problem_fixture": "fixture_0377",
+      "batch": 8,
+      "original_author_recorded": "/root/author_0377",
+      "original_file": "batches/batch_08/workers/fixture_0377/proposal.json",
+      "original_sha256": "025b1df2bbc397246acdce324cc51022e080ccf24ee21f0ffa64485ea6de0ca0",
+      "same_author_original_proposals": [
+        {
+          "fixture": "fixture_0377",
+          "original_file": "batches/batch_08/workers/fixture_0377/proposal.json",
+          "original_sha256": "025b1df2bbc397246acdce324cc51022e080ccf24ee21f0ffa64485ea6de0ca0",
+          "review_file_candidates": [
+            {
+              "file": "batches/batch_08/reviews/fixture_0377_by_author_0376_observation.json",
+              "sha256": "aac8e506f08490af7e08bb9fc0ded0d7ff12168dbd6e98b1f9f46d3e2a5631e9"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0377_by_author_0376_review.json",
+              "sha256": "10e0dda7c528cde21cd4e151858469b70096a7385559ba48fad40a1fe65bf100"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0377_by_author_0376_revision_review.json",
+              "sha256": "d6e349a63f0602d444e42a07270da0b16aca8cc85056d96a99ec752e0279fdbc"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0377_full_reaudit_independent_observation.json",
+              "sha256": "23c90e0c53e2488805bc1c8a2c9fd50897d6762692e7d7c349a658c3eea87875"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0377_full_reaudit_independent_review.json",
+              "sha256": "94cdd4fe71e9504c31c60eb1ab3b0f68aa6ec8c7df8c498f31bb7bec03fc0217"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0377_full_reaudit_independent_revision_review.json",
+              "sha256": "875562ca06cca62bf30f1398ff2c3db8d53513d5bb13bec15a1caf11091cc9a6"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0377_full_reaudit_observation.json",
+              "sha256": "bfe764d07890aa82e69b236b94a62e81e83a267a1dd0cadc66c2735a8f23e410"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0377_full_reaudit_review.json",
+              "sha256": "294972cc161c44f6c1646745894721377ce5644750acf5a9f54f8ef3ed80bafc"
+            }
+          ],
+          "review_status": "文件仅为候选；未验证当前稿、身份及观察次序"
+        }
+      ],
+      "limitation": "按原稿字段匹配，不能证明真实身份或排除字段遗漏的其他稿"
+    },
+    {
+      "problem_fixture": "fixture_0386",
+      "batch": 8,
+      "original_author_recorded": "/root/author_0386",
+      "original_file": "batches/batch_08/workers/fixture_0386/proposal.json",
+      "original_sha256": "a36d36833fa352107d9617ba6b1409998e787a130b9c0fa3770299eaf266e761",
+      "same_author_original_proposals": [
+        {
+          "fixture": "fixture_0386",
+          "original_file": "batches/batch_08/workers/fixture_0386/proposal.json",
+          "original_sha256": "a36d36833fa352107d9617ba6b1409998e787a130b9c0fa3770299eaf266e761",
+          "review_file_candidates": [
+            {
+              "file": "batches/batch_08/reviews/fixture_0386_by_author_0390_observation.json",
+              "sha256": "48ff75813634dddacfb7532fdf8d80321e33ec021ef3710d635758bfe8028421"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0386_by_author_0390_review.json",
+              "sha256": "865b46077401efbaacbd11e7891baccfe83e96f1c99beb16bd7f8b3952b0eece"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0386_by_author_0390_revision_review.json",
+              "sha256": "611a9989d7fb0671677554beefa5c3385c54a89975876b2409707c9e7dffe4c3"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0386_full_reaudit_observation.json",
+              "sha256": "bf3b363b5c2e11717c6074135c715dd26d702d0ed5b8c73020886fb3817d36d6"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0386_full_reaudit_review.json",
+              "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0386_full_reaudit_review_v2.json",
+              "sha256": "defe1efa8e8e32452092e3e0f1ca53d116c6d021ea8921fc5289ac03f98d1255"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0386_full_reaudit_revision_review.json",
+              "sha256": "4265bb88e2a80ec6495fa05c01b187d434b7e3de6b89b7ce34bc5527732519ad"
+            }
+          ],
+          "review_status": "文件仅为候选；未验证当前稿、身份及观察次序"
+        }
+      ],
+      "limitation": "按原稿字段匹配，不能证明真实身份或排除字段遗漏的其他稿"
+    },
+    {
+      "problem_fixture": "fixture_0387",
+      "batch": 8,
+      "original_author_recorded": "/root/author_0387",
+      "original_file": "batches/batch_08/workers/fixture_0387/proposal.json",
+      "original_sha256": "2ca8202f42e7ec43b0a6a8a9beb4f406590f048b8e3d991483b3801612cb9187",
+      "same_author_original_proposals": [
+        {
+          "fixture": "fixture_0387",
+          "original_file": "batches/batch_08/workers/fixture_0387/proposal.json",
+          "original_sha256": "2ca8202f42e7ec43b0a6a8a9beb4f406590f048b8e3d991483b3801612cb9187",
+          "review_file_candidates": [
+            {
+              "file": "batches/batch_08/reviews/fixture_0387_by_author_0386_observation.json",
+              "sha256": "91059d501f5b94c0015fbeec92c1710a0c598f42181b0824c37d1e0da113d0c6"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0387_by_author_0386_review.json",
+              "sha256": "fa536c6b5c455c0cb7958c1ac557178cc3d9af6bcecc1e927633135b37691adf"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0387_by_author_0386_revision_review.json",
+              "sha256": "eae5fba00bbc7af2f83ab8653f6b098ff6626c1cd5038113e631f5795f20ad46"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0387_full_reaudit_observation.json",
+              "sha256": "477b3f715805810a0867ee89bbbf79debdc7c6743570bcacf0f0e74b22409234"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0387_full_reaudit_review.json",
+              "sha256": "93dbb16f0fb2eefdcf260935e842a3d9f701e835b1469e98d90aa0384d2bcd10"
+            },
+            {
+              "file": "batches/batch_08/reviews/fixture_0387_full_reaudit_revision_review.json",
+              "sha256": "071997cf24e1766bb143a6f7ea634c90757d369226d33cefa4748891f701adaa"
+            }
+          ],
+          "review_status": "文件仅为候选；未验证当前稿、身份及观察次序"
+        }
+      ],
+      "limitation": "按原稿字段匹配，不能证明真实身份或排除字段遗漏的其他稿"
+    }
+  ],
+  "batch_findings": [
+    "第1批历史0004、0011内容错误及0020数字推断，须审计历史整批重审及作者扩查；0020新稿完整互审待完成。",
+    "第3批0108作者字段对应0106至0110五稿；已有同一非作者对五图的旧复核，非五名作者环形互审，当前稿及事实边界须逐项核验。",
+    "第4批0186至0189原稿作者字段缺失，无法据此确定不同作者数或同作者范围；已有50张独立重审是历史版本，新修订须验证绑定及问题关闭。",
+    "第5批0213原作者未注明，作者范围未知。",
+    "第6批0284、0290、0299记载不同作者，存在多个作者内容或事实边界问题；须核查并落实50张当前稿独立重审。",
+    "第7批0305修订使旧冻结失效；须核查同作者及整批重审条件，完成后重新冻结抽查。",
+    "第8批0355及0375抽查发现不同作者内容错误，50份重审记录存在；修订链、元数据、身份和先后仍需核实，旧冻结失效。"
+  ],
+  "cross_scene_limit": "中性输入与来源清单只能提供编号、字节哈希及来源关联，不能可靠界定画面业务或同类场景；文本关键词仅为候选，未命中不能排除同类。需受控逐图观察或以证据说明范围。",
+  "tasks": [
+    "逐项核验同作者所有稿的当前版本、观察及非作者身份；作者未知不猜。",
+    "核对第1、4、6、7、8批历史及新增问题与整批重审覆盖缺口。",
+    "补全条件通过的来源及标注元数据，未知留空。",
+    "问题闭环后另存冻结及抽查，保留失败记录。"
+  ],
+  "limits": [
+    "原稿作者字段是文件声明，旧对话执行证据仍需核验。",
+    "同名复核文件仅为候选，未逐一核验哈希、独立身份、问题关闭和看图顺序。",
+    "本次未读图，不能据此认定同类画面完整或内容正确。",
+    "同目录无后缀初版因批次数字格式错误而无效，保留作运行记录，不得使用。",
+    "第二版仅列复核目录顶层，遗漏嵌套记录；本版改为递归列举候选，不代表已完成审查。"
+  ]
+}

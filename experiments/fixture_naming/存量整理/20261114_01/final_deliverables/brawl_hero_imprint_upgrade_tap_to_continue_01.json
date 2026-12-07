@@ -1,0 +1,31 @@
+{
+  "sample_id": "fixture_0571",
+  "batch_id": "batch_12",
+  "proposed_name": "brawl_hero_imprint_upgrade_tap_to_continue_01.png",
+  "final_assigned_name": "brawl_hero_imprint_upgrade_tap_to_continue_01.png",
+  "variant_adjusted": false,
+  "description_zh": "大乱斗（一般）模式中弹出的英雄刻印记忆升级展示界面，前景展示四星英雄“萝季”立绘、刻印级别由C升至B及属性数值变化，左下角提示图鉴刻印上升一阶，底部中央显示“轻触后继续”。",
+  "visible_facts": [
+    "左上角显示“大乱斗（一般）”及问号图标",
+    "右上角显示3颗红心、x2、对话气泡与暂停图标，下方显示数值78、31及信息图标",
+    "画面中央展示英雄“萝季”立绘与金色光效，右侧显示名称“萝季”、4颗金星及2个技能图标",
+    "英雄信息下方显示刻印等级由“C”升至“B”（C > B），并显示属性变化69 > 75、25、1122 > 1234、0.2、15%、150%",
+    "左下角显示说明文字“已点亮图鉴的英雄刻印记忆级别上升一阶。”",
+    "底部中央显示“轻触后继续”及向下箭头图标",
+    "左侧竖排显示多组羁绊/特性图标与计数（4/6、3/3、3/6、3/6、2/4、2/4、2/6、2/4、1/1、1/4、1/4、1/4）",
+    "右侧暗化背景中可见部分英雄列表项，包含“塔玛林尔”与“辅助型拉兹”"
+  ],
+  "uncertain": [
+    "无法仅凭单帧确认该刻印升级界面是由具体哪项操作触发",
+    "右侧暗化背景中下方英雄名称及右下角按钮文字因遮罩变暗无法完整辨认",
+    "画面左下角及左侧底部暗化区域的图标与文字细节不够清晰",
+    "无法判断轻触继续后的后续界面流转"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "bf17ab138845469096d2caa01d8cdeff921cc4883384a1408d75c3e4837f12f8",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\brawl\\hero-upgrade-result-continue.png"
+  ],
+  "current_draft_path": "batches/batch_12/workers/fixture_0571/proposal.json",
+  "current_draft_sha256": "402aebd5f79476aa388503e83f6ce1f866d81e3a08725abb98fce1f40a9f1616"
+}

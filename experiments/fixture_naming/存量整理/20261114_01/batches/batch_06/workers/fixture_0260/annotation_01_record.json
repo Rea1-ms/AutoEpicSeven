@@ -1,0 +1,31 @@
+{
+  "sample_id": "fixture_0260",
+  "author": "/root/revision_0256",
+  "files": [
+    {
+      "path": "inputs/fixture_0260.png",
+      "sha256": "ec0edf89db9fb19b1bd44a409aa968730599689904ace5a29d0f51fa0cab83ef"
+    },
+    {
+      "path": "batches/batch_06/workers/fixture_0260/revision_02.json",
+      "sha256": "51a6bd3d0cf8eb175b7035f39308dc34d135b18fc4e7685e4a03afc3b90249d5"
+    },
+    {
+      "path": "batches/batch_06/reviews/fixture_0260_full_reaudit_review.json",
+      "sha256": "97dfd89e68f75d8593d3298d9319e9767fe8929edd8f5ca4dda2299e2c5701cf"
+    },
+    {
+      "path": "batches/batch_06/reviews/fixture_0260_full_reaudit_observation.json",
+      "sha256": "284f798a22b5462aca84440b0998a88b06811ed5676c4b68e91e1f61adbfe1ec"
+    },
+    {
+      "path": "batches/batch_06/workers/fixture_0260/activity_infinity_anniversary_free_summon_20_checked_web_event_checked_01.png",
+      "sha256": "ec0edf89db9fb19b1bd44a409aa968730599689904ace5a29d0f51fa0cab83ef"
+    },
+    {
+      "path": "batches/batch_06/workers/fixture_0260/activity_infinity_anniversary_free_summon_20_checked_web_event_checked_01.json",
+      "sha256": "4bebd2bab0409f4d99d5041626366fa24b82c84747934b45aa693124ec90c3c5"
+    }
+  ],
+  "note": "按当前稿另存原字节图片和同名标注，未知元数据留空，待独立复核。"
+}

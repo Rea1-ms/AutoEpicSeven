@@ -1,0 +1,110 @@
+{
+  "batch_id": "batch_07",
+  "created_at_utc": "2026-12-06T11:59:01Z",
+  "freeze_manifest": "freeze_manifest.json",
+  "freeze_manifest_sha256": "3efab04399465656f772793122a7588dae76c8e57bf0bb42aa1610a11cef40c7",
+  "seed": 2026120607,
+  "spot_check_count": 10,
+  "assignments": [
+    {
+      "sample_id": "fixture_0302",
+      "current_version": "proposal.json",
+      "current_sha256": "a27d6d5b4c9b5cf4f3926e7c83d6a64eb47742a6a2587aa6bc6a822376deadee",
+      "source_image_sha256": "c4f7198680e6d3512009c8b211659afa14cf7158ae4bfd0866a08ea3c22c06d5",
+      "proposed_name": "anniversary_eighth_infinity_free_summon_web_event_checked_01.png",
+      "assigned_name": "anniversary_eighth_infinity_free_summon_web_event_checked_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/author_0302"
+    },
+    {
+      "sample_id": "fixture_0306",
+      "current_version": "proposal.json",
+      "current_sha256": "67ac0c14145cd28aad371c2102057b28c0b22402bb641a7bbe4d6f7b37aa189c",
+      "source_image_sha256": "8683a87c47addd0a566309d38f2aacf73d73d525dcc27a86130bace03c6a4f0a",
+      "proposed_name": "lobby_menu_achievement_badge_3_shop_indicator_01.png",
+      "assigned_name": "lobby_menu_achievement_badge_3_shop_indicator_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/author_0306"
+    },
+    {
+      "sample_id": "fixture_0311",
+      "current_version": "proposal.json",
+      "current_sha256": "6cfc8753ffb505b317890f049617e7e84cf7a9e82fa072c1334ae3de5739b462",
+      "source_image_sha256": "fb42dc3fe27da8709430b98e88fec6adbd9a6547224a6ced2e02a4628cdcea32",
+      "proposed_name": "orbis_guide_three_sisters_diary_daily_summon_and_energy_progress_full_01.png",
+      "assigned_name": "orbis_guide_three_sisters_diary_daily_summon_and_energy_progress_full_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/author_0311"
+    },
+    {
+      "sample_id": "fixture_0319",
+      "current_version": "proposal.json",
+      "current_sha256": "130d98d30b94e8222d9601407a31b189ea404cced4b2284d91cbc7e7e2c7ed37",
+      "source_image_sha256": "59e042eb1c9134319d97d2656c9012085aa35eaeca2823755fd7910a9669b3cc",
+      "proposed_name": "epic_road_reward_tree_guidance_stones_zero_01.png",
+      "assigned_name": "epic_road_reward_tree_guidance_stones_zero_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/author_0319"
+    },
+    {
+      "sample_id": "fixture_0321",
+      "current_version": "revision_01.json",
+      "current_sha256": "89edff16ff7c8355a094d0469a3f62538a132d593448d548b6103c1287cc2f40",
+      "source_image_sha256": "a16504fe57853719a7c93e2db98bd3bdb81cb738011f6836d3e95815fcec3967",
+      "proposed_name": "activity_reward_popup_ticket_12_leaf_3_01.png",
+      "assigned_name": "activity_reward_popup_ticket_12_leaf_3_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_07_remed_reviser_0321"
+    },
+    {
+      "sample_id": "fixture_0326",
+      "current_version": "proposal_revision_01.json",
+      "current_sha256": "d783bc788a5ec6accdcecaa105e082a4d387eaff6add5fb7da5cbf53760fada4",
+      "source_image_sha256": "40f20c4c415c7e35cb2a0835e50f5e3c00af7fbe14a7a4f43abbde476734eb73",
+      "proposed_name": "epic_road_reward_tree_guiding_stone_zero_01.png",
+      "assigned_name": "epic_road_reward_tree_guiding_stone_zero_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/author_0326"
+    },
+    {
+      "sample_id": "fixture_0333",
+      "current_version": "proposal.json",
+      "current_sha256": "54293a2f514b4fddd349b7557d0fd5df7c981f5b963d6684758106107f3e618f",
+      "source_image_sha256": "eaecafddc45d277a40042f85efdcafcd3c77a30c51a72e9e0b8e55561a0ebe61",
+      "proposed_name": "shop_transmit_stone_galaxy_bookmarks_hero_ticket_price_6_balance_14_01.png",
+      "assigned_name": "shop_transmit_stone_galaxy_bookmarks_hero_ticket_price_6_balance_14_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/author_0333"
+    },
+    {
+      "sample_id": "fixture_0339",
+      "current_version": "proposal.json",
+      "current_sha256": "1bec45a7029c09abfed8079b01c5927b5806aa487b7e5f1273a705b69f19769b",
+      "source_image_sha256": "6d4adf311cf1909c9a96bfbe19d4e3d9ef48f318350bfe3a33f0e14e92ca2fd6",
+      "proposed_name": "unknown_screen_red_frame_magnifier_footprints_01.png",
+      "assigned_name": "unknown_screen_red_frame_magnifier_footprints_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/author_0339"
+    },
+    {
+      "sample_id": "fixture_0341",
+      "current_version": "proposal_revision_01.json",
+      "current_sha256": "1e2181cd9e867b8020185eae313c96ec315cbef0297ca263e775b7c39ea63897",
+      "source_image_sha256": "54b3d01ad5d44a2250a8456e09cca8de4cd9ad83ea8bbdfff431e73f77240cfb",
+      "proposed_name": "battle_skill_bunny_ilynav_unyielding_strike_01.png",
+      "assigned_name": "battle_skill_bunny_ilynav_unyielding_strike_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/author_0341"
+    },
+    {
+      "sample_id": "fixture_0347",
+      "current_version": "proposal.json",
+      "current_sha256": "e8fa5933ca3c8d2c76ff2967517a94db2ac7a00d3abb2d8d16e83bbc2ea605a8",
+      "source_image_sha256": "c8d40e0a4fd7941103aec6efa231fe3df65ea29d7bdf6a9d315c67134fe4ee1f",
+      "proposed_name": "battle_clear_bunny_detective_laimeng_01.png",
+      "assigned_name": "battle_clear_bunny_detective_laimeng_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/author_0347"
+    }
+  ]
+}

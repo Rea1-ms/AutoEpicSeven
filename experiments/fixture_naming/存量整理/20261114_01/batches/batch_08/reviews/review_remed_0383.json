@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0383",
+  "reviewer_agent": "/root/batch_08_remed_rev_0383",
+  "reviewer": "/root/batch_08_remed_rev_0383",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T12:53:01Z",
+  "observation_path": "observation_remed_0383.json",
+  "observation_sha256": "777c36839dcd2b5bc17e9ed36306975125f3587f99d77eb7bdd13cef55ab2f96",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal_revision_01.json",
+  "reviewed_proposal_sha256": "256601e7e5697ea7a16043679f9f7a1f118529f203b0038c46cbd1e956b783e3",
+  "proposal_sha256": "256601e7e5697ea7a16043679f9f7a1f118529f203b0038c46cbd1e956b783e3",
+  "source_image_sha256": "2bb9f58ee09451204e542d22d1d2fc87992aa83d486708cd591678f8c2439c41",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "已核对 observation_remed_0383.json，其中 observation、visible_facts、uncertain 及 source_image_sha256 与 Phase 1 盲审输出完全逐字一致。",
+    "业务与页面：提案将页面归类为 battle（战斗画面），并在 uncertain 中明确标注无法确认具体业务与关卡，符合画面事实，未越界臆造活动或副本名。",
+    "文件及标注对应：sample_id（fixture_0383）与 source_image_sha256（2bb9f58ee09451204e542d22d1d2fc87992aa83d486708cd591678f8c2439c41）均与盲审记录一致，description_zh 与 proposed_name 中的角色及满血要素基本对应。",
+    "文件名关键状态：proposed_name（battle_bunny_maid_saixiliya_yufine_full_hp_01.png）仅标注了具体角色名与 full_hp，未体现战斗界面最核心的自动化状态（右上角自动战斗按钮 A 呈灰色未开启 auto_off、2 倍速亮起、我方回合技能选择状态），且存在拼音与英文混用（saixiliya 与 yufine）。",
+    "事实边界：整体未编造画面外业务结论，但 visible_facts 第 1 条“右侧可见持剑角色及绿色生命条”空间表述不准确（敌方首领绿色生命条位于顶部中央首领状态栏，战场右侧敌方角色头顶并无生命条），且漏记了自动战斗未开启（灰色 A）、二/三技能右下角锁定图标及左下角立绘纯黑遮挡块等显著可见信息。"
+  ],
+  "issues": [
+    "【文件名关键状态】文件名遗漏战斗画面关键 UI 状态（自动战斗未开启 auto_off / 首领战回合状态），仅用 full_hp 概括状态不够准确；同时文件名内角色名中英文混用（saixiliya 拼音与 yufine 英文混排）。",
+    "【事实边界】visible_facts 第 1 条“右侧可见持剑角色及绿色生命条”位置描述有误，首领绿色血条位于画面顶部中央而非战场右侧角色处。",
+    "【文件及标注对应】description_zh 与 visible_facts 均未记录右上角自动战斗按钮灰色未开启、2 倍速按钮亮起、右下角二/三技能锁定图标以及左下角立绘边缘纯黑矩形遮挡等明显可见状态。"
+  ],
+  "suggested_changes": "1. 调整 proposed_name 以突出战斗页关键状态并统一命名风格，例如改为 `battle_boss_auto_off_turn_ready_01.png`（若需保留首领/角色辨识度，请统一英文或拼音写法并包含 `auto_off`，如 `battle_boss_cecilia_yufine_auto_off_01.png`）。\n2. 修正 visible_facts 第 1 条的表述，将首领绿色生命条的位置明确为“顶部中央首领状态栏”，与“战场右侧持大剑的敌方角色”区分开。\n3. 在 description_zh 与 visible_facts 中补充右上角自动战斗按钮（A）未开启、2 倍速（x2）亮起、右下角二/三技能带锁定图标及左下角立绘边缘存在纯黑矩形遮挡等可见事实，使标注与画面关键状态完整对应。"
+}

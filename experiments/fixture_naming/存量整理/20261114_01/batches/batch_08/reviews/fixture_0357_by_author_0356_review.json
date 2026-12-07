@@ -1,0 +1,10 @@
+{
+  "sample_id": "fixture_0357",
+  "reviewer_agent": "/root/author_0356",
+  "image_sha256": "64f6581bbae6d6bf35e092ff9a0a567ed1818c92c2d598eecb62617319660ac1",
+  "observation_file": "fixture_0357_by_author_0356_observation.json",
+  "observation_sha256": "d251f6592fdd16023d3d6efbc68f1d363a9f0c0494b3b5eff977ca454739edb3",
+  "proposal_sha256": "d6f4d07b558850527e0b7a1d04801bf14b147587d1bab81158f8b3d8d2f3d832",
+  "verdict": "accept",
+  "comments": "页面、提示、按钮和背景标题均与画面相符；未发现无依据的状态推断。变体序号暂定，待统一分配。"
+}

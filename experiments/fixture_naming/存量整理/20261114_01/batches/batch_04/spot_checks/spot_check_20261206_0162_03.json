@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0162",
+  "reviewer_agent": "/root/spot_batch_04_20261206_0162_03",
+  "reviewer": "/root/spot_batch_04_20261206_0162_03",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T04:52:08Z",
+  "observation_path": "observation_spot_20261206_0162_03.json",
+  "observation_sha256": "f456bf392de308a46e5817266db97ac30ab06d83df678040dc2dc21644abf46e",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_01.json",
+  "reviewed_proposal_sha256": "6b5f4a2c16696df5e304465f9e58d2e69bde51b8a8bd548bbfd3c04672369b78",
+  "proposal_sha256": "6b5f4a2c16696df5e304465f9e58d2e69bde51b8a8bd548bbfd3c04672369b78",
+  "source_image_sha256": "93fea2e8b4a96aa39180b55a5004e86ec878d1830842664737746c5758f9f6f4",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "盲审观察记录确认：observation_spot_20261206_0162_03.json 中的 observation、visible_facts、uncertain 与 Phase 1 输出逐字一致，image_sha256 (93fea2e8b4a96aa39180b55a5004e86ec878d1830842664737746c5758f9f6f4) 匹配。",
+    "业务与页面：proposed_name (dimensional_exploration_event_warning_sign_narration_01.png) 与 description_zh 准确归类为“彗星神殿：深层区域”的探索事件警告标牌叙述界面，页面定位准确。",
+    "文件名关键状态：文件名中的 event_warning_sign_narration 准确表达了当前处于事件结果/纯叙述状态（无选项按钮、底部仅显示向下小三角继续提示），能够与其他交互状态区分。",
+    "事实边界：visible_facts 中列出的标题“彗星神殿：深层区域”、破旧木板警告标牌及红色字迹、下方描述模糊字迹与禁止标记的文本、底部中央向下小三角、左上侧英雄5和战利品9均可在截图中直接核实；uncertain 合理界定了标牌字迹不可辨认及后续交互状态未知，无臆测或编造。",
+    "文件及标注对应：sample_id (fixture_0162) 与 source_image_sha256 (93fea2e8b4a96aa39180b55a5004e86ec878d1830842664737746c5758f9f6f4) 均与盲审记录完全一致，文件名、中文描述与事实列表相互对应。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

@@ -1,0 +1,24 @@
+{
+  "sample_id": "fixture_0157",
+  "reviewer_agent": "/root/batch04_independent_reconcile",
+  "reviewed_proposal": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_04/workers/fixture_0157/revision_01.json",
+  "reviewed_proposal_sha256": "35e3a62011ae7c180dff5b9c87b57d6cb263e3cb7300b46080b0e190757c4053",
+  "independent_observations": [
+    "中心区域遮罩，所有英雄生命值降低30%；中央地下怪兽鳞片卡片，射手切换上场获得爆炸物（无法解除）；点击关闭"
+  ],
+  "scores": {
+    "visible_accuracy": 3,
+    "evidence_boundary": 4,
+    "name_specificity": 2,
+    "total": 9,
+    "max": 12
+  },
+  "issues": [
+    "名称未包含清楚可见的地下怪兽鳞片；说明将生命值降低30%归为鳞片影响，单帧仅能证明两项同时展示，不能确定关联。"
+  ],
+  "suggested_changes": [
+    "proposed_name：建议 dimensional_exploration_event_monster_scale_card_all_heroes_health_reduced_30_percent_01.png。",
+    "description_zh：改为弹窗同时显示地下怪兽鳞片效果卡片和所有英雄生命值降低30%提示。"
+  ],
+  "decision": "revise"
+}

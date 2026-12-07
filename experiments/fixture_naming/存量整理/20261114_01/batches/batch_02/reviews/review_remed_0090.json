@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0090",
+  "reviewer_agent": "/root/batch_02_remed_rev_0090",
+  "reviewer": "/root/batch_02_remed_rev_0090",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T02:05:09Z",
+  "observation_path": "observation_remed_0090.json",
+  "observation_sha256": "913c9a77e5aea8eb7207074dfadcebd7a8747845b6e3f323d959f5eb564fe1e9",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_02.json",
+  "reviewed_proposal_sha256": "a8c6f26197b9ee2934c1bbe40bb2593de72969ae049b6324efb2bdd1e809201c",
+  "proposal_sha256": "a8c6f26197b9ee2934c1bbe40bb2593de72969ae049b6324efb2bdd1e809201c",
+  "source_image_sha256": "d0d03ebeea9e12db8060bf4268d7cdbdcfefb14c48da5e0fe44f3e4756bfc279",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "盲审记录核验：observation_remed_0090.json 中的 observation、visible_facts、uncertain 与阶段 1 盲审输出逐字一致，且 source_image_sha256（d0d03ebeea9e12db8060bf4268d7cdbdcfefb14c48da5e0fe44f3e4756bfc279）与 revision_02.json 完全匹配。",
+    "业务与页面：proposed_name（dimensional_exploration_comet_temple_story_inscription_rubbing_hidden_object_01.png）与 description_zh 准确对应“彗星神殿：中心区域”下的事件/剧情结果画面，无选项列表且底部为继续提示状态。",
+    "文件名关键状态：文件名包含区域（comet_temple）、页面类型（story）及当前结果画面的核心辨识状态（inscription_rubbing_hidden_object，对应拓印纹样后显露不明物品的结果节点），区分度充分。",
+    "事实边界：description_zh、visible_facts 与 uncertain 均严格限定在画面可见信息范围内，未臆造具体物品名称、扣血数值或后续选项；顶部右侧数值栏（3、56、344、4/4、9/18）及底部继续三角图标未在 visible_facts 中逐一列举，属于非阻塞性简略记录。",
+    "文件及标注对应：sample_id（fixture_0090）、source_image_sha256、proposed_name、description_zh 与标注字段之间完全一致，无错配或自相矛盾。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

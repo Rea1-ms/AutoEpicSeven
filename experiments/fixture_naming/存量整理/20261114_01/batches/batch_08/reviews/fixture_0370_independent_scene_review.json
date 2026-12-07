@@ -1,0 +1,15 @@
+{
+  "sample_id": "fixture_0370",
+  "reviewer": "/root/review_0370_scene",
+  "author": "/root/author_0370",
+  "original_reviewer": "/root/author_0369",
+  "image_sha256": "d4d0378a6854c9fc8fad10a2376dfb8e1f31a83e2869526ba9a40b8a7f4fc198",
+  "observation_file": "fixture_0370_independent_scene_observation.json",
+  "observation_sha256": "c6e93a7b78d173e7d232836a02d67d1dd1865318652f13e99df246c751dfce7b",
+  "proposal_file": "batches/batch_08/workers/fixture_0370/proposal.json",
+  "proposal_sha256": "de6b3e4b8233a9eb95ebad0138b19ad1bacb2d40bb35be2265609b7c05ec8af3",
+  "reviewed_at_utc": "2026-11-16T17:38:35.2090879Z",
+  "verdict": "accept",
+  "reason": "背景虽然压暗，但人物立绘、人物名称及对话仍可辨，弹窗明确询问是否跳过故事，稿件关于对话背景的描述有画面依据。所属章节及跳过结果均未作断言。",
+  "issues": []
+}

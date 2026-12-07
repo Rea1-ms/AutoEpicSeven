@@ -1,0 +1,9 @@
+{
+  "reviewer": "lane_A",
+  "sample_id": "fixture_0184",
+  "scores": {"page_accuracy": 5,"object_accuracy": 5,"state_accuracy": 4,"fact_boundary": 4,"format": 5,"overall": 4},
+  "issues": [
+    "图中可见火焰节点、两个高亮问号节点和黄色虚线，但“当前起点”“当前路线”“通往”均暗示单帧无法确认的时序或目标关系；建议改为中性描述节点与连线。"
+  ],
+  "decision": "accept"
+}

@@ -1,0 +1,11 @@
+{
+  "sample_id": "fixture_0135",
+  "reviewer_agent": "/root/author_0134",
+  "source_sha256": "6d6d33eb0f85ba6c4dfb00b697ac9771880c8c20990106935b11ee060f5289ad",
+  "reviewed_proposal_sha256": "b8a64088384596eb6e977e9eb79a0b4164aec6b8bc16f040f051909b34ad05fa",
+  "independent_observation_path": "batches/batch_03/reviews/observation_root_author_0134_fixture_0135.json",
+  "independent_observation_sha256": "51f76b3043bd6016fcac37bb165e1421ef276fe412bc1ac1c30db67f7f12435f",
+  "decision": "accept",
+  "issues": [],
+  "comparison": "页面、墙壁文字、碎片提示和剧情与独立观察一致；名称与描述可接受。"
+}

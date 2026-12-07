@@ -1,0 +1,31 @@
+{
+  "reviewer": "/root/batch06_0267_title_fresh（Codex，基于 GPT-6 的人工智能助手）",
+  "result": "本项复核通过，整批验收待办",
+  "file_sha256": {
+    "inputs/fixture_0267.png": "db1301dabf899164e7e66ae6a6bd2996fdbc4b0073afeb9e4b2030bcfe88d3cb",
+    "batches/batch_06/reviews/fixture_0267_full_reaudit_observation.json": "0ad2d8115284bd325fb427de01f08e5c26fccbf40eb55c217fa0fffe79827c29",
+    "batches/batch_06/reviews/fixture_0267_full_reaudit_review.json": "3f9b744079c048c3914bdb1183849733aa5defa695e618d0c657e10e2fdd6ac5",
+    "batches/batch_06/reviews/fixture_0267_fresh_title_observation.json": "a961343313b9fb39028f082c1be84a4540f1a304b2557e69df5966eb41b5ced1",
+    "batches/batch_06/reviews/fixture_0267_fresh_title_review.json": "eb299ed97f264b1e8fe3b850c6aa8d13596a346da92dad5fc35b779e601d3f85",
+    "batches/batch_06/workers/fixture_0267/revision_01.json": "63778ca39264fd801398cb4c08d65f3441e18cc0c8f8faf87ddd6de7f9f3298d",
+    "batches/batch_06/workers/fixture_0267/revision_02.json": "2fc812e60cfa89ecdbb257cc3468b053f896d16c528c2df69239affcac786aea",
+    "batches/batch_06/workers/fixture_0267/revision_02_evidence.json": "f2a2809428cddd2cb51c1d89bfde3f123f982d855b6c386a56827d68f47bb0a7",
+    "batches/batch_06/workers/fixture_0267/revision_02_pair/assistant_handbook_achievement_progress_chapter1_01.png": "db1301dabf899164e7e66ae6a6bd2996fdbc4b0073afeb9e4b2030bcfe88d3cb",
+    "batches/batch_06/workers/fixture_0267/revision_02_pair/assistant_handbook_achievement_progress_chapter1_01.json": "1360c634eb806c1aa6dc160f429ba3af51fbfa8eae58319110c35cdf5f31cd71"
+  },
+  "six_fields_match": {
+    "description_zh": true,
+    "proposed_name": true,
+    "uncertain": true,
+    "confidence": true,
+    "visible_facts": true,
+    "sample_id": true
+  },
+  "image_copy_matches_original": true,
+  "annotation_image_sha256_matches_original": true,
+  "title_assessment": "两次观察对人名末字存在亚与雅的分歧；修订稿保留不确定性，不在名称和描述中断言该字，处理合理。",
+  "content_assessment": "任务、进度数字及进行中标记与原图一致；同名图文名称对应，标注六字段与修订稿一致。",
+  "metadata_assessment": "来源、服务器、语言和拍摄时间为空，复核状态为待复核，未凭空补充。",
+  "identity_limitation": "首稿作者身份未知，无法证明与首稿作者不同；本人不是记录中的本次修订作者。",
+  "batch_limitation": "本记录仅核对本项修订及图文，整批验收仍待完成。"
+}

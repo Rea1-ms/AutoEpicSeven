@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0483",
+  "reviewer_agent": "/root/batch_10_wf_author_0482",
+  "reviewer": "/root/batch_10_wf_author_0482",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-05T16:37:09Z",
+  "observation_path": "observation_ring_0483_by_0482.json",
+  "observation_sha256": "975190eb87c8462a13120d66d2c2db00ea34826474c287a6b7309f6e11638b0e",
+  "observation_confirmed": true,
+  "previous_review_path": "review_ring_0483_by_0482.json",
+  "previous_review_sha256": "a7b97b2e508334267cb99742401750ef2927048f58034ef087785644da1ae8bd",
+  "reviewed_file": "revision_01.json",
+  "reviewed_revision_sha256": "2dda30ee5efb2c78fab0f90838611bfea3b01f6e60b386ef5728d061b5a7ba20",
+  "proposal_sha256": "2dda30ee5efb2c78fab0f90838611bfea3b01f6e60b386ef5728d061b5a7ba20",
+  "source_image_sha256": "51587ad07a949e4542e7fdd8566f62e29c60b548d9cf3ee192b4f97014e11c26",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "issue_closed": false,
+  "issue_status": "open",
+  "findings": [
+    "已读取 revision_01.json 并与上一轮评审意见及原图盲看结果核对。",
+    "业务与页面、文件名（guild_member_shop_items_in_stock_01.png）、description_zh、uncertain 及元数据（sample_id、source_image_sha256）均无问题。",
+    "但上一轮指出的唯一事实错误并未修改：revision_01.json 第9行（visible_facts 第4条）仍然写着“上级转换石选择箱（1/1，一周可购买1次，200）”，而原图第二行最右侧卡片上的文字明确为“一个月可购买1次”。"
+  ],
+  "issues": [
+    "上一轮评审指出的事实边界/标注对应错误仍未修复：visible_facts 第4条仍将“上级转换石选择箱”的限购说明误写为“一周可购买1次”，原图实际显示为“一个月可购买1次”。"
+  ],
+  "suggested_changes": "请实际修改 visible_facts 第4条末尾的文字，将“上级转换石选择箱（1/1，一周可购买1次，200）”更正为“上级转换石选择箱（1/1，一个月可购买1次，200）”。其余字段无需改动。"
+}

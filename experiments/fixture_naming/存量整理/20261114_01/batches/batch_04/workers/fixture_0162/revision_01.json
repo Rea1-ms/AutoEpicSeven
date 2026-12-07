@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0162",
+  "proposed_name": "dimensional_exploration_event_warning_sign_narration_01.png",
+  "description_zh": "彗星神殿深层区域的警告标牌事件叙述界面，画面中央为带红色字迹的破旧木牌。",
+  "visible_facts": [
+    "顶部标题显示“彗星神殿：深层区域”。",
+    "中央显示由木板组成的破旧警告标牌，木板上有红色字迹。",
+    "下方文字描述标牌字迹模糊且带有禁止标记。",
+    "底部中央有向下的小三角形提示。",
+    "左上侧显示英雄5和战利品9。"
+  ],
+  "uncertain": [
+    "警告标牌上的完整文字内容无法辨认。",
+    "叙述文字所对应的后续交互状态无法从当前画面确定。"
+  ],
+  "confidence": 0.96,
+  "author_agent": "/root/batch_04_legacy_author_0162",
+  "revision_author_agent": "/root/batch_04_fmt_normalizer_0162",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-07T02:47:20Z",
+  "source_image_sha256": "93fea2e8b4a96aa39180b55a5004e86ec878d1830842664737746c5758f9f6f4",
+  "previous_proposal_sha256": "73191a148775826b2c0aed1a7168b15e4007b2aa67f6663038189c9c925c32ef",
+  "normalization_note": "Preserved original bytes untouched; normalized UTF-8 no-BOM LF+trailing-LF and required hash/schema fields for independent content re-review.",
+  "status": "待互审"
+}

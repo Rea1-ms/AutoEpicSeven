@@ -1,0 +1,23 @@
+{
+  "sample_id": "fixture_0358",
+  "author_agent": "/root/author_0358",
+  "source_image_sha256": "4f96b43d016b49fd5de3caf262ba60143afa29fde3a4fd5025b332fdc37e776d",
+  "target_object": "第2章故事“人生就是一场豪赌”",
+  "page": "观看故事",
+  "visible_state": "该故事高亮，观看按钮旁显示20/37",
+  "proposed_name": "story_chapter2_rensheng_jiushi_yichang_haodu_watch_20_of_37_01.png",
+  "description_zh": "观看故事第2章中，“人生就是一场豪赌”高亮，观看按钮旁显示20/37。",
+  "visible_facts": [
+    "右侧标题为第2章，“人生就是一场豪赌”一项蓝色高亮。",
+    "右下方显示观看按钮，按钮左侧显示20/37。",
+    "“派对上的可疑卡牌”旁有绿色勾选标记；下方四项显示锁图标。",
+    "故事奖励区域显示金币图标和150,000。",
+    "上方弹出“传说项链 家族领链”提示，图标标有88。"
+  ],
+  "uncertain": [
+    "20/37的具体资源含义及观看后变化无法由画面确认。",
+    "无法从单帧确认高亮故事的观看结果或奖励是否已领取。",
+    "服务器和采集时间未知。"
+  ],
+  "confidence": 0.95
+}

@@ -1,0 +1,24 @@
+{
+  "sample_id": "fixture_0262",
+  "proposed_name": "home_secret_rabbit_den_entry_visible_01.png",
+  "description_zh": "主页显示秘密♥狡兔窟入口及其他功能入口。",
+  "visible_facts": [
+    "右侧显示“Episode”标题及“New Substory 支线故事”。",
+    "右侧纵向可见战斗、竞技场、召唤、商店入口。",
+    "左侧纵向可见圣域、光辉里程碑、秘密商店、活动、秘密♥狡兔窟入口。",
+    "中央为红黑色圆形背景，右下角有红发角色横幅。"
+  ],
+  "uncertain": [
+    "无法仅凭截图确认当前选中的具体入口。",
+    "中央背景对应的章节或活动名称未显示。"
+  ],
+  "confidence": 0.96,
+  "author_agent": "/root/batch_06_legacy_author_0262",
+  "revision_author_agent": "/root/batch_06_fmt_normalizer_0262",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-07T00:33:16Z",
+  "source_image_sha256": "63e2c26bbf03ea5356330e2cb3e3fbf264dd27abd0147c177d166562b93d4797",
+  "previous_proposal_sha256": "79cab698f324b51402baa17e2bfb837b966ae6ad039fb78f49d553ca0875e0d1",
+  "normalization_note": "Preserved original bytes untouched; normalized UTF-8 no-BOM LF+trailing-LF and required hash/schema fields for independent content re-review.",
+  "status": "待互审"
+}

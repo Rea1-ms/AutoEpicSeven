@@ -1,0 +1,14 @@
+{
+  "sample_id": "fixture_0247",
+  "reviewer_agent": "/root/author_0246",
+  "source_image_sha256": "6ccc6d4c837968103750ca2da3c7b394c8637387d5a72ae5e8fe3c0df9fdf145",
+  "proposal_sha256": "c89ffc807fe3e6cee3d02401ffe777fc665cb94cf2bff06b1ece20c400c591c2",
+  "independent_observation_path": "batches/batch_05/reviews/observation_root_author_0246_fixture_0247.json",
+  "independent_observation_sha256": "683cee5ae3089f36d8977a736f325e4c14e7f4406b54ce0e973979df48480570",
+  "decision": "revision_required",
+  "differences": [
+    "文件名 score_26_to_32 易被理解为分数已从26变为32；单帧仅证明左侧26、右侧32，建议改为明确左右比较的措辞。",
+    "其余画面事实及数值一致。"
+  ],
+  "status": "待修订"
+}

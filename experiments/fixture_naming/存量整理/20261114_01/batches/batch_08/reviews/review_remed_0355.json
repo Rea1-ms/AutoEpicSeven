@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0355",
+  "reviewer_agent": "/root/batch_08_remed_rev_0355",
+  "reviewer": "/root/batch_08_remed_rev_0355",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T12:51:05Z",
+  "observation_path": "observation_remed_0355.json",
+  "observation_sha256": "f6e4ba290cd39381e50d2f2707c171527882244a706ad933d67e540203d86862",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal_revision_01.json",
+  "reviewed_proposal_sha256": "f5bbdb9f702ba1e677a71f8b501fb4506a4fec1543608429581d32332c344cb3",
+  "proposal_sha256": "f5bbdb9f702ba1e677a71f8b501fb4506a4fec1543608429581d32332c344cb3",
+  "source_image_sha256": "0c4d780a673e674d50448af32671f62564ad8b19a883bb15400efb9f8b230133",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对 observation_remed_0355.json，其中的 observation、visible_facts 与 uncertain 与 Phase 1 盲审记录逐字一致，且 image_sha256 与提案的 source_image_sha256 一致（0c4d780a673e674d50448af32671f62564ad8b19a883bb15400efb9f8b230133）。",
+    "业务与页面：target_object 与 page 均为“跳过故事确认弹窗”，description_zh 准确概括了弹窗主体与操作项，未擅自臆测被遮挡的底层活动或章节归属。",
+    "文件名关键状态：proposed_name 为 story_skip_confirmation_dialog_cancel_confirm_01.png，与 visible_state（弹窗显示取消和确认）对应准确，清晰表达了弹窗类型及关键按钮状态，命名规范。",
+    "事实边界：visible_facts 仅陈述画面直接可见的“确定要跳过故事吗？”文案、“取消”和“确认”按钮及暗化背景中的装饰框与右上角跳过入口；uncertain 明确界定了无法确认背景所属页面/活动/章节及点击后续结果，无越界推断。",
+    "文件及标注对应：sample_id（fixture_0355）、source_image_sha256 与各字段之间完全一致，图文对应准确。"
+  ],
+  "issues": [],
+  "suggested_changes": "无须修改，建议通过。"
+}

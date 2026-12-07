@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0267",
+  "batch_id": "batch_06",
+  "proposed_name": "assistant_handbook_achievement_progress_chapter1_01.png",
+  "final_assigned_name": "assistant_handbook_achievement_progress_chapter1_01.png",
+  "variant_adjusted": false,
+  "description_zh": "名助手事件手册成就进度列表",
+  "visible_facts": [
+    "顶部标题含“名助手艾莲西”及“的事件手册”，人名末字存在不同读法",
+    "左侧角色立绘与成就奖励进度2/18",
+    "右侧列出每日成就及第1章线索搜集任务，显示320/400、4/6、4/8、4/10和0/1等进度",
+    "多项任务右侧标记为进行中并显示对应奖励图标"
+  ],
+  "uncertain": [
+    "标题人名末字存在“亚／雅”两种读法，暂不确定",
+    "无法确认各奖励图标的具体名称"
+  ],
+  "confidence": 0.9,
+  "source_image_sha256": "db1301dabf899164e7e66ae6a6bd2996fdbc4b0073afeb9e4b2030bcfe88d3cb",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\alencia_handbook_2026_11_01\\000527-127.png"
+  ],
+  "current_draft_path": "batches/batch_06/workers/fixture_0267/revision_03.json",
+  "current_draft_sha256": "8cab1071afc58d79c0943d4aad37b2556ea8772c980b57367b5536193391f153"
+}

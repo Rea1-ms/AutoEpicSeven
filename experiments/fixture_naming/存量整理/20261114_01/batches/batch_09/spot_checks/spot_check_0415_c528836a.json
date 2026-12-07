@@ -1,0 +1,28 @@
+{
+    "sample_id":  "fixture_0415",
+    "reviewer_agent":  "/root/spot_b09_0415_c528836a",
+    "reviewer":  "/root/spot_b09_0415_c528836a",
+    "conversation_id":  "c528836a-dc60-47b5-8e6e-da422f1b7bcb",
+    "recorder":  "/root",
+    "recorded_at_utc":  "2026-12-05T15:28:46Z",
+    "observation_path":  "observation_spot_0415_c528836a.json",
+    "observation_sha256":  "b50cb59a7590ff12fc1352b5acdc1d5e521e883d4063c3e6a629d1170e51560d",
+    "observation_confirmed":  true,
+    "reviewed_file":  "revision_01.json",
+    "reviewed_proposal_sha256":  "671c9b9451bfbec23b06772acbdf28e8bb4579cb4c108fac33de681952932efb",
+    "proposal_sha256":  "671c9b9451bfbec23b06772acbdf28e8bb4579cb4c108fac33de681952932efb",
+    "source_image_sha256":  "941c0a2a7144d57695ffa62bf0168a76b6c33ecc61118d710cba4cc36da8f020",
+    "verdict":  "accept",
+    "decision":  "accept",
+    "findings":  [
+                     "已核对保存的盲评观测文件，observation、visible_facts 与 uncertain 均与第一阶段提交内容逐字一致。",
+                     "业务与页面准确：单帧无法确认具体玩法/副本，定位于通用战斗画面（battle_screen）及中央“获得的货币”浮层状态，描述与画面一致。",
+                     "文件名关键状态合规：battle_screen_obtained_currency_01.png 符合小写下划线与序号规范，准确体现了战斗画面与中央“获得的货币”这一核心可见状态。",
+                     "事实边界清晰：准确记录了 +4120、+7、3、3/3 等数字与页面元素，未臆测货币名称、具体玩法或结算完成状态，并在 uncertain 中明确声明了边界。",
+                     "文件及标注对应一致：sample_id、source_image_sha256、proposed_name 与各说明字段相互对应且与原图一致。"
+                 ],
+    "issues":  [
+
+               ],
+    "suggested_changes":  ""
+}

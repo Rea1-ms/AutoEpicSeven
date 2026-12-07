@@ -1,0 +1,18 @@
+{
+  "fixture": "fixture_0386",
+  "reviewer": "/root/batch08_reaudit_0386",
+  "author": "/root/author_0386",
+  "reviewed_at_utc": "2026-11-16T19:54:55.1303375Z",
+  "image_sha256": "31488c7aacec21bbb380fac86c34b99ab89a75579ff8d5e4f7d462686a12c9aa",
+  "observation_file": "fixture_0386_full_reaudit_observation.json",
+  "observation_sha256": "bf3b363b5c2e11717c6074135c715dd26d702d0ed5b8c73020886fb3817d36d6",
+  "issue_file": "fixture_0386_full_reaudit_review_v2.json",
+  "issue_sha256": "defe1efa8e8e32452092e3e0f1ca53d116c6d021ea8921fc5289ac03f98d1255",
+  "proposal_file": "batches/batch_08/workers/fixture_0386/proposal_revision_01.json",
+  "proposal_sha256": "b910ea9d2858d2e03d2e2fda5e1832e09f7c85f13fab1197625b6a3d85b383fe",
+  "annotation_sha256": "b910ea9d2858d2e03d2e2fda5e1832e09f7c85f13fab1197625b6a3d85b383fe",
+  "copy_sha256": "31488c7aacec21bbb380fac86c34b99ab89a75579ff8d5e4f7d462686a12c9aa",
+  "result": "accept",
+  "conclusion": "修订名称改为红色环形背景，避免对背景具体名称作无依据判断；其余可见描述符合观察。原图与副本、修订稿与标注校验值分别一致。",
+  "note": "来源路径、服务器、语言、采集时间及复核状态待整合核实；本次不替代原互审者复核。"
+}

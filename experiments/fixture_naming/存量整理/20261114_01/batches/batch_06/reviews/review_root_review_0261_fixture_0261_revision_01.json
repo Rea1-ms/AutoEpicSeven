@@ -1,0 +1,16 @@
+{
+  "sample_id": "fixture_0261",
+  "reviewer_agent": "/root/review_0261",
+  "source_image_path": "inputs/fixture_0261.png",
+  "source_image_sha256": "9169953df01e05d39c9b8881edad9930bd8cc3c2a72532920acbc2565127881c",
+  "proposal_path": "batches/batch_06/workers/fixture_0261/revision_01.json",
+  "proposal_sha256": "65ee3512e2ca711e895223e55a0d1ebf0bb284e4fddc2df576b71c650d69b49c",
+  "independent_observation_path": "batches/batch_06/reviews/observation_root_review_0261_fixture_0261.json",
+  "independent_observation_sha256": "d5cc2033833a5abbc3130fec6e4202a45fb76fd26fe5b8309e2573bd29bb5f8d",
+  "previous_review_path": "batches/batch_06/reviews/review_root_review_0261_fixture_0261.json",
+  "previous_review_sha256": "4785ad91d1f5a73a7177ebb06f8b6abccd5c7d28a939fbfdf6ff941343003a93",
+  "decision": "accept",
+  "issue_closed": true,
+  "comments": "橙色高亮、扑通扑通及璀璨时刻已按原图修正，原问题关闭。",
+  "authorship_note": "本人未参与写作修订；内容复核通过不代表整批最终验收。"
+}

@@ -1,0 +1,17 @@
+{
+  "sample_id": "fixture_0099",
+  "proposed_name": "comet_temple_deep_area_unselected_reward_warning_01.png",
+  "description_zh": "彗星神殿深层区域显示尚未选择奖励的确认提示。",
+  "visible_facts": [
+    "提示“有尚未选择的奖励。未选择的奖励无法再次获得。”",
+    "弹窗显示取消与确认按钮。",
+    "背景可见射手招募券卡片及继续探查按钮。"
+  ],
+  "uncertain": [
+    "选择按钮后的结果。"
+  ],
+  "confidence": "medium",
+  "author": "/root/author_0096",
+  "source_image_sha256": "a7eb7bf51f3231395a6120898288ed5fccc5d8157d5734b7531ba0ac25d8b9ca",
+  "status": "待互审"
+}

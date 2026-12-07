@@ -1,0 +1,26 @@
+{
+  "sample_id": "fixture_0348",
+  "batch_id": "batch_07",
+  "proposed_name": "story_chapter1_hidden_history_selected_legend_equipment_enhancement_stone_01.png",
+  "final_assigned_name": "story_chapter1_hidden_history_selected_legend_equipment_enhancement_stone_01.png",
+  "variant_adjusted": false,
+  "description_zh": "观看故事第1章中选中“被掩盖的历史”，顶部显示传说装备强化石数量1。",
+  "visible_facts": [
+    "右侧第1章列表中“被掩盖的历史”高亮。",
+    "顶部显示强化石“传说装备强化石”，数量为1。",
+    "底部故事奖励图标显示5，观看按钮旁显示20/77。",
+    "其他可见故事条目旁有绿色勾号。"
+  ],
+  "uncertain": [
+    "顶部物品提示出现的原因和具体来源。",
+    "故事奖励图标的物品名称。",
+    "服务器及画面出现前后的操作。"
+  ],
+  "confidence": "高",
+  "source_image_sha256": "8ae8d911b98c900892a8f4e6473763fc73b0d58c8bcb1999f5e962bda23a0d02",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\story_push\\20261029-210350-311.png"
+  ],
+  "current_draft_path": "batches/batch_07/workers/fixture_0348/proposal.json",
+  "current_draft_sha256": "4edf737628553e45ee00645f6c515f9d4fa5b46c2ee04c5e79c409551b4f70d4"
+}

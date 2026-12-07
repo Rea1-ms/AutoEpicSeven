@@ -1,0 +1,12 @@
+{
+  "sample_id": "fixture_0275",
+  "reviewer_agent": "/root/blind_0275",
+  "recorded_by": "/root, transcribed from reviewer after sandbox write denial",
+  "source_image_sha256": "db9f1f1b2ba5e33671c9bad4488654c33116c2b98b8fdba7b6c9d1e6927688a7",
+  "independent_observation_sha256": "eb4cf766309e11fb6d354a123c977159d50bc476bbaf8ea6b669f33c7e8048bf",
+  "proposal_path": "batches/batch_06/workers/fixture_0275/proposal.json",
+  "proposal_sha256": "81794bb54039c637a234addd05c817e2f0c295ff55600acf35ad44e7cdcc444e",
+  "decision": "accept",
+  "comments": "弹窗标题、正文、五个图标、数量和关闭提示均与画面相符。背景暗化，活动名称可见但较暗；历史登记路径也指向胡萝卜奖励活动，名称作为背景上下文合理。具体物品名称及领取门槛不能从画面确定。",
+  "identity_note": "历史执行证据记录原写入代理为 /root/lane_05_probe，但未将历史写入字节独立绑定当前哈希；此前复核者为 /root/review_0271 和 /root/fixture_0155_author_retry2。本次复核者未参与本提案写作或修订。"
+}

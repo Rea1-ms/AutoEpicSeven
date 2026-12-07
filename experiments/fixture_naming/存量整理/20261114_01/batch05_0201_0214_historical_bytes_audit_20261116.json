@@ -1,0 +1,363 @@
+{
+  "scope": "第5批首稿与第一版旧修订历史字节核验",
+  "limitations": "仅检索会话命令输出的完整文本相等；输出包括现存文本支持一致，但不能单凭输出证明未发生后续相同内容写入。未执行旧写入命令，未修改旧稿。",
+  "results": [
+    {
+      "sample_id": "fixture_0201",
+      "version": "proposal.json",
+      "current_sha256": "d67d52b111a424ba74d347fd1c917963cd39a1287cfb79753bff12c27189c1ce",
+      "observations": [
+        {
+          "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T01-00-38-01a1db00-fe96-7ba3-95bd-c5686321b2e6.jsonl",
+          "output_line": 1134,
+          "thread_id": "01a1db00-fe96-7ba3-95bd-c5686321b2e6",
+          "exit_code": 0,
+          "match": "历史命令输出包含当前完整文件字节的 UTF-8 文本，输出层可能追加内容"
+        }
+      ]
+    },
+    {
+      "sample_id": "fixture_0202",
+      "version": "proposal.json",
+      "current_sha256": "57d55ed6f0ac51c16287d96586d6888e3517e4e6de673834ff9fe164f8f2aae5",
+      "observations": [
+        {
+          "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T01-00-38-01a1db00-fe96-7ba3-95bd-c5686321b2e6.jsonl",
+          "output_line": 1134,
+          "thread_id": "01a1db00-fe96-7ba3-95bd-c5686321b2e6",
+          "exit_code": 0,
+          "match": "历史命令输出包含当前完整文件字节的 UTF-8 文本，输出层可能追加内容"
+        },
+        {
+          "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T01-13-30-01a1db0c-c686-70c2-b314-3e5cbd6767cd.jsonl",
+          "output_line": 524,
+          "thread_id": "01a1db0c-c686-70c2-b314-3e5cbd6767cd",
+          "exit_code": 0,
+          "match": "历史命令输出包含当前完整文件字节的 UTF-8 文本，输出层可能追加内容"
+        }
+      ]
+    },
+    {
+      "sample_id": "fixture_0202",
+      "version": "revision_01.json",
+      "current_sha256": "0667326c3a3f52f5140eeabe1392fbd75eb705b42fc47e8ea6f1152666838f4c",
+      "observations": [
+        {
+          "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T01-00-38-01a1db00-fe96-7ba3-95bd-c5686321b2e6.jsonl",
+          "output_line": 1169,
+          "thread_id": "01a1db00-fe96-7ba3-95bd-c5686321b2e6",
+          "exit_code": 0,
+          "match": "历史命令输出包含当前完整文件字节的 UTF-8 文本，输出层可能追加内容"
+        },
+        {
+          "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T01-38-33-01a1db23-b648-72a1-9178-f0249d26a240.jsonl",
+          "output_line": 555,
+          "thread_id": "01a1db23-b648-72a1-9178-f0249d26a240",
+          "exit_code": 0,
+          "match": "历史命令输出包含当前完整文件字节的 UTF-8 文本，输出层可能追加内容"
+        }
+      ]
+    },
+    {
+      "sample_id": "fixture_0203",
+      "version": "proposal.json",
+      "current_sha256": "2c536fc097b60057591d09d2c5367b18490a394f426d56edf4156678ab81eedb",
+      "observations": [
+        {
+          "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T01-00-38-01a1db00-fe96-7ba3-95bd-c5686321b2e6.jsonl",
+          "output_line": 1134,
+          "thread_id": "01a1db00-fe96-7ba3-95bd-c5686321b2e6",
+          "exit_code": 0,
+          "match": "历史命令输出包含当前完整文件字节的 UTF-8 文本，输出层可能追加内容"
+        }
+      ]
+    },
+    {
+      "sample_id": "fixture_0204",
+      "version": "proposal.json",
+      "current_sha256": "989775832f911252687fc84c521c07aab801135ae567ade1876eedf019637e71",
+      "observations": [
+        {
+          "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T01-00-38-01a1db00-fe96-7ba3-95bd-c5686321b2e6.jsonl",
+          "output_line": 1134,
+          "thread_id": "01a1db00-fe96-7ba3-95bd-c5686321b2e6",
+          "exit_code": 0,
+          "match": "历史命令输出包含当前完整文件字节的 UTF-8 文本，输出层可能追加内容"
+        },
+        {
+          "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T01-13-30-01a1db0c-c686-70c2-b314-3e5cbd6767cd.jsonl",
+          "output_line": 524,
+          "thread_id": "01a1db0c-c686-70c2-b314-3e5cbd6767cd",
+          "exit_code": 0,
+          "match": "历史命令输出包含当前完整文件字节的 UTF-8 文本，输出层可能追加内容"
+        }
+      ]
+    },
+    {
+      "sample_id": "fixture_0204",
+      "version": "revision_01.json",
+      "current_sha256": "5c4c057cd7085f942f4e51bfe3f9d84a66deed06d797a56846777a6a0cd1f9e6",
+      "observations": [
+        {
+          "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T01-00-38-01a1db00-fe96-7ba3-95bd-c5686321b2e6.jsonl",
+          "output_line": 1169,
+          "thread_id": "01a1db00-fe96-7ba3-95bd-c5686321b2e6",
+          "exit_code": 0,
+          "match": "历史命令输出包含当前完整文件字节的 UTF-8 文本，输出层可能追加内容"
+        }
+      ]
+    },
+    {
+      "sample_id": "fixture_0205",
+      "version": "proposal.json",
+      "current_sha256": "2cb44e4f7b5c11633f3afbfac5f4d53a4ebdeaf6d053d2c1fa8f152bdfa4a14a",
+      "observations": [
+        {
+          "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T00-57-08-01a1dafd-c9b5-7e73-b755-95f4ab764a2a.jsonl",
+          "output_line": 389,
+          "thread_id": "01a1dafd-c9b5-7e73-b755-95f4ab764a2a",
+          "exit_code": 0,
+          "match": "历史命令输出包含当前完整文件字节的 UTF-8 文本，输出层可能追加内容"
+        },
+        {
+          "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T01-00-38-01a1db00-fe96-7ba3-95bd-c5686321b2e6.jsonl",
+          "output_line": 1134,
+          "thread_id": "01a1db00-fe96-7ba3-95bd-c5686321b2e6",
+          "exit_code": 0,
+          "match": "历史命令输出包含当前完整文件字节的 UTF-8 文本，输出层可能追加内容"
+        }
+      ]
+    },
+    {
+      "sample_id": "fixture_0205",
+      "version": "revision_01.json",
+      "current_sha256": "76ec76dff2553ff3a6bdd48dd16f1ad5689f04ab1571dbf3c39fc58b6c147068",
+      "observations": [
+        {
+          "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T00-57-08-01a1dafd-c9b5-7e73-b755-95f4ab764a2a.jsonl",
+          "output_line": 396,
+          "thread_id": "01a1dafd-c9b5-7e73-b755-95f4ab764a2a",
+          "exit_code": 0,
+          "match": "历史命令输出包含当前完整文件字节的 UTF-8 文本，输出层可能追加内容"
+        },
+        {
+          "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T01-00-38-01a1db00-fe96-7ba3-95bd-c5686321b2e6.jsonl",
+          "output_line": 1197,
+          "thread_id": "01a1db00-fe96-7ba3-95bd-c5686321b2e6",
+          "exit_code": 0,
+          "match": "历史命令输出包含当前完整文件字节的 UTF-8 文本，输出层可能追加内容"
+        }
+      ]
+    },
+    {
+      "sample_id": "fixture_0206",
+      "version": "proposal.json",
+      "current_sha256": "d3f9faee6fbc2a897f3975c2abb6d83392904951ba4525aebbfc8bffe7e1e975",
+      "observations": [
+        {
+          "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T01-00-38-01a1db00-fe96-7ba3-95bd-c5686321b2e6.jsonl",
+          "output_line": 1254,
+          "thread_id": "01a1db00-fe96-7ba3-95bd-c5686321b2e6",
+          "exit_code": 0,
+          "match": "历史命令输出包含当前完整文件字节的 UTF-8 文本，输出层可能追加内容"
+        }
+      ]
+    },
+    {
+      "sample_id": "fixture_0207",
+      "version": "proposal.json",
+      "current_sha256": "5cd3d6c1033c8a39ea12bbe9e2d141ddf9770a410bb33c6c9a677f7bc3b4ce40",
+      "observations": [
+        {
+          "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T01-00-38-01a1db00-fe96-7ba3-95bd-c5686321b2e6.jsonl",
+          "output_line": 1254,
+          "thread_id": "01a1db00-fe96-7ba3-95bd-c5686321b2e6",
+          "exit_code": 0,
+          "match": "历史命令输出包含当前完整文件字节的 UTF-8 文本，输出层可能追加内容"
+        }
+      ]
+    },
+    {
+      "sample_id": "fixture_0208",
+      "version": "proposal.json",
+      "current_sha256": "dc4ddf3a6331bcc378970a0d8a7e9d969e55d95b6cd97ac27c6c1c166fa30fae",
+      "observations": [
+        {
+          "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T01-00-38-01a1db00-fe96-7ba3-95bd-c5686321b2e6.jsonl",
+          "output_line": 1254,
+          "thread_id": "01a1db00-fe96-7ba3-95bd-c5686321b2e6",
+          "exit_code": 0,
+          "match": "历史命令输出包含当前完整文件字节的 UTF-8 文本，输出层可能追加内容"
+        }
+      ]
+    },
+    {
+      "sample_id": "fixture_0208",
+      "version": "revision_01.json",
+      "current_sha256": "c78c2a1c5137d6a20691937b86c88a940c716d3619678a57eb92e0436e33b842",
+      "observations": [
+        {
+          "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T00-57-08-01a1dafd-c9b5-7e73-b755-95f4ab764a2a.jsonl",
+          "output_line": 417,
+          "thread_id": "01a1dafd-c9b5-7e73-b755-95f4ab764a2a",
+          "exit_code": 0,
+          "match": "历史命令输出包含当前完整文件字节的 UTF-8 文本，输出层可能追加内容"
+        },
+        {
+          "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T01-00-38-01a1db00-fe96-7ba3-95bd-c5686321b2e6.jsonl",
+          "output_line": 1287,
+          "thread_id": "01a1db00-fe96-7ba3-95bd-c5686321b2e6",
+          "exit_code": 0,
+          "match": "历史命令输出包含当前完整文件字节的 UTF-8 文本，输出层可能追加内容"
+        }
+      ]
+    },
+    {
+      "sample_id": "fixture_0209",
+      "version": "proposal.json",
+      "current_sha256": "bccafe5d77e56a5a3b08a70adb5317533123e4c3ced73dcfdf4c12b0ba709465",
+      "observations": [
+        {
+          "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T01-00-38-01a1db00-fe96-7ba3-95bd-c5686321b2e6.jsonl",
+          "output_line": 1254,
+          "thread_id": "01a1db00-fe96-7ba3-95bd-c5686321b2e6",
+          "exit_code": 0,
+          "match": "历史命令输出包含当前完整文件字节的 UTF-8 文本，输出层可能追加内容"
+        }
+      ]
+    },
+    {
+      "sample_id": "fixture_0209",
+      "version": "revision_01.json",
+      "current_sha256": "8183939a23c2c336d3b86d35865fe0e9831db24a32c81c6842a7e16fe7202f99",
+      "observations": [
+        {
+          "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T00-57-08-01a1dafd-c9b5-7e73-b755-95f4ab764a2a.jsonl",
+          "output_line": 417,
+          "thread_id": "01a1dafd-c9b5-7e73-b755-95f4ab764a2a",
+          "exit_code": 0,
+          "match": "历史命令输出包含当前完整文件字节的 UTF-8 文本，输出层可能追加内容"
+        },
+        {
+          "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T01-00-38-01a1db00-fe96-7ba3-95bd-c5686321b2e6.jsonl",
+          "output_line": 1287,
+          "thread_id": "01a1db00-fe96-7ba3-95bd-c5686321b2e6",
+          "exit_code": 0,
+          "match": "历史命令输出包含当前完整文件字节的 UTF-8 文本，输出层可能追加内容"
+        }
+      ]
+    },
+    {
+      "sample_id": "fixture_0210",
+      "version": "proposal.json",
+      "current_sha256": "543b2c3e7878204e05f7cf8c6e62f94d66384a076c2dbd2efd4deae846fa58c0",
+      "observations": [
+        {
+          "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T01-00-38-01a1db00-fe96-7ba3-95bd-c5686321b2e6.jsonl",
+          "output_line": 1254,
+          "thread_id": "01a1db00-fe96-7ba3-95bd-c5686321b2e6",
+          "exit_code": 0,
+          "match": "历史命令输出包含当前完整文件字节的 UTF-8 文本，输出层可能追加内容"
+        }
+      ]
+    },
+    {
+      "sample_id": "fixture_0211",
+      "version": "proposal.json",
+      "current_sha256": "df0eab0ad73ce6399d9f836fda3c0f03754e6843e4c8b84e0854b6ded8e8113e",
+      "observations": [
+        {
+          "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T01-00-38-01a1db00-fe96-7ba3-95bd-c5686321b2e6.jsonl",
+          "output_line": 1342,
+          "thread_id": "01a1db00-fe96-7ba3-95bd-c5686321b2e6",
+          "exit_code": 0,
+          "match": "历史命令输出包含当前完整文件字节的 UTF-8 文本，输出层可能追加内容"
+        },
+        {
+          "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T01-38-33-01a1db23-b648-72a1-9178-f0249d26a240.jsonl",
+          "output_line": 543,
+          "thread_id": "01a1db23-b648-72a1-9178-f0249d26a240",
+          "exit_code": 0,
+          "match": "历史命令输出包含当前完整文件字节的 UTF-8 文本，输出层可能追加内容"
+        }
+      ]
+    },
+    {
+      "sample_id": "fixture_0211",
+      "version": "revision_01.json",
+      "current_sha256": "fd0756f5567ba1178fbd62535f45b65964ee9ce4314e5b4013efa19a126475e3",
+      "observations": [
+        {
+          "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T01-00-38-01a1db00-fe96-7ba3-95bd-c5686321b2e6.jsonl",
+          "output_line": 1370,
+          "thread_id": "01a1db00-fe96-7ba3-95bd-c5686321b2e6",
+          "exit_code": 0,
+          "match": "历史命令输出包含当前完整文件字节的 UTF-8 文本，输出层可能追加内容"
+        }
+      ]
+    },
+    {
+      "sample_id": "fixture_0212",
+      "version": "proposal.json",
+      "current_sha256": "c58b78cf97fb59d2a1068a6cca2df505adf99c6fc8d7983e4827f0815771631c",
+      "observations": [
+        {
+          "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T01-00-38-01a1db00-fe96-7ba3-95bd-c5686321b2e6.jsonl",
+          "output_line": 1342,
+          "thread_id": "01a1db00-fe96-7ba3-95bd-c5686321b2e6",
+          "exit_code": 0,
+          "match": "历史命令输出包含当前完整文件字节的 UTF-8 文本，输出层可能追加内容"
+        }
+      ]
+    },
+    {
+      "sample_id": "fixture_0213",
+      "version": "proposal.json",
+      "current_sha256": "32dba16fc9770e2a9981367e3329f3fc8b369ccf2712ce91d37435ddafcfa7bb",
+      "observations": [
+        {
+          "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T01-00-38-01a1db00-fe96-7ba3-95bd-c5686321b2e6.jsonl",
+          "output_line": 1342,
+          "thread_id": "01a1db00-fe96-7ba3-95bd-c5686321b2e6",
+          "exit_code": 0,
+          "match": "历史命令输出包含当前完整文件字节的 UTF-8 文本，输出层可能追加内容"
+        },
+        {
+          "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T01-38-33-01a1db23-b648-72a1-9178-f0249d26a240.jsonl",
+          "output_line": 543,
+          "thread_id": "01a1db23-b648-72a1-9178-f0249d26a240",
+          "exit_code": 0,
+          "match": "历史命令输出包含当前完整文件字节的 UTF-8 文本，输出层可能追加内容"
+        }
+      ]
+    },
+    {
+      "sample_id": "fixture_0213",
+      "version": "revision_01.json",
+      "current_sha256": "51a72309398c7633fb05aec1b018dda078b0370121d272e2ad6ed28e55acc963",
+      "observations": [
+        {
+          "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T01-00-38-01a1db00-fe96-7ba3-95bd-c5686321b2e6.jsonl",
+          "output_line": 1370,
+          "thread_id": "01a1db00-fe96-7ba3-95bd-c5686321b2e6",
+          "exit_code": 0,
+          "match": "历史命令输出包含当前完整文件字节的 UTF-8 文本，输出层可能追加内容"
+        }
+      ]
+    },
+    {
+      "sample_id": "fixture_0214",
+      "version": "proposal.json",
+      "current_sha256": "d3241dc27821531747d2d93c571e615f2ec41481ab831e2dde65f32474bd9866",
+      "observations": [
+        {
+          "session_file": "C:/Users/rea1m/.codex/sessions/2026/11/15/rollout-2026-11-15T01-00-38-01a1db00-fe96-7ba3-95bd-c5686321b2e6.jsonl",
+          "output_line": 1342,
+          "thread_id": "01a1db00-fe96-7ba3-95bd-c5686321b2e6",
+          "exit_code": 0,
+          "match": "历史命令输出包含当前完整文件字节的 UTF-8 文本，输出层可能追加内容"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0124",
+  "reviewer_agent": "/root/batch_03_remed_rev_0124",
+  "reviewer": "/root/batch_03_remed_rev_0124",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T13:19:40Z",
+  "observation_path": "observation_remed_0124.json",
+  "observation_sha256": "2d127e57b0931662440abfdf8a13eba478b237d4eca20a58b41036bf3d432c08",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_01.json",
+  "reviewed_proposal_sha256": "bb1c2278a1e8283d289f021350d92cab3ca6967695a60742f2ce8e764b7585f4",
+  "proposal_sha256": "bb1c2278a1e8283d289f021350d92cab3ca6967695a60742f2ce8e764b7585f4",
+  "source_image_sha256": "8e00cc2dc9646bbc597994976933dfc726e52d23485b0f84100609b6b940cd05",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对 observation_remed_0124.json，observation、visible_facts、uncertain 与 Phase 1 盲审记录逐字一致，且 source_image_sha256（8e00cc2dc9646bbc597994976933dfc726e52d23485b0f84100609b6b940cd05）与 revision_01.json 完全一致。",
+    "业务与页面：proposed_name（comet_temple_outer_area_glowing_question_node_two_marked_nodes_01.png）与 description_zh 准确对应左上角可见标题“彗星神殿：外围区域”及节点地图页面，未臆测画面外大玩法/系统名称。",
+    "文件名关键状态：文件名准确提炼了区域名称（comet_temple_outer_area）、蓝光高亮问号节点（glowing_question_node）以及右侧两个带白色三角标记的节点（two_marked_nodes）等核心视觉区分状态。",
+    "事实边界：description_zh 与 visible_facts 全部严格基于画面可见元素（标题、蓝光问号节点、右侧双剑与火焰/篝火节点上方白色三角标记、灰色节点/点线/宝箱图标、左下战利品横线与英雄3、顶部4/4与9/12），并将节点操作条件、标记含义及前后状态合理归入 uncertain，无越界推断。",
+    "文件及标注对应：sample_id（fixture_0124）、source_image_sha256、proposed_name、description_zh 与 visible_facts 之间相互一致且与原图匹配。"
+  ],
+  "issues": [],
+  "suggested_changes": "无必须修改项，建议通过。"
+}

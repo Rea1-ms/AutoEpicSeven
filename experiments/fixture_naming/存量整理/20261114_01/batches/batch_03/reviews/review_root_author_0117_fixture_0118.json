@@ -1,0 +1,18 @@
+{
+  "sample_id": "fixture_0118",
+  "reviewer_agent": "/root/author_0117",
+  "source_sha256": "8c09091eeb25363dd301f92fba646ffb612425ad3abe10820a9476d21bdbae39",
+  "reviewed_proposal_sha256": "c60c19b0fa3108b65f3280709b7041bd92122c480e9a1ade2fda3122fbc72992",
+  "independent_observation_path": "batches/batch_03/reviews/independent_root_author_0117_fixture_0118.json",
+  "independent_observation_sha256": "9f5dac2f74bc4c455b187a55bc639846dd71c2ebdadeb33539cef4cfcab10905",
+  "independent_observation": {
+    "sample_id": "fixture_0118",
+    "page": "彗星神殿：外围区域节点路线",
+    "object": "问号节点与交叉剑节点",
+    "visible_state": "中部问号节点有蓝色光圈，右侧亮起的交叉剑上方有倒三角"
+  },
+  "decision": "accept",
+  "issues": [],
+  "comparison": "名称及事实与画面相符，未将光圈或标记的具体含义当作事实。",
+  "status": "内容可接受，待批次验收"
+}

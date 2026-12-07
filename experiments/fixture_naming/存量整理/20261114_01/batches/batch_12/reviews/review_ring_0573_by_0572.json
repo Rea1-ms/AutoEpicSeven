@@ -1,0 +1,26 @@
+{
+  "sample_id": "fixture_0573",
+  "reviewer_agent": "/root/batch_12_wf_author_0572",
+  "reviewer": "/root/batch_12_wf_author_0572",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T06:10:54Z",
+  "observation_path": "observation_ring_0573_by_0572.json",
+  "observation_sha256": "6905e121df2301f84d1b4d2a6edc23a7d2aa26f60f5f881168dab634dcf72127",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "11b35f8f056cb8b16f580137877a5a05bb4e434d75459d13c8c1a6812f7fea65",
+  "proposal_sha256": "11b35f8f056cb8b16f580137877a5a05bb4e434d75459d13c8c1a6812f7fea65",
+  "source_image_sha256": "078603683eff8cc9a3b606bcaca3f72c8c862cbc4082556aced1add16a12eb83",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "已核对保存的盲观察记录 observation_ring_0573_by_0572.json，observation、visible_facts 与 uncertain 均与本人 Phase 1 盲观察逐字一致，source_image_sha256 与提案文件完全匹配。",
+    "业务与页面识别准确：提案正确识别为大乱斗（一般）战前备战界面（brawl_prep），基础元素（Round 13、2红1灰心、160金币、Lv.7 7/8、7名场上角色、11项协同计数、战斗开始与传送英雄按钮）与画面一致。",
+    "事实边界与文件名关键状态存在越界推断：proposed_name 中的 hero_added_banner 与 description_zh 中的“右侧弹出……提示横幅”推断了未在单帧中证实的事件与控件语义（将带黄色“+”的蓝色英雄卡片推断为“新增英雄后弹出的提示横幅”）。"
+  ],
+  "issues": [
+    "事实边界越界：proposed_name 使用 `hero_added_banner`，`description_zh` 使用“右侧弹出……提示横幅”，均隐含了“刚刚新增/获得英雄并弹出通知横幅”的动态事件推断；单帧画面仅能确认右侧显示带有黄色“+”标识的蓝色英雄卡片/条目（“未知可能性雅卡泰丝”），无法证实其属于“added”事件或弹出式提示横幅。",
+    "文件名关键状态偏差：`hero_added_banner` 未准确客观地概括当前界面关键状态，建议改为客观描述右侧带“+”高亮英雄卡片或结合 `lv7`/`deploy_not_full` 等单帧可见状态。"
+  ],
+  "suggested_changes": "1. 修改 `proposed_name`，去除推断性事件词 `added` 及对“弹出横幅”的语义假设，改为仅基于单帧可见状态的命名，例如 `brawl_prep_hero_plus_card_01.png` 或 `brawl_prep_lv7_hero_card_plus_01.png`。\n2. 修改 `description_zh`，将“右侧弹出带有黄色加号图标的蓝色英雄提示横幅”改为客观单帧描述（如“右侧显示带有黄色加号图标的蓝色高亮英雄卡片‘未知可能性雅卡泰丝’”），并同步调整 `uncertain` 中将“横幅”默认视为触发式弹窗的表述。"
+}

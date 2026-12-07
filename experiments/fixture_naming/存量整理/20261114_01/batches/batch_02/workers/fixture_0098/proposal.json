@@ -1,0 +1,16 @@
+{
+  "sample_id": "fixture_0098",
+  "proposed_name": "comet_temple_deep_area_ranger_recruitment_ticket_reward_01.png",
+  "description_zh": "彗星神殿深层区域显示射手招募券及招募英雄按钮。",
+  "visible_facts": [
+    "卡片显示“射手招募券”和“可招募射手英雄的票券”。",
+    "卡片上显示“招募英雄”，下方显示“继续探查”。"
+  ],
+  "uncertain": [
+    "实际招募结果。"
+  ],
+  "confidence": "medium",
+  "author": "/root/author_0096",
+  "source_image_sha256": "aec3095a4b7ec77a835da33ab1fab8dec55576a81b3d40c423afcf00f2ada436",
+  "status": "待互审"
+}

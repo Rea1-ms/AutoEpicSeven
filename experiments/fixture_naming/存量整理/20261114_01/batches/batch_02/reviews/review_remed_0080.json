@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0080",
+  "reviewer_agent": "/root/batch_02_remed_rev_0080",
+  "reviewer": "/root/batch_02_remed_rev_0080",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T02:00:31Z",
+  "observation_path": "observation_remed_0080.json",
+  "observation_sha256": "43b8d32e919f5171e18c5c44b731226017f90430536138d17c7b9b5b9d94e62b",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_02.json",
+  "reviewed_proposal_sha256": "cd053797f9e50e163061c0127bf27a2313ad5933634e4286534b3a6cabe83eba",
+  "proposal_sha256": "cd053797f9e50e163061c0127bf27a2313ad5933634e4286534b3a6cabe83eba",
+  "source_image_sha256": "500ffb073bf1468e39060d2128574f9477f07f0875c875e4a70d68f5307d4dff",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "已核对 observation_remed_0080.json，其中的 observation、visible_facts、uncertain 与 Phase 1 盲看结果逐字一致，且 source_image_sha256（500ffb073bf1468e39060d2128574f9477f07f0875c875e4a70d68f5307d4dff）与 revision_02.json 一致。",
+    "【业务与页面】revision_02.json 的 description_zh 与 visible_facts 准确识别了区域标题“彗星神殿：中心区域”、洞穴双岔路背景及底部两个路径选择卡片，但 proposed_name 引入了画面中未出现、且未在标注中说明的玩法前缀 dimensional_exploration_。",
+    "【文件名关键状态】文件名包含 comet_temple、route_choice、two_cave_paths，基本反映了神殿路径选择与双岔路界面；但未体现“中心区域（central_area）”或待选择/双选项（event/fork_choice）状态，且 two_cave_paths 偏重背景插画描述。",
+    "【事实边界】visible_facts 中的 6 条描述和 description_zh 均符合截图可见事实；但 proposed_name 在无画面文字依据的情况下直接写入玩法名 dimensional_exploration，且 confidence 高达 0.99、uncertain 中也未声明玩法总名称无法从截图确认，超出可见事实边界。",
+    "【文件及标注对应】sample_id 与 source_image_sha256 对应无误；但 proposed_name 中的 dimensional_exploration_ 在 description_zh 与 visible_facts 中均无对应内容，存在文件名与标注不一致；此外 visible_facts 未记录左侧“英雄 4 / 战利品 5”按钮与右上角进度（3/4、13/21）等关键界面状态元素。"
+  ],
+  "issues": [
+    "【事实边界 / 业务与页面】proposed_name 中的前缀 dimensional_exploration_ 在截图中没有任何可见文字依据，画面仅显示“彗星神殿：中心区域”；在未确认所属玩法总名称的情况下直接写入该前缀并给出 0.99 置信度，超出事实边界。",
+    "【文件及标注对应】proposed_name 包含 dimensional_exploration_，但 description_zh 与 visible_facts 均未提及该玩法名称，文件名与标注存在明显脱节。",
+    "【事实边界 / 不确定项遗漏】uncertain 仅列出了“会选择哪条通路”和“效果是否生效”，未将“画面未显示玩法总名称”及“右上角图标/进度数值确切含义”列入不确定项。"
+  ],
+  "suggested_changes": "1. 移除 proposed_name 中无画面依据的 dimensional_exploration_ 前缀（除非有可核验的既有业务模块规范并在标注中明确对应），改为严格基于可见信息的命名，例如 comet_temple_central_area_fork_choice_01.png 或 comet_temple_route_choice_two_paths_01.png。\n2. 保持 description_zh 与 proposed_name 一一对应（如统一使用屏幕原词“岔路”替代“通路”），并在 visible_facts 中补充左侧“英雄 4”“战利品 5”及右上角“3/4”“13/21”等界面状态信息。\n3. 在 uncertain 中补充“画面未出现具体玩法总名称，仅显示区域标题‘彗星神殿：中心区域’”，并相应调整 confidence。"
+}

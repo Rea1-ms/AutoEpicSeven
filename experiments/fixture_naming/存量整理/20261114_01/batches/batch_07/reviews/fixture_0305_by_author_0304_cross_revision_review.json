@@ -1,0 +1,23 @@
+{
+  "sample_id": "fixture_0305",
+  "reviewer": "/root/author_0304",
+  "author": "/root/author_0305",
+  "reviewed_files_sha256": {
+    "inputs/fixture_0305.png": "8c55172a10ffe26602ca435204423c2f13601a1a429c977738ee2cb028567ee4",
+    "batches/batch_07/reviews/fixture_0304_reviews_fixture_0305.json": "1a8d7bac816805aa64119e06aab7fca3d6953422e4c83f1f66e6e46963b2f057",
+    "batches/batch_07/reviews/fixture_0305_cross_issue_review.json": "60141b50723edf9849fa15f9969b51768f7afec458252bd7829e76712e57f446",
+    "batches/batch_07/workers/fixture_0305/proposal_revision_01.json": "a8e2a01e63c6b8ff7a53e26319a0d183b9441ebc1152b9f3da7e6d4eddd11276",
+    "batches/batch_07/workers/fixture_0305/annotation_revision_02/lobby_main_red_ring_dark_disc_01.png": "8c55172a10ffe26602ca435204423c2f13601a1a429c977738ee2cb028567ee4",
+    "batches/batch_07/workers/fixture_0305/annotation_revision_02/lobby_main_red_ring_dark_disc_01.txt": "26ec1147af5835e1fe7be0ee0b48fc1cd3268e801751900890485f6da3be7dda",
+    "batches/batch_07/workers/fixture_0305/annotation_revision_02/lobby_main_red_ring_dark_disc_01.json": "0ab926f368f9e5f27588b0c46e9ef0a5ff1a6110b9999f83fe2bd76bc29cf8f3",
+    "batches/batch_07/workers/fixture_0305/annotation_revision_02/revision_record.json": "eb7161824b73e98dc473d5da204bf1eb491adc8190ba5d90fb4089324e1b8d09"
+  },
+  "findings": [
+    "原互审将日蚀当作外观描述并通过，忽略了该词可能将画面归为特定实体；现认可跨批复核指出的推断问题。",
+    "修订稿改为红色发光圆环和深色圆盘，符合画面可见特征；背景正式名称仍未确定。",
+    "第二版结构化标注的名称、描述、图片及修订稿校验值一致，同名文本与描述一致。",
+    "旧互审记录保留，本记录说明原判断的修正。"
+  ],
+  "conclusion": "修订稿及第二版标注通过复核。",
+  "verdict": "approved"
+}

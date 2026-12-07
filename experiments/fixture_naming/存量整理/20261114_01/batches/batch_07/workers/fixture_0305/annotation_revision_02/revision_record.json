@@ -1,0 +1,11 @@
+{
+  "sample_id": "fixture_0305",
+  "author": "/root/author_0305",
+  "previous_annotation_sha256": "33d71a0954a808afb226f42092c26b41d32446a838a1f8cd8533f7213c4ee5fd",
+  "revision_files_sha256": {
+    "lobby_main_red_ring_dark_disc_01.png": "8c55172a10ffe26602ca435204423c2f13601a1a429c977738ee2cb028567ee4",
+    "lobby_main_red_ring_dark_disc_01.txt": "26ec1147af5835e1fe7be0ee0b48fc1cd3268e801751900890485f6da3be7dda",
+    "lobby_main_red_ring_dark_disc_01.json": "0ab926f368f9e5f27588b0c46e9ef0a5ff1a6110b9999f83fe2bd76bc29cf8f3"
+  },
+  "change": "补充 proposed_name 字段，保留第一版标注。"
+}

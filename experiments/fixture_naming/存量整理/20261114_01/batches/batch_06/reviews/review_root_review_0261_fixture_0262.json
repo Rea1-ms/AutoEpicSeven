@@ -1,0 +1,16 @@
+{
+  "sample_id": "fixture_0262",
+  "reviewer_agent": "/root/review_0261",
+  "image_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\alencia_handbook_2026_11_01\\000455-285.png",
+  "image_sha256": "63e2c26bbf03ea5356330e2cb3e3fbf264dd27abd0147c177d166562b93d4797",
+  "proposal_path": "batches/batch_06/workers/fixture_0262/proposal.json",
+  "proposal_sha256": "c35860ed5e92c79892374c40e45e4eec1dc991d6cb120ab44411ecee63a47f2d",
+  "independent_observation_path": "batches/batch_06/reviews/observation_root_review_0261_fixture_0262.json",
+  "independent_observation_sha256": "8e368d5255d3d483b836267d80fed0cf2c14950b29a418cbf66bdb0f4029bb03",
+  "decision": "revision_required",
+  "differences": [
+    "页面文字为“New Substory”，稿件写成“New Story”；“光辉星程碑”应为“光辉里程碑”。名称建议明确主页及“秘密♥狡兔窟”入口。"
+  ],
+  "reason": "先独立看图保存观察，再核对当前稿；须修订并重新复核。",
+  "authorship_note": "本人未参与写作修订。"
+}

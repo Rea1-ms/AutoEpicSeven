@@ -1,0 +1,27 @@
+{
+  "sample_id": "fixture_0608",
+  "reviewer_agent": "/root/batch_13_wf_resume_rev_0608",
+  "reviewer": "/root/batch_13_wf_resume_rev_0608",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T06:25:38Z",
+  "observation_path": "observation_ring_0608_resume.json",
+  "observation_sha256": "d3f75d87e724feb3859816f3245afc8da494f070a67f350cef509529a06ea9f7",
+  "observation_confirmed": true,
+  "previous_review_path": "review_ring_0608_resume.json",
+  "previous_review_sha256": "848cc429dac16e987f494bc6f73cc8be2d2431cc55a42bae6874dab007c3d657",
+  "reviewed_file": "revision_01.json",
+  "reviewed_revision_sha256": "f77535f391c3c3a984d7fd62e341b2ecefdcbdb57d1817eba95b4041847a0503",
+  "proposal_sha256": "f77535f391c3c3a984d7fd62e341b2ecefdcbdb57d1817eba95b4041847a0503",
+  "source_image_sha256": "5e013504ab5a06f770d03e561b005f6ea57c4fbed9dc386c453b7f8f3800d07a",
+  "verdict": "accept",
+  "decision": "accept",
+  "issue_closed": true,
+  "issue_status": "closed",
+  "findings": [
+    "[问题1已关闭] proposed_name 已从 hunt_boss_list_masked_wyvern_golem_banshee_01.png 修改为 hunt_boss_list_black_bg_wyvern_golem_banshee_01.png，改用中性的“black_bg”描述纯黑背景区域，消除了与 uncertain 中“人为遮罩还是加载/过渡黑屏无法确认”的矛盾。",
+    "[问题2已关闭] description_zh 已将三张卡片的图标描述统一调整为“红色火焰图标”“绿色树形图标”“右下角蓝色图标仅露上部”，并在 uncertain 中补充了底部蓝色图标完整形状不可确认的说明，与 visible_facts 严格一致。",
+    "[四项标准复核通过] 业务与页面（讨伐首领列表）、文件名关键状态（black_bg 与三张可见首领卡片顺序）、事实边界（可见事实与不确定项无越界）、文件及标注对应（sample_id 为 fixture_0608，source_image_sha256 与原图及盲看记录完全一致）均满足要求。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

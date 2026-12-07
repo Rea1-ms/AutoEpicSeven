@@ -1,0 +1,12 @@
+{
+  "sample_id": "fixture_0129",
+  "reviewer_agent": "/root/author_0128",
+  "image_sha256": "947419ab8c1b61ee5ebac78e7cec385495a4347324cabc265c4f02364b0a290b",
+  "independent_observation": {
+    "page": "彗星神殿：深层区域",
+    "object": "精灵师招募券",
+    "visible_state": "中央卡片显示精灵师招募券，说明可招募精灵师英雄；可见招募英雄按钮，底部可见继续探查按钮，背景变暗。",
+    "other_visible": "左侧英雄4、战利品9。",
+    "uncertain": "按钮操作后的结果。"
+  }
+}

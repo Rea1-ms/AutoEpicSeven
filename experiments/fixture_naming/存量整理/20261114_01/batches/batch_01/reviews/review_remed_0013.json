@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0013",
+  "reviewer_agent": "/root/batch_01_remed_rev_0013",
+  "reviewer": "/root/batch_01_remed_rev_0013",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T14:28:12Z",
+  "observation_path": "observation_remed_0013.json",
+  "observation_sha256": "8ce80349b4202cd6b86d40faeaee97aadd961db8461ea56dd5b923c390e7b767",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_01.json",
+  "reviewed_proposal_sha256": "ed5263f64ca1ac3001924a3cff4b6bd5fa1e5978308a63cb7a58ca5c23c0f2a4",
+  "proposal_sha256": "ed5263f64ca1ac3001924a3cff4b6bd5fa1e5978308a63cb7a58ca5c23c0f2a4",
+  "source_image_sha256": "896762837a2ecc1e638f1874bcf1e4a6556840483d700ea0d0d2a9e68cbbe3b3",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对 observation_remed_0013.json，observation、visible_facts、uncertain 及 image_sha256 与阶段 1 盲看记录逐字一致。",
+    "业务与页面准确：文件名与中文描述均准确识别背景为竞技场（arena）、前景为“每周排名选择奖励”选择弹窗（weekly_reward_choice）。",
+    "文件名关键状态清晰完整：arena_weekly_reward_choice_unselected_claim_disabled_01.png 准确概括了两项奖励均未选中（unselected）且“领取选择的奖励”按钮呈暗淡不可用外观（claim_disabled）的核心界面状态。",
+    "事实边界严谨：description_zh 与 visible_facts 仅陈述画面可直接核验的标题、数值（800/145、持有 902/509）及视觉表现（灰字暗淡、无选中边框），未臆测未显示的道具译名，且在 uncertain 中明确了静态画面无法验证点击响应与图标文字缺失的边界。",
+    "文件及标注对应一致：sample_id（fixture_0013）与 source_image_sha256（896762837a2ecc1e638f1874bcf1e4a6556840483d700ea0d0d2a9e68cbbe3b3）与盲看图像完全匹配，命名、描述与事实列表高度一致。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

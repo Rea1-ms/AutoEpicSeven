@@ -1,0 +1,24 @@
+{
+  "sample_id": "fixture_0195",
+  "reviewer_agent": "/root/batch04_independent_reconcile",
+  "reviewed_proposal": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_04/workers/fixture_0195/revision_01.json",
+  "reviewed_proposal_sha256": "c65025887351fdbffb30da72c350e862cb7716609546238cd19f2813b7add3c7",
+  "independent_observations": [
+    "战士招募券；无选择的英雄；招募英雄灰暗；11张可见英雄卡含赛珂兰特、洁若米亚、和英、红丸、莱娅等；英雄3战利品4数字4、1/4及10/22"
+  ],
+  "scores": {
+    "visible_accuracy": 3,
+    "evidence_boundary": 3,
+    "name_specificity": 4,
+    "total": 10,
+    "max": 12
+  },
+  "issues": [
+    "页面完整标题为战士招募券，引用为战士招募不完整；招募按钮灰暗明确可见而未记录并笼统写可用性未知。"
+  ],
+  "suggested_changes": [
+    "visible_facts：标题改为战士招募券，补充招募英雄按钮灰紫色、文字灰暗。",
+    "uncertain：删除按钮可用性未知，保留无法确认点击后的结果。"
+  ],
+  "decision": "revise"
+}

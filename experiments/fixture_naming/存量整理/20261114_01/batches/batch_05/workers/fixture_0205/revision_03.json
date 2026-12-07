@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0205",
+  "proposed_name": "dimensional_exploration_hero_promotion_four_heroes_no_selection_button_dim_01.png",
+  "description_zh": "英雄升阶页面列出四名英雄，当前未选择英雄，升阶按钮文字呈灰色。",
+  "visible_facts": [
+    "标题显示“英雄升阶”。",
+    "左侧显示“无选择的英雄”。",
+    "右侧列出赛珂兰特、罪辰的安洁莉卡、起源拉斯和保健室老师律荷。",
+    "四张卡片均显示+15标记；起源拉斯旁显示数字2，其余显示数字1。",
+    "右下角“英雄升阶”按钮文字呈灰色。",
+    "底部显示圆形标记数字4、战利品4和英雄4。"
+  ],
+  "uncertain": [
+    "无法仅凭单帧确认按钮实际能否操作或后续结果。"
+  ],
+  "confidence": 0.95,
+  "author_agent": "/root/batch_05_legacy_author_0205",
+  "revision_author_agent": "/root/batch_05_fmt_normalizer_0205",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-06T13:28:33Z",
+  "source_image_sha256": "c489d1466f5534ae388b416d35b6da843ecb68ab8caf51b2ccb4d2682cdb1725",
+  "previous_proposal_sha256": "f86bbb050f3ba04d80e08d444118ea778a205972958c58e57d34d58955216ee7",
+  "normalization_note": "Preserved original bytes untouched; normalized UTF-8 no-BOM LF+trailing-LF and required hash/schema fields for independent content re-review.",
+  "status": "待互审"
+}

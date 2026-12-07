@@ -1,0 +1,10 @@
+{
+  "sample_id": "fixture_0252",
+  "reviewer_agent": "/root/review_0251",
+  "image_sha256": "1b58aad6133e26ed5448059bd8cd0881873b5f98787bac42454d7568528171a7",
+  "observation": {
+    "page": "钢铁工坊副能力值对比",
+    "visible": "左效果抗性7%、攻击39、暴击3%、速度3；右效果抗性7%、暴击3%、生命8%、速度3；分数26和30；右效果抗性及速度锁定，变更费用20。"
+  },
+  "saved_before_proposal_read": true
+}

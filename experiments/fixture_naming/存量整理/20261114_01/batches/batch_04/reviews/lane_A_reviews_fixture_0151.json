@@ -1,0 +1,16 @@
+{
+  "reviewer": "lane_A",
+  "sample_id": "fixture_0151",
+  "scores": {
+    "page_accuracy": 5,
+    "object_accuracy": 5,
+    "state_accuracy": 4,
+    "fact_boundary": 5,
+    "format": 5,
+    "overall": 4
+  },
+  "issues": [
+    "蓝色发光问号节点位于画面中央附近，提案写作“中央偏左”略不准确；不影响页面和对象判断。"
+  ],
+  "decision": "accept"
+}

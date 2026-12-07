@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0476",
+  "batch_id": "batch_10",
+  "proposed_name": "guild_member_shop_purchase_confirm_molagora_5_01.png",
+  "final_assigned_name": "guild_member_shop_purchase_confirm_molagora_5_01.png",
+  "variant_adjusted": false,
+  "description_zh": "骑士团活动团员商店页面中弹出的“购买商品”确认弹窗，提示已选择5个魔罗戈拉（强化技能材料），购买数量为5，底部显示“取消”按钮及标价1,250的“购买”按钮。",
+  "visible_facts": [
+    "背景页面左上角显示“骑士团活动”，上方主标题显示“团员商店”",
+    "背景右上角模糊显示三组货币图标及数值“275”“1,010”“71,367”",
+    "画面中央为横向半透明确认弹窗，标题为“购买商品”",
+    "弹窗提示文字为“已选择5个。”“确定要购买吗？”",
+    "弹窗中部左侧为魔罗戈拉道具图标，右侧标注“强化技能材料”和“魔罗戈拉”",
+    "弹窗中下方显示“购买数量：5”",
+    "弹窗底部左侧为棕色“取消”按钮，右侧为绿色“购买”按钮，内含金色盾形货币图标、黄色数值“1,250”和白色文字“购买”"
+  ],
+  "uncertain": [
+    "背景中被弹窗遮挡且虚化的商品列表名称、限购次数及左侧导航栏文字细节难以完全确认",
+    "右上角三组货币图标及购买按钮内金色盾形货币图标的具体名称未以文字标明",
+    "无法从单帧判断点击“购买”或“取消”后的后续结果"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "30b459fe271bcb39e4fd0fd39d4b7bfa28f3998b249aa0732f7c17ad908d44f7",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\knights\\shop\\MuMu-20261003-100049-079.png"
+  ],
+  "current_draft_path": "batches/batch_10/workers/fixture_0476/proposal.json",
+  "current_draft_sha256": "fd0fc513f9dc0e3a34b6c3077654d2c52f5a294c8741b397ee65e68924d16a6d"
+}

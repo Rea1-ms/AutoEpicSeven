@@ -1,0 +1,10 @@
+{
+  "sample_id": "fixture_0394",
+  "reviewer_agent": "/root/author_0393",
+  "image_sha256": "5076fd72f136b93ad62fc1d4a2004ae59aa838a5fbf3f85b6e66e16d3f0bab91",
+  "observation_sha256": "04a3e2545c458f0655bdf4be32e7131ed5d0711de9366a1c6503675eb4508e2d",
+  "proposal_sha256": "c2f7cd65260d7aaaa9c0ebe42a5b88aab81585743627223446452118f8d4dedc",
+  "decision": "accepted",
+  "issues": [],
+  "note": "独立观察后核对首稿，画面、可见按钮和数值与描述一致；不推断按钮操作结果。"
+}

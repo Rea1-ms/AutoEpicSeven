@@ -1,0 +1,16 @@
+{
+  "sample_id": "fixture_0263",
+  "reviewer_agent": "/root/review_0261",
+  "image_path": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\alencia_handbook_2026_11_01\\000500-016.png",
+  "image_sha256": "98c568c0a535ab1af69d7c6031f3a935c49849c3a677337bb193563bef86df0c",
+  "proposal_path": "batches/batch_06/workers/fixture_0263/proposal.json",
+  "proposal_sha256": "3c335eb9de628972e5559ea2d76a467c617bd94c7e91ebbaa492a3b72db781cd",
+  "independent_observation_path": "batches/batch_06/reviews/observation_root_review_0261_fixture_0263.json",
+  "independent_observation_sha256": "306667939f299583c226c3b25440c966e79e381769dac55ffa32d433d64a9e84",
+  "decision": "revision_required",
+  "differences": [
+    "遗漏支线故事 88%、事件手册 0/3、兔族特别任务 2/4；画面未明确出现名称中的艾莲西亚事件手册，建议名称描述“秘密♥狡兔窟”首页及关键状态。"
+  ],
+  "reason": "先独立看图保存观察，再核对当前稿；须修订并重新复核。",
+  "authorship_note": "本人未参与写作修订。"
+}

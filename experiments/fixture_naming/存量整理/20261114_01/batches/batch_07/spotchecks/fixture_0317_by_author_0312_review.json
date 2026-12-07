@@ -1,0 +1,21 @@
+{
+  "sample_id": "fixture_0317",
+  "reviewer_agent": "/root/author_0312",
+  "author_agent": "/root/author_0317",
+  "image_sha256": "3e76fa27937e8b7777fbc54bdf92c7faccca8c975ca1304d6a16b968e2eade22",
+  "observation_file": "batches/batch_07/spotchecks/fixture_0317_by_author_0312_observation.json",
+  "observation_sha256": "780a577bb7cef89bb0db69aa4fbe39bffd0a4ccb436408d20b676e3213df6bf2",
+  "freeze_file": "batches/batch_07/freeze_separate_20261116.json",
+  "freeze_sha256": "9592443a7cb21d4414f1cd22c9f03980e3ba44a9c8ac4866bbffe1b408a3f39d",
+  "proposal_file": "batches/batch_07/workers/fixture_0317/proposal_revision_01.json",
+  "proposal_sha256": "e7182d689f6f20d0ee1c2220302ec27e9a9f2b24a960aae2f4f819edbb9f5187",
+  "frozen_hash_match": true,
+  "verdict": "pass",
+  "result": "内容可接受",
+  "findings": [
+    "页面、三个要塞的数值和倒数显示均与图像一致。",
+    "名称描述可见状态，未推断数值含义或团战结算结果。",
+    "稿件所记图片校验值与输入图及冻结清单一致。"
+  ],
+  "reviewed_after_independent_observation": true
+}

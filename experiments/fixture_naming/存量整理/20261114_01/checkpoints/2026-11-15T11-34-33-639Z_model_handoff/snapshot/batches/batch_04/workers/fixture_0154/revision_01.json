@@ -1,0 +1,24 @@
+{
+  "sample_id": "fixture_0154",
+  "proposed_name": "dimensional_exploration_map_central_area_question_nodes_01.png",
+  "description_zh": "彗星神殿中心区域的地图界面，多个战斗、火焰和问号节点可见，右侧中央问号节点上方有白色指示箭头。",
+  "visible_facts": [
+    "顶部标题显示“彗星神殿：中心区域”。",
+    "画面主体为带路径连线的区域地图。",
+    "地图上可见多个圆形问号节点，其中左中和右中的问号节点带蓝色发光圈。",
+    "右中问号节点上方有白色三角形指示标记。",
+    "地图上还可见交叉剑图标和火焰图标节点。",
+    "底部显示可见数字5、战利品4和英雄4。"
+  ],
+  "uncertain": [
+    "问号、交叉剑和火焰图标对应的具体事件类型无法仅凭截图确定。",
+    "白色三角形标记的具体含义无法仅凭截图确定。",
+    "顶部各资源计数的具体含义无法仅凭截图确定。"
+  ],
+  "confidence": 0.9,
+  "author_agent": "/root",
+  "revision_of": "proposal.json",
+  "revision_of_sha256": "62f0c0ec168f3480c6effbdd4cb5eb040a24c1fb2b6cc542e5fa5f5eb9ce1349",
+  "revision_reason": "统一事实边界：底部数字没有字段含义证据，移除区域编号和地图层数的断言，保留原数字。",
+  "status": "待非作者复核"
+}

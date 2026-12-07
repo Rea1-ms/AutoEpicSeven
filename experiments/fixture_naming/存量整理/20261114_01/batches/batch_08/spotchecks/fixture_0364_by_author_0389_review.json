@@ -1,0 +1,13 @@
+{
+  "sample_id": "fixture_0364",
+  "reviewer_agent": "/root/author_0389",
+  "image_sha256": "79e920b55769fa572c2159c7ff7c74c8e4445e2cc26d7ba63364379031756f29",
+  "observation_sha256": "0b46eb8c3aa03a3df0737bb8f36d32dc9defd3e12f049d0cd6461f0c6277945c",
+  "freeze_sha256": "31c531042198e6ebaa613b68324d99872dc879f127724577fd30658616eb5b7b",
+  "proposal_sha256": "4a628620d285143f66e00fb2d83e80264cb910ed662700cc6de604c4b3374cc6",
+  "annotation_sha256": "4a628620d285143f66e00fb2d83e80264cb910ed662700cc6de604c4b3374cc6",
+  "copy_image_sha256": "79e920b55769fa572c2159c7ff7c74c8e4445e2cc26d7ba63364379031756f29",
+  "decision": "accepted",
+  "issues": [],
+  "note": "先保存独立观察，再读取冻结清单和稿件；弹窗、按钮及第 11 集与图一致，背景标题保留不确定，图片和标注与冻结校验一致，未修改稿件。"
+}

@@ -1,0 +1,16 @@
+{
+  "sample_id": "fixture_0374",
+  "proposed_name": "story_dialog_shilipai_heishoudang_baoyou_laoda_01.png",
+  "description_zh": "实力派黑手党在大厅背景中的对话画面。",
+  "visible_facts": [
+    "中央显示名为“实力派黑手党”的角色，旁边有涂鸦气泡。",
+    "对话显示“呃…… 保祐……老大……”。",
+    "右上角显示“跳过”。"
+  ],
+  "uncertain": [
+    "所属活动、故事名称及对话前后情节无法仅凭此画面确认。"
+  ],
+  "confidence": 0.95,
+  "author_agent": "/root/author_0374",
+  "source_image_sha256": "1dbb42466b590ae3c35ebadaf0ce49bae6263c588f3d46478c5ab7934caa8b96"
+}

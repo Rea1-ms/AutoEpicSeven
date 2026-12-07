@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0194",
+  "reviewer_agent": "/root/batch_04_remed_rev_0194",
+  "reviewer": "/root/batch_04_remed_rev_0194",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T04:48:37Z",
+  "observation_path": "observation_remed_0194.json",
+  "observation_sha256": "d4b7df77f494a5cbef683dffab3c2d317db4765600d2f43c7248363e42e23570",
+  "observation_confirmed": true,
+  "previous_review_path": "review_remed_0194.json",
+  "previous_review_sha256": "7796c7de19a287a868b2d42a3cdd4765333e02a54e54063517d7cee11fc84177",
+  "reviewed_file": "revision_03.json",
+  "reviewed_revision_sha256": "11097e08491358f467faab73e9a5d6bdb61f02e239d81873c6b76f4fd1aca4d4",
+  "proposal_sha256": "11097e08491358f467faab73e9a5d6bdb61f02e239d81873c6b76f4fd1aca4d4",
+  "source_image_sha256": "41719c884fd408599636b246ff9090626922c961d54f9f1cf7c3ad8f8d819536",
+  "verdict": "accept",
+  "decision": "accept",
+  "issue_closed": true,
+  "issue_status": "closed",
+  "findings": [
+    "空间方位已修正：description_zh 与 visible_facts 均准确描述最左侧竖向面板显示“无选择的英雄。”，其右侧（画面中偏右区域）以两列网格展示 6 张未选中英雄卡片（左列 5 张、右列 1 张），消除了此前的方位矛盾。",
+    "事实边界已严格收紧：移除了未经画面证实的“等级数字”推断，改为客观描述“向上箭头图标与数字（起源拉斯为 5，其余 5 张为 1）”，并将该数字、绿色进度条、SP/+15 角标及顶底部数值的具体业务含义清晰归入 uncertain。",
+    "业务与命名对应良好：proposed_name 已更新为 recruitment_hero_list_unselected_01.png，去除无画面文字支撑的 dimensional_exploration 前缀，精准对应“招募英雄 + 英雄列表 + 未选中状态”；同时在 uncertain 中说明具体玩法模块无法仅凭单帧确认，confidence 下调为 medium。",
+    "可见事实与哈希对应完整：visible_facts 补全了 6 名角色名称与列分布、绿色 SP / 橙色 +15 角标、绿色进度条填充差异及精确文案“无选择的英雄。”；sample_id、source_image_sha256 及 previous_proposal_sha256 均准确一致。"
+  ],
+  "issues": [],
+  "suggested_changes": "无，所有前期审查指出的问题均已关闭，建议直接通过。"
+}

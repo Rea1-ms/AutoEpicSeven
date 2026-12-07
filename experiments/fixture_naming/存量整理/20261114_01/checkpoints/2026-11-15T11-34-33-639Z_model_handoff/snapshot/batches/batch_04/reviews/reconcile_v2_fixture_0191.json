@@ -1,0 +1,23 @@
+{
+  "sample_id": "fixture_0191",
+  "reviewer_agent": "/root/batch04_independent_reconcile",
+  "reviewed_proposal": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_04/workers/fixture_0191/revision_01.json",
+  "reviewed_proposal_sha256": "acdcbb246fdf1c7242479131f2c8c3276f953cd19688745b84af36711b9b1407",
+  "independent_observations": [
+    "魔导士招募券，智武金边选中，左侧等级60战斗力227194；招募英雄紫色；英雄5战利品8数字6、4/4及15/20"
+  ],
+  "scores": {
+    "visible_accuracy": 3,
+    "evidence_boundary": 3,
+    "name_specificity": 4,
+    "total": 10,
+    "max": 12
+  },
+  "issues": [
+    "页面标题为魔导士招募券，稿件多处写成魔导师招募券/魔导师。"
+  ],
+  "suggested_changes": [
+    "description_zh及visible_facts：将魔导师招募券统一改为魔导士招募券，将魔导师英雄改为魔导士英雄。"
+  ],
+  "decision": "revise"
+}

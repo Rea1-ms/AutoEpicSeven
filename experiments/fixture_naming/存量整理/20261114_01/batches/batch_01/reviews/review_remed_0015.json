@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0015",
+  "reviewer_agent": "/root/batch_01_remed_rev_0015",
+  "reviewer": "/root/batch_01_remed_rev_0015",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T14:27:43Z",
+  "observation_path": "observation_remed_0015.json",
+  "observation_sha256": "e5a871a50f7429cf4f5aa55b09d48e8f1d7761b51ac85fe1a267dcc92e946809",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_02.json",
+  "reviewed_proposal_sha256": "11194ad4f03a999e89bd7256fce51cd1e1a51cec5d3ae595eff7489333ef9dfe",
+  "proposal_sha256": "11194ad4f03a999e89bd7256fce51cd1e1a51cec5d3ae595eff7489333ef9dfe",
+  "source_image_sha256": "2530d2b0e1177a6b2d2b8eba0ae338b0081aec4671f25a76d286cf418eb76878",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对 observation_remed_0015.json，其中 observation、visible_facts 与 uncertain 内容与 Phase 1 盲审观察结果逐字完全一致，source_image_sha256 均为 2530d2b0e1177a6b2d2b8eba0ae338b0081aec4671f25a76d286cf418eb76878。",
+    "【业务与页面】proposed_name 与 description_zh 准确界定了“竞技场（arena）”背景下的“每周排名选择奖励（weekly_reward_selection）”弹窗页面。",
+    "【文件名关键状态】文件名 arena_weekly_reward_selection_blue_crystal_800_selected_01.png 准确反映了当前关键状态：左侧 800 蓝色晶石图标奖励处于高亮选中状态，且尚未进入领取完成状态。",
+    "【事实边界】未越界臆测弹窗中未以文字标明的道具正式名称，采用视觉描述“蓝色晶石/blue_crystal”并在 uncertain 中显式声明未以文字显示道具名称，事实边界严谨。",
+    "【文件及标注对应】sample_id（fixture_0015）与 source_image_sha256 与待审图像及盲审记录一致，proposed_name、description_zh、visible_facts、uncertain 相互一致且全部与截图可见内容吻合。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

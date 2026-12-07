@@ -1,0 +1,21 @@
+{
+  "sample_id": "fixture_0284",
+  "reviewer_agent": "/root/author_0283",
+  "role": "原互审者对修订的复核",
+  "reviewed_at_utc": "2026-11-17T03:19:29.585Z",
+  "image_path": "inputs/fixture_0284.png",
+  "image_sha256": "0a6a89fc6d4d2e484af839671a302a41fbd21b28adf3edbea0a0104e82567ae5",
+  "previous_review_path": "batches/batch_06/reviews/review_root_author_0283_fixture_0284.json",
+  "previous_review_sha256": "81dcb98cbaf38ee124ee7fc418a4407ddb544b17e61a99bc46f76923f5cfba39",
+  "issue_path": "batches/batch_06/reviews/fixture_0284_cross_wave_review.json",
+  "issue_sha256": "35a3b70291c8cb16ee25b6e3f91a42ddeb203ac935016ad8306511e66b31a461",
+  "proposal_path": "batches/batch_06/workers/fixture_0284/revision_01.json",
+  "proposal_sha256": "e725d7553ba79b57694f934bff519672a64ff9315371eb9578360a4994048f4e",
+  "annotation_path": "batches/batch_06/workers/fixture_0284/revision_01/shop_general_spectrum_core_daily_purchase_3_of_3_displayed_01.json",
+  "annotation_sha256": "e725d7553ba79b57694f934bff519672a64ff9315371eb9578360a4994048f4e",
+  "image_copy_path": "batches/batch_06/workers/fixture_0284/revision_01/shop_general_spectrum_core_daily_purchase_3_of_3_displayed_01.png",
+  "image_copy_sha256": "0a6a89fc6d4d2e484af839671a302a41fbd21b28adf3edbea0a0104e82567ae5",
+  "decision": "accept",
+  "conclusion": "原互审时我确认可见3/3但未指出原说明把该数字称作购买次数的推断，原记录保留。现重新对照原图：商品卡分别显示每日购买和3/3，未以文字解释3/3具体含义；修订已客观记录并标为未知。其余描述与可见画面一致；同名图片副本与输入字节一致，同名标注与修订稿字节一致。",
+  "scope": "当前修订内容复核，不代表批次最终验收"
+}

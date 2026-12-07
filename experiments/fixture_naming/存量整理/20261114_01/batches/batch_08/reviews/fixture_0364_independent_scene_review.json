@@ -1,0 +1,18 @@
+{
+  "sample_id": "fixture_0364",
+  "reviewer_agent": "/root/review_0364_scene",
+  "author_agent": "/root/author_0364",
+  "prior_peer_reviewer": "/root/author_0363",
+  "image_sha256": "79e920b55769fa572c2159c7ff7c74c8e4445e2cc26d7ba63364379031756f29",
+  "observation_file": "fixture_0364_independent_scene_observation.json",
+  "observation_sha256": "4027ab22caa5ff950fc0a07835bc945abc29cb3931a482318e413bd4bcebdb60",
+  "proposal_path": "batches/batch_08/workers/fixture_0364/proposal.json",
+  "proposal_sha256": "4a628620d285143f66e00fb2d83e80264cb910ed662700cc6de604c4b3374cc6",
+  "verdict": "accept",
+  "issues": [],
+  "notes": [
+    "弹窗明确提及跳过故事，背景可辨“第11集”及标题装饰，稿件对第11集标题画面的描述有可见依据。",
+    "稿件对集标题不可辨及所属活动等不确定性已作说明。"
+  ],
+  "observation_before_proposal": true
+}

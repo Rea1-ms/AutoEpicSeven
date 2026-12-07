@@ -1,0 +1,30 @@
+{
+  "sample_id": "fixture_0163",
+  "reviewer_agent": "/root/batch_04_remed_rev_0163",
+  "reviewer": "/root/batch_04_remed_rev_0163",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T02:53:09Z",
+  "observation_path": "observation_remed_0163.json",
+  "observation_sha256": "be12cf59a636393b639aeaff6026625af04a738324abc93f0afbfa63be8ff168",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_02.json",
+  "reviewed_proposal_sha256": "3e64622453cfc0e29fa772c40dfc89f023f945be7a8b154739de945f08355854",
+  "proposal_sha256": "3e64622453cfc0e29fa772c40dfc89f023f945be7a8b154739de945f08355854",
+  "source_image_sha256": "ecd10d37a6df60503b122292063638c1859cbec99e2682a1e67fd5f88a70d8bb",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "【盲看观测核验】已读取 observation_remed_0163.json，其中 observation、visible_facts、uncertain 与 Phase 1 盲看输出逐字一致（observation_confirmed = true），且 source_image_sha256 与 revision_02.json 一致。",
+    "【1. 业务与页面】截图标题明确显示“彗星神殿：深层区域”，主体为分支节点路线地图界面（无弹窗）。草案 description_zh 正确识别了“彗星神殿深层区域的地图界面”，但 proposed_name 使用了业务前缀 dimensional_exploration，而画面中并未直接出现该玩法总名称，草案亦未在 uncertain 或说明中交代该前缀为外部业务归属而非图面文字。",
+    "【2. 文件名关键状态】proposed_name 为 dimensional_exploration_map_deep_area_question_nodes_01.png，体现了地图页与深层区域，但用复数 question_nodes 笼统概括两个问号节点，未能区分第2列顶部“蓝环高亮问号节点”与第3列顶部“带白色倒三角指示标记的问号节点”之间的状态差异（且与草案中误将两者均描述为“带蓝色光圈”的问题相互强化）。",
+    "【3. 事实边界】草案在 description_zh（“有两个带蓝色光圈的问号节点”）及 visible_facts 第3条（“左上和右上各有一个带蓝色发光圈的问号节点”）存在明显的视觉事实错误：实际仅有第2列顶部的问号节点外围带有明显蓝色发光光环，第3列顶部的问号节点并无蓝色外发光光环（其视觉特征为点亮状态+正上方白色倒三角标记）；同时“左上和右上”的方位表述不准确，两节点实际位于4列节点图的第2列顶部与第3列顶部（中上偏左与中上偏右），其左侧仍有第1列点亮的篝火节点，右侧仍有第4列3个暗色节点。",
+    "【4. 文件及标注对应】草案遗漏了若干影响画面状态理解的可见事实，包括：第1列中部为点亮状态的篝火节点、第1列篝火至第2列顶部问号节点间的金色亮虚线路径（以及第2列至第3列顶部问号间的带亮点虚线）、第4列的兽头双剑（精英类）节点、以及右上角资源与状态栏（5、60、253、4/4、18/20 及钱袋图标），导致 description_zh / visible_facts 对关键路径推进状态的刻画不够准确。"
+  ],
+  "issues": [
+    "视觉事实错误：description_zh 与 visible_facts 均误称两个问号节点都带有“蓝色光圈/蓝色发光圈”。实际仅第2列顶部的问号节点有蓝色外发光光环，第3列顶部问号节点无蓝色光环，而是点亮球体加正上方白色倒三角指示标记。",
+    "方位描述不准确：visible_facts 称两问号节点位于“左上和右上”，实际位于4列地图的第2列顶部与第3列顶部（画面中上部偏左与偏右），左侧为第1列点亮篝火节点，右侧为第4列暗色节点。",
+    "关键状态遗漏：未记录第1列已点亮的篝火节点、连接第1列→第2列顶部→第3列顶部的亮色虚线路径，以及第4列的兽头双剑节点和右上角状态栏信息。",
+    "事实边界与命名对应：proposed_name 中的 dimensional_exploration 在图面无直接文字依据（仅可见“彗星神殿：深层区域”），且 question_nodes 未准确反映“蓝环高亮节点 + 白色倒三角指示节点”的差异化状态。"
+  ],
+  "suggested_changes": "1. 修正 description_zh：明确区分两个点亮问号节点的视觉状态与位置，例如改为“彗星神殿：深层区域地图界面，第1列篝火节点经金色虚线连至第2列顶部带蓝色光环的问号节点，第3列顶部为点亮且上方带白色倒三角标记的问号节点。”\n2. 修正并补全 visible_facts：\n   - 将“左上和右上各有一个带蓝色发光圈的问号节点”改为准确描述：“第2列顶部为带蓝色发光外环的问号节点，第3列顶部为点亮状态（无蓝色外发光环）且正上方带白色倒三角标记的问号节点。”\n   - 补充第1列点亮的篝火节点及亮色虚线连接路径、第4列兽头双剑节点，以及右上角状态数值（5、60、253、4/4、18/20 及钱袋图标）。\n3. 明确事实边界与文件名：若 dimensional_exploration 属于项目既定模块前缀，可在 uncertain 中注明“画面仅显示‘彗星神殿：深层区域’，未直接显示所属玩法总名称”；若需使文件名更贴合实际状态，可将 question_nodes 调整为更能体现当前/指示节点状态的表述（如 question_node_indicator 或 route_question_node），并与修正后的 description_zh 保持一致。"
+}

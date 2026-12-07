@@ -1,0 +1,21 @@
+{
+  "sample_id": "fixture_0102",
+  "proposed_name": "dimensional_exploration_comet_temple_center_area_throne_fragments_collected_story_01.png",
+  "description_zh": "彗星神殿中心区域的王座剧情，文字描述探查队收起碎片并远离王座。",
+  "visible_facts": [
+    "左上角标题显示“彗星神殿：中心区域”。",
+    "画面中央是带有骷髅骨架和粉色高光的王座遗迹，周围环境较暗。",
+    "文字描述王座下方骸骨之间散落着碎片，探查队收起碎片后远离王座。",
+    "底部中央可见向下三角形提示。",
+    "左侧面板显示英雄5和战利品3；顶部资源栏可见3、50、334、4/4、16/19等数字或计数。"
+  ],
+  "uncertain": [
+    "无法仅凭此单帧确定继续提示后的事件分支。",
+    "顶部资源图标及其数字的具体业务含义无法完全确认。"
+  ],
+  "confidence": 0.98,
+  "revision_of": "proposal.json",
+  "revision_reason": "依据独立互审意见及图片修正可见状态和文字。",
+  "revision_author_agent": "/root/revision_0101",
+  "status": "待原复核者复核"
+}

@@ -1,0 +1,10 @@
+{
+  "sample_id": "fixture_0202",
+  "reviewer_agent": "/root/review_0201",
+  "image_sha256": "d63b3f7a52d53e2e6e0c16c500df86d6d17fc58889629be398e05cddbcd860cc",
+  "independent_observation": [
+    "英雄升阶页面",
+    "选中起源拉斯；左侧显示角色信息；升阶按钮亮起",
+    "战斗力140977"
+  ]
+}

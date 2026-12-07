@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0207",
+  "reviewer_agent": "/root/batch_05_remed_rev_0207",
+  "reviewer": "/root/batch_05_remed_rev_0207",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T13:31:21Z",
+  "observation_path": "observation_remed_0207.json",
+  "observation_sha256": "6de2da4e817be66fbe5d78bc6476a4d02af503062735908261e09be18c0fc6ee",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_02.json",
+  "reviewed_proposal_sha256": "1f90ad2135716e5265ce020dc35454ed75f12c4cf90b6b8a40e620c891a30464",
+  "proposal_sha256": "1f90ad2135716e5265ce020dc35454ed75f12c4cf90b6b8a40e620c891a30464",
+  "source_image_sha256": "78b719054c7e59276c2ea9bbf4dd758ba04b8b7367792e9c53ca30315e6ab011",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "已逐字核对 observation_remed_0207.json，其中的 observation、visible_facts、uncertain 以及 sample_id/source_image_sha256 与 Phase 1 盲观结果完全一致。",
+    "revision_02.json 的 sample_id（fixture_0207）和 source_image_sha256（78b719054c7e59276c2ea9bbf4dd758ba04b8b7367792e9c53ca30315e6ab011）与盲观记录对应正确。",
+    "revision_02.json 的 visible_facts 对画面中“观测站望远镜镜片”、N标记、效果文字、背景标题“彗星神殿：外围区域”、底部“点击关闭”及左侧“英雄3/战利品短横线”的描述基本准确。",
+    "但 proposed_name 引入了画面与标注中均未出现的业务前缀“dimensional_exploration_”，且将弹窗笼统定性为“detail/详情”而未反映可见的“N”角标与遮罩卡片弹窗状态。"
+  ],
+  "issues": [
+    "[业务与页面 / 事实边界 / 文件及标注对应] proposed_name 中的前缀“dimensional_exploration_”在截图中没有任何文字依据，在 description_zh 与 visible_facts 中也未提及，属于越界推断的大玩法名称，导致文件名与标注内容不对应。",
+    "[文件名关键状态 / 事实边界] proposed_name 中的“detail”和 description_zh 中的“详情”未能准确反映当前界面的关键视觉状态（昏暗遮罩+背景事件残缺文本+带橙色“N”角标及光效的单张居中卡片弹窗+底部“× 点击关闭”），且直接定性为“详情”可能与“新获得物品展示弹窗”混淆。",
+    "[事实边界] uncertain 仅列出“物品获取来源及是否已装备”，未说明“所属大玩法名称不可见”及“弹窗触发类型（新获得展示 vs 详情查看）无法完全确认”，同时 0.97 的 confidence 偏高。"
+  ],
+  "suggested_changes": "1. 移除 proposed_name 中无截图依据的“dimensional_exploration_”前缀，改为严格基于可见标题“彗星神殿：外围区域”命名（例如 comet_temple_outer_area_... 或 comet_temple_...）。\n2. 将文件名与 description_zh 中的“detail / 详情”调整为更贴合可见状态的“card_popup / new_card_popup / 卡片弹窗（带N标记，底部提示点击关闭）”，如：comet_temple_outer_area_observatory_telescope_lens_new_card_popup_01.png（或去掉具体道具长名改用更通用的物品卡片弹窗命名，保持与项目命名粒度一致）。\n3. 在 description_zh 中补全遮罩弹窗、N标记与点击关闭等关键可见状态，并在 uncertain 中补充“所属大玩法模块名称不可从截图直接确认”及“弹窗触发来源（事件新获得展示或详情查看）”，同时适当下调 confidence。"
+}

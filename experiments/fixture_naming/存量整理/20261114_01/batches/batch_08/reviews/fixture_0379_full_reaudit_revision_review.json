@@ -1,0 +1,15 @@
+{
+  "fixture": "fixture_0379",
+  "reviewer": "/root/batch08_reaudit_0379",
+  "reviewed_at_utc": "2026-11-16T19:36:24.416Z",
+  "image_sha256": "81d8dd9019aec3dc36d4022ed89b139cb4c1ef083dcfc77a0b3e3e4126bae980",
+  "problem_sha256": "5009fb7cd89ab528dffc036cb8455063274f29f3cd47a1ffa60d30703d108352",
+  "proposal_sha256": "55bc0ce1340303ca9617530c24d11c5bb4d4102c3ee02b858c98de8b932f1855",
+  "annotation_sha256": "1c13cae1e18980b5a683d46d650510734886354d26f6161f57e8c194007c38e8",
+  "copied_image_sha256": "81d8dd9019aec3dc36d4022ed89b139cb4c1ef083dcfc77a0b3e3e4126bae980",
+  "six_fields_match": true,
+  "image_matches": true,
+  "metadata_fields_present": true,
+  "result": "conditional_accept",
+  "conclusion": "修订保留可见画面事实，六个基础字段与修订稿一致，图像副本及标注校验值对应原图；补充了来源引用和元数据字段。source_paths 仍为空，真实来源路径须由协调者按来源清单填写；服务器、语言及采集时间须由协调者根据证据核实，状态为修订待复核。原记录保留。"
+}

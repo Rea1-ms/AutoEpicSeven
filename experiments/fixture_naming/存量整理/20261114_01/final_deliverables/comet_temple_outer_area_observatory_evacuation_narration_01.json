@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0053",
+  "batch_id": "batch_02",
+  "proposed_name": "comet_temple_outer_area_observatory_evacuation_narration_01.png",
+  "final_assigned_name": "comet_temple_outer_area_observatory_evacuation_narration_01.png",
+  "variant_adjusted": false,
+  "description_zh": "“彗星神殿：外围区域”中的观测站撤离纯叙述文本界面，无选项按钮，底部正中显示白色倒三角（▼）继续提示，中央为破损观测仪器插画，顶部与左侧显示状态及资源栏。",
+  "visible_facts": [
+    "顶部左侧显示白色返回箭头（<）及标题文字“彗星神殿：外围区域”。",
+    "左侧显示两个状态栏位：“英雄 3”（右侧附头盔徽记图标）与“战利品 3”（右侧附宝箱图标）。",
+    "顶部右侧状态与资源栏从左到右依次显示：20面骰图标及数值“3”、星芒/晶体图标及数值“48”、蓝紫碎片图标及数值“41”、裂纹心形图标及数值“1/3”、银色徽记图标及数值“10/14”，以及最右侧的钱袋图标。",
+    "画面中央为崩塌建筑内的破损带齿轮观测仪器插画，四周散落羊皮卷轴与碎石，上方崩塌屋顶处可见蓝绿色星空。",
+    "画面中下方显示两行白色居中叙述文本，第一行为“没有冒险，而是从崩塌的观测站撤离。破损的观测仪器依旧指向崩塌屋顶彼端的天空”，第二行为“。探查队循着洒落的星光走出了观测站。”。",
+    "底部正中显示一个白色倒三角（▼）继续提示图标。",
+    "界面为纯叙述文本展示状态，未显示任何选项按钮或弹窗。"
+  ],
+  "uncertain": [
+    "仅凭单帧画面无法确认所属玩法或系统的官方模块名称。",
+    "顶部右侧各图标（20面骰、星芒/晶体、蓝紫碎片、裂纹心形、银色徽记、钱袋图标）对应的具体游戏内资源或进度名称无法仅凭图标确认。",
+    "无法仅凭此帧确认点击底部倒三角（▼）后是否还有后续叙述文本，或直接返回地图/其他界面。"
+  ],
+  "confidence": "medium",
+  "source_image_sha256": "0160340a0c2b172d6eef9fe08d2141b92ffbc7f9461e8ce4f8d115d3e6bfe3df",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\events\\MuMu-20261001-140648-336.png"
+  ],
+  "current_draft_path": "batches/batch_02/workers/fixture_0053/revision_04.json",
+  "current_draft_sha256": "74475e012cff31d96b9981956b41a241ad0fc5375981230a2152c9453741f96e"
+}

@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0191",
+  "reviewer_agent": "/root/batch_04_remed_rev_0191",
+  "reviewer": "/root/batch_04_remed_rev_0191",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T04:47:31Z",
+  "observation_path": "observation_remed_0191.json",
+  "observation_sha256": "50a9cc40d52bde553553f4aedada607f283e3737be4dfa5e47a44266134f67bb",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_02.json",
+  "reviewed_proposal_sha256": "1c5c6797768014179260143e2eb92a104724bf742b86b03b36e141af428b9920",
+  "proposal_sha256": "1c5c6797768014179260143e2eb92a104724bf742b86b03b36e141af428b9920",
+  "source_image_sha256": "17ec2ef48c704a5cfe74c27212c4854913a79cb6e8be5ef6b1e684d94664c799",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "1. 业务与页面：proposed_name `dimensional_exploration_recruitment_mage_selected_01.png` 对应魔导士招募券英雄选择界面，页面类型（recruitment / mage）定位准确；但界面中未直接写明大玩法名称 `dimensional_exploration`，建议在 uncertain 中明确说明该前缀属业务上下文而非画面直接文字。",
+    "2. 文件名关键状态：文件名包含 `recruitment`、`mage`、`selected` 等关键状态，能够区分魔导士招募券页面及已选中英雄（智武金框高亮、右侧“招募英雄”按钮可用）的核心状态，命名结构清晰合理。",
+    "3. 事实边界：存在明确的画面文字错录——截图左上角标题原文为“魔导士招募券”，而稿件在 `description_zh` 与 `visible_facts` 中三处均误写为“魔导师”（“魔导师招募券界面”、“魔导师招募券”、“魔导师英雄卡片”）。此外 `visible_facts` 第7条“左侧详情中可见多个图标和数值信息。”表述过于笼统且与第3条重复。",
+    "4. 文件及标注对应：`sample_id`（fixture_0191）与 `source_image_sha256`（17ec2ef48c704a5cfe74c27212c4854913a79cb6e8be5ef6b1e684d94664c799）均与盲看记录严格一致；但文字标注中的“魔导师”与画面实际文字“魔导士”不一致。"
+  ],
+  "issues": [
+    "画面核心标题原文为“魔导士招募券”，`description_zh` 及 `visible_facts` 将“魔导士”误写为“魔导师”（共3处），违反事实边界的精确转录要求。",
+    "`visible_facts` 中“左侧详情中可见多个图标和数值信息。”过于泛化且与前文重复，建议替换为具体可见元素（如顶部“筛选”“搜索”按钮、右上角“4/4”“15/20”、选中英雄的战斗力 227,194 / +30神器 / SSS印记等）。",
+    "`uncertain` 未说明截图本身未直接出现大玩法名称（对应文件名前缀 `dimensional_exploration`）。"
+  ],
+  "suggested_changes": "1. 将 `description_zh` 修正为：“魔导士招募券界面，英雄列表中选中智武，左侧显示其等级、技能/神器图标和属性详情。”\n2. 将 `visible_facts` 中的“魔导师招募券”和“魔导师英雄卡片”全部更正为“魔导士招募券”和“魔导士英雄卡片”。\n3. 删除或替换过于笼统的“左侧详情中可见多个图标和数值信息。”，补充具体可见事实（如顶部可见“筛选”“搜索”按钮及右上角“4/4”“15/20”计数，左侧显示战斗力227,194、+30神器、SSS印记及3个+5技能图标）。\n4. 在 `uncertain` 中补充说明：画面未直接标注所属大玩法名称（`dimensional_exploration` 仅作为既定业务前缀，非截图直出文字）。\n5. `proposed_name` 若 `dimensional_exploration` 为项目统一前缀则可保持 `dimensional_exploration_recruitment_mage_selected_01.png` 不变。"
+}

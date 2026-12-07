@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0193",
+  "reviewer_agent": "/root/batch_04_final_rev_0193",
+  "reviewer": "/root/batch_04_final_rev_0193",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T05:54:11Z",
+  "observation_path": "observation_final_0193.json",
+  "observation_sha256": "26519740c710afed9deee60506638fb9dc8418a073be94e778e12e8fa30bf69a",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_03.json",
+  "reviewed_proposal_sha256": "d95f76de478ff63790b8f50548f44a6f09a9afbf28c713a042a544cbd9df8970",
+  "proposal_sha256": "d95f76de478ff63790b8f50548f44a6f09a9afbf28c713a042a544cbd9df8970",
+  "source_image_sha256": "2b76a5f044208ba81b60e81baaef0ea5e13eaadefb1043ababed2d0de805dfee",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "Saved observation_final_0193.json matches the Phase 1 blind observation, visible_facts, and uncertain fields verbatim.",
+    "proposed_name (ranger_recruitment_ticket_hero_selected_01.png) is clear, well-formatted, and grounded strictly in the visible screen (\"射手招募券\" with a selected hero) without over-claiming an unlabeled game mode.",
+    "description_zh and all five visible_facts accurately match the screenshot, including the title \"射手招募券\", selected hero \"海边的维尔萝娜\" (gold border + left detail panel), Lv. Max /60, CP 213,878, stats (4,709 / 1,131 / 14,104 / 193), +30 artifact, \"I\" badge, locked slot, +2/+1/+3 skill badges, top bar (\"筛选\", \"搜索\", 4/4, 17/22, bag icon), and bottom bar (\"7\", \"战利品 10\", \"英雄 5\", \"招募英雄\").",
+    "uncertain items appropriately capture boundaries that cannot be verified from a single screenshot (unlabeled game mode name, exact filter state behind the highlighted \"筛选\" button, and recruitment cost/outcome).",
+    "confidence \"high\" is justified by the crisp, unambiguous UI text and visual state."
+  ],
+  "issues": [],
+  "suggested_changes": "None."
+}

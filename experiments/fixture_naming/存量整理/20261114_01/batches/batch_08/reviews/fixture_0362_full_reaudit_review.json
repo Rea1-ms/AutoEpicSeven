@@ -1,0 +1,17 @@
+{
+  "fixture": "fixture_0362",
+  "reviewer": "/root/batch08_reaudit_0362",
+  "author": "/root/author_0362",
+  "original_peer_reviewer": "/root/author_0361",
+  "reviewed_at_utc": "2026-11-16T18:29:31.2019631Z",
+  "observation_file": "fixture_0362_full_reaudit_observation.json",
+  "observation_sha256": "5736102ceb5dbef49a209550c206f88d6c58cf869c1ffaad5bcf8aea91635e6d",
+  "image_sha256": "83a9b1ba0467faa111b5242e93df90868d802021d5803c8ad251d21920711ced",
+  "proposal_file": "batches/batch_08/workers/fixture_0362/proposal.json",
+  "proposal_sha256": "ca4b38e24ce1be5d1f6ea7ed3882b6faef81ae620eab9ae697260ad264c14fe7",
+  "copied_image_sha256": "83a9b1ba0467faa111b5242e93df90868d802021d5803c8ad251d21920711ced",
+  "annotation_sha256": "ca4b38e24ce1be5d1f6ea7ed3882b6faef81ae620eab9ae697260ad264c14fe7",
+  "result": "accept",
+  "conclusion": "名称和描述与可见幕布、中央窄缝及右上图标一致；页面用途和幕布前后状态未作无依据断言。未见文字或数值。图片副本与输入、标注与稿件的校验值分别一致。",
+  "independence": "先仅查看中性原图并保存观察，之后读取稿件；本人与作者和原互审者不同。"
+}

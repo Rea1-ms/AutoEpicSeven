@@ -1,0 +1,18 @@
+{
+  "sample_id": "fixture_0394",
+  "proposed_name": "battle_scene_leave_lobby_retry_30_of_330_01.png",
+  "description_zh": "战斗场景中四名角色站在左侧，底部显示离开、大厅和重新进行按钮，重新进行旁显示 30/330。",
+  "visible_facts": [
+    "街道场景左侧可见四名角色，画面中未见敌人。",
+    "左上显示宝箱图标旁数字 2，交叉剑图标旁显示 1/1。",
+    "底部显示离开、大厅和重新进行按钮，重新进行左侧显示 30/330。"
+  ],
+  "uncertain": [
+    "当前场景所属业务及角色身份。",
+    "30/330 的资源种类、实际消耗及此前战斗结果。",
+    "各按钮后续操作的结果。"
+  ],
+  "confidence": 0.91,
+  "author_agent": "/root/author_0394",
+  "source_image_sha256": "5076fd72f136b93ad62fc1d4a2004ae59aa838a5fbf3f85b6e66e16d3f0bab91"
+}

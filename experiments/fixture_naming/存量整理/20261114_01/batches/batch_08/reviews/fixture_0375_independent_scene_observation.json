@@ -1,0 +1,7 @@
+{
+  "fixture": "fixture_0375",
+  "observer": "/root/review_0375_scene",
+  "image_path": "inputs/fixture_0375.png",
+  "image_sha256": "a9c5e8afbf42265afb0826f45d747d0a0caa0bd9235f044067858601a3ff3bf2",
+  "observation": "画面中央为“确定要跳过故事吗？”确认弹窗，包含“取消”和“确认”。被压暗的背景可见人物立绘、右上角“跳过”，下方可辨人物称谓“实力派黑手党”及对话文字；背景具体所属活动无法由画面确认。"
+}

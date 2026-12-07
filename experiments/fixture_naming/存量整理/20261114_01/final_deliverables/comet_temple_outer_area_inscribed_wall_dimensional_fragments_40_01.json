@@ -1,0 +1,26 @@
+{
+  "sample_id": "fixture_0144",
+  "batch_id": "batch_03",
+  "proposed_name": "comet_temple_outer_area_inscribed_wall_dimensional_fragments_40_01.png",
+  "final_assigned_name": "comet_temple_outer_area_inscribed_wall_dimensional_fragments_40_01.png",
+  "variant_adjusted": false,
+  "description_zh": "彗星神殿外围区域的墙壁剧情画面，显示次元碎片40。",
+  "visible_facts": [
+    "页面标题为彗星神殿：外围区域。",
+    "画面中央是一面刻有潦草文字和红色痕迹的墙壁。",
+    "上方显示货币次元碎片，数量为40。",
+    "剧情文字称发现散落的碎片，探查队将刻着潦草文字的墙壁留在身后。",
+    "左侧显示英雄3，战利品为横线。"
+  ],
+  "uncertain": [
+    "后续页面和动作。",
+    "次元碎片显示数值是否已经计入右上角总数。"
+  ],
+  "confidence": 0.94,
+  "source_image_sha256": "e9f87ed8097074635b6a11356bbc8de64c5818047f4758f49e44d7d4cf409fd8",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\events\\sample-20261005-171748-6ab3fed8-after-01-event.png"
+  ],
+  "current_draft_path": "batches/batch_03/workers/fixture_0144/proposal.json",
+  "current_draft_sha256": "b459bfd60b1b7da31909af936da788c6b1b69018e85c766398f56e3f9cef096a"
+}

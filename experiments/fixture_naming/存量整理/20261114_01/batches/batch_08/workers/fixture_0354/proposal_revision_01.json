@@ -1,0 +1,16 @@
+{
+  "sample_id": "fixture_0354",
+  "author_agent": "/root/author_0354",
+  "source_image_sha256": "41081cf11aa2885b6453b69a37da2b8c14d38257d674064264ee02d5d9b43cfe",
+  "proposed_name": "red_curtain_magnifier_skip_prompt_01.png",
+  "description_zh": "画面中央显示红金幕布装饰与放大镜，底部提示再次点击画面即可跳过。",
+  "visible_facts": [
+    "中央是带金色装饰的红色幕布图案，内有放大镜和脚印图案。",
+    "右上角显示“跳过”及箭头。",
+    "底部显示“再次点击画面即可跳过。”"
+  ],
+  "uncertain": [
+    "所属活动、具体故事及画面前后状态无法从当前画面确认。"
+  ],
+  "confidence": 0.95
+}

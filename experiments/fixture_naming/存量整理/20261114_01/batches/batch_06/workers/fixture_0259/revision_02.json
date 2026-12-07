@@ -1,0 +1,15 @@
+{
+  "sample_id": "fixture_0259",
+  "proposed_name": "orbis_guide_daily_core_iii_0of3_training_ii_0of10_login_1of1_checked_01.png",
+  "description_zh": "三姐妹日记显示光谱核心、自我修炼和每日登录任务。",
+  "visible_facts": [
+    "顶部进度为25，10和20刻度的宝箱旁有橙点。",
+    "使用光谱核心III为0/3，自我修炼II为0/10；自我修炼II的说明为进行竞技场。",
+    "每日登录为1/1，整行呈灰色，标题和进度条为绿色，右侧显示勾。",
+    "上方部分显示光谱核心任务，进度为0/2，标题未完整显示。"
+  ],
+  "uncertain": [
+    "无法仅凭此单帧确认画面之外的内容。"
+  ],
+  "confidence": 0.98
+}

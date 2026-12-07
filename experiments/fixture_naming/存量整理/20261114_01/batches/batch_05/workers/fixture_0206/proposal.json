@@ -1,0 +1,15 @@
+{
+  "sample_id": "fixture_0206",
+  "proposed_name": "dimensional_exploration_victory_level_up_02.png",
+  "description_zh": "战斗胜利后的升级提示界面",
+  "visible_facts": [
+    "画面中央显示“升级”和等级数字2",
+    "背景顶部可见VICTORY字样，表示战斗胜利",
+    "下方显示招募额度提升10到12",
+    "底部按钮提示点击关闭"
+  ],
+  "uncertain": [
+    "无法仅凭单帧确定升级对应的具体角色或其他奖励"
+  ],
+  "confidence": 0.97
+}

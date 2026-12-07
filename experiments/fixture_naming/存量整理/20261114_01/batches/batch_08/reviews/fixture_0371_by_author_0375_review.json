@@ -1,0 +1,13 @@
+{
+  "sample_id": "fixture_0371",
+  "reviewer": "/root/author_0375",
+  "image_sha256": "b9fc33bbf3fe8a6de36498336f25e06895452cf4010db3b4198d88ad2ec032bc",
+  "observation_file": "fixture_0371_by_author_0375_observation.json",
+  "observation_sha256": "51957eb06590efb0a8c137c00d244df606ce91c5c247837254124d86940413ec",
+  "proposal_sha256": "384a23e04aa097aa3b68ecb6199c2de407536cfc3b262fbdc1f5640416fd9324",
+  "verdict": "accept",
+  "findings": [
+    "名称及说明与画面中的角色、二连击及数值一致；未发现无依据推断。"
+  ],
+  "issues": []
+}

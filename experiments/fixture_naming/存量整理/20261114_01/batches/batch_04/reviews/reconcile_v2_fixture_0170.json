@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0170",
+  "reviewer_agent": "/root/batch04_independent_reconcile",
+  "reviewed_proposal": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_04/workers/fixture_0170/revision_01.json",
+  "reviewed_proposal_sha256": "4b8b973c7389af9551b4671ed96a0a3e0b84094ae332146556e81efde91fd87e",
+  "independent_observations": [
+    "外围区域地图；交叉剑蓝圈，其右宝箱节点白三角；另有暗天平与其他节点；底部数字3英雄3战利品1"
+  ],
+  "scores": {
+    "visible_accuracy": 3,
+    "evidence_boundary": 3,
+    "name_specificity": 2,
+    "total": 8,
+    "max": 12
+  },
+  "issues": [
+    "白三角在右侧宝箱节点上方，并非蓝圈战斗节点旁；补给节点含义无文字证据；当前可选位置是推断。"
+  ],
+  "suggested_changes": [
+    "visible_facts：改为中部交叉剑节点蓝圈，右侧宝箱节点上方白三角；补给改为天平图标。",
+    "description_zh：改为次元探索外围区域地图，交叉剑节点蓝圈与宝箱节点白三角可见。",
+    "proposed_name：建议 dimensional_exploration_outer_map_sword_blue_ring_chest_white_triangle_01.png。"
+  ],
+  "decision": "revise"
+}

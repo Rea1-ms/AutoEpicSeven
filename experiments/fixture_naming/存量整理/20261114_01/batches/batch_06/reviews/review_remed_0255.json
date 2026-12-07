@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0255",
+  "reviewer_agent": "/root/batch_06_remed_rev_0255",
+  "reviewer": "/root/batch_06_remed_rev_0255",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T00:34:17Z",
+  "observation_path": "observation_remed_0255.json",
+  "observation_sha256": "8eab582e70d5402b0fd2754720a130ca756e88eab0ba19cadf1026f3a972a2b7",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_02.json",
+  "reviewed_proposal_sha256": "9cb70a7f294c97a210338b09352b1edae87362f47320d532e5ed6871d3adeb3e",
+  "proposal_sha256": "9cb70a7f294c97a210338b09352b1edae87362f47320d532e5ed6871d3adeb3e",
+  "source_image_sha256": "413ef5e8197966247db6b594614bbcd69959b2d2f893228f03167ca7ab2ab757",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "盲看观察确认：observation_remed_0255.json 中的 observation、visible_facts、uncertain 与 Phase 1 盲看输出逐字一致，image_sha256 与草案的 source_image_sha256（413ef5e8197966247db6b594614bbcd69959b2d2f893228f03167ca7ab2ab757）完全一致。",
+    "业务与页面：草案准确识别出“欧勒毕斯指南”（orbis_guide）及当前选中的“三姐妹日记”（daily）页签，归属准确。",
+    "文件名关键状态：proposed_name（orbis_guide_daily_arena_summon_forest_zero_progress_01.png）准确反映了页面、页签以及视野中完整展示的三条每日任务（竞技场、誓约召唤、精灵之森培育精灵之花）均为0进度状态；顶部积分25及10/20刻度宝箱橙点状态亦已在 visible_facts 中如实记录。",
+    "事实边界：description_zh 与 visible_facts 均严格基于画面可见内容，未过度推断视野外任务状态，无臆测或错误信息（注：uncertain 中“或宝箱领取状态”措辞略显宽泛，画面顶部6个宝箱状态均可见，但不构成事实越界）。",
+    "文件及标注对应：sample_id（fixture_0255）、source_image_sha256、proposed_name、description_zh 与 visible_facts 之间对应一致。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

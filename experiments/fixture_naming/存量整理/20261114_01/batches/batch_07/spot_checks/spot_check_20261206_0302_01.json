@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0302",
+  "reviewer_agent": "/root/spot_batch_07_20261206_0302_01",
+  "reviewer": "/root/spot_batch_07_20261206_0302_01",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T11:59:58Z",
+  "observation_path": "observation_spot_20261206_0302_01.json",
+  "observation_sha256": "69c2d929eb230ecd0230e8fb7b2cebba97824b7b91d4d2378cfa83bcfc057f39",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "a27d6d5b4c9b5cf4f3926e7c83d6a64eb47742a6a2587aa6bc6a822376deadee",
+  "proposal_sha256": "a27d6d5b4c9b5cf4f3926e7c83d6a64eb47742a6a2587aa6bc6a822376deadee",
+  "source_image_sha256": "c4f7198680e6d3512009c8b211659afa14cf7158ae4bfd0866a08ea3c22c06d5",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "盲观文件 observation_spot_20261206_0302_01.json 内容与阶段一输出完全逐字一致，且与提案的 source_image_sha256（c4f7198680e6d3512009c8b211659afa14cf7158ae4bfd0866a08ea3c22c06d5）一致。",
+    "业务与页面：提案准确识别为“活动”界面下“8周年庆典”分组的“INFINITY∞”页签，涵盖了核心元素（免费圣约召唤+20次、网页活动入口）。",
+    "文件名关键状态：proposed_name（anniversary_eighth_infinity_free_summon_web_event_checked_01.png）准确体现页面主题与关键视觉状态（两处图标带绿色对勾，使用 checked 而非过度推断业务领取/完成语义）。",
+    "事实边界：description_zh、visible_facts 与 uncertain 均严格基于画面可见信息，无捏造或越界推断，且如实记录了绿色对勾的业务含义不确定性及左下角黑色遮挡区域。",
+    "文件及标注对应：sample_id（fixture_0302）、哈希、文件名、中文描述与可见事实相互一致，与原图高度吻合。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

@@ -1,0 +1,20 @@
+{
+  "fixture": "fixture_0354",
+  "reviewer": "/root/batch08_reaudit_0354",
+  "author": "/root/author_0354",
+  "revision_author": "/root/author_0354",
+  "prior_reviewer": "/root/author_0353",
+  "image_sha256": "41081cf11aa2885b6453b69a37da2b8c14d38257d674064264ee02d5d9b43cfe",
+  "observation_sha256": "1cd5141604a4e467709421d87bdaf3eb3b2f7c8fa09f60ef8bda9f648f224e15",
+  "proposal_sha256": "bb20e2acbb603e9dc64cd3941ee9da40868b32d47e7d95ea48221332b5b80ddf",
+  "annotation_sha256": "bb20e2acbb603e9dc64cd3941ee9da40868b32d47e7d95ea48221332b5b80ddf",
+  "image_copy_sha256": "41081cf11aa2885b6453b69a37da2b8c14d38257d674064264ee02d5d9b43cfe",
+  "proposal_file": "proposal_revision_01.json",
+  "verdict": "accepted",
+  "findings": [
+    "当前稿对红色幕布、放大镜、脚印与跳过提示的描述有画面依据，未知归属保持不确定。",
+    "同名图片与原图一致，同名标注与当前稿字节一致。"
+  ],
+  "scope": "第八批整批独立重审",
+  "observation_saved_before_proposal": true
+}

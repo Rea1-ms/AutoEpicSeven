@@ -1,0 +1,13 @@
+{
+  "sample_id": "fixture_0400",
+  "reviewer_agent": "/root/author_0399",
+  "image_sha256": "7e63d4046190b784acc0b5233c3729a7e7f279a6062f635ee7fdb552d3b08c21",
+  "observation_sha256": "fc765b27e97eecc9c78f49657ca1d53531e8713f6edca36dafb448cf973967af",
+  "proposal_sha256": "c6e2c83536261309c25c989ae971bc13527b693a4cc064ae57ec2541a1ddf851",
+  "decision": "accepted",
+  "findings": [
+    "标题、上级难度高亮和战斗准备 5/5 与画面一致。",
+    "兑换显示 100、顶部对应图标为 0，描述未推断操作结果。"
+  ],
+  "note": "先独立观察并保存，再读取首稿；未修改稿件。"
+}

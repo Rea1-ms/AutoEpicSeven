@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0399",
+  "reviewer_agent": "/root/batch_08_remed_rev_0399",
+  "reviewer": "/root/batch_08_remed_rev_0399",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T12:56:52Z",
+  "observation_path": "observation_remed_0399.json",
+  "observation_sha256": "0d906cc886f97cd3cddd087e22457b4a4c515b13358bd8f09dd34aa8e3d156d3",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "c6f04ffa187d70f41547626329324e0921b7686975b0dcdadf19ef10bcf964ae",
+  "proposal_sha256": "c6f04ffa187d70f41547626329324e0921b7686975b0dcdadf19ef10bcf964ae",
+  "source_image_sha256": "49d833a485f56f1f596a0d6a3aef5919f0ac2bfd83f78c9fa4c6bb77719af50e",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对保存的盲审记录 observation_remed_0399.json，与第一阶段盲审输出完全逐字一致。",
+    "业务与页面：proposed_name 与 description_zh 准确对应“准备战斗”页面及“紧急任务上级”关卡，未臆测界面未标明的具体活动或玩法归属。",
+    "文件名关键状态：urgent_mission_advanced_prepare_quick_battle_daily_3of5_01.png 完整且准确地涵盖了关卡难度（紧急任务上级）、页面类型（准备战斗）、快速战斗状态及“3/5 一天可完成5次。”气泡提示等关键状态。",
+    "事实边界：visible_facts 与 uncertain 均严格基于单帧可见信息，未编造代币名称、英雄名称或未展示的机制关系（仅“快速战斗按钮旁显示 30/475”略微偏口语化，实为“快速战斗”蓝色按钮内左侧显示 30/475，不影响事实判断）。",
+    "文件及标注对应：sample_id（fixture_0399）与 source_image_sha256（49d833a485f56f1f596a0d6a3aef5919f0ac2bfd83f78c9fa4c6bb77719af50e）与盲审记录完全一致，文件名、中文描述与事实条目的对应关系准确。"
+  ],
+  "issues": [],
+  "suggested_changes": "无需修改，可直接通过（可选微调：将 visible_facts 中的“快速战斗按钮旁显示 30/475”改写为“快速战斗按钮内左侧显示行动力消耗 30/475”以更贴合视觉位置）。"
+}

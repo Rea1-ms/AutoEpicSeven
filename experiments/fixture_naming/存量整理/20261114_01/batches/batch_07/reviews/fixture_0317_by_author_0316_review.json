@@ -1,0 +1,13 @@
+{
+  "sample_id": "fixture_0317",
+  "reviewer": "/root/author_0316",
+  "author": "/root/author_0317",
+  "image_sha256": "3e76fa27937e8b7777fbc54bdf92c7faccca8c975ca1304d6a16b968e2eade22",
+  "observation_path": "batches/batch_07/reviews/fixture_0317_by_author_0316_observation.json",
+  "observation_sha256": "8fda2e3b6130bc4a58aba9093b2e725f870d36286be5b9d337807158d0d6f64e",
+  "proposal_path": "batches/batch_07/workers/fixture_0317/proposal.json",
+  "proposal_sha256": "39bea61ae1ebb4db0a6393553263cf18cf727412bf1f90d078257df529803a9e",
+  "result": "pass",
+  "conclusion": "页面、倒数及三个要塞的画面数字与首稿一致，未将数字含义或结算状态作无依据推断。",
+  "issues": []
+}

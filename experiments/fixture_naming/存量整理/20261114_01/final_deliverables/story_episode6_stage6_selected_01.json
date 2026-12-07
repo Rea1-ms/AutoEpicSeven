@@ -1,0 +1,24 @@
+{
+  "sample_id": "fixture_0423",
+  "batch_id": "batch_09",
+  "proposed_name": "story_episode6_stage6_selected_01.png",
+  "final_assigned_name": "story_episode6_stage6_selected_01.png",
+  "variant_adjusted": false,
+  "description_zh": "第六部第一章关卡列表中选中了第六关，右侧显示故事、可获得的奖励及准备战斗按钮。",
+  "visible_facts": [
+    "顶部显示 Episode 6 和第1章 夜之福音书与黑暗圣杯",
+    "左侧第6关奇迹向往之路高亮，第7关和第8关带锁图标",
+    "右侧显示故事文字及四个奖励图标",
+    "底部显示9/15和准备战斗按钮"
+  ],
+  "uncertain": [
+    "奖励图标的具体物品名称无法仅凭画面确认"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "b5e41f29102f5cb523de218d2c2aeaafbc47e6f440bc91ba16dd7c96d0f68c4c",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261019-225007-086.png"
+  ],
+  "current_draft_path": "batches/batch_09/workers/fixture_0423/revision_01.json",
+  "current_draft_sha256": "f2fb08802cd8bc08c9fcbfb070b28e4fdfc4f4eb03e219ffeee5c11236ebe081"
+}

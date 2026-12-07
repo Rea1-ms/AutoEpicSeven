@@ -1,0 +1,17 @@
+{
+  "sample_id": "fixture_0203",
+  "proposed_name": "dimensional_exploration_hero_revive_list_visible_01.png",
+  "description_zh": "复活英雄页面显示一名需要复活的英雄，当前未选择。",
+  "visible_facts": [
+    "标题显示“复活英雄”。",
+    "左侧面板显示“无选择的英雄”。",
+    "右侧有一张红色英雄卡片，文字为“需要复活”。",
+    "右下角“复活英雄”按钮呈不可用状态。",
+    "底部显示战利品10和英雄6。"
+  ],
+  "uncertain": [
+    "无法仅凭截图确认红色卡片对应英雄的完整信息。",
+    "无法确认复活所需资源和操作结果。"
+  ],
+  "confidence": 0.98
+}

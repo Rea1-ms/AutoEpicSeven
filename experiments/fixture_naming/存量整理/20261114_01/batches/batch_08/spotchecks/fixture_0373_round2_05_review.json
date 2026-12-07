@@ -1,0 +1,27 @@
+{
+  "sample_id": "fixture_0373",
+  "reviewer_agent": "/root/batch08_round2_05",
+  "author": "/root/author_0373",
+  "revision_authors": [],
+  "prior_reviewers": [
+    "/root/author_0372"
+  ],
+  "observation_file": "batches/batch_08/reviews/fixture_0373_round2_05_observation.json",
+  "observation_sha256": "a2f98428cf62356f4e8d83b6d4c17f4ddbb5dabd2aa4fdb49b0eafb813b6cbfb",
+  "freeze_file": "batches/batch_08/freeze_after_0355_revision_20261117.json",
+  "freeze_sha256": "cdeeaa43d21cb254640d3bbfeffc284bc58ad1e3332fa5cb4503c0094dcb9467",
+  "plan_file": "batches/batch_08/spotcheck_plan_after_0355_revision_20261117.json",
+  "plan_sha256": "334312eefb4afb31ea7bb028a4ab0b11af495a3bb7af24ea3164e268a14a9bdd",
+  "image_file": "inputs/fixture_0373.png",
+  "image_sha256": "38b090aa03f52f423f576af25c3b524e449c55d05ead9e3eb084d274abaabc3f",
+  "proposal_file": "batches/batch_08/workers/fixture_0373/proposal.json",
+  "proposal_sha256": "b2c5ae73dbdb4c2e0b53f51f134952bc241189c6a4d26d5edcca221902fd8d38",
+  "annotation_file": "batches/batch_08/workers/fixture_0373/battle_skill_laimeng_detective_trick_hp_8559_of_19512_01.json",
+  "annotation_sha256": "b2c5ae73dbdb4c2e0b53f51f134952bc241189c6a4d26d5edcca221902fd8d38",
+  "copy_image_file": "batches/batch_08/workers/fixture_0373/battle_skill_laimeng_detective_trick_hp_8559_of_19512_01.png",
+  "copy_image_sha256": "38b090aa03f52f423f576af25c3b524e449c55d05ead9e3eb084d274abaabc3f",
+  "result": "accept",
+  "issues": [],
+  "reason": "战斗界面的角色、技能文字、生命值与独立观察一致；动作是否结束和关卡等未知内容未作断言。同名图片和标注校验一致。",
+  "reviewed_at": "2026-11-16T17:53:47.338Z"
+}

@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0029",
+  "reviewer_agent": "/root/batch_01_remed_rev_0029",
+  "reviewer": "/root/batch_01_remed_rev_0029",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T14:32:40Z",
+  "observation_path": "observation_remed_0029.json",
+  "observation_sha256": "89ace2b28744f80d530a9769813494ee86fc43b28be93bc24dec94bc320cafe6",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_01.json",
+  "reviewed_proposal_sha256": "80c119af5b1b6591d78333b0d64c6c01e7bb831049e3204a9a14ccf9a1876bde",
+  "proposal_sha256": "80c119af5b1b6591d78333b0d64c6c01e7bb831049e3204a9a14ccf9a1876bde",
+  "source_image_sha256": "efcd12b6f95fbabf1a5bed97404466c8d5d42d8950f1c6b2447a334f9fc0627b",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对 observation_remed_0029.json，observation、visible_facts 与 uncertain 与第一阶段盲看记录逐字一致。",
+    "【业务与页面】proposed_name 与 description_zh 准确概括了“彗星神殿：中心区域”的火焰事件选择页面及两个核心选项（再次尝试 / 立即撤离）。",
+    "【文件名关键状态】comet_temple_center_fire_event_retry_or_retreat_choices_01.png 完整体现了场景位置、事件主题与双选项待选状态，无多余或臆测状态词。",
+    "【事实边界】visible_facts 与 uncertain 严守画面可见事实，准确引用左侧选项数值效果（生命值降低40%、50%几率获得1个随机战利品），未臆断已选选项或前置尝试结果；仅有一处轻微标点差异：画面左上标题实为全角冒号“彗星神殿：中心区域”，草稿 visible_facts 写作间隔号“彗星神殿·中心区域”，不影响语义与命名准确性。",
+    "【文件及标注对应】sample_id（fixture_0029）与 source_image_sha256（efcd12b6f95fbabf1a5bed97404466c8d5d42d8950f1c6b2447a334f9fc0627b）均与盲看记录及源图一致，标注与画面内容对应准确。"
+  ],
+  "issues": [],
+  "suggested_changes": "无需阻断性修改；若后续顺带润色，可将 visible_facts 中“彗星神殿·中心区域”调整为与画面完全一致的“彗星神殿：中心区域”。"
+}

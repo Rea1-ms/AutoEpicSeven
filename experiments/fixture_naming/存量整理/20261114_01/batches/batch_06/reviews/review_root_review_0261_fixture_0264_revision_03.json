@@ -1,0 +1,47 @@
+{
+  "sample_id": "fixture_0264",
+  "reviewer_agent": "/root/review_0261",
+  "bindings": {
+    "image": {
+      "path": "inputs/fixture_0264.png",
+      "sha256": "9d0979052d9c5e32e5d433a9fea9eed57cd4715a37cf336c3c6aac7e4e8b5da2"
+    },
+    "proposal": {
+      "path": "batches/batch_06/workers/fixture_0264/revision_03.json",
+      "sha256": "99737a44f72f095cd6d29c80fcef6e98edbf193ef85945485579d64be1ba4c0c"
+    },
+    "annotation": {
+      "path": "batches/batch_06/workers/fixture_0264/event_handbook_room_progress_4_of_14_questions_check_01.json",
+      "sha256": "11cb794d244bcb5d812ca057aa2375a6e52b5a80bd88e809e044963907112715"
+    },
+    "paired_image": {
+      "path": "batches/batch_06/workers/fixture_0264/event_handbook_room_progress_4_of_14_questions_check_01.png",
+      "sha256": "9d0979052d9c5e32e5d433a9fea9eed57cd4715a37cf336c3c6aac7e4e8b5da2"
+    },
+    "issue": {
+      "path": "batches/batch_06/reviews/fixture_0264_full_reaudit_review.json",
+      "sha256": "07f673fb3168ea41e7ccd9f6f6a204574f6978fc5f1a2e34055aa2481ffd873c"
+    },
+    "title_issue": {
+      "path": "batches/batch_06/reviews/fixture_0264_fresh_title_review.json",
+      "sha256": "fac8bb3a11ca051d5cfc41d1e3f38411ea29004797248e47416b60d6f39922a8"
+    },
+    "title_followup": {
+      "path": "batches/batch_06/reviews/fixture_0264_second_fresh_title_review.json",
+      "sha256": "6a18c783074ea1f9b9904b512ccb6e2f4ae4186df3ad14768122b623c2434a83"
+    },
+    "previous_review": {
+      "path": "batches/batch_06/reviews/review_root_review_0261_fixture_0264_revision_01.json",
+      "sha256": "709f8f3a62122909216130663128440695fc96ebb12435906b1d7ce66bdab8c3"
+    }
+  },
+  "decision": "accept",
+  "issue_closed": true,
+  "comments": "原图左下文字部分被黑色区域遮挡，可见“时54分”，其完整内容及用途无法由图确认；问号的具体含义亦未直接显示。第三版客观记述上述情况，标题末字存在不同读法而保留不确定性，画面中的绿色勾、1/3 和 4/14 与描述相符。同名图片与原图校验一致，标注六个内容字段与新稿一致，标注内图片及稿件校验值正确。",
+  "previous_review_correction": "本人此前复核第一版时，遗漏了将问号称为线索及将遮挡文字认定为活动剩余时间的推断；当时对标题末字写作“雅”的判断过于确定，现有独立观察对末字存在分歧，第三版保留不确定性更稳妥。历史记录保留，本记录如实补充。",
+  "limitations": [
+    "原作者身份及历史身份关系仍待核实。",
+    "本次内容复核不代表整批最终验收。"
+  ],
+  "authorship_note": "本人未参与写作修订。"
+}

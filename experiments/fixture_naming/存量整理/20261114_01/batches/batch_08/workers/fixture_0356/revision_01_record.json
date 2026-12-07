@@ -1,0 +1,18 @@
+{
+  "sample_id": "fixture_0356",
+  "revision_agent": "/root/author_0356",
+  "reason": "依整批重审意见移除文件名中缺乏单帧依据的 story 判断，并调整不确定项以避免预设页面用途。",
+  "image_sha256": "ebcdaae8f5af301ad599511dc084b12bbf39a5d3ff14cf164d283a4eb9617246",
+  "previous_proposal": "proposal.json",
+  "previous_proposal_sha256": "7e102fd62bfc9f21953f326e3093600a8e9435fdd4520d7830bffa394996f33e",
+  "review_file": "fixture_0356_full_reaudit_review.json",
+  "review_sha256": "eb90123e68796df3cf75fd2aab05f74ad53d4f3e860c6c245edac8953211ffae",
+  "revised_proposal": "proposal_revision_01.json",
+  "revised_proposal_sha256": "88cc54e3730a85d93940bca61070daefd8f45e0cc5e373f8f72158c1c4c7cbaf",
+  "copied_image": "secret_rabbit_warren_title_illustration_skip_visible_01.png",
+  "copied_image_sha256": "ebcdaae8f5af301ad599511dc084b12bbf39a5d3ff14cf164d283a4eb9617246",
+  "annotation": "secret_rabbit_warren_title_illustration_skip_visible_01.json",
+  "annotation_sha256": "88cc54e3730a85d93940bca61070daefd8f45e0cc5e373f8f72158c1c4c7cbaf",
+  "image_copy_matches": true,
+  "annotation_matches": true
+}

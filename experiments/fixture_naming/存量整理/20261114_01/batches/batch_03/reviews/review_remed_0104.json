@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0104",
+  "reviewer_agent": "/root/batch_03_remed_rev_0104",
+  "reviewer": "/root/batch_03_remed_rev_0104",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T13:16:16Z",
+  "observation_path": "observation_remed_0104.json",
+  "observation_sha256": "e6e1d1c1d675d2cbb1b688d5efc77a11ed71769012e4da1afca21adb61442434",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_03.json",
+  "reviewed_proposal_sha256": "d3d414b8cbe7b24dd39471edec97404a5915429bd290f8307f1deb868be4e0e1",
+  "proposal_sha256": "d3d414b8cbe7b24dd39471edec97404a5915429bd290f8307f1deb868be4e0e1",
+  "source_image_sha256": "d172995e4cf591131e06af644ed345f5fecc16cdd4134efe19f19ad374cb8cf2",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "盲审观察记录（observation_remed_0104.json）与 Phase 1 输出逐字一致，且 image_sha256/source_image_sha256 与草案一致。",
+    "业务与页面：proposed_name（dimensional_exploration_comet_temple_center_area_throne_three_choices_01.png）与 description_zh 准确对应“彗星神殿：中心区域”的骷髅王座三选一事件选择界面。",
+    "文件名关键状态：文件名完整体现了区域（comet_temple_center_area）、事件主体（throne）与关键状态（three_choices），命名规范清晰。",
+    "事实边界：visible_facts 各项均与画面内容吻合（标题、骸骨王座插画、描述文本、三个选项及效果/数值、左侧英雄5/战利品3及顶部资源计数），未编造未见状态；uncertain 合理标注了单帧无法确认后续结果及顶部图标完整业务名称的边界。",
+    "文件及标注对应：sample_id（fixture_0104）与 source_image_sha256（d172995e4cf591131e06af644ed345f5fecc16cdd4134efe19f19ad374cb8cf2）完全匹配，各字段描述一致。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

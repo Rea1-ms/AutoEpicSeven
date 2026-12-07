@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0391",
+  "batch_id": "batch_08",
+  "proposed_name": "e7wc_support_tasks_weekly_ticket_days_zero_01.png",
+  "final_assigned_name": "e7wc_support_tasks_weekly_ticket_days_zero_01.png",
+  "variant_adjusted": false,
+  "description_zh": "应援任务页面显示三项每周应援券持有天数均为零，各行有立即前往按钮。",
+  "visible_facts": [
+    "页面标题为 E7WC应援任务，左侧选中应援任务。",
+    "三项每周应援券持有天数分别为 0/1、0/3、0/5。",
+    "三行奖励图标旁均有锁形标记，右侧均显示立即前往。",
+    "第二项奖励图标显示 10，第三项奖励图标显示 2。"
+  ],
+  "uncertain": [
+    "奖励物品的具体名称与立即前往按钮点击后的页面无法由此画面确认。",
+    "服务器、采集时间与画面前后操作未知。"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "d90a751b4ad8e679a676e912b073b4ce721eca3babaf66f4a811b69e68862ae2",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\support_reward\\support-reward-weekly.png"
+  ],
+  "current_draft_path": "batches/batch_08/workers/fixture_0391/proposal.json",
+  "current_draft_sha256": "75c0bc3f1db6f344666039905c505ef7c2ecb9dfc0964d57b1335bb9fd49e91e"
+}

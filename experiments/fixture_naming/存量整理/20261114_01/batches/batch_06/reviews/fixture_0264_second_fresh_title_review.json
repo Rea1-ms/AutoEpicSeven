@@ -1,0 +1,14 @@
+{
+  "reviewer": "OpenAI Codex (GPT-6), independent subagent /root/batch06_0264_title_blind_second",
+  "image": "inputs/fixture_0264.png",
+  "image_sha256": "9d0979052d9c5e32e5d433a9fea9eed57cd4715a37cf336c3c6aac7e4e8b5da2",
+  "observation": "batches/batch_06/reviews/fixture_0264_second_fresh_title_observation.json",
+  "observation_sha256": "d2bd7b27f7e70633b25be8f7541b5354b03a182f3f767106eeaa8ec4a115b13d",
+  "draft": "batches/batch_06/workers/fixture_0264/revision_02.json",
+  "draft_sha256": "246c2ac4c894abe996b2682534e86951a96b5d7cab1379816c8d3ccaa1b9aeae",
+  "initial_observation_title": "名助手艾莲西亚的事件手册",
+  "draft_title": "名助手艾莲西雅的事件手册",
+  "review": "初看误将“雅”读作“亚”。保存观察并读取稿件后，放大原图顶部再次核对，清晰可见为“雅”；稿件标题与放大图一致。最初独立观察保留原样，不将后续核对称作盲看。",
+  "zoom": "batches/batch_06/reviews/fixture_0264_second_fresh_title_zoom.png",
+  "zoom_sha256": "07cce58310bf7147110b6357c8725fd9207a8479f27a3a00291604c508bf5594"
+}

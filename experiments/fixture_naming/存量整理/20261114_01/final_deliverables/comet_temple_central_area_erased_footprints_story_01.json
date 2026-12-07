@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0111",
+  "batch_id": "batch_03",
+  "proposed_name": "comet_temple_central_area_erased_footprints_story_01.png",
+  "final_assigned_name": "comet_temple_central_area_erased_footprints_story_01.png",
+  "variant_adjusted": false,
+  "description_zh": "彗星神殿中心区域显示探查队掩去脚印并改变方向的剧情。",
+  "visible_facts": [
+    "页面标题为“彗星神殿：中心区域”。",
+    "画面中央的泥土地面上可见发光的蓝色脚印。",
+    "文字叙述探查队将湿润的泥土铺平，用落叶与残骸掩去诡异的脚印，确认没有留下痕迹后，为避免与身份不明的存在相遇而改变方向离开。",
+    "左侧显示英雄5、战利品5。"
+  ],
+  "uncertain": [
+    "身份不明的存在具体是谁。",
+    "后续画面及可操作选项。"
+  ],
+  "confidence": 0.94,
+  "source_image_sha256": "4631bb610e73e1a5d1015f7e4fb2e6fa0a88487b25e14166abe6b1cfc0003ab0",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\events\\sample-20261004-163255-fe35b495-after-01-event.png"
+  ],
+  "current_draft_path": "batches/batch_03/workers/fixture_0111/proposal.json",
+  "current_draft_sha256": "c7b466ad1620d2d932830462159973e28fdfd48985082cbb2709d6d9c9ddf76a"
+}

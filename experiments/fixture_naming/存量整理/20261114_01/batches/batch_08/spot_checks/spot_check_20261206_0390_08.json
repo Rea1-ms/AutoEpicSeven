@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0390",
+  "reviewer_agent": "/root/spot_batch_08_20261206_0390_08",
+  "reviewer": "/root/spot_batch_08_20261206_0390_08",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T12:57:45Z",
+  "observation_path": "observation_spot_20261206_0390_08.json",
+  "observation_sha256": "4f925d02f53b8992ae70f527bef4e033ab13125428ee37865f32a1ed3a96081d",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "b480c7fbef995f33b45d972c7bab4eb327c352634a1a19973d4746f8098f44d1",
+  "proposal_sha256": "b480c7fbef995f33b45d972c7bab4eb327c352634a1a19973d4746f8098f44d1",
+  "source_image_sha256": "8a5f706b707950b3581b7fc1e14e869b308aa57ef6b5bc50abc63cd26bc2f505",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "盲看记录文件 observation_spot_20261206_0390_08.json 的 observation、visible_facts 与 uncertain 字段与 Phase 1 输出逐字一致，确认无篡改。",
+    "业务与页面：proposed_name（e7wc_support_tasks）与 description_zh（应援任务页）准确对应画面中的「活动 -> 应援任务 / E7WC应援任务」页面。",
+    "文件名关键状态：e7wc_support_tasks_arena_10_of_10_checked_weekly_0_of_3_0_of_5_01.png 清晰覆盖画面中三条任务的可见进度与状态（每日竞技场 10/10 带勾号、每周两项任务 0/3 与 0/5）。",
+    "事实边界：提案严格停留在可见视觉事实，使用“带勾号/显示勾号”而非臆断“已领取”，并在 uncertain 中明确排除了奖励物品名称、前置/后续操作、服务器与采集时间。",
+    "文件及标注对应：sample_id（fixture_0390）及 source_image_sha256（8a5f706b707950b3581b7fc1e14e869b308aa57ef6b5bc50abc63cd26bc2f505）与盲看记录完全一致，各字段描述彼此吻合。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

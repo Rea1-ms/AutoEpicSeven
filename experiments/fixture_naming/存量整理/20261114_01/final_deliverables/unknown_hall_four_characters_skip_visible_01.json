@@ -1,0 +1,24 @@
+{
+  "sample_id": "fixture_0365",
+  "batch_id": "batch_08",
+  "proposed_name": "unknown_hall_four_characters_skip_visible_01.png",
+  "final_assigned_name": "unknown_hall_four_characters_skip_visible_01.png",
+  "variant_adjusted": false,
+  "description_zh": "大厅场景中有四名角色，右上角显示跳过。",
+  "visible_facts": [
+    "画面为有石柱、吊灯及红色墙面的大厅。",
+    "画面中有四名角色，其中两名角色有兔耳装饰。",
+    "右上角显示跳过及箭头。"
+  ],
+  "uncertain": [
+    "角色的姓名和身份无法由画面文字确认。",
+    "所属业务、场景名称和前后状态无法确认。"
+  ],
+  "confidence": 0.9,
+  "source_image_sha256": "87987c67602e9394282be33c38945e77e3c6f02abef4aad007f73b3b05972aad",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\story_push\\20261029-212457-623.png"
+  ],
+  "current_draft_path": "batches/batch_08/workers/fixture_0365/proposal_revision_01.json",
+  "current_draft_sha256": "28351aa294e4074de0d09a8bd973c6e7ddfead0b9e6e86ebfffdd100275c4784"
+}

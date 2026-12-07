@@ -1,0 +1,11 @@
+{
+  "sample_id": "fixture_0129",
+  "reviewer_agent": "/root/author_0128",
+  "source_sha256": "947419ab8c1b61ee5ebac78e7cec385495a4347324cabc265c4f02364b0a290b",
+  "reviewed_proposal_sha256": "23913c4bd17ea862b56a2831c7beaadb7c02951c15dc13bf07aad4df8c7103d7",
+  "independent_observation_path": "batches/batch_03/reviews/observation_author_0128_fixture_0129.json",
+  "independent_observation_sha256": "08b8ebc418992f09fe39e6dd81cfdccb54a03d681d73708408138ef02786fe78",
+  "decision": "accept",
+  "issues": [],
+  "comparison": "页面、精灵师招募券、招募英雄及继续探查按钮和左侧计数与独立观察一致；名称准确表达可见对象及按钮。内容可接受，操作结果未推断。"
+}

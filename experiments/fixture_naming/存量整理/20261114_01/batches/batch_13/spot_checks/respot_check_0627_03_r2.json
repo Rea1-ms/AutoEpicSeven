@@ -1,0 +1,26 @@
+{
+  "sample_id": "fixture_0627",
+  "reviewer_agent": "/root/respot_batch_13_0627_03_r2",
+  "reviewer": "/root/respot_batch_13_0627_03_r2",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T11:41:03Z",
+  "observation_path": "observation_respot_0627_03_r2.json",
+  "observation_sha256": "eddf2c9248a2b435df1b49c392736093984de63615f338d3bc322712fe9ca80e",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_02.json",
+  "reviewed_revision_sha256": "a6ff27d5ef41b5f97ae80e13e1ce4d61a39c459eb340bf2c192d34150c6fad70",
+  "proposal_sha256": "a6ff27d5ef41b5f97ae80e13e1ce4d61a39c459eb340bf2c192d34150c6fad70",
+  "source_image_sha256": "6a02a9c2cc7b448aa029454382f5a2d5e341ea951f9272e79eea39e18652130a",
+  "prior_failed_spot_check_sha256": "51c1477f6221568302c045cafbb65182ee5d7652c98d78bb0d83996770ef4467",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "盲看记录一致性：observation_respot_0627_03_r2.json 中的 observation、visible_facts、uncertain 与 Phase 1 输出逐字一致。",
+    "业务与页面：proposed_name（battle_screen_ally_turn_skill1_selected_01.png）与 description_zh 准确界定为战斗界面，未臆测画面未显示的玩法模式或关卡名称。",
+    "文件名关键状态：battle_screen、ally_turn、skill1_selected 准确对应画面核心可验证状态（诺托斯脚下白色回合光环、右下角第 1 技能金色发光选中框）。",
+    "事实边界：description_zh 与 visible_facts 严格基于画面可见信息，准确区分了右侧 6 名鼠型敌人中 5 名带红标 2–6 血条与最右侧 1 名无头顶血条/编号的细节，并将未明示的玩法模式、行动条叠压编号、顶部目标对应关系及图标文字说明归入 uncertain，无过度推断。",
+    "文件及标注对应：sample_id（fixture_0627）与 source_image_sha256（6a02a9c2cc7b448aa029454382f5a2d5e341ea951f9272e79eea39e18652130a）与盲看记录完全一致，文件名、中文描述、可见事实与不确定项彼此吻合。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

@@ -1,0 +1,37 @@
+{
+  "sample_id": "fixture_0096",
+  "reviewer_agent": "/root/review_0096",
+  "reviewed_proposal_path": "batches/batch_02/workers/fixture_0096/proposal.json",
+  "reviewed_proposal": {
+    "sample_id": "fixture_0096",
+    "proposed_name": "comet_temple_central_area_old_woman_story_01.png",
+    "description_zh": "彗星神殿中心区域显示老妇人怀抱襁褓的剧情。",
+    "visible_facts": [
+      "标题为“彗星神殿：中心区域”。",
+      "画面中央是一名怀抱襁褓的老妇人。",
+      "文字描述老妇人低头，探查队继续前行。",
+      "左侧显示英雄4、战利品4。"
+    ],
+    "uncertain": [
+      "后续画面和可操作选项。"
+    ],
+    "confidence": "medium",
+    "author": "/root/author_0096",
+    "source_image_sha256": "68f043d3c25639de580f97209ebd2f168c9e62600cac87f9d8a058f5f2b30634",
+    "status": "待互审"
+  },
+  "reviewed_proposal_sha256": "a4b40336e81cdbff04e9df491f3d13c3a13fec06db0b9812a9719eb0bfa0e620",
+  "independent_observations": {
+    "image_sha256": "68f043d3c25639de580f97209ebd2f168c9e62600cac87f9d8a058f5f2b30634",
+    "observation": "彗星神殿：中心区域；老妇人怀抱襁褓的画面，叙事文字说她低头、探查队继续前行；底部有向下三角。",
+    "id": "fixture_0096"
+  },
+  "independent_observations_path": "batches/batch_02/reviews/review_0096_0100_root_review_0096/independent_observations.json",
+  "issues": [],
+  "decision": "accept",
+  "source_sha256": "68f043d3c25639de580f97209ebd2f168c9e62600cac87f9d8a058f5f2b30634",
+  "source_sha256_matches_proposal": true,
+  "proposal_format_valid": true,
+  "format_note": "已检查无 BOM、无 CR、恰好一个末尾 LF",
+  "reviewer_independence": "未参与该图片任何版本的写作或修订"
+}

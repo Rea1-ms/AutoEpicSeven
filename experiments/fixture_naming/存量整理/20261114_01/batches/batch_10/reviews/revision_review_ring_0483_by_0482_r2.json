@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0483",
+  "reviewer_agent": "/root/batch_10_wf_author_0482",
+  "reviewer": "/root/batch_10_wf_author_0482",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-05T16:38:31Z",
+  "observation_path": "observation_ring_0483_by_0482.json",
+  "observation_sha256": "975190eb87c8462a13120d66d2c2db00ea34826474c287a6b7309f6e11638b0e",
+  "observation_confirmed": true,
+  "previous_review_path": "revision_review_ring_0483_by_0482.json",
+  "previous_review_sha256": "613335f9d99ce90d8e0c92af4e25510219bb40fdfc813272b23ca01e7cb79df6",
+  "reviewed_file": "revision_02.json",
+  "reviewed_revision_sha256": "99381dbd2168fd6204b78ef91d712b75e7daa8517880e2f205a3717ca3013abc",
+  "proposal_sha256": "99381dbd2168fd6204b78ef91d712b75e7daa8517880e2f205a3717ca3013abc",
+  "source_image_sha256": "51587ad07a949e4542e7fdd8566f62e29c60b548d9cf3ee192b4f97014e11c26",
+  "verdict": "accept",
+  "decision": "accept",
+  "issue_closed": true,
+  "issue_status": "closed",
+  "findings": [
+    "经对原图 fixture_0483.png 第二行右侧区域裁切放大逐字核验，最右侧商品“上级转换石选择箱”下方限购文字确为“一周可购买1次”，证实作者记录无误、前两轮评审中该项质疑系复核方误读。",
+    "业务与页面准确：骑士团活动弹窗中的“团员商店”页签识别正确，导航高亮与三项货币数值（275、335、69,417）无误。",
+    "文件名关键状态准确：guild_member_shop_items_in_stock_01.png 符合命名规范，准确表达业务、页面及可见商品均有库存未售罄的画面状态。",
+    "事实边界与文件标注对应完整无误：description_zh、visible_facts、uncertain 均严格限定在单帧可见事实范围内，sample_id 与 source_image_sha256 一致。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

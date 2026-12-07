@@ -1,0 +1,10 @@
+{
+  "sample_id": "fixture_0310",
+  "revision_author": "/root/author_0310",
+  "image_sha256": "ba6f3e4b901ae18c655644b182ce0831db2d107540befa106fb3d02a969a6468",
+  "previous_proposal_sha256": "ad1d6363ad41d4446dc2b4e0c0cfcee420a131f8e11585448d553fd35c8513f7",
+  "review_sha256": "1b8188762060bdfd68fb6759284667e1a0e0d9b89546a047401f59a584483b09",
+  "revised_proposal_sha256": "55fa45c50fbaa987689664ccd36b3231ba81fe299058427278e8f90577ef327e",
+  "change": "名称限定为可见每日任务的进度已满，不概括未显示任务。",
+  "status": "awaiting_original_reviewer"
+}

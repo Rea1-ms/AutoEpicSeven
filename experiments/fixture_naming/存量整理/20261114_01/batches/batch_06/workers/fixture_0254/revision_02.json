@@ -1,0 +1,23 @@
+{
+  "sample_id": "fixture_0254",
+  "proposed_name": "orbis_guide_daily_energy_core_arena_zero_progress_01.png",
+  "description_zh": "欧勒毕斯指南三姐妹日记中，行动力、光谱核心及竞技场每日任务进度均为零。",
+  "visible_facts": [
+    "左侧“三姐妹日记”标签选中，顶部显示25。",
+    "10和20刻度的宝箱旁各有橙色圆点。",
+    "使用行动力任务进度为0/50，使用光谱核心为0/1，进行竞技场为0/5。",
+    "各任务旁显示奖励图标和“前往”按钮，底部部分显示誓约召唤。"
+  ],
+  "uncertain": [
+    "无法从单帧确定其他未显示的任务或宝箱领取状态。"
+  ],
+  "confidence": 0.98,
+  "author_agent": "/root/batch_06_legacy_author_0254",
+  "revision_author_agent": "/root/batch_06_fmt_normalizer_0254",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-07T00:33:16Z",
+  "source_image_sha256": "faf1897bc208a5262eb515ae884c08a6bedeabb1a079bb501c2c9b110d2ed5e5",
+  "previous_proposal_sha256": "a7cb8e3d393f10698960cf8364a388302edeb83451593b067815852713826068",
+  "normalization_note": "Preserved original bytes untouched; normalized UTF-8 no-BOM LF+trailing-LF and required hash/schema fields for independent content re-review.",
+  "status": "待互审"
+}

@@ -1,0 +1,20 @@
+{
+  "sample_id": "fixture_0379",
+  "reviewer_agent": "/root/author_0378",
+  "verdict": "needs_revision",
+  "image_sha256": "81d8dd9019aec3dc36d4022ed89b139cb4c1ef083dcfc77a0b3e3e4126bae980",
+  "image_copy_sha256": "81d8dd9019aec3dc36d4022ed89b139cb4c1ef083dcfc77a0b3e3e4126bae980",
+  "proposal_sha256": "55bc0ce1340303ca9617530c24d11c5bb4d4102c3ee02b858c98de8b932f1855",
+  "annotation_sha256": "1c13cae1e18980b5a683d46d650510734886354d26f6161f57e8c194007c38e8",
+  "revision_evidence_sha256": "ad63279dd00f70776db3a3ebb8397a0a471ed035c2930df63062fa822b8b9d8e",
+  "previous_review_sha256": "76b55390c3a61c7539fe2090abc1cd5ba0fb7b5c564ed5e3362648f78cb241fc",
+  "six_fields_match": true,
+  "unknown_metadata_preserved": true,
+  "issue_closed": false,
+  "findings": [
+    "重新核对图片，画面为黑色背景及右上角浅紫灰色卷轴与时钟形状图标。",
+    "初次互审仅核对提案与图片，未检查同名标注缺少来源追踪、图片校验值及未知元数据字段；该遗漏如实保留。",
+    "新增来源引用交由协调者核验；未读取实际来源，不推测服务器、语言和采集时间。",
+    "同名标注的待复核状态为作者保存时状态，本记录表示本次复核结果。"
+  ]
+}

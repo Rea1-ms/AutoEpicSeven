@@ -1,0 +1,11 @@
+{
+  "sample_id": "fixture_0132",
+  "reviewer_agent": "/root/author_0131",
+  "source_sha256": "cd450703bdf7ee0e8c87940a5d2bbc20876d1c7545bc36a09e3e01682dd6fdf0",
+  "reviewed_proposal_sha256": "c31f6e1bd14c99ac7a47a100417d93a7a0fe9c0234b8cd35fb568b5959dd0b5a",
+  "independent_observation_path": "batches/batch_03/reviews/observation_root_author_0131_fixture_0132.json",
+  "independent_observation_sha256": "168a785808a823078f800bba51a6bd7d5912c051cacb22783697131acf490328",
+  "decision": "accept",
+  "issues": [],
+  "comparison": "页面、回廊、冒险家同行剧情及数量与独立观察一致；名称与描述可接受。"
+}

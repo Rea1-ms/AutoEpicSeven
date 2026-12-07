@@ -1,0 +1,30 @@
+{
+  "sample_id": "fixture_0151",
+  "reviewer_agent": "/root/batch_04_remed_rev_0151",
+  "reviewer": "/root/batch_04_remed_rev_0151",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T02:48:33Z",
+  "observation_path": "observation_remed_0151.json",
+  "observation_sha256": "2649ceba54e252ead328208cd833ffe8c9ab932a9f8f6b2f6da286ba7d5b3452",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_01.json",
+  "reviewed_proposal_sha256": "62c33c0d2d8601ea259390fcce793afb0791b6de6ad723cd171be14aaf0ceed9",
+  "proposal_sha256": "62c33c0d2d8601ea259390fcce793afb0791b6de6ad723cd171be14aaf0ceed9",
+  "source_image_sha256": "e0ce7ba268b87b03f4f3930d41c87a32b85f314776d8b809bbfbea27af3f26a9",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "已逐字核对 observation_remed_0151.json，与第一阶段盲看观察结果完全一致，且 source_image_sha256（e0ce7ba268b87b03f4f3930d41c87a32b85f314776d8b809bbfbea27af3f26a9）与待审草稿 revision_01.json 一致。",
+    "业务与页面：截图左上角明确显示“彗星神殿 : 外围区域”，主体为5列分支节点地图界面，但 proposed_name 使用了截图中未出现的玩法前缀 dimensional_exploration，且遗漏了明确可见的“彗星神殿”（comet_temple）。",
+    "文件名关键状态：proposed_name 仅写到 question_nodes_01，未体现本图最具区分度的关键状态（第3列中央带蓝色发光圆环的问号节点、第4列上方带白色倒三角指示标的亮起问号节点，以及前3列已点亮的黄色虚线路径）。",
+    "事实边界：visible_facts 中将带蓝色发光圆环的问号节点描述为“中央偏左”，实际该节点位于5列地图的第3列（画面水平正中）；同时遗漏了第4列上方亮起问号节点正上方的白色倒三角标记、黄色/白色高亮连线以及其他节点类型（交叉双剑、篝火）和左下角“战利品 -”“英雄 4”等关键可见信息。",
+    "文件及标注对应：proposed_name 与 description_zh/visible_facts 存在脱节——文件名引入了标注中未提及也未在 uncertain 说明的 dimensional_exploration，而 description_zh 强调的“彗星神殿”与“蓝色发光圈”状态未在文件名中体现。"
+  ],
+  "issues": [
+    "[业务与页面 / 事实边界] proposed_name 中的前缀 dimensional_exploration 在截图中无文字依据，且未在 description_zh 或 uncertain 中说明；同时缺失了截图明确显示的区域主名“彗星神殿”。",
+    "[文件名关键状态] proposed_name 末尾仅用 question_nodes_01 过于宽泛，未表达“中央问号节点带蓝色发光环 / 下一步问号节点带白色倒三角指示 / 路径推进中”的关键状态。",
+    "[事实边界] visible_facts 将带蓝色发光圈的问号节点位置写成“中央偏左”与画面不符（实际位于画面水平正中第3列第2行），且漏记了第4列上方问号节点的白色倒三角指示标与高亮路径连线。",
+    "[文件及标注对应] proposed_name 与 description_zh 关键要素不对齐（前者含未证实前缀且缺“彗星神殿”与高亮节点状态，后者含“彗星神殿”与“蓝色发光圈”却无 dimensional_exploration）。"
+  ],
+  "suggested_changes": "1. 修正 proposed_name：移除截图中无法直接证实的 dimensional_exploration 前缀（或若确属既有规范前缀，需在规范依据明确的前提下保留并说明），纳入明确可见的区域名 comet_temple_outer_area，并补充关键状态词（例如体现蓝环高亮问号节点或带倒三角指示的下一步问号节点，如 comet_temple_outer_area_map_question_node_active_01.png 或按项目统一前缀规范调整）。\n2. 修正 visible_facts：将“中央偏左的问号节点带蓝色发光圈”更正为“画面水平中央（第3列第2行）的问号节点带蓝色发光圈”；补充第4列最上方亮起问号节点正上方的白色向下三角指示标、已走路径的黄色虚线与通往第4列的白色虚线、其余节点图标（交叉双剑、篝火）及左下角“2 / 战利品 - / 英雄 4”等可见事实。\n3. 完善 description_zh 与 uncertain：在 description_zh 中同时体现蓝环高亮问号节点与右上方带白色倒三角标记的亮起问号节点，确保文件名、描述与可见事实一一对应；在 uncertain 中补充“截图未直接显示所属玩法总名称”以及“蓝环节点与白色倒三角节点对应的确切交互状态无法仅凭静态截图确认”。"
+}

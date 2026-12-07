@@ -1,0 +1,16 @@
+{
+  "sample_id": "fixture_0176",
+  "proposed_name": "dimensional_exploration_outer_area_boss_battle_entry_01.png",
+  "description_zh": "彗星神殿外围区域的首领战斗节点详情界面",
+  "visible_facts": [
+    "左上角标题为“彗星神殿：外围区域”",
+    "右侧详情标题为“首领战斗”，说明胜利后可前往其他区域探索",
+    "右侧显示登场敌人头像及等级60，并列出可获得的三个奖励图标",
+    "右下角有“进入”按钮，地图中的首领节点被高亮",
+    "左下显示地图层数5、战利品3、英雄4"
+  ],
+  "uncertain": [
+    "无法仅凭单帧确认进入后战斗的具体敌人名称和奖励内容"
+  ],
+  "confidence": 0.97
+}

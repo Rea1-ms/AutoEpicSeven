@@ -1,0 +1,18 @@
+{
+  "fixture": "fixture_0372",
+  "reviewer": "/root/batch08_reaudit_0372_independent",
+  "observed_at_utc": "2026-11-16T18:55:54.299Z",
+  "image_file": "inputs/fixture_0372.png",
+  "image_sha256": "31db1f1b4bbbbe705c94a97848fd79c5c8df55e3d89ad6acb10c4afe01642660",
+  "crop_file": "batches/batch_08/reviews/fixture_0372_independent_name_crop.png",
+  "crop_sha256": "3bf420323d45c3fc9654be61e22dc89b0549dca9ec11ac6db636e095a41d7bd5",
+  "observations": [
+    "战斗画面，顶部显示兔女郎黑手党优芬妮及 Lv.60，左上交叉武器图标旁为 3/3。",
+    "左下红发人物旁名称读为兔女郎名侦探莱萝，放大后末字上方草字头、中间四字形、下方夕字形。",
+    "左下显示 8559/19512，右下有技能按钮，其中一个显示无法使用；中央显示 Burn! Tap to burn。",
+    "画面中多名角色、血条及状态图标，右侧角色部分被烟雾遮挡。"
+  ],
+  "uncertainties": [
+    "角色名称末字依据截图字形辨读；画面不能单独确认战斗结果。"
+  ]
+}

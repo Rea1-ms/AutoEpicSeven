@@ -1,0 +1,11 @@
+{
+  "sample_id": "fixture_0293",
+  "reviewer_agent": "/root/author_0292",
+  "source_sha256": "1acebc203734a264e7a00117097c2e2069eccb740609be57f1632b56d7a42ac5",
+  "reviewed_proposal_sha256": "3b00fa675d01d19c34378bd3a7f69939ea797db0986e437a4e062404b89768ae",
+  "independent_observation_path": "batches/batch_06/reviews/observation_root_author_0292_fixture_0293.json",
+  "independent_observation_sha256": "940b153888835e8d254090a2cd55041fba49c3b8533a231cc8315414376209d2",
+  "decision": "accept",
+  "differences": [],
+  "conclusion": "页面、倒数、三个要塞及数值与截图一致；遮挡内容和数值含义未作推断，内容可接受。名称序号仍需集中分配。"
+}

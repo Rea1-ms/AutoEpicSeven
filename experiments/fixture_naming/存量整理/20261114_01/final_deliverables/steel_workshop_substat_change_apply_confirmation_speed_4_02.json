@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0242",
+  "batch_id": "batch_05",
+  "proposed_name": "steel_workshop_substat_change_apply_confirmation_speed_4_01.png",
+  "final_assigned_name": "steel_workshop_substat_change_apply_confirmation_speed_4_02.png",
+  "variant_adjusted": true,
+  "description_zh": "钢铁工坊显示变更副能力值的应用确认弹窗，速度为4。",
+  "visible_facts": [
+    "弹窗标题为“变更副能力值”，询问是否应用显示的副能力值。",
+    "显示效果命中12%、生命值4%、速度4、生命值185、效果抗性4%。",
+    "速度4左侧的循环箭头呈黄色，其余三项副能力值左侧的循环箭头呈灰色。",
+    "装备分数为24，底部显示取消和应用按钮。"
+  ],
+  "uncertain": [
+    "尚不能从单张截图确认应用按钮是否已点击或变更是否完成。",
+    "黄色箭头的具体业务含义无法仅凭画面确定。"
+  ],
+  "confidence": 0.95,
+  "source_image_sha256": "53a784956c5ea6e8cba58f9b772aea9c83efded0d5aefbd6f96e3bce28252020",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\equipment_reroll\\replace_health_percent_four.png"
+  ],
+  "current_draft_path": "batches/batch_05/workers/fixture_0242/proposal.json",
+  "current_draft_sha256": "dc5336750ea1a081c428352edd158fa71aa72d2aa66c11ed403abf02b5a1190b"
+}

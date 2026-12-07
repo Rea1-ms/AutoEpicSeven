@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0043",
+  "reviewer_agent": "/root/batch_01_remed_rev_0043",
+  "reviewer": "/root/batch_01_remed_rev_0043",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T14:36:32Z",
+  "observation_path": "observation_remed_0043.json",
+  "observation_sha256": "4acc8ed5900d5e2b9af7dcac21e2f88cf3f908f092f5d5363261019b17349722",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_01.json",
+  "reviewed_proposal_sha256": "06cb9339c41396b441c66496ade75c2c78cc2f9470a9ccc598a8a2f4c57a7620",
+  "proposal_sha256": "06cb9339c41396b441c66496ade75c2c78cc2f9470a9ccc598a8a2f4c57a7620",
+  "source_image_sha256": "800406bc9b1021dcc57fad3317cb68809bfc18e3f613bc102339019495c87f9e",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "盲观察文件 observation_remed_0043.json 内容与 Phase 1 提交结果逐字一致，image_sha256/source_image_sha256 均为 800406bc9b1021dcc57fad3317cb68809bfc18e3f613bc102339019495c87f9e。",
+    "业务与页面：proposed_name 与 description_zh 准确对应左上角可见标题“彗星神殿：深层区域”及事件叙述文本页形态，未臆测画面未标出的玩法系统名称。",
+    "文件名关键状态：comet_temple_deep_event_wind_passage_adventurer_join_narrative_01.png 清晰表达了区域（comet_temple_deep）、事件叙述页类型（event / narrative）以及具体剧情节点（狂风通道冒险家加入队伍），与无选项、待点击继续（底部▼）的页面状态吻合。",
+    "事实边界：visible_facts 所列标题、叙述大意、左侧“英雄 6”“战利品 10”、顶部“4/4”“20/22”及底部倒三角均与原图一致；uncertain 明确界定了冒险家具体身份与队伍数值变化不可从单帧确认，无越界臆断。",
+    "文件及标注对应：sample_id（fixture_0043）与 source_image_sha256 与原图及盲观察记录完全一致，文件名、中文描述、可见事实和不确定项内部自洽。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

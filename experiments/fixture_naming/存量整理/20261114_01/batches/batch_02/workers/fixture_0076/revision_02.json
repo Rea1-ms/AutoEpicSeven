@@ -1,0 +1,23 @@
+{
+  "sample_id": "fixture_0076",
+  "proposed_name": "dimensional_exploration_network_dialog_retry_button_visible_01.png",
+  "description_zh": "画面中央显示网络连接异常提示，并在下方显示“点击重试”按钮。",
+  "visible_facts": [
+    "中央提示文字为“网络连接异常，请重新连接。”",
+    "提示下方可见“点击重试”文字和向下箭头按钮",
+    "背景隐约可见彗星神殿中心区域画面"
+  ],
+  "uncertain": [
+    "无法确认是否点击了重试按钮",
+    "无法确认网络是否已经恢复"
+  ],
+  "confidence": 0.99,
+  "author_agent": "/root/batch02_author_lane_01",
+  "revision_author_agent": "/root/batch_02_fmt_normalizer_0076",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-07T01:48:30Z",
+  "source_image_sha256": "196e30eff29741e8e29b74a9fb958736176732fbc765c915a07b9d904a519267",
+  "previous_proposal_sha256": "38c4db9abc11cb39481c94631850a2d9b33b2d8bbdde70661f77a53d0b14ac33",
+  "normalization_note": "Preserved original bytes untouched; normalized UTF-8 no-BOM LF+trailing-LF and required hash/schema fields for independent content re-review.",
+  "status": "待互审"
+}

@@ -1,0 +1,12 @@
+{
+  "sample_id": "fixture_0227",
+  "reviewer_agent": "/root/author_0226",
+  "author_agent": "/root/author_0227",
+  "source_image_sha256": "b343480fbec7b540b233e6aeac11ce3cf1d493edd760dd12317c942b538b5d34",
+  "proposal_sha256": "7efed4823b46528945d30d3a5dcf485c25731d16acf6c0c513da4637ee4e2349",
+  "independent_observation_path": "batches/batch_05/reviews/observation_root_author_0226_fixture_0227.json",
+  "independent_observation_sha256": "b61783bf7f22d250a397670ce7d2a8a9febc40cee102aa1dcae2258ad88e953f",
+  "decision": "accept",
+  "differences": [],
+  "reason": "页面、未来投资商品、购买确认及价格50与画面一致；未推断购买完成。"
+}

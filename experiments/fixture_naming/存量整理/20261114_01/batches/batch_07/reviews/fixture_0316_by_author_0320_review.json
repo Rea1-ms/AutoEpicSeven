@@ -1,0 +1,18 @@
+{
+  "sample_id": "fixture_0316",
+  "reviewer_agent": "/root/author_0320",
+  "author_agent": "/root/author_0316",
+  "image_sha256": "7efdbbfeb59ec43fc9584c5027bfb5a906d7980f68ffa20f617083617c6cf574",
+  "observation_path": "batches/batch_07/reviews/fixture_0316_by_author_0320_observation.json",
+  "observation_sha256": "6621ba8ca7cbb221f856d1eb24b9e131c4049de791b0558564556dca7dd94600",
+  "proposal_path": "batches/batch_07/workers/fixture_0316/proposal.json",
+  "proposal_sha256": "30bbe9426386e8629f8e355203e84fa706423392d58a00a6411df303a9d6e5a9",
+  "verdict": "通过",
+  "result": "accept",
+  "findings": [
+    "页面、对象及原因均保持未知，名称与可见画面相符。",
+    "使用 ImageMagick 检查画面尺寸为 1280×720，最小与最大像素值均为 0，颜色数为 1，支持纯黑描述。"
+  ],
+  "issues": [],
+  "reviewer_did_not_modify_proposal": true
+}

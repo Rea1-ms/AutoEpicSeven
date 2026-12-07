@@ -1,0 +1,24 @@
+{
+  "sample_id": "fixture_0042",
+  "proposed_name": "comet_temple_deep_event_passage_ranger_thief_mage_recruit_choices_01.png",
+  "description_zh": "彗星神殿深层区域的通道事件提供三条道路，分别标注招募射手、盗贼和魔导士英雄。",
+  "visible_facts": [
+    "标题为彗星神殿：深层区域",
+    "中央为青绿色旋涡状通道",
+    "底部三项为前往狂风呼啸的道路、前往传来低沉呻吟的道路、返回通道入口",
+    "三项分别标注招募1名射手英雄、招募1名盗贼英雄、招募1名魔导士英雄"
+  ],
+  "uncertain": [
+    "无法确认任何道路是否被选择",
+    "无法确认可招募英雄的具体身份"
+  ],
+  "confidence": 0.99,
+  "author_agent": "/root/batch01_complete/author_b",
+  "revision_author_agent": "/root/batch_01_fmt_normalizer_0042",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-06T14:23:38Z",
+  "source_image_sha256": "4d8aa92cdcb16e052864456ce2ac0855f9fe7c28be362d3f9b213711ef9208d1",
+  "previous_proposal_sha256": "bea4e0e1905267ae23882bd04c68ed3d45e14724d9931b4471646640d49fcd22",
+  "normalization_note": "Preserved original bytes untouched; normalized UTF-8 no-BOM LF+trailing-LF and required hash/schema fields for independent content re-review.",
+  "status": "待互审"
+}

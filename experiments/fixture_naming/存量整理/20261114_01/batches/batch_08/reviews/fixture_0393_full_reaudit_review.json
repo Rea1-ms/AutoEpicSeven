@@ -1,0 +1,18 @@
+{
+  "fixture": "fixture_0393",
+  "reviewer": "/root/batch08_reaudit_0393",
+  "author": "/root/author_0393",
+  "original_reviewer": "/root/author_0392",
+  "reviewed_at_utc": "2026-11-16T20:12:06.1454132Z",
+  "image_sha256": "97f1d326fe3f45a675fc0fe7fc85b36b726571b47231ae5ac7caaf8108673897",
+  "observation_file": "fixture_0393_full_reaudit_observation.json",
+  "observation_sha256": "3027db6a1e549f7ec2a623d499184e958ee83d2d1ce8035a2e4c0b82746369f2",
+  "proposal_file": "batches/batch_08/workers/fixture_0393/proposal.json",
+  "proposal_sha256": "7e355774a168f48b3aea26a5fca722de5849b40b92bc2f6bf86a5f4fea652de8",
+  "copied_image_sha256": "97f1d326fe3f45a675fc0fe7fc85b36b726571b47231ae5ac7caaf8108673897",
+  "annotation_sha256": "7e355774a168f48b3aea26a5fca722de5849b40b92bc2f6bf86a5f4fea652de8",
+  "result": "conditional_accept",
+  "conclusion": "画面中央通关字样、四名角色及数字与稿件一致；关卡、角色身份和数字含义保留未知。图片副本与原图、标注与稿件分别校验一致。",
+  "pending": "标注缺真实来源路径、服务器、语言、采集时间及复核状态字段，待整合核实，未知留空。",
+  "independence": "本人不同于作者及原互审者；先保存原图观察再读稿。"
+}

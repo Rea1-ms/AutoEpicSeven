@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0491",
+  "reviewer_agent": "/root/batch_10_wf_author_0495",
+  "reviewer": "/root/batch_10_wf_author_0495",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-05T16:51:36Z",
+  "observation_path": "observation_ring_0491_by_0495.json",
+  "observation_sha256": "511e21e7d4cc3e2324487fddd74787dba30e258e6950d4500b178086ab0e4b35",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "6e8acafc84d27728b44dae109946498c8027b9e578bce4bd4e26a4d7a536ee22",
+  "proposal_sha256": "6e8acafc84d27728b44dae109946498c8027b9e578bce4bd4e26a4d7a536ee22",
+  "source_image_sha256": "4e4e5395bac2e3d1e0a82f5ec9cae755cf0cda5389c982b3912fd95c3ea781ab",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对已保存盲观文件，observation、visible_facts、uncertain 与本人在 Phase 1 提交的内容逐字一致，且 image_sha256 与提案的 source_image_sha256 均为 4e4e5395bac2e3d1e0a82f5ec9cae755cf0cda5389c982b3912fd95c3ea781ab。",
+    "业务与页面：提案将页面识别为启动更新资源下载页面（startup_update），与全屏庆典插画背景加底部 MB/MB 进度条的视觉事实一致。",
+    "文件名关键状态：proposed_name 为 startup_update_downloading_01.png，符合 lowercase_snake_case_01.png 规范，准确体现了启动更新与资源下载进度状态。",
+    "事实边界：visible_facts 严格限定在单帧可见元素内（宴会插画、底部约五分之一蓝色高亮进度条、“16.75MB/79.29MB”、左下角黑块遮挡仅露“ng”、无弹窗与按钮），并将被遮挡完整文字、区服/版本号/登录状态及进度是否持续推进合理归入 uncertain，无越界臆断。",
+    "文件及标注对应：sample_id（fixture_0491）、source_image_sha256、proposed_name、description_zh 与 visible_facts/uncertain 相互对应一致。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

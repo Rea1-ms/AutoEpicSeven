@@ -1,0 +1,12 @@
+{
+  "sample_id": "fixture_0355",
+  "reviewer_agent": "/root/author_0354",
+  "author_agent": "/root/author_0355",
+  "image_sha256": "0c4d780a673e674d50448af32671f62564ad8b19a883bb15400efb9f8b230133",
+  "observation_file": "fixture_0355_by_author_0354_observation.json",
+  "observation_sha256": "0672d1b857696590071d37ddc1947cc2f7bf43e9497b7c2016fe335031917fb0",
+  "proposal_sha256": "d62771ef85b54a1c8ded94912bfcbb39c671726d08fd871a2d3edaf1db8bb688",
+  "verdict": "accept",
+  "review": "弹窗文字、按钮和背景描述与画面相符；名称明确跳过故事确认，未推断所属活动和后续结果。",
+  "issues": []
+}

@@ -1,0 +1,19 @@
+{
+  "sample_id": "fixture_0371",
+  "reviewer": "/root/author_0375",
+  "result": "accept",
+  "issue_status": "closed",
+  "image_sha256": "b9fc33bbf3fe8a6de36498336f25e06895452cf4010db3b4198d88ad2ec032bc",
+  "original_proposal_sha256": "384a23e04aa097aa3b68ecb6199c2de407536cfc3b262fbdc1f5640416fd9324",
+  "original_peer_review_sha256": "6b7574bd8e7e8f53f5f2d8b075fe32a6d4b94fb007461f8221449320b76d4b30",
+  "issue_review_sha256": "166a8c90e286343b99aec4b111f72c4c736f1f96b41f41f90aaac0a74212d064",
+  "revision_evidence_sha256": "eb857f51e0f5610ce5335614eb3c04c894249a12e97b2c6d06749f9ad87867b2",
+  "revised_proposal_sha256": "d88e1b5ad3debd6def3b2ed6764cc5f14d35777ce608b81aa14be429ab08291c",
+  "annotation_sha256": "d88e1b5ad3debd6def3b2ed6764cc5f14d35777ce608b81aa14be429ab08291c",
+  "copied_image_sha256": "b9fc33bbf3fe8a6de36498336f25e06895452cf4010db3b4198d88ad2ec032bc",
+  "findings": [
+    "原图仅显示交叉武器图标及 3/3，未直接说明其含义；修订稿已改为可见事实并标明含义未知。",
+    "修订稿与同名标注、原图与同名图片副本校验一致。"
+  ],
+  "original_review_omission": "原互审未指出首稿将 3/3 推断为战斗波次，属于本人漏检。"
+}

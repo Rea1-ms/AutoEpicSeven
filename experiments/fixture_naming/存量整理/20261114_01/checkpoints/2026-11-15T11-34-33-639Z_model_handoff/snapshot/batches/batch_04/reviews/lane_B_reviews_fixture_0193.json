@@ -1,0 +1,17 @@
+{
+  "reviewer": "lane_B",
+  "sample_id": "fixture_0193",
+  "scores": {
+    "page_accuracy": 1.0,
+    "object_accuracy": 0.92,
+    "state_accuracy": 0.99,
+    "fact_boundary": 0.91,
+    "format": 1.0,
+    "overall": 0.96
+  },
+  "issues": [
+    "底部圆形数字被称为“区域编号”，单帧未提供该语义标签；请改为“底部左侧圆形指示显示数字7”，保留中性可见事实。",
+    "左侧详情中的图标不能统称为“装备”；画面可见神器和技能类图标，建议使用“图标和属性详情”或准确区分，避免对象分类误述。"
+  ],
+  "decision": "revise"
+}

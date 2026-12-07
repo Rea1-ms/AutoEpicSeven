@@ -1,0 +1,17 @@
+{
+  "sample_id": "fixture_0197",
+  "proposed_name": "dimensional_exploration_archer_recruitment_hero_list_01.png",
+  "description_zh": "维度探索射手招募列表，部分候选英雄卡片呈暗色，当前未选择英雄。",
+  "visible_facts": [
+    "页面标题显示“射手招募”。",
+    "右侧以三列多行卡片列出射手候选英雄。",
+    "部分卡片明显变暗，部分卡片保持较亮显示。",
+    "左侧区域显示“无选择的英雄”。",
+    "底部面板显示战利品横线、英雄4，右下角有“招募英雄”按钮。"
+  ],
+  "uncertain": [
+    "无法仅凭此单帧确定变暗卡片代表不可用、已招募还是其他状态。",
+    "无法确定“招募英雄”按钮当前是否可用。"
+  ],
+  "confidence": 0.98
+}

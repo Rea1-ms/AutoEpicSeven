@@ -1,0 +1,14 @@
+{
+  "sample_id": "fixture_0094",
+  "revision_author_agent": "/root/revision_0091",
+  "revision_path": "batches/batch_02/workers/fixture_0094/revision_01.json",
+  "revision_sha256": "a9ac5f793edfd85c37d05dafd59348f163de74e4536e0e18cf40b568647b63a9",
+  "previous_path": "batches/batch_02/workers/fixture_0094/proposal.json",
+  "previous_sha256": "baf570d7ab9f63fea64e797872b6e0556a6ff301351586130298c63f390536b3",
+  "image_path": "inputs/fixture_0094.png",
+  "image_sha256": "7914253f9ce2b3778cc5c2c43d390f0c21d7d4629a1cbedf26fd9a6820ebc4c0",
+  "review_path": "batches/batch_02/reviews/review_root_review_0091_fixture_0094.json",
+  "review_sha256": "05b3d782469446edd65ff10a6ba97d5fc6701e3cba328f8aebe061149d9a25e5",
+  "change_reason": "依据画面补充三个选项各自显示的消耗、生命值变化及战利品数量。",
+  "status": "待原复核者复核"
+}

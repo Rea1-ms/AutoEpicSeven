@@ -1,0 +1,17 @@
+{
+  "fixture": "fixture_0388",
+  "reviewer": "/root/batch08_reaudit_0388",
+  "author": "/root/author_0388",
+  "original_reviewer": "/root/author_0387",
+  "reviewed_at_utc": "2026-11-16T20:03:36.7203876Z",
+  "image_sha256": "0226193c56a57e17a38bdebea22c5c870e29a8cc3c98a2ceb07a2f52b638cb00",
+  "observation_file": "fixture_0388_full_reaudit_observation.json",
+  "observation_sha256": "8428d47f4824a7714ea120fc07b1ce18fca66263c63adac69306dfe7b1207ef7",
+  "proposal_file": "batches/batch_08/workers/fixture_0388/proposal.json",
+  "proposal_sha256": "28da08e5d057c869e6b726e8de593f0d49be9d451b75d03c17c2b30c517847d6",
+  "copied_image_sha256": "0226193c56a57e17a38bdebea22c5c870e29a8cc3c98a2ceb07a2f52b638cb00",
+  "annotation_sha256": "28da08e5d057c869e6b726e8de593f0d49be9d451b75d03c17c2b30c517847d6",
+  "result": "conditional_accept",
+  "conclusion": "先观察中性图并保存记录，再核对当前稿；页面、任务、数字及事实边界符合画面，图像副本与原图、标注与稿件分别字节一致。",
+  "remaining": "同名标注缺少实际来源路径、服务器、语言、采集时间及复核状态等字段，待整合时核实补充，未知项留空。"
+}

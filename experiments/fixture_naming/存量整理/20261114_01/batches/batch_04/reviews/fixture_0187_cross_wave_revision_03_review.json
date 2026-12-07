@@ -1,0 +1,20 @@
+{
+  "fixture": "fixture_0187",
+  "reviewer": "/root/cross_issue_0187",
+  "reviewed_at_utc": "2026-11-17T03:27:57.666Z",
+  "image_sha256": "c71b627c6ae3da4ff6e5716904a9538024f38ec8e36c5baf8bead96ef8d8a19e",
+  "issue_sha256": "f78a604fea85b3db543a54881eaa4953ed1157da6d0b1e64627a9982934b9b31",
+  "previous_proposal_file": "batches/batch_04/workers/fixture_0187/revision_02.json",
+  "previous_proposal_sha256": "ef631339d001e7c8c78097db74f03e011e1a2c656ad1eb329912740ea797b866",
+  "proposal_file": "batches/batch_04/workers/fixture_0187/revision_03.json",
+  "proposal_sha256": "c182a620c04807348d3b9f58c3870d0956a3caa1bd69b3fcc72c18138aa1d0bd",
+  "paired_image_sha256": "c71b627c6ae3da4ff6e5716904a9538024f38ec8e36c5baf8bead96ef8d8a19e",
+  "annotation_sha256": "c182a620c04807348d3b9f58c3870d0956a3caa1bd69b3fcc72c18138aa1d0bd",
+  "result": "accept_scoped",
+  "conclusion": "两版顶部数字描述和对应的不确定项完全相同；蓝色图标旁 3/3 和灰色图标旁 10/10 与原图一致，业务含义保留未知。第三版将底部数字1改为客观描述并注明含义未知。",
+  "top_numeric_fact_identical": true,
+  "top_numeric_uncertainty_identical": true,
+  "image_copy_matches": true,
+  "annotation_matches_proposal": true,
+  "scope": "仅复核数字含义及版本对应，不代替整图互审或最终验收。原作者身份未注明，无法核实其与复核者不同。"
+}

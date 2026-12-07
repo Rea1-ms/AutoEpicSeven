@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0619",
+  "reviewer_agent": "/root/batch_13_wf_author_0618",
+  "reviewer": "/root/batch_13_wf_author_0618",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T06:29:33Z",
+  "observation_path": "observation_ring_0619_by_0618.json",
+  "observation_sha256": "e9dbbf28c9648649f4c7cf7125ad8f01ed1fcaa50198d88c0a38400ef437d7d1",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "40c4749a9be1528f2e0dc6051d566f35f6f706d5769455f945b5d041bce6abd2",
+  "proposal_sha256": "40c4749a9be1528f2e0dc6051d566f35f6f706d5769455f945b5d041bce6abd2",
+  "source_image_sha256": "23dfdc915b00d965df36a8413758616b140cf0e2c2e593cb69c387c2aee94107",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已逐字核对 observation_ring_0619_by_0618.json，observation、visible_facts 与 uncertain 与 Phase 1 盲看记录完全一致。",
+    "业务与页面准确：正确识别为秘密商店（secret_shop）商品列表页（list）。",
+    "文件名关键状态准确：secret_shop_list_covenant_bookmark_available_01.png 符合小写英文+数字+下划线+_01.png 规范，且精准捕捉了第4行可购买“圣约书签”（1/1 购买）的核心业务状态。",
+    "事实边界清晰：description_zh、visible_facts 与 uncertain 严格限定在单帧可见信息内，数值、名称、卖家及按钮状态均与图像一致，并对第5行截断、下方未显露列表项及两处黑色遮挡区域做了恰当的不确定性标注。",
+    "文件及标注对应无误：sample_id（fixture_0619）与 source_image_sha256（23dfdc915b00d965df36a8413758616b140cf0e2c2e593cb69c387c2aee94107）与盲看观察记录完全一致。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

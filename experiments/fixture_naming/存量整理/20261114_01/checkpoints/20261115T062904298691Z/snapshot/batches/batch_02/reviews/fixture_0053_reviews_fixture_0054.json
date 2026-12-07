@@ -1,0 +1,16 @@
+{
+  "reviewer": "fixture_0053",
+  "sample_id": "fixture_0054",
+  "page_accuracy": 2,
+  "object_accuracy": 5,
+  "state_accuracy": 5,
+  "fact_boundary": 4,
+  "format": 5,
+  "overall": 3,
+  "issues": [
+    "原图左上角标题为“彗星神殿：外围区域”，提案写成“外国区域”，页面名称及 proposed_name 中的 foreign_region 均不准确。",
+    "中央蓝绿色发光花朵、底部剧情文字、左侧英雄3和战利品入口、顶部数值均与画面相符。",
+    "uncertain 对剧情事件和资源图标含义的保留合理。"
+  ],
+  "decision": "accept_with_minor_revision"
+}

@@ -1,0 +1,9 @@
+{
+  "sample_id": "fixture_0104",
+  "reviewer": "/root/review_0101",
+  "image_sha256": "d172995e4cf591131e06af644ed345f5fecc16cdd4134efe19f19ad374cb8cf2",
+  "independent_observation": {
+    "page": "中心区域王座选项",
+    "facts": "坐上王座：一名随机英雄死亡、招募一名英雄；收起碎片：显示50；献碎片行礼：消耗50次元碎片、英雄Rank提升1阶"
+  }
+}

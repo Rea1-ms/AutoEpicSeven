@@ -1,0 +1,21 @@
+{
+  "sample_id": "fixture_0377",
+  "observer_agent": "/root/author_0376",
+  "image_sha256": "7521be1ae5f6f6c3536463653ae1a59a7df20ae7145d490c4141e801705f7775",
+  "observation": {
+    "page": "战斗画面",
+    "objects": [
+      "左侧两名角色",
+      "右侧一名角色",
+      "兔女郎名侦探莱梦"
+    ],
+    "visible_state": [
+      "中央显示 CLEAR 字样",
+      "左上交叉武器标志旁显示 3/3",
+      "左下生命值显示 13722/19512"
+    ],
+    "uncertain": [
+      "所属活动及前后操作无法确认"
+    ]
+  }
+}

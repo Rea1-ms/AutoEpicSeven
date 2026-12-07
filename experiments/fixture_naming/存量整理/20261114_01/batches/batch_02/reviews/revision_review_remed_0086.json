@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0086",
+  "reviewer_agent": "/root/batch_02_remed_rev_0086",
+  "reviewer": "/root/batch_02_remed_rev_0086",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T02:06:07Z",
+  "observation_path": "observation_remed_0086.json",
+  "observation_sha256": "3ac4808b689e0c441993bf08a53bc8e45b7c1ee87415d4b4a7b30600aac6b037",
+  "observation_confirmed": true,
+  "previous_review_path": "review_remed_0086.json",
+  "previous_review_sha256": "a2d60d43157a08ac896ca419ae5666e6477b4f8d7183c4cac5bdff6ce36e9047",
+  "reviewed_file": "revision_03.json",
+  "reviewed_revision_sha256": "283891fcf1cfcd37819df215f165543d219bfe604d3ff5d090d2425c91dbb8a7",
+  "proposal_sha256": "283891fcf1cfcd37819df215f165543d219bfe604d3ff5d090d2425c91dbb8a7",
+  "source_image_sha256": "2b13b45d008015e84c8c971cc1e974fbb5e58089b22d2fc79174408a22e58e78",
+  "verdict": "accept",
+  "decision": "accept",
+  "issue_closed": true,
+  "issue_status": "closed",
+  "findings": [
+    "【事实边界】revision_03.json 已将“罪民的安洁莉卡”更正为“罪戾的安洁莉卡”，补全了“无选择的英雄。”句号，且新增的底部数字5及右上角数值（3、52、391、3/4、13/21）均与盲审观察完全一致。",
+    "【业务与页面 / 文件名关键状态】proposed_name 已更新为 hero_recruitment_no_selection_one_needs_revival_01.png，去除了截图无法证实的 dimensional_exploration 前缀，准确概括“招募英雄”页面、未选中状态及首张卡片“需要复活”的核心状态。",
+    "【事实边界 / 空间与不确定项】空间描述已修正为“中左侧英雄列表首行”并明确“画面右侧为空白背景”；uncertain 已如实记录首张卡片原名不可见及截图未显示具体玩法名称；confidence 调整为 medium，与事实边界匹配。",
+    "【文件及标注对应】sample_id（fixture_0086）、source_image_sha256（2b13b45d008015e84c8c971cc1e974fbb5e58089b22d2fc79174408a22e58e78）及 previous_proposal_sha256 均对应准确，文件名与中文描述、可见事实保持一致。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

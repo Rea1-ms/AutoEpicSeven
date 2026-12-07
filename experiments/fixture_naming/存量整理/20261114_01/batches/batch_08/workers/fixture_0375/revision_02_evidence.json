@@ -1,0 +1,12 @@
+{
+  "sample_id": "fixture_0375",
+  "revision_author": "/root/author_0375",
+  "change": "根据原图将背景对话“保祐”更正为“保护”；其他文本不变。",
+  "source_image_sha256": "a9c5e8afbf42265afb0826f45d747d0a0caa0bd9235f044067858601a3ff3bf2",
+  "previous_proposal_sha256": "9892ce4a68ac6166536591a51c94f7689ac9544a699c4ed6c36f7316d90b2c8f",
+  "revised_proposal_sha256": "92fa8d55a3ae4f8ce8ef949fe5fee5166193e527956dd509724decee2b016552",
+  "review_sha256": "5681867dd4e82f21a8a5d078bfa5e21d02a20e32bc4889f015714b9c1ce80db2",
+  "image_copy_sha256": "a9c5e8afbf42265afb0826f45d747d0a0caa0bd9235f044067858601a3ff3bf2",
+  "annotation_sha256": "92fa8d55a3ae4f8ce8ef949fe5fee5166193e527956dd509724decee2b016552",
+  "text_equal_except_correction": true
+}

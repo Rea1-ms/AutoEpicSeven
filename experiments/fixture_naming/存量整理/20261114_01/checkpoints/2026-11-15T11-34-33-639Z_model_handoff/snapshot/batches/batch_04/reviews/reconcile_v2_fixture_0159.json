@@ -1,0 +1,23 @@
+{
+  "sample_id": "fixture_0159",
+  "reviewer_agent": "/root/batch04_independent_reconcile",
+  "reviewed_proposal": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_04/workers/fixture_0159/proposal.json",
+  "reviewed_proposal_sha256": "d990774aa2793e906588efbdf04321d57f4c4da66bf40ddda1a7180f54218393",
+  "independent_observations": [
+    "中心区域火光叙述页，文字说明留下火焰前往下一条通道；战利品5英雄4；底部继续三角"
+  ],
+  "scores": {
+    "visible_accuracy": 3,
+    "evidence_boundary": 4,
+    "name_specificity": 2,
+    "total": 9,
+    "max": 12
+  },
+  "issues": [
+    "名称只写事件叙事与变体序号，缺少火光事件对象和可见叙述状态。"
+  ],
+  "suggested_changes": [
+    "proposed_name：建议 dimensional_exploration_central_area_flame_story_next_passage_text_01.png。"
+  ],
+  "decision": "revise"
+}

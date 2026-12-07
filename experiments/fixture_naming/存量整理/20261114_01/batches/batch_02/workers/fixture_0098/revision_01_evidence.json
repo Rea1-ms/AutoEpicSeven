@@ -1,0 +1,12 @@
+{
+  "sample_id": "fixture_0098",
+  "revision_author_agent": "/root/author_0096",
+  "source_image_sha256": "aec3095a4b7ec77a835da33ab1fab8dec55576a81b3d40c423afcf00f2ada436",
+  "previous_proposal": "proposal.json",
+  "previous_proposal_sha256": "a3454b0772a652c36ddfc38e826a84187a7c5f24aeea71455e2b8eba172d7c24",
+  "revised_proposal": "revision_01.json",
+  "revised_proposal_sha256": "8a053cf0b3180b1d92ff3f29c46defd28896faf061cac54898c0902860ec6748",
+  "review": "batches/batch_02/reviews/review_root_review_0096_fixture_0098.json",
+  "reason": "独立互审指出画面未明确标示奖励；重新查看图片，射手招募券卡片上显示招募英雄按钮，名称移除奖励推断并记录按钮可见。",
+  "status": "待原互审人复核修订稿"
+}

@@ -1,0 +1,12 @@
+{
+  "sample_id": "fixture_0147",
+  "reviewer_agent": "/root/author_0146",
+  "source_sha256": "20aa91f8eb43fec7ea7d17f0578f17263417a5adc99f545003b351c4567a005d",
+  "reviewed_proposal_sha256": "3e5d27a4716e448222d13d09886cb3deedcee67ca5c20d268b9f44ec2d2eadc7",
+  "independent_observation_path": "batches/batch_03/reviews/observation_root_author_0146_fixture_0147.json",
+  "independent_observation_sha256": "69923b5b0b84e49c1f5290ec14577f6242b109f1bd9c2c0c210b7957f511aa6a",
+  "decision": "accept",
+  "differences": [],
+  "reason": "外围区域、石柱回廊、光线、剧情及继续探查按钮均与画面一致，变暗原因保持未知。",
+  "review_scope": "内容互审，非批次最终验收"
+}

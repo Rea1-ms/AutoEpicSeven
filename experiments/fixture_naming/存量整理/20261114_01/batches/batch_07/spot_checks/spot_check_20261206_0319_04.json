@@ -1,0 +1,24 @@
+{
+  "sample_id": "fixture_0319",
+  "reviewer_agent": "/root/spot_batch_07_20261206_0319_04",
+  "reviewer": "/root/spot_batch_07_20261206_0319_04",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T11:59:43Z",
+  "observation_path": "observation_spot_20261206_0319_04.json",
+  "observation_sha256": "44bf505a8e80942357fbcc3e84dfcc430a3e62917841174f11bab9c58aaf0cf7",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "130d98d30b94e8222d9601407a31b189ea404cced4b2284d91cbc7e7e2c7ed37",
+  "proposal_sha256": "130d98d30b94e8222d9601407a31b189ea404cced4b2284d91cbc7e7e2c7ed37",
+  "source_image_sha256": "59e042eb1c9134319d97d2656c9012085aa35eaeca2823755fd7910a9669b3cc",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "盲看观察记录文件 observation_spot_20261206_0319_04.json 与 Phase 1 盲看输出逐字一致，sample_id（fixture_0319）与 source_image_sha256（59e042eb1c9134319d97d2656c9012085aa35eaeca2823755fd7910a9669b3cc）均与 proposal.json 精确对应。",
+    "业务与页面准确：page 标注为“活动：史诗之路”，target_object 为“微光指引石与奖励节点”，description_zh 准确概括了史诗之路奖励树页面及微光指引石为 0 的核心内容。",
+    "文件名关键状态合理：proposed_name 为 epic_road_reward_tree_guidance_stones_zero_01.png，清晰表达了活动页面、奖励树结构及“微光指引石为 0”的关键可见状态。",
+    "事实边界清晰：visible_state、visible_facts 仅陈述画面直接可见的选中项、节点数值（0/20/30/40/200）、代币数量 0、任务按钮与活动日期，uncertain 对节点领取状态、解锁条件与数值业务含义保持了审慎边界，无越界推断。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

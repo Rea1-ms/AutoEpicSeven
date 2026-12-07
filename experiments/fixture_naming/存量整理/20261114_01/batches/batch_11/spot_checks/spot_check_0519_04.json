@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0519",
+  "reviewer_agent": "/root/spot_batch_11_0519_04",
+  "reviewer": "/root/spot_batch_11_0519_04",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T04:49:22Z",
+  "observation_path": "observation_spot_0519_04.json",
+  "observation_sha256": "324cafab104d1fcdd4054edbea63e7b039a1775f56a840be5f85ab2a1055fd57",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "13561d2a27af3dd1392dcff29438e257c89ffa88b98c51a9a45a9e0bc3761766",
+  "proposal_sha256": "13561d2a27af3dd1392dcff29438e257c89ffa88b98c51a9a45a9e0bc3761766",
+  "source_image_sha256": "603ec33589e8ef3481510a3bfa13046870fb07a47a9e4e81321a87468147c259",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对 observation_spot_0519_04.json，其中 observation、visible_facts 与 uncertain 与 Phase 1 盲审观察结果逐字一致。",
+    "业务与页面：proposed_name 与 description_zh 准确识别为成长祭坛背景下的“购买商品”确认弹窗，目标商品为“企鹅巢穴”，无业务或页面误判。",
+    "文件名关键状态：growth_altar_purchase_modal_penguin_nest_50_of_50_01.png 准确涵盖了页面背景、弹窗类型、商品名称与“50/50”满选数量状态，命名清晰规范。",
+    "事实边界：visible_facts 均严格对应画面可见元素；对未以文字标出的红橙色货币名称、背景暗化区域、左下角纯黑遮挡块以及单帧无法判断的交互状态均妥善归入 uncertain，无臆测越界。",
+    "文件及标注对应：sample_id（fixture_0519）与 source_image_sha256（603ec33589e8ef3481510a3bfa13046870fb07a47a9e4e81321a87468147c259）与盲审记录完全一致，文件名、中文描述与事实列表高度自洽。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

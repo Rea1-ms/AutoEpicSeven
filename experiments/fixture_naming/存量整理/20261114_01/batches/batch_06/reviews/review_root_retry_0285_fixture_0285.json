@@ -1,0 +1,13 @@
+{
+  "sample_id": "fixture_0285",
+  "reviewer_agent": "/root/retry_0285",
+  "recorded_by": "/root, transcribed from reviewer after sandbox write denial",
+  "source_sha256": "c158c43c2651d31b729a42cbdcb2ee792771af386f1ed8c448e71144fcd66569",
+  "proposal_path": "batches/batch_06/workers/fixture_0285/proposal.json",
+  "reviewed_proposal_sha256": "84259af4d5a38fe1ae7eb6278c86c1c727fb6c8f857134d370acd983debf934e",
+  "independent_observation_path": "batches/batch_06/reviews/fixture_0285_independent_20261127_retry_0285.md",
+  "independent_observation_sha256": "5d96bd534b0d754f2c89e8594d89488904792374034f5d025f7703ded76c66e1",
+  "decision": "accept",
+  "differences": "截图标题、打折商品、价格及数量与提案一致；提案对底部裁切和购买结果的不确定性说明合理。历史路径标记为 huche_shop/available，截图可见德朗商店商品及购买按钮，未显示购买确认或结果。",
+  "scope": "独立内容复核通过，绑定当前提案和图片版本；不代表批次最终验收。"
+}

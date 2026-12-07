@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0313",
+  "reviewer_agent": "/root/batch_07_remed_rev_0313",
+  "reviewer": "/root/batch_07_remed_rev_0313",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T11:56:22Z",
+  "observation_path": "observation_remed_0313.json",
+  "observation_sha256": "77e1c101f7e12df91decc579f5750d719f979ad698587a32903a88241a889f15",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_01.json",
+  "reviewed_proposal_sha256": "107d96be0cbca81f24dbbaf6fb4b2a16c721280d9841093a827c55bbac917379",
+  "proposal_sha256": "107d96be0cbca81f24dbbaf6fb4b2a16c721280d9841093a827c55bbac917379",
+  "source_image_sha256": "f974610965cf5931a467461e9ace3dd08f88f27292336b98cd626769c2a48adf",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对 observation_remed_0313.json，其中 observation、visible_facts 与 uncertain 字段与 Phase 1 盲看结果逐字一致。",
+    "业务与页面：背景左上角“欧勒毕斯指南”与前景“获得成就点数奖励”弹窗均准确识别，description_zh 与 proposed_name（orbis_guide_achievement_points_reward_popup_01.png）准确对应页面及弹窗语义。",
+    "文件名关键状态：文件名完整保留了页面归属（orbis_guide）与关键弹窗状态（achievement_points_reward_popup），未掺杂无法从画面确认的周期或具体道具信息。",
+    "事实边界：visible_facts 中的标题、副标题说明、6个奖励图标及3个可见数量（140,000、50、65）、“点击关闭”提示和背景“欧勒毕斯指南”均与画面严格一致；uncertain 合理界定了未显式标注的道具名称/数量及关闭后状态，无越界推断。",
+    "文件及标注对应：sample_id（fixture_0313）及 source_image_sha256（f974610965cf5931a467461e9ace3dd08f88f27292336b98cd626769c2a48adf）与观测记录完全一致，字段结构完整。"
+  ],
+  "issues": [],
+  "suggested_changes": "无需修改。"
+}

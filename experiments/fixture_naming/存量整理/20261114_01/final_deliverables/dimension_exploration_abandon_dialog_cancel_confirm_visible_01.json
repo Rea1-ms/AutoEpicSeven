@@ -1,0 +1,23 @@
+{
+  "sample_id": "fixture_0028",
+  "batch_id": "batch_01",
+  "proposed_name": "dimension_exploration_abandon_dialog_cancel_confirm_visible_01.png",
+  "final_assigned_name": "dimension_exploration_abandon_dialog_cancel_confirm_visible_01.png",
+  "variant_adjusted": false,
+  "description_zh": "次元探查页面显示放弃正在进行中的探查确认弹窗。",
+  "visible_facts": [
+    "弹窗询问是否放弃正在进行中的探查。",
+    "弹窗提供取消和确认两个按钮。",
+    "背景可见次元探查标题及第4阶段文字。"
+  ],
+  "uncertain": [
+    "画面无法确认是否已选择放弃或探查最终结果。"
+  ],
+  "confidence": 0.99,
+  "source_image_sha256": "40303b73b8f1bf1d9f552b35064f7c3defd7933d7d22a81ce3304013045b4cc1",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\entry\\MuMu-20260924-091811-816.png"
+  ],
+  "current_draft_path": "batches/batch_01/workers/fixture_0028/revision_01.json",
+  "current_draft_sha256": "f933b426ca6513da501389e90af80d8c30c1bace69fbd73d8d39b51a2eb5aaef"
+}

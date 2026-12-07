@@ -1,0 +1,33 @@
+{
+  "fixture": "fixture_0270",
+  "reviewer": "/root/batch06_reaudit_0270",
+  "reviewed_at_utc": "2026-11-19T12:30:49.2103188Z",
+  "result": "content_accepted_identity_limitation",
+  "hashes": {
+    "image": "d9823af1eb3d636a2b1c89f54058974651b4e2f59ed0b5fba15d1a05d75def30",
+    "observation": "73f676de824f21fa0c1ba2571e04131c0816f08e2d15dd79284c018cf7e8c03c",
+    "issue": "702d8051453643d448f11bb7ffe48b67a0bf1afaeef9c38c62ff0d2148266844",
+    "previous_review": "cca876593e1bf00c0fc872f4580d33de24d6d4a56b36b4a1fe35d82795a8ad33",
+    "previous": "7a6ab467efbf6607779ad745075f4d7421cde45a25becbda9ad5079f4d17cf24",
+    "previous_annotation": "68488f20535e914b1a09ae0cdb1abb39d845f9e9f75d6c4bb02f1d42dc8f2fe2",
+    "revision": "64ad9802c4b06726a6f7cf77acdbab5d433a24be62f9460980eb10c276fbefdf",
+    "evidence": "8f256bb635a4b1ebadf13c0c4e71c179530f1afcba048ca11659785daf7faf08",
+    "annotation": "1da19d4907e44d975fd8d947d8a7318cec730f4f6610eb45eca4de423b7cc64e",
+    "copy": "d9823af1eb3d636a2b1c89f54058974651b4e2f59ed0b5fba15d1a05d75def30"
+  },
+  "checks": {
+    "image_copy": true,
+    "annotation_image": true,
+    "evidence_hashes": true
+  },
+  "findings": [
+    "第三版仅依据可见标题描述页面，未将画面归属于未经证实的活动；原作者标为未知。",
+    "稿件与同名标注的全部共有字段一致，六项核心字段一致；来源、服务器、语言和拍摄时间均留空。",
+    "图片副本、标注和证据中的图片校验值一致；第二版及其复核记录的证据校验值一致。"
+  ],
+  "limitations": [
+    "首稿作者未知，无法证明本人不是首稿作者；历史 lane_C 身份未知，无法排除身份重合。",
+    "本人首次观察继承相邻截图标题讨论，不能视为完全盲审。",
+    "仅复核本样本第三版，不代表整批验收。"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "sample_id": "fixture_0155",
+  "reviewer_agent": "/root/batch04_independent_reconcile",
+  "reviewed_proposal": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_04/workers/fixture_0155/revision_01.json",
+  "reviewed_proposal_sha256": "5cfef82f37a24e938838f68b066a2048a422a31cca6182bbd82bdf9a2e279540",
+  "independent_observations": [
+    "中心区域骸骨王座事件三选项：坐王座（随机英雄死亡、招募英雄）；收起碎片（50）；献碎片行礼（消耗50次元碎片，英雄Rank提升1阶）"
+  ],
+  "scores": {
+    "visible_accuracy": 4,
+    "evidence_boundary": 4,
+    "name_specificity": 2,
+    "total": 10,
+    "max": 12
+  },
+  "issues": [
+    "名称虽包含区域和选项可见，仍未说明骸骨王座这一事件对象；标题无法区分同区域其他事件。"
+  ],
+  "suggested_changes": [
+    "proposed_name：建议 dimensional_exploration_central_area_bone_throne_event_three_choices_01.png。"
+  ],
+  "decision": "revise"
+}

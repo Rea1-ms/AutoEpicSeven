@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0249",
+  "reviewer_agent": "/root/batch_05_remed_rev_0249",
+  "reviewer": "/root/batch_05_remed_rev_0249",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T13:36:44Z",
+  "observation_path": "observation_remed_0249.json",
+  "observation_sha256": "ae02b22d513465866ac58c98ad194e2d9d6d16e21ca90b90493e19342638b581",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_01.json",
+  "reviewed_proposal_sha256": "6f8f3ac157b105e135c26f30bfbbf628e302a174135ca3c605e85de8ccf71b63",
+  "proposal_sha256": "6f8f3ac157b105e135c26f30bfbbf628e302a174135ca3c605e85de8ccf71b63",
+  "source_image_sha256": "c99949f62925656025895d0fc516c3b80f56e56244b144287ab11bc7203b0ef2",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对保存的盲审观察文件 observation_remed_0249.json，与第一阶段盲审输出完全逐字一致，且 source_image_sha256 与 revision_01.json 一致（c99949f62925656025895d0fc516c3b80f56e56244b144287ab11bc7203b0ef2）。",
+    "【业务与页面】proposed_name（steel_workshop_substat_speed_4_vs_defense_31_01.png）与 description_zh 准确对应“钢铁工坊”页面中的“选择副能力值”对比界面。",
+    "【文件名关键状态】文件名包含页面（steel_workshop）、核心环节（substat）以及左右两侧真实可见的区分性副属性状态（左侧速度 4 与右侧防御力 31），命名简洁规范且具有辨识度。",
+    "【事实边界】description_zh 与全部 5 条 visible_facts 均严格基于画面可见内容（主属性效果命中 12%、左右四条副属性数值、左侧开锁图标、装备分数 32/22、保留/替换按钮、持有点数 81,873、变更费用 20、置灰的确定制作装备按钮），未对遮挡区域或无文字图标做过度推断，uncertain 也明确界定了事实边界。",
+    "【文件及标注对应】sample_id（fixture_0249）、source_image_sha256、文件名、中文描述与可见事实列表相互一致，与原图严格对应。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

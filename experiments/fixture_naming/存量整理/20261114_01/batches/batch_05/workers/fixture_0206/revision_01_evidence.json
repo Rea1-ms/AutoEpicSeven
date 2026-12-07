@@ -1,0 +1,12 @@
+{
+  "sample_id": "fixture_0206",
+  "revision_author_agent": "/root/revision_0206",
+  "workflow_deviation": "本次由新代理修订，历史原作者未参与本次修订；身份与流程缺口保留待验收。",
+  "image_sha256": "511d5258d3369cb2f3baf44e2df3ab88fcb1fb969809171df84780b2f4e95151",
+  "previous_path": "batches/batch_05/workers/fixture_0206/proposal.json",
+  "previous_sha256": "d3f9faee6fbc2a897f3975c2abb6d83392904951ba4525aebbfc8bffe7e1e975",
+  "revision_path": "batches/batch_05/workers/fixture_0206/revision_01.json",
+  "revision_sha256": "5ab9a7343fd01a92e0ff6342818b1a82fca77c200cb0a0996084396b356fb33f",
+  "review_path": "batches/batch_05/reviews/review_root_review_0206_fixture_0206.json",
+  "review_sha256": "5708d6c6dbed9a9b4e352d1ddf3b4f5b7e08f6733932f27289eda97c471a6057"
+}

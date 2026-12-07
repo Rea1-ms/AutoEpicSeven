@@ -1,0 +1,21 @@
+{
+  "sample_id": "fixture_0194",
+  "proposed_name": "dimensional_exploration_recruitment_hero_list_unselected_01.png",
+  "description_zh": "招募英雄界面，左侧列表显示多名英雄及等级和绿色条形状态，当前没有选择英雄。",
+  "visible_facts": [
+    "顶部标题显示“招募英雄”。",
+    "左侧面板显示“无选择的英雄”。",
+    "中央左侧列表显示多名英雄卡片，卡片包含职业图标、等级数字、属性图标和绿色条形显示。",
+    "列表右侧大部分区域为空白。",
+    "顶部显示3、43、592以及3/3和18/22等计数。",
+    "底部圆形标记显示数字7，战利品7和英雄6。"
+  ],
+  "uncertain": [
+    "绿色条形的具体含义无法仅凭截图确定。",
+    "英雄卡片的具体招募条件无法仅凭截图确定。"
+  ],
+  "confidence": 0.95,
+  "revision_of": "proposal.json",
+  "revision_reason": "按互审意见将底部圆形数字改为客观描述，并收紧图标及绿色条形的语义。",
+  "status": "待非作者复核"
+}

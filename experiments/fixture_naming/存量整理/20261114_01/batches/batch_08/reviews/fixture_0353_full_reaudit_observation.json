@@ -1,0 +1,17 @@
+{
+  "fixture_id": "fixture_0353",
+  "reviewer": "/root/batch08_reaudit_0353",
+  "stage": "independent_observation_before_reading_proposal",
+  "image_path": "experiments/fixture_naming/存量整理/20261114_01/inputs/fixture_0353.png",
+  "image_sha256": "e69eca00551eeed2693358c47ebe3ee5920548aa12746936283fcaca5ad4703c",
+  "observations": [
+    "画面背景为深蓝至黑色。",
+    "中央是带金色顶部装饰和红色帷幕的图形，两侧帷幕向中间围出深红色竖向区域，下方有红金色斜边。",
+    "右上有圆形箭头包围三角形图标、带小圆钟样式的图标和竖线。",
+    "没有可辨文字、数值、人物或明确页面标题。"
+  ],
+  "uncertainties": [
+    "无法仅凭画面确定具体业务、页面、动作或该画面前后状态。"
+  ],
+  "recorded_at": "2026-11-16T18:10:57.721Z"
+}

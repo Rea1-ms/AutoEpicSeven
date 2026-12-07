@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0511",
+  "batch_id": "batch_11",
+  "proposed_name": "startup_patch_update_checking_info_01.png",
+  "final_assigned_name": "startup_patch_update_checking_info_01.png",
+  "variant_adjusted": false,
+  "description_zh": "《第七史诗》启动标题画面上叠加了“更新补丁”全宽深色半透明提示面板，显示“正在收集更新下载信息……”、“正在检查更新信息 (1%)”以及“补丁大小：0.0 MB”，无交互按钮，左下角有黑色矩形遮挡。",
+  "visible_facts": [
+    "背景为《第七史诗》标题画面，半透明遮罩后隐约可见“第七史诗”标志及角色立绘，底部中央有“© Smilegate. All Rights Reserved.”字样",
+    "画面中部为全宽深色半透明遮罩面板，顶部标题为“更新补丁”，下方有带菱形端点的细分隔线",
+    "面板中部显示状态文字“正在收集更新下载信息……”",
+    "面板中下方显示“正在检查更新信息 (1%)”及“补丁大小：0.0 MB”",
+    "面板内未见确认、取消或重试等按钮",
+    "画面左下角存在一块纯黑色矩形遮挡区域"
+  ],
+  "uncertain": [
+    "左下角纯黑色矩形遮挡区域下的原始内容不可见",
+    "单帧画面无法判断后续实际补丁大小、更新进度变化或是否会出现下载确认提示"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "c4c4f94d7c3942146d269ea79515ce8a74f75573fe39e79817471f5f144eafc6",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\login_update\\global_cn\\MuMu-20261029-194712-614.png",
+    "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\login_update_20261029\\update_194712_614.png"
+  ],
+  "current_draft_path": "batches/batch_11/workers/fixture_0511/proposal.json",
+  "current_draft_sha256": "b50f10e3a9a1b9a14ed1fd3154a3b95dbb28bf2462db397768d06583cb0b2e1d"
+}

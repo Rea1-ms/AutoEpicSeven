@@ -1,0 +1,31 @@
+{
+  "observations": [
+    {
+      "image_sha256": "68f043d3c25639de580f97209ebd2f168c9e62600cac87f9d8a058f5f2b30634",
+      "observation": "彗星神殿：中心区域；老妇人怀抱襁褓的画面，叙事文字说她低头、探查队继续前行；底部有向下三角。",
+      "id": "fixture_0096"
+    },
+    {
+      "image_sha256": "e194305e93445660c55dd922b7b16b53b9490197eb48a7f8c9b839ed1d1d8822",
+      "observation": "彗星神殿：深层区域；招募英雄确认弹窗，提示剩余招募额度不足，即使获得奖励也无法招募英雄，提供取消与确认。",
+      "id": "fixture_0097"
+    },
+    {
+      "image_sha256": "aec3095a4b7ec77a835da33ab1fab8dec55576a81b3d40c423afcf00f2ada436",
+      "observation": "彗星神殿：深层区域；射手招募券卡片，说明可招募射手英雄，显示招募英雄与继续探查按钮。",
+      "id": "fixture_0098"
+    },
+    {
+      "image_sha256": "a7eb7bf51f3231395a6120898288ed5fccc5d8157d5734b7531ba0ac25d8b9ca",
+      "observation": "未选择奖励的确认提示：有尚未选择的奖励，未选择的奖励无法再次获得；取消和确认按钮，后方隐约可见招募券卡片。",
+      "id": "fixture_0099"
+    },
+    {
+      "image_sha256": "e375baf987b9d8dfce0707f9db28bc19d2355e8e0c27663b5cf35254b8fafab2",
+      "observation": "彗星神殿：深层区域；通道场景叙事文字称冒险家发现目的地相同后加入队伍，底部有向下三角。",
+      "id": "fixture_0100"
+    }
+  ],
+  "reviewer": "/root/review_0096",
+  "phase": "independent_before_proposal"
+}

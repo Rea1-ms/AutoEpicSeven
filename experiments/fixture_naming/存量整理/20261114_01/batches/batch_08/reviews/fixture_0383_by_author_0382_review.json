@@ -1,0 +1,16 @@
+{
+  "sample_id": "fixture_0383",
+  "reviewer_agent": "/root/author_0382",
+  "image_sha256": "2bb9f58ee09451204e542d22d1d2fc87992aa83d486708cd591678f8c2439c41",
+  "observation_file": "fixture_0383_by_author_0382_observation.json",
+  "observation_sha256": "5528a84fbb73d02703e840eb7bac7bc7d21419911c3e9ba1a3895d7d2a7c37d0",
+  "proposal_sha256": "10170c44e5142fbc11f44433d25d995663561826383c691e339df10a76a2737b",
+  "verdict": "revision_required",
+  "issues": [
+    "文件名中的 cerise 与画面及中文标注“赛西莉亚”不对应，容易误指其他角色；请核对并改用准确角色名称或无歧义拼音。"
+  ],
+  "accepted": [
+    "中文画面说明、生命值及技能图标的可见事实与图片相符。"
+  ],
+  "note": "先保存独立观察，再读取首稿；未修改首稿。"
+}

@@ -1,0 +1,11 @@
+{
+  "sample_id": "fixture_0297",
+  "reviewer_agent": "/root/author_0296",
+  "source_sha256": "1d47d7f282d3bf0ccb02f1b5004e88b37c8db0bd10a6d4522aa1db4d69434ee1",
+  "reviewed_proposal_sha256": "60c0f933193cf09b78b8ac8c862f7aef29a90913bfe76cd1d6ddbe2a5164ca33",
+  "independent_observation_path": "batches/batch_06/reviews/observation_root_author_0296_fixture_0297.json",
+  "independent_observation_sha256": "fd1875d1e009551e88c334920f87c96e07a153c0c5908abbf0d9ca6326c8edfb",
+  "decision": "accept",
+  "differences": [],
+  "conclusion": "任务进度、领取按钮、奖励橙点和其他任务信息均与画面一致；内容可接受，名称序号待集中分配。"
+}

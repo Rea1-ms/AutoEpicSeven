@@ -1,0 +1,12 @@
+{
+  "sample_id": "fixture_0354",
+  "revision_author": "/root/author_0354",
+  "image_sha256": "41081cf11aa2885b6453b69a37da2b8c14d38257d674064264ee02d5d9b43cfe",
+  "original_file": "proposal.json",
+  "original_sha256": "756d30b7d68e720cf4a14addc8f7b6d4146e550f396d07ea125db8b7db92ae19",
+  "review_file": "../../reviews/fixture_0354_by_author_0353_review.json",
+  "review_sha256": "23be1d470dde78e5456cf75de746018acfd750015d0ffdae056f4133131351a9",
+  "revision_file": "proposal_revision_01.json",
+  "revision_sha256": "bb20e2acbb603e9dc64cd3941ee9da40868b32d47e7d95ea48221332b5b80ddf",
+  "change": "名称移除无法从单帧确认的故事画面推断，改用可见红色幕布与放大镜和跳过提示描述。"
+}

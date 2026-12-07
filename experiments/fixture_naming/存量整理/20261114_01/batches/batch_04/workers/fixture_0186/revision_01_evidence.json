@@ -1,0 +1,35 @@
+{
+  "fixture": "fixture_0186",
+  "revision_author": "/root/revise_0186",
+  "original_author": "未注明，无法确认与本次修订者不同",
+  "created_at_utc": "2026-11-16T21:18:09.503Z",
+  "image": {
+    "path": "inputs/fixture_0186.png",
+    "sha256": "eef68ad3c4e369af3b7640dfd80cb93358e2f3e433d480fe719bcd376016fcc1"
+  },
+  "previous_proposal": {
+    "path": "batches/batch_04/workers/fixture_0186/proposal.json",
+    "sha256": "902e105dbb9c6304887685d4206226ae5693f689103594428355e57070a9fb75"
+  },
+  "revision": {
+    "path": "batches/batch_04/workers/fixture_0186/proposal_revision_01.json",
+    "sha256": "d05d7813a31d312b2720f7f08dbd8543704ee6574f31c30f7b6c6952be2596f4"
+  },
+  "issues": [
+    {
+      "path": "batches/batch_04/reviews/fixture_0186_cross_wave_review.json",
+      "sha256": "b9470765559f3cbff031463e298d3dcb4f41c555718e5780c5e8c8de58ac405b"
+    },
+    {
+      "path": "batches/batch_04/reviews/reconcile_v2_fixture_0186.json",
+      "sha256": "e93d1150978bdfe3c5ac9eadac5867747354b76e789365c8ec6af5469d7ddc88"
+    }
+  ],
+  "copied_image_sha256": "eef68ad3c4e369af3b7640dfd80cb93358e2f3e433d480fe719bcd376016fcc1",
+  "annotation_sha256": "d05d7813a31d312b2720f7f08dbd8543704ee6574f31c30f7b6c6952be2596f4",
+  "changes": [
+    "角色名改为画面可辨的罪戾的安洁莉卡并在名称中注明选中状态",
+    "顶部数字仅描述对应图标及数值，具体含义标为未知"
+  ],
+  "status": "等待独立复核"
+}

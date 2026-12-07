@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0379",
+  "reviewer_agent": "/root/batch_08_remed_rev_0379",
+  "reviewer": "/root/batch_08_remed_rev_0379",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T12:51:07Z",
+  "observation_path": "observation_remed_0379.json",
+  "observation_sha256": "73f75f097292c7c28fa46938938ab9638bf5f0dc3c808c0e8f975f21e24712a6",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal_revision_01.json",
+  "reviewed_proposal_sha256": "55bc0ce1340303ca9617530c24d11c5bb4d4102c3ee02b858c98de8b932f1855",
+  "proposal_sha256": "55bc0ce1340303ca9617530c24d11c5bb4d4102c3ee02b858c98de8b932f1855",
+  "source_image_sha256": "81d8dd9019aec3dc36d4022ed89b139cb4c1ef083dcfc77a0b3e3e4126bae980",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对 observation_remed_0379.json，其中 observation、visible_facts 与 uncertain 与 Phase 1 盲测记录逐字一致。",
+    "业务与页面：画面除右上角孤立小图标外全黑、无任何文字或界面上下文，提案使用 unknown_screen 并在 uncertain 中明确标注所属业务与页面无法确认，归属准确且未强行臆断。",
+    "文件名关键状态：proposed_name 为 unknown_screen_black_background_scroll_clock_icon_01.png，准确提取了纯黑背景与右上角卷轴加时钟形态图标两个核心可见特征，命名清晰规范。",
+    "事实边界：description_zh 与 visible_facts 严格限定于纯黑画面、右上角浅灰/浅紫灰色卷轴与时钟形态图标、无文字及其他界面内容等可见事实；uncertain 恰当界定了图标具体功能含义、是否可操作及黑屏成因/前后流程不可确认，无越界推断。",
+    "文件及标注对应：sample_id（fixture_0379）与 source_image_sha256（81d8dd9019aec3dc36d4022ed89b139cb4c1ef083dcfc77a0b3e3e4126bae980）与盲测记录完全一致，文件名、中文描述、可见事实与不确定项内部高度自洽且与原图完全对应。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

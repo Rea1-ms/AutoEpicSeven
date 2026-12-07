@@ -1,0 +1,19 @@
+{
+  "sample_id": "fixture_0082",
+  "proposed_name": "dimensional_exploration_loot_selection_adventure_lantern_detail_01.png",
+  "description_zh": "战利品选择界面显示“探险提灯”详情，右侧有多件战利品图标，底部显示选择(0/1)。",
+  "visible_facts": [
+    "左侧卡片标题为“探险提灯”",
+    "卡片效果文字显示生命值和防御力降低30%、攻击力提升100%",
+    "卡片下方写有“尚无相关记载的神秘战利品”",
+    "右侧标题为“战利品”并显示多个图标，其中一个图标带高亮边框",
+    "底部显示“选择(0/1)”"
+  ],
+  "uncertain": [
+    "无法确认最终会选择哪件战利品",
+    "无法确认卡片效果是否会实际应用"
+  ],
+  "confidence": 0.99,
+  "source_sha256": "a343fa769ea5c61f7b3c711aa94bcc5ed255c1ce8fc8aaf6e20599212185eb82",
+  "author_agent": "/root/batch02_author_lane_01"
+}

@@ -1,0 +1,14 @@
+{
+  "sample_id": "fixture_0303",
+  "reviewer_agent": "/root/author_0302",
+  "author_agent": "/root/author_0303",
+  "source_image_sha256": "c9c0206210c04139cd578494329b1783cd105388a6e35f1f3bf2fedb858e73fe",
+  "proposal_sha256": "5f64800bfd8011ce9ded01a3b7823a1d167ee7093e988500801b28d32c46d1f5",
+  "independent_observation": "independent_observation_root_author_0302_fixture_0303.json",
+  "independent_observation_sha256": "35a39457b856683fef5c964287d0b960f49fd361dcd6e3373fda49ee2ff8906b",
+  "differences": [
+    "独立观察使用概括的页面名称；作者稿突出免费召唤及绿色勾，均有画面依据。",
+    "独立观察额外记录了左侧可见条目和底部说明；作者稿未逐项列出，不影响名称与说明的准确性。"
+  ],
+  "conclusion": "通过：名称、说明及列出的事实符合画面，绿色勾的含义和领取状态保持未知。"
+}

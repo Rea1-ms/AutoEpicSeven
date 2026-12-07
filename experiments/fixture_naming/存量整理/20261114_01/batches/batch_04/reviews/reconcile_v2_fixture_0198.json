@@ -1,0 +1,23 @@
+{
+  "sample_id": "fixture_0198",
+  "reviewer_agent": "/root/batch04_independent_reconcile",
+  "reviewed_proposal": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_04/workers/fixture_0198/revision_01.json",
+  "reviewed_proposal_sha256": "a54b322164b526a82f5a89e9418a4a90ccfab547e2bcd376fdf4a028515f86c7",
+  "independent_observations": [
+    "招募英雄页；无选择的英雄；六卡尤贝乌斯、赛珂兰特、罪戾的安洁莉卡、布里克、起源拉斯、保健室老师律荷；绿色条形长短不一；无右下招募按钮；英雄6战利品5数字4"
+  ],
+  "scores": {
+    "visible_accuracy": 3,
+    "evidence_boundary": 3,
+    "name_specificity": 3,
+    "total": 9,
+    "max": 12
+  },
+  "issues": [
+    "卡片左侧数字没有等级标注，不能断言为等级。"
+  ],
+  "suggested_changes": [
+    "visible_facts：将等级数字改为图标旁数字。"
+  ],
+  "decision": "revise"
+}

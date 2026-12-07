@@ -1,0 +1,21 @@
+{
+  "sample_id": "fixture_0059",
+  "proposed_name": "dimensional_exploration_comet_temple_event_underground_moss_effect_popup_01.png",
+  "description_zh": "彗星神殿中心区域的结果弹窗，中央展示“地下苔藓”及其效果说明，顶部文字显示所有英雄生命值降低30%。",
+  "visible_facts": [
+    "顶部结果文字显示“【所有英雄】生命值降低30%”",
+    "中央卡片标题为“地下苔藓”并有绿色物品图标",
+    "卡片说明可见攻击力、防御力和速度提升效果文字",
+    "底部提示“点击关闭”",
+    "背景仍可见彗星神殿中心区域的事件画面"
+  ],
+  "uncertain": [
+    "无法仅凭此帧确认该弹窗对应的具体选项或触发动作",
+    "无法确认弹窗关闭后的实际队伍生命值读数"
+  ],
+  "confidence": 0.99,
+  "source_sha256": "3d0e48c1271387efe64e40df5ec77c05557e7888f387e7384f030bec477bc178",
+  "author_agent": "/root/batch02_author_lane_01",
+  "revision_of_proposal_sha256": "399305a7db4a8eab0a1469a3e73e914c23c8412a03952070ac17237973c1ea32",
+  "revision_note": "根据 review_b 修正效果提示的可见文字，补全开头的左方括号。"
+}

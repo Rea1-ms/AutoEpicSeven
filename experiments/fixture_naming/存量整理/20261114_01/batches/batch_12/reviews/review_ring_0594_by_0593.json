@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0594",
+  "reviewer_agent": "/root/batch_12_wf_author_0593",
+  "reviewer": "/root/batch_12_wf_author_0593",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T06:18:36Z",
+  "observation_path": "observation_ring_0594_by_0593.json",
+  "observation_sha256": "1428de784dd230c60ae76c8a29c52a90765ccdadbb21853c68d3cb89aea32398",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "9d9d57e6dedb52bbab761a83270c778131a328b2fdf03dcd1977b7c0944d6e35",
+  "proposal_sha256": "9d9d57e6dedb52bbab761a83270c778131a328b2fdf03dcd1977b7c0944d6e35",
+  "source_image_sha256": "416f5e5c2c66a3be1dd68986abd4d3ab04418b915b2a60468cfb30c476da1a99",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对 observation_ring_0594_by_0593.json，observation、visible_facts 与 uncertain 与 Phase 1 盲审记录逐字一致。",
+    "业务与页面：proposed_name（event_sidebar_masked_selected_red_dot_01.png）与 description_zh 准确界定为活动界面左侧垂直侧边栏局部可见画面，涵盖「8周年庆典」「E7WC 2026」「失乐园」三个分组及橙色高亮选中项「激战门扉」。",
+    "文件名关键状态：命名符合小写下划线与 _01.png 规范，清晰体现其余区域纯黑/遮罩、条目高亮选中及橙红色圆点提示等核心可见状态。",
+    "事实边界：description_zh、visible_facts 与 uncertain 严格基于单帧可见信息，未推断点击、领取或滚动行为，且对纯黑区域成因、底边截断文字、圆点业务含义及右侧不可见内容均如实归入 uncertain。",
+    "文件及标注对应：sample_id（fixture_0594）与 source_image_sha256（416f5e5c2c66a3be1dd68986abd4d3ab04418b915b2a60468cfb30c476da1a99）与盲审观察文件完全一致，各项事实描述与图像一一对应。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

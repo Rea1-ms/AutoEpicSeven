@@ -1,0 +1,14 @@
+{
+  "fixture": "fixture_0344",
+  "reviewer": "/root/cross_issue_0344",
+  "author": "/root/author_0344",
+  "original_peer_reviewer": "/root/author_0343",
+  "reviewed_at_utc": "2026-11-16T20:32:54.6047809Z",
+  "image_sha256": "68195611915dcaf8303bff05dccf2307ce9794a2cbbe846d0fd0ca01826493b6",
+  "observation_file": "fixture_0344_cross_issue_observation.json",
+  "observation_sha256": "098589be85c465a203297d4e4ce09e587bee19cd887be1a2fae5c572d069fccb",
+  "proposal_file": "batches/batch_07/workers/fixture_0344/proposal.json",
+  "proposal_sha256": "2b81852d91855d574479d1856a56feb131745c5409838b44ddee57f606c1f7cf",
+  "result": "accept_for_character_name",
+  "conclusion": "读稿前观察为“兔女郎名侦探莱梦”，与稿件中文角色名称一致；不将其他图片的名称套用于此图。本次只检查角色名称事实。"
+}

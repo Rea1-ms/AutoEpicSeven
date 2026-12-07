@@ -1,0 +1,11 @@
+{
+  "sample_id": "fixture_0139",
+  "reviewer": "/root/author_0138",
+  "image_sha256": "c8e2e3aca1f390c2294e679dcdc337f080cdf3b82598e9fcdccefa42e84296d1",
+  "independent_observation": {
+    "page": "彗星神殿：外围区域路线图",
+    "object": "路线上的问号节点与宝箱节点",
+    "visible_state": "中间问号节点发蓝光，其右侧宝箱节点发亮且上方有白色三角标记；两者之间显示点状连接线。左下显示英雄5、战利品横线及圆圈2，右上显示4/4和15/16。",
+    "uncertain": "节点是否可操作以及前后操作过程无法由单帧确认。"
+  }
+}

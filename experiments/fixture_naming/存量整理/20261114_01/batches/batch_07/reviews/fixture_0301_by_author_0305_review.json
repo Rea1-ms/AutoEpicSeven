@@ -1,0 +1,15 @@
+{
+  "sample_id": "fixture_0301",
+  "reviewer": "/root/author_0305",
+  "proposal_path": "batches\\batch_07\\workers\\fixture_0301\\proposal.json",
+  "proposal_sha256": "c8d85c3888b8236036a10247f2eaa504e331c05a2722465139a089c73b9f281d",
+  "image_sha256": "1d94f2e486b8fd5e80a2d216bae7411a2c86b83b98283cd7aa0a35b36faed7da",
+  "observation_path": "batches\\batch_07\\reviews\\fixture_0301_by_author_0305_observation.json",
+  "result": "needs_revision",
+  "findings": [
+    "活动标题中的角色名需要复核：图片看起来是“梅铃”，稿件写为“梅玲”；请核对后统一描述。"
+  ],
+  "notes": [
+    "弹窗、数量 2、绿色叶形图标与点击关闭等内容符合画面；两项物品的正式名称不能从图中确定。"
+  ]
+}

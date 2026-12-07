@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0188",
+  "reviewer_agent": "/root/batch_04_remed_rev_0188",
+  "reviewer": "/root/batch_04_remed_rev_0188",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T04:45:28Z",
+  "observation_path": "observation_remed_0188.json",
+  "observation_sha256": "14a90af15a78612c163766b74664452885763f74d03bb968b765f93ade4f494f",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_03.json",
+  "reviewed_proposal_sha256": "89c3f7d07ece27b498c07ed32db0d2583e915769640d760b8cb66ef795b11f69",
+  "proposal_sha256": "89c3f7d07ece27b498c07ed32db0d2583e915769640d760b8cb66ef795b11f69",
+  "source_image_sha256": "5b38c7b296a9ce5a234d66ec1245a15f3fac2a0c4bf369b8cd94cc703359e258",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "已核对 observation_remed_0188.json，其 observation、visible_facts 与 uncertain 与 Phase 1 盲审观察完全逐字一致。",
+    "文件及标注对应（基础元信息）：revision_03.json 的 sample_id（fixture_0188）与 source_image_sha256（5b38c7b296a9ce5a234d66ec1245a15f3fac2a0c4bf369b8cd94cc703359e258）均与盲审记录一致。",
+    "文件名关键状态：proposed_name 中的 all_classes_recruitment、heroes_unselected、button_dimmed 与画面可见的“全职业招募券”标题、左侧“无选择的英雄。”提示、无选中高亮的英雄卡片以及右下角灰紫色“招募英雄”按钮高度吻合；且草案避免直接断言按钮“不可点击/禁用”，在 uncertain 中保留了功能可用性边界，处理较严谨。",
+    "可见事实核对：visible_facts 中列举的标题、部分英雄名称（亚敏、贝洛妮卡、吉祥物海兹、拉兹）、“筛选”/“搜索”控件、右下角按钮颜色、底部“7 / 战利品 10 / 英雄 5”及顶部“3/3 / 16/22”均与画面一致。",
+    "业务与页面 / 事实边界 / 标注对应存在缺口：proposed_name 带有业务前缀 dimensional_exploration_，但截图画面中并未出现任何指向该玩法名称的文字依据，description_zh 也未提及对应中文业务/玩法名称，且 uncertain 未声明“无法仅凭单帧确认所属玩法名称”（同时 confidence 高达 0.98）。"
+  ],
+  "issues": [
+    "[事实边界 & 业务与页面] proposed_name 中的业务前缀 dimensional_exploration_ 在单帧截图中无直接可见文字依据，且 uncertain 未说明所属玩法名称无法仅凭当前画面确认，却给出了 0.98 的高置信度。",
+    "[文件及标注对应] proposed_name 包含 dimensional_exploration_ 前缀，但 description_zh（“全职业招募券的英雄列表界面，当前未选中英雄。”）完全未体现该业务域，导致文件名与中文描述不对应。",
+    "[细节准确性（轻微）] visible_facts 中“无选择的英雄”遗漏了画面中原有的中文句号“。”，且未提及左侧/右侧卡片均无选中高亮及卡片上的“SP”/“2”等显著视觉元素。"
+  ],
+  "suggested_changes": "1. 若 dimensional_exploration 并非由外部权威来源确认的固定模块前缀，建议从 proposed_name 中移除未经画面证实的玩法前缀，或改为仅基于可见标题的命名（例如 all_classes_recruitment_heroes_unselected_button_dimmed_01.png）；若该前缀确有外部业务依据需要保留，则请在 description_zh 中补齐对应的中文业务/玩法名称以保持文件与标注一致，同时在 uncertain 中明确注明“单帧画面未直接显示所属玩法名称”，并酌情下调 confidence。\n2. 顺手将 visible_facts 中的“无选择的英雄”补全为“无选择的英雄。”以精确对应画面原文。"
+}

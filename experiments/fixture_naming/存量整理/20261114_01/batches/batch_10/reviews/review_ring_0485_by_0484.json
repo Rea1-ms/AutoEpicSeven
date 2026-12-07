@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0485",
+  "reviewer_agent": "/root/batch_10_wf_author_0484",
+  "reviewer": "/root/batch_10_wf_author_0484",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-05T16:36:14Z",
+  "observation_path": "observation_ring_0485_by_0484.json",
+  "observation_sha256": "7d2496ff0ac6df02d3caf0f8d22fd3e487fb542c824481b07bf156815b84e455",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "b2d1ad79a497000ad4af01e1c586b3ff1e1c987e055d11562fe93131ce764008",
+  "proposal_sha256": "b2d1ad79a497000ad4af01e1c586b3ff1e1c987e055d11562fe93131ce764008",
+  "source_image_sha256": "256572c15771e66d850b7ffbb1703e80dfabddfdfba7365dca62185b7acb5d68",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对保存的盲审观察文件 observation_ring_0485_by_0484.json，observation、visible_facts 与 uncertain 与本人 Phase 1 盲审记录逐字一致。",
+    "业务与页面准确：guild_member_shop 准确对应画面中的“骑士团活动 -> 团员商店”页签。",
+    "文件名关键状态合理且规范：guild_member_shop_transmit_stone_mystic_medal_available_01.png 符合小写下划线与 _01.png 规范，清晰反映“金光传承石(2/2)”“50个神秘奖牌(1/1)”等可见且可购（绿色价格按钮、剩余次数大于0）的关键状态，未推断滚动或点击动作。",
+    "事实边界严谨：商品名称、限购比例、价格数字、货币数值（455、635、77,507）与左右边缘遮挡/截断情况均严格限于单帧可见事实，未辨认的截断内容、货币中文名及点击结果均妥善归入 uncertain。",
+    "文件及标注对应一致：sample_id 为 fixture_0485，source_image_sha256（256572c15771e66d850b7ffbb1703e80dfabddfdfba7365dca62185b7acb5d68）与观察文件完全一致。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

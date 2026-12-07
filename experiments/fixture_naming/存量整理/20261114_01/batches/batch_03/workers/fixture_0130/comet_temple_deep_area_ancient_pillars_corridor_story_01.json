@@ -1,0 +1,18 @@
+{
+  "sample_id": "fixture_0130",
+  "proposed_name": "comet_temple_deep_area_ancient_pillars_corridor_story_01.png",
+  "description_zh": "彗星神殿深层区域显示古老柱子排列的回廊剧情。",
+  "visible_facts": [
+    "左上角标题为“彗星神殿：深层区域”。",
+    "画面中排列着雕刻古老图案的柱子，右侧光线照入回廊。",
+    "文字描述灰尘弥漫的回廊、柱子后方隐约显露的宽阔空间，以及回廊尽头透入的光线。",
+    "左侧显示英雄4、战利品9；底部显示“点击关闭”。"
+  ],
+  "uncertain": [
+    "柱子后方空间的具体内容和后续画面。"
+  ],
+  "confidence": 0.91,
+  "author_agent": "/root/author_0130",
+  "source_image_sha256": "3edb5a59fabe984181c144f145ceba13bc7d024efdb9cbdac01975966f3c84f1",
+  "status": "待互审"
+}

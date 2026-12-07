@@ -1,0 +1,8 @@
+{
+  "image": "inputs/fixture_0266.png",
+  "image_sha256": "1FEBE3173E98937CF41CDE40DC4F65BFCD38D4E057EED0848AB0FD7FD9320261",
+  "observer": "OpenAI Codex (GPT-6), independent subagent /root/batch06_0266_title_fresh",
+  "observation": "画面左上角标题为“名助手艾莲西亚的事件手册”。画面中央弹窗标题为“获得事件手册奖励！”。",
+  "uncertainty": "左上角标题被弹窗遮罩压暗，但文字可辨。",
+  "method": "仅查看原始图片，未读取稿件、已有观察或输出名称。"
+}

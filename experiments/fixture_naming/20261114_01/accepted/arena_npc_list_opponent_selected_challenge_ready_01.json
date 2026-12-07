@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "sample_id": "sample_01",
+  "filename": "arena_npc_list_opponent_selected_challenge_ready_01.png",
+  "description_zh": "竞技场人机对手列表中，第一名对手处于选中状态，底部挑战按钮为亮绿色。",
+  "visible_facts": [
+    "页面为竞技场人机对手列表。",
+    "第一名对手有选中高亮。",
+    "底部挑战按钮显示为亮绿色。"
+  ],
+  "uncertain": [
+    "单帧不能证明挑战按钮已被点击、对战已开始或战斗结果。"
+  ],
+  "image": {
+    "sha256": "001b81adb03e873dc9dd37f0dc46fb81e8f763921ad132c520cb60943f51972d",
+    "size": [
+      1280,
+      720
+    ]
+  },
+  "source": {
+    "path": "tests/fixtures/arena/global_cn/MuMu-20261015-165601-001.png",
+    "manifest": "tests/fixtures/arena/manifest.json",
+    "fixture_id": "20261015-165601-001",
+    "sha256": "001b81adb03e873dc9dd37f0dc46fb81e8f763921ad132c520cb60943f51972d",
+    "recorded_scene": "npc_list_challenge_ready",
+    "recorded_server": "global_cn",
+    "recorded_language": null,
+    "captured_at": null
+  },
+  "review": {
+    "status": "approved",
+    "reviewer": "primary_agent",
+    "reviewed_at": "2026-11-14T03:49:10.499586+00:00",
+    "name_changed_by_reviewer": true,
+    "annotation_reviewed_and_edited": true,
+    "candidate": {
+      "model_requested": "gpt-6-luna",
+      "round": "revision_01",
+      "filename": "arena_npc_opponent_challenge_button_visible_01.png",
+      "self_reported_confidence": 0.97,
+      "path": "outputs/gpt-6-luna/revision_01/arena_npc_opponent_challenge_button_visible_01.png"
+    }
+  },
+  "test_contract": null
+}

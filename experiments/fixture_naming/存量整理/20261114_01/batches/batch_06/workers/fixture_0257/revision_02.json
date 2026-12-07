@@ -1,0 +1,14 @@
+{
+  "sample_id": "fixture_0257",
+  "proposed_name": "orbis_guide_daily_energy_ii_0of100_iii_0of150_core_ii_0of2_01.png",
+  "description_zh": "三姐妹日记显示行动力和光谱核心任务。",
+  "visible_facts": [
+    "顶部进度为25，10和20刻度的宝箱旁有橙点。",
+    "使用行动力II为0/100，使用行动力III为0/150，使用光谱核心II为0/2，均有前往按钮。",
+    "下方部分显示使用光谱核心III。"
+  ],
+  "uncertain": [
+    "无法仅凭此单帧确认画面之外的内容。"
+  ],
+  "confidence": 0.98
+}

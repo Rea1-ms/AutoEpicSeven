@@ -1,0 +1,22 @@
+{
+  "sample_id": "fixture_0379",
+  "proposed_name": "unknown_screen_black_background_scroll_clock_icon_01.png",
+  "description_zh": "黑色画面右上方可见一个卷轴与时钟形状的小图标。",
+  "visible_facts": [
+    "画面背景呈黑色。",
+    "右上方有浅紫灰色的卷轴与时钟形状图标。",
+    "画面未见文字或其他明显界面内容。"
+  ],
+  "uncertain": [
+    "图标具体含义及其是否可操作无法确认。",
+    "所属业务、画面状态及前后过程无法确认。"
+  ],
+  "confidence": 0.94,
+  "source_paths": [],
+  "source_reference": "source_manifest.json / source_context_v1.json 中以 fixture_0379 查找；来源路径由协调者维护",
+  "image_sha256": "81d8dd9019aec3dc36d4022ed89b139cb4c1ef083dcfc77a0b3e3e4126bae980",
+  "server": null,
+  "language": null,
+  "captured_at": null,
+  "review_status": "修订待复核"
+}

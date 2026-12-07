@@ -1,0 +1,19 @@
+{
+  "sample_id": "fixture_0386",
+  "proposed_name": "lobby_main_red_eclipse_activity_indicator_01.png",
+  "description_zh": "主界面中央显示红色环形天体背景，左侧活动入口带橙点。",
+  "visible_facts": [
+    "中央为红色环形天体背景",
+    "左侧可见圣域、光辉里程碑、秘密商店和活动入口，活动入口旁有橙点",
+    "右侧可见支线故事、战斗、竞技场、召唤和商店入口",
+    "召唤入口上方显示免费1次",
+    "右下可见德朗商店入口"
+  ],
+  "uncertain": [
+    "橙点的具体含义及活动内容无法从画面确认",
+    "服务器、采集时间及背景名称无法从画面确认"
+  ],
+  "confidence": 0.94,
+  "author_agent": "/root/author_0386",
+  "source_image_sha256": "31488c7aacec21bbb380fac86c34b99ab89a75579ff8d5e4f7d462686a12c9aa"
+}

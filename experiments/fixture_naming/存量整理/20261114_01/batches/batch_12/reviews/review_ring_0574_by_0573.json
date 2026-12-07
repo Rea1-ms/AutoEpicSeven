@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0574",
+  "reviewer_agent": "/root/batch_12_wf_author_0573",
+  "reviewer": "/root/batch_12_wf_author_0573",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T06:10:54Z",
+  "observation_path": "observation_ring_0574_by_0573.json",
+  "observation_sha256": "c33ad5ba2312718c6d71477cc0b7b96f580f7e6e1f18861efc6b435100155028",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "3909199687bf827d80d36ead750e9d0bf681e6be70842f35544c3bdbd288b1ba",
+  "proposal_sha256": "3909199687bf827d80d36ead750e9d0bf681e6be70842f35544c3bdbd288b1ba",
+  "source_image_sha256": "6447bfbcded2c8c90a4bf84d82a217bbf1b540eac668b3afeb68c293de58118a",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对 observation_ring_0574_by_0573.json，其中 observation、visible_facts 与 uncertain 与第一阶段盲看输出逐字一致。",
+    "业务与页面：提案准确识别业务为大乱斗（一般）（brawl），页面为英雄刻印记忆升级全屏展示覆盖层（hero_imprint_upgrade），与画面中的“大乱斗 (一般)”、英雄“黎洁特”立绘、A>S升级变化及左下角“已点亮图鉴的英雄刻印记忆级别上升一阶。”完全一致。",
+    "文件名关键状态：proposed_name 为 brawl_hero_imprint_upgrade_tap_to_continue_01.png，符合小写下划线与 _01.png 规范，清晰体现核心可见状态（刻印升级与底部“轻触后继续”）。",
+    "事实边界：description_zh 与 visible_facts 严格基于单帧可见信息（角色名、星级、技能图标、A>S、各项属性数值、90/54货币、12项羁绊计数及背景轮廓），无越界推断；不可见/遮挡/未发生操作项均妥善归入 uncertain。",
+    "文件及标注对应：sample_id（fixture_0574）与 source_image_sha256（6447bfbcded2c8c90a4bf84d82a217bbf1b540eac668b3afeb68c293de58118a）与观测记录完全匹配，文件名与中文描述、可见事实一致。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

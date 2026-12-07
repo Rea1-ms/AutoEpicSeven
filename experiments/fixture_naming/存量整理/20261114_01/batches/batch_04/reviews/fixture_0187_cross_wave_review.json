@@ -1,0 +1,15 @@
+{
+  "fixture": "fixture_0187",
+  "reviewer": "/root/cross_issue_0187",
+  "reviewed_at_utc": "2026-11-16T21:20:36.301Z",
+  "image_file": "inputs/fixture_0187.png",
+  "image_sha256": "c71b627c6ae3da4ff6e5716904a9538024f38ec8e36c5baf8bead96ef8d8a19e",
+  "observation_file": "batches/batch_04/reviews/fixture_0187_cross_wave_observation.json",
+  "observation_sha256": "f7eb6880a2079818b26728a9c77266d8f909c3b2c2888c903ca7a394386629c7",
+  "proposal_file": "batches/batch_04/workers/fixture_0187/revision_01.json",
+  "proposal_sha256": "94f9ede5932d60728ff1895e2856c776b85fe722ba96f55def07785f96668d91",
+  "result": "needs_revision",
+  "finding": "当前稿称顶部数字为资源栏计数，但画面未直接说明这些图标及数字的业务含义；蓝色图标旁 3/3 和灰色图标旁 10/10 可客观记录，具体含义应标为未知。",
+  "scope": "仅检查数字含义；不代替全量互审。",
+  "identity_note": "修订稿署名 /root，与本复核者不同；原作者未注明，无法核实原作者身份独立性。"
+}

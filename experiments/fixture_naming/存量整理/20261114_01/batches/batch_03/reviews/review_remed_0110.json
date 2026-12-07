@@ -1,0 +1,27 @@
+{
+  "sample_id": "fixture_0110",
+  "reviewer_agent": "/root/batch_03_remed_rev_0110",
+  "reviewer": "/root/batch_03_remed_rev_0110",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T13:18:16Z",
+  "observation_path": "observation_remed_0110.json",
+  "observation_sha256": "24be728dc110835129ff33134e001f048aeb10adc1f793f73930d08d92087fd2",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_01.json",
+  "reviewed_proposal_sha256": "550967c16fb867fc90225ffea622d4c6826328a7d5aba9beb74493b2a02004f8",
+  "proposal_sha256": "550967c16fb867fc90225ffea622d4c6826328a7d5aba9beb74493b2a02004f8",
+  "source_image_sha256": "cd6371c93b502821d905270032b146a6ae5eba7036b408bcf06b869701ecba05",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "盲看记录核对：observation_remed_0110.json 中的 observation、visible_facts 与 uncertain 与 Phase 1 盲看结果逐字一致。",
+    "业务与页面：proposed_name（comet_temple_deep_area_altar_light_dark_seal_choices_01.png）与 description_zh 准确对应画面标题“彗星神殿：深层区域”、祭坛事件界面及三个选项内容，未臆造未展示的上级玩法名。",
+    "文件名关键状态：文件名完整表达了页面区域（comet_temple_deep_area）、祭坛事件场景（altar）及三选项待选状态（light_dark_seal_choices），关键状态清晰准确。",
+    "事实边界：整体克制，未臆造未展开的效果或点击后的结果，但 visible_facts 第 3 条存在一处文字识读错误（将“黯月圣杯”误写为“霜月圣杯”）。",
+    "文件及标注对应：sample_id（fixture_0110）与 source_image_sha256（cd6371c93b502821d905270032b146a6ae5eba7036b408bcf06b869701ecba05）与盲看记录及原图一致。"
+  ],
+  "issues": [
+    "【事实边界】revision_01.json 的 visible_facts 第 3 条将左侧卡片“献上光明。”底部橙黄色高亮道具名误写为“霜月圣杯”，画面实际可见文字为“黯月圣杯”。"
+  ],
+  "suggested_changes": "将 visible_facts 第 3 条中的“获得霜月圣杯”修正为“获得黯月圣杯”；proposed_name 与 description_zh 无需改动。"
+}

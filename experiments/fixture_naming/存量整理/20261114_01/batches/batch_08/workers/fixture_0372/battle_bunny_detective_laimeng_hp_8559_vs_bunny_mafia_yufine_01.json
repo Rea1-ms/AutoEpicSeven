@@ -1,0 +1,19 @@
+{
+  "sample_id": "fixture_0372",
+  "proposed_name": "battle_bunny_detective_laimeng_hp_8559_vs_bunny_mafia_yufine_01.png",
+  "description_zh": "战斗界面中，兔女郎名侦探莱梦生命值为 8559/19512，顶部显示兔女郎黑手党优芬妮。",
+  "visible_facts": [
+    "顶部显示兔女郎黑手党优芬妮、等级 60 及绿色生命条。",
+    "左上角显示 3/3。",
+    "底部显示兔女郎名侦探莱梦，生命值 8559/19512。",
+    "右下角三个技能图标中，最右侧显示无法使用。",
+    "下方显示 Burn! Tap to burn。"
+  ],
+  "uncertain": [
+    "战斗所属具体活动及关卡名称无法从画面确认。",
+    "无法仅凭单帧确认前后操作及战斗结果。"
+  ],
+  "confidence": 0.95,
+  "author_agent": "/root/author_0372",
+  "source_image_sha256": "31db1f1b4bbbbe705c94a97848fd79c5c8df55e3d89ad6acb10c4afe01642660"
+}

@@ -1,0 +1,115 @@
+{
+  "updated_at_utc": "2026-12-07T05:19:48Z",
+  "unique_content_count": 636,
+  "source_path_count": 685,
+  "source_errors_count": 0,
+  "parse_errors_count": 0,
+  "format_errors_count": 0,
+  "missing_current_reviews_count": 1,
+  "global_variant_adjustments_count": 33,
+  "final_deliverables_png_count": 636,
+  "final_deliverables_json_count": 636,
+  "by_batch": [
+    {
+      "batch_id": "batch_01",
+      "input_count": 50,
+      "format_ok_count": 50,
+      "current_accepted_count": 50,
+      "spot_check_review_files": 22
+    },
+    {
+      "batch_id": "batch_02",
+      "input_count": 50,
+      "format_ok_count": 50,
+      "current_accepted_count": 50,
+      "spot_check_review_files": 10
+    },
+    {
+      "batch_id": "batch_03",
+      "input_count": 50,
+      "format_ok_count": 50,
+      "current_accepted_count": 50,
+      "spot_check_review_files": 10
+    },
+    {
+      "batch_id": "batch_04",
+      "input_count": 50,
+      "format_ok_count": 50,
+      "current_accepted_count": 49,
+      "spot_check_review_files": 10
+    },
+    {
+      "batch_id": "batch_05",
+      "input_count": 50,
+      "format_ok_count": 50,
+      "current_accepted_count": 50,
+      "spot_check_review_files": 12
+    },
+    {
+      "batch_id": "batch_06",
+      "input_count": 50,
+      "format_ok_count": 50,
+      "current_accepted_count": 50,
+      "spot_check_review_files": 12
+    },
+    {
+      "batch_id": "batch_07",
+      "input_count": 50,
+      "format_ok_count": 50,
+      "current_accepted_count": 50,
+      "spot_check_review_files": 27
+    },
+    {
+      "batch_id": "batch_08",
+      "input_count": 50,
+      "format_ok_count": 50,
+      "current_accepted_count": 50,
+      "spot_check_review_files": 12
+    },
+    {
+      "batch_id": "batch_09",
+      "input_count": 50,
+      "format_ok_count": 50,
+      "current_accepted_count": 50,
+      "spot_check_review_files": 14
+    },
+    {
+      "batch_id": "batch_10",
+      "input_count": 50,
+      "format_ok_count": 50,
+      "current_accepted_count": 50,
+      "spot_check_review_files": 10
+    },
+    {
+      "batch_id": "batch_11",
+      "input_count": 50,
+      "format_ok_count": 50,
+      "current_accepted_count": 50,
+      "spot_check_review_files": 10
+    },
+    {
+      "batch_id": "batch_12",
+      "input_count": 50,
+      "format_ok_count": 50,
+      "current_accepted_count": 50,
+      "spot_check_review_files": 10
+    },
+    {
+      "batch_id": "batch_13",
+      "input_count": 36,
+      "format_ok_count": 36,
+      "current_accepted_count": 36,
+      "spot_check_review_files": 12
+    }
+  ],
+  "format_errors": [],
+  "missing_reviews": [
+    {
+      "sample_id": "fixture_0193",
+      "batch_id": "batch_04",
+      "current": "revision_03.json",
+      "sha": "d95f76de478ff63790b8f50548f44a6f09a9afbf28c713a042a544cbd9df8970"
+    }
+  ],
+  "source_errors": []
+}

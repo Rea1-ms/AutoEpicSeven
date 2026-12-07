@@ -1,0 +1,26 @@
+{
+  "sample_id": "fixture_0243",
+  "batch_id": "batch_05",
+  "proposed_name": "steel_workshop_substat_change_comparison_speed_defense_locked_01.png",
+  "final_assigned_name": "steel_workshop_substat_change_comparison_speed_defense_locked_01.png",
+  "variant_adjusted": false,
+  "description_zh": "钢铁工坊副能力值变更对比，速度和防御力行显示锁定图标。",
+  "visible_facts": [
+    "左侧和右侧主能力均为效果命中12%。",
+    "左侧副能力为生命值8%、攻击力5%、速度5和防御力8%；右侧为暴击率5%、生命值4%、速度5和防御力8%。",
+    "两侧速度与防御力行旁显示锁定图标，右侧暴击率行高亮。",
+    "左侧装备分数35，右侧装备分数34，分别显示保留和替换按钮。",
+    "持有点数为59,593，下方变更副能力值显示150。"
+  ],
+  "uncertain": [
+    "当前是否已执行保留或替换。",
+    "图中装备的具体名称。"
+  ],
+  "confidence": 0.94,
+  "source_image_sha256": "00e84989cca23cc91483f21af3227e29b1079aa1f3bed7b0e4920c613dcc289e",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\equipment_reroll\\speed_five_gold_animation.png"
+  ],
+  "current_draft_path": "batches/batch_05/workers/fixture_0243/proposal.json",
+  "current_draft_sha256": "efaf1210f7f93d1bc9eb71f78592ec940485d71eab1b7a077f257d54988d910e"
+}

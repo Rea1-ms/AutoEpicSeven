@@ -1,0 +1,21 @@
+{
+  "sample_id": "fixture_0177",
+  "proposed_name": "dimensional_exploration_central_area_map_unrevealed_nodes_01.png",
+  "description_zh": "彗星神殿中心区域的探索地图，包含大量未揭示节点",
+  "visible_facts": [
+    "左上角标题为“彗星神殿：中心区域”",
+    "地图中分布问号、战斗和事件等多种节点，当前左侧节点以蓝白图标高亮",
+    "大量节点仍显示问号，表示内容尚未揭示",
+    "左下显示可见数字5、战利品4、英雄5，顶部显示3/3和16/18等计数"
+  ],
+  "uncertain": [
+    "无法仅凭单帧确定当前高亮节点的具体事件类型",
+    "无法确定问号节点对应的后续内容"
+  ],
+  "confidence": 0.97,
+  "author_agent": "/root",
+  "revision_of": "proposal.json",
+  "revision_of_sha256": "451de4e680dd9141cfc24ea5440415d7655bf6a21e8a6fc6c67b5ce33034bc80",
+  "revision_reason": "统一事实边界：底部数字没有字段含义证据，移除区域编号和地图层数的断言，保留原数字。",
+  "status": "待非作者复核"
+}

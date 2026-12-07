@@ -1,0 +1,27 @@
+{
+  "sample_id": "fixture_0315",
+  "batch_id": "batch_07",
+  "proposed_name": "lobby_main_red_orb_derang_shop_visible_01.png",
+  "final_assigned_name": "lobby_main_red_orb_derang_shop_visible_01.png",
+  "variant_adjusted": false,
+  "description_zh": "游戏主界面以红黑色圆球为背景，画面中可见德朗商店入口及多项导航。",
+  "visible_facts": [
+    "右下方显示德朗商店入口，旁边有橙色 N 标记。",
+    "左侧可见圣域、光辉里程碑、秘密商店和活动入口。",
+    "右侧可见 Episode、支线故事、战斗、竞技场、召唤和商店入口。",
+    "上方显示 0/5、99/360 和 1,367，通知图标显示 6，邮件图标显示 2。",
+    "左上角有一块黑色矩形区域。"
+  ],
+  "uncertain": [
+    "无法从单帧确认各入口是否可以正常进入。",
+    "无法从单帧判断黑色矩形区域出现的原因。",
+    "服务器、采集时间和此前操作无法从画面确认。"
+  ],
+  "confidence": 0.93,
+  "source_image_sha256": "999602b4b60c0d18ed4b2a8242c8386c0018625ac7f96250935de5ec907bec41",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\mission_reward\\20261017-004609-828.png"
+  ],
+  "current_draft_path": "batches/batch_07/workers/fixture_0315/proposal.json",
+  "current_draft_sha256": "86ed637e822fe9ecca8180fb24dd139ba6c45cf66bf0a7897fc1aca51eba7df4"
+}

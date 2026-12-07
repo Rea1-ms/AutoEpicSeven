@@ -1,0 +1,14 @@
+{
+  "sample_id": "fixture_0086",
+  "revision_author_agent": "/root/revision_0086",
+  "revision_path": "batches/batch_02/workers/fixture_0086/revision_01.json",
+  "revision_sha256": "9dcc96c20fa6de989355b48c0c24e5e5d2f7d8153aa79bc0d8b2624edc2855dd",
+  "previous_path": "batches/batch_02/workers/fixture_0086/proposal.json",
+  "previous_sha256": "b5930dd471ea6ddb0f3bc25503d12f1ce9c4aa297ce164696ac0e1aa16b312b4",
+  "image_path": "inputs/fixture_0086.png",
+  "image_sha256": "2b13b45d008015e84c8c971cc1e974fbb5e58089b22d2fc79174408a22e58e78",
+  "review_path": "batches/batch_02/reviews/review_root_review_0086_fixture_0086.json",
+  "review_sha256": "08014b5595e84d636672b4351b8920d59e56184f8fe1ec29aaeb1cd9d78736aa",
+  "change_reason": "纠正画面中的英雄姓名，删除无法由单帧确认的再次显示，并在名称中记录需要复活。",
+  "status": "待原复核者复核"
+}

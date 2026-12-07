@@ -1,0 +1,8 @@
+{
+  "fixture_id": "fixture_0396",
+  "observer": "/root/batch08_round2_03",
+  "image_path": "inputs/fixture_0396.png",
+  "image_sha256": "45d8bb5b362d82ee25bfa63127728a33c963c15c414157f5a7d1db3fa4671f7a",
+  "observation": "画面中央为标有 MVP 的血剑卡琳立绘；右侧“获得的道具”区域显示三个图标，数字依次为 250、27,000、68，上方背包旁显示 +3；下方四名角色及等级，右下有“战斗结果”和“确认”按钮。左侧显示进度 62.2% 和 +3066。画面本身未显示战斗关卡名称。",
+  "observed_before_proposal": true
+}

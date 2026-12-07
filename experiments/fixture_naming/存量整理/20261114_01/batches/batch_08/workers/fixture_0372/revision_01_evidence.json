@@ -1,0 +1,16 @@
+{
+  "fixture_id": "fixture_0372",
+  "reviser_agent": "/root/author_0372",
+  "image_sha256": "31db1f1b4bbbbe705c94a97848fd79c5c8df55e3d89ad6acb10c4afe01642660",
+  "old_proposal_sha256": "c6ada2b31be3c39b05f21b8c1c14a74bbebb8e460140f6455b893508faad6ca2",
+  "review_sha256": "f90e29a3032e43d9c68ee36e555c49ec87dbbea23b74d6c15f9c03b27fd24e2d",
+  "revised_proposal_sha256": "2df0c9abd9d133eba90bdb37a02b7b14bc5cc090a75e1d9726b08956b75a80c9",
+  "revised_annotation_sha256": "2df0c9abd9d133eba90bdb37a02b7b14bc5cc090a75e1d9726b08956b75a80c9",
+  "revised_image_sha256": "31db1f1b4bbbbe705c94a97848fd79c5c8df55e3d89ad6acb10c4afe01642660",
+  "changes": [
+    "放大原图左下角角色名后，确认末字为萝；将莱梦修正为莱萝，文件名对应改为 lailuo。",
+    "其余画面事实不变，原稿和原副本保留。"
+  ],
+  "crop_file": "C:\\Users\\rea1m\\.codex\\visualizations\\2026\\11\\15\\01a1df04-817c-7e23-9a45-0cdaff15ee8a\\fixture_0372_name_author.png",
+  "crop_sha256": "2a1e482d2e0a3ea2f517f1496592cb6696438779bdf2c13705e4015756196ded"
+}

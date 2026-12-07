@@ -1,0 +1,28 @@
+{
+    "sample_id":  "fixture_0403",
+    "reviewer_agent":  "/root/ring_rev_0403_281b3054",
+    "reviewer":  "/root/ring_rev_0403_281b3054",
+    "conversation_id":  "281b3054-e54c-45dc-a075-c08534ccbb59",
+    "recorder":  "/root",
+    "recorded_at_utc":  "2026-12-05T15:21:48Z",
+    "observation_path":  "observation_ring_0403_281b3054.json",
+    "observation_sha256":  "0dc369c050c22e2572799479a6a6a74742e3ba6d57c99fbe597e379213bc4683",
+    "observation_confirmed":  true,
+    "reviewed_file":  "proposal.json",
+    "reviewed_proposal_sha256":  "9efd79fb3dcd5afdb5d99aeb0cc6173e4feb37e46b27c7640c9ae8fe0f2f36a4",
+    "proposal_sha256":  "9efd79fb3dcd5afdb5d99aeb0cc6173e4feb37e46b27c7640c9ae8fe0f2f36a4",
+    "source_image_sha256":  "f08714a8b4873fae1c06e286d238e9c5e6a9238df3d470109b665b7090ab4c12",
+    "verdict":  "accept",
+    "decision":  "accept",
+    "findings":  [
+                     "已核对保存的盲审观察记录（observation_ring_0403_281b3054.json），observation、visible_facts、uncertain 均与本人第一阶段输出逐字一致。",
+                     "业务与页面准确：提案识别为紧急任务（紧急任务上级）的准备战斗页面，与截图标题“准备战斗”及右侧“紧急任务 / 紧急任务上级”一致。",
+                     "文件名规范且涵盖关键状态：urgent_mission_battle_prepare_daily_5_of_5_01.png 符合 lowercase_snake_case_01.png 格式，准确覆盖业务、页面及右下角显著提示框的每日次数 5/5 状态。",
+                     "事实边界严谨：未对“5/5”究竟是剩余次数还是已完成次数、以及“30/6”的业务含义做未经证实的推断，并将其如实列入 uncertain。",
+                     "文件与标注对应一致：sample_id、source_image_sha256、proposed_name、description_zh 与 visible_facts 均与原图及盲审事实吻合。"
+                 ],
+    "issues":  [
+
+               ],
+    "suggested_changes":  ""
+}

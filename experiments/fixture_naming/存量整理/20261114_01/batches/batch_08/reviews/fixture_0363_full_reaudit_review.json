@@ -1,0 +1,17 @@
+{
+  "fixture": "fixture_0363",
+  "reviewer": "/root/batch08_reaudit_0363",
+  "author": "/root/author_0363",
+  "prior_peer_reviewer": "/root/author_0362",
+  "reviewed_at_utc": "2026-11-16T18:30:59.2427614Z",
+  "image_sha256": "f7f5ebb13e8434ac64742fcec3045fa33b761d4827aa558162e7bb43a922ed56",
+  "observation_file": "fixture_0363_full_reaudit_observation.json",
+  "observation_sha256": "473640466fff6b60e43b237a9822ec062abe7a29752c0711897c55dc76383377",
+  "proposal_file": "batches/batch_08/workers/fixture_0363/proposal.json",
+  "proposal_sha256": "c24257117763f99d32f185a86b05600c92c4d13a619320c193b69f276b08bddf",
+  "annotation_sha256": "c24257117763f99d32f185a86b05600c92c4d13a619320c193b69f276b08bddf",
+  "copied_image_sha256": "f7f5ebb13e8434ac64742fcec3045fa33b761d4827aa558162e7bb43a922ed56",
+  "result": "accept",
+  "conclusion": "红金帷幕装饰框、内部放大镜形图案、跳过按钮和底部提示均可从画面辨认；业务与页面用途未作无依据推断。同名图片与原图、标注与稿件分别字节一致。",
+  "note": "观察先于读稿保存；本人不同于作者和原互审者。"
+}

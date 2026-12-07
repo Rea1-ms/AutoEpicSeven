@@ -1,0 +1,14 @@
+{
+  "sample_id": "fixture_0279",
+  "reviewer_agent": "/root/blind_0279",
+  "recorded_by": "/root, transcribed from reviewer after sandbox write denial",
+  "source_sha256": "7f01001e3927ceed7a53c11b5004caaa8b42df2c7c9f04b5bdcfb74db3ac343b",
+  "proposal_path": "batches/batch_06/workers/fixture_0279/proposal.json",
+  "reviewed_proposal_sha256": "a7f44182c427213189aa07423a86b7a55343ca33aa0ec02a0af4424b65077b1d",
+  "independent_observation_path": "batches/batch_06/reviews/fixture_0279_independent_20261126_blind.md",
+  "independent_observation_sha256": "a8d6ac2486e8983a67d5b58efb363a16efc060c2d961ced6875b7f3fe06f60e0",
+  "decision": "accept",
+  "issues": [],
+  "comparison": "整图显示商店一般页的亲密度献礼选择箱购买确认，价格800、剩余8次和价格随购买次数变化均与提案一致；购买后的实际结果不可由画面确认。历史身份为 gift-popup-8，来源清单与图片哈希一致。",
+  "review_scope": "独立内容复核，非批次最终验收；历史作者身份仍需核实。"
+}

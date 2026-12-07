@@ -1,0 +1,18 @@
+{
+  "fixture": "fixture_0375",
+  "reviewer": "/root/review_0375_scene",
+  "author": "/root/author_0375",
+  "prior_reviewer": "/root/author_0374",
+  "image_path": "inputs/fixture_0375.png",
+  "image_sha256": "a9c5e8afbf42265afb0826f45d747d0a0caa0bd9235f044067858601a3ff3bf2",
+  "observation_path": "reviews/fixture_0375_independent_scene_observation.json",
+  "observation_sha256": "40662fd532643f502ac71ae62b0db2da3c11f8d932c92acd5c86329073cf76ca",
+  "proposal_path": "workers/fixture_0375/proposal_revision_01.json",
+  "proposal_sha256": "9892ce4a68ac6166536591a51c94f7689ac9544a699c4ed6c36f7316d90b2c8f",
+  "result": "accept",
+  "findings": [
+    "背景虽被压暗，人物立绘、人物称谓及对话依然可辨；弹窗明确询问是否跳过故事，稿件的对话背景描述有画面依据。",
+    "所属具体故事及前后情节没有被断言。"
+  ],
+  "scope": "独立回查背景和页面描述，先保存图片观察，再读取当前稿。"
+}

@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0518",
+  "reviewer_agent": "/root/batch_11_wf_resume_rev_0518",
+  "reviewer": "/root/batch_11_wf_resume_rev_0518",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T04:39:14Z",
+  "observation_path": "observation_ring_0518_resume.json",
+  "observation_sha256": "6a34c805e06a0216dd36dfaf35ff957d29dcd70e8c03608b356f9d3054c747de",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "1423c25f2fa9a86f885359e156a9de6250a738a8198313b3335dc8410bf1b033",
+  "proposal_sha256": "1423c25f2fa9a86f885359e156a9de6250a738a8198313b3335dc8410bf1b033",
+  "source_image_sha256": "b3350dbee9be6b0480009ddbd6c8e395e71d740dedde1f776002c0e0c3225958",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对 observation_ring_0518_resume.json，其中的 observation、visible_facts、uncertain 与盲看阶段输出逐字一致，且 source_image_sha256 与 proposal.json 完全一致。",
+    "【业务与页面】命名与描述准确识别了压暗背景“成长祭坛”（growth_altar）以及前景“购买商品”确认弹窗（purchase_dialog）与目标商品“企鹅巢穴”（penguin_nest）。",
+    "【文件名关键状态】growth_altar_purchase_dialog_penguin_nest_qty_1_of_50_01.png 清晰覆盖页面、弹窗类型、商品名称及当前数量状态（1/50），无冗余或臆测状态词。",
+    "【事实边界】description_zh 与 visible_facts 严格限定于画面可见元素，未臆断未以文字出现的货币名称（仅客观描述为“红色叶片状图标”），并在 uncertain 中恰当记录了货币名称、遮罩压暗区域及左下角纯黑遮挡。",
+    "【文件及标注对应】sample_id（fixture_0518）、source_image_sha256、proposed_name 与中文字段之间完全自洽并与原图一致。"
+  ],
+  "issues": [],
+  "suggested_changes": "无需修改，建议直接通过。"
+}

@@ -1,0 +1,16 @@
+{
+  "sample_id": "fixture_0258",
+  "reviewer_agent": "/root/review_0256_independent",
+  "decision": "content_acceptable",
+  "image_path": "tests/fixtures/historical/cn/mission_reward/20261015-195337-685.png",
+  "image_sha256": "5cc4392686de5b3eea4ce2c06ab9232ae49c496934607e1a4fe2572e4ec67168",
+  "proposal_path": "batches/batch_06/workers/fixture_0258/revision_02.json",
+  "proposal_sha256": "eee535efc16a1301ec07dca571f313fdcdd7b16d9dfc907e9c5a17f6c18a9dba",
+  "independent_observation_path": "batches/batch_06/reviews/independent_root_review_0256_independent.json",
+  "independent_observation_sha256": "bcf6d7b70a55767a88a80eb381548c36a0577fd879679cf5f303b239056da6bd",
+  "reason": "先独立观察图片，再核对当前稿；页面、关键状态和数字与独立观察一致。",
+  "sequence_note": "名称末尾序号为暂定变体序号，须统一分配后确定。",
+  "history_note": "原审查者 /root/review_0256 参与了当前版本的序号修订，故不能独立复核该版本；原证据误记操作者为 /root，已另有更正记录。",
+  "operator_correction_path": "batches/batch_06/sequence_revision_0256_0260_operator_correction_20261116.json",
+  "operator_correction_sha256": "dd9d46317689b5363520cd2a0e683afcf070282bc7aca604e62cecca26ed917f"
+}

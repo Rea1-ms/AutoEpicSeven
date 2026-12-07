@@ -1,0 +1,14 @@
+{
+  "sample_id": "fixture_0375",
+  "reviewer_agent": "/root/author_0374",
+  "image_sha256": "a9c5e8afbf42265afb0826f45d747d0a0caa0bd9235f044067858601a3ff3bf2",
+  "observation_path": "fixture_0375_by_author_0374_observation.json",
+  "observation_sha256": "df4763c7609387fe4e0fca7269a3ac44aacf8bccfe859481e146037c5a0f1855",
+  "proposal_path": "workers/fixture_0375/proposal_revision_01.json",
+  "proposal_sha256": "9892ce4a68ac6166536591a51c94f7689ac9544a699c4ed6c36f7316d90b2c8f",
+  "result": "accept",
+  "findings": [
+    "弹窗问题、按钮和变暗的对话背景与画面一致；名称和不确定范围适当。"
+  ],
+  "issues": []
+}

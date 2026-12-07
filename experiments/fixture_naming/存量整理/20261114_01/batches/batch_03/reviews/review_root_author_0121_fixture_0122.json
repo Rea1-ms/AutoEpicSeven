@@ -1,0 +1,13 @@
+{
+  "sample_id": "fixture_0122",
+  "reviewer_agent": "/root/author_0121",
+  "author_agent": "/root/author_0122",
+  "source_sha256": "657bbf232712aa556084a5b907df32a70d1fbe2f19ec37706d3bcc2f84fa9053",
+  "reviewed_proposal_sha256": "08a6ccbc68655f67d671614d87c8fbf309608a571635ae762a7e21c497272279",
+  "independent_observation_path": "batches/batch_03/reviews/observation_root_author_0121_fixture_0122.json",
+  "independent_observation_sha256": "773355fdb883f8193b6491dc1bd211560dc13d68115c87121c814caf5b5a72ed",
+  "decision": "accept",
+  "issues": [],
+  "comparison": "名称、画面描述、两个选项及效果均与截图一致；未发现内容差异。",
+  "scope": "仅内容互审，变体序号及整批最终验收另行处理。"
+}

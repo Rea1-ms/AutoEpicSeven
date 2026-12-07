@@ -1,0 +1,13 @@
+{
+  "sample_id": "fixture_0262",
+  "reviewer_agent": "/root/review_0261",
+  "image_sha256": "63e2c26bbf03ea5356330e2cb3e3fbf264dd27abd0147c177d166562b93d4797",
+  "independent_observation": {
+    "visible_facts": [
+      "主页中央红黑圆形背景，左侧秘密商店、活动、秘密♥狡兔窟入口，右侧战斗、竞技场、召唤、商店；顶部350/360、417。"
+    ],
+    "uncertain": [
+      "画面部分遮挡，无法确认账户信息。"
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+    "sample_id":  "fixture_0459",
+    "reviewer_agent":  "/root/b10_author_0458_c6fbc03b",
+    "reviewer":  "/root/b10_author_0458_c6fbc03b",
+    "conversation_id":  "c6fbc03b-8a62-4063-9fb6-f9020764364a",
+    "recorder":  "/root",
+    "observation_path":  "observation_ring_0459_by_0458.json",
+    "observation_sha256":  "ff2922ffe183a2d1dde4bccc1f4224a7ad7b5627ea451443c5ca38514d3a5ce4",
+    "observation_confirmed":  true,
+    "previous_review_path":  "review_ring_0459_by_0458.json",
+    "previous_review_sha256":  "debd6a3147380a32ea0df52c592e9d457815fb177f480b5aeef889ef87dfa4ba",
+    "reviewed_file":  "revision_01.json",
+    "reviewed_revision_sha256":  "84070a31ed758e22060b6b0785c7db2f621545abcfbf4d959057a29fad56167a",
+    "proposal_sha256":  "84070a31ed758e22060b6b0785c7db2f621545abcfbf4d959057a29fad56167a",
+    "source_image_sha256":  "c2456b165371157456d89eeb219360155881a6c400b5631b2b5a66b2c4f810e0",
+    "verdict":  "accept",
+    "decision":  "accept",
+    "issue_closed":  true,
+    "issue_status":  "closed",
+    "findings":  [
+                     "proposed_name 已由 guild_aid_list_mixed_states_01.png 修订为 guild_aid_list_own_aidable_and_checked_01.png，准确、具体地体现了列表中的本人条目、绿色可支援条目及带勾选图标的灰暗条目，原命名笼统问题已关闭。",
+                     "业务与页面（guild_aid_list）、中文描述、visible_facts、uncertain 及 sample_id / source_image_sha256 均与盲看观察一致，无越界推测或格式问题。"
+                 ],
+    "issues":  [
+
+               ],
+    "suggested_changes":  "",
+    "recorded_at_utc":  "2026-12-05T15:59:19Z"
+}

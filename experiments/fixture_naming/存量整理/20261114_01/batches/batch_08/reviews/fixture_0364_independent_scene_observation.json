@@ -1,0 +1,12 @@
+{
+  "fixture": "fixture_0364",
+  "reviewer": "/root/review_0364_scene",
+  "image_path": "inputs/fixture_0364.png",
+  "image_sha256": "79e920b55769fa572c2159c7ff7c74c8e4445e2cc26d7ba63364379031756f29",
+  "observation": [
+    "画面中央有深蓝色确认弹窗，文字为“确定要跳过故事吗？”，下方有“取消”和“确认”按钮。",
+    "画面被压暗，弹窗后方可见装饰边框与“第11集”字样；右上角可见“跳过”及图标。",
+    "背景其余文字暗淡，不能可靠辨认，所属活动或业务无法从画面确定。"
+  ],
+  "observation_before_reading_proposal": true
+}

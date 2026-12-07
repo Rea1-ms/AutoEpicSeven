@@ -1,0 +1,1 @@
+{"sample_id":"fixture_0401","proposed_name":"urgent_mission_battle_prep_daily_count_04_01.png","description_zh":"紧急任务上级的准备战斗页面，右下提示今日次数为 4/5。","visible_facts":["页面标题为准备战斗，左侧显示活动1队及四名角色","右侧显示紧急任务上级、无记录和没有可执行的任务","右下提示 4/5 和一天可完成5次","战斗开始按钮旁显示 30/331"],"uncertain":["4/5 的具体计数含义仅能以页面提示为准","奖励图标的具体名称无法从画面确认"],"confidence":"high"}

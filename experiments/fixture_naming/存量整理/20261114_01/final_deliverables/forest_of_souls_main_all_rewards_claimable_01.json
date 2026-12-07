@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0525",
+  "batch_id": "batch_11",
+  "proposed_name": "forest_of_souls_main_all_rewards_claimable_01.png",
+  "final_assigned_name": "forest_of_souls_main_all_rewards_claimable_01.png",
+  "variant_adjusted": false,
+  "description_zh": "精灵之森主界面，右侧“企鹅巢穴”、“精灵之泉”与“魔罗戈拉种植地”三个设施入口均呈蓝色高亮状态，左上角均带红点提示并显示“领取奖励”，右下角显示“成长祭坛”按钮。",
+  "visible_facts": [
+    "顶部左侧显示返回箭头、页面标题“精灵之森”和问号图标",
+    "顶部右侧显示三项资源数值“1,130,181”“72,925,008”“3,885”以及带角标“1”的铃铛图标、带角标“11”的信封图标等功能图标",
+    "右侧上方说明文案为“【精灵之森】内可培育英雄成长所需要的企鹅、精灵之花与魔罗戈拉等材料。”",
+    "右侧中部“企鹅巢穴”“精灵之泉”“魔罗戈拉种植地”三个入口按钮均呈蓝色发光高亮样式，左上角均有橙红色圆点，且均显示“✦ 领取奖励 ✦”字样与各自右侧图标",
+    "右下角显示“成长祭坛”深棕金色按钮，左侧带白色图标",
+    "画面左下角有一块纯黑色矩形遮挡区域"
+  ],
+  "uncertain": [
+    "三个“领取奖励”入口对应的具体可领取道具数量及明细在当前单帧不可见",
+    "画面左下角纯黑色矩形遮挡区域下的原始内容无法确认",
+    "“成长祭坛”内部当前可兑换或培育的状态在当前画面不可见"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "8c84a7104cdb5d7dba42fd63b95cd2adb2fb38cf1ca39fdebfeaf0172581c4ae",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\sanctuary\\global_cn\\forest\\MuMu-20260517-230524-881.png"
+  ],
+  "current_draft_path": "batches/batch_11/workers/fixture_0525/proposal.json",
+  "current_draft_sha256": "7f8a9ab21eefcaf811240a52e66cc4e4472e953e984f09e4886221dc0fa13c66"
+}

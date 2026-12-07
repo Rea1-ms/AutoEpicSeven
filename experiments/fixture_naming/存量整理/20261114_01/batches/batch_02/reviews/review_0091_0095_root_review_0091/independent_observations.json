@@ -1,0 +1,31 @@
+{
+  "reviewer": "/root/review_0091",
+  "stage": "独立观察，读取稿件之前",
+  "observations": [
+    {
+      "sample_id": "fixture_0091",
+      "input_sha256": "df1e77324b87001c3dbe9ac58f5f76bbe5993c14d94cbbb1050ee855847076be",
+      "observation": "招募英雄页，左侧显示无选择的英雄；右侧三名英雄：罪戾的安洁莉卡、午时戏水芙兰、智武；底部战利品4、英雄3。"
+    },
+    {
+      "sample_id": "fixture_0092",
+      "input_sha256": "cf65a99fd3595e103b7880bdab09627c2a07db0902ba40e6939a0eb8af210fb5",
+      "observation": "彗星神殿：中心区域，石碑画面；文字描述收起不明物品后石碑古代文字最后一次泛光，随后沉寂，探查队离开；英雄3、战利品4。"
+    },
+    {
+      "sample_id": "fixture_0093",
+      "input_sha256": "9d08b4066049de817a4613e0a6c4e2dd1adff1c5ad30702f36dc8e99b6b822b2",
+      "observation": "彗星神殿：中心区域，带多对翅膀的巨大眼睛；文字描述黑暗中巨眼浮现及视线落在你身上；英雄6、战利品6。"
+    },
+    {
+      "sample_id": "fixture_0094",
+      "input_sha256": "7914253f9ce2b3778cc5c2c43d390f0c21d7d4629a1cbedf26fd9a6820ebc4c0",
+      "observation": "彗星神殿：中心区域，披破旧披肩的老妇人抱着襁褓，前方有三个选项：交出碎片消耗100个次元碎片获得1个随机战利品；拥抱安慰使1名随机英雄生命值降低40%并获得1个随机战利品；清理墙壁消耗1点生命体征获得1个随机战利品。"
+    },
+    {
+      "sample_id": "fixture_0095",
+      "input_sha256": "cdd0f3bbcd614c064d1968ed4d3efaed01c3b278d6ef91c44873ddf83398c1b8",
+      "observation": "彗星神殿：中心区域，老妇人画面；文字描述探查队与老妇人清理倒塌墙壁、在残骸中发现并收起古老物品；英雄4、战利品4。"
+    }
+  ]
+}

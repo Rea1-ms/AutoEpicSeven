@@ -1,0 +1,11 @@
+{
+  "sample_id": "fixture_0147",
+  "reviewer_agent": "/root/author_0146",
+  "image_sha256": "20aa91f8eb43fec7ea7d17f0578f17263417a5adc99f545003b351c4567a005d",
+  "observation": {
+    "page": "彗星神殿：外围区域，画面整体变暗",
+    "object": "灰尘弥漫的回廊，古老柱子排列，右侧有光线",
+    "state": "底部显示继续探查按钮；背景剧情文字描述柱子后方的宽阔空间和回廊尽头光线，画面中央有一条亮线",
+    "uncertain": "变暗和中央亮线的具体原因、按钮操作后的结果"
+  }
+}

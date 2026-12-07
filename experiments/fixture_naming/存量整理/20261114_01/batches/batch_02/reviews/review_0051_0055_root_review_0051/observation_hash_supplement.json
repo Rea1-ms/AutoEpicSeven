@@ -1,0 +1,45 @@
+{
+  "reviewer_agent": "/root/review_0051",
+  "verification_time_utc": "2026-11-15T12:52:27Z",
+  "type": "事后补充",
+  "explanation": "再次读取原独立观察与各中性输入图片，核对内容后记录当前校验值；原观察文件保存时未记录图片校验值，本补充不声称当时已有该绑定。",
+  "observation_path": "batches/batch_02/reviews/review_0051_0055_root_review_0051/independent_observations.json",
+  "observation_sha256": "9b2a9b76744e5df65675cc5a523f4bf98042c11b1dc3dd81e4777446e185e52e",
+  "images": [
+    {
+      "sample_id": "fixture_0051",
+      "image_path": "inputs/fixture_0051.png",
+      "image_sha256": "c43237f027b9c4c3ff44d95a969c1d6acaa685a5aca890b0acc2468969f6bb08",
+      "matches_initial_review_image_hash": true,
+      "observation_consistent_with_current_image": true
+    },
+    {
+      "sample_id": "fixture_0052",
+      "image_path": "inputs/fixture_0052.png",
+      "image_sha256": "62a8dfbc05fe157fe76f270ed4115b0b45b0e598ecfe376a4b97170df041aa51",
+      "matches_initial_review_image_hash": true,
+      "observation_consistent_with_current_image": true
+    },
+    {
+      "sample_id": "fixture_0053",
+      "image_path": "inputs/fixture_0053.png",
+      "image_sha256": "0160340a0c2b172d6eef9fe08d2141b92ffbc7f9461e8ce4f8d115d3e6bfe3df",
+      "matches_initial_review_image_hash": true,
+      "observation_consistent_with_current_image": true
+    },
+    {
+      "sample_id": "fixture_0054",
+      "image_path": "inputs/fixture_0054.png",
+      "image_sha256": "dde66b5e8ec32780142bccd6afa48680fa2c8e32d3311c88bb2a23842f903aa7",
+      "matches_initial_review_image_hash": true,
+      "observation_consistent_with_current_image": true
+    },
+    {
+      "sample_id": "fixture_0055",
+      "image_path": "inputs/fixture_0055.png",
+      "image_sha256": "c5b913e5a7b99ff4fd4fa74c8a7a6ff3fb2685995e0d6821708ae31c4fc9c54d",
+      "matches_initial_review_image_hash": true,
+      "observation_consistent_with_current_image": true
+    }
+  ]
+}

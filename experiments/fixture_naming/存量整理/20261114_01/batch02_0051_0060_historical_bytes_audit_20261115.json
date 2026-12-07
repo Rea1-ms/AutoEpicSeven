@@ -1,0 +1,154 @@
+{
+  "scope": "0051–0060 历史版本字节核验",
+  "source_session": "C:\\Users\\rea1m\\.codex\\sessions\\2026\\11\\14\\rollout-2026-11-14T00-16-45-01a1d5b2-775a-74c2-a05a-3e5e8940410e.jsonl",
+  "checks": [
+    {
+      "sample_id": "fixture_0053",
+      "version": "revision_01.json",
+      "source_line": 2546,
+      "method": "仅解析历史命令中的常量，按原 JSON 序列化参数及 Windows 文本换行重建字节；未执行历史命令。",
+      "reconstructed_sha256": "8587100bb5f5e0d4632e96b81251f87f8282fcad6d78d5f9c5dbcbe6a76a2894",
+      "current_sha256": "8587100bb5f5e0d4632e96b81251f87f8282fcad6d78d5f9c5dbcbe6a76a2894",
+      "byte_equal": true
+    },
+    {
+      "sample_id": "fixture_0054",
+      "version": "revision_01.json",
+      "source_line": 2546,
+      "method": "仅解析历史命令中的常量，按原 JSON 序列化参数及 Windows 文本换行重建字节；未执行历史命令。",
+      "reconstructed_sha256": "b21202fd94cb098af6df022314ed1f4020e0df80b0347b9d020509fd92316ceb",
+      "current_sha256": "b21202fd94cb098af6df022314ed1f4020e0df80b0347b9d020509fd92316ceb",
+      "byte_equal": true
+    },
+    {
+      "sample_id": "fixture_0051",
+      "version": "revision_01.json",
+      "source_line": 2622,
+      "method": "仅解析历史命令中的常量，按原 JSON 序列化参数及 Windows 文本换行重建字节；未执行历史命令。",
+      "reconstructed_sha256": "76a455b3fb003e9f9f130ef57819963ad6ea885903c238f88e8318d0ae90b3f3",
+      "current_sha256": "76a455b3fb003e9f9f130ef57819963ad6ea885903c238f88e8318d0ae90b3f3",
+      "byte_equal": true
+    },
+    {
+      "sample_id": "fixture_0052",
+      "version": "revision_01.json",
+      "source_line": 2699,
+      "method": "仅解析历史命令中的常量，按原 JSON 序列化参数及 Windows 文本换行重建字节；未执行历史命令。",
+      "reconstructed_sha256": "d63b84bc47cc9381bc933ce6bef941583ed4e39e711f155b39a05c373a947d3b",
+      "current_sha256": "d63b84bc47cc9381bc933ce6bef941583ed4e39e711f155b39a05c373a947d3b",
+      "byte_equal": true
+    },
+    {
+      "sample_id": "fixture_0055",
+      "version": "revision_01.json",
+      "source_line": 2741,
+      "method": "仅解析历史命令中的常量，按原 JSON 序列化参数及 Windows 文本换行重建字节；未执行历史命令。",
+      "reconstructed_sha256": "d668fcb54a65a4a974013b9cf293f84c6eec9ad0de39d1da29e2a5e1a81e5a9f",
+      "current_sha256": "d668fcb54a65a4a974013b9cf293f84c6eec9ad0de39d1da29e2a5e1a81e5a9f",
+      "byte_equal": true
+    },
+    {
+      "sample_id": "fixture_0051",
+      "version": "proposal.json",
+      "byte_equal": null,
+      "reason": "历史命令涉及 PowerShell 序列化或文件写入时环境，尚未取得足够独立证据精确重建原始字节。"
+    },
+    {
+      "sample_id": "fixture_0052",
+      "version": "proposal.json",
+      "byte_equal": null,
+      "reason": "历史命令涉及 PowerShell 序列化或文件写入时环境，尚未取得足够独立证据精确重建原始字节。"
+    },
+    {
+      "sample_id": "fixture_0053",
+      "version": "proposal.json",
+      "byte_equal": null,
+      "reason": "历史命令涉及 PowerShell 序列化或文件写入时环境，尚未取得足够独立证据精确重建原始字节。"
+    },
+    {
+      "sample_id": "fixture_0054",
+      "version": "proposal.json",
+      "byte_equal": null,
+      "reason": "历史命令涉及 PowerShell 序列化或文件写入时环境，尚未取得足够独立证据精确重建原始字节。"
+    },
+    {
+      "sample_id": "fixture_0055",
+      "version": "proposal.json",
+      "byte_equal": null,
+      "reason": "历史命令涉及 PowerShell 序列化或文件写入时环境，尚未取得足够独立证据精确重建原始字节。"
+    },
+    {
+      "sample_id": "fixture_0056",
+      "version": "proposal.json",
+      "byte_equal": null,
+      "reason": "历史命令涉及 PowerShell 序列化或文件写入时环境，尚未取得足够独立证据精确重建原始字节。"
+    },
+    {
+      "sample_id": "fixture_0057",
+      "version": "proposal.json",
+      "byte_equal": null,
+      "reason": "历史命令涉及 PowerShell 序列化或文件写入时环境，尚未取得足够独立证据精确重建原始字节。"
+    },
+    {
+      "sample_id": "fixture_0058",
+      "version": "proposal.json",
+      "byte_equal": null,
+      "reason": "历史命令涉及 PowerShell 序列化或文件写入时环境，尚未取得足够独立证据精确重建原始字节。"
+    },
+    {
+      "sample_id": "fixture_0059",
+      "version": "proposal.json",
+      "byte_equal": null,
+      "reason": "历史命令涉及 PowerShell 序列化或文件写入时环境，尚未取得足够独立证据精确重建原始字节。"
+    },
+    {
+      "sample_id": "fixture_0060",
+      "version": "proposal.json",
+      "byte_equal": null,
+      "reason": "历史命令涉及 PowerShell 序列化或文件写入时环境，尚未取得足够独立证据精确重建原始字节。"
+    },
+    {
+      "sample_id": "fixture_0056",
+      "version": "revision_01.json",
+      "byte_equal": null,
+      "reason": "历史命令基于运行时读取的前版并经 PowerShell 序列化；前版当时的字节未被独立绑定，未将现存前版直接当作历史输入。"
+    },
+    {
+      "sample_id": "fixture_0057",
+      "version": "revision_01.json",
+      "byte_equal": null,
+      "reason": "历史命令基于运行时读取的前版并经 PowerShell 序列化；前版当时的字节未被独立绑定，未将现存前版直接当作历史输入。"
+    },
+    {
+      "sample_id": "fixture_0057",
+      "version": "revision_02.json",
+      "byte_equal": null,
+      "reason": "历史命令基于运行时读取的前版并经 PowerShell 序列化；前版当时的字节未被独立绑定，未将现存前版直接当作历史输入。"
+    },
+    {
+      "sample_id": "fixture_0058",
+      "version": "revision_01.json",
+      "byte_equal": null,
+      "reason": "历史命令基于运行时读取的前版并经 PowerShell 序列化；前版当时的字节未被独立绑定，未将现存前版直接当作历史输入。"
+    },
+    {
+      "sample_id": "fixture_0059",
+      "version": "revision_01.json",
+      "byte_equal": null,
+      "reason": "历史命令基于运行时读取的前版并经 PowerShell 序列化；前版当时的字节未被独立绑定，未将现存前版直接当作历史输入。"
+    },
+    {
+      "sample_id": "fixture_0059",
+      "version": "revision_02.json",
+      "byte_equal": null,
+      "reason": "历史命令基于运行时读取的前版并经 PowerShell 序列化；前版当时的字节未被独立绑定，未将现存前版直接当作历史输入。"
+    },
+    {
+      "sample_id": "fixture_0060",
+      "version": "revision_01.json",
+      "byte_equal": null,
+      "reason": "历史命令基于运行时读取的前版并经 PowerShell 序列化；前版当时的字节未被独立绑定，未将现存前版直接当作历史输入。"
+    }
+  ],
+  "interpretation": "可重建项仅证明命令常量按所述环境假设序列化后与现存字节的比较；其他项保持未知，不证明验收。"
+}

@@ -1,0 +1,24 @@
+{
+  "sample_id": "fixture_0313",
+  "proposed_name": "orbis_guide_achievement_points_reward_popup_01.png",
+  "description_zh": "欧勒毕斯指南页面显示获得成就点数奖励弹窗。",
+  "visible_facts": [
+    "弹窗标题为“获得成就点数奖励”，说明通过累积成就点数奖励获得了成就分数与奖励。",
+    "弹窗中显示六个奖励图标，其中三个显示数量 140,000、50 和 65。",
+    "弹窗底部显示“点击关闭”。",
+    "背景左上显示“欧勒毕斯指南”。"
+  ],
+  "uncertain": [
+    "没有显示数量的奖励图标具体名称与数量无法仅从画面确认。",
+    "无法仅从此画面确认弹窗关闭后的状态。"
+  ],
+  "confidence": "高",
+  "author_agent": "/root/author_0313",
+  "revision_author_agent": "/root/batch_07_fmt_normalizer_0313",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-06T11:55:36Z",
+  "source_image_sha256": "f974610965cf5931a467461e9ace3dd08f88f27292336b98cd626769c2a48adf",
+  "previous_proposal_sha256": "4c6fc6486636a27b352d283c04a0a7452b0b6d3f970912e1166ad277794cedd3",
+  "normalization_note": "Preserved original bytes untouched; normalized UTF-8 no-BOM LF+trailing-LF and required hash/schema fields for independent content re-review.",
+  "status": "待互审"
+}

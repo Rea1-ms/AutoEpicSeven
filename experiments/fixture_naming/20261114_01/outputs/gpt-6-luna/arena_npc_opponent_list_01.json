@@ -1,0 +1,15 @@
+{
+  "sample_id": "sample_01",
+  "proposed_name": "arena_npc_opponent_list_01.png",
+  "description_zh": "竞技场的NPC对战页面，显示多个对手队伍和挑战按钮。",
+  "visible_facts": [
+    "页面标题为NPC交战对手。",
+    "右侧选中NPC对战入口。",
+    "中央显示三组对手及角色头像。",
+    "底部显示挑战按钮。"
+  ],
+  "uncertain": [
+    "无法确认是否已发起挑战。"
+  ],
+  "confidence": 0.96
+}

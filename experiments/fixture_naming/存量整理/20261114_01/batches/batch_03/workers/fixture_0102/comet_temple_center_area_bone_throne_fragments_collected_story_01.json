@@ -1,0 +1,26 @@
+{
+  "sample_id": "fixture_0102",
+  "proposed_name": "comet_temple_center_area_bone_throne_fragments_collected_story_01.png",
+  "description_zh": "彗星神殿中心区域的骸骨王座剧情界面，文字描述探查队在王座下方骸骨间收起碎片后远离王座。",
+  "visible_facts": [
+    "左上角可见返回箭头及标题“彗星神殿：中心区域”。",
+    "画面中央是一座由骸骨与骷髅构成的骸骨王座，中部带有粉色高光，周围环境较暗。",
+    "下方居中文字显示：“查看王座下方后，发现骸骨之间散落着碎片。探查队收起碎片后，警惕着骸骨之间掠过的动静，远离了王座。房间中央的王座依旧保持着古老的权威，沉重地陷入沉默。”",
+    "底部中央可见向下三角形提示图标。",
+    "左侧面板显示“英雄 5”和“战利品 3”；顶部右侧状态栏依次显示数字或计数 3、50、334、4/4、16/19 及最右侧卷轴状图标。"
+  ],
+  "uncertain": [
+    "单帧画面中未直接显示所属大玩法或模式名称，无法仅凭此截图确认。",
+    "无法仅凭此单帧确定继续提示后的后续事件分支或界面跳转。",
+    "顶部状态栏各图标及其数字（3、50、334、4/4、16/19）的具体业务名称无法仅凭单帧完全确认。"
+  ],
+  "confidence": "medium",
+  "author_agent": "/root/batch_03_remed_reviser_0102",
+  "revision_author_agent": "/root/batch_03_remed_reviser_0102",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-06T13:16:58Z",
+  "source_image_sha256": "522b8563c02fac55ffe0edd5747fce7be2d70bafaa8d787a00e23214b3d1ffe7",
+  "previous_proposal_sha256": "da0762f0125d034a8d355bc89463a799e014ad05c723671fdd9d82628ef3eec2",
+  "prior_review_sha256": "be71a3b238a5bc4c49a1cf3266173a9f17d56ce64635bf2efa8f2efcedcef0d2",
+  "status": "待复核"
+}

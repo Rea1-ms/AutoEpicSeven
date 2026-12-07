@@ -1,0 +1,17 @@
+{
+  "sample_id": "fixture_0079",
+  "reviewer_agent": "/root/review_0076",
+  "reviewed_proposal_path": "batches/batch_02/workers/fixture_0079/revision_01.json",
+  "reviewed_proposal_sha256": "35af33c53e6c954eb49a8df98df413a969a60408bef73b3ee45e5af0aefa4d86",
+  "source_sha256": "61cc23aeab9b869d3c2fe7d0444699037bb658f24c8d89a98995ecfbbe4f189b",
+  "source_sha256_matches_proposal": true,
+  "previous_proposal_sha256_matches": true,
+  "prior_review_path": "batches/batch_02/reviews/review_root_review_0076_fixture_0079.json",
+  "original_issue_resolution": "已恢复“仿佛要吞噬”的比喻，未再写成既成事实。",
+  "issues": [
+    "“狂风仿佛要吞噬一切痕迹，并将模糊标记留在身后”语法上让狂风成为后半句主体；原图是探查队将标记留在身后，应分句写明主体。"
+  ],
+  "decision": "revise",
+  "proposal_format_valid": true,
+  "review_basis": "复用先前独立观察，按原图和先前问题逐项核对修订稿。"
+}

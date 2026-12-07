@@ -1,0 +1,30 @@
+{
+    "sample_id":  "fixture_0451",
+    "reviewer_agent":  "/root/b10_author_0455_c286e879",
+    "reviewer":  "/root/b10_author_0455_c286e879",
+    "conversation_id":  "c286e879-2c1b-4233-a257-6fcee11b9c31",
+    "recorder":  "/root",
+    "observation_path":  "observation_ring_0451_by_0455.json",
+    "observation_sha256":  "d2d59d8d99088d0d6bf699f176660e799b1764eb9b94aec48480a4dcb3cece70",
+    "observation_confirmed":  true,
+    "previous_review_path":  "review_ring_0451_by_0455.json",
+    "previous_review_sha256":  "d28867f66b1dabdad6f8965381e7f3b36bbe7f17f6fe11a52e26e1fecc2222c0",
+    "reviewed_file":  "revision_01.json",
+    "reviewed_revision_sha256":  "7ed7822133d1203816b26c79e9d526cc6bb8b6d64353d7d6fbd95ed948fa8676",
+    "proposal_sha256":  "7ed7822133d1203816b26c79e9d526cc6bb8b6d64353d7d6fbd95ed948fa8676",
+    "source_image_sha256":  "19539d71c04403d7c3011c4426442854c5c31ea9e5e25b401764eae1cd33f7af",
+    "verdict":  "accept",
+    "decision":  "accept",
+    "issue_closed":  true,
+    "issue_status":  "closed",
+    "findings":  [
+                     "已核对 revision_01.json，此前提出的第3项“讨伐报丧妖”副标题越界推断问题已完整修正。",
+                     "description_zh 与 visible_facts 现明确区分前两项可见“讨伐异界”副标题及对应属性图标、第3项“讨伐报丧妖”底部被画面边缘截断导致副标题与属性图标不可见，并在 uncertain 中作了对应记录。",
+                     "proposed_name（hunt_dungeon_list_otherworldly_completed_01.png）、业务页面、关键状态及文件/SHA256对应关系均准确无误。"
+                 ],
+    "issues":  [
+
+               ],
+    "suggested_changes":  "",
+    "recorded_at_utc":  "2026-12-05T15:59:19Z"
+}

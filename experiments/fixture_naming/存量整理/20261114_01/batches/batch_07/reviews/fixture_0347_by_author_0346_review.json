@@ -1,0 +1,12 @@
+{
+  "sample_id": "fixture_0347",
+  "reviewer_agent": "/root/author_0346",
+  "author_agent": "/root/author_0347",
+  "image_sha256": "c8d40e0a4fd7941103aec6efa231fe3df65ea29d7bdf6a9d315c67134fe4ee1f",
+  "observation_path": "reviews/fixture_0347_by_author_0346_observation.json",
+  "observation_sha256": "8219d3cd84669f47d294fa1dac201fb103df9f396af5ae8de160e75567e20d36",
+  "proposal_path": "workers/fixture_0347/proposal.json",
+  "proposal_sha256": "e8fa5933ca3c8d2c76ff2967517a94db2ac7a00d3abb2d8d16e83bbc2ea605a8",
+  "verdict": "通过",
+  "review": "名称、描述及可见事实与画面一致，未知内容未作推断。"
+}

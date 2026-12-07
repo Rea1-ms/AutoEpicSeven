@@ -1,0 +1,23 @@
+{
+  "sample_id": "fixture_0099",
+  "batch_id": "batch_02",
+  "proposed_name": "comet_temple_deep_area_unselected_reward_warning_01.png",
+  "final_assigned_name": "comet_temple_deep_area_unselected_reward_warning_01.png",
+  "variant_adjusted": false,
+  "description_zh": "彗星神殿深层区域显示尚未选择奖励的确认提示。",
+  "visible_facts": [
+    "提示“有尚未选择的奖励。未选择的奖励无法再次获得。”",
+    "弹窗显示取消与确认按钮。",
+    "背景可见射手招募券卡片及继续探查按钮。"
+  ],
+  "uncertain": [
+    "选择按钮后的结果。"
+  ],
+  "confidence": 0.95,
+  "source_image_sha256": "a7eb7bf51f3231395a6120898288ed5fccc5d8157d5734b7531ba0ac25d8b9ca",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\events\\MuMu-20261006-214941-942.png"
+  ],
+  "current_draft_path": "batches/batch_02/workers/fixture_0099/revision_01.json",
+  "current_draft_sha256": "51de0c65843f1296044472d8b598f6fa5a5ef361cf0a9d2adc55baa52c310c0e"
+}

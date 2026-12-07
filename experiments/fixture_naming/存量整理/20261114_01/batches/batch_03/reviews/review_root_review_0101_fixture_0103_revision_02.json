@@ -1,0 +1,14 @@
+{
+  "sample_id": "fixture_0103",
+  "reviewer_agent": "/root/review_0101",
+  "source_sha256": "9cd7f41a966d599a7a1924ed504f861c4db9f79047ff1966dcbe3aed2c90011c",
+  "reviewed_proposal_sha256": "17f26c60abb2a44b91f80c61b6b62b4a8eb9957686309e9e86005e1c5a84c176",
+  "previous_review_path": "batches/batch_03/reviews/review_root_review_0101_fixture_0103.json",
+  "previous_review_sha256": "f5b5f843625f81cf22c1a1c1239e7270629b6772e8ab85f789c7c9a35d8df0a2",
+  "independent_observation_path": "batches/batch_03/reviews/observation_root_review_0101_fixture_0103.json",
+  "independent_observation_sha256": "33cbc903b9ef834315edb0135104186e8048d34cff4974605a731dc9313f1085",
+  "decision": "accept",
+  "differences": [],
+  "reason": "对照图片及前次意见核查，原问题已修正；内容可接受。作者谱系和历史流程偏差仍需单独处理。",
+  "review_scope": "修订内容复核，非批次最终验收"
+}

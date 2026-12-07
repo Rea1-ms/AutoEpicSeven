@@ -1,0 +1,16 @@
+{
+  "sample_id": "fixture_0309",
+  "reviewer_agent": "/root/author_0320",
+  "image_sha256": "a26cca02eea4fb84edf74f83b632dedc36f3b9c6f623a364871f7748afe39018",
+  "page": "欧勒毕斯指南，三姐妹日记",
+  "target_object": "每日使用光谱核心 III 任务",
+  "visible_state": "在副本内使用光谱核心，进度 0/3，右侧显示前往；每日登录为 1/1、使用行动力 I 为 50/50，右侧均显示勾选",
+  "other_facts": [
+    "顶部显示 160，奖励节点分别标示 10、20、30、50、80、100，节点旁有橙点。",
+    "上方另有一条部分遮挡的任务，显示 0/2。"
+  ],
+  "uncertain": [
+    "无法根据单张画面确定已发生的操作、任务列表全部内容或奖励领取结果。"
+  ],
+  "observation_saved_before_reading_proposal": true
+}

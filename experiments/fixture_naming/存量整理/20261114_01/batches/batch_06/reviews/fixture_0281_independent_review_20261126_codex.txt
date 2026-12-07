@@ -1,0 +1,10 @@
+fixture_0281 独立整图复核
+记录者：/root，普通写入遭拒后按复核者原文转录。
+复核者：/root/blind_0281
+图片 SHA-256：3b45e8a0d52ddfff45ffe1e0278dbe43f651c0983f1504d25bcd6b01ffbedf35
+独立观察 SHA-256：f51787255c44817a6a72be6a2bf74ce4ef9fa93a21e878a1cd0259fd382c93d9
+提案：batches/batch_06/workers/fixture_0281/proposal.json
+提案 SHA-256：4030a7c58fa2564622f7575488a4c12ac397cdedabc949785ac99d68e69fdcb4
+结论：接受当前提案。整图显示商店“一般”页，普琳每日免费商品为 0/1，显示 8 小时后可购买；提案的其他商品、数量、价格、遮挡和裁切描述与画面一致。名称强调免费商品当前不可购买，是画面支持的可见状态；不能由此推断此前操作或变化原因。
+历史身份：原登记为 tests/fixtures/historical/global_cn/friendship_gift/gift-shelf-10.png，登记图片校验值与当前图片一致；原场景标识为 gift-shelf-10。该历史身份作为来源记录保留，当前画面命名不改变历史身份。
+历史复核者为 /root/author_0285，另有 /root/cross_issue_0281 对数字含义进行限定范围复核；本次观察者 /root/blind_0281 与提案作者及这两位复核者不同。

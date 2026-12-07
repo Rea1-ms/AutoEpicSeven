@@ -1,0 +1,22 @@
+{
+  "fixture": "fixture_0262",
+  "reviewer": "/root/batch06_reaudit_0262",
+  "reviewed_at_utc": "2026-11-17T04:36:28.1671041Z",
+  "image_file": "inputs/fixture_0262.png",
+  "image_sha256": "63e2c26bbf03ea5356330e2cb3e3fbf264dd27abd0147c177d166562b93d4797",
+  "observation_file": "batches/batch_06/reviews/fixture_0262_full_reaudit_observation.json",
+  "observation_sha256": "78baec15c63773c767b01d7020b7559a38b72864fe07360ca70ec3b4c3fbf98e",
+  "proposal_file": "batches/batch_06/workers/fixture_0262/revision_01.json",
+  "proposal_sha256": "79cab698f324b51402baa17e2bfb837b966ae6ad039fb78f49d553ca0875e0d1",
+  "original_author": "首稿未注明，身份待核实",
+  "known_revision_author": "/root/revision_0261",
+  "known_reviewer": "/root/review_0261",
+  "identity_note": "本人不同于已记录修订者和复核者；首稿作者及 lane_B 身份尚未确认，不能证明排除全部历史参与者。",
+  "result": "conditional",
+  "content_review": "主页、左右入口、红黑圆形背景及右下人物的描述有画面依据；未知章节和当前选中入口的边界保留。",
+  "pair_review": "运行目录按建议名称检索未发现同名图片及结构化标注，需补齐并独立核验。",
+  "limitations": [
+    "原作者身份及历史非原作者修订流程待审计。",
+    "此记录不代表整批或最终验收。"
+  ]
+}

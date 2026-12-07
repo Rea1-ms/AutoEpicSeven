@@ -1,0 +1,20 @@
+{
+  "fixture": "fixture_0366",
+  "reviewer": "/root/batch08_reaudit_0366",
+  "author": "/root/author_0366",
+  "previous_reviewers": [
+    "/root/author_0370",
+    "/root/review_0366_scene"
+  ],
+  "reviewed_at_utc": "2026-11-16T18:35:43.0529852Z",
+  "image_sha256": "38c4bee8e9b8cbc618146524371d55f137b1a873b4607b04e63d1bd1a2b5e1dd",
+  "observation_file": "fixture_0366_full_reaudit_observation.json",
+  "observation_sha256": "45bf8d3c51000eba0e6f4a6b331d9bb82a2bb3f83b78faf53dc11f8917314506",
+  "proposal_file": "batches/batch_08/workers/fixture_0366/proposal.json",
+  "proposal_sha256": "69fb9a420f3c82fd59e7a96b81bbd8573668cd3d3d679a30c895fd890229402d",
+  "copied_image_sha256": "38c4bee8e9b8cbc618146524371d55f137b1a873b4607b04e63d1bd1a2b5e1dd",
+  "annotation_sha256": "69fb9a420f3c82fd59e7a96b81bbd8573668cd3d3d679a30c895fd890229402d",
+  "result": "accept",
+  "conclusion": "弹窗、按钮、称谓及对白均有画面依据，未知章节与操作状态未作断言；图片副本和标注分别与原图及稿件校验一致。",
+  "method": "先保存独立图像观察，再读取稿件及既有复核记录。"
+}

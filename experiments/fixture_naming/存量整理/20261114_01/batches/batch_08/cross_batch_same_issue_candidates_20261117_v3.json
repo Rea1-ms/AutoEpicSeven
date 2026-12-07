@@ -1,0 +1,252 @@
+{
+  "created_at_utc": "2026-11-16T20:27:26.699Z",
+  "terms": {
+    "name": "莱梦|莱萝|lai[_-]?meng|lai[_-]?luo|lairuo",
+    "dialogue": "保祐|保护.{0,10}老大",
+    "background": "天体|日食|eclipse",
+    "wave": "战斗波次|3\\/3"
+  },
+  "scope": "第1至7批工作目录中的提案文件文本匹配，不看图；历史稿和现稿均列，需逐图判断",
+  "candidates": [
+    {
+      "fixture": "fixture_0020",
+      "path": "batches/batch_01/workers/fixture_0020/proposal.json",
+      "sha256": "b949577fd92160f6844b979015a486358038fcf1253e53b749d8ed1e7494ea7c",
+      "matched": [
+        "wave"
+      ]
+    },
+    {
+      "fixture": "fixture_0108",
+      "path": "batches/batch_03/workers/fixture_0108/proposal.json",
+      "sha256": "a2a44dfdfd3891c0d6c0f1cbe849c93864dc467dc67f304571dbe020a1a9b918",
+      "matched": [
+        "background"
+      ]
+    },
+    {
+      "fixture": "fixture_0175",
+      "path": "batches/batch_04/workers/fixture_0175/proposal.json",
+      "sha256": "ec2824c9eaa762ec3a9d8298e669be4c66066aa9a795fbb469c001fe56226b77",
+      "matched": [
+        "wave"
+      ]
+    },
+    {
+      "fixture": "fixture_0177",
+      "path": "batches/batch_04/workers/fixture_0177/proposal.json",
+      "sha256": "451de4e680dd9141cfc24ea5440415d7655bf6a21e8a6fc6c67b5ce33034bc80",
+      "matched": [
+        "wave"
+      ]
+    },
+    {
+      "fixture": "fixture_0179",
+      "path": "batches/batch_04/workers/fixture_0179/proposal.json",
+      "sha256": "16d8cfb9e5ada2597798cd17d90f4d49754e0e8cef935c2fdf64de5cb14c84af",
+      "matched": [
+        "wave"
+      ]
+    },
+    {
+      "fixture": "fixture_0180",
+      "path": "batches/batch_04/workers/fixture_0180/proposal.json",
+      "sha256": "4b8d37eec528b131b2788a1af65b68b00476573c5b9833dcae53728287789a47",
+      "matched": [
+        "wave"
+      ]
+    },
+    {
+      "fixture": "fixture_0185",
+      "path": "batches/batch_04/workers/fixture_0185/proposal.json",
+      "sha256": "b196733456df76c51bd1b3c717f6e2164cc167401574e6dbdd7bbba43d1afa98",
+      "matched": [
+        "wave"
+      ]
+    },
+    {
+      "fixture": "fixture_0186",
+      "path": "batches/batch_04/workers/fixture_0186/proposal.json",
+      "sha256": "902e105dbb9c6304887685d4206226ae5693f689103594428355e57070a9fb75",
+      "matched": [
+        "wave"
+      ]
+    },
+    {
+      "fixture": "fixture_0187",
+      "path": "batches/batch_04/workers/fixture_0187/proposal.json",
+      "sha256": "f26a12abf4c7998c306825711ac0e84350240c09bab51c3884b430e1d139248a",
+      "matched": [
+        "wave"
+      ]
+    },
+    {
+      "fixture": "fixture_0188",
+      "path": "batches/batch_04/workers/fixture_0188/proposal.json",
+      "sha256": "6b8f69d1fccac62f33a0f6a4ba42ad7856eceec71a4a8ad9057f1fb8083bbe65",
+      "matched": [
+        "wave"
+      ]
+    },
+    {
+      "fixture": "fixture_0189",
+      "path": "batches/batch_04/workers/fixture_0189/proposal.json",
+      "sha256": "d2bd3f589b4a15c1bb2c3902e31a29777c8ff752ae6a4588f17a6af2778a2bff",
+      "matched": [
+        "wave"
+      ]
+    },
+    {
+      "fixture": "fixture_0194",
+      "path": "batches/batch_04/workers/fixture_0194/proposal.json",
+      "sha256": "e653c35f882acd67844950589c8e27399387337e3ffbad84f2b32b6450e34aeb",
+      "matched": [
+        "wave"
+      ]
+    },
+    {
+      "fixture": "fixture_0208",
+      "path": "batches/batch_05/workers/fixture_0208/proposal.json",
+      "sha256": "dc4ddf3a6331bcc378970a0d8a7e9d969e55d95b6cd97ac27c6c1c166fa30fae",
+      "matched": [
+        "wave"
+      ]
+    },
+    {
+      "fixture": "fixture_0209",
+      "path": "batches/batch_05/workers/fixture_0209/proposal.json",
+      "sha256": "bccafe5d77e56a5a3b08a70adb5317533123e4c3ced73dcfdf4c12b0ba709465",
+      "matched": [
+        "wave"
+      ]
+    },
+    {
+      "fixture": "fixture_0213",
+      "path": "batches/batch_05/workers/fixture_0213/proposal.json",
+      "sha256": "32dba16fc9770e2a9981367e3329f3fc8b369ccf2712ce91d37435ddafcfa7bb",
+      "matched": [
+        "wave"
+      ]
+    },
+    {
+      "fixture": "fixture_0281",
+      "path": "batches/batch_06/workers/fixture_0281/proposal.json",
+      "sha256": "4030a7c58fa2564622f7575488a4c12ac397cdedabc949785ac99d68e69fdcb4",
+      "matched": [
+        "wave"
+      ]
+    },
+    {
+      "fixture": "fixture_0282",
+      "path": "batches/batch_06/workers/fixture_0282/proposal.json",
+      "sha256": "7035582a8687d0ebaf7f4e485b7ed0f457b3578b459c18ac962577d801fac025",
+      "matched": [
+        "wave"
+      ]
+    },
+    {
+      "fixture": "fixture_0284",
+      "path": "batches/batch_06/workers/fixture_0284/proposal.json",
+      "sha256": "e2657c6a245149bea9e69eed733029cffec24439d227ce18e3c6a6a047370c76",
+      "matched": [
+        "wave"
+      ]
+    },
+    {
+      "fixture": "fixture_0290",
+      "path": "batches/batch_06/workers/fixture_0290/proposal.json",
+      "sha256": "6ad80e371c6ce873f8dba947761eb95878afb76750ce583f7454d5e91d0455aa",
+      "matched": [
+        "background"
+      ]
+    },
+    {
+      "fixture": "fixture_0293",
+      "path": "batches/batch_06/workers/fixture_0293/proposal.json",
+      "sha256": "3b00fa675d01d19c34378bd3a7f69939ea797db0986e437a4e062404b89768ae",
+      "matched": [
+        "wave"
+      ]
+    },
+    {
+      "fixture": "fixture_0299",
+      "path": "batches/batch_06/workers/fixture_0299/proposal.json",
+      "sha256": "eb77d152a016891e09ddefdd88e720ce9865a7cf0e9d0a824e517313fab731ee",
+      "matched": [
+        "background"
+      ]
+    },
+    {
+      "fixture": "fixture_0305",
+      "path": "batches/batch_07/workers/fixture_0305/proposal.json",
+      "sha256": "47dac8332b400fd0c3a748c97c86a0e37e2caf812a0e39b6757f8c1f4a385d34",
+      "matched": [
+        "background"
+      ]
+    },
+    {
+      "fixture": "fixture_0341",
+      "path": "batches/batch_07/workers/fixture_0341/proposal.json",
+      "sha256": "9d5b3e3eff45a9bfa83a7fafc521d1f22274ad73dac0a1043b8b8b44c558a604",
+      "matched": [
+        "name"
+      ]
+    },
+    {
+      "fixture": "fixture_0341",
+      "path": "batches/batch_07/workers/fixture_0341/proposal_revision_01.json",
+      "sha256": "1e2181cd9e867b8020185eae313c96ec315cbef0297ca263e775b7c39ea63897",
+      "matched": [
+        "name"
+      ]
+    },
+    {
+      "fixture": "fixture_0343",
+      "path": "batches/batch_07/workers/fixture_0343/proposal.json",
+      "sha256": "d8e3db27fe7375e5cff005e900ed5c9138f20d44e4b37878e84ac6f48668ff22",
+      "matched": [
+        "name"
+      ]
+    },
+    {
+      "fixture": "fixture_0344",
+      "path": "batches/batch_07/workers/fixture_0344/proposal.json",
+      "sha256": "2b81852d91855d574479d1856a56feb131745c5409838b44ddee57f606c1f7cf",
+      "matched": [
+        "name"
+      ]
+    },
+    {
+      "fixture": "fixture_0345",
+      "path": "batches/batch_07/workers/fixture_0345/proposal.json",
+      "sha256": "07ebac77cdcf4141c0397f25c27b3179d633bed500bec4809ba5b246af1903f0",
+      "matched": [
+        "name"
+      ]
+    },
+    {
+      "fixture": "fixture_0345",
+      "path": "batches/batch_07/workers/fixture_0345/proposal_revision_01.json",
+      "sha256": "b5585eb5ad1678ef1b00742a9254db7d2eb4a7e462c784ca33d6d2bad9e27b2d",
+      "matched": [
+        "name"
+      ]
+    },
+    {
+      "fixture": "fixture_0346",
+      "path": "batches/batch_07/workers/fixture_0346/proposal.json",
+      "sha256": "c5d4434784c2fd8601fa816a384bb0de402f4c131f65ec51ecad40a90f9d8de4",
+      "matched": [
+        "name"
+      ]
+    },
+    {
+      "fixture": "fixture_0347",
+      "path": "batches/batch_07/workers/fixture_0347/proposal.json",
+      "sha256": "e8fa5933ca3c8d2c76ff2967517a94db2ac7a00d3abb2d8d16e83bbc2ea605a8",
+      "matched": [
+        "name"
+      ]
+    }
+  ]
+}

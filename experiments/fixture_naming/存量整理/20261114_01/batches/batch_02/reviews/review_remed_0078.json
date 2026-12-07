@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0078",
+  "reviewer_agent": "/root/batch_02_remed_rev_0078",
+  "reviewer": "/root/batch_02_remed_rev_0078",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T02:00:14Z",
+  "observation_path": "observation_remed_0078.json",
+  "observation_sha256": "2b1755d1ba801b1e07f45ecd022685174f71342bd60c9e389d79db0501095a35",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_02.json",
+  "reviewed_proposal_sha256": "b8556d3b8a9f08214de3308541a2df40b5501e0756ce6ad72a4225f07159a779",
+  "proposal_sha256": "b8556d3b8a9f08214de3308541a2df40b5501e0756ce6ad72a4225f07159a779",
+  "source_image_sha256": "38f4f5308372cc17f18aef0b8390bd4644ae325000ec4580f332955528f0da52",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "已核对 observation_remed_0078.json，其 observation、visible_facts、uncertain 与 Phase 1 盲看记录逐字一致，image_sha256 与 revision_02.json 的 source_image_sha256（38f4f5308372cc17f18aef0b8390bd4644ae325000ec4580f332955528f0da52）一致。",
+    "业务与页面：目标页面为“彗星神殿：外围区域”的事件选择界面，proposed_name 中的 comet_temple_event 与画面业务和页面类型相符。",
+    "文件名关键状态：proposed_name 中的 coin_toss_wind_stronger 准确抓住了“朝标记投掷硬币”与“崖底吹来的风变得更加猛烈”的当前状态特征。",
+    "文件及标注对应：sample_id（fixture_0078）、source_image_sha256 及文件名格式规范均对应无误，但 visible_facts 与 description_zh 中存在超出单图可见事实的描述。"
+  ],
+  "issues": [
+    "[事实边界] visible_facts 第2条称“中央显示岩壁和古老标记场景”，但画面中央仅可见暗色调灰蓝色岩壁/悬崖插画，既未出现可辨识的“古老标记”图案，界面文字也仅提及“标记”而无“古老”二字，属于无依据的细节臆造。",
+    "[事实边界] description_zh 与 visible_facts 中使用“结果文字”“底部仍显示/仍可见两个选项”等表述，隐含了跨帧时序推断（默认此前已展示过同组选项且本页为投掷后的结果态）；仅凭单张静态截图只能确认当前同时展示了该段叙事文本与两个选项卡片。",
+    "[事实边界/不确定项] visible_facts 未提及右上角无标签数值与进度（3、52、80、4/4、13/15），且 uncertain 未涵盖右上角图标含义及前序事件状态不可确认这一点，同时在存在未证实细节的情况下 confidence 设为 0.99 偏高。"
+  ],
+  "suggested_changes": "1. 修改 visible_facts 第2条：删除“古老标记”，改为仅描述可见画面（如“画面中央显示黑色背景上的灰蓝色岩壁/悬崖插画”）。\n2. 修改 description_zh 与 visible_facts 第3、4条：去掉“结果文字”“仍显示”“仍可见”等跨帧推断措辞，改为基于单帧的客观陈述（如“插画下方叙事文本写明‘硬币朝标记飞去。崖底吹来的风变得更加猛烈。’”“底部并排显示‘朝标记投掷硬币。’和‘不投硬币，转身离开。’两个选项卡片”）。\n3. 视需要补充右上角状态栏数值（3、52、80、4/4、13/15）并在 uncertain 中注明其无文字标签及前序投掷状态无法仅凭单图确认；proposed_name 可保持不变。"
+}

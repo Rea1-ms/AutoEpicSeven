@@ -1,0 +1,16 @@
+{
+  "sample_id": "sample_09",
+  "proposed_name": "comet_temple_hero_promotion_no_hero_selected_01.png",
+  "description_zh": "英雄升阶界面显示五名英雄，左侧提示无选择的英雄。",
+  "visible_facts": [
+    "标题为英雄升阶",
+    "列表可见五名英雄",
+    "左侧显示无选择的英雄",
+    "右下角英雄升阶按钮呈灰暗"
+  ],
+  "uncertain": [
+    "灰暗按钮的实际可用性",
+    "未显示的升阶条件"
+  ],
+  "confidence": 0.97
+}

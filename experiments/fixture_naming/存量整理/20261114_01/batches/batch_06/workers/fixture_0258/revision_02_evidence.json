@@ -1,0 +1,14 @@
+{
+  "sample_id": "fixture_0258",
+  "revision_author_agent": "/root",
+  "prior_path": "batches/batch_06/workers/fixture_0258/revision_01.json",
+  "prior_sha256": "e9c0b370fa9011d396197fdb70c003818e5607abc3e31428a8b4c961edadda9a",
+  "revision_path": "batches/batch_06/workers/fixture_0258/revision_02.json",
+  "revision_sha256": "eee535efc16a1301ec07dca571f313fdcdd7b16d9dfc907e9c5a17f6c18a9dba",
+  "prior_content_review_path": "batches/batch_06/reviews/review_root_review_0256_fixture_0258_revision_01.json",
+  "prior_content_review_sha256": "d08452fd981a8a70927a518965f5239f402ea30361827f32599b9917b721ca44",
+  "prior_revision_evidence_path": "batches/batch_06/workers/fixture_0258/revision_01_evidence.json",
+  "prior_revision_evidence_sha256": "f5fc44cf23a571f6a16273bbbccd55e66e0b6e70d9e31686fc8edaa9bf419e34",
+  "change": "仅在建议名称中追加临时两位序号01，其他字段机械核对一致。",
+  "status": "机械等价已核对；历史作者身份和独立互审资格仍待核实，旧复核没有审过新哈希。"
+}

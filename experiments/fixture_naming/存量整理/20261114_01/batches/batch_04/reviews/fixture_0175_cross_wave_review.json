@@ -1,0 +1,19 @@
+{
+  "fixture": "fixture_0175",
+  "reviewer": "/root/cross_issue_0175",
+  "reviewed_at_utc": "2026-11-16T21:07:41.3500410Z",
+  "image_sha256": "5aec204de17b58efd49655b9be2f34c303981fd348c31918338bcd2302733343",
+  "observation_file": "fixture_0175_cross_wave_observation.json",
+  "observation_sha256": "f76ea0d0f9ee0c045fc9077c332e1e03bb465ee107e5e2370adc7c1b32cb6bc5",
+  "proposal_file": "batches/batch_04/workers/fixture_0175/revision_02.json",
+  "proposal_sha256": "8c4e6fc9e8f6794be8a6a67a496453904166c5a8c39afda8b0170f7a8fe4bf38",
+  "author_identity": "原稿未注明；修订稿署名 /root",
+  "existing_reviewers": [
+    "lane_A",
+    "/root/batch04_independent_reconcile"
+  ],
+  "identity_note": "本次执行身份不同于修订署名及上述记录中的复核身份；原稿作者未明确记录。",
+  "result": "accept_for_numeric_scope",
+  "conclusion": "当前稿将顶部 3/3 与 12/18 仅记作计数，未断言波次、进度或具体含义；与可见数字一致。该专项复核不代替当前稿全量互审及批次验收。",
+  "observation_note": "观察首条将标题的彗字误写为慧；当前稿标题为彗星神殿：外围区域，复核时核对原图确认。观察原文件保留。"
+}

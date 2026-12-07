@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0450",
+  "batch_id": "batch_09",
+  "proposed_name": "hunt_dungeon_list_ogre_highlighted_border_01.png",
+  "final_assigned_name": "hunt_dungeon_list_ogre_highlighted_border_01.png",
+  "variant_adjusted": false,
+  "description_zh": "讨伐页面右侧显示可进入的地下城列表，讨伐食人魔卡片带亮色边框，中间讨伐异界卡片显示完成。",
+  "visible_facts": [
+    "页面标题为讨伐",
+    "右侧可进入的地下城列表可见讨伐阿吉玛纳克、讨伐卡戴斯和讨伐食人魔",
+    "讨伐食人魔卡片带亮色边框",
+    "中间讨伐异界卡片显示绿色勾选与完成",
+    "左侧显示可获得的套装和特别奖励"
+  ],
+  "uncertain": [
+    "亮色边框的具体交互状态未由文字说明",
+    "特别奖励图标对应的完整物品名称不可见"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "537b77222025d565b2c8bff3a303cbe0dcb304b14827178f8ca97aa5585847a0",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\shared\\hunt_boss\\MuMu-20261003-175150-414.png",
+    "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\hunt_boss\\azimanak_caides_ogre.png",
+    "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\hunt_boss\\ogre_dimensional_entry.png"
+  ],
+  "current_draft_path": "batches/batch_09/workers/fixture_0450/revision_01.json",
+  "current_draft_sha256": "3d3ae651dfd9ca41b7d69afb5bd111b9fe3b58040705e1ff3ea86354c4c3d1d7"
+}

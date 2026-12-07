@@ -1,0 +1,14 @@
+{
+  "sample_id": "sample_01",
+  "proposed_name": "arena_npc_opponent_challenge_button_visible_01.png",
+  "description_zh": "竞技场NPC对战页面显示三组对手队伍，底部可见挑战按钮。",
+  "visible_facts": [
+    "标题为NPC交战对手，右侧选中NPC对战入口。",
+    "中央列出三组对手及角色头像。",
+    "底部显示挑战按钮。"
+  ],
+  "uncertain": [
+    "无法确认挑战按钮是否已被点击或对战是否开始。"
+  ],
+  "confidence": 0.97
+}

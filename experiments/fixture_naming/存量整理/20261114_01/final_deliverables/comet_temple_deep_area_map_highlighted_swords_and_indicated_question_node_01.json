@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0182",
+  "batch_id": "batch_04",
+  "proposed_name": "comet_temple_deep_area_map_highlighted_swords_and_indicated_question_node_01.png",
+  "final_assigned_name": "comet_temple_deep_area_map_highlighted_swords_and_indicated_question_node_01.png",
+  "variant_adjusted": false,
+  "description_zh": "“彗星神殿：深层区域”节点地图界面，第1列高亮篝火图标节点以黄色虚线连接至第2列高亮双剑图标节点，第2列高亮双剑图标节点再以亮白色虚线连接至第3列顶部带白色倒三角指示符的高亮问号图标节点。",
+  "visible_facts": [
+    "左上角可见返回箭头、标题“彗星神殿：深层区域”及问号帮助图标。",
+    "右上角资源栏可见多组图标与计数，依次显示3、30、261、2/3、15/30及右侧钱袋图标。",
+    "地图主区域由左至右排列4列圆形节点，包含篝火图标、双剑图标、问号图标、天平图标及带双剑的兽首图标节点。",
+    "第1列篝火图标节点与第2列第2个双剑图标节点均呈高亮状态，两者之间由黄色虚线连接。",
+    "第3列顶部问号图标节点呈蓝白高亮状态且上方带有白色倒三角指示符，与第2列高亮双剑图标节点之间由亮白色虚线连接；其余节点与连线呈暗灰状态。",
+    "左下角显示带圆环的数字8，以及“战利品 8”和“英雄 5”两项显示。"
+  ],
+  "uncertain": [
+    "画面未显示一级玩法名称，无法仅凭单帧确认该地图所属的具体玩法模块。",
+    "无法仅凭单帧确定篝火、双剑、问号、天平及带双剑的兽首等节点图标对应的具体玩法含义。",
+    "无法仅凭单帧确定第3列顶部问号图标节点上方白色倒三角指示符及黄、白虚线连线的具体规则含义。",
+    "无法仅凭单帧确定右上角各图标计数及左下角圆环数字8的具体资源或属性名称。"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "6e64a88d5c9afdbaf7c6a3b7a57d48e57b97a642ec10696dbb7c82b28e0aea63",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\map\\MuMu-20260926-200142-567.png"
+  ],
+  "current_draft_path": "batches/batch_04/workers/fixture_0182/revision_04.json",
+  "current_draft_sha256": "8a3aa0543d91974c82d04a3b785374bc74c48435b4cf4a53800cb349bceb25ad"
+}

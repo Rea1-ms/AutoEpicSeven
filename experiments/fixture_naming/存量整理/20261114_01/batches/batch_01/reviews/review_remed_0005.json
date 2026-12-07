@@ -1,0 +1,30 @@
+{
+  "sample_id": "fixture_0005",
+  "reviewer_agent": "/root/batch_01_remed_rev_0005",
+  "reviewer": "/root/batch_01_remed_rev_0005",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T14:24:43Z",
+  "observation_path": "observation_remed_0005.json",
+  "observation_sha256": "8b608f0e44288211a8ce6a32c152fae3a22d55408974b2a4f058cc20795f7575",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_01.json",
+  "reviewed_proposal_sha256": "34e2523c9425375f02fbac526248a2f9d32b198af23b53a5cd3c73d960156ac9",
+  "proposal_sha256": "34e2523c9425375f02fbac526248a2f9d32b198af23b53a5cd3c73d960156ac9",
+  "source_image_sha256": "c289c032cc3aee6fe387d83d42886be0f294ed71d1db5caa4d1d1f943922deae",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "已核对 observation_remed_0005.json 与 Phase 1 盲看记录逐字一致，且与 revision_01.json 的 sample_id（fixture_0005）及 source_image_sha256（c289c032cc3aee6fe387d83d42886be0f294ed71d1db5caa4d1d1f943922deae）一致。",
+    "【业务与页面】背景为简体中文“竞技场”页面，中央覆盖层上方可见变暗的“NPC对战对手”字样，下方可见变暗的“挑战”按钮，右侧可见“竞技场故事”。草案仅笼统提及“竞技场界面”，遗漏了“NPC对战对手”页面及覆盖层遮挡变暗背景这一关键界面结构。",
+    "【文件名关键状态】proposed_name 为 arena_fire_swordsman_05.png，仅按美术元素（火焰剑士）和原始序号（05）命名，未能体现“竞技场 / NPC对战对手页 + 中央无文字Q版动画/插画覆盖层”的核心页面与UI状态。",
+    "【事实边界】description_zh 将画面中央的带边框黑底Q版角色火焰覆盖层描述为“战斗立绘”，与可见事实不符（并非战斗场景，也非角色立绘，而是覆盖在竞技场页面上的Q版角色矩形演出/弹窗框）；visible_facts 过于简略且遗漏关键UI文本与无按钮/无文字覆盖层特征；uncertain 未记录中央覆盖层确切触发时机/业务含义及被遮挡背景信息的不确定性。",
+    "【文件及标注对应】元数据校验（sample_id、source_image_sha256）无误，但文件名与中文描述未能准确对应截图的实际UI层级与页面状态。"
+  ],
+  "issues": [
+    "proposed_name（arena_fire_swordsman_05.png）未体现页面与关键UI状态，且包含无意义的源序号后缀 _05，以美术外貌替代测试夹具所需的页面/状态命名。",
+    "description_zh 中的“战斗立绘”属于错误归类/越界推断，画面实为竞技场“NPC对战对手”页面上弹出的黑底细边框Q版角色火焰矩形覆盖层（框内无文字或按钮）。",
+    "visible_facts 遗漏关键可见UI元素：未记录“竞技场”、“NPC对战对手”、“挑战”、“2026-4赛季”、“对战通行券”、“竞技场故事”等文字，也未说明中央是一个遮挡变暗背景且无文字/控件的矩形覆盖层。",
+    "uncertain 缺少对中央覆盖层确切业务含义/触发时机（无文字说明）以及被遮挡区域内容无法确认的边界声明。"
+  ],
+  "suggested_changes": "1. 修改 proposed_name：去除无意义序号 _05 与纯美术描述 fire_swordsman，改为体现竞技场NPC页与中央覆盖层/过场演出状态的名称（例如 arena_npc_challenge_overlay.png 或 arena_npc_chibi_flame_overlay.png，避免越界推断具体触发逻辑）。\n2. 重写 description_zh：删除“战斗立绘”，准确描述为“竞技场（NPC对战对手）页面上覆盖着一个带浅色细边框的黑底矩形动画/插画框，框内为白发持剑Q版角色与底部火焰特效（无文字与按钮），后方竞技场界面变暗且下方可见‘挑战’按钮”。\n3. 补全 visible_facts：补充“竞技场”标题、顶部资源栏、中央无文字/无按钮的带边框矩形覆盖层、上方露出的“NPC对战对手”、下方变暗的“挑战”按钮，以及左右侧可见的赛季与导航文字。\n4. 完善 uncertain：补充“中央Q版火焰覆盖层的确切业务触发时机与含义因框内无文字无法仅凭静态图确认”以及“被覆盖层遮挡的NPC列表、完整赛季时间、段位及排名数值无法确认”。"
+}

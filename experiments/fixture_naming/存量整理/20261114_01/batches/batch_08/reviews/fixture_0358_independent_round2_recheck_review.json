@@ -1,0 +1,35 @@
+{
+  "sample_id": "fixture_0358",
+  "reviewer_agent": "/root/batch08_0358_independent_recheck",
+  "author": "/root/author_0358",
+  "revision_authors": [],
+  "prior_reviewers": [
+    "/root/author_0357"
+  ],
+  "round2_reviewer": "/root/batch08_round2_07",
+  "observation_path": "batches/batch_08/reviews/fixture_0358_independent_round2_recheck_observation.json",
+  "observation_sha256": "39b3e7ae15f8c69bbe424099534252456f00fd43bb4c169aa9ba71731a720c89",
+  "image_path": "inputs/fixture_0358.png",
+  "image_sha256": "4f96b43d016b49fd5de3caf262ba60143afa29fde3a4fd5025b332fdc37e776d",
+  "freeze_path": "batches/batch_08/freeze_after_0355_revision_20261117.json",
+  "freeze_sha256": "cdeeaa43d21cb254640d3bbfeffc284bc58ad1e3332fa5cb4503c0094dcb9467",
+  "plan_path": "batches/batch_08/spotcheck_plan_after_0355_revision_20261117.json",
+  "plan_sha256": "334312eefb4afb31ea7bb028a4ab0b11af495a3bb7af24ea3164e268a14a9bdd",
+  "proposal_path": "batches/batch_08/workers/fixture_0358/proposal.json",
+  "proposal_sha256": "00e6c1799c771e974bea16dff5467729a11e861195338c5702a0cd7d7f93f883",
+  "annotation_path": "batches/batch_08/workers/fixture_0358/story_chapter2_rensheng_jiushi_yichang_haodu_watch_20_of_37_01.json",
+  "annotation_sha256": "00e6c1799c771e974bea16dff5467729a11e861195338c5702a0cd7d7f93f883",
+  "copy_image_path": "batches/batch_08/workers/fixture_0358/story_chapter2_rensheng_jiushi_yichang_haodu_watch_20_of_37_01.png",
+  "copy_image_sha256": "4f96b43d016b49fd5de3caf262ba60143afa29fde3a4fd5025b332fdc37e776d",
+  "prior_round2_review_path": "batches/batch_08/spotchecks/fixture_0358_round2_07_review.json",
+  "prior_round2_review_sha256": "947e64d6d38350d8ecfd7846bf3c693273ea73f62f63fcb8c69f75ad2ba15fc4",
+  "decision": "accepted",
+  "checks": {
+    "page_and_subject": "观看故事、第2章与高亮故事标题均可见",
+    "name_and_state": "名称对应章节、标题、观看按钮及20/37",
+    "fact_boundary": "奖励、锁标记和顶部提示与画面一致，未推断资源含义或后续结果",
+    "file_correspondence": "图片、提案和同名副本的校验值与冻结记录一致",
+    "observation_correction": "本次读稿前独立观察识别为家族领链，与此前修正副本一致；此前初版误记为家族项链"
+  },
+  "note": "本次先保存独立观察，再读取冻结记录、稿件及既有抽查；保留此前两版观察及复核，不替代原定抽查者。"
+}

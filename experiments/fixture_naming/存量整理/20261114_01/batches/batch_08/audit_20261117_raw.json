@@ -1,0 +1,2833 @@
+{
+  "created_at_utc": "2026-11-16T16:34:07.674Z",
+  "basis": "checkpoints/2026-11-16T16-31-29-795Z/evidence_report.json",
+  "scope": "batch_08; no source names or business code",
+  "samples": [
+    {
+      "id": "fixture_0351",
+      "state": "pending_batch_acceptance",
+      "errors": [],
+      "author": "/root/author_0351",
+      "authorship_complete": true,
+      "revision_authors": [],
+      "image_sha256": "e06f18d63dfa61174f5e67b5e410625402032a47a5dfc175509662726f212b6b",
+      "current_sha256": "ec411dc0bb72816ffb14915709db1c782651c98650d7a245c48753259308d431",
+      "current_format": {
+        "bom": false,
+        "cr": false,
+        "one_final_lf": true
+      },
+      "reported_image_hashes": [
+        [
+          "source_image_sha256",
+          "e06f18d63dfa61174f5e67b5e410625402032a47a5dfc175509662726f212b6b"
+        ]
+      ],
+      "copies": [],
+      "current_name": "story_episode_6_skip_confirmation_01.png",
+      "matching_annotations": [],
+      "reviews": [
+        {
+          "path": "batches/batch_08/reviews/fixture_0351_by_author_0355_review.json",
+          "reviewer": "/root/author_0355",
+          "problems": [],
+          "review_sha256": "c5637cd7750d5d682a37835eb8fccbb146f6db546d8de8d894418988fa84f2ef",
+          "image_sha256": "e06f18d63dfa61174f5e67b5e410625402032a47a5dfc175509662726f212b6b",
+          "image_matches": true,
+          "observation_sha256": "bd8316ade344166a416824ca452de6bdad28aa8fd4d79bc1b5aa750d9c7ff104",
+          "observation_match": true,
+          "proposal_sha256": "ec411dc0bb72816ffb14915709db1c782651c98650d7a245c48753259308d431",
+          "proposal_current": true,
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixture_0352",
+      "state": "pending_batch_acceptance",
+      "errors": [],
+      "author": "/root/author_0352",
+      "authorship_complete": true,
+      "revision_authors": [],
+      "image_sha256": "4cfdfb9f38321820ef55d59ecf336759a0bd1ac7c715ee57cde95d6a1029c29c",
+      "current_sha256": "b166ed91a7cbb0a1f63580536995eb8c193e27508344f40a37a06215823e4cf3",
+      "current_format": {
+        "bom": false,
+        "cr": false,
+        "one_final_lf": true
+      },
+      "reported_image_hashes": [
+        [
+          "source_image_sha256",
+          "4cfdfb9f38321820ef55d59ecf336759a0bd1ac7c715ee57cde95d6a1029c29c"
+        ]
+      ],
+      "copies": [],
+      "current_name": "story_view_chapter2_suspicious_cards_watch_20_of_57_01.png",
+      "matching_annotations": [],
+      "reviews": [
+        {
+          "path": "batches/batch_08/reviews/fixture_0352_by_author_0351_review.json",
+          "reviewer": "/root/author_0351",
+          "problems": [],
+          "review_sha256": "63f567d25718236eebf5204fe025c616dc0c829b4feb9fc3e7ce0dca4220fa15",
+          "image_sha256": "4cfdfb9f38321820ef55d59ecf336759a0bd1ac7c715ee57cde95d6a1029c29c",
+          "image_matches": true,
+          "observation_sha256": "66d91398870e205e39a60a28988dc79578df7c4c71b012969e65781ed27aa88d",
+          "observation_match": true,
+          "proposal_sha256": "b166ed91a7cbb0a1f63580536995eb8c193e27508344f40a37a06215823e4cf3",
+          "proposal_current": true,
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixture_0353",
+      "state": "mechanical_repair_needed",
+      "errors": [
+        "proposal_source_hash_mismatch"
+      ],
+      "author": "/root/author_0353",
+      "authorship_complete": true,
+      "revision_authors": [],
+      "image_sha256": "e69eca00551eeed2693358c47ebe3ee5920548aa12746936283fcaca5ad4703c",
+      "current_sha256": "b5b7bb16a0d2c197349aaf1f4356b4e8edea9246b5ff10099ec5e79707eb8130",
+      "current_format": {
+        "bom": false,
+        "cr": false,
+        "one_final_lf": true
+      },
+      "reported_image_hashes": [
+        [
+          "source_image_sha256",
+          "e69eca00551eeed2693358c47eb3eee5920548aa12746936283fcaca5ad4703c"
+        ]
+      ],
+      "copies": [],
+      "current_name": "unknown_screen_red_curtain_parted_center_01.png",
+      "matching_annotations": [],
+      "reviews": [
+        {
+          "path": "batches/batch_08/reviews/fixture_0353_by_author_0352_review.json",
+          "reviewer": "/root/author_0352",
+          "problems": [],
+          "review_sha256": "a6bfff617d31e9344409c7326728ef4eb0cfb02ffb082dd53e369f1b54335675",
+          "image_sha256": "e69eca00551eeed2693358c47ebe3ee5920548aa12746936283fcaca5ad4703c",
+          "image_matches": true,
+          "observation_sha256": "55fd7413e7a34c16083192dd948880ddd7e6474ac90257b2031856d7558a107d",
+          "observation_match": true,
+          "proposal_sha256": "b5b7bb16a0d2c197349aaf1f4356b4e8edea9246b5ff10099ec5e79707eb8130",
+          "proposal_current": true,
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixture_0354",
+      "state": "mechanical_repair_needed",
+      "errors": [
+        "revision_review_evidence_invalid"
+      ],
+      "author": "/root/author_0354",
+      "authorship_complete": true,
+      "revision_authors": [
+        "/root/author_0354"
+      ],
+      "image_sha256": "41081cf11aa2885b6453b69a37da2b8c14d38257d674064264ee02d5d9b43cfe",
+      "current_sha256": "bb20e2acbb603e9dc64cd3941ee9da40868b32d47e7d95ea48221332b5b80ddf",
+      "current_format": {
+        "bom": false,
+        "cr": false,
+        "one_final_lf": true
+      },
+      "reported_image_hashes": [
+        [
+          "source_image_sha256",
+          "41081cf11aa2885b6453b69a37da2b8c14d38257d674064264ee02d5d9b43cfe"
+        ]
+      ],
+      "copies": [],
+      "current_name": "red_curtain_magnifier_skip_prompt_01.png",
+      "matching_annotations": [],
+      "reviews": [
+        {
+          "path": "batches/batch_08/reviews/fixture_0354_by_author_0353_review.json",
+          "reviewer": "/root/author_0353",
+          "problems": [
+            "not_current_version"
+          ],
+          "review_sha256": "23be1d470dde78e5456cf75de746018acfd750015d0ffdae056f4133131351a9",
+          "image_sha256": "41081cf11aa2885b6453b69a37da2b8c14d38257d674064264ee02d5d9b43cfe",
+          "image_matches": true,
+          "observation_sha256": "94b98eb54cf7e226f42d6e971e98467f65cad3559e1558a73257893d23d5a2cd",
+          "observation_match": true,
+          "proposal_sha256": "756d30b7d68e720cf4a14addc8f7b6d4146e550f396d07ea125db8b7db92ae19",
+          "proposal_current": false,
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          }
+        },
+        {
+          "path": "batches/batch_08/reviews/fixture_0354_by_author_0353_revision_review.json",
+          "reviewer": "/root/author_0353",
+          "problems": [],
+          "review_sha256": "cab19cb0ad5baa4a6a06b992a2030188179c36279498c2f9779d9f730850cd11",
+          "image_sha256": "41081cf11aa2885b6453b69a37da2b8c14d38257d674064264ee02d5d9b43cfe",
+          "image_matches": true,
+          "observation_sha256": "94b98eb54cf7e226f42d6e971e98467f65cad3559e1558a73257893d23d5a2cd",
+          "observation_match": true,
+          "proposal_sha256": "bb20e2acbb603e9dc64cd3941ee9da40868b32d47e7d95ea48221332b5b80ddf",
+          "proposal_current": true,
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixture_0355",
+      "state": "pending_batch_acceptance",
+      "errors": [],
+      "author": "/root/author_0355",
+      "authorship_complete": true,
+      "revision_authors": [],
+      "image_sha256": "0c4d780a673e674d50448af32671f62564ad8b19a883bb15400efb9f8b230133",
+      "current_sha256": "d62771ef85b54a1c8ded94912bfcbb39c671726d08fd871a2d3edaf1db8bb688",
+      "current_format": {
+        "bom": false,
+        "cr": false,
+        "one_final_lf": true
+      },
+      "reported_image_hashes": [
+        [
+          "source_image_sha256",
+          "0c4d780a673e674d50448af32671f62564ad8b19a883bb15400efb9f8b230133"
+        ]
+      ],
+      "copies": [],
+      "current_name": "story_skip_confirmation_dialog_cancel_confirm_01.png",
+      "matching_annotations": [],
+      "reviews": [
+        {
+          "path": "batches/batch_08/reviews/fixture_0355_by_author_0354_review.json",
+          "reviewer": "/root/author_0354",
+          "problems": [],
+          "review_sha256": "064237303f33d47dd3fb2e7247e14f5ba262d4dd74518c1be6397122154bb06a",
+          "image_sha256": "0c4d780a673e674d50448af32671f62564ad8b19a883bb15400efb9f8b230133",
+          "image_matches": true,
+          "observation_sha256": "0672d1b857696590071d37ddc1947cc2f7bf43e9497b7c2016fe335031917fb0",
+          "observation_match": true,
+          "proposal_sha256": "d62771ef85b54a1c8ded94912bfcbb39c671726d08fd871a2d3edaf1db8bb688",
+          "proposal_current": true,
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixture_0356",
+      "state": "pending_batch_acceptance",
+      "errors": [],
+      "author": "/root/author_0356",
+      "authorship_complete": true,
+      "revision_authors": [],
+      "image_sha256": "ebcdaae8f5af301ad599511dc084b12bbf39a5d3ff14cf164d283a4eb9617246",
+      "current_sha256": "7e102fd62bfc9f21953f326e3093600a8e9435fdd4520d7830bffa394996f33e",
+      "current_format": {
+        "bom": false,
+        "cr": false,
+        "one_final_lf": true
+      },
+      "reported_image_hashes": [
+        [
+          "source_image_sha256",
+          "ebcdaae8f5af301ad599511dc084b12bbf39a5d3ff14cf164d283a4eb9617246"
+        ]
+      ],
+      "copies": [],
+      "current_name": "secret_rabbit_warren_story_title_illustration_skip_visible_01.png",
+      "matching_annotations": [],
+      "reviews": [
+        {
+          "path": "batches/batch_08/reviews/fixture_0356_by_author_0360_review.json",
+          "reviewer": "/root/author_0360",
+          "problems": [],
+          "review_sha256": "1ff6d408ffbbf1ce67f1dfd43124b4083f5a80e9c0de557523d57dbec03a3a31",
+          "image_sha256": "ebcdaae8f5af301ad599511dc084b12bbf39a5d3ff14cf164d283a4eb9617246",
+          "image_matches": true,
+          "observation_sha256": "281a62c64e1df9bf97873d44e873111dbc237f389ec196c6a305961ccf05545d",
+          "observation_match": true,
+          "proposal_sha256": "7e102fd62bfc9f21953f326e3093600a8e9435fdd4520d7830bffa394996f33e",
+          "proposal_current": true,
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixture_0357",
+      "state": "pending_batch_acceptance",
+      "errors": [],
+      "author": "/root/author_0357",
+      "authorship_complete": true,
+      "revision_authors": [],
+      "image_sha256": "64f6581bbae6d6bf35e092ff9a0a567ed1818c92c2d598eecb62617319660ac1",
+      "current_sha256": "d6f4d07b558850527e0b7a1d04801bf14b147587d1bab81158f8b3d8d2f3d832",
+      "current_format": {
+        "bom": false,
+        "cr": false,
+        "one_final_lf": true
+      },
+      "reported_image_hashes": [
+        [
+          "source_image_sha256",
+          "64f6581bbae6d6bf35e092ff9a0a567ed1818c92c2d598eecb62617319660ac1"
+        ]
+      ],
+      "copies": [],
+      "current_name": "secret_rabbit_den_story_skip_confirmation_dialog_01.png",
+      "matching_annotations": [],
+      "reviews": [
+        {
+          "path": "batches/batch_08/reviews/fixture_0357_by_author_0356_review.json",
+          "reviewer": "/root/author_0356",
+          "problems": [],
+          "review_sha256": "c14038fea240408ba97646fc75b31c8ffa14be07ef88aa38f9f7468e81827dde",
+          "image_sha256": "64f6581bbae6d6bf35e092ff9a0a567ed1818c92c2d598eecb62617319660ac1",
+          "image_matches": true,
+          "observation_sha256": "d251f6592fdd16023d3d6efbc68f1d363a9f0c0494b3b5eff977ca454739edb3",
+          "observation_match": true,
+          "proposal_sha256": "d6f4d07b558850527e0b7a1d04801bf14b147587d1bab81158f8b3d8d2f3d832",
+          "proposal_current": true,
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixture_0358",
+      "state": "pending_batch_acceptance",
+      "errors": [],
+      "author": "/root/author_0358",
+      "authorship_complete": true,
+      "revision_authors": [],
+      "image_sha256": "4f96b43d016b49fd5de3caf262ba60143afa29fde3a4fd5025b332fdc37e776d",
+      "current_sha256": "00e6c1799c771e974bea16dff5467729a11e861195338c5702a0cd7d7f93f883",
+      "current_format": {
+        "bom": false,
+        "cr": false,
+        "one_final_lf": true
+      },
+      "reported_image_hashes": [
+        [
+          "source_image_sha256",
+          "4f96b43d016b49fd5de3caf262ba60143afa29fde3a4fd5025b332fdc37e776d"
+        ]
+      ],
+      "copies": [],
+      "current_name": "story_chapter2_rensheng_jiushi_yichang_haodu_watch_20_of_37_01.png",
+      "matching_annotations": [],
+      "reviews": [
+        {
+          "path": "batches/batch_08/reviews/fixture_0358_by_author_0357_review.json",
+          "reviewer": "/root/author_0357",
+          "problems": [],
+          "review_sha256": "c8c1e43bb6ca5e2ef388cc62a84337d302080abdf10687f612c4d33563116549",
+          "image_sha256": "4f96b43d016b49fd5de3caf262ba60143afa29fde3a4fd5025b332fdc37e776d",
+          "image_matches": true,
+          "observation_sha256": "6f58e4091fa507c1e7c541eccef77a0dd7f6f44901c060ca7a14e791bc331917",
+          "observation_match": true,
+          "proposal_sha256": "00e6c1799c771e974bea16dff5467729a11e861195338c5702a0cd7d7f93f883",
+          "proposal_current": true,
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixture_0359",
+      "state": "mechanical_repair_needed",
+      "errors": [
+        "proposal_source_hash_mismatch"
+      ],
+      "author": "/root/author_0359",
+      "authorship_complete": true,
+      "revision_authors": [],
+      "image_sha256": "53999782745196b7b3a39cf55d44ea9695765c5ba9033c7bb9833cefbbdd9f6f",
+      "current_sha256": "2d30ac59e2523cd843df12d00e9a5a1e3f3ee4530cf4e5dc9b61e2d43b57a4be",
+      "current_format": {
+        "bom": false,
+        "cr": false,
+        "one_final_lf": true
+      },
+      "reported_image_hashes": [
+        [
+          "source_image_sha256",
+          "53999782745196b7b3a39cf55d44ea9695765c5ba9033c7bb9833cefbdd9f6f"
+        ]
+      ],
+      "copies": [],
+      "current_name": "story_dialogue_bunny_mob_yufine_wager_doubled_01.png",
+      "matching_annotations": [],
+      "reviews": [
+        {
+          "path": "batches/batch_08/reviews/fixture_0359_by_author_0358_review.json",
+          "reviewer": "/root/author_0358",
+          "problems": [],
+          "review_sha256": "59a6741f3f7462cf2e8537ed2f8e1bb1784f0d6f9e5cc0c8d9c78fbe7314e5ea",
+          "image_sha256": "53999782745196b7b3a39cf55d44ea9695765c5ba9033c7bb9833cefbbdd9f6f",
+          "image_matches": true,
+          "observation_sha256": "8b3d54e3adb8bcbac99f8a0f919d149223992935bb38054401b7c6188a203315",
+          "observation_match": true,
+          "proposal_sha256": "2d30ac59e2523cd843df12d00e9a5a1e3f3ee4530cf4e5dc9b61e2d43b57a4be",
+          "proposal_current": true,
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixture_0360",
+      "state": "pending_batch_acceptance",
+      "errors": [],
+      "author": "/root/author_0360",
+      "authorship_complete": true,
+      "revision_authors": [],
+      "image_sha256": "648d48e3a4038fa0773440e6514b0baf597b1ee56d0604c5735d35ccd3b56681",
+      "current_sha256": "4248425096ad341a988968604264e3fa37d86be1845efc6e6769547f0b8e35e5",
+      "current_format": {
+        "bom": false,
+        "cr": false,
+        "one_final_lf": true
+      },
+      "reported_image_hashes": [
+        [
+          "source_image_sha256",
+          "648d48e3a4038fa0773440e6514b0baf597b1ee56d0604c5735d35ccd3b56681"
+        ]
+      ],
+      "copies": [],
+      "current_name": "story_chapter2_unavoidable_battle_selected_prepare_battle_20_62_01.png",
+      "matching_annotations": [],
+      "reviews": [
+        {
+          "path": "batches/batch_08/reviews/fixture_0360_by_author_0359_review.json",
+          "reviewer": "/root/author_0359",
+          "problems": [],
+          "review_sha256": "f5fa48d7ebcd1bc955879b3a54e4f4f1e3ecbdea33e6632725a15709ce9ff8b4",
+          "image_sha256": "648d48e3a4038fa0773440e6514b0baf597b1ee56d0604c5735d35ccd3b56681",
+          "image_matches": true,
+          "observation_sha256": "e436c65f81bece763b103e1e8d4608118666091e026891d0f5575a695ca8f39e",
+          "observation_match": true,
+          "proposal_sha256": "4248425096ad341a988968604264e3fa37d86be1845efc6e6769547f0b8e35e5",
+          "proposal_current": true,
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixture_0361",
+      "state": "pending_batch_acceptance",
+      "errors": [],
+      "author": "/root/author_0361",
+      "authorship_complete": true,
+      "revision_authors": [],
+      "image_sha256": "57f209cc6144f60294a415034bb7eaf70ef773b5d7ac58a05eb0acb259d3abdc",
+      "current_sha256": "0d9e6d273178260674156887a6298497e0c32dda0e7ee561af1a3bbebcbf9b27",
+      "current_format": {
+        "bom": false,
+        "cr": false,
+        "one_final_lf": true
+      },
+      "reported_image_hashes": [
+        [
+          "source_image_sha256",
+          "57f209cc6144f60294a415034bb7eaf70ef773b5d7ac58a05eb0acb259d3abdc"
+        ]
+      ],
+      "copies": [],
+      "current_name": "story_battle_preparation_bunny_dragon_team_one_hero_start_20_of_62_01.png",
+      "matching_annotations": [],
+      "reviews": [
+        {
+          "path": "batches/batch_08/reviews/fixture_0361_by_author_0365_review.json",
+          "reviewer": "/root/author_0365",
+          "problems": [],
+          "review_sha256": "6162a07b2fb188831f03ef52d3a44149ea3b37baa1a0e22f570fa9f703b88640",
+          "image_sha256": "57f209cc6144f60294a415034bb7eaf70ef773b5d7ac58a05eb0acb259d3abdc",
+          "image_matches": true,
+          "observation_sha256": "2b5e6f87a16595d31b6fd66f73b0fb6e88de8a96537956bd57bce3d92d1a1894",
+          "observation_match": true,
+          "proposal_sha256": "0d9e6d273178260674156887a6298497e0c32dda0e7ee561af1a3bbebcbf9b27",
+          "proposal_current": true,
+          "format": {
+            "bom": false,
+            "cr": true,
+            "one_final_lf": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixture_0362",
+      "state": "pending_batch_acceptance",
+      "errors": [],
+      "author": "/root/author_0362",
+      "authorship_complete": true,
+      "revision_authors": [],
+      "image_sha256": "83a9b1ba0467faa111b5242e93df90868d802021d5803c8ad251d21920711ced",
+      "current_sha256": "ca4b38e24ce1be5d1f6ea7ed3882b6faef81ae620eab9ae697260ad264c14fe7",
+      "current_format": {
+        "bom": false,
+        "cr": false,
+        "one_final_lf": true
+      },
+      "reported_image_hashes": [
+        [
+          "source_image_sha256",
+          "83a9b1ba0467faa111b5242e93df90868d802021d5803c8ad251d21920711ced"
+        ]
+      ],
+      "copies": [],
+      "current_name": "scene_red_curtain_narrow_center_gap_01.png",
+      "matching_annotations": [],
+      "reviews": [
+        {
+          "path": "batches/batch_08/reviews/fixture_0362_by_author_0361_review.json",
+          "reviewer": "/root/author_0361",
+          "problems": [],
+          "review_sha256": "e9bc2feeb69f3e81aa7217cad02ad57e69b104464596a02aa1dbbb9887781e5c",
+          "image_sha256": "83a9b1ba0467faa111b5242e93df90868d802021d5803c8ad251d21920711ced",
+          "image_matches": true,
+          "observation_sha256": "8be3970f0a5c3c4e0bdde20443a34783b89dafd93b125ac89382c2d2d4f8ab07",
+          "observation_match": true,
+          "proposal_sha256": "ca4b38e24ce1be5d1f6ea7ed3882b6faef81ae620eab9ae697260ad264c14fe7",
+          "proposal_current": true,
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixture_0363",
+      "state": "pending_batch_acceptance",
+      "errors": [],
+      "author": "/root/author_0363",
+      "authorship_complete": true,
+      "revision_authors": [],
+      "image_sha256": "f7f5ebb13e8434ac64742fcec3045fa33b761d4827aa558162e7bb43a922ed56",
+      "current_sha256": "c24257117763f99d32f185a86b05600c92c4d13a619320c193b69f276b08bddf",
+      "current_format": {
+        "bom": false,
+        "cr": false,
+        "one_final_lf": true
+      },
+      "reported_image_hashes": [
+        [
+          "source_image_sha256",
+          "f7f5ebb13e8434ac64742fcec3045fa33b761d4827aa558162e7bb43a922ed56"
+        ]
+      ],
+      "copies": [],
+      "current_name": "scene_red_gold_frame_magnifier_skip_prompt_01.png",
+      "matching_annotations": [],
+      "reviews": [
+        {
+          "path": "batches/batch_08/reviews/fixture_0363_by_author_0362_review.json",
+          "reviewer": "/root/author_0362",
+          "problems": [],
+          "review_sha256": "c395170157f70c0d976a54abb480124b8374e8dbcbc773a471c382cc462144ab",
+          "image_sha256": "f7f5ebb13e8434ac64742fcec3045fa33b761d4827aa558162e7bb43a922ed56",
+          "image_matches": true,
+          "observation_sha256": "15ed93418c702db1c3244a393b9b3ba14262a9e2f46bff4da4b7f27c50a7e589",
+          "observation_match": true,
+          "proposal_sha256": "c24257117763f99d32f185a86b05600c92c4d13a619320c193b69f276b08bddf",
+          "proposal_current": true,
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixture_0364",
+      "state": "pending_batch_acceptance",
+      "errors": [],
+      "author": "/root/author_0364",
+      "authorship_complete": true,
+      "revision_authors": [],
+      "image_sha256": "79e920b55769fa572c2159c7ff7c74c8e4445e2cc26d7ba63364379031756f29",
+      "current_sha256": "4a628620d285143f66e00fb2d83e80264cb910ed662700cc6de604c4b3374cc6",
+      "current_format": {
+        "bom": false,
+        "cr": false,
+        "one_final_lf": true
+      },
+      "reported_image_hashes": [
+        [
+          "source_image_sha256",
+          "79e920b55769fa572c2159c7ff7c74c8e4445e2cc26d7ba63364379031756f29"
+        ]
+      ],
+      "copies": [],
+      "current_name": "story_skip_confirmation_episode_11_01.png",
+      "matching_annotations": [],
+      "reviews": [
+        {
+          "path": "batches/batch_08/reviews/fixture_0364_by_author_0363_review.json",
+          "reviewer": "/root/author_0363",
+          "problems": [],
+          "review_sha256": "81643d4823342fda4ed39b47604565cea49bd02ec895439a0b23fbb988711df2",
+          "image_sha256": "79e920b55769fa572c2159c7ff7c74c8e4445e2cc26d7ba63364379031756f29",
+          "image_matches": true,
+          "observation_sha256": "f59ccf269208dd11f295483c4064b19a61c6702f3f64134c6f5e36fd51c9c70b",
+          "observation_match": true,
+          "proposal_sha256": "4a628620d285143f66e00fb2d83e80264cb910ed662700cc6de604c4b3374cc6",
+          "proposal_current": true,
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixture_0365",
+      "state": "mechanical_repair_needed",
+      "errors": [
+        "current_text_format_invalid"
+      ],
+      "author": "/root/author_0365",
+      "authorship_complete": true,
+      "revision_authors": [],
+      "image_sha256": "87987c67602e9394282be33c38945e77e3c6f02abef4aad007f73b3b05972aad",
+      "current_sha256": "92dcdf9cb5a2a1c3ec9f2dcd060ee1a1c4b5fd6ff41576422af8870cec666e14",
+      "current_format": {
+        "bom": false,
+        "cr": true,
+        "one_final_lf": true
+      },
+      "reported_image_hashes": [
+        [
+          "source_image_sha256",
+          "87987c67602e9394282be33c38945e77e3c6f02abef4aad007f73b3b05972aad"
+        ]
+      ],
+      "copies": [],
+      "current_name": "unknown_hall_four_characters_skip_visible_01.png",
+      "matching_annotations": [],
+      "reviews": [
+        {
+          "path": "batches/batch_08/reviews/fixture_0365_by_author_0364_review.json",
+          "reviewer": "/root/author_0364",
+          "problems": [],
+          "review_sha256": "2dc2da39aa68ced94b54dd98e9beed70b0a138c0d99ce77d0a8683603b5b27cd",
+          "image_sha256": "87987c67602e9394282be33c38945e77e3c6f02abef4aad007f73b3b05972aad",
+          "image_matches": true,
+          "observation_sha256": "c8a46a83fcec55bacb60bce35c3c262c881cc4e288993656ed07d2252cea0c3c",
+          "observation_match": true,
+          "proposal_sha256": "92dcdf9cb5a2a1c3ec9f2dcd060ee1a1c4b5fd6ff41576422af8870cec666e14",
+          "proposal_current": true,
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixture_0366",
+      "state": "pending_batch_acceptance",
+      "errors": [],
+      "author": "/root/author_0366",
+      "authorship_complete": true,
+      "revision_authors": [],
+      "image_sha256": "38c4bee8e9b8cbc618146524371d55f137b1a873b4607b04e63d1bd1a2b5e1dd",
+      "current_sha256": "69fb9a420f3c82fd59e7a96b81bbd8573668cd3d3d679a30c895fd890229402d",
+      "current_format": {
+        "bom": false,
+        "cr": false,
+        "one_final_lf": true
+      },
+      "reported_image_hashes": [
+        [
+          "source_image_sha256",
+          "38c4bee8e9b8cbc618146524371d55f137b1a873b4607b04e63d1bd1a2b5e1dd"
+        ]
+      ],
+      "copies": [
+        {
+          "path": "story_skip_dialog_mafia_dialogue_01.png",
+          "sha256": "38c4bee8e9b8cbc618146524371d55f137b1a873b4607b04e63d1bd1a2b5e1dd",
+          "matches_input": true
+        }
+      ],
+      "current_name": "story_skip_dialog_mafia_dialogue_01.png",
+      "matching_annotations": [],
+      "reviews": [
+        {
+          "path": "batches/batch_08/reviews/fixture_0366_by_author_0370_review.json",
+          "reviewer": "/root/author_0370",
+          "problems": [],
+          "review_sha256": "91f8d6d8cdca3a54f4ec87f78e0578ce1f95ca471dc438e713a4223c578f9cef",
+          "image_sha256": "38c4bee8e9b8cbc618146524371d55f137b1a873b4607b04e63d1bd1a2b5e1dd",
+          "image_matches": true,
+          "observation_sha256": "7c83d17552db8c51efa55ce78be160dfd59097e3184a6011f176d248aa395c81",
+          "observation_match": true,
+          "proposal_sha256": "69fb9a420f3c82fd59e7a96b81bbd8573668cd3d3d679a30c895fd890229402d",
+          "proposal_current": true,
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixture_0367",
+      "state": "pending_batch_acceptance",
+      "errors": [],
+      "author": "/root/author_0367",
+      "authorship_complete": true,
+      "revision_authors": [],
+      "image_sha256": "bf055eaa33788b13806a9a75d37b43e3f68c563932e067beda1e757ac664bd96",
+      "current_sha256": "6cb3943eb671894d5c28328424acea68e7e4a2307ade17e673fa4e8f65021c75",
+      "current_format": {
+        "bom": false,
+        "cr": false,
+        "one_final_lf": true
+      },
+      "reported_image_hashes": [
+        [
+          "source_image_sha256",
+          "bf055eaa33788b13806a9a75d37b43e3f68c563932e067beda1e757ac664bd96"
+        ]
+      ],
+      "copies": [
+        {
+          "path": "battle_enemy_encounter_unavoidable_battle_wildcard_01.png",
+          "sha256": "bf055eaa33788b13806a9a75d37b43e3f68c563932e067beda1e757ac664bd96",
+          "matches_input": true
+        }
+      ],
+      "current_name": "battle_enemy_encounter_unavoidable_battle_wildcard_01.png",
+      "matching_annotations": [
+        {
+          "path": "battle_enemy_encounter_unavoidable_battle_wildcard_01.json",
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          },
+          "sha256": "6cb3943eb671894d5c28328424acea68e7e4a2307ade17e673fa4e8f65021c75"
+        }
+      ],
+      "reviews": [
+        {
+          "path": "batches/batch_08/reviews/fixture_0367_by_author_0366_review.json",
+          "reviewer": "/root/author_0366",
+          "problems": [],
+          "review_sha256": "0369e9b8efa0116edb8075c5dc6c0ce35bbc6866c4be28797356c1d02e95d322",
+          "image_sha256": "bf055eaa33788b13806a9a75d37b43e3f68c563932e067beda1e757ac664bd96",
+          "image_matches": true,
+          "observation_sha256": "a70580c22bce36ccd91de7951ab08795504bc3da13c02fe01f7a72c3d7873916",
+          "observation_match": true,
+          "proposal_sha256": "6cb3943eb671894d5c28328424acea68e7e4a2307ade17e673fa4e8f65021c75",
+          "proposal_current": true,
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixture_0368",
+      "state": "pending_batch_acceptance",
+      "errors": [],
+      "author": "/root/author_0368",
+      "authorship_complete": true,
+      "revision_authors": [],
+      "image_sha256": "1003935e227006dc2bf81dcd0b5e5a8a759f8912c32ae8db5ffb832f54faaf67",
+      "current_sha256": "3973cd9c02b8ecd03e583038d28b1cf270477fe6d4375c03a3519b185d872b01",
+      "current_format": {
+        "bom": false,
+        "cr": false,
+        "one_final_lf": true
+      },
+      "reported_image_hashes": [
+        [
+          "source_image_sha256",
+          "1003935e227006dc2bf81dcd0b5e5a8a759f8912c32ae8db5ffb832f54faaf67"
+        ]
+      ],
+      "copies": [
+        {
+          "path": "battle_skill_bunny_detective_laimeng_detective_trick_01.png",
+          "sha256": "1003935e227006dc2bf81dcd0b5e5a8a759f8912c32ae8db5ffb832f54faaf67",
+          "matches_input": true
+        }
+      ],
+      "current_name": "battle_skill_bunny_detective_laimeng_detective_trick_01.png",
+      "matching_annotations": [
+        {
+          "path": "battle_skill_bunny_detective_laimeng_detective_trick_01.json",
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          },
+          "sha256": "3973cd9c02b8ecd03e583038d28b1cf270477fe6d4375c03a3519b185d872b01"
+        }
+      ],
+      "reviews": [
+        {
+          "path": "batches/batch_08/reviews/fixture_0368_by_author_0367_review.json",
+          "reviewer": "/root/author_0367",
+          "problems": [],
+          "review_sha256": "fc9348b185a7eb25d8ef3f9e8b3a11617a31cf19466060499fcd11e38ff383c4",
+          "image_sha256": "1003935e227006dc2bf81dcd0b5e5a8a759f8912c32ae8db5ffb832f54faaf67",
+          "image_matches": true,
+          "observation_sha256": "c6228b46dbe98321451a72027322c8c38779bbcb29ca4f4f932832c72ffde1c1",
+          "observation_match": true,
+          "proposal_sha256": "3973cd9c02b8ecd03e583038d28b1cf270477fe6d4375c03a3519b185d872b01",
+          "proposal_current": true,
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixture_0369",
+      "state": "pending_batch_acceptance",
+      "errors": [],
+      "author": "/root/author_0369",
+      "authorship_complete": true,
+      "revision_authors": [],
+      "image_sha256": "c9b14d235a0744e86cab6ab046cfb5af74ac61c9f1c6b8e6aefa6f5535961311",
+      "current_sha256": "509050f1bb83a8c938f94923ff5740282ab13603f7187b96f3081a3d9437c8a6",
+      "current_format": {
+        "bom": false,
+        "cr": false,
+        "one_final_lf": true
+      },
+      "reported_image_hashes": [
+        [
+          "source_image_sha256",
+          "c9b14d235a0744e86cab6ab046cfb5af74ac61c9f1c6b8e6aefa6f5535961311"
+        ]
+      ],
+      "copies": [
+        {
+          "path": "story_dialog_bunny_mafia_yufine_dongduoxicang_01.png",
+          "sha256": "c9b14d235a0744e86cab6ab046cfb5af74ac61c9f1c6b8e6aefa6f5535961311",
+          "matches_input": true
+        }
+      ],
+      "current_name": "story_dialog_bunny_mafia_yufine_dongduoxicang_01.png",
+      "matching_annotations": [
+        {
+          "path": "story_dialog_bunny_mafia_yufine_dongduoxicang_01.json",
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          },
+          "sha256": "509050f1bb83a8c938f94923ff5740282ab13603f7187b96f3081a3d9437c8a6"
+        }
+      ],
+      "reviews": [
+        {
+          "path": "batches/batch_08/reviews/fixture_0369_by_author_0368_review.json",
+          "reviewer": "/root/author_0368",
+          "problems": [],
+          "review_sha256": "d2f66dea56707ea06ed78450af53174e2c0a48ef2e6e5cfb801a601cf050e7d3",
+          "image_sha256": "c9b14d235a0744e86cab6ab046cfb5af74ac61c9f1c6b8e6aefa6f5535961311",
+          "image_matches": true,
+          "observation_sha256": "b9ce3ef1bb9b96e9233533037a3796a4aafed4a237dda6304e0696de939bf5a1",
+          "observation_match": true,
+          "proposal_sha256": "509050f1bb83a8c938f94923ff5740282ab13603f7187b96f3081a3d9437c8a6",
+          "proposal_current": true,
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixture_0370",
+      "state": "pending_batch_acceptance",
+      "errors": [],
+      "author": "/root/author_0370",
+      "authorship_complete": true,
+      "revision_authors": [],
+      "image_sha256": "d4d0378a6854c9fc8fad10a2376dfb8e1f31a83e2869526ba9a40b8a7f4fc198",
+      "current_sha256": "de6b3e4b8233a9eb95ebad0138b19ad1bacb2d40bb35be2265609b7c05ec8af3",
+      "current_format": {
+        "bom": false,
+        "cr": false,
+        "one_final_lf": true
+      },
+      "reported_image_hashes": [
+        [
+          "source_image_sha256",
+          "d4d0378a6854c9fc8fad10a2376dfb8e1f31a83e2869526ba9a40b8a7f4fc198"
+        ]
+      ],
+      "copies": [
+        {
+          "path": "story_skip_confirm_dialog_yufine_dialogue_01.png",
+          "sha256": "d4d0378a6854c9fc8fad10a2376dfb8e1f31a83e2869526ba9a40b8a7f4fc198",
+          "matches_input": true
+        }
+      ],
+      "current_name": "story_skip_confirm_dialog_yufine_dialogue_01.png",
+      "matching_annotations": [
+        {
+          "path": "story_skip_confirm_dialog_yufine_dialogue_01.json",
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          },
+          "sha256": "de6b3e4b8233a9eb95ebad0138b19ad1bacb2d40bb35be2265609b7c05ec8af3"
+        }
+      ],
+      "reviews": [
+        {
+          "path": "batches/batch_08/reviews/fixture_0370_by_author_0369_review.json",
+          "reviewer": "/root/author_0369",
+          "problems": [],
+          "review_sha256": "f5241617b099f11a4247d6215006c6364bc341d89441007fb43602f595042a44",
+          "image_sha256": "d4d0378a6854c9fc8fad10a2376dfb8e1f31a83e2869526ba9a40b8a7f4fc198",
+          "image_matches": true,
+          "observation_sha256": "9cba417c991dc0197700955ec8d859224a75ffdc960cfa682077078467fe8d83",
+          "observation_match": true,
+          "proposal_sha256": "de6b3e4b8233a9eb95ebad0138b19ad1bacb2d40bb35be2265609b7c05ec8af3",
+          "proposal_current": true,
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixture_0371",
+      "state": "pending_batch_acceptance",
+      "errors": [],
+      "author": "/root/author_0371",
+      "authorship_complete": true,
+      "revision_authors": [],
+      "image_sha256": "b9fc33bbf3fe8a6de36498336f25e06895452cf4010db3b4198d88ad2ec032bc",
+      "current_sha256": "384a23e04aa097aa3b68ecb6199c2de407536cfc3b262fbdc1f5640416fd9324",
+      "current_format": {
+        "bom": false,
+        "cr": false,
+        "one_final_lf": true
+      },
+      "reported_image_hashes": [
+        [
+          "source_image_sha256",
+          "b9fc33bbf3fe8a6de36498336f25e06895452cf4010db3b4198d88ad2ec032bc"
+        ]
+      ],
+      "copies": [
+        {
+          "path": "battle_bunny_mafia_yufine_strength_mafia_double_attack_01.png",
+          "sha256": "b9fc33bbf3fe8a6de36498336f25e06895452cf4010db3b4198d88ad2ec032bc",
+          "matches_input": true
+        }
+      ],
+      "current_name": "battle_bunny_mafia_yufine_strength_mafia_double_attack_01.png",
+      "matching_annotations": [
+        {
+          "path": "battle_bunny_mafia_yufine_strength_mafia_double_attack_01.json",
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          },
+          "sha256": "384a23e04aa097aa3b68ecb6199c2de407536cfc3b262fbdc1f5640416fd9324"
+        }
+      ],
+      "reviews": [
+        {
+          "path": "batches/batch_08/reviews/fixture_0371_by_author_0375_review.json",
+          "reviewer": "/root/author_0375",
+          "problems": [],
+          "review_sha256": "6b7574bd8e7e8f53f5f2d8b075fe32a6d4b94fb007461f8221449320b76d4b30",
+          "image_sha256": "b9fc33bbf3fe8a6de36498336f25e06895452cf4010db3b4198d88ad2ec032bc",
+          "image_matches": true,
+          "observation_sha256": "51957eb06590efb0a8c137c00d244df606ce91c5c247837254124d86940413ec",
+          "observation_match": true,
+          "proposal_sha256": "384a23e04aa097aa3b68ecb6199c2de407536cfc3b262fbdc1f5640416fd9324",
+          "proposal_current": true,
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixture_0372",
+      "state": "pending_batch_acceptance",
+      "errors": [],
+      "author": "/root/author_0372",
+      "authorship_complete": true,
+      "revision_authors": [],
+      "image_sha256": "31db1f1b4bbbbe705c94a97848fd79c5c8df55e3d89ad6acb10c4afe01642660",
+      "current_sha256": "c6ada2b31be3c39b05f21b8c1c14a74bbebb8e460140f6455b893508faad6ca2",
+      "current_format": {
+        "bom": false,
+        "cr": false,
+        "one_final_lf": true
+      },
+      "reported_image_hashes": [
+        [
+          "source_image_sha256",
+          "31db1f1b4bbbbe705c94a97848fd79c5c8df55e3d89ad6acb10c4afe01642660"
+        ]
+      ],
+      "copies": [
+        {
+          "path": "battle_bunny_detective_laimeng_hp_8559_vs_bunny_mafia_yufine_01.png",
+          "sha256": "31db1f1b4bbbbe705c94a97848fd79c5c8df55e3d89ad6acb10c4afe01642660",
+          "matches_input": true
+        }
+      ],
+      "current_name": "battle_bunny_detective_laimeng_hp_8559_vs_bunny_mafia_yufine_01.png",
+      "matching_annotations": [
+        {
+          "path": "battle_bunny_detective_laimeng_hp_8559_vs_bunny_mafia_yufine_01.json",
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          },
+          "sha256": "c6ada2b31be3c39b05f21b8c1c14a74bbebb8e460140f6455b893508faad6ca2"
+        }
+      ],
+      "reviews": [
+        {
+          "path": "batches/batch_08/reviews/fixture_0372_by_author_0371_review.json",
+          "reviewer": "/root/author_0371",
+          "problems": [],
+          "review_sha256": "4fa992d0c6464f1b29b634849a209a90defab0915db5b557ead50092ce2d85f5",
+          "image_sha256": "31db1f1b4bbbbe705c94a97848fd79c5c8df55e3d89ad6acb10c4afe01642660",
+          "image_matches": true,
+          "observation_sha256": "3bd5da3feb9ec56558aba54438a92cc1670b7fec6b9b50b83179a21b3caf9f44",
+          "observation_match": true,
+          "proposal_sha256": "c6ada2b31be3c39b05f21b8c1c14a74bbebb8e460140f6455b893508faad6ca2",
+          "proposal_current": true,
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixture_0373",
+      "state": "pending_batch_acceptance",
+      "errors": [],
+      "author": "/root/author_0373",
+      "authorship_complete": true,
+      "revision_authors": [],
+      "image_sha256": "38b090aa03f52f423f576af25c3b524e449c55d05ead9e3eb084d274abaabc3f",
+      "current_sha256": "b2c5ae73dbdb4c2e0b53f51f134952bc241189c6a4d26d5edcca221902fd8d38",
+      "current_format": {
+        "bom": false,
+        "cr": false,
+        "one_final_lf": true
+      },
+      "reported_image_hashes": [
+        [
+          "source_image_sha256",
+          "38b090aa03f52f423f576af25c3b524e449c55d05ead9e3eb084d274abaabc3f"
+        ]
+      ],
+      "copies": [
+        {
+          "path": "battle_skill_laimeng_detective_trick_hp_8559_of_19512_01.png",
+          "sha256": "38b090aa03f52f423f576af25c3b524e449c55d05ead9e3eb084d274abaabc3f",
+          "matches_input": true
+        }
+      ],
+      "current_name": "battle_skill_laimeng_detective_trick_hp_8559_of_19512_01.png",
+      "matching_annotations": [
+        {
+          "path": "battle_skill_laimeng_detective_trick_hp_8559_of_19512_01.json",
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          },
+          "sha256": "b2c5ae73dbdb4c2e0b53f51f134952bc241189c6a4d26d5edcca221902fd8d38"
+        }
+      ],
+      "reviews": [
+        {
+          "path": "batches/batch_08/reviews/fixture_0373_by_author_0372_review.json",
+          "reviewer": "/root/author_0372",
+          "problems": [],
+          "review_sha256": "4465e88d7b18db8f6de48b5642656eb43ab1cb01424fe7794cef9efccb3231ad",
+          "image_sha256": "38b090aa03f52f423f576af25c3b524e449c55d05ead9e3eb084d274abaabc3f",
+          "image_matches": true,
+          "observation_sha256": "55ce0f66a590fe12011882cbae3198fc1d645adde2324b4a86a044d76cda9b37",
+          "observation_match": true,
+          "proposal_sha256": "b2c5ae73dbdb4c2e0b53f51f134952bc241189c6a4d26d5edcca221902fd8d38",
+          "proposal_current": true,
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixture_0374",
+      "state": "pending_batch_acceptance",
+      "errors": [],
+      "author": "/root/author_0374",
+      "authorship_complete": true,
+      "revision_authors": [],
+      "image_sha256": "1dbb42466b590ae3c35ebadaf0ce49bae6263c588f3d46478c5ab7934caa8b96",
+      "current_sha256": "20c39cc7b6c5dfcfa5a10ffcd86c4651019ee96f4ca80213ddb92f8f583fc95a",
+      "current_format": {
+        "bom": false,
+        "cr": false,
+        "one_final_lf": true
+      },
+      "reported_image_hashes": [
+        [
+          "source_image_sha256",
+          "1dbb42466b590ae3c35ebadaf0ce49bae6263c588f3d46478c5ab7934caa8b96"
+        ]
+      ],
+      "copies": [
+        {
+          "path": "story_dialog_shilipai_heishoudang_baoyou_laoda_01.png",
+          "sha256": "1dbb42466b590ae3c35ebadaf0ce49bae6263c588f3d46478c5ab7934caa8b96",
+          "matches_input": true
+        }
+      ],
+      "current_name": "story_dialog_shilipai_heishoudang_baoyou_laoda_01.png",
+      "matching_annotations": [
+        {
+          "path": "story_dialog_shilipai_heishoudang_baoyou_laoda_01.json",
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          },
+          "sha256": "20c39cc7b6c5dfcfa5a10ffcd86c4651019ee96f4ca80213ddb92f8f583fc95a"
+        }
+      ],
+      "reviews": [
+        {
+          "path": "batches/batch_08/reviews/fixture_0374_by_author_0373_review.json",
+          "reviewer": "/root/author_0373",
+          "problems": [],
+          "review_sha256": "70b76de5194fc38620b6c906e78ecda8bbd7fe9407ad194c3cef5ec80e85f5a6",
+          "image_sha256": "1dbb42466b590ae3c35ebadaf0ce49bae6263c588f3d46478c5ab7934caa8b96",
+          "image_matches": true,
+          "observation_sha256": "ec74d4e3441544e0585979089697bed9f32bf8d468836da2383e6eed3550dc1c",
+          "observation_match": true,
+          "proposal_sha256": "20c39cc7b6c5dfcfa5a10ffcd86c4651019ee96f4ca80213ddb92f8f583fc95a",
+          "proposal_current": true,
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixture_0375",
+      "state": "mechanical_repair_needed",
+      "errors": [
+        "revision_evidence_missing_or_ambiguous"
+      ],
+      "author": "/root/author_0375",
+      "authorship_complete": false,
+      "revision_authors": [
+        null
+      ],
+      "image_sha256": "a9c5e8afbf42265afb0826f45d747d0a0caa0bd9235f044067858601a3ff3bf2",
+      "current_sha256": "9892ce4a68ac6166536591a51c94f7689ac9544a699c4ed6c36f7316d90b2c8f",
+      "current_format": {
+        "bom": false,
+        "cr": false,
+        "one_final_lf": true
+      },
+      "reported_image_hashes": [
+        [
+          "source_image_sha256",
+          "a9c5e8afbf42265afb0826f45d747d0a0caa0bd9235f044067858601a3ff3bf2"
+        ]
+      ],
+      "copies": [
+        {
+          "path": "story_skip_dialog_mafia_dialogue_visible_01.png",
+          "sha256": "a9c5e8afbf42265afb0826f45d747d0a0caa0bd9235f044067858601a3ff3bf2",
+          "matches_input": true
+        },
+        {
+          "path": "revision_01\\story_skip_dialog_mafia_dialogue_visible_01.png",
+          "sha256": "a9c5e8afbf42265afb0826f45d747d0a0caa0bd9235f044067858601a3ff3bf2",
+          "matches_input": true
+        }
+      ],
+      "current_name": "story_skip_dialog_mafia_dialogue_visible_01.png",
+      "matching_annotations": [
+        {
+          "path": "story_skip_dialog_mafia_dialogue_visible_01.json",
+          "format": {
+            "bom": false,
+            "cr": true,
+            "one_final_lf": true
+          },
+          "sha256": "99009fc869fc0981a670c32335394e05861d07669f7924ce6678f8890e18a933"
+        },
+        {
+          "path": "revision_01\\story_skip_dialog_mafia_dialogue_visible_01.json",
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          },
+          "sha256": "9892ce4a68ac6166536591a51c94f7689ac9544a699c4ed6c36f7316d90b2c8f"
+        }
+      ],
+      "reviews": [
+        {
+          "path": "batches/batch_08/reviews/fixture_0375_by_author_0374_review.json",
+          "reviewer": "/root/author_0374",
+          "problems": [
+            "author_or_reviser_identity_incomplete"
+          ],
+          "review_sha256": "562ad839f8b4e4a52653c964a99a5d8824dd6e2a183ebeda8efcd6fe4391a228",
+          "image_sha256": "a9c5e8afbf42265afb0826f45d747d0a0caa0bd9235f044067858601a3ff3bf2",
+          "image_matches": true,
+          "observation_sha256": "df4763c7609387fe4e0fca7269a3ac44aacf8bccfe859481e146037c5a0f1855",
+          "observation_match": true,
+          "proposal_sha256": "9892ce4a68ac6166536591a51c94f7689ac9544a699c4ed6c36f7316d90b2c8f",
+          "proposal_current": true,
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixture_0376",
+      "state": "mechanical_repair_needed",
+      "errors": [
+        "revision_evidence_missing_or_ambiguous"
+      ],
+      "author": "/root/author_0376",
+      "authorship_complete": false,
+      "revision_authors": [
+        null
+      ],
+      "image_sha256": "992bf728b62f5e30cab146f54d0a5c35792ab4c045f2f486288c491a60b397a8",
+      "current_sha256": "591bfc5410d3b5f4cb06a36504c459b1a315dc7aba5d02cb8d7013d4327e5fee",
+      "current_format": {
+        "bom": false,
+        "cr": false,
+        "one_final_lf": true
+      },
+      "reported_image_hashes": [
+        [
+          "source_image_sha256",
+          "992bf728b62f5e30cab146f54d0a5c35792ab4c045f2f486288c491a60b397a8"
+        ]
+      ],
+      "copies": [
+        {
+          "path": "battle_scene_laimeng_hp_13722_of_19512_counter_3_of_3_01.png",
+          "sha256": "992bf728b62f5e30cab146f54d0a5c35792ab4c045f2f486288c491a60b397a8",
+          "matches_input": true
+        },
+        {
+          "path": "battle_scene_laimeng_hp_13722_of_19512_wave_3_of_3_01.png",
+          "sha256": "992bf728b62f5e30cab146f54d0a5c35792ab4c045f2f486288c491a60b397a8",
+          "matches_input": true
+        }
+      ],
+      "current_name": "battle_scene_laimeng_hp_13722_of_19512_counter_3_of_3_01.png",
+      "matching_annotations": [
+        {
+          "path": "battle_scene_laimeng_hp_13722_of_19512_counter_3_of_3_01.json",
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          },
+          "sha256": "591bfc5410d3b5f4cb06a36504c459b1a315dc7aba5d02cb8d7013d4327e5fee"
+        }
+      ],
+      "reviews": [
+        {
+          "path": "batches/batch_08/reviews/fixture_0376_by_author_0380_review.json",
+          "reviewer": "/root/author_0380",
+          "problems": [
+            "author_or_reviser_identity_incomplete"
+          ],
+          "review_sha256": "744e6af6de9708d848abdf365efe53b45f345b3f33d0b5abd4103c8b0ce12643",
+          "image_sha256": "992bf728b62f5e30cab146f54d0a5c35792ab4c045f2f486288c491a60b397a8",
+          "image_matches": true,
+          "observation_sha256": "c72f3c01a63587972e0e45f4edf16b9196b5075970d1be344b079009a197c625",
+          "observation_match": true,
+          "proposal_sha256": "591bfc5410d3b5f4cb06a36504c459b1a315dc7aba5d02cb8d7013d4327e5fee",
+          "proposal_current": true,
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixture_0377",
+      "state": "pending_batch_acceptance",
+      "errors": [],
+      "author": "/root/author_0377",
+      "authorship_complete": true,
+      "revision_authors": [],
+      "image_sha256": "7521be1ae5f6f6c3536463653ae1a59a7df20ae7145d490c4141e801705f7775",
+      "current_sha256": "025b1df2bbc397246acdce324cc51022e080ccf24ee21f0ffa64485ea6de0ca0",
+      "current_format": {
+        "bom": false,
+        "cr": false,
+        "one_final_lf": true
+      },
+      "reported_image_hashes": [
+        [
+          "source_image_sha256",
+          "7521be1ae5f6f6c3536463653ae1a59a7df20ae7145d490c4141e801705f7775"
+        ]
+      ],
+      "copies": [
+        {
+          "path": "battle_clear_laimeng_hp_13722_of_19512_counter_3_of_3_01.png",
+          "sha256": "7521be1ae5f6f6c3536463653ae1a59a7df20ae7145d490c4141e801705f7775",
+          "matches_input": true
+        }
+      ],
+      "current_name": "battle_clear_laimeng_hp_13722_of_19512_counter_3_of_3_01.png",
+      "matching_annotations": [
+        {
+          "path": "battle_clear_laimeng_hp_13722_of_19512_counter_3_of_3_01.json",
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          },
+          "sha256": "a699d9e1d6c4710f02adbbb9b862af4ed918eeef168b1680502da34dbdad465e"
+        }
+      ],
+      "reviews": [
+        {
+          "path": "batches/batch_08/reviews/fixture_0377_by_author_0376_review.json",
+          "reviewer": "/root/author_0376",
+          "problems": [],
+          "review_sha256": "10e0dda7c528cde21cd4e151858469b70096a7385559ba48fad40a1fe65bf100",
+          "image_sha256": "7521be1ae5f6f6c3536463653ae1a59a7df20ae7145d490c4141e801705f7775",
+          "image_matches": true,
+          "observation_sha256": "aac8e506f08490af7e08bb9fc0ded0d7ff12168dbd6e98b1f9f46d3e2a5631e9",
+          "observation_match": true,
+          "proposal_sha256": "025b1df2bbc397246acdce324cc51022e080ccf24ee21f0ffa64485ea6de0ca0",
+          "proposal_current": true,
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixture_0378",
+      "state": "pending_batch_acceptance",
+      "errors": [],
+      "author": "/root/author_0378",
+      "authorship_complete": true,
+      "revision_authors": [],
+      "image_sha256": "3aa7dcffe4c81a58e54a2a17869d25ab786d5f1a778a3bb3180f6042f73e5c66",
+      "current_sha256": "682d9d7a9256d040a086e898c3a71ece0a91567e42d1c3d459603ba3f4754c35",
+      "current_format": {
+        "bom": false,
+        "cr": false,
+        "one_final_lf": true
+      },
+      "reported_image_hashes": [
+        [
+          "source_image_sha256",
+          "3aa7dcffe4c81a58e54a2a17869d25ab786d5f1a778a3bb3180f6042f73e5c66"
+        ]
+      ],
+      "copies": [
+        {
+          "path": "story_chapter2_heishoudang_de_mimi_selected_currency_notice_01.png",
+          "sha256": "3aa7dcffe4c81a58e54a2a17869d25ab786d5f1a778a3bb3180f6042f73e5c66",
+          "matches_input": true
+        }
+      ],
+      "current_name": "story_chapter2_heishoudang_de_mimi_selected_currency_notice_01.png",
+      "matching_annotations": [
+        {
+          "path": "story_chapter2_heishoudang_de_mimi_selected_currency_notice_01.json",
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          },
+          "sha256": "682d9d7a9256d040a086e898c3a71ece0a91567e42d1c3d459603ba3f4754c35"
+        }
+      ],
+      "reviews": [
+        {
+          "path": "batches/batch_08/reviews/fixture_0378_by_author_0377_review.json",
+          "reviewer": "/root/author_0377",
+          "problems": [],
+          "review_sha256": "b2317d2a9b58727a21cea29f6d6d244dd015842ecd9c525dc1180b9ebc85d26c",
+          "image_sha256": "3aa7dcffe4c81a58e54a2a17869d25ab786d5f1a778a3bb3180f6042f73e5c66",
+          "image_matches": true,
+          "observation_sha256": "b622600745a801758c4e8249f325938dbee307ababfdcd1b365c20f75e7dee02",
+          "observation_match": true,
+          "proposal_sha256": "682d9d7a9256d040a086e898c3a71ece0a91567e42d1c3d459603ba3f4754c35",
+          "proposal_current": true,
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixture_0379",
+      "state": "pending_batch_acceptance",
+      "errors": [],
+      "author": "/root/author_0379",
+      "authorship_complete": true,
+      "revision_authors": [],
+      "image_sha256": "81d8dd9019aec3dc36d4022ed89b139cb4c1ef083dcfc77a0b3e3e4126bae980",
+      "current_sha256": "89fccc1611c36d1d44d112889f7ad05924fc2ab6ab3ad17bfd0e8d28a1271bcd",
+      "current_format": {
+        "bom": false,
+        "cr": false,
+        "one_final_lf": true
+      },
+      "reported_image_hashes": [
+        [
+          "source_image_sha256",
+          "81d8dd9019aec3dc36d4022ed89b139cb4c1ef083dcfc77a0b3e3e4126bae980"
+        ]
+      ],
+      "copies": [
+        {
+          "path": "unknown_screen_black_background_scroll_clock_icon_01.png",
+          "sha256": "81d8dd9019aec3dc36d4022ed89b139cb4c1ef083dcfc77a0b3e3e4126bae980",
+          "matches_input": true
+        }
+      ],
+      "current_name": "unknown_screen_black_background_scroll_clock_icon_01.png",
+      "matching_annotations": [
+        {
+          "path": "unknown_screen_black_background_scroll_clock_icon_01.json",
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          },
+          "sha256": "7f48380334f526da2fbe5a76601844613a5cd26cd6fe30965d42ff37f0ed57e5"
+        }
+      ],
+      "reviews": [
+        {
+          "path": "batches/batch_08/reviews/fixture_0379_by_author_0378_review.json",
+          "reviewer": "/root/author_0378",
+          "problems": [],
+          "review_sha256": "76b55390c3a61c7539fe2090abc1cd5ba0fb7b5c564ed5e3362648f78cb241fc",
+          "image_sha256": "81d8dd9019aec3dc36d4022ed89b139cb4c1ef083dcfc77a0b3e3e4126bae980",
+          "image_matches": true,
+          "observation_sha256": "5b8fa032a4ed9255fa7e4aca6cd987bca7dc96ba90f48bfdeb36d33092e2c774",
+          "observation_match": true,
+          "proposal_sha256": "89fccc1611c36d1d44d112889f7ad05924fc2ab6ab3ad17bfd0e8d28a1271bcd",
+          "proposal_current": true,
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixture_0380",
+      "state": "current_peer_review_missing",
+      "errors": [],
+      "author": "/root/author_0380",
+      "authorship_complete": true,
+      "revision_authors": [],
+      "image_sha256": "d44d30de80a9edda354fb3a37225e8699a29477c0ec4f2fa35c3663fc079e63c",
+      "current_sha256": "e014fef8fa60ca1a5333cf7d439bc46af9d5b946fbe546ab05aca2b4290543d3",
+      "current_format": {
+        "bom": false,
+        "cr": false,
+        "one_final_lf": true
+      },
+      "reported_image_hashes": [
+        [
+          "source_image_sha256",
+          "d44d30de80a9edda354fb3a37225e8699a29477c0ec4f2fa35c3663fc079e63c"
+        ]
+      ],
+      "copies": [
+        {
+          "path": "unknown_scene_red_curtain_center_slit_01.png",
+          "sha256": "d44d30de80a9edda354fb3a37225e8699a29477c0ec4f2fa35c3663fc079e63c",
+          "matches_input": true
+        }
+      ],
+      "current_name": "unknown_scene_red_curtain_center_slit_01.png",
+      "matching_annotations": [
+        {
+          "path": "unknown_scene_red_curtain_center_slit_01.json",
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          },
+          "sha256": "e014fef8fa60ca1a5333cf7d439bc46af9d5b946fbe546ab05aca2b4290543d3"
+        }
+      ],
+      "reviews": [
+        {
+          "path": "batches/batch_08/reviews/fixture_0380_by_author_0379_review.json",
+          "reviewer": "/root/author_0379",
+          "problems": [
+            "independent_observation_missing"
+          ],
+          "review_sha256": "0b1d3a4950ff83f3e5ed1fcaf32a906c71dd477fe73f6f1907c01a90b74cda90",
+          "image_sha256": "d44d30de80a9edda354fb3a37225e8699a29477c0ec4f2fa35c3663fc079e63c",
+          "image_matches": true,
+          "observation_sha256": "b74af846d3f5a337a5c1d1e99f4cbcd34ef173fda12bed34b324db4513b77f89",
+          "observation_match": true,
+          "proposal_sha256": "e014fef8fa60ca1a5333cf7d439bc46af9d5b946fbe546ab05aca2b4290543d3",
+          "proposal_current": true,
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixture_0381",
+      "state": "current_peer_review_missing",
+      "errors": [],
+      "author": "/root/author_0381",
+      "authorship_complete": true,
+      "revision_authors": [],
+      "image_sha256": "a1272e74832bf8faeb792f283b1e6c6699526d2e563255199059a6bd3ac737e2",
+      "current_sha256": "7141f4d9e7dabd8644f517823087f9c5e2c13df47f03e0a234453f8ee84d7341",
+      "current_format": {
+        "bom": false,
+        "cr": false,
+        "one_final_lf": true
+      },
+      "reported_image_hashes": [
+        [
+          "source_image_sha256",
+          "a1272e74832bf8faeb792f283b1e6c6699526d2e563255199059a6bd3ac737e2"
+        ]
+      ],
+      "copies": [
+        {
+          "path": "unknown_scene_red_gold_frame_magnifying_glass_skip_prompt_01.png",
+          "sha256": "a1272e74832bf8faeb792f283b1e6c6699526d2e563255199059a6bd3ac737e2",
+          "matches_input": true
+        }
+      ],
+      "current_name": "unknown_scene_red_gold_frame_magnifying_glass_skip_prompt_01.png",
+      "matching_annotations": [
+        {
+          "path": "unknown_scene_red_gold_frame_magnifying_glass_skip_prompt_01.json",
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          },
+          "sha256": "7141f4d9e7dabd8644f517823087f9c5e2c13df47f03e0a234453f8ee84d7341"
+        }
+      ],
+      "reviews": [
+        {
+          "path": "batches/batch_08/reviews/fixture_0381_by_author_0385_review.json",
+          "reviewer": "/root/author_0385",
+          "problems": [
+            "independent_observation_missing"
+          ],
+          "review_sha256": "72f781c5a9902ad40a4ef5a575804b0cb965ae0ae7ccb8988eae656ab0b8b3aa",
+          "image_sha256": "a1272e74832bf8faeb792f283b1e6c6699526d2e563255199059a6bd3ac737e2",
+          "image_matches": true,
+          "observation_sha256": "1707b99167a2c3346de869a3fd1eb55dde07eae55fc77272a6eff8cb14a8b885",
+          "observation_match": true,
+          "proposal_sha256": "7141f4d9e7dabd8644f517823087f9c5e2c13df47f03e0a234453f8ee84d7341",
+          "proposal_current": true,
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixture_0382",
+      "state": "current_peer_review_missing",
+      "errors": [],
+      "author": "/root/author_0382",
+      "authorship_complete": true,
+      "revision_authors": [
+        "/root/author_0382"
+      ],
+      "image_sha256": "31c37f03592867de3e355d63a730341705b17afb80a361389b0b8ee6eebed8e1",
+      "current_sha256": "7298d0221c5358a6aafd1e75aa0d22f490547f7a232c0d89216e68cebe2714f6",
+      "current_format": {
+        "bom": false,
+        "cr": false,
+        "one_final_lf": true
+      },
+      "reported_image_hashes": [
+        [
+          "source_image_sha256",
+          "31c37f03592867de3e355d63a730341705b17afb80a361389b0b8ee6eebed8e1"
+        ]
+      ],
+      "copies": [
+        {
+          "path": "story_episode_06_hidden_history_title_01.png",
+          "sha256": "31c37f03592867de3e355d63a730341705b17afb80a361389b0b8ee6eebed8e1",
+          "matches_input": true
+        },
+        {
+          "path": "title_card_episode_06_hidden_history_01.png",
+          "sha256": "31c37f03592867de3e355d63a730341705b17afb80a361389b0b8ee6eebed8e1",
+          "matches_input": true
+        }
+      ],
+      "current_name": "title_card_episode_06_hidden_history_01.png",
+      "matching_annotations": [
+        {
+          "path": "title_card_episode_06_hidden_history_01.json",
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          },
+          "sha256": "91b68c96a07ea4c8789d4e350cf0140b5ff1d45961d9a69ae2d8600fd5e76c5b"
+        }
+      ],
+      "reviews": [
+        {
+          "path": "batches/batch_08/reviews/fixture_0382_by_author_0381_review.json",
+          "reviewer": "/root/author_0381",
+          "problems": [
+            "not_current_version",
+            "independent_observation_missing"
+          ],
+          "review_sha256": "cf4241f9ce3da9a921afc58215201d321648030d9cd5ff12e88564ccdf143ea3",
+          "image_sha256": "31c37f03592867de3e355d63a730341705b17afb80a361389b0b8ee6eebed8e1",
+          "image_matches": true,
+          "observation_sha256": "b2009f3aec13132d2ea7c8afe0b375eaf49af51fab196662c22cce0b5e165cab",
+          "observation_match": true,
+          "proposal_sha256": "117aaec474109908b2fc406cec6da948e852a2627b3fc7b320c38970c82765a2",
+          "proposal_current": false,
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          }
+        },
+        {
+          "path": "batches/batch_08/reviews/fixture_0382_by_author_0381_revision_review.json",
+          "reviewer": "/root/author_0381",
+          "problems": [
+            "independent_observation_missing"
+          ],
+          "review_sha256": "76f0c7d28c9481d7ef41caca08654854d091f7c22e1676c1ee4389ca4d6fd942",
+          "image_sha256": "31c37f03592867de3e355d63a730341705b17afb80a361389b0b8ee6eebed8e1",
+          "image_matches": true,
+          "observation_sha256": "b2009f3aec13132d2ea7c8afe0b375eaf49af51fab196662c22cce0b5e165cab",
+          "observation_match": true,
+          "proposal_sha256": "7298d0221c5358a6aafd1e75aa0d22f490547f7a232c0d89216e68cebe2714f6",
+          "proposal_current": true,
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixture_0383",
+      "state": "mechanical_repair_needed",
+      "errors": [
+        "revision_evidence_missing_or_ambiguous"
+      ],
+      "author": "/root/author_0383",
+      "authorship_complete": false,
+      "revision_authors": [
+        null
+      ],
+      "image_sha256": "2bb9f58ee09451204e542d22d1d2fc87992aa83d486708cd591678f8c2439c41",
+      "current_sha256": "256601e7e5697ea7a16043679f9f7a1f118529f203b0038c46cbd1e956b783e3",
+      "current_format": {
+        "bom": false,
+        "cr": false,
+        "one_final_lf": true
+      },
+      "reported_image_hashes": [
+        [
+          "source_image_sha256",
+          "2bb9f58ee09451204e542d22d1d2fc87992aa83d486708cd591678f8c2439c41"
+        ]
+      ],
+      "copies": [
+        {
+          "path": "battle_bunny_maid_cerise_yufine_full_hp_01.png",
+          "sha256": "2bb9f58ee09451204e542d22d1d2fc87992aa83d486708cd591678f8c2439c41",
+          "matches_input": true
+        },
+        {
+          "path": "battle_bunny_maid_saixiliya_yufine_full_hp_01.png",
+          "sha256": "2bb9f58ee09451204e542d22d1d2fc87992aa83d486708cd591678f8c2439c41",
+          "matches_input": true
+        }
+      ],
+      "current_name": "battle_bunny_maid_saixiliya_yufine_full_hp_01.png",
+      "matching_annotations": [
+        {
+          "path": "battle_bunny_maid_saixiliya_yufine_full_hp_01.json",
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          },
+          "sha256": "d4d325c6890752abaeca8608c6b8a1e4b7ff294b930aa81ab118ac1dccc6b309"
+        }
+      ],
+      "reviews": [
+        {
+          "path": "batches/batch_08/reviews/fixture_0383_by_author_0382_review.json",
+          "reviewer": "/root/author_0382",
+          "problems": [
+            "not_current_version",
+            "author_or_reviser_identity_incomplete"
+          ],
+          "review_sha256": "17c41dec082c7e0831b7bfdfb94b57297431c8fca8d2db0e023749c14caba13e",
+          "image_sha256": "2bb9f58ee09451204e542d22d1d2fc87992aa83d486708cd591678f8c2439c41",
+          "image_matches": true,
+          "observation_sha256": "5528a84fbb73d02703e840eb7bac7bc7d21419911c3e9ba1a3895d7d2a7c37d0",
+          "observation_match": true,
+          "proposal_sha256": "10170c44e5142fbc11f44433d25d995663561826383c691e339df10a76a2737b",
+          "proposal_current": false,
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          }
+        },
+        {
+          "path": "batches/batch_08/reviews/fixture_0383_by_author_0382_revision_review.json",
+          "reviewer": "/root/author_0382",
+          "problems": [
+            "author_or_reviser_identity_incomplete"
+          ],
+          "review_sha256": "5023a5ff8b324babfd06d6503ddbe63aae4b17f97483374c1a1a5ef0ece59fad",
+          "image_sha256": "2bb9f58ee09451204e542d22d1d2fc87992aa83d486708cd591678f8c2439c41",
+          "image_matches": true,
+          "observation_sha256": "5528a84fbb73d02703e840eb7bac7bc7d21419911c3e9ba1a3895d7d2a7c37d0",
+          "observation_match": true,
+          "proposal_sha256": "256601e7e5697ea7a16043679f9f7a1f118529f203b0038c46cbd1e956b783e3",
+          "proposal_current": true,
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixture_0384",
+      "state": "pending_batch_acceptance",
+      "errors": [],
+      "author": "/root/author_0384",
+      "authorship_complete": true,
+      "revision_authors": [],
+      "image_sha256": "d2ee0e1914b629236dcc7f163ba5ecef072031544da684f2a874d13e5613f2fd",
+      "current_sha256": "71da290bbcbdc00904179b7e20da787b6aa5af30275ac447a14d59fb42f03d5f",
+      "current_format": {
+        "bom": false,
+        "cr": false,
+        "one_final_lf": true
+      },
+      "reported_image_hashes": [
+        [
+          "source_image_sha256",
+          "d2ee0e1914b629236dcc7f163ba5ecef072031544da684f2a874d13e5613f2fd"
+        ]
+      ],
+      "copies": [
+        {
+          "path": "story_view_chapter4_new_partner_selected_01.png",
+          "sha256": "d2ee0e1914b629236dcc7f163ba5ecef072031544da684f2a874d13e5613f2fd",
+          "matches_input": true
+        }
+      ],
+      "current_name": "story_view_chapter4_new_partner_selected_01.png",
+      "matching_annotations": [
+        {
+          "path": "story_view_chapter4_new_partner_selected_01.json",
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          },
+          "sha256": "71da290bbcbdc00904179b7e20da787b6aa5af30275ac447a14d59fb42f03d5f"
+        }
+      ],
+      "reviews": [
+        {
+          "path": "batches/batch_08/reviews/fixture_0384_by_author_0383_review.json",
+          "reviewer": "/root/author_0383",
+          "problems": [],
+          "review_sha256": "20613bb6ee2a54117c26bf6d12482bdde61aa4c1a22a1bba510c43643a74c3da",
+          "image_sha256": "d2ee0e1914b629236dcc7f163ba5ecef072031544da684f2a874d13e5613f2fd",
+          "image_matches": true,
+          "observation_sha256": "1097ae60746d0db09936ba4b80702ff5d56fa089aabb996d8b4c589796ed39ee",
+          "observation_match": true,
+          "proposal_sha256": "71da290bbcbdc00904179b7e20da787b6aa5af30275ac447a14d59fb42f03d5f",
+          "proposal_current": true,
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixture_0385",
+      "state": "pending_batch_acceptance",
+      "errors": [],
+      "author": "/root/author_0385",
+      "authorship_complete": true,
+      "revision_authors": [],
+      "image_sha256": "1e4385dcffc8c196e983e70f77d3f5ee82bd13e630d533755083b9527e080424",
+      "current_sha256": "e9eb40cce327cda69168501f43879fc4ff15f05058aba4c5d39833fd3c183bfe",
+      "current_format": {
+        "bom": false,
+        "cr": false,
+        "one_final_lf": true
+      },
+      "reported_image_hashes": [
+        [
+          "source_image_sha256",
+          "1e4385dcffc8c196e983e70f77d3f5ee82bd13e630d533755083b9527e080424"
+        ]
+      ],
+      "copies": [
+        {
+          "path": "e7wc_support_tasks_daily_arena_10of10_claim_visible_01.png",
+          "sha256": "1e4385dcffc8c196e983e70f77d3f5ee82bd13e630d533755083b9527e080424",
+          "matches_input": true
+        }
+      ],
+      "current_name": "e7wc_support_tasks_daily_arena_10of10_claim_visible_01.png",
+      "matching_annotations": [
+        {
+          "path": "e7wc_support_tasks_daily_arena_10of10_claim_visible_01.json",
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          },
+          "sha256": "e9eb40cce327cda69168501f43879fc4ff15f05058aba4c5d39833fd3c183bfe"
+        }
+      ],
+      "reviews": [
+        {
+          "path": "batches/batch_08/reviews/fixture_0385_by_author_0384_review.json",
+          "reviewer": "/root/author_0384",
+          "problems": [],
+          "review_sha256": "74471233383488f479464f31ab4460f6c5eb5ba63deb7e0fe44d997d26f4a2dd",
+          "image_sha256": "1e4385dcffc8c196e983e70f77d3f5ee82bd13e630d533755083b9527e080424",
+          "image_matches": true,
+          "observation_sha256": "0a001d308ad77f1f980c5b48ed6402f030a1a31c629f0f801d0237bd67e3e3c4",
+          "observation_match": true,
+          "proposal_sha256": "e9eb40cce327cda69168501f43879fc4ff15f05058aba4c5d39833fd3c183bfe",
+          "proposal_current": true,
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixture_0386",
+      "state": "pending_batch_acceptance",
+      "errors": [],
+      "author": "/root/author_0386",
+      "authorship_complete": true,
+      "revision_authors": [],
+      "image_sha256": "31488c7aacec21bbb380fac86c34b99ab89a75579ff8d5e4f7d462686a12c9aa",
+      "current_sha256": "a36d36833fa352107d9617ba6b1409998e787a130b9c0fa3770299eaf266e761",
+      "current_format": {
+        "bom": false,
+        "cr": false,
+        "one_final_lf": true
+      },
+      "reported_image_hashes": [
+        [
+          "source_image_sha256",
+          "31488c7aacec21bbb380fac86c34b99ab89a75579ff8d5e4f7d462686a12c9aa"
+        ]
+      ],
+      "copies": [
+        {
+          "path": "lobby_main_red_eclipse_activity_indicator_01.png",
+          "sha256": "31488c7aacec21bbb380fac86c34b99ab89a75579ff8d5e4f7d462686a12c9aa",
+          "matches_input": true
+        }
+      ],
+      "current_name": "lobby_main_red_eclipse_activity_indicator_01.png",
+      "matching_annotations": [
+        {
+          "path": "lobby_main_red_eclipse_activity_indicator_01.json",
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          },
+          "sha256": "a36d36833fa352107d9617ba6b1409998e787a130b9c0fa3770299eaf266e761"
+        }
+      ],
+      "reviews": [
+        {
+          "path": "batches/batch_08/reviews/fixture_0386_by_author_0390_review.json",
+          "reviewer": "/root/author_0390",
+          "problems": [],
+          "review_sha256": "865b46077401efbaacbd11e7891baccfe83e96f1c99beb16bd7f8b3952b0eece",
+          "image_sha256": "31488c7aacec21bbb380fac86c34b99ab89a75579ff8d5e4f7d462686a12c9aa",
+          "image_matches": true,
+          "observation_sha256": "48ff75813634dddacfb7532fdf8d80321e33ec021ef3710d635758bfe8028421",
+          "observation_match": true,
+          "proposal_sha256": "a36d36833fa352107d9617ba6b1409998e787a130b9c0fa3770299eaf266e761",
+          "proposal_current": true,
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixture_0387",
+      "state": "pending_batch_acceptance",
+      "errors": [],
+      "author": "/root/author_0387",
+      "authorship_complete": true,
+      "revision_authors": [],
+      "image_sha256": "2cdd814c8c65c82f72bab72e2a93030bdd87a59220f87a4c7f289cd314053dde",
+      "current_sha256": "2ca8202f42e7ec43b0a6a8a9beb4f406590f048b8e3d991483b3801612cb9187",
+      "current_format": {
+        "bom": false,
+        "cr": false,
+        "one_final_lf": true
+      },
+      "reported_image_hashes": [
+        [
+          "source_image_sha256",
+          "2cdd814c8c65c82f72bab72e2a93030bdd87a59220f87a4c7f289cd314053dde"
+        ]
+      ],
+      "copies": [
+        {
+          "path": "lobby_main_activity_shop_badges_free_summon_01.png",
+          "sha256": "2cdd814c8c65c82f72bab72e2a93030bdd87a59220f87a4c7f289cd314053dde",
+          "matches_input": true
+        }
+      ],
+      "current_name": "lobby_main_activity_shop_badges_free_summon_01.png",
+      "matching_annotations": [
+        {
+          "path": "lobby_main_activity_shop_badges_free_summon_01.json",
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          },
+          "sha256": "2ca8202f42e7ec43b0a6a8a9beb4f406590f048b8e3d991483b3801612cb9187"
+        }
+      ],
+      "reviews": [
+        {
+          "path": "batches/batch_08/reviews/fixture_0387_by_author_0386_review.json",
+          "reviewer": "/root/author_0386",
+          "problems": [],
+          "review_sha256": "fa536c6b5c455c0cb7958c1ac557178cc3d9af6bcecc1e927633135b37691adf",
+          "image_sha256": "2cdd814c8c65c82f72bab72e2a93030bdd87a59220f87a4c7f289cd314053dde",
+          "image_matches": true,
+          "observation_sha256": "91059d501f5b94c0015fbeec92c1710a0c598f42181b0824c37d1e0da113d0c6",
+          "observation_match": true,
+          "proposal_sha256": "2ca8202f42e7ec43b0a6a8a9beb4f406590f048b8e3d991483b3801612cb9187",
+          "proposal_current": true,
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixture_0388",
+      "state": "pending_batch_acceptance",
+      "errors": [],
+      "author": "/root/author_0388",
+      "authorship_complete": true,
+      "revision_authors": [],
+      "image_sha256": "0226193c56a57e17a38bdebea22c5c870e29a8cc3c98a2ceb07a2f52b638cb00",
+      "current_sha256": "28da08e5d057c869e6b726e8de593f0d49be9d451b75d03c17c2b30c517847d6",
+      "current_format": {
+        "bom": false,
+        "cr": false,
+        "one_final_lf": true
+      },
+      "reported_image_hashes": [
+        [
+          "source_image_sha256",
+          "0226193c56a57e17a38bdebea22c5c870e29a8cc3c98a2ceb07a2f52b638cb00"
+        ]
+      ],
+      "copies": [
+        {
+          "path": "e7wc_support_missions_daily_arena_0_of_10_weekly_ticket_0_of_1_0_of_3_01.png",
+          "sha256": "0226193c56a57e17a38bdebea22c5c870e29a8cc3c98a2ceb07a2f52b638cb00",
+          "matches_input": true
+        }
+      ],
+      "current_name": "e7wc_support_missions_daily_arena_0_of_10_weekly_ticket_0_of_1_0_of_3_01.png",
+      "matching_annotations": [
+        {
+          "path": "e7wc_support_missions_daily_arena_0_of_10_weekly_ticket_0_of_1_0_of_3_01.json",
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          },
+          "sha256": "28da08e5d057c869e6b726e8de593f0d49be9d451b75d03c17c2b30c517847d6"
+        }
+      ],
+      "reviews": [
+        {
+          "path": "batches/batch_08/reviews/fixture_0388_by_author_0387_review.json",
+          "reviewer": "/root/author_0387",
+          "problems": [],
+          "review_sha256": "e0ea89f02291dafeb83930f2c9ce1949d28c3ee98fa5d040952183d849659b05",
+          "image_sha256": "0226193c56a57e17a38bdebea22c5c870e29a8cc3c98a2ceb07a2f52b638cb00",
+          "image_matches": true,
+          "observation_sha256": "4dd5c1f33aed3ad89e1eeb15c1f2cc20d346f7bbebdbb05631f49f8c9ad8b9bb",
+          "observation_match": true,
+          "proposal_sha256": "28da08e5d057c869e6b726e8de593f0d49be9d451b75d03c17c2b30c517847d6",
+          "proposal_current": true,
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixture_0389",
+      "state": "pending_batch_acceptance",
+      "errors": [],
+      "author": "/root/author_0389",
+      "authorship_complete": true,
+      "revision_authors": [],
+      "image_sha256": "a1ca493797c069a8e6c9cc0913fc10bbb0032a75e9f3438595866ad3c6a26df0",
+      "current_sha256": "a2592f5528762db21be14749eafa1229dd72b56f83a4850beb63262ba762b27d",
+      "current_format": {
+        "bom": false,
+        "cr": false,
+        "one_final_lf": true
+      },
+      "reported_image_hashes": [
+        [
+          "source_image_sha256",
+          "a1ca493797c069a8e6c9cc0913fc10bbb0032a75e9f3438595866ad3c6a26df0"
+        ]
+      ],
+      "copies": [
+        {
+          "path": "event_reward_popup_blue_emblem_500_01.png",
+          "sha256": "a1ca493797c069a8e6c9cc0913fc10bbb0032a75e9f3438595866ad3c6a26df0",
+          "matches_input": true
+        }
+      ],
+      "current_name": "event_reward_popup_blue_emblem_500_01.png",
+      "matching_annotations": [
+        {
+          "path": "event_reward_popup_blue_emblem_500_01.json",
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          },
+          "sha256": "a2592f5528762db21be14749eafa1229dd72b56f83a4850beb63262ba762b27d"
+        }
+      ],
+      "reviews": [
+        {
+          "path": "batches/batch_08/reviews/fixture_0389_by_author_0388_review.json",
+          "reviewer": "/root/author_0388",
+          "problems": [],
+          "review_sha256": "39a595434e02cfb4b2a50ddd02120341937ef1e3fe437e00265122f1409d0e8d",
+          "image_sha256": "a1ca493797c069a8e6c9cc0913fc10bbb0032a75e9f3438595866ad3c6a26df0",
+          "image_matches": true,
+          "observation_sha256": "90a12df6c89f97d5e863b63d0ea5742bbc9b5a1ceeb09413ce55a162326c3890",
+          "observation_match": true,
+          "proposal_sha256": "a2592f5528762db21be14749eafa1229dd72b56f83a4850beb63262ba762b27d",
+          "proposal_current": true,
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixture_0390",
+      "state": "pending_batch_acceptance",
+      "errors": [],
+      "author": "/root/author_0390",
+      "authorship_complete": true,
+      "revision_authors": [],
+      "image_sha256": "8a5f706b707950b3581b7fc1e14e869b308aa57ef6b5bc50abc63cd26bc2f505",
+      "current_sha256": "b480c7fbef995f33b45d972c7bab4eb327c352634a1a19973d4746f8098f44d1",
+      "current_format": {
+        "bom": false,
+        "cr": false,
+        "one_final_lf": true
+      },
+      "reported_image_hashes": [
+        [
+          "source_image_sha256",
+          "8a5f706b707950b3581b7fc1e14e869b308aa57ef6b5bc50abc63cd26bc2f505"
+        ]
+      ],
+      "copies": [
+        {
+          "path": "e7wc_support_tasks_arena_10_of_10_checked_weekly_0_of_3_0_of_5_01.png",
+          "sha256": "8a5f706b707950b3581b7fc1e14e869b308aa57ef6b5bc50abc63cd26bc2f505",
+          "matches_input": true
+        }
+      ],
+      "current_name": "e7wc_support_tasks_arena_10_of_10_checked_weekly_0_of_3_0_of_5_01.png",
+      "matching_annotations": [
+        {
+          "path": "e7wc_support_tasks_arena_10_of_10_checked_weekly_0_of_3_0_of_5_01.json",
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          },
+          "sha256": "b480c7fbef995f33b45d972c7bab4eb327c352634a1a19973d4746f8098f44d1"
+        }
+      ],
+      "reviews": [
+        {
+          "path": "batches/batch_08/reviews/fixture_0390_by_author_0389_review.json",
+          "reviewer": "/root/author_0389",
+          "problems": [],
+          "review_sha256": "4a0b67651fb080bcc73925dd1b937b2cfcb32b99a6e7982a8c9b7f1540b9f4b6",
+          "image_sha256": "8a5f706b707950b3581b7fc1e14e869b308aa57ef6b5bc50abc63cd26bc2f505",
+          "image_matches": true,
+          "observation_sha256": "6e68315e1ff2a199adeb8756e2d2dd79d011260ddf47daad341e8bc4f648ea2f",
+          "observation_match": true,
+          "proposal_sha256": "b480c7fbef995f33b45d972c7bab4eb327c352634a1a19973d4746f8098f44d1",
+          "proposal_current": true,
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixture_0391",
+      "state": "current_peer_review_missing",
+      "errors": [],
+      "author": "/root/author_0391",
+      "authorship_complete": true,
+      "revision_authors": [],
+      "image_sha256": "d90a751b4ad8e679a676e912b073b4ce721eca3babaf66f4a811b69e68862ae2",
+      "current_sha256": "75c0bc3f1db6f344666039905c505ef7c2ecb9dfc0964d57b1335bb9fd49e91e",
+      "current_format": {
+        "bom": false,
+        "cr": false,
+        "one_final_lf": true
+      },
+      "reported_image_hashes": [
+        [
+          "source_image_sha256",
+          "d90a751b4ad8e679a676e912b073b4ce721eca3babaf66f4a811b69e68862ae2"
+        ]
+      ],
+      "copies": [
+        {
+          "path": "e7wc_support_tasks_weekly_ticket_days_zero_01.png",
+          "sha256": "d90a751b4ad8e679a676e912b073b4ce721eca3babaf66f4a811b69e68862ae2",
+          "matches_input": true
+        }
+      ],
+      "current_name": "e7wc_support_tasks_weekly_ticket_days_zero_01.png",
+      "matching_annotations": [
+        {
+          "path": "e7wc_support_tasks_weekly_ticket_days_zero_01.json",
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          },
+          "sha256": "75c0bc3f1db6f344666039905c505ef7c2ecb9dfc0964d57b1335bb9fd49e91e"
+        }
+      ],
+      "reviews": [
+        {
+          "path": "batches/batch_08/reviews/fixture_0391_by_author_0395_review.json",
+          "reviewer": "/root/author_0395",
+          "problems": [
+            "independent_observation_missing"
+          ],
+          "review_sha256": "eea011d8654a373713063bb67e57592fedfb56e06ad070592b055819c2180a35",
+          "image_sha256": "d90a751b4ad8e679a676e912b073b4ce721eca3babaf66f4a811b69e68862ae2",
+          "image_matches": true,
+          "observation_sha256": "6513351f494b21508f6f59c085f1ea9d6ab112c8523e76d1f9b8f5dbb43f8de4",
+          "observation_match": true,
+          "proposal_sha256": "75c0bc3f1db6f344666039905c505ef7c2ecb9dfc0964d57b1335bb9fd49e91e",
+          "proposal_current": true,
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixture_0392",
+      "state": "pending_batch_acceptance",
+      "errors": [],
+      "author": "/root/author_0392",
+      "authorship_complete": true,
+      "revision_authors": [],
+      "image_sha256": "9a876c1ff0268007b16f6ed0ea09c2e3691f1e7d8faf7ac8d275ef6ccf9e1fe3",
+      "current_sha256": "76d0720c4c1d2e72eeb11881727b4d50b324d15972be102d5fc5557b03223d47",
+      "current_format": {
+        "bom": false,
+        "cr": false,
+        "one_final_lf": true
+      },
+      "reported_image_hashes": [
+        [
+          "source_image_sha256",
+          "9a876c1ff0268007b16f6ed0ea09c2e3691f1e7d8faf7ac8d275ef6ccf9e1fe3"
+        ]
+      ],
+      "copies": [
+        {
+          "path": "battle_bandit_leader_lv99_four_heroes_01.png",
+          "sha256": "9a876c1ff0268007b16f6ed0ea09c2e3691f1e7d8faf7ac8d275ef6ccf9e1fe3",
+          "matches_input": true
+        }
+      ],
+      "current_name": "battle_bandit_leader_lv99_four_heroes_01.png",
+      "matching_annotations": [
+        {
+          "path": "battle_bandit_leader_lv99_four_heroes_01.json",
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          },
+          "sha256": "76d0720c4c1d2e72eeb11881727b4d50b324d15972be102d5fc5557b03223d47"
+        }
+      ],
+      "reviews": [
+        {
+          "path": "batches/batch_08/reviews/fixture_0392_by_author_0391_review.json",
+          "reviewer": "/root/author_0391",
+          "problems": [],
+          "review_sha256": "b0f31a0940e5af2664530e7eec33cd91f1e428b8dc864c7f33201a3f02e2bff3",
+          "image_sha256": "9a876c1ff0268007b16f6ed0ea09c2e3691f1e7d8faf7ac8d275ef6ccf9e1fe3",
+          "image_matches": true,
+          "observation_sha256": "78d587e467a18f20640468c37d48a9c19768c74fb45f95ed2255990a285a71b4",
+          "observation_match": true,
+          "proposal_sha256": "76d0720c4c1d2e72eeb11881727b4d50b324d15972be102d5fc5557b03223d47",
+          "proposal_current": true,
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixture_0393",
+      "state": "pending_batch_acceptance",
+      "errors": [],
+      "author": "/root/author_0393",
+      "authorship_complete": true,
+      "revision_authors": [],
+      "image_sha256": "97f1d326fe3f45a675fc0fe7fc85b36b726571b47231ae5ac7caaf8108673897",
+      "current_sha256": "7e355774a168f48b3aea26a5fca722de5849b40b92bc2f6bf86a5f4fea652de8",
+      "current_format": {
+        "bom": false,
+        "cr": false,
+        "one_final_lf": true
+      },
+      "reported_image_hashes": [
+        [
+          "source_image_sha256",
+          "97f1d326fe3f45a675fc0fe7fc85b36b726571b47231ae5ac7caaf8108673897"
+        ]
+      ],
+      "copies": [
+        {
+          "path": "battle_clear_four_characters_01.png",
+          "sha256": "97f1d326fe3f45a675fc0fe7fc85b36b726571b47231ae5ac7caaf8108673897",
+          "matches_input": true
+        }
+      ],
+      "current_name": "battle_clear_four_characters_01.png",
+      "matching_annotations": [
+        {
+          "path": "battle_clear_four_characters_01.json",
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          },
+          "sha256": "7e355774a168f48b3aea26a5fca722de5849b40b92bc2f6bf86a5f4fea652de8"
+        }
+      ],
+      "reviews": [
+        {
+          "path": "batches/batch_08/reviews/fixture_0393_by_author_0392_review.json",
+          "reviewer": "/root/author_0392",
+          "problems": [],
+          "review_sha256": "eb1629ee6c7f853bdfbab118de7dcc729bc2745545bca369e7970d2467feee63",
+          "image_sha256": "97f1d326fe3f45a675fc0fe7fc85b36b726571b47231ae5ac7caaf8108673897",
+          "image_matches": true,
+          "observation_sha256": "8e5c294367226ba4aa96d5883854e07f9e12916df39033e8101fce746ec81e91",
+          "observation_match": true,
+          "proposal_sha256": "7e355774a168f48b3aea26a5fca722de5849b40b92bc2f6bf86a5f4fea652de8",
+          "proposal_current": true,
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixture_0394",
+      "state": "pending_batch_acceptance",
+      "errors": [],
+      "author": "/root/author_0394",
+      "authorship_complete": true,
+      "revision_authors": [],
+      "image_sha256": "5076fd72f136b93ad62fc1d4a2004ae59aa838a5fbf3f85b6e66e16d3f0bab91",
+      "current_sha256": "c2f7cd65260d7aaaa9c0ebe42a5b88aab81585743627223446452118f8d4dedc",
+      "current_format": {
+        "bom": false,
+        "cr": false,
+        "one_final_lf": true
+      },
+      "reported_image_hashes": [
+        [
+          "source_image_sha256",
+          "5076fd72f136b93ad62fc1d4a2004ae59aa838a5fbf3f85b6e66e16d3f0bab91"
+        ]
+      ],
+      "copies": [
+        {
+          "path": "battle_scene_leave_lobby_retry_30_of_330_01.png",
+          "sha256": "5076fd72f136b93ad62fc1d4a2004ae59aa838a5fbf3f85b6e66e16d3f0bab91",
+          "matches_input": true
+        }
+      ],
+      "current_name": "battle_scene_leave_lobby_retry_30_of_330_01.png",
+      "matching_annotations": [
+        {
+          "path": "battle_scene_leave_lobby_retry_30_of_330_01.json",
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          },
+          "sha256": "c2f7cd65260d7aaaa9c0ebe42a5b88aab81585743627223446452118f8d4dedc"
+        }
+      ],
+      "reviews": [
+        {
+          "path": "batches/batch_08/reviews/fixture_0394_by_author_0393_review.json",
+          "reviewer": "/root/author_0393",
+          "problems": [],
+          "review_sha256": "38d1f65e0ac86b7b5c499bf16953d94b65681229c4018e746bf900c246341734",
+          "image_sha256": "5076fd72f136b93ad62fc1d4a2004ae59aa838a5fbf3f85b6e66e16d3f0bab91",
+          "image_matches": true,
+          "observation_sha256": "04a3e2545c458f0655bdf4be32e7131ed5d0711de9366a1c6503675eb4508e2d",
+          "observation_match": true,
+          "proposal_sha256": "c2f7cd65260d7aaaa9c0ebe42a5b88aab81585743627223446452118f8d4dedc",
+          "proposal_current": true,
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixture_0395",
+      "state": "pending_batch_acceptance",
+      "errors": [],
+      "author": "/root/author_0395",
+      "authorship_complete": true,
+      "revision_authors": [],
+      "image_sha256": "9ebf7790375c93f9c863a6bba81723d095199d19dc2aa0c169c5d84da76f43f0",
+      "current_sha256": "fb053f441897bf502829a2d128aa8bb1bd7a9edbd04c50a854ea5902c4095048",
+      "current_format": {
+        "bom": false,
+        "cr": false,
+        "one_final_lf": true
+      },
+      "reported_image_hashes": [
+        [
+          "source_image_sha256",
+          "9ebf7790375c93f9c863a6bba81723d095199d19dc2aa0c169c5d84da76f43f0"
+        ]
+      ],
+      "copies": [
+        {
+          "path": "battle_nuotuosi_scout_mayiti_soul_insufficient_01.png",
+          "sha256": "9ebf7790375c93f9c863a6bba81723d095199d19dc2aa0c169c5d84da76f43f0",
+          "matches_input": true
+        }
+      ],
+      "current_name": "battle_nuotuosi_scout_mayiti_soul_insufficient_01.png",
+      "matching_annotations": [
+        {
+          "path": "battle_nuotuosi_scout_mayiti_soul_insufficient_01.json",
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          },
+          "sha256": "1fd832cc55e2f6cd89a9b6a491ca26ab844e8f1b36a34df4805b7063f846c7fd"
+        }
+      ],
+      "reviews": [
+        {
+          "path": "batches/batch_08/reviews/fixture_0395_by_author_0394_review.json",
+          "reviewer": "/root/author_0394",
+          "problems": [],
+          "review_sha256": "5fed927f876436ffd8065782f01d6d516edd7829e9cec1e39c0b436000457076",
+          "image_sha256": "9ebf7790375c93f9c863a6bba81723d095199d19dc2aa0c169c5d84da76f43f0",
+          "image_matches": true,
+          "observation_sha256": "ec63cb05e5d308526f99b304e937520fe0191890d6c89519028e6e4be3bb7063",
+          "observation_match": true,
+          "proposal_sha256": "fb053f441897bf502829a2d128aa8bb1bd7a9edbd04c50a854ea5902c4095048",
+          "proposal_current": true,
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixture_0396",
+      "state": "pending_batch_acceptance",
+      "errors": [],
+      "author": "/root/author_0396",
+      "authorship_complete": true,
+      "revision_authors": [],
+      "image_sha256": "45d8bb5b362d82ee25bfa63127728a33c963c15c414157f5a7d1db3fa4671f7a",
+      "current_sha256": "c95076ace59052a843fba56141a69f488b9a261ca4e75b48d07bbb9605957920",
+      "current_format": {
+        "bom": false,
+        "cr": false,
+        "one_final_lf": true
+      },
+      "reported_image_hashes": [
+        [
+          "source_image_sha256",
+          "45d8bb5b362d82ee25bfa63127728a33c963c15c414157f5a7d1db3fa4671f7a"
+        ]
+      ],
+      "copies": [
+        {
+          "path": "battle_result_blood_blade_karin_mvp_rewards_01.png",
+          "sha256": "45d8bb5b362d82ee25bfa63127728a33c963c15c414157f5a7d1db3fa4671f7a",
+          "matches_input": true
+        }
+      ],
+      "current_name": "battle_result_blood_blade_karin_mvp_rewards_01.png",
+      "matching_annotations": [
+        {
+          "path": "battle_result_blood_blade_karin_mvp_rewards_01.json",
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          },
+          "sha256": "c95076ace59052a843fba56141a69f488b9a261ca4e75b48d07bbb9605957920"
+        }
+      ],
+      "reviews": [
+        {
+          "path": "batches/batch_08/reviews/fixture_0396_by_author_0400_review.json",
+          "reviewer": "/root/author_0400",
+          "problems": [],
+          "review_sha256": "fa916d65431bfb049b988dd20239ecbb06de7819f218246ee74678a428d6c81a",
+          "image_sha256": "45d8bb5b362d82ee25bfa63127728a33c963c15c414157f5a7d1db3fa4671f7a",
+          "image_matches": true,
+          "observation_sha256": "b632abfa41754e12890ce878c8a45b6eae87fe783d26fd2e95b8ca4fd1886eb2",
+          "observation_match": true,
+          "proposal_sha256": "c95076ace59052a843fba56141a69f488b9a261ca4e75b48d07bbb9605957920",
+          "proposal_current": true,
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixture_0397",
+      "state": "pending_batch_acceptance",
+      "errors": [],
+      "author": "/root/author_0397",
+      "authorship_complete": true,
+      "revision_authors": [],
+      "image_sha256": "a7d9caac0e52ce5d233aa30169c379dd5e8d7a94b7af6c3fffbd70624e919f00",
+      "current_sha256": "1333a5f8d04780cf0939072fc23163b6a49137d4c955027f8eed3933afca3a87",
+      "current_format": {
+        "bom": false,
+        "cr": false,
+        "one_final_lf": true
+      },
+      "reported_image_hashes": [
+        [
+          "source_image_sha256",
+          "a7d9caac0e52ce5d233aa30169c379dd5e8d7a94b7af6c3fffbd70624e919f00"
+        ]
+      ],
+      "copies": [
+        {
+          "path": "emergency_mission_battle_preparation_no_task_3_of_5_01.png",
+          "sha256": "a7d9caac0e52ce5d233aa30169c379dd5e8d7a94b7af6c3fffbd70624e919f00",
+          "matches_input": true
+        }
+      ],
+      "current_name": "emergency_mission_battle_preparation_no_task_3_of_5_01.png",
+      "matching_annotations": [
+        {
+          "path": "emergency_mission_battle_preparation_no_task_3_of_5_01.json",
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          },
+          "sha256": "1333a5f8d04780cf0939072fc23163b6a49137d4c955027f8eed3933afca3a87"
+        }
+      ],
+      "reviews": [
+        {
+          "path": "batches/batch_08/reviews/fixture_0397_by_author_0396_review.json",
+          "reviewer": "/root/author_0396",
+          "problems": [],
+          "review_sha256": "d6814cee095f1f19047a6a062788f4afbf9e3e278e5e0429a50c09e6b379999e",
+          "image_sha256": "a7d9caac0e52ce5d233aa30169c379dd5e8d7a94b7af6c3fffbd70624e919f00",
+          "image_matches": true,
+          "observation_sha256": "294464fb4c0e46231d8c86ed0fb9077b3a2da62c1175a15596ae28d13cb7da4c",
+          "observation_match": true,
+          "proposal_sha256": "1333a5f8d04780cf0939072fc23163b6a49137d4c955027f8eed3933afca3a87",
+          "proposal_current": true,
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixture_0398",
+      "state": "pending_batch_acceptance",
+      "errors": [],
+      "author": "/root/author_0398",
+      "authorship_complete": true,
+      "revision_authors": [],
+      "image_sha256": "a9e022e739bc46d8351a33ef9b8829c62d82bd8c78a396be6f18657d1bec8c6a",
+      "current_sha256": "b2c242e2339d8b8f7f93821d6f61de98cc4af0e59d5c52419e80048c1915a5b1",
+      "current_format": {
+        "bom": false,
+        "cr": false,
+        "one_final_lf": true
+      },
+      "reported_image_hashes": [
+        [
+          "source_image_sha256",
+          "a9e022e739bc46d8351a33ef9b8829c62d82bd8c78a396be6f18657d1bec8c6a"
+        ]
+      ],
+      "copies": [
+        {
+          "path": "emergency_mission_prepare_battle_no_tasks_daily_5_of_5_01.png",
+          "sha256": "a9e022e739bc46d8351a33ef9b8829c62d82bd8c78a396be6f18657d1bec8c6a",
+          "matches_input": true
+        }
+      ],
+      "current_name": "emergency_mission_prepare_battle_no_tasks_daily_5_of_5_01.png",
+      "matching_annotations": [
+        {
+          "path": "emergency_mission_prepare_battle_no_tasks_daily_5_of_5_01.json",
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          },
+          "sha256": "b2c242e2339d8b8f7f93821d6f61de98cc4af0e59d5c52419e80048c1915a5b1"
+        }
+      ],
+      "reviews": [
+        {
+          "path": "batches/batch_08/reviews/fixture_0398_by_author_0397_review.json",
+          "reviewer": "/root/author_0397",
+          "problems": [],
+          "review_sha256": "0572f22183371c72fd45d96e8669a7220876efcbac8bfc044668213ad69d2dad",
+          "image_sha256": "a9e022e739bc46d8351a33ef9b8829c62d82bd8c78a396be6f18657d1bec8c6a",
+          "image_matches": true,
+          "observation_sha256": "a13cfdc082cfe490d8aecc735287c16d206488c99ea4c48f03481a776d2e0ce9",
+          "observation_match": true,
+          "proposal_sha256": "b2c242e2339d8b8f7f93821d6f61de98cc4af0e59d5c52419e80048c1915a5b1",
+          "proposal_current": true,
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixture_0399",
+      "state": "pending_batch_acceptance",
+      "errors": [],
+      "author": "/root/author_0399",
+      "authorship_complete": true,
+      "revision_authors": [],
+      "image_sha256": "49d833a485f56f1f596a0d6a3aef5919f0ac2bfd83f78c9fa4c6bb77719af50e",
+      "current_sha256": "c6f04ffa187d70f41547626329324e0921b7686975b0dcdadf19ef10bcf964ae",
+      "current_format": {
+        "bom": false,
+        "cr": false,
+        "one_final_lf": true
+      },
+      "reported_image_hashes": [
+        [
+          "source_image_sha256",
+          "49d833a485f56f1f596a0d6a3aef5919f0ac2bfd83f78c9fa4c6bb77719af50e"
+        ]
+      ],
+      "copies": [
+        {
+          "path": "urgent_mission_advanced_prepare_quick_battle_daily_3of5_01.png",
+          "sha256": "49d833a485f56f1f596a0d6a3aef5919f0ac2bfd83f78c9fa4c6bb77719af50e",
+          "matches_input": true
+        }
+      ],
+      "current_name": "urgent_mission_advanced_prepare_quick_battle_daily_3of5_01.png",
+      "matching_annotations": [
+        {
+          "path": "urgent_mission_advanced_prepare_quick_battle_daily_3of5_01.json",
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          },
+          "sha256": "c6f04ffa187d70f41547626329324e0921b7686975b0dcdadf19ef10bcf964ae"
+        }
+      ],
+      "reviews": [
+        {
+          "path": "batches/batch_08/reviews/fixture_0399_by_author_0398_review.json",
+          "reviewer": "/root/author_0398",
+          "problems": [],
+          "review_sha256": "aa7bbd25598a49bd0859f7393cfc714fa5d3be4359419e71a5a3065dd29262b8",
+          "image_sha256": "49d833a485f56f1f596a0d6a3aef5919f0ac2bfd83f78c9fa4c6bb77719af50e",
+          "image_matches": true,
+          "observation_sha256": "c62fd1851f2c40458bd2c1b65d87efb5b259639ba0262767948f82da3e72c581",
+          "observation_match": true,
+          "proposal_sha256": "c6f04ffa187d70f41547626329324e0921b7686975b0dcdadf19ef10bcf964ae",
+          "proposal_current": true,
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixture_0400",
+      "state": "pending_batch_acceptance",
+      "errors": [],
+      "author": "/root/author_0400",
+      "authorship_complete": true,
+      "revision_authors": [],
+      "image_sha256": "7e63d4046190b784acc0b5233c3729a7e7f279a6062f635ee7fdb552d3b08c21",
+      "current_sha256": "c6e2c83536261309c25c989ae971bc13527b693a4cc064ae57ec2541a1ddf851",
+      "current_format": {
+        "bom": false,
+        "cr": false,
+        "one_final_lf": true
+      },
+      "reported_image_hashes": [
+        [
+          "source_image_sha256",
+          "7e63d4046190b784acc0b5233c3729a7e7f279a6062f635ee7fdb552d3b08c21"
+        ]
+      ],
+      "copies": [
+        {
+          "path": "urgent_mission_catalyst_search_advanced_battle_ready_5_of_5_01.png",
+          "sha256": "7e63d4046190b784acc0b5233c3729a7e7f279a6062f635ee7fdb552d3b08c21",
+          "matches_input": true
+        }
+      ],
+      "current_name": "urgent_mission_catalyst_search_advanced_battle_ready_5_of_5_01.png",
+      "matching_annotations": [
+        {
+          "path": "urgent_mission_catalyst_search_advanced_battle_ready_5_of_5_01.json",
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          },
+          "sha256": "c6e2c83536261309c25c989ae971bc13527b693a4cc064ae57ec2541a1ddf851"
+        }
+      ],
+      "reviews": [
+        {
+          "path": "batches/batch_08/reviews/fixture_0400_by_author_0399_review.json",
+          "reviewer": "/root/author_0399",
+          "problems": [],
+          "review_sha256": "a3de94d9b53d65c05e07c5afab3cf0690a92feff40cc37b283ae5958889d0208",
+          "image_sha256": "7e63d4046190b784acc0b5233c3729a7e7f279a6062f635ee7fdb552d3b08c21",
+          "image_matches": true,
+          "observation_sha256": "fc765b27e97eecc9c78f49657ca1d53531e8713f6edca36dafb448cf973967af",
+          "observation_match": true,
+          "proposal_sha256": "c6e2c83536261309c25c989ae971bc13527b693a4cc064ae57ec2541a1ddf851",
+          "proposal_current": true,
+          "format": {
+            "bom": false,
+            "cr": false,
+            "one_final_lf": true
+          }
+        }
+      ]
+    }
+  ]
+}

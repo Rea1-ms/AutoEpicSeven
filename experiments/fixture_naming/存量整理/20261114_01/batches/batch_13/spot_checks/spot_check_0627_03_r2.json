@@ -1,0 +1,26 @@
+{
+  "sample_id": "fixture_0627",
+  "reviewer_agent": "/root/spot_batch_13_0627_03_r2",
+  "reviewer": "/root/spot_batch_13_0627_03_r2",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T11:39:07Z",
+  "observation_path": "observation_spot_0627_03_r2.json",
+  "observation_sha256": "ed1b0cb61252ef9fb9f44fe62dc7d429bd561dffb479e07fed1dd70b165a9123",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_01.json",
+  "reviewed_proposal_sha256": "cdb4d3ff1cea9620f0a4e1966e5f522e875ffa6d042bd45199b26b606e54d33f",
+  "proposal_sha256": "cdb4d3ff1cea9620f0a4e1966e5f522e875ffa6d042bd45199b26b606e54d33f",
+  "source_image_sha256": "6a02a9c2cc7b448aa029454382f5a2d5e341ea951f9272e79eea39e18652130a",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "已核对 observation_spot_0627_03_r2.json，其 observation、visible_facts 与 uncertain 字段与阶段一盲看输出逐字一致。",
+    "文件与标注对应准确：sample_id 为 fixture_0627，source_image_sha256（6a02a9c2cc7b448aa029454382f5a2d5e341ea951f9272e79eea39e18652130a）与盲看记录完全一致。",
+    "文件名 battle_screen_ally_turn_skill1_selected_01.png 准确概括了战斗界面、己方行动回合与 1 技能选中状态，未引入未证实的玩法模式或自动战斗状态假设。",
+    "角色信息（诺托斯 Lv.60 光明属性骑士、血量 25159/34178）、敌方顶部状态栏（侦察兵玛伊堤 Lv.80 自然属性盗贼）、波次 1/2、宝箱 0、右侧 6 名鼠型敌方单位（编号 2~6 与最右侧无血条/编号的红巾单位）及 uncertain 边界划分均与画面事实相符。"
+  ],
+  "issues": [
+    "事实边界与业务控件识别错误：description_zh 与 visible_facts 均将底部技能栏左侧带角色/神兽头像、显示“灵魂不足 40点”的圆形按钮误称为“灵魂燃烧按钮”。画面中并未出现“灵魂燃烧”字样，且该位置圆形头像按钮在《第七史诗》中为神兽召唤按钮（非灵魂燃烧按钮）。"
+  ],
+  "suggested_changes": "将 description_zh 和 visible_facts 中的“灵魂燃烧按钮”修改为中性准确表述（如“底部圆形神兽按钮”或“带头像的圆形消耗灵魂按钮”），保留其“呈暗色并显示‘灵魂不足 40点’”的可见事实；文件名 battle_screen_ally_turn_skill1_selected_01.png 与其余内容无需修改。"
+}

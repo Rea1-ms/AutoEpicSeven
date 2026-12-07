@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0636",
+  "reviewer_agent": "/root/batch_13_wf_tail_rev_0636",
+  "reviewer": "/root/batch_13_wf_tail_rev_0636",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T06:38:15Z",
+  "observation_path": "observation_ring_0636_by_tail.json",
+  "observation_sha256": "e29999554214ad62ef28934248792266c528898bf10f2eaca8155ab8074c37ec",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "1f0ccfabd75fbcf12e4516292d5b60695056c64e23e9e59b2b0dcc983f762988",
+  "proposal_sha256": "1f0ccfabd75fbcf12e4516292d5b60695056c64e23e9e59b2b0dcc983f762988",
+  "source_image_sha256": "7cba07392c5e616bb3caa210a37e265f3631c09b95d8415d85c26543c2752d85",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对保存的盲审观测文件 observation_ring_0636_by_tail.json，其 observation、visible_facts、uncertain 与 Phase 1 输出完全一致。",
+    "业务与页面准确：proposed_name 中的 urgent_mission_battle_prep 与截图中的“紧急任务（紧急任务上级）”及“准备战斗”页面完全对应。",
+    "文件名关键状态合理：daily_limit_5_of_5 准确提炼了画面右下角最显著的覆盖态白色提示条“5/5 一天可完成5次。”，且未主观臆断其为剩余或已用次数。",
+    "事实边界清晰：description_zh 与 visible_facts 中的全部文字、数值与 UI 状态均有像素依据，uncertain 准确划定了遮挡区域、5/5 语义、未标名角色/代币及点击后行为等不可确认项（复核中央下方射手“60”级徽章底色为暗紫色，与提案中“暗属性射手”一致）。",
+    "文件及标注对应无误：sample_id（fixture_0636）与 source_image_sha256（7cba07392c5e616bb3caa210a37e265f3631c09b95d8415d85c26543c2752d85）均与盲审观测记录一致。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

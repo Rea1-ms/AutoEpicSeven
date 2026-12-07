@@ -1,0 +1,11 @@
+{
+  "sample_id": "fixture_0314",
+  "reviewer": "/root/author_0313",
+  "author": "/root/author_0314",
+  "image_sha256": "6954193e70c0633a10ea42dfc6ba8d6658dc95a0f9d99122a487451b058a72fb",
+  "observation_sha256": "33252de71b8f54fb3770b6fe7a803a1ffee3f0ecaf1a029ad1234d81ed99fbe2",
+  "proposal_sha256": "000b6ceb677e786295cb0d220f641cf5cdbfdf24c496581bd838d7a7530c2054",
+  "verdict": "通过",
+  "reason": "名称、说明和可见事实与画面相符；所有每日成就奖励已获得是画面明示的状态。",
+  "issues": []
+}

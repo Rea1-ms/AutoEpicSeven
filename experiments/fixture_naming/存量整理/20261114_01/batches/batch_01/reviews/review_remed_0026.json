@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0026",
+  "reviewer_agent": "/root/batch_01_remed_rev_0026",
+  "reviewer": "/root/batch_01_remed_rev_0026",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T14:32:50Z",
+  "observation_path": "observation_remed_0026.json",
+  "observation_sha256": "503b3b5c157f8f69401de00f851ad5265c9589b82bbeb130f3af20f376cd8621",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_02.json",
+  "reviewed_proposal_sha256": "d74d2f4ba301d545f150f16f4a585617dfe3964d4fe236da4137a1cdea6db88a",
+  "proposal_sha256": "d74d2f4ba301d545f150f16f4a585617dfe3964d4fe236da4137a1cdea6db88a",
+  "source_image_sha256": "1c3caee40c27c4f0f2a2767a4e7e449b3bd45d95da5b89d272106c93825444b9",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对保存的盲审观察文件 observation_remed_0026.json，其 observation、visible_facts、uncertain 与 Phase 1 盲审输出逐字一致，image_sha256（1c3caee40c27c4f0f2a2767a4e7e449b3bd45d95da5b89d272106c93825444b9）一致。",
+    "【业务与页面】proposed_name（comet_temple_outer_area_heavy_baggage_highlighted_01.png）与 description_zh（彗星神殿外围区域的卡片选择页，沉重包袱卡片以金色边框高亮。）准确对应截图中的页面标题“彗星神殿：外围区域”和横向卡片选择页面形态。",
+    "【文件名关键状态】文件名准确体现了核心区域名称（comet_temple_outer_area）以及当前最显著的选中高亮状态（heavy_baggage_highlighted），命名清晰无歧义。",
+    "【事实边界】description_zh、visible_facts 与 uncertain 严格停留在画面可见事实内，未臆造未显示的玩法总称或点击后行为，并如实标注了右侧截断卡片的不确定性（仅存在细微标点差异：原图标题为全角冒号“彗星神殿：外围区域”，稿件 visible_facts 写作“彗星神殿·外围区域”，不影响事实准确性）。",
+    "【文件及标注对应】sample_id（fixture_0026）与 source_image_sha256（1c3caee40c27c4f0f2a2767a4e7e449b3bd45d95da5b89d272106c93825444b9）与输入图片及观察记录完全一致，文件名、中文描述与事实列表前后对应一致。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

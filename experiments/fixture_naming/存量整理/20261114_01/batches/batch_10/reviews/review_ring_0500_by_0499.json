@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0500",
+  "reviewer_agent": "/root/batch_10_wf_author_0499",
+  "reviewer": "/root/batch_10_wf_author_0499",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-05T16:52:50Z",
+  "observation_path": "observation_ring_0500_by_0499.json",
+  "observation_sha256": "5a511b457c7d3e558cd7493623b338ce5e02c224aa6192bdef05bea3af8cc6ad",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "bf10660602060514c29cca67d610b7d5a4ace39cd07c5e01512455a32083488e",
+  "proposal_sha256": "bf10660602060514c29cca67d610b7d5a4ace39cd07c5e01512455a32083488e",
+  "source_image_sha256": "b65b6c9e4804156ab6388f4fd27a5e90a2458d2edfe06c9bb94a0175fc4cd290",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对 observation_ring_0500_by_0499.json，其中 observation、visible_facts、uncertain 与本人 Phase 1 盲看记录逐字一致。",
+    "业务与页面：提案识别为《第七史诗》国服启动标题页（startup_title），与画面中“第七7史诗”标志、CADPA 16+ 适龄提示、健康游戏忠告及版号/备案信息完全一致。",
+    "文件名关键状态：proposed_name 为 startup_title_downloading_resources_01.png，符合 lowercase_snake_case_01.png 规范，准确概括了业务、页面及“Downloading Resources”下载资源状态。",
+    "事实边界：description_zh、visible_facts 与 uncertain 严格限定在单帧可见事实内，准确记录了“55MB / 838MB 4MB/s”“6%”、进度条左侧蓝色填充及左下角黑色矩形遮挡，并将遮挡区原始内容、右下角按钮交互功能及下载后跳转放入 uncertain，无越界推断。",
+    "文件及标注对应：sample_id（fixture_0500）与 source_image_sha256（b65b6c9e4804156ab6388f4fd27a5e90a2458d2edfe06c9bb94a0175fc4cd290）与盲看记录及原图完全一致。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

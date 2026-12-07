@@ -1,0 +1,22 @@
+{
+  "reviewer": "lane_C",
+  "reviewer_agent": "/root/fixture_0155_author_retry2",
+  "sample_id": "fixture_0266",
+  "reviewed_proposal": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\experiments\\fixture_naming\\存量整理\\20261114_01\\batches\\batch_06\\workers\\fixture_0266\\proposal.json",
+  "reviewed_proposal_sha256": "345b1af69db4b597ed355d41602854456cc1ed3725fcaad4ad6017b6d65d34af",
+  "independent_observations": [
+    "标题为“获得事件手册奖励！”，正文称已解决事件并获得成就奖励。",
+    "中央显示单个蓝色手镜状奖励图标，底部为“点击关闭”。",
+    "背景为变暗的事件手册成就列表。"
+  ],
+  "scores": {
+    "page_accuracy": 5,
+    "object_accuracy": 5,
+    "state_accuracy": 5,
+    "fact_boundary": 5,
+    "format": 5,
+    "overall": 5
+  },
+  "issues": [],
+  "decision": "accept"
+}

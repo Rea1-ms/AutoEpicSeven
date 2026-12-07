@@ -1,0 +1,20 @@
+{
+  "reviewer": "gpt-6.1-sol-medium",
+  "sample_id": ["fixture_0003", "fixture_0004"],
+  "scores": {
+    "fixture_0003": {
+      "page_object_state": 5,
+      "fact_boundary": 5,
+      "format": 5,
+      "overall": 5
+    },
+    "fixture_0004": {
+      "page_object_state": 5,
+      "fact_boundary": 5,
+      "format": 5,
+      "overall": 5
+    }
+  },
+  "issues": [],
+  "decision": "approve_both"
+}

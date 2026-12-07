@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0171",
+  "proposed_name": "dimensional_exploration_comet_temple_outer_area_map_supply_panel_visible_01.png",
+  "description_zh": "次元探索外围区域地图打开补给节点说明面板。",
+  "visible_facts": [
+    "标题显示“彗星神殿：外围区域”。",
+    "地图中部补给箱节点高亮并带有闪光标记。",
+    "右侧面板标题为“补给”，说明文字为“可招募英雄或获得战利品”。",
+    "右下角显示“进入”按钮。",
+    "底部显示战利品1和英雄3。"
+  ],
+  "uncertain": [
+    "无法仅凭截图确认点击“进入”后的具体内容。",
+    "无法确认补给节点可提供的具体英雄或战利品。"
+  ],
+  "confidence": 0.98,
+  "author_agent": "/root/batch_04_legacy_author_0171",
+  "revision_author_agent": "/root/batch_04_fmt_normalizer_0171",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-07T02:47:20Z",
+  "source_image_sha256": "4291d814faad33216a039861ff5ab38dfb6426355e44afb797f13b4b60068856",
+  "previous_proposal_sha256": "fb092659dbed0b289fa868ecb315db024bf622c0a7fc25eaad54cd2909b41144",
+  "normalization_note": "Preserved original bytes untouched; normalized UTF-8 no-BOM LF+trailing-LF and required hash/schema fields for independent content re-review.",
+  "status": "待互审"
+}

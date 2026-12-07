@@ -1,0 +1,30 @@
+{
+  "sample_id": "fixture_0612",
+  "batch_id": "batch_13",
+  "proposed_name": "login_title_screen_agreement_checked_01.png",
+  "final_assigned_name": "login_title_screen_agreement_checked_01.png",
+  "variant_adjusted": false,
+  "description_zh": "国服《第七史诗》启动标题画面，画面中央显示游戏标志，顶部显示健康游戏忠告与版号备案信息，左上角为16+适龄提示；底部居中可见“我已详细阅读并同意《用户协议》和《隐私保护指引》”复选框处于已勾选状态，无弹窗或加载进度条，右下角有两个圆形图标按钮，左下角部分信息被黑色矩形遮挡。",
+  "visible_facts": [
+    "画面中央显示“第七7史诗”游戏标志，背景为巨树、蓝色晶体、蓝天白云与湖泊",
+    "左上角显示“16+ CADPA 适龄提示”图标",
+    "顶部居中显示健康游戏忠告、Super Creative Inc.著作权信息、审批文号、ISBN出版物号及APP备案号“沪ICP备16028938号-5A”",
+    "底部居中显示绿色对勾已勾选状态的复选框及文字“我已详细阅读并同意《用户协议》和《隐私保护指引》”",
+    "底部最下方显示版权文字“© Smilegate. All Rights Reserved. and Tianjin Qunyi Technology Co.,Ltd.”",
+    "右下角有两个圆形半透明图标按钮，左为列表文档样式图标，右为环形箭头内含钥匙样式图标",
+    "左下角有黑色矩形遮挡块，右侧露出“M:1484 S:1511 P:0”字样",
+    "当前画面无弹窗、无服务器选择栏、无明显加载进度条"
+  ],
+  "uncertain": [
+    "左下角黑色矩形遮挡区域内的原始内容不可见",
+    "右下角两个圆形图标按钮未附带文字标签，单帧内无法确认具体功能",
+    "画面未显示加载进度条或点击提示，单帧内无法判断当前是静默加载中还是等待用户交互状态"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "ee7b4df250e9cd56079d3676032c59427a018c0a9a3d70ee5b20ef016c1eecf2",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\login\\cn_agreement_checked_20260917.png"
+  ],
+  "current_draft_path": "batches/batch_13/workers/fixture_0612/proposal.json",
+  "current_draft_sha256": "d232694c0d356fcc2e4ada2cd9bb4fc33426bfca9ba02d2e47e10e8fcaed3147"
+}

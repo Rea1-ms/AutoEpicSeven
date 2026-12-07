@@ -1,0 +1,41 @@
+{
+  "sample_id": "fixture_0087",
+  "reviewer_agent": "/root/review_0086",
+  "reviewed_proposal_path": "batches/batch_02/workers/fixture_0087/proposal.json",
+  "reviewed_proposal": {
+    "sample_id": "fixture_0087",
+    "proposed_name": "dimensional_exploration_comet_temple_event_ancient_inscription_two_choices_01.png",
+    "description_zh": "彗星神殿中心区域的事件选择画面，残破石碑上刻有古代文字，底部提供查看石碑下方缝隙和拓印无名纹样两个选项。",
+    "visible_facts": [
+      "顶部标题为“彗星神殿：中心区域”",
+      "中央显示刻有古代文字的残破石碑",
+      "说明文字提到孤零零伫立的残破古老石碑映入眼帘",
+      "底部有“查看石碑下方的缝隙”和“拓印无名纹样”两个选项",
+      "选项下方可见资源消耗、生命降低和获得战利品等效果文字"
+    ],
+    "uncertain": [
+      "无法确认会选择哪个选项",
+      "无法确认选项效果是否会实际生效"
+    ],
+    "confidence": 0.99,
+    "source_sha256": "49b5b91b417eed13409f79372b0ccbf5025606a1d597796423860e4ea40220bf",
+    "author_agent": "/root/batch02_author_lane_01"
+  },
+  "reviewed_proposal_sha256": "7d1a9cc8b9db0373a286c2e046d6c9ace69fac7c1214f466fc32cfc116029a5c",
+  "independent_observations": {
+    "id": "fixture_0087",
+    "page": "彗星神殿：中心区域",
+    "object": "古老石碑事件",
+    "state": "石碑画面与两个选项：查看石碑下方的缝隙，显示50；拓印无名纹样，说明所有英雄生命值降低25%、获得1个随机战利品。",
+    "image_sha256": "49b5b91b417eed13409f79372b0ccbf5025606a1d597796423860e4ea40220bf"
+  },
+  "independent_observations_path": "batches/batch_02/reviews/review_0086_0090_root_review_0086/independent_observations.json",
+  "issues": [
+    "两个选项的可见数值被概括而未记录：查看缝隙显示50，拓印说明所有英雄生命值降低25%、获得1个随机战利品。"
+  ],
+  "decision": "revise",
+  "source_sha256": "49b5b91b417eed13409f79372b0ccbf5025606a1d597796423860e4ea40220bf",
+  "source_sha256_matches_proposal": true,
+  "proposal_format_valid": false,
+  "format_note": "格式不合格，需另存规范化版本并保留旧版及校验对应"
+}

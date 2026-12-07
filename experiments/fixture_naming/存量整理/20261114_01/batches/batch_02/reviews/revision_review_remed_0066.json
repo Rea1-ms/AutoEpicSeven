@@ -1,0 +1,27 @@
+{
+  "sample_id": "fixture_0066",
+  "reviewer_agent": "/root/batch_02_remed_rev_0066",
+  "reviewer": "/root/batch_02_remed_rev_0066",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T01:57:11Z",
+  "observation_path": "observation_remed_0066.json",
+  "observation_sha256": "d86b89b0dc9070a8be32baf8f8131beb8bd21ad34001388ce6420b81b4e8356e",
+  "observation_confirmed": true,
+  "previous_review_path": "review_remed_0066.json",
+  "previous_review_sha256": "75d3dcc5bdc6db824f64222cdaef55738d63ad86bdc6eb133c161e7cc69696f4",
+  "reviewed_file": "revision_03.json",
+  "reviewed_revision_sha256": "b3a9e4cf55553f639debe70352ce3c981130fed36ef6045130e51081599d5ab1",
+  "proposal_sha256": "b3a9e4cf55553f639debe70352ce3c981130fed36ef6045130e51081599d5ab1",
+  "source_image_sha256": "7a0b303de470f3f6f46a4962196dc230ddefc4e092c99518f3deb5ea1f99a0f4",
+  "verdict": "accept",
+  "decision": "accept",
+  "issue_closed": true,
+  "issue_status": "closed",
+  "findings": [
+    "业务与页面及事实边界问题已关闭：revision_03.json 移除了截图中无依据的 dimensional_exploration 前缀，改为基于可见标题与按钮的 comet_shrine_exploration_archer_recruit_ticket_popup_01.png，并将所属大玩法正式名称与被遮挡剧情文字明确纳入 uncertain，confidence 已校准为 medium。",
+    "文件名关键状态与用词一致性问题已关闭：新文件名统一使用 archer_recruit_ticket_popup，保留了可见的“射手”限定与卡片弹窗状态，消除了原稿 summon_ticket 与 recruit_hero 混用及冗余后缀问题，与 description_zh 高度一致。",
+    "标注内部支撑与文件对应关系完整：visible_facts 已补齐左上角“彗星神殿：外围区域”、左侧“英雄 4”与“战利品”、弓箭图标、完整文案“可招募射手英雄的票券”、“招募英雄”与“继续探查”按钮及被部分遮挡的背景剧情文字，description_zh 全部有可见事实支撑；sample_id、source_image_sha256 及 previous_proposal_sha256 均核对无误。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

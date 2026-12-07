@@ -1,0 +1,99 @@
+{
+  "auditor": "/root/audit_early07",
+  "scope": "独立证据链与机械复验，不代表最终验收",
+  "sample_checks": [
+    {
+      "sample": "fixture_0301",
+      "reviewer": "/root/author_0305",
+      "image_sha256": "1d94f2e486b8fd5e80a2d216bae7411a2c86b83b98283cd7aa0a35b36faed7da",
+      "observation_path": "fixture_0301_by_author_0305_observation.json",
+      "observation_sha256": "c9bf323d30acde348b5dd6f6b5236258d53e2ec77b6f66fc1e00f29411847319",
+      "first_review_path": "fixture_0301_by_author_0305_review.json",
+      "first_review_sha256": "30884c2564dc0a9827261c86fb3aa5e5dc5aebeca9525228ca7d3eb973277166",
+      "current_review_path": "fixture_0301_by_author_0305_revision_review.json",
+      "current_review_sha256": "3723abc4c8a038c0dee7e30f75776095080d78d413ec63b0592e6f57887c237f",
+      "current_proposal_path": "experiments\\fixture_naming\\存量整理\\20261114_01\\batches\\batch_07\\workers\\fixture_0301\\proposal_revision_01.json",
+      "current_proposal_sha256": "6ee23dcffb0f7ea3294f18582a264d65a336a1376342e5230042c73a3946e261",
+      "image_binding_matches": true,
+      "proposal_binding_matches": true,
+      "execution_log": "rollout-2026-11-16T14-51-21-01a1e31f-e67a-7192-a63d-c581d4983e6c.jsonl",
+      "execution_ordinals": "3105,3117,3122,3129,3167",
+      "sequence_evidence": "执行记录显示保存观察先于读取首稿；路径关联原复核。原始复核未记录观察文件哈希，此报告是事后核对，不能证明其后文件从未变化。"
+    },
+    {
+      "sample": "fixture_0302",
+      "reviewer": "/root/author_0301",
+      "image_sha256": "c4f7198680e6d3512009c8b211659afa14cf7158ae4bfd0866a08ea3c22c06d5",
+      "observation_path": "independent_observation_root_author_0301_fixture_0302.json",
+      "observation_sha256": "be85a11a151796f3adc4014684892c99caaaa6e5ddef559290060fbe7c2555ea",
+      "first_review_path": "fixture_0301_reviews_fixture_0302.json",
+      "first_review_sha256": "e154eac8ab3ac5a4c5a282c6305ecb3dc6d5c8078679cd44dc58f789b3938ba2",
+      "current_review_path": "fixture_0301_reviews_fixture_0302.json",
+      "current_review_sha256": "e154eac8ab3ac5a4c5a282c6305ecb3dc6d5c8078679cd44dc58f789b3938ba2",
+      "current_proposal_path": "experiments\\fixture_naming\\存量整理\\20261114_01\\batches\\batch_07\\workers\\fixture_0302\\proposal.json",
+      "current_proposal_sha256": "a27d6d5b4c9b5cf4f3926e7c83d6a64eb47742a6a2587aa6bc6a822376deadee",
+      "image_binding_matches": true,
+      "proposal_binding_matches": true,
+      "execution_log": "rollout-2026-11-16T14-41-58-01a1e317-4fca-7261-b850-42ce39ece088.jsonl",
+      "execution_ordinals": "3049,3056,3061,3068",
+      "sequence_evidence": "执行记录显示保存观察先于读取首稿；路径关联原复核。原始复核未记录观察文件哈希，此报告是事后核对，不能证明其后文件从未变化。"
+    },
+    {
+      "sample": "fixture_0304",
+      "reviewer": "/root/author_0303",
+      "image_sha256": "ad4e9c6f3c1bd12aefc38ad62df68c1728e2ea0b2b64b3ea018f7bcdf020578f",
+      "observation_path": "independent_observation_root_author_0303_fixture_0304.json",
+      "observation_sha256": "734d3fa449e52e4501be9956732fce4337cef964fd8c97b9a5646058079d142c",
+      "first_review_path": "fixture_0303_reviews_fixture_0304.json",
+      "first_review_sha256": "5a3a7ffb54789bfd078432a29ba561e30cbea4bea90c90e3efc4ba1227788c1f",
+      "current_review_path": "fixture_0303_reviews_fixture_0304_v2.json",
+      "current_review_sha256": "858ad45d214a64122b716539831d72f35a7597e33785957333e6d68eb283cb07",
+      "current_proposal_path": "experiments\\fixture_naming\\存量整理\\20261114_01\\batches\\batch_07\\workers\\fixture_0304\\proposal_v2.json",
+      "current_proposal_sha256": "202d56bb18fc0d3c2f6a097d3ce7ac5d363e1c4281cfe88304a492078f49a0bc",
+      "image_binding_matches": true,
+      "proposal_binding_matches": true,
+      "execution_log": "rollout-2026-11-16T14-45-25-01a1e31a-78c0-7fe1-911a-ab64abca67fa.jsonl",
+      "execution_ordinals": "3112,3117,3124,3158",
+      "sequence_evidence": "执行记录显示保存观察先于读取首稿；路径关联原复核。原始复核未记录观察文件哈希，此报告是事后核对，不能证明其后文件从未变化。"
+    },
+    {
+      "sample": "fixture_0305",
+      "reviewer": "/root/author_0304",
+      "image_sha256": "8c55172a10ffe26602ca435204423c2f13601a1a429c977738ee2cb028567ee4",
+      "observation_path": "independent_observation_root_author_0304_fixture_0305.json",
+      "observation_sha256": "871cfea6c8cc048f6288405ce50381ef87c899fefb4d31bf80dc21f666e6c2de",
+      "first_review_path": "fixture_0304_reviews_fixture_0305.json",
+      "first_review_sha256": "1a8d7bac816805aa64119e06aab7fca3d6953422e4c83f1f66e6e46963b2f057",
+      "current_review_path": "fixture_0304_reviews_fixture_0305.json",
+      "current_review_sha256": "1a8d7bac816805aa64119e06aab7fca3d6953422e4c83f1f66e6e46963b2f057",
+      "current_proposal_path": "experiments\\fixture_naming\\存量整理\\20261114_01\\batches\\batch_07\\workers\\fixture_0305\\proposal.json",
+      "current_proposal_sha256": "47dac8332b400fd0c3a748c97c86a0e37e2caf812a0e39b6757f8c1f4a385d34",
+      "image_binding_matches": true,
+      "proposal_binding_matches": true,
+      "execution_log": "rollout-2026-11-16T14-48-23-01a1e31d-2e05-76c2-8f42-4ceabc373575.jsonl",
+      "execution_ordinals": "3113,3118,3126",
+      "sequence_evidence": "执行记录显示保存观察先于读取首稿；路径关联原复核。原始复核未记录观察文件哈希，此报告是事后核对，不能证明其后文件从未变化。"
+    }
+  ],
+  "format_copy_checks": [
+    {
+      "kind": "observation",
+      "original_sha256": "1eb9e5958788e8d535f75c4b31a236ef35a87b48017067a05f106d61b621ccf8",
+      "copy_sha256": "783de913e72f28bbaa62e3349c5356daa52d9ba35a05149ddf61a3b3dc915718",
+      "normalized_bytes_match": true,
+      "copy_no_bom": true,
+      "copy_single_final_lf": true,
+      "copy_no_cr": true
+    },
+    {
+      "kind": "review",
+      "original_sha256": "47254420ecd8c3ea975f336758689829798fa1727a1843bc072a7f668d3f4813",
+      "copy_sha256": "1e9a10c06a31b18a7fef0931ea7dfac4d066194f140768d3ebb6c05bdc155f35",
+      "normalized_bytes_match": true,
+      "copy_no_bom": true,
+      "copy_single_final_lf": true,
+      "copy_no_cr": true
+    }
+  ],
+  "limitations": "执行日志序号为对应代理日志中的 ordinal；原记录没有观察文件哈希，新增报告不能证明历史哈希。"
+}

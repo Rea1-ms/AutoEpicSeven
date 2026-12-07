@@ -1,0 +1,21 @@
+{
+  "fixture": "fixture_0399",
+  "reviewer": "/root/batch08_reaudit_0399",
+  "author": "/root/author_0399",
+  "original_peer_reviewer": "/root/author_0398",
+  "reviewed_at_utc": "2026-11-16T20:22:20.061Z",
+  "image_sha256": "49d833a485f56f1f596a0d6a3aef5919f0ac2bfd83f78c9fa4c6bb77719af50e",
+  "observation_sha256": "26d382644f8be6c8e2a95258a36bb5839f070b2b439be9a5f0766a8062ddb83b",
+  "proposal_sha256": "c6f04ffa187d70f41547626329324e0921b7686975b0dcdadf19ef10bcf964ae",
+  "copied_image_sha256": "49d833a485f56f1f596a0d6a3aef5919f0ac2bfd83f78c9fa4c6bb77719af50e",
+  "annotation_sha256": "c6f04ffa187d70f41547626329324e0921b7686975b0dcdadf19ef10bcf964ae",
+  "proposal_file": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_08/workers/fixture_0399/proposal.json",
+  "observation_file": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_08/reviews/fixture_0399_full_reaudit_observation.json",
+  "copied_image_file": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_08/workers/fixture_0399/urgent_mission_advanced_prepare_quick_battle_daily_3of5_01.png",
+  "annotation_file": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_08/workers/fixture_0399/urgent_mission_advanced_prepare_quick_battle_daily_3of5_01.json",
+  "result": "conditional_accept",
+  "conclusion": "页面、队伍、任务、提示与数值描述有画面依据；3/5 与剩余次数关系保留未知。图片副本与输入一致。",
+  "metadata_note": "标注缺真实来源路径、服务器、语言、采集时间及复核状态等字段，须在整合时依据来源清单核实，未知项留空。",
+  "annotation_matches_proposal": true,
+  "image_matches_input": true
+}

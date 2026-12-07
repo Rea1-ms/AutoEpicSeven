@@ -1,0 +1,11 @@
+{
+  "sample_id": "fixture_0142",
+  "reviewer_agent": "/root/author_0141",
+  "image_sha256": "c4eb3d82b85bd240cbf78d765423efd5e30842bca37f5a3d63518d4c4e2e7625",
+  "independent_observation": {
+    "page": "彗星神殿：中心区域地图",
+    "object": "地图节点和路径",
+    "visible_state": "左侧白色火焰标记，底部问号节点发蓝光；右侧下方交叉剑节点上方有白色倒三角；显示战利品5、英雄6及左下角4。",
+    "uncertain": "各节点可否操作及前后因果"
+  }
+}

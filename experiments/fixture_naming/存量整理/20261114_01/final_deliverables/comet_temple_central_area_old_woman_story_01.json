@@ -1,0 +1,24 @@
+{
+  "sample_id": "fixture_0096",
+  "batch_id": "batch_02",
+  "proposed_name": "comet_temple_central_area_old_woman_story_01.png",
+  "final_assigned_name": "comet_temple_central_area_old_woman_story_01.png",
+  "variant_adjusted": false,
+  "description_zh": "彗星神殿中心区域显示老妇人怀抱襁褓的剧情。",
+  "visible_facts": [
+    "标题为“彗星神殿：中心区域”。",
+    "画面中央是一名怀抱襁褓的老妇人。",
+    "文字描述老妇人低头，探查队继续前行。",
+    "左侧显示英雄4、战利品4。"
+  ],
+  "uncertain": [
+    "后续画面和可操作选项。"
+  ],
+  "confidence": 0.88,
+  "source_image_sha256": "68f043d3c25639de580f97209ebd2f168c9e62600cac87f9d8a058f5f2b30634",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\events\\MuMu-20261004-213406-273.png"
+  ],
+  "current_draft_path": "batches/batch_02/workers/fixture_0096/revision_01.json",
+  "current_draft_sha256": "06ab5f47003bddec98624effe84bf19a0dcfa8516b9bc128cfe5821027a74765"
+}

@@ -1,0 +1,1 @@
+{"reviewer":"lane_A","sample_id":"fixture_0196","scores":{"page_accuracy":5,"object_accuracy":5,"state_accuracy":5,"fact_boundary":4,"format":5,"overall":4},"issues":["“另一页”暗示列表分页或滚动关系，单帧无法确认；建议仅描述当前可见的战士招募候选列表。文件名未体现 warrior（战士）页面，区分度略低。"],"decision":"accept"}

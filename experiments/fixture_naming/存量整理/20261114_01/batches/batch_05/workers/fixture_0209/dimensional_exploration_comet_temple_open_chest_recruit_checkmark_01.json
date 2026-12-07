@@ -1,0 +1,24 @@
+{
+  "sample_id": "fixture_0209",
+  "proposed_name": "dimensional_exploration_comet_temple_open_chest_recruit_checkmark_01.png",
+  "description_zh": "彗星神殿外围区域，宝箱打开，招募英雄一行显示勾选标记。",
+  "visible_facts": [
+    "画面中央显示三名英雄及打开的宝箱。",
+    "右侧“招募英雄。”一行显示勾选标记，“获得战利品。”一行未显示勾选标记。",
+    "右下角显示“离开”。",
+    "底部圆形标记显示3、战利品1、英雄4，顶部显示3/3和12/14。"
+  ],
+  "uncertain": [
+    "两行标记所代表的完整业务状态。",
+    "招募的具体英雄及宝箱内容。"
+  ],
+  "confidence": 0.97,
+  "author_agent": "/root/batch_05_legacy_author_0209",
+  "revision_author_agent": "/root/batch_05_fmt_normalizer_0209",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-06T13:28:33Z",
+  "source_image_sha256": "2ed955a4d69bd3f331ba638166bb3e90363aaf9e4e69cb7de8c0ecb2043ca09a",
+  "previous_proposal_sha256": "c7c34b14c4cf4ed54df49341828d23f4d8a3c409c60086f28002d8f1a66589fb",
+  "normalization_note": "Preserved original bytes untouched; normalized UTF-8 no-BOM LF+trailing-LF and required hash/schema fields for independent content re-review.",
+  "status": "待互审"
+}

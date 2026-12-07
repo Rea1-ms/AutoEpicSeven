@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0045",
+  "reviewer_agent": "/root/spot_batch_01_0045_09_r2",
+  "reviewer": "/root/spot_batch_01_0045_09_r2",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T23:38:24Z",
+  "observation_path": "observation_spot_0045_09_r2.json",
+  "observation_sha256": "d6e8a9e16f276230724c6d8b2983232fc081f4f84beaecf1367ce36674d340ab",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_01.json",
+  "reviewed_proposal_sha256": "de161c596a566f40d0f0e4fc48f344870cf24540004d4c5860a2dcaa43874f2f",
+  "proposal_sha256": "de161c596a566f40d0f0e4fc48f344870cf24540004d4c5860a2dcaa43874f2f",
+  "source_image_sha256": "923dbbd80f9137284a01f560ae04cb9cb349fa552a65ef9223201f78624d8b6d",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "盲视观察记录 observation_spot_0045_09_r2.json 与 Phase 1 原始输出逐字一致（observation、visible_facts、uncertain 均完全匹配）。",
+    "【业务与页面】proposed_name（comet_temple_deep_area_story_ancient_sword_fragments_offering_text_01.png）及 description_zh 准确对应截图左上角“彗星神殿：深层区域”标题、中央石台上的古老大剑场景以及中下方的剧情/结果文本页面。",
+    "【文件名关键状态】文件名准确体现了区域（comet_temple_deep_area）、页面形态（story / text，无选项按钮的纯剧情文本待继续页）及具体剧情分支内容（ancient_sword_fragments_offering），未引入任何画面未体现的误导性状态词。",
+    "【事实边界】visible_facts 全部与截图严格一致（标题、插在岩石中的古老剑、剧情文本要点、底部向下小三角、左侧英雄6与战利品11），uncertain 明确界定了无法凭此页确认碎片实际扣除数量及点击后的跳转页面，无越界推测。",
+    "【文件及标注对应】sample_id（fixture_0045）与 source_image_sha256（923dbbd80f9137284a01f560ae04cb9cb349fa552a65ef9223201f78624d8b6d）与观察记录完全一致，命名与标注均与目标图片一一对应。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

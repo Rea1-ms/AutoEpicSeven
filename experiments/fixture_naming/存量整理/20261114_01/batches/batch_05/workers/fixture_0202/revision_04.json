@@ -1,0 +1,24 @@
+{
+  "sample_id": "fixture_0202",
+  "proposed_name": "dimensional_exploration_hero_promotion_white_haired_hero_selected_button_bright_01.png",
+  "description_zh": "英雄升阶页面选中起源拉斯，显示属性详情及亮色升阶按钮。",
+  "visible_facts": [
+    "标题显示“英雄升阶”。",
+    "起源拉斯卡片以金色边框高亮。",
+    "左侧显示起源拉斯、Lv. Max/60和战斗力140,977。",
+    "右下角“英雄升阶”按钮文字呈亮色。",
+    "底部显示战利品4和英雄5。"
+  ],
+  "uncertain": [
+    "无法仅凭单帧确认按钮实际能否操作或后续结果。"
+  ],
+  "confidence": 0.95,
+  "author_agent": "/root/batch_05_legacy_author_0202",
+  "revision_author_agent": "/root/batch_05_fmt_normalizer_0202",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-06T13:28:33Z",
+  "source_image_sha256": "d63b3f7a52d53e2e6e0c16c500df86d6d17fc58889629be398e05cddbcd860cc",
+  "previous_proposal_sha256": "2f85d22c627a12eb786aac886edada05c831890322c61ccdc90cdfeaa8606a07",
+  "normalization_note": "Preserved original bytes untouched; normalized UTF-8 no-BOM LF+trailing-LF and required hash/schema fields for independent content re-review.",
+  "status": "待互审"
+}

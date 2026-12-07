@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0597",
+  "batch_id": "batch_12",
+  "proposed_name": "battle_menu_general_tab_selected_01.png",
+  "final_assigned_name": "battle_menu_general_tab_selected_01.png",
+  "variant_adjusted": false,
+  "description_zh": "游戏“战斗”主菜单界面，当前选中“一般”页签，主区域横向完整显示“次元探查（星之旅程）”“精灵祭坛（所有属性）”“讨伐”“迷宫（玛尔里库斯的意识 / 总进度93%）”四张入口卡片，最右侧露出第5张卡片的左边缘。",
+  "visible_facts": [
+    "顶部左侧显示返回箭头、“战斗”标题与问号图标",
+    "顶部右侧显示体力“32/360”、金币“153,563,716”、蓝色宝石“396”，以及带角标“7”的铃铛、背包、带角标“4”的邮件、聊天图标和带橙色圆点的四宫格菜单图标",
+    "页签栏包含“一般”“赛季”“事件”三个页签，当前选中“一般”且底部有蓝色高亮，“事件”页签左上方有蓝色“E”徽标",
+    "主区域从左到右完整显示4张卡片：“次元探查”（底部“星之旅程”）、“精灵祭坛”（底部“所有属性”）、“讨伐”（底部无文字）、“迷宫”（底部“玛尔里库斯的意识”与“总进度93%”）",
+    "主区域最右侧可见第5张卡片的局部左边缘，底部可见被截断的局部文字",
+    "画面最左下角有一块纯黑色矩形遮挡区域"
+  ],
+  "uncertain": [
+    "最右侧被截断的第5张卡片的完整名称、图标及左下角截断文字无法完整辨认",
+    "画面最左下角纯黑色矩形遮挡区域下方的内容不可见",
+    "“赛季”与“事件”页签内容以及更右侧未显示的战斗入口无法从单帧确认",
+    "顶部铃铛角标“7”、邮件角标“4”及四宫格菜单橙色圆点对应的具体未读或待办内容无法从单帧确认"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "3875ef3b1233fcb7aac75319dd406b2ead9a8ec4b98c95d1c8d78d5b034e4023",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\exploration_runtime_20260926\\entry.png"
+  ],
+  "current_draft_path": "batches/batch_12/workers/fixture_0597/proposal.json",
+  "current_draft_sha256": "f63c5b06fdbb7fb81855beaf0d0896e4944e33346b7af6ff2afa7eed4b94aafa"
+}

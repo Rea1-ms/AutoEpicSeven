@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0529",
+  "reviewer_agent": "/root/batch_11_wf_author_0528",
+  "reviewer": "/root/batch_11_wf_author_0528",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T04:42:08Z",
+  "observation_path": "observation_ring_0529_by_0528.json",
+  "observation_sha256": "6671741ae11344a6815dbdb1a998b5763ceebb36945270bcc2f7fb108c0dc0c2",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "52ca67a6c56ea2fe16fa4f5a917fb36d5af52e55323fd60fbb9a6a738dabc364",
+  "proposal_sha256": "52ca67a6c56ea2fe16fa4f5a917fb36d5af52e55323fd60fbb9a6a738dabc364",
+  "source_image_sha256": "17dfab63e5b580470c4e93ccf99c31f38b605dae178e11f5bf192d7ad89b2341",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对 observation_ring_0529_by_0528.json，其中 observation、visible_facts 与 uncertain 与本人 Phase 1 盲看记录逐字一致。",
+    "业务与页面：提案准确识别为“欧勒毕斯之心”主页面（heart_of_orbis_main），与顶部标题及无弹窗主界面一致。",
+    "文件名关键状态：heart_of_orbis_main_purify_ready_two_stored_01.png 符合小写蛇形命名及 _01.png 规范，准确体现了中央槽位为空且“300/10 净化”亮起（purify_ready）以及保管箱已存放 2 件物品（two_stored）的关键可见状态。",
+    "事实边界：description_zh、visible_facts 与 uncertain 均严格基于单帧可见事实，数值（300/10、等级 11、10/40、剩余1个月等）与画面一致，三处黑色遮挡区及无文字标注的道具/资源名称均妥善归入 uncertain，无越界推断。",
+    "文件及标注对应：sample_id（fixture_0529）与 source_image_sha256（17dfab63e5b580470c4e93ccf99c31f38b605dae178e11f5bf192d7ad89b2341）均与已保存观测记录完全一致，各字段描述自洽。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

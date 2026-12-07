@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0302",
+  "batch_id": "batch_07",
+  "proposed_name": "anniversary_eighth_infinity_free_summon_web_event_checked_01.png",
+  "final_assigned_name": "anniversary_eighth_infinity_free_summon_web_event_checked_01.png",
+  "variant_adjusted": false,
+  "description_zh": "8周年庆典活动页显示免费圣约召唤与网页活动入口，两处图标均有绿色勾。",
+  "visible_facts": [
+    "左侧“8周年庆典”下的“INFINITY∞”条目以橙色背景显示。",
+    "右侧写有“共发放1,260次圣约召唤！”。",
+    "“免费圣约召唤+20次”图标上显示绿色勾。",
+    "“网页活动”入口左侧图标显示绿色勾。",
+    "右上显示剩余13天8小时32分。",
+    "底部文字说明活动奖励及免费圣约召唤每日服务器重置时更新，未使用召唤次数在重置时清空。"
+  ],
+  "uncertain": [
+    "绿色勾的具体业务含义及后续状态。",
+    "左下角黑色遮挡区域的内容。",
+    "服务器与采集时间。"
+  ],
+  "confidence": 0.93,
+  "source_image_sha256": "c4f7198680e6d3512009c8b211659afa14cf7158ae4bfd0866a08ea3c22c06d5",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\meirin_reward\\meirin-reward-sidebar-top.png"
+  ],
+  "current_draft_path": "batches/batch_07/workers/fixture_0302/proposal.json",
+  "current_draft_sha256": "a27d6d5b4c9b5cf4f3926e7c83d6a64eb47742a6a2587aa6bc6a822376deadee"
+}

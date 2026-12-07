@@ -1,0 +1,10 @@
+{
+  "sample_id": "fixture_0214",
+  "reviewer_agent": "/root/review_0211",
+  "image_sha256": "529457a1de390b6f0d5b4a4a407ca4867de9141d04783df3ca61a4fa8f1d46c4",
+  "independent_observation": [
+    "胜利画面上弹窗提示有尚未选择的奖励，未选择的奖励无法再次获得。",
+    "弹窗提供取消、确认按钮，背景有盗贼招募券。"
+  ],
+  "stage": "before_proposal_read"
+}

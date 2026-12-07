@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0477",
+  "reviewer_agent": "/root/batch_10_wf_author_0476",
+  "reviewer": "/root/batch_10_wf_author_0476",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-05T16:34:47Z",
+  "observation_path": "observation_ring_0477_by_0476.json",
+  "observation_sha256": "fe03e547d894fbe56ad12b9cf7f628528b7d2faa899f6156b8ee8833ee108f45",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "a22b3b7246d4c753fc2f43a67d17bd4f63a6100a6153ace7d3da4f2ee50e1ec5",
+  "proposal_sha256": "a22b3b7246d4c753fc2f43a67d17bd4f63a6100a6153ace7d3da4f2ee50e1ec5",
+  "source_image_sha256": "4d07e5e71ebfd60f136d928985475b3803b99f49fd55d4892adb9851525aa78c",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对保存的盲审观察文件 observation_ring_0477_by_0476.json，其中的 observation、visible_facts 与 uncertain 与第一阶段盲审输出逐字一致。",
+    "业务与页面准确：正确识别为骑士团活动弹窗中的“团员商店”页面（guild_member_shop），左侧导航选中态与每周任务红点、右上角三组资源数值及底部关闭提示均准确。",
+    "文件名关键状态清晰准确：guild_member_shop_mixed_available_locked_cooldown_01.png 符合 lowercase_snake_case_01.png 规范，完整概括了画面中可购买、等级锁定与冷却倒计时三类商品并存的可见状态。",
+    "事实边界严格：description_zh 与 visible_facts 全部基于单帧可见内容，未推断点击、购买或滚动操作；对裁切文案、未标明名称的货币图标、可视区外商品及模糊背景均如实归入 uncertain。",
+    "文件及标注对应一致：sample_id 为 fixture_0477，proposal.json 的 source_image_sha256（4d07e5e71ebfd60f136d928985475b3803b99f49fd55d4892adb9851525aa78c）与盲审记录完全一致，各商品名称、角标与价格无错漏。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0220",
+  "reviewer_agent": "/root/spot_batch_05_20261206_0220_04",
+  "reviewer": "/root/spot_batch_05_20261206_0220_04",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T13:38:39Z",
+  "observation_path": "observation_spot_20261206_0220_04.json",
+  "observation_sha256": "5100645d6bead6009a7c7abcd84a0b3514fe9179bbb75037ec15242a31d75500",
+  "observation_confirmed": true,
+  "previous_review_path": "spot_check_20261206_0220_04.json",
+  "previous_review_sha256": "4266a8580c3606f340d4ed32175d4de4e5ed6824156bff69c45c429ec0b5f9d0",
+  "reviewed_file": "revision_01.json",
+  "reviewed_revision_sha256": "d510732314760194af276a06552f8272ee69b164662d48af147d09a7eb133510",
+  "proposal_sha256": "d510732314760194af276a06552f8272ee69b164662d48af147d09a7eb133510",
+  "source_image_sha256": "ed094e42380d6205c6eb2adbb69f9dc3784cc9b6a9f2c2b0113ce9887664f8a3",
+  "verdict": "accept",
+  "decision": "accept",
+  "issue_closed": true,
+  "issue_status": "closed",
+  "findings": [
+    "【业务与页面】revision_01.json 已将 proposed_name 更新为 comet_temple_central_area_new_card_popup_stellar_empire_painting_01.png，并在 description_zh 中明确描述了“变暗的节点地图背景上居中弹出带‘N’角标的紫色卡片弹窗……底部提示‘点击关闭’”，完整覆盖页面上下文与弹窗形态。",
+    "【文件名关键状态】文件名准确包含了区域（comet_temple_central_area）、关键状态与控件形态（new_card_popup）以及卡片主体（stellar_empire_painting），去除了先前冗长的效果词，精炼且具有高区分度。",
+    "【事实边界】visible_facts 5 条内容均与盲审观察逐项吻合，未引入画面外臆测；uncertain 合理界定了触发前途径、关闭后变化及效果结算范围。",
+    "【文件及标注对应】sample_id（fixture_0220）、source_image_sha256（ed094e42380d6205c6eb2adbb69f9dc3784cc9b6a9f2c2b0113ce9887664f8a3）及 previous_proposal_sha256（71570e96b567b0fb5c74b1c387c5a9a754c6f76a00e63f895a2a34d929f72830）均对应无误。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

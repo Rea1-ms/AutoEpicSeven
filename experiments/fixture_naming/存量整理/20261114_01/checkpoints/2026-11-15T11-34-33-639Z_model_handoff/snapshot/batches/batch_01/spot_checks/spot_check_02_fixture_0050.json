@@ -1,0 +1,20 @@
+{
+  "sample_id": "fixture_0050",
+  "reviewed_file": "proposal.json",
+  "reviewed_sha256": "77aae07bcececcb52e30a912bb5e20c0cbaceb39eda53b0e34435288f1db36c5",
+  "source_sha256": "3d587bfe14859816a3132c84f9fb7845d857cbe5c43fcc71a2335cfb674969e7",
+  "reviewer_agent": "/root/batch01_audit_02",
+  "decision": "accept",
+  "issues": [],
+  "independent_observations": {
+    "page": "彗星神殿：深层区域的剧情文字页",
+    "target_object": "残骸间的萤火虫与枯萎庭院；探查队作为叙事对象",
+    "visible_state": "庭院场景中央有多处蓝色光点，底部文字说明萤火虫散去、庭院恢复宁静，探查队悄然退去；底部中央有向下小三角提示继续。左侧计数显示英雄6、战利品7。"
+  },
+  "checks": {
+    "business_page": "pass",
+    "filename_key_state": "pass",
+    "fact_boundary": "pass",
+    "image_json_binding": "pass"
+  }
+}

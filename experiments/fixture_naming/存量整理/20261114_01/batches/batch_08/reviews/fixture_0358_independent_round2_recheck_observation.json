@@ -1,0 +1,16 @@
+{
+  "fixture": "0358",
+  "reviewer": "/root/batch08_0358_independent_recheck",
+  "stage": "independent_observation_before_reading_proposal",
+  "image": "experiments/fixture_naming/存量整理/20261114_01/inputs/fixture_0358.png",
+  "image_sha256": "4f96b43d016b49fd5de3caf262ba60143afa29fde3a4fd5025b332fdc37e776d",
+  "observations": [
+    "左上显示“观看故事”；背景为有绿色牌桌的室内大厅。",
+    "右侧为第2章故事列表，“人生就是一场豪赌”带蓝色高亮标记；上一项“派对上的可疑卡牌”旁有勾，其后多项显示锁图标。",
+    "右下“观看”按钮显示20/37；左下“故事奖励”显示150,000。",
+    "画面顶部显示“传说项链”“家族领链”及88。"
+  ],
+  "limits": [
+    "仅根据当前静态画面描述，不推断服务器及未显示的操作结果。"
+  ]
+}

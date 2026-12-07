@@ -1,0 +1,16 @@
+{
+  "fixture": "fixture_0213",
+  "reviewer": "/root/cross_issue_0213",
+  "reviewed_at_utc": "2026-11-17T02:55:23.8862248Z",
+  "image_sha256": "5e0e4f98f201d166250f59e4961bd6b62cdad26cd19b1b0f0bd3c0ff612bceee",
+  "observation_path": "batches/batch_05/reviews/fixture_0213_cross_wave_observation.json",
+  "observation_sha256": "4a8810c06d567d865ac4487bae61732e2f96d88fb2a6cdce9acca421bac48284",
+  "proposal_path": "batches/batch_05/workers/fixture_0213/revision_02.json",
+  "proposal_sha256": "8547681565eb06856a8bdad9395b829aa3b84e2f3c66faee63de91e50c44435d",
+  "revision_author": "/root/revision_0211",
+  "prior_reviewer": "/root/review_0211",
+  "original_author": "未注明",
+  "result": "needs_revision",
+  "finding": "当前稿将顶部数字称为资源栏计数，画面未直接说明图标或数字的业务含义；应客观描述蓝色图标旁 3/3、灰色图标旁 10/16，并注明具体含义未知。",
+  "scope": "仅复核数字含义；原作者身份未知，无法证明与原作者不同，不替代整图互审。"
+}

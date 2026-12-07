@@ -1,0 +1,27 @@
+{
+  "sample_id": "fixture_0006",
+  "reviewer_agent": "/root/batch01_reviewer_b",
+  "reviewed_proposal": {
+    "sample_id": "fixture_0006",
+    "proposed_name": "arena_lobby_purple_white_effect_overlay_01.png",
+    "description_zh": "竞技场页面中央显示大型紫白色特效覆盖层。",
+    "visible_facts": [
+      "左上角显示竞技场。",
+      "中央有带白色边框的矩形覆盖层，内有紫白色光效。",
+      "背景可见挑战按钮和每周对战奖励进度2/3。"
+    ],
+    "uncertain": [
+      "无法确认特效对应的奖励、段位或操作结果。",
+      "覆盖层遮挡了页面主要内容。"
+    ],
+    "confidence": 0.91,
+    "author_agent": "/root/batch01_complete/author_a",
+    "source_sha256": "4739bf36068e71aeb1c3c98379c2f45146c87201b80602930f9988ea5f1945a0"
+  },
+  "reviewed_proposal_sha256": "3b17f90c4ad3608be94bf880970df124a5d4dcebd67d3290139257168f9e8b91",
+  "independent_observations": "画面为竞技场页面，中央有白边矩形紫白色光效覆盖层；背景可见挑战按钮和每周对战奖励进度 2/3。",
+  "issues": [],
+  "decision": "accept",
+  "source_sha256": "4739bf36068e71aeb1c3c98379c2f45146c87201b80602930f9988ea5f1945a0",
+  "source_sha256_matches_proposal": true
+}

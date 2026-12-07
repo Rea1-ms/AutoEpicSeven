@@ -1,0 +1,17 @@
+{
+  "sample_id": "fixture_0195",
+  "proposed_name": "dimensional_exploration_recruitment_hero_list_01.png",
+  "description_zh": "维度探索战士招募列表，显示多名候选英雄且当前未选择英雄。",
+  "visible_facts": [
+    "页面标题显示“战士招募”。",
+    "右侧以多行卡片列出多名英雄。",
+    "左侧区域显示“无选择的英雄”。",
+    "顶部有“筛选”和“搜索”控件。",
+    "底部面板显示战利品4、英雄3，右下角有“招募英雄”按钮。"
+  ],
+  "uncertain": [
+    "无法仅凭此单帧确定任一候选英雄是否可招募。",
+    "无法确定“招募英雄”按钮当前是否可用。"
+  ],
+  "confidence": 0.99
+}

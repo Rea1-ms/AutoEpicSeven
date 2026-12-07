@@ -1,0 +1,26 @@
+{
+  "sample_id": "fixture_0395",
+  "reviewer_agent": "/root/batch_08_remed_rev_0395",
+  "reviewer": "/root/batch_08_remed_rev_0395",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T12:55:01Z",
+  "observation_path": "observation_remed_0395.json",
+  "observation_sha256": "7f1df6938ab56d5f92e769a5fb3dc87c29d068ce6cc9cf8559692609f039c7f5",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "fb053f441897bf502829a2d128aa8bb1bd7a9edbd04c50a854ea5902c4095048",
+  "proposal_sha256": "fb053f441897bf502829a2d128aa8bb1bd7a9edbd04c50a854ea5902c4095048",
+  "source_image_sha256": "9ebf7790375c93f9c863a6bba81723d095199d19dc2aa0c169c5d84da76f43f0",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "已核对 observation_remed_0395.json，其中 observation、visible_facts、uncertain 与 Phase 1 盲看结果逐字一致，source_image_sha256 为 9ebf7790375c93f9c863a6bba81723d095199d19dc2aa0c169c5d84da76f43f0，与 proposal.json 一致。",
+    "【业务与页面】草案将页面定为 battle（战斗画面），未臆测具体玩法模式，并在 uncertain 中说明所属业务及战斗前后状态无法从画面确认，符合事实边界。",
+    "【文件名关键状态】proposed_name（battle_nuotuosi_scout_mayiti_soul_insufficient_01.png）准确体现了战斗页面、我方角色诺托斯、目标敌人侦察兵玛伊堤及“灵魂不足”这一显性 UI 状态。",
+    "【事实边界与标注对应】proposal.json 中角色名“诺托斯”、血量“25159/34178”、目标等级“80”、左上“1/2”、底部“灵魂不足 40 点”及右侧多名敌人均与截图一致，但目标名称汉字存在笔误：截图顶部清晰显示为「侦察兵玛伊堤」（土字旁“堤”），而 description_zh 与 visible_facts 均误写为「侦察兵玛伊提」（提手旁“提”）。"
+  ],
+  "issues": [
+    "事实边界/标注对应不准确：画面顶部目标名称为「侦察兵玛伊堤」，但 proposal.json 的 description_zh（第 6 行）与 visible_facts（第 9 行）均错写为「侦察兵玛伊提」。"
+  ],
+  "suggested_changes": "将 proposal.json 中 description_zh 与 visible_facts 里的「侦察兵玛伊提」全部更正为「侦察兵玛伊堤」（与截图顶部文字严格一致）；其余字段（包括 proposed_name、uncertain 及 sha256）可保持不变。"
+}

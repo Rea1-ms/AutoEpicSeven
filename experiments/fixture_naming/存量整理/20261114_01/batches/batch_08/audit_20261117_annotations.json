@@ -1,0 +1,60 @@
+{
+  "created_at_utc": "2026-11-16T16:35:35.893Z",
+  "annotation_mismatches": [
+    {
+      "id": "fixture_0377",
+      "current": "025b1df2bbc397246acdce324cc51022e080ccf24ee21f0ffa64485ea6de0ca0",
+      "annotations": [
+        {
+          "path": "battle_clear_laimeng_hp_13722_of_19512_counter_3_of_3_01.json",
+          "sha256": "a699d9e1d6c4710f02adbbb9b862af4ed918eeef168b1680502da34dbdad465e"
+        }
+      ]
+    },
+    {
+      "id": "fixture_0379",
+      "current": "89fccc1611c36d1d44d112889f7ad05924fc2ab6ab3ad17bfd0e8d28a1271bcd",
+      "annotations": [
+        {
+          "path": "unknown_screen_black_background_scroll_clock_icon_01.json",
+          "sha256": "7f48380334f526da2fbe5a76601844613a5cd26cd6fe30965d42ff37f0ed57e5"
+        }
+      ]
+    },
+    {
+      "id": "fixture_0382",
+      "current": "7298d0221c5358a6aafd1e75aa0d22f490547f7a232c0d89216e68cebe2714f6",
+      "annotations": [
+        {
+          "path": "title_card_episode_06_hidden_history_01.json",
+          "sha256": "91b68c96a07ea4c8789d4e350cf0140b5ff1d45961d9a69ae2d8600fd5e76c5b"
+        }
+      ]
+    },
+    {
+      "id": "fixture_0383",
+      "current": "256601e7e5697ea7a16043679f9f7a1f118529f203b0038c46cbd1e956b783e3",
+      "annotations": [
+        {
+          "path": "battle_bunny_maid_saixiliya_yufine_full_hp_01.json",
+          "sha256": "d4d325c6890752abaeca8608c6b8a1e4b7ff294b930aa81ab118ac1dccc6b309"
+        }
+      ]
+    },
+    {
+      "id": "fixture_0395",
+      "current": "fb053f441897bf502829a2d128aa8bb1bd7a9edbd04c50a854ea5902c4095048",
+      "annotations": [
+        {
+          "path": "battle_nuotuosi_scout_mayiti_soul_insufficient_01.json",
+          "sha256": "1fd832cc55e2f6cd89a9b6a491ca26ab844e8f1b36a34df4805b7063f846c7fd"
+        }
+      ]
+    }
+  ],
+  "invalid_review_text": [
+    "fixture_0361_by_author_0365_observation.json",
+    "fixture_0361_by_author_0365_review.json"
+  ],
+  "fixture_0375_newline_only": true
+}

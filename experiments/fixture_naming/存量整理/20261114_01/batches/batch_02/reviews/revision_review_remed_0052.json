@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0052",
+  "reviewer_agent": "/root/batch_02_remed_rev_0052",
+  "reviewer": "/root/batch_02_remed_rev_0052",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T01:50:43Z",
+  "observation_path": "observation_remed_0052.json",
+  "observation_sha256": "eafa8d7f4f554d32c5512671982201c767a84eb371379edd60a8911f430a415c",
+  "observation_confirmed": true,
+  "previous_review_path": "review_remed_0052.json",
+  "previous_review_sha256": "8423ec82e7d319ba3b506a95180be28a3d289e9c802501232f2c4ed9dac5cd2f",
+  "reviewed_file": "revision_04.json",
+  "reviewed_revision_sha256": "40fcb34d8bf23eb22350d5af878f092f85b19f23e91b02658dd63f17e5accac4",
+  "proposal_sha256": "40fcb34d8bf23eb22350d5af878f092f85b19f23e91b02658dd63f17e5accac4",
+  "source_image_sha256": "62a8dfbc05fe157fe76f270ed4115b0b45b0e598ecfe376a4b97170df041aa51",
+  "verdict": "accept",
+  "decision": "accept",
+  "issue_closed": true,
+  "issue_status": "closed",
+  "findings": [
+    "【业务与页面】revision_04.json 移除了画面未直接出现的 dimensional_exploration 前缀，以画面可见标题“彗星神殿：外围区域”和观测装置事件页面为核心，description_zh 完整准确地涵盖了中上方“可惜未能成功。”提示条、左侧不可选选项及右侧可选选项。",
+    "【文件名关键状态】proposed_name 已修正为 comet_temple_outer_area_observatory_failed_dimensional_shard_insufficient_01.png，准确体现了区域、观测装置事件、失败提示（failed）以及“次元碎片不足”（dimensional_shard_insufficient），消除了原草案 coin_insufficient 造成的“硬币不足”误导。",
+    "【事实边界】visible_facts 补全了左侧选项卡片置灰与红底白叉禁用标记及右上角状态栏数值，所有陈述均严格基于单帧可见内容；uncertain 充分说明了玩法模式全称、右上角图标与资源对应关系、“可惜未能成功。”提示性质及后续流程等边界。",
+    "【文件及标注对应】sample_id（fixture_0052）、source_image_sha256（62a8dfbc05fe157fe76f270ed4115b0b45b0e598ecfe376a4b97170df041aa51）与 previous_proposal_sha256 均准确对应，proposed_name、description_zh 与 visible_facts 之间完全一致。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

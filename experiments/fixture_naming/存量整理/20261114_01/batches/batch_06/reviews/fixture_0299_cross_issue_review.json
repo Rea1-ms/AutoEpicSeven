@@ -1,0 +1,18 @@
+{
+  "fixture": "fixture_0299",
+  "reviewer": "/root/cross_issue_0299",
+  "author": "/root/author_0299",
+  "original_peer_reviewer": "/root/author_0298",
+  "reviewed_at_utc": "2026-11-16T20:48:33.5619276Z",
+  "image_sha256": "cbabef187b6ba13c80ed1b093d36557b8a7d58b1ef87d4819000feb2efb59d37",
+  "observation_file": "fixture_0299_cross_issue_observation.json",
+  "observation_sha256": "37696324a2c395b96e34df972d9e2c73ee0f8b6d8861233b35586f4ec0e2d731",
+  "proposal_file": "batches/batch_06/workers/fixture_0299/proposal.json",
+  "proposal_sha256": "eb77d152a016891e09ddefdd88e720ce9865a7cf0e9d0a824e517313fab731ee",
+  "result": "needs_revision",
+  "findings": [
+    "名称和中文说明将中央背景称为日蚀，但画面未直接标示其实体；可客观描述为红色发光圆环围绕深色圆盘。",
+    "主界面、各入口和数值描述与画面一致。"
+  ],
+  "note": "本次仅核查背景和页面描述；已先保存独立观察再读取稿件。"
+}

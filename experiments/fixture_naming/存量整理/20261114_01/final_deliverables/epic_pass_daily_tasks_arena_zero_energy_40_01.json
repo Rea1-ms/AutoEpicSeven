@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0325",
+  "batch_id": "batch_07",
+  "proposed_name": "epic_pass_daily_tasks_arena_zero_energy_40_01.png",
+  "final_assigned_name": "epic_pass_daily_tasks_arena_zero_energy_40_01.png",
+  "variant_adjusted": false,
+  "description_zh": "史诗之路每日任务弹窗，竞技场任务进度为零，消耗行动力任务均为40。",
+  "visible_facts": [
+    "每日任务标签被选中，旁边有赛季任务标签。",
+    "畅玩竞技场两项进度分别为0/3、0/5，奖励图标数量均为15。",
+    "消耗行动力（购买光谱核心除外）两项进度分别为40/100、40/200，奖励图标数量均为10。",
+    "四项右侧均显示前往按钮。"
+  ],
+  "uncertain": [
+    "无法由单帧确认此前操作及后续任务变化。",
+    "奖励图标的具体名称未在弹窗中显示。"
+  ],
+  "confidence": {
+    "页面和可见状态": "高",
+    "奖励图标具体名称": "未知"
+  },
+  "source_image_sha256": "a01c715fad89910e0c1e2ff37c9055d2465f6ac2274baed3547fb178b6549047",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\october_2026_10_29\\MuMu-20261029-205440-353.png",
+    "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\october_events_20261029\\205440-353.png"
+  ],
+  "current_draft_path": "batches/batch_07/workers/fixture_0325/proposal.json",
+  "current_draft_sha256": "bfc73dd5258cb0a468ff3fe52f65641985b9c349ccc8a9d542bceb61039010fb"
+}

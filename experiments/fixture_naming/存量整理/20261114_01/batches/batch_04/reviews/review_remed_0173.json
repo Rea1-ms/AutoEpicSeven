@@ -1,0 +1,30 @@
+{
+  "sample_id": "fixture_0173",
+  "reviewer_agent": "/root/batch_04_remed_rev_0173",
+  "reviewer": "/root/batch_04_remed_rev_0173",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T02:57:32Z",
+  "observation_path": "observation_remed_0173.json",
+  "observation_sha256": "e823e59f6e4e3aea6ab89e5882155cd44153863c85b082cac50f90db20d89bc2",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_02.json",
+  "reviewed_proposal_sha256": "896c38e40741ee68ef039d65727938afa74bccd53fc2213ea7be7ab895bd04af",
+  "proposal_sha256": "896c38e40741ee68ef039d65727938afa74bccd53fc2213ea7be7ab895bd04af",
+  "source_image_sha256": "a1db09a684b8d00a246e63d7b9a43e32671cad1652421ae480872871c9ebe699",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "已核对保存的盲看记录 observation_remed_0173.json，其中 observation、visible_facts、uncertain 与 Phase 1 盲看输出逐字一致；sample_id (fixture_0173) 及 source_image_sha256 (a1db09a684b8d00a246e63d7b9a43e32671cad1652421ae480872871c9ebe699) 均与 revision_02.json 对应一致。",
+    "【业务与页面】画面标题明确为“彗星神殿：外围区域”，右侧面板为“事件”说明及“进入”按钮，属于该区域的分支节点路线地图页面；但草案在文件名和中文描述中引入了画面未出现的玩法模块名“dimensional_exploration / 次元探索”。",
+    "【文件名关键状态】文件名包含 comet_temple_outer_area_map 与 event_panel_visible，基本体现了地图页面及事件面板可见状态，但未能清晰体现“问号（事件）节点已被选中”的关键交互状态，且前缀 dimensional_exploration 缺乏画面依据。",
+    "【事实边界】草案的 uncertain 声称“无法确认问号节点是否已经被选择”，与画面可见事实直接矛盾：第三列上方两个可选节点（怪物+双剑、问号）均高亮且带白色向下三角，但仅有问号节点外围带有明显的四角星芒方框选中框，且右侧面板同步显示“事件”与问号图标及“进入”按钮，可明确确认问号节点已被选中。",
+    "【文件及标注对应】proposed_name 包含 comet_temple（彗星神殿），而 description_zh 漏写了“彗星神殿”，同时引入了画面无文字依据的“次元探索”；visible_facts 未区分“高亮+向下三角（两个可选节点共有）”与“方框选中框（仅问号节点独有）”。"
+  ],
+  "issues": [
+    "事实边界越界：proposed_name 中的 dimensional_exploration 与 description_zh 中的“次元探索”在截图中无任何文字依据（画面仅显示“彗星神殿：外围区域”），属于未证实的玩法系统命名推测。",
+    "事实判断错误：uncertain 中“无法确认问号节点是否已经被选择。”与画面明显不符，问号节点已有清晰的发光方框选中框且右侧同步展示了“事件”面板与“进入”按钮。",
+    "关键视觉特征描述不准确：visible_facts 仅称“地图中的问号节点被高亮并带有向下三角标记”，遗漏了真正区分选中状态的“方框选中框”，且未说明上方怪物+双剑节点同样具有高亮与向下三角标记。",
+    "文件与描述不对应：description_zh 遗漏了画面标题与文件名中均有的“彗星神殿”，且引入了画面未出现的“次元探索”。"
+  ],
+  "suggested_changes": "1. 移除无画面依据的模块前缀 dimensional_exploration / “次元探索”，改以画面实际标题“彗星神殿：外围区域”命名，并体现事件节点选中状态，例如将 proposed_name 调整为 comet_temple_outer_area_map_event_node_selected_01.png（或 comet_temple_outer_area_map_event_panel_visible_01.png）。\n2. 将 description_zh 修正为与画面及文件名一致的表述，例如：“彗星神殿外围区域地图中选中事件节点，右侧显示事件说明面板与进入按钮。”\n3. 删除 uncertain 中错误的“无法确认问号节点是否已经被选择。”，补充真正无法仅凭截图确认的边界信息（如所属更高层级玩法系统名称、右上角资源图标及左下角圆形数字“3”的具体含义、左下角黑块遮挡内容等）。\n4. 修正 visible_facts：明确指出当前位于第二列上方高亮宝箱节点，第三列上方两个节点（怪物+双剑、问号）均高亮并带白色向下三角，其中问号节点带有发光方框选中框，右侧面板显示标题“事件”、说明“无法得知即将发生什么。”及右下角“进入”按钮。"
+}

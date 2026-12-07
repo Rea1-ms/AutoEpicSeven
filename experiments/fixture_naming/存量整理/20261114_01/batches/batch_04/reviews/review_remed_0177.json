@@ -1,0 +1,30 @@
+{
+  "sample_id": "fixture_0177",
+  "reviewer_agent": "/root/batch_04_remed_rev_0177",
+  "reviewer": "/root/batch_04_remed_rev_0177",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T02:59:55Z",
+  "observation_path": "observation_remed_0177.json",
+  "observation_sha256": "ae5517a6f3179c7dee8dbf097b88a2f868b0a7ae313c2661acda122e952601fb",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_02.json",
+  "reviewed_proposal_sha256": "8d488ef127564cad4e98fd600ac6b406e94da54452560a58866c757dcce31a59",
+  "proposal_sha256": "8d488ef127564cad4e98fd600ac6b406e94da54452560a58866c757dcce31a59",
+  "source_image_sha256": "95da5ad37b67bae12b44f69f3f88aa1cba9646ebf82c9a927f33dc00f2d7be2a",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "已核对 observation_remed_0177.json，其 observation、visible_facts 与 uncertain 与 Phase 1 盲审观察逐字一致，且 source_image_sha256（95da5ad37b67bae12b44f69f3f88aa1cba9646ebf82c9a927f33dc00f2d7be2a）及 sample_id（fixture_0177）对应正确。",
+    "业务与页面：草案正确识别出左上角标题“彗星神殿：中心区域”及分支节点地图形态，但 proposed_name 引入了截图中未出现的 dimensional_exploration 前缀且未体现“彗星神殿”，存在缺乏画面依据的业务模块推断。",
+    "文件名关键状态：proposed_name 以 unrevealed_nodes（未揭示节点）作为核心状态标签，一方面属于对“?”图标的过度推断，另一方面忽略了画面最突出的当前状态——左侧带白色倒三角当前位置指针的高亮篝火节点及其向右分支的灰暗后续节点。",
+    "事实边界：visible_facts 将“大量节点仍显示问号，表示内容尚未揭示”作为可见事实写入，越过了仅凭截图可确认的事实边界；同时“问号、战斗和事件等多种节点”在“问号”之外并列了无独立图标依据的“事件”，且未准确描述左侧高亮节点为篝火图标及最右列的带角面具配双剑图标。",
+    "文件及标注对应：proposed_name、description_zh 与 visible_facts 均绑定了未经证实的“未揭示节点”解释，且在存在多处图标漏述与机制推断的情况下给出了 0.97 的过高置信度。"
+  ],
+  "issues": [
+    "[事实边界] visible_facts 断言问号图标“表示内容尚未揭示”，属于对玩法机制的推断（问号节点也可能是随机事件等），不应写入 visible_facts、description_zh 及文件名。",
+    "[事实边界] visible_facts 称地图分布“问号、战斗和事件等多种节点”，其中“事件”在画面中并无区别于问号的独立图标依据；且对左侧高亮节点仅称“蓝白图标高亮”，漏述了清晰可见的篝火图标与正上方白色倒三角当前位置指示，也未提及第 4 列的带角面具配双剑图标。",
+    "[文件名关键状态] proposed_name 中的 unrevealed_nodes 未准确反映画面核心状态（当前位于左侧高亮篝火节点、右侧为多列灰暗分支路线节点），且 dimensional_exploration 在截图中无对应文字依据。",
+    "[文件及标注对应] 草案存在未经证实的模块前缀与节点含义推断，confidence 为 0.97 明显偏高。"
+  ],
+  "suggested_changes": "1. 修正 visible_facts，严格限定于画面直接可见内容：删除“表示内容尚未揭示”和无依据的“事件”分类，改为客观描述左侧高亮发光的篝火（含小弯月图案）节点及正上方白色倒三角指示标志，以及右侧 3 列灰暗分支节点上的“?”、双剑交叉和带角面具配双剑图标；补充右上角可见数值与左下角“5 / 战利品 4 / 英雄 5”信息。\n2. 调整 description_zh 与 proposed_name，去除“未揭示节点 / unrevealed_nodes”等机制推断，改为基于可见标题与地图状态的命名与描述（例如体现“彗星神殿：中心区域”分支路线地图、当前位于高亮篝火节点/多列分支待选节点状态；若 dimensional_exploration 非明确约定的项目模块名，应改为贴合可见标题的命名如 comet_shrine_central_area_map_campfire_node_01.png，或将玩法归属放入 uncertain）。\n3. 相应下调 confidence 以反映玩法模块名与节点图标具体机制无法仅凭单帧确认的客观不确定性。"
+}

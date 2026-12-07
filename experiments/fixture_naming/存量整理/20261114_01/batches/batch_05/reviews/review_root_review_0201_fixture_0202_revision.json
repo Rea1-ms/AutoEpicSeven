@@ -1,0 +1,16 @@
+{
+  "sample_id": "fixture_0202",
+  "reviewer_agent": "/root/review_0201",
+  "image_sha256": "d63b3f7a52d53e2e6e0c16c500df86d6d17fc58889629be398e05cddbcd860cc",
+  "proposal_path": "batches/batch_05/workers/fixture_0202/revision_02.json",
+  "proposal_sha256": "ddccbcb2777aade83c4a6164645b2514c9d3b4af04bc4d837a2418c8c57382ae",
+  "independent_observation_path": "batches/batch_05/reviews/observation_root_review_0201_fixture_0202.json",
+  "independent_observation_sha256": "f41f8e743219c30980318acf10fdaf1dfb80c6a7bdf64cab7fef85e2b97629cc",
+  "previous_review_path": "batches/batch_05/reviews/review_root_review_0201_fixture_0202.json",
+  "previous_review_sha256": "32486e685d7406b14935aa851360adaee3b236324a50a2d0c04304226b06ecc1",
+  "decision": "revision_required",
+  "differences": [
+    "文件名中的 adventurer_ras（起源拉斯英文名）并未出现在图片中，需提供可追溯依据或改用画面可证实的客观特征。"
+  ],
+  "reason": "原先可见状态与按钮问题已修正，新增名称拼写需核实。"
+}

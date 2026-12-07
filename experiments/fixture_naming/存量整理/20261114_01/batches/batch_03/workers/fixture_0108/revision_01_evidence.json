@@ -1,0 +1,12 @@
+{
+  "sample_id": "fixture_0108",
+  "revision_author_agent": "/root/author_0106",
+  "source_image_sha256": "0c2922d085b76334b195c451f15807bc8d783a353eaac642dfb408f64829972a",
+  "previous_proposal_sha256": "a2a44dfdfd3891c0d6c0f1cbe849c93864dc467dc67f304571dbe020a1a9b918",
+  "revision_sha256": "ce9f09e5c454eacc39218e85c3ef690eec9a5e3d4b9a2d1a0ca685789ec26ba7",
+  "review_sha256": "01f6eabbf992afe1d856ad48ccfa1d30cd49f1b93d288500e85e1a86d8ae3472",
+  "copy_image_sha256": "0c2922d085b76334b195c451f15807bc8d783a353eaac642dfb408f64829972a",
+  "copy_annotation_sha256": "ce9f09e5c454eacc39218e85c3ef690eec9a5e3d4b9a2d1a0ca685789ec26ba7",
+  "reason": "依据跨批复核及原图，将画面中的圆形图案和平台改为可见描述，区分叙述文字与图形，移除缺乏直接标注的剧情属性。",
+  "status": "待独立复核"
+}

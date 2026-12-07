@@ -1,0 +1,20 @@
+{
+  "sample_id": "fixture_0363",
+  "author_agent": "/root/author_0363",
+  "source_image_sha256": "f7f5ebb13e8434ac64742fcec3045fa33b761d4827aa558162e7bb43a922ed56",
+  "target_object": "红金装饰框与跳过提示",
+  "page": "深色背景画面",
+  "visible_state": "中央红金装饰框内有放大镜图案，右上角显示跳过，底部显示再次点击画面即可跳过",
+  "proposed_name": "scene_red_gold_frame_magnifier_skip_prompt_01.png",
+  "description_zh": "深色背景中央显示红金装饰框和放大镜图案，底部出现再次点击画面即可跳过的提示。",
+  "visible_facts": [
+    "中央是带红色帷幕和金色装饰的框，框内有放大镜图案。",
+    "右上角显示“跳过”。",
+    "底部显示“再次点击画面即可跳过。”"
+  ],
+  "uncertain": [
+    "所属业务和具体页面无法仅凭画面确认。",
+    "当前画面的前后状态及点击后的结果无法确认。"
+  ],
+  "confidence": 0.9
+}

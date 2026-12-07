@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0569",
+  "reviewer_agent": "/root/batch_12_wf_author_0568",
+  "reviewer": "/root/batch_12_wf_author_0568",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T06:09:04Z",
+  "observation_path": "observation_ring_0569_by_0568.json",
+  "observation_sha256": "3e227809f62792842b4b3a8fd7096fab74a74c31fc84a91f26495c73c3d78927",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "44c3821ee939e507115ad958ae0323bb48195bbefe8ae0da50fab501bdf85580",
+  "proposal_sha256": "44c3821ee939e507115ad958ae0323bb48195bbefe8ae0da50fab501bdf85580",
+  "source_image_sha256": "d0a6f5768d166f3a5e5da6f8f4a0340f2934a56dac627942ea24893603b22edc",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对已保存盲看文件 observation_ring_0569_by_0568.json，其中的 observation、visible_facts 与 uncertain 与第一阶段盲看输出逐字一致。",
+    "业务与页面判定准确：提案正确识别为大乱斗模式（brawl）下的英雄刻印记忆级别提升展示覆盖层（hero_imprint_upgrade）。",
+    "文件名关键状态清晰合规：brawl_hero_imprint_upgrade_b_to_a_tap_to_continue_01.png 符合小写英文、数字、下划线及 _01.png 规范，完整体现了核心可见状态（B升至A与轻触后继续）。",
+    "事实边界把控良好：description_zh 与 visible_facts 严格基于单帧可见内容，未推断点击、消耗或触发来源；被遮挡标题、未以文字标出的图标名称及前序操作均归入 uncertain。",
+    "文件与标注严格对应：sample_id（fixture_0569）及 source_image_sha256（d0a6f5768d166f3a5e5da6f8f4a0340f2934a56dac627942ea24893603b22edc）与盲看记录一致，英雄名、4紫星、B>A、属性变化、11项计数及背景文案均与画面吻合。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

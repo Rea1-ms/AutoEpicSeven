@@ -1,0 +1,30 @@
+{
+  "sample_id": "fixture_0183",
+  "reviewer_agent": "/root/batch_04_remed_rev_0183",
+  "reviewer": "/root/batch_04_remed_rev_0183",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T04:42:51Z",
+  "observation_path": "observation_remed_0183_v2.json",
+  "observation_sha256": "0992741e077db3fcb6530184c39b2b102665dd4df0809601d4d6b5f9eb95a10a",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_03.json",
+  "reviewed_proposal_sha256": "80a336d117be49adb7d878ff89d9d5177cdccc36e08254bdbdeaf51beb61fc1f",
+  "proposal_sha256": "80a336d117be49adb7d878ff89d9d5177cdccc36e08254bdbdeaf51beb61fc1f",
+  "source_image_sha256": "181e7aeff418b445132971c341ab2ded9913b0bf5bebe20ed9013d0077cde4a6",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "[已确认观察] 已核对保存的盲审观察文件 observation_remed_0183_v2.json，其 observation、visible_facts、uncertain 与 Phase 1 盲审输出逐字完全一致，source_image_sha256（181e7aeff418b445132971c341ab2ded9913b0bf5bebe20ed9013d0077cde4a6）亦与 revision_03.json 一致。",
+    "[业务与页面] 画面明确为“彗星神殿 : 中心区域”的分支路线地图界面（comet_temple_center_area_map），无弹窗遮挡。但文件名使用了画面中不可见的业务前缀 dimensional_exploration，且 description_zh 与 visible_facts 未给出任何对应说明。",
+    "[文件名关键状态] proposed_name（dimensional_exploration_comet_temple_center_area_map_question_nodes_highlight_02.png）仅突出 question_nodes_highlight 并附加泛化序号 _02，遗漏了画面中最醒目的关键状态：第4列上方宝箱节点同样高亮且正上方带有唯一的白色倒三角指示标，以及第3列顶部问号节点外圈特有的蓝色光环。",
+    "[事实边界] visible_facts 整体与画面基本相符（顶部标题、底部“4/战利品5/英雄6”、顶部“3/52/378/4/4/18/19”均准确），但在细节上存在两处不足：一是对图标使用了轻度语义推断（如将兽头双剑/双剑统称为“怪物”、篝火称为“火焰”）；二是未区分3个高亮问号节点中第3个带蓝色光环的特征，也未说明带倒三角的宝箱节点呈高亮状态而下方另2个宝箱节点暗灰。",
+    "[文件及标注对应] sample_id 与 source_image_sha256 对应正确；但 proposed_name 与 visible_facts/description_zh 存在错位——标注中专门记录了带白色向下指示箭头的宝箱节点，文件名却完全未体现该宝箱节点/指示标状态；同时文件名中的 dimensional_exploration 在中文描述与事实列表中均无呼应。"
+  ],
+  "issues": [
+    "proposed_name 仅提炼了 question_nodes_highlight_02，遗漏了“带白色倒三角指示标的高亮宝箱节点”这一关键视觉状态，且依赖 _02 编号区分。",
+    "proposed_name 包含画面中未直接出现的业务前缀 dimensional_exploration，但在 description_zh、visible_facts 或 uncertain 中均未交代其依据或不确定性。",
+    "description_zh 与 visible_facts 未准确区分：第3列顶部问号节点带有外圈蓝色光环，第4列上方带白色倒三角的宝箱节点亦处于高亮状态（同列下方另有2个暗灰宝箱节点）。",
+    "visible_facts 中“怪物”“火焰”属于轻度语义化称呼，建议改用更贴近可见图标形态的表述（如“兽头双剑/双剑”“篝火”）。"
+  ],
+  "suggested_changes": "1. 优化 proposed_name：在保留区域与页面类型（comet_temple_center_area_map）的前提下，将关键状态从泛化的 question_nodes_highlight_02 细化为同时体现核心视觉特征的命名，例如 `..._comet_temple_center_area_map_question_path_chest_pointer.png` 或 `..._comet_temple_center_area_map_blue_ring_question_chest_highlight.png`（若项目规范明确要求 `dimensional_exploration_` 前缀则保留并在描述/备注中对齐；否则应核实或避免无依据前缀）。\n2. 细化 description_zh：补充当前路径、蓝色光环问号节点及带白色倒三角的高亮宝箱节点，例如：“彗星神殿中心区域的路线地图界面，黄色虚线路径串联起3个点亮的问号节点并止于顶部带蓝色光环的问号节点，右侧上方带有白色倒三角指示标的宝箱节点呈高亮状态。”\n3. 细化 visible_facts：区分第3列顶部问号节点的蓝色光环，明确第4列上方宝箱节点高亮且带白色倒三角而下方2个宝箱节点暗灰，并将“火焰”“怪物”调整为“篝火”“兽头双剑/交叉双剑”等纯视觉表述。\n4. 补充 uncertain：若保留 dimensional_exploration 等未在画面中出现的模块名，建议说明该上级模式名在单帧中不可见；同时可补充左下角数字“4”的具体含义无法仅凭单帧确认。"
+}

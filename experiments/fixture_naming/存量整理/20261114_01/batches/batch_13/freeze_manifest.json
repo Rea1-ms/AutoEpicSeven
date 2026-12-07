@@ -1,0 +1,390 @@
+{
+  "batch_id": "batch_13",
+  "frozen_at_utc": "2026-12-06T06:38:15Z",
+  "recorder": "/root",
+  "sample_count": 36,
+  "variant_adjustments": [
+    {
+      "sample_id": "fixture_0617",
+      "current_version": "proposal.json",
+      "current_sha256": "d14f038e4872f3a1e23b7aa51d5b66fb2ef20df4cfd2eb3739d1e233c05560c5",
+      "source_image_sha256": "071c82f64156334a372f40972db5271bceacb40302b8c3adb649f9b2461d8470",
+      "proposed_name": "heart_of_orbis_main_purify_ready_reward_disabled_01.png",
+      "assigned_name": "heart_of_orbis_main_purify_ready_reward_disabled_02.png",
+      "variant_adjusted": true,
+      "author_agent": "/root/batch_13_wf_author_0617"
+    },
+    {
+      "sample_id": "fixture_0618",
+      "current_version": "proposal.json",
+      "current_sha256": "b16860948813d89f2e62ebe7768c26ff53c4c62369ce5a2f78683101235676ae",
+      "source_image_sha256": "20512cace062c0a49ef1b645925e7219326d677f6e03d6494bcf4f9f13574187",
+      "proposed_name": "heart_of_orbis_main_purify_ready_reward_disabled_01.png",
+      "assigned_name": "heart_of_orbis_main_purify_ready_reward_disabled_03.png",
+      "variant_adjusted": true,
+      "author_agent": "/root/batch_13_wf_author_0618"
+    }
+  ],
+  "samples": [
+    {
+      "sample_id": "fixture_0601",
+      "current_version": "proposal.json",
+      "current_sha256": "4c41fb0019360cc196161b8af368cc4e133aff76724bbb9baa237001ba9fe636",
+      "source_image_sha256": "3db77e7e04637c1c3ce428e821ca19453a5e182288864a562326752b74f96f57",
+      "proposed_name": "comet_shrine_deep_area_map_question_node_highlighted_01.png",
+      "assigned_name": "comet_shrine_deep_area_map_question_node_highlighted_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_13_wf_author_0601"
+    },
+    {
+      "sample_id": "fixture_0602",
+      "current_version": "proposal.json",
+      "current_sha256": "c5df2827789527d817c7048858488538b874a9cc3896213fb016ff25e98ddffa",
+      "source_image_sha256": "2cd1dead5cbc92195ca14f7170067282271355d21b83307adc0b7bd728e1ef03",
+      "proposed_name": "comet_temple_shop_investment_purchased_discount_01.png",
+      "assigned_name": "comet_temple_shop_investment_purchased_discount_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_13_wf_author_0602"
+    },
+    {
+      "sample_id": "fixture_0603",
+      "current_version": "proposal.json",
+      "current_sha256": "5aa9eb9d29fdd9a92dc27e37f5eac39c5c41a8e7cd5f4438ce9d24cdc24acfe2",
+      "source_image_sha256": "8786ce1067b423febb048390b3a5d095461086efe6b5c374a2872d6a09af2220",
+      "proposed_name": "shop_general_free_stamina_flags_cooldown_01.png",
+      "assigned_name": "shop_general_free_stamina_flags_cooldown_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_13_wf_author_0603"
+    },
+    {
+      "sample_id": "fixture_0604",
+      "current_version": "proposal.json",
+      "current_sha256": "5dc0af72e5727d2eb6a7fa1dc562fc8d298240a5251f011355683735e3545604",
+      "source_image_sha256": "f1de2fd702ef22a6d29f711c738a09d1dc5f8fd3898dc978c35d67862597363a",
+      "proposed_name": "delang_shop_item_list_discount_and_catalog_01.png",
+      "assigned_name": "delang_shop_item_list_discount_and_catalog_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_13_wf_author_0604"
+    },
+    {
+      "sample_id": "fixture_0605",
+      "current_version": "proposal.json",
+      "current_sha256": "087517140b17cba40593656a1d5b968c5ef6ec15d831ac5af7c3e6c2bf13a705",
+      "source_image_sha256": "7c3ef8e11d918b7e85ea9899bc722b39a549d73776acd0135566203cc7436a3a",
+      "proposed_name": "delang_shop_item_list_available_01.png",
+      "assigned_name": "delang_shop_item_list_available_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_13_wf_author_0605"
+    },
+    {
+      "sample_id": "fixture_0606",
+      "current_version": "proposal.json",
+      "current_sha256": "53a8d7cef0830c8cc646abf3528f08c6291f49b9bbee0cc47b90f7a4af4c33b0",
+      "source_image_sha256": "363ba245f41c469fb1bae3e00d29748f69fea83f947c6941ed4b93eab83ce3f1",
+      "proposed_name": "lobby_main_illustration_bg_idle_01.png",
+      "assigned_name": "lobby_main_illustration_bg_idle_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_13_wf_author_0606"
+    },
+    {
+      "sample_id": "fixture_0607",
+      "current_version": "proposal.json",
+      "current_sha256": "f36b4c1043e303d8ba821fe5c12b5b6c8b91cac1fc716de59c75e5b9918f306d",
+      "source_image_sha256": "68fd1b0af19859f0f1874ea6ee79c253c4f6c384156327a4626157649e40c9f2",
+      "proposed_name": "delang_shop_item_list_partial_sold_out_01.png",
+      "assigned_name": "delang_shop_item_list_partial_sold_out_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_13_wf_author_0607"
+    },
+    {
+      "sample_id": "fixture_0608",
+      "current_version": "revision_01.json",
+      "current_sha256": "f77535f391c3c3a984d7fd62e341b2ecefdcbdb57d1817eba95b4041847a0503",
+      "source_image_sha256": "5e013504ab5a06f770d03e561b005f6ea57c4fbed9dc386c453b7f8f3800d07a",
+      "proposed_name": "hunt_boss_list_black_bg_wyvern_golem_banshee_01.png",
+      "assigned_name": "hunt_boss_list_black_bg_wyvern_golem_banshee_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_13_wf_resume_reviser_0608_01"
+    },
+    {
+      "sample_id": "fixture_0609",
+      "current_version": "proposal.json",
+      "current_sha256": "6a41bd25543e1d2205d7959696a704a518c330fc9acb211cdc8141a095130c9e",
+      "source_image_sha256": "e6ab2121bbb6c6f975c6b91373b9b7c010ba778b9363f41c3e559a1d56649021",
+      "proposed_name": "guild_war_battlefield_attack_view_tokens_3_of_3_01.png",
+      "assigned_name": "guild_war_battlefield_attack_view_tokens_3_of_3_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_13_wf_author_0609"
+    },
+    {
+      "sample_id": "fixture_0610",
+      "current_version": "proposal.json",
+      "current_sha256": "b0f73b7188d3ca227f3ebcd227216314aabb29e272dd1fa9fed6da3ba256d63b",
+      "source_image_sha256": "34e96f9e0ab394ba86d60c863cbbbe7e38c72f54cb02dc01c056aba61e38a77e",
+      "proposed_name": "event_ticket_collection_claimable_01.png",
+      "assigned_name": "event_ticket_collection_claimable_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_13_wf_author_0610"
+    },
+    {
+      "sample_id": "fixture_0611",
+      "current_version": "proposal.json",
+      "current_sha256": "0c01c25c50731c32f3f5f29a3449babb6bb7b43a448a978b9f222fa6d494dced",
+      "source_image_sha256": "53ddff01abd2df448bf31bc9fc6f8abbf7510dd600535e9e8c20bbc860ca0c6e",
+      "proposed_name": "event_collect_lottery_tickets_in_progress_and_completed_01.png",
+      "assigned_name": "event_collect_lottery_tickets_in_progress_and_completed_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_13_wf_author_0611"
+    },
+    {
+      "sample_id": "fixture_0612",
+      "current_version": "proposal.json",
+      "current_sha256": "d232694c0d356fcc2e4ada2cd9bb4fc33426bfca9ba02d2e47e10e8fcaed3147",
+      "source_image_sha256": "ee7b4df250e9cd56079d3676032c59427a018c0a9a3d70ee5b20ef016c1eecf2",
+      "proposed_name": "login_title_screen_agreement_checked_01.png",
+      "assigned_name": "login_title_screen_agreement_checked_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_13_wf_author_0612"
+    },
+    {
+      "sample_id": "fixture_0613",
+      "current_version": "proposal.json",
+      "current_sha256": "7bf2e1fc64a96d09d8475c2ca741ccc7c4504badfb858cbf3f6450f437ec7bb8",
+      "source_image_sha256": "a45432f5348749f773b447948fa551ce48f5c2443ebf83bf47df8d14f95ca3f7",
+      "proposed_name": "login_title_screen_agreement_unchecked_01.png",
+      "assigned_name": "login_title_screen_agreement_unchecked_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_13_wf_author_0613"
+    },
+    {
+      "sample_id": "fixture_0614",
+      "current_version": "proposal.json",
+      "current_sha256": "1bb1d1cc185805237d662dd7589d03da4707b74139c0fe8b75b35ffe25acf2d4",
+      "source_image_sha256": "36b53d21b5a293793e3e3ae059d116d697f4692e92956b45378a6a824c30de58",
+      "proposed_name": "lobby_main_illustration_idle_01.png",
+      "assigned_name": "lobby_main_illustration_idle_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_13_wf_author_0614"
+    },
+    {
+      "sample_id": "fixture_0615",
+      "current_version": "proposal.json",
+      "current_sha256": "fbe5030cbf2ccb69ab02e14dde1a7172753ff955be3b68e4a90aefef48b96935",
+      "source_image_sha256": "776cf7b16bb66953c34edf12cf4bd70c5f25a6f915e8586f2fe69f577ee27f5f",
+      "proposed_name": "heart_of_orbis_main_purify_ready_reward_disabled_01.png",
+      "assigned_name": "heart_of_orbis_main_purify_ready_reward_disabled_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_13_wf_author_0615"
+    },
+    {
+      "sample_id": "fixture_0616",
+      "current_version": "proposal.json",
+      "current_sha256": "45dbfeab6041a9fbbf1c273e8a55f3801a62f5b5e8d520a9872bb0a98a9ad9fe",
+      "source_image_sha256": "327334f1d721c0dcf08183f066bc2c6006393645714cf8bd9004fe1b2ad48144",
+      "proposed_name": "heart_of_orbis_main_purify_ready_storage_full_01.png",
+      "assigned_name": "heart_of_orbis_main_purify_ready_storage_full_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_13_wf_author_0616"
+    },
+    {
+      "sample_id": "fixture_0617",
+      "current_version": "proposal.json",
+      "current_sha256": "d14f038e4872f3a1e23b7aa51d5b66fb2ef20df4cfd2eb3739d1e233c05560c5",
+      "source_image_sha256": "071c82f64156334a372f40972db5271bceacb40302b8c3adb649f9b2461d8470",
+      "proposed_name": "heart_of_orbis_main_purify_ready_reward_disabled_01.png",
+      "assigned_name": "heart_of_orbis_main_purify_ready_reward_disabled_02.png",
+      "variant_adjusted": true,
+      "author_agent": "/root/batch_13_wf_author_0617"
+    },
+    {
+      "sample_id": "fixture_0618",
+      "current_version": "proposal.json",
+      "current_sha256": "b16860948813d89f2e62ebe7768c26ff53c4c62369ce5a2f78683101235676ae",
+      "source_image_sha256": "20512cace062c0a49ef1b645925e7219326d677f6e03d6494bcf4f9f13574187",
+      "proposed_name": "heart_of_orbis_main_purify_ready_reward_disabled_01.png",
+      "assigned_name": "heart_of_orbis_main_purify_ready_reward_disabled_03.png",
+      "variant_adjusted": true,
+      "author_agent": "/root/batch_13_wf_author_0618"
+    },
+    {
+      "sample_id": "fixture_0619",
+      "current_version": "proposal.json",
+      "current_sha256": "40c4749a9be1528f2e0dc6051d566f35f6f706d5769455f945b5d041bce6abd2",
+      "source_image_sha256": "23dfdc915b00d965df36a8413758616b140cf0e2c2e593cb69c387c2aee94107",
+      "proposed_name": "secret_shop_list_covenant_bookmark_available_01.png",
+      "assigned_name": "secret_shop_list_covenant_bookmark_available_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_13_wf_author_0619"
+    },
+    {
+      "sample_id": "fixture_0620",
+      "current_version": "revision_01.json",
+      "current_sha256": "6b538ccb69c020814331cb03cecbf25c9f2c7eb9c9d99b42096999e7791b5181",
+      "source_image_sha256": "1f91bb68eb6e8674c4bfb8ad0e1009d42d1800457e071e546d47a54ddf79a492",
+      "proposed_name": "summon_masked_mystic_medal_icon_only_01.png",
+      "assigned_name": "summon_masked_mystic_medal_icon_only_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_13_wf_author_0620"
+    },
+    {
+      "sample_id": "fixture_0621",
+      "current_version": "proposal.json",
+      "current_sha256": "f9d7ee7dbf77cb0a006393e127f203490afeb49e6ca297f505b6781866418641",
+      "source_image_sha256": "0eb72e6aaabd569118e67bd9d2b9f2ece468943b054f6d756a6c785711f24a7e",
+      "proposed_name": "shop_general_buy_confirm_dialog_friendship_gift_box_01.png",
+      "assigned_name": "shop_general_buy_confirm_dialog_friendship_gift_box_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_13_wf_author_0621"
+    },
+    {
+      "sample_id": "fixture_0622",
+      "current_version": "proposal.json",
+      "current_sha256": "29be0f2b46543a222c989139de2972c8c231e71274f1c48532b1dd091bebfd2f",
+      "source_image_sha256": "0052214f90b54c70ee445080ea256514bb6a0bff4093a798a891190161567691",
+      "proposed_name": "shop_normal_partial_sold_out_01.png",
+      "assigned_name": "shop_normal_partial_sold_out_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_13_wf_author_0622"
+    },
+    {
+      "sample_id": "fixture_0623",
+      "current_version": "proposal.json",
+      "current_sha256": "6031c9471185fa2667ff7ebaa29d61d35343d5a2bb874eee09559509e76add77",
+      "source_image_sha256": "bedd4b84a3a0ff14c7b3fc7dd0f2160d3312f9c8743a79f3401c9fe61e533a80",
+      "proposed_name": "battle_combat_boss_auto_off_01.png",
+      "assigned_name": "battle_combat_boss_auto_off_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_13_wf_author_0623"
+    },
+    {
+      "sample_id": "fixture_0624",
+      "current_version": "revision_01.json",
+      "current_sha256": "87e03577a9ba0d102338b93472b7d2e614cb1fb9cefbbca6837ecadac75e7a75",
+      "source_image_sha256": "c875fbb107e3f2e32771cff283916ce7cc52c2e48a0dab2dbb6b66b22173374a",
+      "proposed_name": "pve_battle_boss_encounter_01.png",
+      "assigned_name": "pve_battle_boss_encounter_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_13_wf_author_0624"
+    },
+    {
+      "sample_id": "fixture_0625",
+      "current_version": "proposal.json",
+      "current_sha256": "af855c36d6fb8c36b698108346e70bfb3c906eaac29491d4367ae64eab0342a8",
+      "source_image_sha256": "8d53d1ffb151abfbb4d3d2c5e9db313118763ca1c173f00e682255f5996324a2",
+      "proposed_name": "battle_screen_clear_banner_01.png",
+      "assigned_name": "battle_screen_clear_banner_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_13_wf_author_0625"
+    },
+    {
+      "sample_id": "fixture_0626",
+      "current_version": "proposal.json",
+      "current_sha256": "1dd2bbda3adbea35755384923100f00142c3dc2d8170c94fd2f2d1c161755287",
+      "source_image_sha256": "a6fd295e5296713558df582ee324084416f2221fd0b05137035e30be9ba9dbac",
+      "proposed_name": "battle_end_leave_lobby_retry_01.png",
+      "assigned_name": "battle_end_leave_lobby_retry_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_13_wf_author_0626"
+    },
+    {
+      "sample_id": "fixture_0627",
+      "current_version": "revision_01.json",
+      "current_sha256": "cdb4d3ff1cea9620f0a4e1966e5f522e875ffa6d042bd45199b26b606e54d33f",
+      "source_image_sha256": "6a02a9c2cc7b448aa029454382f5a2d5e341ea951f9272e79eea39e18652130a",
+      "proposed_name": "battle_screen_ally_turn_skill1_selected_01.png",
+      "assigned_name": "battle_screen_ally_turn_skill1_selected_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_13_wf_author_0627"
+    },
+    {
+      "sample_id": "fixture_0628",
+      "current_version": "proposal.json",
+      "current_sha256": "54f1b00d08c6441879ad5593c579b145638c00ed27c3835b1d23cdb73583680a",
+      "source_image_sha256": "d1c2042554bfa7fb67e558c7236e6ccc00d4f6f379d3e606dcbba0ccd53c32c2",
+      "proposed_name": "battle_result_rewards_confirm_01.png",
+      "assigned_name": "battle_result_rewards_confirm_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_13_wf_author_0628"
+    },
+    {
+      "sample_id": "fixture_0629",
+      "current_version": "proposal.json",
+      "current_sha256": "bd3b46c8aa6b5f717a3db4d084eb7b2e6a3bd3ef014bd2f804af0cdbac84b300",
+      "source_image_sha256": "9432f34cc914f8f238520ae9beb6e81c8d7a2d0ea6839dd5e82d9520296a77a3",
+      "proposed_name": "urgent_mission_catalyst_search_hard_selected_01.png",
+      "assigned_name": "urgent_mission_catalyst_search_hard_selected_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_13_wf_author_0629"
+    },
+    {
+      "sample_id": "fixture_0630",
+      "current_version": "proposal.json",
+      "current_sha256": "0f11d50a22798feebd499497eaa3b3bc51bce7a67915d67e57633e01b442f18b",
+      "source_image_sha256": "be149b49059590ad5e478610b2dcda1d5e322d75b2d092e1ce2d437d6c3e24f0",
+      "proposed_name": "urgent_mission_battle_prep_daily_limit_tooltip_01.png",
+      "assigned_name": "urgent_mission_battle_prep_daily_limit_tooltip_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_13_wf_author_0630"
+    },
+    {
+      "sample_id": "fixture_0631",
+      "current_version": "proposal.json",
+      "current_sha256": "2582a41b70158dd42e75bee8a2cb76429926fe19ded1716755cc9f51cde6d147",
+      "source_image_sha256": "01b737bba4e64dd33d9a6eae04ae0e31ace59dece8e7433917ec42f0271a27f1",
+      "proposed_name": "urgent_mission_battle_prepare_daily_limit_5_5_tooltip_01.png",
+      "assigned_name": "urgent_mission_battle_prepare_daily_limit_5_5_tooltip_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_13_wf_author_0631"
+    },
+    {
+      "sample_id": "fixture_0632",
+      "current_version": "proposal.json",
+      "current_sha256": "5454fcaef0b37908f9594e796d3f3b00c5b82d50dca2214548b7f17e78a92c03",
+      "source_image_sha256": "e8dc38703f7ceba5981850ef6f69146afd3b9d8d8f288c5e957b0575d6387fb1",
+      "proposed_name": "urgent_mission_battle_prep_quick_battle_daily_limit_tooltip_01.png",
+      "assigned_name": "urgent_mission_battle_prep_quick_battle_daily_limit_tooltip_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_13_wf_author_0632"
+    },
+    {
+      "sample_id": "fixture_0633",
+      "current_version": "proposal.json",
+      "current_sha256": "3388892ab36b11730058490fd09553b6de6ee6eb1a524e97843437475c43673c",
+      "source_image_sha256": "e08d5d4f637c26a3809a348fe803262ebbbec00f449fa80b7c7305926dca716c",
+      "proposed_name": "urgent_mission_entry_hard_selected_01.png",
+      "assigned_name": "urgent_mission_entry_hard_selected_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_13_wf_author_0633"
+    },
+    {
+      "sample_id": "fixture_0634",
+      "current_version": "proposal.json",
+      "current_sha256": "757cdc80a460df6218e4580fc8253834b34a4eb33f8efc29b6bf48736dae76fa",
+      "source_image_sha256": "edca2ed4edc3757b5b4bc64ef189256a941f9623de978becb1131f592f12608f",
+      "proposed_name": "urgent_mission_battle_prepare_daily_limit_4_of_5_01.png",
+      "assigned_name": "urgent_mission_battle_prepare_daily_limit_4_of_5_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_13_wf_author_0634"
+    },
+    {
+      "sample_id": "fixture_0635",
+      "current_version": "proposal.json",
+      "current_sha256": "674f90d1962b95adf7299812a04793d7b35d47ce1f1fd108378fb723cace9e3f",
+      "source_image_sha256": "66acb21d1848f15d51e641ce7259a64d9c3eaf068b67b2584e0b0468ae4ac431",
+      "proposed_name": "urgent_mission_battle_prepare_quick_battle_daily_limit_tip_01.png",
+      "assigned_name": "urgent_mission_battle_prepare_quick_battle_daily_limit_tip_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_13_wf_author_0635"
+    },
+    {
+      "sample_id": "fixture_0636",
+      "current_version": "proposal.json",
+      "current_sha256": "1f0ccfabd75fbcf12e4516292d5b60695056c64e23e9e59b2b0dcc983f762988",
+      "source_image_sha256": "7cba07392c5e616bb3caa210a37e265f3631c09b95d8415d85c26543c2752d85",
+      "proposed_name": "urgent_mission_battle_prep_daily_limit_5_of_5_01.png",
+      "assigned_name": "urgent_mission_battle_prep_daily_limit_5_of_5_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_13_wf_author_0636"
+    }
+  ]
+}

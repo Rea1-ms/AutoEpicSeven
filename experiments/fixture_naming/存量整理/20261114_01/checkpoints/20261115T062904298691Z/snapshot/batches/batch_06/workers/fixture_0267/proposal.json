@@ -1,0 +1,15 @@
+{
+  "sample_id": "fixture_0267",
+  "proposed_name": "alencia_handbook_achievement_progress_chapter1_01.png",
+  "description_zh": "名助手艾莲西亚事件手册成就进度列表",
+  "visible_facts": [
+    "顶部标题为“名助手艾莲西亚的事件手册”",
+    "左侧角色立绘与成就奖励进度2/18",
+    "右侧列出每日成就及第1章线索搜集任务，显示320/400、4/6、4/8、4/10和0/1等进度",
+    "多项任务右侧标记为进行中并显示对应奖励图标"
+  ],
+  "uncertain": [
+    "无法确认各奖励图标的具体名称"
+  ],
+  "confidence": 0.97
+}

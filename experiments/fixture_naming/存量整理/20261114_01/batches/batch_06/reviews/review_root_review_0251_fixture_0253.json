@@ -1,0 +1,15 @@
+{
+  "sample_id": "fixture_0253",
+  "reviewer_agent": "/root/review_0251",
+  "image_sha256": "5712dbb2f142bbb4d6d77c9aefcbdde5840657e913d0e24e48a47954bb20a0da",
+  "proposal_path": "batches/batch_06/workers/fixture_0253/proposal.json",
+  "proposal_sha256": "244b233426bc235fd3e54a063a5f19859ba1655ce6329db4cc44e5a92fb7c231",
+  "independent_observation_path": "batches/batch_06/reviews/observation_root_review_0251_fixture_0253.json",
+  "independent_observation_sha256": "fa180b98125b02725095e0fe96bdd03621f16316fadc80d58845ba9c0b423b0b",
+  "decision": "revision_required",
+  "differences": [
+    "单帧无法确认服务器，名称和说明中的国服缺少画面依据。"
+  ],
+  "reason": "先独立看图保存观察，再核对当前稿；须修订并重新复核。",
+  "authorship_note": "本人未参与任一版本写作或修订；历史作者及恢复证据须另行核对。"
+}

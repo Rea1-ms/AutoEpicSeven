@@ -1,0 +1,11 @@
+{
+  "sample_id": "fixture_0220",
+  "reviewer_agent": "/root/author_0224",
+  "source_sha256": "ed094e42380d6205c6eb2adbb69f9dc3784cc9b6a9f2c2b0113ce9887664f8a3",
+  "reviewed_proposal_sha256": "71570e96b567b0fb5c74b1c387c5a9a754c6f76a00e63f895a2a34d929f72830",
+  "independent_observation_path": "batches/batch_05/reviews/observation_root_author_0224_fixture_0220.json",
+  "independent_observation_sha256": "88919a3fd2eed9870e7b7be2e040899b29333218cf959c8f136e8229a4f645cf",
+  "decision": "accept",
+  "comparison": "页面、绘画名称、经验值提升20%及背景计数均与独立观察一致；名称反映物品与效果，未发现无依据的状态推断。",
+  "issues": []
+}

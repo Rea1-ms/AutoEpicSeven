@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0398",
+  "reviewer_agent": "/root/batch_08_remed_rev_0398",
+  "reviewer": "/root/batch_08_remed_rev_0398",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T12:57:00Z",
+  "observation_path": "observation_remed_0398.json",
+  "observation_sha256": "6084338dd6297299cbc6ad53410a10af592d294f3bfe6c4e2a902c38db7d9aff",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "b2c242e2339d8b8f7f93821d6f61de98cc4af0e59d5c52419e80048c1915a5b1",
+  "proposal_sha256": "b2c242e2339d8b8f7f93821d6f61de98cc4af0e59d5c52419e80048c1915a5b1",
+  "source_image_sha256": "a9e022e739bc46d8351a33ef9b8829c62d82bd8c78a396be6f18657d1bec8c6a",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对 observation_remed_0398.json，其中的 observation、visible_facts 与 uncertain 与 Phase 1 盲看结果逐字一致，且 image_sha256/source_image_sha256 均为 a9e022e739bc46d8351a33ef9b8829c62d82bd8c78a396be6f18657d1bec8c6a。",
+    "业务与页面：proposed_name（emergency_mission_prepare_battle_no_tasks_daily_5_of_5_01.png）与 description_zh 准确对应“紧急任务 / 紧急任务一般”的“准备战斗”页面。",
+    "文件名关键状态：no_tasks 与 daily_5_of_5 准确提炼了右侧“没有可执行的任务。”及右下角气泡“5/5 一天可完成5次。”两个核心可见状态，且未对 5/5 计数方向或 15/6 含义做过度推断。",
+    "事实边界：visible_facts 仅陈述画面可见文本与元素，uncertain 明确界定了 5/5 计数规则、能否开战及 15/6 含义无法仅凭画面确认，边界清晰无编造。",
+    "文件及标注对应：sample_id（fixture_0398）与 source_image_sha256 均与原图及观察记录完全一致，文件名、中文描述和事实列表相互对应。"
+  ],
+  "issues": [],
+  "suggested_changes": "无需修改（可接受）。非阻塞小注：15/6 位于绿色“战斗开始”按钮内部左侧体力图标旁，且左下角“管理队伍”下半部存在黑色遮挡，均不影响当前命名与核心标注准确性。"
+}

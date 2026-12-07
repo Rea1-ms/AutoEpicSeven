@@ -1,0 +1,18 @@
+{
+  "fixture": "fixture_0397",
+  "reviewer": "/root/batch08_reaudit_0397",
+  "author": "/root/author_0397",
+  "prior_reviewer": "/root/author_0396",
+  "reviewed_at_utc": "2026-11-16T20:18:48.7569065Z",
+  "image_sha256": "a7d9caac0e52ce5d233aa30169c379dd5e8d7a94b7af6c3fffbd70624e919f00",
+  "observation_file": "fixture_0397_full_reaudit_observation.json",
+  "observation_sha256": "789483e3178fdadde52df6c0c0f0ae06e8d058df9881fba6074202ccca982c3f",
+  "proposal_file": "batches/batch_08/workers/fixture_0397/proposal.json",
+  "proposal_sha256": "1333a5f8d04780cf0939072fc23163b6a49137d4c955027f8eed3933afca3a87",
+  "copied_image_sha256": "a7d9caac0e52ce5d233aa30169c379dd5e8d7a94b7af6c3fffbd70624e919f00",
+  "annotation_sha256": "1333a5f8d04780cf0939072fc23163b6a49137d4c955027f8eed3933afca3a87",
+  "result": "conditional_accept",
+  "conclusion": "先独立观察后核对稿件：准备战斗、紧急任务、角色等级、敌人等级、次数提示及按钮数值均有可见依据；不确定项合理。原图与副本、稿件与同名标注分别校验一致。",
+  "remaining": "同名标注缺真实来源路径、服务器、语言、采集时间和复核状态结构化字段，待整合核实，未知项留空。",
+  "identity": "本人未参与作者及原互审。"
+}

@@ -1,0 +1,23 @@
+{
+  "sample_id": "fixture_0395",
+  "proposed_name": "battle_nuotuosi_scout_mayiti_soul_insufficient_01.png",
+  "description_zh": "战斗画面中诺托斯面对侦察兵玛伊堤，灵魂不足 40 点。",
+  "visible_facts": [
+    "左下角色名为诺托斯，生命值为 25159/34178。",
+    "上方显示侦察兵玛伊堤，等级 80；左上显示 1/2。",
+    "右下显示灵魂不足 40 点，画面右侧有多名敌人。"
+  ],
+  "uncertain": [
+    "所属业务及战斗前后状态无法从画面确认。",
+    "左上 1/2 的具体含义无法仅凭此图确认。"
+  ],
+  "confidence": "high",
+  "author_agent": "/root/batch_08_remed_reviser_0395",
+  "revision_author_agent": "/root/batch_08_remed_reviser_0395",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-06T12:55:19Z",
+  "source_image_sha256": "9ebf7790375c93f9c863a6bba81723d095199d19dc2aa0c169c5d84da76f43f0",
+  "previous_proposal_sha256": "fb053f441897bf502829a2d128aa8bb1bd7a9edbd04c50a854ea5902c4095048",
+  "prior_review_sha256": "bc4f59a4e263cb0dd322f2d4570ee7e26c393fcc25268873b3a6e26d5dcc1001",
+  "status": "待复核"
+}

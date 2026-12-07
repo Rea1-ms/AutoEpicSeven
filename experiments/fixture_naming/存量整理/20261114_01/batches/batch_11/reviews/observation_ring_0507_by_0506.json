@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0507",
+  "observer": "/root/batch_11_wf_author_0506",
+  "reviewer_agent": "/root/batch_11_wf_author_0506",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-05T17:08:37Z",
+  "image_sha256": "1c69ca20be310cb32a9ba79bd99a798556e54a86db7eb4932cb217e9b8bef1af",
+  "source_image_sha256": "1c69ca20be310cb32a9ba79bd99a798556e54a86db7eb4932cb217e9b8bef1af",
+  "observation": "横屏深色主题的 Google Play 商店中《Epic Seven》（开发商 Smilegate, Inc.）的应用详情页，当前处于等待状态：左侧应用图标外圈带有环形等待进度指示，右侧显示“Pending...”与绿色盾牌图标及“Verified by Play Protect”，主操作区为单个宽幅深色描边“Cancel”按钮，下方有“Contains ads • In-app purchases”及 Play Points 提示；右侧显示“App support”（Website、Email: Help_epic7@smilegate.com、Privacy policy）和“About the developer”（Smilegate, Inc.）；顶部为返回箭头、Google Play 标题和更多菜单图标，底部为 Games、Apps、Search、Books、You、Kids 导航栏。",
+  "visible_facts": [
+    "顶部状态栏显示时间 7:46、Wi-Fi、信号与充电中电池图标",
+    "顶部导航栏显示返回箭头、“Google Play”标题和右侧三点菜单图标",
+    "左侧显示开发商“Smilegate, Inc.”与应用名“Epic Seven”",
+    "应用图标缩小并环绕蓝白色弧形等待进度圈，旁侧显示“Pending...”及绿色图标与“Verified by Play Protect”",
+    "主操作区显示单个宽幅深色描边“Cancel”按钮",
+    "按钮下方显示“Contains ads • In-app purchases”及“Get items in this app or game with Play Points”",
+    "右侧显示“App support”区块（Website、Email: Help_epic7@smilegate.com、Privacy policy）及“About the developer”（Smilegate, Inc.）",
+    "底部导航栏包含 Games、Apps、Search、Books、You、Kids 六个入口"
+  ],
+  "uncertain": [
+    "仅凭单帧静态画面无法判断“Pending...”对应的是首次安装还是已有应用的更新",
+    "未显示具体下载进度百分比、安装包大小或目标版本号",
+    "左下角 Games 导航项下方边缘存在一小块黑色矩形遮挡区域，被遮挡内容不可见"
+  ]
+}

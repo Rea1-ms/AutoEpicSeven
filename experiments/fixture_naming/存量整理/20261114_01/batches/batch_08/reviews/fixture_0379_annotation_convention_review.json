@@ -1,0 +1,22 @@
+{
+  "fixture": "fixture_0379",
+  "reviewer": "/root/batch08_reaudit_0379",
+  "reviewed_at_utc": "2026-11-16T19:33:02.444Z",
+  "prior_review_sha256": "e3b2a7c9e5680e000851a5cea015caeca0fd15a53b70e7c428ab3491628ebf14",
+  "image_sha256": "81d8dd9019aec3dc36d4022ed89b139cb4c1ef083dcfc77a0b3e3e4126bae980",
+  "proposal_sha256": "89fccc1611c36d1d44d112889f7ad05924fc2ab6ab3ad17bfd0e8d28a1271bcd",
+  "annotation_sha256": "7f48380334f526da2fbe5a76601844613a5cd26cd6fe30965d42ff37f0ed57e5",
+  "six_fields_present": true,
+  "shared_fields_match": true,
+  "same_bytes_required": false,
+  "source_trace": "source_manifest.json 和 source_context_v1.json 已记录来源及图像校验值；作者与原互审人分别可由稿件和互审记录追溯。",
+  "missing_annotation_metadata": [
+    "原始来源",
+    "图片内容校验值",
+    "服务器与语言",
+    "采集时间（未知时留空）",
+    "复核状态"
+  ],
+  "result": "needs_revision",
+  "conclusion": "临时标注满足交接规定的六字段，共享内容与稿件一致，图片校验可追溯；但命名约定要求同名标注保存来源、校验、服务器与语言、采集时间及复核状态，目前均缺失，待按约定补齐，未知值明确留空。不是因为标注和作者稿字节不同而判定问题。"
+}

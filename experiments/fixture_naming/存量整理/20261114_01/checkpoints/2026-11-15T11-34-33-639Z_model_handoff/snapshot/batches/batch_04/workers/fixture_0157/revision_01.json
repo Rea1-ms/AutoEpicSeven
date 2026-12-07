@@ -1,0 +1,20 @@
+{
+  "sample_id": "fixture_0157",
+  "proposed_name": "dimensional_exploration_comet_temple_center_area_event_effect_popup_01.png",
+  "description_zh": "彗星神殿中心区域的次元探索事件效果详情弹窗，显示地下怪兽鳞片及其对所有英雄的生命值影响。",
+  "visible_facts": [
+    "顶部提示文字显示“【所有英雄】生命值降低30%”。",
+    "中央弹窗标题为“地下怪兽鳞片”，上方显示一枚红色鳞片图标。",
+    "弹窗正文说明射手英雄切换上场时会使自身获得爆炸物（无法解除）效果。",
+    "底部显示“点击关闭”。",
+    "背景为变暗的彗星神殿中心区域界面。"
+  ],
+  "uncertain": [
+    "无法仅凭单张截图确认该效果是否已经结算完成。",
+    "无法确认红色鳞片图标对应的完整道具分类。"
+  ],
+  "confidence": 0.98,
+  "revision_of": "proposal.json",
+  "revision_reason": "互审指出页面名称笔误，以及 reward_popup 未准确表达事件效果说明卡片；已改为 comet_temple_center_area_event_effect_popup。",
+  "status": "待非作者复核"
+}

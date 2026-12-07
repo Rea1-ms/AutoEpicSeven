@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0081",
+  "reviewer_agent": "/root/batch_02_remed_rev_0081",
+  "reviewer": "/root/batch_02_remed_rev_0081",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T02:03:08Z",
+  "observation_path": "observation_remed_0081.json",
+  "observation_sha256": "3c2395b333d19662858b5fb165deb321e63fb79c6af00a99b83e7287856ef9fa",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_02.json",
+  "reviewed_proposal_sha256": "1649ec6166eb578e06943094060231a0d848b17438aee6e7d9f36cddb89683b3",
+  "proposal_sha256": "1649ec6166eb578e06943094060231a0d848b17438aee6e7d9f36cddb89683b3",
+  "source_image_sha256": "240798ef77f407a2228dc527c4413e5c5e00f685722df6231d4c5b29a3d813fc",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "已核对 observation_remed_0081.json，其中 observation、visible_facts、uncertain 与 Phase 1 盲看结果逐字一致。",
+    "revision_02.json 的 sample_id（fixture_0081）及 source_image_sha256（240798ef77f407a2228dc527c4413e5c5e00f685722df6231d4c5b29a3d813fc）与原图及观察记录一致。",
+    "草案正确识别了页面标题“招募英雄”、左侧未选中提示“无选择的英雄。”、底部“战利品 5”与“英雄 4”，文件名中的 hero_recruitment_list_no_selection 与画面主要页面及未选中状态相符。"
+  ],
+  "issues": [
+    "[文件及标注对应 / 事实边界] visible_facts 中将第2张卡片的英雄名称误写为“罪民的安洁莉卡”，截图实际清晰显示为“罪戾的安洁莉卡”。",
+    "[事实边界 / 业务与页面] visible_facts 将“需要复活”与另外三名英雄名称并列称为“需要复活、罪民的安洁莉卡、起源拉斯和保健室老师律荷等英雄卡片”，未说明第1张为红色底、带阵亡图标与空血条的阵亡状态卡片，且“需要复活”是状态提示而非英雄名（该卡片未显示角色名）。",
+    "[事实边界] proposed_name 使用了 dimensional_exploration 玩法前缀，但截图本身未以文字标注玩法/模式名称；草案未在 uncertain 中标注玩法名不可见、第1张卡片角色名不可见、右上角及徽章图标含义未文字说明等真实静态不确定项，且 confidence=0.99 明显偏高。",
+    "[业务与页面 / 文件名关键状态] description_zh 与文件名均未提及列表中包含“需要复活”的红色阵亡卡片及各英雄不同血量状态这一显著业务特征；同时英雄列表位于画面中左部（紧邻左侧面板，右半屏为暗色空白背景），表述为“右侧”略欠精确。"
+  ],
+  "suggested_changes": "1. 修正错字与原文引用：将 visible_facts 中的“罪民的安洁莉卡”改为“罪戾的安洁莉卡”，将“无选择的英雄”补全为“无选择的英雄。”。\n2. 准确描述英雄列表状态：在 description_zh 与 visible_facts 中明确说明中左区域纵向列出4张英雄卡片，第1张为红色阵亡状态并显示“需要复活”（空血条、未显示角色名），其余3张依次为“罪戾的安洁莉卡”“起源拉斯”“保健室老师律荷”并显示不同剩余血量。\n3. 校正事实边界与 uncertain：将 uncertain 改为反映当前静态截图的真实不确定项（如玩法模式名称未以文字标出、第1张“需要复活”卡片角色名未显示、资源与徽章图标含义未文字说明），并合理下调 confidence；若无可靠依据确认 dimensional_exploration 前缀，需核实该业务前缀是否应保留或调整。\n4. 核对文件名关键状态：若该夹具用于覆盖含阵亡/待复活英雄的招募列表场景，建议在文件名中补充该关键状态（如体现 needs_revive / revive_required），并与未选中状态 no_selection 一并清晰表达。"
+}

@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0195",
+  "reviewer_agent": "/root/batch_04_remed_rev_0195",
+  "reviewer": "/root/batch_04_remed_rev_0195",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T04:47:26Z",
+  "observation_path": "observation_remed_0195.json",
+  "observation_sha256": "b79e1fe9b9bc8509783e51ca2f85bd35bb58933b48bd25e2c0bcc7d91a23bca6",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_02.json",
+  "reviewed_proposal_sha256": "57d768a6a78ec18f840c8a2d81ae3856e439d3bb18eb72bfe0332ab5a9dac30d",
+  "proposal_sha256": "57d768a6a78ec18f840c8a2d81ae3856e439d3bb18eb72bfe0332ab5a9dac30d",
+  "source_image_sha256": "b54d5c2a975f947191e93c4071416634cd46157cd8ef931b74f0bc2fa170308d",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "1. 业务与页面：提案识别该界面属于次元探查（dimensional_exploration）的战士招募英雄选择页且处于未选择英雄状态，大方向与画面结构（战士职业列表、战利品4、英雄3、招募英雄按钮）一致；但页面左上角实际标题为“战士招募券”，提案在 description_zh 与 proposed_name 中均遗漏了“券”（ticket）这一页面特征词。",
+    "2. 文件名关键状态：proposed_name（dimensional_exploration_warrior_recruitment_heroes_unselected_01.png）体现了玩法前缀、英雄列表与未选中（unselected）这一核心状态，但“warrior_recruitment”未能准确对应标题“战士招募券”（建议体现 ticket，如 warrior_recruitment_ticket）。",
+    "3. 事实边界：visible_facts 第1条写“页面标题显示‘战士招募’。”与截图事实不符，截图明确显示为“战士招募券”；此外右下角“招募英雄”按钮文字呈明显暗灰色（禁用外观），提案未在 visible_facts 中记录该可见状态，而在 uncertain 中笼统称“无法确定‘招募英雄’按钮当前是否可用”。同时画面未直接出现“次元探查”字样，若作为领域归类使用尚可，但当前 confidence 标为 0.99 且存在标题漏字错误，置信度偏高。",
+    "4. 文件及标注对应：sample_id（fixture_0195）及 source_image_sha256（b54d5c2a975f947191e93c4071416634cd46157cd8ef931b74f0bc2fa170308d）与盲审观测记录一致；但标注文本对标题的摘录存在漏字，且未补充英雄数量（11名战士卡片）与右上角计数（1/4、10/22）等关键界面要素。"
+  ],
+  "issues": [
+    "[事实错误] visible_facts 第1条“页面标题显示‘战士招募’。”漏字，实际页面标题为“战士招募券”。",
+    "[页面与命名准确度] description_zh（“战士招募列表”）与 proposed_name（warrior_recruitment_heroes_unselected_01.png）均遗漏标题中的“券”（ticket），建议与页面实际标题“战士招募券”保持一致。",
+    "[可见状态描述不充分] 右下角“招募英雄”按钮在未选择英雄时呈明显暗灰色/置灰外观，建议在 visible_facts 中如实描述其置灰外观，而不是仅在 uncertain 中写“无法确定是否可用”。",
+    "[细节完整性] visible_facts 第3条“无选择的英雄”缺少原句末尾句号（画面为“无选择的英雄。”），且可补充网格内展示11名战士英雄卡片及顶部右上角1/4、10/22计数等可见事实。"
+  ],
+  "suggested_changes": "1. 将 visible_facts 第1条修正为“页面标题显示‘战士招募券’。”，第3条修正为“左侧区域显示‘无选择的英雄。’”。\n2. 在 visible_facts 中补充右下角“招募英雄”按钮文字呈暗灰色（未选择英雄时的置灰/禁用外观），以及右侧三列网格展示11名战士职业英雄卡片、右上角显示“1/4”与“10/22”计数等可见事实。\n3. 将 description_zh 调整为包含实际页面标题的描述，例如：“次元探查的战士招募券列表页，当前未选择英雄，左侧显示‘无选择的英雄。’，右下角‘招募英雄’按钮置灰。”\n4. 建议将 proposed_name 补充 ticket 以贴合页面标题，例如：dimensional_exploration_warrior_recruitment_ticket_unselected_01.png（若团队命名规范已有统一简写，则至少需修正 visible_facts 与 description_zh 中的漏字错误）。\n5. 根据“次元探查”属领域推断而非画面直出文字的事实边界，适当回调 confidence 或在说明中区分可见事实与玩法归类。"
+}

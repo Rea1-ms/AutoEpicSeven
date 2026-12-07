@@ -1,0 +1,16 @@
+{
+  "sample_id": "sample_03",
+  "proposed_name": "heart_of_orbis_purification_empty_center_storage_one_item_01.png",
+  "description_zh": "欧勒毕斯之心中央无物品图标，保管箱显示一个物品。",
+  "visible_facts": [
+    "等级11",
+    "保管箱有一个S标记物品",
+    "净化次数9/40",
+    "净化为绿色，保管和获得奖励呈灰暗"
+  ],
+  "uncertain": [
+    "中央空位原因",
+    "灰暗按钮的实际可用性"
+  ],
+  "confidence": 0.97
+}

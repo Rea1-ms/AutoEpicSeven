@@ -1,0 +1,530 @@
+{
+  "batch_id": "batch_12",
+  "frozen_at_utc": "2026-12-06T06:20:21Z",
+  "recorder": "/root",
+  "sample_count": 50,
+  "variant_adjustments": [
+    {
+      "sample_id": "fixture_0559",
+      "current_version": "proposal.json",
+      "current_sha256": "ee74fd6630735d3ab2abf0d67d8f4166adf1fa1b15244714f336c2a5f10ae81a",
+      "source_image_sha256": "caafebdb76b3f87b7a81241e7d517d387c2674094e02ddee16c60a4a6491f44d",
+      "proposed_name": "secret_shop_list_covenant_bookmark_sold_out_01.png",
+      "assigned_name": "secret_shop_list_covenant_bookmark_sold_out_02.png",
+      "variant_adjusted": true,
+      "author_agent": "/root/batch_12_wf_author_0559"
+    },
+    {
+      "sample_id": "fixture_0574",
+      "current_version": "proposal.json",
+      "current_sha256": "3909199687bf827d80d36ead750e9d0bf681e6be70842f35544c3bdbd288b1ba",
+      "source_image_sha256": "6447bfbcded2c8c90a4bf84d82a217bbf1b540eac668b3afeb68c293de58118a",
+      "proposed_name": "brawl_hero_imprint_upgrade_tap_to_continue_01.png",
+      "assigned_name": "brawl_hero_imprint_upgrade_tap_to_continue_02.png",
+      "variant_adjusted": true,
+      "author_agent": "/root/batch_12_wf_author_0574"
+    }
+  ],
+  "samples": [
+    {
+      "sample_id": "fixture_0551",
+      "current_version": "proposal.json",
+      "current_sha256": "1275e3cf080e5f3a5813358e496921a91a015e2974f0969aa1cc7b8a5dcb1f22",
+      "source_image_sha256": "062bda1711b0f82ddfa41fc2b22c7f4c372bcac19a388a132842e980a30a08f6",
+      "proposed_name": "secret_shop_list_heroes_and_equipment_unpurchased_01.png",
+      "assigned_name": "secret_shop_list_heroes_and_equipment_unpurchased_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_12_wf_author_0551"
+    },
+    {
+      "sample_id": "fixture_0552",
+      "current_version": "proposal.json",
+      "current_sha256": "c0171095126af5fcfaa1518a6d23ef83030e40f6c3e692b1d10609cce8fa4f0c",
+      "source_image_sha256": "7e3d6bf2ccb31f9ad1c7e6a90a01dd9d646d0544bc7e1195570d05e86c2110f6",
+      "proposed_name": "secret_shop_refresh_confirm_dialog_01.png",
+      "assigned_name": "secret_shop_refresh_confirm_dialog_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_12_wf_author_0552"
+    },
+    {
+      "sample_id": "fixture_0553",
+      "current_version": "proposal.json",
+      "current_sha256": "9c125a8d83d90e32e2683453abebc348a4df17798a8459af805fadde44f6054d",
+      "source_image_sha256": "5427e17629d0e14ce907cc9a87f07797e1ad2ba5cad8817169d68c529f95293f",
+      "proposed_name": "secret_shop_list_covenant_bookmark_purchasable_01.png",
+      "assigned_name": "secret_shop_list_covenant_bookmark_purchasable_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_12_wf_author_0553"
+    },
+    {
+      "sample_id": "fixture_0554",
+      "current_version": "proposal.json",
+      "current_sha256": "04c5ae3e2358d5dc8f56c2594cf01d574b353d76005a5bf75351820a959c4cbd",
+      "source_image_sha256": "27b6952f9a8f308b5af538948108cd35167c3a4e1fe0379313ddcf414dccbe2b",
+      "proposed_name": "secret_shop_buy_confirm_covenant_bookmarks_01.png",
+      "assigned_name": "secret_shop_buy_confirm_covenant_bookmarks_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_12_wf_author_0554"
+    },
+    {
+      "sample_id": "fixture_0555",
+      "current_version": "proposal.json",
+      "current_sha256": "4d61c779b0dda6453bf436e4465c72bd7d2c3552f62b0a88d4a000a134896f6f",
+      "source_image_sha256": "718ed59b353fffbfed1567fa7cdf44f8c36b3999983107d540bb5174c55c01d7",
+      "proposed_name": "secret_shop_main_covenant_bookmark_toast_out_of_stock_01.png",
+      "assigned_name": "secret_shop_main_covenant_bookmark_toast_out_of_stock_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_12_wf_author_0555"
+    },
+    {
+      "sample_id": "fixture_0556",
+      "current_version": "proposal.json",
+      "current_sha256": "ca070309f72b8666fdb1cab4095fa7d146f0c0937e3ed8879aed75583d994bcd",
+      "source_image_sha256": "7183073e9c0472b0f942a550a4631762675a1fbcc4fe86d44b21502e42958f7e",
+      "proposed_name": "secret_shop_list_equipment_hero_available_01.png",
+      "assigned_name": "secret_shop_list_equipment_hero_available_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_12_wf_author_0556"
+    },
+    {
+      "sample_id": "fixture_0557",
+      "current_version": "proposal.json",
+      "current_sha256": "c7ecd71b5bcf6af7ced902fc50dcd571e9421ffc4ba4efcc8a7b53a5d4c1b848",
+      "source_image_sha256": "4270065a3c498a57f830550bce21a4c10bab0fdff66d40e8b1c38057a140062a",
+      "proposed_name": "secret_shop_list_covenant_bookmark_sold_out_01.png",
+      "assigned_name": "secret_shop_list_covenant_bookmark_sold_out_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_12_wf_author_0557"
+    },
+    {
+      "sample_id": "fixture_0558",
+      "current_version": "proposal.json",
+      "current_sha256": "cae9b651d45d1609656be5a86064391b064d309d26e3ec13b5347f7c9e9a4aa4",
+      "source_image_sha256": "a9ad69887e28c253c7500ed629338cdc958b195552438be4b922f1f4fa688757",
+      "proposed_name": "secret_shop_network_error_reconnect_overlay_01.png",
+      "assigned_name": "secret_shop_network_error_reconnect_overlay_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_12_wf_author_0558"
+    },
+    {
+      "sample_id": "fixture_0559",
+      "current_version": "proposal.json",
+      "current_sha256": "ee74fd6630735d3ab2abf0d67d8f4166adf1fa1b15244714f336c2a5f10ae81a",
+      "source_image_sha256": "caafebdb76b3f87b7a81241e7d517d387c2674094e02ddee16c60a4a6491f44d",
+      "proposed_name": "secret_shop_list_covenant_bookmark_sold_out_01.png",
+      "assigned_name": "secret_shop_list_covenant_bookmark_sold_out_02.png",
+      "variant_adjusted": true,
+      "author_agent": "/root/batch_12_wf_author_0559"
+    },
+    {
+      "sample_id": "fixture_0560",
+      "current_version": "proposal.json",
+      "current_sha256": "28c0a5aacffadf9e0b472872768341724a7bcbc7032f69cd0f0b90df33b0143d",
+      "source_image_sha256": "b45e8822f33b6c23430f6cd78618a951b441e981473b7efe304e7ec00b6b0959",
+      "proposed_name": "secret_shop_list_covenant_bookmark_available_01.png",
+      "assigned_name": "secret_shop_list_covenant_bookmark_available_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_12_wf_author_0560"
+    },
+    {
+      "sample_id": "fixture_0561",
+      "current_version": "proposal.json",
+      "current_sha256": "4b48f501a67610c748508937004b583b2be893bf787000377cdda9e4efaffcb0",
+      "source_image_sha256": "46f5370dc59abf23ec8e6627ae54c4c605635fd4d0b296382cdf5b6982c8b016",
+      "proposed_name": "secret_shop_list_covenant_bookmarks_available_01.png",
+      "assigned_name": "secret_shop_list_covenant_bookmarks_available_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_12_wf_author_0561"
+    },
+    {
+      "sample_id": "fixture_0562",
+      "current_version": "proposal.json",
+      "current_sha256": "01c683344005379a40313d38892c9455f17ce3988528f1b3e2a57f146d37ba88",
+      "source_image_sha256": "7954239f6ecf94725d0667cfa1d6c642cc8ed87e9674e97ab9ac30734f845325",
+      "proposed_name": "secret_shop_list_equipment_friendship_hero_01.png",
+      "assigned_name": "secret_shop_list_equipment_friendship_hero_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_12_wf_author_0562"
+    },
+    {
+      "sample_id": "fixture_0563",
+      "current_version": "proposal.json",
+      "current_sha256": "f857ce819863bbe47539637466ab3afd3f5296484671ab21473473c89b30c2f2",
+      "source_image_sha256": "ee49de816c00d9882cf7d1fef6a0b08ddb7ccad1044f91e559ab839063ba056e",
+      "proposed_name": "brawl_normal_battle_prep_round1_no_heroes_01.png",
+      "assigned_name": "brawl_normal_battle_prep_round1_no_heroes_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_12_wf_author_0563"
+    },
+    {
+      "sample_id": "fixture_0564",
+      "current_version": "proposal.json",
+      "current_sha256": "5c80da4809873fcb3725684880966d60cb53ec2fe572b4c339310a460bfe059a",
+      "source_image_sha256": "59144ae95c6429e91c75383869b3c55176a6b2aaf28433de4db704ac90756ab1",
+      "proposed_name": "brawl_lobby_normal_mode_no_battle_free_entry_01.png",
+      "assigned_name": "brawl_lobby_normal_mode_no_battle_free_entry_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_12_wf_author_0564"
+    },
+    {
+      "sample_id": "fixture_0565",
+      "current_version": "revision_01.json",
+      "current_sha256": "0a7561a15eec6fcc0ca9341ffef06d6e333a3a9b77bb7b541bdb1d337471f143",
+      "source_image_sha256": "d7e9c7b53c15e262eee003506033cf8b89e6a9cfdac59688207059e7e481c7fb",
+      "proposed_name": "brawl_lobby_challenge_mode_btn_no_battle_free_entry_01.png",
+      "assigned_name": "brawl_lobby_challenge_mode_btn_no_battle_free_entry_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_12_wf_author_0565"
+    },
+    {
+      "sample_id": "fixture_0566",
+      "current_version": "proposal.json",
+      "current_sha256": "bf004177c6af35130c6148001de10e1e2d1f2bc85f7618db293585df393a337e",
+      "source_image_sha256": "836586122019d80f4ff24e6106d2d33c535c0ac734ffcc969296806998efbb57",
+      "proposed_name": "brawl_lobby_ongoing_battle_01.png",
+      "assigned_name": "brawl_lobby_ongoing_battle_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_12_wf_author_0566"
+    },
+    {
+      "sample_id": "fixture_0567",
+      "current_version": "proposal.json",
+      "current_sha256": "40ecb190cb1bd8bf1ba8a13971619013c9e7bd1b9e6c0c940d244d3829341af6",
+      "source_image_sha256": "ca1bab8ae69253ae63d5489d45c6633ba07e6cbc006c451b39ce915168df5262",
+      "proposed_name": "battle_menu_season_tab_selected_01.png",
+      "assigned_name": "battle_menu_season_tab_selected_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_12_wf_author_0567"
+    },
+    {
+      "sample_id": "fixture_0568",
+      "current_version": "proposal.json",
+      "current_sha256": "7a9b1f2c6a1cb3732ed3b361b36fbf1846890b0c5bab1d77d1524b7ac93f5131",
+      "source_image_sha256": "e9e34f9f06afb02db59439fc2dd47b7713c1a87e3dce769f9cda5148be1ccc3e",
+      "proposed_name": "brawl_hero_reveal_tap_to_continue_01.png",
+      "assigned_name": "brawl_hero_reveal_tap_to_continue_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_12_wf_author_0568"
+    },
+    {
+      "sample_id": "fixture_0569",
+      "current_version": "proposal.json",
+      "current_sha256": "44c3821ee939e507115ad958ae0323bb48195bbefe8ae0da50fab501bdf85580",
+      "source_image_sha256": "d0a6f5768d166f3a5e5da6f8f4a0340f2934a56dac627942ea24893603b22edc",
+      "proposed_name": "brawl_hero_imprint_upgrade_b_to_a_tap_to_continue_01.png",
+      "assigned_name": "brawl_hero_imprint_upgrade_b_to_a_tap_to_continue_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_12_wf_author_0569"
+    },
+    {
+      "sample_id": "fixture_0570",
+      "current_version": "proposal.json",
+      "current_sha256": "7fb9572c427243b46d700f1daf5f00f93b8b691a564acb7d3f143ffbdf768428",
+      "source_image_sha256": "9792def772a0cc083b7bf8b53758dc32f0fe9a892a4dfb392f77d590754947a4",
+      "proposed_name": "brawl_hero_obtain_tap_to_continue_01.png",
+      "assigned_name": "brawl_hero_obtain_tap_to_continue_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_12_wf_author_0570"
+    },
+    {
+      "sample_id": "fixture_0571",
+      "current_version": "proposal.json",
+      "current_sha256": "402aebd5f79476aa388503e83f6ce1f866d81e3a08725abb98fce1f40a9f1616",
+      "source_image_sha256": "bf17ab138845469096d2caa01d8cdeff921cc4883384a1408d75c3e4837f12f8",
+      "proposed_name": "brawl_hero_imprint_upgrade_tap_to_continue_01.png",
+      "assigned_name": "brawl_hero_imprint_upgrade_tap_to_continue_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_12_wf_author_0571"
+    },
+    {
+      "sample_id": "fixture_0572",
+      "current_version": "proposal.json",
+      "current_sha256": "05898a4d666189765f28f0f50b4a357fa737be3dd9486fcf7843df7e47fba1a8",
+      "source_image_sha256": "8d9d4b332a7f7c223e2de9a73c1c579cdc0b93953714ba02ed3a2eebea1e4789",
+      "proposed_name": "brawl_prep_lv_max_full_hero_selected_01.png",
+      "assigned_name": "brawl_prep_lv_max_full_hero_selected_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_12_wf_author_0572"
+    },
+    {
+      "sample_id": "fixture_0573",
+      "current_version": "revision_01.json",
+      "current_sha256": "10feecbeecb01cda3760eb533c171991f86eb3f009a61c92f8159a895dff7abc",
+      "source_image_sha256": "078603683eff8cc9a3b606bcaca3f72c8c862cbc4082556aced1add16a12eb83",
+      "proposed_name": "brawl_prep_lv7_hero_card_plus_01.png",
+      "assigned_name": "brawl_prep_lv7_hero_card_plus_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_12_wf_author_0573"
+    },
+    {
+      "sample_id": "fixture_0574",
+      "current_version": "proposal.json",
+      "current_sha256": "3909199687bf827d80d36ead750e9d0bf681e6be70842f35544c3bdbd288b1ba",
+      "source_image_sha256": "6447bfbcded2c8c90a4bf84d82a217bbf1b540eac668b3afeb68c293de58118a",
+      "proposed_name": "brawl_hero_imprint_upgrade_tap_to_continue_01.png",
+      "assigned_name": "brawl_hero_imprint_upgrade_tap_to_continue_02.png",
+      "variant_adjusted": true,
+      "author_agent": "/root/batch_12_wf_author_0574"
+    },
+    {
+      "sample_id": "fixture_0575",
+      "current_version": "proposal.json",
+      "current_sha256": "b56b89527151d6e5d2d2dec4e53dbfb25bd41e2053a4c201ce5970533efe39f3",
+      "source_image_sha256": "8029a6bdfad4c98829b1e62dcf91b90ff1e0e694301301fec1e5bb585b04d84b",
+      "proposed_name": "brawl_hero_obtain_duplicate_auto_transmit_01.png",
+      "assigned_name": "brawl_hero_obtain_duplicate_auto_transmit_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_12_wf_author_0575"
+    },
+    {
+      "sample_id": "fixture_0576",
+      "current_version": "proposal.json",
+      "current_sha256": "0a8614146b528e7c36c06e5585916852cd1063ac2e09efd3571c27d1ff443d9f",
+      "source_image_sha256": "04f62112f316c1251f6c50055e95e469d82e3795fbd431d2d71697de6c86a808",
+      "proposed_name": "brawl_normal_imprint_upgrade_s_to_ss_tap_to_continue_01.png",
+      "assigned_name": "brawl_normal_imprint_upgrade_s_to_ss_tap_to_continue_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_12_wf_author_0576"
+    },
+    {
+      "sample_id": "fixture_0577",
+      "current_version": "proposal.json",
+      "current_sha256": "42b3cee62dd85d20c7c9559cf8fc99b9fcd453fc46deac91e8fc0509ee2f58bb",
+      "source_image_sha256": "f10f3e009cc314a84f6ef64ee261c791841acd7ee9b2a0426099c5cd58511b12",
+      "proposed_name": "brawl_normal_prep_round13_empty_bench_ready_01.png",
+      "assigned_name": "brawl_normal_prep_round13_empty_bench_ready_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_12_wf_author_0577"
+    },
+    {
+      "sample_id": "fixture_0578",
+      "current_version": "proposal.json",
+      "current_sha256": "0f74292deeee7805f05d13ad4067f362f5745ee955351213c1d61243eb7c954c",
+      "source_image_sha256": "4844a0c63f2e16aef6b20791689c2977310e5c44a3143a4d606c4dc8030f55c6",
+      "proposed_name": "brawl_prep_hero_selected_lv_max_01.png",
+      "assigned_name": "brawl_prep_hero_selected_lv_max_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_12_wf_author_0578"
+    },
+    {
+      "sample_id": "fixture_0579",
+      "current_version": "proposal.json",
+      "current_sha256": "2d692add508558ddcf281fd91cd19ed3abc441899c15012cb07a2c1418ac3a7b",
+      "source_image_sha256": "2ca6d5dead65e350dd1c4afb511170f1f509c836277c5e77b10486d74519adf0",
+      "proposed_name": "brawl_prep_hero_selected_full_slots_01.png",
+      "assigned_name": "brawl_prep_hero_selected_full_slots_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_12_wf_author_0579"
+    },
+    {
+      "sample_id": "fixture_0580",
+      "current_version": "proposal.json",
+      "current_sha256": "12f348cd2fbed7820da7b2807ca117550e365841cab3af45f3a70999d535bae8",
+      "source_image_sha256": "344e0e0171ca1677ac98b4c6cca187bcba9d31ca94eda659363db3a605d2c62f",
+      "proposed_name": "orbis_guide_three_sisters_diary_progress_25_two_chests_dot_01.png",
+      "assigned_name": "orbis_guide_three_sisters_diary_progress_25_two_chests_dot_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_12_wf_author_0580"
+    },
+    {
+      "sample_id": "fixture_0581",
+      "current_version": "proposal.json",
+      "current_sha256": "7f4e9fbb2b751775948875c7dce776dc9f28fcc6fa86b7a1503fc73ac5c582af",
+      "source_image_sha256": "543dc17f1923b43b16584a5770f3d2da2d1f04c7b887141ff83235c8b8e13880",
+      "proposed_name": "orbis_guide_three_sisters_diary_full_progress_all_chests_red_dot_01.png",
+      "assigned_name": "orbis_guide_three_sisters_diary_full_progress_all_chests_red_dot_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_12_wf_author_0581"
+    },
+    {
+      "sample_id": "fixture_0582",
+      "current_version": "proposal.json",
+      "current_sha256": "ada8073bd27f9fe7b8dc5431ced43aa018573fa8fd367168fc2cec312310453c",
+      "source_image_sha256": "ff537e136252f844a5854e28e8273bcb7354627d5168151c0b1120600c42c964",
+      "proposed_name": "comet_temple_spoils_discard_modal_selected_1_of_1_01.png",
+      "assigned_name": "comet_temple_spoils_discard_modal_selected_1_of_1_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_12_wf_author_0582"
+    },
+    {
+      "sample_id": "fixture_0583",
+      "current_version": "proposal.json",
+      "current_sha256": "7d6f13c5bdc943fc3186a834d24c6220337208b638cffbffe10cd2c245772027",
+      "source_image_sha256": "48c5fa19d915b31e892670e144fa51cf44f65116d7b980867c221ec94a79fe38",
+      "proposed_name": "comet_temple_spoils_remove_select_0_of_1_01.png",
+      "assigned_name": "comet_temple_spoils_remove_select_0_of_1_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_12_wf_author_0583"
+    },
+    {
+      "sample_id": "fixture_0584",
+      "current_version": "proposal.json",
+      "current_sha256": "be1c9c54c99099bc159d747a27c39f01355b0b4e5edf211f57026bbeb27130fe",
+      "source_image_sha256": "b005135123f8c6e32c4e706b8d7973dbec5fc445c33958b16d901c22dcef442e",
+      "proposed_name": "comet_shrine_event_choice_three_options_01.png",
+      "assigned_name": "comet_shrine_event_choice_three_options_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_12_wf_author_0584"
+    },
+    {
+      "sample_id": "fixture_0585",
+      "current_version": "proposal.json",
+      "current_sha256": "ed14d58f2856de087675953fc210bbe785e9fa01ee8e9074241582c87b989f84",
+      "source_image_sha256": "21f2f0061292b46bb6e0ea57f1d3dfded460ce7587fcbc8368a2e7f49a15b72f",
+      "proposed_name": "comet_temple_map_normal_battle_selected_01.png",
+      "assigned_name": "comet_temple_map_normal_battle_selected_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_12_wf_author_0585"
+    },
+    {
+      "sample_id": "fixture_0586",
+      "current_version": "proposal.json",
+      "current_sha256": "1b9437db7d4ba2fb71050190fdceb79123f8979d3ea36fefc569bc8546696941",
+      "source_image_sha256": "603e37c3491b23e93d86f94abacd1a52d637ff228154151a868129a707da73cb",
+      "proposed_name": "comet_temple_map_boss_selected_01.png",
+      "assigned_name": "comet_temple_map_boss_selected_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_12_wf_author_0586"
+    },
+    {
+      "sample_id": "fixture_0587",
+      "current_version": "proposal.json",
+      "current_sha256": "2797add47dd616559b9688cb9872f827329c1bc71da6ee5793dce15c7d8749d1",
+      "source_image_sha256": "ac356bb6115c425bc9ad62422184efb542f14185de812bbca023c3e6443d357a",
+      "proposed_name": "comet_temple_map_elite_battle_selected_01.png",
+      "assigned_name": "comet_temple_map_elite_battle_selected_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_12_wf_author_0587"
+    },
+    {
+      "sample_id": "fixture_0588",
+      "current_version": "proposal.json",
+      "current_sha256": "8ee779a63aa92b51da9772f0b48be64e414e0a77500e8a0a2627a4aba1c71580",
+      "source_image_sha256": "12d56340348b66e0752fe944a85fc7567f976aeaadbf1d7b118f6a2e18460fa2",
+      "proposed_name": "comet_shrine_map_rest_node_selected_01.png",
+      "assigned_name": "comet_shrine_map_rest_node_selected_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_12_wf_author_0588"
+    },
+    {
+      "sample_id": "fixture_0589",
+      "current_version": "proposal.json",
+      "current_sha256": "8700e3ab213d0a76fffb799833063d0d21aedfa5c9ed96a611f107d72068f8bf",
+      "source_image_sha256": "56dc328ce0feba04c723fe3afff00da399429803e1167116c6df24e1ffab1f69",
+      "proposed_name": "comet_shrine_stele_event_two_options_01.png",
+      "assigned_name": "comet_shrine_stele_event_two_options_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_12_wf_author_0589"
+    },
+    {
+      "sample_id": "fixture_0590",
+      "current_version": "proposal.json",
+      "current_sha256": "e5bca71c94a50a2c57193beaf922aae052eaf05f5effad7733b9b5fad7932395",
+      "source_image_sha256": "aa7054af18bdfb0e44583f04f64f58b6747600b5ac3b0103ac813cb161daaf14",
+      "proposed_name": "hero_rank_up_select_no_hero_selected_01.png",
+      "assigned_name": "hero_rank_up_select_no_hero_selected_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_12_wf_author_0590"
+    },
+    {
+      "sample_id": "fixture_0591",
+      "current_version": "proposal.json",
+      "current_sha256": "403208f87a0915fe2f7551bbb729eb331134cc0b31ea7d62574b2ef6908ff8b3",
+      "source_image_sha256": "b2f2fda64a2578e789c7df77c9c355d1d432142b2db37a6dcd75ecffad082a18",
+      "proposed_name": "hero_promotion_page_no_hero_selected_01.png",
+      "assigned_name": "hero_promotion_page_no_hero_selected_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_12_wf_author_0591"
+    },
+    {
+      "sample_id": "fixture_0592",
+      "current_version": "proposal.json",
+      "current_sha256": "a81856698e64fd0c9ccd66952a030c187b8e1532e646df76aec20585f0dffdd1",
+      "source_image_sha256": "caa00af72e6e5c9d96fd9b5713e19c552d80ee9a6f0443f6d75ab9a543826960",
+      "proposed_name": "event_e7wc_gate_ranking_daily_reward_dots_01.png",
+      "assigned_name": "event_e7wc_gate_ranking_daily_reward_dots_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_12_wf_author_0592"
+    },
+    {
+      "sample_id": "fixture_0593",
+      "current_version": "proposal.json",
+      "current_sha256": "0ed6072ac36434f4742cb852c5ee12488303814ab41d4262b13460fd0362fd86",
+      "source_image_sha256": "3977f1f97704fb082971673b1cebd9d51f3de0377b2d361c469f3dea52a31892",
+      "proposed_name": "event_e7wc_battle_gate_daily_rewards_claimed_01.png",
+      "assigned_name": "event_e7wc_battle_gate_daily_rewards_claimed_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_12_wf_author_0593"
+    },
+    {
+      "sample_id": "fixture_0594",
+      "current_version": "proposal.json",
+      "current_sha256": "9d9d57e6dedb52bbab761a83270c778131a328b2fdf03dcd1977b7c0944d6e35",
+      "source_image_sha256": "416f5e5c2c66a3be1dd68986abd4d3ab04418b915b2a60468cfb30c476da1a99",
+      "proposed_name": "event_sidebar_masked_selected_red_dot_01.png",
+      "assigned_name": "event_sidebar_masked_selected_red_dot_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_12_wf_author_0594"
+    },
+    {
+      "sample_id": "fixture_0595",
+      "current_version": "proposal.json",
+      "current_sha256": "b704d1758a5e3d6c5a9c15e7aeca7d7d22be943f29658d5024678a55b252825f",
+      "source_image_sha256": "74aa03ebda0e6424dc5abe596960ab3f52c7811deaa132a1773c68b8c8eb2508",
+      "proposed_name": "leif_icon_masked_roi_checked_01.png",
+      "assigned_name": "leif_icon_masked_roi_checked_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_12_wf_author_0595"
+    },
+    {
+      "sample_id": "fixture_0596",
+      "current_version": "proposal.json",
+      "current_sha256": "3cf5d36dfb7c94dbc9233c7bb1f18fe2ae0300d3d20954d1fbfd686a9c44455b",
+      "source_image_sha256": "1ef9320768f6e884397e408b98845624eb573a10af934c0fba8304273ca08a80",
+      "proposed_name": "unknown_masked_canvas_green_checkmark_icon_01.png",
+      "assigned_name": "unknown_masked_canvas_green_checkmark_icon_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_12_wf_author_0596"
+    },
+    {
+      "sample_id": "fixture_0597",
+      "current_version": "proposal.json",
+      "current_sha256": "f63c5b06fdbb7fb81855beaf0d0896e4944e33346b7af6ff2afa7eed4b94aafa",
+      "source_image_sha256": "3875ef3b1233fcb7aac75319dd406b2ead9a8ec4b98c95d1c8d78d5b034e4023",
+      "proposed_name": "battle_menu_general_tab_selected_01.png",
+      "assigned_name": "battle_menu_general_tab_selected_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_12_wf_author_0597"
+    },
+    {
+      "sample_id": "fixture_0598",
+      "current_version": "proposal.json",
+      "current_sha256": "ebe9d108bdbb90125f05f7303214536079b3112ad03bdfa27c29a01bd558152e",
+      "source_image_sha256": "9d9973a7a6e68674c26e4347265ba0ef16ae3225fe162ab8404d031204483eff",
+      "proposed_name": "comet_temple_event_choice_insufficient_loot_01.png",
+      "assigned_name": "comet_temple_event_choice_insufficient_loot_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_12_wf_author_0598"
+    },
+    {
+      "sample_id": "fixture_0599",
+      "current_version": "proposal.json",
+      "current_sha256": "c95081496a7d55a547f1bf7d193f43b1db3efd34cf4f1dcdc1bf95a5738d8bfa",
+      "source_image_sha256": "f6a7ab416604db1d2c91fb64b16616aa8e434a3edcecbe6f04de9119bf448dea",
+      "proposed_name": "exploration_victory_unselected_reward_confirm_01.png",
+      "assigned_name": "exploration_victory_unselected_reward_confirm_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_12_wf_author_0599"
+    },
+    {
+      "sample_id": "fixture_0600",
+      "current_version": "proposal.json",
+      "current_sha256": "938e04db5d6ce6e6a6686a1968074a9f7c6f23fadfdb8b4b00dbf818b6af9d2a",
+      "source_image_sha256": "29c2a22ef1954ae0751bd0ef8786b0e2bcc8238b1f8019ad9e0055423517b919",
+      "proposed_name": "comet_shrine_shop_price_up_sale_01.png",
+      "assigned_name": "comet_shrine_shop_price_up_sale_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_12_wf_author_0600"
+    }
+  ]
+}

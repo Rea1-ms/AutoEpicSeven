@@ -1,0 +1,33 @@
+{
+  "sample_id": "fixture_0393",
+  "reviewer_agent": "/root/batch08_round2_08",
+  "author": "/root/author_0393",
+  "revision_authors": [],
+  "prior_reviewers": [
+    "/root/author_0392"
+  ],
+  "observation_path": "batches/batch_08/reviews/fixture_0393_round2_08_observation.json",
+  "observation_sha256": "3b2eaeaa18ed98da9db79a3c0cd17fc8cade656a201b35229de3ed59fecb3639",
+  "image_path": "inputs/fixture_0393.png",
+  "image_sha256": "97f1d326fe3f45a675fc0fe7fc85b36b726571b47231ae5ac7caaf8108673897",
+  "freeze_path": "batches/batch_08/freeze_after_0355_revision_20261117.json",
+  "freeze_sha256": "cdeeaa43d21cb254640d3bbfeffc284bc58ad1e3332fa5cb4503c0094dcb9467",
+  "plan_path": "batches/batch_08/spotcheck_plan_after_0355_revision_20261117.json",
+  "plan_sha256": "334312eefb4afb31ea7bb028a4ab0b11af495a3bb7af24ea3164e268a14a9bdd",
+  "proposal_path": "batches/batch_08/workers/fixture_0393/proposal.json",
+  "proposal_sha256": "7e355774a168f48b3aea26a5fca722de5849b40b92bc2f6bf86a5f4fea652de8",
+  "annotation_path": "batches/batch_08/workers/fixture_0393/battle_clear_four_characters_01.json",
+  "annotation_sha256": "7e355774a168f48b3aea26a5fca722de5849b40b92bc2f6bf86a5f4fea652de8",
+  "copy_image_path": "batches/batch_08/workers/fixture_0393/battle_clear_four_characters_01.png",
+  "copy_image_sha256": "97f1d326fe3f45a675fc0fe7fc85b36b726571b47231ae5ac7caaf8108673897",
+  "decision": "accepted",
+  "issues": [],
+  "checks": {
+    "page_and_subject": "画面中央通关字样和左侧四名角色可见",
+    "name_and_state": "文件名中的战斗通关及四名角色与画面相符",
+    "fact_boundary": "未推断关卡、服务器、角色身份或两个数字的含义",
+    "file_correspondence": "原图、同名副本、标注及提案与冻结清单校验一致"
+  },
+  "note": "先保存独立观察，再读取冻结清单和稿件；身份不同于作者及原互审者。",
+  "reviewed_at": "2026-11-16T18:01:26.625Z"
+}

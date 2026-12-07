@@ -1,0 +1,23 @@
+{
+  "batch_id": "batch_03",
+  "status": "stopped_on_rate_limit",
+  "reason": "429 Too Many Requests",
+  "failed_samples": [
+    "fixture_0102",
+    "fixture_0103",
+    "fixture_0104",
+    "fixture_0105"
+  ],
+  "note": "按协调要求，出现 429 后停止，未将未生成结果计为完成。fixture_0104 的执行已中断。",
+  "recovery": {
+    "status": "recovered_by_single_image_retries",
+    "completed_samples": [
+      "fixture_0101",
+      "fixture_0102",
+      "fixture_0103",
+      "fixture_0104",
+      "fixture_0105"
+    ],
+    "note": "初次协调派发因429停止；随后单图重试补齐作者稿，后续互审与修订完成。"
+  }
+}

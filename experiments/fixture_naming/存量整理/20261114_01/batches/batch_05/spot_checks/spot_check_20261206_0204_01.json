@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0204",
+  "reviewer_agent": "/root/spot_batch_05_20261206_0204_01",
+  "reviewer": "/root/spot_batch_05_20261206_0204_01",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T13:37:36Z",
+  "observation_path": "observation_spot_20261206_0204_01.json",
+  "observation_sha256": "8bb442bcb60dd0f72ebe5f0ee30bf256d1c0ee692bd0f3d9383186de979140f0",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_05.json",
+  "reviewed_proposal_sha256": "8ca8bb39a990117d373898663d83d45ce4db02c998999592d7eaf08852d4c3cc",
+  "proposal_sha256": "8ca8bb39a990117d373898663d83d45ce4db02c998999592d7eaf08852d4c3cc",
+  "source_image_sha256": "40b62e1fa57e2fb1d58bfa6e00201b183de0d02b61995e3d7dec0ec3ae32ffb7",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "盲观记录核对：observation_spot_20261206_0204_01.json 中的 observation、visible_facts 与 uncertain 与第一阶段盲观输出逐字一致，且 source_image_sha256（40b62e1fa57e2fb1d58bfa6e00201b183de0d02b61995e3d7dec0ec3ae32ffb7）与 revision_05.json 一致。",
+    "业务与页面：命名（hero_revive_*）与中文描述准确对应左上角“复活英雄”页面，未臆断未在图中出现的具体玩法名称，并将其归入 uncertain。",
+    "文件名关键状态：hero_revive_single_hero_selected_button_bright_01.png 准确概括了“复活英雄页面”“仅单个待复活英雄且已选中（金色高亮边框）”“右下角按钮文字呈亮色”等核心可视状态。",
+    "事实边界：description_zh 与 visible_facts 中的全部要素（“复活英雄”标题、金色高亮边框“需要复活”卡片、“转学生艾庭”、Lv. Max /60、战斗力 172,859、右下角亮色按钮、左下角战利品 10 与英雄 6）均可在原图直接核实；未对玩法归属或单帧下的实际可点击性/点击结果做越界推断。",
+    "文件及标注对应：sample_id（fixture_0204）、source_image_sha256、proposed_name、description_zh 与标注字段之间完全一致且与原图对应无误。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

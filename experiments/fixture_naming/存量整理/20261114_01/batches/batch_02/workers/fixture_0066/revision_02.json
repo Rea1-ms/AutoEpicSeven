@@ -1,0 +1,24 @@
+{
+  "sample_id": "fixture_0066",
+  "proposed_name": "dimensional_exploration_summon_ticket_recruit_hero_button_visible_01.png",
+  "description_zh": "彗星神殿探索中的道具弹窗，中央显示射手招募券，可用于招募射手英雄，弹窗内有“招募英雄”按钮，底部有“继续探查”按钮。",
+  "visible_facts": [
+    "中央弹窗标题为“射手招募券”",
+    "说明文字写明可招募射手英雄",
+    "弹窗内可见“招募英雄”按钮",
+    "底部可见“继续探查”按钮"
+  ],
+  "uncertain": [
+    "无法确认是否点击了招募英雄或继续探查",
+    "无法确认招募券是否已被消耗"
+  ],
+  "confidence": 0.99,
+  "author_agent": "/root/batch02_author_lane_01",
+  "revision_author_agent": "/root/batch_02_fmt_normalizer_0066",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-07T01:48:30Z",
+  "source_image_sha256": "7a0b303de470f3f6f46a4962196dc230ddefc4e092c99518f3deb5ea1f99a0f4",
+  "previous_proposal_sha256": "aa12bc0d1b1a27330c734aa7f609d0d1d03dea3323789fe7432fbd7afb88505c",
+  "normalization_note": "Preserved original bytes untouched; normalized UTF-8 no-BOM LF+trailing-LF and required hash/schema fields for independent content re-review.",
+  "status": "待互审"
+}

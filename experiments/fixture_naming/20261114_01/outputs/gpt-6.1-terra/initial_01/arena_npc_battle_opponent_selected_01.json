@@ -1,0 +1,14 @@
+{
+  "sample_id": "sample_01",
+  "proposed_name": "arena_npc_battle_opponent_selected_01.png",
+  "description_zh": "竞技场的 NPC 对战页面，首个对手高亮。",
+  "visible_facts": [
+    "显示三组 NPC 交战对手及其队伍",
+    "首个对手行呈金色高亮",
+    "下方显示挑战按钮"
+  ],
+  "uncertain": [
+    "无法确认是否已发起挑战"
+  ],
+  "confidence": 0.98
+}

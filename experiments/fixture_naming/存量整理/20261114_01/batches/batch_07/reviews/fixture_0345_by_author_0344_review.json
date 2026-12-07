@@ -1,0 +1,14 @@
+{
+  "sample_id": "fixture_0345",
+  "reviewer_agent": "/root/author_0344",
+  "image_sha256": "f1dfcb1d66f1f0152f441eae55063ad511dba5b95bd22587354a736fb8b78637",
+  "observation_file": "fixture_0345_by_author_0344_observation.json",
+  "observation_sha256": "2b45fec1d3f9496267362d20480a3b56e3981ebbfb71c157f9039b7646d9a235",
+  "proposal_file": "workers/fixture_0345/proposal_revision_01.json",
+  "proposal_sha256": "b5585eb5ad1678ef1b00742a9254db7d2eb4a7e462c784ca33d6d2bad9e27b2d",
+  "verdict": "pass",
+  "findings": [
+    "名称、描述及对话文字与画面相符；具体饮品和故事来源均保留不确定。"
+  ],
+  "reviewed_after_observation": true
+}

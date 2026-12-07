@@ -1,0 +1,13 @@
+{
+  "sample_id": "fixture_0274",
+  "reviewer_agent": "/root/review_0271",
+  "source_image_path": "inputs/fixture_0274.png",
+  "source_image_sha256": "d6ef32b27de2d3b02ca345a3926d34445166b5fdd227977658d2b63c460afdc1",
+  "proposal_path": "batches/batch_06/workers/fixture_0274/revision_01.json",
+  "proposal_sha256": "86db102c0386015473fb480a6663f43491ccfaf0a08b09784f7ec1eb210c9528",
+  "independent_observation_path": "batches/batch_06/reviews/observation_root_review_0271_fixture_0274.json",
+  "independent_observation_sha256": "b19d675639f2c36cdfc2cd794662812d6093c4e7469c290a868e10795d0a037a",
+  "decision": "accept",
+  "comments": "今日获得880、四档门槛、各两种道具及四个领取按钮与图片一致。",
+  "authorship_note": "本人未参与所审稿件写作或修订；内容复核不代表整批最终验收。"
+}

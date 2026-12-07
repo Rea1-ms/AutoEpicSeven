@@ -1,0 +1,14 @@
+{
+  "sample_id": "fixture_0298",
+  "reviewer_agent": "/root/author_0297",
+  "source_sha256": "330a7b6f1c9d8482478202b85aeba380ea1eb564402734be1b11fd3af032bd94",
+  "reviewed_proposal_sha256": "b10c201917e02c46bd37d1fa0e4c44df02617492e36cf2fcc5404e4d1c00857c",
+  "independent_observation_path": "batches/batch_06/reviews/review_0298_root_author_0297/independent_observation.json",
+  "independent_observation_sha256": "efa4cbffe8164f742f6ac79b54688af6f5fbfe4ca066b3f18c244a7755aef799",
+  "decision": "accept",
+  "differences": [
+    "主要页面、任务进度、领取按钮、橙点及其他任务状态与画面一致。",
+    "票券图标数量2未写入作者稿，属于补充细节，不影响任务名称和核心状态。"
+  ],
+  "notes": "独立观察先于读取作者稿保存；内容可接受，尚未完成批次最终验收。"
+}

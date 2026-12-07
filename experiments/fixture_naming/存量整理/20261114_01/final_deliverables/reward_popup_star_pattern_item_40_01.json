@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0331",
+  "batch_id": "batch_07",
+  "proposed_name": "reward_popup_star_pattern_item_40_01.png",
+  "final_assigned_name": "reward_popup_star_pattern_item_40_01.png",
+  "variant_adjusted": false,
+  "description_zh": "获得奖励弹窗显示一个星光图案物品，数量为 40。",
+  "visible_facts": [
+    "标题显示“获得奖励”，正文显示“已获得奖励。”",
+    "中央显示一个星光图案物品图标，数量为 40。",
+    "下方显示“点击关闭”。"
+  ],
+  "uncertain": [
+    "物品名称无法从画面确认。",
+    "弹窗来源及此前操作无法从单帧确认。",
+    "背景页面内容被遮挡，不能完整确认。"
+  ],
+  "confidence": "中",
+  "source_image_sha256": "c7b23dbe74ca84d0120bd6220e08320edc145bcba36b164a24e8793d782bd323",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\october_2026_10_29\\MuMu-20261102-225549-949.png"
+  ],
+  "current_draft_path": "batches/batch_07/workers/fixture_0331/proposal.json",
+  "current_draft_sha256": "dc23322a02839a0f402f0aefe52049f25638877e76e185256dc4b7c51a8973c6"
+}

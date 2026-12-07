@@ -1,0 +1,16 @@
+{
+  "sample_id": "fixture_0264",
+  "revision_author_agent": "/root/revision_0261",
+  "authorship_note": "本次由新代理修订，并非历史原作者；此为流程偏差，须由原复核者独立复核。",
+  "image_path": "inputs/fixture_0264.png",
+  "image_sha256": "9d0979052d9c5e32e5d433a9fea9eed57cd4715a37cf336c3c6aac7e4e8b5da2",
+  "previous_proposal_path": "batches/batch_06/workers/fixture_0264/proposal.json",
+  "previous_proposal_sha256": "f2d14d9f855f582e7df2f878e2dd9fda50e3db4d67e7c39dfc43e7bc2e0ec613",
+  "revision_path": "batches/batch_06/workers/fixture_0264/revision_01.json",
+  "revision_sha256": "1dc04cd46fcc65bc91dae7da1fc03bcb05842864d949ca8d2a5e33aa39c2959a",
+  "review_path": "batches/batch_06/reviews/review_root_review_0261_fixture_0264.json",
+  "review_sha256": "3f9453469d80131caeea5570cd1cfacd39c07cd7a31a3b6fa0977d6b2a22cf9d",
+  "basis": "依据互审意见并对照中性图片修订名称和可见事实；旧稿及互审记录保留。",
+  "review_status": "待原复核者独立复核",
+  "disagreement": "互审意见写“艾莲西亚”；本次查看中性图片读取为“艾莲西雅”，因此暂保留原稿文字，交原复核者重新判断。"
+}

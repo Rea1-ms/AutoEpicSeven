@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0165",
+  "proposed_name": "dimensional_exploration_event_choice_options_01.png",
+  "description_zh": "维度探索中心区域的事件选择画面，中央显示火光场景和三张可选卡片。",
+  "visible_facts": [
+    "顶部标题显示“彗星神殿：中心区域”。",
+    "中央场景中有一处橙色火光。",
+    "下方并列显示三张事件选项卡片。",
+    "三张卡片分别显示恢复生命、降低生命并获得元气以及消耗生命并可能获得战利品的文字。",
+    "左侧面板显示“英雄 5”和“战利品 4”。"
+  ],
+  "uncertain": [
+    "无法仅凭此单帧确定选择了哪张卡片。",
+    "无法确定三项文字效果是否已经执行。"
+  ],
+  "confidence": 0.98,
+  "author_agent": "/root/batch_04_legacy_author_0165",
+  "revision_author_agent": "/root/batch_04_fmt_normalizer_0165",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-07T02:47:20Z",
+  "source_image_sha256": "75515d9aa231ef85fa7ddfa77361460f8b76bc67b779d864b852332c96d0f0f3",
+  "previous_proposal_sha256": "dab4a9395207eb533dcb37f2b5eb4ad9484eeb26e1dc02db9e53326c66a50bcb",
+  "normalization_note": "Preserved original bytes untouched; normalized UTF-8 no-BOM LF+trailing-LF and required hash/schema fields for independent content re-review.",
+  "status": "待互审"
+}

@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0300",
+  "reviewer_agent": "/root/spot_batch_06_20261206_0300_10",
+  "reviewer": "/root/spot_batch_06_20261206_0300_10",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T00:41:29Z",
+  "observation_path": "observation_spot_20261206_0300_10.json",
+  "observation_sha256": "44ff6eee771e838f43151cd19327193cfc0244894092ad5e133a12ab0d539ee5",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_01.json",
+  "reviewed_proposal_sha256": "8c7db91d61b435132bc4f71eac07bb39b045706f20b7691833e59bbc3be4706c",
+  "proposal_sha256": "8c7db91d61b435132bc4f71eac07bb39b045706f20b7691833e59bbc3be4706c",
+  "source_image_sha256": "30b4be9d6121d4a9281350085f42dc8566d98a262c8de3480aab1f9ec1df8464",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "盲看记录核对：observation_spot_20261206_0300_10.json 中的 observation、visible_facts 与 uncertain 与 Phase 1 原始输出逐字一致，image_sha256 与 revision_01.json 的 source_image_sha256（30b4be9d6121d4a9281350085f42dc8566d98a262c8de3480aab1f9ec1df8464）完全一致。",
+    "业务与页面：准确识别为“活动”界面下“与梅铃一起吧！”活动任务页（activity_meiling），与画面左侧高亮页签及顶部横幅一致。",
+    "文件名关键状态：proposed_name（activity_meiling_daily_arena_5_of_5_claim_visible_dimmed_white_diamond_01.png）完整涵盖了活动页、每日竞技场 5/5 可见领取按钮、整屏变暗及中央白色菱形图标等核心视觉状态。",
+    "事实边界：visible_facts 与 description_zh 均严格基于画面可见文字与元素；对中央白色菱形图标含义、领取是否生效及遮挡区域内容均谨慎归入 uncertain，未臆测交互结果或未标注文字的道具名称。",
+    "文件及标注对应：sample_id、source_image_sha256、proposed_name、description_zh 与 visible_facts 相互对应一致，无错配或矛盾。"
+  ],
+  "issues": [],
+  "suggested_changes": "无需修改；当前命名与标注准确且遵守事实边界，建议通过。"
+}

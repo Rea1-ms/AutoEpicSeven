@@ -1,0 +1,11 @@
+{
+  "sample_id": "fixture_0281",
+  "reviewer_agent": "/root/author_0285",
+  "source_sha256": "3b45e8a0d52ddfff45ffe1e0278dbe43f651c0983f1504d25bcd6b01ffbedf35",
+  "reviewed_proposal_sha256": "4030a7c58fa2564622f7575488a4c12ac397cdedabc949785ac99d68e69fdcb4",
+  "independent_observation_path": "batches/batch_06/reviews/observation_root_author_0285_fixture_0281.json",
+  "independent_observation_sha256": "b58f636968297a1638be8092a124fcc1137bd9f201965942b279b7fb66a181c1",
+  "decision": "accept",
+  "differences": [],
+  "conclusion": "一般商店页面、免费商品倒计时和可见商品状态与画面一致；内容可接受。"
+}

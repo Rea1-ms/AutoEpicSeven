@@ -1,0 +1,15 @@
+{
+  "sample_id": "fixture_0333",
+  "reviewer_agent": "/root/author_0332",
+  "author_agent": "/root/author_0333",
+  "image_sha256": "eaecafddc45d277a40042f85efdcafcd3c77a30c51a72e9e0b8e55561a0ebe61",
+  "observation_path": "batches/batch_07/reviews/fixture_0333_by_author_0332_observation.json",
+  "observation_sha256": "48700c900d8eb45f69ac02f395b6de9d7857f9ae4bcf1f8be1d72b4f6787e0c4",
+  "proposal_path": "batches/batch_07/workers/fixture_0333/proposal.json",
+  "proposal_sha256": "54293a2f514b4fddd349b7557d0fd5df7c981f5b963d6684758106107f3e618f",
+  "verdict": "pass",
+  "findings": [
+    "名称和说明与可见价格、余额一致；未发现将购买行为当作事实的表述。"
+  ],
+  "observation_before_proposal": true
+}

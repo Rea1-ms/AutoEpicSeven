@@ -1,0 +1,12 @@
+{
+  "sample_id": "fixture_0379",
+  "reviewer_agent": "/root/author_0378",
+  "image_sha256": "81d8dd9019aec3dc36d4022ed89b139cb4c1ef083dcfc77a0b3e3e4126bae980",
+  "observation_file": "fixture_0379_by_author_0378_observation.json",
+  "observation_sha256": "5b8fa032a4ed9255fa7e4aca6cd987bca7dc96ba90f48bfdeb36d33092e2c774",
+  "proposal_file": "workers/fixture_0379/proposal.json",
+  "proposal_sha256": "89fccc1611c36d1d44d112889f7ad05924fc2ab6ab3ad17bfd0e8d28a1271bcd",
+  "verdict": "accept",
+  "issues": [],
+  "reason": "黑色背景与右上角卷轴、时钟形状图标均与画面相符；未推断业务和前后状态。"
+}

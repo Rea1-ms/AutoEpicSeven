@@ -1,0 +1,22 @@
+{
+  "reviewer": "lane_C",
+  "reviewer_agent": "/root/fixture_0155_author_retry2",
+  "sample_id": "fixture_0269",
+  "reviewed_proposal": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\experiments\\fixture_naming\\存量整理\\20261114_01\\batches\\batch_06\\workers\\fixture_0269\\proposal.json",
+  "reviewed_proposal_sha256": "2d7c033af598d2ac714aac878a2d3f4a99a3bb79f49dc332eb3c37c791697a98",
+  "independent_observations": [
+    "事件手册大厅场景，多名角色、红色问号标记和一个绿色对勾。",
+    "左侧事件手册1/3与成就奖励入口，右上线索搜集现状4/14。",
+    "顶部手镜状图标旁数量1。"
+  ],
+  "scores": {
+    "page_accuracy": 5,
+    "object_accuracy": 5,
+    "state_accuracy": 5,
+    "fact_boundary": 5,
+    "format": 5,
+    "overall": 5
+  },
+  "issues": [],
+  "decision": "accept"
+}

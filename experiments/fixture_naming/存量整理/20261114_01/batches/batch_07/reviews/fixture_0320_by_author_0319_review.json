@@ -1,0 +1,14 @@
+{
+  "sample_id": "fixture_0320",
+  "reviewer": "/root/author_0319",
+  "author": "/root/author_0320",
+  "image_sha256": "0cdf135a937d2a5329f39d27f942ffe39751ac069de313a0a267de03f83c36ca",
+  "observation_file": "fixture_0320_by_author_0319_observation.json",
+  "observation_sha256": "8578ef24d3e4f38d5f919818704f158a181372f105fdcba6976c9e7522a1016c",
+  "proposal_file": "workers/fixture_0320/proposal.json",
+  "proposal_sha256": "3187510a60e00280c6e295625ae134a5d903f178660146dc471b025dc4c533b4",
+  "result": "accepted",
+  "verdict": "通过",
+  "issues": [],
+  "rationale": "图片先于作者稿独立观察；活动标题、720/720 点数和四档领取按钮均与作者稿相符，未发现无法由画面支持的断言。"
+}

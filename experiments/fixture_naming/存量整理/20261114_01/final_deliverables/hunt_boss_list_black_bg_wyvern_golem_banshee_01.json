@@ -1,0 +1,27 @@
+{
+  "sample_id": "fixture_0608",
+  "batch_id": "batch_13",
+  "proposed_name": "hunt_boss_list_black_bg_wyvern_golem_banshee_01.png",
+  "final_assigned_name": "hunt_boss_list_black_bg_wyvern_golem_banshee_01.png",
+  "variant_adjusted": false,
+  "description_zh": "讨伐首领列表局部画面：左侧与顶部大面积为纯黑色，仅右侧纵向显示3张讨伐卡片，自上而下依次为“讨伐双足飞龙”（“讨伐异界”、红色火焰图标）、“讨伐魔像”（“讨伐异界”、绿色树形图标）以及底部被画面下边缘裁切的“讨伐报丧妖”（“讨伐异界”文字及右下角蓝色图标仅露上部）。",
+  "visible_facts": [
+    "画面左侧及顶部大面积区域为纯黑色，仅右侧保留一列纵向卡片",
+    "右侧第1张卡片包含红龙图案、白色文字“讨伐双足飞龙”、灰色文字“讨伐异界”及右下角红色火焰图标",
+    "右侧第2张卡片包含岩石魔像图案、白色文字“讨伐魔像”、灰色文字“讨伐异界”及右下角绿色树形图标",
+    "右侧第3张卡片包含报丧妖图案、白色文字“讨伐报丧妖”，卡片底部被画面下边缘裁切，“讨伐异界”文字及右下角蓝色图标仅部分可见",
+    "画面中未见任何导航栏、按钮、左侧详情面板或明确的卡片选中高亮边框"
+  ],
+  "uncertain": [
+    "左侧与顶部纯黑区域是人为遮罩还是画面加载/过渡黑屏无法仅凭单帧确认",
+    "当前选中的讨伐首领、关卡难度及完整页面标题因其余区域全黑不可见而无法确认",
+    "“讨伐报丧妖”卡片底部被画面下边缘裁切，右下角蓝色图标的完整形状及其下方是否存在其余讨伐卡片无法仅凭单帧确认"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "5e013504ab5a06f770d03e561b005f6ea57c4fbed9dc386c453b7f8f3800d07a",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\hunt_boss\\shared_search_20261004.png"
+  ],
+  "current_draft_path": "batches/batch_13/workers/fixture_0608/revision_01.json",
+  "current_draft_sha256": "f77535f391c3c3a984d7fd62e341b2ecefdcbdb57d1817eba95b4041847a0503"
+}

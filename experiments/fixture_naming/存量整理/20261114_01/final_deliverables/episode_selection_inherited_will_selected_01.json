@@ -1,0 +1,26 @@
+{
+  "sample_id": "fixture_0449",
+  "batch_id": "batch_09",
+  "proposed_name": "episode_selection_inherited_will_selected_01.png",
+  "final_assigned_name": "episode_selection_inherited_will_selected_01.png",
+  "variant_adjusted": false,
+  "description_zh": "选取篇章页面高亮“继承的意志”，右侧显示故事简介及四张章节卡片。",
+  "visible_facts": [
+    "左上标题为“选取Episode”，左侧“第6时代Episode 继承的意志”所在行高亮",
+    "左侧还列出第一至第六篇及外传篇章",
+    "右侧标题为“继承的意志”，下方有故事简介",
+    "四张章节卡片分别显示威德瑞莫、桐伯莱亚、塔拉诺尔、伊杰拉，进度依次为9/9、15/15、15/15、15/15",
+    "四张卡片均有蓝色勾形图标，画面顶部及左下角有黑色区域"
+  ],
+  "uncertain": [
+    "黑色区域覆盖的内容无法确认",
+    "仅凭画面无法确认各勾形图标代表的具体状态"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "95179a40c43b40e1a92df01878bdf4e8e1e394ef54801b75c55b2317d2c6e1da",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode_navigation\\MuMu-20261021-220740-914.png"
+  ],
+  "current_draft_path": "batches/batch_09/workers/fixture_0449/revision_01.json",
+  "current_draft_sha256": "80890f889a364ac5efacaf6db69b469182d241bb22bab2726645892b53a64d72"
+}

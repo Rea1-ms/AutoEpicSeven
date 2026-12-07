@@ -1,0 +1,12 @@
+{
+  "sample_id": "fixture_0128",
+  "reviewer_agent": "/root/author_0127",
+  "source_sha256": "9753728e04da4611aabbbd82e7a285c84af531300dc645684e8180d678cf89be",
+  "reviewed_proposal_sha256": "7e6f90722e3a24413237e0dd1f03885a5ad303266363a92521ea0347ccd7efe9",
+  "independent_observation_path": "batches/batch_03/reviews/observation_root_author_0127_fixture_0128.json",
+  "independent_observation_sha256": "5e3728b6788b952d8cbb6ffc18a5f69bbb71657d1abd6e515c69ae5729154b2d",
+  "decision": "accept",
+  "issues": [],
+  "comparison": "页面、警告标牌、三个选项及前两项消耗、概率和失败结果均与截图一致。",
+  "status": "内容可接受，待批次验收"
+}

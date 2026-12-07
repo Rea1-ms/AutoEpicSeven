@@ -1,0 +1,13 @@
+{
+  "fixture": "fixture_0266",
+  "revision_author": "/root/revise_0266",
+  "original_author": "未知",
+  "image_sha256": "1febe3173e98937cf41cde40dc4f65bfcd38d4e057eed0848ab0fd7fd9320261",
+  "previous_draft_sha256": "8802c64d463cf66fb70a08fe1f54c0bff251bd4ecab11747896d7b9384c30941",
+  "draft_sha256": "3136ea59e18a15b378799530cfe64517033ef45006d65c1f9a4600481927683f",
+  "image_copy_sha256": "1febe3173e98937cf41cde40dc4f65bfcd38d4e057eed0848ab0fd7fd9320261",
+  "annotation_sha256": "e646589c77f58af83d7751923c99e7d329977632fe5598e25e019237ef72e964",
+  "reaudit_sha256": "fdf0ce10fa9d5f20975be7f0f3b8dda09c27fc3994eb4251280dadb3f0d6b316",
+  "title_review_sha256": "935b8d930a98881133b83d52e2072e92a2dea484cb9e75cbb9153479c7d0918f",
+  "note": "保留旧稿；标题人名末字存在观察分歧，未断言。"
+}

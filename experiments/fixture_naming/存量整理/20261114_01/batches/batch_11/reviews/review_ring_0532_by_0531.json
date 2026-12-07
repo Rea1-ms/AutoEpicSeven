@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0532",
+  "reviewer_agent": "/root/batch_11_wf_author_0531",
+  "reviewer": "/root/batch_11_wf_author_0531",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T04:43:52Z",
+  "observation_path": "observation_ring_0532_by_0531.json",
+  "observation_sha256": "4545036f51834d8879d35bfcaeae68fb2420b115f3b4ce0c59fb51280cdfdcc3",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "0f1327fc36579f1dafdb3203ed295034e13663011f969991e27c86da06c6da1b",
+  "proposal_sha256": "0f1327fc36579f1dafdb3203ed295034e13663011f969991e27c86da06c6da1b",
+  "source_image_sha256": "7584c3a0523d18b251f4070ec9cee19ee3cc5bdfb438670d6e65018fc15729bb",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对 observation_ring_0532_by_0531.json 中的 observation、visible_facts 与 uncertain，与 Phase 1 盲看记录逐字一致。",
+    "业务与页面：proposed_name 前缀 heart_of_orbis_main 准确对应页面左上角“欧勒毕斯之心”主界面，命名符合小写英文、数字、下划线及 _01.png 规范。",
+    "文件名关键状态：grade_a_storage_2_of_5_unselected 准确概括了中央 A 级物品展示、保管箱 5 格中已存 2 件、以及“选择保管物品 -”未选中等单帧可见核心状态。",
+    "事实边界：description_zh 与 visible_facts 中的全部文字与数值（270/10、50、A、等级11、13/40、剩余1个月、194,917,522、1,326 等）均与单帧画面一致，未推断点击/领取结果，且将三处黑色遮挡块、未标注名称的物品/货币图标及按钮交互结果合理归入 uncertain。",
+    "文件及标注对应：sample_id 为 fixture_0532，source_image_sha256（7584c3a0523d18b251f4070ec9cee19ee3cc5bdfb438670d6e65018fc15729bb）与盲看记录完全一致，各字段描述内部自洽。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

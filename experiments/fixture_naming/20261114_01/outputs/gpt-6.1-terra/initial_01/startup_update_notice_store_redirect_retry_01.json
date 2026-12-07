@@ -1,0 +1,14 @@
+{
+  "sample_id": "sample_05",
+  "proposed_name": "startup_update_notice_store_redirect_retry_01.png",
+  "description_zh": "启动画面显示应用程序更新通知。",
+  "visible_facts": [
+    "提示有新的应用程序更新，点击跳转至商店",
+    "下方显示点击重试"
+  ],
+  "uncertain": [
+    "无法确认更新是否已下载或安装",
+    "无法确认点击后的实际行为"
+  ],
+  "confidence": 0.98
+}

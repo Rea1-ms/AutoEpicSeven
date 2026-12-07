@@ -1,0 +1,24 @@
+{
+  "sample_id": "fixture_0012",
+  "batch_id": "batch_01",
+  "proposed_name": "arena_lobby_e7wc_2026_winners_top16_day1_banner_01.png",
+  "final_assigned_name": "arena_lobby_e7wc_2026_winners_top16_day1_banner_01.png",
+  "variant_adjusted": false,
+  "description_zh": "竞技场入口展示2026世界冠军赛淘汰赛胜者组16强第1天宣传横幅。",
+  "visible_facts": [
+    "左上角标题为竞技场",
+    "中央横幅写有淘汰赛胜者组16强第1天及2026.10.24 11:00",
+    "底部可见征召竞技场、竞技场、世界竞技场和世界竞技场锦标赛入口"
+  ],
+  "uncertain": [
+    "无法确认当前比赛是否正在直播",
+    "无法确认各入口是否都可进入"
+  ],
+  "confidence": 0.98,
+  "source_image_sha256": "52e231180f1f2d265e58dfd917b604648072850be3364c95ed063f2ada15c7e8",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\arena\\global_cn\\MuMu-20261019-201529-443.png"
+  ],
+  "current_draft_path": "batches/batch_01/workers/fixture_0012/revision_01.json",
+  "current_draft_sha256": "e49fc87249229b884bb6d15e75f0d3129976ac687dfb24308df90d57b2332889"
+}

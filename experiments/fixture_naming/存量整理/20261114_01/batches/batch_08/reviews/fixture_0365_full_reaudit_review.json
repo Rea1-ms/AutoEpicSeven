@@ -1,0 +1,24 @@
+{
+  "fixture": "fixture_0365",
+  "reviewer": "/root/batch08_reaudit_0365",
+  "author": "/root/author_0365",
+  "prior_reviewer": "/root/author_0364",
+  "reviewed_at_utc": "2026-11-16T18:33:59.334Z",
+  "image_file": "inputs/fixture_0365.png",
+  "image_sha256": "87987c67602e9394282be33c38945e77e3c6f02abef4aad007f73b3b05972aad",
+  "observation_file": "batches/batch_08/reviews/fixture_0365_full_reaudit_observation.json",
+  "observation_sha256": "2520c0ef75c882974be1d168a808ebf8a13ca2e4f46b905859ce91bf0ec9d602",
+  "proposal_file": "batches/batch_08/workers/fixture_0365/proposal_revision_01.json",
+  "proposal_sha256": "28351aa294e4074de0d09a8bd973c6e7ddfead0b9e6e86ebfffdd100275c4784",
+  "annotation_file": "batches/batch_08/workers/fixture_0365/unknown_hall_four_characters_skip_visible_01.json",
+  "annotation_sha256": "28351aa294e4074de0d09a8bd973c6e7ddfead0b9e6e86ebfffdd100275c4784",
+  "copy_file": "batches/batch_08/workers/fixture_0365/unknown_hall_four_characters_skip_visible_01.png",
+  "copy_sha256": "87987c67602e9394282be33c38945e77e3c6f02abef4aad007f73b3b05972aad",
+  "result": "accept",
+  "findings": [
+    "大厅、四名角色、两名角色的长耳装饰及右上角跳过提示均有画面依据；身份、场景具体名称及业务保持未知。",
+    "同名图片与输入图片校验值一致，标注与当前稿校验值一致。",
+    "末尾序号为暂定，仍待统一分配。"
+  ],
+  "independence": "本人不同于作者、修订者及原互审者；观察在读取稿件前保存。"
+}

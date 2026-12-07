@@ -1,0 +1,23 @@
+{
+  "sample_id": "fixture_0088",
+  "proposed_name": "dimensional_exploration_hero_recruitment_list_no_selection_03.png",
+  "description_zh": "招募英雄页面显示三名可选英雄卡片，左侧提示尚未选择英雄。",
+  "visible_facts": [
+    "页面标题为“招募英雄”",
+    "左侧区域显示“无选择的英雄”",
+    "右侧显示罪民的安洁莉卡、午时戏水芙兰和智武三名英雄卡片及属性图标和等级标记",
+    "底部显示战利品3和英雄3"
+  ],
+  "uncertain": [
+    "无法确认会选择哪名英雄"
+  ],
+  "confidence": 0.95,
+  "author_agent": "/root/batch02_author_lane_01",
+  "revision_author_agent": "/root/batch_02_fmt_normalizer_0088",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-07T01:48:30Z",
+  "source_image_sha256": "204d5974dfe5a3faeef477bdb17bcee2d518d9b55e5cc4a03378d82cf88c549b",
+  "previous_proposal_sha256": "2110a322367c7e25f1a89b2509978d3922ecbd32528ef3ac019e26fd56a6c8fd",
+  "normalization_note": "Preserved original bytes untouched; normalized UTF-8 no-BOM LF+trailing-LF and required hash/schema fields for independent content re-review.",
+  "status": "待互审"
+}

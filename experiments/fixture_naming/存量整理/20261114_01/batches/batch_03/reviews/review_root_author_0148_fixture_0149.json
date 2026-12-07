@@ -1,0 +1,12 @@
+{
+  "sample_id": "fixture_0149",
+  "reviewer_agent": "/root/author_0148",
+  "source_sha256": "747a9b911901f81c3d50425fd3bfba78f944d8a6f8f7a0d5fb53594e3e7e2281",
+  "reviewed_proposal_sha256": "626a389b85f9c7e1383c6cf24b03bd409a512fcc4345260e6e9327dcf7a69ce5",
+  "independent_observation_path": "batches/batch_03/reviews/observation_root_author_0148_fixture_0149.json",
+  "independent_observation_sha256": "93ad13768ad286a7c683b5f13e0e847faef444774122930c9b33d7580870f997",
+  "decision": "accept",
+  "differences": [],
+  "reason": "页面、回廊、中央波形遮层及点击关闭提示与画面一致；遮层含义和后续操作未推断。",
+  "review_scope": "内容互审，非批次最终验收"
+}

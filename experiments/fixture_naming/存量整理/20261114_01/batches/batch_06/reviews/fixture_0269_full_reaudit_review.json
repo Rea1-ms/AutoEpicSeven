@@ -1,0 +1,23 @@
+{
+  "fixture": "fixture_0269",
+  "reviewer": "/root/batch06_reaudit_0269",
+  "reviewed_at_utc": "2026-11-19T12:13:27.1790938Z",
+  "image_file": "inputs/fixture_0269.png",
+  "image_sha256": "1e37dda6c10e769cac37ba7ea909be3063d0470e21a3657398125411f27f7e97",
+  "observation_file": "batches/batch_06/reviews/fixture_0269_full_reaudit_observation.json",
+  "observation_sha256": "d5d190d2062ea7d0d4142da1372177a1625c6910997e007560690ea942dbf5fb",
+  "proposal_file": "batches/batch_06/workers/fixture_0269/revision_01.json",
+  "proposal_sha256": "64bdce39b39e2d4259a57b1288b1c32972d701ba3f36ebdf80a6945fb3f82c10",
+  "original_author": "首稿未注明，待核实",
+  "known_revision_author": "/root",
+  "known_reviewer": "/root/review_0266",
+  "other_reviewer": "lane_C 身份待核实",
+  "identity_note": "本人不同于已知修订者和具名复核者；首稿作者及 lane_C 身份不明，不能确认完全排除。",
+  "result": "needs_revision",
+  "issues": [
+    "稿件把红色问号称为事件标记、事件互动点，画面未明确说明其具体用途，宜仅描述可见问号标记。",
+    "标题人名末字本人读作雅，但继承上下文提及相邻图分歧，本观察不能视作无提示确认；宜新身份盲核或标不确定。",
+    "按建议名称检索本运行目录未找到同名图片及结构化标注，需补齐并核验。"
+  ],
+  "scope": "不代表整图互审、来源核验或整批最终验收。"
+}

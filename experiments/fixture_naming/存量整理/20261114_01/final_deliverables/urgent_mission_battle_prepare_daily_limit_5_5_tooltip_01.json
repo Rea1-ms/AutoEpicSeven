@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0631",
+  "batch_id": "batch_13",
+  "proposed_name": "urgent_mission_battle_prepare_daily_limit_5_5_tooltip_01.png",
+  "final_assigned_name": "urgent_mission_battle_prepare_daily_limit_5_5_tooltip_01.png",
+  "variant_adjusted": false,
+  "description_zh": "紧急任务（紧急任务一般）的准备战斗页面，已编入“活动1队”4名60级角色（队伍战斗力723,389），神兽与宠物未配置，右侧显示“没有可执行的任务。”、1名66级登场敌人及奖励图标，右下角“战斗开始”按钮旁显示体力“15/6”（当前顶部体力为6/360），且按钮上方弹出“5/5 一天可完成5次。”白色提示气泡。",
+  "visible_facts": [
+    "左上角标题为“准备战斗”，左侧队伍页签选中“活动1队”，左下角有“管理队伍”按钮",
+    "顶部资源栏显示硬币状货币0、体力6/360、金币107,441,953、天空石1,254，右上角铃铛角标为4、邮件角标为7",
+    "编队区域有4名60级角色，底部显示“队伍战斗力 723,389”；右侧“神兽”和“宠物”槽位为空并带有加号，下方显示“辅助英雄无法参与”和“托管战斗”按钮",
+    "右侧信息栏标题为“紧急任务”，下方为“紧急任务一般”与“无记录”，并提示“没有可执行的任务。”",
+    "“登场的敌人”栏显示1名66级光属性敌人头像，“可获得的奖励”栏可见1个金色硬币状图标",
+    "右下角“战斗开始”按钮左侧显示体力消耗/数值“15/6”，按钮上方弹出白色气泡提示“5/5 一天可完成5次。”，按钮右侧为暗色闪电图标"
+  ],
+  "uncertain": [
+    "“可获得的奖励”区域部分被白色提示气泡遮挡，无法确认是否还有其他奖励图标",
+    "底部站位60级角色的职业图标被上方角色立绘遮挡，无法识别",
+    "顶部资源栏数量为0的硬币状图标及奖励栏同款图标的具体名称未在画面中标出",
+    "提示气泡中的“5/5”具体代表剩余次数还是已完成次数，以及“战斗开始”按钮的交互可用状态仅凭单帧无法完全确认"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "01b737bba4e64dd33d9a6eae04ae0e31ace59dece8e7433917ec42f0271a27f1",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\urgent_tasks\\normal-prepare.png"
+  ],
+  "current_draft_path": "batches/batch_13/workers/fixture_0631/proposal.json",
+  "current_draft_sha256": "2582a41b70158dd42e75bee8a2cb76429926fe19ded1716755cc9f51cde6d147"
+}

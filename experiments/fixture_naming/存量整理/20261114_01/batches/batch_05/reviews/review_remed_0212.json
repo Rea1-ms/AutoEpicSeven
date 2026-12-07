@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0212",
+  "reviewer_agent": "/root/batch_05_remed_rev_0212",
+  "reviewer": "/root/batch_05_remed_rev_0212",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T13:34:55Z",
+  "observation_path": "observation_remed_0212.json",
+  "observation_sha256": "9c1b7ce171df6b4cc3adc9d89145b10ffb3a3c30f8f4ab79170bb67a3c4f42eb",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_02.json",
+  "reviewed_proposal_sha256": "e6578435650e52ef1f38aeb2c8229c76bb4afbdd117135f729c72441e2fe6d8d",
+  "proposal_sha256": "e6578435650e52ef1f38aeb2c8229c76bb4afbdd117135f729c72441e2fe6d8d",
+  "source_image_sha256": "5b6c473e566d7b46f263663982f717d739de76d527a836c86caf78b58d1b2868",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "已核对 observation_remed_0212.json，其中的 observation、visible_facts 与 uncertain 与 Phase 1 盲审观察结果逐字完全一致（observation_confirmed=true）。",
+    "文件及标注对应方面：revision_02.json 的 sample_id（fixture_0212）与 source_image_sha256（5b6c473e566d7b46f263663982f717d739de76d527a836c86caf78b58d1b2868）均与保存的观察记录及原图一致；visible_facts 中对“VICTORY”、右上角计数“2”、三张卡牌标题与效果、下方“重新抽取（消耗1）”及底部“选择战利品”按钮的转录基本准确。",
+    "业务与页面方面：页面类型识别为战斗胜利后的战利品三选一界面（loot_selection）准确；但 proposed_name 中的业务域前缀 dimensional_exploration 在画面中并无可见文字依据，且未在 description_zh、visible_facts 或 uncertain 中体现。",
+    "文件名关键状态方面：proposed_name 使用 forgotten_legend_bright_border，偏向具体随机卡牌名称与表层视觉特征（边框发亮），未清晰概括核心 UI 状态（如左侧首卡高亮选中、具备重新抽取按钮及可确认选择战利品）。",
+    "事实边界方面：visible_facts 整体克制且贴合画面，仅中卡/右卡效果表述有极轻微改写（如右卡多出“使”字），且未提及金色多面骰子图标及暗化背景中的“3/3”“完成领取/选择战利品/招募英雄”等次要信息；主要越界点在于文件名直接断言了未在画面显示的玩法名 dimensional_exploration，同时给出了 0.98 的过高置信度。"
+  ],
+  "issues": [
+    "[业务与页面 / 事实边界] proposed_name 中的业务前缀 dimensional_exploration 缺乏画面直接文字证据，且未在 description_zh、visible_facts 中说明依据，也未在 uncertain 中将具体玩法/模式名称列为不确定项，同时 confidence=0.98 偏高。",
+    "[文件名关键状态] 文件名后缀 forgotten_legend_bright_border 过度绑定单局随机卡牌名及表层视觉描述（bright_border），未能清晰表达页面的关键交互状态（如左侧卡牌高亮/选中、三选一且带重新抽取）。",
+    "[文件及标注对应] proposed_name 包含 dimensional_exploration 业务前缀，但 description_zh 仅写“战斗胜利后的战利品选择画面”，二者在业务归属表述上未保持一致。"
+  ],
+  "suggested_changes": "1. 若项目命名规范未通过外部上下文明确绑定该模式名称，建议去除或替换为更贴合可见事实的页面/业务前缀（例如基于胜利后战利品选择界面的中性前缀），或在 uncertain 中明确标注“具体所属玩法/模式名称无法仅凭单帧确认”，并相应下调 confidence。\n2. 调整 proposed_name 中的状态片段，避免仅用随机卡牌名+表层视觉词（forgotten_legend_bright_border），改为更清晰的页面关键状态描述（如体现三选一、左卡高亮选中及支持重新抽取，例如 victory_loot_selection_left_highlighted_reroll_01.png 或按项目既定状态词规范化）。\n3. 使 description_zh 与 proposed_name 的业务/状态范围保持一致，并在 visible_facts 中补充右上角及“重新抽取”按钮上的金色骰子图标特征，使标注更完整且严格守住事实边界。"
+}

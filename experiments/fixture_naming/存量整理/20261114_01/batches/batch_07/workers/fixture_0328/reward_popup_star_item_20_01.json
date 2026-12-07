@@ -1,0 +1,21 @@
+{
+  "sample_id": "fixture_0328",
+  "author_agent": "/root/author_0328",
+  "source_image_sha256": "3841e856c3b1a77036da4085be726844445bedffff0ddd951f7124879ef817ce",
+  "target_object": "中央奖励图标，数量 20",
+  "page": "获得奖励弹窗",
+  "visible_state": "显示已获得奖励，底部显示点击关闭",
+  "proposed_name": "reward_popup_star_item_20_01.png",
+  "description_zh": "获得奖励弹窗中显示一个星光图案的椭圆形物品图标，数量为 20。",
+  "visible_facts": [
+    "弹窗标题为“获得奖励”，正文为“已获得奖励。”",
+    "中央有一个星光图案的椭圆形物品图标，数量为 20。",
+    "弹窗底部显示“点击关闭”和向下箭头。",
+    "弹窗后方可见被遮暗的任务列表。"
+  ],
+  "uncertain": [
+    "物品的具体名称和用途无法从画面确认。",
+    "弹窗的具体来源及服务器无法从画面确认。"
+  ],
+  "confidence": "high"
+}

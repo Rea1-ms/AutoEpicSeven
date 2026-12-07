@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0275",
+  "reviewer_agent": "/root/batch_06_remed_rev_0275",
+  "reviewer": "/root/batch_06_remed_rev_0275",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T00:40:13Z",
+  "observation_path": "observation_remed_0275.json",
+  "observation_sha256": "49ad9c993ecc3198acc250159d3e1b888b16b5d98d963f583ac5153b621d3475",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_01.json",
+  "reviewed_proposal_sha256": "d066dd0409e227fd0a593f7477e2ed2946c8e55899f34a632de0ade417476cc0",
+  "proposal_sha256": "d066dd0409e227fd0a593f7477e2ed2946c8e55899f34a632de0ade417476cc0",
+  "source_image_sha256": "db9f1f1b2ba5e33671c9bad4488654c33116c2b98b8fdba7b6c9d1e6927688a7",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "盲审记录校验通过：observation_remed_0275.json 中的 observation、visible_facts 与 uncertain 与第一阶段盲审输出逐字一致。",
+    "业务与页面准确：proposed_name（event_carrot_collection_reward_obtained_popup_01.png）与 description_zh 准确概括了背景“活动-特别活动-一起收集胡萝卜”页面与前景“获得奖励”弹窗。",
+    "文件名关键状态清晰：包含活动主题（carrot_collection）与核心前景状态（reward_obtained_popup），命名规范且与截图核心状态一致。",
+    "事实边界守得较好：visible_facts 准确描述了“获得奖励”“已获得奖励。”、5 个道具图标、数量 2 与 4、“点击关闭”及暗化背景；uncertain 明确排除了 5 种道具具体名称与对应领取门槛的臆测，未越界虚构。",
+    "文件及标注对应无误：sample_id（fixture_0275）与 source_image_sha256（db9f1f1b2ba5e33671c9bad4488654c33116c2b98b8fdba7b6c9d1e6927688a7）与盲审记录完全一致，图文对应准确。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

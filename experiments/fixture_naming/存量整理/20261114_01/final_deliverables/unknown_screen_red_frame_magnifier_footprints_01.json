@@ -1,0 +1,27 @@
+{
+  "sample_id": "fixture_0339",
+  "batch_id": "batch_07",
+  "proposed_name": "unknown_screen_red_frame_magnifier_footprints_01.png",
+  "final_assigned_name": "unknown_screen_red_frame_magnifier_footprints_01.png",
+  "variant_adjusted": false,
+  "description_zh": "深色背景中央显示红金色装饰框，框内有放大镜和脚印图案。",
+  "visible_facts": [
+    "中央红金色装饰框内显示放大镜与多枚脚印图案。",
+    "装饰框上方有帷幕和金色装饰，两侧有星形装饰。",
+    "右上角有两个灰色图标。"
+  ],
+  "uncertain": [
+    "所属业务、具体页面及画面出现的原因无法从此图确认。",
+    "无法确认此画面是否为过渡画面或加载状态。"
+  ],
+  "confidence": {
+    "visible_facts": "high",
+    "page_and_business": "low"
+  },
+  "source_image_sha256": "6d4adf311cf1909c9a96bfbe19d4e3d9ef48f318350bfe3a33f0e14e92ca2fd6",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\story_push\\20261029-210138-020.png"
+  ],
+  "current_draft_path": "batches/batch_07/workers/fixture_0339/proposal.json",
+  "current_draft_sha256": "1bec45a7029c09abfed8079b01c5927b5806aa487b7e5f1273a705b69f19769b"
+}

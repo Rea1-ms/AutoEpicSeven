@@ -1,0 +1,27 @@
+{
+  "sample_id": "fixture_0186",
+  "reviewer_agent": "/root/batch_04_remed_rev_0186",
+  "reviewer": "/root/batch_04_remed_rev_0186",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T04:45:38Z",
+  "observation_path": "observation_remed_0186.json",
+  "observation_sha256": "b1076cb96ad11a96a4154ea88411a337f77b0b78cc59226faaa800ccc6e59362",
+  "observation_confirmed": true,
+  "previous_review_path": "review_remed_0186.json",
+  "previous_review_sha256": "15d99b448d3d919d0a2a1c065db04db47407934d9a55e8839d03f9d82cff5dd0",
+  "reviewed_file": "revision_02.json",
+  "reviewed_revision_sha256": "b67ce243c49f513bb8d5b895bb7efea964491703ef7d3d20def5901e0853be78",
+  "proposal_sha256": "b67ce243c49f513bb8d5b895bb7efea964491703ef7d3d20def5901e0853be78",
+  "source_image_sha256": "eef68ad3c4e369af3b7640dfd80cb93358e2f3e433d480fe719bcd376016fcc1",
+  "verdict": "accept",
+  "decision": "accept",
+  "issue_closed": true,
+  "issue_status": "closed",
+  "findings": [
+    "proposed_name 已由 spirit_master_recruitment_sinful_angelica_selected_01.png 修正为 soul_weaver_recruitment_ticket_hero_selected_01.png，准确使用第七史诗标准职业术语 soul_weaver，补全了 recruitment_ticket（招募券），并以通用状态 hero_selected 表达关键界面状态。",
+    "visible_facts 已补充高亮卡片右下角白色数字 2 与变暗卡片右下角红色数字 3/4 等可见细节，与盲审观察和原图完全一致；uncertain 保持合理事实边界，未臆测隐藏规则或玩法名称。",
+    "sample_id（fixture_0186）、source_image_sha256（eef68ad3c4e369af3b7640dfd80cb93358e2f3e433d480fe719bcd376016fcc1）及 previous_proposal_sha256（3391757a3b1376f424af505ad07e40f65fb835f25b3c04c1482f223ae757eac6）均准确对应，前轮评审提出的全部问题均已闭环解决。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

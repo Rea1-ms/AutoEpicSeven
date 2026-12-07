@@ -1,0 +1,17 @@
+{
+  "sample_id": "fixture_0106",
+  "proposed_name": "comet_temple_central_area_map_question_fire_scale_nodes_01.png",
+  "description_zh": "彗星神殿中心区域地图中，一个问号节点高亮，右侧可见问号、火焰和天平节点。",
+  "visible_facts": [
+    "标题为“彗星神殿：中心区域”。",
+    "地图中央问号节点高亮，右侧一列问号、火焰和天平节点上方均有白色三角标记。",
+    "底部显示战利品5、英雄6。"
+  ],
+  "uncertain": [
+    "节点具体含义及操作后的结果。"
+  ],
+  "confidence": 0.9,
+  "author_agent": "/root/author_0106",
+  "source_image_sha256": "7a1296ccc5cd563074383905fb145fae5e1ed32637ab760dc27ea83cee647a54",
+  "status": "待互审"
+}

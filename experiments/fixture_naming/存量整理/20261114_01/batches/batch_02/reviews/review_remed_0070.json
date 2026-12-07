@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0070",
+  "reviewer_agent": "/root/batch_02_remed_rev_0070",
+  "reviewer": "/root/batch_02_remed_rev_0070",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T01:56:18Z",
+  "observation_path": "observation_remed_0070.json",
+  "observation_sha256": "06653899fa701946e34da2f05879280a2453c65bedda8ddf3e1877beba2c0d38",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_02.json",
+  "reviewed_proposal_sha256": "d5cfe93cfc8825ffcf930df4d92e8403b4c987901a761b8b8a7f38cb489d2c54",
+  "proposal_sha256": "d5cfe93cfc8825ffcf930df4d92e8403b4c987901a761b8b8a7f38cb489d2c54",
+  "source_image_sha256": "964dd4abc0f7afec66f0ea20e167aacf87ecb14147896f39097f7abdeddaae59",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "[观察核对] observation_remed_0070.json 中的 observation、visible_facts、uncertain 与盲看阶段输出逐字一致，image_sha256/source_image_sha256 与 revision_02.json 的 source_image_sha256（964dd4abc0f7afec66f0ea20e167aacf87ecb14147896f39097f7abdeddaae59）一致。",
+    "[业务与页面] 草案正确识别了顶部标题“彗星神殿：中心区域”（comet_temple）及无选项的剧情/叙述画面属性（story）；但前缀 dimensional_exploration 并非画面直接可见文字（画面仅在叙述句中出现“次元裂隙”），且描述中引入了画面未出现的“探查队”概念。",
+    "[文件名关键状态] proposed_name（dimensional_exploration_comet_temple_story_many_eyes_watch_01.png）能够反映区域与红眼注视的剧情画面特征；若需更精准区分交互状态，可结合底部下三角继续提示且无选项按钮的状态做说明（文件名本身如符合既有命名规范可保留或微调）。",
+    "[事实边界] 存在明确的事实越界/误读：画面底部实际文字为“原本只有一道的视线变成两道，两道又分裂成数十道。不知不觉间，数不清的眼睛已经从次元裂隙的各个角落俯视着你。”，对象是“你”，而非“探查队”。revision_02.json 在 visible_facts 与 description_zh 中均写成了“俯视探查队”/“注视探查队”。",
+    "[文件及标注对应] sample_id 与 source_image_sha256 对应正确，但 visible_facts 不仅误改了原文措辞，也遗漏了若干关键可见界面要素（底部居中向下小三角继续提示符、无选项按钮、右上角状态栏数值 3/52/378/4/4/18/19 及左上角返回箭头）。"
+  ],
+  "issues": [
+    "事实边界错误：visible_facts 第4条称“底部文字提到眼睛从次元裂隙的各个角落俯视探查队”，description_zh 称“注视探查队”，但画面原文为“俯视着你”，画面中并未出现“探查队”字样。",
+    "可见事实不完整：visible_facts 遗漏了画面底部居中向下的小三角继续提示符、当前无选项按钮的交互状态，以及右上角状态栏（3、52、378、4/4、18/19）等可见 UI 要素。",
+    "不确定项与置信度偏乐观：玩法/模式正式名称未在截图中直接出现（dimensional_exploration 属于外部业务归类而非画面直接可见文字），建议在 uncertain 中予以说明并适当下调过高的 confidence（0.99）。"
+  ],
+  "suggested_changes": "1. 修正事实误读：将 description_zh 中的“注视探查队”与 visible_facts 中的“俯视探查队”严格改为忠实于画面原文的表述（例如“俯视着你”或直接引用原文“原本只有一道的视线变成两道，两道又分裂成数十道。不知不觉间，数不清的眼睛已经从次元裂隙的各个角落俯视着你。”）。\n2. 补全关键可见界面事实：在 visible_facts 中补充底部正中向下的继续提示小三角、当前无选项按钮、左上角返回箭头以及右上角状态栏数值（3、52、378、4/4、18/19）。\n3. 完善 uncertain 与置信度：补充说明截图未直接显示玩法正式名称（仅见“彗星神殿：中心区域”及叙述中的“次元裂隙”），以及无法仅凭单帧判断该叙述属于事件开场、分支结果还是过场剧情；相应调整 confidence。"
+}

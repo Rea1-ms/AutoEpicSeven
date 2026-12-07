@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0388",
+  "reviewer_agent": "/root/batch_08_remed_rev_0388",
+  "reviewer": "/root/batch_08_remed_rev_0388",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T12:52:35Z",
+  "observation_path": "observation_remed_0388.json",
+  "observation_sha256": "25bed1ec990f1f7f769a08c76464c1180f2ea18a13ebb24ac19895dc219a5d18",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "28da08e5d057c869e6b726e8de593f0d49be9d451b75d03c17c2b30c517847d6",
+  "proposal_sha256": "28da08e5d057c869e6b726e8de593f0d49be9d451b75d03c17c2b30c517847d6",
+  "source_image_sha256": "0226193c56a57e17a38bdebea22c5c870e29a8cc3c98a2ceb07a2f52b638cb00",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "盲看记录核验：observation_remed_0388.json 中的 observation、visible_facts 与 uncertain 与 Phase 1 盲看输出逐字一致。",
+    "业务与页面：提案准确识别了当前处于“活动”页下的“E7WC应援任务”页签（e7wc_support_missions），与画面一致。",
+    "文件名关键状态：proposed_name（e7wc_support_missions_daily_arena_0_of_10_weekly_ticket_0_of_1_0_of_3_01.png）准确编码了页面名称及画面中完整可见的3条任务进度（0/10、0/1、0/3），未对底部截断条目作过度推断。",
+    "事实边界：description_zh 与 visible_facts 严格限定于可见文本、数字、锁形标记和按钮文案，未臆测3个奖励图标的具体道具名称、小锁含义或列表下方未滚动内容，并在 uncertain 中合理声明了道具名称与上下文边界。",
+    "文件及标注对应：sample_id（fixture_0388）与 source_image_sha256（0226193c56a57e17a38bdebea22c5c870e29a8cc3c98a2ceb07a2f52b638cb00）与盲看记录完全一致，各字段内部表述统一。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

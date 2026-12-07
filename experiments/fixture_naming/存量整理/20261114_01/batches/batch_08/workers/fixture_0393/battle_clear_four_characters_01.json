@@ -1,0 +1,17 @@
+{
+  "sample_id": "fixture_0393",
+  "proposed_name": "battle_clear_four_characters_01.png",
+  "description_zh": "战斗场景中央显示通关字样，左侧有四名角色。",
+  "visible_facts": [
+    "中央显示 CLEAR 字样和金色图案。",
+    "左侧可见四名角色。",
+    "左上角交叉武器图标旁显示 1/1，另一图标旁显示 2。"
+  ],
+  "uncertain": [
+    "具体关卡、服务器及角色身份无法从画面确认。",
+    "两个数字的具体含义无法确认。"
+  ],
+  "confidence": 0.9,
+  "author_agent": "/root/author_0393",
+  "source_image_sha256": "97f1d326fe3f45a675fc0fe7fc85b36b726571b47231ae5ac7caaf8108673897"
+}

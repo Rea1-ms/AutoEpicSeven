@@ -1,0 +1,23 @@
+{
+  "sample_id": "fixture_0207",
+  "proposed_name": "dimensional_exploration_comet_temple_observatory_telescope_lens_detail_01.png",
+  "description_zh": "彗星神殿外围区域显示观测站望远镜镜片详情。",
+  "visible_facts": [
+    "中央卡片为“观测站望远镜镜片”，显示N标记。",
+    "效果文字为攻击时伤害量降低30%，但额外伤害量提升200%。",
+    "背景标题为“彗星神殿：外围区域”，底部提示点击关闭。",
+    "左侧显示英雄3，战利品为短横线。"
+  ],
+  "uncertain": [
+    "物品获取来源及是否已装备。"
+  ],
+  "confidence": 0.97,
+  "author_agent": "/root/batch_05_legacy_author_0207",
+  "revision_author_agent": "/root/batch_05_fmt_normalizer_0207",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-06T13:28:33Z",
+  "source_image_sha256": "78b719054c7e59276c2ea9bbf4dd758ba04b8b7367792e9c53ca30315e6ab011",
+  "previous_proposal_sha256": "14481b43491504dcf7b77f8fccb57bc3cda21709e45852279bcb8d6c30593be8",
+  "normalization_note": "Preserved original bytes untouched; normalized UTF-8 no-BOM LF+trailing-LF and required hash/schema fields for independent content re-review.",
+  "status": "待互审"
+}

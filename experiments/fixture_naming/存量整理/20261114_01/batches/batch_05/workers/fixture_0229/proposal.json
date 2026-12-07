@@ -1,0 +1,20 @@
+{
+  "sample_id": "fixture_0229",
+  "proposed_name": "comet_temple_shop_summoning_ritual_disk_purchase_confirmation_01.png",
+  "description_zh": "彗星神殿中心区域的商品购买确认弹窗显示战利品召唤仪式盘。",
+  "visible_facts": [
+    "弹窗标题为“购买商品”，询问是否购买该商品。",
+    "商品类别显示“战利品”，名称为“召唤仪式盘”。",
+    "购买按钮旁显示蓝色货币图标和数字94，另有取消按钮。",
+    "背景顶部显示彗星神殿：中心区域；顶部相同图标旁显示265。",
+    "左下显示战利品8和英雄5。"
+  ],
+  "uncertain": [
+    "是否已购买该商品及后续结果。",
+    "蓝色货币的具体名称。"
+  ],
+  "confidence": 0.97,
+  "author_agent": "/root/author_0229",
+  "source_image_sha256": "b4b0d08b77c8160b643bcffdd1fab6901c71032e94bf41af5a99a0d4ed6a5fe7",
+  "status": "待互审"
+}

@@ -1,0 +1,28 @@
+{
+  "fixture": "fixture_0253",
+  "reviewer": "/root/batch06_reaudit_0253",
+  "reviewed_at_utc": "2026-11-17T03:51:08.4452234Z",
+  "input_path": "inputs/fixture_0253.png",
+  "input_sha256": "5712dbb2f142bbb4d6d77c9aefcbdde5840657e913d0e24e48a47954bb20a0da",
+  "proposal_path": "batches/batch_06/workers/fixture_0253/revision_01.json",
+  "proposal_sha256": "128e4892b512b155fca3d7e443c9d238e298c23968f640d437be0774865471be",
+  "image_path": "batches/batch_06/workers/fixture_0253/main_lobby_tavern_derang_shop_entry_visible_01.png",
+  "image_sha256": "5712dbb2f142bbb4d6d77c9aefcbdde5840657e913d0e24e48a47954bb20a0da",
+  "annotation_path": "batches/batch_06/workers/fixture_0253/main_lobby_tavern_derang_shop_entry_visible_01.json",
+  "annotation_sha256": "706689cd2f06526fd8cc3c44216a88d7ca388a03cb8f255aec2a97b15726e31f",
+  "evidence_path": "batches/batch_06/workers/fixture_0253/annotation_01_record.json",
+  "evidence_sha256": "a10a6eb69cc41f9c72b5f00a3e432adbecc461574fb1224439abe802aa2ffbe4",
+  "issue_path": "batches/batch_06/reviews/fixture_0253_full_reaudit_review.json",
+  "issue_sha256": "32622565d0a9b9ce017e2fdef4bbfd15fcfc1f783de77f4ca34e66cf701f6b31",
+  "result": "accept_pair",
+  "checks": [
+    "图片副本与原图哈希一致，标注六字段与当前稿逐项一致。",
+    "标注中原图及稿件哈希与实际一致，记录中四项哈希均经核对。",
+    "标注无字节顺序标记、无回车且末尾恰有一个换行。",
+    "来源、服务器、语言及采集时间留空，复核状态为待定。"
+  ],
+  "limitations": [
+    "真实来源及其他元数据需后续核实。",
+    "历史身份、修订流程及整批验收仍待处理。"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "fixture": "fixture_0186",
+  "reviewer": "/root/cross_issue_0186",
+  "reviewed_at_utc": "2026-11-16T21:19:06.4365621Z",
+  "image_sha256": "eef68ad3c4e369af3b7640dfd80cb93358e2f3e433d480fe719bcd376016fcc1",
+  "observation_sha256": "200d254a0afb148c0d7ca72ff18be4fad01621af1851f2496a061c02e88b126c",
+  "wave_issue_sha256": "b9470765559f3cbff031463e298d3dcb4f41c555718e5780c5e8c8de58ac405b",
+  "prior_issue_sha256": "e93d1150978bdfe3c5ac9eadac5867747354b76e789365c8ec6af5469d7ddc88",
+  "revision_file": "batches/batch_04/workers/fixture_0186/proposal_revision_01.json",
+  "revision_sha256": "d05d7813a31d312b2720f7f08dbd8543704ee6574f31c30f7b6c6952be2596f4",
+  "copied_image_sha256": "eef68ad3c4e369af3b7640dfd80cb93358e2f3e433d480fe719bcd376016fcc1",
+  "annotation_sha256": "d05d7813a31d312b2720f7f08dbd8543704ee6574f31c30f7b6c6952be2596f4",
+  "result": "accept_scoped",
+  "conclusion": "图中角色名为罪戾的安洁莉卡，修订稿已更正并描述金边选中；3/3 和 8/10 仅按图标及数字描述，具体含义注明未知。原图与图片副本、稿件与同名标注分别字节一致。",
+  "limitations": [
+    "原稿作者身份未注明，无法证明复核者与原作者不同。",
+    "本次针对两项问题的复核不替代当前稿全量互审或批次验收。"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0492",
+  "reviewer_agent": "/root/batch_10_wf_author_0491",
+  "reviewer": "/root/batch_10_wf_author_0491",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-05T16:51:36Z",
+  "observation_path": "observation_ring_0492_by_0491.json",
+  "observation_sha256": "370d76d8e01eb950fbd7b911b6de9f666fea2d5351bb990a40191585fb33d812",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "967c5af54ce9399a6fa5651589e2d2d9c3cccf0f1c319b9bd55cccc341852994",
+  "proposal_sha256": "967c5af54ce9399a6fa5651589e2d2d9c3cccf0f1c319b9bd55cccc341852994",
+  "source_image_sha256": "b9f664ce5909de2474755113f8b8af9d8bec6055f3662bbcc745de3bcc98f4aa",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对保存的盲审观测文件 observation_ring_0492_by_0491.json，其中 observation、visible_facts、uncertain 与 Phase 1 盲审输出逐字一致。",
+    "业务与页面：proposed_name（update_patch_popup_install_required_01.png）与 description_zh 准确界定了安卓桌面背景上的“更新补丁”弹窗业务与页面形态。",
+    "文件名关键状态：文件名采用规范的 lowercase_snake_case_01.png 格式，install_required 准确概括了“Update requried to proceed, install now?”及仅含单个 INSTALL 按钮的关键状态。",
+    "事实边界：所有描述严格限定于单帧可见事实，准确记录原文拼写“requried”、单按钮无关闭键、左下角黑块遮挡，并将遮挡内容及补丁版本/体积/点击后流程归入 uncertain，无越界推断。",
+    "文件及标注对应：sample_id（fixture_0492）与 source_image_sha256（b9f664ce5909de2474755113f8b8af9d8bec6055f3662bbcc745de3bcc98f4aa）与盲审记录完全一致，各字段互相吻合。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

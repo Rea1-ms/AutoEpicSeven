@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0170",
+  "proposed_name": "dimensional_exploration_comet_temple_outer_area_map_battle_node_highlight_01.png",
+  "description_zh": "次元探索外围区域地图，路径节点和当前可选位置可见。",
+  "visible_facts": [
+    "标题显示“彗星神殿：外围区域”。",
+    "地图中显示多条由虚线连接的战斗、补给、未知和其他图标节点。",
+    "中部一个战斗节点以蓝色高亮，旁边有白色向下三角标记。",
+    "底部显示战利品1、英雄3和底部数字显示为3，具体含义无法仅凭截图确认。"
+  ],
+  "uncertain": [
+    "无法仅凭截图确认当前高亮节点是否已经进入。",
+    "各节点图标的具体奖励或事件内容未完全显示。",
+    "底部数字3的具体含义无法仅凭截图确认。"
+  ],
+  "confidence": 0.97,
+  "author_agent": "/root/batch_04_legacy_author_0170",
+  "revision_author_agent": "/root/batch_04_fmt_normalizer_0170",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-07T02:47:20Z",
+  "source_image_sha256": "b13e425bb81ccc5fec511e2776257b362a83fd3209f51bdb6d01e559e4eed1ab",
+  "previous_proposal_sha256": "4b8b973c7389af9551b4671ed96a0a3e0b84094ae332146556e81efde91fd87e",
+  "normalization_note": "Preserved original bytes untouched; normalized UTF-8 no-BOM LF+trailing-LF and required hash/schema fields for independent content re-review.",
+  "status": "待互审"
+}

@@ -1,0 +1,30 @@
+{
+  "sample_id": "fixture_0506",
+  "batch_id": "batch_11",
+  "proposed_name": "google_play_app_detail_update_button_01.png",
+  "final_assigned_name": "google_play_app_detail_update_button_01.png",
+  "variant_adjusted": false,
+  "description_zh": "横屏深色主题的 Google Play 应用详情页，目标应用为 Smilegate, Inc. 的 Epic Seven。左侧展示应用图标、4.6 评分（40K reviews）、10M+ 下载量、16+ 分级，主操作区并排显示蓝底“Update”按钮与深色描边“Uninstall”按钮，下方有“Contains ads • In-app purchases”及 Play Points 提示；右侧展示“App support”（Website、Email: Help_epic7@smilegate.com、Privacy policy）和“About the developer”（Smilegate, Inc.）；顶部为返回箭头、Google Play 标题与更多菜单图标，底部为 Games、Apps、Search、Books、You、Kids 导航栏。",
+  "visible_facts": [
+    "顶部状态栏显示时间 7:46、Wi-Fi、信号与电池图标",
+    "顶部导航栏显示返回箭头、“Google Play”标题和右侧三点菜单图标",
+    "左侧显示开发商“Smilegate, Inc.”、应用名“Epic Seven”及应用图标",
+    "应用信息行显示“4.6 ★ / 40K reviews”、“10M+ / Downloads”、“16+ / Rated for 16+”",
+    "主操作区并排显示浅蓝色实心“Update”按钮和深色描边“Uninstall”按钮",
+    "按钮下方显示“Contains ads • In-app purchases”及“Get items in this app or game with Play Points”",
+    "右侧显示“App support”区块（Website、Email: Help_epic7@smilegate.com、Privacy policy）及“About the developer”（Smilegate, Inc.）",
+    "底部导航栏包含 Games、Apps、Search、Books、You、Kids 六个入口"
+  ],
+  "uncertain": [
+    "未显示当前已安装版本号、待更新版本号及更新包大小",
+    "左下角 Games 导航项下方边缘存在一小块黑色矩形遮挡区域，被遮挡内容不可见",
+    "仅凭单帧静态画面无法判断界面是否刚打开或此前是否进行过滚动/点击操作"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "ab5562c5f0bc645a224fcc95afaae5a10ba55e294fc433089517b62d5e0f187c",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\login_update\\global_cn\\MuMu-20261029-194642-189.png"
+  ],
+  "current_draft_path": "batches/batch_11/workers/fixture_0506/proposal.json",
+  "current_draft_sha256": "e8c054ba9578bb59f20fae86d0055c56b6d994ab544bb9dc8d17fb2b28af16ae"
+}

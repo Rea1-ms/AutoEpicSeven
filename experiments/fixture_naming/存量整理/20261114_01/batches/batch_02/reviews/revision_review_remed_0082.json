@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0082",
+  "reviewer_agent": "/root/batch_02_remed_rev_0082",
+  "reviewer": "/root/batch_02_remed_rev_0082",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T02:04:15Z",
+  "observation_path": "observation_remed_0082.json",
+  "observation_sha256": "f3380121ff7f36a3b0c595254e68ba6099edc0519444b9d6c7eaf915660721d0",
+  "observation_confirmed": true,
+  "previous_review_path": "review_remed_0082.json",
+  "previous_review_sha256": "910b3ba36566b854c85e11f91eaee5d2e6f9493271b4ccc3622edb6a04ccec72",
+  "reviewed_file": "revision_03.json",
+  "reviewed_revision_sha256": "03aabdd76a08e2571298cef35a07bf1d183f26e5b3c6bd6f809643a9e5ea7c07",
+  "proposal_sha256": "03aabdd76a08e2571298cef35a07bf1d183f26e5b3c6bd6f809643a9e5ea7c07",
+  "source_image_sha256": "a343fa769ea5c61f7b3c711aa94bcc5ed255c1ce8fc8aaf6e20599212185eb82",
+  "verdict": "accept",
+  "decision": "accept",
+  "issue_closed": true,
+  "issue_status": "closed",
+  "findings": [
+    "【观察核对】已确认与 observation_remed_0082.json 一致（observation_confirmed=true）。",
+    "【业务与页面】revision_03.json 准确界定了「彗星神殿：中心区域」背景下的战利品消耗/移除选择弹窗，并将前缀由无依据的 dimensional_exploration 修正为与图内标题对应的 comet_temple。",
+    "【文件名关键状态】proposed_name 更新为 comet_temple_loot_discard_selection_unselected_01.png，准确表达了场景锚点、消耗/移除选择语义（loot_discard_selection）与未选择/空槽位状态（unselected），不再过度绑定单一预览道具名。",
+    "【事实边界】visible_facts 补全了背景标题「彗星神殿：中心区域」、边栏「英雄 4 / 战利品 5」、右上角计数、5个战利品图标与第4个图标紫红边框、带「+」号空槽位及底部「选择 (0/1)」等关键事实；uncertain 准确列出了玩法大类未明示、紫红边框语义、被遮挡背景文案及禁用态等真实视觉边界；confidence 已下调为 medium。",
+    "【文件及标注对应】proposed_name、description_zh、visible_facts 与 uncertain 四者高度一致，review_remed_0082.json 中的全部问题均已闭环解决。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

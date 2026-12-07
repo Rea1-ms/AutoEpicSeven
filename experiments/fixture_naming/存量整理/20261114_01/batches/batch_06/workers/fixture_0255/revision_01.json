@@ -1,0 +1,19 @@
+{
+  "sample_id": "fixture_0255",
+  "proposed_name": "orbis_guide_daily_arena_summon_forest_zero_progress_01.png",
+  "description_zh": "欧勒毕斯指南三姐妹日记中，竞技场、誓约召唤和培育精灵之花每日任务进度均为零。",
+  "visible_facts": [
+    "左侧“三姐妹日记”标签选中，顶部显示25。",
+    "10和20刻度的宝箱旁各有橙色圆点。",
+    "进行竞技场进度为0/5，誓约召唤及培育精灵之花均为0/1。",
+    "三个任务旁显示奖励图标和“前往”按钮。"
+  ],
+  "uncertain": [
+    "无法从单帧确定其他未显示的任务或宝箱领取状态。"
+  ],
+  "confidence": 0.98,
+  "revision_of": "proposal.json",
+  "revision_reason": "根据独立互审和图片修正可见状态及无依据推断。",
+  "revision_author_agent": "/root/revision_0251",
+  "status": "待原复核者复核"
+}

@@ -1,0 +1,15 @@
+{
+  "fixture": "fixture_0379",
+  "revision_author": "/root/author_0379",
+  "image_sha256": "81d8dd9019aec3dc36d4022ed89b139cb4c1ef083dcfc77a0b3e3e4126bae980",
+  "old_proposal_sha256": "89fccc1611c36d1d44d112889f7ad05924fc2ab6ab3ad17bfd0e8d28a1271bcd",
+  "new_proposal_sha256": "55bc0ce1340303ca9617530c24d11c5bb4d4102c3ee02b858c98de8b932f1855",
+  "old_annotation_sha256": "7f48380334f526da2fbe5a76601844613a5cd26cd6fe30965d42ff37f0ed57e5",
+  "new_annotation_sha256": "1c13cae1e18980b5a683d46d650510734886354d26f6161f57e8c194007c38e8",
+  "new_image_sha256": "81d8dd9019aec3dc36d4022ed89b139cb4c1ef083dcfc77a0b3e3e4126bae980",
+  "review_sha256": "5009fb7cd89ab528dffc036cb8455063274f29f3cd47a1ffa60d30703d108352",
+  "changes": "补充图片校验及来源追踪、未知元数据和待复核状态；未推测真实来源、服务器、语言或采集时间。画面相关六字段不变。",
+  "new_proposal_file": "proposal_revision_01.json",
+  "new_annotation_file": "revision_01/unknown_screen_black_background_scroll_clock_icon_01.json",
+  "new_image_file": "revision_01/unknown_screen_black_background_scroll_clock_icon_01.png"
+}

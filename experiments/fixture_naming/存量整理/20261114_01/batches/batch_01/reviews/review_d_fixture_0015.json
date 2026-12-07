@@ -1,0 +1,11 @@
+{
+  "reviewer_agent": "/root/batch01_reviewer_c_probe",
+  "sample_id": "fixture_0015",
+  "reviewed_proposal": "batches/batch_01/workers/fixture_0015/proposal.json",
+  "reviewed_proposal_sha256": "11514eb0065ecbcf242bb21c0c3cb0024002443d223680c881ac5e16f27e3f63",
+  "source_sha256": "2530d2b0e1177a6b2d2b8eba0ae338b0081aec4671f25a76d286cf418eb76878",
+  "independent_observation_path": "batches/batch_01/reviews/observation_fixture_0015.txt",
+  "issues": [],
+  "decision": "accept",
+  "suggested_changes": []
+}

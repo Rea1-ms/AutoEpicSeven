@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0445",
+  "batch_id": "batch_09",
+  "proposed_name": "story_episode_select_episode4_regions_01.png",
+  "final_assigned_name": "story_episode_select_episode4_regions_01.png",
+  "variant_adjusted": false,
+  "description_zh": "选取 Episode 页面中 Episode 4「开辟之章」所在行高亮，右侧显示简介及地区卡片。",
+  "visible_facts": [
+    "左上角显示选取 Episode，左侧列表高亮 Episode 4 开辟之章",
+    "右侧标题为开辟之章，下方有剧情简介",
+    "地区卡片显示泰拉纳德南部、暗影山脉、大草原西部、卡安东部，以及右侧部分露出的第五张卡片",
+    "前四张卡片分别显示 30/30、30/30、30/30 和 27/27，并带蓝色勾选图标"
+  ],
+  "uncertain": [
+    "第五张卡片名称未完整显示，无法确定完整名称",
+    "无法仅凭单帧确定蓝色勾选图标的具体含义"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "879a64e74b85c147e757244ee3005f4a3ede8a3db0780245e2712b7ccf6f5b4b",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode_navigation\\MuMu-20261021-220735-802.png"
+  ],
+  "current_draft_path": "batches/batch_09/workers/fixture_0445/revision_02.json",
+  "current_draft_sha256": "f28ba385e48ab8a941d0035800dfa6f23af3d26fdf67eac3b8d4a7de734792ff"
+}

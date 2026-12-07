@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0092",
+  "reviewer_agent": "/root/batch_02_remed_rev_0092",
+  "reviewer": "/root/batch_02_remed_rev_0092",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T02:07:09Z",
+  "observation_path": "observation_remed_0092.json",
+  "observation_sha256": "c4f149a71fda0df91daf634472f14181a6d45d07ce688deb3cc7ba1b4dec75d3",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_02.json",
+  "reviewed_proposal_sha256": "365a05aeb25d71319c50e8c5321c92bddc12e2ebaf3bb042702fcc64b943fade",
+  "proposal_sha256": "365a05aeb25d71319c50e8c5321c92bddc12e2ebaf3bb042702fcc64b943fade",
+  "source_image_sha256": "cf65a99fd3595e103b7880bdab09627c2a07db0902ba40e6939a0eb8af210fb5",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "盲审记录核验：observation_remed_0092.json 中的 observation、visible_facts 与 uncertain 与第一阶段盲审输出逐字一致。",
+    "业务与页面：proposed_name 中的 dimensional_exploration_comet_temple_story 与 description_zh 中的“彗星神殿中心区域的剧情结果画面”准确对应左上角标题“彗星神殿：中心区域”及纯叙述/结果展示界面形态（无选项按钮、无奖励弹窗、底部有继续提示符）。",
+    "文件名关键状态：story_inscription_object_collected_01 准确提炼了画面核心主体（刻有古代文字的石碑）与文本关键状态（“收起不明物品后”），命名清晰且无冗余或失实信息。",
+    "事实边界：description_zh、visible_facts 与 uncertain 严格忠实于画面可见文字与 UI 元素（标题、石碑、两行叙述文本、英雄3/战利品4），未臆测不明物品名称或后续跳转场景。",
+    "文件及标注对应：sample_id（fixture_0092）与 source_image_sha256（cf65a99fd3595e103b7880bdab09627c2a07db0902ba40e6939a0eb8af210fb5）与盲审记录完全一致，各字段与图片内容一一对应。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

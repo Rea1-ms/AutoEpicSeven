@@ -1,0 +1,659 @@
+{
+  "created_at_utc": "2026-11-15T12:30:13.253Z",
+  "reviewer_agent": "/root/format_review",
+  "method": "独立重读前后字节及旧复核记录，计算 SHA-256，验证严格换行规范化和 JSON 内容一致。旧内容审查结论仅引用历史记录，不声称旧审查者审过新哈希；此记录不构成新的内容复核或批次验收。",
+  "source_evidence_path": "batch02_format_revision_evidence_20261115.json",
+  "source_evidence_sha256": "4f2f6738164856a3656b163a54262dcbb00ee8c9770b2c7aa5b404feb4de2220",
+  "records": [
+    {
+      "sample_id": "fixture_0056",
+      "previous_path": "batches/batch_02/workers/fixture_0056/revision_01.json",
+      "previous_sha256": "d188b51ad2014490ed7a42ad3e0b7fe6859fb54e315e0e0ad61b2efb81ca9e20",
+      "new_path": "batches/batch_02/workers/fixture_0056/revision_02.json",
+      "new_sha256": "61b095f54aa1ac72f5b59a572f03c25996770838c378f37fead52052ed5877d1",
+      "source_evidence_hashes_match": true,
+      "strict_normalization_equal": true,
+      "parsed_json_equal": true,
+      "new_no_bom": true,
+      "new_lf_only": true,
+      "new_single_terminal_lf": true,
+      "prior_review_records": [
+        {
+          "path": "batches/batch_02/reviews/review_b_fixture_0056.json",
+          "record_sha256": "cddcb12764ec2ad8f8646a366ec2c3042039760e3be267235d3f24e2b74eb804",
+          "reviewed_hash_fields": [
+            "reviewed_revision_sha256"
+          ],
+          "reviewer": "/root/batch01_reviewer_b",
+          "decision": "accept",
+          "issues": []
+        }
+      ],
+      "prior_review_missing": false
+    },
+    {
+      "sample_id": "fixture_0057",
+      "previous_path": "batches/batch_02/workers/fixture_0057/revision_02.json",
+      "previous_sha256": "2bee2900b48712e7bb2ed7f6463d6c9968b20b4725957563ce3bb18e6eedf72b",
+      "new_path": "batches/batch_02/workers/fixture_0057/revision_03.json",
+      "new_sha256": "ba256fc5ffcdd382ee25aa3e711740e52633044f1de875ad31212405fe7d708c",
+      "source_evidence_hashes_match": true,
+      "strict_normalization_equal": true,
+      "parsed_json_equal": true,
+      "new_no_bom": true,
+      "new_lf_only": true,
+      "new_single_terminal_lf": true,
+      "prior_review_records": [
+        {
+          "path": "batches/batch_02/reviews/revision_review_b_fixture_0057_v2.json",
+          "record_sha256": "efa74f1cfdd7b92a10d0f273fefc96da2414f223b1d6b9a115681e7376b644ba",
+          "reviewed_hash_fields": [
+            "reviewed_revision_sha256"
+          ],
+          "reviewer": "/root/batch01_reviewer_b",
+          "decision": "accept",
+          "issues": []
+        }
+      ],
+      "prior_review_missing": false
+    },
+    {
+      "sample_id": "fixture_0058",
+      "previous_path": "batches/batch_02/workers/fixture_0058/revision_01.json",
+      "previous_sha256": "cd6c7140cf8e4a1f26ab18ce70d16586d96207c1ec86c66b658822fdb3ba63a1",
+      "new_path": "batches/batch_02/workers/fixture_0058/revision_02.json",
+      "new_sha256": "cb3423c3632f15f5a7d051ec1c749fdd1bc202152592b20d3451f3d4f81de8ef",
+      "source_evidence_hashes_match": true,
+      "strict_normalization_equal": true,
+      "parsed_json_equal": true,
+      "new_no_bom": true,
+      "new_lf_only": true,
+      "new_single_terminal_lf": true,
+      "prior_review_records": [
+        {
+          "path": "batches/batch_02/reviews/review_b_fixture_0058.json",
+          "record_sha256": "333f8e20f07590d1d635f7c148b35b6a56ff97d6237593710af51083282780d9",
+          "reviewed_hash_fields": [
+            "reviewed_revision_sha256"
+          ],
+          "reviewer": "/root/batch01_reviewer_b",
+          "decision": "accept",
+          "issues": []
+        }
+      ],
+      "prior_review_missing": false
+    },
+    {
+      "sample_id": "fixture_0059",
+      "previous_path": "batches/batch_02/workers/fixture_0059/revision_02.json",
+      "previous_sha256": "d146653984cabfdb89b7738fd4b0975fc888f558963d258cc90a17b29cb348f2",
+      "new_path": "batches/batch_02/workers/fixture_0059/revision_03.json",
+      "new_sha256": "1d56ed76c068740c6e22af102bbc3b8ef2039e7f710175782dea619d1a532ba4",
+      "source_evidence_hashes_match": true,
+      "strict_normalization_equal": true,
+      "parsed_json_equal": true,
+      "new_no_bom": true,
+      "new_lf_only": true,
+      "new_single_terminal_lf": true,
+      "prior_review_records": [
+        {
+          "path": "batches/batch_02/reviews/revision_review_b_fixture_0059_v2.json",
+          "record_sha256": "268f0ed432dbcaf4fc7d16dd49aee736359ebb46437c7614c741ac1a7604efe6",
+          "reviewed_hash_fields": [
+            "reviewed_revision_sha256"
+          ],
+          "reviewer": "/root/batch01_reviewer_b",
+          "decision": "accept",
+          "issues": []
+        }
+      ],
+      "prior_review_missing": false
+    },
+    {
+      "sample_id": "fixture_0060",
+      "previous_path": "batches/batch_02/workers/fixture_0060/revision_01.json",
+      "previous_sha256": "29629eced7d530d1279eec06f2e595f7630e6b9fec750e6a55ed8a990e851392",
+      "new_path": "batches/batch_02/workers/fixture_0060/revision_02.json",
+      "new_sha256": "58089b24314fcf6e44eb5b7d373a0a0f61e2b8ff005c19e09105569228cc8bdd",
+      "source_evidence_hashes_match": true,
+      "strict_normalization_equal": true,
+      "parsed_json_equal": true,
+      "new_no_bom": true,
+      "new_lf_only": true,
+      "new_single_terminal_lf": true,
+      "prior_review_records": [
+        {
+          "path": "batches/batch_02/reviews/review_b_fixture_0060.json",
+          "record_sha256": "093a0cf5aa683791da6edd6e603663a08afd14645d031146d28d2fa0c8a0d2f2",
+          "reviewed_hash_fields": [
+            "reviewed_revision_sha256"
+          ],
+          "reviewer": "/root/batch01_reviewer_b",
+          "decision": "accept",
+          "issues": []
+        }
+      ],
+      "prior_review_missing": false
+    },
+    {
+      "sample_id": "fixture_0061",
+      "previous_path": "batches/batch_02/workers/fixture_0061/proposal.json",
+      "previous_sha256": "67042fc3c4f26c72f941f66cca8c4e8cc910d4a8b24462194e7a828a65ee733d",
+      "new_path": "batches/batch_02/workers/fixture_0061/revision_01.json",
+      "new_sha256": "2a91daad5a9f8e902a8ee20517779e30a6781ba51e115935bde7e2746b454673",
+      "source_evidence_hashes_match": true,
+      "strict_normalization_equal": true,
+      "parsed_json_equal": true,
+      "new_no_bom": true,
+      "new_lf_only": true,
+      "new_single_terminal_lf": true,
+      "prior_review_records": [
+        {
+          "path": "batches/batch_02/reviews/review_b_fixture_0061.json",
+          "record_sha256": "6105464e8954f93fb840557a41472a3c4ddc1f6872aaf71f52d18c1cdbfb690d",
+          "reviewed_hash_fields": [
+            "reviewed_proposal_sha256"
+          ],
+          "reviewer": "/root/batch01_reviewer_b",
+          "decision": "accept",
+          "issues": []
+        }
+      ],
+      "prior_review_missing": false
+    },
+    {
+      "sample_id": "fixture_0062",
+      "previous_path": "batches/batch_02/workers/fixture_0062/proposal.json",
+      "previous_sha256": "d48cc8dec8a9e2e1f601a73c8029fc6a1a2a5cdb2626a867629f19f2076cac82",
+      "new_path": "batches/batch_02/workers/fixture_0062/revision_01.json",
+      "new_sha256": "30c52879fa45a777c244b27190d58bc65768e9206d1aee98f896dbff6196da16",
+      "source_evidence_hashes_match": true,
+      "strict_normalization_equal": true,
+      "parsed_json_equal": true,
+      "new_no_bom": true,
+      "new_lf_only": true,
+      "new_single_terminal_lf": true,
+      "prior_review_records": [
+        {
+          "path": "batches/batch_02/reviews/review_b_fixture_0062.json",
+          "record_sha256": "9f4c08052fe49b5a0a1246b12bc9e44a6ee8d14e0506e1a94bb81b535da6320e",
+          "reviewed_hash_fields": [
+            "reviewed_proposal_sha256"
+          ],
+          "reviewer": "/root/batch01_reviewer_b",
+          "decision": "accept",
+          "issues": []
+        }
+      ],
+      "prior_review_missing": false
+    },
+    {
+      "sample_id": "fixture_0063",
+      "previous_path": "batches/batch_02/workers/fixture_0063/proposal.json",
+      "previous_sha256": "f784fe65e1187b9c7740401b08063e68e836cc7978f64642a28cae0e8616b515",
+      "new_path": "batches/batch_02/workers/fixture_0063/revision_01.json",
+      "new_sha256": "d0bf0cd33c2073c888cecc7f511b8c1f79dbd63a276b5bb6b737871d790c32c6",
+      "source_evidence_hashes_match": true,
+      "strict_normalization_equal": true,
+      "parsed_json_equal": true,
+      "new_no_bom": true,
+      "new_lf_only": true,
+      "new_single_terminal_lf": true,
+      "prior_review_records": [
+        {
+          "path": "batches/batch_02/reviews/review_b_fixture_0063.json",
+          "record_sha256": "4e7e8d2fb31690a0fb31c6aa97b150234af5b10d66710ea6c1435bead026c92d",
+          "reviewed_hash_fields": [
+            "reviewed_proposal_sha256"
+          ],
+          "reviewer": "/root/batch01_reviewer_b",
+          "decision": "accept",
+          "issues": []
+        }
+      ],
+      "prior_review_missing": false
+    },
+    {
+      "sample_id": "fixture_0064",
+      "previous_path": "batches/batch_02/workers/fixture_0064/proposal.json",
+      "previous_sha256": "bd215ebd8789e0223ab3a2d18c5ffddb3033811f8778f6ba571c0dbfe8abc894",
+      "new_path": "batches/batch_02/workers/fixture_0064/revision_01.json",
+      "new_sha256": "050bb757a40fdde470bdf09c3ebd751f6deee84ceff3cb0130ae1d21c98b2d91",
+      "source_evidence_hashes_match": true,
+      "strict_normalization_equal": true,
+      "parsed_json_equal": true,
+      "new_no_bom": true,
+      "new_lf_only": true,
+      "new_single_terminal_lf": true,
+      "prior_review_records": [
+        {
+          "path": "batches/batch_02/reviews/review_b_fixture_0064.json",
+          "record_sha256": "04605902630c4b2608a2a218f853329a4a05c65e6c982013274f83572bd79251",
+          "reviewed_hash_fields": [
+            "reviewed_proposal_sha256"
+          ],
+          "reviewer": "/root/batch01_reviewer_b",
+          "decision": "accept",
+          "issues": []
+        }
+      ],
+      "prior_review_missing": false
+    },
+    {
+      "sample_id": "fixture_0065",
+      "previous_path": "batches/batch_02/workers/fixture_0065/proposal.json",
+      "previous_sha256": "1b5dcb1893944a0b41b4e5e5c6fdb09b7dc9a170fda34c7db5abde995abcfcb7",
+      "new_path": "batches/batch_02/workers/fixture_0065/revision_01.json",
+      "new_sha256": "06650f09f2df806569149fb04ccdc46f7f8d92ead4af476db719d3062359ea18",
+      "source_evidence_hashes_match": true,
+      "strict_normalization_equal": true,
+      "parsed_json_equal": true,
+      "new_no_bom": true,
+      "new_lf_only": true,
+      "new_single_terminal_lf": true,
+      "prior_review_records": [
+        {
+          "path": "batches/batch_02/reviews/review_b_fixture_0065.json",
+          "record_sha256": "d05644903863d97ade724a9771a3838d500ee245e0657386af78a18c936cd82e",
+          "reviewed_hash_fields": [
+            "reviewed_proposal_sha256"
+          ],
+          "reviewer": "/root/batch01_reviewer_b",
+          "decision": "accept",
+          "issues": []
+        }
+      ],
+      "prior_review_missing": false
+    },
+    {
+      "sample_id": "fixture_0066",
+      "previous_path": "batches/batch_02/workers/fixture_0066/proposal.json",
+      "previous_sha256": "014ba6cd6ef7e6be03afea549748deef778050fad938d9a705ab30100da4edaa",
+      "new_path": "batches/batch_02/workers/fixture_0066/revision_01.json",
+      "new_sha256": "aa12bc0d1b1a27330c734aa7f609d0d1d03dea3323789fe7432fbd7afb88505c",
+      "source_evidence_hashes_match": true,
+      "strict_normalization_equal": true,
+      "parsed_json_equal": true,
+      "new_no_bom": true,
+      "new_lf_only": true,
+      "new_single_terminal_lf": true,
+      "prior_review_records": [
+        {
+          "path": "batches/batch_02/reviews/review_b_fixture_0066.json",
+          "record_sha256": "0b5b2fd929a01f8930c0780ad69a833fa501b73c8129148bfc22398f5a93211e",
+          "reviewed_hash_fields": [
+            "reviewed_proposal_sha256"
+          ],
+          "reviewer": "/root/batch01_reviewer_b",
+          "decision": "accept",
+          "issues": []
+        }
+      ],
+      "prior_review_missing": false
+    },
+    {
+      "sample_id": "fixture_0067",
+      "previous_path": "batches/batch_02/workers/fixture_0067/proposal.json",
+      "previous_sha256": "0a42cd50e1a5bcfa55376b81ccfcec4a9ab66797f5ddf536291d40f41c9168e0",
+      "new_path": "batches/batch_02/workers/fixture_0067/revision_01.json",
+      "new_sha256": "e470ae5465bb6bbdea9d17c86f9dc4be85eb8f4a66b08f124196597d76d02dde",
+      "source_evidence_hashes_match": true,
+      "strict_normalization_equal": true,
+      "parsed_json_equal": true,
+      "new_no_bom": true,
+      "new_lf_only": true,
+      "new_single_terminal_lf": true,
+      "prior_review_records": [
+        {
+          "path": "batches/batch_02/reviews/review_b_fixture_0067.json",
+          "record_sha256": "cbfa93410de65541858786e1a9f44c3c02aae00f8733ee7abb8f4677a326ca74",
+          "reviewed_hash_fields": [
+            "reviewed_proposal_sha256"
+          ],
+          "reviewer": "/root/batch01_reviewer_b",
+          "decision": "accept",
+          "issues": []
+        }
+      ],
+      "prior_review_missing": false
+    },
+    {
+      "sample_id": "fixture_0068",
+      "previous_path": "batches/batch_02/workers/fixture_0068/proposal.json",
+      "previous_sha256": "e7d49621faa169bd3246bdb901d44aa7dd883293460cf297975e658491b4d130",
+      "new_path": "batches/batch_02/workers/fixture_0068/revision_01.json",
+      "new_sha256": "02f4e16d725b9927663c780073043aa3cd99c0ef44e46f3dc1efaf9d523ed277",
+      "source_evidence_hashes_match": true,
+      "strict_normalization_equal": true,
+      "parsed_json_equal": true,
+      "new_no_bom": true,
+      "new_lf_only": true,
+      "new_single_terminal_lf": true,
+      "prior_review_records": [
+        {
+          "path": "batches/batch_02/reviews/review_b_fixture_0068.json",
+          "record_sha256": "b4cc90d6fceac6cfb731d580a541799a33044713414321bbf44bf2a8f4cd49ff",
+          "reviewed_hash_fields": [
+            "reviewed_proposal_sha256"
+          ],
+          "reviewer": "/root/batch01_reviewer_b",
+          "decision": "accept",
+          "issues": []
+        }
+      ],
+      "prior_review_missing": false
+    },
+    {
+      "sample_id": "fixture_0069",
+      "previous_path": "batches/batch_02/workers/fixture_0069/proposal.json",
+      "previous_sha256": "39a4e8fe584937aec3fad08586b172d486d950c49c01f093a236a97e9ea48e70",
+      "new_path": "batches/batch_02/workers/fixture_0069/revision_01.json",
+      "new_sha256": "88b4451109c60e39936c5b3373c50b8f9d682e037fe73f6f72424a7b4e2aad13",
+      "source_evidence_hashes_match": true,
+      "strict_normalization_equal": true,
+      "parsed_json_equal": true,
+      "new_no_bom": true,
+      "new_lf_only": true,
+      "new_single_terminal_lf": true,
+      "prior_review_records": [
+        {
+          "path": "batches/batch_02/reviews/review_b_fixture_0069.json",
+          "record_sha256": "5f545d6e5e755a4da5806bedfb22dc2445584c06097a77f8d2b43306ec3e77c5",
+          "reviewed_hash_fields": [
+            "reviewed_proposal_sha256"
+          ],
+          "reviewer": "/root/batch01_reviewer_b",
+          "decision": "accept",
+          "issues": []
+        }
+      ],
+      "prior_review_missing": false
+    },
+    {
+      "sample_id": "fixture_0070",
+      "previous_path": "batches/batch_02/workers/fixture_0070/proposal.json",
+      "previous_sha256": "ad8f81f9bbb1783f4c7ee941b72a853f856f032023204dd02c28ec62814d2ccc",
+      "new_path": "batches/batch_02/workers/fixture_0070/revision_01.json",
+      "new_sha256": "e258a5706ea18367ac1d1c322c78b8b27adf7619d8be89e6e3a71a8429a243ef",
+      "source_evidence_hashes_match": true,
+      "strict_normalization_equal": true,
+      "parsed_json_equal": true,
+      "new_no_bom": true,
+      "new_lf_only": true,
+      "new_single_terminal_lf": true,
+      "prior_review_records": [
+        {
+          "path": "batches/batch_02/reviews/review_b_fixture_0070.json",
+          "record_sha256": "36b82d2be716e3b144753fde7e108100b4440521e10b673a7b653766c97e417e",
+          "reviewed_hash_fields": [
+            "reviewed_proposal_sha256"
+          ],
+          "reviewer": "/root/batch01_reviewer_b",
+          "decision": "accept",
+          "issues": []
+        }
+      ],
+      "prior_review_missing": false
+    },
+    {
+      "sample_id": "fixture_0071",
+      "previous_path": "batches/batch_02/workers/fixture_0071/proposal.json",
+      "previous_sha256": "4aeb493d51babc4cafad2d3018dd2f174a1d0dd3a03ceeaaad75e2450c15c1cc",
+      "new_path": "batches/batch_02/workers/fixture_0071/revision_01.json",
+      "new_sha256": "413c10ec1f9c1dac19bf592ce0407cd7be8fadf481b21d00a778ba4a8ec218a9",
+      "source_evidence_hashes_match": true,
+      "strict_normalization_equal": true,
+      "parsed_json_equal": true,
+      "new_no_bom": true,
+      "new_lf_only": true,
+      "new_single_terminal_lf": true,
+      "prior_review_records": [
+        {
+          "path": "batches/batch_02/reviews/review_b_fixture_0071.json",
+          "record_sha256": "4d31395cdff9c3ffe6f672084bfa8a0ebb385963495582e79d10f30fbff1282b",
+          "reviewed_hash_fields": [
+            "reviewed_proposal_sha256"
+          ],
+          "reviewer": "/root/batch01_reviewer_b",
+          "decision": "accept",
+          "issues": []
+        }
+      ],
+      "prior_review_missing": false
+    },
+    {
+      "sample_id": "fixture_0072",
+      "previous_path": "batches/batch_02/workers/fixture_0072/proposal.json",
+      "previous_sha256": "f00d8dd1c77b769ed6a5c943091a5b52a7ef038972aef7c93a14d608e64bc391",
+      "new_path": "batches/batch_02/workers/fixture_0072/revision_01.json",
+      "new_sha256": "ba452e5db2ad63c1330f850831da2116b0d824763ba782385a23070956f4fbd3",
+      "source_evidence_hashes_match": true,
+      "strict_normalization_equal": true,
+      "parsed_json_equal": true,
+      "new_no_bom": true,
+      "new_lf_only": true,
+      "new_single_terminal_lf": true,
+      "prior_review_records": [
+        {
+          "path": "batches/batch_02/reviews/review_b_fixture_0072.json",
+          "record_sha256": "71875234d0de0b4070b60d14212d26fc6df69dfb4edf3cce044d27ddbc0c2e06",
+          "reviewed_hash_fields": [
+            "reviewed_proposal_sha256"
+          ],
+          "reviewer": "/root/batch01_reviewer_b",
+          "decision": "accept",
+          "issues": []
+        }
+      ],
+      "prior_review_missing": false
+    },
+    {
+      "sample_id": "fixture_0073",
+      "previous_path": "batches/batch_02/workers/fixture_0073/proposal.json",
+      "previous_sha256": "f748225e049389d900aa4bd4707f1cc0b2573b16f1336ae88aec5c17c1105877",
+      "new_path": "batches/batch_02/workers/fixture_0073/revision_01.json",
+      "new_sha256": "1595831714f8dc3937f6083019b5c44d2fdf01df657e31ba82217baf76fb4dc3",
+      "source_evidence_hashes_match": true,
+      "strict_normalization_equal": true,
+      "parsed_json_equal": true,
+      "new_no_bom": true,
+      "new_lf_only": true,
+      "new_single_terminal_lf": true,
+      "prior_review_records": [
+        {
+          "path": "batches/batch_02/reviews/review_b_fixture_0073.json",
+          "record_sha256": "521b88876e464ab8e8bb5e5e49d89a21ca9fed2fc5037030f5b00399cf2cfe42",
+          "reviewed_hash_fields": [
+            "reviewed_proposal_sha256"
+          ],
+          "reviewer": "/root/batch01_reviewer_b",
+          "decision": "accept",
+          "issues": []
+        }
+      ],
+      "prior_review_missing": false
+    },
+    {
+      "sample_id": "fixture_0074",
+      "previous_path": "batches/batch_02/workers/fixture_0074/proposal.json",
+      "previous_sha256": "b7f4db1c3decb381fdfe7589e63358854d0affbe9acf1b26b748e87596bde0e4",
+      "new_path": "batches/batch_02/workers/fixture_0074/revision_01.json",
+      "new_sha256": "fd4b2320c8c51acf1a96b5f70d0713d5ff09595939162e60666c707d21f1f52b",
+      "source_evidence_hashes_match": true,
+      "strict_normalization_equal": true,
+      "parsed_json_equal": true,
+      "new_no_bom": true,
+      "new_lf_only": true,
+      "new_single_terminal_lf": true,
+      "prior_review_records": [
+        {
+          "path": "batches/batch_02/reviews/review_b_fixture_0074.json",
+          "record_sha256": "0a62f3f62c5be31ec93d68a9422fddc0a6baaf525e04b2d82503ff7682f8ed52",
+          "reviewed_hash_fields": [
+            "reviewed_proposal_sha256"
+          ],
+          "reviewer": "/root/batch01_reviewer_b",
+          "decision": "accept",
+          "issues": []
+        }
+      ],
+      "prior_review_missing": false
+    },
+    {
+      "sample_id": "fixture_0075",
+      "previous_path": "batches/batch_02/workers/fixture_0075/proposal.json",
+      "previous_sha256": "caa912baef9cab12bb55105a4dc9ab94908b0d3bdd7d5558ed3b8112a7fe42f5",
+      "new_path": "batches/batch_02/workers/fixture_0075/revision_01.json",
+      "new_sha256": "ec6f4be25c91541cf34c1d9e678b806009bb4568b0134ad8934a2565406b7008",
+      "source_evidence_hashes_match": true,
+      "strict_normalization_equal": true,
+      "parsed_json_equal": true,
+      "new_no_bom": true,
+      "new_lf_only": true,
+      "new_single_terminal_lf": true,
+      "prior_review_records": [
+        {
+          "path": "batches/batch_02/reviews/review_b_fixture_0075.json",
+          "record_sha256": "31c7fc1fcc873f6625301727e7df74c096cb49ea1679342bf3b27b1ec2fe0711",
+          "reviewed_hash_fields": [
+            "reviewed_proposal_sha256"
+          ],
+          "reviewer": "/root/batch01_reviewer_b",
+          "decision": "accept",
+          "issues": []
+        }
+      ],
+      "prior_review_missing": false
+    },
+    {
+      "sample_id": "fixture_0076",
+      "previous_path": "batches/batch_02/workers/fixture_0076/proposal.json",
+      "previous_sha256": "85a60c21bd26a31a850fdd65a41ba3b7a51e0859edfd2a2a872f67fb549bc803",
+      "new_path": "batches/batch_02/workers/fixture_0076/revision_01.json",
+      "new_sha256": "38c4db9abc11cb39481c94631850a2d9b33b2d8bbdde70661f77a53d0b14ac33",
+      "source_evidence_hashes_match": true,
+      "strict_normalization_equal": true,
+      "parsed_json_equal": true,
+      "new_no_bom": true,
+      "new_lf_only": true,
+      "new_single_terminal_lf": true,
+      "prior_review_records": [
+        {
+          "path": "batches/batch_02/reviews/review_root_review_0076_fixture_0076.json",
+          "record_sha256": "724c66db071c683b6f63515312cce240114458a9a406c503709b4bef5e3e5548",
+          "reviewed_hash_fields": [
+            "reviewed_proposal_sha256"
+          ],
+          "reviewer": "/root/review_0076",
+          "decision": "accept",
+          "issues": []
+        }
+      ],
+      "prior_review_missing": false
+    },
+    {
+      "sample_id": "fixture_0085",
+      "previous_path": "batches/batch_02/workers/fixture_0085/proposal.json",
+      "previous_sha256": "c8db4b2a8990416684b40a5410100fcc911ac7b8297618dedbb34c249e6396b7",
+      "new_path": "batches/batch_02/workers/fixture_0085/revision_01.json",
+      "new_sha256": "8b09963491c13c24b92cb0006fe6430a0b745766f398ee33990b2c10901605ca",
+      "source_evidence_hashes_match": true,
+      "strict_normalization_equal": true,
+      "parsed_json_equal": true,
+      "new_no_bom": true,
+      "new_lf_only": true,
+      "new_single_terminal_lf": true,
+      "prior_review_records": [
+        {
+          "path": "batches/batch_02/reviews/review_root_review_0081_fixture_0085.json",
+          "record_sha256": "782ecc2cd1baf47aeacdc2bcdc5408a97a84b3cec837855860cbe0a87fb849a5",
+          "reviewed_hash_fields": [
+            "reviewed_proposal_sha256"
+          ],
+          "reviewer": "/root/review_0081",
+          "decision": "accept",
+          "issues": []
+        }
+      ],
+      "prior_review_missing": false
+    },
+    {
+      "sample_id": "fixture_0090",
+      "previous_path": "batches/batch_02/workers/fixture_0090/proposal.json",
+      "previous_sha256": "daec574ca8666295dce5997c308b1b85d8e0b16007d71f5d466a8dfd2dbcccd2",
+      "new_path": "batches/batch_02/workers/fixture_0090/revision_01.json",
+      "new_sha256": "aff59e7da8aff0d3e3eb55898bafbef5e7948be7944bad1a4a5494bdbf17dbac",
+      "source_evidence_hashes_match": true,
+      "strict_normalization_equal": true,
+      "parsed_json_equal": true,
+      "new_no_bom": true,
+      "new_lf_only": true,
+      "new_single_terminal_lf": true,
+      "prior_review_records": [
+        {
+          "path": "batches/batch_02/reviews/review_root_review_0086_fixture_0090.json",
+          "record_sha256": "4a68d3a8c85328069cbb314e04482efc9afe58c4705a96528836e597f917f733",
+          "reviewed_hash_fields": [
+            "reviewed_proposal_sha256"
+          ],
+          "reviewer": "/root/review_0086",
+          "decision": "accept_content",
+          "issues": []
+        }
+      ],
+      "prior_review_missing": false
+    },
+    {
+      "sample_id": "fixture_0092",
+      "previous_path": "batches/batch_02/workers/fixture_0092/proposal.json",
+      "previous_sha256": "7310af537c01737b1a2aefd7067cc0c563c825da8118c098211dba496db276af",
+      "new_path": "batches/batch_02/workers/fixture_0092/revision_01.json",
+      "new_sha256": "1a59d5039863ed0c7a3e458ed299a88a9a440dc0bc225d3a621783f1a625ff39",
+      "source_evidence_hashes_match": true,
+      "strict_normalization_equal": true,
+      "parsed_json_equal": true,
+      "new_no_bom": true,
+      "new_lf_only": true,
+      "new_single_terminal_lf": true,
+      "prior_review_records": [
+        {
+          "path": "batches/batch_02/reviews/review_root_review_0091_fixture_0092.json",
+          "record_sha256": "a02b476eb99d2b2b23e667b6540971f1490849a3b169247da9486adffda6d071",
+          "reviewed_hash_fields": [
+            "reviewed_proposal_sha256"
+          ],
+          "reviewer": "/root/review_0091",
+          "decision": "accept",
+          "issues": []
+        }
+      ],
+      "prior_review_missing": false
+    },
+    {
+      "sample_id": "fixture_0095",
+      "previous_path": "batches/batch_02/workers/fixture_0095/proposal.json",
+      "previous_sha256": "9604ccc5044d775c6d92cd4445c2c52c6eec545255e9e98bf68b760d437ace21",
+      "new_path": "batches/batch_02/workers/fixture_0095/revision_01.json",
+      "new_sha256": "5e56972958ddb6460419e484d44698bd8dfcea7a951f23a6cd30db10620b8d92",
+      "source_evidence_hashes_match": true,
+      "strict_normalization_equal": true,
+      "parsed_json_equal": true,
+      "new_no_bom": true,
+      "new_lf_only": true,
+      "new_single_terminal_lf": true,
+      "prior_review_records": [
+        {
+          "path": "batches/batch_02/reviews/review_root_review_0091_fixture_0095.json",
+          "record_sha256": "0eeab43db9edae1136408e8bd44f333eee0e1c63ec8d10ad96ed51996617d108",
+          "reviewed_hash_fields": [
+            "reviewed_proposal_sha256"
+          ],
+          "reviewer": "/root/review_0091",
+          "decision": "accept",
+          "issues": []
+        }
+      ],
+      "prior_review_missing": false
+    }
+  ]
+}

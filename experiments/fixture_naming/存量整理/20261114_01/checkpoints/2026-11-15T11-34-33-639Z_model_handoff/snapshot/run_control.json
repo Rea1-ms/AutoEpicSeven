@@ -1,0 +1,24 @@
+{
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "medium",
+  "status": "paused_new_model_turns_after_repeated_429",
+  "max_active_worker_turns": 1,
+  "max_active_children_per_lane": 1,
+  "fallback_on_any_new_429": "finish current file, stop new dispatch in second lane, resume serial dispatch",
+  "rate_limit_observed_at": "2026-11-15T07:32:00Z",
+  "rate_limit_action": "two serial batch_01 reviewer C attempts returned 429; preserve files and wait before any new model turn",
+  "active_lanes": [
+    {
+      "agent": "/root/batch01_complete",
+      "batch_id": "batch_01",
+      "role": "fill_missing_then_peer_review_and_random_audit",
+      "status": "paused_after_two_429"
+    },
+    {
+      "agent": "/root/batch04_independent_reconcile",
+      "batch_id": "batch_04",
+      "role": "independent_reconciliation_then_repair_and_random_audit",
+      "status": "paused_new_turns_due_to_rate_limit"
+    }
+  ]
+}

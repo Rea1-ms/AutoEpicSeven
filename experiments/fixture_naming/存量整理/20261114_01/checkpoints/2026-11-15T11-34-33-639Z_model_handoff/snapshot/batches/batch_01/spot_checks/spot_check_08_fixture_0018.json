@@ -1,0 +1,24 @@
+{
+  "sample_id": "fixture_0018",
+  "proposal_sha256": "0B4AACBC6804E7A9F397E1213C1382AE47447B679F7C28C3C4A5516EBF33D52D",
+  "source_sha256": "EEE65EF01AFCB8BC72A19B00B892713B3C35D43D445953DD9FD41F50BA6AF2D3",
+  "reviewer_agent": "/root/batch01_audit_08",
+  "decision": "accept",
+  "issues": [],
+  "independent_observation": {
+    "page": "战斗场地页面",
+    "target_object": "罪戾的安洁莉卡及其技能按钮",
+    "visible_state": [
+      "左下显示罪戾的安洁莉卡，生命值为11463/11463。",
+      "右下可见三个技能图标，最左侧技能图标有明显发光边缘。",
+      "左侧可见三名角色，右侧可见一名60级敌人。",
+      "顶部可见二倍速、自动、暂停等战斗控制图标。"
+    ]
+  },
+  "checks": {
+    "business_page": true,
+    "filename_key_state": true,
+    "fact_boundary": true,
+    "image_json_binding": true
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "sample_id": "fixture_0154",
+  "proposed_name": "dimensional_exploration_map_central_area_question_nodes_01.png",
+  "description_zh": "彗星神殿中心区域的地图界面，多个战斗、火焰和问号节点可见，右侧中央问号节点上方有白色指示箭头。",
+  "visible_facts": [
+    "顶部标题显示“彗星神殿：中心区域”。",
+    "画面主体为带路径连线的区域地图。",
+    "地图上可见多个圆形问号节点，其中左中和右中的问号节点带蓝色发光圈。",
+    "右中问号节点上方有白色三角形指示标记。",
+    "地图上还可见交叉剑图标和火焰图标节点。",
+    "底部显示可见数字5、战利品4和英雄4。"
+  ],
+  "uncertain": [
+    "问号、交叉剑和火焰图标对应的具体事件类型无法仅凭截图确定。",
+    "白色三角形标记的具体含义无法仅凭截图确定。",
+    "顶部各资源计数的具体含义无法仅凭截图确定。"
+  ],
+  "confidence": 0.9,
+  "author_agent": "/root",
+  "revision_author_agent": "/root/batch_04_fmt_normalizer_0154",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-07T02:47:20Z",
+  "source_image_sha256": "63a397c64fafbf2e9cca25aa5c8db32bf593c9b7422b73adce54c35e6e3f502e",
+  "previous_proposal_sha256": "ee17882cbe59a4b797e3dfe43cb99abb362c20e731b70eef77928e8753241f9c",
+  "normalization_note": "Preserved original bytes untouched; normalized UTF-8 no-BOM LF+trailing-LF and required hash/schema fields for independent content re-review.",
+  "status": "待互审"
+}

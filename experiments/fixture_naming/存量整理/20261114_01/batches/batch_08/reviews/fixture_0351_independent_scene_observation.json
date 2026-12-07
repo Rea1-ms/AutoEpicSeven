@@ -1,0 +1,6 @@
+{
+  "reviewer": "/root/review_0351_scene",
+  "image": "inputs/fixture_0351.png",
+  "image_sha256": "e06f18d63dfa61174f5e67b5e410625402032a47a5dfc175509662726f212b6b",
+  "observation": "中央是‘确定要跳过故事吗？’确认弹窗，按钮为‘取消’和‘确认’。背景暗化，可见装饰框、‘第6集’、标题‘被掩盖的历史’，右上有‘跳过’。"
+}

@@ -1,0 +1,19 @@
+{
+  "sample_id": "fixture_0062",
+  "proposed_name": "dimensional_exploration_comet_temple_map_question_node_highlighted_01.png",
+  "description_zh": "彗星神殿中心区域的地图画面，左中部问号节点带蓝色高亮，顶部偏右的战斗节点上方可见白色向下三角指示。",
+  "visible_facts": [
+    "顶部标题为“彗星神殿：中心区域”",
+    "地图中可见问号、战斗、火焰和其他事件图标节点",
+    "左中部问号节点带蓝色光效",
+    "顶部偏右的战斗图标节点上方可见白色向下三角指示",
+    "左下角显示第4层，底部显示战利品5和英雄4"
+  ],
+  "uncertain": [
+    "无法仅凭此帧确认高亮问号节点是否已被选择",
+    "无法确认白色三角指示对应的后续动作或路径"
+  ],
+  "confidence": 0.99,
+  "source_sha256": "045213bb95b29230e001edf48ecc5734bde7e42a160087ce8d75c722d7792b39",
+  "author_agent": "/root/batch02_author_lane_01"
+}

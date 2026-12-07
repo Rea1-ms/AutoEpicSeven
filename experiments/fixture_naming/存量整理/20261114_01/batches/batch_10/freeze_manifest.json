@@ -1,0 +1,560 @@
+{
+  "batch_id": "batch_10",
+  "frozen_at_utc": "2026-12-05T16:52:50Z",
+  "recorder": "/root",
+  "sample_count": 50,
+  "variant_adjustments": [
+    {
+      "sample_id": "fixture_0457",
+      "current_version": "proposal.json",
+      "current_sha256": "e610133fa012d4abba709d9870a5648037d7506dd8ca01bbd51d44e759ef8d2a",
+      "source_image_sha256": "5346e481cd5d63cd68b92d83f2a74ec3e039b7527271f8299c2f6e00a8a9ceef",
+      "proposed_name": "guild_aid_list_self_and_aidable_01.png",
+      "assigned_name": "guild_aid_list_self_and_aidable_02.png",
+      "variant_adjusted": true,
+      "author_agent": "/root/b10_author_0457_339ef732"
+    },
+    {
+      "sample_id": "fixture_0474",
+      "current_version": "proposal.json",
+      "current_sha256": "6dd16034cadbd6b9588ac824a19d4a34cab42502fab0ce2fa57dca1534c7c3ae",
+      "source_image_sha256": "e5986ee854d0d04593704eb3fed13d816c64434dd0c5272ec8054241a101b176",
+      "proposed_name": "guild_member_shop_items_available_01.png",
+      "assigned_name": "guild_member_shop_items_available_02.png",
+      "variant_adjusted": true,
+      "author_agent": "/root/batch_10_wf_author_0474"
+    },
+    {
+      "sample_id": "fixture_0478",
+      "current_version": "proposal.json",
+      "current_sha256": "4bbece1e0a6963b08e890934368bdc024b6d6f610a43778cd926c3a045a2c159",
+      "source_image_sha256": "ce068f0578bfa60a291b8ce00dcb6ca751aac40e830449bfc0d644d681234c90",
+      "proposed_name": "guild_member_shop_right_end_partial_sold_out_01.png",
+      "assigned_name": "guild_member_shop_right_end_partial_sold_out_02.png",
+      "variant_adjusted": true,
+      "author_agent": "/root/batch_10_wf_author_0478"
+    },
+    {
+      "sample_id": "fixture_0480",
+      "current_version": "proposal.json",
+      "current_sha256": "c67f69479fd78bea673607c82df5f4484c4b3b8888b5d6852d4bc93cf6ece94d",
+      "source_image_sha256": "f8446cf89051be9ac221147469fe0ca64d4401df4560fec9631e89d6e2123c30",
+      "proposed_name": "guild_member_shop_molagora_sold_out_01.png",
+      "assigned_name": "guild_member_shop_molagora_sold_out_02.png",
+      "variant_adjusted": true,
+      "author_agent": "/root/batch_10_wf_author_0480"
+    },
+    {
+      "sample_id": "fixture_0482",
+      "current_version": "proposal.json",
+      "current_sha256": "f6477ff54eb1ecf8fba48be355274bc37f2bb5684783d9a8974c5afc4337423f",
+      "source_image_sha256": "0aa33e72396d6b6611d6169e2b35841d66c56c71aa1a7db1b081941c0fda29bb",
+      "proposed_name": "guild_member_shop_items_available_01.png",
+      "assigned_name": "guild_member_shop_items_available_03.png",
+      "variant_adjusted": true,
+      "author_agent": "/root/batch_10_wf_author_0482"
+    }
+  ],
+  "samples": [
+    {
+      "sample_id": "fixture_0451",
+      "current_version": "revision_01.json",
+      "current_sha256": "7ed7822133d1203816b26c79e9d526cc6bb8b6d64353d7d6fbd95ed948fa8676",
+      "source_image_sha256": "19539d71c04403d7c3011c4426442854c5c31ea9e5e25b401764eae1cd33f7af",
+      "proposed_name": "hunt_dungeon_list_otherworldly_completed_01.png",
+      "assigned_name": "hunt_dungeon_list_otherworldly_completed_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/b10_author_0451_f3b52cfa"
+    },
+    {
+      "sample_id": "fixture_0452",
+      "current_version": "proposal.json",
+      "current_sha256": "b4ccd3f5b0e94a38349fa82c753e65395e1fc9a1de906b77a038cb1e0c60c8de",
+      "source_image_sha256": "1a4f0d6eb02c607a6ae2b1d50f91580b40bb48db6b930c83bfdbc79fe5ea1323",
+      "proposed_name": "otherworld_hunt_managed_battle_settings_core_priority_unchecked_01.png",
+      "assigned_name": "otherworld_hunt_managed_battle_settings_core_priority_unchecked_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/b10_author_0452_7689dfa2"
+    },
+    {
+      "sample_id": "fixture_0453",
+      "current_version": "proposal.json",
+      "current_sha256": "f8532880b61b9088059f611bc144f9fd63a84b2e9fbc9e48f98fa9eec3148230",
+      "source_image_sha256": "6c2664033cb5bea8d1863eb6c3e5a967994a3edc30ba59910da0db4599d700a7",
+      "proposed_name": "otherworldly_hunt_delegated_battle_settings_leif_4_of_50_01.png",
+      "assigned_name": "otherworldly_hunt_delegated_battle_settings_leif_4_of_50_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/b10_author_0453_badb4cc7"
+    },
+    {
+      "sample_id": "fixture_0454",
+      "current_version": "proposal.json",
+      "current_sha256": "c675888e19f806f9d8c9e0382307084dce2827ece6c9ff7b06013ddbcccb302b",
+      "source_image_sha256": "6df47c14250ea9068e5becfed9f197fe9176b65228ee366441d18ccec3e1f809",
+      "proposed_name": "guild_aid_list_self_full_and_aid_buttons_01.png",
+      "assigned_name": "guild_aid_list_self_full_and_aid_buttons_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/b10_author_0454_dd696013"
+    },
+    {
+      "sample_id": "fixture_0455",
+      "current_version": "proposal.json",
+      "current_sha256": "6b61b937725d7125c94912cb224bfd196aca28b11910e6a5d2c151ff74bdee20",
+      "source_image_sha256": "dbe476c1ebc05a6449b00c363685d47007db3d226b0a2a552b9a5dfde70b8d40",
+      "proposed_name": "guild_aid_list_self_and_aidable_01.png",
+      "assigned_name": "guild_aid_list_self_and_aidable_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/b10_author_0455_c286e879"
+    },
+    {
+      "sample_id": "fixture_0456",
+      "current_version": "proposal.json",
+      "current_sha256": "9efefc66cb9e7f1986a602da9b67451f05508234c27e07591331b11b3180ea78",
+      "source_image_sha256": "26353a42a0297b56cb6cb569a711dd5d1bea96b80e1b40ddc70e6eec7d1520b7",
+      "proposed_name": "guild_aid_reward_popup_daily_limit_30_200_01.png",
+      "assigned_name": "guild_aid_reward_popup_daily_limit_30_200_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/b10_author_0456_db26e39f"
+    },
+    {
+      "sample_id": "fixture_0457",
+      "current_version": "proposal.json",
+      "current_sha256": "e610133fa012d4abba709d9870a5648037d7506dd8ca01bbd51d44e759ef8d2a",
+      "source_image_sha256": "5346e481cd5d63cd68b92d83f2a74ec3e039b7527271f8299c2f6e00a8a9ceef",
+      "proposed_name": "guild_aid_list_self_and_aidable_01.png",
+      "assigned_name": "guild_aid_list_self_and_aidable_02.png",
+      "variant_adjusted": true,
+      "author_agent": "/root/b10_author_0457_339ef732"
+    },
+    {
+      "sample_id": "fixture_0458",
+      "current_version": "proposal.json",
+      "current_sha256": "e8c1a70160f14f7241531a383de89481f7608576a74e86141928367cafb761bb",
+      "source_image_sha256": "03533d8b74abe3d393b37c650232f8d7914d82754a4bfb4acce7d79cc817518a",
+      "proposed_name": "guild_aid_list_own_request_aid_available_01.png",
+      "assigned_name": "guild_aid_list_own_request_aid_available_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/b10_author_0458_c6fbc03b"
+    },
+    {
+      "sample_id": "fixture_0459",
+      "current_version": "revision_01.json",
+      "current_sha256": "84070a31ed758e22060b6b0785c7db2f621545abcfbf4d959057a29fad56167a",
+      "source_image_sha256": "c2456b165371157456d89eeb219360155881a6c400b5631b2b5a66b2c4f810e0",
+      "proposed_name": "guild_aid_list_own_aidable_and_checked_01.png",
+      "assigned_name": "guild_aid_list_own_aidable_and_checked_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/b10_author_0459_0465d92e"
+    },
+    {
+      "sample_id": "fixture_0460",
+      "current_version": "proposal.json",
+      "current_sha256": "c07a12fac124e92f299901ab8ff2cfacf382394468ca38f0e7ff971e6065cd7e",
+      "source_image_sha256": "21af4bf0c1a8260a55df1f6150fee7a38bcf2cbce4c97c2afc983a5369046f9a",
+      "proposed_name": "guild_aid_list_supportable_request_disabled_01.png",
+      "assigned_name": "guild_aid_list_supportable_request_disabled_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/b10_author_0460_8ae0b085"
+    },
+    {
+      "sample_id": "fixture_0461",
+      "current_version": "proposal.json",
+      "current_sha256": "dc9e91f799f546ea0b988a3986a7ef4a95535e8eeacaa92b3dc904dc3bd7ddab",
+      "source_image_sha256": "485c20999472cb5dc01d3942e97c3809b921030514aa7e356fe500841f6ac5c7",
+      "proposed_name": "guild_resource_aid_reward_popup_01.png",
+      "assigned_name": "guild_resource_aid_reward_popup_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_10_wf_author_0461"
+    },
+    {
+      "sample_id": "fixture_0462",
+      "current_version": "proposal.json",
+      "current_sha256": "256371bd8b994302916c44a1a3892c4b9a1a877fc812e71a884abda41fec364c",
+      "source_image_sha256": "a79611685d806226c17df21122fcfb0bef90a830c4a1b47a862ae77149e0f670",
+      "proposed_name": "guild_resource_aid_support_available_request_disabled_01.png",
+      "assigned_name": "guild_resource_aid_support_available_request_disabled_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_10_wf_author_0462"
+    },
+    {
+      "sample_id": "fixture_0463",
+      "current_version": "proposal.json",
+      "current_sha256": "bc0f6ad4d00565f78ef93952dea6ccf1a058cb9188424fd50b553e592d4577f3",
+      "source_image_sha256": "17dfcef2c90750a5ee83fd31d26c8ff3943dc699e40f0a235781d4bb3adf4bb0",
+      "proposed_name": "guild_aid_list_available_request_disabled_01.png",
+      "assigned_name": "guild_aid_list_available_request_disabled_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_10_wf_author_0463"
+    },
+    {
+      "sample_id": "fixture_0464",
+      "current_version": "proposal.json",
+      "current_sha256": "9cdb445b863b0ba753fde53faac440c08e5aa84425dcc41f9c444364a14fa79d",
+      "source_image_sha256": "6b46182366fe06b7b349bae63e71fef059ea883eeb487500c47e331c4e21b1f6",
+      "proposed_name": "guild_aid_self_request_only_01.png",
+      "assigned_name": "guild_aid_self_request_only_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_10_wf_author_0464"
+    },
+    {
+      "sample_id": "fixture_0465",
+      "current_version": "proposal.json",
+      "current_sha256": "ddbb80e53a925b6c3629e964f955f1e90624156125c60bf785cf791f5d0e7ce2",
+      "source_image_sha256": "7b79fe15ff1e36e6fe9ad765a8180b976e617862066073d76eec51fa5ccda813",
+      "proposed_name": "guild_aid_list_support_available_01.png",
+      "assigned_name": "guild_aid_list_support_available_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_10_wf_author_0465"
+    },
+    {
+      "sample_id": "fixture_0466",
+      "current_version": "proposal.json",
+      "current_sha256": "27c6ffc3b50bc5924559e3e961633b68ba683f1725597dca467ac07feabe1782",
+      "source_image_sha256": "894c86432828f560b15ad7c36210c0afa5f172ed004d026aa79dd7b95fda1f65",
+      "proposed_name": "guild_aid_list_completed_01.png",
+      "assigned_name": "guild_aid_list_completed_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_10_wf_author_0466"
+    },
+    {
+      "sample_id": "fixture_0467",
+      "current_version": "proposal.json",
+      "current_sha256": "afbb44078ffa46ea3703a88bf2a8008cd732bd39521dcbd590f651855f9afa29",
+      "source_image_sha256": "c0f1eba016ecb2fb06650e81d5a79409bf89a256fa80a9fbd8dbc7d84baa870b",
+      "proposed_name": "guild_war_hall_of_fame_popup_top3_tap_to_close_01.png",
+      "assigned_name": "guild_war_hall_of_fame_popup_top3_tap_to_close_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_10_wf_author_0467"
+    },
+    {
+      "sample_id": "fixture_0468",
+      "current_version": "proposal.json",
+      "current_sha256": "6ef40fa80ae20beeaa4ae82b50a570a4d1a10231fed921ad1f69ae39e59bb83f",
+      "source_image_sha256": "65e5fabb3148d8c7c17f97eccd570a81ac5c0a45099a17bf60dc16ce3d5b0c32",
+      "proposed_name": "guild_war_championship_champion_announcement_tap_to_close_01.png",
+      "assigned_name": "guild_war_championship_champion_announcement_tap_to_close_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_10_wf_author_0468"
+    },
+    {
+      "sample_id": "fixture_0469",
+      "current_version": "proposal.json",
+      "current_sha256": "56b27e945645cf6a9b5ec5f7ecd26a2ab35faabee5aef5e004b11463f661bc40",
+      "source_image_sha256": "6292c49296de6ff60f1ef919b6cc7e95347a57bef8ac0e376e6fd58ab8807b44",
+      "proposed_name": "guild_war_championship_champion_popup_tap_to_close_01.png",
+      "assigned_name": "guild_war_championship_champion_popup_tap_to_close_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_10_wf_author_0469"
+    },
+    {
+      "sample_id": "fixture_0470",
+      "current_version": "proposal.json",
+      "current_sha256": "cd049c6aead3607525240bbdedce9b9f7f15c4df79db647b57ef60387677a7ff",
+      "source_image_sha256": "f59c43016f66a3b84200403c2c2e689607a2fbbc309e247e0dd7e4b4d430589b",
+      "proposed_name": "guild_member_shop_items_available_01.png",
+      "assigned_name": "guild_member_shop_items_available_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_10_wf_author_0470"
+    },
+    {
+      "sample_id": "fixture_0471",
+      "current_version": "proposal.json",
+      "current_sha256": "e644e1f809e6c4de27fd53513cf049ac1116114a7aaf0cfa90e45fcda23cdb05",
+      "source_image_sha256": "01d318dc3ede29430e96a0d8c7ac01146faea4b2619e8bb8dc7fc415f19adc22",
+      "proposed_name": "guild_member_shop_list_right_end_01.png",
+      "assigned_name": "guild_member_shop_list_right_end_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_10_wf_author_0471"
+    },
+    {
+      "sample_id": "fixture_0472",
+      "current_version": "proposal.json",
+      "current_sha256": "89077fc6004b28db5373aa5e7d761fb73e764e230120217b0a60c967e909223a",
+      "source_image_sha256": "b6866db9138e2d77f5b391808274bd2ee21d67dedce29033bfd47db8f0dff3dd",
+      "proposed_name": "guild_member_shop_right_end_partial_sold_out_01.png",
+      "assigned_name": "guild_member_shop_right_end_partial_sold_out_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_10_wf_author_0472"
+    },
+    {
+      "sample_id": "fixture_0473",
+      "current_version": "proposal.json",
+      "current_sha256": "7c14209958202c14cdbd40f375a7526554c228e92f072cc9f771fbe0b32a7f49",
+      "source_image_sha256": "5a60af9881de669ec93df219d4c26c3fc8900eda9061d68466aa9e101150376b",
+      "proposed_name": "guild_activity_aid_limit_0_200_masked_01.png",
+      "assigned_name": "guild_activity_aid_limit_0_200_masked_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_10_wf_author_0473"
+    },
+    {
+      "sample_id": "fixture_0474",
+      "current_version": "proposal.json",
+      "current_sha256": "6dd16034cadbd6b9588ac824a19d4a34cab42502fab0ce2fa57dca1534c7c3ae",
+      "source_image_sha256": "e5986ee854d0d04593704eb3fed13d816c64434dd0c5272ec8054241a101b176",
+      "proposed_name": "guild_member_shop_items_available_01.png",
+      "assigned_name": "guild_member_shop_items_available_02.png",
+      "variant_adjusted": true,
+      "author_agent": "/root/batch_10_wf_author_0474"
+    },
+    {
+      "sample_id": "fixture_0475",
+      "current_version": "proposal.json",
+      "current_sha256": "f619ab22670a096f1bf2155a9e4b22f0521cf728ad14009acd8967e6e1c916e7",
+      "source_image_sha256": "554ea9ac215898959e820b2b876c5b18120b35093abb42119d4721df17e8ebc0",
+      "proposed_name": "guild_member_shop_purchase_confirm_epic_spirit_bloom_1_of_10_01.png",
+      "assigned_name": "guild_member_shop_purchase_confirm_epic_spirit_bloom_1_of_10_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_10_wf_author_0475"
+    },
+    {
+      "sample_id": "fixture_0476",
+      "current_version": "proposal.json",
+      "current_sha256": "fd0fc513f9dc0e3a34b6c3077654d2c52f5a294c8741b397ee65e68924d16a6d",
+      "source_image_sha256": "30b459fe271bcb39e4fd0fd39d4b7bfa28f3998b249aa0732f7c17ad908d44f7",
+      "proposed_name": "guild_member_shop_purchase_confirm_molagora_5_01.png",
+      "assigned_name": "guild_member_shop_purchase_confirm_molagora_5_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_10_wf_author_0476"
+    },
+    {
+      "sample_id": "fixture_0477",
+      "current_version": "proposal.json",
+      "current_sha256": "a22b3b7246d4c753fc2f43a67d17bd4f63a6100a6153ace7d3da4f2ee50e1ec5",
+      "source_image_sha256": "4d07e5e71ebfd60f136d928985475b3803b99f49fd55d4892adb9851525aa78c",
+      "proposed_name": "guild_member_shop_mixed_available_locked_cooldown_01.png",
+      "assigned_name": "guild_member_shop_mixed_available_locked_cooldown_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_10_wf_author_0477"
+    },
+    {
+      "sample_id": "fixture_0478",
+      "current_version": "proposal.json",
+      "current_sha256": "4bbece1e0a6963b08e890934368bdc024b6d6f610a43778cd926c3a045a2c159",
+      "source_image_sha256": "ce068f0578bfa60a291b8ce00dcb6ca751aac40e830449bfc0d644d681234c90",
+      "proposed_name": "guild_member_shop_right_end_partial_sold_out_01.png",
+      "assigned_name": "guild_member_shop_right_end_partial_sold_out_02.png",
+      "variant_adjusted": true,
+      "author_agent": "/root/batch_10_wf_author_0478"
+    },
+    {
+      "sample_id": "fixture_0479",
+      "current_version": "proposal.json",
+      "current_sha256": "279281555313a0a774141eba93d2352a09a232dd444390f9f13f49c6f03b818b",
+      "source_image_sha256": "fab06bbfaac53956529a732154e16257d4f0821e1d2444b57948c37e75d148b9",
+      "proposed_name": "guild_member_shop_molagora_sold_out_01.png",
+      "assigned_name": "guild_member_shop_molagora_sold_out_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_10_wf_author_0479"
+    },
+    {
+      "sample_id": "fixture_0480",
+      "current_version": "proposal.json",
+      "current_sha256": "c67f69479fd78bea673607c82df5f4484c4b3b8888b5d6852d4bc93cf6ece94d",
+      "source_image_sha256": "f8446cf89051be9ac221147469fe0ca64d4401df4560fec9631e89d6e2123c30",
+      "proposed_name": "guild_member_shop_molagora_sold_out_01.png",
+      "assigned_name": "guild_member_shop_molagora_sold_out_02.png",
+      "variant_adjusted": true,
+      "author_agent": "/root/batch_10_wf_author_0480"
+    },
+    {
+      "sample_id": "fixture_0481",
+      "current_version": "proposal.json",
+      "current_sha256": "22d13f12ee0f439a51bc9330a9f38b4200d9cd1fbab38f2762419690cfde37c2",
+      "source_image_sha256": "35c5c7bd104ea61e879cc428d54304ac6b42a2a29c74cf8480484aa8b2f36041",
+      "proposed_name": "guild_member_shop_right_section_partial_sold_out_01.png",
+      "assigned_name": "guild_member_shop_right_section_partial_sold_out_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_10_wf_author_0481"
+    },
+    {
+      "sample_id": "fixture_0482",
+      "current_version": "proposal.json",
+      "current_sha256": "f6477ff54eb1ecf8fba48be355274bc37f2bb5684783d9a8974c5afc4337423f",
+      "source_image_sha256": "0aa33e72396d6b6611d6169e2b35841d66c56c71aa1a7db1b081941c0fda29bb",
+      "proposed_name": "guild_member_shop_items_available_01.png",
+      "assigned_name": "guild_member_shop_items_available_03.png",
+      "variant_adjusted": true,
+      "author_agent": "/root/batch_10_wf_author_0482"
+    },
+    {
+      "sample_id": "fixture_0483",
+      "current_version": "revision_02.json",
+      "current_sha256": "99381dbd2168fd6204b78ef91d712b75e7daa8517880e2f205a3717ca3013abc",
+      "source_image_sha256": "51587ad07a949e4542e7fdd8566f62e29c60b548d9cf3ee192b4f97014e11c26",
+      "proposed_name": "guild_member_shop_items_in_stock_01.png",
+      "assigned_name": "guild_member_shop_items_in_stock_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_10_wf_author_0483"
+    },
+    {
+      "sample_id": "fixture_0484",
+      "current_version": "proposal.json",
+      "current_sha256": "2e4b470d0187b34e8f91da35db8bae9ff11d1b7f1a4a681b6a6e631947893f7d",
+      "source_image_sha256": "70e74583af03e7c9a1a76240d8671698aedcab8dd8a9b6e7c689f111e9ab42e5",
+      "proposed_name": "guild_member_shop_mid_items_available_01.png",
+      "assigned_name": "guild_member_shop_mid_items_available_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_10_wf_author_0484"
+    },
+    {
+      "sample_id": "fixture_0485",
+      "current_version": "proposal.json",
+      "current_sha256": "b2d1ad79a497000ad4af01e1c586b3ff1e1c987e055d11562fe93131ce764008",
+      "source_image_sha256": "256572c15771e66d850b7ffbb1703e80dfabddfdfba7365dca62185b7acb5d68",
+      "proposed_name": "guild_member_shop_transmit_stone_mystic_medal_available_01.png",
+      "assigned_name": "guild_member_shop_transmit_stone_mystic_medal_available_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_10_wf_author_0485"
+    },
+    {
+      "sample_id": "fixture_0486",
+      "current_version": "proposal.json",
+      "current_sha256": "4464533d27b2ad3b1168861172ff2ecaf79a4787ad83bc09890b36af036d328e",
+      "source_image_sha256": "4dfc1b6d5a492f52934fbba571bd7d827719a7b39bbf9e58e990a248580c0c70",
+      "proposed_name": "guild_weekly_mission_no_claimable_01.png",
+      "assigned_name": "guild_weekly_mission_no_claimable_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_10_wf_author_0486"
+    },
+    {
+      "sample_id": "fixture_0487",
+      "current_version": "proposal.json",
+      "current_sha256": "e7b7b714345155fb073f7e03532a9ef6486fd2a780487bc5e4f8caf7c552c282",
+      "source_image_sha256": "b60befa335341d0830c1ed8b82aeff91be7d7a79b83901d7c7b5ea3d527c3da8",
+      "proposed_name": "guild_weekly_mission_in_progress_01.png",
+      "assigned_name": "guild_weekly_mission_in_progress_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_10_wf_author_0487"
+    },
+    {
+      "sample_id": "fixture_0488",
+      "current_version": "proposal.json",
+      "current_sha256": "0834013465da832555c18d7cf9c4113ec50fc427eabb4f96627f5c5e75fbbb77",
+      "source_image_sha256": "36c1125badc81ee0c929a8a265e4715c4d8b2e81a3fb7469b1045f63def84685",
+      "proposed_name": "world_boss_main_select_team_2_of_2_01.png",
+      "assigned_name": "world_boss_main_select_team_2_of_2_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_10_wf_author_0488"
+    },
+    {
+      "sample_id": "fixture_0489",
+      "current_version": "proposal.json",
+      "current_sha256": "3feb20654634e0b14e3263d5dca7ed92b3d7b3557d05dee8405e9ffcbcfd8219",
+      "source_image_sha256": "60f38911209bf2cdb30feca12512d35c7a053fbc5751e548516922d1b3006e3b",
+      "proposed_name": "world_boss_energy_insufficient_popup_leif_selected_01.png",
+      "assigned_name": "world_boss_energy_insufficient_popup_leif_selected_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_10_wf_author_0489"
+    },
+    {
+      "sample_id": "fixture_0490",
+      "current_version": "proposal.json",
+      "current_sha256": "0f32390530575c87f6d0d286ed1a944a0d2ddc5d18a52a083d1d47a5b26344f4",
+      "source_image_sha256": "fccde962e3c25fc7f705d3674c68bf2ecdfc43b72febb72896faa1617deab59e",
+      "proposed_name": "patch_update_dialog_new_version_ok_01.png",
+      "assigned_name": "patch_update_dialog_new_version_ok_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_10_wf_author_0490"
+    },
+    {
+      "sample_id": "fixture_0491",
+      "current_version": "proposal.json",
+      "current_sha256": "6e8acafc84d27728b44dae109946498c8027b9e578bce4bd4e26a4d7a536ee22",
+      "source_image_sha256": "4e4e5395bac2e3d1e0a82f5ec9cae755cf0cda5389c982b3912fd95c3ea781ab",
+      "proposed_name": "startup_update_downloading_01.png",
+      "assigned_name": "startup_update_downloading_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_10_wf_author_0491"
+    },
+    {
+      "sample_id": "fixture_0492",
+      "current_version": "proposal.json",
+      "current_sha256": "967c5af54ce9399a6fa5651589e2d2d9c3cccf0f1c319b9bd55cccc341852994",
+      "source_image_sha256": "b9f664ce5909de2474755113f8b8af9d8bec6055f3662bbcc745de3bcc98f4aa",
+      "proposed_name": "update_patch_popup_install_required_01.png",
+      "assigned_name": "update_patch_popup_install_required_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_10_wf_author_0492"
+    },
+    {
+      "sample_id": "fixture_0493",
+      "current_version": "proposal.json",
+      "current_sha256": "43646782a73fa1141f0e274d5733f7c62397a4c9f4b3889c126e6993225a42b2",
+      "source_image_sha256": "85de343712397b5acbe5629aceb7b2932125810e8ff640c3fc0e0df2695458a1",
+      "proposed_name": "android_app_update_dialog_en_rotated_01.png",
+      "assigned_name": "android_app_update_dialog_en_rotated_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_10_wf_author_0493"
+    },
+    {
+      "sample_id": "fixture_0494",
+      "current_version": "proposal.json",
+      "current_sha256": "74345ee87254fc5aea498d2c31f5fd290d9b6c50823594f7afdf30f1dfc52213",
+      "source_image_sha256": "7552c586a1eab020cae35891fc7e95e6926b7735f4038198c46102b2a73352d9",
+      "proposed_name": "android_installer_dialog_app_installed_done_open_01.png",
+      "assigned_name": "android_installer_dialog_app_installed_done_open_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_10_wf_author_0494"
+    },
+    {
+      "sample_id": "fixture_0495",
+      "current_version": "proposal.json",
+      "current_sha256": "a3e4ef8f47678f276b212ce885cf27d9e59b6e388329d5b0f3ddd055e2274855",
+      "source_image_sha256": "d0c26d87e7b53d85786f2e76e306d0df6aaaff0522754962f3cc4a91306e2f10",
+      "proposed_name": "login_patch_update_scanning_download_targets_01.png",
+      "assigned_name": "login_patch_update_scanning_download_targets_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_10_wf_author_0495"
+    },
+    {
+      "sample_id": "fixture_0496",
+      "current_version": "proposal.json",
+      "current_sha256": "f2f2d696f44a5add58a6ff382c802a718b598b4b24aaa67a523252fc754c88da",
+      "source_image_sha256": "08bc649e5f796b2153fb0e4106618704da97daf86b663c97ad88fed6e4bcb92a",
+      "proposed_name": "startup_healthy_game_advice_displayed_01.png",
+      "assigned_name": "startup_healthy_game_advice_displayed_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_10_wf_author_0496"
+    },
+    {
+      "sample_id": "fixture_0497",
+      "current_version": "proposal.json",
+      "current_sha256": "fbde5aac4ab3bc844b54f76976e6a17858c4c9f666f98f4d1f642546305287e1",
+      "source_image_sha256": "507cbed80f68a3d72e7662fc6d62fcf7d19d2a84ee161609f2afb3b96d8b3d23",
+      "proposed_name": "startup_patch_update_scanning_download_targets_01.png",
+      "assigned_name": "startup_patch_update_scanning_download_targets_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_10_wf_author_0497"
+    },
+    {
+      "sample_id": "fixture_0498",
+      "current_version": "proposal.json",
+      "current_sha256": "60c95294ca741ae66d66e9ce2851a3bc438626f05a655162c1e1e7711f23c221",
+      "source_image_sha256": "ce82c1ddcaeb5d71735ec1d66c1999bdba070f2cc2f3ff22d0e0c31e8b9fff50",
+      "proposed_name": "patch_update_title_screen_download_confirm_dialog_01.png",
+      "assigned_name": "patch_update_title_screen_download_confirm_dialog_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_10_wf_author_0498"
+    },
+    {
+      "sample_id": "fixture_0499",
+      "current_version": "proposal.json",
+      "current_sha256": "7bcd80372d8e1183c664ddb1c301ea78acaf8ac9f1c0c97af819a857fcee190e",
+      "source_image_sha256": "a435db0b4f33b48a8447fff70432a7262cf2417a3027098dbccb7d02e52c09cb",
+      "proposed_name": "startup_title_downloading_resources_0pct_01.png",
+      "assigned_name": "startup_title_downloading_resources_0pct_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_10_wf_author_0499"
+    },
+    {
+      "sample_id": "fixture_0500",
+      "current_version": "proposal.json",
+      "current_sha256": "bf10660602060514c29cca67d610b7d5a4ace39cd07c5e01512455a32083488e",
+      "source_image_sha256": "b65b6c9e4804156ab6388f4fd27a5e90a2458d2edfe06c9bb94a0175fc4cd290",
+      "proposed_name": "startup_title_downloading_resources_01.png",
+      "assigned_name": "startup_title_downloading_resources_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_10_wf_author_0500"
+    }
+  ]
+}

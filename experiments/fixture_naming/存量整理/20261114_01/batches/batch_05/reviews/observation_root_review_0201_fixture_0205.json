@@ -1,0 +1,10 @@
+{
+  "sample_id": "fixture_0205",
+  "reviewer_agent": "/root/review_0201",
+  "image_sha256": "c489d1466f5534ae388b416d35b6da843ecb68ab8caf51b2ccb4d2682cdb1725",
+  "independent_observation": [
+    "英雄升阶页面",
+    "未选择英雄；四名英雄列表；升阶按钮灰色",
+    "起源拉斯显示2；战利品4、英雄4"
+  ]
+}

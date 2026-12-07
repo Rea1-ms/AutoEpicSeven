@@ -1,0 +1,15 @@
+{
+  "fixture": "fixture_0282",
+  "reviewer": "/root/cross_issue_0282",
+  "author": "/root/author_0282",
+  "prior_reviewer": "/root/author_0281",
+  "reviewed_at_utc": "2026-11-17T03:13:16.9567729Z",
+  "image_sha256": "76a0daeaf357949b3f0af37c5a44927c91a08336f0aeb1f9e19e8e5131dae2f3",
+  "observation_file": "fixture_0282_cross_wave_observation.json",
+  "observation_sha256": "d46adc359ad28eb69403fea91cb460b56e6347710626fda6af3c337f0d6564a8",
+  "proposal_file": "batches/batch_06/workers/fixture_0282/proposal.json",
+  "proposal_sha256": "7035582a8687d0ebaf7f4e485b7ed0f457b3578b459c18ac962577d801fac025",
+  "result": "accept_for_scoped_check",
+  "conclusion": "稿件将 3/3 记录为光谱核心每日购买卡片显示的数字，画面对应卡片确有每日购买文字和该数字，未将其解释为战斗波次或其他具体数值含义。",
+  "scope": "仅核对数字含义，不代替整图互审或批次验收"
+}

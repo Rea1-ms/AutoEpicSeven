@@ -1,0 +1,24 @@
+{
+  "sample_id": "fixture_0347",
+  "batch_id": "batch_07",
+  "proposed_name": "battle_clear_bunny_detective_lailuo_01.png",
+  "final_assigned_name": "battle_clear_bunny_detective_lailuo_01.png",
+  "variant_adjusted": false,
+  "description_zh": "战斗画面中央显示通关字样，兔女郎名侦探莱萝位于左侧。",
+  "visible_facts": [
+    "画面中央显示 CLEAR 字样和橙色菱形光效图案。",
+    "左下角角色名称显示兔女郎名侦探莱萝，生命值显示 19512/19512，场上左侧角色等级显示 60。",
+    "右侧可见手持长柄武器的人物，左上角显示 0 和 1/1。"
+  ],
+  "uncertain": [
+    "具体关卡、活动归属和右侧人物身份无法仅凭画面确认。",
+    "画面未显示后续奖励及返回状态。"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "c8d40e0a4fd7941103aec6efa231fe3df65ea29d7bdf6a9d315c67134fe4ee1f",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\story_push\\20261029-210348-137.png"
+  ],
+  "current_draft_path": "batches/batch_07/workers/fixture_0347/revision_01.json",
+  "current_draft_sha256": "246fc312872458b5cf482fdae0e25bb8d21cf7cf40c50691ce426c9871c99d07"
+}

@@ -1,0 +1,24 @@
+{
+  "sample_id": "fixture_0204",
+  "proposed_name": "dimensional_exploration_hero_revive_brown_haired_hero_selected_button_bright_01.png",
+  "description_zh": "复活英雄页面选中转学生艾庭，显示属性详情及亮色复活按钮。",
+  "visible_facts": [
+    "标题显示“复活英雄”。",
+    "右侧“需要复活”的卡片以金色边框高亮。",
+    "左侧显示转学生艾庭、Lv. Max/60和战斗力172,859。",
+    "右下角“复活英雄”按钮文字呈亮色。",
+    "底部显示战利品10和英雄6。"
+  ],
+  "uncertain": [
+    "无法仅凭单帧确认按钮实际能否操作或后续结果。"
+  ],
+  "confidence": 0.95,
+  "author_agent": "/root/batch_05_legacy_author_0204",
+  "revision_author_agent": "/root/batch_05_fmt_normalizer_0204",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-06T13:28:33Z",
+  "source_image_sha256": "40b62e1fa57e2fb1d58bfa6e00201b183de0d02b61995e3d7dec0ec3ae32ffb7",
+  "previous_proposal_sha256": "7ef1c2cdd8952d394d7033cd9d3d91bc288b290e2027b38a2229311e7efb1f8f",
+  "normalization_note": "Preserved original bytes untouched; normalized UTF-8 no-BOM LF+trailing-LF and required hash/schema fields for independent content re-review.",
+  "status": "待互审"
+}

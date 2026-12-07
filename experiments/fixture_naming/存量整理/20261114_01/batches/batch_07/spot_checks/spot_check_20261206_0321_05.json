@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0321",
+  "reviewer_agent": "/root/spot_batch_07_20261206_0321_05",
+  "reviewer": "/root/spot_batch_07_20261206_0321_05",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T11:59:52Z",
+  "observation_path": "observation_spot_20261206_0321_05.json",
+  "observation_sha256": "3bd1588ab2f4302eea0ea559de5ffc2c2272760849026f1e99f46be34c77226f",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_01.json",
+  "reviewed_proposal_sha256": "89edff16ff7c8355a094d0469a3f62538a132d593448d548b6103c1287cc2f40",
+  "proposal_sha256": "89edff16ff7c8355a094d0469a3f62538a132d593448d548b6103c1287cc2f40",
+  "source_image_sha256": "a16504fe57853719a7c93e2db98bd3bdb81cb738011f6836d3e95815fcec3967",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对 observation_spot_20261206_0321_05.json，与 Phase 1 盲看记录的 observation、visible_facts、uncertain 逐字完全一致。",
+    "业务与页面：proposed_name（activity_reward_popup_ticket_12_leaf_3_01.png）与 description_zh 准确界定了“活动页面 + 获得奖励弹窗”的核心业务与界面层级，未对高遮挡背景中的子活动名称做越界推断。",
+    "文件名关键状态：文件名完整、清晰地体现了页面（activity）、核心前景状态（reward_popup）以及弹窗内两项可见奖励的视觉形态与数量（ticket_12、leaf_3），命名规范且具区分度。",
+    "事实边界：visible_facts 严格限定在清晰可见的文字与图形元素内（“活动”、“特别活动”、“幸运抽奖派对！”、“剩余 20天 14小时 20分”、“获得奖励”、“已获得奖励。”、12/3 图标、“点击关闭”及向下箭头）；uncertain 明确排除了遮罩压暗背景、具体道具游戏内名称及前置操作/来源等不可直接证实的内容，无越界断言。",
+    "文件及标注对应：sample_id（fixture_0321）与 source_image_sha256（a16504fe57853719a7c93e2db98bd3bdb81cb738011f6836d3e95815fcec3967）均与抽检输入及盲看记录完全一致，文件名、中文描述与事实/不确定项相互对应。"
+  ],
+  "issues": [],
+  "suggested_changes": "无修改建议，可直接通过。"
+}

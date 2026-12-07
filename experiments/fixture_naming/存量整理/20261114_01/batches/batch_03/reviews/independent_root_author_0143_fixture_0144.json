@@ -1,0 +1,12 @@
+{
+  "sample_id": "fixture_0144",
+  "reviewer_agent": "/root/author_0143",
+  "image_sha256": "e9f87ed8097074635b6a11356bbc8de64c5818047f4758f49e44d7d4cf409fd8",
+  "independent_observation": {
+    "page": "彗星神殿：外围区域",
+    "object": "刻着文字的墙壁，上方显示次元碎片40",
+    "state": "文字描述发现散落碎片、鲜红痕迹不再蔓延，探查队将墙壁留在身后；下方有继续提示",
+    "other": "英雄3，战利品显示横线"
+  },
+  "observed_before_proposal": true
+}

@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0178",
+  "batch_id": "batch_04",
+  "proposed_name": "dimensional_exploration_deep_area_boss_battle_entry_01.png",
+  "final_assigned_name": "dimensional_exploration_deep_area_boss_battle_entry_01.png",
+  "variant_adjusted": false,
+  "description_zh": "彗星神殿深层区域的首领战斗节点详情界面",
+  "visible_facts": [
+    "左上角标题为“彗星神殿：深层区域”",
+    "右侧详情标题为“首领战斗”，说明胜利后可前往其他区域探索",
+    "右侧显示登场敌人头像及等级60",
+    "右下角提供“进入”按钮，地图中的首领战斗节点处于选中状态",
+    "左下显示可见数字8、战利品15、英雄7，顶部显示1/3和22/24等计数"
+  ],
+  "uncertain": [
+    "无法仅凭单帧确认敌人名称及进入后的战斗结果"
+  ],
+  "confidence": 0.97,
+  "source_image_sha256": "c33c27696f2143052571bc4de08745c0d312b69d22bb2b8c2c3dac7d7d7e61ac",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\map\\MuMu-20260923-233512-883.png"
+  ],
+  "current_draft_path": "batches/batch_04/workers/fixture_0178/revision_02.json",
+  "current_draft_sha256": "c86e1547a70cabd8c22c95751637329e01e5771a1318f7727d6624174d184f02"
+}

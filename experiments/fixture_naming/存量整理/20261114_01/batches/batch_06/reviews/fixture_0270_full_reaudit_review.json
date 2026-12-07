@@ -1,0 +1,25 @@
+{
+  "fixture": "fixture_0270",
+  "reviewer": "/root/batch06_reaudit_0270",
+  "reviewed_at_utc": "2026-11-19T12:21:32.4547393Z",
+  "image_file": "inputs/fixture_0270.png",
+  "image_sha256": "d9823af1eb3d636a2b1c89f54058974651b4e2f59ed0b5fba15d1a05d75def30",
+  "observation_file": "batches/batch_06/reviews/fixture_0270_full_reaudit_observation.json",
+  "observation_sha256": "73f676de824f21fa0c1ba2571e04131c0816f08e2d15dd79284c018cf7e8c03c",
+  "proposal_file": "batches/batch_06/workers/fixture_0270/revision_01.json",
+  "proposal_sha256": "63121227f1e66614182d6504349e8fd774096d1931eb5ce83d0bc2b248e169b3",
+  "original_author": "首稿未署名，待核实",
+  "known_revision_author": "/root",
+  "known_reviewers": [
+    "/root/review_0266",
+    "lane_C"
+  ],
+  "identity_note": "本人不同于已记录的修订者和具名复核者；原作者和 lane_C 身份未知，不能证明排除。",
+  "result": "needs_revision",
+  "content_review": "顶部标题、右侧横幅、底部入口和三个数字有画面依据；当前说明将画面归属于名助手艾莲西雅事件手册，截图未直接显示该专名或其与事件手册的关系，名称中的 alencia 同样缺少单帧直接依据。建议只描述可见秘密♥狡兔窟页面，保留活动归属未知。",
+  "pair_review": "在运行目录按建议名称检索未找到同名图片及结构化标注，须补齐并独立复核。",
+  "limitations": [
+    "观察前继承了相邻图片标题讨论；本图未显示该人名，本记录不证明专名读法。",
+    "原作者及历史复核身份、来源和整批验收仍待核实。"
+  ]
+}

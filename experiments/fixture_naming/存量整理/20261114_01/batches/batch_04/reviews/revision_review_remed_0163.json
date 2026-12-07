@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0163",
+  "reviewer_agent": "/root/batch_04_remed_rev_0163",
+  "reviewer": "/root/batch_04_remed_rev_0163",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T02:54:19Z",
+  "observation_path": "observation_remed_0163.json",
+  "observation_sha256": "be12cf59a636393b639aeaff6026625af04a738324abc93f0afbfa63be8ff168",
+  "observation_confirmed": true,
+  "previous_review_path": "review_remed_0163.json",
+  "previous_review_sha256": "863e8c95bd27a46fa9a5f7cb80a4981cf0d774f053357c5fb90a91da2468835e",
+  "reviewed_file": "revision_03.json",
+  "reviewed_revision_sha256": "e83cfbdc6de60671aef504f74f2ba2e74bb8fc6f8d1a65518be497f747494faa",
+  "proposal_sha256": "e83cfbdc6de60671aef504f74f2ba2e74bb8fc6f8d1a65518be497f747494faa",
+  "source_image_sha256": "ecd10d37a6df60503b122292063638c1859cbec99e2682a1e67fd5f88a70d8bb",
+  "verdict": "accept",
+  "decision": "accept",
+  "issue_closed": true,
+  "issue_status": "closed",
+  "findings": [
+    "【复核结论】已核对 revision_03.json（sha256: e83cfbdc6de60671aef504f74f2ba2e74bb8fc6f8d1a65518be497f747494faa），其 source_image_sha256 与 previous_proposal_sha256 均准确对应，且前序评审（review_remed_0163.json）提出的全部 4 项问题均已闭环解决。",
+    "【1. 业务与页面】proposed_name 改为 comet_shrine_deep_area_map_question_node_indicator_01.png，移除了图面无直接文字依据的 dimensional_exploration 前缀，直接对应界面标题“彗星神殿：深层区域”与路线地图页面，并在 uncertain 首条明确声明未直接显示所属玩法总名称。",
+    "【2. 文件名关键状态】question_node_indicator 准确对应画面顶部路线的问号节点与白色倒三角指示标记关键状态，与 description_zh 高度一致。",
+    "【3. 事实边界】已彻底修正此前“两个问号节点均带蓝色光圈”和“左上/右上”的事实与方位错误，准确区分第2列顶部带蓝色外发光环的点亮问号节点与第3列顶部无蓝环但正上方带白色倒三角标记的点亮问号节点，且未对未标注的图标/玩法机制做过度推断。",
+    "【4. 文件及标注对应】visible_facts 与 description_zh 完整覆盖了4列节点布局（含第1列点亮篝火、亮色虚线路径、第2/3列各暗色节点、第4列兽头双剑与交叉剑暗色节点）、顶部左右信息栏及底部“6 / 战利品 9 / 英雄 5”，与图像、盲看观测及文件名完全对应。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

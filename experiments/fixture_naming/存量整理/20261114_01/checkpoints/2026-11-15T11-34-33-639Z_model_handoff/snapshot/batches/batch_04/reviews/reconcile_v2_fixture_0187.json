@@ -1,0 +1,24 @@
+{
+  "sample_id": "fixture_0187",
+  "reviewer_agent": "/root/batch04_independent_reconcile",
+  "reviewed_proposal": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_04/workers/fixture_0187/revision_01.json",
+  "reviewed_proposal_sha256": "94f9ede5932d60728ff1895e2856c776b85fe722ba96f55def07785f96668d91",
+  "independent_observations": [
+    "外围区域三英雄招募完毕卡片：起源拉斯、保健室老师律荷、罪戾的安洁莉卡；三卡均招募完毕、重新招募按钮灰暗；返回、进入探查紫色"
+  ],
+  "scores": {
+    "visible_accuracy": 2,
+    "evidence_boundary": 4,
+    "name_specificity": 2,
+    "total": 8,
+    "max": 12
+  },
+  "issues": [
+    "英雄姓名两处错字：保健室老师律荷写为倩荷，罪戾的安洁莉卡写为罪臣；底部战利品及英雄数量面板并未显示。"
+  ],
+  "suggested_changes": [
+    "visible_facts：将保健室老师倩荷改为保健室老师律荷，将罪臣的安洁莉卡改为罪戾的安洁莉卡。",
+    "visible_facts：将底部左侧显示可见数字1战利品和英雄数量面板仍可见替换为底部左侧圆形标记显示数字1。"
+  ],
+  "decision": "revise"
+}

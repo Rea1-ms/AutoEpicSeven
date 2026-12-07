@@ -1,0 +1,28 @@
+{
+    "sample_id":  "fixture_0421",
+    "proposed_name":  "battle_prepare_four_level_60_heroes_auto_on_01.png",
+    "description_zh":  "准备战斗页面，左侧「Episode1队」呈蓝色高亮底纹且左下角“管理队伍”被黑色块部分遮挡，中央显示四名60级英雄、托管战斗按钮、神兽(01)/宠物(10)/60级辅助位及绿色开启状态的AUTO开关，右侧为伦克雷布圣所“奇迹降临之法”信息与进行任务按钮。",
+    "visible_facts":  [
+                          "顶部显示“准备战斗”标题及资源数值 597/360、222,589,714、282",
+                          "左侧「Episode1队」呈蓝色高亮底纹，下方列有「Episode2队」「Episode3队」",
+                          "左下角存在黑色遮挡块，部分遮挡“管理队伍”字样",
+                          "中央站位显示四名等级均为 60 的英雄，下方显示队伍战斗力 529,369 与“托管战斗”按钮",
+                          "中央偏右纵向显示神兽位（01）、宠物位（10）及 60 级辅助位，辅助位下方带有绿色开启状态的“AUTO”开关",
+                          "右侧显示“伦克雷布圣所”“奇迹降临之法”“无记录”及三项带亮色菱形图标的条件（闯关成功、3名以上英雄存活、未使用攻略英雄、继续战斗）",
+                          "右侧“登场的敌人”显示三名等级为 78 的敌人头像，“可获得的奖励”区域显示“贡献20”及若干奖励图标",
+                          "右下角“进行任务”按钮显示 20/597"
+                      ],
+    "uncertain":  [
+                      "无法仅凭画面确认四名英雄、神兽、宠物、辅助角色及各奖励图标的具体名称",
+                      "无法仅凭画面确认左下角黑色遮挡块遮盖区域的完整内容"
+                  ],
+    "confidence":  "high",
+    "author_agent":  "/root/reviser_0421_56df1031",
+    "revision_author_agent":  "/root/reviser_0421_56df1031",
+    "conversation_id":  "56df1031-0999-4c3c-a8dc-fc418ce6a2d9",
+    "recorded_by":  "/root",
+    "source_image_sha256":  "1f5204c0f0677dee4ff58d6f65197b8312a6b3b0656cd6fde67e1105075cee62",
+    "previous_proposal_sha256":  "25a74d214ef96d36bd7c1527ea76b99088f8f155214c01a15b0dd6541a1b7f47",
+    "prior_review_sha256":  "b90f81f6246f485a6f780b802a5dc0d5d74acce0b38b9deea01ad8032bb2fbe8",
+    "status":  "待复核"
+}

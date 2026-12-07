@@ -1,0 +1,17 @@
+{
+  "fixture": "fixture_0360",
+  "reviewer": "/root/batch08_reaudit_0360",
+  "author": "/root/author_0360",
+  "prior_reviewer": "/root/author_0359",
+  "reviewed_at_utc": "2026-11-16T18:26:29.9625327Z",
+  "image_sha256": "648d48e3a4038fa0773440e6514b0baf597b1ee56d0604c5735d35ccd3b56681",
+  "observation_file": "fixture_0360_full_reaudit_observation.json",
+  "observation_sha256": "7818c09e22eb63a33ac8f43ea072f933dbd1721804b730278e58ba59451300b6",
+  "proposal_file": "batches/batch_08/workers/fixture_0360/proposal.json",
+  "proposal_sha256": "4248425096ad341a988968604264e3fa37d86be1845efc6e6769547f0b8e35e5",
+  "copied_image_sha256": "648d48e3a4038fa0773440e6514b0baf597b1ee56d0604c5735d35ccd3b56681",
+  "annotation_sha256": "4248425096ad341a988968604264e3fa37d86be1845efc6e6769547f0b8e35e5",
+  "result": "accept",
+  "conclusion": "观看故事第2章、所选条目、准备战斗按钮、数字、勾选和锁的描述均有画面依据；对资源含义和先前操作未作无依据断言。同名图片与原图、标注与稿件的校验值分别一致。",
+  "note": "先保存独立观察，再读取稿件；本人非作者或原互审者。"
+}

@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0252",
+  "reviewer_agent": "/root/batch_06_remed_rev_0252",
+  "reviewer": "/root/batch_06_remed_rev_0252",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T00:35:05Z",
+  "observation_path": "observation_remed_0252.json",
+  "observation_sha256": "cc49eedd2323980cb7c602a58836914e21367a010ee2b0f67f05d5f0435071a4",
+  "observation_confirmed": true,
+  "previous_review_path": "review_remed_0252.json",
+  "previous_review_sha256": "a4460dd6c9434a172118cf699523b0a573a8f9aa2955f4b4d991d78184093434",
+  "reviewed_file": "revision_03.json",
+  "reviewed_revision_sha256": "eed572e0a6f6ee85eb60bd9c33787c7b7b0e8139a74c1da49eeb24937b081b46",
+  "proposal_sha256": "eed572e0a6f6ee85eb60bd9c33787c7b7b0e8139a74c1da49eeb24937b081b46",
+  "source_image_sha256": "1b58aad6133e26ed5448059bd8cd0881873b5f98787bac42454d7568528171a7",
+  "verdict": "accept",
+  "decision": "accept",
+  "issue_closed": true,
+  "issue_status": "closed",
+  "findings": [
+    "[业务与页面] Resolved: proposed_name (steel_workshop_substat_compare_scores_26_30_res7_spd3_locked_01.png) and description_zh now accurately identify the Steel Workshop (钢铁工坊) \"选择副能力值\" substat comparison page.",
+    "[文件名关键状态] Resolved: proposed_name (res7_spd3_locked) and description_zh now accurately reflect both closed-padlock gray-filled rows on the right column (效果抗性7% and 速度3) alongside scores 26/30.",
+    "[事实边界] All statements in description_zh and visible_facts match the blind observation strictly, and uncertain appropriately bounds icon interaction rules and final application state.",
+    "[文件及标注对应] sample_id (fixture_0252), source_image_sha256 (1b58aad6133e26ed5448059bd8cd0881873b5f98787bac42454d7568528171a7), previous_proposal_sha256 (3bd05316a4125331c628e9aa38f30ca4bb80753cf0f910ba1a9cd5ddec9b77af), and all text fields are fully consistent."
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

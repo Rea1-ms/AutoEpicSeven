@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0467",
+  "reviewer_agent": "/root/batch_10_wf_author_0466",
+  "reviewer": "/root/batch_10_wf_author_0466",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-05T16:29:30Z",
+  "observation_path": "observation_ring_0467_by_0466.json",
+  "observation_sha256": "287528baed0c290a80022fcb10a1d8bb40a0931e176b06a631a12ce856e8df2e",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "afbb44078ffa46ea3703a88bf2a8008cd732bd39521dcbd590f651855f9afa29",
+  "proposal_sha256": "afbb44078ffa46ea3703a88bf2a8008cd732bd39521dcbd590f651855f9afa29",
+  "source_image_sha256": "c0f1eba016ecb2fb06650e81d5a79409bf89a256fa80a9fbd8dbc7d84baa870b",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对 observation_ring_0467_by_0466.json，observation、visible_facts 与 uncertain 与盲看阶段记录逐字一致，且 image_sha256 与 proposal.json 中的 source_image_sha256（c0f1eba016ecb2fb06650e81d5a79409bf89a256fa80a9fbd8dbc7d84baa870b）完全一致。",
+    "业务与页面准确：guild_war_hall_of_fame_popup 准确对应骑士团团战“2026-2赛季名誉殿堂”横幅弹窗界面。",
+    "文件名关键状态准确：proposed_name 为 guild_war_hall_of_fame_popup_top3_tap_to_close_01.png，符合 lowercase_snake_case_01.png 规范，清晰表达了前三名展示（top3）与底部“点击关闭”（tap_to_close）等可见关键状态。",
+    "事实边界清晰：description_zh 与 visible_facts 均严格基于单帧可见内容（标题、副标题、赛季及进行期限、前三名徽章/等级/名称、点击关闭提示），uncertain 合理列出了被遮挡底层页面及触发入口/关闭后跳转等单帧不可验证项，无越界推断。",
+    "文件及标注对应一致：sample_id 为 fixture_0467，标注内容与图片像素信息完全吻合。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

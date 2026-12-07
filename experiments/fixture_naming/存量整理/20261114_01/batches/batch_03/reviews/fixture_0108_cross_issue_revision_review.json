@@ -1,0 +1,17 @@
+{
+  "fixture": "fixture_0108",
+  "reviewer": "/root/cross_issue_0108",
+  "reviewed_at_utc": "2026-11-16T20:40:21.064Z",
+  "image_sha256": "0c2922d085b76334b195c451f15807bc8d783a353eaac642dfb408f64829972a",
+  "observation_sha256": "5b88ce74262c34b70588c7d4fc6e7bcb322223bcffc305fb3d0025491975f186",
+  "issue_sha256": "01f6eabbf992afe1d856ad48ccfa1d30cd49f1b93d288500e85e1a86d8ae3472",
+  "proposal_file": "batches/batch_03/workers/fixture_0108/revision_01.json",
+  "proposal_sha256": "ce9f09e5c454eacc39218e85c3ef690eec9a5e3d4b9a2d1a0ca685789ec26ba7",
+  "annotation_sha256": "ce9f09e5c454eacc39218e85c3ef690eec9a5e3d4b9a2d1a0ca685789ec26ba7",
+  "copy_sha256": "0c2922d085b76334b195c451f15807bc8d783a353eaac642dfb408f64829972a",
+  "image_copy_matches": true,
+  "annotation_matches_proposal": true,
+  "result": "accept",
+  "conclusion": "修订将天体和祭坛实体改成可见图案与平台，文字叙述与画面对象区分，名称改为叙述文字；与原图、读稿前观察一致。图片副本与原图、标注与修订稿字节相同。",
+  "scope": "仅关闭背景与页面描述问题，原互审者复核及批次其他验收要求仍待完成。"
+}

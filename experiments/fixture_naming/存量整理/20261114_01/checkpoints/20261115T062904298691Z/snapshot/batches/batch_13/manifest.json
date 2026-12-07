@@ -1,0 +1,441 @@
+{
+  "version": 1,
+  "batch_id": "batch_13",
+  "sample_count": 36,
+  "samples": [
+    {
+      "sample_id": "fixture_0601",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\exploration_runtime_20260926\\top_map.png",
+      "relative_to_worktree": null,
+      "bytes": 793835,
+      "sha256": "3db77e7e04637c1c3ce428e821ca19453a5e182288864a562326752b74f96f57",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\exploration_runtime_20260926\\top_map.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0602",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\exploration_shop_20260928\\core_icon_margin.png",
+      "relative_to_worktree": null,
+      "bytes": 794940,
+      "sha256": "2cd1dead5cbc92195ca14f7170067282271355d21b83307adc0b7bd728e1ef03",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\exploration_shop_20260928\\core_icon_margin.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0603",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\friendship_gift_price_20261015\\four_digit_price.png",
+      "relative_to_worktree": null,
+      "bytes": 1074684,
+      "sha256": "8786ce1067b423febb048390b3a5d095461086efe6b5c374a2872d6a09af2220",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\friendship_gift_price_20261015\\four_digit_price.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0604",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\huche_shop\\inertia_boundary.png",
+      "relative_to_worktree": null,
+      "bytes": 879901,
+      "sha256": "f1de2fd702ef22a6d29f711c738a09d1dc5f8fd3898dc978c35d67862597363a",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\huche_shop\\inertia_boundary.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0605",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\huche_shop\\leif_batch.png",
+      "relative_to_worktree": null,
+      "bytes": 878900,
+      "sha256": "7c3ef8e11d918b7e85ea9899bc722b39a549d73776acd0135566203cc7436a3a",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\huche_shop\\leif_batch.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0606",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\huche_shop\\main.png",
+      "relative_to_worktree": null,
+      "bytes": 1058603,
+      "sha256": "363ba245f41c469fb1bae3e00d29748f69fea83f947c6941ed4b93eab83ce3f1",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\huche_shop\\main.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0607",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\huche_shop\\sold_out_bottom.png",
+      "relative_to_worktree": null,
+      "bytes": 839799,
+      "sha256": "68fd1b0af19859f0f1874ea6ee79c253c4f6c384156327a4626157649e40c9f2",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\huche_shop\\sold_out_bottom.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0608",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\hunt_boss\\shared_search_20261004.png",
+      "relative_to_worktree": null,
+      "bytes": 198109,
+      "sha256": "5e013504ab5a06f770d03e561b005f6ea57c4fbed9dc386c453b7f8f3800d07a",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\hunt_boss\\shared_search_20261004.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0609",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\knights\\guild_war_3_of_3_20260919.png",
+      "relative_to_worktree": null,
+      "bytes": 1264521,
+      "sha256": "e6ab2121bbb6c6f975c6b91373b9b7c010ba778b9363f41c3e559a1d56649021",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\knights\\guild_war_3_of_3_20260919.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0610",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\koharu_raffle\\available.png",
+      "relative_to_worktree": null,
+      "bytes": 1367772,
+      "sha256": "34e96f9e0ab394ba86d60c863cbbbe7e38c72f54cb02dc01c056aba61e38a77e",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\koharu_raffle\\available.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0611",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\koharu_raffle\\scrolled_claimed_row.png",
+      "relative_to_worktree": null,
+      "bytes": 1378702,
+      "sha256": "53ddff01abd2df448bf31bc9fc6f8abbf7510dd600535e9e8c20bbc860ca0c6e",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\koharu_raffle\\scrolled_claimed_row.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0612",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\login\\cn_agreement_checked_20260917.png",
+      "relative_to_worktree": null,
+      "bytes": 1139276,
+      "sha256": "ee7b4df250e9cd56079d3676032c59427a018c0a9a3d70ee5b20ef016c1eecf2",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\login\\cn_agreement_checked_20260917.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0613",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\login\\cn_agreement_unchecked_20260917.png",
+      "relative_to_worktree": null,
+      "bytes": 1155460,
+      "sha256": "a45432f5348749f773b447948fa551ce48f5c2443ebf83bf47df8d14f95ca3f7",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\login\\cn_agreement_unchecked_20260917.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0614",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\main_navigation\\srank20_20260919.png",
+      "relative_to_worktree": null,
+      "bytes": 1215580,
+      "sha256": "36b53d21b5a293793e3e3ae059d116d697f4692e92956b45378a6a824c30de58",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\main_navigation\\srank20_20260919.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0615",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\sanctuary_monthly\\full_a_20260921.png",
+      "relative_to_worktree": null,
+      "bytes": 810798,
+      "sha256": "776cf7b16bb66953c34edf12cf4bd70c5f25a6f915e8586f2fe69f577ee27f5f",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\sanctuary_monthly\\full_a_20260921.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0616",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\sanctuary_monthly\\full_a_stable_20260921.png",
+      "relative_to_worktree": null,
+      "bytes": 823991,
+      "sha256": "327334f1d721c0dcf08183f066bc2c6006393645714cf8bd9004fe1b2ad48144",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\sanctuary_monthly\\full_a_stable_20260921.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0617",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\sanctuary_monthly\\full_b_20260921.png",
+      "relative_to_worktree": null,
+      "bytes": 815102,
+      "sha256": "071c82f64156334a372f40972db5271bceacb40302b8c3adb649f9b2461d8470",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\sanctuary_monthly\\full_b_20260921.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0618",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\sanctuary_monthly\\full_s_20260921.png",
+      "relative_to_worktree": null,
+      "bytes": 817855,
+      "sha256": "20512cace062c0a49ef1b645925e7219326d677f6e03d6494bcf4f9f13574187",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\sanctuary_monthly\\full_s_20260921.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0619",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\secret_shop_20261002\\gold_icon.png",
+      "relative_to_worktree": null,
+      "bytes": 785495,
+      "sha256": "23dfdc915b00d965df36a8413758616b140cf0e2c2e593cb69c387c2aee94107",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\secret_shop_20261002\\gold_icon.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0620",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\store\\inheritance-list-start-unused.png",
+      "relative_to_worktree": null,
+      "bytes": 20202,
+      "sha256": "1f91bb68eb6e8674c4bfb8ad0e1009d42d1800457e071e546d47a54ddf79a492",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\store\\inheritance-list-start-unused.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0621",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\store_friendship_gift\\popup_8.png",
+      "relative_to_worktree": null,
+      "bytes": 480200,
+      "sha256": "0eb72e6aaabd569118e67bd9d2b9f2ece468943b054f6d756a6c785711f24a7e",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\store_friendship_gift\\popup_8.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0622",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\store_friendship_gift\\shelf_10.png",
+      "relative_to_worktree": null,
+      "bytes": 1090248,
+      "sha256": "0052214f90b54c70ee445080ea256514bb6a0bff4093a798a891190161567691",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\store_friendship_gift\\shelf_10.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0623",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\urgent_tasks\\battle-auto-off.png",
+      "relative_to_worktree": null,
+      "bytes": 1451471,
+      "sha256": "bedd4b84a3a0ff14c7b3fc7dd0f2160d3312f9c8743a79f3401c9fe61e533a80",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\urgent_tasks\\battle-auto-off.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0624",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\urgent_tasks\\battle-auto-on.png",
+      "relative_to_worktree": null,
+      "bytes": 1651498,
+      "sha256": "c875fbb107e3f2e32771cff283916ce7cc52c2e48a0dab2dbb6b66b22173374a",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\urgent_tasks\\battle-auto-on.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0625",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\urgent_tasks\\battle-clear.png",
+      "relative_to_worktree": null,
+      "bytes": 1121011,
+      "sha256": "8d53d1ffb151abfbb4d3d2c5e9db313118763ca1c173f00e682255f5996324a2",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\urgent_tasks\\battle-clear.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0626",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\urgent_tasks\\battle-leave.png",
+      "relative_to_worktree": null,
+      "bytes": 1583847,
+      "sha256": "a6fd295e5296713558df582ee324084416f2221fd0b05137035e30be9ba9dbac",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\urgent_tasks\\battle-leave.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0627",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\urgent_tasks\\battle-manual-target.png",
+      "relative_to_worktree": null,
+      "bytes": 1197373,
+      "sha256": "6a02a9c2cc7b448aa029454382f5a2d5e341ea951f9272e79eea39e18652130a",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\urgent_tasks\\battle-manual-target.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0628",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\urgent_tasks\\battle-result.png",
+      "relative_to_worktree": null,
+      "bytes": 689871,
+      "sha256": "d1c2042554bfa7fb67e558c7236e6ccc00d4f6f379d3e606dcbba0ccd53c32c2",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\urgent_tasks\\battle-result.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0629",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\urgent_tasks\\new-scene.png",
+      "relative_to_worktree": null,
+      "bytes": 887307,
+      "sha256": "9432f34cc914f8f238520ae9beb6e81c8d7a2d0ea6839dd5e82d9520296a77a3",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\urgent_tasks\\new-scene.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0630",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\urgent_tasks\\normal-prepare-large.png",
+      "relative_to_worktree": null,
+      "bytes": 682394,
+      "sha256": "be149b49059590ad5e478610b2dcda1d5e322d75b2d092e1ce2d437d6c3e24f0",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\urgent_tasks\\normal-prepare-large.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0631",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\urgent_tasks\\normal-prepare.png",
+      "relative_to_worktree": null,
+      "bytes": 690008,
+      "sha256": "01b737bba4e64dd33d9a6eae04ae0e31ace59dece8e7433917ec42f0271a27f1",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\urgent_tasks\\normal-prepare.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0632",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\urgent_tasks\\prepare-times-hint.png",
+      "relative_to_worktree": null,
+      "bytes": 679781,
+      "sha256": "e8dc38703f7ceba5981850ef6f69146afd3b9d8d8f288c5e957b0575d6387fb1",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\urgent_tasks\\prepare-times-hint.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0633",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\urgent_tasks\\superior-detail.png",
+      "relative_to_worktree": null,
+      "bytes": 989448,
+      "sha256": "e08d5d4f637c26a3809a348fe803262ebbbec00f449fa80b7c7305926dca716c",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\urgent_tasks\\superior-detail.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0634",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\urgent_tasks\\superior-fast-off.png",
+      "relative_to_worktree": null,
+      "bytes": 685500,
+      "sha256": "edca2ed4edc3757b5b4bc64ef189256a941f9623de978becb1131f592f12608f",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\urgent_tasks\\superior-fast-off.png"
+      ],
+      "source_alias_count": 1
+    },
+    {
+      "sample_id": "fixture_0635",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\urgent_tasks\\superior-fast-on.png",
+      "relative_to_worktree": null,
+      "bytes": 677050,
+      "sha256": "66acb21d1848f15d51e641ce7259a64d9c3eaf068b67b2584e0b0468ae4ac431",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\urgent_tasks\\superior-fast-on.png",
+        "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\urgent_tasks\\superior-prepare-large.png"
+      ],
+      "source_alias_count": 2
+    },
+    {
+      "sample_id": "fixture_0636",
+      "canonical_path": "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\urgent_tasks\\superior-prepare.png",
+      "relative_to_worktree": null,
+      "bytes": 703543,
+      "sha256": "7cba07392c5e616bb3caa210a37e265f3631c09b95d8415d85c26543c2752d85",
+      "extension": ".png",
+      "source_aliases": [
+        "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\urgent_tasks\\superior-prepare.png"
+      ],
+      "source_alias_count": 1
+    }
+  ],
+  "status": "ready"
+}

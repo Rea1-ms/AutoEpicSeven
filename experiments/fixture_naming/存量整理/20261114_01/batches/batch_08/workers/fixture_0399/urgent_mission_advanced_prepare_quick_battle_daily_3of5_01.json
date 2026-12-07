@@ -1,0 +1,19 @@
+{
+  "sample_id": "fixture_0399",
+  "proposed_name": "urgent_mission_advanced_prepare_quick_battle_daily_3of5_01.png",
+  "description_zh": "紧急任务上级的准备战斗页面，显示快速战斗及每日次数提示 3/5。",
+  "visible_facts": [
+    "右侧显示“紧急任务上级”和可获得的奖励图标。",
+    "快速战斗区域显示本日快速战斗剩余次数 9。",
+    "提示框显示“3/5”和“一天可完成5次。”",
+    "快速战斗按钮旁显示 30/475；画面显示四名角色。"
+  ],
+  "uncertain": [
+    "截图未证明任务是否已执行或奖励是否已获得。",
+    "3/5 与快速战斗剩余次数之间的具体关系无法由单帧确定。"
+  ],
+  "confidence": 0.96,
+  "author_agent": "/root/author_0399",
+  "source_image_sha256": "49d833a485f56f1f596a0d6a3aef5919f0ac2bfd83f78c9fa4c6bb77719af50e",
+  "sequence_note": "末尾 01 为暂定变体序号，待统一分配。"
+}

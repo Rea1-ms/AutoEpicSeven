@@ -1,0 +1,28 @@
+{
+    "sample_id":  "fixture_0447",
+    "reviewer_agent":  "/root/ring_rev_0447_b0cbf381",
+    "reviewer":  "/root/ring_rev_0447_b0cbf381",
+    "conversation_id":  "b0cbf381-0162-43a7-b7dd-a197c36416e2",
+    "recorder":  "/root",
+    "recorded_at_utc":  "2026-12-05T15:21:48Z",
+    "observation_path":  "observation_ring_0447_b0cbf381.json",
+    "observation_sha256":  "33b696f37d722c5bcc09b969dac23a8c38d6d07a5ddb8efee4990f1b6f242656",
+    "observation_confirmed":  true,
+    "reviewed_file":  "revision_01.json",
+    "reviewed_proposal_sha256":  "4fb73e17a2305797e6c151fea06c64c9ed8b905eecf85d6afa809ef069ee86be",
+    "proposal_sha256":  "4fb73e17a2305797e6c151fea06c64c9ed8b905eecf85d6afa809ef069ee86be",
+    "source_image_sha256":  "f2d457fdcec785007e7f81854d7a446bad054b03b1f9cb557bad3a6af12b7f7a",
+    "verdict":  "accept",
+    "decision":  "accept",
+    "findings":  [
+                     "盲审观察文件 observation_ring_0447_b0cbf381.json 中的 observation、visible_facts 与 uncertain 与本人提交内容完全一致。",
+                     "业务与页面准确：页面识别为“选取Episode”，目标为左侧选中并由右侧详情区对应展示的 Episode 2“弑神者”。",
+                     "文件名规范且涵盖关键状态：proposed_name 为 episode_selection_episode2_selected_01.png，符合 lowercase_snake_case_01.png 规范，左侧条目高亮与右侧对应“弑神者”详情内容共同支撑 selected 状态。",
+                     "事实边界清晰且数字准确：description_zh、visible_facts 与 uncertain 均未推断未展示区域的章节或奖励领取状态；5 张可见卡片（含最右侧部分显示卡片）的星数 30/30、27/27、30/30、30/30、36/36 及蓝色勾选标记均与画面一致。",
+                     "文件及标注对应一致：sample_id、source_image_sha256、proposed_name 与各描述字段相互匹配。"
+                 ],
+    "issues":  [
+
+               ],
+    "suggested_changes":  ""
+}

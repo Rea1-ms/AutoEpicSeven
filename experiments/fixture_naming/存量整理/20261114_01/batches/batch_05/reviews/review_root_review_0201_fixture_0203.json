@@ -1,0 +1,14 @@
+{
+  "sample_id": "fixture_0203",
+  "reviewer_agent": "/root/review_0201",
+  "image_sha256": "7d8415d3daee0997c147ac529e4db8d4769b076df86f14b995a535980458b290",
+  "proposal_path": "batches/batch_05/workers/fixture_0203/proposal.json",
+  "proposal_sha256": "2c536fc097b60057591d09d2c5367b18490a394f426d56edf4156678ab81eedb",
+  "independent_observation_path": "batches/batch_05/reviews/observation_root_review_0201_fixture_0203.json",
+  "independent_observation_sha256": "8ccf26e3421c367922b5d206435f172ad8e9afe80832ae6f33d69c73e94aba25",
+  "decision": "revision_required",
+  "differences": [
+    "名称仅写列表可见，未体现未选择英雄及按钮灰色状态。"
+  ],
+  "reason": "依据独立观察核对当前稿；需修订并重新复核。"
+}

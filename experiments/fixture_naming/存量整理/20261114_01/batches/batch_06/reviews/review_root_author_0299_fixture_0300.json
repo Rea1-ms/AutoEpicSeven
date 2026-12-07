@@ -1,0 +1,15 @@
+{
+  "sample_id": "fixture_0300",
+  "reviewer_agent": "/root/author_0299",
+  "author_agent": "/root/author_0300",
+  "image_sha256": "30b4be9d6121d4a9281350085f42dc8566d98a262c8de3480aab1f9ec1df8464",
+  "proposal_sha256": "0b8c014d87c62ac4050c62a6842ff76a4c52b55cf9a22c1b52e70fb3507d7929",
+  "independent_observation_path": "observation_root_author_0299_fixture_0300.json",
+  "independent_observation_sha256": "64a9396c05970a294946ff453584c2f40f77c8d1da8f11b0c36e0f9171302a22",
+  "decision": "revision_required",
+  "differences": [
+    "页面、任务进度、按钮和剩余时间与画面一致。",
+    "画面变暗且中央为白色菱形，但仅凭此帧不能确认它是加载标记；名称和事实应描述可见图形，或提供可靠依据。"
+  ],
+  "conclusion": "需修订中央图案的无依据含义，修订后复核。"
+}

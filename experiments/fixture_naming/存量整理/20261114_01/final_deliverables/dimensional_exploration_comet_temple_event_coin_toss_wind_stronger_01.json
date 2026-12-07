@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0078",
+  "batch_id": "batch_02",
+  "proposed_name": "dimensional_exploration_comet_temple_event_coin_toss_wind_stronger_01.png",
+  "final_assigned_name": "dimensional_exploration_comet_temple_event_coin_toss_wind_stronger_01.png",
+  "variant_adjusted": false,
+  "description_zh": "彗星神殿：外围区域的事件界面，中央展示黑色背景上的灰蓝色岩壁/悬崖插画，插画下方叙事文本写明“硬币朝标记飞去。崖底吹来的风变得更加猛烈。”，底部并排显示“朝标记投掷硬币。”与“不投硬币，转身离开。”两个选项卡片。",
+  "visible_facts": [
+    "顶部左侧带有返回箭头及标题“彗星神殿：外围区域”",
+    "画面中央显示黑色背景上的灰蓝色岩壁/悬崖插画",
+    "插画下方叙事文本写明“硬币朝标记飞去。崖底吹来的风变得更加猛烈。”",
+    "底部并排显示“朝标记投掷硬币。”和“不投硬币，转身离开。”两个选项卡片",
+    "左侧选项卡片下方写明“消耗50个次元碎片，有50%的几率获得2倍”",
+    "左侧边栏显示“英雄 4”与“战利品 1”两个带图标的信息框",
+    "右上角状态栏依次显示无文字标签的图标与数值/进度：3、52、80、4/4、13/15，以及最右侧一个无数值图标"
+  ],
+  "uncertain": [
+    "右上角状态栏中的图标及对应数值/进度（3、52、80、4/4、13/15）和最右侧图标均无文字标签，仅凭单图无法确认各自对应的具体资源或属性名称",
+    "仅凭单张静态截图无法确认此前是否已执行过投掷硬币操作及当前事件的前序状态",
+    "无法确认硬币是否命中标记、是否已产生奖励，或后续将选择哪个选项"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "38f4f5308372cc17f18aef0b8390bd4644ae325000ec4580f332955528f0da52",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\events\\MuMu-20261004-145456-631.png"
+  ],
+  "current_draft_path": "batches/batch_02/workers/fixture_0078/revision_03.json",
+  "current_draft_sha256": "fb43b9632056cede15be49eb40ce5c48fe6140b7673c7a50c8e23aa27eb9e750"
+}

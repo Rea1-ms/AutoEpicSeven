@@ -1,0 +1,13 @@
+{
+  "sample_id": "fixture_0225",
+  "reviewer_agent": "/root/author_0229",
+  "image_sha256": "ad9d1e93b533db4556a2441d58f599b7794d38e7d670d7bc37be3fb7dd119f33",
+  "independent_observation": {
+    "page": "彗星神殿：中心区域，商店商品界面",
+    "object": "古代钥匙及其他商店商品",
+    "state": "古代钥匙标示购买完毕；其他商品显示价格；商品基本价格下降20%；顶部生命体征2/3，底部战利品8、英雄5。"
+  },
+  "uncertain": [
+    "无法从单帧确定购买前后过程。"
+  ]
+}

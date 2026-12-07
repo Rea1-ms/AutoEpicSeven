@@ -1,0 +1,27 @@
+{
+  "sample_id": "fixture_0238",
+  "batch_id": "batch_05",
+  "proposed_name": "steel_workshop_substat_comparison_speed_locked_01.png",
+  "final_assigned_name": "steel_workshop_substat_comparison_speed_locked_01.png",
+  "variant_adjusted": false,
+  "description_zh": "钢铁工坊显示装备副能力值对比，左侧速度行呈灰色并显示闭锁图标。",
+  "visible_facts": [
+    "画面标题为钢铁工坊，右侧显示持有点数 90,353。",
+    "两侧主能力值均为效果命中 12%，装备分数均为 26。",
+    "左侧副能力值依次为效果抗性 7%、攻击力 39、暴击率 3%、速度 3；右侧依次为暴击率 3%、攻击力 6%、攻击力 37、生命值 7%。",
+    "两侧分别显示保留和替换按钮；下方显示变更副能力值及 60。",
+    "右侧装备图标显示 85，确定制作装备按钮呈暗色。",
+    "左侧速度 3 所在行呈灰色，旁边显示闭锁图标；右侧速度位置显示生命值 7%。"
+  ],
+  "uncertain": [
+    "画面未表明已选择保留或替换，也未表明点数已扣除。",
+    "装备名称及服务器未能从画面确认。"
+  ],
+  "confidence": 0.95,
+  "source_image_sha256": "a577addc30d1ea80b03a94a3d1594524f46fd24e794b587ec4a65a4577739ca5",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\equipment_reroll\\lock_speed.png"
+  ],
+  "current_draft_path": "batches/batch_05/workers/fixture_0238/revision_01.json",
+  "current_draft_sha256": "b847cd37f93796df8290d0883e31e2d7851e87f0fe014af70a05d398480a0ffe"
+}

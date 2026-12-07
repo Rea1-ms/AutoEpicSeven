@@ -1,0 +1,24 @@
+{
+  "sample_id": "fixture_0578",
+  "reviewer_agent": "/root/spot_batch_12_0578_06",
+  "reviewer": "/root/spot_batch_12_0578_06",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T06:21:52Z",
+  "observation_path": "observation_spot_0578_06.json",
+  "observation_sha256": "7a4dc66494860dabc1faba72c604db19eeddae83d72248c2d506005cb68f0aa2",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "0f74292deeee7805f05d13ad4067f362f5745ee955351213c1d61243eb7c954c",
+  "proposal_sha256": "0f74292deeee7805f05d13ad4067f362f5745ee955351213c1d61243eb7c954c",
+  "source_image_sha256": "4844a0c63f2e16aef6b20791689c2977310e5c44a3143a4d606c4dc8030f55c6",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "1. 业务与页面：提案准确识别为大乱斗（一般）第 21 回合备战界面（brawl_prep），与画面中的“大乱斗 (一般)”“Round 21”及右下角绿色“战斗开始”按钮完全一致。",
+    "2. 文件名关键状态：proposed_name 为 brawl_prep_hero_selected_lv_max_01.png，准确概括了大乱斗备战阶段、右侧英雄选中（小春蓝色高亮带黄色“+”标）以及 Lv.MAX（10/10）等关键可视状态。",
+    "3. 事实边界：description_zh 与 visible_facts 严格限定在可见信息内，12 项协同计数（6/4、3/6、2/4、2/4、2/4、2/4、2/6、2/6、2/4、1/1、1/3、1/6）、7 名右侧列表英雄名、右上角资源（3 红心、37、0）及底部按钮信息均与盲看观察一致；uncertain 恰当界定了遮挡区域、左下角黑色遮挡及单帧无法判定的交互状态，无过度推断。",
+    "4. 文件及标注对应：sample_id（fixture_0578）与 source_image_sha256（4844a0c63f2e16aef6b20791689c2977310e5c44a3143a4d606c4dc8030f55c6）与盲看记录完全一致，文件名、中文描述与事实清单相互对应。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

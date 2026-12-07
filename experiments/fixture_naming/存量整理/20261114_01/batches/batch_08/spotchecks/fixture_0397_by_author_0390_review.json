@@ -1,0 +1,18 @@
+{
+  "sample_id": "fixture_0397",
+  "reviewer_agent": "/root/author_0390",
+  "image_sha256": "a7d9caac0e52ce5d233aa30169c379dd5e8d7a94b7af6c3fffbd70624e919f00",
+  "observation_sha256": "31eb60bd2c4d8887b32f7d7c97f912ba2b80cb6570fe35c81ffa612d4887fce2",
+  "freeze_sha256": "31c531042198e6ebaa613b68324d99872dc879f127724577fd30658616eb5b7b",
+  "plan_sha256": "fd475c4ba9e11720b3caca57e3f4ab504294b959acb0b68848551a2f30ba4a50",
+  "proposal_sha256": "1333a5f8d04780cf0939072fc23163b6a49137d4c955027f8eed3933afca3a87",
+  "annotation_sha256": "1333a5f8d04780cf0939072fc23163b6a49137d4c955027f8eed3933afca3a87",
+  "copy_image_sha256": "a7d9caac0e52ce5d233aa30169c379dd5e8d7a94b7af6c3fffbd70624e919f00",
+  "decision": "accepted",
+  "findings": [
+    "紧急任务一般准备战斗画面、没有可执行任务及3/5提示与冻结稿相符。",
+    "画面可见四名60级角色、66级敌人及战斗开始按钮15/305；稿件没有推断次数含义或任务不可执行原因。",
+    "文件名称及同名标注、图片副本与冻结记录一致；序号为暂定。"
+  ],
+  "note": "先独立看图并保存观察，再读取冻结清单和稿件；未修改稿件。"
+}

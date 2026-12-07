@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0103",
+  "reviewer_agent": "/root/spot_batch_03_20261206_0103_01",
+  "reviewer": "/root/spot_batch_03_20261206_0103_01",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T13:20:51Z",
+  "observation_path": "observation_spot_20261206_0103_01.json",
+  "observation_sha256": "6ae3c136a8895c12c6f92f1da88b4c20d8c56df382b46bfd07b4bf4311e501df",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_04.json",
+  "reviewed_proposal_sha256": "86e583a40b25e961c76ccb64d7f6e4da28b813e8b04f183ee505137a7e542f1c",
+  "proposal_sha256": "86e583a40b25e961c76ccb64d7f6e4da28b813e8b04f183ee505137a7e542f1c",
+  "source_image_sha256": "9cd7f41a966d599a7a1924ed504f861c4db9f79047ff1966dcbe3aed2c90011c",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "盲测观察文件 observation_spot_20261206_0103_01.json 内容与 Phase 1 盲测输出逐字一致，source_image_sha256 与待审稿 revision_04.json 完全匹配。",
+    "业务与页面：proposed_name 与 description_zh 准确体现了界面可见的区域标题“彗星神殿：中心区域”及节点地图界面形态，未臆测画面中未出现的大玩法总名称。",
+    "文件名关键状态：proposed_name（comet_temple_center_area_map_blue_glow_question_node_triangle_marked_01.png）提炼了界面核心视觉状态（蓝圈发光问号节点与倒三角标记），且避开了“当前/已选/下一步”等未经证实的交互语义推断；虽在英文词序上略易被读作单个节点同时带蓝圈与三角，但结合 description_zh 与 visible_facts 已清晰区分两个不同问号节点，不影响作为测试夹具文件名的可用性。",
+    "事实边界：visible_facts 对左上角标题、节点图标类型、三个高亮节点及路径光点、右上角数值（3、50、334、4/4、16/19）和左下角元素（4、战利品 3、英雄 5）的描述均严格忠于画面；uncertain 如实列出了大玩法总名称、高亮节点确切交互状态、图标对应事件/战斗类型以及无文字标注数值含义等不可仅凭静态截图确认的事项，无越界推断。",
+    "文件及标注对应：sample_id（fixture_0103）、source_image_sha256（9cd7f41a966d599a7a1924ed504f861c4db9f79047ff1966dcbe3aed2c90011c）以及文件名、中文描述、可见事实与不确定项之间对应一致，confidence 设为 medium 合理。"
+  ],
+  "issues": [],
+  "suggested_changes": "无需修改，可直接通过。如后续需进一步消除文件名中两个问号节点的轻微修饰歧义，可酌情微调为体现双节点关系的写法（非阻塞项）。"
+}

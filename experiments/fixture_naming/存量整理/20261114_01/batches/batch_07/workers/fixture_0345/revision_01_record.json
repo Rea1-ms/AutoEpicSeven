@@ -1,0 +1,8 @@
+{
+  "sample_id": "fixture_0345",
+  "revision_author": "/root/author_0345",
+  "reason": "作者自查时修正文件名中的角色拼音，首稿保留。",
+  "source_image_sha256": "f1dfcb1d66f1f0152f441eae55063ad511dba5b95bd22587354a736fb8b78637",
+  "previous_sha256": "07ebac77cdcf4141c0397f25c27b3179d633bed500bec4809ba5b246af1903f0",
+  "revision_sha256": "b5585eb5ad1678ef1b00742a9254db7d2eb4a7e462c784ca33d6d2bad9e27b2d"
+}

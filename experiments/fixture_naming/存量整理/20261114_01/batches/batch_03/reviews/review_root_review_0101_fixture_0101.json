@@ -1,0 +1,14 @@
+{
+  "sample_id": "fixture_0101",
+  "reviewer_agent": "/root/review_0101",
+  "source_sha256": "a4d213bd510faccbe6fda201ae377fe4d74fae11d5650332a8bb2dd761418f0d",
+  "reviewed_proposal_sha256": "2078c07f32c708ea1c6ec11274fe641ffb4c9c6db9ef669b5287ec220a463b74",
+  "independent_observation_path": "batches/batch_03/reviews/observation_root_review_0101_fixture_0101.json",
+  "independent_observation_sha256": "aa2b3d15deb4b640767b1b52ab29dc8e62e65651c9cc0e24abd1a8d1171d58cd",
+  "decision": "revise",
+  "differences": [
+    "名称未体现中央问号节点发出蓝光，且未体现右侧带标记节点；问号表示未揭示事件及当前选中均属推断，画面无法确认。"
+  ],
+  "reason": "按截图可见内容核对，需修订并由本复核者重新核对。",
+  "review_scope": "内容互审，非批次最终验收；旧稿格式及作者身份另待核对"
+}

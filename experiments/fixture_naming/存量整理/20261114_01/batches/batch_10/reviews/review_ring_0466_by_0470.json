@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0466",
+  "reviewer_agent": "/root/batch_10_wf_author_0470",
+  "reviewer": "/root/batch_10_wf_author_0470",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-05T16:29:30Z",
+  "observation_path": "observation_ring_0466_by_0470.json",
+  "observation_sha256": "dd4951542dac685bbeaca9611e90fff349ace60c0261a02bd858af30e48dc58a",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "27c6ffc3b50bc5924559e3e961633b68ba683f1725597dca467ac07feabe1782",
+  "proposal_sha256": "27c6ffc3b50bc5924559e3e961633b68ba683f1725597dca467ac07feabe1782",
+  "source_image_sha256": "894c86432828f560b15ad7c36210c0afa5f172ed004d026aa79dd7b95fda1f65",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "盲审观察记录（observation_ring_0466_by_0470.json）中的 observation、visible_facts 与 uncertain 与第一阶段输出逐字一致，且 source_image_sha256（894c86432828f560b15ad7c36210c0afa5f172ed004d026aa79dd7b95fda1f65）与 proposal.json 完全匹配。",
+    "【业务与页面】proposed_name（guild_aid_list_completed_01.png）及 description_zh 准确识别了骑士团活动弹窗中的“资源支援”页面与列表主体，命名符合 lowercase_snake_case_01.png 规范。",
+    "【文件名关键状态】completed 准确概括了单帧可见的核心状态：列表全部4条可见支援请求均已满进度（8/8、8/8、2/2、20/20）且操作按钮均为灰显对勾。",
+    "【事实边界】描述与 visible_facts 严格限定在单帧可见事实内，未推断点击、支援、请求或滚动行为，并将黑色矩形遮挡区、列表下方未知内容、按钮可点击状态及虚化背景恰当归入 uncertain。",
+    "【文件及标注对应】sample_id、页签文字、顶部“今日支援上限 0/200”与“+ 请求支援”按钮、4条记录的物品名/进度/持有数及黑色遮挡区域均与原图完全吻合。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

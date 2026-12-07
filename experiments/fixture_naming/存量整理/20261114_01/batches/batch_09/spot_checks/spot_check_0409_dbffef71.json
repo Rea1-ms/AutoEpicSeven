@@ -1,0 +1,30 @@
+{
+    "sample_id":  "fixture_0409",
+    "reviewer_agent":  "/root/spot_b09_0409_dbffef71",
+    "reviewer":  "/root/spot_b09_0409_dbffef71",
+    "conversation_id":  "dbffef71-92c3-454d-bbeb-1b93f9b72b2d",
+    "recorder":  "/root",
+    "recorded_at_utc":  "2026-12-05T15:28:46Z",
+    "observation_path":  "observation_spot_0409_dbffef71.json",
+    "observation_sha256":  "8e5704b931154200faf15861ed245cc1f28daa2d5ec7b6143416c9a4bf204ea4",
+    "observation_confirmed":  true,
+    "reviewed_file":  "revision_01.json",
+    "reviewed_proposal_sha256":  "78bb1ffb37cddb889f30fb2420d36e281aaa083a7648cc0728b8f4a9f2eb1258",
+    "proposal_sha256":  "78bb1ffb37cddb889f30fb2420d36e281aaa083a7648cc0728b8f4a9f2eb1258",
+    "source_image_sha256":  "8e2cd9db327459686bca890c4b08b1a1b819a492dd064f43cde0ab84cf746a99",
+    "verdict":  "request_revision",
+    "decision":  "request_revision",
+    "findings":  [
+                     "已核对保存的盲审观察文件 observation_spot_0409_dbffef71.json，其中 observation、visible_facts、uncertain 与本人 Phase 1 输出完全一致，source_image_sha256 一致。",
+                     "业务与页面：revision_01.json 使用泛化前缀 scene_screen，且中文描述未指出这是剧情/对话过场界面（画面右上角可见典型的剧情控制区元素：带循环箭头的播放图标、带时钟的卷轴记录图标及右侧竖线分隔符）。",
+                     "文件名关键状态：proposed_name（scene_screen_kailong_text_black_background_01.png）符合 lowercase_snake_case_01.png 格式，但用单句台词人名拼音 kailong_text 作为变体，未能准确表达该界面的业务页面与关键 UI 状态（如剧情黑屏居中字幕、无对话框、右上角竖线右侧无跳过按钮）。",
+                     "事实边界：revision_01.json 的文字描述未出现越界推断或编造未展示信息，uncertain 保持保守，但 visible_facts 对右上角图标形态及“无对话框/无立绘/竖线右侧未见跳过按钮”的描述偏简略。",
+                     "文件及标注对应：sample_id、source_image_sha256 与原图一致，JSON 字段内部自洽，但文件名与关键 UI 状态的对应度不足。"
+                 ],
+    "issues":  [
+                   "业务与页面前缀 scene_screen 过于泛化，未体现剧情/对话过场界面属性（如 story / story_cutscene / story_dialogue）。",
+                   "文件名使用台词内容拼音 kailong_text 作为标识，未提炼稳定的界面状态特征（如纯黑屏居中字幕、无跳过按钮可见等）。",
+                   "visible_facts 仅笼统描述“两个灰色图标及一条竖线”，遗漏了竖线右侧空白（无跳过按钮）以及无立绘/无底部对话框等关键可见状态。"
+               ],
+    "suggested_changes":  "建议将 proposed_name 调整为更能反映业务页面与界面状态的命名（例如 story_cutscene_black_screen_no_skip_01.png 或 story_dialogue_black_screen_text_only_01.png，避免以单句台词拼音 kailong_text 命名）；同时在 description_zh 与 visible_facts 中补充右上角两个图标的客观形态、竖线右侧空白（未显示跳过按钮）以及无立绘和底部对话框的可见事实，并继续保持 uncertain 中对章节归属与不可跳过原因的保守边界。"
+}

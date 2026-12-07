@@ -1,0 +1,14 @@
+{
+  "sample_id": "fixture_0393",
+  "observer_agent": "/root/author_0392",
+  "image_sha256": "97f1d326fe3f45a675fc0fe7fc85b36b726571b47231ae5ac7caaf8108673897",
+  "visible_facts": [
+    "战斗场景中央显示 CLEAR 字样及金色图案。",
+    "画面左侧站着四名角色，右侧未见敌人。",
+    "左上角显示宝箱图标旁数字 2 和 1/1。"
+  ],
+  "uncertain": [
+    "所属关卡、玩法和角色身份未知。",
+    "画面未显示奖励详情。"
+  ]
+}

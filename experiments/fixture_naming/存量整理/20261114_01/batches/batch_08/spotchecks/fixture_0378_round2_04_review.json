@@ -1,0 +1,27 @@
+{
+  "sample_id": "fixture_0378",
+  "reviewer_agent": "/root/batch08_round2_04",
+  "author": "/root/author_0378",
+  "revision_authors": [],
+  "prior_reviewers": [
+    "/root/author_0377"
+  ],
+  "observation_file": "batches/batch_08/reviews/fixture_0378_round2_04_observation.json",
+  "observation_sha256": "e55d554ec52023bcb9cfcc6bb3c11fdf70c3949cc7b0d0fbc500d79441148c10",
+  "freeze_file": "batches/batch_08/freeze_after_0355_revision_20261117.json",
+  "freeze_sha256": "cdeeaa43d21cb254640d3bbfeffc284bc58ad1e3332fa5cb4503c0094dcb9467",
+  "plan_file": "batches/batch_08/spotcheck_plan_after_0355_revision_20261117.json",
+  "plan_sha256": "334312eefb4afb31ea7bb028a4ab0b11af495a3bb7af24ea3164e268a14a9bdd",
+  "image_file": "inputs/fixture_0378.png",
+  "image_sha256": "3aa7dcffe4c81a58e54a2a17869d25ab786d5f1a778a3bb3180f6042f73e5c66",
+  "proposal_file": "batches/batch_08/workers/fixture_0378/proposal.json",
+  "proposal_sha256": "682d9d7a9256d040a086e898c3a71ece0a91567e42d1c3d459603ba3f4754c35",
+  "annotation_file": "batches/batch_08/workers/fixture_0378/story_chapter2_heishoudang_de_mimi_selected_currency_notice_01.json",
+  "annotation_sha256": "682d9d7a9256d040a086e898c3a71ece0a91567e42d1c3d459603ba3f4754c35",
+  "copy_image_file": "batches/batch_08/workers/fixture_0378/story_chapter2_heishoudang_de_mimi_selected_currency_notice_01.png",
+  "copy_image_sha256": "3aa7dcffe4c81a58e54a2a17869d25ab786d5f1a778a3bb3180f6042f73e5c66",
+  "result": "accept",
+  "issues": [],
+  "reason": "页面、第2章选中项、货币提示和画面数值与独立观察一致；资源意义、提示原因与服务器未凭单帧推断。同名图片和标注校验一致。",
+  "reviewed_at": "2026-11-16T17:52:12.236Z"
+}

@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0613",
+  "reviewer_agent": "/root/spot_batch_13_0613_05_r2",
+  "reviewer": "/root/spot_batch_13_0613_05_r2",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T11:38:36Z",
+  "observation_path": "observation_spot_0613_05_r2.json",
+  "observation_sha256": "38fb1c0049e947926a8c20f1ae0dcab18f1d33935d625cd8bd716b86aef5cd97",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "7bf2e1fc64a96d09d8475c2ca741ccc7c4504badfb858cbf3f6450f437ec7bb8",
+  "proposal_sha256": "7bf2e1fc64a96d09d8475c2ca741ccc7c4504badfb858cbf3f6450f437ec7bb8",
+  "source_image_sha256": "a45432f5348749f773b447948fa551ce48f5c2443ebf83bf47df8d14f95ca3f7",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "观测核对：observation_spot_0613_05_r2.json 中的 observation、visible_facts、uncertain 与本人第一阶段盲看输出逐字一致。",
+    "业务与页面：proposal 准确识别为国服《第七史诗》登录标题界面（“轻触画面开始”页面），与盲看结果完全一致。",
+    "文件名关键状态：proposed_name 为 login_title_screen_agreement_unchecked_01.png，清晰表达了登录标题页（login_title_screen）与协议复选框未勾选（agreement_unchecked）这一核心可区分状态。",
+    "事实边界：visible_facts 均为画面直接可见信息，未臆测左下角黑色遮挡块下的内容、账号登录态或右下角无文字图标按钮的具体功能名称，并将其合理归入 uncertain。",
+    "文件及标注对应：sample_id（fixture_0613）与 source_image_sha256（a45432f5348749f773b447948fa551ce48f5c2443ebf83bf47df8d14f95ca3f7）同观测记录完全一致，文件名、中文描述及可见事实之间无矛盾。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

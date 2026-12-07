@@ -1,0 +1,24 @@
+{
+  "fixture": "fixture_0382",
+  "reviewer": "/root/batch08_reaudit_0382",
+  "reviewed_at_utc": "2026-11-16T19:45:31.4795900Z",
+  "author": "/root/author_0382",
+  "revision_author": "/root/author_0382",
+  "original_reviewer": "/root/author_0381",
+  "image_sha256": "31c37f03592867de3e355d63a730341705b17afb80a361389b0b8ee6eebed8e1",
+  "observation_file": "fixture_0382_full_reaudit_observation.json",
+  "observation_sha256": "d624d705abb24f909d687e1ca274a05b0e64e859b9458b870a5a5fa77e766bde",
+  "proposal_file": "batches/batch_08/workers/fixture_0382/proposal_revision_01.json",
+  "proposal_sha256": "7298d0221c5358a6aafd1e75aa0d22f490547f7a232c0d89216e68cebe2714f6",
+  "copied_image_file": "title_card_episode_06_hidden_history_01.png",
+  "copied_image_sha256": "31c37f03592867de3e355d63a730341705b17afb80a361389b0b8ee6eebed8e1",
+  "annotation_file": "title_card_episode_06_hidden_history_01.json",
+  "annotation_sha256": "91b68c96a07ea4c8789d4e350cf0140b5ff1d45961d9a69ae2d8600fd5e76c5b",
+  "result": "conditional_accept",
+  "findings": [
+    "画面显示第6集和被掩盖的历史，当前稿及文件名的中性标题描述有依据，未推测业务。",
+    "原图与同名图片校验一致；标注基础字段为稿件子集，共享内容一致，字节不相同。",
+    "标注缺原始来源、图片校验、服务器语言、采集时间和复核状态字段，最终整理须核实补充，未知项留空。"
+  ],
+  "note": "本复核独立于作者、修订者与原互审者；观察先于读取名称及稿件保存。初版记录因 PowerShell 别名冲突导致哈希缺失，予以保留。"
+}

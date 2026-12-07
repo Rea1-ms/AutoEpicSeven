@@ -1,0 +1,17 @@
+{
+  "sample_id": "fixture_0377",
+  "revision_author": "/root/author_0377",
+  "image_sha256": "7521be1ae5f6f6c3536463653ae1a59a7df20ae7145d490c4141e801705f7775",
+  "previous_proposal_file": "proposal.json",
+  "previous_proposal_sha256": "025b1df2bbc397246acdce324cc51022e080ccf24ee21f0ffa64485ea6de0ca0",
+  "review_file": "batches/batch_08/reviews/fixture_0377_full_reaudit_independent_review.json",
+  "review_sha256": "94cdd4fe71e9504c31c60eb1ab3b0f68aa6ec8c7df8c498f31bb7bec03fc0217",
+  "revised_proposal_file": "proposal_revision_01.json",
+  "revised_proposal_sha256": "4bef0d588e2aa921b82a9750f7b69f1ff3f0f77de553839c057d146047e7da95",
+  "annotation_file": "battle_clear_detective_hp_13722_of_19512_counter_3_of_3_01.json",
+  "annotation_sha256": "4bef0d588e2aa921b82a9750f7b69f1ff3f0f77de553839c057d146047e7da95",
+  "copied_image_file": "battle_clear_detective_hp_13722_of_19512_counter_3_of_3_01.png",
+  "copied_image_sha256": "7521be1ae5f6f6c3536463653ae1a59a7df20ae7145d490c4141e801705f7775",
+  "decision": "复核角色名末字存在辨认分歧，当前无法确认，名称及可见事实不再指定名字，保留不确定说明；同名标注与修订稿使用完全相同字节。",
+  "previous_files_preserved": true
+}

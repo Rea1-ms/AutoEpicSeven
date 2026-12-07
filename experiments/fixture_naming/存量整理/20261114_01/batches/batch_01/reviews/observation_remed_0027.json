@@ -1,0 +1,27 @@
+{
+  "sample_id": "fixture_0027",
+  "observer": "/root/batch_01_remed_rev_0027",
+  "reviewer_agent": "/root/batch_01_remed_rev_0027",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T14:32:09Z",
+  "image_sha256": "f190190c22bc30c6d066d9ebb862abf6086b4a6fbc844d8d9f8742750686166f",
+  "source_image_sha256": "f190190c22bc30c6d066d9ebb862abf6086b4a6fbc844d8d9f8742750686166f",
+  "observation": "Simplified Chinese game interface titled \"次元探查\" showing an interior hub/base scene with four labeled facility entrances (\"舰桥\", \"研究\", \"次元核共鸣\", \"探查记录档案\"), a bottom-left \"主题等级 Lv.22\" indicator, and bottom-right controls showing \"第4阶段\" above two buttons: \"放弃\" and \"继续\".",
+  "visible_facts": [
+    "Top-left displays a back arrow icon, the title \"次元探查\", and a circular \"?\" help icon.",
+    "Top-right displays a crystal-like resource icon with count \"57\", followed by six utility icons: a clock/arrow icon with an orange dot, a bell icon with badge \"13\", a people/friends icon, a mail icon with badge \"2\", a chat bubble icon, and a blue 4-square menu icon with an orange dot.",
+    "The main background depicts a dark sci-fi ship/station interior with windows looking out onto greenery/trees.",
+    "Four labeled facility tags are visible in the scene: \"舰桥\" (helm icon, with a yellow diamond badge containing \"3\" directly above it), \"研究\" (gear icon), \"次元核共鸣\" (atom/triangle icon), and \"探查记录档案\" (folder icon).",
+    "Bottom-left displays \"主题等级\" and \"Lv.22\" overlaid on stylized blue cursive text reading \"Theme Level\".",
+    "Bottom-right displays a rounded bar with a green shield icon, text \"第4阶段\", and a muted circular two-arrow icon on the right.",
+    "Below \"第4阶段\" are two side-by-side buttons: a dark gray/muted button labeled \"放弃\" on the left and a purple button labeled \"继续\" on the right."
+  ],
+  "uncertain": [
+    "Exact name and function of the currency/resource shown as 57 in the top-right bar.",
+    "Exact meaning of the yellow diamond badge \"3\" above \"舰桥\" (e.g., available tasks, upgrades, or claims).",
+    "Exact theme/season name of this 次元探查 (only \"主题等级 Lv.22\" and jungle scenery outside the window are visible).",
+    "Whether the \"第4阶段\" selector bar and its right-side dual-arrow icon are currently clickable or disabled/locked.",
+    "Specific progress details of the run behind the \"放弃\" and \"继续\" buttons.",
+    "Game server/region beyond the Simplified Chinese UI text."
+  ]
+}

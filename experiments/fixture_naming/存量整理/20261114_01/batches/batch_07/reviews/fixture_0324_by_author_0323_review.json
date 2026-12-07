@@ -1,0 +1,15 @@
+{
+  "sample_id": "fixture_0324",
+  "reviewer": "/root/author_0323",
+  "author": "/root/author_0324",
+  "image_sha256": "2e0ffa070a069c368a5eb279a671fa4d1d1a7d8fcfa1049c0f6460ed12016aca",
+  "observation_path": "batches/batch_07/reviews/fixture_0324_by_author_0323_observation.json",
+  "observation_sha256": "47d5fa0bfe1eeca9872a63263436e1e920346ccec1a5c858a0146cbf2e297c46",
+  "proposal_path": "batches/batch_07/workers/fixture_0324/proposal.json",
+  "proposal_sha256": "4d31dda2f9ccea3d77e5fb9da9459ea473d0f64cc3c3d8c6272e06fca3a00434",
+  "verdict": "pass",
+  "findings": [
+    "名称和标注与可见的完成记录、首日高亮和漏签 0 天一致；未从单帧推断领取结果。"
+  ],
+  "issue_status": "no_open_issue"
+}

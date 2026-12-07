@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0591",
+  "reviewer_agent": "/root/batch_12_wf_author_0595",
+  "reviewer": "/root/batch_12_wf_author_0595",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T06:18:36Z",
+  "observation_path": "observation_ring_0591_by_0595.json",
+  "observation_sha256": "b26a56f863fbb30bfeba5e5ccf4abf65e4020cbc2261efcb386de92f6c3e75c9",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "403208f87a0915fe2f7551bbb729eb331134cc0b31ea7d62574b2ef6908ff8b3",
+  "proposal_sha256": "403208f87a0915fe2f7551bbb729eb331134cc0b31ea7d62574b2ef6908ff8b3",
+  "source_image_sha256": "b2f2fda64a2578e789c7df77c9c355d1d432142b2db37a6dcd75ecffad082a18",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "盲观文件确认：observation_ring_0591_by_0595.json 中的 observation、visible_facts 与 uncertain 与本人 Phase 1 输出逐字一致。",
+    "业务与页面：提案以页面左上角明确标题“英雄升阶”定名为 hero_promotion_page，未臆测画面未显示的所属玩法前缀，且在 uncertain 中明确说明，准确合规。",
+    "文件名关键状态：proposed_name（hero_promotion_page_no_hero_selected_01.png）准确体现核心可见状态“无选择的英雄。”，符合 lowercase_snake_case_01.png 命名规范。",
+    "事实边界：description_zh 与 visible_facts 严格基于单帧可见事实，准确记录4名英雄卡片、资源栏数值、底部标识及左下角黑色遮挡，未将灰暗按钮臆断为功能禁用或推断点击/后续流程，uncertain 边界清晰。",
+    "文件及标注对应：sample_id（fixture_0591）与 source_image_sha256（b2f2fda64a2578e789c7df77c9c355d1d432142b2db37a6dcd75ecffad082a18）与盲观记录完全一致，文件名、中文描述及各项标注相互吻合。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

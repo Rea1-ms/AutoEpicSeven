@@ -1,0 +1,15 @@
+{
+  "fixture": "fixture_0377",
+  "reviewer": "/root/batch08_reaudit_0377_independent",
+  "reviewed_at_utc": "2026-11-16T19:27:11.5938076Z",
+  "image_sha256": "7521be1ae5f6f6c3536463653ae1a59a7df20ae7145d490c4141e801705f7775",
+  "observation_sha256": "23c90e0c53e2488805bc1c8a2c9fd50897d6762692e7d7c349a658c3eea87875",
+  "issue_sha256": "94cdd4fe71e9504c31c60eb1ab3b0f68aa6ec8c7df8c498f31bb7bec03fc0217",
+  "proposal_file": "batches/batch_08/workers/fixture_0377/proposal_revision_01.json",
+  "proposal_sha256": "4bef0d588e2aa921b82a9750f7b69f1ff3f0f77de553839c057d146047e7da95",
+  "annotation_sha256": "4bef0d588e2aa921b82a9750f7b69f1ff3f0f77de553839c057d146047e7da95",
+  "copied_image_sha256": "7521be1ae5f6f6c3536463653ae1a59a7df20ae7145d490c4141e801705f7775",
+  "result": "accept",
+  "conclusion": "修订去掉存在辨认分歧的角色名末字，并将分歧明确列为不确定；保留的名称部分及其余画面描述有可见依据。图片副本与原图一致，标注与修订稿字节一致。",
+  "note": "本记录为发现问题者的修订复核，不替代原互审者复核。"
+}

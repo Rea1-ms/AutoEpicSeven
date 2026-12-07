@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0119",
+  "reviewer_agent": "/root/spot_batch_03_20261206_0119_04",
+  "reviewer": "/root/spot_batch_03_20261206_0119_04",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T13:20:34Z",
+  "observation_path": "observation_spot_20261206_0119_04.json",
+  "observation_sha256": "640b1bed1f202141e1539afc7fa133cac523ea0dc94c399dc3c32fc13cfdc432",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "7f19dc8f935e5891ea628c4a1d58a475fcc21be5ab343a7ac1a5c91683b26f30",
+  "proposal_sha256": "7f19dc8f935e5891ea628c4a1d58a475fcc21be5ab343a7ac1a5c91683b26f30",
+  "source_image_sha256": "f3ad7697876ce675f63acfb9b45f088de49c87d917abe2564e34e6a89fb95b58",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对 observation_spot_20261206_0119_04.json，其中 observation、visible_facts（9条）与 uncertain（4条）与第一阶段盲看输出完全逐字一致。",
+    "业务与页面：提案将页面识别为“彗星神殿：外围区域”中的石壁刻字事件抉择界面（交战或收起碎片撤离），未臆测未在画面出现的总玩法名称，页面语义准确。",
+    "文件名关键状态：proposed_name 为 comet_temple_outer_area_inscription_battle_or_fragments_choice_01.png，准确涵盖区域名、事件视觉特征（刻字）及核心交互状态（交战/碎片二选一抉择），具备良好区分度。",
+    "事实边界：description_zh、6条 visible_facts 与 2条 uncertain 均严格限定在画面可见信息内，准确引用了标题、描述文案、左右选项文案、招募额度提升1、图标旁数字40以及“英雄4/战利品-”状态，且明确将右侧资源图标名称与选择结果列为不确定项，无越界推断。",
+    "文件及标注对应：sample_id（fixture_0119）及 source_image_sha256（f3ad7697876ce675f63acfb9b45f088de49c87d917abe2564e34e6a89fb95b58）与盲看记录完全一致，文件名、中文描述与事实列表前后对应无矛盾。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

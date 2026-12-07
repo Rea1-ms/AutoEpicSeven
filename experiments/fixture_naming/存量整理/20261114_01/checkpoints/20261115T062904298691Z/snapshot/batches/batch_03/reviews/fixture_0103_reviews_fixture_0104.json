@@ -1,0 +1,18 @@
+{
+  "reviewer": "fixture_0103",
+  "sample_id": "fixture_0104",
+  "scores": {
+    "page_accuracy": 5,
+    "object_accuracy": 5,
+    "state_accuracy": 5,
+    "fact_boundary": 5,
+    "format": 3,
+    "overall": 4
+  },
+  "issues": [
+    "原图确为彗星神殿·中心区域的王座事件选择界面，description_zh 和 visible_facts 对标题、王座场景、说明文字、三个选项、50 个次元碎片消耗、英雄 Rank 提升及界面计数的描述均与画面一致。",
+    "proposed_name 使用 central_area，和同批次已有 dimensional_exploration_comet_temple_center_area_* 命名相比不统一；同时缺少 comet_temple 页面限定，名称对页面定位不够完整。",
+    "建议将名称调整为包含 dimensional_exploration_comet_temple_center_area 的格式，例如 dimensional_exploration_comet_temple_center_area_throne_choice_01.png。"
+  ],
+  "decision": "accept_with_minor_revision"
+}

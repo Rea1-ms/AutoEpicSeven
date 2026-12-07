@@ -1,0 +1,9 @@
+{
+  "image": "inputs/fixture_0265.png",
+  "image_sha256": "f1304f0fa143bf7ae0888250febee599008a5b97e2ed8961c3c64820a250ca30",
+  "observer": "OpenAI Codex（GPT-6）",
+  "observation": {
+    "certainty": "清晰可读",
+    "top_title": "名助手艾莲西亚的事件手册"
+  }
+}

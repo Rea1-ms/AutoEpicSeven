@@ -1,0 +1,27 @@
+{
+  "sample_id": "fixture_0156",
+  "batch_id": "batch_04",
+  "proposed_name": "dimensional_exploration_event_health_debuff_popup_01.png",
+  "final_assigned_name": "dimensional_exploration_event_health_debuff_popup_01.png",
+  "variant_adjusted": false,
+  "description_zh": "维度探索中心区域的事件效果弹窗，显示所有英雄生命值降低30%。",
+  "visible_facts": [
+    "顶部标题显示“彗星神殿：中心区域”。",
+    "中央上方的弹窗文字显示“[所有英雄] 生命值降低30%”。",
+    "“30%”以红色显示。",
+    "背景为暗色的事件场景，底部可见事件叙事文字。",
+    "底部中央显示“点击关闭”。",
+    "左侧仍可见“英雄 4”和“战利品 4”面板。"
+  ],
+  "uncertain": [
+    "无法仅凭此单帧确定弹窗关闭后的页面变化。",
+    "无法确定该生命值变化是否已实际应用到具体英雄。"
+  ],
+  "confidence": 0.98,
+  "source_image_sha256": "d19d2b8b15f31f2f50b1e592290c90a976b5a7c86ee163d30cd265c4691efcea",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\events\\sample-20261006-220951-e14a5f9a-after-01-reward.png"
+  ],
+  "current_draft_path": "batches/batch_04/workers/fixture_0156/revision_01.json",
+  "current_draft_sha256": "b9c89750ca42a0a02a2bbd83ce365063cb9040053211ab159dbdce2b8657086e"
+}

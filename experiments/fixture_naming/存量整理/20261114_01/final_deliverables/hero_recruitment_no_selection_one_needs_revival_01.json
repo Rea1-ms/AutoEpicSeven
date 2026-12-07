@@ -1,0 +1,26 @@
+{
+  "sample_id": "fixture_0086",
+  "batch_id": "batch_02",
+  "proposed_name": "hero_recruitment_no_selection_one_needs_revival_01.png",
+  "final_assigned_name": "hero_recruitment_no_selection_one_needs_revival_01.png",
+  "variant_adjusted": false,
+  "description_zh": "招募英雄页面显示英雄列表，左侧提示“无选择的英雄。”，中左侧英雄列表首行显示“需要复活”。",
+  "visible_facts": [
+    "页面左上角标题为“招募英雄”",
+    "左侧区域显示“无选择的英雄。”",
+    "中左侧英雄列表首行显示“需要复活”，其余三行依次显示“罪戾的安洁莉卡”“起源拉斯”和“保健室老师律荷”",
+    "底部左侧显示数字5、“战利品 4”和“英雄 4”",
+    "右上角状态栏依次显示数值 3、52、391、3/4 和 13/21，画面右侧为空白背景"
+  ],
+  "uncertain": [
+    "中左侧英雄列表首张显示“需要复活”的卡片未展示该英雄的原名",
+    "截图画面未显示该“招募英雄”页面所属的具体玩法名称"
+  ],
+  "confidence": "medium",
+  "source_image_sha256": "2b13b45d008015e84c8c971cc1e974fbb5e58089b22d2fc79174408a22e58e78",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\events\\MuMu-20261004-161453-293.png"
+  ],
+  "current_draft_path": "batches/batch_02/workers/fixture_0086/revision_03.json",
+  "current_draft_sha256": "283891fcf1cfcd37819df215f165543d219bfe604d3ff5d090d2425c91dbb8a7"
+}

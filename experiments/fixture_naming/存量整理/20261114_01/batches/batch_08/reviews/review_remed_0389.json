@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0389",
+  "reviewer_agent": "/root/batch_08_remed_rev_0389",
+  "reviewer": "/root/batch_08_remed_rev_0389",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T12:52:21Z",
+  "observation_path": "observation_remed_0389.json",
+  "observation_sha256": "7764f7247d07595ebc85c2a774437a158d25735123511c83b4930ef3648093c2",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "a2592f5528762db21be14749eafa1229dd72b56f83a4850beb63262ba762b27d",
+  "proposal_sha256": "a2592f5528762db21be14749eafa1229dd72b56f83a4850beb63262ba762b27d",
+  "source_image_sha256": "a1ca493797c069a8e6c9cc0913fc10bbb0032a75e9f3438595866ad3c6a26df0",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对 observation_remed_0389.json，其 observation、visible_facts、uncertain 与 Phase 1 盲看输出逐字一致，source_image_sha256 与提案完全匹配。",
+    "业务与页面准确：提案准确识别了背景为“活动”页（event）与前景为“获得奖励”弹窗（reward_popup）。",
+    "文件名关键状态清晰：event_reward_popup_blue_emblem_500_01.png 准确概括了活动页奖励弹窗、单个蓝色徽记道具及数量 500 的关键可见状态，且未臆测未显示的道具名称。",
+    "事实边界严谨：description_zh、visible_facts 与画面事实一致，uncertain 明确界定了无法从画面确认的道具名称、领取条件及服务器/采集时间，无越界推断。",
+    "文件及标注对应无误：sample_id（fixture_0389）与 source_image_sha256 校验一致，文件名与中文描述及可见事实高度对应。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

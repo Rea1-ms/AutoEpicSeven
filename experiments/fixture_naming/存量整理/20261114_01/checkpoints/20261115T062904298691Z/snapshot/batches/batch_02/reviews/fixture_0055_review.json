@@ -1,0 +1,18 @@
+{
+  "reviewer": "fixture_0054",
+  "sample_id": "fixture_0055",
+  "scores": {
+    "page_accuracy": 5,
+    "object_accuracy": 5,
+    "state_accuracy": 4,
+    "fact_boundary": 5,
+    "format": 5,
+    "overall": 4
+  },
+  "issues": [
+    "原图标题为“彗星神殿：外围区域”，description_zh 和 visible_facts 对页面与场景的描述准确；proposed_name 已写 outer_area，但缺少同批次使用的 comet_temple 页面片段，建议改为 dimensional_exploration_comet_temple_outer_area_supply_choice_01.png。",
+    "中央背包、骷髅头和棍棒、说明文字及两个选项均与画面一致，事实边界控制合理。",
+    "两个选项的可见效果也在画面中明确显示：拿走补给品会使所有英雄生命降低25%并获得探险家指南针，收捡遗骸会获得 exp 100；visible_facts 未记录这些状态，建议补充。"
+  ],
+  "decision": "accept_with_minor_revision"
+}

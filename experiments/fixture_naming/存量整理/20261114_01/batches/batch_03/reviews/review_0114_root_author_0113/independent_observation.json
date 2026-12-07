@@ -1,0 +1,15 @@
+{
+  "sample_id": "fixture_0114",
+  "reviewer_agent": "/root/author_0113",
+  "image_sha256": "90b80b04c7c49d93f881f9c2712fefdec03e2b755b3dfc034aa044c4d5885039",
+  "independent_observation": {
+    "page": "彗星神殿：深层区域",
+    "object": "石室内祭坛及烛火",
+    "state": "画面显示祈祷后探查队安静离开的叙述，底部有向下箭头。",
+    "facts": [
+      "左侧显示英雄6、战利品8。",
+      "文字称面向祭坛进行了简短的祈祷，风没有回应，只在祈祷室中盘旋。",
+      "文字称意识到没有继续停留的理由后，探查队安静地离开了。"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "sample_id": "fixture_0435",
+  "batch_id": "batch_09",
+  "proposed_name": "battle_preparation_suspicious_authority_team_selected_01.png",
+  "final_assigned_name": "battle_preparation_suspicious_authority_team_selected_01.png",
+  "variant_adjusted": false,
+  "description_zh": "准备战斗页面选中 Episode1 队，右侧显示伊杰拉边界的可疑的权能任务信息。",
+  "visible_facts": [
+    "左侧选中 Episode1队，另列出 Episode2队和 Episode3队",
+    "中央显示四名角色，队伍战斗力为527,865",
+    "右侧显示伊杰拉边界、可疑的权能及三条通关条件",
+    "右侧登场的敌人有三个头像，均显示78级",
+    "可获得的奖励区域显示多个图标",
+    "底部显示进行任务按钮和20/374，AUTO开关呈绿色"
+  ],
+  "uncertain": [
+    "奖励图标的具体名称无法从画面确认"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "7103307de05a7314d04f2d97be3ad5b7a54c8812fc52aea06fe8113adab24799",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261021-203153-292.png"
+  ],
+  "current_draft_path": "batches/batch_09/workers/fixture_0435/revision_01.json",
+  "current_draft_sha256": "e76f38bed0b1d500ba7dbd2983a268e64c27bd73f5c74b8c30b0ff1041abff46"
+}

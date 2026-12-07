@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0266",
+  "reviewer_agent": "/root/spot_batch_06_20261206_0266_04",
+  "reviewer": "/root/spot_batch_06_20261206_0266_04",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T00:41:32Z",
+  "observation_path": "observation_spot_20261206_0266_04.json",
+  "observation_sha256": "cd8c93959c9fccaa6b1558d5aaf5a817107f52948378a7f73468974f4e88555c",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_03.json",
+  "reviewed_proposal_sha256": "9df96660d31d34f5dd97b849dd0ab030fde8d26117b1476f22f498f465a9bc08",
+  "proposal_sha256": "9df96660d31d34f5dd97b849dd0ab030fde8d26117b1476f22f498f465a9bc08",
+  "source_image_sha256": "1febe3173e98937cf41cde40dc4f65bfcd38d4e057eed0848ab0fd7fd9320261",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "盲视观察文件 observation_spot_20261206_0266_04.json 中的 observation、visible_facts 与 uncertain 与 Phase 1 输出逐字一致，且 source_image_sha256（1febe3173e98937cf41cde40dc4f65bfcd38d4e057eed0848ab0fd7fd9320261）一致。",
+    "业务与页面：proposed_name（event_handbook_reward_popup_01.png）与 description_zh（事件手册奖励弹窗）准确对应前景“获得事件手册奖励！”弹窗及背景“名助手艾莲西雅的事件手册”活动页。",
+    "文件名关键状态：命名清晰表达了事件手册（event_handbook）与奖励弹窗（reward_popup）核心状态，未引入未确认的道具名称或冗余细节。",
+    "事实边界：visible_facts 仅陈述画面直接可见的标题、正文、图标外观与关闭提示，未臆测道具具体名称；uncertain 保持保守边界（尽管背景左上“雅”字在原图中实际可辨，但将其列为保守不确定项不构成事实错误，也不影响命名与描述）。",
+    "文件及标注对应：sample_id（fixture_0266）、source_image_sha256 及各标注字段均与目标截图准确对应且内部一致。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

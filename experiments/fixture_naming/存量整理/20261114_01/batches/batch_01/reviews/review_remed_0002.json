@@ -1,0 +1,27 @@
+{
+  "sample_id": "fixture_0002",
+  "reviewer_agent": "/root/batch_01_remed_rev_0002",
+  "reviewer": "/root/batch_01_remed_rev_0002",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T14:24:49Z",
+  "observation_path": "observation_remed_0002.json",
+  "observation_sha256": "e3a4be9664b1aeb28fdfdb3e1273ed1ff07f21588f416a1e736c6df20bfb9ba0",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_02.json",
+  "reviewed_proposal_sha256": "e45687c7a03bf90b890bbf7becdb2da32aa734c136a37503dea738be4f5a87a5",
+  "proposal_sha256": "e45687c7a03bf90b890bbf7becdb2da32aa734c136a37503dea738be4f5a87a5",
+  "source_image_sha256": "001b81adb03e873dc9dd37f0dc46fb81e8f763921ad132c520cb60943f51972d",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "盲审观察文件 observation_remed_0002.json 中的 observation、visible_facts、uncertain 与本人 Phase 1 输出逐字一致，已确认。",
+    "[业务与页面] proposed_name（arena_npc_battle_...）与 description_zh 准确归属到「竞技场 - NPC对战」列表页面，符合画面所示标题「竞技场」与右侧高亮标签「NPC对战」。",
+    "[文件名关键状态] 文件名 arena_npc_battle_first_row_highlight_challenge_button_green_01.png 准确刻画了画面中的关键状态（首行对手卡片高亮、底部绿色挑战按钮），且未引入画面外不可验证的推断。",
+    "[事实边界] visible_facts 第 2 条存在文字误读：画面左侧实际显示段位为「优胜者V」，但草案写作「胜者段位」，漏掉了「优」字与具体子段位「V」。其余可见事实与画面一致。",
+    "[文件及标注对应] sample_id（fixture_0002）与 source_image_sha256（001b81adb03e873dc9dd37f0dc46fb81e8f763921ad132c520cb60943f51972d）与盲审记录一致；proposed_name 与 description_zh 相互对应，但 visible_facts 中的段位名称与原图不符。"
+  ],
+  "issues": [
+    "[事实边界] visible_facts 第 2 条将画面中的段位「优胜者V」误写为「胜者段位」，与原图实际文字不符。"
+  ],
+  "suggested_changes": "保留当前 proposed_name（arena_npc_battle_first_row_highlight_challenge_button_green_01.png）与 description_zh，将 visible_facts 第 2 条中的「胜者段位」修正为与画面一致的「优胜者V」（例如：「左侧显示 2026-4 赛季、优胜者V段位、全体排名 28,681、积分 4,992。」）。"
+}

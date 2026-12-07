@@ -1,0 +1,12 @@
+{
+  "sample_id": "fixture_0146",
+  "reviewer_agent": "/root/author_0150",
+  "source_sha256": "fd172eb6e76caeda4a5a70196d970822d861231f95ed25bca11200d40a70e18d",
+  "reviewed_proposal_sha256": "388b77a3da941c423cba5fe943b80acddaca84afef6d94bdb4e127a8dbe5c2e0",
+  "independent_observation_path": "batches/batch_03/reviews/observation_root_author_0150_fixture_0146.json",
+  "independent_observation_sha256": "14d3148bd4f76279e70f9ad30df87a93388f7d0d76b86c5c90c17176fc464bb4",
+  "decision": "accept",
+  "issues": [],
+  "comparison": "页面、刻字石壁、两个选项及可见数值均与图片一致；没有将选项结果写成已发生的事实。",
+  "review_scope": "当前稿内容互审，非批次最终验收"
+}

@@ -1,0 +1,27 @@
+{
+  "sample_id": "fixture_0497",
+  "observer": "/root/batch_10_wf_author_0496",
+  "reviewer_agent": "/root/batch_10_wf_author_0496",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-05T16:52:27Z",
+  "image_sha256": "507cbed80f68a3d72e7662fc6d62fcf7d19d2a84ee161609f2afb3b96d8b3d23",
+  "source_image_sha256": "507cbed80f68a3d72e7662fc6d62fcf7d19d2a84ee161609f2afb3b96d8b3d23",
+  "observation": "《第七史诗》国服启动标题页上叠加全宽半透明深色“更新补丁”提示蒙层，正处于收集更新下载信息并扫描下载目标的阶段，显示“Collecting update download information...”、“Scanning for download targets (20%)”及“补丁大小：8.3 GB”，界面无确认或取消按钮。",
+  "visible_facts": [
+    "画面中央叠加一层全宽半透明深色横幅蒙层，上下边缘有细亮色分隔线",
+    "蒙层顶部居中显示白色标题“更新补丁”，下方有一条两端带菱形装饰的细横线",
+    "蒙层中部居中显示白色英文文本“Collecting update download information...”",
+    "蒙层中下部居中显示两行白色文本：“Scanning for download targets (20%)”与“补丁大小：8.3 GB”",
+    "蒙层内未见进度条图形、确认按钮或取消按钮",
+    "画面顶部显示健康游戏忠告、著作权人（Super Creative Inc.）、审批文号、出版物号及 APP 备案号等国服合规信息",
+    "画面左上角可见“16+ 适龄提示”图标（下半部分被蒙层覆盖）",
+    "半透明蒙层后方隐约可见“第七史诗”标识及多名角色立绘背景",
+    "画面底部居中显示版权文字“© Smilegate. All Rights Reserved. and Tianjin Qunyi Technology Co.,Ltd.”，右下角有一个圆形半透明列表图标按钮",
+    "画面左下角边缘存在一块实心黑色矩形区域"
+  ],
+  "uncertain": [
+    "左下角实心黑色矩形区域的来源（遮挡、打码或渲染异常）无法从单帧画面确认",
+    "扫描目标达到 20% 后的后续流程（自动开始下载、弹出确认窗或报错）以及右下角菜单图标当前是否可交互，无法从单帧画面判断",
+    "半透明蒙层覆盖了背景大部分区域，底层标题页是否存在版本号、服务器选择或其他按钮无法完全确认"
+  ]
+}

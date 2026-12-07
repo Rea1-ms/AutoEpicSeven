@@ -1,0 +1,161 @@
+[
+  {
+    "sample_id": "sample_01",
+    "proposed_name": "world_boss_overview_weekly_rewards_checked_team_2of2_01.png",
+    "description_zh": "世界首领战总览，周贡献奖励图标带勾，选择队伍显示2/2。",
+    "visible_facts": [
+      "首领名称为行星捕食者卡尔卡顿",
+      "周贡献度为53,290,952",
+      "两个奖励图标带绿色勾",
+      "选择队伍显示2/2"
+    ],
+    "uncertain": [
+      "勾的具体含义",
+      "遮挡区域内容"
+    ],
+    "confidence": 0.98
+  },
+  {
+    "sample_id": "sample_02",
+    "proposed_name": "world_boss_team_energy_shortage_leaf_option_selected_01.png",
+    "description_zh": "世界首领战界面显示行动力不足弹窗，叶子选项有亮色边框。",
+    "visible_facts": [
+      "叶子选项显示1换80、持有23",
+      "水晶选项显示30换60、持有550",
+      "显示取消和购买按钮"
+    ],
+    "uncertain": [
+      "购买是否成功",
+      "背景队伍详情"
+    ],
+    "confidence": 0.98
+  },
+  {
+    "sample_id": "sample_03",
+    "proposed_name": "heart_of_orbis_purification_empty_center_storage_one_item_01.png",
+    "description_zh": "欧勒毕斯之心中央无物品图标，保管箱显示一个物品。",
+    "visible_facts": [
+      "等级11",
+      "保管箱有一个S标记物品",
+      "净化次数9/40",
+      "净化为绿色，保管和获得奖励呈灰暗"
+    ],
+    "uncertain": [
+      "中央空位原因",
+      "灰暗按钮的实际可用性"
+    ],
+    "confidence": 0.97
+  },
+  {
+    "sample_id": "sample_04",
+    "proposed_name": "heart_of_orbis_purification_s_chest_center_storage_one_item_01.png",
+    "description_zh": "欧勒毕斯之心中央显示S标记箱子，保管箱已有一个物品。",
+    "visible_facts": [
+      "等级11",
+      "中央显示箱子图标及S标记",
+      "保管箱有一个S标记物品",
+      "净化次数10/40",
+      "中央与保管箱之间有向右箭头"
+    ],
+    "uncertain": [
+      "箱子的确切名称",
+      "画面前后的操作"
+    ],
+    "confidence": 0.97
+  },
+  {
+    "sample_id": "sample_05",
+    "proposed_name": "scene_stage_red_curtain_closed_01.png",
+    "description_zh": "深色背景中央显示关闭的红色帷幕。",
+    "visible_facts": [
+      "中央有金色装饰边框和红色帷幕",
+      "帷幕中央合拢",
+      "右上角有两个灰色图标"
+    ],
+    "uncertain": [
+      "所属具体玩法或剧情",
+      "画面前后的事件"
+    ],
+    "confidence": 0.9
+  },
+  {
+    "sample_id": "sample_06",
+    "proposed_name": "scene_stage_red_curtain_open_skip_prompt_01.png",
+    "description_zh": "深色背景中央的红色帷幕打开，显示跳过提示。",
+    "visible_facts": [
+      "左右帷幕分开，红色背景可见",
+      "右上角显示跳过",
+      "底部显示再次点击画面即可跳过"
+    ],
+    "uncertain": [
+      "所属具体玩法或剧情",
+      "是否已经执行跳过"
+    ],
+    "confidence": 0.94
+  },
+  {
+    "sample_id": "sample_07",
+    "proposed_name": "comet_temple_center_shop_ancient_key_purchased_01.png",
+    "description_zh": "彗星神殿中心区域的商品界面，古代钥匙显示购买完毕。",
+    "visible_facts": [
+      "标题为彗星神殿：中心区域",
+      "显示八个商品",
+      "古代钥匙下方显示购买完毕",
+      "提示商品基本价格下降20%",
+      "右下角显示离开"
+    ],
+    "uncertain": [
+      "古代钥匙何时购买",
+      "其他商品的购买条件"
+    ],
+    "confidence": 0.98
+  },
+  {
+    "sample_id": "sample_08",
+    "proposed_name": "comet_temple_center_shop_summoning_ritual_disk_purchase_confirmation_01.png",
+    "description_zh": "彗星神殿商品界面显示召唤仪式盘的购买确认弹窗。",
+    "visible_facts": [
+      "标题为购买商品",
+      "商品为召唤仪式盘，类别为战利品",
+      "购买按钮旁显示货币图标和94",
+      "显示取消和购买按钮"
+    ],
+    "uncertain": [
+      "是否会确认购买或购买成功",
+      "货币图标的确切名称"
+    ],
+    "confidence": 0.98
+  },
+  {
+    "sample_id": "sample_09",
+    "proposed_name": "comet_temple_hero_promotion_no_hero_selected_01.png",
+    "description_zh": "英雄升阶界面显示五名英雄，左侧提示无选择的英雄。",
+    "visible_facts": [
+      "标题为英雄升阶",
+      "列表可见五名英雄",
+      "左侧显示无选择的英雄",
+      "右下角英雄升阶按钮呈灰暗"
+    ],
+    "uncertain": [
+      "灰暗按钮的实际可用性",
+      "未显示的升阶条件"
+    ],
+    "confidence": 0.97
+  },
+  {
+    "sample_id": "sample_10",
+    "proposed_name": "comet_temple_hero_revive_no_hero_selected_needs_revive_01.png",
+    "description_zh": "复活英雄界面有一名标记需要复活的英雄，左侧提示无选择的英雄。",
+    "visible_facts": [
+      "标题为复活英雄",
+      "一名英雄卡片显示需要复活",
+      "左侧显示无选择的英雄",
+      "右下角复活英雄按钮呈灰暗"
+    ],
+    "uncertain": [
+      "角色名称未显示",
+      "灰暗按钮的实际可用性"
+    ],
+    "confidence": 0.97
+  }
+]

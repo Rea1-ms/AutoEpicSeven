@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0061",
+  "reviewer_agent": "/root/batch01_reviewer_b",
+  "reviewed_proposal": {
+    "sample_id": "fixture_0061",
+    "proposed_name": "dimensional_exploration_comet_temple_story_carved_item_mask_left_on_altar_01.png",
+    "description_zh": "彗星神殿中心区域的剧情画面，文字说明面具内部放着带陌生纹样的物品，探查队收起物品后将复原的面具留在祭坛上并离开。",
+    "visible_facts": [
+      "顶部标题为“彗星神殿：中心区域”",
+      "中央显示带裂纹的面具图像",
+      "底部文字提到面具内有带陌生纹样的物品",
+      "底部文字提到探查队收起物品并将复原的面具留在祭坛上离开",
+      "左侧显示英雄4、战利品5"
+    ],
+    "uncertain": [
+      "无法仅凭此帧确认物品的具体名称或用途",
+      "无法确认离开后祭坛区域的后续状态"
+    ],
+    "confidence": 0.99,
+    "source_sha256": "b08ceb599e328a20d5aa6061e7766a0f01008cc145228ef7959f71ac13ffd330",
+    "author_agent": "/root/batch02_author_lane_01"
+  },
+  "reviewed_proposal_sha256": "67042fc3c4f26c72f941f66cca8c4e8cc910d4a8b24462194e7a828a65ee733d",
+  "independent_observations": "原图标题为“彗星神殿：中心区域”，中央显示带裂纹面具；底部文字说明面具内部有带陌生纹样的物品，探查队收起物品、将复原面具留在祭坛后离开；左侧英雄4、战利品5。",
+  "issues": [],
+  "decision": "accept",
+  "source_sha256": "b08ceb599e328a20d5aa6061e7766a0f01008cc145228ef7959f71ac13ffd330",
+  "source_sha256_matches_proposal": true
+}

@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0069",
+  "reviewer_agent": "/root/batch01_reviewer_b",
+  "reviewed_proposal": {
+    "sample_id": "fixture_0069",
+    "proposed_name": "dimensional_exploration_comet_temple_event_giant_eye_three_choices_01.png",
+    "description_zh": "彗星神殿中心区域的事件选择画面，巨大眼睛与探查队对视，底部提供与巨眼对视、用帷幕遮住眼睛、攻击眼睛三个选项。",
+    "visible_facts": [
+      "顶部标题为“彗星神殿：中心区域”",
+      "中央显示带羽翼的巨大眼睛",
+      "说明文字提到未选择的道路、陌生房间和空无一物的奖励箱等景象",
+      "底部有“与巨眼对视”“用帷幕遮住眼睛”“攻击眼睛”三个选项",
+      "选项下方可见生命、战利品和战斗后奖励等效果文字"
+    ],
+    "uncertain": [
+      "无法仅凭此帧确认会选择哪个选项",
+      "无法确认选项下方效果是否会实际生效或产生奖励"
+    ],
+    "confidence": 0.99,
+    "source_sha256": "71513c340ba8320830fe702719b414165bfe13178263ca4cfc8b8be2f78b9d93",
+    "author_agent": "/root/batch02_author_lane_01"
+  },
+  "reviewed_proposal_sha256": "39a4e8fe584937aec3fad08586b172d486d950c49c01f093a236a97e9ea48e70",
+  "independent_observations": "原图标题为“彗星神殿：中心区域”，中央显示带羽翼的巨大眼睛；文字提到未选择道路、陌生房间和空奖励箱，底部三个选项为与巨眼对视、用帷幕遮住眼睛、攻击眼睛，并显示生命、战利品及战斗后奖励说明。",
+  "issues": [],
+  "decision": "accept",
+  "source_sha256": "71513c340ba8320830fe702719b414165bfe13178263ca4cfc8b8be2f78b9d93",
+  "source_sha256_matches_proposal": true
+}

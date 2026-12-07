@@ -1,0 +1,28 @@
+{
+    "sample_id":  "fixture_0446",
+    "reviewer_agent":  "/root/ring_rev_0446_9ec3f7c0",
+    "reviewer":  "/root/ring_rev_0446_9ec3f7c0",
+    "conversation_id":  "9ec3f7c0-bbb2-4e94-b798-6c3acfa0d3af",
+    "recorder":  "/root",
+    "recorded_at_utc":  "2026-12-05T15:21:48Z",
+    "observation_path":  "observation_ring_0446_9ec3f7c0.json",
+    "observation_sha256":  "fddb1b3e7556ff96bfdc7b798291a296ab1be8cb1af10355e75a8d9903f33181",
+    "observation_confirmed":  true,
+    "reviewed_file":  "revision_01.json",
+    "reviewed_proposal_sha256":  "7d6118536eff88b50f62090115a055f6e7680a32729b749501775bef1500c1f0",
+    "proposal_sha256":  "7d6118536eff88b50f62090115a055f6e7680a32729b749501775bef1500c1f0",
+    "source_image_sha256":  "08ee8cb294216ab3466b067f24d0bc622dce368d5d7d719d2e3dc1feca319cd7",
+    "verdict":  "accept",
+    "decision":  "accept",
+    "findings":  [
+                     "已核对保存的盲审观察文件，observation、visible_facts 与 uncertain 均逐字一致，source_image_sha256 一致。",
+                     "业务与页面准确：正确识别为故事的“选取Episode”页面，且左侧高亮“Episode 3 响彻雪原的颂歌”与右侧展示的对应标题、简介及章节卡片相互印证，判定为选中 Episode 3 符合画面事实。",
+                     "文件名关键状态清晰合规：story_episode_selection_episode_3_selected_01.png 符合 lowercase_snake_case_01.png 规范，完整表达业务、页面与当前选中状态。",
+                     "事实边界严谨：仅描述可见的编号 1 至 5 区域卡片（含第 5 张部分显示）、30/30 与蓝色勾选标记，未过度推断蓝色勾选含义、奖励领取或未显示的后续区域。",
+                     "文件及标注对应一致：sample_id、source_image_sha256、proposed_name、description_zh、visible_facts 与 uncertain 均与截图内容一致。"
+                 ],
+    "issues":  [
+
+               ],
+    "suggested_changes":  ""
+}

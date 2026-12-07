@@ -1,0 +1,9 @@
+{
+  "sample_id": "fixture_0101",
+  "reviewer": "/root/review_0101",
+  "image_sha256": "a4d213bd510faccbe6fda201ae377fe4d74fae11d5650332a8bb2dd761418f0d",
+  "independent_observation": {
+    "page": "深层区域地图",
+    "facts": "中央问号节点蓝光，右侧火焰和天平节点带三角标记；战利品8、英雄6"
+  }
+}

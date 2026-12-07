@@ -1,0 +1,26 @@
+{
+  "sample_id": "fixture_0156",
+  "proposed_name": "dimensional_exploration_event_health_debuff_popup_01.png",
+  "description_zh": "维度探索中心区域的事件效果弹窗，显示所有英雄生命值降低30%。",
+  "visible_facts": [
+    "顶部标题显示“彗星神殿：中心区域”。",
+    "中央上方的弹窗文字显示“[所有英雄] 生命值降低30%”。",
+    "“30%”以红色显示。",
+    "背景为暗色的事件场景，底部可见事件叙事文字。",
+    "底部中央显示“点击关闭”。",
+    "左侧仍可见“英雄 4”和“战利品 4”面板。"
+  ],
+  "uncertain": [
+    "无法仅凭此单帧确定弹窗关闭后的页面变化。",
+    "无法确定该生命值变化是否已实际应用到具体英雄。"
+  ],
+  "confidence": 0.98,
+  "author_agent": "/root/batch_04_legacy_author_0156",
+  "revision_author_agent": "/root/batch_04_fmt_normalizer_0156",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-07T02:47:20Z",
+  "source_image_sha256": "d19d2b8b15f31f2f50b1e592290c90a976b5a7c86ee163d30cd265c4691efcea",
+  "previous_proposal_sha256": "dbf5624e667cff84ee63b33cd395b65e82522d665535422e89f8a6b977cd72ba",
+  "normalization_note": "Preserved original bytes untouched; normalized UTF-8 no-BOM LF+trailing-LF and required hash/schema fields for independent content re-review.",
+  "status": "待互审"
+}

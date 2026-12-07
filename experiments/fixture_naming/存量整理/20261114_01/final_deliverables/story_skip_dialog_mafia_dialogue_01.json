@@ -1,0 +1,24 @@
+{
+  "sample_id": "fixture_0366",
+  "batch_id": "batch_08",
+  "proposed_name": "story_skip_dialog_mafia_dialogue_01.png",
+  "final_assigned_name": "story_skip_dialog_mafia_dialogue_01.png",
+  "variant_adjusted": false,
+  "description_zh": "故事画面上显示跳过故事确认弹窗，背景可见实力派黑手党的对话。",
+  "visible_facts": [
+    "中央弹窗显示“确定要跳过故事吗？”，下方有“取消”和“确认”按钮。",
+    "背景上方对话栏显示“实力派黑手党”和“竟敢在我们老大的面前口出狂言。”",
+    "右上角可见“跳过”。"
+  ],
+  "uncertain": [
+    "所属活动、故事章节和前后画面无法从此图确认。",
+    "尚不能判断是否已选择弹窗按钮。"
+  ],
+  "confidence": 0.95,
+  "source_image_sha256": "38c4bee8e9b8cbc618146524371d55f137b1a873b4607b04e63d1bd1a2b5e1dd",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\story_push\\20261029-212459-418.png"
+  ],
+  "current_draft_path": "batches/batch_08/workers/fixture_0366/proposal.json",
+  "current_draft_sha256": "69fb9a420f3c82fd59e7a96b81bbd8573668cd3d3d679a30c895fd890229402d"
+}

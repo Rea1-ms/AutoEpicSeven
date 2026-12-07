@@ -1,0 +1,17 @@
+{
+  "sample_id": "fixture_0202",
+  "proposed_name": "dimensional_exploration_hero_upgrade_selected_visible_01.png",
+  "description_zh": "英雄升阶页面选中起源拉斯并显示其属性详情。",
+  "visible_facts": [
+    "标题显示“英雄升阶”。",
+    "右侧英雄列表中“起源拉斯”卡片以金色边框高亮。",
+    "左侧显示起源拉斯、Lv. Max/60、星级、装备图标和战斗力140,977等属性。",
+    "右下角显示可操作的“英雄升阶”按钮。",
+    "底部显示战利品4和英雄5。"
+  ],
+  "uncertain": [
+    "无法仅凭截图确认点击英雄升阶后是否会完成升阶。",
+    "左侧部分装备和图标的具体名称未显示。"
+  ],
+  "confidence": 0.99
+}

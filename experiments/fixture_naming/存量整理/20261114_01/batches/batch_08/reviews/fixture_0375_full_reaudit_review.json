@@ -1,0 +1,20 @@
+{
+  "fixture": "fixture_0375",
+  "reviewer": "/root/batch08_reaudit_0375",
+  "author": "/root/author_0375",
+  "previous_peer_reviewer": "/root/author_0374",
+  "reviewed_at_utc": "2026-11-16T19:13:18.782Z",
+  "image_file": "inputs/fixture_0375.png",
+  "image_sha256": "a9c5e8afbf42265afb0826f45d747d0a0caa0bd9235f044067858601a3ff3bf2",
+  "observation_file": "batches/batch_08/reviews/fixture_0375_full_reaudit_observation.json",
+  "observation_sha256": "95924bb29e77918bc913a2091df4d5f51b15c153717b1a0a5591a4adb2f877b2",
+  "proposal_file": "batches/batch_08/workers/fixture_0375/proposal_revision_02.json",
+  "proposal_sha256": "92fa8d55a3ae4f8ce8ef949fe5fee5166193e527956dd509724decee2b016552",
+  "copied_image_file": "batches/batch_08/workers/fixture_0375/revision_02/story_skip_dialog_mafia_dialogue_visible_01.png",
+  "copied_image_sha256": "a9c5e8afbf42265afb0826f45d747d0a0caa0bd9235f044067858601a3ff3bf2",
+  "annotation_file": "batches/batch_08/workers/fixture_0375/revision_02/story_skip_dialog_mafia_dialogue_visible_01.json",
+  "annotation_sha256": "92fa8d55a3ae4f8ce8ef949fe5fee5166193e527956dd509724decee2b016552",
+  "result": "accept",
+  "conclusion": "弹窗文字、按钮及背景对白与原图一致，故事确认以弹窗文字为依据；章节、前后情节与操作结果保留未知。原图与图片副本、修订稿与同名标注分别校验一致。",
+  "identity_note": "本代理不同于作者、修订者、原互审者及已有独立复核者。"
+}

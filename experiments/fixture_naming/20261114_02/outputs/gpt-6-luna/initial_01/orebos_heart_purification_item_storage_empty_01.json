@@ -1,0 +1,18 @@
+{
+  "sample_id": "sample_03",
+  "proposed_name": "orebos_heart_purification_item_storage_empty_01.png",
+  "description_zh": "欧勒毕斯之心净化页面显示等级 11，右侧保管箱有一本 S 级书状物品，其余格子为空，当前保管物品选择区未见选中物品。",
+  "visible_facts": [
+    "页面标题为欧勒毕斯之心",
+    "等级显示 11",
+    "保管箱第一格有一本标记 S 的物品，其余可见格为空",
+    "净化次数显示 9/40",
+    "底部净化按钮显示 310/10",
+    "保管按钮呈灰暗状态"
+  ],
+  "uncertain": [
+    "书状物品的具体名称无法确认",
+    "画面左上和右上部分文字被黑色遮挡"
+  ],
+  "confidence": 0.9
+}

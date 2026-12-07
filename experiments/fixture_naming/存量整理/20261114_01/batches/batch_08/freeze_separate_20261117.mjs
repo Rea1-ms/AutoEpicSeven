@@ -1,0 +1,7 @@
+import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';
+const root=path.resolve('experiments/fixture_naming/存量整理/20261114_01'),auditPath='batches/batch_08/pre_freeze_independent_check_20261117_v2.json';
+const read=p=>fs.readFileSync(path.join(root,p)),sha=b=>crypto.createHash('sha256').update(b).digest('hex'),auditBytes=read(auditPath),audit=JSON.parse(auditBytes);
+if(audit.issues.length||audit.samples.length!==50)throw Error('pre-freeze gaps');
+for(const e of audit.samples){for(const [p,h] of [[e.input_path,e.image_sha256],[e.proposal_path,e.proposal_sha256],[e.copy_image_path,e.copy_image_sha256],[e.annotation_path,e.annotation_sha256],...e.accepted_reviews.map(r=>[r.path,r.sha256])])if(sha(read(p))!==h)throw Error(`changed ${p}`);}
+const record={frozen_at_utc:new Date().toISOString(),purpose:'仅冻结提案、同名图片标注与证据，供批末抽查，不代表最终验收',audit:{path:auditPath,sha256:sha(auditBytes)},report:audit.report,mechanical_0361:audit.mechanical_0361,samples:audit.samples,limitations:['0361 规范复核绑定原观察而非规范观察，相关独立机械复验证据与限制保留。','0375 原同名标注存在旧换行格式，使用 revision_01 目录中规范的同名图片和标注，旧文件保留。','五份标注只包含六项共同内容字段，额外作者和版本信息存于提案与证据记录；字段对应已验证。','暂定序号仍待最终统一分配；仅凭本冻结不能宣称最终验收。']};
+const dest=path.join(root,'batches/batch_08/freeze_separate_20261117.json');fs.writeFileSync(dest,JSON.stringify(record,null,2)+'\n',{flag:'wx'});const bytes=fs.readFileSync(dest);if(JSON.parse(bytes).samples.length!==50)throw Error('readback failed');console.log(JSON.stringify({path:dest,sha256:sha(bytes),frozen_at_utc:record.frozen_at_utc},null,2));

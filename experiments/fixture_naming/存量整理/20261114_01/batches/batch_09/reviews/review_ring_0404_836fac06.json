@@ -1,0 +1,28 @@
+{
+    "sample_id":  "fixture_0404",
+    "reviewer_agent":  "/root/ring_rev_0404_836fac06",
+    "reviewer":  "/root/ring_rev_0404_836fac06",
+    "conversation_id":  "836fac06-c645-4104-96db-0d89941b50c5",
+    "recorder":  "/root",
+    "recorded_at_utc":  "2026-12-05T15:21:48Z",
+    "observation_path":  "observation_ring_0404_836fac06.json",
+    "observation_sha256":  "7768737e9548bef164cea4a1b0446ad9391ebe6447aa9b103f405cbf6135350e",
+    "observation_confirmed":  true,
+    "reviewed_file":  "revision_01.json",
+    "reviewed_proposal_sha256":  "42748613a6c3381c2521f67669b1d1085a12a9843f6dd69cf74a3e8573640156",
+    "proposal_sha256":  "42748613a6c3381c2521f67669b1d1085a12a9843f6dd69cf74a3e8573640156",
+    "source_image_sha256":  "85ce1cd253defaa16fd82283f8f6231acbb5acbbe535d167a0c83f91d97a8d45",
+    "verdict":  "accept",
+    "decision":  "accept",
+    "findings":  [
+                     "已核对保存的盲评观测文件 observation_ring_0404_836fac06.json，observation、visible_facts、uncertain 与本人 Phase 1 输出逐字一致。",
+                     "业务与页面准确：proposed_name（game_lobby_red_ring_dark_sphere_01.png）及 description_zh 准确界定为游戏主大厅界面，与画面一致。",
+                     "文件名关键状态合规：采用 lowercase_snake_case_01.png 规范，以 red_ring_dark_sphere 准确概括该主大厅非酒馆背景的核心视觉特征。",
+                     "事实边界严谨：修订版已去除无法确认的 black_hole 推断命名，description_zh、visible_facts 与 uncertain 均基于可见文字与元素，无幻觉或过度推断。",
+                     "文件及标注对应一致：sample_id、source_image_sha256 与观测记录及截图一致，各字段与 proposed_name 高度对应。"
+                 ],
+    "issues":  [
+
+               ],
+    "suggested_changes":  ""
+}

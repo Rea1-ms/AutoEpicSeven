@@ -1,0 +1,11 @@
+{
+  "sample_id": "fixture_0248",
+  "reviewer_agent": "/root/author_0247",
+  "source_sha256": "3f975b2d76778d4e19e409543a0cf4349ab43c595ba9e832bc1a78251937ec13",
+  "reviewed_revision_sha256": "9a2125065b150bc0b17eb408d7ce9773ea33b4f0a7c2120ce895e010888f1326",
+  "previous_review_path": "batches/batch_05/reviews/review_root_author_0247_fixture_0248.json",
+  "previous_review_sha256": "b81eeafa2f756f9160506c10b5cdef779517268ea5c5b1f04961ae7881b31e4b",
+  "decision": "accept",
+  "issue_closure": "已对照图片核实右侧候选区域蓝色边框，名称和可见事实均已补充；原问题关闭。",
+  "status": "内容复核通过，待批次验收"
+}

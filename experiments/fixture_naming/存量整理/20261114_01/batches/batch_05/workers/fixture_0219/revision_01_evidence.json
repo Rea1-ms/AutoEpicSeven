@@ -1,0 +1,13 @@
+{
+  "sample_id": "fixture_0219",
+  "revision_author_agent": "/root/author_0219",
+  "previous_path": "batches/batch_05/workers/fixture_0219/proposal.json",
+  "previous_sha256": "f204eadc2966006d6008f9ae477aed13163975eaf688510511c63563106da0b3",
+  "revision_path": "batches/batch_05/workers/fixture_0219/revision_01.json",
+  "revision_sha256": "76ef0c560bc759ec40e47ad416b5a5f0349fbb8276620117be5952b5e505bc8c",
+  "image_sha256": "960b980ee0b84bf21eb0a1e6fe423eb35212511dd5971e295647e7585a2f1f1d",
+  "review_path": "batches/batch_05/reviews/review_root_author_0218_fixture_0219.json",
+  "review_sha256": "4879babc94de08a47da598754db6f69d10e278ec7f0380bf89d52bfca84ba96c",
+  "change": "移除未在画面确认的英文姓名拼写，以白发和射手图标描述角色，保留招募完毕状态。",
+  "status": "待原复核者复核"
+}

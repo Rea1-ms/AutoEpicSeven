@@ -1,0 +1,18 @@
+{
+  "fixture": "fixture_0368",
+  "reviewer": "/root/batch08_reaudit_0368_independent",
+  "author": "/root/author_0368",
+  "reviewed_at_utc": "2026-11-16T18:43:11.965Z",
+  "image_sha256": "1003935e227006dc2bf81dcd0b5e5a8a759f8912c32ae8db5ffb832f54faaf67",
+  "observation_file": "fixture_0368_full_reaudit_independent_observation.json",
+  "observation_sha256": "cb3503217aaf9ad232b01bf6e56999345dad0b54a0f1379b39270cddff29acd4",
+  "issue_file": "fixture_0368_full_reaudit_independent_review.json",
+  "issue_sha256": "bedfa1f081b5de41590758f5c529c6c9bb136ab9f0f985d9a1744e7d079e2297",
+  "proposal_file": "batches/batch_08/workers/fixture_0368/proposal_revision_01.json",
+  "proposal_sha256": "ba65325e3988ced1af2ec7df3582128b26239663de567a3b327e4fca258b1a3a",
+  "copied_image_sha256": "1003935e227006dc2bf81dcd0b5e5a8a759f8912c32ae8db5ffb832f54faaf67",
+  "annotation_sha256": "ba65325e3988ced1af2ec7df3582128b26239663de567a3b327e4fca258b1a3a",
+  "result": "accept",
+  "conclusion": "修订后的角色名莱萝及名称拼写与读稿前观察和放大图相符，其余可见描述及事实边界无新增问题。同名图片和原图、标注和修订稿的哈希分别一致。",
+  "note": "由提出独立复核问题的复核者验证，不代替原互审者的修订复核。"
+}

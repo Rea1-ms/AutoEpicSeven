@@ -1,0 +1,13 @@
+{
+  "sample_id": "fixture_0225",
+  "reviewer_agent": "/root/author_0229",
+  "author_agent": "/root/author_0225",
+  "source_sha256": "ad9d1e93b533db4556a2441d58f599b7794d38e7d670d7bc37be3fb7dd119f33",
+  "reviewed_proposal_sha256": "ebcf2964b3bd24b81a13b355ba9b21aa2fc6b1c29abb6c4b941192696c7a88d8",
+  "independent_observation_path": "batches/batch_05/reviews/observation_root_author_0229_fixture_0225.json",
+  "independent_observation_sha256": "a0047f16fbef868bef910379a27a55f16a6a1393b4c47bf7de1368918a921c40",
+  "decision": "accept",
+  "issues": [],
+  "comparison": "商品、古代钥匙购买完毕、折扣和价格均与画面一致；未推断购买时间。",
+  "review_scope": "当前稿内容互审，非批次最终验收"
+}

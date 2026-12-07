@@ -1,0 +1,18 @@
+{
+  "sample_id": "fixture_0110",
+  "reviewer_agent": "/root/review_0106",
+  "reviewed_proposal_path": "batches/batch_03/workers/fixture_0110/proposal.json",
+  "reviewed_proposal_sha256": "9f804a620d0296764e2ea055ffc2155aa7457cebd21da35611dfc9bc2cbdac70",
+  "source_sha256": "cd6371c93b502821d905270032b146a6ae5eba7036b408bcf06b869701ecba05",
+  "source_sha256_matches_proposal": true,
+  "independent_observation_path": "batches/batch_03/reviews/review_0106_0110_root_review_0106/independent_observations.json",
+  "observation": "彗星神殿：深层区域祭坛选项；献上光明、接纳黑暗、维持封印三项；前两项均显示1名随机英雄生命值降低99%，分别获得霜月圣杯、黑暗月蚀碎片。",
+  "issues": [
+    "前两项具体物品名在画面可辨，原稿却列为无法确认，应对照原图补充；可见为霜月圣杯及黑暗月蚀碎片。"
+  ],
+  "decision": "revise",
+  "proposal_format_valid": true,
+  "reviewer_independence": "未参与该图作者稿或修订",
+  "process_deviation": "本组五张首稿由同一作者完成，未组成五位作者循环互审；本次为非作者逐图复核。",
+  "scope": "逐图内容互审；尚非批次最终验收"
+}

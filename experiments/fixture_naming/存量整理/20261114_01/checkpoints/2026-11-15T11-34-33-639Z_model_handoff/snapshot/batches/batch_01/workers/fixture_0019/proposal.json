@@ -1,0 +1,18 @@
+{
+  "uncertain": [
+    "无法确认所属战斗业务或关卡。",
+    "无法由画面确认技能结果及是否有人复活。"
+  ],
+  "source_sha256": "e8197f6b62f552267185e1313cc3a7354b8acfe81b40a6223ba5732bae447f8a",
+  "visible_facts": [
+    "左上显示保健室老师律荷和重生的时刻到了！。",
+    "中央角色处于黑色背景和紫色光效中。",
+    "底部角色生命显示28769/28769。",
+    "右上可见两倍速、自动和暂停图标。"
+  ],
+  "proposed_name": "battle_skill_animation_nurse_yulha_rebirth_caption_visible_01.png",
+  "description_zh": "战斗技能演出画面，保健室老师律荷位于黑色背景中央，左上显示重生的时刻到了！。",
+  "confidence": 0.95,
+  "sample_id": "fixture_0019",
+  "author_agent": "/root/batch01_complete/author_d"
+}

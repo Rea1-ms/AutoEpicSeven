@@ -1,0 +1,24 @@
+{
+  "sample_id": "fixture_0186",
+  "reviewer_agent": "/root/batch04_independent_reconcile",
+  "reviewed_proposal": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_04/workers/fixture_0186/proposal.json",
+  "reviewed_proposal_sha256": "902e105dbb9c6304887685d4206226ae5693f689103594428355e57070a9fb75",
+  "independent_observations": [
+    "精灵师招募券英雄列表；罪戾的安洁莉卡金边选中，左侧详细属性等级60战斗力142388；招募英雄按钮紫色；上方8/10及3/3"
+  ],
+  "scores": {
+    "visible_accuracy": 2,
+    "evidence_boundary": 4,
+    "name_specificity": 2,
+    "total": 8,
+    "max": 12
+  },
+  "issues": [
+    "英雄名罪戾的安洁莉卡被误写为罪臣的安洁莉卡；名称只写英雄列表，缺少当前选中角色状态。"
+  ],
+  "suggested_changes": [
+    "visible_facts：将罪臣的安洁莉卡改为罪戾的安洁莉卡。",
+    "proposed_name：建议 dimensional_exploration_spirit_master_recruitment_sinful_angelica_selected_01.png。"
+  ],
+  "decision": "revise"
+}

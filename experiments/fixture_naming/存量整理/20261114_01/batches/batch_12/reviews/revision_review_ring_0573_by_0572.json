@@ -1,0 +1,27 @@
+{
+  "sample_id": "fixture_0573",
+  "reviewer_agent": "/root/batch_12_wf_author_0572",
+  "reviewer": "/root/batch_12_wf_author_0572",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T06:11:45Z",
+  "observation_path": "observation_ring_0573_by_0572.json",
+  "observation_sha256": "6905e121df2301f84d1b4d2a6edc23a7d2aa26f60f5f881168dab634dcf72127",
+  "observation_confirmed": true,
+  "previous_review_path": "review_ring_0573_by_0572.json",
+  "previous_review_sha256": "5b77c022878def3ccbe5acd5611c516e52ab18f830449586d956e5821ac9c6f0",
+  "reviewed_file": "revision_01.json",
+  "reviewed_revision_sha256": "10feecbeecb01cda3760eb533c171991f86eb3f009a61c92f8159a895dff7abc",
+  "proposal_sha256": "10feecbeecb01cda3760eb533c171991f86eb3f009a61c92f8159a895dff7abc",
+  "source_image_sha256": "078603683eff8cc9a3b606bcaca3f72c8c862cbc4082556aced1add16a12eb83",
+  "verdict": "accept",
+  "decision": "accept",
+  "issue_closed": true,
+  "issue_status": "closed",
+  "findings": [
+    "已核对 revision_01.json：proposed_name 已修改为 brawl_prep_lv7_hero_card_plus_01.png，去除了推断性事件词 added 及对弹出提示横幅的假设，客观反映了业务（brawl）、页面（prep）及单帧关键可见状态（lv7、hero_card_plus）。",
+    "description_zh、visible_facts 与 uncertain 均已同步修正为严格基于单帧可见事实的客观表述，未再出现“弹出提示横幅”或推断触发来源的问题。",
+    "文件标识与哈希对应一致（sample_id=fixture_0573，source_image_sha256 与盲观察记录一致），此前互审提出的所有问题均已闭环解决。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

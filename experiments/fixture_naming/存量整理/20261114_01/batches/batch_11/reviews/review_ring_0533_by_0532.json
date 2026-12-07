@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0533",
+  "reviewer_agent": "/root/batch_11_wf_author_0532",
+  "reviewer": "/root/batch_11_wf_author_0532",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T04:43:52Z",
+  "observation_path": "observation_ring_0533_by_0532.json",
+  "observation_sha256": "d28589a52a1481fa9dcc492ea1901e6ee79ce4e3ef1fbd10fba09322fb85f14e",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "d25358a34cf7d63633c79867b2bed3e80befc81ad077cdb9f76ba82c8605f98a",
+  "proposal_sha256": "d25358a34cf7d63633c79867b2bed3e80befc81ad077cdb9f76ba82c8605f98a",
+  "source_image_sha256": "b91b040fe915f8566f4a1bfa1353529983acbbf995501edb898d06bd33a5a6e9",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对保存的盲评观察文件 observation_ring_0533_by_0532.json，其 observation、visible_facts、uncertain 与第一阶段盲评结果完全逐字一致。",
+    "业务与页面：proposed_name 中的 heart_of_orbis_main 准确对应页面标题“欧勒毕斯之心”及主界面，与中文描述一致。",
+    "文件名关键状态：purify_ready_storage_3_of_5_01.png 格式合规（小写英文、数字、下划线及 _01.png 结尾），准确提炼了左下角“270/10 净化”绿色高亮且中央圆盘为空、右侧保管箱已占 3/5 格的核心单帧状态。",
+    "事实边界：description_zh 与 visible_facts 严格限定在单帧可见元素内，未臆断道具名称或点击后交互结果，三处黑色矩形遮挡、未标注道具/资源名称及后续界面变化均妥善归入 uncertain。",
+    "文件及标注对应：sample_id（fixture_0533）与 source_image_sha256（b91b040fe915f8566f4a1bfa1353529983acbbf995501edb898d06bd33a5a6e9）均与盲评图像一致，各项标注字段与画面细节高度吻合。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

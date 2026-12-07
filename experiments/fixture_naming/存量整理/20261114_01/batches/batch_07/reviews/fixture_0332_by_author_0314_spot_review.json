@@ -1,0 +1,17 @@
+{
+  "sample_id": "fixture_0332",
+  "reviewer": "/root/author_0314",
+  "image_sha256": "c90ae185c6f511cc6e6b04d3b590d27f7ba4df95b00538482f96874d40bdd084",
+  "observation_file": "fixture_0332_by_author_0314_spot_observation.json",
+  "observation_sha256": "64f5dedcbeba0e70f8bdb780b4cb87c82098c2690f908975e332066a931f793a",
+  "freeze_file": "freeze_separate_20261116.json",
+  "freeze_sha256": "9592443a7cb21d4414f1cd22c9f03980e3ba44a9c8ac4866bbffe1b408a3f39d",
+  "proposal_file": "../workers/fixture_0332/proposal.json",
+  "proposal_sha256": "fe68df8695e6783ac7d12cc3ea48ac4f65774df195b023b761cbd89a57793c4f",
+  "verdict": "pass",
+  "findings": [
+    "页面、商品、价格及数量与图片一致，文件名标明商品和余额状态。",
+    "名称、稳定编号、图片校验值与冻结清单对应；未发现将购买结果作为事实。"
+  ],
+  "status": "spot_check_pass"
+}

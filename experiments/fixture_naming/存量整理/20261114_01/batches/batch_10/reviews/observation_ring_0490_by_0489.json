@@ -1,0 +1,22 @@
+{
+  "sample_id": "fixture_0490",
+  "observer": "/root/batch_10_wf_author_0489",
+  "reviewer_agent": "/root/batch_10_wf_author_0489",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-05T16:49:44Z",
+  "image_sha256": "fccde962e3c25fc7f705d3674c68bf2ecdfc43b72febb72896faa1617deab59e",
+  "source_image_sha256": "fccde962e3c25fc7f705d3674c68bf2ecdfc43b72febb72896faa1617deab59e",
+  "observation": "纯黑背景中央弹出带有金色细边框的“更新补丁”确认弹窗，正文中以英文提示“There is a new version, the size of reource is 79.29M, are you sure to update?”，弹窗底部中央仅有一个蓝色“OK”按钮，无取消或关闭按钮。",
+  "visible_facts": [
+    "整体背景为纯黑色，未显示其他游戏底层界面元素",
+    "画面中央为一个带金色细圆角边框的弹窗",
+    "弹窗顶部白色大字标题为“更新补丁”，下方有一条带三个菱形装饰的金色水平分隔线",
+    "弹窗正文为棕褐色英文文本：“There is a new version, the size of reource is 79.29M, are you sure to update?”（原文拼写为reource）",
+    "弹窗底部中央仅有一个蓝色发光矩形按钮，按钮文字为白色“OK”",
+    "弹窗上未见“取消”按钮、关闭按钮或下载进度条"
+  ],
+  "uncertain": [
+    "背景为纯黑色，无法确认该弹窗出现前所处的具体界面或登录阶段",
+    "无法从单帧画面得知新补丁的具体版本号以及点击“OK”后的下载状态"
+  ]
+}

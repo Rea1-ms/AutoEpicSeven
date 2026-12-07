@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0016",
+  "reviewer_agent": "/root/spot_batch_01_0016_04_r2",
+  "reviewer": "/root/spot_batch_01_0016_04_r2",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T23:38:26Z",
+  "observation_path": "observation_spot_0016_04_r2.json",
+  "observation_sha256": "0fc14fff218bc4188dd676b6447ff2a0110a6847b99b6d133c8ae2407d2a8d05",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_02.json",
+  "reviewed_proposal_sha256": "d948e638525f8b5e4b82a7d717400b69d3b691b1f6c6a219d5ea91712bfbda00",
+  "proposal_sha256": "d948e638525f8b5e4b82a7d717400b69d3b691b1f6c6a219d5ea91712bfbda00",
+  "source_image_sha256": "4b900cb4e05363e1dd29e19c1ea342455dbb4fdbecf9cf40c2bfad364436f104",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对 observation_spot_0016_04_r2.json，内容与 Phase 1 盲看观察结果逐字一致（observation_confirmed=true）。",
+    "业务与页面：proposed_name（arena_team_npc_quick_battle_one_remaining_01.png）与 description_zh 准确对应“竞技场 NPC 对战队伍配置页（快速对战）”这一业务与页面形态。",
+    "文件名关键状态：文件名准确体现竞技场（arena）、队伍配置（team）、NPC对战（npc）、快速对战（quick_battle）及剩余次数为1（one_remaining，对应“本日快速对战剩余次数 1/10”）；当前旗帜 0/5 与按钮 1/0 也已在 description_zh 与 visible_facts 中完整记录。",
+    "事实边界：description_zh、visible_facts 与 uncertain 均严格基于画面可见内容（竞技场2队高亮、战斗力 627,552、NPC对战奖励 10、连胜提示、快速对战 1/10、旗帜 0/5 与按钮 1/0、英雄列表），对点击后能否开战及黑色遮挡区域保持克制，无越界推测。",
+    "文件及标注对应：sample_id（fixture_0016）及 source_image_sha256（4b900cb4e05363e1dd29e19c1ea342455dbb4fdbecf9cf40c2bfad364436f104）与盲看记录完全一致，各字段自洽。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

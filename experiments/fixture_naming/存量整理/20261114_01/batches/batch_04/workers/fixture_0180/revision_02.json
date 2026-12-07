@@ -1,0 +1,26 @@
+{
+  "sample_id": "fixture_0180",
+  "proposed_name": "dimensional_exploration_map_central_area_rest_node_01.png",
+  "description_zh": "彗星神殿中心区域的地图界面，当前选中休整火焰节点并显示进入按钮。",
+  "visible_facts": [
+    "顶部标题显示“彗星神殿：中心区域”。",
+    "地图中央可见多条虚线路径及问号、交叉剑和火焰节点。",
+    "左侧火焰节点带蓝白高亮和向下指示箭头，右侧说明为“休整”。",
+    "右侧下方显示紫色“进入”按钮。",
+    "底部显示可见数字4、战利品4和英雄4。",
+    "顶部资源栏显示2、23、208、3/3和13/16等计数。"
+  ],
+  "uncertain": [
+    "无法仅凭单帧确定点击“进入”后的具体休整效果。",
+    "无法确定顶部各图标计数的具体资源名称。"
+  ],
+  "confidence": 0.97,
+  "author_agent": "/root",
+  "revision_author_agent": "/root/batch_04_fmt_normalizer_0180",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-07T02:47:21Z",
+  "source_image_sha256": "171c7c1152b5e746c007602b15e43b554f4d976aff0a6fc2852c8cda88dc769c",
+  "previous_proposal_sha256": "293c91377d5ed8552fbb20cb66ea82f75a4d1f07388efc32b66afbd68d5ba91f",
+  "normalization_note": "Preserved original bytes untouched; normalized UTF-8 no-BOM LF+trailing-LF and required hash/schema fields for independent content re-review.",
+  "status": "待互审"
+}

@@ -1,0 +1,11 @@
+{
+  "sample_id": "fixture_0139",
+  "reviewer_agent": "/root/author_0138",
+  "source_sha256": "c8e2e3aca1f390c2294e679dcdc337f080cdf3b82598e9fcdccefa42e84296d1",
+  "reviewed_proposal_sha256": "35983b050a96d7dde1bbad47b8ac2dc983db5fd607f5d753f6422f394afd4ae0",
+  "independent_observation_path": "batches/batch_03/reviews/observation_root_author_0138_fixture_0139.json",
+  "independent_observation_sha256": "280e264796522a42fd65736d69eb5231cb9853f96c5c3e2157d0986abb9ad313",
+  "decision": "accept",
+  "issues": [],
+  "comparison": "页面、问号节点蓝光、宝箱标记及数量与独立观察一致，名称和描述可接受。"
+}

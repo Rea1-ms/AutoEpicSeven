@@ -1,0 +1,16 @@
+{
+  "sample_id": "fixture_0175",
+  "proposed_name": "dimensional_exploration_outer_area_map_combat_route_01.png",
+  "description_zh": "彗星神殿外围区域的探索地图，当前位于战斗节点路径",
+  "visible_facts": [
+    "左上角标题为“彗星神殿：外围区域”",
+    "地图显示多条节点连线，中央和右侧可见战斗图标，部分节点以问号或其他图标表示",
+    "中央战斗节点呈蓝色高亮，表示当前选中位置",
+    "左下显示地图层数5、战利品3、英雄4，顶部显示3/3和12/18等计数"
+  ],
+  "uncertain": [
+    "无法仅凭单帧确定高亮战斗节点是否已完成",
+    "无法确认各问号节点的具体事件内容"
+  ],
+  "confidence": 0.97
+}

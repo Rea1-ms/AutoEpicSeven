@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0481",
+  "reviewer_agent": "/root/spot_batch_10_0481_07",
+  "reviewer": "/root/spot_batch_10_0481_07",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-05T16:53:37Z",
+  "observation_path": "observation_spot_0481_07.json",
+  "observation_sha256": "5e34b42422b86dca376aca53bbb9c6eb0f64b5e9915f1372a007d7f48a8e536d",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "22d13f12ee0f439a51bc9330a9f38b4200d9cd1fbab38f2762419690cfde37c2",
+  "proposal_sha256": "22d13f12ee0f439a51bc9330a9f38b4200d9cd1fbab38f2762419690cfde37c2",
+  "source_image_sha256": "35c5c7bd104ea61e879cc428d54304ac6b42a2a29c74cf8480484aa8b2f36041",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "盲测观察文件 observation_spot_0481_07.json 中的 observation、visible_facts、uncertain 与 Phase 1 盲测记录逐字一致。",
+    "【业务与页面】proposed_name（guild_member_shop_right_section_partial_sold_out_01.png）及 description_zh 准确归属「骑士团活动」弹窗下的「团员商店」页签。",
+    "【文件名关键状态】文件名准确提炼了两个核心可视状态：横向商品列表处于右侧区段（right_section）以及页面中同时存在可购商品与已售罄冷却商品（partial_sold_out）。",
+    "【事实边界】description_zh 与 visible_facts 中列出的全部7个完整商品名称、剩余/限购次数、周期文案、价格、冷却天数（28天后可购买、1天后可购买）及右上角三种货币数值（275、825、69,327）均与原图完全一致；对左侧裁切卡片、未标明文字的货币名称、模糊背景及屏外商品均如实归入 uncertain，未越界臆断。",
+    "【文件及标注对应】sample_id（fixture_0481）与 source_image_sha256（35c5c7bd104ea61e879cc428d54304ac6b42a2a29c74cf8480484aa8b2f36041）均与抽检观察文件完全匹配，文件名、中文描述与事实清单前后一致。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

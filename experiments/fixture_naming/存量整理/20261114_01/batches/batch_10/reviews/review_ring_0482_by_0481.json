@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0482",
+  "reviewer_agent": "/root/batch_10_wf_author_0481",
+  "reviewer": "/root/batch_10_wf_author_0481",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-05T16:36:14Z",
+  "observation_path": "observation_ring_0482_by_0481.json",
+  "observation_sha256": "dd80e1454978f3d7cff21cae9caaaff13b5b7143301584fbd9893c6be5f45dac",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "f6477ff54eb1ecf8fba48be355274bc37f2bb5684783d9a8974c5afc4337423f",
+  "proposal_sha256": "f6477ff54eb1ecf8fba48be355274bc37f2bb5684783d9a8974c5afc4337423f",
+  "source_image_sha256": "0aa33e72396d6b6611d6169e2b35841d66c56c71aa1a7db1b081941c0fda29bb",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对 observation_ring_0482_by_0481.json，其中 observation、visible_facts 与 uncertain 与 Phase 1 盲看记录逐字一致，且 source_image_sha256（0aa33e72396d6b6611d6169e2b35841d66c56c71aa1a7db1b081941c0fda29bb）与 proposal.json 一致。",
+    "业务与页面：proposed_name 中的 guild_member_shop 及中文描述准确对应“骑士团活动”弹窗内当前选中的“团员商店”页签。",
+    "文件名关键状态：guild_member_shop_items_available_01.png 符合 lowercase_snake_case_01.png 规范，items_available 准确概括了画面中8张完整可见商品均有剩余购买次数且显示绿色价格按钮的可见状态。",
+    "事实边界：visible_facts 中三组货币数值（275、335、69,417）及两行共8个完整商品的名称、剩余次数、限购周期与价格均与单帧画面完全一致，无臆测点击、支付、领取或滚动行为；被裁切的第5列商品、未标文字的货币名称、未显示区域及遮罩背景均妥善归入 uncertain。",
+    "文件及标注对应：sample_id（fixture_0482）、source_image_sha256、proposed_name 与各项标注内容彼此对应一致。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

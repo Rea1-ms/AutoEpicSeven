@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0392",
+  "reviewer_agent": "/root/batch_08_remed_rev_0392",
+  "reviewer": "/root/batch_08_remed_rev_0392",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T12:55:14Z",
+  "observation_path": "observation_remed_0392.json",
+  "observation_sha256": "dce3a5c657468bf360aabd0a9d846187737c47b27657c58d1e873b5959943bca",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "76d0720c4c1d2e72eeb11881727b4d50b324d15972be102d5fc5557b03223d47",
+  "proposal_sha256": "76d0720c4c1d2e72eeb11881727b4d50b324d15972be102d5fc5557b03223d47",
+  "source_image_sha256": "9a876c1ff0268007b16f6ed0ea09c2e3691f1e7d8faf7ac8d275ef6ccf9e1fe3",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "盲观察核对一致：observation_remed_0392.json 中的 observation、visible_facts、uncertain 与 Phase 1 盲观察结果逐字一致，source_image_sha256（9a876c1ff0268007b16f6ed0ea09c2e3691f1e7d8faf7ac8d275ef6ccf9e1fe3）与 proposal.json 完全匹配。",
+    "业务与页面：准确识别为战斗进行中页面（battle）及 Boss 战场景（盗贼团首领、Lv.99、1/1），未臆断具体玩法/关卡来源。",
+    "文件名关键状态：proposed_name（battle_bandit_leader_lv99_four_heroes_01.png）覆盖了页面类型、Boss 名称、等级与我方 4 人编队状态，语义清晰且均为可见事实（four_heroes 虽略常规但准确无误）。",
+    "事实边界：description_zh、visible_facts 与 uncertain 严格基于画面可见内容，未编造角色名、关卡名、自动战斗开关结论或状态图标具体效果，事实边界把控良好。",
+    "文件及标注对应：sample_id（fixture_0392）、source_image_sha256、文件名、中文描述及可见/不确定项前后一致，与图片内容完全对应。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

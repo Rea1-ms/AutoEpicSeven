@@ -1,0 +1,26 @@
+{
+  "sample_id": "fixture_0311",
+  "batch_id": "batch_07",
+  "proposed_name": "orbis_guide_three_sisters_diary_milestone_chests_dot_daily_tasks_checked_01.png",
+  "final_assigned_name": "orbis_guide_three_sisters_diary_milestone_chests_dot_daily_tasks_checked_01.png",
+  "variant_adjusted": false,
+  "description_zh": "欧勒毕斯指南的三姐妹日记页面，顶部进度为160且10/20/30/50/80/100处6个里程碑宝箱均带橙点，下方可见的每日圣约召唤及使用行动力Ⅱ/Ⅲ任务进度已满且右侧灰色按钮均显示勾号。",
+  "visible_facts": [
+    "左侧面板标题为“欧勒毕斯指南”，当前选中“三姐妹日记”页签，图标左上角带橙点，下方显示“1小时”。",
+    "右侧顶部圆环显示点数160，进度条0至100全绿，10、20、30、50、80、100刻度上方共6个里程碑宝箱均带有橙点。",
+    "下方列表可见“【每日】圣约召唤”进度1/1（奖励图标标注15），右侧灰色按钮显示勾号。",
+    "可见“【每日】使用行动力Ⅱ”进度100/100与“【每日】使用行动力Ⅲ”进度150/150（奖励图标均标注20），两行右侧灰色按钮均显示勾号。",
+    "列表最上方露出一行被裁切的任务，进度为5/5，奖励图标标注30，右侧仅露出灰色按钮底部。"
+  ],
+  "uncertain": [
+    "列表顶部被裁切任务的完整名称及其右侧按钮图标无法从单帧确认。",
+    "无法从单帧确认未滚入视野的其余任务状态、宝箱内具体奖励内容、服务器及采集时间。"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "fb42dc3fe27da8709430b98e88fec6adbd9a6547224a6ced2e02a4628cdcea32",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\mission_reward\\20261017-004601-643.png"
+  ],
+  "current_draft_path": "batches/batch_07/workers/fixture_0311/revision_01.json",
+  "current_draft_sha256": "d1940bc0d4b28f6fad6f4b59e69a7943bc8a57214678edbd5314e8e0c532c469"
+}

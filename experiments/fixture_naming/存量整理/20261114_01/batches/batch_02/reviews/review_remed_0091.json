@@ -1,0 +1,31 @@
+{
+  "sample_id": "fixture_0091",
+  "reviewer_agent": "/root/batch_02_remed_rev_0091",
+  "reviewer": "/root/batch_02_remed_rev_0091",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T02:07:16Z",
+  "observation_path": "observation_remed_0091.json",
+  "observation_sha256": "d7a00a0cb2b33aad446e7ce1eba630cbe745b591b49dc47e659353c0a5f411d9",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_02.json",
+  "reviewed_proposal_sha256": "6e39f0c975b2f5581cd6c5a35e10b7c3576e5fe57eba6655f9cd70a05366e4ce",
+  "proposal_sha256": "6e39f0c975b2f5581cd6c5a35e10b7c3576e5fe57eba6655f9cd70a05366e4ce",
+  "source_image_sha256": "df1e77324b87001c3dbe9ac58f5f76bbe5993c14d94cbbb1050ee855847076be",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "已核对 observation_remed_0091.json，与 Phase 1 盲测记录的 observation、visible_facts、uncertain 逐字一致，且 source_image_sha256 与 revision_02.json 完全一致（df1e77324b87001c3dbe9ac58f5f76bbe5993c14d94cbbb1050ee855847076be）。",
+    "[业务与页面] 页面核心标题“招募英雄”与未选中状态（“无选择的英雄。”）判断准确，但文件名中的业务前缀 dimensional_exploration 在静态截图中无任何文字依据。",
+    "[文件名关键状态] hero_recruitment_list_no_selection 能准确表达当前页面的核心状态（招募英雄列表、未选择任何英雄），但尾部序号 _04 缺乏状态语义说明。",
+    "[事实边界] description_zh 写“三名可选英雄卡片”存在一定推断（图中底部显示“英雄 3”，且“智武”绿色血条明显未满，不能仅凭画面断定为待招募候选而非已拥有列表）；uncertain 仅写了无关的未来行为“无法确认会选择哪名英雄”，未如实记录玩法归属与英雄列表性质等真实不确定项。",
+    "[文件及标注对应] sample_id 与图片哈希对应正确，但 proposed_name 中的 dimensional_exploration 与 _04 在 description_zh 和 visible_facts 中均无对应依据；visible_facts 将位于左侧面板旁（画面中偏左）的英雄卡片笼统写作“右侧”，方位表述不够准确。"
+  ],
+  "issues": [
+    "[业务与页面 / 事实边界] proposed_name 包含未经画面文字证实的玩法前缀 dimensional_exploration，且未在 description_zh 或 uncertain 中说明依据或不确定性，同时 confidence 设为 0.95 偏高。",
+    "[文件名关键状态 / 文件及标注对应] proposed_name 末尾的 _04 在标注中无任何对应说明，且与画面状态无直接关联。",
+    "[事实边界] description_zh 中“三名可选英雄卡片”超出纯视觉事实边界（图中“智武”绿条未满、底部显示“英雄 3”，无法仅凭静态画面确认是待招募候选还是已持有英雄）。",
+    "[事实边界] uncertain 字段“无法确认会选择哪名英雄”并非静态截图的客观不确定项，反而遗漏了玩法模块归属、顶部/底部数值含义、英雄列表性质等真正的不确定项。",
+    "[文件及标注对应] visible_facts 中“右侧可见……”方位表述易产生歧义（卡片在左侧面板右侧、画面中偏左位置，画面右侧实际为空白暗色背景），且左侧文本实际为“无选择的英雄。”（含句号）。"
+  ],
+  "suggested_changes": "1. 若无外部确凿模块规范支撑，移除 proposed_name 中未经画面证实的 dimensional_exploration_ 前缀（改用中性/可见语义前缀，如 hero_recruitment_list_no_selection.png），或明确说明前缀来源并在 uncertain 中标注“画面未以文字显示具体玩法名称”；同时去除无语义的 _04 后缀或说明其编号依据。\n2. 将 description_zh 调整为更贴合可见事实的表述，例如：“招募英雄页面左侧面板显示‘无选择的英雄。’，中间纵向展示 3 张英雄卡片（罪戾的安洁莉卡、午时戏水芙兰、智武），当前未选中任何英雄且右侧无操作按钮。”\n3. 修正 visible_facts：将卡片位置改为“左侧信息面板右侧（画面中偏左）”，补全“无选择的英雄。”句号，并可补充可见的绿色血条状态（智武未满）、橙色“+15”标记及顶部/底部关键数值。\n4. 更新 uncertain：删除“无法确认会选择哪名英雄”，改为客观记录画面未明示的信息（如具体玩法/活动模块名称、顶部及底部图标数值的具体含义、3 名英雄为已持有列表还是待招募候选列表），并据此下调 confidence。"
+}

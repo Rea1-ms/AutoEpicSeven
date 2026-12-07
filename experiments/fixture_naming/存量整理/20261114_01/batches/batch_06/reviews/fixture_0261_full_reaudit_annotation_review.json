@@ -1,0 +1,27 @@
+{
+  "fixture": "fixture_0261",
+  "reviewer": "/root/batch06_reaudit_0261",
+  "reviewed_at_utc": "2026-11-17T04:34:18.8599257Z",
+  "pair_record_path": "batches/batch_06/workers/fixture_0261/annotation_01_record.json",
+  "pair_record_sha256": "ec3a4f386968ae706d93c147acdcd9d419ddb96340d72da9b3b5de05eed2d4ba",
+  "image_path": "inputs/fixture_0261.png",
+  "image_sha256": "9169953df01e05d39c9b8881edad9930bd8cc3c2a72532920acbc2565127881c",
+  "proposal_path": "batches/batch_06/workers/fixture_0261/revision_01.json",
+  "proposal_sha256": "65ee3512e2ca711e895223e55a0d1ebf0bb284e4fddc2df576b71c650d69b49c",
+  "issue_path": "batches/batch_06/reviews/fixture_0261_full_reaudit_review.json",
+  "issue_sha256": "2605cb4f0abe2ea0162136ec7625eaa8ac4e0d45b207632993cee45572d723e5",
+  "copied_image_path": "batches/batch_06/workers/fixture_0261/activity_navigation_infinity_orange_highlight_01.png",
+  "copied_image_sha256": "9169953df01e05d39c9b8881edad9930bd8cc3c2a72532920acbc2565127881c",
+  "annotation_path": "batches/batch_06/workers/fixture_0261/activity_navigation_infinity_orange_highlight_01.json",
+  "annotation_sha256": "c54e892f58ade676307673b6806dd61dec55ede6a3febe24ce516975c139f819",
+  "result": "accept_pair",
+  "findings": [
+    "配对记录中稿件、问题、输入、图片和标注的五项校验值均已核实；图片副本与输入一致。",
+    "六项基础字段与当前稿一致，标注内原图和稿件校验值正确；无字节顺序标记，采用单换行且恰有一个末尾换行。",
+    "来源、服务器、语言与采集时间字段为空，复核状态为待定；真实信息仍待核实。"
+  ],
+  "limitations": [
+    "首稿作者身份未证实，不能证明已排除所有历史参与者。",
+    "此记录仅核对新增图文，不代表整批最终验收。"
+  ]
+}

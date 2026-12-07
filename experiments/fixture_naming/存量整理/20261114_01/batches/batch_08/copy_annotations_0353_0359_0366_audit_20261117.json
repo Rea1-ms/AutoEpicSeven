@@ -1,0 +1,89 @@
+{
+  "created_at_utc": "2026-11-16T16:49:34.850Z",
+  "operator": "/root/audit_batch08",
+  "note": "Uses revision files established by revision records and review; status listing predates revisions; existing files never overwritten.",
+  "results": [
+    {
+      "sample_id": "fixture_0353",
+      "operator": "/root/audit_batch08",
+      "status": "skipped",
+      "checks": {
+        "input_matches_proposal": true,
+        "sample_id_matches": true,
+        "name_valid": true,
+        "name_unique": true,
+        "original_hash_matches_record": true,
+        "revision_hash_matches_record": true,
+        "only_declared_hash_changed": true,
+        "revision_review_bindings": true,
+        "original_review_bindings": false,
+        "reviewer_independent": true,
+        "review_accepted": true
+      },
+      "reasons": [
+        "preflight_failed"
+      ],
+      "input_sha256": "e69eca00551eeed2693358c47ebe3ee5920548aa12746936283fcaca5ad4703c",
+      "proposal_sha256": "5c5fd895962926765c4031a9e327a2c5afb42f45f4405dbf5d149584ff79406c",
+      "proposal_file": "batches/batch_08/workers/fixture_0353/proposal_revision_01.json",
+      "revision_record_sha256": "7c519d6183bdeb90e035ddef1b0806852b094a05d09b089c088d78c84b774266",
+      "review_sha256": "8fc59099ef23740e750cd4d8628769b547a568359473c7cd826730181171f866"
+    },
+    {
+      "sample_id": "fixture_0359",
+      "operator": "/root/audit_batch08",
+      "status": "created_verified",
+      "checks": {
+        "input_matches_proposal": true,
+        "sample_id_matches": true,
+        "name_valid": true,
+        "name_unique": true,
+        "original_hash_matches_record": true,
+        "revision_hash_matches_record": true,
+        "only_declared_hash_changed": true,
+        "revision_review_bindings": true,
+        "original_review_bindings": true,
+        "reviewer_independent": true,
+        "review_accepted": true,
+        "output_image_equal": true,
+        "annotation_fields_equal": true,
+        "annotation_format_valid": true
+      },
+      "reasons": [],
+      "input_sha256": "53999782745196b7b3a39cf55d44ea9695765c5ba9033c7bb9833cefbbdd9f6f",
+      "proposal_sha256": "1783c6b793c040050fdee903d715e32196aa21517a7876b5a88a65bb8eaeaef4",
+      "proposal_file": "batches/batch_08/workers/fixture_0359/proposal_revision_01.json",
+      "revision_record_sha256": "d6b87b1bbc228c4168e60777d0a5525c9724f6fd41635c02621f6558f5bd91ab",
+      "review_sha256": "9ff0977d9243d2d9fc78df928e7238987ff6af2aecb0336d0c699e842d01ba7d",
+      "image_action": "created",
+      "image_sha256": "53999782745196b7b3a39cf55d44ea9695765c5ba9033c7bb9833cefbbdd9f6f",
+      "annotation_sha256": "1783c6b793c040050fdee903d715e32196aa21517a7876b5a88a65bb8eaeaef4",
+      "output_image": "batches/batch_08/workers/fixture_0359/story_dialogue_bunny_mob_yufine_wager_doubled_01.png",
+      "output_annotation": "batches/batch_08/workers/fixture_0359/story_dialogue_bunny_mob_yufine_wager_doubled_01.json"
+    },
+    {
+      "sample_id": "fixture_0366",
+      "operator": "/root/audit_batch08",
+      "status": "created_verified",
+      "checks": {
+        "input_matches_proposal": true,
+        "sample_id_matches": true,
+        "name_valid": true,
+        "name_unique": true,
+        "existing_image_byte_equal": true,
+        "output_image_equal": true,
+        "annotation_fields_equal": true,
+        "annotation_format_valid": true
+      },
+      "reasons": [],
+      "input_sha256": "38c4bee8e9b8cbc618146524371d55f137b1a873b4607b04e63d1bd1a2b5e1dd",
+      "proposal_sha256": "69fb9a420f3c82fd59e7a96b81bbd8573668cd3d3d679a30c895fd890229402d",
+      "proposal_file": "batches/batch_08/workers/fixture_0366/proposal.json",
+      "image_action": "preserved_existing",
+      "image_sha256": "38c4bee8e9b8cbc618146524371d55f137b1a873b4607b04e63d1bd1a2b5e1dd",
+      "annotation_sha256": "69fb9a420f3c82fd59e7a96b81bbd8573668cd3d3d679a30c895fd890229402d",
+      "output_image": "batches/batch_08/workers/fixture_0366/story_skip_dialog_mafia_dialogue_01.png",
+      "output_annotation": "batches/batch_08/workers/fixture_0366/story_skip_dialog_mafia_dialogue_01.json"
+    }
+  ]
+}

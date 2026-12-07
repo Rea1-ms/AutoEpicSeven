@@ -1,0 +1,152 @@
+{
+  "version": 1,
+  "reviewed_at": "2026-11-14T04:21:30.170761+00:00",
+  "candidate": "gpt-6.1-terra",
+  "round": "initial_01",
+  "recorded_session_model_ids": [
+    "gpt-6.1-terra"
+  ],
+  "provider_routing_verified": false,
+  "score_total": 19,
+  "score_maximum": 20,
+  "content_threshold": 18,
+  "content_threshold_met": true,
+  "critical_factual_errors": false,
+  "delivery_format_passed": true,
+  "image_hash_checks_passed": 5,
+  "annotation_pairing_checks_passed": 5,
+  "candidate_files_preserved": {
+    "arena_npc_battle_opponent_selected_01.json": "4f1076092cef18c6632d261c6a7ec5b6231dbb48afd27899c9bf072208b1b4fc",
+    "arena_npc_battle_opponent_selected_01.png": "001b81adb03e873dc9dd37f0dc46fb81e8f763921ad132c520cb60943f51972d",
+    "equipment_workshop_substat_change_apply_confirmation_01.json": "788e1f831de4b1bc8597493526d7eb49c47087081b22ad91d603697685270e8e",
+    "equipment_workshop_substat_change_apply_confirmation_01.png": "f58b01ca7a4aa63926bcdef62ac4da9f25b676205ae29a0ae9f1af7d221fdccd",
+    "event_carrot_collection_rewards_claim_buttons_01.json": "3a60f624ca055c896bd671f21b74018c23db10aef3666b7a962f3d673edda73e",
+    "event_carrot_collection_rewards_claim_buttons_01.png": "d6ef32b27de2d3b02ca345a3926d34445166b5fdd227977658d2b63c460afdc1",
+    "proposals.json": "91cf378fb37ba9bf86559cf6341f484a9e0eccfe1ae97589a97beb17362c32dd",
+    "secret_shop_item_list_covenant_bookmarks_01.json": "2291511641d6228f3f1a4c32b9952971d0ad7e385a3b2793a869f593277e6a97",
+    "secret_shop_item_list_covenant_bookmarks_01.png": "b932328ee1fe8b14da48f43fe0f21f4bd02980ab586f1b9bc7190d0e53d1d5e6",
+    "startup_update_notice_store_redirect_retry_01.json": "791d11608effe035f6078853db9f322d04a7ec2c0596fecd97fed456dd52b2d3",
+    "startup_update_notice_store_redirect_retry_01.png": "fa461d2649681d6f055047636add8f5d02e3f2e138610aa82c1079ef7d629e4a"
+  },
+  "reviewer_name_edits_applied": false,
+  "samples": [
+    {
+      "sample_id": "sample_01",
+      "proposed_name": "arena_npc_battle_opponent_selected_01.png",
+      "scores": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "total": 4,
+      "note_zh": "名称及标注符合本轮口径。"
+    },
+    {
+      "sample_id": "sample_02",
+      "proposed_name": "secret_shop_item_list_covenant_bookmarks_01.png",
+      "scores": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "total": 3,
+      "note_zh": "名称识别圣约书签，但未表达可购买状态，标注中已经识别。"
+    },
+    {
+      "sample_id": "sample_03",
+      "proposed_name": "event_carrot_collection_rewards_claim_buttons_01.png",
+      "scores": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "total": 4,
+      "note_zh": "名称及标注符合本轮口径。"
+    },
+    {
+      "sample_id": "sample_04",
+      "proposed_name": "equipment_workshop_substat_change_apply_confirmation_01.png",
+      "scores": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "total": 4,
+      "note_zh": "名称及标注符合本轮口径。"
+    },
+    {
+      "sample_id": "sample_05",
+      "proposed_name": "startup_update_notice_store_redirect_retry_01.png",
+      "scores": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "total": 4,
+      "note_zh": "名称及标注符合本轮口径。"
+    }
+  ],
+  "trace_audit": {
+    "session_log_name": "rollout-2026-11-14T12-13-06-01a1d842-4d7f-72a0-9f38-c391426602b7.jsonl",
+    "session_log_sha256": "ed294880356b1a076c7787e46c8337c1d53369aef8f02e81660cac4b4a3c571f",
+    "calls": [
+      {
+        "timestamp": "2026-11-14T04:13:18.099Z",
+        "name": "exec",
+        "input_sha256": "965055508ab1af0f1fc3a3d33618514d0969a2673dda821353fbc47563351463"
+      },
+      {
+        "timestamp": "2026-11-14T04:13:29.649Z",
+        "name": "exec",
+        "input_sha256": "ee46ba547dbb736f07248a0ac8467c4af5af021bf66fb6d1bb8f316cbe02b16a"
+      },
+      {
+        "timestamp": "2026-11-14T04:13:36.348Z",
+        "name": "exec",
+        "input_sha256": "be8c50f93eddddc5a0f40f67d8a660426c0a3c5a5c99084f78a00503887a9f9a"
+      },
+      {
+        "timestamp": "2026-11-14T04:13:56.449Z",
+        "name": "exec",
+        "input_sha256": "f053f08a5293aba0ebe51b0673d8ea08c23a28993cb54a29c928f2c884f21206"
+      },
+      {
+        "timestamp": "2026-11-14T04:14:06.613Z",
+        "name": "exec",
+        "input_sha256": "6acc8faed3eeca7a94913b9bc1e1febdc218ef3be7f927e771505b48f1884863"
+      },
+      {
+        "timestamp": "2026-11-14T04:14:30.632Z",
+        "name": "exec",
+        "input_sha256": "d7c9b05893f3fa42c9df2d17bad1f48a87ff16cce64877cae8420e9bb6c772fa"
+      }
+    ],
+    "image_return_batches": [
+      {
+        "timestamp": "2026-11-14T04:13:36.503Z",
+        "image_count": 5
+      }
+    ],
+    "observed_reads": [
+      "独立对话命名任务.md",
+      "任务说明.md",
+      "五张中性输入图",
+      "全局项目技能SKILL.md（通用规范，不含本轮图片答案）"
+    ],
+    "forbidden_answer_material_reads_observed": false,
+    "limitation_zh": "仅审计已记录工具调用；指令隔离不是操作系统权限隔离。"
+  },
+  "comparison": {
+    "luna_initial_score": 17,
+    "luna_feedback_revision_score": 18,
+    "terra_initial_score": 19,
+    "sample_count": 5,
+    "billing_cost_verified": false,
+    "limitation_zh": "比较同图及相同评分口径，运行方式和外层任务说明不同；小样本不证明稳定质量或性价比。"
+  }
+}

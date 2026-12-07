@@ -1,0 +1,123 @@
+{
+  "run": "20261114_01",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "medium",
+  "lane_count": 5,
+  "lanes": [
+    {
+      "lane": "A",
+      "agent": "fixture_0151_author_retry",
+      "ranges": [
+        "fixture_0154",
+        "fixture_0160-fixture_0164"
+      ],
+      "status": "author_drafts_complete"
+    },
+    {
+      "lane": "B",
+      "agent": "fixture_0153_author_retry2",
+      "ranges": [
+        "fixture_0156",
+        "fixture_0165-fixture_0169"
+      ],
+      "status": "author_drafts_complete"
+    },
+    {
+      "lane": "C",
+      "agent": "fixture_0155_author_retry2",
+      "ranges": [
+        "fixture_0157",
+        "fixture_0170-fixture_0174"
+      ],
+      "status": "author_drafts_complete"
+    },
+    {
+      "lane": "D",
+      "agent": "batch_coordinator_04_pilot/fixture_0151",
+      "ranges": [
+        "fixture_0158",
+        "fixture_0175-fixture_0179"
+      ],
+      "status": "author_drafts_complete"
+    },
+    {
+      "lane": "E",
+      "agent": "lane_05_probe",
+      "ranges": [
+        "fixture_0159",
+        "fixture_0180-fixture_0189"
+      ],
+      "status": "author_drafts_complete"
+    }
+  ],
+  "quality_state": "batch_04 and batch_05 review complete; batch_06 has 25 author drafts and is entering ring review",
+  "rate_limit_observation": "five concurrent follow-up turns produced four 429 responses; one lane completed 5 images per turn. Sequential work inside one agent turn is more stable than repeated small follow-ups.",
+  "steady_run": {
+    "active_turns": 1,
+    "lane_batch_size": 5,
+    "backoff_seconds": [
+      60,
+      120,
+      180
+    ],
+    "next_queue": [
+      {
+        "lane": "A",
+        "agent": "fixture_0151_author_retry",
+        "role": "reviewer",
+        "range": "batch_06 fixture_0251-fixture_0255 excluding own samples",
+        "status": "running"
+      },
+      {
+        "lane": "B",
+        "agent": "fixture_0153_author_retry2",
+        "role": "reviewer",
+        "range": "batch_06 fixture_0256-fixture_0260 excluding own samples",
+        "status": "queued"
+      },
+      {
+        "lane": "C",
+        "agent": "fixture_0155_author_retry2",
+        "role": "reviewer",
+        "range": "batch_06 fixture_0261-fixture_0265 excluding own samples",
+        "status": "queued"
+      },
+      {
+        "lane": "D",
+        "agent": "batch_coordinator_04_pilot/fixture_0151",
+        "role": "reviewer",
+        "range": "batch_06 fixture_0266-fixture_0270 excluding own samples",
+        "status": "queued"
+      },
+      {
+        "lane": "E",
+        "agent": "lane_05_probe",
+        "role": "reviewer",
+        "range": "batch_06 fixture_0271-fixture_0275 excluding own samples",
+        "status": "queued"
+      }
+    ],
+    "phase": "batch_06_ring_review"
+  },
+  "observed_files": {
+    "batch_01_author_proposals": 5,
+    "batch_01_revision_proposals": 1,
+    "batch_01_review_records": 7,
+    "batch_02_author_proposals": 5,
+    "batch_02_revision_proposals": 5,
+    "batch_02_review_records": 11,
+    "batch_03_author_proposals": 5,
+    "batch_03_revision_proposals": 3,
+    "batch_03_review_records": 9,
+    "batch_04_author_proposals": 50,
+    "batch_04_revision_proposals": 20,
+    "batch_04_review_records": 69,
+    "batch_05_author_proposals": 14,
+    "batch_05_revision_proposals": 7,
+    "batch_05_review_records": 21,
+    "batch_06_author_proposals": 25,
+    "batch_06_revision_proposals": 0,
+    "batch_06_review_records": 0
+  },
+  "last_observation": "2026-11-15: batch_06 author drafts fixture_0251-fixture_0275 completed (25); ring review starts at fixture_0251. 532 visual-unique images remain undispatched."
+}

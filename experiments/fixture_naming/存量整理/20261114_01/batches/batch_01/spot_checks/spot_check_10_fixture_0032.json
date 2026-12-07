@@ -1,0 +1,19 @@
+{
+  "sample_id": "fixture_0032",
+  "proposal_sha256": "bb85a0ca91ad53b39ee9c37b195870246e9d8c710014a7bce438b6829f408a9b",
+  "source_sha256": "e285f57a4ed8adaf3c15262cffc31499d328df0a96170ccaa92201bdb0204b1c",
+  "reviewer_agent": "/root/batch01_audit_10",
+  "decision": "accept",
+  "issues": [],
+  "independent_observation": {
+    "page": "彗星神殿：外围区域",
+    "target_object": "中央的破损观测装置及其老旧投币口事件",
+    "visible_state": "说明文字描述装置坠落并可向投币口投入硬币；左侧为消耗50个次元碎片、30%概率获得观测站望远镜镜片，右侧为不投硬币直接离开。当前画面未显示任一选项已执行或投币后的结果。"
+  },
+  "checks": {
+    "business_and_page": "pass",
+    "filename_key_status": "pass",
+    "factual_boundary": "pass",
+    "image_json_binding": "pass"
+  }
+}

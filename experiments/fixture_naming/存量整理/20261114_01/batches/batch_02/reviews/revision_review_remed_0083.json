@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0083",
+  "reviewer_agent": "/root/batch_02_remed_rev_0083",
+  "reviewer": "/root/batch_02_remed_rev_0083",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T02:04:11Z",
+  "observation_path": "observation_remed_0083.json",
+  "observation_sha256": "76e1df728141e53539f5b1de8470d220d4f225aa295fc132194ee11f2913e775",
+  "observation_confirmed": true,
+  "previous_review_path": "review_remed_0083.json",
+  "previous_review_sha256": "031b1749b032fb6478315cf310a120ef93b03c45888bb31bcc33eda0ed2d5e6c",
+  "reviewed_file": "revision_03.json",
+  "reviewed_revision_sha256": "fc7bab48769f2968df119eec5d28fef21cb4a3f0024c482b41830c93926f1723",
+  "proposal_sha256": "fc7bab48769f2968df119eec5d28fef21cb4a3f0024c482b41830c93926f1723",
+  "source_image_sha256": "6c6103e6bc7cf4c960f30278510559afb7063f9c91cddff08e5268dcf4eb8c96",
+  "verdict": "accept",
+  "decision": "accept",
+  "issue_closed": true,
+  "issue_status": "closed",
+  "findings": [
+    "已核对 revision_03.json（sha256: fc7bab48769f2968df119eec5d28fef21cb4a3f0024c482b41830c93926f1723），其 sample_id（fixture_0083）、source_image_sha256（6c6103e6bc7cf4c960f30278510559afb7063f9c91cddff08e5268dcf4eb8c96）与 previous_proposal_sha256（8dfec8ebd6155da2960c780f6213c68fbf8ef3e7e9bac8a350299e62e5624ea6）均对应无误。",
+    "业务与页面及文件名关键状态问题已解决：proposed_name 已更新为 comet_shrine_loot_discard_selection_adventure_lantern_selected_1_of_1_01.png，去除了无画面依据的 dimensional_exploration 前缀，改用与可见区域名“彗星神殿：中心区域”对应的 comet_shrine，并准确体现了战利品移除/弃置选择（loot_discard_selection）与已选满 1/1（selected_1_of_1）的关键状态。",
+    "事实边界问题已解决：visible_facts 与 description_zh 补全了背景顶部暗化栏“彗星神殿：中心区域”、资源/进度数值、“英雄 4”“战利品 5”、5个战利品槽位及“选择 (1/1)”空格格式，所有陈述均严格落在画面可见事实内。",
+    "uncertain 与 confidence 问题已解决：移除了与当前弹窗未提交态相矛盾的表述，准确列出了玩法大类名称未直接标明、其余4个战利品信息不可见及背景底部选项被遮挡等真实视觉边界，并将 confidence 合理调整为 medium。"
+  ],
+  "issues": [],
+  "suggested_changes": "无，上一轮提出的所有问题均已关闭，建议接受。"
+}

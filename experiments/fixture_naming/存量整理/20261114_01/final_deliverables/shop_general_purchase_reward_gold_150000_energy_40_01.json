@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0336",
+  "batch_id": "batch_07",
+  "proposed_name": "shop_general_purchase_reward_gold_150000_energy_40_01.png",
+  "final_assigned_name": "shop_general_purchase_reward_gold_150000_energy_40_01.png",
+  "variant_adjusted": false,
+  "description_zh": "商店一般页上显示获得奖励弹窗，提示成功购买商品，奖励图标数量分别为 150,000 和 40。",
+  "visible_facts": [
+    "背景为商店，选中一般页。",
+    "弹窗标题为获得奖励，文字为成功购买商品，已获得以下道具。",
+    "左侧金币图标下显示 150,000，右侧行动力图标下显示 40。",
+    "底部显示点击关闭。"
+  ],
+  "uncertain": [
+    "具体购买的商品名称。",
+    "购买前后的资源变化与支付方式。"
+  ],
+  "confidence": "高",
+  "source_image_sha256": "b50a4099be8f64bfe9997fbef70169e6fe0bb616183b7b2fbded42c9975bbbf1",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\store\\store-daily-free-reward-20261014.png"
+  ],
+  "current_draft_path": "batches/batch_07/workers/fixture_0336/proposal.json",
+  "current_draft_sha256": "9d95310d1aeece4384ad4974bbae5ea1ec6716586adaea3cdf3f9b2bd325fefd"
+}

@@ -1,0 +1,23 @@
+{
+  "fixture": "fixture_0187",
+  "reviewer": "/root/review_0187_names",
+  "reviewed_at_utc": "2026-11-16T21:27:01.5530763Z",
+  "image_sha256": "c71b627c6ae3da4ff6e5716904a9538024f38ec8e36c5baf8bead96ef8d8a19e",
+  "observation_sha256": "6074fdf13decd33448f5bf4cf49392967bd2f918a8476a7b3f8f5525bdc2953f",
+  "issue_sha256": "f74059ef9b2c3b29ce9e06c07249b367f8bec9754afd35cdc49387d9b4798879",
+  "proposal_file": "batches/batch_04/workers/fixture_0187/revision_03.json",
+  "proposal_sha256": "c182a620c04807348d3b9f58c3870d0956a3caa1bd69b3fcc72c18138aa1d0bd",
+  "copied_image_sha256": "c71b627c6ae3da4ff6e5716904a9538024f38ec8e36c5baf8bead96ef8d8a19e",
+  "annotation_sha256": "c182a620c04807348d3b9f58c3870d0956a3caa1bd69b3fcc72c18138aa1d0bd",
+  "image_copy_matches": true,
+  "annotation_matches": true,
+  "result": "accept_for_name_and_bottom_issue",
+  "findings": [
+    "修订后角色名“保健室老师律荷”和“罪戾的安洁莉卡”符合原图及读稿前观察。",
+    "底部只记录可见数字1，并注明含义未知，删除未辨认到的数量面板描述。",
+    "图片副本与原图、同名标注与修订稿校验值分别一致。"
+  ],
+  "limitations": [
+    "原作者身份未确认；本专项复核不代替当前稿全量互审或批次验收。"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "sample_id": "fixture_0265",
+  "revision_author_agent": "/root/revision_0261",
+  "authorship_note": "本次由新代理修订，并非历史原作者；此为流程偏差，须由原复核者独立复核。",
+  "image_path": "inputs/fixture_0265.png",
+  "image_sha256": "f1304f0fa143bf7ae0888250febee599008a5b97e2ed8961c3c64820a250ca30",
+  "previous_proposal_path": "batches/batch_06/workers/fixture_0265/proposal.json",
+  "previous_proposal_sha256": "d0e7daf1d1b36f27a54cfcf443ba65289f3313bafa2ffc51a72874eb062b331f",
+  "revision_path": "batches/batch_06/workers/fixture_0265/revision_01.json",
+  "revision_sha256": "6c9344e4c59bf21fb043c6a7acef633f67410679a83f4575ffe6f78408b3a5bb",
+  "review_path": "batches/batch_06/reviews/review_root_review_0261_fixture_0265.json",
+  "review_sha256": "a6f26b495bdf49bb493e6f3cde5c9bfa1159913c09fe80a7a0253a94b43cd045",
+  "basis": "依据互审意见并对照中性图片修订名称和可见事实；旧稿及互审记录保留。",
+  "review_status": "待原复核者独立复核",
+  "disagreement": "互审意见写“艾莲西亚”；本次查看中性图片读取为“艾莲西雅”，因此暂保留原稿文字，交原复核者重新判断。"
+}

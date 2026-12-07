@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0560",
+  "reviewer_agent": "/root/spot_batch_12_0560_02",
+  "reviewer": "/root/spot_batch_12_0560_02",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T06:21:38Z",
+  "observation_path": "observation_spot_0560_02.json",
+  "observation_sha256": "bb92090a2195dcdbe3fafc77f452d587d33080b7cb4f0623705dccc31a36b824",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "28c0a5aacffadf9e0b472872768341724a7bcbc7032f69cd0f0b90df33b0143d",
+  "proposal_sha256": "28c0a5aacffadf9e0b472872768341724a7bcbc7032f69cd0f0b90df33b0143d",
+  "source_image_sha256": "b45e8822f33b6c23430f6cd78618a951b441e981473b7efe304e7ec00b6b0959",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对 observation_spot_0560_02.json，其 observation、visible_facts 与 uncertain 字段与 Phase 1 盲看结果逐字一致。",
+    "业务与页面：proposed_name（secret_shop_list_covenant_bookmark_available_01.png）及 description_zh 准确界定为“秘密商店（secret_shop）商品列表（list）主界面”，与画面标题及无弹窗状态完全一致。",
+    "文件名关键状态：covenant_bookmark_available 准确提取了第1行“圣约书签×5（1/1 购买）”这一核心可购买状态，未对未见区域（如是否滚动或下方是否有神秘奖牌）做过度断言。",
+    "事实边界：description_zh 与全部9条 visible_facts 均严格基于可见画面（资源数值、商店等级13/最高等级、刷新倒计时56分、3天空石立即更新、第1至第5行商品信息均准确无误）；uncertain 明确界定了第5行底边裁切、未见列表区域、滚动位置不可确认及黑色遮挡条等边界，无臆断。",
+    "文件及标注对应：sample_id（fixture_0560）与 source_image_sha256（b45e8822f33b6c23430f6cd78618a951b441e981473b7efe304e7ec00b6b0959）与抽检观测文件完全一致，命名与标注内容一一对应。"
+  ],
+  "issues": [],
+  "suggested_changes": "无。"
+}

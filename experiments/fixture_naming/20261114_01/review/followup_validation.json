@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "validated_at": "2026-11-14T04:35:28.346853+00:00",
+  "status": "passed",
+  "terra_review_score": 19,
+  "gemini_review_score": 17,
+  "gemini_requested_model_confirmed": true,
+  "gemini_image_count": 5,
+  "gemini_protocol_completion_verified": true,
+  "gemini_agent_tool_requests_observed": 0,
+  "candidate_original_files_unchanged": 22,
+  "original_luna_artifacts_preserved_as_previously_verified": true,
+  "new_text_files_utf8_without_bom_and_lf": true,
+  "retained_historical_crlf_files": 12,
+  "client_python_syntax_passed": true,
+  "client_ruff_check_passed": true,
+  "tracked_production_files_unchanged": true,
+  "business_tests_run": false,
+  "git_commit_or_push_performed": false,
+  "cache_retained_for_user_cleanup": ".ruff_cache/0.17.2/17192322099788122904"
+}

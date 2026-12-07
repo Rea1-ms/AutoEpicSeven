@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0487",
+  "reviewer_agent": "/root/spot_batch_10_0487_08",
+  "reviewer": "/root/spot_batch_10_0487_08",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-05T16:53:32Z",
+  "observation_path": "observation_spot_0487_08.json",
+  "observation_sha256": "56946bb42389ca097fac1231f421e36294411239080572237557032e6059dc8b",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "e7b7b714345155fb073f7e03532a9ef6486fd2a780487bc5e4f8caf7c552c282",
+  "proposal_sha256": "e7b7b714345155fb073f7e03532a9ef6486fd2a780487bc5e4f8caf7c552c282",
+  "source_image_sha256": "b60befa335341d0830c1ed8b82aeff91be7d7a79b83901d7c7b5ea3d527c3da8",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "观察记录核验通过：observation_spot_0487_08.json 中的 observation、visible_facts 与 uncertain 与 Phase 1 盲看输出逐字一致，image_sha256 与提案中的 source_image_sha256（b60befa335341d0830c1ed8b82aeff91be7d7a79b83901d7c7b5ea3d527c3da8）完全一致。",
+    "业务与页面准确：guild_weekly_mission 准确对应“骑士团活动”弹窗中选中的“每周任务”页面，中文描述准确覆盖页面层级与元素。",
+    "文件名关键状态准确：in_progress 准确概括当前状态（骑士团点数 1845/2800，500/1000/1500 档位已勾选、2000/2400/2800 未达成，可见 3 条任务进度分别为 8/20、0/15、0/3 且按钮均为“前往”，无可领取奖励）。",
+    "事实边界清晰：description_zh 与 visible_facts 中的全部文字与数值均与画面一致，未臆测道具名称、下方是否存在更多可滚动任务或虚化背景页面，并在 uncertain 中妥善声明了这些边界。",
+    "文件及标注对应完整：sample_id（fixture_0487）、source_image_sha256、proposed_name、description_zh 与 visible_facts 彼此一致且与原图严格对应。"
+  ],
+  "issues": [],
+  "suggested_changes": "无需修改。"
+}

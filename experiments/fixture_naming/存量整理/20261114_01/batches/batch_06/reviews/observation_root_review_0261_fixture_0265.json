@@ -1,0 +1,13 @@
+{
+  "sample_id": "fixture_0265",
+  "reviewer_agent": "/root/review_0261",
+  "image_sha256": "f1304f0fa143bf7ae0888250febee599008a5b97e2ed8961c3c64820a250ca30",
+  "independent_observation": {
+    "visible_facts": [
+      "事件手册成就奖励列表：每日使用200点行动力200/200并显示领取，400点行动力320/400进行中；线索6次4/6、8次4/8、10次4/10均进行中；达成成就奖励2/18。"
+    ],
+    "uncertain": [
+      "领取按钮状态不代表已经领取。"
+    ]
+  }
+}

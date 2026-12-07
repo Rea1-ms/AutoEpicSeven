@@ -1,0 +1,27 @@
+{
+  "sample_id": "fixture_0395",
+  "reviewer_agent": "/root/batch_08_remed_rev_0395",
+  "reviewer": "/root/batch_08_remed_rev_0395",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T12:55:34Z",
+  "observation_path": "observation_remed_0395.json",
+  "observation_sha256": "7f1df6938ab56d5f92e769a5fb3dc87c29d068ce6cc9cf8559692609f039c7f5",
+  "observation_confirmed": true,
+  "previous_review_path": "review_remed_0395.json",
+  "previous_review_sha256": "bc4f59a4e263cb0dd322f2d4570ee7e26c393fcc25268873b3a6e26d5dcc1001",
+  "reviewed_file": "revision_01.json",
+  "reviewed_revision_sha256": "81503457587834634c3dcb345a0e0473b4aecef36b3eaeed72edccf99ef8b690",
+  "proposal_sha256": "81503457587834634c3dcb345a0e0473b4aecef36b3eaeed72edccf99ef8b690",
+  "source_image_sha256": "9ebf7790375c93f9c863a6bba81723d095199d19dc2aa0c169c5d84da76f43f0",
+  "verdict": "accept",
+  "decision": "accept",
+  "issue_closed": true,
+  "issue_status": "closed",
+  "findings": [
+    "revision_01.json 已将 description_zh（第 4 行）与 visible_facts（第 7 行）中的目标名称全部更正为「侦察兵玛伊堤」，与原图顶部文字及盲看观察记录完全一致。",
+    "核对 sample_id（fixture_0395）、source_image_sha256（9ebf7790375c93f9c863a6bba81723d095199d19dc2aa0c169c5d84da76f43f0）及 previous_proposal_sha256（fb053f441897bf502829a2d128aa8bb1bd7a9edbd04c50a854ea5902c4095048）均准确对应。",
+    "业务与页面（battle，未臆测具体玩法模式）、文件名关键状态（battle_nuotuosi_scout_mayiti_soul_insufficient_01.png）、事实边界及文件标注对应四项标准均已满足，未引入新问题。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

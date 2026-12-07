@@ -1,0 +1,9 @@
+{
+  "sample_id": "fixture_0105",
+  "reviewer": "/root/review_0101",
+  "image_sha256": "4c63e827ecec453f4542e7e9fff2fe9fc32a0e9c5b81e98b6cd7abd1cd18dd3e",
+  "independent_observation": {
+    "page": "中心区域剧情",
+    "facts": "探查队从牙齿前撤离，文字描述牙齿消失及四周恢复；英雄6、战利品5"
+  }
+}

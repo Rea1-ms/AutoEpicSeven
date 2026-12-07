@@ -1,0 +1,22 @@
+{
+  "reviewer": "lane_C",
+  "reviewer_agent": "/root/fixture_0155_author_retry2",
+  "sample_id": "fixture_0267",
+  "reviewed_proposal": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\experiments\\fixture_naming\\存量整理\\20261114_01\\batches\\batch_06\\workers\\fixture_0267\\proposal.json",
+  "reviewed_proposal_sha256": "654c0b5c9c804bbc15c25d26da3698a9f94c9eff657164d2a759900a48aadca9",
+  "independent_observations": [
+    "标题为名助手艾莲西雅的事件手册，左侧显示达成成就奖励2/18。",
+    "右侧成就列表均显示进行中，进度为320/400、4/6、4/8、4/10、0/1。",
+    "列表有奖励图标与数量，左侧为绿色头发角色立绘。"
+  ],
+  "scores": {
+    "page_accuracy": 5,
+    "object_accuracy": 5,
+    "state_accuracy": 5,
+    "fact_boundary": 5,
+    "format": 5,
+    "overall": 5
+  },
+  "issues": [],
+  "decision": "accept"
+}

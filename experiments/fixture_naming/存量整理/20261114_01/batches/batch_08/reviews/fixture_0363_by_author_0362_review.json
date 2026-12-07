@@ -1,0 +1,14 @@
+{
+  "fixture_id": "fixture_0363",
+  "reviewer_agent": "/root/author_0362",
+  "image_sha256": "f7f5ebb13e8434ac64742fcec3045fa33b761d4827aa558162e7bb43a922ed56",
+  "observation_file": "fixture_0363_by_author_0362_observation.json",
+  "observation_sha256": "15ed93418c702db1c3244a393b9b3ba14262a9e2f46bff4da4b7f27c50a7e589",
+  "proposal_file": "workers/fixture_0363/proposal.json",
+  "proposal_sha256": "c24257117763f99d32f185a86b05600c92c4d13a619320c193b69f276b08bddf",
+  "verdict": "accept",
+  "findings": [
+    "红金装饰、放大镜图案及跳过提示与画面一致；所属业务和前后状态未作推断。"
+  ],
+  "modified_proposal": false
+}

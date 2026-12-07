@@ -1,0 +1,18 @@
+{
+  "sample_id": "fixture_0097",
+  "reviewer_agent": "/root/review_0096",
+  "reviewed_proposal_path": "batches/batch_02/workers/fixture_0097/revision_01.json",
+  "reviewed_proposal_sha256": "b29d3290ac4da5edb45fa408b34490bb5a7334ea30a4d2189e83bdad8f1e3c15",
+  "previous_review": "batches/batch_02/reviews/review_root_review_0096_fixture_0097.json",
+  "previous_proposal_path": "batches/batch_02/workers/fixture_0097/proposal.json",
+  "previous_proposal_sha256": "8ef186d096672395187a42617a41dac162bd97dd98ce666bb2fa76a226007432",
+  "source_sha256": "e194305e93445660c55dd922b7b16b53b9490197eb48a7f8c9b839ed1d1d8822",
+  "source_sha256_matches_proposal": true,
+  "comparison": "逐字段对照已审版本，名称、说明、可见事实、不确定项、作者、图片校验值和状态未变；置信度改为数字，并按需新增修订作者字段。",
+  "confidence_note": "数值由作者自评，并非与原文字自评机械等价，也不作为复核通过的依据。",
+  "issues": [],
+  "decision": "accept",
+  "proposal_format_valid": true,
+  "reviewer_independence": "原互审人；未参与作者稿或修订",
+  "scope": "绑定新版本的内容复核，尚非批次最终验收"
+}

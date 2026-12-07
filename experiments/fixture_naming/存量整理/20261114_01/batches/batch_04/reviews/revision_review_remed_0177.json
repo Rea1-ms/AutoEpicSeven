@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0177",
+  "reviewer_agent": "/root/batch_04_remed_rev_0177",
+  "reviewer": "/root/batch_04_remed_rev_0177",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T03:00:57Z",
+  "observation_path": "observation_remed_0177.json",
+  "observation_sha256": "ae5517a6f3179c7dee8dbf097b88a2f868b0a7ae313c2661acda122e952601fb",
+  "observation_confirmed": true,
+  "previous_review_path": "review_remed_0177.json",
+  "previous_review_sha256": "6512a77966734dafb058f9a76110eecfde3e481cebdb6743b7a7e5e2e325a4d7",
+  "reviewed_file": "revision_03.json",
+  "reviewed_revision_sha256": "1da53d9ab6765bedfa3b652dbb206be1b3a7f8bc2cc9abd3ef5a4909bd367762",
+  "proposal_sha256": "1da53d9ab6765bedfa3b652dbb206be1b3a7f8bc2cc9abd3ef5a4909bd367762",
+  "source_image_sha256": "95da5ad37b67bae12b44f69f3f88aa1cba9646ebf82c9a927f33dc00f2d7be2a",
+  "verdict": "accept",
+  "decision": "accept",
+  "issue_closed": true,
+  "issue_status": "closed",
+  "findings": [
+    "业务与页面：proposed_name 已修正为 comet_shrine_central_area_map_campfire_node_01.png，去除了截图中无依据的 dimensional_exploration 前缀，准确对应左上角可见标题“彗星神殿：中心区域”及分支路线地图页面，并将玩法模块归属明确放入 uncertain。",
+    "文件名关键状态：已去除 unrevealed_nodes 推断，改为突出画面最显著的可见状态（campfire_node），与 description_zh 中“左侧高亮显示带白色倒三角指示的篝火节点，右侧分布多列以虚线相连的灰暗分支节点”一致。",
+    "事实边界：visible_facts 已清除“表示内容尚未揭示”与无独立图标依据的“事件”等推断，客观补全了左侧带小弯月图案的高亮篝火节点与白色倒三角指示、右侧 3 列共 12 个灰暗节点（“?”、双剑交叉、带角面具配双剑）、右上角数值（0、21、361、3/3、16/18 与钱袋图标）及左下角“5 / 战利品 4 / 英雄 5”，严格贴合单帧可见事实。",
+    "文件及标注对应：sample_id（fixture_0177）、source_image_sha256 及 previous_proposal_sha256 对应无误；confidence 调整为 medium，与 uncertain 中列出的客观不确定性相匹配。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

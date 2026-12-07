@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0095",
+  "reviewer_agent": "/root/batch_02_remed_rev_0095",
+  "reviewer": "/root/batch_02_remed_rev_0095",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T02:07:39Z",
+  "observation_path": "observation_remed_0095.json",
+  "observation_sha256": "251049d4ea6d2a09730b566cf054a6dc50ce79caa595e55497fe3b5cabcc6ecb",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_02.json",
+  "reviewed_proposal_sha256": "3cda6e590e67b8893d3fa1c55df146f4ad237f633fe0632662bd64fa11dc4b76",
+  "proposal_sha256": "3cda6e590e67b8893d3fa1c55df146f4ad237f633fe0632662bd64fa11dc4b76",
+  "source_image_sha256": "cdd0f3bbcd614c064d1968ed4d3efaed01c3b278d6ef91c44873ddf83398c1b8",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "【盲看记录核对】已核对 observation_remed_0095.json，其中的 observation、visible_facts 与 uncertain 与 Phase 1 盲看输出逐字一致，source_image_sha256（cdd0f3bbcd614c064d1968ed4d3efaed01c3b278d6ef91c44873ddf83398c1b8）与 revision_02.json 一致。",
+    "【业务与页面】description_zh 将页面定性为“彗星神殿中心区域的剧情结果画面”，与画面中仅展示结果叙述文本、无选项按钮且底部有继续提示符的特征基本相符；但 proposed_name 使用了未在画面文字中出现的玩法前缀 dimensional_exploration，且未在 description_zh 或 visible_facts 中交代该前缀依据。",
+    "【文件名关键状态】proposed_name（dimensional_exploration_comet_temple_story_old_woman_wall_cleanup_item_found_01.png）侧重描述剧情细节（old_woman_wall_cleanup_item_found），未显式体现该页面在测试夹具中最关键的交互状态（如无选项的剧情结果/待点击继续状态 result 或 continue），与同事件的选择分支页区分度不足。",
+    "【事实边界】visible_facts 第 2 条称“中央显示披着破旧披肩的老妇人和崩塌墙壁”，存在以文代图与视觉描述不准的问题：画面中央实际为戴兜帽、面部带泪痕且怀抱襁褓婴儿的老妇人，两侧为暗色破损石柱/废墟剪影，并未直接绘出“崩塌墙壁”（“倒塌的墙壁”仅见于下方叙述文字）；同时遗漏了支撑“剧情结果画面”判断的关键界面事实（无分支选项按钮、底部正中可见向下三角形继续提示符），以及左上返回箭头和右上角状态栏计数。",
+    "【文件及标注对应】sample_id（fixture_0095）、source_image_sha256 及基本字段结构对应正确；但 proposed_name 中的 dimensional_exploration 与 description_zh/visible_facts 缺乏对应，且 proposed_name 仅写 story 而 description_zh 写“剧情结果画面”，两者对页面状态的表述不够对齐。"
+  ],
+  "issues": [
+    "事实边界问题：visible_facts 中“中央显示披着破旧披肩的老妇人和崩塌墙壁”将文本中的“倒塌的墙壁”混入中央插画视觉事实，且遗漏了老妇人戴兜帽、流泪并怀抱婴儿的核心画面特征。",
+    "关键界面状态遗漏：visible_facts 未记录“无选项按钮”和“底部正中存在向下继续小三角形提示符”等决定页面交互类型的关键可见事实。",
+    "文件名关键状态不够明确：proposed_name 未显式标明无选项的结果/待继续交互状态（如 result / continue），且过度堆砌剧情短语；同时前缀 dimensional_exploration 在画面中无对应文字依据，未在标注中说明或纳入不确定项。"
+  ],
+  "suggested_changes": "1. 修正 visible_facts 的事实边界：将“中央显示披着破旧披肩的老妇人和崩塌墙壁”更正为“画面中央为破损石柱废墟背景中一名戴兜帽、流泪并怀抱婴儿的老妇人插画”；明确补充“画面无分支选项按钮”及“底部正中可见向下小三角形继续提示符”，并按需补充左上角返回箭头与右上角资源/进度栏（3、58、407、3/4、13/18 及钱袋图标）。\n2. 优化 proposed_name 与标注对应：在文件名中显式体现结果/待继续状态（例如使用 event_result / story_result / continue 等状态词替代过于冗长的剧情细节），并确保玩法前缀（如 dimensional_exploration）与项目统一模块命名规范一致或在 uncertain 中说明画面未显示玩法系统全称。\n3. 适当下调或核验 confidence（当前为 0.99），确保与 uncertain 中的未知项保持一致。"
+}

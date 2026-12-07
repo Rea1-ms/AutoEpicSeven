@@ -1,0 +1,24 @@
+{
+  "sample_id": "fixture_0497",
+  "proposed_name": "startup_patch_update_scanning_download_targets_01.png",
+  "description_zh": "《第七史诗》启动标题界面中覆盖横向半透明“更新补丁”状态弹层，当前处于收集更新下载信息与扫描下载目标进度阶段，显示“Collecting update download information...”、“Scanning for download targets (20%)”及“补丁大小 : 8.3 GB”，弹层内无操作按钮，画面左下角存在纯黑色矩形遮挡。",
+  "visible_facts": [
+    "背景为《第七史诗》启动/标题界面，顶部显示中文健康游戏忠告、著作权人 Super Creative Inc.、版号及 APP 备案号信息，左上角可见“16+ 适龄提示”图标",
+    "画面中部覆盖全宽横向半透明深色弹层，标题为“更新补丁”，下方有一条细横线分隔",
+    "弹层内显示白色文本“Collecting update download information...”、“Scanning for download targets (20%)”以及“补丁大小 : 8.3 GB”",
+    "弹层内未见任何确认、取消或重试按钮",
+    "画面底部居中显示“© Smilegate. All Rights Reserved. and Tianjin Qunyi Technology Co.,Ltd.”，右下角可见一个圆形列表图标，左下角有一块纯黑色矩形遮挡区域"
+  ],
+  "uncertain": [
+    "画面左下角纯黑色矩形遮挡区域原本显示的内容无法辨认",
+    "右下角圆形列表图标的具体功能名称及可交互状态在单帧中无法确认",
+    "被半透明弹层遮盖的背景画面细节无法完全辨认",
+    "单帧画面无法判断后续是否会进入实际下载或弹出确认按钮"
+  ],
+  "confidence": "high",
+  "author_agent": "/root/batch_10_wf_author_0497",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-05T16:52:07Z",
+  "source_image_sha256": "507cbed80f68a3d72e7662fc6d62fcf7d19d2a84ee161609f2afb3b96d8b3d23",
+  "status": "待互审"
+}

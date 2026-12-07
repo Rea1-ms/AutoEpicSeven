@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0152",
+  "reviewer_agent": "/root/batch04_independent_reconcile",
+  "reviewed_proposal": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_04/workers/fixture_0152/proposal.json",
+  "reviewed_proposal_sha256": "3492dcf8631fc8fe73a852107c630155543d31f1c751a3f294dfc5a4017d6011",
+  "independent_observations": [
+    "外围区域回廊柱子光束事件二选项；清理柱子（招募额度提升1）及查看光线彼端（招募1名随机英雄）；英雄3"
+  ],
+  "scores": {
+    "visible_accuracy": 4,
+    "evidence_boundary": 4,
+    "name_specificity": 2,
+    "total": 10,
+    "max": 12
+  },
+  "issues": [
+    "名称仅为事件选择，未表达回廊柱子事件与两个选项。",
+    "不确定内容笼统写无法确定奖励，遗漏按钮明确显示的招募额度提升1和招募1名随机英雄。"
+  ],
+  "suggested_changes": [
+    "proposed_name：建议 dimensional_exploration_outer_area_corridor_event_two_recruit_choices_01.png。",
+    "visible_facts：补充左选项招募额度提升1、右选项招募1名随机英雄；uncertain：改为无法确定选项执行后的实际结果。"
+  ],
+  "decision": "revise"
+}

@@ -1,0 +1,17 @@
+{
+  "fixture": "fixture_0361",
+  "reviewer": "/root/batch08_reaudit_0361",
+  "author": "/root/author_0361",
+  "prior_reviewer": "/root/author_0365",
+  "reviewed_at_utc": "2026-11-16T18:27:59.7415247Z",
+  "image_sha256": "57f209cc6144f60294a415034bb7eaf70ef773b5d7ac58a05eb0acb259d3abdc",
+  "observation_file": "fixture_0361_full_reaudit_observation.json",
+  "observation_sha256": "a87e722eb14062cab2032ce449a282ccafbee5c787f68167e9acb2c217cf6f25",
+  "proposal_file": "batches/batch_08/workers/fixture_0361/proposal.json",
+  "proposal_sha256": "0d9e6d273178260674156887a6298497e0c32dda0e7ee561af1a3bbebcbf9b27",
+  "copied_image_sha256": "57f209cc6144f60294a415034bb7eaf70ef773b5d7ac58a05eb0acb259d3abdc",
+  "annotation_sha256": "0d9e6d273178260674156887a6298497e0c32dda0e7ee561af1a3bbebcbf9b27",
+  "result": "accept",
+  "conclusion": "准备战斗、故事队伍、队伍名称、一个角色与三个空位、按钮数值及右侧信息均有画面依据；数值含义和战斗结果未作推断。同名图片与原图、标注与稿件的校验值分别一致。",
+  "note": "先保存中性图片的独立观察再读取稿件；本人非作者或原互审者。"
+}

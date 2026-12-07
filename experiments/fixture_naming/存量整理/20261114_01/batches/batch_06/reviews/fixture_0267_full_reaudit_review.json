@@ -1,0 +1,26 @@
+{
+  "fixture": "fixture_0267",
+  "reviewer": "/root/batch06_reaudit_0267",
+  "reviewed_at_utc": "2026-11-17T05:18:14.2973905Z",
+  "image_file": "inputs/fixture_0267.png",
+  "image_sha256": "db1301dabf899164e7e66ae6a6bd2996fdbc4b0073afeb9e4b2030bcfe88d3cb",
+  "observation_file": "batches/batch_06/reviews/fixture_0267_full_reaudit_observation.json",
+  "observation_sha256": "0ad2d8115284bd325fb427de01f08e5c26fccbf40eb55c217fa0fffe79827c29",
+  "proposal_file": "batches/batch_06/workers/fixture_0267/revision_01.json",
+  "proposal_sha256": "63778ca39264fd801398cb4c08d65f3441e18cc0c8f8faf87ddd6de7f9f3298d",
+  "author": "首稿未注明，身份未知",
+  "revision_author": "/root",
+  "known_reviewers": [
+    "/root/review_0266",
+    "lane_C"
+  ],
+  "identity_note": "本人不同于已记录修订者及可核实复核者；首稿作者与 lane_C 身份未证实，不能声称已排除。",
+  "result": "conditional",
+  "content_review": "任务、数字、奖励进度及进行中标记有画面依据；本人读到标题末字为雅，但继承上下文包含相邻图片的亚/雅分歧，不能作为完全无提示的独立确认，建议无上下文盲核或标记不确定。",
+  "pair_review": "按建议名称检索本运行目录未找到同名图片与结构化标注，需补齐并独立核验。",
+  "limitations": [
+    "观察在读稿前保存，但标题判断可能受继承上下文影响。",
+    "首稿作者、lane_C 身份与历史流程尚待核实。",
+    "本记录不代表整图或整批最终验收。"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0016",
+  "proposed_name": "arena_team_npc_quick_battle_one_remaining_01.png",
+  "description_zh": "竞技场队伍配置页选中竞技场2队，快速对战剩余次数为1/10。",
+  "visible_facts": [
+    "左侧竞技场2队高亮。",
+    "中央显示双方角色及队伍战斗力627552。",
+    "底部显示本日快速对战剩余次数1/10。",
+    "快速对战按钮显示旗帜图标和1/0，顶部旗帜数为0/5。",
+    "右侧显示英雄列表。"
+  ],
+  "uncertain": [
+    "无法确认点击快速对战后是否能够开始战斗。",
+    "部分对手信息被黑色区域遮挡。"
+  ],
+  "confidence": 0.98,
+  "author_agent": "/root/batch01_complete/author_a",
+  "revision_author_agent": "/root/batch_01_fmt_normalizer_0016",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-06T14:23:38Z",
+  "source_image_sha256": "4b900cb4e05363e1dd29e19c1ea342455dbb4fdbecf9cf40c2bfad364436f104",
+  "previous_proposal_sha256": "3a4a3e9c62b22e2e0ef32611313a8ec258649db440b2c5693b8bc3178d21cdde",
+  "normalization_note": "Preserved original bytes untouched; normalized UTF-8 no-BOM LF+trailing-LF and required hash/schema fields for independent content re-review.",
+  "status": "待互审"
+}

@@ -1,0 +1,18 @@
+{
+  "uncertain": [
+    "无法确认已选择哪个选项。",
+    "无法由画面确认此前尝试次数或结果。"
+  ],
+  "source_sha256": "efcd12b6f95fbabf1a5bed97404466c8d5d42d8950f1c6b2447a334f9fc0627b",
+  "visible_facts": [
+    "左上标题为彗星神殿·中心区域。",
+    "画面中央有橙色火焰形象，文字描述指尖灼烧疼痛。",
+    "左侧选项为忍住疼痛再次尝试，说明所有英雄生命值降低40%，有50%的几率获得1个随机战利品。",
+    "右侧选项为现在就撤离。"
+  ],
+  "proposed_name": "comet_temple_center_fire_event_retry_or_retreat_choices_01.png",
+  "description_zh": "彗星神殿中心区域的火焰事件选择画面，可再次尝试或立即撤离。",
+  "confidence": 0.98,
+  "sample_id": "fixture_0029",
+  "author_agent": "/root/batch01_complete/author_d"
+}

@@ -1,0 +1,16 @@
+{
+  "sample_id": "fixture_0253",
+  "reviewer_agent": "/root/review_0251",
+  "source_image_path": "inputs/fixture_0253.png",
+  "source_image_sha256": "5712dbb2f142bbb4d6d77c9aefcbdde5840657e913d0e24e48a47954bb20a0da",
+  "proposal_path": "batches/batch_06/workers/fixture_0253/revision_01.json",
+  "proposal_sha256": "128e4892b512b155fca3d7e443c9d238e298c23968f640d437be0774865471be",
+  "independent_observation_path": "batches/batch_06/reviews/observation_root_review_0251_fixture_0253.json",
+  "independent_observation_sha256": "fa180b98125b02725095e0fe96bdd03621f16316fadc80d58845ba9c0b423b0b",
+  "previous_review_path": "batches/batch_06/reviews/review_root_review_0251_fixture_0253.json",
+  "previous_review_sha256": "af8a24b0a5380e7b3364b7180132cdfa70ef58151c01ba7056273975c71c3975",
+  "decision": "accept",
+  "issue_closed": true,
+  "comments": "已移除无法从画面证明的国服判断，保留德朗商店入口；原问题已修正。",
+  "authorship_note": "本次内容复核通过；历史作者身份及由非原作者修订的偏差仍须单独处理，内容通过不代表整批最终验收。"
+}

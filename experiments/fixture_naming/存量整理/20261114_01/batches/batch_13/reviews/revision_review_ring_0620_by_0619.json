@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0620",
+  "reviewer_agent": "/root/batch_13_wf_author_0619",
+  "reviewer": "/root/batch_13_wf_author_0619",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T06:30:01Z",
+  "observation_path": "observation_ring_0620_by_0619.json",
+  "observation_sha256": "da9c98a604c3f0a0bb4d0588f5739e732a9c04a70dd54823812775801c2b30b7",
+  "observation_confirmed": true,
+  "previous_review_path": "review_ring_0620_by_0619.json",
+  "previous_review_sha256": "de0fdea98c3634c96ddd9e02a54c5eff4471b6bb821c232c95b139481b59e9bb",
+  "reviewed_file": "revision_01.json",
+  "reviewed_revision_sha256": "6b538ccb69c020814331cb03cecbf25c9f2c7eb9c9d99b42096999e7791b5181",
+  "proposal_sha256": "6b538ccb69c020814331cb03cecbf25c9f2c7eb9c9d99b42096999e7791b5181",
+  "source_image_sha256": "1f91bb68eb6e8674c4bfb8ad0e1009d42d1800457e071e546d47a54ddf79a492",
+  "verdict": "accept",
+  "decision": "accept",
+  "issue_closed": true,
+  "issue_status": "closed",
+  "findings": [
+    "已核对 revision_01.json 与原评审意见 review_ring_0620_by_0619.json，原全部 3 项问题均已逐项闭环解决。",
+    "业务与文件名关键状态已更正：proposed_name 更新为 summon_masked_mystic_medal_icon_only_01.png，准确对应“召唤货币神秘奖牌 + 纯黑遮罩仅孤立图标”的可见状态，符合小写蛇形命名规范。",
+    "事实边界清晰：description_zh、visible_facts 与 uncertain 均已移除装备/项链/套装/强化等级等误判表述，严格基于单帧可见事实描述神秘奖牌图标，并将所属页面、数量、价格与可购买状态妥善归入 uncertain。",
+    "文件及标注对应无误：sample_id（fixture_0620）、source_image_sha256（1f91bb68eb6e8674c4bfb8ad0e1009d42d1800457e071e546d47a54ddf79a492）、previous_proposal_sha256 与 prior_review_sha256 均准确一致。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

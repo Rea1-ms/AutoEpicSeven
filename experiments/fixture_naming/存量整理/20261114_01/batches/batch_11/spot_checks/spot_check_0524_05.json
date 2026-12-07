@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0524",
+  "reviewer_agent": "/root/spot_batch_11_0524_05",
+  "reviewer": "/root/spot_batch_11_0524_05",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T04:49:31Z",
+  "observation_path": "observation_spot_0524_05.json",
+  "observation_sha256": "d702de2b789dcc66e3159d91938e611f51751b04a352a958243b2ac4467c345e",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "c2361536efbe52ceb557a31af8a4931f13e54a995371e535593d0dfa65a91038",
+  "proposal_sha256": "c2361536efbe52ceb557a31af8a4931f13e54a995371e535593d0dfa65a91038",
+  "source_image_sha256": "8ec4db0ad80ed4f32c6b9851e0ee316ff3d6f09344a1042a004accd783b7e0a4",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "观察记录核验通过：observation_spot_0524_05.json 中的 observation、visible_facts、uncertain 与 Phase 1 盲看输出逐字一致。",
+    "业务与页面准确：proposed_name（heart_of_orbis_main_...）与 description_zh 准确对应简体中文“欧勒毕斯之心”主页面。",
+    "文件名关键状态准确：purify_ready 准确反映中央圆盘为空且左下角“170/10 净化”按钮呈绿色可用、“保管”灰显；unselected 准确反映“选择保管物品”为“-”且右下角“获得奖励”按钮灰显的未选中状态。",
+    "事实边界严谨：description_zh、visible_facts 与 uncertain 严格基于可见画面元素，如实记录了三处黑色矩形遮挡，未对被遮挡区域、道具具体名称或保管箱上限作无依据推断。",
+    "文件及标注对应一致：sample_id（fixture_0524）与 source_image_sha256（8ec4db0ad80ed4f32c6b9851e0ee316ff3d6f09344a1042a004accd783b7e0a4）与盲看记录完全一致，各字段描述自洽。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

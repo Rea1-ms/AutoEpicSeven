@@ -1,0 +1,19 @@
+{
+  "fixture": "fixture_0373",
+  "reviewer": "/root/author_0372",
+  "image_sha256": "38b090aa03f52f423f576af25c3b524e449c55d05ead9e3eb084d274abaabc3f",
+  "original_peer_review_sha256": "4465e88d7b18db8f6de48b5642656eb43ab1cb01424fe7794cef9efccb3231ad",
+  "issue_review_sha256": "914811aad69a4713cf766b03f4da19076d6a685d78c4008f02806df6c691d3ac",
+  "revision_evidence_sha256": "e587827ee4dbe4cbb548b2722cdf80e753f6677000608997e9267913c69b9d98",
+  "proposal_path": "batches/batch_08/workers/fixture_0373/proposal_revision_01.json",
+  "proposal_sha256": "0c4d0afce90d0e6c051cdc1d5d7b15f75952bbce589ec85b4bd217b4b5f3305b",
+  "annotation_sha256": "0c4d0afce90d0e6c051cdc1d5d7b15f75952bbce589ec85b4bd217b4b5f3305b",
+  "copied_image_sha256": "38b090aa03f52f423f576af25c3b524e449c55d05ead9e3eb084d274abaabc3f",
+  "result": "accepted",
+  "findings": [
+    "复核原图左上及左下名称为兔女郎名侦探莱萝，修订稿、名称拼音及标注一致。",
+    "原互审时将角色名误读为莱梦，漏检首稿错误；原观察与原复核记录保留。",
+    "修订图片与输入图校验一致，同名标注与修订稿字节一致。"
+  ],
+  "issue_closed": true
+}

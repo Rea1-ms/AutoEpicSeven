@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0177",
+  "reviewer_agent": "/root/batch04_independent_reconcile",
+  "reviewed_proposal": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_04/workers/fixture_0177/revision_01.json",
+  "reviewed_proposal_sha256": "1a7b5ab8035c5802176058fa03eaed3d4bb50a7e63b3a5f288dfdef109a83480",
+  "independent_observations": [
+    "中心区域地图；左侧火焰节点白三角，其他灰问号交叉剑等；底部数字5英雄5战利品4"
+  ],
+  "scores": {
+    "visible_accuracy": 4,
+    "evidence_boundary": 2,
+    "name_specificity": 2,
+    "total": 8,
+    "max": 12
+  },
+  "issues": [
+    "名称及正文把问号解释为尚未揭示内容，截图只显示问号图标；名称遗漏左侧高亮火焰与白三角。"
+  ],
+  "suggested_changes": [
+    "proposed_name：建议 dimensional_exploration_central_map_flame_node_white_triangle_question_icons_01.png。",
+    "description_zh：改为中心区域地图，左侧火焰节点白三角、多个灰色问号节点可见。",
+    "visible_facts：将大量节点仍显示问号表示内容尚未揭示改为多个节点显示问号图标，不解释含义。"
+  ],
+  "decision": "revise"
+}

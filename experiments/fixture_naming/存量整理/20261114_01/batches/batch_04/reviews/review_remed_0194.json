@@ -1,0 +1,30 @@
+{
+  "sample_id": "fixture_0194",
+  "reviewer_agent": "/root/batch_04_remed_rev_0194",
+  "reviewer": "/root/batch_04_remed_rev_0194",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T04:47:38Z",
+  "observation_path": "observation_remed_0194.json",
+  "observation_sha256": "d4b7df77f494a5cbef683dffab3c2d317db4765600d2f43c7248363e42e23570",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_02.json",
+  "reviewed_proposal_sha256": "211c1f782cbf42e62740b3466eabfd6f5a89dbdd673b19acad29b5a26af3e9a9",
+  "proposal_sha256": "211c1f782cbf42e62740b3466eabfd6f5a89dbdd673b19acad29b5a26af3e9a9",
+  "source_image_sha256": "41719c884fd408599636b246ff9090626922c961d54f9f1cf7c3ad8f8d819536",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "盲审观察核对：observation_remed_0194.json 中的 observation、visible_facts、uncertain 以及 source_image_sha256 与 Phase 1 输出完全一致（verbatim match）。",
+    "业务与页面：页面标题“招募英雄”与未选中状态“无选择的英雄。”识别正确，但 proposed_name 中的业务前缀 dimensional_exploration 在截图中无直接可见文字依据，且 description_zh 与 uncertain 均未提及或说明该业务模块来源。",
+    "文件名关键状态：recruitment_hero_list_unselected 准确表达了“招募英雄 + 英雄列表 + 未选中”的核心页面状态；但前缀 dimensional_exploration 缺乏画面证据支撑。",
+    "事实边界：存在两处越界或偏差——（1）description_zh 将英雄卡片区域称为“左侧列表”，与画面实际布局（最左侧为“无选择的英雄。”空详情面板，英雄卡片位于中右侧两列网格）及同文件 visible_facts[1] 矛盾；（2）description_zh 与 visible_facts 将向上箭头旁的“1/5”直接定性为“等级数字”，但画面并无“等级/Lv”字样，属于未证实推断。此外 visible_facts 遗漏了卡片上的 SP/+15 角标及绿色条未满差异等显著可见元素。",
+    "文件及标注对应：sample_id（fixture_0194）与 source_image_sha256（41719c884fd408599636b246ff9090626922c961d54f9f1cf7c3ad8f8d819536）与盲审记录一致；但 proposed_name（含 dimensional_exploration）与 description_zh/visible_facts 内容未对应，且 description_zh 与 visible_facts 之间存在方位自相矛盾。"
+  ],
+  "issues": [
+    "[事实边界 / 空间方位错误] description_zh 写为“左侧列表显示多名英雄”，实际最左侧面板为“无选择的英雄。”空状态区，英雄卡片网格位于面板右侧（画面中偏右区域），与截图及 visible_facts[1] 矛盾。",
+    "[事实边界 / 过度推断] description_zh 与 visible_facts 将卡片上向上箭头旁的“1/5”直接断言为“等级数字”，但截图中并无“等级”或“Lv”标注，无法仅凭画面确认其含义。",
+    "[业务与页面 / 标注对应] proposed_name 使用了业务前缀 dimensional_exploration，但截图中无对应模块名称文字，且 description_zh 与 uncertain 均未说明该前缀的依据或不确定性，同时 confidence 仍高达 0.95。",
+    "[可见事实遗漏] visible_facts 未记录英雄卡片数量（共 6 张，左列 5 张、右列 1 张）、SP/+15 标记以及部分英雄绿色进度条未满等明显视觉特征。"
+  ],
+  "suggested_changes": "1. 修正 description_zh 的方位描述，明确“左侧面板显示‘无选择的英雄。’，中右侧网格展示 6 名英雄卡片（未选中状态）”。\n2. 将 description_zh 与 visible_facts 中的“等级数字”改为严格基于画面的描述（如“向上箭头图标与数字 1/5”），并将其具体业务含义移入 uncertain。\n3. 补充 visible_facts 中遗漏的关键可见信息：共 6 张英雄卡片（左列 5 张、右列 1 张）、卡片右侧的 SP/+15 角标、绿色进度条满/未满差异，以及精确引用“无选择的英雄。”。\n4. 核对并处理 proposed_name 的 dimensional_exploration 前缀：若无画面或上游确凿依据，应在 uncertain 中明确说明所属玩法模块无法仅凭截图确认并适当下调 confidence，或改用更符合画面事实边界的命名。"
+}

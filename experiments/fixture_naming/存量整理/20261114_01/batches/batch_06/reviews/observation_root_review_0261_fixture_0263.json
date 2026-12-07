@@ -1,0 +1,13 @@
+{
+  "sample_id": "fixture_0263",
+  "reviewer_agent": "/root/review_0261",
+  "image_sha256": "98c568c0a535ab1af69d7c6031f3a935c49849c3a677337bb193563bef86df0c",
+  "independent_observation": {
+    "visible_facts": [
+      "秘密♥狡兔窟活动首页，支线故事88%，事件手册0/3，兔族特别任务2/4，活动和特别礼包入口可见。"
+    ],
+    "uncertain": [
+      "无法从单帧判断此前操作。"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "sample_id": "fixture_0262",
+  "reviewer_agent": "/root/review_0261",
+  "source_image_path": "inputs/fixture_0262.png",
+  "source_image_sha256": "63e2c26bbf03ea5356330e2cb3e3fbf264dd27abd0147c177d166562b93d4797",
+  "proposal_path": "batches/batch_06/workers/fixture_0262/revision_01.json",
+  "proposal_sha256": "79cab698f324b51402baa17e2bfb837b966ae6ad039fb78f49d553ca0875e0d1",
+  "independent_observation_path": "batches/batch_06/reviews/observation_root_review_0261_fixture_0262.json",
+  "independent_observation_sha256": "8e368d5255d3d483b836267d80fed0cf2c14950b29a418cbf66bdb0f4029bb03",
+  "previous_review_path": "batches/batch_06/reviews/review_root_review_0261_fixture_0262.json",
+  "previous_review_sha256": "71a2620fa748bea2fd4e2960ebdc3cecf08b7f95d65a274d59c06c91a7b55c1a",
+  "decision": "accept",
+  "issue_closed": true,
+  "comments": "原图为 New Substory、光辉里程碑，主页及秘密♥狡兔窟入口已明确，原问题关闭。",
+  "authorship_note": "本人未参与写作修订；内容复核通过不代表整批最终验收。"
+}

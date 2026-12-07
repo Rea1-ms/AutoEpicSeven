@@ -1,0 +1,16 @@
+{
+  "sample_id": "fixture_0170",
+  "proposed_name": "dimensional_exploration_map_route_nodes_visible_01.png",
+  "description_zh": "次元探索外围区域地图，路径节点和当前可选位置可见。",
+  "visible_facts": [
+    "标题显示“普星神殿：外围区域”。",
+    "地图中显示多条由虚线连接的战斗、补给、未知和其他图标节点。",
+    "中部一个战斗节点以蓝色高亮，旁边有白色向下三角标记。",
+    "底部显示战利品1、英雄3和回合计数3。"
+  ],
+  "uncertain": [
+    "无法仅凭截图确认当前高亮节点是否已经进入。",
+    "各节点图标的具体奖励或事件内容未完全显示。"
+  ],
+  "confidence": 0.97
+}

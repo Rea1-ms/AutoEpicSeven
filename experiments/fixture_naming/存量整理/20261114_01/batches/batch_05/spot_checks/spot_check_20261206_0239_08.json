@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0239",
+  "reviewer_agent": "/root/spot_batch_05_20261206_0239_08",
+  "reviewer": "/root/spot_batch_05_20261206_0239_08",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T13:37:49Z",
+  "observation_path": "observation_spot_20261206_0239_08.json",
+  "observation_sha256": "0733ece1d6947e2df2928923fdbc8e7711061ed630e35a59b967cf38ead7e50a",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_01.json",
+  "reviewed_proposal_sha256": "58e40b25ced3c7ae5f65d1c60417628542e5c42c33e09ba48e5dd0b8ec307b1f",
+  "proposal_sha256": "58e40b25ced3c7ae5f65d1c60417628542e5c42c33e09ba48e5dd0b8ec307b1f",
+  "source_image_sha256": "d7afc956a4bd6e3b7c383987672bb9b8119f75aea43c5614bb9d68055cdb4aba",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "Saved blind observation file observation_spot_20261206_0239_08.json matches Phase 1 output verbatim (observation, visible_facts, uncertain).",
+    "[业务与页面] proposed_name (steel_workshop_substat_comparison_speed_locked_keep_or_replace_01.png) and description_zh accurately identify the Steel Workshop (钢铁工坊) substat selection/comparison screen.",
+    "[文件名关键状态] Filename captures all key distinguishing states: steel_workshop, substat_comparison, speed_locked, and keep_or_replace.",
+    "[事实边界] All numeric values, stat names (效果命中 12%, 左列 效果抗性 7%/攻击力 39/暴击率 3%/速度 3/装备分数 26, 右列 防御力 4%/攻击力 36/暴击率 3%/速度 3/装备分数 23), buttons (保留/替换/变更副能力值 60), points (90,293), lock icons on 速度 3, and dimmed 确定制作装备 button match the image without over-claiming.",
+    "[文件及标注对应] sample_id (fixture_0239) and source_image_sha256 (d7afc956a4bd6e3b7c383987672bb9b8119f75aea43c5614bb9d68055cdb4aba) match the observed image, and all fields are internally consistent."
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

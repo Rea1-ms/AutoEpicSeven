@@ -1,0 +1,12 @@
+{
+  "sample_id": "fixture_0377",
+  "reviewer_agent": "/root/author_0376",
+  "image_sha256": "7521be1ae5f6f6c3536463653ae1a59a7df20ae7145d490c4141e801705f7775",
+  "observation_sha256": "aac8e506f08490af7e08bb9fc0ded0d7ff12168dbd6e98b1f9f46d3e2a5631e9",
+  "proposal_sha256": "025b1df2bbc397246acdce324cc51022e080ccf24ee21f0ffa64485ea6de0ca0",
+  "observation_file": "fixture_0377_by_author_0376_observation.json",
+  "proposal_file": "../workers/fixture_0377/proposal.json",
+  "verdict": "accept",
+  "issues": [],
+  "comment": "画面中央字样、角色名称、生命值及计数与提案一致；未知事项未作无依据推断。"
+}

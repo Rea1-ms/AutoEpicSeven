@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0204",
+  "proposed_name": "hero_revive_single_hero_selected_button_bright_01.png",
+  "description_zh": "复活英雄页面选中单个待复活英雄（转学生艾庭），左侧显示其属性详情，右下角“复活英雄”按钮文字呈亮色。",
+  "visible_facts": [
+    "左上角标题显示“复活英雄”。",
+    "中间偏左上（属性面板右侧）有一张带金色高亮边框的“需要复活”卡片。",
+    "左侧属性面板显示“转学生艾庭”、Lv. Max /60 及战斗力 172,859。",
+    "右下角“复活英雄”按钮文字呈亮色。",
+    "左下角显示战利品 10 与英雄 6。"
+  ],
+  "uncertain": [
+    "画面未显示所属玩法名称，无法仅凭单帧确认具体玩法归属。",
+    "无法仅凭单帧确认右下角“复活英雄”按钮实际能否操作或点击后的后续结果。"
+  ],
+  "confidence": "high",
+  "author_agent": "/root/batch_05_remed_reviser_0204",
+  "revision_author_agent": "/root/batch_05_remed_reviser_0204",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-06T13:30:07Z",
+  "source_image_sha256": "40b62e1fa57e2fb1d58bfa6e00201b183de0d02b61995e3d7dec0ec3ae32ffb7",
+  "previous_proposal_sha256": "ffacb23c2c857bc30ef0bc8c02c8c26c122e5fe0d2070af930806cb6cc87c1b5",
+  "prior_review_sha256": "58a219a38bb5db8ac22ec75a2c99ca018fb4add2acefa3532e62c477d95a04ce",
+  "status": "待复核"
+}

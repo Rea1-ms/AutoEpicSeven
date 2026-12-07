@@ -1,0 +1,18 @@
+{
+  "reviewer": "fixture_0102",
+  "sample_id": "fixture_0103",
+  "scores": {
+    "page_accuracy": 4,
+    "object_accuracy": 5,
+    "state_accuracy": 4,
+    "fact_boundary": 4,
+    "format": 4,
+    "overall": 4
+  },
+  "issues": [
+    "原图确为彗星神殿·中心区域地图，description_zh 和 visible_facts 对标题、节点、火焰图标高亮及底部计数的描述基本准确；但 proposed_name 缺少 comet_temple_center_area 这一页面限定，和同批次命名格式相比过于泛化。",
+    "proposed_name 使用 selected 表示火焰图标节点已选中，但 proposal 的 uncertain 已承认仅凭单帧无法确认高亮是否代表选中或可操作状态，命名中的状态断言超出了事实边界。建议改用不带 selected 的中性名称。",
+    "建议将名称调整为包含 dimensional_exploration_comet_temple_center_area_map 等页面与对象信息的中性格式，并保留 unknown_event 作为不确定事件类型的说明。"
+  ],
+  "decision": "accept_with_minor_revision"
+}

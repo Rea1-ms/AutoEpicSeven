@@ -1,0 +1,17 @@
+{
+  "sample_id": "fixture_0341",
+  "proposed_name": "battle_skill_bunny_ilynav_unyielding_strike_01.png",
+  "description_zh": "战斗画面中兔女郎舞者伊莉娜芙施放不屈一击，中央显示向莱萝发动攻击的文字。",
+  "visible_facts": [
+    "左上显示“兔女郎舞者伊莉娜芙”和“不屈一击”。",
+    "画面中央显示“伊莉娜芙毫不犹豫地向莱萝发动攻击。”",
+    "顶部显示兔女郎舞者伊莉娜芙等级为 60。",
+    "左下显示生命值 76510/76510。"
+  ],
+  "uncertain": [
+    "无法仅凭此帧确认攻击最终结果、战斗所属玩法及服务器。"
+  ],
+  "confidence": "high",
+  "author_agent": "/root/author_0341",
+  "source_image_sha256": "54b3d01ad5d44a2250a8456e09cca8de4cd9ad83ea8bbdfff431e73f77240cfb"
+}

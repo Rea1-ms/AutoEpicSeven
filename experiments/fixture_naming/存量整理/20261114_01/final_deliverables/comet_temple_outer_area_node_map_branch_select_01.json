@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0167",
+  "batch_id": "batch_04",
+  "proposed_name": "comet_temple_outer_area_node_map_branch_select_01.png",
+  "final_assigned_name": "comet_temple_outer_area_node_map_branch_select_01.png",
+  "variant_adjusted": false,
+  "description_zh": "彗星神殿：外围区域横向分叉节点地图界面，第1列最左侧交叉双剑图标节点带蓝色发光光晕，经虚线分叉连接至第2列纵向排列的3个蓝白高亮节点（自上而下为问号、交叉双剑、篝火图标，正上方均带白色倒三角标记），右侧第3、4列节点呈暗色未激活状态，右上角显示多组数值与比例计数，左下角紫色圆环图标显示数字2并并列显示“战利品 -”与“英雄 3”面板。",
+  "visible_facts": [
+    "左上角显示白色返回箭头、标题文字“彗星神殿：外围区域”以及一个圆形问号图标。",
+    "右上角状态/资源栏自左向右依次显示数值为2、21、86的图标，以及3/3、10/12的计数条和最右侧的钱袋图标。",
+    "画面中央为从左向右横向展开的分叉节点地图：第1列最左侧1个交叉双剑图标节点带有蓝色发光光晕，通过白色虚线向右分叉连接至第2列。",
+    "第2列纵向排列3个蓝白高亮节点，自上而下图标依次为问号、交叉双剑与篝火，且每个节点正上方均带有白色倒三角标记。",
+    "第2列向右以虚线连接至暗色未激活的后续节点列：第3列纵向显示4个暗色节点（自上而下为交叉双剑、交叉双剑、问号、交叉双剑），第4列显示3个暗色节点（自上而下为交叉双剑、交叉双剑、篝火）。",
+    "左下角紫色圆环图标内显示数字2，其右侧依次排列“战利品”（下方为“-”）与“英雄”（下方为“3”）两个暗色面板。"
+  ],
+  "uncertain": [
+    "无法仅凭此单帧确定该玩法的完整官方名称及所属系统模块。",
+    "无法仅凭此单帧确定左下角紫色圆环中数字“2”的具体含义。",
+    "无法仅凭此单帧确定右上角各计数图标（2、21、86、3/3、10/12）及最右侧钱袋图标的官方名称与用途。",
+    "无法仅凭此单帧确定问号、交叉双剑、篝火等节点图标的官方名称、具体事件内容，以及第1列发光节点与第2列高亮节点的确切状态语义。"
+  ],
+  "confidence": "medium",
+  "source_image_sha256": "bec9dae43705aae53ea0ec27efa91a8a403d779e3c5cb8dd80ecb792eec51dbf",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\map\\MuMu-20260922-081522-090.png"
+  ],
+  "current_draft_path": "batches/batch_04/workers/fixture_0167/revision_02.json",
+  "current_draft_sha256": "0b8f161ffbe508542d8b199f70d61eb498e60270aad8ac84e2f541fec1a3fb53"
+}

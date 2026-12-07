@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0196",
+  "reviewer_agent": "/root/batch_04_remed_rev_0196",
+  "reviewer": "/root/batch_04_remed_rev_0196",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T04:49:54Z",
+  "observation_path": "observation_remed_0196.json",
+  "observation_sha256": "8c5810ba17eae4bf4bea86f01c0fefb51b83a64672ac825e9ab270746c23a0e4",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_02.json",
+  "reviewed_proposal_sha256": "ba048cca973e034bf9b6d0e083576a80fe08aa4bda4fd03a74bf64228f5c72c1",
+  "proposal_sha256": "ba048cca973e034bf9b6d0e083576a80fe08aa4bda4fd03a74bf64228f5c72c1",
+  "source_image_sha256": "e5f552e48ef8299f51d41d4aa30093766bc7c70f559f6cffd4a2d827e6cd45c3",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "已核对 observation_remed_0196.json，其 observation、visible_facts、uncertain 与 Phase 1 盲审记录逐字一致，source_image_sha256（e5f552e48ef8299f51d41d4aa30093766bc7c70f559f6cffd4a2d827e6cd45c3）与 revision_02.json 及 sample_id（fixture_0196）对应一致。",
+    "业务与页面：revision_02.json 将页面主体识别为未选择英雄的战士招募列表，核心交互状态（unselected）方向基本正确，但将左上角标题误读为“战士招募”，遗漏了关键业务词“券”（实际为“战士招募券”）。",
+    "文件名关键状态：proposed_name（dimensional_exploration_warrior_recruitment_heroes_unselected_02.png）体现了 unselected 状态，但缺少“招募券（ticket）”这一直接可见的页面类型关键词，且末尾带有未说明依据的编号后缀 _02。",
+    "事实边界：visible_facts 存在明确文字漏录（“战士招募”漏“券”），且未记录“招募英雄”按钮处于置灰不可用状态、“筛选”按钮白底高亮等关键视觉状态；同时 description_zh 与 proposed_name 以 0.98 置信度直接断言所属玩法为“次元探查（dimensional_exploration）”，但该模式名称并未在截图文字中出现，uncertain 中也未对此作出边界说明。"
+  ],
+  "issues": [
+    "[事实错误/页面标题漏字] visible_facts 写为“页面标题显示‘战士招募’。”，与截图左上角实际显示的“战士招募券”不符，遗漏了“券”字；description_zh（“战士招募列表”）与 proposed_name（warrior_recruitment）亦延续了该遗漏。",
+    "[关键状态遗漏] visible_facts 未说明右下角“招募英雄”按钮当前为暗色/置灰不可用状态，也未记录顶部“筛选”按钮呈白底高亮状态及右上角“1/4”“10/22”、左下角圆环数字“4”等可见状态信息。",
+    "[事实边界] 截图画面未直接出现“次元探查”字样，若基于项目/玩法上下文采用 dimensional_exploration 前缀，应在 uncertain 中明确说明该玩法名称为基于界面元素的外部/上下文推断，并酌情调整过高的 confidence（0.98）。",
+    "[文件名命名精确性] proposed_name 建议体现“招募券（ticket）”以贴合页面标题“战士招募券”，并核实尾部 _02 编号是否确有必要（若无同状态多帧冲突应避免无意义序号）。"
+  ],
+  "suggested_changes": "1. 将 visible_facts 中的“页面标题显示‘战士招募’。”修正为“页面标题显示‘战士招募券’。”，并将左侧提示文字精确为“无选择的英雄。”；补充右下角“招募英雄”按钮处于置灰/未激活状态及顶部“筛选”按钮白底高亮等关键可见事实。\n2. 更新 description_zh 以准确反映“战士招募券”界面（例如：“次元探查的战士招募券界面，左侧显示无选择的英雄，右下角招募英雄按钮置灰。”）。\n3. 更新 proposed_name 以包含 ticket 语义（如 dimensional_exploration_warrior_recruitment_ticket_unselected.png，若同状态下存在多张样本则保留明确序号并说明依据）。\n4. 在 uncertain 中补充说明“截图未直接显示‘次元探查’字样，玩法归属为结合界面样式的推断”以及“顶部‘筛选’按钮白底高亮无法仅凭单帧确认是否已启用额外筛选条件”，并相应调整 confidence。"
+}

@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0057",
+  "reviewer_agent": "/root/batch_02_remed_rev_0057",
+  "reviewer": "/root/batch_02_remed_rev_0057",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T01:51:56Z",
+  "observation_path": "observation_remed_0057.json",
+  "observation_sha256": "89b1728b7d1cf7774d43625fba3f6bdfaa21646ab704fc61a63e1497d93aa085",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_04.json",
+  "reviewed_proposal_sha256": "cc5ad442d31836347fc92f135e33247cc4a0f20122aef99868b9d98be656c9a3",
+  "proposal_sha256": "cc5ad442d31836347fc92f135e33247cc4a0f20122aef99868b9d98be656c9a3",
+  "source_image_sha256": "792343904a171a48ba1c49de2f4d809fffc9d2d9c0d47c09af62fbd71154e622",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "[盲观确认] observation_remed_0057.json 中的 observation、visible_facts、uncertain 与第一阶段盲观记录逐字一致，且 source_image_sha256（792343904a171a48ba1c49de2f4d809fffc9d2d9c0d47c09af62fbd71154e622）与 revision_04.json 一致。",
+    "[业务与页面] revision_04.json 正确识别了地图标题“彗星神殿：外围区域”及无弹窗地图界面；但画面中未出现 dimensional_exploration 对应的顶层模式文字，需确认该前缀是否来自项目既定业务命名规范。",
+    "[文件名关键状态] proposed_name 体现了彗星神殿地图与问号节点高亮（question_node_highlighted），但未体现右侧第 4 列汇聚首领徽章节点上方带有白色倒三角指示及高亮连线指向这一核心状态。",
+    "[事实边界] 存在明确事实错误与越界推断：其一，description_zh 与 visible_facts 均将第 4 列带倒三角指示的节点错写为“右侧另一问号节点”，而原图该位置是白色高亮的带角/火焰状首领徽章图标，并非问号；其二，visible_facts 将左下角仅显示数字“4”的紫色圆环徽章直接写为“第4层”，超出了画面可见文字边界。",
+    "[文件及标注对应] sample_id（fixture_0057）和 source_image_sha256 对应无误，但标注文本对右侧带倒三角节点类型的描述与原图明显冲突，且 confidence 为 0.99 明显偏高。"
+  ],
+  "issues": [
+    "[事实错误 / 标注与原图不符] description_zh 与 visible_facts[2] 均将第 4 列带白色向下三角指示的节点误描述为“右侧另一问号节点”，实际原图中该节点为白色高亮的带角/火焰状首领徽章图标，并非问号（?）节点。",
+    "[事实边界越界] visible_facts[3] 写作“左下角显示第4层”，但画面左下角紫色圆环中仅可见数字“4”，并无“第”“层”等文字标签，属于未经画面文字证实的推断。",
+    "[关键状态与可见信息遗漏] visible_facts[1] 未提及第 3 列第 2 行的篝火节点及第 4 列汇聚徽章节点；proposed_name 仅体现问号节点高亮，未覆盖右侧汇聚节点带白色倒三角指示的关键状态。"
+  ],
+  "suggested_changes": "1. 修正 description_zh 与 visible_facts[2]：将“右侧另一问号节点上方可见白色向下三角指示”更正为“右侧第 4 列唯一的白色高亮带角/火焰状首领徽章节点上方可见白色向下三角指示”，并可补充第 3 列第 3 行蓝光问号节点有高亮虚线连向该节点。\n2. 修正 visible_facts[3] 并将推断移至 uncertain：将“左下角显示第4层，底部显示战利品3和英雄3”改为“左下角紫色圆环内显示数字4，旁侧按钮显示‘战利品 3’和‘英雄 3’”；将数字“4”的具体业务含义（如层数/等级）放入 uncertain。\n3. 补充 visible_facts[1]：将可见节点类型补充完整（宝箱、问号、战斗/双剑兽首、篝火以及第 4 列汇聚首领徽章节点）。\n4. 复核 proposed_name 与 confidence：核对前缀 dimensional_exploration 是否符合项目既定模块命名，若需要可补充体现右侧首领/目标节点指示状态，并根据画面不确定项将 confidence 从 0.99 下调至更合理的水平。"
+}

@@ -1,0 +1,19 @@
+{
+  "sample_id": "fixture_0311",
+  "author_agent": "/root/author_0311",
+  "source_image_sha256": "fb42dc3fe27da8709430b98e88fec6adbd9a6547224a6ced2e02a4628cdcea32",
+  "proposed_name": "orbis_guide_three_sisters_diary_daily_summon_and_energy_progress_full_01.png",
+  "description_zh": "欧勒毕斯指南的三姐妹日记页面，可见每日圣约召唤及使用行动力任务进度已满。",
+  "visible_facts": [
+    "左侧选中三姐妹日记，显示1小时。",
+    "顶部显示160，进度线上可见10、20、30、50、80、100对应宝箱及橙点。",
+    "每日圣约召唤进度为1/1，右侧显示勾号。",
+    "每日使用行动力II进度为100/100，使用行动力III进度为150/150，两行右侧均显示勾号。",
+    "上方还露出一行进度5/5，任务名称未完整显示。"
+  ],
+  "uncertain": [
+    "无法从单帧确认勾号对应奖励的领取过程。",
+    "无法确认未显示的任务状态、服务器及采集时间。"
+  ],
+  "confidence": "high"
+}

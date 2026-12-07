@@ -1,0 +1,36 @@
+{
+  "sample_id": "fixture_0097",
+  "reviewer_agent": "/root/review_0096",
+  "reviewed_proposal_path": "batches/batch_02/workers/fixture_0097/proposal.json",
+  "reviewed_proposal": {
+    "sample_id": "fixture_0097",
+    "proposed_name": "comet_temple_deep_area_hero_recruitment_limit_warning_01.png",
+    "description_zh": "彗星神殿深层区域显示招募额度不足的确认提示。",
+    "visible_facts": [
+      "标题为“招募英雄”。",
+      "提示剩余招募额度不足，即使获得奖励也无法招募英雄，询问是否继续。",
+      "弹窗显示取消与确认按钮。"
+    ],
+    "uncertain": [
+      "选择按钮后的结果。"
+    ],
+    "confidence": "medium",
+    "author": "/root/author_0096",
+    "source_image_sha256": "e194305e93445660c55dd922b7b16b53b9490197eb48a7f8c9b839ed1d1d8822",
+    "status": "待互审"
+  },
+  "reviewed_proposal_sha256": "8ef186d096672395187a42617a41dac162bd97dd98ce666bb2fa76a226007432",
+  "independent_observations": {
+    "image_sha256": "e194305e93445660c55dd922b7b16b53b9490197eb48a7f8c9b839ed1d1d8822",
+    "observation": "彗星神殿：深层区域；招募英雄确认弹窗，提示剩余招募额度不足，即使获得奖励也无法招募英雄，提供取消与确认。",
+    "id": "fixture_0097"
+  },
+  "independent_observations_path": "batches/batch_02/reviews/review_0096_0100_root_review_0096/independent_observations.json",
+  "issues": [],
+  "decision": "accept",
+  "source_sha256": "e194305e93445660c55dd922b7b16b53b9490197eb48a7f8c9b839ed1d1d8822",
+  "source_sha256_matches_proposal": true,
+  "proposal_format_valid": true,
+  "format_note": "已检查无 BOM、无 CR、恰好一个末尾 LF",
+  "reviewer_independence": "未参与该图片任何版本的写作或修订"
+}

@@ -1,0 +1,45 @@
+{
+  "sample_id": "fixture_0395",
+  "reviewer": "/root/batch08_round2_01",
+  "reviewed_at_utc": "2026-11-16T17:47:55.1244201Z",
+  "author": "/root/author_0395",
+  "revision_authors": [],
+  "prior_reviewers": [
+    "/root/author_0394"
+  ],
+  "independence": "本代理不是作者、修订者或已记录的互审者",
+  "observation": {
+    "path": "batches/batch_08/reviews/fixture_0395_round2_01_observation.json",
+    "sha256": "0e291bb836030af965fe836b4b926adb11bca0136bf0359ba96bda634bf9a6c6"
+  },
+  "freeze": {
+    "path": "batches/batch_08/freeze_after_0355_revision_20261117.json",
+    "sha256": "cdeeaa43d21cb254640d3bbfeffc284bc58ad1e3332fa5cb4503c0094dcb9467"
+  },
+  "plan": {
+    "path": "batches/batch_08/spotcheck_plan_after_0355_revision_20261117.json",
+    "sha256": "334312eefb4afb31ea7bb028a4ab0b11af495a3bb7af24ea3164e268a14a9bdd"
+  },
+  "input": {
+    "path": "inputs/fixture_0395.png",
+    "sha256": "9ebf7790375c93f9c863a6bba81723d095199d19dc2aa0c169c5d84da76f43f0"
+  },
+  "proposal": {
+    "path": "batches/batch_08/workers/fixture_0395/proposal.json",
+    "sha256": "fb053f441897bf502829a2d128aa8bb1bd7a9edbd04c50a854ea5902c4095048"
+  },
+  "annotation": {
+    "path": "batches/batch_08/workers/fixture_0395/battle_nuotuosi_scout_mayiti_soul_insufficient_01.json",
+    "sha256": "1fd832cc55e2f6cd89a9b6a491ca26ab844e8f1b36a34df4805b7063f846c7fd"
+  },
+  "copy_image": {
+    "path": "batches/batch_08/workers/fixture_0395/battle_nuotuosi_scout_mayiti_soul_insufficient_01.png",
+    "sha256": "9ebf7790375c93f9c863a6bba81723d095199d19dc2aa0c169c5d84da76f43f0"
+  },
+  "decision": "accepted",
+  "findings": [
+    "战斗、诺托斯、侦察兵玛伊提及灵魂不足文字均有画面依据；生命值及 1/2 与截图一致。",
+    "同名标注的共同内容与提案一致，同名图片与输入字节校验一致。",
+    "所属业务和 1/2 的含义均保留为不确定；暂定序号需后续统一分配。"
+  ]
+}

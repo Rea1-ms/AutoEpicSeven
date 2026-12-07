@@ -1,0 +1,12 @@
+{
+  "sample_id": "fixture_0336",
+  "reviewer_agent": "/root/author_0340",
+  "image_sha256": "b50a4099be8f64bfe9997fbef70169e6fe0bb616183b7b2fbded42c9975bbbf1",
+  "observation_file": "fixture_0336_by_author_0340_observation.json",
+  "observation_sha256": "34610d93bc2f92bb0687b860db9c224841c947449602ece13918cf458c68445d",
+  "proposal_file": "../workers/fixture_0336/proposal.json",
+  "proposal_sha256": "9d95310d1aeece4384ad4974bbae5ea1ec6716586adaea3cdf3f9b2bd325fefd",
+  "verdict": "pass",
+  "review_zh": "名称与标注所述商店一般页、购买奖励弹窗及两项可见数量符合画面；未知商品与支付细节没有被推断。",
+  "issues": []
+}

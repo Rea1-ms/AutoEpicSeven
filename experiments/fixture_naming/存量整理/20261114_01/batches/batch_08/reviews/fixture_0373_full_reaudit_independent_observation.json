@@ -1,0 +1,9 @@
+{
+  "fixture": "fixture_0373",
+  "observer": "/root/batch08_reaudit_0373_independent",
+  "observed_at_utc": "2026-11-16T19:02:59.4718460Z",
+  "image_sha256": "38b090aa03f52f423f576af25c3b524e449c55d05ead9e3eb084d274abaabc3f",
+  "observation": "黑色背景中央有红发兔耳装饰人物，左上技能文字及左下角色名显示兔女郎名侦探莱萝，末字放大查看为萝；技能名称为名侦探的妙招。左上交叉武器图标旁为3/3，左下数值8559/19512；右下有两个带勾头像。",
+  "uncertainty": "仅凭单帧不能确定图标含义或此前操作。",
+  "crop": "C:/Users/rea1m/.codex/visualizations/2026/11/15/01a1df04-817c-7e23-9a45-0cdaff15ee8a/fixture_0373_name_independent.png"
+}

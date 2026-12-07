@@ -1,0 +1,25 @@
+{
+  "fixture": "fixture_0261",
+  "reviewer": "/root/batch06_reaudit_0261",
+  "reviewed_at_utc": "2026-11-17T04:31:42.9212915Z",
+  "image_file": "inputs/fixture_0261.png",
+  "image_sha256": "9169953df01e05d39c9b8881edad9930bd8cc3c2a72532920acbc2565127881c",
+  "observation_file": "batches/batch_06/reviews/fixture_0261_full_reaudit_observation.json",
+  "observation_sha256": "540a8f1146a952a054338cf4445f8fba2e4121b3a2c327c1046db97e4188ce0e",
+  "proposal_file": "batches/batch_06/workers/fixture_0261/revision_01.json",
+  "proposal_sha256": "65ee3512e2ca711e895223e55a0d1ebf0bb284e4fddc2df576b71c650d69b49c",
+  "revision_author": "/root/revision_0261",
+  "known_reviewers": [
+    "/root/review_0261",
+    "lane_B"
+  ],
+  "original_author": "首稿未注明，身份待核实",
+  "identity_note": "本人不同于已记录修订者及具名复核者；原作者和 lane_B 身份尚未证实，不能宣称已排除。",
+  "result": "conditional",
+  "content_review": "左侧导航、橙色高亮和所列文字均有画面依据，右侧呈黑色；加载状态、具体详情未作断言。",
+  "pair_review": "按建议名称在本运行目录检索未发现同名图片及结构化标注，需补齐并独立核验。",
+  "limitations": [
+    "首稿作者身份及历史非原作者修订流程需审计。",
+    "本次不代表整批或最终验收。"
+  ]
+}

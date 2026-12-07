@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0525",
+  "reviewer_agent": "/root/batch_11_wf_author_0524",
+  "reviewer": "/root/batch_11_wf_author_0524",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T04:40:40Z",
+  "observation_path": "observation_ring_0525_by_0524.json",
+  "observation_sha256": "7d2e64b5937057805d78089584fee7ffb5622d6678fb48f8740a55920609c030",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "7f8a9ab21eefcaf811240a52e66cc4e4472e953e984f09e4886221dc0fa13c66",
+  "proposal_sha256": "7f8a9ab21eefcaf811240a52e66cc4e4472e953e984f09e4886221dc0fa13c66",
+  "source_image_sha256": "8c84a7104cdb5d7dba42fd63b95cd2adb2fb38cf1ca39fdebfeaf0172581c4ae",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对保存的盲看记录 observation_ring_0525_by_0524.json，observation、visible_facts、uncertain 与 Phase 1 盲看输出逐字一致。",
+    "业务与页面：proposed_name 中的 forest_of_souls_main 与画面左上角标题“精灵之森”及主界面结构完全对应。",
+    "文件名关键状态：all_rewards_claimable_01.png 准确提炼了“企鹅巢穴”“精灵之泉”“魔罗戈拉种植地”三个设施入口均呈蓝色高亮、带橙红点且均显示“领取奖励”的核心可见状态，符合 lowercase_snake_case_01.png 格式。",
+    "事实边界：description_zh 与 visible_facts 均严格基于单帧可见元素（标题、资源数值、角标、说明文案、三项入口状态、成长祭坛按钮及左下角黑色遮挡），未做越界推断；不可见或被遮挡信息均已正确归入 uncertain。",
+    "文件及标注对应：sample_id（fixture_0525）与 source_image_sha256（8c84a7104cdb5d7dba42fd63b95cd2adb2fb38cf1ca39fdebfeaf0172581c4ae）均与原图及盲看记录完全匹配。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

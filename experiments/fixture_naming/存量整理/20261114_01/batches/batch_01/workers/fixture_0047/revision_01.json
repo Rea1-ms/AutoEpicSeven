@@ -1,0 +1,24 @@
+{
+  "sample_id": "fixture_0047",
+  "proposed_name": "comet_temple_deep_event_mimic_leave_narrative_visible_01.png",
+  "description_zh": "彗星神殿深层区域的宝箱怪画面显示探查队径直离开的叙述。",
+  "visible_facts": [
+    "标题为彗星神殿：深层区域",
+    "中央绘有宝箱怪",
+    "叙述文字明确写有探查队径直离开了，并继续前行",
+    "底部只有向下三角提示，没有可见选择按钮；左侧统计显示英雄6、战利品11"
+  ],
+  "uncertain": [
+    "无法确认该叙述对应的具体历史操作",
+    "无法确认后续将进入哪个场景"
+  ],
+  "confidence": 0.99,
+  "author_agent": "/root/batch01_complete/author_b",
+  "revision_author_agent": "/root/batch_01_fmt_normalizer_0047",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-06T14:23:38Z",
+  "source_image_sha256": "491ce74a962afd1d3dc4a890e6a9547ed17da43653f976287cde12d11483a561",
+  "previous_proposal_sha256": "0373231d52d731faf7a57440a6f365a1d466547ca50180b61174c96cba7d9fe5",
+  "normalization_note": "Preserved original bytes untouched; normalized UTF-8 no-BOM LF+trailing-LF and required hash/schema fields for independent content re-review.",
+  "status": "待互审"
+}

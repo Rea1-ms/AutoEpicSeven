@@ -1,0 +1,24 @@
+{
+  "sample_id": "fixture_0267",
+  "proposed_name": "assistant_handbook_achievement_progress_chapter1_01.png",
+  "description_zh": "名助手事件手册成就进度列表",
+  "visible_facts": [
+    "顶部标题含“名助手艾莲西”及“的事件手册”，人名末字存在不同读法",
+    "左侧角色立绘与成就奖励进度2/18",
+    "右侧列出每日成就及第1章线索搜集任务，显示320/400、4/6、4/8、4/10和0/1等进度",
+    "多项任务右侧标记为进行中并显示对应奖励图标"
+  ],
+  "uncertain": [
+    "标题人名末字存在“亚／雅”两种读法，暂不确定",
+    "无法确认各奖励图标的具体名称"
+  ],
+  "confidence": 0.9,
+  "author_agent": "/root/revise_0267",
+  "revision_author_agent": "/root/batch_06_fmt_normalizer_0267",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-07T00:33:16Z",
+  "source_image_sha256": "db1301dabf899164e7e66ae6a6bd2996fdbc4b0073afeb9e4b2030bcfe88d3cb",
+  "previous_proposal_sha256": "2fc812e60cfa89ecdbb257cc3468b053f896d16c528c2df69239affcac786aea",
+  "normalization_note": "Preserved original bytes untouched; normalized UTF-8 no-BOM LF+trailing-LF and required hash/schema fields for independent content re-review.",
+  "status": "待互审"
+}

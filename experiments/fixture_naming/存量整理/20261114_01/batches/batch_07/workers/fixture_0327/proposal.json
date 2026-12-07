@@ -1,0 +1,20 @@
+{
+  "sample_id": "fixture_0327",
+  "author_agent": "/root/author_0327",
+  "source_image_sha256": "cb32001270edbbd5203a63015e82c663ce432e0499f50e7cace6aaeb00526424",
+  "target_object": "每日任务中的行动力和竞技场任务",
+  "page": "史诗之路活动的每日任务弹窗",
+  "visible_state": "两项消耗行动力任务进度分别为100/100和200/200，均显示领取；两项竞技场任务分别为0/3和0/5，均显示前往。",
+  "proposed_name": "epic_road_daily_tasks_energy_rewards_claimable_arena_progress_zero_01.png",
+  "description_zh": "史诗之路每日任务弹窗显示两项行动力任务奖励可领取，竞技场任务进度均为零。",
+  "visible_facts": [
+    "每日任务标签被选中，旁边有赛季任务标签。",
+    "消耗行动力任务分别显示100/100和200/200，各有一个绿色领取按钮及数量10的奖励图标。",
+    "畅玩竞技场任务分别显示0/3和0/5，各有一个前往按钮及数量15的奖励图标。"
+  ],
+  "uncertain": [
+    "截图无法确认领取按钮是否已被操作或奖励是否到账。",
+    "无法从截图确认其他未显示任务的状态。"
+  ],
+  "confidence": 0.95
+}

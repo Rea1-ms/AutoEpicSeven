@@ -1,0 +1,12 @@
+{
+  "sample_id": "fixture_0348",
+  "reviewer_agent": "/root/author_0347",
+  "author_agent": "/root/author_0348",
+  "image_sha256": "8ae8d911b98c900892a8f4e6473763fc73b0d58c8bcb1999f5e962bda23a0d02",
+  "observation_path": "fixture_0348_by_author_0347_observation.json",
+  "observation_sha256": "95ca7f7b3ceb8286988c222743603a22369b94f85ed649341e415358335debc1",
+  "reviewed_proposal_path": "workers/fixture_0348/proposal.json",
+  "reviewed_proposal_sha256": "4edf737628553e45ee00645f6c515f9d4fa5b46c2ee04c5e79c409551b4f70d4",
+  "verdict": "pass",
+  "remarks": "名称和说明覆盖选中的故事及顶部可见物品，事实与观察一致，未发现需要修订的问题。"
+}

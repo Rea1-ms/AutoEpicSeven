@@ -1,0 +1,27 @@
+{
+  "sample_id": "fixture_0625",
+  "batch_id": "batch_13",
+  "proposed_name": "battle_screen_clear_banner_01.png",
+  "final_assigned_name": "battle_screen_clear_banner_01.png",
+  "variant_adjusted": false,
+  "description_zh": "战斗画面中央偏上显示发光的橙金色菱形徽记与白色“CLEAR”通关横幅，场景中站立着4名我方角色且无敌方单位与技能栏，左上角压暗HUD显示宝箱数2与波次1/1，右上角显示压暗的帮助、x2、自动战斗、聊天与暂停图标。",
+  "visible_facts": [
+    "画面中央偏上显示橙金色发光菱形徽记、横向光环及白色“CLEAR”字样",
+    "画面背景为砂岩建筑与石板地面，整体及顶部HUD图标呈轻微压暗状态",
+    "画面左下方站立着4名角色，画面中未见敌方单位、行动条、技能按钮或结算弹窗",
+    "左上角HUD显示宝箱图标旁数字“2”，以及双剑图标旁“1/1”",
+    "右上角HUD从左到右依次显示问号、x2、带A字的循环箭头、聊天气泡和暂停（||）图标"
+  ],
+  "uncertain": [
+    "具体所属玩法模式（如冒险、支线故事或活动关卡等）及具体关卡名称无法从单帧画面确认",
+    "顶部压暗状态下的自动战斗（A）与x2倍速图标当前是否处于开启状态无法确认",
+    "4名角色的具体名称、练度及后续战后结算奖励内容未在画面中显示"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "8d53d1ffb151abfbb4d3d2c5e9db313118763ca1c173f00e682255f5996324a2",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\urgent_tasks\\battle-clear.png"
+  ],
+  "current_draft_path": "batches/batch_13/workers/fixture_0625/proposal.json",
+  "current_draft_sha256": "af855c36d6fb8c36b698108346e70bfb3c906eaac29491d4367ae64eab0342a8"
+}

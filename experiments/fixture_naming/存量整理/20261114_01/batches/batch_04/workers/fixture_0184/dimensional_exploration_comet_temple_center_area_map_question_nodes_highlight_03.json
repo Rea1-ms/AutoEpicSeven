@@ -1,0 +1,27 @@
+{
+  "sample_id": "fixture_0184",
+  "proposed_name": "dimensional_exploration_comet_temple_center_area_map_question_nodes_highlight_03.png",
+  "description_zh": "彗星神殿中心区域的地图界面，多个问号节点高亮，黄色虚线路径连接火焰与问号节点。",
+  "visible_facts": [
+    "顶部标题显示“彗星神殿：中心区域”。",
+    "地图主体为带虚线路径的区域地图，可见火焰、问号和怪物节点。",
+    "左侧可见火焰节点，中央上方两个问号节点带蓝色高亮，其中右侧问号上方有白色指示箭头。",
+    "黄色虚线路径连接左侧火焰节点与上方高亮问号节点。",
+    "底部显示可见数字5、战利品4和英雄4。",
+    "顶部资源栏显示3、58、407、3/4和13/18等计数。"
+  ],
+  "uncertain": [
+    "无法仅凭单帧确定当前指示箭头对应的问号事件内容。",
+    "无法确定其他问号和火焰节点的可进入状态。",
+    "无法确定顶部各图标计数的具体资源名称。"
+  ],
+  "confidence": 0.96,
+  "author_agent": "/root",
+  "revision_author_agent": "/root/batch_04_fmt_normalizer_0184",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-07T02:47:21Z",
+  "source_image_sha256": "3d4e35d0b115c13be4df3c1fee81908cb53c7888966212d620e9ed7bedcb69d2",
+  "previous_proposal_sha256": "1600faa3c304adca72fd210bd31f2ebb58c00581b7ee39cc434a8d7d2305747b",
+  "normalization_note": "Preserved original bytes untouched; normalized UTF-8 no-BOM LF+trailing-LF and required hash/schema fields for independent content re-review.",
+  "status": "待互审"
+}

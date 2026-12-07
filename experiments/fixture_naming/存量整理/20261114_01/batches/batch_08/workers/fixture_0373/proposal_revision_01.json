@@ -1,0 +1,20 @@
+{
+  "sample_id": "fixture_0373",
+  "proposed_name": "battle_skill_lailuo_detective_trick_hp_8559_of_19512_01.png",
+  "description_zh": "战斗画面中显示兔女郎名侦探莱萝与“名侦探的妙招”，生命值为 8559/19512。",
+  "visible_facts": [
+    "左上显示“兔女郎名侦探莱萝”和“名侦探的妙招”。",
+    "画面中央显示一名红发兔耳角色，背景为黑色。",
+    "左下显示兔女郎名侦探莱萝的生命值 8559/19512。",
+    "左上方交叉剑图标旁显示 3/3。"
+  ],
+  "uncertain": [
+    "当前技能动作是否结束、战斗后续结果及所属具体关卡无法从单帧确认。"
+  ],
+  "confidence": 0.95,
+  "author_agent": "/root/author_0373",
+  "source_image_sha256": "38b090aa03f52f423f576af25c3b524e449c55d05ead9e3eb084d274abaabc3f",
+  "status": "pending_revision_review",
+  "variant_sequence_note": "末尾 01 为暂定序号，待统一分配。",
+  "revision_agent": "/root/author_0373"
+}

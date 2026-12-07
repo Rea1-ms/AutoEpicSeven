@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0214",
+  "reviewer_agent": "/root/batch_05_remed_rev_0214",
+  "reviewer": "/root/batch_05_remed_rev_0214",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T13:34:49Z",
+  "observation_path": "observation_remed_0214.json",
+  "observation_sha256": "4f58f4f29de12a0e88ff6f161c01e77d6e2720106dd7cdea0863d8114ce9d725",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_01.json",
+  "reviewed_proposal_sha256": "2a55d32a126e2dd10b932985108902c8eee9636485a42cc22af8c1b708583bf1",
+  "proposal_sha256": "2a55d32a126e2dd10b932985108902c8eee9636485a42cc22af8c1b708583bf1",
+  "source_image_sha256": "529457a1de390b6f0d5b4a4a407ca4867de9141d04783df3ca61a4fa8f1d46c4",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "已逐字核对 observation_remed_0214.json，observation、visible_facts 与 uncertain 均与盲看记录完全一致，source_image_sha256（529457a1de390b6f0d5b4a4a407ca4867de9141d04783df3ca61a4fa8f1d46c4）与 revision_01.json 及 sample_id（fixture_0214）一致。",
+    "【业务与页面】前景主体为“有尚未选择的奖励。未选择的奖励无法再次获得。”二次确认弹窗（含“取消”“确认”按钮），背景为带“VICTORY”“继续探查”等元素的战斗胜利奖励选择页，草案对核心弹窗类型判断准确，但页面中并未出现“维度探索”字样，无法仅凭画面确认所属玩法为“维度探索”。",
+    "【文件名关键状态】文件名中的 reward_unselected_confirmation 准确概括了前景核心弹窗状态（未选择奖励时的确认弹窗），但前缀 dimensional_exploration 缺乏画面直接依据。",
+    "【事实边界】草案的 6 条 visible_facts 均与画面可见内容相符；但 proposed_name 与 description_zh 直接断言玩法为“维度探索（dimensional_exploration）”，且未在 uncertain 中说明具体玩法名称无法从单帧确认，同时给出高达 0.99 的 confidence，存在越界推断。",
+    "【文件及标注对应】sample_id 与 source_image_sha256 对应准确，弹窗相关描述与 visible_facts 一致；仅“维度探索”这一玩法归属在 visible_facts 中无对应依据。"
+  ],
+  "issues": [
+    "【业务与页面 / 事实边界】画面中未出现“维度探索”文案（仅可见“继续探查”“VICTORY”“招募英雄”“盗贼招募券”等元素），草案在 proposed_name（dimensional_exploration_...）与 description_zh（“维度探索...”）中直接断言具体玩法名称，缺乏画面事实支撑。",
+    "【事实边界】uncertain 未列出“具体玩法/活动名称无法从画面直接确认”这一不确定项，且在包含未证实玩法前缀的情况下 confidence 设为 0.99，置信度偏高。"
+  ],
+  "suggested_changes": "1. 去除未经画面证实的玩法名称“维度探索（dimensional_exploration）”，改为仅基于可见元素的命名与描述，例如将 proposed_name 调整为 exploration_victory_reward_unselected_confirmation_01.png 或 victory_reward_unselected_confirmation_01.png，并将 description_zh 改为“战斗胜利（探查）奖励未选择时的确认弹窗，提示未选奖励将无法再次获得。”（若确有外部权威依据确认玩法名，需在修订中明确来源，不可仅凭单帧直接断言）。\n2. 在 uncertain 中补充“画面未直接标注具体玩法/活动名称（仅可见‘继续探查’‘招募英雄’等文案）”，并相应下调 confidence。\n3. 可在 visible_facts 中补充背景可见的心形图标“4/4”、等级“4”以及右侧卡片隐约可见的“招募英雄”按钮等细节以提升完整度。"
+}

@@ -1,0 +1,12 @@
+{
+  "sample_id": "fixture_0249",
+  "revision_author_agent": "/root/author_0249",
+  "source_image_sha256": "c99949f62925656025895d0fc516c3b80f56e56244b144287ab11bc7203b0ef2",
+  "previous_path": "batches\\batch_05\\workers\\fixture_0249\\proposal.json",
+  "previous_sha256": "9dd82d9ae6d81e356289a93634c74c77334f8de3a778c20eb09b8af339449649",
+  "revision_path": "batches\\batch_05\\workers\\fixture_0249\\revision_01.json",
+  "revision_sha256": "6f8f3ac157b105e135c26f30bfbbf628e302a174135ca3c605e85de8ccf71b63",
+  "review_path": "batches/batch_05/reviews/review_root_author_0248_fixture_0249.json",
+  "review_sha256": "91797185faefc848480830fafbaccd2c7b98268aa288e5cb443be81a225b2b6a",
+  "change": "名称补充左侧速度4及右侧防御力31，其他画面事实未改。"
+}

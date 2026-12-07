@@ -1,0 +1,18 @@
+{
+  "sample_id": "sample_08",
+  "proposed_name": "starshrine_shop_summoning_instrument_purchase_confirm_01.png",
+  "description_zh": "彗星神殿商店上覆盖购买确认弹窗，确认商品为战利品类别的召唤仪式盘，购买按钮显示消耗 94 个货币图标。",
+  "visible_facts": [
+    "弹窗标题为购买商品",
+    "弹窗询问是否购买该商品",
+    "商品类别显示战利品",
+    "商品名称显示召唤仪式盘",
+    "购买按钮附近显示货币图标与 94",
+    "弹窗有取消和购买按钮"
+  ],
+  "uncertain": [
+    "未能确认购买按钮是否已按下",
+    "商品购买是否成功无法从当前画面确认"
+  ],
+  "confidence": 0.98
+}

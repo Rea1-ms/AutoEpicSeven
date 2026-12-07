@@ -1,0 +1,21 @@
+{
+  "sample_id": "fixture_0355",
+  "reviewer_agent": "/root/review_0355_revision",
+  "decision": "pass",
+  "hashes": {
+    "image": "0c4d780a673e674d50448af32671f62564ad8b19a883bb15400efb9f8b230133",
+    "observation": "9e14a35589541013dec9705719cc2203177f95fea01de862ade88373cd088791",
+    "spotcheck": "2b340f605fc4e97012db729b8e26891ee45d30e65cf7f6a793f7b32ece3680a7",
+    "original_proposal": "d62771ef85b54a1c8ded94912bfcbb39c671726d08fd871a2d3edaf1db8bb688",
+    "revision": "f5bbdb9f702ba1e677a71f8b501fb4506a4fec1543608429581d32332c344cb3",
+    "paired_image": "0c4d780a673e674d50448af32671f62564ad8b19a883bb15400efb9f8b230133",
+    "paired_annotation": "f5bbdb9f702ba1e677a71f8b501fb4506a4fec1543608429581d32332c344cb3",
+    "revision_record": "37b59e20bdaff92f04aacc36919f6ae1686f27b85a8fba8f0038cf8a29121580"
+  },
+  "findings": [
+    "原抽查意见成立：背景内容不可辨，首稿将背景称为故事画面缺乏画面依据。",
+    "修订稿已去掉该推断，弹窗与按钮描述符合独立观察；背景页面仍标为不确定。",
+    "修订图片与中性图片字节一致，同名标注与修订稿字节一致。"
+  ],
+  "scope": "仅复核本图修订，不代表批次抽查或最终验收完成。"
+}

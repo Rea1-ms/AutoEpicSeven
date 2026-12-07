@@ -1,0 +1,27 @@
+{
+  "sample_id": "fixture_0203",
+  "observer": "/root/batch_05_remed_rev_0203",
+  "reviewer_agent": "/root/batch_05_remed_rev_0203",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T13:28:56Z",
+  "image_sha256": "7d8415d3daee0997c147ac529e4db8d4769b076df86f14b995a535980458b290",
+  "source_image_sha256": "7d8415d3daee0997c147ac529e4db8d4769b076df86f14b995a535980458b290",
+  "observation": "A Simplified Chinese game screen titled \"复活英雄\" (Revive Hero) with a back arrow in the top-left and a resource/status bar in the top-right. The left vertical panel states \"无选择的英雄。\" (No hero selected). The main area displays a single red-tinted hero card labeled \"需要复活\" (Needs revival) with a dead-face icon, an empty bar, a \"+15\" badge, and a female character portrait. The bottom bar shows a circular \"7\" badge, \"战利品 10\" and \"英雄 6\" counters on the left, and a dimmed \"复活英雄\" button on the bottom-right.",
+  "visible_facts": [
+    "UI language is Simplified Chinese.",
+    "Top-left header shows a back arrow icon '<' and title text '复活英雄'.",
+    "Top-right bar displays: a golden d20 die icon with '0', a glowing multi-colored orb icon with '22', a blue crystal icon with '297', a blue/cyan heart icon with '3/3', a silver emblem/crest icon with '19/22', and a coin pouch icon on the far right.",
+    "Left vertical rectangular panel displays the centered text '无选择的英雄。'.",
+    "Main area shows exactly one red-tinted hero card near the upper-left of the list area; no other hero cards are present.",
+    "The hero card contains a white circular dead-face ('x x' eyes) icon with text '需要复活', a cyan chevron-like icon, the number '1', a purple crescent moon icon, an empty horizontal bar, an orange '+15' badge, and a red-tinted female character portrait on the right side of the card.",
+    "Bottom-left shows a purple-ringed circular badge with '7', a box with a chest icon labeled '战利品' and '10', and a box with a helmet/hero icon labeled '英雄' and '6'.",
+    "Bottom-right shows an ornate dark-purple button with dimmed text '复活英雄'."
+  ],
+  "uncertain": [
+    "The specific game mode name is not displayed on screen.",
+    "The hero's name/identity in the red-tinted card portrait is not shown in text.",
+    "Exact in-game names of the top-right resource/status icons (d20 icon '0', star/orb icon '22', blue crystal icon '297', heart icon '3/3', crest/emblem icon '19/22', coin pouch icon) and the bottom-left circular '7' indicator are not labeled on screen.",
+    "Exact meaning of the cyan icon and number '1' on the hero card (and whether the purple crescent icon indicates Dark element and '+15' indicates enhancement/skill level) is not explicitly labeled in text.",
+    "Whether the bottom-right '复活英雄' button is strictly disabled or interactive cannot be confirmed from a static image, though it visually appears dimmed/inactive alongside '无选择的英雄。'."
+  ]
+}

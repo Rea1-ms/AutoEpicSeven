@@ -1,0 +1,26 @@
+{
+  "sample_id": "fixture_0301",
+  "batch_id": "batch_07",
+  "proposed_name": "event_meiling_reward_popup_ticket_two_green_leaf_01.png",
+  "final_assigned_name": "event_meiling_reward_popup_ticket_two_green_leaf_01.png",
+  "variant_adjusted": false,
+  "description_zh": "梅铃活动页面的获得奖励弹窗，显示两张票券和绿色叶片图标。",
+  "visible_facts": [
+    "背景显示“与梅铃一起吧！”活动页面",
+    "前景弹窗标题为“获得奖励”，内容为“已获得奖励。”",
+    "弹窗显示票券图标及数量 2，另有绿色叶片图标",
+    "弹窗下方显示“点击关闭”"
+  ],
+  "uncertain": [
+    "两种物品的正式名称",
+    "绿色叶片的数量",
+    "奖励的具体来源"
+  ],
+  "confidence": 0.85,
+  "source_image_sha256": "1d94f2e486b8fd5e80a2d216bae7411a2c86b83b98283cd7aa0a35b36faed7da",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\meirin_reward\\meirin-reward-popup.png"
+  ],
+  "current_draft_path": "batches/batch_07/workers/fixture_0301/proposal_revision_01.json",
+  "current_draft_sha256": "6ee23dcffb0f7ea3294f18582a264d65a336a1376342e5230042c73a3946e261"
+}

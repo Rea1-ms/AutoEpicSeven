@@ -1,0 +1,309 @@
+{
+  "created_at_utc": "2026-11-16T17:00:29.746Z",
+  "frozen_record": {
+    "path": "batches/batch_08/freeze_separate_20261117.json",
+    "sha256": "31c531042198e6ebaa613b68324d99872dc879f127724577fd30658616eb5b7b",
+    "frozen_at_utc": "2026-11-16T16:59:48.207Z"
+  },
+  "seed": "batch08-20261117-after-freeze-v1",
+  "method": "对种子、冒号和样本编号组成的 UTF-8 字节计算 SHA-256，按十六进制字典序排序取前十，不放回，同值按编号排序。",
+  "ranking": [
+    {
+      "sample_id": "fixture_0361",
+      "rank_sha256": "08f0a38ce780d841c3b1ff1ddf3fd489ebad425c35a158cda199cf88e28ea9b5"
+    },
+    {
+      "sample_id": "fixture_0358",
+      "rank_sha256": "11d1bdb33b636d5511abc2698664d8d50a589943830af0056e5d4c2d9fb8626e"
+    },
+    {
+      "sample_id": "fixture_0369",
+      "rank_sha256": "14596e3112c741404ef6747397d383eda81ebb3536375fbed078206f64c230cc"
+    },
+    {
+      "sample_id": "fixture_0364",
+      "rank_sha256": "159355df77d9d4c18422b1fe6b2813597f3079bd24455d3e645e5e69cfe45ec1"
+    },
+    {
+      "sample_id": "fixture_0397",
+      "rank_sha256": "15d2b6d8327c3e4ec16c0a78f5e8f68a243e337762423470945af404f05f5101"
+    },
+    {
+      "sample_id": "fixture_0391",
+      "rank_sha256": "17e60c9701bde5abf3d7eb1b0f1542bbe817d2131e6cc34d60e72c5beeefe67a"
+    },
+    {
+      "sample_id": "fixture_0365",
+      "rank_sha256": "1999c1a45e1ed32a3fad0545b0cfc50c17f2adfa22c793a3bec61169bc13c278"
+    },
+    {
+      "sample_id": "fixture_0385",
+      "rank_sha256": "1d1e199e0d4ffa4637a378d6f982707ddef4936e8c0f7ef5493762a1bf0a9955"
+    },
+    {
+      "sample_id": "fixture_0355",
+      "rank_sha256": "271017124d281acf76ae7a2e8aec5e87ccabf2f5112eb012a5f85fd1b2ff697c"
+    },
+    {
+      "sample_id": "fixture_0384",
+      "rank_sha256": "296c65af70129f1f3d64791345dfd628c3c8dd54347d5152adbe84a67faa5a32"
+    },
+    {
+      "sample_id": "fixture_0368",
+      "rank_sha256": "324b5169866a7efb039a8f0813e65068edc0657cab3231b1d557e8eca7815994"
+    },
+    {
+      "sample_id": "fixture_0360",
+      "rank_sha256": "436ce67b7ff7b6fbb3a9a30dc2bcd6bbe1275fca0a6197a0aca03d77328dbe3f"
+    },
+    {
+      "sample_id": "fixture_0371",
+      "rank_sha256": "516a8ea3f9713e8732767512ca279f171ba4fa1eefb28e594defd54d0f42d5fe"
+    },
+    {
+      "sample_id": "fixture_0388",
+      "rank_sha256": "52c7c6300effd9cb4f5648bd612c47fdffc4b30ceff368f206c3fa7864f614c8"
+    },
+    {
+      "sample_id": "fixture_0386",
+      "rank_sha256": "533923393aa1dfbc40142326842638ade771edc0409f113a30f43abceecbb662"
+    },
+    {
+      "sample_id": "fixture_0375",
+      "rank_sha256": "5b25aeb05eed7bc1b276db2648e415d486e88a9034332ac40593fd21ee565818"
+    },
+    {
+      "sample_id": "fixture_0370",
+      "rank_sha256": "666d4ec283f58c7c6afe9796437632e92713e75dfef921cc9786a38310e2f14f"
+    },
+    {
+      "sample_id": "fixture_0393",
+      "rank_sha256": "67612003e226f91f1025a517ed7d9f6f664a8ed857e10a52e7000ec508074124"
+    },
+    {
+      "sample_id": "fixture_0374",
+      "rank_sha256": "68d5cfcd59b1f9f1defa21b400f445ca6d4fb5c92f06800edfa433af789068bd"
+    },
+    {
+      "sample_id": "fixture_0373",
+      "rank_sha256": "6d19788161405956c63bc56aa3afe2e519903f8e47d0383301b1fbc8b0b465f8"
+    },
+    {
+      "sample_id": "fixture_0381",
+      "rank_sha256": "6ff8426c5ae6eed321385bdec3dfde5a5286389966d8cbad00797073c524c1d7"
+    },
+    {
+      "sample_id": "fixture_0377",
+      "rank_sha256": "762d7322b92f8033f8ac7db7a459518af58619f6174e71571ebb49c6a4e177da"
+    },
+    {
+      "sample_id": "fixture_0354",
+      "rank_sha256": "77a7903ae31bd5c8703238f740351d2a6544bc4f8c11742319e3b8b9dd7946af"
+    },
+    {
+      "sample_id": "fixture_0357",
+      "rank_sha256": "783352f2fe1741909153682eb92c8a9b9ec83bea16a493eb6ee6102723853928"
+    },
+    {
+      "sample_id": "fixture_0353",
+      "rank_sha256": "7e0a222b28805619035e7cd248c9f73c925e9f8b4aea2f0d373bc24fd85c65d9"
+    },
+    {
+      "sample_id": "fixture_0382",
+      "rank_sha256": "7ece3aae03ffc36d7c2f4b7a42958b0053e95a7fd446316f4d8394b5f305b652"
+    },
+    {
+      "sample_id": "fixture_0367",
+      "rank_sha256": "802a2ed857da7fdf642413929ba94315a94f6bb83b4ec76cf9622c560592bedc"
+    },
+    {
+      "sample_id": "fixture_0395",
+      "rank_sha256": "8d3112ceddc0805c2f6998d03148776f5238811a541730a94c0f89f8d2262eac"
+    },
+    {
+      "sample_id": "fixture_0363",
+      "rank_sha256": "91ee869a5ae810ce26023d2033c0fc26074bb1a816b047c0f193eb022ede8c5d"
+    },
+    {
+      "sample_id": "fixture_0378",
+      "rank_sha256": "981cc4adad786c7a8137b33e42b931656f8d9d040744e35ca30eb341752e4cd5"
+    },
+    {
+      "sample_id": "fixture_0396",
+      "rank_sha256": "9d8b327182b3694ac45f02a64de5bf045c457a78e90165f7a7e7386cfa5844d2"
+    },
+    {
+      "sample_id": "fixture_0359",
+      "rank_sha256": "9e757ffee23ffc039ddc37a6e734eca2c590c8d1a1492b79a84597b6f862787b"
+    },
+    {
+      "sample_id": "fixture_0379",
+      "rank_sha256": "a35b24e5096a1c4899bd0b250c14a0ed42d75a24451d914b4fe8582fae81f315"
+    },
+    {
+      "sample_id": "fixture_0389",
+      "rank_sha256": "ac5fe4c076989ebe98ab2a0da2c0e9cea35190975c54d07e2d8c4188dcf73209"
+    },
+    {
+      "sample_id": "fixture_0398",
+      "rank_sha256": "ae0162c25dd0048ab93058a6969650c99b5e46a30f408c435dd6ad723de2cebd"
+    },
+    {
+      "sample_id": "fixture_0352",
+      "rank_sha256": "b5a1cc76c5be9857ebaa1854d44a720b43b410e49a9153f2e1c0c869f4f3af1b"
+    },
+    {
+      "sample_id": "fixture_0362",
+      "rank_sha256": "b7ac6ef67aea6a6c310356444d882536a5c3f9f736a7add7d64a1e1acd0cae43"
+    },
+    {
+      "sample_id": "fixture_0372",
+      "rank_sha256": "c4f62afda5e2b7c50a730f5a200c4aaf0e03f565e31d491931b7613ccd155b20"
+    },
+    {
+      "sample_id": "fixture_0387",
+      "rank_sha256": "caa7f12b6515c533f4104a9c31ef340f4f42b33b2519433939fee6a2abf6d454"
+    },
+    {
+      "sample_id": "fixture_0390",
+      "rank_sha256": "cc1d69af4f6bc2fa34d8c6d2781ebf51cc7e2c39bc79110295ebaafc0379a166"
+    },
+    {
+      "sample_id": "fixture_0366",
+      "rank_sha256": "cee7ee3f91132d1332f7849e5d376091bd278235d525a488ae04c0d3486bd68b"
+    },
+    {
+      "sample_id": "fixture_0400",
+      "rank_sha256": "d3cff6e1b755829b221b4135cdb09a768adad7ce6aea1d9ee87eec8373c99667"
+    },
+    {
+      "sample_id": "fixture_0383",
+      "rank_sha256": "de616ce6d2419bfb97801e6eb025fb34e370df5fcdd7ded5ff262fec90313410"
+    },
+    {
+      "sample_id": "fixture_0392",
+      "rank_sha256": "df1b5cc96ad5a7909778408440baa547494109fab9bacb0cd979b80ef8b2a699"
+    },
+    {
+      "sample_id": "fixture_0394",
+      "rank_sha256": "df258fdf0535d52f6765c50720f82e6d13e18cb4419d2aa129e3a0e528efc444"
+    },
+    {
+      "sample_id": "fixture_0376",
+      "rank_sha256": "df3611d4517fb58f6baad7cf78b06c95e2741b4231fd472a2fc8e89d421575ef"
+    },
+    {
+      "sample_id": "fixture_0399",
+      "rank_sha256": "e6bd58da3fabeb4f7054bb901564f8b7ccf5eb68e97128901f34df4348433b1e"
+    },
+    {
+      "sample_id": "fixture_0356",
+      "rank_sha256": "f6a7885ee4c00c5845af2b83b20fa27d105da040cb3c2787e89f38173b563ed0"
+    },
+    {
+      "sample_id": "fixture_0351",
+      "rank_sha256": "fac1c3de8ea7caa1a90d99efc8f25effa04eac7d5b0a53de6890824585eb4327"
+    },
+    {
+      "sample_id": "fixture_0380",
+      "rank_sha256": "fdbdaf31ca78feb17bb32697c903511a65786377f38fca05553d9de2a3cd3312"
+    }
+  ],
+  "candidate_reviewers": [
+    "/root/author_0386",
+    "/root/author_0387",
+    "/root/author_0388",
+    "/root/author_0389",
+    "/root/author_0390",
+    "/root/author_0391",
+    "/root/author_0392",
+    "/root/author_0393",
+    "/root/author_0394",
+    "/root/author_0395"
+  ],
+  "assignment": [
+    {
+      "sample_id": "fixture_0361",
+      "rank_sha256": "08f0a38ce780d841c3b1ff1ddf3fd489ebad425c35a158cda199cf88e28ea9b5",
+      "reviewer": "/root/author_0386",
+      "proposal_sha256": "0d9e6d273178260674156887a6298497e0c32dda0e7ee561af1a3bbebcbf9b27",
+      "image_sha256": "57f209cc6144f60294a415034bb7eaf70ef773b5d7ac58a05eb0acb259d3abdc",
+      "annotation_sha256": "0d9e6d273178260674156887a6298497e0c32dda0e7ee561af1a3bbebcbf9b27"
+    },
+    {
+      "sample_id": "fixture_0358",
+      "rank_sha256": "11d1bdb33b636d5511abc2698664d8d50a589943830af0056e5d4c2d9fb8626e",
+      "reviewer": "/root/author_0387",
+      "proposal_sha256": "00e6c1799c771e974bea16dff5467729a11e861195338c5702a0cd7d7f93f883",
+      "image_sha256": "4f96b43d016b49fd5de3caf262ba60143afa29fde3a4fd5025b332fdc37e776d",
+      "annotation_sha256": "00e6c1799c771e974bea16dff5467729a11e861195338c5702a0cd7d7f93f883"
+    },
+    {
+      "sample_id": "fixture_0369",
+      "rank_sha256": "14596e3112c741404ef6747397d383eda81ebb3536375fbed078206f64c230cc",
+      "reviewer": "/root/author_0388",
+      "proposal_sha256": "509050f1bb83a8c938f94923ff5740282ab13603f7187b96f3081a3d9437c8a6",
+      "image_sha256": "c9b14d235a0744e86cab6ab046cfb5af74ac61c9f1c6b8e6aefa6f5535961311",
+      "annotation_sha256": "509050f1bb83a8c938f94923ff5740282ab13603f7187b96f3081a3d9437c8a6"
+    },
+    {
+      "sample_id": "fixture_0364",
+      "rank_sha256": "159355df77d9d4c18422b1fe6b2813597f3079bd24455d3e645e5e69cfe45ec1",
+      "reviewer": "/root/author_0389",
+      "proposal_sha256": "4a628620d285143f66e00fb2d83e80264cb910ed662700cc6de604c4b3374cc6",
+      "image_sha256": "79e920b55769fa572c2159c7ff7c74c8e4445e2cc26d7ba63364379031756f29",
+      "annotation_sha256": "4a628620d285143f66e00fb2d83e80264cb910ed662700cc6de604c4b3374cc6"
+    },
+    {
+      "sample_id": "fixture_0397",
+      "rank_sha256": "15d2b6d8327c3e4ec16c0a78f5e8f68a243e337762423470945af404f05f5101",
+      "reviewer": "/root/author_0390",
+      "proposal_sha256": "1333a5f8d04780cf0939072fc23163b6a49137d4c955027f8eed3933afca3a87",
+      "image_sha256": "a7d9caac0e52ce5d233aa30169c379dd5e8d7a94b7af6c3fffbd70624e919f00",
+      "annotation_sha256": "1333a5f8d04780cf0939072fc23163b6a49137d4c955027f8eed3933afca3a87"
+    },
+    {
+      "sample_id": "fixture_0391",
+      "rank_sha256": "17e60c9701bde5abf3d7eb1b0f1542bbe817d2131e6cc34d60e72c5beeefe67a",
+      "reviewer": "/root/author_0392",
+      "proposal_sha256": "75c0bc3f1db6f344666039905c505ef7c2ecb9dfc0964d57b1335bb9fd49e91e",
+      "image_sha256": "d90a751b4ad8e679a676e912b073b4ce721eca3babaf66f4a811b69e68862ae2",
+      "annotation_sha256": "75c0bc3f1db6f344666039905c505ef7c2ecb9dfc0964d57b1335bb9fd49e91e"
+    },
+    {
+      "sample_id": "fixture_0365",
+      "rank_sha256": "1999c1a45e1ed32a3fad0545b0cfc50c17f2adfa22c793a3bec61169bc13c278",
+      "reviewer": "/root/author_0391",
+      "proposal_sha256": "28351aa294e4074de0d09a8bd973c6e7ddfead0b9e6e86ebfffdd100275c4784",
+      "image_sha256": "87987c67602e9394282be33c38945e77e3c6f02abef4aad007f73b3b05972aad",
+      "annotation_sha256": "28351aa294e4074de0d09a8bd973c6e7ddfead0b9e6e86ebfffdd100275c4784"
+    },
+    {
+      "sample_id": "fixture_0385",
+      "rank_sha256": "1d1e199e0d4ffa4637a378d6f982707ddef4936e8c0f7ef5493762a1bf0a9955",
+      "reviewer": "/root/author_0393",
+      "proposal_sha256": "e9eb40cce327cda69168501f43879fc4ff15f05058aba4c5d39833fd3c183bfe",
+      "image_sha256": "1e4385dcffc8c196e983e70f77d3f5ee82bd13e630d533755083b9527e080424",
+      "annotation_sha256": "e9eb40cce327cda69168501f43879fc4ff15f05058aba4c5d39833fd3c183bfe"
+    },
+    {
+      "sample_id": "fixture_0355",
+      "rank_sha256": "271017124d281acf76ae7a2e8aec5e87ccabf2f5112eb012a5f85fd1b2ff697c",
+      "reviewer": "/root/author_0394",
+      "proposal_sha256": "d62771ef85b54a1c8ded94912bfcbb39c671726d08fd871a2d3edaf1db8bb688",
+      "image_sha256": "0c4d780a673e674d50448af32671f62564ad8b19a883bb15400efb9f8b230133",
+      "annotation_sha256": "d62771ef85b54a1c8ded94912bfcbb39c671726d08fd871a2d3edaf1db8bb688"
+    },
+    {
+      "sample_id": "fixture_0384",
+      "rank_sha256": "296c65af70129f1f3d64791345dfd628c3c8dd54347d5152adbe84a67faa5a32",
+      "reviewer": "/root/author_0395",
+      "proposal_sha256": "71da290bbcbdc00904179b7e20da787b6aa5af30275ac447a14d59fb42f03d5f",
+      "image_sha256": "d2ee0e1914b629236dcc7f163ba5ecef072031544da684f2a874d13e5613f2fd",
+      "annotation_sha256": "71da290bbcbdc00904179b7e20da787b6aa5af30275ac447a14d59fb42f03d5f"
+    }
+  ],
+  "assignment_method": "按抽中顺序和候选名单顺序回溯，排除该图作者、修订者及所有记录的互审者，十人各审一张。",
+  "coverage_limitation": "本批 50 位作者各写一张，仅抽 10 张只能覆盖 10 位作者，无法满足默认每位作者各抽一张，不能声称覆盖全部作者。",
+  "scope": "这是待执行的抽查计划，不是抽查结果或最终验收。"
+}

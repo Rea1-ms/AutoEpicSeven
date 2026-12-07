@@ -1,0 +1,11 @@
+{
+  "sample_id": "fixture_0097",
+  "revision_author_agent": "/root/author_0096",
+  "source_image_sha256": "e194305e93445660c55dd922b7b16b53b9490197eb48a7f8c9b839ed1d1d8822",
+  "previous_proposal": "proposal.json",
+  "previous_proposal_sha256": "8ef186d096672395187a42617a41dac162bd97dd98ce666bb2fa76a226007432",
+  "revised_proposal": "revision_01.json",
+  "revised_proposal_sha256": "b29d3290ac4da5edb45fa408b34490bb5a7334ea30a4d2189e83bdad8f1e3c15",
+  "reason": "将作者自评置信度从文字改为数字；数字由作者按实际判断给出，不能视为机械等价。除修订者身份外，页面、对象、状态、名称和其他内容未改变。",
+  "review_status": "内容复核须重新绑定此版本哈希；不得视为旧版审查自动通过。"
+}

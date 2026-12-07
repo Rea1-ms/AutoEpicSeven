@@ -1,0 +1,27 @@
+{
+  "sample_id": "fixture_0282",
+  "batch_id": "batch_06",
+  "proposed_name": "shop_general_daily_free_item_unavailable_timer_01.png",
+  "final_assigned_name": "shop_general_daily_free_item_unavailable_timer_01.png",
+  "variant_adjusted": false,
+  "description_zh": "商店一般页显示多种商品，普琳每日免费商品呈灰色并显示11小时后可购买。",
+  "visible_facts": [
+    "左侧选中商店，上方选中一般。",
+    "普琳每日免费商品卡片呈灰色，显示0/1和11小时后可购买。",
+    "40点行动力及5面旗帜商品也呈灰色，显示0/1和11小时后可购买。",
+    "光谱核心每日购买显示3/3，价格为160；另一张光谱核心卡价格为2片叶子。",
+    "亲密度献礼选择箱显示7/10、每周购买及价格1600；老练企鹅显示5/5、每周购买及价格1000。",
+    "80点行动力价格为1片叶子，混沌票券价格为3片叶子，20点行动力价格为1张蓝色票券。"
+  ],
+  "uncertain": [
+    "灰色商品此前是否已经购买，以及计时结束后的实际状态。",
+    "画面以外的其他商品。"
+  ],
+  "confidence": 0.91,
+  "source_image_sha256": "76a0daeaf357949b3f0af37c5a44927c91a08336f0aeb1f9e19e8e5131dae2f3",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\friendship_gift\\gift-shelf-7-20261015.png"
+  ],
+  "current_draft_path": "batches/batch_06/workers/fixture_0282/proposal.json",
+  "current_draft_sha256": "7035582a8687d0ebaf7f4e485b7ed0f457b3578b459c18ac962577d801fac025"
+}

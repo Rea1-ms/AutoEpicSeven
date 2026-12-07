@@ -1,0 +1,13 @@
+{
+  "sample_id": "fixture_0336",
+  "reviewer_agent": "/root/author_0340",
+  "image_sha256": "b50a4099be8f64bfe9997fbef70169e6fe0bb616183b7b2fbded42c9975bbbf1",
+  "observation": [
+    "背景为商店页面。",
+    "中央弹窗标题为“获得奖励”，显示“成功购买商品，已获得以下道具。”",
+    "弹窗中有金币图标及 150,000、行动力图标及 40，下方显示“点击关闭”。"
+  ],
+  "uncertain": [
+    "购买商品的具体名称和之前操作无法确认。"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "sample_id": "fixture_0075",
+  "proposed_name": "dimensional_exploration_network_dialog_reconnect_prompt_01.png",
+  "description_zh": "画面中央显示网络连接异常提示框，提示“请重新连接”，下方有红色数字1。",
+  "visible_facts": [
+    "中央提示文字为“网络连接异常，请重新连接。”",
+    "提示文字下方可见红色数字“1”",
+    "背景仍隐约可见彗星神殿中心区域画面"
+  ],
+  "uncertain": [
+    "无法仅凭此帧确认是否已重新连接网络",
+    "无法确认红色数字代表倒计时还是其他状态"
+  ],
+  "confidence": 0.99,
+  "author_agent": "/root/batch02_author_lane_01",
+  "revision_author_agent": "/root/batch_02_fmt_normalizer_0075",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-07T01:48:30Z",
+  "source_image_sha256": "272b98bd0245a13bbbf842253f499cb2163e04329fc9b32dec75c616d86d972c",
+  "previous_proposal_sha256": "ec6f4be25c91541cf34c1d9e678b806009bb4568b0134ad8934a2565406b7008",
+  "normalization_note": "Preserved original bytes untouched; normalized UTF-8 no-BOM LF+trailing-LF and required hash/schema fields for independent content re-review.",
+  "status": "待互审"
+}

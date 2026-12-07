@@ -1,0 +1,15 @@
+{
+  "reviewer": "lane_D",
+  "sample_id": "fixture_0171",
+  "revision": "revision_01.json",
+  "scores": {
+    "page_accuracy": 5,
+    "object_accuracy": 5,
+    "state_accuracy": 5,
+    "fact_boundary": 5,
+    "format": 5,
+    "overall": 5
+  },
+  "issues": [],
+  "decision": "accept"
+}

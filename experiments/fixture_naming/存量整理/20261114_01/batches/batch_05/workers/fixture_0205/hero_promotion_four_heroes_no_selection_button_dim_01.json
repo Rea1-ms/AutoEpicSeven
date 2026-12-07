@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0205",
+  "proposed_name": "hero_promotion_four_heroes_no_selection_button_dim_01.png",
+  "description_zh": "英雄升阶页面列出四名英雄，左侧提示无选择的英雄，右下角“英雄升阶”按钮文字呈灰色。",
+  "visible_facts": [
+    "左上角标题显示“英雄升阶”，左侧有返回箭头图标。",
+    "左侧面板中央显示“无选择的英雄。”。",
+    "中部竖排列出四张英雄卡片，依次为赛珂兰特、罪戾的安洁莉卡、起源拉斯、保健室老师律荷。",
+    "四张英雄卡片均显示绿色进度条与橙色“+15”标记；起源拉斯左侧三角图标旁显示数字2，其余三名显示数字1；赛珂兰特与起源拉斯头像上叠加有蓝色羽翼状标记。",
+    "右上角依次显示带图标的数值3、52、274、4/4、13/19。",
+    "左下角显示圆形标记数字4、“战利品 4”和“英雄 4”。",
+    "右下角“英雄升阶”按钮文字呈灰色。"
+  ],
+  "uncertain": [
+    "截图未直接标注所属具体玩法模式名称，无法仅凭单帧文字确认其玩法归属。",
+    "顶部计数图标（3、52、274、4/4、13/19）、英雄卡片上的三角数字/绿条/+15标记以及英雄头像上的蓝色羽翼状标记的具体系统名称与含义无法仅凭单帧文字确认。",
+    "无法仅凭单帧确认右下角“英雄升阶”按钮实际能否操作或点击后的结果。"
+  ],
+  "confidence": "high",
+  "author_agent": "/root/batch_05_remed_reviser_0205",
+  "revision_author_agent": "/root/batch_05_remed_reviser_0205",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-06T13:29:58Z",
+  "source_image_sha256": "c489d1466f5534ae388b416d35b6da843ecb68ab8caf51b2ccb4d2682cdb1725",
+  "previous_proposal_sha256": "f19a88417014d6e80fb78b6a63b717e66e99260be5b25599ffbae6a412fcac26",
+  "prior_review_sha256": "20afd65f4c0d604073c2db1f3263352f9fba39d2c553fc5ea570567bd4d4dce6",
+  "status": "待复核"
+}

@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0566",
+  "reviewer_agent": "/root/batch_12_wf_author_0570",
+  "reviewer": "/root/batch_12_wf_author_0570",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T06:09:04Z",
+  "observation_path": "observation_ring_0566_by_0570.json",
+  "observation_sha256": "edcb5341161987e5ea1a1d27339fe71630036b3683d1570037e4f9e3c1b5ac78",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "bf004177c6af35130c6148001de10e1e2d1f2bc85f7618db293585df393a337e",
+  "proposal_sha256": "bf004177c6af35130c6148001de10e1e2d1f2bc85f7618db293585df393a337e",
+  "source_image_sha256": "836586122019d80f4ff24e6106d2d33c535c0ac734ffcc969296806998efbb57",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对已保存的盲审观测文件 observation_ring_0566_by_0570.json，其中 observation、visible_facts 与 uncertain 与第一阶段输出逐字一致，且 image_sha256 与 proposal.json 的 source_image_sha256 一致（836586122019d80f4ff24e6106d2d33c535c0ac734ffcc969296806998efbb57）。",
+    "业务与页面：proposed_name 中的 brawl_lobby 与页面标题“大乱斗”及主界面布局准确对应。",
+    "文件名关键状态：brawl_lobby_ongoing_battle_01.png 准确提炼了“进行中的战斗（放弃/继续战斗）”这一核心可见状态，格式符合小写英文+下划线+_01.png 规范。",
+    "事实边界：description_zh 与 visible_facts 严格限定在单帧可见事实内，未臆断交互结果或未标注的角色/图标名称，并将顶部黑色遮挡、未标注英雄名与图标类别、暗色“挑战模式”按钮可交互性如实归入 uncertain。",
+    "文件及标注对应：sample_id（fixture_0566）、所有可见文案数值（Rank.17、610/800、遗物碎片7、主要成就0/3、剩余13天、最佳记录冠军、第1轮、3颗红心、2名3星头像等）与图片完全吻合。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

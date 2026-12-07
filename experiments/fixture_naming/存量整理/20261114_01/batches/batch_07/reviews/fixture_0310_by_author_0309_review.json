@@ -1,0 +1,15 @@
+{
+  "sample_id": "fixture_0310",
+  "reviewer_agent": "/root/author_0309",
+  "image_sha256": "ba6f3e4b901ae18c655644b182ce0831db2d107540befa106fb3d02a969a6468",
+  "proposal_sha256": "ad1d6363ad41d4446dc2b4e0c0cfcee420a131f8e11585448d553fd35c8513f7",
+  "observation_sha256": "f5028239bec047c58011ab284a97c89e2fc9bdc64aff5c83a6c5caf10f73be12",
+  "verdict": "revision_required",
+  "issues": [
+    "建议名称中的 daily_tasks_complete 容易表示所有每日任务均已完成，画面仅能证明可见的行动力、自我修炼、圣约召唤三项进度已满，建议在名称中点明对象或限定为可见任务，避免扩大范围。"
+  ],
+  "accepted": [
+    "描述及可见事实对画面中三项任务进度和勾号的记载相符。",
+    "未把进度条和勾号直接解释为奖励已领取。"
+  ]
+}

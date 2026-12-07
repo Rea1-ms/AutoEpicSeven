@@ -1,0 +1,12 @@
+{
+  "fixture_id": "fixture_0385",
+  "reviewer_agent": "/root/author_0384",
+  "image_sha256": "1e4385dcffc8c196e983e70f77d3f5ee82bd13e630d533755083b9527e080424",
+  "observation_file": "fixture_0385_by_author_0384_observation.json",
+  "observation_sha256": "0a001d308ad77f1f980c5b48ed6402f030a1a31c629f0f801d0237bd67e3e3c4",
+  "proposal_file": "workers/fixture_0385/proposal.json",
+  "proposal_sha256": "e9eb40cce327cda69168501f43879fc4ff15f05058aba4c5d39833fd3c183bfe",
+  "verdict": "accept",
+  "issues": [],
+  "review_notes": "名称与画面的每日畅玩竞技场 10/10、领取按钮一致；其余可见事实相符，未推断领取完成。"
+}

@@ -1,0 +1,18 @@
+{
+  "fixture": "fixture_0188",
+  "reviewer": "/root/cross_issue_0188",
+  "reviewed_at_utc": "2026-11-17T02:39:49.2461943Z",
+  "image_sha256": "5b38c7b296a9ce5a234d66ec1245a15f3fac2a0c4bf369b8cd94cc703359e258",
+  "observation_sha256": "3cf40e943d620bfd911d076c1c7dd6bacc0a6ed947d370219abfd9ad21b842b5",
+  "issue_sha256": "4afe228eb42d145498b724afcca9706527b814b00fd627f4cbdc8a0c64c062a3",
+  "existing_name_issue_sha256": "f48726a030c8f9dc724f362882bc6fb647540eec34dc871ac1431b00762276e9",
+  "revision_file": "batches/batch_04/workers/fixture_0188/revision_02.json",
+  "revision_sha256": "6b57fa129f695e39f63aa8874c0ed37066f696de88f63eb6df3dcbd9a3ed1ed3",
+  "revision_evidence_sha256": "3e0e12bda93e6e50a91af690d803dc23d6be4e3e56add9d4bf51ff6a76b81329",
+  "image_copy_sha256": "5b38c7b296a9ce5a234d66ec1245a15f3fac2a0c4bf369b8cd94cc703359e258",
+  "annotation_sha256": "6b57fa129f695e39f63aa8874c0ed37066f696de88f63eb6df3dcbd9a3ed1ed3",
+  "result": "专项修订通过",
+  "conclusion": "右上两组数字现以图标及数字客观描述，并将含义注明未知；名称补充未选英雄和按钮灰暗状态，与画面一致。原图与副本、修订稿与标注的校验值分别一致。",
+  "identity_note": "本人不同于所记录的修订者及既有重审者；原稿作者未注明，不能验证其身份是否不同。",
+  "limitation": "本次仅复核提出的数字及名称问题和图文对应，不替代整图互审或批次验收。"
+}

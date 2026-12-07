@@ -1,0 +1,12 @@
+{
+  "sample_id": "fixture_0383",
+  "revision_agent": "/root/author_0383",
+  "image_sha256": "2bb9f58ee09451204e542d22d1d2fc87992aa83d486708cd591678f8c2439c41",
+  "old_proposal_sha256": "10170c44e5142fbc11f44433d25d995663561826383c691e339df10a76a2737b",
+  "review_sha256": "17c41dec082c7e0831b7bfdfb94b57297431c8fca8d2db0e023749c14caba13e",
+  "revision_proposal_sha256": "256601e7e5697ea7a16043679f9f7a1f118529f203b0038c46cbd1e956b783e3",
+  "old_name": "battle_bunny_maid_cerise_yufine_full_hp_01.png",
+  "new_name": "battle_bunny_maid_saixiliya_yufine_full_hp_01.png",
+  "reason": "将误指其他角色的英文名改为画面所示赛西莉亚的拼音，保留其他画面事实。",
+  "image_copy_sha256": "2bb9f58ee09451204e542d22d1d2fc87992aa83d486708cd591678f8c2439c41"
+}

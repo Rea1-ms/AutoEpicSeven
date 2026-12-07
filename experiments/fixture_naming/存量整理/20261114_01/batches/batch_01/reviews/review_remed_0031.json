@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0031",
+  "reviewer_agent": "/root/batch_01_remed_rev_0031",
+  "reviewer": "/root/batch_01_remed_rev_0031",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T14:33:58Z",
+  "observation_path": "observation_remed_0031.json",
+  "observation_sha256": "53a80745f0a2abfe0f02a8380e49a12f5ac31ff93b0c78e9bbb287f14c34a485",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_02.json",
+  "reviewed_proposal_sha256": "8149ba2629e0ffd4b2be535805f0b675ac1a1a1222bccbab27f94dd802522cf7",
+  "proposal_sha256": "8149ba2629e0ffd4b2be535805f0b675ac1a1a1222bccbab27f94dd802522cf7",
+  "source_image_sha256": "6816f00ce3a90c1f438d43e0a8abdb835b75181124f99407707c36edbc8d0ce1",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "盲看记录核对：observation_remed_0031.json 中的 observation、visible_facts、uncertain 及 image_sha256（6816f00ce3a90c1f438d43e0a8abdb835b75181124f99407707c36edbc8d0ce1）与本人 Phase 1 盲看结果逐字一致。",
+    "1. 业务与页面：草案将页面定位为“彗星神殿：中心区域”地图界面（comet_temple_center_map），未臆断未在图中出现的玩法总称，页面归属准确。",
+    "2. 文件名关键状态：proposed_name 为 comet_temple_center_map_question_mark_nodes_visible_01.png，仅体现了“问号节点可见”，未体现该截图最核心、最具区分度的视觉状态（第2列顶部问号节点带明显蓝色发光光环、第3列顶部问号节点点亮且上方有白色倒三角标记、篝火至蓝色发光节点间路径呈金色点亮），也未能与 description_zh 中强调的“其中左上节点发蓝光”对齐。",
+    "3. 事实边界：草案在 uncertain 中明确边界（不臆断问号事件内容、单帧无法确认节点通行语义与三角标记含义），未出现过度推断；但 visible_facts 第1条将标题原文“彗星神殿：中心区域”误写为“彗星神殿·中心区域”（标点由全角冒号误写为间隔号）。",
+    "4. 文件及标注对应：sample_id（fixture_0031）与 source_image_sha256（6816f00ce3a90c1f438d43e0a8abdb835b75181124f99407707c36edbc8d0ce1）与输入图片及盲看记录一致；但 proposed_name 遗漏了 description_zh 中已点出的节点高亮/发蓝光关键状态。"
+  ],
+  "issues": [
+    "[文件名关键状态] proposed_name（comet_temple_center_map_question_mark_nodes_visible_01.png）过于宽泛，仅描述“问号节点可见”，未体现图中最关键的节点高亮状态（蓝色发光光环问号节点及带白色倒三角标记的点亮问号节点），不利于同地图多状态夹具的区分。",
+    "[事实边界/文字转录准确性] visible_facts 第1条“页标题显示彗星神殿·中心区域。”与画面原文不符，截图实际显示为全角冒号“彗星神殿：中心区域”。"
+  ],
+  "suggested_changes": "1. 将 proposed_name 调整为能体现关键视觉状态且不越界的命名，例如 comet_temple_center_map_question_node_blue_glow_01.png（或 comet_temple_center_map_highlighted_question_nodes_01.png），使其与图中蓝色发光问号节点/点亮节点状态及 description_zh 保持一致。\n2. 将 visible_facts 第1条中的“彗星神殿·中心区域”修正为与画面逐字一致的“彗星神殿：中心区域”；可选补充第1列篝火节点至蓝色发光问号节点的金色虚线连线及第3列顶部问号节点正上方的白色倒三角标记描述。"
+}

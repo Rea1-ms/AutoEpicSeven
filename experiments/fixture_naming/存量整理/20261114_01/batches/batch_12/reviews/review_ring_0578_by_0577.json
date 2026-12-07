@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0578",
+  "reviewer_agent": "/root/batch_12_wf_author_0577",
+  "reviewer": "/root/batch_12_wf_author_0577",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T06:13:18Z",
+  "observation_path": "observation_ring_0578_by_0577.json",
+  "observation_sha256": "6e8f1f1adf57aad5a2450d893e1fe82893ca100e994c90cdeab17f464aec3663",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "0f74292deeee7805f05d13ad4067f362f5745ee955351213c1d61243eb7c954c",
+  "proposal_sha256": "0f74292deeee7805f05d13ad4067f362f5745ee955351213c1d61243eb7c954c",
+  "source_image_sha256": "4844a0c63f2e16aef6b20791689c2977310e5c44a3143a4d606c4dc8030f55c6",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对保存的盲审观察文件 observation_ring_0578_by_0577.json，其 observation、visible_facts 与 uncertain 内容与第一阶段提交完全一致，且 source_image_sha256（4844a0c63f2e16aef6b20791689c2977310e5c44a3143a4d606c4dc8030f55c6）与 proposal.json 一致。",
+    "业务与页面：准确识别为“大乱斗（一般）”备战界面（brawl_prep），与画面中“大乱斗（一般）”、Round 21 及“战斗开始”按钮完全一致。",
+    "文件名关键状态：brawl_prep_hero_selected_lv_max_01.png 符合 lowercase_snake_case_01.png 规范，精准提炼了右侧英雄高亮选中（小春蓝底带黄色“+”号）与 Lv.MAX（10/10）满编的核心可见状态。",
+    "事实边界：description_zh 与 visible_facts 严格限定在单帧可见内容内，所有数字、协同计数、角色名与按钮状态均与盲审观察吻合，无越界推断；对局部遮挡（卡琳、西风处刑者修里卡片局部、左下角黑块）及未显示列表项均在 uncertain 中如实标注。",
+    "文件及标注对应：sample_id（fixture_0578）、哈希值及各项标注字段与目标截图一一对应且内部自洽。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

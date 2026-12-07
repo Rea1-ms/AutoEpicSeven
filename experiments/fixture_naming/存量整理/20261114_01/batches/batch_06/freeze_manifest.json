@@ -1,0 +1,509 @@
+{
+  "batch_id": "batch_06",
+  "frozen_at_utc": "2026-12-07T00:40:40Z",
+  "recorder": "/root",
+  "sample_count": 50,
+  "variant_adjustments": [],
+  "samples": [
+    {
+      "sample_id": "fixture_0251",
+      "current_version": "revision_03.json",
+      "current_sha256": "5522940032b8570455445939945ada3861bb0e2dfc8eb24079d3f0f6fd56bdd4",
+      "source_image_sha256": "765d7b669311da60d4fd35518a360b1ac49ee250f9eb7c17227fec1c1a6290f7",
+      "proposed_name": "equipment_reroll_speed_locked_scores_26_23_01.png",
+      "assigned_name": "equipment_reroll_speed_locked_scores_26_23_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_06_legacy_author_0251"
+    },
+    {
+      "sample_id": "fixture_0252",
+      "current_version": "revision_03.json",
+      "current_sha256": "eed572e0a6f6ee85eb60bd9c33787c7b7b0e8139a74c1da49eeb24937b081b46",
+      "source_image_sha256": "1b58aad6133e26ed5448059bd8cd0881873b5f98787bac42454d7568528171a7",
+      "proposed_name": "steel_workshop_substat_compare_scores_26_30_res7_spd3_locked_01.png",
+      "assigned_name": "steel_workshop_substat_compare_scores_26_30_res7_spd3_locked_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_06_remed_reviser_0252"
+    },
+    {
+      "sample_id": "fixture_0253",
+      "current_version": "revision_02.json",
+      "current_sha256": "865401927f79648fc127dc6b90cac4a375e2dd0c5d70e3deae051c717fb2874f",
+      "source_image_sha256": "5712dbb2f142bbb4d6d77c9aefcbdde5840657e913d0e24e48a47954bb20a0da",
+      "proposed_name": "main_lobby_tavern_derang_shop_entry_visible_01.png",
+      "assigned_name": "main_lobby_tavern_derang_shop_entry_visible_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_06_legacy_author_0253"
+    },
+    {
+      "sample_id": "fixture_0254",
+      "current_version": "revision_03.json",
+      "current_sha256": "3e18efd3567f52ecef80983a70a1760751fc9a0347bacd63d312ad4e36617a53",
+      "source_image_sha256": "faf1897bc208a5262eb515ae884c08a6bedeabb1a079bb501c2c9b110d2ed5e5",
+      "proposed_name": "orbis_guide_three_sisters_diary_chests_claimable_tasks_unstarted_01.png",
+      "assigned_name": "orbis_guide_three_sisters_diary_chests_claimable_tasks_unstarted_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_06_remed_reviser_0254"
+    },
+    {
+      "sample_id": "fixture_0255",
+      "current_version": "revision_02.json",
+      "current_sha256": "9cb70a7f294c97a210338b09352b1edae87362f47320d532e5ed6871d3adeb3e",
+      "source_image_sha256": "413ef5e8197966247db6b594614bbcd69959b2d2f893228f03167ca7ab2ab757",
+      "proposed_name": "orbis_guide_daily_arena_summon_forest_zero_progress_01.png",
+      "assigned_name": "orbis_guide_daily_arena_summon_forest_zero_progress_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_06_legacy_author_0255"
+    },
+    {
+      "sample_id": "fixture_0256",
+      "current_version": "revision_03.json",
+      "current_sha256": "70a8783cccd4e29a1fc650a0dbc2ffd15d82e8e7b3e0a1243b280885e19ff2ab",
+      "source_image_sha256": "5b2e49dea9961d41e74f7e299a958f4740bc0b41e92322d9c853ab43e9482cef",
+      "proposed_name": "orbis_guide_daily_flower_hero_equipment_0of1_01.png",
+      "assigned_name": "orbis_guide_daily_flower_hero_equipment_0of1_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_06_legacy_author_0256"
+    },
+    {
+      "sample_id": "fixture_0257",
+      "current_version": "revision_04.json",
+      "current_sha256": "bf4d1800f21cc59b190422ef33216fb4eff06f82522efa8eef22f86f127b067a",
+      "source_image_sha256": "cb7e746e4e117f8f3455f64bde55604292bd9d236d588fddd228a8dae3ad6813",
+      "proposed_name": "orbis_guide_three_sisters_diary_pts25_chests_10_20_dot_tasks_go_01.png",
+      "assigned_name": "orbis_guide_three_sisters_diary_pts25_chests_10_20_dot_tasks_go_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_06_remed_reviser_0257"
+    },
+    {
+      "sample_id": "fixture_0258",
+      "current_version": "revision_04.json",
+      "current_sha256": "c1c80a883213893c547a980b9ccb52f646369dc815a18d298128152ec435035e",
+      "source_image_sha256": "5cc4392686de5b3eea4ce2c06ab9232ae49c496934607e1a4fe2572e4ec67168",
+      "proposed_name": "orbis_guide_three_sisters_diary_pts25_chests_10_20_claimable_tasks_go_01.png",
+      "assigned_name": "orbis_guide_three_sisters_diary_pts25_chests_10_20_claimable_tasks_go_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_06_remed_reviser_0258"
+    },
+    {
+      "sample_id": "fixture_0259",
+      "current_version": "revision_03.json",
+      "current_sha256": "acf255660406f6e8e4d04b33940b9388dd0dc561d29c6dcb6b2dcda7d3e381bd",
+      "source_image_sha256": "1b1e2bee667288bae6fd176e31a155d19e5e64d2f21105acac760a7371fcf324",
+      "proposed_name": "orbis_guide_daily_core_iii_0of3_training_ii_0of10_login_1of1_checked_01.png",
+      "assigned_name": "orbis_guide_daily_core_iii_0of3_training_ii_0of10_login_1of1_checked_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_06_legacy_author_0259"
+    },
+    {
+      "sample_id": "fixture_0260",
+      "current_version": "revision_03.json",
+      "current_sha256": "7f9b5598fd7c4819d970eafaf0b6f9a876ce6b3ce9237fb0c9228a85ab7893df",
+      "source_image_sha256": "ec0edf89db9fb19b1bd44a409aa968730599689904ace5a29d0f51fa0cab83ef",
+      "proposed_name": "activity_infinity_anniversary_free_summon_20_checked_web_event_checked_01.png",
+      "assigned_name": "activity_infinity_anniversary_free_summon_20_checked_web_event_checked_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_06_legacy_author_0260"
+    },
+    {
+      "sample_id": "fixture_0261",
+      "current_version": "revision_02.json",
+      "current_sha256": "fe2281e1749ebe8b6f494ca3f9081c1c4f25ed1a592d23681eea4e9a4208ac30",
+      "source_image_sha256": "9169953df01e05d39c9b8881edad9930bd8cc3c2a72532920acbc2565127881c",
+      "proposed_name": "activity_navigation_infinity_orange_highlight_01.png",
+      "assigned_name": "activity_navigation_infinity_orange_highlight_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_06_legacy_author_0261"
+    },
+    {
+      "sample_id": "fixture_0262",
+      "current_version": "revision_02.json",
+      "current_sha256": "cecd1f8179aea19e69f61bb8aa41edbf3c44bfba98490fd99573ba8b8d7403ba",
+      "source_image_sha256": "63e2c26bbf03ea5356330e2cb3e3fbf264dd27abd0147c177d166562b93d4797",
+      "proposed_name": "home_secret_rabbit_den_entry_visible_01.png",
+      "assigned_name": "home_secret_rabbit_den_entry_visible_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_06_legacy_author_0262"
+    },
+    {
+      "sample_id": "fixture_0263",
+      "current_version": "revision_03.json",
+      "current_sha256": "fd9a18f31c3711fd9d33f969f81399a93af92f1d90aa876c8861735175ea1ef8",
+      "source_image_sha256": "98c568c0a535ab1af69d7c6031f3a935c49849c3a677337bb193563bef86df0c",
+      "proposed_name": "secret_rabbit_den_home_story_88_handbook_0_of_3_01.png",
+      "assigned_name": "secret_rabbit_den_home_story_88_handbook_0_of_3_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_06_legacy_author_0263"
+    },
+    {
+      "sample_id": "fixture_0264",
+      "current_version": "revision_04.json",
+      "current_sha256": "aee0ba5ae0838ba7ff40e29d82c9c64ceede827cbf936cd6fc4cd72df98a4104",
+      "source_image_sha256": "9d0979052d9c5e32e5d433a9fea9eed57cd4715a37cf336c3c6aac7e4e8b5da2",
+      "proposed_name": "event_handbook_room_progress_4_of_14_questions_check_01.png",
+      "assigned_name": "event_handbook_room_progress_4_of_14_questions_check_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_06_legacy_author_0264"
+    },
+    {
+      "sample_id": "fixture_0265",
+      "current_version": "revision_03.json",
+      "current_sha256": "16183871341f088649217b2f1e9e4538258011fdb227ea5c569fde4df2644346",
+      "source_image_sha256": "f1304f0fa143bf7ae0888250febee599008a5b97e2ed8961c3c64820a250ca30",
+      "proposed_name": "handbook_achievement_daily_energy_200_of_200_claim_01.png",
+      "assigned_name": "handbook_achievement_daily_energy_200_of_200_claim_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_06_legacy_author_0265"
+    },
+    {
+      "sample_id": "fixture_0266",
+      "current_version": "revision_03.json",
+      "current_sha256": "9df96660d31d34f5dd97b849dd0ab030fde8d26117b1476f22f498f465a9bc08",
+      "source_image_sha256": "1febe3173e98937cf41cde40dc4f65bfcd38d4e057eed0848ab0fd7fd9320261",
+      "proposed_name": "event_handbook_reward_popup_01.png",
+      "assigned_name": "event_handbook_reward_popup_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/revise_0266"
+    },
+    {
+      "sample_id": "fixture_0267",
+      "current_version": "revision_03.json",
+      "current_sha256": "8cab1071afc58d79c0943d4aad37b2556ea8772c980b57367b5536193391f153",
+      "source_image_sha256": "db1301dabf899164e7e66ae6a6bd2996fdbc4b0073afeb9e4b2030bcfe88d3cb",
+      "proposed_name": "assistant_handbook_achievement_progress_chapter1_01.png",
+      "assigned_name": "assistant_handbook_achievement_progress_chapter1_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/revise_0267"
+    },
+    {
+      "sample_id": "fixture_0268",
+      "current_version": "revision_03.json",
+      "current_sha256": "7ec3fee1f6ab0b13e4af97f37b45eaef8a8d102d571835a85bf93fac4933c273",
+      "source_image_sha256": "a98d291517fe616f89b9d02d2a5ec8510ebc9d69d685fd92312d812c3705240b",
+      "proposed_name": "alencia_handbook_achievement_list_no_claimable_01.png",
+      "assigned_name": "alencia_handbook_achievement_list_no_claimable_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_06_remed_reviser_0268"
+    },
+    {
+      "sample_id": "fixture_0269",
+      "current_version": "revision_04.json",
+      "current_sha256": "1770a753faaf3afb4251597f3fe42004a19a7291190d7486e03a19bf536ca814",
+      "source_image_sha256": "1e37dda6c10e769cac37ba7ea909be3063d0470e21a3657398125411f27f7e97",
+      "proposed_name": "event_handbook_hall_red_question_and_green_check_01.png",
+      "assigned_name": "event_handbook_hall_red_question_and_green_check_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_06_remed_reviser_0269"
+    },
+    {
+      "sample_id": "fixture_0270",
+      "current_version": "revision_04.json",
+      "current_sha256": "f3077a51a5874a5d4c499c7abb09471f21a238cbeda64a090e83e09a8775045f",
+      "source_image_sha256": "d9823af1eb3d636a2b1c89f54058974651b4e2f59ed0b5fba15d1a05d75def30",
+      "proposed_name": "secret_rabbit_den_home_01.png",
+      "assigned_name": "secret_rabbit_den_home_01.png",
+      "variant_adjusted": false,
+      "author_agent": "未知"
+    },
+    {
+      "sample_id": "fixture_0271",
+      "current_version": "revision_03.json",
+      "current_sha256": "f9ff20f79a5dede3841d381636b03aa55556c8a18e917cbed2ceb40cb97f814f",
+      "source_image_sha256": "c35a045639be09a29e6a9ed24c8997e0e87079d8bfe8c7b8d16ccb3aa32e0cdc",
+      "proposed_name": "main_lobby_dark_disc_red_ring_navigation_visible_01.png",
+      "assigned_name": "main_lobby_dark_disc_red_ring_navigation_visible_01.png",
+      "variant_adjusted": false,
+      "author_agent": "未知；历史执行记录及首稿字节的对应关系尚未核实"
+    },
+    {
+      "sample_id": "fixture_0272",
+      "current_version": "revision_01.json",
+      "current_sha256": "85131ad30d3e8cacba011f88a96199198c73ea2190d6ee552f8d0c4993cddca7",
+      "source_image_sha256": "ce17bdd6b1bf40360a3d9b1a915e59b0fe995172e8ea3304d587c81f29a5e2e8",
+      "proposed_name": "event_3000_day_party_progress_main_01.png",
+      "assigned_name": "event_3000_day_party_progress_main_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_06_legacy_author_0272"
+    },
+    {
+      "sample_id": "fixture_0273",
+      "current_version": "revision_03.json",
+      "current_sha256": "0cc989ea1a7a151e1821dd1c44f013d04f3cdc5f6d919a82d3900afb220054b2",
+      "source_image_sha256": "0b4ec2e520b9e1fc2a83a87daeb1c64a0b2ef89d67a3d35f94eb5da112cf7025",
+      "proposed_name": "event_collect_carrots_acquisition_rules_popup_01.png",
+      "assigned_name": "event_collect_carrots_acquisition_rules_popup_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_06_remed_reviser_0273"
+    },
+    {
+      "sample_id": "fixture_0274",
+      "current_version": "revision_02.json",
+      "current_sha256": "9abbb9ab741a7089c4d0db9427c4eecbfa92c543da4a37bb0bcd42a8ecf7310d",
+      "source_image_sha256": "d6ef32b27de2d3b02ca345a3926d34445166b5fdd227977658d2b63c460afdc1",
+      "proposed_name": "event_carrot_collection_four_reward_tiers_claim_visible_01.png",
+      "assigned_name": "event_carrot_collection_four_reward_tiers_claim_visible_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root"
+    },
+    {
+      "sample_id": "fixture_0275",
+      "current_version": "revision_01.json",
+      "current_sha256": "d066dd0409e227fd0a593f7477e2ed2946c8e55899f34a632de0ade417476cc0",
+      "source_image_sha256": "db9f1f1b2ba5e33671c9bad4488654c33116c2b98b8fdba7b6c9d1e6927688a7",
+      "proposed_name": "event_carrot_collection_reward_obtained_popup_01.png",
+      "assigned_name": "event_carrot_collection_reward_obtained_popup_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/batch_06_legacy_author_0275"
+    },
+    {
+      "sample_id": "fixture_0276",
+      "current_version": "proposal.json",
+      "current_sha256": "b26bacd42fe463508a80d48dafc3d881ba5d24f1b7ee0abffb06f6dfa534be6c",
+      "source_image_sha256": "6f76a034a883e3d826cd91780c0d68ee7d7141371dd2ed67eefa98ed67b97ba8",
+      "proposed_name": "collect_carrots_event_daily_880_rewards_200_800_checked_01.png",
+      "assigned_name": "collect_carrots_event_daily_880_rewards_200_800_checked_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/author_0276"
+    },
+    {
+      "sample_id": "fixture_0277",
+      "current_version": "revision_01.json",
+      "current_sha256": "da68570a35767ac92e9efa914c6040ae447428aaf2c47d2334dbfc716179b4fd",
+      "source_image_sha256": "3c17bb1eba508f8eef7d73c1d0b2b119bd19d2d96f95d5cf306cceb802fbe488",
+      "proposed_name": "e7wc_2026_battle_gate_asia_rankings_daily_rewards_orange_dots_01.png",
+      "assigned_name": "e7wc_2026_battle_gate_asia_rankings_daily_rewards_orange_dots_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/author_0277"
+    },
+    {
+      "sample_id": "fixture_0278",
+      "current_version": "proposal.json",
+      "current_sha256": "8d4a35d34f2a8a60cd2f0afba67091f9f0f30213fbfe7e9a54f89e4aaa91b2f4",
+      "source_image_sha256": "4d2ec29310b97cc611208d606a4dbe2116e3beb4abe63dd141c2f6c0e73fad7a",
+      "proposed_name": "e7wc_2026_battle_gate_asia_rankings_daily_rewards_checked_01.png",
+      "assigned_name": "e7wc_2026_battle_gate_asia_rankings_daily_rewards_checked_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/author_0278"
+    },
+    {
+      "sample_id": "fixture_0279",
+      "current_version": "proposal.json",
+      "current_sha256": "a7f44182c427213189aa07423a86b7a55343ca33aa0ec02a0af4424b65077b1d",
+      "source_image_sha256": "7f01001e3927ceed7a53c11b5004caaa8b42df2c7c9f04b5bdcfb74db3ac343b",
+      "proposed_name": "shop_general_friendship_gift_selection_chest_purchase_confirmation_800_01.png",
+      "assigned_name": "shop_general_friendship_gift_selection_chest_purchase_confirmation_800_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/author_0279"
+    },
+    {
+      "sample_id": "fixture_0280",
+      "current_version": "proposal.json",
+      "current_sha256": "4c023f62175091bdda93eaacdc56f8592247c834c4e0e9eb541361f384a84710",
+      "source_image_sha256": "12a4e4c1f02d990f6340533461cedaf958218ab599c3f27b73b9c55f34b498f4",
+      "proposed_name": "shop_purchase_dialog_price_info_third_purchase_800_highlighted_01.png",
+      "assigned_name": "shop_purchase_dialog_price_info_third_purchase_800_highlighted_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/author_0280"
+    },
+    {
+      "sample_id": "fixture_0281",
+      "current_version": "proposal.json",
+      "current_sha256": "4030a7c58fa2564622f7575488a4c12ac397cdedabc949785ac99d68e69fdcb4",
+      "source_image_sha256": "3b45e8a0d52ddfff45ffe1e0278dbe43f651c0983f1504d25bcd6b01ffbedf35",
+      "proposed_name": "shop_general_daily_free_goods_unavailable_01.png",
+      "assigned_name": "shop_general_daily_free_goods_unavailable_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/author_0281"
+    },
+    {
+      "sample_id": "fixture_0282",
+      "current_version": "proposal.json",
+      "current_sha256": "7035582a8687d0ebaf7f4e485b7ed0f457b3578b459c18ac962577d801fac025",
+      "source_image_sha256": "76a0daeaf357949b3f0af37c5a44927c91a08336f0aeb1f9e19e8e5131dae2f3",
+      "proposed_name": "shop_general_daily_free_item_unavailable_timer_01.png",
+      "assigned_name": "shop_general_daily_free_item_unavailable_timer_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/author_0282"
+    },
+    {
+      "sample_id": "fixture_0283",
+      "current_version": "proposal.json",
+      "current_sha256": "c7826888ccdffe4903da86f6dade7f59f6d94d5fdd2faaabae95f3ae32af712c",
+      "source_image_sha256": "3eb80b0aa2a9410c5c4fab9ecd642a8b474644d825dc4e58b6fc1693612dac67",
+      "proposed_name": "shop_general_affinity_gift_selection_chest_weekly_8_of_10_01.png",
+      "assigned_name": "shop_general_affinity_gift_selection_chest_weekly_8_of_10_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/author_0283"
+    },
+    {
+      "sample_id": "fixture_0284",
+      "current_version": "revision_01.json",
+      "current_sha256": "e725d7553ba79b57694f934bff519672a64ff9315371eb9578360a4994048f4e",
+      "source_image_sha256": "0a6a89fc6d4d2e484af839671a302a41fbd21b28adf3edbea0a0104e82567ae5",
+      "proposed_name": "shop_general_spectrum_core_daily_purchase_3_of_3_displayed_01.png",
+      "assigned_name": "shop_general_spectrum_core_daily_purchase_3_of_3_displayed_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/author_0284"
+    },
+    {
+      "sample_id": "fixture_0285",
+      "current_version": "proposal.json",
+      "current_sha256": "84259af4d5a38fe1ae7eb6278c86c1c727fb6c8f857134d370acd983debf934e",
+      "source_image_sha256": "c158c43c2651d31b729a42cbdcb2ee792771af386f1ed8c448e71144fcd66569",
+      "proposed_name": "derlang_shop_bookmarks_mystic_medals_discounted_01.png",
+      "assigned_name": "derlang_shop_bookmarks_mystic_medals_discounted_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/author_0285"
+    },
+    {
+      "sample_id": "fixture_0286",
+      "current_version": "proposal.json",
+      "current_sha256": "eac550fcc0fc6487cadae27258ca07e8a763d394c47c898601d3d8d6bd64f457",
+      "source_image_sha256": "d4bcfd6da3f525f2682582eaaa23e387f629bfa686d6e88f99ca45fd67283c6a",
+      "proposed_name": "derron_shop_mystic_medals_purchase_confirmation_quantity_1_of_2_01.png",
+      "assigned_name": "derron_shop_mystic_medals_purchase_confirmation_quantity_1_of_2_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/author_0286"
+    },
+    {
+      "sample_id": "fixture_0287",
+      "current_version": "proposal.json",
+      "current_sha256": "6cf995c4cfeff45971ce328cbfb554e33b5825aacdaecaac1ec8197ee2f22d28",
+      "source_image_sha256": "424a47fb5e22447402bf39466f8ad44133ceddc797bc8ee16c8ec7b2300f872b",
+      "proposed_name": "derang_shop_five_star_hero_summon_ticket_1900_skystones_01.png",
+      "assigned_name": "derang_shop_five_star_hero_summon_ticket_1900_skystones_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/author_0287"
+    },
+    {
+      "sample_id": "fixture_0288",
+      "current_version": "proposal.json",
+      "current_sha256": "e9cda8fb650436ab02ed7ec42dd284370cf9bda40ebdac499aaebf37f97b75b7",
+      "source_image_sha256": "d8c53da37229a70787b178b4ff59e2409974d9a4d23a74893bfc851b91ca76c4",
+      "proposed_name": "derang_shop_five_star_artifact_ticket_50_percent_off_01.png",
+      "assigned_name": "derang_shop_five_star_artifact_ticket_50_percent_off_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/author_0288"
+    },
+    {
+      "sample_id": "fixture_0289",
+      "current_version": "proposal.json",
+      "current_sha256": "d967179f03ae433f6a99466a4c449092ca5a02be36e58755a1e7d3be2cffdf99",
+      "source_image_sha256": "8e25e70ced5e7db223afaed2977daf762c5002214f4e8e6d32b75b3459150869",
+      "proposed_name": "derang_shop_life_leaf_two_for_60_discount_01.png",
+      "assigned_name": "derang_shop_life_leaf_two_for_60_discount_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/author_0289"
+    },
+    {
+      "sample_id": "fixture_0290",
+      "current_version": "revision_01.json",
+      "current_sha256": "d11a9a30bec4c2a51a2de01b878a7ac5cd8f2f25e4fb48bdfcc81bdef80cf517",
+      "source_image_sha256": "d90888838b41aed20cefe1cde6a0ccf1b2d3059a467b9ed074aa92c96444c81f",
+      "proposed_name": "lobby_main_red_ring_dark_disc_free_summon_and_derang_shop_visible_01.png",
+      "assigned_name": "lobby_main_red_ring_dark_disc_free_summon_and_derang_shop_visible_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/author_0290"
+    },
+    {
+      "sample_id": "fixture_0291",
+      "current_version": "proposal.json",
+      "current_sha256": "f200b3a23dcc7f7dffafd5cfe5f7ac461670cf802455d3aacd2ba668f1087a49",
+      "source_image_sha256": "55a5d1faad8f27738f44f794b87cf514cd10114555871635f64a2485543ff742",
+      "proposed_name": "deron_shop_awakening_elixir_available_mystic_medals_sold_out_01.png",
+      "assigned_name": "deron_shop_awakening_elixir_available_mystic_medals_sold_out_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/author_0291"
+    },
+    {
+      "sample_id": "fixture_0292",
+      "current_version": "proposal.json",
+      "current_sha256": "2782663682155bb71c53a64c5beed733b1075af0896105e94b0b4979c2ee8301",
+      "source_image_sha256": "6402d49d4f0aea7a7d3f3d3c4f2312afeefec4c277bb7e028346820f477d2371",
+      "proposed_name": "derang_shop_covenant_bookmarks_available_mystic_medals_sold_out_01.png",
+      "assigned_name": "derang_shop_covenant_bookmarks_available_mystic_medals_sold_out_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/author_0292"
+    },
+    {
+      "sample_id": "fixture_0293",
+      "current_version": "proposal.json",
+      "current_sha256": "3b00fa675d01d19c34378bd3a7f69939ea797db0986e437a4e062404b89768ae",
+      "source_image_sha256": "1acebc203734a264e7a00117097c2e2069eccb740609be57f1632b56d7a42ac5",
+      "proposed_name": "guild_war_map_three_forts_countdown_zero_hours_01.png",
+      "assigned_name": "guild_war_map_three_forts_countdown_zero_hours_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/author_0293"
+    },
+    {
+      "sample_id": "fixture_0294",
+      "current_version": "proposal.json",
+      "current_sha256": "933166d9f9499634fd781adf39d6be090e87e700dbed08c1ae3dd1666d0574c0",
+      "source_image_sha256": "0b253d793c7d909d80fe00f95a6de5478e0ac49daaeef8a8496aa4899069e886",
+      "proposed_name": "event_koharu_ticket_collection_daily_arena_5of5_claim_visible_01.png",
+      "assigned_name": "event_koharu_ticket_collection_daily_arena_5of5_claim_visible_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/author_0294"
+    },
+    {
+      "sample_id": "fixture_0295",
+      "current_version": "proposal.json",
+      "current_sha256": "95f2606dcaa448dc0de041898bc7e3dc012d0e936c6c3a15bde6def2f9f5142f",
+      "source_image_sha256": "8e8d022fb16825c0a510b1697dec36192d232ec7c9f590cf6785e5846ea0b004",
+      "proposed_name": "koharu_lottery_tickets_missions_season_incomplete_daily_checked_01.png",
+      "assigned_name": "koharu_lottery_tickets_missions_season_incomplete_daily_checked_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/author_0295"
+    },
+    {
+      "sample_id": "fixture_0296",
+      "current_version": "proposal.json",
+      "current_sha256": "944240fb46dee3ff69d878fb4dab98ceb917bb3fd8548838d220faa563a444ad",
+      "source_image_sha256": "bfa74654abc4cb07b9e65a4af767eb02bf1a9d2b519ff66e63e7e387cc13435b",
+      "proposed_name": "home_menu_derang_shop_new_marker_visible_01.png",
+      "assigned_name": "home_menu_derang_shop_new_marker_visible_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/author_0296"
+    },
+    {
+      "sample_id": "fixture_0297",
+      "current_version": "proposal.json",
+      "current_sha256": "60c0f933193cf09b78b8ac8c862f7aef29a90913bfe76cd1d6ddbe2a5164ca33",
+      "source_image_sha256": "1d47d7f282d3bf0ccb02f1b5004e88b37c8db0bd10a6d4522aa1db4d69434ee1",
+      "proposed_name": "activity_meiling_daily_spend_energy_200_of_200_claim_visible_01.png",
+      "assigned_name": "activity_meiling_daily_spend_energy_200_of_200_claim_visible_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/author_0297"
+    },
+    {
+      "sample_id": "fixture_0298",
+      "current_version": "proposal.json",
+      "current_sha256": "b10c201917e02c46bd37d1fa0e4c44df02617492e36cf2fcc5404e4d1c00857c",
+      "source_image_sha256": "330a7b6f1c9d8482478202b85aeba380ea1eb564402734be1b11fd3af032bd94",
+      "proposed_name": "event_meiling_tasks_arena_daily_5_of_5_claim_visible_01.png",
+      "assigned_name": "event_meiling_tasks_arena_daily_5_of_5_claim_visible_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/author_0298"
+    },
+    {
+      "sample_id": "fixture_0299",
+      "current_version": "revision_01.json",
+      "current_sha256": "92120d223e7f3f860b3420a64ef7c31af764742bfceb5106f9169879e46e2895",
+      "source_image_sha256": "cbabef187b6ba13c80ed1b093d36557b8a7d58b1ef87d4819000feb2efb59d37",
+      "proposed_name": "home_screen_red_glowing_ring_dark_disc_derang_shop_visible_01.png",
+      "assigned_name": "home_screen_red_glowing_ring_dark_disc_derang_shop_visible_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/author_0299"
+    },
+    {
+      "sample_id": "fixture_0300",
+      "current_version": "revision_01.json",
+      "current_sha256": "8c7db91d61b435132bc4f71eac07bb39b045706f20b7691833e59bbc3be4706c",
+      "source_image_sha256": "30b4be9d6121d4a9281350085f42dc8566d98a262c8de3480aab1f9ec1df8464",
+      "proposed_name": "activity_meiling_daily_arena_5_of_5_claim_visible_dimmed_white_diamond_01.png",
+      "assigned_name": "activity_meiling_daily_arena_5_of_5_claim_visible_dimmed_white_diamond_01.png",
+      "variant_adjusted": false,
+      "author_agent": "/root/author_0300"
+    }
+  ]
+}

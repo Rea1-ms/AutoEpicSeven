@@ -1,0 +1,26 @@
+{
+  "sample_id": "fixture_0275",
+  "proposed_name": "event_carrot_collection_reward_obtained_popup_01.png",
+  "description_zh": "一起收集胡萝卜活动的获得奖励弹窗，展示已获得的多种道具。",
+  "visible_facts": [
+    "弹窗标题为“获得奖励”。",
+    "正文显示“已获得奖励。”并横向展示五种道具图标。",
+    "其中橙色道具显示数量2，绿色叶片道具显示数量4。",
+    "底部显示“点击关闭”和向下箭头提示。",
+    "背景为一起收集胡萝卜奖励卡片页面并处于暗化遮罩下。",
+    "弹窗中央为蓝色渐变面板。"
+  ],
+  "uncertain": [
+    "无法仅凭单帧确定五种道具的具体名称。",
+    "无法确定该奖励弹窗对应领取的是哪一个贡献门槛。"
+  ],
+  "confidence": 0.99,
+  "author_agent": "/root/batch_06_legacy_author_0275",
+  "revision_author_agent": "/root/batch_06_fmt_normalizer_0275",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-07T00:33:17Z",
+  "source_image_sha256": "db9f1f1b2ba5e33671c9bad4488654c33116c2b98b8fdba7b6c9d1e6927688a7",
+  "previous_proposal_sha256": "81794bb54039c637a234addd05c817e2f0c295ff55600acf35ad44e7cdcc444e",
+  "normalization_note": "Preserved original bytes untouched; normalized UTF-8 no-BOM LF+trailing-LF and required hash/schema fields for independent content re-review.",
+  "status": "待互审"
+}

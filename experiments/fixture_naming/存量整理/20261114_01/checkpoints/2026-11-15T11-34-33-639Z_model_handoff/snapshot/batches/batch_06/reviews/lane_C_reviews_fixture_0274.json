@@ -1,0 +1,25 @@
+{
+  "reviewer": "lane_C",
+  "reviewer_agent": "/root/fixture_0155_author_retry2",
+  "sample_id": "fixture_0274",
+  "reviewed_proposal": "D:\\Files\\Python\\AutoEpicSeven-flywheel\\experiments\\fixture_naming\\存量整理\\20261114_01\\batches\\batch_06\\workers\\fixture_0274\\proposal.json",
+  "reviewed_proposal_sha256": "0231039470634eb54f05b826c538759ff7894baf2e22bcf2c9d57f1b13f41d0d",
+  "independent_observations": [
+    "一起收集胡萝卜页选中，今日获得胡萝卜880。",
+    "四档200、400、600、800奖励卡，各有领取按钮，奖励图标有橙色提示点。",
+    "剩余13天14小时45分，背景大厅。"
+  ],
+  "scores": {
+    "page_accuracy": 5,
+    "object_accuracy": 5,
+    "state_accuracy": 4,
+    "fact_boundary": 3,
+    "format": 5,
+    "overall": 3
+  },
+  "issues": [
+    "名称仅写奖励门槛，未体现四档“领取”按钮同时可见的关键状态。",
+    "uncertain 声称无法确定880是否达到全部门槛，但画面完整显示200、400、600、800，880已高于四档门槛；应只保留未证实的领取后结果，不将明确比较写为未知。"
+  ],
+  "decision": "revise"
+}

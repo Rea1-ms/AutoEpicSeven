@@ -1,0 +1,24 @@
+{
+  "sample_id": "fixture_0514",
+  "proposed_name": "launch_title_downloading_resources_01.png",
+  "description_zh": "游戏启动标题页处于“正在下载资源”状态，进度条显示 0MB/514MB（0%），左下角有黑色矩形遮挡。",
+  "visible_facts": [
+    "全屏为《第七史诗》简体中文启动/标题画面，中央显示“第七7史诗”标志",
+    "背景为大厅场景及多名兔女郎装扮角色插画",
+    "画面底部居中进度条上方显示“正在下载资源”",
+    "进度条左侧上方显示“0MB/514MB”，右侧上方显示“0%”，进度条未见明显填充",
+    "进度条下方居中显示“© Smilegate. All Rights Reserved.”",
+    "画面左下角存在纯黑色矩形遮挡区域"
+  ],
+  "uncertain": [
+    "左下角被纯黑色矩形遮挡区域下的原始内容不可见",
+    "单帧画面无法确认当前下载是否正常推进或网络状态",
+    "画面未显示具体服务器、客户端版本号及账号登录状态"
+  ],
+  "confidence": "high",
+  "author_agent": "/root/batch_11_wf_author_0514",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-05T17:09:30Z",
+  "source_image_sha256": "45be8a7edba4385dcd9b64f6211bc18f86a5e1f153c826dc0ef54aedda629482",
+  "status": "待互审"
+}

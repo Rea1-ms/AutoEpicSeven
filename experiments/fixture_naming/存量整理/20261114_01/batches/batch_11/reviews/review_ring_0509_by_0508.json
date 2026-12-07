@@ -1,0 +1,24 @@
+{
+  "sample_id": "fixture_0509",
+  "reviewer_agent": "/root/batch_11_wf_author_0508",
+  "reviewer": "/root/batch_11_wf_author_0508",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-05T17:08:56Z",
+  "observation_path": "observation_ring_0509_by_0508.json",
+  "observation_sha256": "09a06f264d15258de670e1e35f68232a94b5267d4cd95912975680c7f372d37c",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "5c65c724fa32717479b583d30d8a4691aab5babb3f6a1b5a942e38fc1ecf9052",
+  "proposal_sha256": "5c65c724fa32717479b583d30d8a4691aab5babb3f6a1b5a942e38fc1ecf9052",
+  "source_image_sha256": "84777525fefa09ddeaee14b60dde26944265c1a4be41cd744849e5f83820b036",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "业务与页面：proposed_name 中的 google_play_app_detail 与 description_zh 准确对应 Google Play 横屏深色模式下的《Epic Seven》应用详情页。",
+    "文件名关键状态：google_play_app_detail_play_uninstall_01.png 符合 lowercase_snake_case_01.png 命名规范，play_uninstall 准确体现了操作区并排显示 Play 与 Uninstall 按钮的可见状态。",
+    "事实边界：description_zh、visible_facts 与 uncertain 严格停留在单帧可见事实范围内，无越界推断，版本号、未滚动内容及左下角黑色遮挡成因均合理列入 uncertain。",
+    "文件及标注对应：sample_id（fixture_0509）与 source_image_sha256（84777525fefa09ddeaee14b60dde26944265c1a4be41cd744849e5f83820b036）与盲看观测文件完全一致，已确认保存的盲看记录内容逐字匹配。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

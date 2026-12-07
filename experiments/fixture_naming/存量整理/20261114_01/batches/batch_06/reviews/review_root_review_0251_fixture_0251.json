@@ -1,0 +1,15 @@
+{
+  "sample_id": "fixture_0251",
+  "reviewer_agent": "/root/review_0251",
+  "image_sha256": "765d7b669311da60d4fd35518a360b1ac49ee250f9eb7c17227fec1c1a6290f7",
+  "proposal_path": "batches/batch_06/workers/fixture_0251/revision_01.json",
+  "proposal_sha256": "28fe049852c4fcd8c08bf3ad53b5c0a703d809eba832a2bd8ccae6c694986a18",
+  "independent_observation_path": "batches/batch_06/reviews/observation_root_review_0251_fixture_0251.json",
+  "independent_observation_sha256": "d78213879347d9d269effeeaa8199689b67dafe013f76be56da42f4869be93e5",
+  "decision": "revision_required",
+  "differences": [
+    "名称未体现左右装备分数26和23、速度锁定等区分状态；说明误称“特点评分”，画面为“持有点数”。"
+  ],
+  "reason": "先独立看图保存观察，再核对当前稿；须修订并重新复核。",
+  "authorship_note": "本人未参与任一版本写作或修订；历史作者及恢复证据须另行核对。"
+}

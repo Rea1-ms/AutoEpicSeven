@@ -1,0 +1,27 @@
+{
+  "sample_id": "fixture_0103",
+  "proposed_name": "comet_temple_center_area_map_blue_glow_question_node_triangle_marked_01.png",
+  "description_zh": "彗星神殿：中心区域节点地图界面，左侧篝火节点呈明亮状态，上方一个问号节点带蓝色发光外圈，其右侧另一问号节点上方带白色倒三角标记。",
+  "visible_facts": [
+    "左上角显示返回箭头、区域标题“彗星神殿：中心区域”和问号帮助图标。",
+    "主界面为由多列圆形节点和虚线路径组成的地图，节点图标包括篝火、问号、交叉双剑、天平及双剑兽首样式。",
+    "左侧篝火节点呈明亮状态，其右上方一个问号节点发亮并带蓝色发光外圈，更右侧一个发亮的问号节点上方带有白色倒三角标记，这三个节点之间的虚线路径上有亮色光点。",
+    "顶部右侧状态栏依次显示图标及数值 3、50、334，以及 4/4、16/19 和最右侧卷轴样式图标。",
+    "左下角显示带数字 4 的圆形图标，以及“战利品 3”和“英雄 5”按钮。"
+  ],
+  "uncertain": [
+    "画面未显示所属玩法/模式总名称，仅可见区域标题“彗星神殿：中心区域”。",
+    "带蓝光问号节点、带白色倒三角标记问号节点以及左侧明亮篝火节点的确切交互状态无法仅凭静态截图确认。",
+    "问号、交叉双剑、天平、双剑兽首等节点图标对应的具体事件或战斗类型无法仅凭画面确认。",
+    "顶部及左下角无文字标注的图标数值（3、50、334、4/4、16/19、4）的具体含义无法仅凭画面确认。"
+  ],
+  "confidence": "medium",
+  "author_agent": "/root/batch_03_remed_reviser_0103",
+  "revision_author_agent": "/root/batch_03_remed_reviser_0103",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-06T13:17:06Z",
+  "source_image_sha256": "9cd7f41a966d599a7a1924ed504f861c4db9f79047ff1966dcbe3aed2c90011c",
+  "previous_proposal_sha256": "3f3766cf9758b7ce708aa34e0482a7d33be55535d25cdaec7a6e79ab1d555c38",
+  "prior_review_sha256": "1b8ab5bff40c368d5dbf539fb29f16250ccd5912e34fabc800b6c84b28e11bcc",
+  "status": "待复核"
+}

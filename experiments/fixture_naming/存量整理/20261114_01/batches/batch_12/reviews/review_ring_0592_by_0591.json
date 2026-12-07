@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0592",
+  "reviewer_agent": "/root/batch_12_wf_author_0591",
+  "reviewer": "/root/batch_12_wf_author_0591",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T06:18:36Z",
+  "observation_path": "observation_ring_0592_by_0591.json",
+  "observation_sha256": "a0caaddafbd151da4c5c879e156e7a9ca66a36f82ad02bde7745491b6064d377",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "a81856698e64fd0c9ccd66952a030c187b8e1532e646df76aec20585f0dffdd1",
+  "proposal_sha256": "a81856698e64fd0c9ccd66952a030c187b8e1532e646df76aec20585f0dffdd1",
+  "source_image_sha256": "caa00af72e6e5c9d96fd9b5713e19c552d80ee9a6f0443f6d75ab9a543826960",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对 observation_ring_0592_by_0591.json，其中 observation、visible_facts 与 uncertain 与 Phase 1 盲看记录逐字一致。",
+    "业务与页面：提案准确识别“活动”界面下“E7WC 2026”分组的“激战门扉”排行榜页面（event_e7wc_gate_ranking），与画面完全一致。",
+    "文件名关键状态：proposed_name（event_e7wc_gate_ranking_daily_reward_dots_01.png）规范使用小写蛇形命名与 _01.png 后缀，以 daily_reward_dots 客观表达每日奖励图标带橙点的单帧可见状态，未越界推断“可领取”。",
+    "事实边界：description_zh 与 visible_facts 均严格基于单帧可见内容，未引入点击、领取、滚动等推断，并将左下角遮挡、橙点交互语义、第4名及签名截断、未展开服务器下拉框均妥善归入 uncertain。",
+    "文件及标注对应：sample_id（fixture_0592）与 source_image_sha256（caa00af72e6e5c9d96fd9b5713e19c552d80ee9a6f0443f6d75ab9a543826960）与盲看记录及目标图片完全对应，各字段语义自洽。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

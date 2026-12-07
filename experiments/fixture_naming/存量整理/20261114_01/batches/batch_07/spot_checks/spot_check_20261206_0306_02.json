@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0306",
+  "reviewer_agent": "/root/spot_batch_07_20261206_0306_02",
+  "reviewer": "/root/spot_batch_07_20261206_0306_02",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T11:59:48Z",
+  "observation_path": "observation_spot_20261206_0306_02.json",
+  "observation_sha256": "2019f79df4f5bf6d7461fa7ef1ee10b333c5db0e905e81b5aab52de40e1fbb69",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "67ac0c14145cd28aad371c2102057b28c0b22402bb641a7bbe4d6f7b37aa189c",
+  "proposal_sha256": "67ac0c14145cd28aad371c2102057b28c0b22402bb641a7bbe4d6f7b37aa189c",
+  "source_image_sha256": "8683a87c47addd0a566309d38f2aacf73d73d525dcc27a86130bace03c6a4f0a",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "盲审记录核对一致：observation_spot_20261206_0306_02.json 中的 observation、visible_facts、uncertain 与 Phase 1 盲审输出逐字一致，sample_id 为 fixture_0306，image_sha256 / source_image_sha256 均为 8683a87c47addd0a566309d38f2aacf73d73d525dcc27a86130bace03c6a4f0a。",
+    "业务与页面准确：画面确为简体中文主大厅右侧快捷菜单展开状态，提案中的 lobby_menu 与“大厅菜单展开”定性准确。",
+    "文件名关键状态准确：proposed_name（lobby_menu_achievement_badge_3_shop_indicator_01.png）准确提取了展开菜单中清晰可见的“成就数字3角标”与“商店橙点”两个关键状态，无虚构或错误状态。",
+    "事实边界清晰：description_zh、visible_facts 与 uncertain 均严格停留在可见视觉事实层面，未对角标/红点背后的业务含义或未见信息做主观推断（附注：图中左上角黑色遮挡及欧勒毕斯指南/成长庇护/圣域/活动红点、顶部通知7与邮件2等细节未在提案中展开，但不影响当前命名与核心描述的准确性）。",
+    "文件及标注对应无误：proposal.json 的 sample_id、source_image_sha256 与盲审记录完全一致，文件名、中文描述、可见事实与不确定项彼此吻合。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

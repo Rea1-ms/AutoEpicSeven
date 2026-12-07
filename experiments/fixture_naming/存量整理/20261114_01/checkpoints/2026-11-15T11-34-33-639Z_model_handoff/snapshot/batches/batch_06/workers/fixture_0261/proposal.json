@@ -1,0 +1,16 @@
+{
+  "sample_id": "fixture_0261",
+  "proposed_name": "activity_navigation_infinity_selected_visible_01.png",
+  "description_zh": "活动导航列表中选中INFINITY∞活动项的界面。",
+  "visible_facts": [
+    "画面左侧为纵向活动导航列表。",
+    "列表中“INFINITY∞”条目以橙色横条高亮。",
+    "同一列表可见小春、收集抽奖券、卜通卜通幸运奖盘、每日创伤中心、8周年庆典、璀黎时刻等文字。",
+    "画面右侧大部分区域为黑色空白。"
+  ],
+  "uncertain": [
+    "无法仅凭截图确认右侧内容是否加载失败或处于空白状态。",
+    "无法确认INFINITY∞条目对应的活动详情。"
+  ],
+  "confidence": 0.97
+}

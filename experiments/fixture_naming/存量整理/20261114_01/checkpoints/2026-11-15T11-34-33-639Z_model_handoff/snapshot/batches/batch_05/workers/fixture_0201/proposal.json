@@ -1,0 +1,17 @@
+{
+  "sample_id": "fixture_0201",
+  "proposed_name": "dimensional_exploration_hero_upgrade_list_visible_01.png",
+  "description_zh": "英雄升阶页面显示可选择的英雄列表，当前未选择英雄。",
+  "visible_facts": [
+    "标题显示“英雄升阶”。",
+    "左侧面板显示“无选择的英雄”。",
+    "右侧纵向列出五名英雄卡片，每张显示等级1、属性图标、进度条和加15标记。",
+    "右下角“英雄升阶”按钮呈不可用状态。",
+    "底部显示战利品4和英雄5。"
+  ],
+  "uncertain": [
+    "无法仅凭截图确认升阶按钮不可用的具体原因。",
+    "无法确认五名英雄是否均满足升阶条件。"
+  ],
+  "confidence": 0.98
+}

@@ -1,0 +1,19 @@
+{
+  "sample_id": "fixture_0220",
+  "proposed_name": "comet_temple_central_area_stellar_empire_painting_exploration_exp_bonus_01.png",
+  "description_zh": "彗星神殿中心区域显示绘画“盛极一时的星辰帝国”，其效果为探查经验值获得量提升20%。",
+  "visible_facts": [
+    "左上显示“彗星神殿：中心区域”。",
+    "中央卡片显示“绘画：盛极一时的星辰帝国”，左上有 N 标记。",
+    "卡片文字显示“探查经验值获得量提升20%”。",
+    "背景显示节点地图，底部显示战利品5、英雄6，并有“点击关闭”提示。"
+  ],
+  "uncertain": [
+    "该卡片出现前的操作及关闭后的画面。",
+    "效果是否已经生效及具体持续范围。"
+  ],
+  "confidence": 0.95,
+  "author": "/root/author_0220",
+  "source_image_sha256": "ed094e42380d6205c6eb2adbb69f9dc3784cc9b6a9f2c2b0113ce9887664f8a3",
+  "status": "待互审"
+}

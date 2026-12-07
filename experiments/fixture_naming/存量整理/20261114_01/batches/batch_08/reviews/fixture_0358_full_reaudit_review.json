@@ -1,0 +1,17 @@
+{
+  "fixture": "fixture_0358",
+  "reviewer": "/root/batch08_reaudit_0358",
+  "author": "/root/author_0358",
+  "prior_peer_reviewer": "/root/author_0357",
+  "reviewed_at_utc": "2026-11-16T18:23:10.2092005Z",
+  "image_sha256": "4f96b43d016b49fd5de3caf262ba60143afa29fde3a4fd5025b332fdc37e776d",
+  "observation_file": "fixture_0358_full_reaudit_observation.json",
+  "observation_sha256": "c9b248db03f847d7ced3a64674d599aefe6cbea269e041fade350afd1b6e2d98",
+  "proposal_file": "batches/batch_08/workers/fixture_0358/proposal.json",
+  "proposal_sha256": "00e6c1799c771e974bea16dff5467729a11e861195338c5702a0cd7d7f93f883",
+  "copied_image_sha256": "4f96b43d016b49fd5de3caf262ba60143afa29fde3a4fd5025b332fdc37e776d",
+  "annotation_sha256": "00e6c1799c771e974bea16dff5467729a11e861195338c5702a0cd7d7f93f883",
+  "result": "accept",
+  "conclusion": "观看故事、第2章、高亮条目、按钮及数字均可见，奖励、顶部提示和不确定范围与画面一致；同名图片和标注分别与输入及稿件的校验值一致。",
+  "independence": "本人不是作者或原互审者；先保存观察后读取稿件。"
+}

@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0569",
+  "reviewer_agent": "/root/spot_batch_12_0569_04",
+  "reviewer": "/root/spot_batch_12_0569_04",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T06:21:45Z",
+  "observation_path": "observation_spot_0569_04.json",
+  "observation_sha256": "d3c9b3c793e9f35342535f79b7725dd6ffb09415c623165577a07d55c485dbc5",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "44c3821ee939e507115ad958ae0323bb48195bbefe8ae0da50fab501bdf85580",
+  "proposal_sha256": "44c3821ee939e507115ad958ae0323bb48195bbefe8ae0da50fab501bdf85580",
+  "source_image_sha256": "d0a6f5768d166f3a5e5da6f8f4a0340f2934a56dac627942ea24893603b22edc",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "盲观记录核对一致：observation_spot_0569_04.json 中的 observation、visible_facts 与 uncertain 与 Phase 1 输出逐字一致，且 image_sha256 与 proposal.json 的 source_image_sha256（d0a6f5768d166f3a5e5da6f8f4a0340f2934a56dac627942ea24893603b22edc）完全一致。",
+    "业务与页面准确：正确识别为大乱斗（brawl）模式下的英雄刻印记忆级别提升展示覆盖层，准确描述主体英雄“未知可能性雅卡泰丝”及覆盖层与暗化背景的层级关系。",
+    "文件名关键状态清晰准确：brawl_hero_imprint_upgrade_b_to_a_tap_to_continue_01.png 准确涵盖了模式（brawl）、核心事件（hero_imprint_upgrade）、等级变化（b_to_a）及底部交互提示（tap_to_continue）。",
+    "事实边界严密：description_zh 与 visible_facts 中的全部文字、数值（B > A、94 > 112、30、1188 > 1425、0.2、15%、150%、11项羁绊计数、红心2/3、160/0等）均与图片严格一致，未对前序触发动作、被遮挡字样或未标注名称做过度推断，并妥善列于 uncertain。",
+    "文件及标注对应完整：sample_id、source_image_sha256、proposed_name、description_zh 与 visible_facts 之间完全对应且自洽。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

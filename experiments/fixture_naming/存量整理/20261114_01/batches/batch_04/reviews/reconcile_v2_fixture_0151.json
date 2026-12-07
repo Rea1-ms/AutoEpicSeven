@@ -1,0 +1,23 @@
+{
+  "sample_id": "fixture_0151",
+  "reviewer_agent": "/root/batch04_independent_reconcile",
+  "reviewed_proposal": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_04/workers/fixture_0151/proposal.json",
+  "reviewed_proposal_sha256": "282609e34dcb69a712c9906c29e20973e87bc3ac5c5bc9c3a356a6ac8f8854fc",
+  "independent_observations": [
+    "慧星神殿·外围区域地图；中部蓝圈问号，右上问号有白三角；底部圆形数字2；英雄4战利品--，上方4/4及12/12；数字含义不明"
+  ],
+  "scores": {
+    "visible_accuracy": 4,
+    "evidence_boundary": 4,
+    "name_specificity": 2,
+    "total": 10,
+    "max": 12
+  },
+  "issues": [
+    "名称只写问号节点，未表达蓝色发光圈和白色三角标记这一关键可见状态。"
+  ],
+  "suggested_changes": [
+    "proposed_name：建议 dimensional_exploration_outer_area_map_question_node_blue_ring_white_triangle_01.png。"
+  ],
+  "decision": "revise"
+}

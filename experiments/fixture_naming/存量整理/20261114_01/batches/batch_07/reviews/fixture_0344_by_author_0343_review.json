@@ -1,0 +1,13 @@
+{
+  "sample_id": "fixture_0344",
+  "reviewer": "/root/author_0343",
+  "author": "/root/author_0344",
+  "image_sha256": "68195611915dcaf8303bff05dccf2307ce9794a2cbbe846d0fd0ca01826493b6",
+  "observation_path": "fixture_0344_by_author_0343_observation.json",
+  "observation_sha256": "318babbd87a4b4f48769030d62dd2093f1964692c6b9ea063cf0f6a090f86e3a",
+  "proposal_path": "batches/batch_07/workers/fixture_0344/proposal.json",
+  "proposal_sha256": "2b81852d91855d574479d1856a56feb131745c5409838b44ddee57f606c1f7cf",
+  "decision": "pass",
+  "review_zh": "先独立看图并保存观察，再读取首稿；角色、生命值、战斗界面和墙板描述与画面相符，未发现需要修改的内容。",
+  "issues": []
+}

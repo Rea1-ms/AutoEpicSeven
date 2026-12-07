@@ -1,0 +1,24 @@
+{
+  "sample_id": "fixture_0503",
+  "proposed_name": "login_app_update_notice_store_redirect_retry_01.png",
+  "description_zh": "《第七史诗》启动标题画面上弹出全宽深色半透明“应用程序更新通知”提示层，正文提示“有新的应用程序更新，点击跳转至商店。”，下方显示“点击重试”及向下箭头图标；底部中央可见“© Smilegate. All Rights Reserved.”，左下角存在黑色遮挡且右侧残留“P:0 HK”。",
+  "visible_facts": [
+    "背景为《第七史诗》标题界面风景画面，半透明遮罩后隐约可见“第七史诗”与“7”标志",
+    "画面中部为全宽深色半透明提示层，顶部白色标题显示“应用程序更新通知”",
+    "提示层正文居中显示两行文字：“有新的应用程序更新，”“点击跳转至商店。”",
+    "提示层上下各有带菱形端点的细分隔线，下方分隔线之下显示“点击重试”及向下箭头图标",
+    "画面底部中央显示“© Smilegate. All Rights Reserved.”",
+    "画面左下角被黑色矩形遮挡，其右侧可见残留字样“P:0 HK”"
+  ],
+  "uncertain": [
+    "左下角被黑色矩形遮挡区域内的完整版本号与服务器/构建信息不可见",
+    "当前客户端版本、目标更新版本及对应应用商店渠道无法从单帧画面确认",
+    "点击提示层或“点击重试”后的实际跳转或重试行为无法从静态单帧验证"
+  ],
+  "confidence": "high",
+  "author_agent": "/root/batch_11_wf_author_0503",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-05T17:06:49Z",
+  "source_image_sha256": "fa461d2649681d6f055047636add8f5d02e3f2e138610aa82c1079ef7d629e4a",
+  "status": "待互审"
+}

@@ -1,0 +1,17 @@
+{
+  "sample_id": "fixture_0259",
+  "reviewer_agent": "/root/review_0256",
+  "image_sha256": "1b1e2bee667288bae6fd176e31a155d19e5e64d2f21105acac760a7371fcf324",
+  "proposal_path": "batches/batch_06/workers/fixture_0259/revision_01.json",
+  "proposal_sha256": "3d88f99104639208ddaf992c76355eff7b375990b1626f354c9b2b3d417949fd",
+  "independent_observation_path": "batches/batch_06/reviews/observation_root_review_0256_fixture_0259.json",
+  "independent_observation_sha256": "28f795875608903fc8244da1d7df3ad3fe6598946c9e73dc8ac73c5807551797",
+  "previous_review_path": "batches/batch_06/reviews/review_root_review_0256_fixture_0259.json",
+  "previous_review_sha256": "d8400207057c5de90b190d32eb1abc57d4b2026c89672afbda8be148fbaaee1d",
+  "decision": "revision_required",
+  "differences": [
+    "原内容问题已修正；但建议文件名均缺少命名约定要求的末尾两位变体序号，需补临时序号后复核。"
+  ],
+  "reason": "对照原图及前次意见逐项核对；名称格式仍待修正。",
+  "authorship_note": "本人未参与任何版本写作或修订；历史作者身份仍须另行核对。"
+}

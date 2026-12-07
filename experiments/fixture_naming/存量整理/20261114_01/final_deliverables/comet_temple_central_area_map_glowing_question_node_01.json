@@ -1,0 +1,26 @@
+{
+  "sample_id": "fixture_0112",
+  "batch_id": "batch_03",
+  "proposed_name": "comet_temple_central_area_map_glowing_question_node_01.png",
+  "final_assigned_name": "comet_temple_central_area_map_glowing_question_node_01.png",
+  "variant_adjusted": false,
+  "description_zh": "彗星神殿中心区域的路线图上显示多个问号节点，其中一个节点发出蓝光。",
+  "visible_facts": [
+    "左上方标题为“彗星神殿：中心区域”。",
+    "路线图中有多个问号节点，左上方一个问号节点发出蓝光，右侧另一个问号节点上方有白色三角标记。",
+    "左侧火焰图标与发光问号节点之间显示黄色点状路线。",
+    "底部显示战利品5、英雄5，左下角圆形标记内为数字5。",
+    "顶部依次显示3、53、404，以及4/4和16/21。"
+  ],
+  "uncertain": [
+    "问号节点的具体内容及白色三角标记的含义。",
+    "左下角数字和顶部各数值的具体含义。"
+  ],
+  "confidence": 0.9,
+  "source_image_sha256": "6e59788e3f3c10364342055e97fb5b9aee5eee5769e0a0adaa08082d0a7d205f",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\events\\sample-20261004-163255-fe35b495-after-02-map.png"
+  ],
+  "current_draft_path": "batches/batch_03/workers/fixture_0112/revision_01.json",
+  "current_draft_sha256": "d30a5416d441c1ccb299c354e9a174dea47d275393603370c298142a14e24a81"
+}

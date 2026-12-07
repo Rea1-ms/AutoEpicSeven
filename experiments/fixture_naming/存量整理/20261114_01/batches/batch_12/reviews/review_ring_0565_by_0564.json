@@ -1,0 +1,27 @@
+{
+  "sample_id": "fixture_0565",
+  "reviewer_agent": "/root/batch_12_wf_author_0564",
+  "reviewer": "/root/batch_12_wf_author_0564",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-05T17:11:03Z",
+  "observation_path": "observation_ring_0565_by_0564.json",
+  "observation_sha256": "18cb30457394d50de4b12d027582ec172cdf5c73b1ce84197be5443f5236f123",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "21ff4a75fdef24ee3a9811d67cfbdbf352cd10244b1a051fc5eca92fe51baba1",
+  "proposal_sha256": "21ff4a75fdef24ee3a9811d67cfbdbf352cd10244b1a051fc5eca92fe51baba1",
+  "source_image_sha256": "d7e9c7b53c15e262eee003506033cf8b89e6a9cfdac59688207059e7e481c7fb",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "已核对保存的盲审观测文件 observation_ring_0565_by_0564.json，其中 observation、visible_facts、uncertain 与 Phase 1 输出逐字一致。",
+    "文件及标注对应一致：proposal.json 的 sample_id 为 fixture_0565，source_image_sha256 与观测文件的 image_sha256（d7e9c7b53c15e262eee003506033cf8b89e6a9cfdac59688207059e7e481c7fb）完全一致。",
+    "业务与页面准确：正确识别为大乱斗主界面（brawl_lobby），且覆盖了“无当前进行中的战斗”与“免费入场/可免费挑战3/3次”等核心状态，并如实记录了右上角纯黑色遮挡块。",
+    "事实边界存在一处推断：画面中“挑战模式”仅出现在带循环切换箭头的蓝色按钮上，但 proposal.json 的 description_zh 直接断言“当前位于挑战模式”，且 uncertain 未说明该切换按钮文字可能表示“当前模式”或“待切换的目标模式”的歧义。"
+  ],
+  "issues": [
+    "事实边界：description_zh 写为“当前位于挑战模式”，超出单帧可见事实。画面中“挑战模式”位于带双向循环箭头的蓝色切换按钮上，仅凭单帧无法确定其表示“当前所处模式”还是“点击后切换至的目标模式”。",
+    "文件名关键状态与 uncertain 配合不足：proposed_name 中的 challenge_mode 隐含当前处于挑战模式，且 uncertain 未将该切换按钮语义歧义列出。"
+  ],
+  "suggested_changes": "1. 将 description_zh 中的“当前位于挑战模式”改为严格基于画面的描述，例如“右下角蓝色切换按钮显示‘挑战模式’”。2. 在 uncertain 中补充说明：“右下角带循环箭头的‘挑战模式’按钮文字代表当前已选中模式还是点击后切换的目标模式，无法仅凭单帧画面完全确定。”3. 建议将 proposed_name 调整为更中性的 brawl_lobby_challenge_mode_btn_no_battle_free_entry_01.png（或 brawl_lobby_challenge_btn_no_battle_free_entry_01.png），避免直接断言当前已处于挑战模式。"
+}

@@ -1,0 +1,30 @@
+{
+  "fixture": "fixture_0259",
+  "reviewer": "/root/batch06_reaudit_0259",
+  "reviewed_at_utc": "2026-11-17T04:22:08.5189411Z",
+  "image_file": "inputs/fixture_0259.png",
+  "image_sha256": "1b1e2bee667288bae6fd176e31a155d19e5e64d2f21105acac760a7371fcf324",
+  "observation_file": "batches/batch_06/reviews/fixture_0259_full_reaudit_observation.json",
+  "observation_sha256": "3e255d7ef0f60c2d5c9bd75c1d9fb7fd1b6dd527800566dc0ecb0a74a994f9a6",
+  "proposal_file": "batches/batch_06/workers/fixture_0259/revision_02.json",
+  "proposal_sha256": "df2a379a5e6e2e49ed3ec9fc5ed981a4b2da67d54a325b8c8e68ca1e28c4648f",
+  "known_revision_authors": [
+    "/root/revision_0256",
+    "/root/review_0256",
+    "/root"
+  ],
+  "known_reviewers": [
+    "/root/review_0256",
+    "/root/review_0256_independent",
+    "lane_C"
+  ],
+  "original_author": "首稿未注明，身份待核实",
+  "identity_note": "本人不同于已记录修订者及可核实复核者；原作者身份未证实，不能宣称已排除。",
+  "result": "conditional",
+  "content_review": "顶部25和宝箱橙点、光谱核心III、自我修炼II及每日登录等描述与画面相符，顶部0/2项被遮挡已说明。",
+  "pair_review": "运行目录按建议名称检索未找到同名图片及结构化标注，需补齐并独立核验。",
+  "limitations": [
+    "原作者身份及历史修订流程需审计。",
+    "本记录不代表整批或最终验收。"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "sample_id": "fixture_0377",
+  "reviewer_agent": "/root/author_0376",
+  "review_type": "original_peer_reviewer_revision_review",
+  "image_sha256": "7521be1ae5f6f6c3536463653ae1a59a7df20ae7145d490c4141e801705f7775",
+  "previous_proposal_sha256": "025b1df2bbc397246acdce324cc51022e080ccf24ee21f0ffa64485ea6de0ca0",
+  "previous_peer_review_sha256": "10e0dda7c528cde21cd4e151858469b70096a7385559ba48fad40a1fe65bf100",
+  "issue_review_sha256": "94cdd4fe71e9504c31c60eb1ab3b0f68aa6ec8c7df8c498f31bb7bec03fc0217",
+  "revised_proposal_sha256": "4bef0d588e2aa921b82a9750f7b69f1ff3f0f77de553839c057d146047e7da95",
+  "copied_image_sha256": "7521be1ae5f6f6c3536463653ae1a59a7df20ae7145d490c4141e801705f7775",
+  "annotation_sha256": "4bef0d588e2aa921b82a9750f7b69f1ff3f0f77de553839c057d146047e7da95",
+  "result": "accept",
+  "issue_closed": true,
+  "conclusion": "修订稿将无法确定的角色名末字列为不确定，文件名不再指定角色名；画面中央通关字样、生命值及 3/3 等可见事实与图一致。原图与图片副本、修订稿与同名标注校验一致。",
+  "original_peer_review_limitation": "原互审时将角色名读成莱梦并确认首稿，未发现末字辨认分歧，也未核对同名标注与稿件的字节差异；原记录保留。",
+  "sequence_note": "本次为修订复核，先重新看原图，再核对问题记录、修订稿及同名图文。"
+}

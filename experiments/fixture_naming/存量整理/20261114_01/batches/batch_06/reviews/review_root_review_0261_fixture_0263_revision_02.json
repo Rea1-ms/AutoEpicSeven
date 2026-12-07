@@ -1,0 +1,43 @@
+{
+  "sample_id": "fixture_0263",
+  "reviewer_agent": "/root/review_0261",
+  "bindings": {
+    "image": {
+      "path": "inputs/fixture_0263.png",
+      "sha256": "98c568c0a535ab1af69d7c6031f3a935c49849c3a677337bb193563bef86df0c"
+    },
+    "proposal": {
+      "path": "batches/batch_06/workers/fixture_0263/revision_02.json",
+      "sha256": "60b7d0514386e782db748b775960a33b122ea046d671d1fdcecf5db21254f373"
+    },
+    "annotation": {
+      "path": "batches/batch_06/workers/fixture_0263/secret_rabbit_den_home_story_88_handbook_0_of_3_01.json",
+      "sha256": "f69077a57f88157bb63b89ab18a6ee242df336661e593568c189eddad86d6e4b"
+    },
+    "paired_image": {
+      "path": "batches/batch_06/workers/fixture_0263/secret_rabbit_den_home_story_88_handbook_0_of_3_01.png",
+      "sha256": "98c568c0a535ab1af69d7c6031f3a935c49849c3a677337bb193563bef86df0c"
+    },
+    "pair_record": {
+      "path": "batches/batch_06/workers/fixture_0263/annotation_01_record.json",
+      "sha256": "37d8eb8fcf77c10de0f3962730b4c012ec882237fff0d0d00661345b44afaf6f"
+    },
+    "issue": {
+      "path": "batches/batch_06/reviews/fixture_0263_full_reaudit_review.json",
+      "sha256": "c59a7cca8b477a1355764ac8813ebb7e19a4f1a12caa8b803330e43f85656a03"
+    },
+    "previous_review": {
+      "path": "batches/batch_06/reviews/review_root_review_0261_fixture_0263_revision_01.json",
+      "sha256": "fb9587be1dc2e6153ef584ca288654dff228ec61bc667bba38ad6a37d9e21d06"
+    }
+  },
+  "decision": "accept",
+  "issue_closed": true,
+  "comments": "原图左下仅见“时55分”，其左侧被黑色区域遮挡，不能仅据此确认文字用途或完整内容；第二次修订已客观描述遮挡并标明未知。同名图片与输入图校验一致，同名标注六个内容字段与新稿一致，标注内图片和稿件校验值正确。其余标题、入口和进度与原图一致。",
+  "previous_review_correction": "本人先前复核第一版修订时确认原先提出的进度和名称问题关闭，但遗漏了该版将遮挡文字推定为剩余时间及画面裁切的问题；先前通过记录保留，本记录明确补充这一遗漏。",
+  "limitations": [
+    "原作者身份及历史身份关系仍待核实。",
+    "内容复核通过不代表整批最终验收。"
+  ],
+  "authorship_note": "本人未参与写作修订。"
+}

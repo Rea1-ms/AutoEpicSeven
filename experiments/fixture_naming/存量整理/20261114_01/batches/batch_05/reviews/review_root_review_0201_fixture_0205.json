@@ -1,0 +1,15 @@
+{
+  "sample_id": "fixture_0205",
+  "reviewer_agent": "/root/review_0201",
+  "image_sha256": "c489d1466f5534ae388b416d35b6da843ecb68ab8caf51b2ccb4d2682cdb1725",
+  "proposal_path": "batches/batch_05/workers/fixture_0205/revision_01.json",
+  "proposal_sha256": "76ec76dff2553ff3a6bdd48dd16f1ad5689f04ab1571dbf3c39fc58b6c147068",
+  "independent_observation_path": "batches/batch_05/reviews/observation_root_review_0201_fixture_0205.json",
+  "independent_observation_sha256": "a3069f5517fc5c17c7199cede9fdda579dae0794943b45b7fa74f6988736597c",
+  "decision": "revision_required",
+  "differences": [
+    "英雄姓名应为赛珂兰特、保健室老师律荷，现稿分别误写为赛玛兰特、保健室老师蒂荷。",
+    "名称及描述未明确未选择英雄，且不能仅凭列表断定全部英雄可升阶。"
+  ],
+  "reason": "依据独立观察核对当前稿；需修订并重新复核。"
+}

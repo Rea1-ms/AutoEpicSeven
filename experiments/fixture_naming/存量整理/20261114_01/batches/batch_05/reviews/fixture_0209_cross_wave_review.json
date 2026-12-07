@@ -1,0 +1,17 @@
+{
+  "fixture": "fixture_0209",
+  "reviewer": "/root/cross_issue_0209",
+  "reviewed_at_utc": "2026-11-17T02:52:59.3691714Z",
+  "image_file": "inputs/fixture_0209.png",
+  "image_sha256": "2ed955a4d69bd3f331ba638166bb3e90363aaf9e4e69cb7de8c0ecb2043ca09a",
+  "observation_file": "batches/batch_05/reviews/fixture_0209_cross_wave_observation.json",
+  "observation_sha256": "bf135da52024b38d9922fbcb14ab6468fba667072fd4c9297b3bda40d7184439",
+  "proposal_file": "batches/batch_05/workers/fixture_0209/revision_02.json",
+  "proposal_sha256": "c7c34b14c4cf4ed54df49341828d23f4d8a3c409c60086f28002d8f1a66589fb",
+  "revision_author": "/root/revision_0206",
+  "previous_reviewer": "/root/review_0206",
+  "original_author": "未注明",
+  "result": "专项通过",
+  "conclusion": "当前修订稿仅记录顶部显示 3/3 和 12/14，没有将其解释为波次、资源或其他具体含义，与画面相符。",
+  "limitations": "原稿作者未注明，无法证明与原作者身份不同；此项只核对数字含义，不代替整图互审或批次验收。观察在读取稿件前保存。"
+}

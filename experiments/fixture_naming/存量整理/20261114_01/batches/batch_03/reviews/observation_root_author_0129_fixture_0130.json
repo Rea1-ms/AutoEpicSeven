@@ -1,0 +1,18 @@
+{
+  "sample_id": "fixture_0130",
+  "reviewer_agent": "/root/author_0129",
+  "image_sha256": "3edb5a59fabe984181c144f145ceba13bc7d024efdb9cbdac01975966f3c84f1",
+  "independent_observation": {
+    "page": "彗星神殿：深层区域",
+    "object": "灰尘弥漫的回廊和排列的柱子",
+    "state": "画面中央有一条紫色横线，底部显示点击关闭；画面文字描述柱后空间及回廊尽头透入的光线。",
+    "visible_facts": [
+      "左侧显示英雄4、战利品9。",
+      "顶部显示4/4和16/20。",
+      "底部显示“点击关闭”。"
+    ],
+    "uncertain": [
+      "中央紫色横线的具体含义和关闭后的画面。"
+    ]
+  }
+}

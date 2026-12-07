@@ -1,0 +1,24 @@
+{
+  "sample_id": "fixture_0006",
+  "batch_id": "batch_01",
+  "proposed_name": "arena_lobby_purple_white_effect_overlay_01.png",
+  "final_assigned_name": "arena_lobby_purple_white_effect_overlay_01.png",
+  "variant_adjusted": false,
+  "description_zh": "竞技场页面中央显示大型紫白色特效覆盖层。",
+  "visible_facts": [
+    "左上角显示竞技场。",
+    "中央有带白色边框的矩形覆盖层，内有紫白色光效。",
+    "背景可见挑战按钮和每周对战奖励进度2/3。"
+  ],
+  "uncertain": [
+    "无法确认特效对应的奖励、段位或操作结果。",
+    "覆盖层遮挡了页面主要内容。"
+  ],
+  "confidence": 0.91,
+  "source_image_sha256": "4739bf36068e71aeb1c3c98379c2f45146c87201b80602930f9988ea5f1945a0",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\arena\\global_cn\\MuMu-20261015-165613-439.png"
+  ],
+  "current_draft_path": "batches/batch_01/workers/fixture_0006/revision_01.json",
+  "current_draft_sha256": "6ec5ee7ef1696416d47d74aeb55fce0d2062ccbad1175a329b4af3d6c301dece"
+}

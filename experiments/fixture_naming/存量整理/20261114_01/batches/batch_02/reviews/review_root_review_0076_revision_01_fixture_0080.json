@@ -1,0 +1,15 @@
+{
+  "sample_id": "fixture_0080",
+  "reviewer_agent": "/root/review_0076",
+  "reviewed_proposal_path": "batches/batch_02/workers/fixture_0080/revision_01.json",
+  "reviewed_proposal_sha256": "8bd5ea79e3e780fed96d4a9f287503eeff0885a4a95893710e9bd39a69cb9145",
+  "source_sha256": "500ffb073bf1468e39060d2128574f9477f07f0875c875e4a70d68f5307d4dff",
+  "source_sha256_matches_proposal": true,
+  "previous_proposal_sha256_matches": true,
+  "prior_review_path": "batches/batch_02/reviews/review_root_review_0076_fixture_0080.json",
+  "original_issue_resolution": "已修正两个岔路选项的引文，并补充画面所示效果和数值。",
+  "issues": [],
+  "decision": "accept",
+  "proposal_format_valid": true,
+  "review_basis": "复用先前独立观察，按原图和先前问题逐项核对修订稿。"
+}

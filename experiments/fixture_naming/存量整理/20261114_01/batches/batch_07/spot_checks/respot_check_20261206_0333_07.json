@@ -1,0 +1,27 @@
+{
+  "sample_id": "fixture_0333",
+  "reviewer_agent": "/root/respot_batch_07_20261206_0333_07",
+  "reviewer": "/root/respot_batch_07_20261206_0333_07",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T12:02:04Z",
+  "observation_path": "observation_respot_20261206_0333_07.json",
+  "observation_sha256": "4a814089e161fd473cf9870ef05f159c10e736979c925bb0a29a4c894b0610d4",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_01.json",
+  "reviewed_revision_sha256": "727373114277e0a35b82d2430c2d35a703209c0c9b13d7a6ca510eb0b17e792c",
+  "proposal_sha256": "727373114277e0a35b82d2430c2d35a703209c0c9b13d7a6ca510eb0b17e792c",
+  "source_image_sha256": "eaecafddc45d277a40042f85efdcafcd3c77a30c51a72e9e0b8e55561a0ebe61",
+  "prior_failed_spot_check_sha256": "6d028f2e0dd0b2c8bea4df36022d3e9dfc217941c3e9b6a881312f7146e132c6",
+  "verdict": "request_revision",
+  "decision": "request_revision",
+  "findings": [
+    "已核对 observation_respot_20261206_0333_07.json，其 observation、visible_facts、uncertain 与 Phase 1 盲看输出逐字一致。",
+    "业务与页面：proposed_name（shop_transmit_stone_partial_sold_out_01.png）与可见页面“商店-传承石”一致，且准确覆盖了当前可购买与已售罄并存的关键状态。",
+    "可见事实核对：revision_01.json 中 visible_facts 的5条记录（页面选中态、顶部4项资源数值、前3列6件可购商品名称/限购标注/价格、后2列4件售罄置灰商品名称/0/N计数/“2天后可购买”提示、底部提示与左下角黑块遮挡）均与画面完全一致。",
+    "文件及标注对应：sample_id（fixture_0333）与 source_image_sha256（eaecafddc45d277a40042f85efdcafcd3c77a30c51a72e9e0b8e55561a0ebe61）均与盲看记录一致。"
+  ],
+  "issues": [
+    "事实边界违背且自相矛盾：description_zh 将当前画面表述为“商店的传承石页完整商品列表”，但画面最右侧第5列（装备炼制石选择箱、下级神器强化石）右边缘明显被裁切，且 revision_01.json 自身的 uncertain 第1条已明确指出“无法确认商品列表右侧是否还有未滑出的商品”。不应在 description_zh 中断言为“完整商品列表”。"
+  ],
+  "suggested_changes": "将 description_zh 中的“商店的传承石页完整商品列表”改为“商店的传承石页商品列表”（或“商店的传承石页可见商品列表”），其余字段（proposed_name、visible_facts、uncertain）保持不变即可。"
+}

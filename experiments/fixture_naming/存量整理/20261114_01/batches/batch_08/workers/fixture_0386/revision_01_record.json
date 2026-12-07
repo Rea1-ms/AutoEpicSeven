@@ -1,0 +1,12 @@
+{
+  "sample_id": "fixture_0386",
+  "revision_author": "/root/author_0386",
+  "image_sha256": "31488c7aacec21bbb380fac86c34b99ab89a75579ff8d5e4f7d462686a12c9aa",
+  "previous_proposal_sha256": "a36d36833fa352107d9617ba6b1409998e787a130b9c0fa3770299eaf266e761",
+  "review_sha256": "defe1efa8e8e32452092e3e0f1ca53d116c6d021ea8921fc5289ac03f98d1255",
+  "revised_proposal_sha256": "b910ea9d2858d2e03d2e2fda5e1832e09f7c85f13fab1197625b6a3d85b383fe",
+  "annotation_sha256": "b910ea9d2858d2e03d2e2fda5e1832e09f7c85f13fab1197625b6a3d85b383fe",
+  "copy_image_sha256": "31488c7aacec21bbb380fac86c34b99ab89a75579ff8d5e4f7d462686a12c9aa",
+  "change": "名称中 red_eclipse 改为 red_ring_background，避免将画面背景推断为日食；其余字段未更改。",
+  "status": "pending_reviewer_confirmation"
+}

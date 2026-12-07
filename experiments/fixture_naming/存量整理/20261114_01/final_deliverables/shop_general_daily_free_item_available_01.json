@@ -1,0 +1,24 @@
+{
+  "sample_id": "fixture_0334",
+  "batch_id": "batch_07",
+  "proposed_name": "shop_general_daily_free_item_available_01.png",
+  "final_assigned_name": "shop_general_daily_free_item_available_01.png",
+  "variant_adjusted": false,
+  "description_zh": "商店一般页显示普琳每日免费商品，标注 1/1，免费按钮可见。",
+  "visible_facts": [
+    "商店的一般分类被选中。",
+    "普琳每日免费商品标注 1/1，下方显示免费按钮和橙点。",
+    "页面还显示光谱核心、行动力等其他商品。"
+  ],
+  "uncertain": [
+    "截图不能证明免费商品已领取或点击后的结果。",
+    "服务器与采集时间未知。"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "b08ac696e8dbae9778978f4ff3e225afa5d8f47fbb7a650aaf1fdd29d0869cb2",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\store\\store-daily-free-available-20261014.png"
+  ],
+  "current_draft_path": "batches/batch_07/workers/fixture_0334/proposal.json",
+  "current_draft_sha256": "4a204af72c7da0209f83c3af31451c98eb78256d278f96e4e85c70c98b2f60d5"
+}

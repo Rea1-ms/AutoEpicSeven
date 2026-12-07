@@ -1,0 +1,14 @@
+{
+  "sample_id": "fixture_0202",
+  "reviewer_agent": "/root/review_0201",
+  "image_sha256": "d63b3f7a52d53e2e6e0c16c500df86d6d17fc58889629be398e05cddbcd860cc",
+  "proposal_path": "batches/batch_05/workers/fixture_0202/revision_03.json",
+  "proposal_sha256": "2f85d22c627a12eb786aac886edada05c831890322c61ccdc90cdfeaa8606a07",
+  "independent_observation_path": "batches/batch_05/reviews/observation_root_review_0201_fixture_0202.json",
+  "independent_observation_sha256": "f41f8e743219c30980318acf10fdaf1dfb80c6a7bdf64cab7fef85e2b97629cc",
+  "previous_review_path": "batches/batch_05/reviews/review_root_review_0201_fixture_0202_revision.json",
+  "previous_review_sha256": "24f3d355d3a4d1225eeca343f5b7175834dd827284b5d0a981caf01d0779b009",
+  "decision": "accept",
+  "differences": [],
+  "reason": "对照图片复核，名称改用可见发色，未经验证的英文姓名已移除；原问题关闭。历史作者谱系及非原作者修订的流程偏差仍须单独处理。"
+}

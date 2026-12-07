@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0159",
+  "reviewer_agent": "/root/batch_04_remed_rev_0159",
+  "reviewer": "/root/batch_04_remed_rev_0159",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T02:50:17Z",
+  "observation_path": "observation_remed_0159.json",
+  "observation_sha256": "4bb284935cddbc94ae514f38c80be1925728f4faf5c7365cca965eccdc41e12c",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_01.json",
+  "reviewed_proposal_sha256": "ba89e512d4b16dab30fd77c45b12d51ef21f12dae72eb2bac3ebcd3c15a12628",
+  "proposal_sha256": "ba89e512d4b16dab30fd77c45b12d51ef21f12dae72eb2bac3ebcd3c15a12628",
+  "source_image_sha256": "06bfcf3061436ee7b5cc26daae86a89681f71b54efef50fc1615fa1e17f0b655",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已逐字核对 observation_remed_0159.json，其中的 observation、visible_facts、uncertain 与盲测阶段输出完全一致，且 image_sha256/source_image_sha256（06bfcf3061436ee7b5cc26daae86a89681f71b54efef50fc1615fa1e17f0b655）与 revision_01.json 一致。",
+    "业务与页面：proposed_name（dimensional_exploration_event_story_dialog_02.png）与 description_zh 准确对应“彗星神殿：中心区域”的事件叙事/剧情对话页面。",
+    "文件名关键状态：event_story_dialog 准确表达了纯叙事文本加底部向下继续三角提示、无分支选项按钮的页面状态，后缀 _02 为合理的同状态样本区分编号。",
+    "事实边界：revision_01.json 的 6 条 visible_facts 均与画面可见元素（标题、洞窟火焰插画、两行探查队叙事文本、底部向下小三角、左侧“英雄 4”“战利品 5”、右上角 5/59/470/4/4/14/20）严格吻合；uncertain 合理界定了未标注资源名称及点击后流向等不可验证信息，无臆测。",
+    "文件及标注对应：sample_id（fixture_0159）、source_image_sha256、proposed_name、description_zh 与标注字段之间完全一致。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

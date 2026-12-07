@@ -1,0 +1,18 @@
+{
+  "sample_id": "fixture_0208",
+  "proposed_name": "dimensional_exploration_reward_choice_recruit_or_loot_01.png",
+  "description_zh": "彗星神殿外围区域的奖励选择界面",
+  "visible_facts": [
+    "画面中央显示三名英雄和一个关闭的宝箱",
+    "右侧提供“招募英雄。”与“获得战利品。”两个选项",
+    "右下角有“离开”按钮",
+    "左下显示底部可见圆形标记数字3、战利品1、英雄3，顶部显示3/3和10/14"
+  ],
+  "uncertain": [
+    "无法仅凭单帧确定选择任一奖励后的具体内容"
+  ],
+  "confidence": 0.97,
+  "revision_of": "proposal.json",
+  "revision_reason": "将“地图层数3”改为客观描述底部圆形标记数字3，避免对标记语义作未经证实的断言。",
+  "status": "待非作者复核"
+}

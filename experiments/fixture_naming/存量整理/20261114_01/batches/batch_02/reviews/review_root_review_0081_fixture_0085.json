@@ -1,0 +1,37 @@
+{
+  "sample_id": "fixture_0085",
+  "reviewer_agent": "/root/review_0081",
+  "reviewed_proposal_path": "batches/batch_02/workers/fixture_0085/proposal.json",
+  "reviewed_proposal": {
+    "sample_id": "fixture_0085",
+    "proposed_name": "dimensional_exploration_comet_temple_story_unselected_path_fades_01.png",
+    "description_zh": "彗星神殿中心区域的剧情结果画面，文字叙述未选择的道路逐渐隐没在迷雾中，探查队继续朝选择道路的尽头前进。",
+    "visible_facts": [
+      "顶部标题为“彗星神殿：中心区域”",
+      "画面中可见左右两条洞穴通路",
+      "底部文字提到未选择的道路逐渐隐没在迷雾中",
+      "底部文字提到探查队继续朝自己所选道路的尽头前进",
+      "左侧显示英雄4、战利品4"
+    ],
+    "uncertain": [
+      "无法确认选择的具体道路是左侧还是右侧",
+      "无法确认道路尽头的后续场景"
+    ],
+    "confidence": 0.99,
+    "source_sha256": "0a9de9a7747e2e0f7ce9a4a3ab30b492b6bdccb5148b982e7871b444cbee702c",
+    "author_agent": "/root/batch02_author_lane_01"
+  },
+  "reviewed_proposal_sha256": "c8db4b2a8990416684b40a5410100fcc911ac7b8297618dedbb34c249e6396b7",
+  "independent_observations": {
+    "sample_id": "fixture_0085",
+    "image_sha256": "0a9de9a7747e2e0f7ce9a4a3ab30b492b6bdccb5148b982e7871b444cbee702c",
+    "observation": "彗星神殿中心区域事件叙述，文字称未选择道路逐渐隐没、来时岔路消失，探查队朝所选道路前进；画面战利品4、英雄4。"
+  },
+  "independent_observations_path": "batches/batch_02/reviews/review_0081_0085_root_review_0081/independent_observations.json",
+  "issues": [],
+  "decision": "accept",
+  "source_sha256": "0a9de9a7747e2e0f7ce9a4a3ab30b492b6bdccb5148b982e7871b444cbee702c",
+  "source_sha256_matches_proposal": true,
+  "proposal_format_valid": false,
+  "format_note": "格式不合格，需另存规范化版本并保留旧版及校验对应"
+}

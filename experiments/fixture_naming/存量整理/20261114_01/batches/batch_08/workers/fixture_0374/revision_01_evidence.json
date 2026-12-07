@@ -1,0 +1,11 @@
+{
+  "sample_id": "fixture_0374",
+  "revision_author": "/root/author_0374",
+  "change": "原图对白为“保护……老大……”，修订对白及文件名拼音；原稿保留。",
+  "image_sha256": "1dbb42466b590ae3c35ebadaf0ce49bae6263c588f3d46478c5ab7934caa8b96",
+  "previous_proposal_sha256": "20c39cc7b6c5dfcfa5a10ffcd86c4651019ee96f4ca80213ddb92f8f583fc95a",
+  "revised_proposal_sha256": "042ec4fb097bc5f537b9c14dd90397abb50b39aecab870b2eec19b7c26d83708",
+  "review_sha256": "684b2e86ac311e2f345730e7ccad238b1c2460ffac2f26ebc4f5a0d096762bc2",
+  "image_copy_sha256": "1dbb42466b590ae3c35ebadaf0ce49bae6263c588f3d46478c5ab7934caa8b96",
+  "annotation_sha256": "042ec4fb097bc5f537b9c14dd90397abb50b39aecab870b2eec19b7c26d83708"
+}

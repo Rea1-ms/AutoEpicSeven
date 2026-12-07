@@ -1,0 +1,7 @@
+{
+  "fixture": "fixture_0343",
+  "reviewer": "/root/cross_issue_0343",
+  "observed_at_utc": "2026-11-16T20:30:50.8192094Z",
+  "image_sha256": "0f47447d7548d1c606d5b6616ac5ca4464eb6cc5c0e29416fcf675843fe27fbd",
+  "observation": "战斗画面左下角色名显示“兔女郎名侦探莱梦”；上方显示“兔女郎舞者伊莉娜芙”。本观察在读取提案及其输出名称前保存。"
+}

@@ -1,0 +1,13 @@
+{
+  "sample_id": "fixture_0271",
+  "reviewer_agent": "/root/review_0271",
+  "source_image_path": "inputs/fixture_0271.png",
+  "source_image_sha256": "c35a045639be09a29e6a9ed24c8997e0e87079d8bfe8c7b8d16ccb3aa32e0cdc",
+  "proposal_path": "batches/batch_06/workers/fixture_0271/revision_01.json",
+  "proposal_sha256": "c02a081f284dd8eaa420d2208dce59143e94696ebe7e161aa7c5d6b2cfe1f881",
+  "independent_observation_path": "batches/batch_06/reviews/observation_root_review_0271_fixture_0271.json",
+  "independent_observation_sha256": "bc1053c35ec393eb04f86446156effc0ec1f584c6e7fcd12d6d0a7a609a4e929",
+  "decision": "accept",
+  "comments": "背景、左右菜单、计数和提示标记与图片一致；黑色遮挡及战斗提示点未列入，但不影响现有描述。",
+  "authorship_note": "本人未参与所审稿件写作或修订；内容复核不代表整批最终验收。"
+}

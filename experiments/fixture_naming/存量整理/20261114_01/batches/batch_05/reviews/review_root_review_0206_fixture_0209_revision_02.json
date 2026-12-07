@@ -1,0 +1,14 @@
+{
+  "sample_id": "fixture_0209",
+  "reviewer_agent": "/root/review_0206",
+  "image_sha256": "2ed955a4d69bd3f331ba638166bb3e90363aaf9e4e69cb7de8c0ecb2043ca09a",
+  "proposal_path": "batches/batch_05/workers/fixture_0209/revision_02.json",
+  "proposal_sha256": "c7c34b14c4cf4ed54df49341828d23f4d8a3c409c60086f28002d8f1a66589fb",
+  "independent_observation_path": "batches/batch_05/reviews/observation_root_review_0206_fixture_0209.json",
+  "independent_observation_sha256": "680a7d73238e04b3d4dbd0313cf41f69ae82268710a30ce1b254665d7babcbb5",
+  "previous_review_path": "batches/batch_05/reviews/review_root_review_0206_fixture_0209.json",
+  "previous_review_sha256": "d1f58cae21c537152c1a23e315a902d1867e5b4e841884812a131f452d11e405",
+  "decision": "accept",
+  "differences": [],
+  "reason": "对照图片复核修订，先前内容问题已解决；历史作者身份及修订流程另待核对。"
+}

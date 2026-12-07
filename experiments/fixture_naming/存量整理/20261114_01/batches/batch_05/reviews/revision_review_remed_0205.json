@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0205",
+  "reviewer_agent": "/root/batch_05_remed_rev_0205",
+  "reviewer": "/root/batch_05_remed_rev_0205",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T13:30:16Z",
+  "observation_path": "observation_remed_0205.json",
+  "observation_sha256": "096436a45471f898783caa083e58b46ef4454d0fc98e83e2425aef20106f4976",
+  "observation_confirmed": true,
+  "previous_review_path": "review_remed_0205.json",
+  "previous_review_sha256": "20afd65f4c0d604073c2db1f3263352f9fba39d2c553fc5ea570567bd4d4dce6",
+  "reviewed_file": "revision_04.json",
+  "reviewed_revision_sha256": "b2839a88f687979e87c046868bcbb41412b34867eebe24dd4bf3de99eb111bd7",
+  "proposal_sha256": "b2839a88f687979e87c046868bcbb41412b34867eebe24dd4bf3de99eb111bd7",
+  "source_image_sha256": "c489d1466f5534ae388b416d35b6da843ecb68ab8caf51b2ccb4d2682cdb1725",
+  "verdict": "accept",
+  "decision": "accept",
+  "issue_closed": true,
+  "issue_status": "closed",
+  "findings": [
+    "已复核 revision_04.json，所有先前提出的问题均已逐项闭环，且未引入新问题。",
+    "【业务与页面】已移除无画面文字支撑的 dimensional_exploration_ 前缀，页面命名与描述聚焦于可见的“英雄升阶”页面及未选择英雄状态，业务边界准确。",
+    "【文件名关键状态】proposed_name 更新为 hero_promotion_four_heroes_no_selection_button_dim_01.png，准确涵盖页面标题、四名英雄、未选择英雄及右下角按钮偏暗等核心可见状态，与 description_zh 完全一致。",
+    "【事实边界】visible_facts 已将“罪辰的安洁莉卡”修正为“罪戾的安洁莉卡”，并补全了“无选择的英雄。”原文及卡片/顶部/底部可见要素；uncertain 已清晰界定玩法名称、图标/徽章具体系统含义及按钮实际交互结果均无法仅凭单帧文字确认。",
+    "【文件及标注对应】sample_id（fixture_0205）、source_image_sha256（c489d1466f5534ae388b416d35b6da843ecb68ab8caf51b2ccb4d2682cdb1725）及 previous_proposal_sha256（f19a88417014d6e80fb78b6a63b717e66e99260be5b25599ffbae6a412fcac26）均对应无误。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

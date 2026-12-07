@@ -1,0 +1,13 @@
+{
+  "sample_id": "fixture_0204",
+  "revision_author_agent": "/root/revision_0201",
+  "previous_path": "batches/batch_05/workers/fixture_0204/revision_01.json",
+  "previous_sha256": "5c4c057cd7085f942f4e51bfe3f9d84a66deed06d797a56846777a6a0cd1f9e6",
+  "revision_path": "batches/batch_05/workers/fixture_0204/revision_02.json",
+  "revision_sha256": "c8df0ad0847259174a279b5bd99a76e75dbd8d379bd1223cdbe963f12893bb33",
+  "image_path": "inputs/fixture_0204.png",
+  "image_sha256": "40b62e1fa57e2fb1d58bfa6e00201b183de0d02b61995e3d7dec0ec3ae32ffb7",
+  "review_path": "batches/batch_05/reviews/review_root_review_0201_fixture_0204.json",
+  "review_sha256": "fbdb0ebcc93b6ff728b680f481697927c46f8245f4cc54fa11aa5ad6068df143",
+  "process_deviation": "新代理修订历史稿，非原作者；历史身份和流程偏差保留待验收。"
+}

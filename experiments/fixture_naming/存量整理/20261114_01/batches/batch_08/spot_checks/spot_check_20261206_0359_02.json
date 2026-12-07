@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0359",
+  "reviewer_agent": "/root/spot_batch_08_20261206_0359_02",
+  "reviewer": "/root/spot_batch_08_20261206_0359_02",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T12:58:04Z",
+  "observation_path": "observation_spot_20261206_0359_02.json",
+  "observation_sha256": "7fc4c90032c4b9d274d87ac5a9558f98fa7d1672b074743e9bb2e6bfa90db614",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal_revision_01.json",
+  "reviewed_proposal_sha256": "1783c6b793c040050fdee903d715e32196aa21517a7876b5a88a65bb8eaeaef4",
+  "proposal_sha256": "1783c6b793c040050fdee903d715e32196aa21517a7876b5a88a65bb8eaeaef4",
+  "source_image_sha256": "53999782745196b7b3a39cf55d44ea9695765c5ba9033c7bb9833cefbbdd9f6f",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对保存的盲评观察文件 observation_spot_20261206_0359_02.json，observation、visible_facts、uncertain 与 Phase 1 原始输出逐字一致。",
+    "业务与页面：proposed_name 中的 story_dialogue 与 description_zh 中的“对话画面”准确对应截图的简体中文剧情对话界面，无页面归类偏差。",
+    "文件名关键状态：story_dialogue_bunny_mob_yufine_wager_doubled_01.png 准确涵盖了页面类型（story_dialogue）、可见说话人（兔女郎黑手党优芬妮）及核心可见台词（从现在起，赌注加倍。），未臆造额外状态。",
+    "事实边界：visible_facts 严格基于可见元素（角色、姓名、台词原文、右上角“跳过”），uncertain 明确界定了章节/活动归属、前后情节及台词不代表实际数值/投注变化，无越界推断。",
+    "文件及标注对应：sample_id（fixture_0359）与 source_image_sha256（53999782745196b7b3a39cf55d44ea9695765c5ba9033c7bb9833cefbbdd9f6f）均与盲评观察记录完全一致，文件名与中文描述、可见事实相互匹配。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

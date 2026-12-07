@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0461",
+  "reviewer_agent": "/root/spot_batch_10_0461_03",
+  "reviewer": "/root/spot_batch_10_0461_03",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-05T16:53:38Z",
+  "observation_path": "observation_spot_0461_03.json",
+  "observation_sha256": "defec31d331c0e202ee7bcdf466161913ced1f135d4d8c9c89f91b9cd015af0c",
+  "observation_confirmed": true,
+  "reviewed_file": "proposal.json",
+  "reviewed_proposal_sha256": "dc9e91f799f546ea0b988a3986a7ef4a95535e8eeacaa92b3dc904dc3bd7ddab",
+  "proposal_sha256": "dc9e91f799f546ea0b988a3986a7ef4a95535e8eeacaa92b3dc904dc3bd7ddab",
+  "source_image_sha256": "485c20999472cb5dc01d3942e97c3809b921030514aa7e356fe500841f6ac5c7",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "盲观记录核对：observation_spot_0461_03.json 中的 observation、visible_facts 与 uncertain 与 Phase 1 输出逐字一致，image_sha256 与 proposal.json 的 source_image_sha256 一致（485c20999472cb5dc01d3942e97c3809b921030514aa7e356fe500841f6ac5c7）。",
+    "业务与页面：proposal 准确识别为“骑士团活动-资源支援”页面上方弹出的“获得奖励”横幅弹窗，与画面完全相符。",
+    "文件名关键状态：guild_resource_aid_reward_popup_01.png 准确覆盖了骑士团（guild）、资源支援（resource_aid）及获得奖励弹窗（reward_popup）的核心页面与前景状态，命名简洁清晰。",
+    "事实边界：description_zh 与 visible_facts 仅陈述画面直接可见的文案、数字（120/200、30）、图标外观及两处纯黑矩形遮挡；未臆测无文字标注的奖励道具名称，也未猜测黑框遮挡及压暗背景列表内容，均如实归入 uncertain。",
+    "文件及标注对应：sample_id（fixture_0461）、source_image_sha256、proposed_name、description_zh 与 visible_facts 之间完全一致，无错配。"
+  ],
+  "issues": [],
+  "suggested_changes": "无修改建议，可直接通过。"
+}

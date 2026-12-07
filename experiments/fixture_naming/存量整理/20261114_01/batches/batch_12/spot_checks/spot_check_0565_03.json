@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0565",
+  "reviewer_agent": "/root/spot_batch_12_0565_03",
+  "reviewer": "/root/spot_batch_12_0565_03",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-06T06:21:36Z",
+  "observation_path": "observation_spot_0565_03.json",
+  "observation_sha256": "3316f93b02c980751353d415bc929815c774c67b4a3a1fc50d924ed0341d8bd0",
+  "observation_confirmed": true,
+  "reviewed_file": "revision_01.json",
+  "reviewed_proposal_sha256": "0a7561a15eec6fcc0ca9341ffef06d6e333a3a9b77bb7b541bdb1d337471f143",
+  "proposal_sha256": "0a7561a15eec6fcc0ca9341ffef06d6e333a3a9b77bb7b541bdb1d337471f143",
+  "source_image_sha256": "d7e9c7b53c15e262eee003506033cf8b89e6a9cfdac59688207059e7e481c7fb",
+  "verdict": "accept",
+  "decision": "accept",
+  "findings": [
+    "已核对 observation_spot_0565_03.json，其中 observation、visible_facts 与 uncertain 与 Phase 1 盲看结果逐字一致。",
+    "业务与页面：brawl_lobby 与“大乱斗主界面”准确对应左上角标题“大乱斗”及完整大厅布局。",
+    "文件名关键状态：proposed_name (brawl_lobby_challenge_mode_btn_no_battle_free_entry_01.png) 准确提炼了“挑战模式”切换按钮（使用 challenge_mode_btn 避免断言当前模式）、无进行中战斗（no_battle）和免费入场（free_entry）等关键状态。",
+    "事实边界：description_zh、visible_facts 与画面完全一致，uncertain 明确界定了双向箭头“挑战模式”按钮的语义边界与右上角纯黑遮挡区域的不可见性，无越界推断或编造。",
+    "文件及标注对应：sample_id (fixture_0565) 与 source_image_sha256 (d7e9c7b53c15e262eee003506033cf8b89e6a9cfdac59688207059e7e481c7fb) 均与盲看记录完全匹配，文件名与各字段标注内部一致。"
+  ],
+  "issues": [],
+  "suggested_changes": "无需修改，建议通过。"
+}

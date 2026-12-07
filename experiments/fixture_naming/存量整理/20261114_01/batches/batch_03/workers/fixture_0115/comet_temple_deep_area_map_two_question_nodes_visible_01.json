@@ -1,0 +1,21 @@
+{
+  "sample_id": "fixture_0115",
+  "proposed_name": "comet_temple_deep_area_map_two_question_nodes_visible_01.png",
+  "description_zh": "彗星神殿深层区域地图显示路线，右侧两个问号节点亮起并带向下三角标记。",
+  "visible_facts": [
+    "左上角标题为“彗星神殿：深层区域”。",
+    "地图左侧火焰图标与其右上方问号图标亮起，两者之间有点状路线。",
+    "地图中上部两个问号图标亮起，其上方各有一个向下三角标记。",
+    "其余可见节点包括较暗的交叉剑、火焰、问号、兽首和天平图标。",
+    "左下显示战利品8、英雄6，圆形标记内显示7。",
+    "右上显示数值3、53、683、4/4和20/25。"
+  ],
+  "uncertain": [
+    "各问号节点的具体内容，以及圆形数字7和右上各数值的具体含义。",
+    "节点此前是否已被选择或完成。"
+  ],
+  "confidence": 0.9,
+  "author_agent": "/root/author_0115",
+  "source_image_sha256": "e66da653fbd3ac4c69280940d05fe1d834e9841ab33ec8d1427af7b6996d9c47",
+  "status": "待互审"
+}

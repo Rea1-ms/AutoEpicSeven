@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0151",
+  "reviewer_agent": "/root/batch_04_remed_rev_0151",
+  "reviewer": "/root/batch_04_remed_rev_0151",
+  "recorder": "/root",
+  "recorded_at_utc": "2026-12-07T02:49:24Z",
+  "observation_path": "observation_remed_0151.json",
+  "observation_sha256": "2649ceba54e252ead328208cd833ffe8c9ab932a9f8f6b2f6da286ba7d5b3452",
+  "observation_confirmed": true,
+  "previous_review_path": "review_remed_0151.json",
+  "previous_review_sha256": "d2b50b05271192d18afe5014073ed0c1fd7a9ed0455f097f3a9d5c147cd1d290",
+  "reviewed_file": "revision_02.json",
+  "reviewed_revision_sha256": "65a9aead90013cac09ce1caebaf7910d303cb1b5af7096a53402d50bf0db78c7",
+  "proposal_sha256": "65a9aead90013cac09ce1caebaf7910d303cb1b5af7096a53402d50bf0db78c7",
+  "source_image_sha256": "e0ce7ba268b87b03f4f3930d41c87a32b85f314776d8b809bbfbea27af3f26a9",
+  "verdict": "accept",
+  "decision": "accept",
+  "issue_closed": true,
+  "issue_status": "closed",
+  "findings": [
+    "已核对 revision_02.json（source_image_sha256 与盲看观察一致，previous_proposal_sha256 与 revision_01.json 一致），确认上一轮 review_remed_0151.json 提出的4项问题均已完整关闭。",
+    "业务与页面：proposed_name 已更正为 comet_temple_outer_area_map_question_node_active_01.png，移除了截图中无依据的 dimensional_exploration 前缀，准确反映“彗星神殿：外围区域”路线地图，并在 uncertain 中明确说明截图未直接显示所属玩法总名称。",
+    "文件名关键状态：文件名中的 question_node_active 准确概括了中央亮起带蓝环问号节点的关键区分状态，不再过于宽泛。",
+    "事实边界：visible_facts 已将蓝环问号节点位置更正为“画面水平中央（第3列第2行）”，并完整补充了第4列第1行亮起问号节点上方的白色向下三角指示标、黄色/白色高亮虚线路径、交叉双剑/篝火/宝箱节点类型及左下角“2”“战利品 -”“英雄 4”等可见事实，无越界推断。",
+    "文件及标注对应：proposed_name、description_zh、visible_facts 与 uncertain 四者要素高度对齐，且与盲看观察记录完全吻合。"
+  ],
+  "issues": [],
+  "suggested_changes": ""
+}

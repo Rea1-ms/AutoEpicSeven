@@ -1,0 +1,17 @@
+{
+  "reviewer": "fixture_0104",
+  "sample_id": "fixture_0105",
+  "scores": {
+    "page_accuracy": 5,
+    "object_accuracy": 5,
+    "state_accuracy": 5,
+    "fact_boundary": 5,
+    "format": 3,
+    "overall": 4
+  },
+  "issues": [
+    "原图确为“彗星神殿：中心区域”的事件叙述画面：中央尖牙状场景、撤离并恢复原貌的说明文字、底部继续箭头，以及英雄6和战利品5均描述准确。",
+    "名称 comet_temple_center_event_dialog_advance_01.png 能表达页面和继续提示，但与同批次统一的 dimensional_exploration_comet_temple_center_area_* 命名格式不一致，缺少业务前缀和 center_area 页面层级；建议改为 dimensional_exploration_comet_temple_center_area_event_dialog_advance_01.png。"
+  ],
+  "decision": "accept_with_minor_revision"
+}

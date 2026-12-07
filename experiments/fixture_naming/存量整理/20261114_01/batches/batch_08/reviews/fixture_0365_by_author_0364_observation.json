@@ -1,0 +1,18 @@
+{
+  "sample_id": "fixture_0365",
+  "observer": "/root/author_0364",
+  "image_sha256": "87987c67602e9394282be33c38945e77e3c6f02abef4aad007f73b3b05972aad",
+  "page": "室内场景，右上角显示跳过",
+  "objects": [
+    "左侧红发兔耳人物",
+    "右侧三个人物",
+    "大厅装饰"
+  ],
+  "visible_state": [
+    "四个人物位于大厅画面中",
+    "右上角显示跳过"
+  ],
+  "uncertain": [
+    "人物名字、所属活动与前后状态无法从本帧确认"
+  ]
+}

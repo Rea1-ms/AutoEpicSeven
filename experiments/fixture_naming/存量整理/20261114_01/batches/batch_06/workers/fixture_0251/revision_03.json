@@ -1,0 +1,25 @@
+{
+  "sample_id": "fixture_0251",
+  "proposed_name": "equipment_reroll_speed_locked_scores_26_23_01.png",
+  "description_zh": "钢铁工坊的副能力值比较界面，两侧速度为3且显示闭锁图标，装备分数分别为26和23。",
+  "visible_facts": [
+    "页面标题显示“钢铁工坊”。",
+    "左右两栏效果命中均为12%，速度均为3并显示闭锁图标。",
+    "左侧装备分数26，右侧装备分数23。",
+    "右侧显示持有点数90,293。",
+    "底部显示“保留”“替换”和“变更副能力值”按钮。"
+  ],
+  "uncertain": [
+    "锁形图标的具体交互规则无法仅凭截图确认。",
+    "无法确认按钮操作后的结果。"
+  ],
+  "confidence": 0.98,
+  "author_agent": "/root/batch_06_legacy_author_0251",
+  "revision_author_agent": "/root/batch_06_fmt_normalizer_0251",
+  "recorded_by": "/root",
+  "recorded_at_utc": "2026-12-07T00:33:16Z",
+  "source_image_sha256": "765d7b669311da60d4fd35518a360b1ac49ee250f9eb7c17227fec1c1a6290f7",
+  "previous_proposal_sha256": "e82285b393202ae023c92a795adee2244fcfbe139a02e084fc293496e179a5ca",
+  "normalization_note": "Preserved original bytes untouched; normalized UTF-8 no-BOM LF+trailing-LF and required hash/schema fields for independent content re-review.",
+  "status": "待互审"
+}

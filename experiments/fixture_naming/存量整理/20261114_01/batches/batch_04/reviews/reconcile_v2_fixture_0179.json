@@ -1,0 +1,19 @@
+{
+  "sample_id": "fixture_0179",
+  "reviewer_agent": "/root/batch04_independent_reconcile",
+  "reviewed_proposal": "experiments/fixture_naming/存量整理/20261114_01/batches/batch_04/workers/fixture_0179/revision_01.json",
+  "reviewed_proposal_sha256": "66c8ad4ad2211e56898a0d47932ffca81eb98818964bc65f4c617edca070e6d8",
+  "independent_observations": [
+    "外围区域休整详情；可整顿队伍或进行英雄升阶；选中火焰白三角，左中交叉剑蓝圈，右下进入；英雄3战利品--，数字3"
+  ],
+  "scores": {
+    "visible_accuracy": 4,
+    "evidence_boundary": 4,
+    "name_specificity": 4,
+    "total": 12,
+    "max": 12
+  },
+  "issues": [],
+  "suggested_changes": [],
+  "decision": "accept"
+}
