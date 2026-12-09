@@ -2,16 +2,16 @@
   {
     "id": "fixture_1056",
     "name": "brawl_hero_christy_imprint_d_01.png",
-    "description_zh": "克莉丝媞的结果页显示刻印D。",
+    "description_zh": "克莉丝媞持剑盾，右侧显示三颗金星、刻印 D 和攻击 59。",
     "visible_facts": [
-      "克莉丝媞的结果页显示刻印D。",
-      "三颗金星下方是两枚绿色图标。",
-      "攻击数值为59。"
+      "左上角写着“大乱斗（一般）”。右上角有三颗红心，两种资源分别为 20 和 0。",
+      "克莉丝媞为棕红色短发、绿眼，剑尖朝向画面左下，身前的盾牌上有绿色菱形装饰。",
+      "姓名下方有尖状徽记、盾形徽记和三颗金星。再下方是两枚绿色技能图标，左图有剑，右图有菱形纹样。",
+      "刻印为 D。攻击 59、防御 20、生命 924，其余三行依次为 0.2、15%、150%，均为单列。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/reference/images/brawl_hero_christy_imprint_d_01.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_hero_christy_shield_01.png",
@@ -34,14 +34,16 @@
   {
     "id": "fixture_1077",
     "name": "brawl_opening_empty_two_candidates_01.png",
-    "description_zh": "第1回合人数0/3，右侧候补栏已有上下两张角色卡。",
+    "description_zh": "一般大乱斗第1回合，棋盘无人，人数为0/3。右侧叠放两张候补卡，上卡为萝里娜。",
     "visible_facts": [
-      "第1回合人数0/3，右侧候补栏已有上下两张角色卡。"
+      "左上为“大乱斗（一般）”，顶部中央显示第1回合。石质棋盘上没有角色。",
+      "右上有三颗红心、二倍速、对话和暂停图标。金色硬币为50，蓝色货币为0。",
+      "右侧上卡为蓝色，写着“萝里娜”，头像为金发，左侧带黄色加号。下卡为红发头像，姓名上半部被遮挡。两卡均标D，带两枚白色图标和三颗金星。下卡可见巫师帽图标。",
+      "左侧六行协同计数从上到下为1/6、1/6、1/6、1/4、1/6、1/4。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/reference/images/brawl_opening_empty_two_candidates_01.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_opening_empty_two_candidates_01.png",
@@ -64,14 +66,16 @@
   {
     "id": "fixture_1078",
     "name": "brawl_pause_three_actions_01.png",
-    "description_zh": "棋盘变暗，中间暂停菜单显示保存并退出、设置和返回三项。",
+    "description_zh": "一般大乱斗第3回合的棋盘变暗，中央暂停菜单依次显示“保存并退出”“设置选项”“返回”。",
     "visible_facts": [
-      "棋盘变暗，中间暂停菜单显示保存并退出、设置和返回三项。"
+      "中央标题为“暂停”。三个按钮纵向排列，顶部“保存并退出”为蓝色，“设置选项”和“返回”为棕色。画面底部另有叉号和“点击关闭”。",
+      "左上为“大乱斗（一般）”，顶部中央为第3回合。右上有三颗红心、二倍速、对话和暂停图标，金色硬币为60，蓝色货币为0。",
+      "棋盘上的角色被菜单部分遮住，仍能看到D、绿色C和横线标记。右侧候补区写着“无可显示的英雄。”。",
+      "左侧九行协同计数依次为2/4、2/6、2/6、2/4、2/4、1/4、1/4、1/6、1/6。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/reference/images/brawl_pause_three_actions_01.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_pause_three_actions_01.png",
@@ -94,14 +98,16 @@
   {
     "id": "fixture_1109",
     "name": "brawl_prepare_round_three_four_units_01.png",
-    "description_zh": "第3回合人数4/4，右上金币60，右侧没有候补卡。",
+    "description_zh": "第3回合，等级3，场上4/4，四人分居左右，右上金币60，右侧没有候补卡。",
     "visible_facts": [
-      "第3回合人数4/4，右上金币60，右侧没有候补卡。"
+      "普通大乱斗第3回合，等级3，人数4/4。右上为3颗红心、2倍速。",
+      "左前方是头顶短横线的棕发持弓角色，左后方是刻印D的红发持杖角色。右前方是刻印D的金发紫衣角色，右后方是刻印C的浅发持长柄武器角色，场上未显示姓名。",
+      "右上金币60、缘分代币0。右侧写着“无可显示的英雄。”。",
+      "左侧协同计数依次为2/4、2/6、2/6、2/4、2/4、1/4、1/4、1/6、1/6。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/reference/images/brawl_prepare_round_three_four_units_01.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_round_three_four_units_01.png",

@@ -441,15 +441,17 @@
   },
   {
     "id": "fixture_1008",
-    "name": "brawl_bench_achates_imprint_a_01.png",
-    "description_zh": "第13回合，右侧雅卡泰丝候补卡显示刻印A及相邻图标。",
+    "name": "brawl_bench_infinite_horizon_achates_imprint_a_01.png",
+    "description_zh": "第13回合，右侧高亮未知可能性雅卡泰丝，刻印为 A，棋盘上有7人。",
     "visible_facts": [
-      "第13回合，右侧雅卡泰丝候补卡显示刻印A及相邻图标。"
+      "右侧只露出一张候补卡，卡名为“未知可能性雅卡泰丝”，右端是白发红眼头像，左侧有黄色加号。",
+      "卡名下从左到右是紫色 A、白色齿轮状图标、白色曲线状图标和4颗紫星，星列上方有亮点。",
+      "棋盘左侧有2人，中部偏右有5人。七人头顶可见1个 B、2个 C、3个 D 和1个短横标记。",
+      "左上为“大乱斗（一般）”，顶部为第13回合。右上有2颗红心、1颗灰心和两倍速标志，金币160，缘分代币0。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/global_cn/brawl-bench-achates-a.png",
     "source_aliases": [
       ".cache/brawl-selected-a-after-1-20261028/failures/tests.brawl.test_bench.BenchRecognitionTests.test_selected_a_repeated_frames_and_other_factions_do_not_need_imprint_ocr/brawl-bench-achates-a.png",
@@ -461,15 +463,17 @@
   },
   {
     "id": "fixture_1009",
-    "name": "brawl_bench_bottom_empty_field_01.png",
-    "description_zh": "第5回合人数0/5，右侧选中紫发候补卡，上方还露出一张卡。",
+    "name": "brawl_bench_auxiliary_lots_empty_field_01.png",
+    "description_zh": "第5回合，棋盘为空，人数0/5。右侧高亮辅助型拉兹，格伦的卡片部分露在上方。",
     "visible_facts": [
-      "第5回合人数0/5，右侧选中紫发候补卡，上方还露出一张卡。"
+      "右侧两张卡上下叠放。辅助型拉兹的蓝卡在下方前景，左侧有黄色加号，右端是浅紫发、金色眼睛的头像。",
+      "辅助型拉兹为绿色刻印 C，旁边有白色人形图标、带星尖帽图标和4颗紫星。头像旁可见金色柄状物。",
+      "上方格伦卡可见姓名和浅色头发的头像，卡片下半部分被遮挡。辅助型拉兹下方没有露出其他候补卡。",
+      "雪地石质棋盘上没有角色。顶部为第5回合，底部显示等级4、人数0/5。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-queue-bottom.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_bench_bottom_empty_field_01.png",
@@ -480,16 +484,16 @@
   {
     "id": "fixture_1010",
     "name": "brawl_bench_christy_b_highlighted_01.png",
-    "description_zh": "第21回合的候补栏高亮克莉丝媞，刻印为B。",
+    "description_zh": "第21回合，右侧高亮克莉丝媞，刻印为 B，左侧有黄色加号。棋盘人数10/10。",
     "visible_facts": [
-      "第21回合的候补栏高亮克莉丝媞，刻印为B。",
-      "候补卡左侧显示黄色加号。",
-      "金币37，缘分币0。"
+      "高亮卡写着“克莉丝媞”，位于可见候补栏最上方，右端是棕红发、绿眼头像。",
+      "卡面显示蓝色 B、两个白色图标和3颗金星，黄色加号在卡片左侧。",
+      "下方依次露出格伦、玫勒赛德丝、西风处刑者修里和小春。对应刻印依次为 C、C、C、B，星标依次为3颗金星、4颗金星、4颗紫星、5颗金星。",
+      "10名场上角色集中在棋盘中部至右侧。左下有持粉色大锤的角色，中下方深色衣装角色脚下有紫色光圈，右侧有红色球状杖饰。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-focus-christy-return.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_bench_christy_highlighted_01.png"
@@ -499,14 +503,16 @@
   {
     "id": "fixture_1011",
     "name": "brawl_bench_empty_three_deployed_01.png",
-    "description_zh": "棋盘上有三人，人数3/4，右侧未显示候补卡。",
+    "description_zh": "第1回合，棋盘中部偏右有3名角色，人数3/4。右侧候补栏为空。",
     "visible_facts": [
-      "棋盘上有三人，人数3/4，右侧未显示候补卡。"
+      "三名角色呈三角形站位：左侧是浅色外衣、深色长裤的角色，右上是持长杖的浅紫发角色，右下是戴宽檐帽、手持长刃的角色。",
+      "三人头顶均显示绿色 C。左侧角色旁有翼状徽记和弓形图标，右上角色旁有人形和尖帽图标，右下角色旁有棕榈树和兜帽图标。",
+      "右侧显示信息图标及“无可显示的英雄。”，没有候补卡或黄色加号。",
+      "顶部为第1回合，底部显示等级3、人数3/4。右上有2颗红心、1颗灰心和两倍速标志，金币15，缘分代币0。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-queue-empty.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_bench_empty_three_deployed_01.png",
@@ -518,14 +524,16 @@
   {
     "id": "fixture_1012",
     "name": "brawl_bench_glen_empty_field_01.png",
-    "description_zh": "棋盘为空，右侧格伦候补卡带加号，人数0/4。",
+    "description_zh": "第1回合，棋盘为空，人数0/4。右侧仅显示格伦，刻印为 D，卡片左侧有黄色加号。",
     "visible_facts": [
-      "棋盘为空，右侧格伦候补卡带加号，人数0/4。"
+      "右侧蓝卡写着“格伦”，右端是浅色刘海、绿眼头像。卡片上下均没有露出其他候补卡。",
+      "格伦卡左侧有黄色加号，姓名下从左到右为灰色 D、白色翼状徽记、白色弓形图标和3颗金星。",
+      "石质棋盘上没有角色。顶部为第1回合，底部显示等级3、人数0/4。",
+      "右上有2颗红心、1颗灰心和两倍速标志，金币10，缘分代币0。左侧六项协同自上而下为1/6、1/6、1/6、1/4、1/6、1/4。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-deploy-glen-ready.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_bench_glen_empty_field_01.png"
@@ -535,14 +543,16 @@
   {
     "id": "fixture_1013",
     "name": "brawl_bench_glen_selected_01.png",
-    "description_zh": "格伦卡带黄色加号，棋盘为空，底部显示0/5。",
+    "description_zh": "第5回合，棋盘为空，人数0/5。右侧高亮刻印 C 的格伦，卡片位于卡琳与辅助型拉兹之间。",
     "visible_facts": [
-      "格伦卡带黄色加号，棋盘为空，底部显示0/5。"
+      "右侧候补栏从上到下可见淡显的战斗型玛雅、卡琳、高亮的格伦、辅助型拉兹。",
+      "格伦卡左侧有黄色加号，卡名下为绿色 C、白色翼状徽记、白色弓形图标和3颗金星，右端是浅色刘海、绿眼头像。",
+      "下方辅助型拉兹卡露出绿色 C、白色人形和尖帽图标、4颗紫星，以及紫发头像旁的金色柄状物。",
+      "棋盘没有角色。顶部为第5回合，底部显示等级4、人数0/5。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-queue-glen.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_bench_glen_selected_01.png"
@@ -552,14 +562,16 @@
   {
     "id": "fixture_1014",
     "name": "brawl_bench_karin_selected_01.png",
-    "description_zh": "右侧卡琳候补卡高亮，棋盘无上场角色。",
+    "description_zh": "第5回合，棋盘为空，人数0/5。右侧高亮刻印 A 的卡琳，上方是战斗型玛雅，下方是格伦。",
     "visible_facts": [
-      "右侧卡琳候补卡高亮，棋盘无上场角色。"
+      "右侧候补卡自上而下为淡显的克莉丝媞、战斗型玛雅、高亮的卡琳、格伦、辅助型拉兹。",
+      "卡琳卡片左侧有黄色加号，姓名下为紫色 A、白色棕榈树和兜帽图标、4颗金星。右端头像黑发、戴蓝色蝴蝶结，闭着一只眼。",
+      "格伦卡显示绿色 C、翼状徽记、弓形图标和3颗金星。辅助型拉兹卡显示绿色 C、人形和尖帽图标及4颗紫星。",
+      "棋盘没有角色。顶部为第5回合，底部显示等级4、人数0/5。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-queue-karin.png",
     "source_aliases": [
       ".cache/brawl-selected-a-after-1-20261028/failures/tests.brawl.test_bench.BenchRecognitionTests.test_selected_a_repeated_frames_and_other_factions_do_not_need_imprint_ocr/brawl-queue-karin.png",
@@ -571,16 +583,16 @@
   {
     "id": "fixture_1015",
     "name": "brawl_bench_mercedes_c_highlighted_01.png",
-    "description_zh": "候补栏高亮玫勒赛德丝，刻印为C。",
+    "description_zh": "第21回合，棋盘人数10/10。右侧高亮玫勒赛德丝，刻印为 C，卡片位于格伦与西风处刑者修里之间。",
     "visible_facts": [
-      "候补栏高亮玫勒赛德丝，刻印为C。",
-      "格伦的候补卡位于其上方。",
-      "金币37，缘分币0。"
+      "玫勒赛德丝的蓝卡左侧有黄色加号，右端是紫发、金色眼睛的头像。卡名下为绿色 C、白色人形图标、带星尖帽图标和4颗金星。",
+      "上方露出格伦的姓名和头像。下方依次为西风处刑者修里、小春、卡琳、利纳柯。",
+      "下方四张卡的刻印依次为 C、B、C、B，星标依次为4颗紫星、5颗金星、4颗金星、5颗金星。",
+      "10名场上角色集中在棋盘中部至右侧。左下有持粉色大锤的角色，中下方深色衣装角色脚下有紫色光圈，右侧有红色球状杖饰。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-focus-mercedes.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_bench_mercedes_highlighted_01.png"
@@ -590,16 +602,16 @@
   {
     "id": "fixture_1016",
     "name": "brawl_bench_fighter_maya_c_highlighted_01.png",
-    "description_zh": "候补栏高亮战斗型玛雅，刻印为C。",
+    "description_zh": "大乱斗（一般）第5回合，场上无人，右侧候补栏高亮刻印C的战斗型玛雅。",
     "visible_facts": [
-      "候补栏高亮战斗型玛雅，刻印为C。",
-      "上方是克莉丝媞，左侧显示黄色加号。",
-      "金币65，缘分币0。"
+      "战斗型玛雅卡片左侧有黄色加号，卡内可见白色人形图标和盾牌图标。",
+      "紧邻上方是克莉丝媞，再上方淡显维多丽卡。下方依次可见卡琳、格伦、辅助型拉兹，刻印分别为A、C、C。",
+      "右上显示两颗红心、一颗灰心、2倍速、金币65、蓝色币0。",
+      "底部显示等级4、0/5，三个费用从左到右为10、10、40。右下方可见灰色“传送英雄”和绿色“战斗开始”。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-queue-middle.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_bench_middle_candidate_selected_01.png"
@@ -608,17 +620,17 @@
   },
   {
     "id": "fixture_1017",
-    "name": "brawl_bench_rin_b_highlighted_01.png",
-    "description_zh": "候补栏高亮利纳柯，刻印为B。",
+    "name": "brawl_bench_imprint_b_karin_above_01.png",
+    "description_zh": "大乱斗（一般）第21回合，右侧候补栏高亮利纳柯，刻印B，卡琳位于其正上方。",
     "visible_facts": [
-      "候补栏高亮利纳柯，刻印为B。",
-      "卡琳的候补卡位于其上方。",
-      "金币37，缘分币0。"
+      "利纳柯卡片左侧有黄色加号，卡内可见白色兽首、兜帽图标和五颗黄星，右侧是紫发角色头像。",
+      "卡琳上方淡显小春。利纳柯下方依次可见最后的骑士克劳乌、实验体赛兹、指挥型莱伊卡，对应刻印位置分别显示A、B、横线。",
+      "场上有十名角色，靠下方的黑衣角色脚下有紫光。底部显示最高等级、10/10。",
+      "右上显示三颗红心、2倍速、金币37、蓝色币0。底部三个费用为10、10、40，右下有“传送英雄”和“战斗开始”。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-focus-rin.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_bench_rin_highlighted_01.png"
@@ -628,16 +640,16 @@
   {
     "id": "fixture_1018",
     "name": "brawl_bench_christy_d_highlighted_01.png",
-    "description_zh": "候补栏高亮克莉丝媞，刻印为D。",
+    "description_zh": "大乱斗（一般）第5回合，场上无人，右侧候补栏高亮克莉丝媞，刻印D。",
     "visible_facts": [
-      "候补栏高亮克莉丝媞，刻印为D。",
-      "维多丽卡在上方，战斗型玛雅在下方。",
-      "金币65，缘分币0。"
+      "克莉丝媞卡片左侧有黄色加号，卡内有尖形白色图标、盾牌和三颗黄星，右侧是红棕发、绿眼角色头像。",
+      "维多丽卡位于上方。下方依次是战斗型玛雅、卡琳、格伦、辅助型拉兹，刻印分别为C、A、C、C。",
+      "右上显示两颗红心、一颗灰心、2倍速、金币65、蓝色币0。",
+      "底部显示等级4、0/5，三个费用为10、10、40。右下有灰色“传送英雄”和绿色“战斗开始”。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-queue-second.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_bench_second_candidate_selected_01.png",
@@ -648,16 +660,16 @@
   {
     "id": "fixture_1019",
     "name": "brawl_bench_specimen_sez_b_highlighted_01.png",
-    "description_zh": "候补栏高亮实验体赛兹，刻印为B。",
+    "description_zh": "大乱斗（一般）第21回合，右侧候补栏高亮实验体赛兹，刻印B，上方是最后的骑士克劳乌。",
     "visible_facts": [
-      "候补栏高亮实验体赛兹，刻印为B。",
-      "上方可见最后的骑士克劳乌。",
-      "金币37，缘分币0。"
+      "实验体赛兹卡片左侧有黄色加号，卡内显示蓝色B、白色人形和兜帽图标、五颗紫星。",
+      "最后的骑士克劳乌上方淡显利纳柯。实验体赛兹下方的指挥型莱伊卡卡片上可见横线、弓形图标和黄星。",
+      "场上有十名角色，靠下方的黑衣角色脚下有紫光。底部显示最高等级、10/10。",
+      "右上显示三颗红心、2倍速、金币37、蓝色币0。底部三个费用为10、10、40，右下有“传送英雄”和“战斗开始”。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-focus-specimen-sez.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_bench_specimen_sez_highlighted_01.png"
@@ -667,16 +679,16 @@
   {
     "id": "fixture_1020",
     "name": "brawl_bench_veronica_c_highlighted_01.png",
-    "description_zh": "候补列表最上方为维多丽卡，刻印为C。",
+    "description_zh": "大乱斗（一般）第5回合，右侧候补栏首张卡高亮维多丽卡，刻印C，下方是克莉丝媞。",
     "visible_facts": [
-      "候补列表最上方为维多丽卡，刻印为C。",
-      "左侧显示黄色加号，下一张卡为克莉丝媞。",
-      "金币65，缘分币0。"
+      "维多丽卡上方没有其他可见候补卡。其左侧是黄色加号，卡内有绿色C、白色兽首、盾牌和四颗黄星。",
+      "下方依次可见克莉丝媞、战斗型玛雅、卡琳、格伦，刻印分别为D、C、A、C。",
+      "中央石台上无人。底部显示等级4、0/5，三个费用为10、10、40。",
+      "右上显示两颗红心、一颗灰心、2倍速、金币65、蓝色币0。右下有灰色“传送英雄”和绿色“战斗开始”。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-queue-top.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_bench_top_candidate_selected_01.png",
@@ -686,17 +698,18 @@
   },
   {
     "id": "fixture_1021",
-    "name": "brawl_bench_xiaochun_imprint_b_01.png",
-    "description_zh": "第21回合候补栏高亮小春，刻印为B。",
+    "name": "brawl_bench_xiaochun_b_diagonal_ring_01.png",
+    "description_zh": "大乱斗（一般）第21回合，候补栏高亮刻印B的小春。场地中右侧红色宝珠外的金环斜向交叉。",
     "visible_facts": [
-      "第21回合候补栏高亮小春，刻印为B。",
-      "上方是西风处刑者修里，下方可见卡琳。",
-      "金币37，缘分币0。"
+      "小春卡片左侧有黄色加号，卡内有蓝色B、白色旋涡和箭形图标、五颗黄星。右侧头像为浅发，头侧有熊猫装饰。",
+      "小春正上方是西风处刑者修里，再上方淡显玫勒赛德丝。下方依次可见卡琳、利纳柯、最后的骑士克劳乌、实验体赛兹，刻印分别为C、B、A、B。",
+      "场上有十名角色，靠下方黑衣角色脚下的紫光左缘可见十字光点。底部显示最高等级、10/10。",
+      "右上显示三颗红心、2倍速、金币37、蓝色币0。底部三个费用为10、10、40，右下有“传送英雄”和“战斗开始”。",
+      "小春卡片高亮。场地中右侧红色宝珠外的金环斜成叉形，下方紫光左缘有一颗明亮的十字光点。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-focus-xiaochun-return.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_bench_xiaochun_highlighted_01.png"
@@ -705,17 +718,18 @@
   },
   {
     "id": "fixture_1022",
-    "name": "brawl_bench_xiaochun_imprint_b_02.png",
-    "description_zh": "第21回合候补栏高亮小春，刻印为B。",
+    "name": "brawl_bench_xiaochun_b_horizontal_ring_01.png",
+    "description_zh": "大乱斗（一般）第21回合，候补栏高亮刻印B的小春。场地中右侧红色宝珠外有一道近水平的金环。",
     "visible_facts": [
-      "第21回合候补栏高亮小春，刻印为B。",
-      "上方是西风处刑者修里，下方可见卡琳。",
-      "金币37，缘分币0。"
+      "小春卡片左侧有黄色加号，卡内有蓝色B、白色旋涡和箭形图标、五颗黄星。右侧头像为浅发，头侧有熊猫装饰。",
+      "小春正上方是西风处刑者修里，再上方淡显玫勒赛德丝。下方依次可见卡琳、利纳柯、最后的骑士克劳乌、实验体赛兹，刻印分别为C、B、A、B。",
+      "场上有十名角色，靠下方黑衣角色脚下有紫光，浅蓝衣角色身旁的红色宝珠外可见扁椭圆形金环。底部显示最高等级、10/10。",
+      "右上显示三颗红心、2倍速、金币37、蓝色币0。底部三个费用为10、10、40，右下有“传送英雄”和“战斗开始”。",
+      "小春卡片高亮。场地中右侧红色宝珠外有一道接近水平的金环，向宝珠左右两侧伸出。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-focus-xiaochun.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_bench_xiaochun_highlighted_02.png"
@@ -725,14 +739,16 @@
   {
     "id": "fixture_1023",
     "name": "brawl_challenge_combat_timer_97_01.png",
-    "description_zh": "挑战战斗中，多名角色头上叠有伤害数字，右侧显示97秒。",
+    "description_zh": "大乱斗（挑战）战斗画面，时间限制显示97秒，石台中央的攻击光效上叠有四个白色数字。",
     "visible_facts": [
-      "挑战战斗中，多名角色头上叠有伤害数字，右侧显示97秒。"
+      "石台左侧一名持枪角色抬起手臂，中央有多个人物与兽形单位，可见绿色和紫色条、蓝色图标及黄、蓝、粉色攻击光效。",
+      "光效上方是76，偏左是80，偏右是210，下方是145。",
+      "左侧三个头像旁的数值自上而下为248、210、145，首项另标“第一”。左下剑形图标和“战斗”页签呈白色选中状态。",
+      "右上显示两颗红心、一颗灰心、2倍速、金币5、蓝色币0。红色“时间限制”旁有秒表图标，下方为白色“97秒”。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-challenge-combat.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_challenge_combat_timer_97_01.png"
@@ -741,15 +757,17 @@
   },
   {
     "id": "fixture_1024",
-    "name": "brawl_challenge_result_round_three_01.png",
-    "description_zh": "挑战结算中央显示3，下面列出四名英雄和返回按钮。",
+    "name": "brawl_challenge_result_number_three_01.png",
+    "description_zh": "挑战结算页中央显示3，下方排列四名英雄的头像、等级与进度信息，底部有“返回”按钮。",
     "visible_facts": [
-      "挑战结算中央显示3，下面列出四名英雄和返回按钮。"
+      "左上角写着“大乱斗（挑战）”。中央紫色圆章显示3，下方是挑战结束提示。",
+      "头像栏上方显示等级4。四个头像从左到右分别是戴宽檐帽的深发角色、白色头饰的浅发角色、浅金发角色和红发角色，未显示姓名。",
+      "四个头像左上角的刻印依次为B（蓝色）、B（蓝色）、B（蓝色）、D（灰色）。下方星标依次为金色、紫色、金色、金色。",
+      "每个头像下各有两个白色图标。第一组可见棕榈树和兜帽，第二组可见齿轮，第三组可见翼形徽记和弓，第四组可见翼形徽记和星星尖帽。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-challenge-defeat.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_challenge_result_round_three_01.png",
@@ -760,14 +778,16 @@
   {
     "id": "fixture_1025",
     "name": "brawl_challenge_round_one_empty_01.png",
-    "description_zh": "挑战第1回合，棋盘空置，等级2，人数0/3。",
+    "description_zh": "大乱斗挑战第1回合，棋盘空置，等级2，人数0/3，右下显示“战斗开始”。",
     "visible_facts": [
-      "挑战第1回合，棋盘空置，等级2，人数0/3。"
+      "左上写着“大乱斗（挑战）”，顶部中央显示第1回合。棋盘中央的圆形石纹完整可见，场上没有角色。",
+      "底部显示等级2和0/3。三个带币图标的按钮从左到右为金色币10、蓝色币10、蓝色币40，只有左侧的10以亮黄色显示。",
+      "右上有三颗红心、双倍速、对话和暂停图标。金色币70，蓝色币0。",
+      "左侧五行图标依次为斜刃形1/6、盾牌1/6、弓1/6、星星尖帽1/4、兜帽1/6。左下“协同”标签高亮。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-challenge-opening.png",
     "source_aliases": [
       ".cache/brawl-talents-captures-20261015/failures/tests.brawl.test_vision.OpeningTalentTests.test_captured_empty_openings_read_all_six_current_talents/brawl-challenge-opening.png",
@@ -780,14 +800,16 @@
   {
     "id": "fixture_1026",
     "name": "brawl_challenge_round_one_two_deployed_01.png",
-    "description_zh": "挑战第1回合，场上有两名角色，人数2/4。",
+    "description_zh": "大乱斗挑战第1回合，两名角色站在棋盘中央圆纹左侧，等级3，人数2/4。",
     "visible_facts": [
-      "挑战第1回合，场上有两名角色，人数2/4。"
+      "左上写着“大乱斗（挑战）”，顶部中央显示第1回合，底部显示等级3和2/4。",
+      "左上方角色戴宽檐帽、穿蓝白衣装，头顶为C（绿色刻印）、棕榈树和兜帽图标。右下方角色穿红黑裙装，头顶为D（灰色刻印）、翼形徽记和星星尖帽图标。",
+      "左侧七行依次为星星尖帽2/4、兜帽2/6、翼形徽记1/4、棕榈树1/4、斜刃形1/6、盾牌1/6、弓1/6。",
+      "右上有三颗红心、双倍速、对话和暂停图标。金色币与蓝色币均为0。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-challenge-prepared.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_challenge_round_one_two_deployed_01.png"
@@ -797,14 +819,16 @@
   {
     "id": "fixture_1027",
     "name": "brawl_combat_failed_purple_01.png",
-    "description_zh": "棋盘中央出现紫色失败标记，右侧仍有战斗时间。",
+    "description_zh": "一般大乱斗棋盘中央显示紫色失败徽章，徽章下可见深红色有翼兽，右上显示80秒。",
     "visible_facts": [
-      "棋盘中央出现紫色失败标记，右侧仍有战斗时间。"
+      "左上写着“大乱斗（一般）”。棋盘中央覆盖大型紫色菱形徽章，横排文字为FAILED（失败）。",
+      "徽章右下方可见一只头朝左、尾朝右的深红色有翼兽，其头顶有分段条和数个状态图标。",
+      "右上三颗心均为灰色，有双倍速、对话和暂停图标。金色币70，蓝色币0，时间限制80秒。",
+      "左下仅列一名红发角色的头像，旁边写着“第一”和1,655，未显示姓名。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-last-round-failed.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_combat_failed_purple_01.png",
@@ -815,14 +839,16 @@
   {
     "id": "fixture_1028",
     "name": "brawl_combat_fire_effect_01.png",
-    "description_zh": "火焰覆盖交战单位，右上有倒计时，左侧有战斗统计。",
+    "description_zh": "一般大乱斗中，三只有翼兽聚在中央角色周围，橙黄色火焰覆盖交战区域，右上显示97秒。",
     "visible_facts": [
-      "火焰覆盖交战单位，右上有倒计时，左侧有战斗统计。"
+      "左上写着“大乱斗（一般）”。三只深色有翼兽分别位于交战区域左上、右上和右下，头顶可见紫色分段条。",
+      "中央角色上方有绿色分段条和蓝色状态图标。周围可见多个橙黄色火球和亮光，下方叠有白色数字141。",
+      "右上为一颗红心、两颗灰心，有双倍速、对话和暂停图标。金色币70，蓝色币0，时间限制97秒。",
+      "左下仅列一个红发角色头像，标为“第一”，数值141。剑形统计图标与“战斗”标签高亮。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-normal-combat.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_combat_fire_effect_01.png"
@@ -832,14 +858,16 @@
   {
     "id": "fixture_1029",
     "name": "brawl_combat_round_clear_01.png",
-    "description_zh": "战斗画面中央出现橙金色通关徽章，左边仍显示伤害统计。",
+    "description_zh": "一般大乱斗棋盘中央显示橙金色通关徽章，左侧保留八名角色的伤害统计。",
     "visible_facts": [
-      "战斗画面中央出现橙金色通关徽章，左边仍显示伤害统计。"
+      "左上写着“大乱斗（一般）”。中央是带白色四角星和水平光环的橙金色菱形徽章，下方写着CLEAR（通关）。",
+      "左侧八个头像旁的数值由上至下为3,852、3,311、1,959、1,701、1,427、1,347、614、610。首行标为“第一”，未列角色姓名。",
+      "徽章周围仍可见多名角色。左侧有深色衣装角色，下方偏中有红裙角色，右侧有白色长衣和浅蓝衣装角色。多名角色上方可见分段条及弓、盾牌等图标。",
+      "右上有三颗红心、双倍速、对话和暂停图标。金色币42，蓝色币0，时间限制72秒。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-round-clear.png",
     "source_aliases": [
       ".cache/brawl-one-round-rewards-20261015/failures/tests.brawl.test_combat.RoundFlowTests.test_new_hero_and_imprint_upgrade_are_recorded_once_despite_repeated_frames/brawl-round-clear.png",
@@ -854,14 +882,16 @@
   {
     "id": "fixture_1030",
     "name": "brawl_combat_round_failed_01.png",
-    "description_zh": "战斗画面中央出现紫色失败徽章，右侧仍露出候补栏。",
+    "description_zh": "一般大乱斗中央显示半透明紫色失败徽章，徽章下可见持剑角色，右侧露出候补卡片。",
     "visible_facts": [
-      "战斗画面中央出现紫色失败徽章，右侧仍露出候补栏。"
+      "左上写着“大乱斗（一般）”。中央叠有紫色菱形徽章及较淡的FAILED（失败）字样。",
+      "中央圆纹处可见一名红发、蓝色衣装的持剑角色，头顶有D（灰色刻印）、翼形徽记和星星尖帽图标。",
+      "最右侧露出三张叠放的卡片，均可见C（绿色刻印）。最上方蓝色卡片左侧有黄色加号，标题开头可读“最后的”，其余文字受遮挡或裁切。",
+      "右上为一颗红心、两颗灰心，有双倍速、对话和暂停图标。金色币55，蓝色币0，时间限制85秒。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-round-failed.png",
     "source_aliases": [
       ".cache/brawl-state-20261027/combat-final-1/failures/tests.brawl.test_combat.RoundFlowTests.test_failed_round13_keeps_both_rewards_and_confirms_real_same_round_return/brawl-round-failed.png",
@@ -873,14 +903,16 @@
   {
     "id": "fixture_1031",
     "name": "brawl_combat_speed_one_01.png",
-    "description_zh": "战斗中右上为单倍速图标，场上可见血条与伤害数字。",
+    "description_zh": "一般大乱斗以单倍速显示，场上多名单位头顶有血条与状态图标，交战处叠有白色数字和绿色加值。",
     "visible_facts": [
-      "战斗中右上为单倍速图标，场上可见血条与伤害数字。"
+      "左上写着“大乱斗（一般）”。右上有三颗红心、单倍速、对话和暂停图标。金色币145，蓝色币0，时间限制82秒。",
+      "棋盘左侧有一名拉弓角色，上方有两名深色装甲单位，右上有浅色衣装角色。下方可见持长柄武器的金发角色和一只浅色圆腹、红色身躯的单位。",
+      "多名单位上方可见不同颜色的分段血条，以及弓、羽翼、剑、骷髅等状态图标。中央叠有白色116和绿色+109，下方偏左为白色76。",
+      "左侧五个头像旁的统计值从上至下为3,384、983、833、643、464。首行写着“第一”，未列角色姓名。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-combat.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_combat_speed_one_01.png",
@@ -893,14 +925,16 @@
   {
     "id": "fixture_1032",
     "name": "brawl_combat_speed_two_01.png",
-    "description_zh": "战斗中右上为双倍速图标，中央有紫白色攻击特效。",
+    "description_zh": "大乱斗（一般）的战斗画面，右上显示双倍速和89秒时限，场中央的紫白色强光与蓝色弧光遮住了部分角色。",
     "visible_facts": [
-      "战斗中右上为双倍速图标，中央有紫白色攻击特效。"
+      "左上显示“大乱斗（一般）”。右上有三颗红心、双倍速、对话和暂停图标，金币为145，蓝色硬币为0。",
+      "中央多名角色头顶有横条和状态图标，可辨出蓝色弓、翼、剑形图标及红色盾形图标。",
+      "场中央偏左有蓝色弧光，中央偏右有紫白色强光。下方红白色特效旁可读到叠字177。",
+      "左侧五个头像旁的数值从上到下为3,099、542、328、290、232，首行标有“第一”。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-combat-speed-two.png",
     "source_aliases": [
       ".cache/brawl-one-round-rewards-20261015/failures/tests.brawl.test_combat.RoundFlowTests.test_new_hero_and_imprint_upgrade_are_recorded_once_despite_repeated_frames/brawl-combat-speed-two.png",
@@ -917,14 +951,16 @@
   {
     "id": "fixture_1033",
     "name": "brawl_formation_blue_light_01.png",
-    "description_zh": "棋盘中央可见蓝白光柱，第1回合人数1/4。",
+    "description_zh": "第1回合，石台中央偏左的一名角色笼罩在蓝白色光柱中，场上人数1/4，右侧候补卡为卡萝。",
     "visible_facts": [
-      "棋盘中央可见蓝白光柱，第1回合人数1/4。"
+      "左上显示“大乱斗（一般）”，顶部为第1回合。右上有三颗红心和双倍速图标，金币与蓝色硬币均为0。",
+      "棋盘上没有铺开的黄色格线。蓝白光中可见一道人形轮廓，头顶是绿色C（刻印）、齿轮和兜帽图标，未显示姓名。",
+      "右侧蓝卡写有“卡萝”，可见红发头像、灰色D（刻印）、翼剑形图标、法帽图标和三颗金星，卡片左侧有黄色加号。",
+      "左侧协同栏顶部图标旁有亮光，遮住了部分数字。下方可见1/4和1/6。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-formation-deploy-animation.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_formation_blue_light_01.png"
@@ -934,14 +970,16 @@
   {
     "id": "fixture_1034",
     "name": "brawl_formation_empty_grid_bench_visible_01.png",
-    "description_zh": "第1回合布阵格亮起，场上人数0/4，候补栏有角色。",
+    "description_zh": "第1回合，黄色六边形布阵格内无人，人数0/4。右侧前景为最后的碎片卡琳，后方为卡萝。",
     "visible_facts": [
-      "第1回合布阵格亮起，场上人数0/4，候补栏有角色。"
+      "左上显示“大乱斗（一般）”，顶部为第1回合。右上有三颗红心和双倍速图标，金币与蓝色硬币均为0。",
+      "石台左半部有七排交错的黄色六边形格，每排四格，格内没有角色或蓝底黄箭头标记。",
+      "前景蓝卡写有“最后的碎片卡琳”，可见绿色C（刻印）、齿轮和兜帽图标、四颗紫星及黑发头像，卡片左侧有黄色加号。",
+      "后方卡片位置略高，可读到“卡萝”并看到红发头像。卡片下半部被前景卡遮挡。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-formation-place.png",
     "source_aliases": [
       ".cache/brawl-report-case-20261012/failures/tests.brawl.test_brawl.AnalysisTests.test_visible_bench_and_grid_do_not_become_a_complete_roster/brawl-formation-place.png",
@@ -955,14 +993,16 @@
   {
     "id": "fixture_1035",
     "name": "brawl_formation_five_markers_01.png",
-    "description_zh": "第7回合，五个站位上有蓝黄标记，右侧候补列表展开。",
+    "description_zh": "第7回合，五名角色站在浅蓝色格位上，各有蓝底黄色双弯箭头。右侧候补列表展开，前景卡为玫勒赛德丝。",
     "visible_facts": [
-      "第7回合，五个站位上有蓝黄标记，右侧候补列表展开。"
+      "左上显示“大乱斗（一般）”，顶部为第7回合。右上有三颗红心和双倍速图标，金币145，蓝色硬币0。",
+      "五个浅蓝格集中在石台中部，最左一名角色持弓，右上角色持长柄武器，最下方角色佩刀。周围石面没有黄色格线。",
+      "部分角色头顶可见绿色C（刻印），持弓角色头顶可见短横、斜置物件和弓形图标。",
+      "右侧前景卡写有“玫勒赛德丝”，显示绿色C（刻印）、白色双圆人形和法帽图标、四颗金星，左侧有黄色加号。后方上部可读到“维多丽卡”和“玫拉妮”，下方另有一张姓名被遮挡的卡。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-formation.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_formation_five_markers_01.png",
@@ -973,14 +1013,16 @@
   {
     "id": "fixture_1036",
     "name": "brawl_formation_four_occupied_01.png",
-    "description_zh": "第4回合布阵格亮起，场上四个角色位置带蓝黄标记。",
+    "description_zh": "第4回合，四名角色沿黄色布阵格右缘交错站立，各有蓝底黄色双弯箭头，右侧候补卡为克莉丝媞。",
     "visible_facts": [
-      "第4回合布阵格亮起，场上四个角色位置带蓝黄标记。"
+      "左上显示“大乱斗（一般）”，顶部为第4回合。右上依次是两颗红心和一颗灰心，显示双倍速，金币35，蓝色硬币0。",
+      "黄色六边形网格覆盖石台左半部。四名角色分成左右交错的两列，最下方角色旁可见金色锤头，其脚下格的青色边框最亮。",
+      "场上角色头顶可见绿色C和蓝色B（刻印），并有法帽、弓、盾等白色图标，部分标识被箭头遮挡。",
+      "右侧蓝卡写有“克莉丝媞”，可见灰色D（刻印）、尖刃形和盾牌图标、三颗金星，以及棕发绿眼头像。卡片左侧有黄色加号。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-swap-four.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_formation_four_occupied_01.png"
@@ -990,14 +1032,16 @@
   {
     "id": "fixture_1037",
     "name": "brawl_formation_full_occupied_markers_01.png",
-    "description_zh": "第21回合显示10/10，已占用的多个格位上有蓝黄标记。",
+    "description_zh": "第21回合，场上十个角色格位各有一枚双弯箭头，人数10/10。右侧展开多张候补卡，最前方为小春。",
     "visible_facts": [
-      "第21回合显示10/10，已占用的多个格位上有蓝黄标记。"
+      "左上显示“大乱斗（一般）”，顶部为第21回合。右上有三颗红心和双倍速图标，金币37，蓝色硬币0。",
+      "十个蓝底黄色箭头分布在石台中部至右侧，左侧空地没有黄色格线。多数角色脚下为浅蓝格，中下部一格呈紫色，另有格位亮起青色边框。",
+      "场上可见紫色A、蓝色B、绿色C（刻印）和白色协同图标。左侧协同数值自上而下为6/4、3/6、2/4、2/4、2/4、2/4、2/6、2/6、2/4、1/1、1/3、1/6。首项和1/1项的图标发出蓝光。",
+      "右侧前景卡写有“小春”，显示蓝色B（刻印）、旋涡和斜向箭形图标、五颗金星，左侧有黄色加号。上方两张卡可读到“玫勒赛德丝”和“西风处刑者修里”。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-full-swap-grid.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_formation_full_occupied_markers_01.png",
@@ -1008,14 +1052,16 @@
   {
     "id": "fixture_1038",
     "name": "brawl_formation_glen_empty_grid_01.png",
-    "description_zh": "黄色布阵格覆盖空场，右侧为格伦候补卡，人数0/4。",
+    "description_zh": "第1回合，黄色布阵格内无人，人数0/4。右侧仅见格伦候补卡，右上金币为10。",
     "visible_facts": [
-      "黄色布阵格覆盖空场，右侧为格伦候补卡，人数0/4。"
+      "左上显示“大乱斗（一般）”，顶部为第1回合。右上有三颗红心和双倍速图标，金币10，蓝色硬币0。",
+      "石台左半部有七排交错的黄色六边形格，每排四格，格内没有角色或蓝底黄箭头。",
+      "右侧蓝卡写有“格伦”，头像为浅色前发、深色后发，卡上显示灰色D（刻印）、翼剑形和弓形图标、三颗金星。左侧有黄色加号，后方没有露出其他卡。",
+      "左侧协同栏中，弓形图标一行以蓝色突出，显示1/6。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-deploy-glen-grid.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_formation_glen_empty_grid_01.png"
@@ -1025,14 +1071,16 @@
   {
     "id": "fixture_1039",
     "name": "brawl_formation_income_tooltip_01.png",
-    "description_zh": "第17回合的黄色布阵格上方展开收入明细，右侧列有金币数额。",
+    "description_zh": "第17回合，黄色布阵格右侧展开“大乱斗硬币获取信息”面板，列出胜利基本奖励、胜利额外奖励和落败额外奖励。",
     "visible_facts": [
-      "第17回合的黄色布阵格上方展开收入明细，右侧列有金币数额。"
+      "左上显示“大乱斗（一般）”，顶部为第17回合。右上有三颗红心和双倍速图标，金币156，蓝色硬币0，信息图标下方展开深色面板。",
+      "面板逐行写有“胜利基本奖励 +55”“胜利额外奖励 +10”“落败额外奖励 +0”，每个金额右侧都有金币图标。底部说明为“落败时发放的基本奖励为胜利基本奖励的一半。”",
+      "面板遮住右侧候补卡的大部分内容，透过深色背景仍可辨出“维多丽卡”。",
+      "黄色空格集中在左半部，九名角色集中在中部至右侧。八个格位前有蓝底黄色双弯箭头。下方偏中的绿色格位前并排显示红底减号和绿底放大镜。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-income-tooltip.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_formation_income_tooltip_01.png",
@@ -1043,14 +1091,16 @@
   {
     "id": "fixture_1040",
     "name": "brawl_formation_round13_selected_01.png",
-    "description_zh": "第13回合布阵格仍亮起，角色旁同时可见红色减号和绿色查看按钮。",
+    "description_zh": "第13回合，场上人数8/8。右上红发角色的绿色站位上显示减号和放大镜，其余七个站位显示双箭头。",
     "visible_facts": [
-      "第13回合布阵格仍亮起，角色旁同时可见红色减号和绿色查看按钮。"
+      "左上标题为“大乱斗（一般）”，上方为第13回合，左下为等级7、人数8/8。",
+      "八名角色中，两名位于棋盘左侧，六名集中在右侧。空格呈黄色，右下金发角色脚下有亮青色边框。",
+      "右上红发角色头顶有D（字母标记）、翼状图标和带星帽子图标。其身前是红底黄减号和绿底白放大镜。其余七名角色身前各有一个蓝底黄色双箭头。",
+      "右侧写着“无可显示的英雄。”，没有姓名卡。场上角色未显示姓名文字。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/global_cn/brawl-resume-cancel-pending.png",
     "source_aliases": [
       ".cache/brawl-resume-cancel-20261028/before/failures/tests.brawl.test_resume.ResumeDiscoveryTests.test_reported_discovery_cancel_retries_the_same_verified_grid/brawl-resume-cancel-pending.png",
@@ -1061,14 +1111,16 @@
   {
     "id": "fixture_1041",
     "name": "brawl_formation_round13_seven_of_eight_01.png",
-    "description_zh": "第13回合布阵格亮起，人数7/8，右侧出现卡萝候补卡。",
+    "description_zh": "第13回合，场上人数7/8。七个站位均有双箭头，右侧显示带黄色加号的卡萝卡片。",
     "visible_facts": [
-      "第13回合布阵格亮起，人数7/8，右侧出现卡萝候补卡。"
+      "模式为“大乱斗（一般）”，第13回合，等级7，人数7/8。",
+      "棋盘左侧两名角色、右侧五名角色，身前各有一个蓝底黄色双箭头。右下持长兵器角色脚下的格子有亮青色边框。",
+      "棋盘右上方可见黄色空格。场上没有红色减号或绿色放大镜按钮。",
+      "右侧卡片写“卡萝”，有红发头像、D（字母标记）、翼状与带星帽子图标、三颗黄星，卡片左侧有黄色加号。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/global_cn/brawl-resume-round13-restore.png",
     "source_aliases": [
       ".cache/brawl-resume-restore-20261028/before/failures/tests.brawl.test_board.FormationGridTests.test_reported_recovery_restore_locates_seven_heroes_without_fixed_anchors/brawl-resume-round13-restore.png",
@@ -1079,14 +1131,16 @@
   {
     "id": "fixture_1042",
     "name": "brawl_formation_round13_withdraw_controls_01.png",
-    "description_zh": "第13回合人数8/8，布阵网格上同时显示减号和查看按钮。",
+    "description_zh": "第13回合，场上人数8/8。右上红发角色旁显示减号和放大镜，右侧没有英雄卡片。",
     "visible_facts": [
-      "第13回合人数8/8，布阵网格上同时显示减号和查看按钮。"
+      "模式为“大乱斗（一般）”，第13回合，等级7，人数8/8。",
+      "棋盘左侧有两名角色，右侧有六名。右上红发角色站绿色格，头顶有D（字母标记）、翼状和带星帽子图标。",
+      "绿色格上左为红底黄减号，右为绿底白放大镜。另七个站位各有蓝底黄色双箭头，右下金发角色所在格有亮青色边框。",
+      "与1040相比，右侧中部黑金服饰角色的手臂姿态略有不同。两张图的回合、人数、按钮位置和右侧空面板文字相同。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/global_cn/brawl-resume-round13-withdraw.png",
     "source_aliases": [
       ".cache/brawl-withdraw-20261028/before/failures/tests.brawl.test_swap.WithdrawTests.test_reported_round13_withdraw_uses_complete_grid_when_fixed_anchors_are_missing/brawl-resume-round13-withdraw.png",
@@ -1097,14 +1151,16 @@
   {
     "id": "fixture_1043",
     "name": "brawl_formation_round_five_left_selected_01.png",
-    "description_zh": "第5回合左上角色旁有减号与查看按钮，其他已占站位显示蓝黄标记。",
+    "description_zh": "第5回合，场上人数5/5。左上金发角色旁有减号和放大镜，右侧卡片写着“克莉丝媞”。",
     "visible_facts": [
-      "第5回合左上角色旁有减号与查看按钮，其他已占站位显示蓝黄标记。"
+      "模式为“大乱斗（一般）”，第5回合，等级4，人数5/5。",
+      "左上金发紫衣角色站绿色格，头顶有D（字母标记）及两个白色图标，脚前左为红底黄减号，右为绿底白放大镜。",
+      "左侧棕发持弓角色和右侧三名角色各有一个蓝底黄色双箭头。右侧最上方红发持杖角色脚下的格子有亮青色边框。",
+      "右侧蓝卡写“克莉丝媞”，配棕发绿眼头像、D（字母标记）、尖刃状图标、盾牌图标及三颗黄星，左侧有黄色加号。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/global_cn/brawl-selected-first-cell.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_formation_round_five_left_selected_01.png"
@@ -1114,14 +1170,16 @@
   {
     "id": "fixture_1044",
     "name": "brawl_formation_round_three_occluded_01.png",
-    "description_zh": "第3回合黄色棋盘上，红色减号和绿色查看按钮遮住左侧角色附近格位。",
+    "description_zh": "第3回合，场上人数4/4。中部偏左的棕发弓手站绿色格，减号和放大镜遮住其脚前格面。",
     "visible_facts": [
-      "第3回合黄色棋盘上，红色减号和绿色查看按钮遮住左侧角色附近格位。"
+      "模式为“大乱斗（一般）”，第3回合，等级3，人数4/4。",
+      "棕发弓手上方是横线和两个白色图标，其中一个呈弓形。绿色格上左为红底黄减号，右为绿底白放大镜。",
+      "弓手左下方是红发持杖角色，右侧是金发紫衣角色和白色兜帽持长柄武器角色。这三人身前各有蓝底黄色双箭头。",
+      "红发角色和金发角色头顶均可见D（字母标记），白色兜帽角色头顶为C（字母标记）。右侧写“无可显示的英雄。”，没有姓名卡。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/global_cn/brawl-resume-discovery-occluded.png",
     "source_aliases": [
       ".cache/brawl-resume-occlusion-20261018/before/failures/tests.brawl.test_board.FormationGridTests.test_resumed_source_with_left_outline_covered_has_complete_occupation_and_minus/brawl-resume-discovery-occluded.png",
@@ -1134,14 +1192,16 @@
   {
     "id": "fixture_1045",
     "name": "brawl_formation_round_three_right_controls_01.png",
-    "description_zh": "第3回合人数4/4，右侧站位旁的减号和查看按钮覆盖格面。",
+    "description_zh": "第3回合，场上人数4/4。减号和放大镜覆盖右侧金发角色脚前的绿色格，左侧红发角色所在格有青色亮边。",
     "visible_facts": [
-      "第3回合人数4/4，右侧站位旁的减号和查看按钮覆盖格面。"
+      "模式为“大乱斗（一般）”，第3回合，等级3，人数4/4。",
+      "右侧金发紫衣角色头顶为D（字母标记），脚前左为红底黄减号，右为绿底白放大镜。放大镜还遮住右下邻位白色兜帽角色的一部分。",
+      "左侧红发持杖角色、中部偏左的棕发弓手、右下白色兜帽角色各有蓝底黄色双箭头。红发角色所在格另有亮青色边框。",
+      "红发角色头顶有D（字母标记），棕发弓手头顶为横线，白色兜帽角色头顶有C（字母标记）。右侧写“无可显示的英雄。”。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/global_cn/brawl-resume-source-right-occluded.png",
     "source_aliases": [
       ".cache/brawl-resume-speed-20261018/before/failures/tests.brawl.test_board.FormationGridTests.test_resumed_source_with_right_outline_covered_uses_its_paired_controls/brawl-resume-source-right-occluded.png",
@@ -1153,14 +1213,16 @@
   {
     "id": "fixture_1046",
     "name": "brawl_formation_single_unit_marked_01.png",
-    "description_zh": "第1回合黄色布阵格内，一个站位显示蓝色标记。",
+    "description_zh": "第1回合，场上人数1/4。唯一的黑发持刀角色位于棋盘中部偏右，脚前有蓝底黄色双箭头，右侧显示卡萝卡片。",
     "visible_facts": [
-      "第1回合黄色布阵格内，一个站位显示蓝色标记。"
+      "模式为“大乱斗（一般）”，第1回合，等级3，人数1/4。",
+      "棋盘中部偏右只有一名黑发、青黑衣、持刀角色，站在浅蓝色六角格内，身前为蓝底黄色双箭头。其余格子为黄色，场上无减号和放大镜。",
+      "场上角色头顶有C（字母标记）、齿轮状和兜帽状图标，未显示姓名。",
+      "右侧卡片写“卡萝”，配红发头像、D（字母标记）、翼状和带星帽子图标、三颗黄星，左侧有黄色加号。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-formation-move.png",
     "source_aliases": [
       ".cache/brawl-report-case-20261012/failures/tests.brawl.test_brawl.AnalysisTests.test_visible_bench_and_grid_do_not_become_a_complete_roster/brawl-formation-move.png",
@@ -1171,15 +1233,17 @@
   },
   {
     "id": "fixture_1047",
-    "name": "brawl_formation_target_occluded_01.png",
-    "description_zh": "第4回合黄色布阵格上，红色减号和绿色查看按钮覆盖角色旁的格位。",
+    "name": "brawl_formation_round_four_right_controls_01.png",
+    "description_zh": "第4回合，场上人数4/5。右侧金发角色脚前的绿色格上有减号和放大镜，右侧面板显示克莉丝媞卡片。",
     "visible_facts": [
-      "第4回合黄色布阵格上，红色减号和绿色查看按钮覆盖角色旁的格位。"
+      "模式为“大乱斗（一般）”，第4回合，等级4，人数4/5。",
+      "左侧单独站着棕发弓手，右侧三人从上到下为红发持杖角色、金发紫衣角色、白色兜帽持长柄武器角色。",
+      "金发角色脚下为绿色格，脚前左为红底黄减号，右为绿底白放大镜。其余三人身前各有蓝底黄色双箭头，上方红发角色所在格有亮青色边框。",
+      "右侧蓝卡写“克莉丝媞”，有棕发绿眼头像、D（字母标记）、尖刃状和盾牌图标、三颗黄星，左侧有黄色加号。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/global_cn/brawl-move-target-yellow-occluded.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_formation_target_occluded_01.png"
@@ -1189,14 +1253,16 @@
   {
     "id": "fixture_1048",
     "name": "brawl_formation_three_occupied_01.png",
-    "description_zh": "第3回合布阵格亮起，三个站位有蓝黄标记。",
+    "description_zh": "大乱斗（一般）第3回合，黄色布阵网格右侧有三名角色，各自站位前显示蓝底黄色双箭头。",
     "visible_facts": [
-      "第3回合布阵格亮起，三个站位有蓝黄标记。"
+      "三名角色分别是上方的浅紫发持杖角色、中间偏左的黑发角色和下方的戴帽持长刀角色。上方与中间角色头顶可见绿色C，下方角色头顶附近可见部分蓝色B。",
+      "三个有角色的格子呈蓝色调，其中上方格子的青蓝色边缘最亮。其余大片空格以黄色勾边。",
+      "右侧蓝色卡片写着“战斗型玛雅”，左边有黄色加号。卡片上可见绿色C、白色人形和盾牌图标、紫星及角色头像。",
+      "右上有两颗红心、一颗灰心，金色与蓝色圆形图标旁分别为5和0。旁边可见两倍速、对话和暂停图标。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-swap-three.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_formation_three_occupied_01.png",
@@ -1207,14 +1273,16 @@
   {
     "id": "fixture_1049",
     "name": "brawl_formation_two_occupied_01.png",
-    "description_zh": "第1回合布阵格亮起，两个站位有蓝黄标记。",
+    "description_zh": "大乱斗（一般）第1回合，黑发角色与戴帽持长刀角色站在网格右侧两个相邻蓝格上，身前各有蓝底黄色双箭头。",
     "visible_facts": [
-      "第1回合布阵格亮起，两个站位有蓝黄标记。"
+      "黑发角色在左上，戴帽持长刀角色在右下，两人头顶均有绿色C及白色图标。",
+      "棋盘其余可见空格以黄色勾边。右侧“辅助型拉兹”卡片带黄色加号、绿色C、白色人形和星纹帽图标、紫星及浅紫发头像。",
+      "右上有两颗红心、一颗灰心，金色与蓝色圆形图标旁分别为15和0，并显示两倍速。",
+      "左侧协同计数从上到下为2/6、2/6、1/4、1/4、1/6、1/6、1/4、1/4。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-swap-two.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_formation_two_occupied_01.png"
@@ -1224,14 +1292,16 @@
   {
     "id": "fixture_1050",
     "name": "brawl_formation_unit_minus_inspect_01.png",
-    "description_zh": "第5回合黄色网格中，角色旁同时显示红色减号和绿色查看按钮。",
+    "description_zh": "大乱斗（一般）第5回合，网格右侧的黑发角色旁显示减号和放大镜，右上方持杖角色旁显示双箭头。",
     "visible_facts": [
-      "第5回合黄色网格中，角色旁同时显示红色减号和绿色查看按钮。"
+      "棋盘上可见两名角色，头顶均有绿色C。黑发角色站在绿格，浅紫发持杖角色站在蓝格，其余可见空格以黄色勾边。",
+      "浅紫发角色身前是蓝底黄色双箭头，与黑发角色身前的两个按钮不同。",
+      "右侧最上方蓝色卡片写着“维多丽卡”，旁有黄色加号，卡面可见绿色C、白色兽首和盾牌图标、金星及金发头像。",
+      "下方三张卡片依次可见灰色D、绿色C、紫色A。第一张姓名上部被遮挡，后两张可读为“战斗型玛雅”和“卡琳”。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-move-source.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_formation_unit_minus_inspect_01.png",
@@ -1242,14 +1312,16 @@
   {
     "id": "fixture_1051",
     "name": "brawl_formation_withdraw_minus_inspect_01.png",
-    "description_zh": "第21回合布阵格亮起，靠下站位旁显示红色减号与绿色查看按钮。",
+    "description_zh": "大乱斗（一般）第21回合，棋盘中右部有十名角色，最右下方角色前显示红底减号和绿底放大镜。",
     "visible_facts": [
-      "第21回合布阵格亮起，靠下站位旁显示红色减号与绿色查看按钮。"
+      "最右下方角色前左侧是黄色减号，右侧是白色放大镜。其余九个角色前为双箭头按钮。",
+      "棋盘可见黄色空格、蓝色站位格、下方一个紫格及最右下方绿格。角色上方可辨红色SS、蓝色B及绿色C。",
+      "右侧最上方卡片为“利纳柯”，带黄色加号、蓝色B、白色兽首及兜帽人形图标和金星。下方可辨“最后的骑士克劳乌”的紫色A及“维多丽卡”的绿色C。",
+      "右上有三颗红心，金色与蓝色圆形图标旁分别为90和4，并显示两倍速。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-withdraw-grid.png",
     "source_aliases": [
       ".cache/brawl-withdraw-20261028/before/failures/tests.brawl.test_swap.WithdrawTests.test_reported_round13_withdraw_uses_complete_grid_when_fixed_anchors_are_missing/brawl-withdraw-grid.png",
@@ -1261,16 +1333,16 @@
   {
     "id": "fixture_1052",
     "name": "brawl_hero_achates_imprint_b_to_a_01.png",
-    "description_zh": "未知可能性雅卡泰丝的刻印对比为B到A。",
+    "description_zh": "未知可能性雅卡泰丝的刻印对照页左列为蓝色B，右列为紫色A，攻击分别为94和112，生命分别为1188和1425。",
     "visible_facts": [
-      "未知可能性雅卡泰丝的刻印对比为B到A。",
-      "姓名在「泰」字后换行。",
-      "右侧两列显示攻击94和112。"
+      "姓名第一行写“未知可能性雅卡泰”，第二行只有“丝”。左侧立绘为白色长发、红眼角色，戴白色头饰，穿白黑金配色服装，手持顶部带金色圆球的长杖。",
+      "姓名下方有两个白色徽记和四颗紫星，再下方是两个黄黑色技能图标。",
+      "左列从上到下为攻击94、防御30、生命1188、0.2、15%、150%。右列仅在攻击和生命对应行显示橙色112和1425。",
+      "刻印、攻击和生命三行的两列之间各有一个向右的橙色箭头。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/global_cn/brawl-hero-reward-achates-a.png",
     "source_aliases": [
       ".cache/brawl-state-20261027/combat-final-1/failures/tests.brawl.test_combat.RoundFlowTests.test_failed_round13_keeps_both_rewards_and_confirms_real_same_round_return/brawl-hero-reward-achates-a.png",
@@ -1282,16 +1354,16 @@
   {
     "id": "fixture_1053",
     "name": "brawl_hero_achates_imprint_c_to_b_01.png",
-    "description_zh": "未知可能性雅卡泰丝的刻印对比为C到B。",
+    "description_zh": "未知可能性雅卡泰丝的刻印对照页左列为绿色C，右列为蓝色B，攻击分别为79和94，生命分别为990和1188。",
     "visible_facts": [
-      "未知可能性雅卡泰丝的刻印对比为C到B。",
-      "左侧是绿色C，右侧是蓝色B。",
-      "两列攻击分别为79和94。"
+      "姓名在“泰”后换行，“丝”单独一行。左侧是白发红眼、身穿白黑金服装的持杖角色，杖顶带金色圆球。",
+      "姓名下方有两个白色徽记、四颗紫星和两个黄黑色技能图标。",
+      "左列从上到下为攻击79、防御30、生命990、0.2、15%、150%。右列对应位置显示橙色94和1188，其余属性行未列右侧数值。",
+      "刻印、攻击和生命三行中间各有一个向右的橙色箭头。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-hero-imprint.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_hero_achates_imprint_b_01.png",
@@ -1302,16 +1374,16 @@
   {
     "id": "fixture_1054",
     "name": "brawl_hero_achates_imprint_c_01.png",
-    "description_zh": "未知可能性雅卡泰丝的立绘旁只显示绿色刻印C。",
+    "description_zh": "未知可能性雅卡泰丝的立绘旁仅列绿色刻印C及一列属性，攻击79、防御30、生命990。",
     "visible_facts": [
-      "未知可能性雅卡泰丝的立绘旁只显示绿色刻印C。",
-      "姓名下方有四颗紫星。",
-      "两个黄色技能图标下方显示攻击79。"
+      "姓名在“泰”后换行，“丝”单独一行。白发红眼角色穿白黑金服装，手持顶部带金色圆球的长杖。",
+      "姓名下方有两个白色徽记和四颗紫星，其下并排两个黄黑色技能图标。",
+      "绿色C下方六行依次为攻击79、防御30、生命990、0.2、15%、150%。没有指向第二列的橙色箭头。",
+      "背景右上金色与蓝色圆形图标旁分别为15和0。右侧有一张同名角色卡，带白发头像、绿色C和紫星。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-hero-new-28.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_hero_achates_purple_01.png",
@@ -1322,16 +1394,16 @@
   {
     "id": "fixture_1055",
     "name": "brawl_hero_auxiliary_lots_imprint_c_01.png",
-    "description_zh": "辅助型拉兹的结果页显示刻印C。",
+    "description_zh": "辅助型拉兹的立绘旁显示四颗紫星、两个紫色技能图标及绿色刻印C，单列属性中攻击为70。",
     "visible_facts": [
-      "辅助型拉兹的结果页显示刻印C。",
-      "四颗紫星下方是两个紫色技能图标。",
-      "攻击数值为70。"
+      "姓名“辅助型拉兹”在同一行。角色为浅紫短发、金色眼睛，身穿深色长袍，向画面左侧伸出的手掌中有紫白色光。",
+      "角色身后斜置长杖，画面右侧的杖头有金色外框和大型紫色圆球。",
+      "姓名下方是白色人形、星纹帽图标及四颗紫星。两个技能图标均以紫色为主，左图有深色漩涡，右图中央是白紫色亮光。",
+      "绿色C下方只有一列属性，依次为攻击70、防御30、生命880、0.2、15%、150%。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-hero-new-09.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_hero_aide_lots_purple_01.png",
@@ -1342,16 +1414,16 @@
   {
     "id": "fixture_1057",
     "name": "brawl_hero_handgun_five_gold_stars_no_imprint_01.png",
-    "description_zh": "露彬的结果页显示五颗金星，刻印处为横线。",
+    "description_zh": "露彬戴着有色眼镜，举着手枪。右侧显示五颗金星，刻印栏为横线。",
     "visible_facts": [
-      "露彬的结果页显示五颗金星，刻印处为横线。",
-      "浅色短发角色持枪。",
-      "技能栏有两枚图标，攻击为90。"
+      "左上角写着“大乱斗（一般）”。右上角有三颗红心，两种资源分别为 5 和 34。",
+      "露彬为银灰色短发，戴蓝紫色镜片的眼镜，系蓝色领带，黑色手枪的枪口朝上。",
+      "姓名下方有兽首形和弓形徽记，右边是五颗金星。下方两枚技能图标分别有弧形斩痕和橙黄色爆炸图案。",
+      "刻印栏为灰色横线。攻击 90、防御 40、生命 1040，其余三行依次为 0.2、15%、150%，均为单列。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-hero-new-14.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_hero_handgun_gold_01.png",
@@ -1362,16 +1434,16 @@
   {
     "id": "fixture_1058",
     "name": "brawl_hero_karin_imprint_c_to_b_01.png",
-    "description_zh": "卡琳的刻印对比为C到B。",
+    "description_zh": "挑战模式下，卡琳戴草帽、手持饮料，右侧并列显示刻印 C 和 B。",
     "visible_facts": [
-      "卡琳的刻印对比为C到B。",
-      "名称下有四颗金星，两枚蓝色技能图标。",
-      "攻击由左列77对应到右列84。"
+      "左上角写着“大乱斗（挑战）”。右上角有两颗红心和一颗暗色心，两种资源分别为 15 和 0。",
+      "卡琳为黑色长发，戴系蓝色蝴蝶结的宽檐草帽，一只手扶帽檐，另一只手拿着带吸管的高脚杯，腰间可见佩剑。",
+      "姓名下方有棕榈树形和兜帽形徽记，右边是四颗金星。下方两枚技能图标以蓝色为主。",
+      "刻印左 C、右 B。攻击左 77、右 84，生命左 847、右 931，这三行中间均有向右箭头。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-hero-new-27.png",
     "source_aliases": [
       ".cache/brawl-state-20261027/combat-final-1/failures/tests.brawl.test_combat.RoundFlowTests.test_failed_round13_keeps_both_rewards_and_confirms_real_same_round_return/brawl-hero-new-27.png",
@@ -1383,16 +1455,16 @@
   {
     "id": "fixture_1059",
     "name": "brawl_hero_laia_imprint_ss_to_sss_01.png",
-    "description_zh": "莱娅的刻印对比为SS到SSS。",
+    "description_zh": "莱娅背着带心形图案的长盒，右侧并列显示刻印 SS 和 SSS，攻击分别为 254 和 381。",
     "visible_facts": [
-      "莱娅的刻印对比为SS到SSS。",
-      "五颗金星下方有两枚绿色技能图标。",
-      "左右两列攻击为254和381。"
+      "左上角写着“大乱斗（一般）”。右上角有三颗红心，两种资源分别为 109 和 105。",
+      "莱娅为浅色长发、紫眼，穿黑白紫色服装，身后的深色长盒上有紫色心形图案。",
+      "姓名下方有麦克风形和飞箭形徽记，右边是五颗金星。下方有两枚绿色技能图标，右图带白色音符。",
+      "刻印左 SS、右 SSS。攻击左 254、右 381，生命左 2951、右 4426。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-hero-new-07.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_hero_laia_gold_01.png"
@@ -1402,16 +1474,16 @@
   {
     "id": "fixture_1060",
     "name": "brawl_hero_last_piece_karin_imprint_c_01.png",
-    "description_zh": "最后的碎片卡琳的结果页显示刻印C。",
+    "description_zh": "最后的碎片卡琳双手高举蓝色长刃，右侧显示四颗紫星、刻印 C 和攻击 88。",
     "visible_facts": [
-      "最后的碎片卡琳的结果页显示刻印C。",
-      "名字下有四颗紫星。",
-      "两个技能图标下方显示攻击88。"
+      "左上角写着“大乱斗（一般）”。右上角有三颗红心，两种资源分别为 48 和 31。",
+      "最后的碎片卡琳有黑黄双色长发，双手高举武器，发亮的蓝色长刃斜伸至画面左边缘，背景呈紫红色。",
+      "姓名下方有齿轮形和兜帽形徽记，右边是四颗紫星。下方两枚技能图标分别带有蓝金色斜纹和紫白色交叉光弧。",
+      "技能图标下方为绿色刻印 C。攻击 88、防御 30、生命 990，其余三行依次为 0.2、15%、150%，均为单列。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-hero-new-05.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_hero_last_piece_karin_01.png"
@@ -1421,16 +1493,16 @@
   {
     "id": "fixture_1061",
     "name": "brawl_hero_last_rider_krau_imprint_ss_to_sss_01.png",
-    "description_zh": "最后的骑士克劳乌的刻印对比为SS到SSS。",
+    "description_zh": "最后的骑士克劳乌身穿黑色装甲，右侧并列显示刻印 SS 和 SSS，攻击分别为 296 和 444。",
     "visible_facts": [
-      "最后的骑士克劳乌的刻印对比为SS到SSS。",
-      "五颗紫星下方有三枚技能图标。",
-      "左右两列攻击为296和444。"
+      "左上角写着“大乱斗（一般）”。右上角有三颗红心，两种资源分别为 6 和 35。",
+      "最后的骑士克劳乌为金色短发，身穿黑色装甲，胸前和腰侧有橙色发光纹样，背景呈紫红色。",
+      "姓名下方有齿轮形和盾形徽记，右边是五颗紫星。下方横排三枚技能图标，中间一枚有红白色竖纹。",
+      "刻印左 SS、右 SSS。攻击左 296、右 444，生命左 5166、右 7749。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-hero-new-12.png",
     "source_aliases": [
       ".cache/brawl-overflow-full-20261018/failures/tests.brawl.test_brawl.AnalysisTests.test_single_hero_result_is_serializable_without_inventing_a_roster/brawl-hero-new-12.png",
@@ -1442,16 +1514,16 @@
   {
     "id": "fixture_1062",
     "name": "brawl_hero_mei_lin_imprint_s_to_ss_01.png",
-    "description_zh": "梅铃的刻印对比为S到SS。",
+    "description_zh": "梅铃的刻印左 S、右 SS，攻击左 182、右 254，生命左 2108、右 2951。",
     "visible_facts": [
-      "梅铃的刻印对比为S到SS。",
-      "五颗金星下方有三枚技能图标。",
-      "左右两列攻击为182和254。"
+      "左上角写着“大乱斗（一般）”。右上角有三颗红心，两种资源分别为 68 和 31。",
+      "梅铃留粉色高马尾，穿红黑格纹外套，一手握拳，一条腿抬起。",
+      "姓名下方有旋涡形和兜帽形徽记，右边是五颗金星。下方三枚技能图标从左到右可见拳头、橙色火光和粉发角色。",
+      "刻印左 S、右 SS。攻击左 182、右 254，生命左 2108、右 2951。防御 40 和其余三项 0.2、15%、150% 只在左列显示。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-hero-new-02.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_hero_pink_haired_fighter_01.png",
@@ -1462,16 +1534,16 @@
   {
     "id": "fixture_1063",
     "name": "brawl_hero_mei_lin_imprint_ss_to_sss_01.png",
-    "description_zh": "梅铃的刻印对比为SS到SSS。",
+    "description_zh": "梅铃的刻印左 SS、右 SSS，攻击左 254、右 381，生命左 2951、右 4426。",
     "visible_facts": [
-      "梅铃的刻印对比为SS到SSS。",
-      "五颗金星下方有三枚技能图标。",
-      "左右两列攻击为254和381。"
+      "左上角写着“大乱斗（一般）”。右上角有三颗红心，两种资源分别为 2 和 28。",
+      "梅铃留粉色高马尾，穿红黑格纹外套，一手握拳，一条腿抬起。",
+      "姓名下方有旋涡形和兜帽形徽记，右边是五颗金星。下方三枚技能图标从左到右可见拳头、橙色火光和粉发角色。",
+      "刻印左 SS、右 SSS。攻击左 254、右 381，生命左 2951、右 4426。防御 40 和其余三项 0.2、15%、150% 只在左列显示。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-hero-new-16.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_hero_pink_haired_fighter_02.png"
@@ -1481,16 +1553,16 @@
   {
     "id": "fixture_1064",
     "name": "brawl_hero_purple_archer_imprint_b_to_a_01.png",
-    "description_zh": "蕾诺娅的刻印对比为B到A。",
+    "description_zh": "紫色背景中，蕾诺娅的刻印并列显示为蓝色B和紫色A，攻击与生命值各有一组对比数值。",
     "visible_facts": [
-      "蕾诺娅的刻印对比为B到A。",
-      "五颗紫星下方有三枚紫色图标。",
-      "左右两列攻击为117和152。"
+      "左上写着「大乱斗（一般）」。银白短发角色位于中左，头戴黑色花饰，身穿黑色外套。",
+      "右侧姓名为「蕾诺娅」，名字左侧有白色图鉴图标。下方依次可见旋涡图标、弓形图标和五颗紫星。",
+      "星星下方有三枚亮起的紫色技能图标，中间一枚呈花形。",
+      "刻印从左到右显示蓝色B、向右箭头、紫色A。攻击为117和152，生命值为1352和1757。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-hero-new-19.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_hero_purple_black_dress_01.png",
@@ -1501,16 +1573,16 @@
   {
     "id": "fixture_1065",
     "name": "brawl_hero_senya_imprint_b_locked_skill_01.png",
-    "description_zh": "赛娜的结果页显示蓝色刻印B。",
+    "description_zh": "金色背景中，赛娜身穿银黑色铠甲和红色披风，右侧显示蓝色B刻印，第三枚技能图标带锁。",
     "visible_facts": [
-      "赛娜的结果页显示蓝色刻印B。",
-      "第三枚技能图标变暗，右下带锁。",
-      "攻击显示108。"
+      "左上写着「大乱斗（一般）」。角色为银白色长马尾，身着银黑色铠甲，红色披风向两侧展开。",
+      "右侧姓名为「赛娜」，左边有白色图鉴图标。名字下方有斜向尖形图标、盾形图标和五颗金星。",
+      "三枚技能图标横排，前两枚明亮，第三枚变暗且右下带锁。下方只显示一个蓝色B。",
+      "属性为攻击108、防御40、生命1248、速度0.2、暴击率15%、暴击伤害150%。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-hero-new-10.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_hero_senya_gold_01.png"
@@ -1519,15 +1591,17 @@
   },
   {
     "id": "fixture_1066",
-    "name": "brawl_hero_unlock_specimen_sez_01.png",
-    "description_zh": "深色英雄面板显示实验体赛兹、技能及属性，右方是角色立绘。",
+    "name": "brawl_hero_specimen_sez_details_01.png",
+    "description_zh": "深色英雄详情面板左侧显示实验体赛兹的分类、五星、技能及六项属性，右侧是角色立绘。",
     "visible_facts": [
-      "深色英雄面板显示实验体赛兹、技能及属性，右方是角色立绘。"
+      "左上两项分类写着「人造生命体」和「盗贼」，各自左侧有白色图标。",
+      "姓名为「实验体赛兹」，左边有白色图鉴图标。名字下方有一条灰色横杠和五颗紫星，没有显示字母刻印。",
+      "三枚蓝色技能图标横排。前两枚明亮，第三枚变暗，右下有白锁。",
+      "面板逐行写着攻击力100、防御力50、生命值1170、速度0.2、暴击率15%、暴击伤害150%。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-hero-unlock.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_hero_unlock_specimen_sez_01.png",
@@ -1538,16 +1612,16 @@
   {
     "id": "fixture_1067",
     "name": "brawl_hero_veronica_imprint_c_01.png",
-    "description_zh": "维多丽卡的结果页显示绿色刻印C。",
+    "description_zh": "金色背景中，维多丽卡身穿红白铠甲。右侧显示四颗金星、两枚技能图标和绿色C刻印。",
     "visible_facts": [
-      "维多丽卡的结果页显示绿色刻印C。",
-      "四颗金星下方有两个技能图标。",
-      "攻击显示77。"
+      "左上写着「大乱斗（一般）」。角色为金色长发，头饰、腰间及左下方的白金色装备上均有红玫瑰。",
+      "右侧姓名为「维多丽卡」，左边有白色图鉴图标。名字下方依次可见马头形图标、盾形图标和四颗金星。",
+      "两枚技能图标横排，左图以红色为主，右图呈橙黄色火焰状。下方显示绿色C。",
+      "属性为攻击77、防御25、生命847、速度0.2、暴击率15%、暴击伤害150%。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-lower-summon-result.png",
     "source_aliases": [
       ".cache/brawl-overflow-full-20261018/failures/tests.brawl.test_summon.SynergySummonReplayTests.test_lower_then_upper_draws_verify_exact_debits_and_each_result/brawl-lower-summon-result.png",
@@ -1558,16 +1632,16 @@
   {
     "id": "fixture_1068",
     "name": "brawl_hero_westwind_schuri_imprint_c_01.png",
-    "description_zh": "西风处刑者修里的结果页显示刻印C。",
+    "description_zh": "紫色背景中，西风处刑者修里抬手扶着头部，右侧显示四颗紫星、两枚技能图标和绿色C刻印。",
     "visible_facts": [
-      "西风处刑者修里的结果页显示刻印C。",
-      "名字下有四颗紫星。",
-      "攻击显示70。"
+      "左上写着「大乱斗（一般）」。金发角色穿灰白与深蓝色服装，手套上有青色亮纹。",
+      "姓名为「西风处刑者修里」，左侧有白色图鉴图标。名字下方有齿轮形图标、弓形图标和四颗紫星。",
+      "星星下方有两枚技能图标，左图呈紫白色光束，右图为蓝底持枪人影。下方显示绿色C。",
+      "属性为攻击70、防御30、生命880、速度0.2、暴击率15%、暴击伤害150%。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-hero-result.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_hero_westwind_schuri_01.png",
@@ -1578,16 +1652,16 @@
   {
     "id": "fixture_1069",
     "name": "brawl_hero_command_model_laika_imprint_s_to_ss_01.png",
-    "description_zh": "指挥型莱伊卡的刻印对比为S到SS。",
+    "description_zh": "金色背景中，指挥型莱伊卡身后展开黄绿色翼状构件，右侧并列显示红色S和SS刻印。",
     "visible_facts": [
-      "指挥型莱伊卡的刻印对比为S到SS。",
-      "五颗金星和两枚绿色技能图标可见。",
-      "左右两列攻击为163和228。"
+      "左上写着「大乱斗（一般）」。角色为浅紫发、金色眼睛，身穿黑白服装，身后多片翼状构件带黄绿色六边形纹路。",
+      "右侧姓名为「指挥型莱伊卡」。名字下方有双人形图标、弓形图标和五颗金星。",
+      "两枚绿色技能图标横排，左图为向上放射的亮光，右图为圆形刻度盘。",
+      "刻印从左到右显示红色S、向右箭头、红色SS。攻击为163和228，生命值为1865和2611。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-hero-new-15.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_hero_winged_pilot_gold_01.png"
@@ -1597,14 +1671,16 @@
   {
     "id": "fixture_1070",
     "name": "brawl_lobby_abandon_dialog_01.png",
-    "description_zh": "大厅上方弹出「放弃挑战」，底部有取消和确认按钮。",
+    "description_zh": "大乱斗大厅变暗，中央弹出「放弃挑战」对话框，正文提示重置进度，底部左侧为「取消」，右侧为「确认」。",
     "visible_facts": [
-      "大厅上方弹出「放弃挑战」，底部有取消和确认按钮。"
+      "深蓝色横向弹窗覆盖大厅中央，标题「放弃挑战」下方有一条细装饰线。",
+      "正文分两行显示「是否放弃挑战？」和「当前进行中战斗的所有进度将会重置。」",
+      "左侧「取消」按钮底边呈金黄色，右侧「确认」按钮底边呈蓝色。",
+      "变暗的背景左上可见等级14和进度410/430，右上最佳记录为「冠军」。顶部四组资源数字依次为0、19/360、200,290,906、437，铃铛和信封图标旁分别有数字5、10。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-give-up.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_lobby_abandon_dialog_01.png",
@@ -1615,14 +1691,16 @@
   {
     "id": "fixture_1071",
     "name": "brawl_lobby_rank14_saved_01.png",
-    "description_zh": "大厅显示排名14，右侧存局卡有英雄头像以及继续战斗按钮。",
+    "description_zh": "大乱斗大厅显示等级14、进度410/430，最佳记录为冠军。右侧进行中的战斗为第7轮，卡片上有三颗红心、五个英雄头像和「继续战斗」按钮。",
     "visible_facts": [
-      "大厅显示排名14，右侧存局卡有英雄头像以及继续战斗按钮。"
+      "大厅背景为环水的石建筑遗迹。左上有返回箭头、标题「大乱斗」及问号图标。",
+      "左上等级为14，进度条显示410/430，旁边有购买等级按钮。下一等级的奖励区列出「遗物碎片」6个和「实验体赛兹」头像，两项左上都有锁。",
+      "右上「最佳记录」下写着「冠军」。左侧「主要成就」为「【挑战】在大乱斗中获胜(0/3)」，右边有绿色圆形图标。",
+      "左下写着「剩余17天」「距赛季结束」，底部依次有「出战英雄」「遗物」「成就」「纪念商店」，中央偏右是灰暗的「挑战模式」按钮。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-lobby.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_lobby_rank14_saved_01.png"
@@ -1632,14 +1710,16 @@
   {
     "id": "fixture_1072",
     "name": "brawl_lobby_rank17_saved_round_three_01.png",
-    "description_zh": "排名17的大厅右侧有第3轮存局卡和四名角色头像。",
+    "description_zh": "大乱斗大厅左上显示等级17，右侧“进行中的战斗”卡显示第3轮、三颗红心和四名角色头像。",
     "visible_facts": [
-      "排名17的大厅右侧有第3轮存局卡和四名角色头像。"
+      "大厅背景是水面环绕的石造遗迹，左上有返回箭头、“大乱斗”和问号图标。",
+      "等级为17，进度610/800，旁边有“购买Rank”。下一等级奖励是7个遗物碎片，蓝色碎片图标左上带锁。",
+      "右上“最佳记录”为“冠军”。左侧主要成就为“【挑战】在大乱斗中获胜(0/3)”，距赛季结束剩余10天。",
+      "右侧战斗卡显示“第3轮”和三颗红心。下方依次是五枚白色图标和四个圆形头像。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/global_cn/brawl-relic-lobby.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_lobby_rank17_saved_round_three_01.png",
@@ -1650,14 +1730,16 @@
   {
     "id": "fixture_1073",
     "name": "brawl_lobby_rank17_saved_round_three_02.png",
-    "description_zh": "排名17的大厅显示第3轮存局，有放弃和继续战斗按钮。",
+    "description_zh": "大乱斗大厅显示等级17和进行中的第3轮战斗，右下并列显示“放弃”和“继续战斗”。",
     "visible_facts": [
-      "排名17的大厅显示第3轮存局，有放弃和继续战斗按钮。"
+      "背景为水上石造遗迹，左上有返回箭头、“大乱斗”和问号图标。",
+      "左上等级17，进度610/800，右侧有“购买Rank”。下一等级奖励为7个遗物碎片，碎片图标带锁。",
+      "右上最佳记录为“冠军”。左侧主要成就显示“【挑战】在大乱斗中获胜(0/3)”，赛季剩余10天。",
+      "“进行中的战斗”卡内有“第3轮”、三颗红心和五枚白色图标。下方四个头像依次为金发、红发、棕发、银白发，前三个带金色星标，第四个带紫色星标。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/global_cn/brawl-relic-return-lobby.png",
     "source_aliases": [
       ".cache/brawl-relic-retry-20261028/before/failures/tests.brawl.test_relics.RelicFlowTests.test_reported_earth_page_retries_harmony_only_after_same_action_interval/brawl-relic-return-lobby.png",
@@ -1668,14 +1750,16 @@
   {
     "id": "fixture_1074",
     "name": "brawl_navigation_main_eclipse_01.png",
-    "description_zh": "游戏主页中央为红黑色日蚀，右侧导航列有战斗入口。",
+    "description_zh": "主页中央是带亮红色光环的黑色天体，左右两侧排列导航入口，右侧第三项为“战斗”。",
     "visible_facts": [
-      "游戏主页中央为红黑色日蚀，右侧导航列有战斗入口。"
+      "中央黑色圆形天体外围有红色亮环，背景为红紫色云气。",
+      "右侧从上到下为“Episode”（章节）、“支线故事”“战斗”“竞技场”“召唤”“商店”。商店旁有橙点和绿色“New”（新）标记。",
+      "左侧从上到下为“圣域”“光辉里程碑”“秘密商店”“活动”。光辉里程碑呈金色，活动图标旁有橙点。",
+      "右上铃铛角标为4，信封角标为2。同排还有礼盒、对话和四格菜单图标，四格菜单旁有橙点。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/global_cn/brawl-navigation-main.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_navigation_main_eclipse_01.png"
@@ -1685,14 +1769,16 @@
   {
     "id": "fixture_1075",
     "name": "brawl_network_retry_overlay_01.png",
-    "description_zh": "战斗画面变暗，网络连接提示覆盖中央，下方可点击重试。",
+    "description_zh": "一般大乱斗第4回合的棋盘变暗，中央横向提示框显示网络连接异常，并提供“点击重试”入口。",
     "visible_facts": [
-      "战斗画面变暗，网络连接提示覆盖中央，下方可点击重试。"
+      "左上为“大乱斗（一般）”，顶部中央显示第4回合。",
+      "深蓝色提示框横跨画面中央。上半部显示“网络连接异常，请重新连接。”，下半部显示“点击重试”和向下箭头。",
+      "右上仍可辨认三颗红心、二倍速、对话和暂停图标。金色硬币旁为20，蓝色货币旁为0。",
+      "背景棋盘上有角色，左侧有协同图标。底部显示等级4、人数5/5，三个货币按钮的数字依次为10、10、40。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/global_cn/brawl-network-retry.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_network_retry_overlay_01.png"
@@ -1701,15 +1787,17 @@
   },
   {
     "id": "fixture_1076",
-    "name": "brawl_normal_result_round_two_01.png",
-    "description_zh": "结算中央显示2，下方仅一枚英雄头像，排名16。",
+    "name": "brawl_normal_result_badge_two_01.png",
+    "description_zh": "一般大乱斗的挑战结束画面上方显示数字2，中央仅有一个红发英雄头像，下方等级为16。",
     "visible_facts": [
-      "结算中央显示2，下方仅一枚英雄头像，排名16。"
+      "左上为“大乱斗（一般）”。右上三颗心均为灰色，两种货币均为0。",
+      "上方紫色圆章内是白色数字2。圆章下写着“挑战已结束。请您下次努力取胜吧！”。",
+      "中央框内显示等级3和一个红发英雄头像。头像左上标有D，底部有三颗金星，下方有两枚白色图标，其中一枚为巫师帽。结算框未列英雄姓名。",
+      "下方等级为16，进度360/750。底部中央是“返回”按钮。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-normal-defeat.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_normal_result_round_two_01.png"
@@ -1719,14 +1807,16 @@
   {
     "id": "fixture_1079",
     "name": "brawl_prepare_coin_tooltip_01.png",
-    "description_zh": "第16回合，右上展开金币说明，候补栏仍可见。",
+    "description_zh": "一般大乱斗第16回合，右上展开“大乱斗硬币”说明，显示持有91个，框后仍可见两张候补卡。",
     "visible_facts": [
-      "第16回合，右上展开金币说明，候补栏仍可见。"
+      "左上为“大乱斗（一般）”，顶部中央为第16回合。右上有三颗红心、二倍速、对话和暂停图标，金色硬币为91，蓝色货币为0。",
+      "说明框左上是金色硬币图标，右侧写着“活动货币”“大乱斗硬币”。正文为“大乱斗中所使用的硬币。可用于强化战斗力。”，底部为“目前持有91个”。",
+      "说明框遮住部分棋盘和候补卡。右侧仍可见上下两张金发角色卡，上卡头像旁有红花，下卡露出蓝色B、两枚白色图标和金色星标。姓名未完整清晰露出。",
+      "棋盘中右部站有多名角色，头顶可见多枚绿色C和一枚蓝色B，以及不同的白色协同图标。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-coin-tooltip.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_coin_tooltip_01.png",
@@ -1737,16 +1827,16 @@
   {
     "id": "fixture_1080",
     "name": "brawl_prepare_veronica_c_currency_90_44_01.png",
-    "description_zh": "第21回合右侧高亮维多丽卡，金币90、缘分币44。",
+    "description_zh": "第21回合，右侧高亮维多丽卡，刻印C。金币90、缘分代币44，场上10/10人。",
     "visible_facts": [
-      "第21回合右侧高亮维多丽卡，金币90、缘分币44。",
-      "候补卡上刻印为C。",
-      "底部人数为10/10。"
+      "左上为“大乱斗（一般）”，顶部为第21回合，右上有三颗红心和2倍速标记。",
+      "右侧蓝色卡显示“维多丽卡”、绿色C、白色兽首和盾牌图标，以及四颗黄星。卡片左侧有黄色加号。",
+      "上方一张卡可读到“最后的骑士克劳乌”，再上方较暗的卡可读到“利纳柯”。",
+      "金币90、缘分代币44。底部三个费用由左至右为金币10、缘分代币10、缘分代币40，三项均亮显。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-lower-summon-return.png",
     "source_aliases": [
       ".cache/brawl-overflow-full-20261018/failures/tests.brawl.test_summon.SynergySummonReplayTests.test_lower_then_upper_draws_verify_exact_debits_and_each_result/brawl-lower-summon-return.png",
@@ -1757,17 +1847,18 @@
   },
   {
     "id": "fixture_1081",
-    "name": "brawl_prepare_full_christy_b_01.png",
-    "description_zh": "第21回合满员，候补栏高亮克莉丝媞。",
+    "name": "brawl_bench_christy_b_horizontal_ring_01.png",
+    "description_zh": "第21回合，场上10/10人，右侧高亮克莉丝媞，刻印B。金币37、缘分代币0。",
     "visible_facts": [
-      "第21回合满员，候补栏高亮克莉丝媞。",
-      "刻印B，下方可见格伦。",
-      "金币37，缘分币0。"
+      "左上为“大乱斗（一般）”，顶部为第21回合，右上有三颗红心和2倍速标记。",
+      "右侧高亮卡显示“克莉丝媞”、蓝色B、斜向武器和盾牌图标，以及三颗黄星。卡片左侧有黄色加号。",
+      "下方依次可见格伦、玫勒赛德丝、西风处刑者修里和小春，刻印依次为C、C、C、B。格伦和玫勒赛德丝的卡名上缘被遮挡。西风处刑者修里为紫星，其余三张为黄星。",
+      "金币37、缘分代币0。底部显示最高等级、10/10人，费用10、10、40三项均较暗。",
+      "克莉丝媞卡上有蓝色B和三颗黄星。场地右侧角色杖端的金环接近横向。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-full-bench-initial.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_full_christy_highlighted_01.png"
@@ -1776,17 +1867,18 @@
   },
   {
     "id": "fixture_1082",
-    "name": "brawl_prepare_full_christy_b_02.png",
-    "description_zh": "第21回合满员，候补栏高亮克莉丝媞。",
+    "name": "brawl_bench_christy_b_diagonal_ring_01.png",
+    "description_zh": "第21回合，场上10/10人，右侧高亮克莉丝媞，刻印B。金币37、缘分代币0。",
     "visible_facts": [
-      "第21回合满员，候补栏高亮克莉丝媞。",
-      "刻印B，下方可见格伦。",
-      "金币37，缘分币0。"
+      "左上为“大乱斗（一般）”，顶部为第21回合，右上有三颗红心和2倍速标记。",
+      "右侧高亮卡显示“克莉丝媞”、蓝色B、斜向武器和盾牌图标，以及三颗黄星。卡片左侧有黄色加号。",
+      "下方依次可见格伦、玫勒赛德丝、西风处刑者修里和小春，刻印依次为C、C、C、B。前两张的卡名上缘被遮挡。西风处刑者修里为紫星，其余三张为黄星。",
+      "金币37、缘分代币0。底部显示最高等级、10/10人，费用10、10、40三项均较暗。",
+      "场地右侧的金环沿左上至右下方向斜穿红色杖端，右侧高亮卡仍可读到“克莉丝媞”和B。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-full-bench-repeat.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_full_christy_highlighted_02.png"
@@ -1795,17 +1887,18 @@
   },
   {
     "id": "fixture_1083",
-    "name": "brawl_prepare_veronica_c_currency_90_4_01.png",
-    "description_zh": "第21回合候补栏高亮维多丽卡，金币90、缘分币4。",
+    "name": "brawl_prepare_veronica_c_gold_rays_01.png",
+    "description_zh": "第21回合，右侧高亮维多丽卡，刻印C。金币90、缘分代币4，中央偏左的SS角色周围有浅金色光芒。",
     "visible_facts": [
-      "第21回合候补栏高亮维多丽卡，金币90、缘分币4。",
-      "刻印为C，上方可见最后的骑士克劳乌。",
-      "场上人数10/10。"
+      "左上为“大乱斗（一般）”，顶部为第21回合，右上有三颗红心和2倍速标记。",
+      "右侧蓝色卡显示“维多丽卡”、绿色C、白色兽首和盾牌图标，以及四颗黄星。左侧有黄色加号。",
+      "维多丽卡上方可读到“最后的骑士克劳乌”，再上方较暗的卡可读到“利纳柯”。",
+      "金币90、缘分代币4。底部金币10一项亮显，缘分代币10和40两项较暗。",
+      "中央偏左的蓝白角色头顶是红色SS，身侧和脚边可见浅金色放射光。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-upper-summon-return.png",
     "source_aliases": [
       ".cache/brawl-overflow-full-20261018/failures/tests.brawl.test_summon.SynergySummonReplayTests.test_lower_then_upper_draws_verify_exact_debits_and_each_result/brawl-upper-summon-return.png",
@@ -1816,17 +1909,18 @@
   },
   {
     "id": "fixture_1084",
-    "name": "brawl_prepare_veronica_c_currency_90_4_02.png",
-    "description_zh": "第21回合候补栏高亮维多丽卡，金币90、缘分币4。",
+    "name": "brawl_prepare_veronica_c_diagonal_ring_01.png",
+    "description_zh": "第21回合，右侧高亮维多丽卡，刻印C。金币90、缘分代币4，中央偏左的角色显示红色SS。",
     "visible_facts": [
-      "第21回合候补栏高亮维多丽卡，金币90、缘分币4。",
-      "刻印为C，上方可见最后的骑士克劳乌。",
-      "场上人数10/10。"
+      "左上为“大乱斗（一般）”，顶部为第21回合，右上有三颗红心和2倍速标记。",
+      "右侧蓝色卡显示“维多丽卡”、绿色C、白色兽首和盾牌图标，以及四颗黄星。左侧有黄色加号。",
+      "维多丽卡上方可读到“最后的骑士克劳乌”，再上方较暗的卡可读到“利纳柯”。",
+      "金币90、缘分代币4。底部金币10一项亮显，缘分代币10和40两项较暗。",
+      "中央偏左可见红色SS，蓝白角色身侧未见明显的浅金色放射光，右侧红色杖端外有斜向金环。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-upper-summon-stable.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_full_single_bench_02.png"
@@ -1835,17 +1929,18 @@
   },
   {
     "id": "fixture_1085",
-    "name": "brawl_prepare_full_karin_c_highlighted_01.png",
-    "description_zh": "第21回合候补栏高亮卡琳，刻印为C。",
+    "name": "brawl_prepare_karin_c_star_glint_01.png",
+    "description_zh": "第21回合，候补栏高亮卡琳，刻印C。西风处刑者修里在上方，利纳柯在下方，场上10/10人。",
     "visible_facts": [
-      "第21回合候补栏高亮卡琳，刻印为C。",
-      "西风处刑者修里在上方，利纳柯在下方。",
-      "金币37，缘分币0，场上人数10/10。"
+      "左上为“大乱斗（一般）”，顶部为第21回合，右上有三颗红心和2倍速标记。",
+      "右侧蓝色卡显示“卡琳”、绿色C、棕榈树形和兜帽人脸图标，以及四颗黄星。左侧有黄色加号，右侧头像为戴宽檐帽、闭着一只眼的黑发角色。",
+      "卡琳上方是西风处刑者修里，更上方的暗卡可读到“玫勒赛德丝”。下方依次为利纳柯、最后的骑士克劳乌、实验体赛兹、指挥型莱伊卡。",
+      "利纳柯为蓝色B、黄星，最后的骑士克劳乌为紫色A、紫星，实验体赛兹为蓝色B、紫星，指挥型莱伊卡的刻印位置为短横，右侧为黄星。",
+      "卡琳的绿色C右侧是棕榈树形和兜帽人脸图标，场上右侧的红色杖端呈星芒状。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-full-swap-after.png",
     "source_aliases": [
       ".cache/brawl-recovery-20261018/initial-14/failures/tests.brawl.test_resume.ResumedTalentTests.test_real_glowing_count_above_threshold_is_not_capped/brawl-full-swap-after.png",
@@ -1857,17 +1952,18 @@
   },
   {
     "id": "fixture_1086",
-    "name": "brawl_prepare_full_karin_c_highlighted_02.png",
-    "description_zh": "第21回合候补栏高亮卡琳，刻印为C。",
+    "name": "brawl_prepare_karin_c_horizontal_ring_01.png",
+    "description_zh": "第21回合，候补栏高亮卡琳，刻印C。西风处刑者修里在上方，利纳柯在下方，场上10/10人。",
     "visible_facts": [
-      "第21回合候补栏高亮卡琳，刻印为C。",
-      "西风处刑者修里在上方，利纳柯在下方。",
-      "金币37，缘分币0，场上人数10/10。"
+      "左上为“大乱斗（一般）”，顶部为第21回合，右上有三颗红心和2倍速标记。",
+      "右侧蓝色卡显示“卡琳”、绿色C、棕榈树形和兜帽人脸图标，以及四颗黄星。左侧有黄色加号，右侧头像为戴宽檐帽、闭着一只眼的黑发角色。",
+      "卡琳上方是西风处刑者修里，更上方的暗卡可读到“玫勒赛德丝”。下方依次为利纳柯、最后的骑士克劳乌、实验体赛兹、指挥型莱伊卡。",
+      "利纳柯为蓝色B、黄星，最后的骑士克劳乌为紫色A、紫星，实验体赛兹为蓝色B、紫星，指挥型莱伊卡的刻印位置为短横，右侧为黄星。",
+      "场上右侧的红色杖端外张开一道近横向金环，候补栏蓝色卡上可读到“卡琳”和绿色C。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-full-swap-stable.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_full_xiaochun_highlighted_03.png"
@@ -1877,14 +1973,16 @@
   {
     "id": "fixture_1087",
     "name": "brawl_prepare_level_eight_one_slot_01.png",
-    "description_zh": "第15回合，等级8，人数8/9，右侧有两张候补卡。",
+    "description_zh": "第15回合，等级8，场上8/9人。右侧有两张候补卡，高亮的是最后的碎片卡琳，刻印C。",
     "visible_facts": [
-      "第15回合，等级8，人数8/9，右侧有两张候补卡。"
+      "左上为“大乱斗（一般）”，顶部为第15回合，右上有三颗红心和2倍速标记。",
+      "底部显示等级8、人数8/9。场地上可见八名角色，头顶可辨五个绿色C、两个蓝色B和一个灰色短横。",
+      "右侧上卡显示“最后的碎片卡琳”、绿色C、齿轮形和兜帽人脸图标，以及四颗紫星。左侧有黄色加号。",
+      "下卡露出浅色头发的头像、蓝色B、斜向武器和盾牌图标，以及三颗黄星。姓名上部被遮挡。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-prepare-level8.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_level_eight_one_slot_01.png"
@@ -1894,14 +1992,16 @@
   {
     "id": "fixture_1088",
     "name": "brawl_prepare_level_five_glow_01.png",
-    "description_zh": "第8回合底部等级位置发出金光，人数5/6。",
+    "description_zh": "大乱斗（一般）第8回合，等级5处有金色亮光，人数5/6，右侧突出显示维多丽卡。",
     "visible_facts": [
-      "第8回合底部等级位置发出金光，人数5/6。"
+      "顶部显示第8回合。右上有3颗红心、2倍速、聊天和暂停图标，金币105，蓝色币0。",
+      "左下显示等级5、人数5/6。金光集中在等级数字及其上方。",
+      "场上有5人。左侧持弓角色标横杠，中间浅色服装角色、上方持长柄武器角色和下方戴帽角色均标C，右侧紫衣持长柄武器角色标D。",
+      "右侧有4张候补卡，自上而下为维多丽卡（C）、玫拉妮（D）、玫勒赛德丝（C）、萝季（C）。维多丽卡卡片为蓝底，左侧有黄色加号，卡内有兽首形图标、盾牌和4颗黄星。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-upgrade-animation.png",
     "source_aliases": [
       ".cache/brawl-upgrade-real-case-20261013/failures/tests.brawl.test_upgrade.UpgradeReplayTests.test_real_sequence_confirms_level_capacity_and_exact_debit_once/brawl-upgrade-animation.png",
@@ -1912,14 +2012,16 @@
   {
     "id": "fixture_1089",
     "name": "brawl_prepare_level_five_one_slot_01.png",
-    "description_zh": "第8回合，等级5，人数5/6，右侧可见候补列表。",
+    "description_zh": "大乱斗（一般）第8回合，等级5，人数5/6。等级字样没有金光，右侧有4张候补卡。",
     "visible_facts": [
-      "第8回合，等级5，人数5/6，右侧可见候补列表。"
+      "右上有3颗红心、2倍速、聊天和暂停图标，金币105，蓝色币0。",
+      "左下白字显示等级5，下方显示5/6，尚有1个空位。",
+      "场上5人集中在中央。左侧持弓角色标横杠，上方、中间和下方各有一名标C的角色，右侧紫衣角色标D。",
+      "候补自上而下为维多丽卡（C）、玫拉妮（D）、玫勒赛德丝（C）、萝季（C）。最上方维多丽卡为蓝底，左侧有黄色加号，卡内有兽首形图标、盾牌和4颗黄星。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-prepare-level5.png",
     "source_aliases": [
       ".cache/brawl-upgrade-20261013/brawl-upgrade-after-duplicate.png",
@@ -1931,14 +2033,16 @@
   {
     "id": "fixture_1090",
     "name": "brawl_prepare_level_seven_one_slot_01.png",
-    "description_zh": "第12回合，等级7，人数7/8，右侧有多张候补卡。",
+    "description_zh": "大乱斗（一般）第12回合，等级7，7人上场、上限8人。右侧有3张候补卡，突出显示玫拉妮。",
     "visible_facts": [
-      "第12回合，等级7，人数7/8，右侧有多张候补卡。"
+      "右上有3颗红心、2倍速、聊天和暂停图标，金币52，蓝色币0。",
+      "左下显示等级7、人数7/8，尚有1个空位。",
+      "场上7人集中在中央偏右。左列两人、中列两人和右列上方两人均标C，最下方的红裙角色标B，旁边有兽首形图标和盾牌。",
+      "右侧从上到下有3张候补卡，依次标D、D、C。首张玫拉妮为蓝底，带黄色加号和3颗黄星。中卡姓名上半部被遮挡，末张为萝季。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-prepare-level7.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_level_seven_one_slot_01.png"
@@ -1948,14 +2052,16 @@
   {
     "id": "fixture_1091",
     "name": "brawl_prepare_level_six_full_01.png",
-    "description_zh": "第11回合，等级6，人数7/7，场上队员集中排列。",
+    "description_zh": "大乱斗（一般）第11回合，等级6，人数7/7。队员集中在中央偏右，右侧有3张候补卡。",
     "visible_facts": [
-      "第11回合，等级6，人数7/7，场上队员集中排列。"
+      "顶部显示第11回合。右上有3颗红心、2倍速、聊天和暂停图标，金币147，蓝色币0。",
+      "左下显示等级6、人数7/7，场上7人。左列两人、中列两人，右列三人。",
+      "右列最下方的红裙角色标B，旁边有兽首形图标和盾牌。其余6名角色均标C。",
+      "右侧候补自上而下标D、D、C。最上方的玫拉妮为蓝底，左侧有黄色加号，卡内有3颗黄星。中卡姓名上半部被遮挡，末张为萝季。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-prepare-level6.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_level_six_full_01.png"
@@ -1965,14 +2071,16 @@
   {
     "id": "fixture_1092",
     "name": "brawl_prepare_max_one_slot_01.png",
-    "description_zh": "第19回合，等级已满，人数9/10，右侧仍有候补。",
+    "description_zh": "大乱斗（一般）第19回合，等级已满，人数9/10。右侧候补为萝季和维多丽卡。",
     "visible_facts": [
-      "第19回合，等级已满，人数9/10，右侧仍有候补。"
+      "右上有3颗红心、2倍速、聊天和暂停图标，金币41，蓝色币0。",
+      "左下等级显示已满，人数9/10，尚有1个空位。",
+      "9名角色分成三列，左列2人、中列3人、右列4人。右列最上方黑发角色标C，棕衣角色标B，最下方持锤盾角色标C。",
+      "右侧萝季卡片为蓝底，左侧有黄色加号，卡内标B，有尖刃形图标、盾牌和4颗黄星。下方维多丽卡也标B，有兽首形图标、盾牌和4颗黄星。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-prepare-max-spare.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_max_one_slot_01.png"
@@ -1982,14 +2090,16 @@
   {
     "id": "fixture_1093",
     "name": "brawl_prepare_max_ten_units_01.png",
-    "description_zh": "第21回合，等级已满且人数10/10，底部缘分召唤标价40。",
+    "description_zh": "大乱斗（一般）第21回合，满级，人数10/10。底部金色按钮标价40枚蓝色币，右侧突出显示护卫队长克劳乌。",
     "visible_facts": [
-      "第21回合，等级已满且人数10/10，底部缘分召唤标价40。"
+      "右上有3颗红心、2倍速、聊天和暂停图标，金币33，蓝色币62。",
+      "场上10人。靠左三人纵向排列，上方蓝白衣角色标S，中间黑衣角色和下方绿白衣角色均标B。",
+      "中央偏右的7人中，上方黑发角色标B、白袍角色标C，红发角色和棕衣角色标A，中部浅色角色标横杠，戴帽角色标C，右下持粉色大锤的角色标横杠。",
+      "右侧有5张候补卡。首张护卫队长克劳乌为蓝底，带黄色加号，标B，有5颗黄星。第二张姓名上部被遮挡，标B。下方依次为露彬（横杠）、最后的骑士克劳乌（B、紫星）、利纳柯（B、黄星）。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-prepare-max.png",
     "source_aliases": [
       ".cache/brawl-roster-suite-20261012/failures/tests.brawl.test_bench.BenchRecognitionTests.test_occluded_and_bottom_clipped_rows_are_not_complete_entries/brawl-prepare-max.png",
@@ -2001,14 +2111,16 @@
   {
     "id": "fixture_1094",
     "name": "brawl_prepare_one_gold_01.png",
-    "description_zh": "第20回合，右上金币为1，底部人数10/10。",
+    "description_zh": "大乱斗（一般）第20回合，金币1，蓝色币0，满级且人数10/10。右侧突出显示最后的骑士克劳乌。",
     "visible_facts": [
-      "第20回合，右上金币为1，底部人数10/10。"
+      "右上有3颗红心、2倍速、聊天和暂停图标，金币1，蓝色币0。",
+      "场上10人。左上单独站着一名标A的蓝白衣角色。其右下方有标B的深色衣装角色和标C的黑青衣角色。右下持粉色大锤的角色标横杠。",
+      "右侧有6张候补卡，自上而下为萝季、最后的骑士克劳乌、维多丽卡、雅卡泰丝、战斗型玛雅、玫勒赛德丝。",
+      "第二张最后的骑士克劳乌为蓝底，左侧有黄色加号，卡内标B，有齿轮形图标、盾牌和5颗紫星。下方四张依次标B、C、A、C。萝季卡片下半部被遮挡。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-prepare-one-coin.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_one_gold_01.png"
@@ -2018,14 +2130,16 @@
   {
     "id": "fixture_1095",
     "name": "brawl_prepare_round13_eight_units_01.png",
-    "description_zh": "第13回合人数8/8，两名角色靠左，其余集中在中部，右侧无候补。",
+    "description_zh": "大乱斗（一般）第13回合，等级7，人数8/8。两人靠左，另外六人在中央偏右分成两列，右侧没有候补卡。",
     "visible_facts": [
-      "第13回合人数8/8，两名角色靠左，其余集中在中部，右侧无候补。"
+      "右上有2颗红心和1颗灰心，并显示2倍速、聊天和暂停图标。金币160，蓝色币0。",
+      "左下显示等级7、人数8/8。靠左两人中，黑青衣角色标C，右上方持弓角色标横杠。",
+      "中央偏右六人分成两列。靠左一列自上而下标B、C、A，靠右一列三人均标D。最上方为持杖的红发角色。",
+      "右侧中央有信息图标及文字“无可显示的英雄。”，没有候补卡或黄色加号。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/global_cn/brawl-failed-round13-return.png",
     "source_aliases": [
       ".cache/brawl-state-20261027/combat-final-1/failures/tests.brawl.test_combat.RoundFlowTests.test_failed_round13_keeps_both_rewards_and_confirms_real_same_round_return/brawl-failed-round13-return.png",
@@ -2037,14 +2151,16 @@
   {
     "id": "fixture_1096",
     "name": "brawl_prepare_round14_eight_of_nine_01.png",
-    "description_zh": "第14回合，等级8，人数8/9，棋盘未显示黄色布阵格。",
+    "description_zh": "大乱斗（一般）第14回合，等级8，场上8/9人。左侧两人、右侧六人，右栏无候补英雄，棋盘未显示黄色布阵格。",
     "visible_facts": [
-      "第14回合，等级8，人数8/9，棋盘未显示黄色布阵格。"
+      "右上为两颗红心、一颗灰心，金币20，蓝色货币0，显示2倍速、对话和暂停图标。",
+      "右侧六人中，最上方红发角色标D，戴宽檐帽者标B，持盾者标D，金色装束持剑者标C，金发持长柄武器者标D，最下方白色兜帽角色标A。场上角色未显示姓名。",
+      "右栏写着“无可显示的英雄。”，没有英雄卡或黄色加号。",
+      "左侧协同数值从上到下为3/6、3/6、2/4、2/4、2/4、2/6、2/4、2/6、2/4、1/4、1/4，前两项分别是盾牌和弓图标。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/global_cn/brawl-resume-round14-open-pending.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_round14_eight_of_nine_01.png"
@@ -2054,14 +2170,16 @@
   {
     "id": "fixture_1097",
     "name": "brawl_prepare_round21_balances_48_9_01.png",
-    "description_zh": "第21回合满员，右上两类货币分别为48和9。",
+    "description_zh": "大乱斗（一般）第21回合，等级已满，场上10/10人，金币48、蓝色货币9。右侧高亮实验体赛兹。",
     "visible_facts": [
-      "第21回合满员，右上两类货币分别为48和9。"
+      "右上为三颗红心，显示2倍速、对话和暂停图标。",
+      "右侧候补卡从上到下可辨利纳柯、最后的骑士克劳乌、实验体赛兹、指挥型莱伊卡、战斗型玛雅。卡片互相遮挡，实验体赛兹的卡面最大，显示蓝色B、两个白色图标及紫色星标。",
+      "最后的骑士克劳乌和战斗型玛雅可见紫色A，指挥型莱伊卡一行可见横杠、弓图标及金色星标。",
+      "棋盘中部浅蓝色角色标A，其左下红衣角色标B。下方粉发角色持粉色大锤，深色衣装角色脚下有紫光，最右下方浅发角色标B，旁边是旋涡和斜向武器图标。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-multi-transmit-return.png",
     "source_aliases": [
       ".cache/brawl-overflow-full-20261018/failures/tests.brawl.test_multi_transmit.AutoTransferReplayTests.test_repeated_gift_frames_close_once_then_verify_exact_return/brawl-multi-transmit-return.png",
@@ -2073,14 +2191,16 @@
   {
     "id": "fixture_1098",
     "name": "brawl_prepare_round21_nine_units_01.png",
-    "description_zh": "第21回合人数9/10，右侧候补列表展开。",
+    "description_zh": "大乱斗（一般）第21回合，等级已满，场上9/10人，金币90、蓝色货币4。右侧高亮利纳柯，列表底部可见小春。",
     "visible_facts": [
-      "第21回合人数9/10，右侧候补列表展开。"
+      "右上为三颗红心，显示2倍速、对话和暂停图标。",
+      "右侧四张候补卡从上到下为利纳柯、最后的骑士克劳乌、维多丽卡、小春。利纳柯卡左有黄色加号，卡上为蓝色B、兽首和兜帽图标、金色星标。",
+      "最后的骑士克劳乌一行显示紫色A、齿轮形和盾牌图标、紫色星标。维多丽卡一行显示绿色C、兽首和盾牌图标、金色星标。",
+      "棋盘中部浅蓝色角色头顶为红色SS。下方粉发角色持粉色大锤，深色衣装角色脚下有紫光，其右下方的石纹区域无人。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-withdraw-after.png",
     "source_aliases": [
       ".cache/brawl-withdraw-20261028/before/failures/tests.brawl.test_swap.WithdrawTests.test_reported_round13_withdraw_uses_complete_grid_when_fixed_anchors_are_missing/brawl-withdraw-after.png",
@@ -2091,14 +2211,16 @@
   {
     "id": "fixture_1099",
     "name": "brawl_prepare_round21_ten_units_01.png",
-    "description_zh": "第21回合人数10/10，候补栏展开，棋盘未显示黄色网格。",
+    "description_zh": "大乱斗（一般）第21回合，等级已满，场上10/10人，金币90、蓝色货币4。右侧高亮利纳柯，棋盘未显示黄色布阵格。",
     "visible_facts": [
-      "第21回合人数10/10，候补栏展开，棋盘未显示黄色网格。"
+      "右上为三颗红心，显示2倍速、对话和暂停图标。",
+      "右侧可见三张候补卡，从上到下为利纳柯、最后的骑士克劳乌、维多丽卡。高亮的利纳柯卡左有黄色加号，卡上为蓝色B、兽首和兜帽图标、金色星标。",
+      "最后的骑士克劳乌为紫色A，旁有齿轮形和盾牌图标、紫色星标。维多丽卡为绿色C，旁有兽首和盾牌图标、金色星标。",
+      "棋盘中部浅蓝色角色头顶为红色SS，左下红衣角色标B。下方可见粉色大锤，深色衣装角色脚下有紫光，其右下方另站一人。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-withdraw-before.png",
     "source_aliases": [
       ".cache/brawl-withdraw-20261028/before/failures/tests.brawl.test_swap.WithdrawTests.test_reported_round13_withdraw_uses_complete_grid_when_fixed_anchors_are_missing/brawl-withdraw-before.png",
@@ -2108,15 +2230,17 @@
   },
   {
     "id": "fixture_1100",
-    "name": "brawl_prepare_round_eight_upgrade_available_01.png",
-    "description_zh": "第8回合等级4，人数5/5，右上金币205。",
+    "name": "brawl_prepare_round_eight_level_four_gold205_01.png",
+    "description_zh": "大乱斗（一般）第8回合，等级4，场上5/5人，金币205、蓝色货币0。右侧高亮维多丽卡。",
     "visible_facts": [
-      "第8回合等级4，人数5/5，右上金币205。"
+      "右上为三颗红心，显示2倍速、对话和暂停图标。",
+      "五人中，左侧持弓者标横杠。右侧上方持长柄斧者、左下持红色杖头武器者和最下方戴宽檐帽者均标绿色C，右侧金发持长柄武器者标灰色D。",
+      "右侧有四张候补卡。首张“维多丽卡”左侧有黄色加号，卡上显示绿色C、兽首和盾牌图标、金色星标。",
+      "下三张卡从上到下标D、C、C，均有金色星标。可辨“玫勒赛德丝”和“萝季”。第二张卡名上半部被遮挡，未据头像补认。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-upgrade-before.png",
     "source_aliases": [
       ".cache/brawl-upgrade-real-case-20261013/failures/tests.brawl.test_upgrade.UpgradeReplayTests.test_real_sequence_confirms_level_capacity_and_exact_debit_once/brawl-upgrade-before.png",
@@ -2127,14 +2251,16 @@
   {
     "id": "fixture_1101",
     "name": "brawl_prepare_round_five_bench_card_01.png",
-    "description_zh": "第5回合显示5/5，右侧仍有一张带加号的候补卡。",
+    "description_zh": "大乱斗（一般）第5回合，等级4，场上5/5人，金币65、蓝色货币0。右侧有一张带黄色加号的维多丽卡候补卡。",
     "visible_facts": [
-      "第5回合显示5/5，右侧仍有一张带加号的候补卡。"
+      "右上为两颗红心、一颗灰心，显示2倍速、对话和暂停图标。",
+      "维多丽卡卡面为金发、蓝眼、戴红花的头像，显示绿色C、白色兽首和盾牌图标、金色星标。",
+      "五人集中在棋盘中部偏右。上方浅发黑衣持杖者和其左下短发角色均标绿色C，中间戴宽檐帽的持剑者标紫色A，左下持锤者标绿色C，最下方持剑盾者标灰色D。",
+      "左侧协同数值从上到下为3/6、2/4、2/6、2/4、2/6、1/4、1/4、1/4、1/6、1/4，首项为盾牌图标。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-field-five-bench.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_round_five_bench_card_01.png"
@@ -2144,14 +2270,16 @@
   {
     "id": "fixture_1102",
     "name": "brawl_prepare_round_five_no_bench_01.png",
-    "description_zh": "第5回合显示5/5，右侧未显示候补卡。",
+    "description_zh": "大乱斗（一般）第5回合，等级4，场上5/5人，金币75、蓝色货币0。右侧显示无英雄可列出。",
     "visible_facts": [
-      "第5回合显示5/5，右侧未显示候补卡。"
+      "右上为两颗红心、一颗灰心，显示2倍速、对话和暂停图标。",
+      "右侧只有信息图标和“无可显示的英雄。”提示，没有候补卡、英雄姓名或黄色加号。",
+      "五人集中在棋盘中部偏右。上方浅发黑衣持杖者和其左下短发角色均标绿色C，中间戴宽檐帽的持剑者标紫色A，左下持锤者标绿色C，最下方持剑盾者标灰色D。",
+      "左侧协同数值从上到下为3/6、2/4、2/6、2/4、2/6、1/4、1/4、1/4、1/6、1/4，首项为盾牌图标。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-field-five-next.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_round_five_no_bench_01.png",
@@ -2162,14 +2290,16 @@
   {
     "id": "fixture_1103",
     "name": "brawl_prepare_round_four_five_deployed_01.png",
-    "description_zh": "第4回合显示5/5，队员集中在棋盘中间。",
+    "description_zh": "大乱斗（一般）第4回合，等级4，场上5/5人，五人集中在棋盘中部偏右。金币35、蓝色货币0，右侧无候补卡。",
     "visible_facts": [
-      "第4回合显示5/5，队员集中在棋盘中间。"
+      "右上为两颗红心、一颗灰心，显示2倍速、对话和暂停图标。",
+      "上方浅发黑衣持杖者和其左下短发角色均标绿色C，中间戴宽檐帽的持剑者标蓝色B，左下持锤者标绿色C，最下方持剑盾者标灰色D。棋盘左半部没有站人。",
+      "右侧写着“无可显示的英雄。”，没有候补卡或黄色加号。",
+      "左侧协同数值从上到下为3/6、2/4、2/6、2/4、2/6、1/4、1/4、1/4、1/6、1/4，首项为盾牌图标。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-field-five.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_round_four_five_deployed_01.png",
@@ -2180,16 +2310,16 @@
   {
     "id": "fixture_1104",
     "name": "brawl_prepare_carrot_d_gold_10_01.png",
-    "description_zh": "第1回合高亮卡萝，刻印D，金币10。",
+    "description_zh": "第1回合，场上0/4，右侧高亮刻印D的卡萝，右上金币10。",
     "visible_facts": [
-      "第1回合高亮卡萝，刻印D，金币10。",
-      "场上人数为0/4。",
-      "候补卡左侧显示黄色加号。"
+      "左上显示“大乱斗（一般）”，上方为第1回合。右上有3颗红心、2倍速、对话和暂停图标。",
+      "左下显示等级3、人数0/4，圆形石台上没有角色。",
+      "右侧只有一张候补卡，显示卡萝的红发头像、刻印D、翼形徽记、巫师帽图标和3颗金色星星。黄色加号位于卡片左侧。",
+      "右上金币10，缘分代币0。底部三个费用依次为金币10、缘分代币10、缘分代币40，金币10一项较亮。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-normal-first-summon.png",
     "source_aliases": [
       ".cache/brawl-scan-progress-20261024/reuse-before/failures/tests.brawl.test_scanner.BenchScannerTests.test_completed_scan_reuses_selection_only_in_its_unchanged_current_frame/brawl-normal-first-summon.png",
@@ -2201,16 +2331,16 @@
   {
     "id": "fixture_1105",
     "name": "brawl_prepare_carrot_d_gold_0_01.png",
-    "description_zh": "第1回合高亮卡萝，刻印D，金币0。",
+    "description_zh": "第1回合，场上1/4，场内角色刻印C。右侧高亮刻印D的卡萝，右上金币0。",
     "visible_facts": [
-      "第1回合高亮卡萝，刻印D，金币0。",
-      "场上人数为1/4。",
-      "候补卡左侧显示黄色加号。"
+      "普通大乱斗第1回合，等级3，人数1/4。右上为3颗红心、2倍速。",
+      "石台中央纹章左侧站着一名黑发蓝衣持刀角色，周围有蓝白光效。头顶显示绿色C、齿轮状徽记和兜帽图标，未显示姓名。",
+      "右侧卡萝候补卡左边有黄色加号，卡上为灰色D、翼形徽记、巫师帽图标和3颗金色星星。",
+      "右上金币0、缘分代币0。底部金币10、缘分代币10和缘分代币40三项均呈暗色。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-normal-deployed.png",
     "source_aliases": [
       ".cache/brawl-one-round-rewards-20261015/failures/tests.brawl.test_combat.RoundFlowTests.test_new_hero_and_imprint_upgrade_are_recorded_once_despite_repeated_frames/brawl-normal-deployed.png",
@@ -2228,14 +2358,16 @@
   {
     "id": "fixture_1106",
     "name": "brawl_prepare_round_one_single_unit_01.png",
-    "description_zh": "第1回合场上仅一名角色，人数1/4。",
+    "description_zh": "第1回合，场上1/4，唯一角色刻印D，右侧没有候补卡，金币10。",
     "visible_facts": [
-      "第1回合场上仅一名角色，人数1/4。"
+      "普通大乱斗第1回合，等级3，人数1/4。右上为3颗红心、2倍速。",
+      "石台中央纹章左侧站着一名穿浅色上衣、深色长裤的角色，头顶依次为灰色D、翼形徽记和弓形图标。",
+      "右侧信息图标下写着“无可显示的英雄。”，没有候补卡或黄色加号。",
+      "右上金币10、缘分代币0。底部费用依次为金币10、缘分代币10、缘分代币40，金币10一项较亮。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-field-glen.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_round_one_single_unit_01.png",
@@ -2247,14 +2379,16 @@
   {
     "id": "fixture_1107",
     "name": "brawl_prepare_round_one_two_units_01.png",
-    "description_zh": "第1回合等级2，人数2/3，有两名角色在场，右侧没有候补。",
+    "description_zh": "第1回合，等级2，场上2/3，两名角色均为刻印D。右侧没有候补卡，金币50。",
     "visible_facts": [
-      "第1回合等级2，人数2/3，有两名角色在场，右侧没有候补。"
+      "普通大乱斗第1回合，左下显示等级2、人数2/3，等级左侧可见方框向上箭头图标。",
+      "左边角色红发、蓝衣、白色长袜，持圆头法杖，头顶为D、翼形徽记和巫师帽。右边角色金发、深紫色装束，武器斜向左下，头顶为D、翼形徽记和斜向飞行物图标。两人头顶均未显示姓名。",
+      "右侧写着“无可显示的英雄。”。右上有3颗红心、2倍速，金币50、缘分代币0。",
+      "左侧协同计数依次为2/4、2/6、2/4、1/6、1/6、1/6、1/4。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/global_cn/brawl-resume-preparation.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_round_one_two_units_01.png"
@@ -2264,14 +2398,16 @@
   {
     "id": "fixture_1108",
     "name": "brawl_prepare_round_three_four_deployed_01.png",
-    "description_zh": "第3回合显示4/5，右侧没有候补卡。",
+    "description_zh": "第3回合，等级4，场上4/5，四人集中站位。右侧没有候补卡，金币5。",
     "visible_facts": [
-      "第3回合显示4/5，右侧没有候补卡。"
+      "普通大乱斗第3回合，等级4，人数4/5。右上有2颗红心、1颗灰心，显示2倍速。",
+      "场上左上侧浅色上衣角色刻印C，右上侧浅发深袍持杖角色刻印C，右下侧宽檐帽持刀角色刻印B，左下侧持方头锤角色刻印C。场上未显示姓名。",
+      "右侧写着“无可显示的英雄。”。右上金币5、缘分代币0。",
+      "左侧协同计数依次为2/4、2/6、2/6、2/4、2/6、1/4、1/4、1/6、1/4。前五项图标分别呈双人、盾、弓、巫师帽、兜帽形状。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-field-four.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_round_three_four_deployed_01.png"
@@ -2280,15 +2416,17 @@
   },
   {
     "id": "fixture_1110",
-    "name": "brawl_prepare_round_twenty_transfer_available_01.png",
-    "description_zh": "第20回合显示10/10，右上金币44，右下可见传送英雄入口。",
+    "name": "brawl_prepare_round_twenty_last_rider_krau_01.png",
+    "description_zh": "第20回合，等级已满，场上10/10。右侧高亮最后的骑士克劳乌，金币44、缘分代币37。",
     "visible_facts": [
-      "第20回合显示10/10，右上金币44，右下可见传送英雄入口。"
+      "普通大乱斗第20回合，左下显示最高等级、人数10/10。右上有3颗红心，显示2倍速。",
+      "场上十人中，左上蓝白裙角色和中右红发角色头顶为A。两人头顶为B，四人为C，两人为短横线。右下方的粉发角色持粉色大锤。",
+      "右侧候补卡显示“最后的骑士克劳乌”、金发头像、蓝色B、齿轮状徽记、盾牌和紫色星星，卡片左边有黄色加号。",
+      "右上金币44、缘分代币37。底部金币10和缘分代币10两项较亮，缘分代币40一项较暗。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-prepare-transfer-return.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_round_twenty_transfer_available_01.png"
@@ -2298,16 +2436,16 @@
   {
     "id": "fixture_1111",
     "name": "brawl_prepare_round_two_last_piece_karin_01.png",
-    "description_zh": "第2回合场上一人，候补栏高亮最后的碎片卡琳。",
+    "description_zh": "第2回合，场上1/4。右侧三张候补卡均显示刻印C，最上层高亮最后的碎片卡琳，金币70。",
     "visible_facts": [
-      "第2回合场上一人，候补栏高亮最后的碎片卡琳。",
-      "刻印C，下面一张候补卡为萝季。",
-      "金币70，缘分币0。"
+      "普通大乱斗第2回合，等级3，人数1/4。右上为1颗红心、2颗灰心，显示2倍速，金币70、缘分代币0。",
+      "石台中央纹章左下方站着一名红发持圆头法杖的角色，头顶为灰色D、翼形徽记和巫师帽。",
+      "右侧最上层写着“最后的碎片卡琳”，卡片左侧有黄色加号。黑发头像旁为绿色C、齿轮状徽记、兜帽和紫色星星。",
+      "中层萝季卡的姓名上半部被上层卡遮挡，可见浅色头发头像、绿色C、斜向武器图标、盾牌和金色星星。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-normal-after-loss.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_round_two_one_unit_01.png"
@@ -2317,16 +2455,16 @@
   {
     "id": "fixture_1112",
     "name": "brawl_prepare_round_two_achates_01.png",
-    "description_zh": "第2回合候补栏高亮未知可能性雅卡泰丝。",
+    "description_zh": "大乱斗（一般）第2回合，右侧候补栏高亮未知可能性雅卡泰丝，场上有一名角色。",
     "visible_facts": [
-      "第2回合候补栏高亮未知可能性雅卡泰丝。",
-      "刻印C，上方可见萝季。",
-      "金币55，缘分币0。"
+      "右侧高亮卡显示未知可能性雅卡泰丝、绿色刻印C、两个白色图标和四颗紫星，卡片左边有黄色加号。",
+      "高亮卡上方可见萝季，更上方的暗色卡可读到“最后的碎片卡琳”。",
+      "场地中央偏右站着一名红发持杖角色，头顶是刻印D和两个白色图标。",
+      "右上为两颗红心、一颗灰心和二倍速标记，金币55，缘分代币0。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-normal-round2.png",
     "source_aliases": [
       ".cache/brawl-one-round-rewards-20261015/failures/tests.brawl.test_combat.RoundFlowTests.test_new_hero_and_imprint_upgrade_are_recorded_once_despite_repeated_frames/brawl-normal-round2.png",
@@ -2340,14 +2478,16 @@
   {
     "id": "fixture_1113",
     "name": "brawl_prepare_token_summon_available_01.png",
-    "description_zh": "第21回合人数10/10，底部标价40的召唤按钮亮起。",
+    "description_zh": "大乱斗（一般）第21回合，场上人数10/10，标价40枚缘分代币的召唤按钮亮起，右侧高亮利纳柯。",
     "visible_facts": [
-      "第21回合人数10/10，底部标价40的召唤按钮亮起。"
+      "顶部显示第21回合，右上有三颗红心和二倍速标记，金币90，缘分代币54。",
+      "底部显示等级已满、人数10/10。三个按钮从左到右标价为金币10、缘分代币10、缘分代币40，分别呈铜色、银色和金色。",
+      "右侧蓝色卡写着“利纳柯”，有蓝色刻印B、两个白色图标和五颗金星，左边有黄色加号。下方部分被遮住的卡片可见紫色刻印A和紫星。",
+      "场上角色集中在中央及右侧，头顶可见红色刻印S、蓝色刻印B和绿色刻印C。靠下的一名角色脚边有紫光。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-synergy-summon-before.png",
     "source_aliases": [
       ".cache/brawl-overflow-full-20261018/failures/tests.brawl.test_summon.SynergySummonReplayTests.test_lower_then_upper_draws_verify_exact_debits_and_each_result/brawl-synergy-summon-before.png",
@@ -2360,14 +2500,16 @@
   {
     "id": "fixture_1114",
     "name": "brawl_prepare_token_tooltip_01.png",
-    "description_zh": "第16回合，右上展开带彩色圆形图标的缘分币说明。",
+    "description_zh": "大乱斗（一般）第16回合，右上展开缘分代币说明，显示目前持有0个。",
     "visible_facts": [
-      "第16回合，右上展开带彩色圆形图标的缘分币说明。"
+      "说明框左上是蓝金色圆形星纹代币图标，右侧分两行写着“活动货币”和“缘分代币”。",
+      "说明原文为“许下重逢承诺的信物。可在大乱斗中与特别的缘分相遇。”底部以绿色显示“目前持有0个”。",
+      "顶部显示第16回合，右上有三颗红心、二倍速标记和代币余额0。金币数被说明框部分遮住。",
+      "场上有九名角色，头顶可见绿色刻印C和蓝色刻印B。右侧候补卡被说明框部分遮挡，下方卡片仍可见蓝色刻印B、盾牌图标和金星。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-token-tooltip.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_token_tooltip_01.png",
@@ -2378,14 +2520,16 @@
   {
     "id": "fixture_1115",
     "name": "brawl_rank_up_fifteen_01.png",
-    "description_zh": "深色弹窗中央发光数字为15，上方显示排名提升。",
+    "description_zh": "深色遮罩中央显示Rank UP（等级提升）和发光数字15，下方蓝色晶体图标的数量为6。",
     "visible_facts": [
-      "深色弹窗中央发光数字为15，上方显示排名提升。"
+      "中央上方为白字Rank UP（等级提升），正中青色六边形徽章内显示白色数字15。",
+      "徽章下方有一个蓝边方形物品图标，图案为带环绕线条的蓝色晶体，数量为6。",
+      "底部中央写着“轻触后继续”，其下有向下箭头。",
+      "背景压暗并模糊，可见一排角色头像，左下角有黑色矩形。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-rank-up15.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_rank_up_fifteen_01.png",
@@ -2396,14 +2540,16 @@
   {
     "id": "fixture_1116",
     "name": "brawl_rank_up_sixteen_01.png",
-    "description_zh": "深色弹窗中央发光数字为16，上方显示排名提升。",
+    "description_zh": "深色遮罩中央显示Rank UP（等级提升）和发光数字16，下方蓝色晶体图标的数量为6。",
     "visible_facts": [
-      "深色弹窗中央发光数字为16，上方显示排名提升。"
+      "中央上方为白字Rank UP（等级提升），正中青色六边形徽章内显示白色数字16。",
+      "徽章下方有一个蓝边方形物品图标，图案为带环绕线条的蓝色晶体，数量为6。",
+      "底部中央写着“轻触后继续”，其下有向下箭头。",
+      "背景压暗并模糊，可见一排角色头像，左下角有黑色矩形。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-rank-up16.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_rank_up_sixteen_01.png"
@@ -2413,16 +2559,16 @@
   {
     "id": "fixture_1117",
     "name": "brawl_relic_earth_hp_bonus_currency_visible_01.png",
-    "description_zh": "大地遗物页选中白色爱心节点，顶栏货币数可见。",
+    "description_zh": "大地遗物页以青框标出中排第一个爱心节点，右侧显示所有英雄生命值提升10%，顶部资源数可见。",
     "visible_facts": [
-      "大地遗物页选中白色爱心节点，顶栏货币数可见。",
-      "右侧已激活的效果为所有英雄生命值提升10%。",
-      "顶部可见资源数字236,802,509。"
+      "左上标题为“遗物”。左栏依次为大地遗物、天空遗物、星辰遗物、和谐遗物、试炼遗物，第一项有青色边框。",
+      "中央绿色遗物卡向右分出三排节点，上排是剑，中排是爱心，下排是盾。每排三个节点，最右侧还有一个暗色交叉双剑节点。",
+      "中排第一个白色爱心有青色边框，与绿色遗物卡之间的连线也是青色。",
+      "右侧“已激活的效果”下只有一项，白色爱心旁写着“所有英雄生命值提升10%”。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/global_cn/brawl-relic-earth-missed-tab.png",
     "source_aliases": [
       ".cache/brawl-relic-retry-20261028/before/failures/tests.brawl.test_relics.RelicFlowTests.test_reported_earth_page_retries_harmony_only_after_same_action_interval/brawl-relic-earth-missed-tab.png",
@@ -2433,16 +2579,16 @@
   {
     "id": "fixture_1118",
     "name": "brawl_relic_earth_hp_bonus_top_bar_masked_01.png",
-    "description_zh": "大地遗物页选中白色爱心节点，右上资源栏被黑色矩形遮挡。",
+    "description_zh": "大地遗物页以青框标出中排第一个爱心节点，顶部资源区域被黑色矩形遮挡。",
     "visible_facts": [
-      "大地遗物页选中白色爱心节点，右上资源栏被黑色矩形遮挡。",
-      "中间有剑、爱心和盾三个分支。",
-      "右侧显示所有英雄生命值提升10%。"
+      "左栏依次为大地遗物、天空遗物、星辰遗物、和谐遗物、试炼遗物，大地遗物有青色边框。",
+      "中央绿色遗物卡向右分出三排节点，自上而下为剑、爱心和盾。每排三个节点，最右侧还有一个暗色交叉双剑节点。",
+      "中排第一个白色爱心有青色边框，与绿色遗物卡之间的连线也是青色。",
+      "右侧“已激活的效果”下只有一项，白色爱心旁写着“所有英雄生命值提升10%”。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/global_cn/brawl-relic-earth.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_relic_earth_selected_02.png",
@@ -2453,14 +2599,16 @@
   {
     "id": "fixture_1119",
     "name": "brawl_relic_harmony_selected_01.png",
-    "description_zh": "左侧和谐遗物高亮，中央有青色连线和六个职业图标节点。",
+    "description_zh": "左栏第四项和谐遗物高亮，中央六个职业节点分为三排，右侧列出六项协同计数各加1的效果。",
     "visible_facts": [
-      "左侧和谐遗物高亮，中央有青色连线和六个职业图标节点。"
+      "左上标题为“遗物”。左栏依次为大地遗物、天空遗物、星辰遗物、和谐遗物、试炼遗物，和谐遗物有青色边框。",
+      "中央绿色遗物卡带有握手图案，三条青色分支各连接两个青框六边形节点。",
+      "上排从左到右对应骑士、精灵师，中排对应射手、盗贼，下排对应魔导士、战士。可辨认的图案包括盾牌、弓箭、兜帽和法师帽。",
+      "右侧“已激活的效果”依次列出“骑士协同计数+1”“精灵师协同计数+1”“射手协同计数+1”“盗贼协同计数+1”“魔导士协同计数+1”“战士协同计数+1”。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/global_cn/brawl-relic-harmony.png",
     "source_aliases": [
       ".cache/brawl-relic-retry-20261028/before/failures/tests.brawl.test_relics.RelicFlowTests.test_reported_earth_page_retries_harmony_only_after_same_action_interval/brawl-relic-harmony.png",
@@ -2472,14 +2620,16 @@
   {
     "id": "fixture_1120",
     "name": "brawl_relic_sky_selected_01.png",
-    "description_zh": "天空遗物高亮，中央有多列节点，右侧列出多项效果。",
+    "description_zh": "天空遗物高亮，中央的青色卷纹卡牌向右分出三排节点，右侧列出八条已激活效果。",
     "visible_facts": [
-      "天空遗物高亮，中央有多列节点，右侧列出多项效果。"
+      "左上有返回箭头、“遗物”和问号。左栏从上到下为大地遗物、天空遗物、星辰遗物、和谐遗物、试炼遗物，第二项高亮。",
+      "中央三排节点由线相连。前两列边框明亮，第三列较暗。上排可见升级、硬币及心形图标，中排为头盔状图标，下排为硬币图标。",
+      "右栏标题为“已激活的效果”。大乱斗开始时额外获得20枚大乱斗硬币，大乱斗开始时等级+1。",
+      "达到第20轮时随机获得1名5★月光英雄，轮次胜利时额外获得10枚大乱斗硬币。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/global_cn/brawl-relic-sky.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_relic_sky_selected_01.png"
@@ -2489,14 +2639,16 @@
   {
     "id": "fixture_1121",
     "name": "brawl_relic_stars_selected_01.png",
-    "description_zh": "星辰遗物所在的第三个标签高亮，中间为剑、心形和盾形节点。",
+    "description_zh": "左侧第三项星辰遗物高亮，中央三排节点均按剑、心、盾排列，右侧没有已激活的效果。",
     "visible_facts": [
-      "星辰遗物所在的第三个标签高亮，中间为剑、心形和盾形节点。"
+      "左上有返回箭头、“遗物”和问号。左栏从上到下为大地遗物、天空遗物、星辰遗物、和谐遗物、试炼遗物。",
+      "第三项“星辰遗物”带青色边框，标签和中央起点卡牌上都有金色星形图案。",
+      "中央卡牌向右分出三条深色连线，每排由左到右各有一个剑形、心形和盾形六边形节点。前两列图标为白色，盾形图标为灰色。",
+      "右栏标题为“已激活的效果”，下方有信息图标和“无已激活的效果。”"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/global_cn/brawl-relic-stars.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_relic_stars_selected_01.png",
@@ -2507,14 +2659,16 @@
   {
     "id": "fixture_1122",
     "name": "brawl_relic_trials_selected_01.png",
-    "description_zh": "左侧末项遗物标签高亮，中间一排三个节点由青线连接。",
+    "description_zh": "左侧末项试炼遗物高亮，中央卡牌右侧横排四个节点，右栏列出四条每场游戏仅触发一次的效果。",
     "visible_facts": [
-      "左侧末项遗物标签高亮，中间一排三个节点由青线连接。"
+      "左上有返回箭头、“遗物”和问号。左栏依次为大地遗物、天空遗物、星辰遗物、和谐遗物、试炼遗物，第五项带青色边框。",
+      "中央起点为橙色图案卡牌。右侧四个头盔状节点沿水平线排列，前两个明亮，第三个较暗，第四个最暗。第二、第四个图标右下带小圆形标记。",
+      "右栏标题为“已激活的效果”。前两条均写轮次落败时随机获得英雄，分别为1名4★圣约英雄和1名4★月光英雄。",
+      "第三条为生命剩余1点时随机获得1名5★圣约英雄。第四条为传送5★月光英雄时随机获得1名5★月光英雄。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/global_cn/brawl-relic-trials.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_relic_trials_selected_01.png"
@@ -2524,14 +2678,16 @@
   {
     "id": "fixture_1123",
     "name": "brawl_summon_probability_tables_01.png",
-    "description_zh": "棋盘上同时展开一般召唤与缘分召唤概率表，可见当前与下一等级。",
+    "description_zh": "第17回合棋盘上展开两张几率表，左表对照一般召唤当前8级与下一最高等级，右表分别列出上级和下级缘分召唤。",
     "visible_facts": [
-      "棋盘上同时展开一般召唤与缘分召唤概率表，可见当前与下一等级。"
+      "左上为“大乱斗（一般）”，顶部为第17回合。右上有三颗红心、二倍速、对话、暂停及信息图标，金币156、蓝色货币0。",
+      "“一般召唤几率”表从上到下为3★英雄、4★圣约英雄、4★月光英雄、5★圣约英雄、5★月光英雄。",
+      "按上述顺序，当前8级的几率为10%、20%、33%、25%、12%。下一最高等级为5%、10%、25%、40%、20%。两列之间有向右箭头。",
+      "“缘分召唤几率”表中，上级缘分召唤为5★圣约英雄70%、5★月光英雄30%。下级缘分召唤为4★圣约英雄60%、4★月光英雄40%。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-probabilities.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_summon_probability_tables_01.png",
@@ -2542,14 +2698,16 @@
   {
     "id": "fixture_1124",
     "name": "brawl_transfer_currency_banner_01.png",
-    "description_zh": "棋盘上方有收益横幅，两类货币分别标有加11和加9。",
+    "description_zh": "第21回合棋盘上方显示两种货币的加值横幅，右侧蓝色候补卡突出显示实验体赛兹。",
     "visible_facts": [
-      "棋盘上方有收益横幅，两类货币分别标有加11和加9。"
+      "左上为“大乱斗（一般）”，顶部为第21回合。右上有三颗红心、二倍速、对话和暂停图标，金币48、蓝色货币9。",
+      "棋盘上方黑色横幅中，左边金币标+11，右边蓝色星纹货币标+9。左侧没有展开传送栏。",
+      "右侧候补卡可辨认出利纳柯、最后的骑士克劳乌、实验体赛兹、指挥型莱伊卡和战斗型玛雅。最前方的实验体赛兹卡显示B（刻印）、两个白色图标和五颗紫星，左侧有黄色加号。",
+      "战斗型玛雅卡显示A（刻印）、人形与盾形图标及四颗紫星。指挥型莱伊卡卡显示横杠、人形与弓形图标及五颗金星。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-multi-transmit-proceeds.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_transfer_currency_banner_01.png"
@@ -2559,14 +2717,16 @@
   {
     "id": "fixture_1125",
     "name": "brawl_transfer_empty_list_01.png",
-    "description_zh": "左侧传送栏为空，下方两项收益均为0，右侧仍有候补。",
+    "description_zh": "第21回合左侧传送栏为空，两项收益均为0。棋盘角色脚下显示格子，右侧候补中突出显示卡琳。",
     "visible_facts": [
-      "左侧传送栏为空，下方两项收益均为0，右侧仍有候补。"
+      "左上为“大乱斗（一般）”，顶部为第21回合。右上有三颗红心、二倍速、对话和暂停图标，金币37、蓝色货币0。",
+      "左侧深色栏内有信息图标和“尚未选择英雄。”，没有英雄头像。栏底金币和蓝色货币均为0，下方为灰色“传送英雄”和叉号。",
+      "右侧候补卡由上到下可见玫勒赛德丝、西风处刑者修里、卡琳、利纳柯、最后的骑士克劳乌、实验体赛兹、指挥型莱伊卡，部分卡片相互遮挡。",
+      "卡琳位于最前方的蓝色卡片，显示C（刻印）、两个白色图标和四颗金星，左侧有黄色加号。利纳柯显示B（刻印）和五颗金星。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-multi-transmit-empty.png",
     "source_aliases": [
       ".cache/brawl-observation-20261025/target-20261026-21/failures/tests.brawl.test_multi_transmit.MultiTransmitReadingTests.test_static_transfer_names_reuse_text_but_selected_cards_and_positions_stay_current/brawl-multi-transmit-empty.png",
@@ -2577,14 +2737,16 @@
   {
     "id": "fixture_1126",
     "name": "brawl_transfer_gold_plus_two_01.png",
-    "description_zh": "第9回合棋盘上方显示金币加2横幅，右侧候补卡可见。",
+    "description_zh": "第9回合棋盘上方显示金币+2，右上金币为27，右侧蓝色候补卡突出显示萝里娜。",
     "visible_facts": [
-      "第9回合棋盘上方显示金币加2横幅，右侧候补卡可见。"
+      "左上为“大乱斗（一般）”，顶部为第9回合。右上有三颗红心、二倍速、对话和暂停图标，金币27、蓝色货币0。",
+      "棋盘上方黑色横幅仅有金币图标与+2。左侧为协同图标列表，没有展开传送栏。",
+      "左侧协同计数自上而下为3/6、2/4、2/4、2/6、2/4、2/6、2/4、1/4、1/4、1/4、1/6。",
+      "棋盘中央可见七名角色，旁边均有绿色C（刻印）及白色图标。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-transmit-return.png",
     "source_aliases": [
       ".cache/brawl-transmit-review-case-20261012/failures/tests.brawl.test_transmit.TransmitConfirmationTests.test_unread_return_balances_wait_but_never_allow_a_second_sale/brawl-transmit-return.png",
@@ -2595,14 +2757,16 @@
   {
     "id": "fixture_1127",
     "name": "brawl_transfer_no_hero_selected_01.png",
-    "description_zh": "第9回合，传送栏未放入头像，底部两类收益均为0。",
+    "description_zh": "第9回合左侧传送栏显示尚未选择英雄，两项收益均为0。右上金币为25，右侧突出显示缪斯黎玛。",
     "visible_facts": [
-      "第9回合，传送栏未放入头像，底部两类收益均为0。"
+      "左上为“大乱斗（一般）”，顶部为第9回合。右上有三颗红心、二倍速、对话和暂停图标，金币25、蓝色货币0。",
+      "左侧深色栏内有信息图标和“尚未选择英雄。”，没有英雄头像。栏底金币与蓝色货币均为0，下方为灰色“传送英雄”和叉号。",
+      "棋盘上可见七名角色，脚下有青色六边形格，角色旁均有绿色C（刻印）和白色图标。棋盘上方没有金币横幅。",
+      "右侧后方卡写“萝里娜”，前方蓝色卡写“缪斯黎玛”。缪斯黎玛的刻印位置显示横杠，其右为麦克风形、弓形图标和三颗金星。卡片左侧有黄色加号。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-transmit.png",
     "source_aliases": [
       ".cache/brawl-roster-suite-20261012/failures/tests.brawl.test_bench.BenchRecognitionTests.test_occluded_and_bottom_clipped_rows_are_not_complete_entries/brawl-transmit.png",
@@ -2615,14 +2779,16 @@
   {
     "id": "fixture_1128",
     "name": "brawl_transfer_one_portrait_01.png",
-    "description_zh": "传送栏上方只有一枚头像，下方显示两项收益。",
+    "description_zh": "第21回合，左侧传送栏只有一枚头像，收益为金币3、蓝色圆币2。右侧高亮利纳柯。",
     "visible_facts": [
-      "传送栏上方只有一枚头像，下方显示两项收益。"
+      "左上角写着“大乱斗（一般）”，顶部中央为第21回合。右上有三颗红心、两倍速标记、对话和暂停图标，金币为37，蓝色圆币为0。",
+      "左栏顶部只有一枚圆形头像。角色戴帽、深色头发、单眼眨起，头像带绿色C刻印和金色星标，旁边没有姓名文字。",
+      "左栏底部依次显示金币图标和3、蓝色圆币图标和2，下方为“传送英雄”按钮和叉号。",
+      "右侧蓝色高亮卡写着“利纳柯”，带蓝色B刻印、两个白色图标和金色星标。上方可读到“玫勒赛德丝”“西风处刑者修里”，下方可见最后的骑士克劳乌、实验体赛兹、指挥型莱伊卡、战斗型玛雅的卡片，部分文字被高亮卡遮住。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-multi-transmit-one.png",
     "source_aliases": [
       ".cache/brawl-observation-20261025/target-20261026-21/failures/tests.brawl.test_multi_transmit.MultiTransmitReadingTests.test_static_transfer_names_reuse_text_but_selected_cards_and_positions_stay_current/brawl-multi-transmit-one.png",
@@ -2633,14 +2799,16 @@
   {
     "id": "fixture_1129",
     "name": "brawl_transfer_single_selected_01.png",
-    "description_zh": "第9回合，传送栏中已有一枚头像，底部金币收益为2。",
+    "description_zh": "第9回合，左侧传送栏只有一枚棕发头像，收益为金币2、蓝色圆币0，右侧高亮萝里娜。",
     "visible_facts": [
-      "第9回合，传送栏中已有一枚头像，底部金币收益为2。"
+      "左上写着“大乱斗（一般）”，顶部中央为第9回合。右上有三颗红心、两倍速标记、对话和暂停图标，金币为25，蓝色圆币为0。",
+      "左栏顶部只有一枚棕发、蓝眼角色头像，左上标有横杠，下缘是金色星标。栏底金币为2，蓝色圆币为0，下方有“传送英雄”按钮和叉号。",
+      "中央七名角色站在浅蓝色六边形格上，头顶均可见绿色C刻印。底部显示等级6、7/7。",
+      "右侧上方卡片写着“玫拉妮”，蓝色高亮卡写着“萝里娜”，带D刻印、两个白色图标和三颗金星。黄色加号位于高亮卡左边。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-transmit-selected.png",
     "source_aliases": [
       ".cache/brawl-transmit-review-case-20261012/failures/tests.brawl.test_transmit.TransmitConfirmationTests.test_unread_return_balances_wait_but_never_allow_a_second_sale/brawl-transmit-selected.png",
@@ -2653,14 +2821,16 @@
   {
     "id": "fixture_1130",
     "name": "brawl_transfer_three_portraits_01.png",
-    "description_zh": "传送栏上方排列三枚头像，两类收益为11和9。",
+    "description_zh": "第21回合，左侧传送栏横排三枚C刻印头像，收益为金币11、蓝色圆币9，右侧高亮实验体赛兹。",
     "visible_facts": [
-      "传送栏上方排列三枚头像，两类收益为11和9。"
+      "左上写着“大乱斗（一般）”，顶部中央为第21回合。右上有三颗红心、两倍速标记、对话和暂停图标，金币为37，蓝色圆币为0。",
+      "左栏头像从左到右分别是戴帽眨眼的深发角色、戴蓝框眼镜的浅发角色、淡紫发角色。三枚头像左上均为绿色C，下缘星标颜色依次为金、紫、金。",
+      "第二、三枚头像分别与附件中署名“西风处刑者修里”“玫勒赛德丝”的卡面相符。左栏本身没有姓名文字。",
+      "左栏底部金币为11，蓝色圆币为9，下方有“传送英雄”按钮和叉号。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-multi-transmit-three.png",
     "source_aliases": [
       ".cache/brawl-overflow-full-20261018/failures/tests.brawl.test_multi_transmit.AutoTransferReplayTests.test_discontinuous_gift_chain_never_closes_the_second_result/brawl-multi-transmit-three.png",
@@ -2675,14 +2845,16 @@
   {
     "id": "fixture_1131",
     "name": "brawl_transfer_two_portraits_01.png",
-    "description_zh": "传送栏上方排列两枚头像，两类收益为8和7。",
+    "description_zh": "第21回合，左侧传送栏横排两枚C刻印头像，收益为金币8、蓝色圆币7，右侧高亮最后的骑士克劳乌。",
     "visible_facts": [
-      "传送栏上方排列两枚头像，两类收益为8和7。"
+      "左上写着“大乱斗（一般）”，顶部中央为第21回合。右上有三颗红心、两倍速标记、对话和暂停图标，金币为37，蓝色圆币为0。",
+      "左栏第一枚是戴帽眨眼的深发头像，带金色星标。第二枚是戴蓝框眼镜的浅发头像，带紫色星标，与附件中西风处刑者修里的卡面相符。两枚头像左上均标绿色C，右侧没有第三枚头像。",
+      "左栏底部金币为8，蓝色圆币为7，下方有“传送英雄”按钮和叉号。",
+      "右侧蓝色高亮卡写着“最后的骑士克劳乌”，带紫色A刻印、齿轮形图标、盾牌图标和紫色星标。上方可见玫勒赛德丝、利纳柯，下方可见实验体赛兹、指挥型莱伊卡、战斗型玛雅。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-multi-transmit-two.png",
     "source_aliases": [
       ".cache/brawl-observation-20261025/target-20261026-21/failures/tests.brawl.test_multi_transmit.MultiTransmitReadingTests.test_static_transfer_names_reuse_text_but_selected_cards_and_positions_stay_current/brawl-multi-transmit-two.png",
@@ -2693,15 +2865,17 @@
   },
   {
     "id": "fixture_1132",
-    "name": "brawl_upgrade_four_to_five_01.png",
-    "description_zh": "第8回合的升级弹窗显示从等级4升至5，按钮标价100。",
+    "name": "brawl_upgrade_four_to_five_round_eight_01.png",
+    "description_zh": "第8回合的升级确认框列出等级4至5、可配置英雄5至6人的对照，升级标价100金币，当前金币205。",
     "visible_facts": [
-      "第8回合的升级弹窗显示从等级4升至5，按钮标价100。"
+      "背景左上写着“大乱斗（一般）”，顶部中央为第8回合。右上有三颗红心、两倍速标记、对话和暂停图标，金币为205，蓝色圆币为0。",
+      "中央深蓝色弹窗标题为“升级”，正文为“是否进行升级？升级后可配置英雄人数及一般召唤几率将增加。”",
+      "中部左侧是等级4、可配置英雄人数5，中间有向右箭头，右侧以金色标出等级5、可配置英雄人数6。",
+      "底部左侧是棕色“取消”按钮，右侧绿色按钮从左至右显示金币图标、100和“升级”。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-upgrade-dialog.png",
     "source_aliases": [
       ".cache/brawl-upgrade-real-case-20261013/failures/tests.brawl.test_upgrade.UpgradeReplayTests.test_real_sequence_confirms_level_capacity_and_exact_debit_once/brawl-upgrade-dialog.png",
@@ -2711,15 +2885,17 @@
   },
   {
     "id": "fixture_1133",
-    "name": "brawl_upgrade_four_to_five_02.png",
-    "description_zh": "第7回合的升级弹窗显示从等级4升至5，下方是取消与升级按钮。",
+    "name": "brawl_upgrade_four_to_five_round_seven_01.png",
+    "description_zh": "第7回合的升级确认框列出等级4至5、可配置英雄5至6人的对照，下方是“取消”和标价100金币的“升级”。",
     "visible_facts": [
-      "第7回合的升级弹窗显示从等级4升至5，下方是取消与升级按钮。"
+      "背景左上写着“大乱斗（一般）”，顶部中央为第7回合。右上有三颗红心、两倍速标记、对话和暂停图标，金币为145，蓝色圆币为0。",
+      "中央弹窗标题为“升级”，正文为“是否进行升级？升级后可配置英雄人数及一般召唤几率将增加。”",
+      "中部左侧是等级4、可配置英雄人数5，右侧是等级5、可配置英雄人数6，两侧以向右箭头分隔。",
+      "底部左侧为棕色“取消”按钮，右侧为绿色“升级”按钮，按钮内有金币图标和数字100。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-upgrade.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_upgrade_four_to_five_02.png",
@@ -2731,14 +2907,16 @@
   {
     "id": "fixture_1134",
     "name": "brawl_victory_rank15_full_roster_01.png",
-    "description_zh": "金色结算徽章下是一排满级阵容头像，底部排名15。",
+    "description_zh": "金色胜利徽章下横排十枚英雄头像，阵容上方标有满级，底部显示Rank.15（级别15）和进度480/700。",
     "visible_facts": [
-      "金色结算徽章下是一排满级阵容头像，底部排名15。"
+      "中央上方是发光的金色圆形剑纹徽章，下方原文为“您赢得了所有比赛的胜利，成为了本次游戏的优胜者！”",
+      "十枚头像上方统一标有“Lv.MAX”（满级）。从左至右的刻印是SSS、SSS、SSS、SSS、SS、SS、S、A、A、B。",
+      "从左至右，第1、5、8、9枚头像为紫色星标，其余为金色星标。每枚头像下方各有两个白色图标，第1枚为齿轮形和盾牌，第6枚为双圆人形和弓形。",
+      "第1枚金发头像与最后的骑士克劳乌卡面相符，第6枚浅紫发、带绿色发饰的头像与指挥型莱伊卡卡面相符。阵容栏没有逐人姓名，背景右侧另有署名“赛娜”的卡片。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-normal-victory15.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_victory_rank15_full_roster_01.png",
@@ -2749,14 +2927,16 @@
   {
     "id": "fixture_1135",
     "name": "brawl_victory_rank16_full_roster_01.png",
-    "description_zh": "金色结算徽章下排列英雄头像，底部排名16。",
+    "description_zh": "金色胜利徽章下横排十枚英雄头像，阵容上方标有满级，底部显示Rank.16（级别16）和进度360/750。",
     "visible_facts": [
-      "金色结算徽章下排列英雄头像，底部排名16。"
+      "中央上方是发光的金色圆形剑纹徽章，下方原文为“您赢得了所有比赛的胜利，成为了本次游戏的优胜者！”",
+      "十枚头像上方统一标有“Lv.MAX”（满级）。从左至右的刻印是SS、S、S、S、A、A、A、A、B、C。",
+      "从左至右，第1、2、5、8、9、10枚头像为紫色星标，第3、4、6、7枚为金色星标。每枚头像下方各有两个白色图标，第9枚为双圆人形和盾牌，第10枚为双圆人形和巫师帽形。",
+      "第1枚浅蓝发头像与实验体赛兹卡面相符，第4枚与指挥型莱伊卡卡面相符，第9枚与战斗型玛雅卡面相符。阵容栏没有逐人姓名，背景右侧另可读到“赛娜”“利纳柯”“赛兹”。"
     ],
     "uncertain": [],
-    "confidence": "仅限画面中可见的状态。",
-    "review_status": "needs_revision",
-    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "confidence": "已逐张对照原图，仅记录画面可见内容。",
+    "review_status": "reviewed",
     "image": "tests/fixtures/brawl/brawl-normal-victory16.png",
     "source_aliases": [
       "experiments/fixture_naming/大乱斗/逐图复核/brawl_victory_rank16_full_roster_01.png"
