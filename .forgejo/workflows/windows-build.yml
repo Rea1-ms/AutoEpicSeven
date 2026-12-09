@@ -1,0 +1,51 @@
+name: Windows 便携版构建
+on:
+  push:
+    branches: [porting-to-alasio]
+  workflow_dispatch:
+
+jobs:
+  package:
+    if: ${{ !forgejo.event.deleted }}
+    runs-on: windows-build
+    steps:
+      - name: 检出触发构建的游戏提交
+        uses: https://data.forgejo.org/actions/checkout@v4
+        with:
+          ref: ${{ forgejo.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: 在 Windows 构建机组装便携版
+        shell: sh
+        env:
+          EXPECTED_COMMIT: ${{ forgejo.sha }}
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = "$EXPECTED_COMMIT"
+          job="C:/Build/AutoEpicSeven/$(node -p 'require("node:crypto").randomUUID()')"
+          snapshot="$(mktemp -d)"
+
+          # 组装脚本会读取游戏提交。只传该提交的 Git 对象和浅克隆边界。
+          git init --quiet --bare "$snapshot"
+          git -C "$snapshot" fetch --quiet --depth=1 --no-tags "$PWD" "$EXPECTED_COMMIT"
+          test "$(git -C "$snapshot" rev-parse FETCH_HEAD)" = "$EXPECTED_COMMIT"
+          set -- objects
+          if [ -f "$snapshot/shallow" ]; then set -- "$@" shallow; fi
+          tar -czf "$snapshot/game.tar.gz" -C "$snapshot" "$@"
+
+          ssh -T windows-build git init --quiet "$job/game"
+          scp "$snapshot/game.tar.gz" "windows-build:$job/game.tar.gz"
+          ssh -T windows-build tar.exe -xzf "$job/game.tar.gz" -C "$job/game/.git"
+          ssh -T windows-build git -C "$job/game" checkout --quiet --detach "$EXPECTED_COMMIT"
+          ssh -T windows-build pwsh.exe -NoProfile -NonInteractive -File "$job/game/deploy/Windows/package_forgejo.ps1" -BuildRoot "$job" -ExpectedCommit "$EXPECTED_COMMIT"
+
+          mkdir -p forgejo-artifacts
+          scp "windows-build:$job/artifacts/AutoEpicSeven-Windows-x64.zip" forgejo-artifacts/
+
+      - name: 上传完整便携版
+        uses: https://data.forgejo.org/forgejo/upload-artifact@v3
+        with:
+          name: AutoEpicSeven-Windows-x64
+          path: forgejo-artifacts/AutoEpicSeven-Windows-x64.zip
+          if-no-files-found: error

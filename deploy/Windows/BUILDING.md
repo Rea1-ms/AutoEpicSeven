@@ -1,6 +1,30 @@
-# Windows 发行目录构建
+# Windows（视窗系统）便携版构建
 
-发行目录由四部分组成：当前仓库中已经提交的文件、完整的 64 位便携 CPython 3.10.x、Alasio 的实际前端，以及 Alasio 的桌面端外壳。原版打包结构使用 WinPython，本项目继续沿用这一类完整便携发行版，不使用 uv 管理的 Python 作为发行运行时。
+发行包包含游戏工程、完整的 64 位 CPython 3.10（便携运行时）以及 Alasio（自动化框架）的网页界面和桌面程序。
+
+## 从 Forgejo（代码托管平台）构建
+
+将包含工作流的游戏提交推送到 Forgejo 仓库的 `porting-to-alasio`（迁移分支）会自动构建。手动构建时，在仓库的 Actions（工作流）页打开「Windows 便携版构建」，选择迁移分支并运行。
+
+构建成功后，在本次运行的工件区域下载 `AutoEpicSeven-Windows-x64`（64 位便携版）。从中取出并完整解压 `AutoEpicSeven-Windows-x64.zip`（发行压缩包），进入 `AutoEpicSeven-<游戏提交号>` 目录，双击 `toolkit\WebApp\Alasio.exe`（桌面启动程序）。构建到上传工件为止，正式发布版本另行创建。
+
+工作流中的 `windows-build`（构建节点）通过同名 SSH（远程连接）别名，从 Linux（执行器系统）调用 Windows 构建机。每次运行在 `C:\Build\AutoEpicSeven\<运行标识>` 使用独立目录，并核对检出的游戏提交号与触发构建的提交号一致。上传成功后，这次构建的源码副本、依赖和展开目录仍保留在构建机上，确认工件可用后可手动清理。
+
+## 在本机打同一个包
+
+使用 64 位 Windows，在构建账户下准备 PowerShell 7.3 或以上（命令行）、Git（版本管理工具）、Node.js 24.15 或以上的 24.x 版本（前端运行环境）、npm（前端包管理器）、uv（依赖管理工具）和系统自带的 tar.exe（归档工具）。从已提交且受版本控制的文件没有改动的游戏仓库根目录运行：
+
+```powershell
+pwsh -File .\deploy\Windows\package_forgejo.ps1
+```
+
+默认输出为 `build\forgejo\<运行标识>\artifacts\AutoEpicSeven-Windows-x64.zip`。完成后日志会显示文件路径和 SHA-256（压缩包校验值）。每次运行都会使用新目录。
+
+脚本从 `python-build-standalone`（独立运行时发行项目）下载固定版本的 64 位 CPython 3.10.20，校验归档的 SHA-256 后解压。已有完整的 64 位便携 CPython 3.10 时，可以把 `AES_PORTABLE_PYTHON`（运行时目录环境变量）设为包含 `python.exe` 的目录；远程构建时设在 Windows 构建账户上。
+
+游戏使用本次提交，框架使用该提交的 `uv.lock`（依赖锁文件）中记录的版本。脚本自动获取框架源码，以同一提交构建网页、桌面端和后端。需要打入新的框架功能时，先将框架提交推送到 `aes`（框架迁移分支），再用依赖管理工具更新游戏锁文件，随游戏提交一起构建。最终采用的两个提交号都能在包内的 `release-manifest.json`（发行清单）中查到。
+
+以下分步命令用于分别构建网页、桌面端或复用已经生成的文件。
 
 ## 1. 构建实际前端
 
@@ -47,7 +71,7 @@ pwsh -File .\deploy\Windows\build_release.ps1 `
 
 默认输出为 `build/release/AutoEpicSeven-<提交号>`。同名输出已存在时脚本会停止，不会清理或覆盖旧产物；可通过 `-ReleaseName` 指定新名称。
 
-当前的 `config/deploy.yaml`、`config/aes.db` 和 `config/gui.db` 不会打包。两个部署模板会保留，首次运行可据此生成实际配置。
+游戏源码归档排除环境变量文件、`config/deploy.yaml`（实际部署配置），以及配置目录下各账号的数据库和数据库附属文件。两个部署模板会保留，首次运行可据此生成实际配置。
 
 `FrontendPath` 指向 Alasio 已构建的 `frontend/build`。组装时，网页复制到
 `toolkit/Lib/site-packages/alasio/deploy_data/frontend`，框架会生成同级资源清单
@@ -67,10 +91,7 @@ pwsh -File .\deploy\Windows\update_release.ps1 `
   -PackagePath D:\Downloads\AutoEpicSeven-new
 ```
 
-更新脚本只覆盖程序文件，不清理安装目录中仅由旧版本提供的文件。`config/deploy.yaml`、
-`config/aes.db` 和 `config/gui.db` 会被明确排除；更新前后还会核对它们的 SHA-256、
-Windows ACL 和文件属性，任一变化都会终止并报错。新发行目录如果意外包含这些用户数据，
-脚本会在复制前拒绝执行。
+更新脚本只覆盖程序文件，保留旧版本独有的文件、实际部署配置和配置目录下各账号的数据库及附属文件。复制前后会核对受保护文件的 SHA-256（文件摘要）、ACL（访问权限）和文件属性。新发行目录如果意外包含这些用户数据，脚本会在复制前报错。
 
 复制前还会读取 `release-manifest.json`，确认目录来自 AutoEpicSeven 的完整发行流程，校验两侧
 源码提交号，并核对便携 Python、uv、锁文件、实际前端、桌面端程序和 `app.asar` 的 SHA-256。
@@ -86,6 +107,8 @@ Windows ACL 和文件属性，任一变化都会终止并报错。新发行目�
 重复启动还可能占用配置中的端口，导致桌面端后端启动失败。
 
 ## 5. 当前验证记录
+
+2026-12-06 在本机用自动打包脚本验证了游戏 `b38d3e70`、框架 `0a9fa32d` 和 64 位便携运行时 3.10.20。随包后端能返回首页与脚本，便携运行时可导入文字识别库，包内有 8 个识别模型。压缩包内 15,869 个文件均通过完整性检查，未含实际部署配置、账号数据库或环境变量文件。这次验证范围是本地组装和工件，远程构建节点尚待首次运行。
 
 2026-09-13 已完成一次完整发行回归：
 
