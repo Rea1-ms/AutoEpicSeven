@@ -56,6 +56,7 @@ from tasks.login.assets.assets_login_maintenance import (
 from tasks.login.assets.assets_login_popup import (
     ACTIVITY_2026SUMMER,
     ADVERTISE_RHIANNALUCIELLA,
+    ADVERTISE_STATUE,
     LOGIN_NETWORK_ERROR_10001,
     LOGIN_NETWORK_ERROR_CONFIRM,
 )
@@ -192,6 +193,11 @@ class Login(UI):
         Returns:
             bool: If clicked
         """
+        if server_.is_cn_server(self.config.Emulator_PackageName) and self.appear_then_click(
+            ADVERTISE_STATUE, interval=2,
+        ):
+            return True
+
         # (cn-26.6.25)
         # Triggers upon initial login post-update.
         if self.match_template_luma(ADVERTISE_RHIANNALUCIELLA, interval=2):
