@@ -178,6 +178,17 @@ $protectedRelativePaths = @(
     "config\aes.db",
     "config\gui.db"
 )
+# Each named profile has its own database. Include SQLite sidecars so that
+# an interrupted run cannot ship or overwrite part of a user's transaction.
+foreach ($root in @($packageRoot, $installRoot)) {
+    $configPath = Join-Path $root "config"
+    if (Test-Path -LiteralPath $configPath -PathType Container) {
+        $protectedRelativePaths += @(Get-ChildItem -LiteralPath $configPath -Force -File |
+            Where-Object { $_.Name -match '\.db(?:-.*)?$' } |
+            ForEach-Object { "config\$($_.Name)" })
+    }
+}
+$protectedRelativePaths = @($protectedRelativePaths | Sort-Object -Unique)
 $protectedState = @{}
 foreach ($relativePath in $protectedRelativePaths) {
     $packageFile = Join-Path $packageRoot $relativePath
@@ -189,8 +200,9 @@ foreach ($relativePath in $protectedRelativePaths) {
 }
 
 Write-Host "Updating program files in $installRoot"
+$excludedFiles = @($protectedRelativePaths | ForEach-Object { Join-Path $packageRoot $_ })
 & robocopy.exe $packageRoot $installRoot /E /COPY:DAT /DCOPY:DAT /R:2 /W:1 /XJ `
-    /XF deploy.yaml aes.db gui.db /NFL /NDL /NJH /NJS /NP
+    /XF @excludedFiles /NFL /NDL /NJH /NJS /NP
 $robocopyExitCode = $LASTEXITCODE
 if ($robocopyExitCode -ge 8) {
     throw "Release update failed; robocopy exit code: $robocopyExitCode"

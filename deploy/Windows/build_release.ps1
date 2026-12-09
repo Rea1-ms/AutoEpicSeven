@@ -178,17 +178,25 @@ foreach ($newPath in @($releasePath, $sourceArchivePath, $requirementsPath)) {
 New-Item -ItemType Directory -Path $OutputRoot -Force | Out-Null
 
 Write-Host "Exporting tracked AutoEpicSeven files from $shortCommit"
-& git -C $projectRoot archive --format=zip "--output=$sourceArchivePath" HEAD
+$sourcePaths = @(
+    ".",
+    ":(exclude,icase,glob)**/.env",
+    ":(exclude,icase,glob)**/.env.*",
+    ":(exclude,icase)config/deploy.yaml",
+    ":(exclude,icase,glob)config/*.db",
+    ":(exclude,icase,glob)config/*.db-*"
+)
+& git -C $projectRoot archive --format=zip "--output=$sourceArchivePath" HEAD -- @sourcePaths
 if ($LASTEXITCODE -ne 0) {
     throw "git archive failed. Partial outputs were kept in: $OutputRoot"
 }
 Expand-Archive -LiteralPath $sourceArchivePath -DestinationPath $releasePath
 
-foreach ($privateRelativePath in @("config\deploy.yaml", "config\aes.db", "config\gui.db")) {
-    $privatePath = Join-Path $releasePath $privateRelativePath
-    if (Test-Path -LiteralPath $privatePath) {
-        throw "Private runtime data entered the release unexpectedly: $privateRelativePath"
-    }
+$privateFile = Get-ChildItem -LiteralPath (Join-Path $releasePath "config") -Force -File |
+    Where-Object { $_.Name -eq "deploy.yaml" -or $_.Name -match '\.db(?:-.*)?$' } |
+    Select-Object -First 1
+if ($privateFile) {
+    throw "Private runtime data entered the release unexpectedly: config/$($privateFile.Name)"
 }
 
 $toolkitPath = Join-Path $releasePath "toolkit"
