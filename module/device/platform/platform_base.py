@@ -158,7 +158,7 @@ class PlatformBase(Connection, EmulatorManagerBase):
         # Search by serial
         select = instances.select(**search_args)
         if select.count == 0:
-            logger.warning(f'No emulator instance with {search_args}, serial invalid')
+            logger.warning(f'No local emulator instance matched device serial {serial!r}')
             return None
         if select.count == 1:
             instance = select[0]

@@ -22,7 +22,6 @@ class AzurLaneAutoScript:
     stop_event: threading.Event = None
 
     def __init__(self, config_name='alas'):
-        logger.hr('Start', level=0)
         self.config_name = config_name
         # Skip first restart
         self.is_first_task = True

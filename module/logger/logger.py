@@ -139,10 +139,8 @@ WEB_THEME = Theme({
 logger_debug = False
 logger = logging.getLogger('alas')
 logger.setLevel(logging.DEBUG if logger_debug else logging.INFO)
-file_formatter = logging.Formatter(
+text_formatter = logging.Formatter(
     fmt='%(asctime)s.%(msecs)03d | %(levelname)s | %(message)s', datefmt='%Y-%m-%d %H:%M:%S')
-console_formatter = logging.Formatter(
-    fmt='%(asctime)s.%(msecs)03d │ %(message)s', datefmt='%Y-%m-%d %H:%M:%S')
 web_formatter = logging.Formatter(
     fmt='%(asctime)s.%(msecs)03d │ %(message)s', datefmt='%H:%M:%S')
 
@@ -157,11 +155,12 @@ stdout_console = console = Console()
 console_hdlr = RichHandler(
     show_path=False,
     show_time=False,
+    show_level=False,
     rich_tracebacks=True,
     tracebacks_show_locals=True,
     tracebacks_extra_lines=3,
 )
-console_hdlr.setFormatter(console_formatter)
+console_hdlr.setFormatter(text_formatter)
 logger.addHandler(console_hdlr)
 
 # Ensure running in Alas root folder
@@ -180,7 +179,7 @@ def _set_file_logger(name=pyw_name):
     except FileNotFoundError:
         os.mkdir('./log')
         file = logging.FileHandler(log_file, encoding='utf-8')
-    file.setFormatter(file_formatter)
+    file.setFormatter(text_formatter)
 
     logger.handlers = [h for h in logger.handlers if not isinstance(
         h, (logging.FileHandler, RichFileHandler))]
@@ -215,7 +214,7 @@ def set_file_logger(name=pyw_name):
         tracebacks_extra_lines=3,
         highlighter=NullHighlighter(),
     )
-    hdlr.setFormatter(file_formatter)
+    hdlr.setFormatter(text_formatter)
 
     logger.handlers = [h for h in logger.handlers if not isinstance(
         h, (logging.FileHandler, RichFileHandler))]
@@ -357,4 +356,3 @@ logger.print = print
 logger.log_file: str
 
 logger.set_file_logger()
-logger.hr('Start', level=0)
