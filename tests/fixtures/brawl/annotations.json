@@ -1,0 +1,2766 @@
+[
+  {
+    "id": "fixture_0563",
+    "name": "brawl_normal_battle_prep_round1_no_heroes_01.png",
+    "image": "tests/fixtures/brawl/brawl-normal-opening.png",
+    "sha256": "ee49de816c00d9882cf7d1fef6a0b08ddb7ccad1044f91e559ab839063ba056e",
+    "description_zh": "《第七史诗》大乱斗（一般）第1回合（Round 1）战斗准备界面：中央场地无英雄模型显示，右侧区域提示“无可显示的英雄。”，上方显示3颗红心、x2倍速、聊天与暂停图标及70枚金色货币、0枚蓝色货币，左侧显示6项职业/协同计数（1/6、1/6、1/6、1/4、1/6、1/4）与左下角“协同”标签高亮、“战斗”标签未选中，底部显示Lv.2（0/3）、金色10及蓝色10/40按钮、角色轮廓图标、“传送英雄”按钮与右下角绿色“战斗开始”按钮。",
+    "visible_facts": [
+      "左上角显示标题“大乱斗 (一般)”及右侧问号图标",
+      "顶部中央显示“Round 1”",
+      "右上角显示3颗红心图标、x2图标、气泡图标与暂停图标，下方显示金色货币图标及数字“70”、蓝色货币图标及数字“0”与信息图标",
+      "中央战场地面上未见任何英雄角色模型",
+      "画面右侧显示信息图标及灰字提示“无可显示的英雄。”",
+      "左侧纵向显示6个职业图标及对应分数：1/6、1/6、1/6、1/4、1/6、1/4",
+      "左下角显示“协同”（白底选中样式）与“战斗”（深色未选中样式）两个标签页，其下方边缘有一块纯黑色矩形遮挡",
+      "底部栏从左到右显示“Lv.2 0/3”、金色图标“10”按钮、蓝色图标“10”与“40”按钮、圆形角色轮廓图标按钮",
+      "右下角显示深色“传送英雄”按钮（位于上方）与绿色“战斗开始 >”按钮（位于最右下角）"
+    ],
+    "uncertain": [
+      "左下角“协同”“战斗”标签下方存在黑色矩形遮挡，无法确认其下方原本内容",
+      "底部金色“10”、蓝色“10”“40”及右侧角色轮廓图标按钮的具体功能与当前是否可点击仅凭单帧无法确认",
+      "右侧“无可显示的英雄。”提示与左侧6项职业计数均非0之间的对应原因仅凭单帧无法验证",
+      "“传送英雄”与“战斗开始”按钮的实际可交互状态仅凭单帧无法确认"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed",
+    "source_aliases": [
+      ".cache/brawl-talents-captures-20261015/failures/tests.brawl.test_vision.OpeningTalentTests.test_captured_empty_openings_read_all_six_current_talents/brawl-normal-opening.png",
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_normal_opening_empty_field_01.png",
+      "test/screenshots/brawl/actions-normal-summon.png",
+      "tests/fixtures/reference/images/brawl_normal_battle_prep_round1_no_heroes_01.png"
+    ]
+  },
+  {
+    "id": "fixture_0564",
+    "name": "brawl_lobby_normal_mode_no_battle_free_entry_01.png",
+    "image": "tests/fixtures/brawl/brawl-challenge-lobby-empty.png",
+    "sha256": "59144ae95c6429e91c75383869b3c55176a6b2aaf28433de4db704ac90756ab1",
+    "description_zh": "大乱斗主界面，处于“一般模式”且提示“无当前进行中的战斗。”，右下角绿色“入场”按钮显示“免费”并带有“可免费挑战3/3次！”气泡提示；左侧显示Rank.15（480/700）、下一Rank奖励（带锁的遗物碎片×6）、主要成就及距赛季结束剩余17天，右上角区域被黑色色块遮挡。",
+    "visible_facts": [
+      "左上角显示返回箭头、标题“大乱斗”与问号帮助图标，右上角被纯黑色矩形遮挡。",
+      "左上方显示“Rank.15”、进度条与“480/700”以及“购买Rank”按钮。",
+      "左上方“下一Rank奖励”下方显示带锁图标的“遗物碎片”图标及数量“6”。",
+      "左下方显示“主要成就”横幅，文字为“【挑战】在大乱斗中获胜(0/3)”，下方显示“剩余17天”“距赛季结束”。",
+      "左下角依次显示4个底部导航入口：“出战英雄”、“遗物”、“成就”、“纪念商店”。",
+      "右上方显示红色标题“最佳记录”与白色文字“第4轮”。",
+      "右侧中部显示信息图标及提示“无当前进行中的战斗。”。",
+      "右下角显示蓝色按钮“一般模式”和绿色按钮“入场”，绿色按钮内左侧标有“免费”及门票图标，上方白色气泡提示“可免费挑战3/3次！”。"
+    ],
+    "uncertain": [
+      "右上角被纯黑色色块遮挡的资源数值或顶部菜单图标内容不可见。",
+      "界面中各功能入口及模式切换按钮的具体子页面内容或可用选项无法从单帧画面确认。"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_challenge_lobby_free_entry_01.png",
+      "test/screenshots/brawl/entry-challenge-empty.png",
+      "tests/fixtures/reference/images/brawl_lobby_normal_mode_no_battle_free_entry_01.png"
+    ]
+  },
+  {
+    "id": "fixture_0565",
+    "name": "brawl_lobby_challenge_mode_btn_no_battle_free_entry_01.png",
+    "image": "tests/fixtures/brawl/brawl-normal-lobby-empty.png",
+    "sha256": "d7e9c7b53c15e262eee003506033cf8b89e6a9cfdac59688207059e7e481c7fb",
+    "description_zh": "大乱斗主界面，右侧显示“无当前进行中的战斗。”，底部右侧可见带双向循环箭头的蓝色“挑战模式”按钮以及绿色“免费 入场”按钮与“可免费挑战3/3次！”气泡提示，左上显示Rank.15（480/700）与下一Rank奖励“遗物碎片”×6，右上显示最佳记录“冠军”，左下显示距赛季结束剩余17天，顶部右侧区域被纯黑色矩形遮挡。",
+    "visible_facts": [
+      "顶部左侧显示返回箭头、标题“大乱斗”和问号帮助图标",
+      "左上角显示“Rank.15”、进度“480/700”、“购买Rank”按钮及“下一Rank奖励”下带锁图标的“遗物碎片”数量6",
+      "左侧中部红色横幅显示“主要成就”及“【挑战】在大乱斗中获胜(0/3)”",
+      "左下角显示“剩余17天”与“距赛季结束”，底部左侧有“出战英雄”、“遗物”、“成就”、“纪念商店”四个入口图标",
+      "右侧上部显示“最佳记录”与“冠军”，右侧中部显示信息图标与“无当前进行中的战斗。”",
+      "底部右侧显示带双向循环箭头的蓝色“挑战模式”按钮和绿色“免费 入场”按钮，绿色按钮上方气泡提示“可免费挑战3/3次！”",
+      "画面顶部右侧区域存在纯黑色矩形遮挡"
+    ],
+    "uncertain": [
+      "底部右侧带双向循环箭头的蓝色“挑战模式”按钮文字代表当前已选中模式还是点击后切换的目标模式，无法仅凭单帧画面完全确定",
+      "顶部右侧被纯黑色矩形遮挡区域内的原有界面元素与数值无法查看",
+      "“挑战模式”切换按钮对应的其他模式名称在当前单帧不可见",
+      "页面内各按钮及入口点击后的具体交互或消耗变化在当前单帧无法验证"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_normal_lobby_rank15_free_entry_01.png",
+      "test/screenshots/brawl/entry-normal-empty.png",
+      "tests/fixtures/reference/images/brawl_lobby_challenge_mode_btn_no_battle_free_entry_01.png"
+    ]
+  },
+  {
+    "id": "fixture_0566",
+    "name": "brawl_lobby_ongoing_battle_01.png",
+    "image": "tests/fixtures/brawl/global_cn/brawl-lobby-saved-opening.png",
+    "sha256": "836586122019d80f4ff24e6106d2d33c535c0ac734ffcc969296806998efbb57",
+    "description_zh": "大乱斗主界面，右下角显示“进行中的战斗”卡片（第1轮、3颗红心、2名3星英雄头像）以及“放弃”和绿色“继续战斗”按钮；左侧显示Rank.17（610/800）、“购买Rank”、下一Rank奖励（带锁的遗物碎片7）、主要成就“【挑战】在大乱斗中获胜(0/3)”与“剩余13天 距赛季结束”，底部有出战英雄、遗物、成就、纪念商店及呈暗色的“挑战模式”按钮，右上角显示最佳记录“冠军”。",
+    "visible_facts": [
+      "左上角显示返回箭头、页面标题“大乱斗”及问号图标",
+      "左侧显示“Rank.17”、进度条“610/800”及“购买Rank”按钮",
+      "左侧Rank下方显示“下一Rank奖励”及带锁图标的“遗物碎片”数量7",
+      "左下方显示“主要成就：【挑战】在大乱斗中获胜(0/3)”横幅及“剩余13天 距赛季结束”",
+      "底部左侧依次有“出战英雄”“遗物”“成就”“纪念商店”四个图标按钮，底部中间为暗色“挑战模式”按钮",
+      "右上角状态栏显示带数字4的铃铛、活动/礼物样式图标、带数字2的信封、气泡和带橙点的菜单图标，其下方显示“最佳记录 冠军”",
+      "右下角显示“进行中的战斗”面板，内含“第1轮”、3颗红心、3个白色图标、2个3星英雄圆形头像，底部为“放弃”按钮与绿色“继续战斗”按钮"
+    ],
+    "uncertain": [
+      "顶部中央区域被黑色矩形遮挡，无法看到被遮挡的资源或货币数值",
+      "右下角进行中战斗卡片内2名3星英雄的具体名称及其上方3个白色图标对应的具体类别未以文字标出",
+      "底部中间“挑战模式”按钮视觉上呈暗色，无法仅凭单帧确认其是否可交互"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_lobby_saved_round_one_01.png",
+      "test/screenshots/brawl/entry-saved-opening.png",
+      "tests/fixtures/reference/images/brawl_lobby_ongoing_battle_01.png"
+    ]
+  },
+  {
+    "id": "fixture_0567",
+    "name": "battle_menu_season_tab_selected_01.png",
+    "image": "tests/fixtures/brawl/global_cn/brawl-navigation-season.png",
+    "sha256": "ca1bab8ae69253ae63d5489d45c6633ba07e6cbc006c451b39ce915168df5262",
+    "description_zh": "《第七史诗》“战斗”页面，当前处于“赛季”页签选中状态（“一般”未选中，“活动”带锁未选中）。左侧显示“暗影情报商人委托”面板（Rank.11、进度0/150、持有暗影硬币265、剩余13天及“暗影商会”按钮），右侧并排展示“考验殿堂”（没有排名）、“大乱斗”（第4季）和“斗神的战场”三张模式卡片。",
+    "visible_facts": [
+      "顶部左侧可见返回箭头、“战斗”和问号图标，中间有黑色遮挡条。右上依次可见铃铛（角标4）、宝箱样式图标、信封（角标2）、对话气泡和由两行两列蓝色方格组成的菜单图标，菜单图标左上带橙点。",
+      "三个页签从左到右为“一般”“赛季”“活动”。“赛季”呈蓝色高亮，“活动”右侧带白色锁图标。",
+      "左侧面板显示“暗影情报商人委托”、等级11和进度“0/150”。两个物品图标分别标有14和100，下方显示“持有的暗影硬币”265、“剩余13天”及“暗影商会”按钮。左下边缘有黑色遮挡。",
+      "右侧三张卡片依次为“考验殿堂”“大乱斗”“斗神的战场”。第一张底部显示勋章图标和“没有排名”，第二张显示“第4季”，第三张底部未见文字。"
+    ],
+    "uncertain": [
+      "顶部中间与左下边缘被黑块遮挡的内容不可见。",
+      "“暗影情报商人委托”中数量为14的道具未显示名称。",
+      "单帧无法确认铃铛角标4、信封角标2及四格菜单橙点对应的具体消息。",
+      "单帧无法确认三个模式和“暗影商会”的内部状态，以及“活动”页签的解锁条件。"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed",
+    "review_note": "“赛季”页签蓝色高亮，“活动”旁有锁。左侧进度为0/150，持有暗影硬币265。右上菜单由两行两列共四个蓝色方格组成，左上带橙点。",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_navigation_season_brawl_tile_01.png",
+      "test/screenshots/brawl/entry-season.png",
+      "tests/fixtures/reference/images/battle_menu_season_tab_selected_01.png"
+    ]
+  },
+  {
+    "id": "fixture_0568",
+    "name": "brawl_hero_reveal_tap_to_continue_01.png",
+    "image": "tests/fixtures/brawl/brawl-hero-start-03.png",
+    "sha256": "e9e34f9f06afb02db59439fc2dd47b7713c1a87e3dce769f9cda5148be1ccc3e",
+    "description_zh": "大乱斗（一般）模式中叠加显示的英雄展示全屏浮层，当前展示英雄为「卡萝」（3星、刻印级别D及6项基础属性），左下角提示已点亮图鉴的英雄刻印记忆级别上升一阶，底部中央显示「轻触后继续」。",
+    "visible_facts": [
+      "左上角显示“大乱斗（一般）”及问号帮助图标，标题局部被法杖遮挡。",
+      "右上角显示3颗红色爱心、2倍速图标、气泡状图标和暂停图标，下方金色图标旁显示10，蓝绿色图标旁显示0，右侧有信息图标。",
+      "英雄展示浮层左侧为卡萝的立绘，她手持镶有红色圆珠的法杖，双腿在画面下缘被截断。",
+      "右侧显示书本图标与英雄名“卡萝”，下方有两个白色图标，其中一个呈法师帽样式，旁边有3颗金色星标。",
+      "星标下方显示两个技能图标、灰蓝色字母“D”及六项带图标的数值，依次为65、20、693、0.2、15%、150%。",
+      "左下角显示书本图标与文字“已点亮图鉴的英雄刻印记忆级别上升一阶。”",
+      "底部中央显示分隔线、“轻触后继续”和向下箭头。",
+      "暗化背景左侧可见六行计数，依次为1/6、1/6、1/6、1/4、1/6、1/4。右侧可见卡萝头像横条和按钮轮廓。"
+    ],
+    "uncertain": [
+      "左上角标题「大乱斗」局部被角色法杖顶端遮挡",
+      "背景右下角暗化区域按钮文字较暗且局部难以完整辨认（仅隐约可见「传送英雄」与「开始」字样）",
+      "角色名称下方白色图标、两个技能图标以及背景左侧6个暗化图标对应的具体名称与效果未在画面中以文字标出",
+      "当前英雄展示浮层的具体触发来源在单帧画面中无法确认"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed",
+    "review_note": "卡萝的双腿在画面下缘被截断。右侧可见三颗金星、字母D和六项数值，依次为65、20、693、0.2、15%、150%。底部中央显示“轻触后继续”。",
+    "source_aliases": [
+      ".cache/brawl-overflow-full-20261018/failures/tests.brawl.test_brawl.AnalysisTests.test_single_hero_result_is_serializable_without_inventing_a_roster/brawl-hero-start-03.png",
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_hero_carrot_staff_01.png",
+      "test/screenshots/brawl/hero-imprint-d.png",
+      "test/screenshots/brawl/hero-normal-summon-continue.png",
+      "tests/fixtures/reference/images/brawl_hero_reveal_tap_to_continue_01.png"
+    ]
+  },
+  {
+    "id": "fixture_0570",
+    "name": "brawl_hero_obtain_rose_imprint_c_01.png",
+    "image": "tests/fixtures/brawl/brawl-hero-start-10.png",
+    "sha256": "9792def772a0cc083b7bf8b53758dc32f0fe9a892a4dfb392f77d590754947a4",
+    "description_zh": "大乱斗中再次获得四星英雄萝季。由于已经持有萝季，本次获得使她的刻印提升一级，达到C级。底部显示“轻触后继续”。",
+    "visible_facts": [
+      "左上角显示模式标题“大乱斗 (一般)”及问号帮助图标",
+      "右上角显示3颗爱心图标（2红1灰）、“x2”倍速图标、对话气泡图标、暂停图标，下方显示金币数量“55”、另一蓝绿色圆形代币数量“0”及“i”信息图标",
+      "画面中央为金色光芒背景的覆盖展示层，显示英雄立绘，右侧带白色图鉴/书本图标及名称“萝季”",
+      "“萝季”下方显示斜向图标、护盾图标与4颗金色星星，其下并排显示2个技能图标",
+      "技能图标下方显示绿色字母“C”及6项数值：剑图标69、盾图标25、心图标1122、菱形箭头图标0.2、暴击类图标15%、暴伤类图标150%",
+      "左下角显示书本图标与文字“已点亮图鉴的英雄刻印记忆级别上升一阶。”",
+      "底部中央显示“轻触后继续”及向下箭头图标",
+      "暗色背景左侧可见7行职业/羁绊计数，自上而下为高亮的“2/4”及暗色的“1/4”“1/6”“1/6”“1/6”“1/6”“1/4”",
+      "暗色背景右侧可见上下排列的两条英雄列表项，上方可见文字“最后的碎片卡琳”及头像，下方可见萝季头像、护盾图标及4颗星"
+    ],
+    "uncertain": [],
+    "confidence": "high",
+    "review_status": "reviewed",
+    "review_note": "用户确认这是重复获得萝季后的结果，技能图标下方显示本次提升后的绿色C。",
+    "source_aliases": [
+      ".cache/brawl-one-round-rewards-20261015/failures/tests.brawl.test_combat.RoundFlowTests.test_new_hero_and_imprint_upgrade_are_recorded_once_despite_repeated_frames/brawl-hero-start-10.png",
+      ".cache/brawl-round-reward-diagnostic-20261015/failures/tests.brawl.test_combat.RoundFlowTests.test_new_hero_and_imprint_upgrade_are_recorded_once_despite_repeated_frames/brawl-hero-start-10.png",
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_hero_rose_gold_02.png",
+      "test/screenshots/brawl/hero-round-result-continue.png",
+      "tests/fixtures/reference/images/brawl_hero_obtain_tap_to_continue_01.png"
+    ]
+  },
+  {
+    "id": "fixture_0571",
+    "name": "brawl_hero_imprint_upgrade_tap_to_continue_01.png",
+    "image": "tests/fixtures/brawl/brawl-hero-new-01.png",
+    "sha256": "bf17ab138845469096d2caa01d8cdeff921cc4883384a1408d75c3e4837f12f8",
+    "description_zh": "大乱斗（一般）模式中弹出的英雄刻印记忆升级展示界面，前景展示四星英雄“萝季”立绘、刻印级别由C升至B及属性数值变化，左下角提示图鉴刻印上升一阶，底部中央显示“轻触后继续”。",
+    "visible_facts": [
+      "左上角显示“大乱斗（一般）”及问号图标",
+      "右上角显示3颗红心、x2、对话气泡与暂停图标，下方显示数值78、31及信息图标",
+      "画面中央展示英雄“萝季”立绘与金色光效，右侧显示名称“萝季”、4颗金星及2个技能图标",
+      "英雄信息下方显示刻印等级由“C”升至“B”（C > B），并显示属性变化69 > 75、25、1122 > 1234、0.2、15%、150%",
+      "左下角显示说明文字“已点亮图鉴的英雄刻印记忆级别上升一阶。”",
+      "底部中央显示“轻触后继续”及向下箭头图标",
+      "左侧竖排显示多组羁绊/特性图标与计数（4/6、3/3、3/6、3/6、2/4、2/4、2/6、2/4、1/1、1/4、1/4、1/4）",
+      "右侧暗化背景中可见部分英雄列表项，包含“塔玛林尔”与“辅助型拉兹”"
+    ],
+    "uncertain": [
+      "无法仅凭单帧确认该刻印升级界面是由具体哪项操作触发",
+      "右侧暗化背景中下方英雄名称及右下角按钮文字因遮罩变暗无法完整辨认",
+      "画面左下角及左侧底部暗化区域的图标与文字细节不够清晰",
+      "无法判断轻触继续后的后续界面流转"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed",
+    "review_note": "画面中的萝季刻印由C升至B，与草稿描述一致，现有文件名已表明是刻印升级页，具体升阶方向无需写入文件名。",
+    "source_aliases": [
+      ".cache/brawl-one-round-rewards-20261015/failures/tests.brawl.test_combat.RoundFlowTests.test_new_hero_and_imprint_upgrade_are_recorded_once_despite_repeated_frames/brawl-hero-new-01.png",
+      ".cache/brawl-round-reward-diagnostic-20261015/failures/tests.brawl.test_combat.RoundFlowTests.test_new_hero_and_imprint_upgrade_are_recorded_once_despite_repeated_frames/brawl-hero-new-01.png",
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_hero_rose_gold_01.png",
+      "test/screenshots/brawl/hero-obtain.png",
+      "test/screenshots/brawl/hero-upgrade-result-continue.png",
+      "tests/fixtures/reference/images/brawl_hero_imprint_upgrade_tap_to_continue_01.png"
+    ]
+  },
+  {
+    "id": "fixture_0572",
+    "name": "brawl_prep_lv_max_full_hero_selected_01.png",
+    "image": "tests/fixtures/brawl/brawl-multi-transmit-before.png",
+    "sha256": "8d9d4b332a7f7c223e2de9a73c1c579cdc0b93953714ba02ed3a2eebea1e4789",
+    "description_zh": "大乱斗（一般）模式第21回合战前布阵界面，底部显示Lv.MAX 10/10且右下角显示绿色“战斗开始”按钮，左侧“协同”列表处于选中态，右侧英雄列表中“卡琳”条目高亮展开并带黄色“+”按钮。",
+    "visible_facts": [
+      "左上角显示模式标题“大乱斗 (一般)”及问号图标",
+      "顶部居中显示“Round 21”",
+      "右上角显示3颗红色爱心、x2图标、对话气泡图标、暂停图标，下方显示金币37、蓝色代币0及信息图标",
+      "左下角“协同”页签呈白色选中态，“战斗”页签未选中，左侧纵向列出12项协同计数（含6/4、1/1蓝色高亮图标及多项数值）",
+      "中央场地可见10名已部署角色，多数角色上方带有A/B/C评级字母及白色图标，下方一名角色脚下有紫色光圈",
+      "右侧英雄列表中“卡琳”呈蓝色高亮展开态且左侧带黄色“+”按钮，显示评级C及4颗黄星",
+      "右侧列表还可见“玫勒赛德丝”“西风处刑者修里”“最后的骑士克劳乌”“实验体赛兹”“指挥型莱伊卡”等条目，下方有“传送英雄”按钮",
+      "底部栏显示“Lv.MAX”与“10/10”、标有“10”的金币按钮、标有“10”和“40”的蓝色代币双格按钮、圆形剪影图标按钮以及右下角绿色“战斗开始”按钮"
+    ],
+    "uncertain": [
+      "左下角“协同”“战斗”页签下方存在黑色遮挡块，被遮挡区域内容无法确认",
+      "右侧英雄列表中“卡琳”下方条目的名称顶部被遮挡，具体字样无法完全确认",
+      "右侧列表顶部“玫勒赛德丝”的评级与星级因渐隐无法完整辨认",
+      "战场中央部分已部署角色头顶的评级字母与图标存在重叠，无法逐一完全辨认",
+      "底部“10”“10”“40”按钮及“传送英雄”按钮的实际可点击状态无法仅凭单帧完全确认",
+      "战场下方一名角色脚下紫色光圈的具体语义无法仅凭单帧确认"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_full_bench_expanded_01.png",
+      "test/screenshots/brawl/transfer-entry.png",
+      "tests/fixtures/reference/images/brawl_prep_lv_max_full_hero_selected_01.png"
+    ]
+  },
+  {
+    "id": "fixture_0574",
+    "name": "brawl_hero_imprint_upgrade_tap_to_continue_02.png",
+    "image": "tests/fixtures/brawl/brawl-transmit-gift-result.png",
+    "sha256": "6447bfbcded2c8c90a4bf84d82a217bbf1b540eac668b3afeb68c293de58118a",
+    "description_zh": "大乱斗（一般）模式下的英雄刻印记忆升级全屏展示覆盖层，中央展示英雄“黎洁特”立绘及5紫星、3个技能图标，信息区显示刻印记忆级别由A升至S及攻击（135→189）、生命（1757→2459）属性提升，左下角标注“已点亮图鉴的英雄刻印记忆级别上升一阶。”，底部中央显示“轻触后继续”提示。",
+    "visible_facts": [
+      "左上角显示“大乱斗（一般）”标题及问号帮助图标",
+      "主画面为紫红色发光特效覆盖层，中央偏左为英雄立绘，右侧显示图鉴图标与名称“黎洁特”、2个职业/羁绊图标、5颗紫色星级图标及3个蓝色技能图标",
+      "刻印记忆等级区域显示紫色“A”经橙色箭头变为红色“S”",
+      "属性区域显示攻击“135 > 189”、防御“50”、生命“1757 > 2459”、速度/攻速图标数值“0.2”、暴击率“15%”、暴击伤害“150%”",
+      "左下角显示图鉴图标及说明文字“已点亮图鉴的英雄刻印记忆级别上升一阶。”",
+      "底部中央显示“轻触后继续”文字及向下箭头图标",
+      "右上角背景可见3颗红心、x2、气泡、暂停图标，以及两种货币数值“90”和“54”与信息图标",
+      "左侧背景可见纵向排列的羁绊图标及计数（6/4、3/6、3/6、2/4、2/4、2/4、2/3、2/4、1/1、1/4、1/6、1/6）",
+      "右下角背景隐约可见“传送英雄”和“战斗开始”按钮轮廓"
+    ],
+    "uncertain": [
+      "触发该刻印记忆升级展示的前置操作（如招募、购买或合成）单帧不可见",
+      "右侧被特效与半透明覆盖层遮挡的英雄条目完整名称及属性不可辨认",
+      "左下角黑色遮挡区域下的原始内容不可见",
+      "点击“轻触后继续”后返回的界面状态单帧无法确认"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed",
+    "review_note": "第二张与第四张均为黎洁特刻印升级后提示“轻触后继续”的页面，草稿已准确写明本图由A升至S，文件名省略具体等级不影响辨别页面状态。",
+    "source_aliases": [
+      ".cache/brawl-overflow-full-20261018/failures/tests.brawl.test_multi_transmit.AutoTransferReplayTests.test_discontinuous_gift_chain_never_closes_the_second_result/brawl-transmit-gift-result.png",
+      ".cache/brawl-overflow-full-20261018/failures/tests.brawl.test_multi_transmit.AutoTransferReplayTests.test_repeated_gift_frames_close_once_then_verify_exact_return/brawl-transmit-gift-result.png",
+      ".cache/brawl-overflow-full-20261018/failures/tests.brawl.test_multi_transmit.AutoTransferReplayTests.test_successive_same_hero_gifts_require_a_continuous_imprint_chain/brawl-transmit-gift-result.png",
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_hero_water_mage_purple_01.png",
+      "test/screenshots/brawl_gift/imprint-a-purple-background.png",
+      "test/screenshots/brawl_hero_result_gift/gift_continue.png",
+      "tests/fixtures/reference/images/brawl_hero_imprint_upgrade_tap_to_continue_02.png"
+    ]
+  },
+  {
+    "id": "fixture_0575",
+    "name": "brawl_hero_obtain_duplicate_auto_transmit_01.png",
+    "image": "tests/fixtures/brawl/brawl-hero-new-08.png",
+    "sha256": "8029a6bdfad4c98829b1e62dcf91b90ff1e0e694301301fec1e5bb585b04d84b",
+    "description_zh": "大乱斗（一般）模式下的英雄获得结果覆盖界面，画面中央展示5星英雄“小春”的立绘与信息，右侧显示“已自动传送刻印记忆达到最高阶段英雄的重复英雄。”及数量分别为7和10的两个返还代币图标，左下角提示“已点亮图鉴的英雄刻印记忆级别上升一阶。”，底部中央显示“轻触后继续”。",
+    "visible_facts": [
+      "左上角显示模式标题“大乱斗 (一般)”及问号图标",
+      "右上角显示3颗红心、x2图标、气泡图标与暂停图标，下方显示两种资源数量116、35及信息图标i",
+      "左侧竖排显示羁绊计数列表（4/6、3/3、3/6、3/6、2/4、2/4、2/6、2/4、1/1、1/4、1/4、1/4）",
+      "画面中央为金色光芒覆盖层，展示英雄立绘，右侧显示图鉴图标、“小春”、两个图标及5颗金色星星",
+      "星星下方显示两个图标格（数量分别为7和10），下方文字为“已自动传送刻印记忆达到最高阶段英雄的重复英雄。”",
+      "左下角显示图鉴图标及文字“已点亮图鉴的英雄刻印记忆级别上升一阶。”，最左下角有一块黑色矩形遮挡",
+      "底部中央显示“轻触后继续”及向下箭头图标",
+      "背景右侧暗色区域隐约可见含“利纳柯”字样与5星图标的卡片，以及右下角“传送英雄”“战斗开始”按钮"
+    ],
+    "uncertain": [
+      "左下角黑色遮挡区域覆盖的原有文本或界面元素不可见",
+      "返还的两种代币（数量7与10）及右上角116、35对应货币的具体游戏内名称在当前画面未标注",
+      "角色袖章上被截断的完整文字（仅可见“風”及局部笔画）无法确认",
+      "触发此次英雄获得的具体前置入口或操作在单帧中无法直接确认"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_hero_xiaochun_bonus_panel_01.png",
+      "test/screenshots/brawl/hero-recognition-08.png",
+      "test/screenshots/brawl_hero_result_overflow/overflow_continue.png",
+      "tests/fixtures/reference/images/brawl_hero_obtain_duplicate_auto_transmit_01.png"
+    ]
+  },
+  {
+    "id": "fixture_0576",
+    "name": "brawl_normal_imprint_upgrade_s_to_ss_tap_to_continue_01.png",
+    "image": "tests/fixtures/brawl/brawl-upper-summon-result.png",
+    "sha256": "04f62112f316c1251f6c50055e95e469d82e3795fbd431d2d71697de6c86a808",
+    "description_zh": "大乱斗（一般）模式下的英雄刻印记忆升级展示界面，画面中央覆盖粉色光效展示5紫星英雄“黎洁特”的刻印等级由S升至SS及对应攻击与生命属性提升，左下角提示“已点亮图鉴的英雄刻印记忆级别上升一阶。”，底部中央显示“轻触后继续”，背景中大乱斗羁绊栏与右侧英雄列表呈暗化状态。",
+    "visible_facts": [
+      "左上角显示标题“大乱斗（一般）”及问号图标",
+      "右上角显示3颗红色爱心、“x2”图标、对话图标与暂停图标，下方资源数值显示90与4及信息图标",
+      "画面前景为粉色光效的英雄升级展示层，左侧为角色立绘，右侧显示图鉴图标与名称“黎洁特”、2个图标、5颗紫色星级和3个蓝色技能图标",
+      "刻印与属性区域显示“S > SS”，以及“189 > 264”、“50”、“2459 > 3442”、“0.2”、“15%”、“150%”",
+      "底部中央显示“轻触后继续”及向下箭头，左下角显示“已点亮图鉴的英雄刻印记忆级别上升一阶。”",
+      "暗化背景左侧可见纵向羁绊计数列表（6/4、3/6、3/6、2/4、2/4、2/4、2/3、2/4、1/1、1/4、1/6、1/6），右侧可见“利纳柯”、“最后的骑士克劳乌”、“多丽卡”条目，右下角隐约可见“传送英雄”和“战斗开始”文字"
+    ],
+    "uncertain": [
+      "左下角存在黑色矩形遮挡，被遮挡区域的原始内容不可见",
+      "背景暗化区域中部分羁绊具体名称、右侧被遮挡的英雄条目信息及当前回合/关卡进度不可读或无法确认",
+      "触发该刻印升级展示界面的前置操作无法从单帧画面确认"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed",
+    "source_aliases": [
+      ".cache/brawl-overflow-full-20261018/failures/tests.brawl.test_multi_transmit.AutoTransferReplayTests.test_discontinuous_gift_chain_never_closes_the_second_result/brawl-upper-summon-result.png",
+      ".cache/brawl-overflow-full-20261018/failures/tests.brawl.test_multi_transmit.AutoTransferReplayTests.test_successive_same_hero_gifts_require_a_continuous_imprint_chain/brawl-upper-summon-result.png",
+      ".cache/brawl-overflow-full-20261018/failures/tests.brawl.test_summon.SynergySummonReplayTests.test_lower_then_upper_draws_verify_exact_debits_and_each_result/brawl-upper-summon-result.png",
+      ".cache/brawl-overflow-full-20261018/failures/tests.brawl.test_summon.SynergySummonReplayTests.test_paid_upper_result_may_obscure_mode_but_still_closes_once/brawl-upper-summon-result.png",
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_hero_water_mage_purple_02.png",
+      "test/screenshots/brawl_hero_result_upper/upper_continue.png",
+      "tests/fixtures/reference/images/brawl_normal_imprint_upgrade_s_to_ss_tap_to_continue_01.png"
+    ]
+  },
+  {
+    "id": "fixture_0578",
+    "name": "brawl_prep_hero_selected_lv_max_01.png",
+    "image": "tests/fixtures/brawl/brawl-full-swap-before.png",
+    "sha256": "4844a0c63f2e16aef6b20791689c2977310e5c44a3143a4d606c4dc8030f55c6",
+    "description_zh": "大乱斗（一般）第 21 回合备战界面，底部显示 Lv.MAX 与 10/10 满编布阵及绿色“战斗开始”按钮；左侧选中“协同”页签并展示多项协同计数；右侧英雄列表中“小春”卡片呈蓝色高亮并带黄色“+”号图标，右上角显示 3 颗红心、金币 37 与蓝色货币 0。",
+    "visible_facts": [
+      "左上角显示模式标题“大乱斗 (一般)”及问号图标",
+      "顶部中央显示“Round 21”",
+      "右上角显示 3 颗红色心形图标、“x2”图标、对话图标与暂停图标，其下方显示金币 37、蓝色货币 0 及信息图标",
+      "左侧底部标签栏中“协同”高亮选中、“战斗”未选中，上方列出 12 项协同图标及计数（6/4、3/6、2/4、2/4、2/4、2/4、2/6、2/6、2/4、1/1、1/3、1/6）",
+      "场地中央站有 10 名英雄单位，其中下方一名紫色法袍英雄脚下带有紫色光圈",
+      "右侧英雄列表中“小春”（B 级、5 颗金色星星）呈蓝色高亮并向左突出，左侧带有黄色“+”号图标；其余可见英雄名包括“玫勒赛德丝”“西风处刑者修里”“利纳柯”“最后的骑士克劳乌”“实验体赛兹”及部分遮挡的“卡琳”",
+      "右侧列表下方显示较暗的“传送英雄”按钮",
+      "底部栏显示“Lv.MAX”与“10/10”、金币 10 按钮、蓝色货币 10 与 40 按钮、圆形剪影图标及右下角绿色“战斗开始”按钮"
+    ],
+    "uncertain": [
+      "右侧列表中“卡琳”名称上半部分及“西风处刑者修里”卡片下方的星级与协同图标被“小春”高亮卡片遮挡，无法完整读取",
+      "场地上部分英雄头顶的等级与协同图标存在重叠或遮挡，无法逐一完整辨认",
+      "左下角存在一块黑色遮挡区域，无法确认其下方原本内容",
+      "仅凭单帧画面无法确认“传送英雄”及底部数值按钮的实际交互状态，也无法确认右侧列表是否还有未显示的英雄条目"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed",
+    "review_note": "第21回合选中“小春”，底部显示满级，原文件名已体现选中与满级状态，回合和人名在正文中均有记录。",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_full_xiaochun_highlighted_02.png",
+      "test/screenshots/brawl_actions/maya.png",
+      "test/screenshots/brawl_talents/resume-talents-active.png",
+      "test/screenshots/brawl_traits/maya.png",
+      "tests/fixtures/reference/images/brawl_prep_hero_selected_lv_max_01.png"
+    ]
+  },
+  {
+    "id": "fixture_0579",
+    "name": "brawl_prep_hero_selected_full_slots_01.png",
+    "image": "tests/fixtures/brawl/brawl-prepare-level4.png",
+    "sha256": "2ca6d5dead65e350dd1c4afb511170f1f509c836277c5e77b10486d74519adf0",
+    "description_zh": "大乱斗（一般）第 7 回合战前准备界面，左下“协同”页签高亮，底部显示 Lv.4 与 5/5 及绿色“战斗开始”按钮，右侧英雄列表中首张卡片“维多丽卡”处于蓝色高亮且带黄色“+”图标状态，下方可见“传送英雄”按钮。",
+    "visible_facts": [
+      "左上角显示“大乱斗 (一般)”及问号图标",
+      "顶部中央显示“Round 7”",
+      "右上角显示 3 颗红色爱心、“x2”、聊天气泡、暂停图标，以及金色货币“145”、蓝色货币“0”和信息图标“i”",
+      "左侧显示 10 项协同图标与计数（前 5 项橙色高亮：2/4、2/6、2/6、2/6、2/4；后 5 项灰色：1/4、1/4、1/4、1/6、1/4），左下角“协同”页签呈白色选中态，“战斗”页签呈暗色未选中态",
+      "中央石台场地上站有 5 名角色，头顶显示“C”“D”“-”等标记及图标",
+      "右侧显示 4 张英雄卡片：首张“维多丽卡”（C、4星）呈蓝色高亮且左侧带黄色“+”图标，其余三张分别为名称上半部被遮挡卡片（D、3星）、“玫勒赛德丝”（C、4星）、“萝季”（C、4星），下方显示“传送英雄”按钮",
+      "底部栏显示“Lv.4”“5/5”、金色货币“10”按钮、蓝色货币“10”与“40”暗色按钮、圆形图标及右下角绿色“战斗开始”按钮"
+    ],
+    "uncertain": [
+      "左下角“协同”“战斗”页签下方存在黑色矩形遮挡区域，内容不可见",
+      "右侧英雄列表第 2 张卡片的名称上半部分被上方高亮卡片遮挡，无法完全确认字形",
+      "右侧英雄列表之外是否还有更多未显示的卡片在单帧中无法验证",
+      "底部金币“10”、蓝色货币“10”/“40”及旁边圆形图标的具体功能文字未在画面中标出",
+      "场地上 5 名角色及左侧 10 项协同图标的具体名称未在画面中以文字标出"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed",
+    "review_note": "第7回合选中“维多丽卡”，底部显示4级、5/5，符合原文件名所写的选中与满编状态，无须补入回合或人名。",
+    "source_aliases": [
+      ".cache/brawl-roster-suite-20261012/failures/tests.brawl.test_bench.BenchRecognitionTests.test_occluded_and_bottom_clipped_rows_are_not_complete_entries/brawl-prepare-level4.png",
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_level_four_full_01.png",
+      "test/screenshots/brawl/bench-small-imprint-c-second.png",
+      "test/screenshots/brawl/bench-small-imprint-c.png",
+      "test/screenshots/brawl/recognition-02.png",
+      "test/screenshots/brawl/resource-info.png",
+      "test/screenshots/brawl_talents/resume-talents-counts.png",
+      "test/screenshots/brawl_upgrade/entry.png",
+      "tests/fixtures/reference/images/brawl_prep_hero_selected_full_slots_01.png"
+    ]
+  },
+  {
+    "id": "fixture_1008",
+    "name": "brawl_bench_achates_imprint_a_01.png",
+    "description_zh": "第13回合，右侧雅卡泰丝候补卡显示刻印A及相邻图标。",
+    "visible_facts": [
+      "第13回合，右侧雅卡泰丝候补卡显示刻印A及相邻图标。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/global_cn/brawl-bench-achates-a.png",
+    "source_aliases": [
+      ".cache/brawl-selected-a-after-1-20261028/failures/tests.brawl.test_bench.BenchRecognitionTests.test_selected_a_repeated_frames_and_other_factions_do_not_need_imprint_ocr/brawl-bench-achates-a.png",
+      ".cache/brawl-selected-a-before-20261028/failures/tests.brawl.test_bench.BenchRecognitionTests.test_selected_achates_a_is_read_without_neighboring_faction_ocr/brawl-bench-achates-a.png",
+      ".cache/brawl-selected-a-narrow-before-20261028/failures/tests.brawl.test_bench.BenchRecognitionTests.test_selected_imprint_ocr_fallback_excludes_neighboring_faction/brawl-bench-achates-a.png",
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_bench_achates_imprint_a_01.png"
+    ],
+    "sha256": "1de72c982b766d32ef8fce2d23745161fd36f2a0ba95773a9f1519f8aa09bcbd"
+  },
+  {
+    "id": "fixture_1009",
+    "name": "brawl_bench_bottom_empty_field_01.png",
+    "description_zh": "第5回合人数0/5，右侧选中紫发候补卡，上方还露出一张卡。",
+    "visible_facts": [
+      "第5回合人数0/5，右侧选中紫发候补卡，上方还露出一张卡。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-queue-bottom.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_bench_bottom_empty_field_01.png",
+      "test/screenshots/brawl/cursor-queue-bottom.png"
+    ],
+    "sha256": "255650d63b4338b91e2be17cb8c9473356abb086096db37184c52ab4c3d1270b"
+  },
+  {
+    "id": "fixture_1010",
+    "name": "brawl_bench_christy_b_highlighted_01.png",
+    "description_zh": "第21回合的候补栏高亮克莉丝媞，刻印为B。",
+    "visible_facts": [
+      "第21回合的候补栏高亮克莉丝媞，刻印为B。",
+      "候补卡左侧显示黄色加号。",
+      "金币37，缘分币0。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-focus-christy-return.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_bench_christy_highlighted_01.png"
+    ],
+    "sha256": "b7931d61289f0bebe9e6c39c5ed447e81019956aa2363d90a0f770a6b7d270c1"
+  },
+  {
+    "id": "fixture_1011",
+    "name": "brawl_bench_empty_three_deployed_01.png",
+    "description_zh": "棋盘上有三人，人数3/4，右侧未显示候补卡。",
+    "visible_facts": [
+      "棋盘上有三人，人数3/4，右侧未显示候补卡。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-queue-empty.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_bench_empty_three_deployed_01.png",
+      "test/screenshots/brawl/cursor-queue-empty.png",
+      "test/screenshots/brawl_traits/queue.png"
+    ],
+    "sha256": "b3a9ad8bd34070adaee4f83c6d44f5b981258bbfa6c132a319e10fa86a201089"
+  },
+  {
+    "id": "fixture_1012",
+    "name": "brawl_bench_glen_empty_field_01.png",
+    "description_zh": "棋盘为空，右侧格伦候补卡带加号，人数0/4。",
+    "visible_facts": [
+      "棋盘为空，右侧格伦候补卡带加号，人数0/4。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-deploy-glen-ready.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_bench_glen_empty_field_01.png"
+    ],
+    "sha256": "b98a7cbd0a67bcfaaead03e32c008067bf64170f5f6330b0b8a55be66669aa1b"
+  },
+  {
+    "id": "fixture_1013",
+    "name": "brawl_bench_glen_selected_01.png",
+    "description_zh": "格伦卡带黄色加号，棋盘为空，底部显示0/5。",
+    "visible_facts": [
+      "格伦卡带黄色加号，棋盘为空，底部显示0/5。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-queue-glen.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_bench_glen_selected_01.png"
+    ],
+    "sha256": "9b21e76306d33fab10eac930bc1796754f336746bd44704c3857788c843873be"
+  },
+  {
+    "id": "fixture_1014",
+    "name": "brawl_bench_karin_selected_01.png",
+    "description_zh": "右侧卡琳候补卡高亮，棋盘无上场角色。",
+    "visible_facts": [
+      "右侧卡琳候补卡高亮，棋盘无上场角色。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-queue-karin.png",
+    "source_aliases": [
+      ".cache/brawl-selected-a-after-1-20261028/failures/tests.brawl.test_bench.BenchRecognitionTests.test_selected_a_repeated_frames_and_other_factions_do_not_need_imprint_ocr/brawl-queue-karin.png",
+      ".cache/brawl-selected-a-narrow-before-20261028/failures/tests.brawl.test_bench.BenchRecognitionTests.test_selected_imprint_ocr_fallback_excludes_neighboring_faction/brawl-queue-karin.png",
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_bench_karin_selected_01.png"
+    ],
+    "sha256": "29d15eeb78fcbe8374e0aad3591e5ba3c61e02b7a36de4c04408bc433c4e28d2"
+  },
+  {
+    "id": "fixture_1015",
+    "name": "brawl_bench_mercedes_c_highlighted_01.png",
+    "description_zh": "候补栏高亮玫勒赛德丝，刻印为C。",
+    "visible_facts": [
+      "候补栏高亮玫勒赛德丝，刻印为C。",
+      "格伦的候补卡位于其上方。",
+      "金币37，缘分币0。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-focus-mercedes.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_bench_mercedes_highlighted_01.png"
+    ],
+    "sha256": "2db0600328457658a5b268683c4e3d7a97521f013cecf269100aaa541ffe85b9"
+  },
+  {
+    "id": "fixture_1016",
+    "name": "brawl_bench_fighter_maya_c_highlighted_01.png",
+    "description_zh": "候补栏高亮战斗型玛雅，刻印为C。",
+    "visible_facts": [
+      "候补栏高亮战斗型玛雅，刻印为C。",
+      "上方是克莉丝媞，左侧显示黄色加号。",
+      "金币65，缘分币0。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-queue-middle.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_bench_middle_candidate_selected_01.png"
+    ],
+    "sha256": "d4a29051ea0f9ef140232b2d874b4a2a2faee9950c853b93688e07c810023634"
+  },
+  {
+    "id": "fixture_1017",
+    "name": "brawl_bench_rin_b_highlighted_01.png",
+    "description_zh": "候补栏高亮利纳柯，刻印为B。",
+    "visible_facts": [
+      "候补栏高亮利纳柯，刻印为B。",
+      "卡琳的候补卡位于其上方。",
+      "金币37，缘分币0。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-focus-rin.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_bench_rin_highlighted_01.png"
+    ],
+    "sha256": "dc2a610f5612ada41ecd3dde77bc6dd4dda8229fb2558124a94027c520ee1739"
+  },
+  {
+    "id": "fixture_1018",
+    "name": "brawl_bench_christy_d_highlighted_01.png",
+    "description_zh": "候补栏高亮克莉丝媞，刻印为D。",
+    "visible_facts": [
+      "候补栏高亮克莉丝媞，刻印为D。",
+      "维多丽卡在上方，战斗型玛雅在下方。",
+      "金币65，缘分币0。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-queue-second.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_bench_second_candidate_selected_01.png",
+      "test/screenshots/brawl/selected-christy.png"
+    ],
+    "sha256": "565a8f7bffe576566b1b06841c328d734bdf7f68a6595c174a1eb7a62f112452"
+  },
+  {
+    "id": "fixture_1019",
+    "name": "brawl_bench_specimen_sez_b_highlighted_01.png",
+    "description_zh": "候补栏高亮实验体赛兹，刻印为B。",
+    "visible_facts": [
+      "候补栏高亮实验体赛兹，刻印为B。",
+      "上方可见最后的骑士克劳乌。",
+      "金币37，缘分币0。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-focus-specimen-sez.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_bench_specimen_sez_highlighted_01.png"
+    ],
+    "sha256": "cf2ea9aba59f655a0577612d1bf521cc576e676fbc894861d2b8be1c5a569667"
+  },
+  {
+    "id": "fixture_1020",
+    "name": "brawl_bench_veronica_c_highlighted_01.png",
+    "description_zh": "候补列表最上方为维多丽卡，刻印为C。",
+    "visible_facts": [
+      "候补列表最上方为维多丽卡，刻印为C。",
+      "左侧显示黄色加号，下一张卡为克莉丝媞。",
+      "金币65，缘分币0。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-queue-top.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_bench_top_candidate_selected_01.png",
+      "test/screenshots/brawl/cursor-queue-top.png"
+    ],
+    "sha256": "8d42e893e279dda4377848d1991b816f6b1d96e74f88fce19c22b22e296408a7"
+  },
+  {
+    "id": "fixture_1021",
+    "name": "brawl_bench_xiaochun_imprint_b_01.png",
+    "description_zh": "第21回合候补栏高亮小春，刻印为B。",
+    "visible_facts": [
+      "第21回合候补栏高亮小春，刻印为B。",
+      "上方是西风处刑者修里，下方可见卡琳。",
+      "金币37，缘分币0。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-focus-xiaochun-return.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_bench_xiaochun_highlighted_01.png"
+    ],
+    "sha256": "920323cc35e2cc728ffb8889a9fa7012af8924b7844188f8d958153220308308"
+  },
+  {
+    "id": "fixture_1022",
+    "name": "brawl_bench_xiaochun_imprint_b_02.png",
+    "description_zh": "第21回合候补栏高亮小春，刻印为B。",
+    "visible_facts": [
+      "第21回合候补栏高亮小春，刻印为B。",
+      "上方是西风处刑者修里，下方可见卡琳。",
+      "金币37，缘分币0。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-focus-xiaochun.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_bench_xiaochun_highlighted_02.png"
+    ],
+    "sha256": "14f2ee6556edcfbff3d80dba98661154f2256a200fd38b9f435398aa7803a6d0"
+  },
+  {
+    "id": "fixture_1023",
+    "name": "brawl_challenge_combat_timer_97_01.png",
+    "description_zh": "挑战战斗中，多名角色头上叠有伤害数字，右侧显示97秒。",
+    "visible_facts": [
+      "挑战战斗中，多名角色头上叠有伤害数字，右侧显示97秒。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-challenge-combat.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_challenge_combat_timer_97_01.png"
+    ],
+    "sha256": "39c06c0d62b26a6e7d7b1ef2c97062bf9dbc8fffd3e607ae7bb193dc297d1c91"
+  },
+  {
+    "id": "fixture_1024",
+    "name": "brawl_challenge_result_round_three_01.png",
+    "description_zh": "挑战结算中央显示3，下面列出四名英雄和返回按钮。",
+    "visible_facts": [
+      "挑战结算中央显示3，下面列出四名英雄和返回按钮。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-challenge-defeat.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_challenge_result_round_three_01.png",
+      "test/screenshots/brawl/new-recognition-31.png"
+    ],
+    "sha256": "7579a67d1020fc6b47205e62c3cecf923877351d82cd6cfc40e97342919ea718"
+  },
+  {
+    "id": "fixture_1025",
+    "name": "brawl_challenge_round_one_empty_01.png",
+    "description_zh": "挑战第1回合，棋盘空置，等级2，人数0/3。",
+    "visible_facts": [
+      "挑战第1回合，棋盘空置，等级2，人数0/3。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-challenge-opening.png",
+    "source_aliases": [
+      ".cache/brawl-talents-captures-20261015/failures/tests.brawl.test_vision.OpeningTalentTests.test_captured_empty_openings_read_all_six_current_talents/brawl-challenge-opening.png",
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_challenge_round_one_empty_01.png",
+      "test/screenshots/brawl/challenge-round.png",
+      "test/screenshots/brawl/new-recognition-25.png"
+    ],
+    "sha256": "1dab7dcb8ead651719789c976dbdfcfd792621ec6ca0b139d3547c55f7d587ae"
+  },
+  {
+    "id": "fixture_1026",
+    "name": "brawl_challenge_round_one_two_deployed_01.png",
+    "description_zh": "挑战第1回合，场上有两名角色，人数2/4。",
+    "visible_facts": [
+      "挑战第1回合，场上有两名角色，人数2/4。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-challenge-prepared.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_challenge_round_one_two_deployed_01.png"
+    ],
+    "sha256": "b7211bb6f8f432062a8a78227ae71d445011b747eb48026850ee703fc82b311a"
+  },
+  {
+    "id": "fixture_1027",
+    "name": "brawl_combat_failed_purple_01.png",
+    "description_zh": "棋盘中央出现紫色失败标记，右侧仍有战斗时间。",
+    "visible_facts": [
+      "棋盘中央出现紫色失败标记，右侧仍有战斗时间。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-last-round-failed.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_combat_failed_purple_01.png",
+      "test/screenshots/brawl/transition-last-round-failed.png"
+    ],
+    "sha256": "8bd850c5ffe2d801f7c055ebe19c0d13247ad38a884c3f0f77dd30d451ecfea0"
+  },
+  {
+    "id": "fixture_1028",
+    "name": "brawl_combat_fire_effect_01.png",
+    "description_zh": "火焰覆盖交战单位，右上有倒计时，左侧有战斗统计。",
+    "visible_facts": [
+      "火焰覆盖交战单位，右上有倒计时，左侧有战斗统计。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-normal-combat.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_combat_fire_effect_01.png"
+    ],
+    "sha256": "362faf41cdb23841c1bd1c64a64b87f2754bd7431409d4edd81a56eb34da6188"
+  },
+  {
+    "id": "fixture_1029",
+    "name": "brawl_combat_round_clear_01.png",
+    "description_zh": "战斗画面中央出现橙金色通关徽章，左边仍显示伤害统计。",
+    "visible_facts": [
+      "战斗画面中央出现橙金色通关徽章，左边仍显示伤害统计。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-round-clear.png",
+    "source_aliases": [
+      ".cache/brawl-one-round-rewards-20261015/failures/tests.brawl.test_combat.RoundFlowTests.test_new_hero_and_imprint_upgrade_are_recorded_once_despite_repeated_frames/brawl-round-clear.png",
+      ".cache/brawl-post-battle-20261021/full-final/failures/tests.brawl.test_combat.RoundFlowTests.test_long_combat_and_temporary_unknown_frames_have_no_short_battle_deadline/brawl-round-clear.png",
+      ".cache/brawl-post-battle-20261021/long-before/failures/tests.brawl.test_combat.RoundFlowTests.test_long_combat_and_temporary_unknown_frames_have_no_short_battle_deadline/brawl-round-clear.png",
+      ".cache/brawl-round-reward-diagnostic-20261015/failures/tests.brawl.test_combat.RoundFlowTests.test_new_hero_and_imprint_upgrade_are_recorded_once_despite_repeated_frames/brawl-round-clear.png",
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_combat_round_clear_01.png",
+      "test/screenshots/brawl/recognition-24.png"
+    ],
+    "sha256": "3596c774acc7ae97772b4d434bba0edb0f942fdaa63ba9de2c5716a42162d085"
+  },
+  {
+    "id": "fixture_1030",
+    "name": "brawl_combat_round_failed_01.png",
+    "description_zh": "战斗画面中央出现紫色失败徽章，右侧仍露出候补栏。",
+    "visible_facts": [
+      "战斗画面中央出现紫色失败徽章，右侧仍露出候补栏。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-round-failed.png",
+    "source_aliases": [
+      ".cache/brawl-state-20261027/combat-final-1/failures/tests.brawl.test_combat.RoundFlowTests.test_failed_round13_keeps_both_rewards_and_confirms_real_same_round_return/brawl-round-failed.png",
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_combat_round_failed_01.png",
+      "test/screenshots/brawl/transition-round-failed.png"
+    ],
+    "sha256": "e671c556e18dee8d6d14702fa34c0f0d1186779fe7c2b162f08c8d530ed56e96"
+  },
+  {
+    "id": "fixture_1031",
+    "name": "brawl_combat_speed_one_01.png",
+    "description_zh": "战斗中右上为单倍速图标，场上可见血条与伤害数字。",
+    "visible_facts": [
+      "战斗中右上为单倍速图标，场上可见血条与伤害数字。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-combat.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_combat_speed_one_01.png",
+      "test/screenshots/brawl/recognition-06.png",
+      "test/screenshots/brawl/speed-one.png",
+      "tests/fixtures/brawl/brawl-combat-speed-one.png"
+    ],
+    "sha256": "0b3db37bbbdead5d2f8fc95835bca6eaac1fd2001c2ecde7c3604a7dae87fe4d"
+  },
+  {
+    "id": "fixture_1032",
+    "name": "brawl_combat_speed_two_01.png",
+    "description_zh": "战斗中右上为双倍速图标，中央有紫白色攻击特效。",
+    "visible_facts": [
+      "战斗中右上为双倍速图标，中央有紫白色攻击特效。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-combat-speed-two.png",
+    "source_aliases": [
+      ".cache/brawl-one-round-rewards-20261015/failures/tests.brawl.test_combat.RoundFlowTests.test_new_hero_and_imprint_upgrade_are_recorded_once_despite_repeated_frames/brawl-combat-speed-two.png",
+      ".cache/brawl-post-battle-20261021/full-final/failures/tests.brawl.test_combat.RoundFlowTests.test_long_combat_and_temporary_unknown_frames_have_no_short_battle_deadline/brawl-combat-speed-two.png",
+      ".cache/brawl-post-battle-20261021/long-before/failures/tests.brawl.test_combat.RoundFlowTests.test_long_combat_and_temporary_unknown_frames_have_no_short_battle_deadline/brawl-combat-speed-two.png",
+      ".cache/brawl-round-reward-diagnostic-20261015/failures/tests.brawl.test_combat.RoundFlowTests.test_new_hero_and_imprint_upgrade_are_recorded_once_despite_repeated_frames/brawl-combat-speed-two.png",
+      ".cache/brawl-state-20261027/combat-final-1/failures/tests.brawl.test_combat.RoundFlowTests.test_failed_round13_keeps_both_rewards_and_confirms_real_same_round_return/brawl-combat-speed-two.png",
+      ".cache/brawl-state-20261027/combat-final-2/failures/tests.brawl.test_combat.RoundFlowTests.test_missed_failed_banner_uses_one_lost_heart_and_keeps_both_rewards/brawl-combat-speed-two.png",
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_combat_speed_two_01.png",
+      "test/screenshots/brawl/speed-two.png"
+    ],
+    "sha256": "8c8132305d12537e90f5de7af1b46bcb1dd5e4b2c32bf1860369a06286242e98"
+  },
+  {
+    "id": "fixture_1033",
+    "name": "brawl_formation_blue_light_01.png",
+    "description_zh": "棋盘中央可见蓝白光柱，第1回合人数1/4。",
+    "visible_facts": [
+      "棋盘中央可见蓝白光柱，第1回合人数1/4。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-formation-deploy-animation.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_formation_blue_light_01.png"
+    ],
+    "sha256": "1277f1ddb29fdfe26634aa0f4ff714d13a4072bc3ba5acdd2bd72bcd5692ec8e"
+  },
+  {
+    "id": "fixture_1034",
+    "name": "brawl_formation_empty_grid_bench_visible_01.png",
+    "description_zh": "第1回合布阵格亮起，场上人数0/4，候补栏有角色。",
+    "visible_facts": [
+      "第1回合布阵格亮起，场上人数0/4，候补栏有角色。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-formation-place.png",
+    "source_aliases": [
+      ".cache/brawl-report-case-20261012/failures/tests.brawl.test_brawl.AnalysisTests.test_visible_bench_and_grid_do_not_become_a_complete_roster/brawl-formation-place.png",
+      ".cache/brawl-roster-suite-20261012/failures/tests.brawl.test_bench.BenchRecognitionTests.test_occluded_and_bottom_clipped_rows_are_not_complete_entries/brawl-formation-place.png",
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_formation_empty_grid_bench_visible_01.png",
+      "test/screenshots/brawl/roster-mumu-20261011-230013-483.png",
+      "test/screenshots/brawl/transition-formation-place.png"
+    ],
+    "sha256": "9e88f6482c6ddc512829c2333c5278bd5322629408de0ebb34665fb81cb06a2b"
+  },
+  {
+    "id": "fixture_1035",
+    "name": "brawl_formation_five_markers_01.png",
+    "description_zh": "第7回合，五个站位上有蓝黄标记，右侧候补列表展开。",
+    "visible_facts": [
+      "第7回合，五个站位上有蓝黄标记，右侧候补列表展开。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-formation.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_formation_five_markers_01.png",
+      "test/screenshots/brawl/recognition-03.png"
+    ],
+    "sha256": "2e3e4cb409b94abf42b18145ff49911c2274faeefdc472635c2704b1cc282bd4"
+  },
+  {
+    "id": "fixture_1036",
+    "name": "brawl_formation_four_occupied_01.png",
+    "description_zh": "第4回合布阵格亮起，场上四个角色位置带蓝黄标记。",
+    "visible_facts": [
+      "第4回合布阵格亮起，场上四个角色位置带蓝黄标记。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-swap-four.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_formation_four_occupied_01.png"
+    ],
+    "sha256": "3700dbb43793216afd712c6eb68c24526c219cd21f2aef6b931b8b2ea7d4f215"
+  },
+  {
+    "id": "fixture_1037",
+    "name": "brawl_formation_full_occupied_markers_01.png",
+    "description_zh": "第21回合显示10/10，已占用的多个格位上有蓝黄标记。",
+    "visible_facts": [
+      "第21回合显示10/10，已占用的多个格位上有蓝黄标记。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-full-swap-grid.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_formation_full_occupied_markers_01.png",
+      "test/screenshots/brawl_actions/swap.png"
+    ],
+    "sha256": "be53f92e46221b7357ea5bbee6f021ea0ea84f96389dca65cdf7788affb4ecb3"
+  },
+  {
+    "id": "fixture_1038",
+    "name": "brawl_formation_glen_empty_grid_01.png",
+    "description_zh": "黄色布阵格覆盖空场，右侧为格伦候补卡，人数0/4。",
+    "visible_facts": [
+      "黄色布阵格覆盖空场，右侧为格伦候补卡，人数0/4。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-deploy-glen-grid.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_formation_glen_empty_grid_01.png"
+    ],
+    "sha256": "816f311f78c9eb896ee3344ef27d51532fc8bd06ce199200855c02cb5c5cdf9d"
+  },
+  {
+    "id": "fixture_1039",
+    "name": "brawl_formation_income_tooltip_01.png",
+    "description_zh": "第17回合的黄色布阵格上方展开收入明细，右侧列有金币数额。",
+    "visible_facts": [
+      "第17回合的黄色布阵格上方展开收入明细，右侧列有金币数额。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-income-tooltip.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_formation_income_tooltip_01.png",
+      "test/screenshots/brawl/recognition-36.png"
+    ],
+    "sha256": "c1caffad2771506543fffa20e0dcdd21890f76403bb55e72ec1155bd7d2c4bda"
+  },
+  {
+    "id": "fixture_1040",
+    "name": "brawl_formation_round13_selected_01.png",
+    "description_zh": "第13回合布阵格仍亮起，角色旁同时可见红色减号和绿色查看按钮。",
+    "visible_facts": [
+      "第13回合布阵格仍亮起，角色旁同时可见红色减号和绿色查看按钮。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/global_cn/brawl-resume-cancel-pending.png",
+    "source_aliases": [
+      ".cache/brawl-resume-cancel-20261028/before/failures/tests.brawl.test_resume.ResumeDiscoveryTests.test_reported_discovery_cancel_retries_the_same_verified_grid/brawl-resume-cancel-pending.png",
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_formation_round13_selected_01.png"
+    ],
+    "sha256": "0895ceb11acf81500a8eb4cd4761e16b47e9f0f57fdc4a4766d02f05ddcf1baa"
+  },
+  {
+    "id": "fixture_1041",
+    "name": "brawl_formation_round13_seven_of_eight_01.png",
+    "description_zh": "第13回合布阵格亮起，人数7/8，右侧出现卡萝候补卡。",
+    "visible_facts": [
+      "第13回合布阵格亮起，人数7/8，右侧出现卡萝候补卡。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/global_cn/brawl-resume-round13-restore.png",
+    "source_aliases": [
+      ".cache/brawl-resume-restore-20261028/before/failures/tests.brawl.test_board.FormationGridTests.test_reported_recovery_restore_locates_seven_heroes_without_fixed_anchors/brawl-resume-round13-restore.png",
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_formation_round13_seven_of_eight_01.png"
+    ],
+    "sha256": "f39d150e5de3f123f1c8aaebea0960037d08df1ccc0621ae6ead0b1128ed7457"
+  },
+  {
+    "id": "fixture_1042",
+    "name": "brawl_formation_round13_withdraw_controls_01.png",
+    "description_zh": "第13回合人数8/8，布阵网格上同时显示减号和查看按钮。",
+    "visible_facts": [
+      "第13回合人数8/8，布阵网格上同时显示减号和查看按钮。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/global_cn/brawl-resume-round13-withdraw.png",
+    "source_aliases": [
+      ".cache/brawl-withdraw-20261028/before/failures/tests.brawl.test_swap.WithdrawTests.test_reported_round13_withdraw_uses_complete_grid_when_fixed_anchors_are_missing/brawl-resume-round13-withdraw.png",
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_formation_round13_withdraw_controls_01.png"
+    ],
+    "sha256": "d736c71e7edbdc28e9061ace310991c24d878b7b587a57764ab4e23be6786e6f"
+  },
+  {
+    "id": "fixture_1043",
+    "name": "brawl_formation_round_five_left_selected_01.png",
+    "description_zh": "第5回合左上角色旁有减号与查看按钮，其他已占站位显示蓝黄标记。",
+    "visible_facts": [
+      "第5回合左上角色旁有减号与查看按钮，其他已占站位显示蓝黄标记。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/global_cn/brawl-selected-first-cell.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_formation_round_five_left_selected_01.png"
+    ],
+    "sha256": "a04918bc97f75b2405a479a84a7dafe2a88a8144ab8142c66405e42d765a7956"
+  },
+  {
+    "id": "fixture_1044",
+    "name": "brawl_formation_round_three_occluded_01.png",
+    "description_zh": "第3回合黄色棋盘上，红色减号和绿色查看按钮遮住左侧角色附近格位。",
+    "visible_facts": [
+      "第3回合黄色棋盘上，红色减号和绿色查看按钮遮住左侧角色附近格位。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/global_cn/brawl-resume-discovery-occluded.png",
+    "source_aliases": [
+      ".cache/brawl-resume-occlusion-20261018/before/failures/tests.brawl.test_board.FormationGridTests.test_resumed_source_with_left_outline_covered_has_complete_occupation_and_minus/brawl-resume-discovery-occluded.png",
+      ".cache/brawl-resume-occlusion-20261018/positive/failures/tests.brawl.test_board.FormationGridTests.test_resumed_source_with_left_outline_covered_has_complete_occupation_and_minus/brawl-resume-discovery-occluded.png",
+      ".cache/brawl-resume-speed-20261018/edge-input-before/failures/tests.brawl.test_board.FormationGridTests.test_occluded_source_still_requires_both_exposed_edges_and_its_magnifier/brawl-resume-discovery-occluded.png",
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_formation_round_three_occluded_01.png"
+    ],
+    "sha256": "30a1629136a5e718257a29b177982aaa7cbee4a289128c2b7bc818630a0b28a1"
+  },
+  {
+    "id": "fixture_1045",
+    "name": "brawl_formation_round_three_right_controls_01.png",
+    "description_zh": "第3回合人数4/4，右侧站位旁的减号和查看按钮覆盖格面。",
+    "visible_facts": [
+      "第3回合人数4/4，右侧站位旁的减号和查看按钮覆盖格面。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/global_cn/brawl-resume-source-right-occluded.png",
+    "source_aliases": [
+      ".cache/brawl-resume-speed-20261018/before/failures/tests.brawl.test_board.FormationGridTests.test_resumed_source_with_right_outline_covered_uses_its_paired_controls/brawl-resume-source-right-occluded.png",
+      ".cache/brawl-resume-speed-20261018/replay-after/failures/tests.brawl.test_resume.ResumeDiscoveryTests.test_real_right_occluded_source_withdraws_once_without_wait_frame_ocr/brawl-resume-source-right-occluded.png",
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_formation_round_three_right_controls_01.png"
+    ],
+    "sha256": "a81b42710a3663ee22a5d6bd7c9c4265266e841d63942b26cbb7b2fabfb3f880"
+  },
+  {
+    "id": "fixture_1046",
+    "name": "brawl_formation_single_unit_marked_01.png",
+    "description_zh": "第1回合黄色布阵格内，一个站位显示蓝色标记。",
+    "visible_facts": [
+      "第1回合黄色布阵格内，一个站位显示蓝色标记。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-formation-move.png",
+    "source_aliases": [
+      ".cache/brawl-report-case-20261012/failures/tests.brawl.test_brawl.AnalysisTests.test_visible_bench_and_grid_do_not_become_a_complete_roster/brawl-formation-move.png",
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_formation_single_unit_marked_01.png",
+      "test/screenshots/brawl/roster-mumu-20261011-230018-032.png"
+    ],
+    "sha256": "ca9bc1e636d2b8f1d6f7f2a03ea6188498668af39590ef2710937db72a9438c1"
+  },
+  {
+    "id": "fixture_1047",
+    "name": "brawl_formation_target_occluded_01.png",
+    "description_zh": "第4回合黄色布阵格上，红色减号和绿色查看按钮覆盖角色旁的格位。",
+    "visible_facts": [
+      "第4回合黄色布阵格上，红色减号和绿色查看按钮覆盖角色旁的格位。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/global_cn/brawl-move-target-yellow-occluded.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_formation_target_occluded_01.png"
+    ],
+    "sha256": "ca31559f078d582c0a0ca47b197d4b505f36c4e3d7666b72b67fd245c33891d8"
+  },
+  {
+    "id": "fixture_1048",
+    "name": "brawl_formation_three_occupied_01.png",
+    "description_zh": "第3回合布阵格亮起，三个站位有蓝黄标记。",
+    "visible_facts": [
+      "第3回合布阵格亮起，三个站位有蓝黄标记。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-swap-three.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_formation_three_occupied_01.png",
+      "test/screenshots/brawl/cursor-swap-three.png"
+    ],
+    "sha256": "152ab692d093bfc515146edde22d09640e09aafd9eaa3be934c974c6ba2b6374"
+  },
+  {
+    "id": "fixture_1049",
+    "name": "brawl_formation_two_occupied_01.png",
+    "description_zh": "第1回合布阵格亮起，两个站位有蓝黄标记。",
+    "visible_facts": [
+      "第1回合布阵格亮起，两个站位有蓝黄标记。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-swap-two.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_formation_two_occupied_01.png"
+    ],
+    "sha256": "52a3e3034532e04c231fb151099b8eb29196f8586fe6a5e2a20c5d666f86271a"
+  },
+  {
+    "id": "fixture_1050",
+    "name": "brawl_formation_unit_minus_inspect_01.png",
+    "description_zh": "第5回合黄色网格中，角色旁同时显示红色减号和绿色查看按钮。",
+    "visible_facts": [
+      "第5回合黄色网格中，角色旁同时显示红色减号和绿色查看按钮。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-move-source.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_formation_unit_minus_inspect_01.png",
+      "test/screenshots/brawl/sequence-move-source.png"
+    ],
+    "sha256": "1308b2740d09d6065d92bf3a957005ef968b7c6dbfa9fb531584c4eb6206e9e6"
+  },
+  {
+    "id": "fixture_1051",
+    "name": "brawl_formation_withdraw_minus_inspect_01.png",
+    "description_zh": "第21回合布阵格亮起，靠下站位旁显示红色减号与绿色查看按钮。",
+    "visible_facts": [
+      "第21回合布阵格亮起，靠下站位旁显示红色减号与绿色查看按钮。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-withdraw-grid.png",
+    "source_aliases": [
+      ".cache/brawl-withdraw-20261028/before/failures/tests.brawl.test_swap.WithdrawTests.test_reported_round13_withdraw_uses_complete_grid_when_fixed_anchors_are_missing/brawl-withdraw-grid.png",
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_formation_withdraw_minus_inspect_01.png",
+      "test/screenshots/brawl_withdraw/selected-minus.png"
+    ],
+    "sha256": "34c7737424bd20aac34f334a658974a47a4616c402ba29e4eac49ac21b22ecbd"
+  },
+  {
+    "id": "fixture_1052",
+    "name": "brawl_hero_achates_imprint_b_to_a_01.png",
+    "description_zh": "未知可能性雅卡泰丝的刻印对比为B到A。",
+    "visible_facts": [
+      "未知可能性雅卡泰丝的刻印对比为B到A。",
+      "姓名在「泰」字后换行。",
+      "右侧两列显示攻击94和112。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/global_cn/brawl-hero-reward-achates-a.png",
+    "source_aliases": [
+      ".cache/brawl-state-20261027/combat-final-1/failures/tests.brawl.test_combat.RoundFlowTests.test_failed_round13_keeps_both_rewards_and_confirms_real_same_round_return/brawl-hero-reward-achates-a.png",
+      ".cache/brawl-state-20261027/combat-final-2/failures/tests.brawl.test_combat.RoundFlowTests.test_missed_failed_banner_uses_one_lost_heart_and_keeps_both_rewards/brawl-hero-reward-achates-a.png",
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_hero_achates_imprint_a_01.png"
+    ],
+    "sha256": "4516f35878efe6316aea0a1939791bf1b976b601cf2724b407c9daf16339b7f4"
+  },
+  {
+    "id": "fixture_1053",
+    "name": "brawl_hero_achates_imprint_c_to_b_01.png",
+    "description_zh": "未知可能性雅卡泰丝的刻印对比为C到B。",
+    "visible_facts": [
+      "未知可能性雅卡泰丝的刻印对比为C到B。",
+      "左侧是绿色C，右侧是蓝色B。",
+      "两列攻击分别为79和94。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-hero-imprint.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_hero_achates_imprint_b_01.png",
+      "test/screenshots/brawl/hero-imprint-result.png"
+    ],
+    "sha256": "ecc29f9885c87f75918d346f5f335622889b3814cdf1fd61a4234863f8ee9a64"
+  },
+  {
+    "id": "fixture_1054",
+    "name": "brawl_hero_achates_imprint_c_01.png",
+    "description_zh": "未知可能性雅卡泰丝的立绘旁只显示绿色刻印C。",
+    "visible_facts": [
+      "未知可能性雅卡泰丝的立绘旁只显示绿色刻印C。",
+      "姓名下方有四颗紫星。",
+      "两个黄色技能图标下方显示攻击79。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-hero-new-28.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_hero_achates_purple_01.png",
+      "test/screenshots/brawl/hero-recognition-28.png"
+    ],
+    "sha256": "e036c2a54f13bee0a24e180ef0b9ae0863a2957e5522d855ad782b0106c21766"
+  },
+  {
+    "id": "fixture_1055",
+    "name": "brawl_hero_auxiliary_lots_imprint_c_01.png",
+    "description_zh": "辅助型拉兹的结果页显示刻印C。",
+    "visible_facts": [
+      "辅助型拉兹的结果页显示刻印C。",
+      "四颗紫星下方是两个紫色技能图标。",
+      "攻击数值为70。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-hero-new-09.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_hero_aide_lots_purple_01.png",
+      "test/screenshots/brawl/hero-recognition-09.png"
+    ],
+    "sha256": "3c0fdbf1af97e52f8854be6dfbbe2ce09e50a3f997f55fc61b655dc002db0b91"
+  },
+  {
+    "id": "fixture_1057",
+    "name": "brawl_hero_handgun_five_gold_stars_no_imprint_01.png",
+    "description_zh": "露彬的结果页显示五颗金星，刻印处为横线。",
+    "visible_facts": [
+      "露彬的结果页显示五颗金星，刻印处为横线。",
+      "浅色短发角色持枪。",
+      "技能栏有两枚图标，攻击为90。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-hero-new-14.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_hero_handgun_gold_01.png",
+      "test/screenshots/brawl/hero-recognition-14.png"
+    ],
+    "sha256": "cab5cdaadbf930a62a2940672dbea1966881bf76fc568348ea753dec1f81feb9"
+  },
+  {
+    "id": "fixture_1058",
+    "name": "brawl_hero_karin_imprint_c_to_b_01.png",
+    "description_zh": "卡琳的刻印对比为C到B。",
+    "visible_facts": [
+      "卡琳的刻印对比为C到B。",
+      "名称下有四颗金星，两枚蓝色技能图标。",
+      "攻击由左列77对应到右列84。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-hero-new-27.png",
+    "source_aliases": [
+      ".cache/brawl-state-20261027/combat-final-1/failures/tests.brawl.test_combat.RoundFlowTests.test_failed_round13_keeps_both_rewards_and_confirms_real_same_round_return/brawl-hero-new-27.png",
+      ".cache/brawl-state-20261027/combat-final-2/failures/tests.brawl.test_combat.RoundFlowTests.test_missed_failed_banner_uses_one_lost_heart_and_keeps_both_rewards/brawl-hero-new-27.png",
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_hero_karin_gold_01.png"
+    ],
+    "sha256": "2d5f9b8a2600328d3413ef2c4f92961a50ba1b0749bf130462a3abefb0f2b685"
+  },
+  {
+    "id": "fixture_1059",
+    "name": "brawl_hero_laia_imprint_ss_to_sss_01.png",
+    "description_zh": "莱娅的刻印对比为SS到SSS。",
+    "visible_facts": [
+      "莱娅的刻印对比为SS到SSS。",
+      "五颗金星下方有两枚绿色技能图标。",
+      "左右两列攻击为254和381。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-hero-new-07.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_hero_laia_gold_01.png"
+    ],
+    "sha256": "dbfd646e23c23a4fdba09cdf03d4c8e6dfa056943841b67ed03c0c159efe0f72"
+  },
+  {
+    "id": "fixture_1060",
+    "name": "brawl_hero_last_piece_karin_imprint_c_01.png",
+    "description_zh": "最后的碎片卡琳的结果页显示刻印C。",
+    "visible_facts": [
+      "最后的碎片卡琳的结果页显示刻印C。",
+      "名字下有四颗紫星。",
+      "两个技能图标下方显示攻击88。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-hero-new-05.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_hero_last_piece_karin_01.png"
+    ],
+    "sha256": "f74bed6b3f40261b6070f88100f912ff8fe9054ef0ee730c9853a0f5d091d737"
+  },
+  {
+    "id": "fixture_1061",
+    "name": "brawl_hero_last_rider_krau_imprint_ss_to_sss_01.png",
+    "description_zh": "最后的骑士克劳乌的刻印对比为SS到SSS。",
+    "visible_facts": [
+      "最后的骑士克劳乌的刻印对比为SS到SSS。",
+      "五颗紫星下方有三枚技能图标。",
+      "左右两列攻击为296和444。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-hero-new-12.png",
+    "source_aliases": [
+      ".cache/brawl-overflow-full-20261018/failures/tests.brawl.test_brawl.AnalysisTests.test_single_hero_result_is_serializable_without_inventing_a_roster/brawl-hero-new-12.png",
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_hero_last_rider_krau_01.png",
+      "test/screenshots/brawl/hero-recognition-12.png"
+    ],
+    "sha256": "a68d5123391bb4397a31ebdf6b120aa1ed9032ae1926fe760abae75d69beed17"
+  },
+  {
+    "id": "fixture_1062",
+    "name": "brawl_hero_mei_lin_imprint_s_to_ss_01.png",
+    "description_zh": "梅铃的刻印对比为S到SS。",
+    "visible_facts": [
+      "梅铃的刻印对比为S到SS。",
+      "五颗金星下方有三枚技能图标。",
+      "左右两列攻击为182和254。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-hero-new-02.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_hero_pink_haired_fighter_01.png",
+      "test/screenshots/brawl/hero-recognition-02.png"
+    ],
+    "sha256": "a49ecdc9ed425093ccf4d21c76a16e5c1208bf4c4f0444c977c976ad2c613b2b"
+  },
+  {
+    "id": "fixture_1063",
+    "name": "brawl_hero_mei_lin_imprint_ss_to_sss_01.png",
+    "description_zh": "梅铃的刻印对比为SS到SSS。",
+    "visible_facts": [
+      "梅铃的刻印对比为SS到SSS。",
+      "五颗金星下方有三枚技能图标。",
+      "左右两列攻击为254和381。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-hero-new-16.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_hero_pink_haired_fighter_02.png"
+    ],
+    "sha256": "55bac95d6ccf5e58c88ea5ae2c739a502a8ba4996f3b190737c5d469e70d43ed"
+  },
+  {
+    "id": "fixture_1064",
+    "name": "brawl_hero_purple_archer_imprint_b_to_a_01.png",
+    "description_zh": "蕾诺娅的刻印对比为B到A。",
+    "visible_facts": [
+      "蕾诺娅的刻印对比为B到A。",
+      "五颗紫星下方有三枚紫色图标。",
+      "左右两列攻击为117和152。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-hero-new-19.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_hero_purple_black_dress_01.png",
+      "test/screenshots/brawl/hero-recognition-19.png"
+    ],
+    "sha256": "1aeb4b1a5c7ee1e3710cb23e6060fba3028c7ab23ac0a43c9457594f5ef13ec3"
+  },
+  {
+    "id": "fixture_1065",
+    "name": "brawl_hero_senya_imprint_b_locked_skill_01.png",
+    "description_zh": "赛娜的结果页显示蓝色刻印B。",
+    "visible_facts": [
+      "赛娜的结果页显示蓝色刻印B。",
+      "第三枚技能图标变暗，右下带锁。",
+      "攻击显示108。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-hero-new-10.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_hero_senya_gold_01.png"
+    ],
+    "sha256": "36217613d281088d137d9f6fad670cdc05e87184664fa9c1d8fcd271c92fbdd8"
+  },
+  {
+    "id": "fixture_1066",
+    "name": "brawl_hero_unlock_specimen_sez_01.png",
+    "description_zh": "深色英雄面板显示实验体赛兹、技能及属性，右方是角色立绘。",
+    "visible_facts": [
+      "深色英雄面板显示实验体赛兹、技能及属性，右方是角色立绘。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-hero-unlock.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_hero_unlock_specimen_sez_01.png",
+      "test/screenshots/brawl/new-recognition-21.png"
+    ],
+    "sha256": "9bab75ba0d99eb74e6167d7baf48b94b9f2501c8a8e1b34d0a2b6c87507d9d30"
+  },
+  {
+    "id": "fixture_1067",
+    "name": "brawl_hero_veronica_imprint_c_01.png",
+    "description_zh": "维多丽卡的结果页显示绿色刻印C。",
+    "visible_facts": [
+      "维多丽卡的结果页显示绿色刻印C。",
+      "四颗金星下方有两个技能图标。",
+      "攻击显示77。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-lower-summon-result.png",
+    "source_aliases": [
+      ".cache/brawl-overflow-full-20261018/failures/tests.brawl.test_summon.SynergySummonReplayTests.test_lower_then_upper_draws_verify_exact_debits_and_each_result/brawl-lower-summon-result.png",
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_hero_veronica_gold_01.png"
+    ],
+    "sha256": "ccdcd41b6d4b88819bd61d6a9fc2316b8b44fe59dfe56f9c21fa955d0ed647ce"
+  },
+  {
+    "id": "fixture_1068",
+    "name": "brawl_hero_westwind_schuri_imprint_c_01.png",
+    "description_zh": "西风处刑者修里的结果页显示刻印C。",
+    "visible_facts": [
+      "西风处刑者修里的结果页显示刻印C。",
+      "名字下有四颗紫星。",
+      "攻击显示70。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-hero-result.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_hero_westwind_schuri_01.png",
+      "test/screenshots/brawl/recognition-13.png"
+    ],
+    "sha256": "68851b161600b25720f05e2940f9fb531fabfb1ea968bb07e965a7423a24e533"
+  },
+  {
+    "id": "fixture_1069",
+    "name": "brawl_hero_command_model_laika_imprint_s_to_ss_01.png",
+    "description_zh": "指挥型莱伊卡的刻印对比为S到SS。",
+    "visible_facts": [
+      "指挥型莱伊卡的刻印对比为S到SS。",
+      "五颗金星和两枚绿色技能图标可见。",
+      "左右两列攻击为163和228。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-hero-new-15.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_hero_winged_pilot_gold_01.png"
+    ],
+    "sha256": "c7b82c39a48e83e6e1184075a0f403ae3bad25fa63526991a1709e6b81acaa38"
+  },
+  {
+    "id": "fixture_1070",
+    "name": "brawl_lobby_abandon_dialog_01.png",
+    "description_zh": "大厅上方弹出「放弃挑战」，底部有取消和确认按钮。",
+    "visible_facts": [
+      "大厅上方弹出「放弃挑战」，底部有取消和确认按钮。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-give-up.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_lobby_abandon_dialog_01.png",
+      "test/screenshots/brawl/recognition-01.png"
+    ],
+    "sha256": "cbc6737d8756e840f3e4889bfca3e11d3099320c269364444e6fe145f6082393"
+  },
+  {
+    "id": "fixture_1071",
+    "name": "brawl_lobby_rank14_saved_01.png",
+    "description_zh": "大厅显示排名14，右侧存局卡有英雄头像以及继续战斗按钮。",
+    "visible_facts": [
+      "大厅显示排名14，右侧存局卡有英雄头像以及继续战斗按钮。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-lobby.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_lobby_rank14_saved_01.png"
+    ],
+    "sha256": "3c5f3569fa19f910290710192340063d7662a507c052218299f98e1409912635"
+  },
+  {
+    "id": "fixture_1072",
+    "name": "brawl_lobby_rank17_saved_round_three_01.png",
+    "description_zh": "排名17的大厅右侧有第3轮存局卡和四名角色头像。",
+    "visible_facts": [
+      "排名17的大厅右侧有第3轮存局卡和四名角色头像。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/global_cn/brawl-relic-lobby.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_lobby_rank17_saved_round_three_01.png",
+      "test/screenshots/brawl_relics/relic_lobby.png"
+    ],
+    "sha256": "3c0bf8bf1486505b09741542e9120685c52d3fcb296bd85bb4d40388342544cf"
+  },
+  {
+    "id": "fixture_1073",
+    "name": "brawl_lobby_rank17_saved_round_three_02.png",
+    "description_zh": "排名17的大厅显示第3轮存局，有放弃和继续战斗按钮。",
+    "visible_facts": [
+      "排名17的大厅显示第3轮存局，有放弃和继续战斗按钮。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/global_cn/brawl-relic-return-lobby.png",
+    "source_aliases": [
+      ".cache/brawl-relic-retry-20261028/before/failures/tests.brawl.test_relics.RelicFlowTests.test_reported_earth_page_retries_harmony_only_after_same_action_interval/brawl-relic-return-lobby.png",
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_lobby_rank17_saved_round_three_02.png"
+    ],
+    "sha256": "3cdd8d88a1fbf140fc6528ee9ce2d23c1fa838d78d0816477e5d398951789a5a"
+  },
+  {
+    "id": "fixture_1074",
+    "name": "brawl_navigation_main_eclipse_01.png",
+    "description_zh": "游戏主页中央为红黑色日蚀，右侧导航列有战斗入口。",
+    "visible_facts": [
+      "游戏主页中央为红黑色日蚀，右侧导航列有战斗入口。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/global_cn/brawl-navigation-main.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_navigation_main_eclipse_01.png"
+    ],
+    "sha256": "dbed8635ab7805e60674e6faebab88395c08a84132a0061061afb5e204011020"
+  },
+  {
+    "id": "fixture_1075",
+    "name": "brawl_network_retry_overlay_01.png",
+    "description_zh": "战斗画面变暗，网络连接提示覆盖中央，下方可点击重试。",
+    "visible_facts": [
+      "战斗画面变暗，网络连接提示覆盖中央，下方可点击重试。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/global_cn/brawl-network-retry.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_network_retry_overlay_01.png"
+    ],
+    "sha256": "b81cce555c0954e863d57af83e2ff62aa4b1b187912253e0d96e9ff65e8ffdbb"
+  },
+  {
+    "id": "fixture_1076",
+    "name": "brawl_normal_result_round_two_01.png",
+    "description_zh": "结算中央显示2，下方仅一枚英雄头像，排名16。",
+    "visible_facts": [
+      "结算中央显示2，下方仅一枚英雄头像，排名16。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-normal-defeat.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_normal_result_round_two_01.png"
+    ],
+    "sha256": "4cf9127faac6d8d4a232b21aadb1a1f81b87e2facc3b9e987715e9c63699531f"
+  },
+  {
+    "id": "fixture_1079",
+    "name": "brawl_prepare_coin_tooltip_01.png",
+    "description_zh": "第16回合，右上展开金币说明，候补栏仍可见。",
+    "visible_facts": [
+      "第16回合，右上展开金币说明，候补栏仍可见。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-coin-tooltip.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_coin_tooltip_01.png",
+      "test/screenshots/brawl/recognition-34.png"
+    ],
+    "sha256": "fee5a037375feb123672cefc4de733ef1014cb1f0b18bee20a5228ad44330e0b"
+  },
+  {
+    "id": "fixture_1080",
+    "name": "brawl_prepare_veronica_c_currency_90_44_01.png",
+    "description_zh": "第21回合右侧高亮维多丽卡，金币90、缘分币44。",
+    "visible_facts": [
+      "第21回合右侧高亮维多丽卡，金币90、缘分币44。",
+      "候补卡上刻印为C。",
+      "底部人数为10/10。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-lower-summon-return.png",
+    "source_aliases": [
+      ".cache/brawl-overflow-full-20261018/failures/tests.brawl.test_summon.SynergySummonReplayTests.test_lower_then_upper_draws_verify_exact_debits_and_each_result/brawl-lower-summon-return.png",
+      ".cache/brawl-overflow-full-20261018/failures/tests.brawl.test_summon.SynergySummonReplayTests.test_paid_upper_result_may_obscure_mode_but_still_closes_once/brawl-lower-summon-return.png",
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_full_bench_one_01.png"
+    ],
+    "sha256": "cae9f8bb23eed043df3152f627d806758d1ff37bffbedbceec7a145690d7f062"
+  },
+  {
+    "id": "fixture_1081",
+    "name": "brawl_prepare_full_christy_b_01.png",
+    "description_zh": "第21回合满员，候补栏高亮克莉丝媞。",
+    "visible_facts": [
+      "第21回合满员，候补栏高亮克莉丝媞。",
+      "刻印B，下方可见格伦。",
+      "金币37，缘分币0。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-full-bench-initial.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_full_christy_highlighted_01.png"
+    ],
+    "sha256": "1ff78ca4e7197caf0e6b8d044242b904856dc4f152a98cc8514a61cbd7a1bfb3"
+  },
+  {
+    "id": "fixture_1082",
+    "name": "brawl_prepare_full_christy_b_02.png",
+    "description_zh": "第21回合满员，候补栏高亮克莉丝媞。",
+    "visible_facts": [
+      "第21回合满员，候补栏高亮克莉丝媞。",
+      "刻印B，下方可见格伦。",
+      "金币37，缘分币0。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-full-bench-repeat.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_full_christy_highlighted_02.png"
+    ],
+    "sha256": "ce7e18220494c05e2e4c0ffed3f62833a763f3eb4cde7a95a2fee02c0c4bef0a"
+  },
+  {
+    "id": "fixture_1083",
+    "name": "brawl_prepare_veronica_c_currency_90_4_01.png",
+    "description_zh": "第21回合候补栏高亮维多丽卡，金币90、缘分币4。",
+    "visible_facts": [
+      "第21回合候补栏高亮维多丽卡，金币90、缘分币4。",
+      "刻印为C，上方可见最后的骑士克劳乌。",
+      "场上人数10/10。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-upper-summon-return.png",
+    "source_aliases": [
+      ".cache/brawl-overflow-full-20261018/failures/tests.brawl.test_summon.SynergySummonReplayTests.test_lower_then_upper_draws_verify_exact_debits_and_each_result/brawl-upper-summon-return.png",
+      ".cache/brawl-overflow-full-20261018/failures/tests.brawl.test_summon.SynergySummonReplayTests.test_paid_upper_result_may_obscure_mode_but_still_closes_once/brawl-upper-summon-return.png",
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_full_single_bench_01.png"
+    ],
+    "sha256": "b992cee4f60be38e542a2421b38d62042ed0823a341661da5931a8f9cdead3a3"
+  },
+  {
+    "id": "fixture_1084",
+    "name": "brawl_prepare_veronica_c_currency_90_4_02.png",
+    "description_zh": "第21回合候补栏高亮维多丽卡，金币90、缘分币4。",
+    "visible_facts": [
+      "第21回合候补栏高亮维多丽卡，金币90、缘分币4。",
+      "刻印为C，上方可见最后的骑士克劳乌。",
+      "场上人数10/10。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-upper-summon-stable.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_full_single_bench_02.png"
+    ],
+    "sha256": "83d306833833afee6d9f6391e1f6913684fe6ff3739f100ab2ed6b716ebb8db9"
+  },
+  {
+    "id": "fixture_1085",
+    "name": "brawl_prepare_full_karin_c_highlighted_01.png",
+    "description_zh": "第21回合候补栏高亮卡琳，刻印为C。",
+    "visible_facts": [
+      "第21回合候补栏高亮卡琳，刻印为C。",
+      "西风处刑者修里在上方，利纳柯在下方。",
+      "金币37，缘分币0，场上人数10/10。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-full-swap-after.png",
+    "source_aliases": [
+      ".cache/brawl-recovery-20261018/initial-14/failures/tests.brawl.test_resume.ResumedTalentTests.test_real_glowing_count_above_threshold_is_not_capped/brawl-full-swap-after.png",
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_full_xiaochun_highlighted_01.png",
+      "test/screenshots/brawl_actions/xiaochun.png",
+      "test/screenshots/brawl_traits/xiaochun.png"
+    ],
+    "sha256": "ff0f9dab90a60eea0de35f026186dd4710140aac1e5ee3a8363f079575870496"
+  },
+  {
+    "id": "fixture_1086",
+    "name": "brawl_prepare_full_karin_c_highlighted_02.png",
+    "description_zh": "第21回合候补栏高亮卡琳，刻印为C。",
+    "visible_facts": [
+      "第21回合候补栏高亮卡琳，刻印为C。",
+      "西风处刑者修里在上方，利纳柯在下方。",
+      "金币37，缘分币0，场上人数10/10。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-full-swap-stable.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_full_xiaochun_highlighted_03.png"
+    ],
+    "sha256": "13338e820353a0ee40fbfe27ef36df6551e20df7a3fb40a6260c98acd1040d0e"
+  },
+  {
+    "id": "fixture_1087",
+    "name": "brawl_prepare_level_eight_one_slot_01.png",
+    "description_zh": "第15回合，等级8，人数8/9，右侧有两张候补卡。",
+    "visible_facts": [
+      "第15回合，等级8，人数8/9，右侧有两张候补卡。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-prepare-level8.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_level_eight_one_slot_01.png"
+    ],
+    "sha256": "ae7e66c774d78b5acc2d53ff7d83145cad05a54be36107686404df3adac3f4de"
+  },
+  {
+    "id": "fixture_1088",
+    "name": "brawl_prepare_level_five_glow_01.png",
+    "description_zh": "第8回合底部等级位置发出金光，人数5/6。",
+    "visible_facts": [
+      "第8回合底部等级位置发出金光，人数5/6。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-upgrade-animation.png",
+    "source_aliases": [
+      ".cache/brawl-upgrade-real-case-20261013/failures/tests.brawl.test_upgrade.UpgradeReplayTests.test_real_sequence_confirms_level_capacity_and_exact_debit_once/brawl-upgrade-animation.png",
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_level_five_glow_01.png"
+    ],
+    "sha256": "4478f4e5a2950aaf96e2715a9d05449ae630443275a82087e5d84975e0cfd9d2"
+  },
+  {
+    "id": "fixture_1089",
+    "name": "brawl_prepare_level_five_one_slot_01.png",
+    "description_zh": "第8回合，等级5，人数5/6，右侧可见候补列表。",
+    "visible_facts": [
+      "第8回合，等级5，人数5/6，右侧可见候补列表。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-prepare-level5.png",
+    "source_aliases": [
+      ".cache/brawl-upgrade-20261013/brawl-upgrade-after-duplicate.png",
+      ".cache/brawl-upgrade-real-case-20261013/failures/tests.brawl.test_upgrade.UpgradeReplayTests.test_real_sequence_confirms_level_capacity_and_exact_debit_once/brawl-upgrade-after.png",
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_level_five_one_slot_01.png"
+    ],
+    "sha256": "ac4660206b62b5b33a653fffe3d436f84969abac2a14db0eef4eaab3e23b57db"
+  },
+  {
+    "id": "fixture_1090",
+    "name": "brawl_prepare_level_seven_one_slot_01.png",
+    "description_zh": "第12回合，等级7，人数7/8，右侧有多张候补卡。",
+    "visible_facts": [
+      "第12回合，等级7，人数7/8，右侧有多张候补卡。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-prepare-level7.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_level_seven_one_slot_01.png"
+    ],
+    "sha256": "2b153f8ec0be18b7cd37b30598366e04dc6ca5f4f28cf435bf6d89b25952cab9"
+  },
+  {
+    "id": "fixture_1091",
+    "name": "brawl_prepare_level_six_full_01.png",
+    "description_zh": "第11回合，等级6，人数7/7，场上队员集中排列。",
+    "visible_facts": [
+      "第11回合，等级6，人数7/7，场上队员集中排列。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-prepare-level6.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_level_six_full_01.png"
+    ],
+    "sha256": "dbd0e3048cff04582df261e7774d88479baffb137ffc9083a7dd016b01e5a34b"
+  },
+  {
+    "id": "fixture_1092",
+    "name": "brawl_prepare_max_one_slot_01.png",
+    "description_zh": "第19回合，等级已满，人数9/10，右侧仍有候补。",
+    "visible_facts": [
+      "第19回合，等级已满，人数9/10，右侧仍有候补。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-prepare-max-spare.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_max_one_slot_01.png"
+    ],
+    "sha256": "d61dc1c0e642e0f0e2969628807cc35818f481d3f35f69c4e5a039444817e3cb"
+  },
+  {
+    "id": "fixture_1093",
+    "name": "brawl_prepare_max_ten_units_01.png",
+    "description_zh": "第21回合，等级已满且人数10/10，底部缘分召唤标价40。",
+    "visible_facts": [
+      "第21回合，等级已满且人数10/10，底部缘分召唤标价40。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-prepare-max.png",
+    "source_aliases": [
+      ".cache/brawl-roster-suite-20261012/failures/tests.brawl.test_bench.BenchRecognitionTests.test_occluded_and_bottom_clipped_rows_are_not_complete_entries/brawl-prepare-max.png",
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_max_ten_units_01.png",
+      "test/screenshots/brawl/roster-mumu-20261011-170535-283.png"
+    ],
+    "sha256": "17c3390b8c1d2d844cf80678d273d949f79b2944b8003aa73ee975f28b513861"
+  },
+  {
+    "id": "fixture_1094",
+    "name": "brawl_prepare_one_gold_01.png",
+    "description_zh": "第20回合，右上金币为1，底部人数10/10。",
+    "visible_facts": [
+      "第20回合，右上金币为1，底部人数10/10。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-prepare-one-coin.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_one_gold_01.png"
+    ],
+    "sha256": "a79f1ddd95ec6aa06a77062bc117839d0bc7f93e1e18d2568c0082b013c9eece"
+  },
+  {
+    "id": "fixture_1095",
+    "name": "brawl_prepare_round13_eight_units_01.png",
+    "description_zh": "第13回合人数8/8，两名角色靠左，其余集中在中部，右侧无候补。",
+    "visible_facts": [
+      "第13回合人数8/8，两名角色靠左，其余集中在中部，右侧无候补。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/global_cn/brawl-failed-round13-return.png",
+    "source_aliases": [
+      ".cache/brawl-state-20261027/combat-final-1/failures/tests.brawl.test_combat.RoundFlowTests.test_failed_round13_keeps_both_rewards_and_confirms_real_same_round_return/brawl-failed-round13-return.png",
+      ".cache/brawl-state-20261027/combat-final-2/failures/tests.brawl.test_combat.RoundFlowTests.test_missed_failed_banner_uses_one_lost_heart_and_keeps_both_rewards/brawl-failed-round13-return.png",
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_round13_eight_units_01.png"
+    ],
+    "sha256": "f534fa299902cafd07c11aebc96079513a3632aa0b0bb9fd00c6bc792261fc71"
+  },
+  {
+    "id": "fixture_1096",
+    "name": "brawl_prepare_round14_eight_of_nine_01.png",
+    "description_zh": "第14回合，等级8，人数8/9，棋盘未显示黄色布阵格。",
+    "visible_facts": [
+      "第14回合，等级8，人数8/9，棋盘未显示黄色布阵格。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/global_cn/brawl-resume-round14-open-pending.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_round14_eight_of_nine_01.png"
+    ],
+    "sha256": "670a56402717c52a9b1824fa9fe708515dc4af6e1049568f0052ccdaada536a1"
+  },
+  {
+    "id": "fixture_1097",
+    "name": "brawl_prepare_round21_balances_48_9_01.png",
+    "description_zh": "第21回合满员，右上两类货币分别为48和9。",
+    "visible_facts": [
+      "第21回合满员，右上两类货币分别为48和9。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-multi-transmit-return.png",
+    "source_aliases": [
+      ".cache/brawl-overflow-full-20261018/failures/tests.brawl.test_multi_transmit.AutoTransferReplayTests.test_repeated_gift_frames_close_once_then_verify_exact_return/brawl-multi-transmit-return.png",
+      ".cache/brawl-overflow-full-20261018/failures/tests.brawl.test_multi_transmit.AutoTransferReplayTests.test_successive_same_hero_gifts_require_a_continuous_imprint_chain/brawl-multi-transmit-return.png",
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_round21_balances_48_9_01.png"
+    ],
+    "sha256": "47b7152b680cbcc9a2eec17a932d0dcca7829d144f41761a0bb30ecd1a6de706"
+  },
+  {
+    "id": "fixture_1098",
+    "name": "brawl_prepare_round21_nine_units_01.png",
+    "description_zh": "第21回合人数9/10，右侧候补列表展开。",
+    "visible_facts": [
+      "第21回合人数9/10，右侧候补列表展开。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-withdraw-after.png",
+    "source_aliases": [
+      ".cache/brawl-withdraw-20261028/before/failures/tests.brawl.test_swap.WithdrawTests.test_reported_round13_withdraw_uses_complete_grid_when_fixed_anchors_are_missing/brawl-withdraw-after.png",
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_round21_nine_units_01.png"
+    ],
+    "sha256": "6d6cdb44f1673862ce86022658c508407be5eb0a065b7cbf268d64a9b8a3ed36"
+  },
+  {
+    "id": "fixture_1099",
+    "name": "brawl_prepare_round21_ten_units_01.png",
+    "description_zh": "第21回合人数10/10，候补栏展开，棋盘未显示黄色网格。",
+    "visible_facts": [
+      "第21回合人数10/10，候补栏展开，棋盘未显示黄色网格。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-withdraw-before.png",
+    "source_aliases": [
+      ".cache/brawl-withdraw-20261028/before/failures/tests.brawl.test_swap.WithdrawTests.test_reported_round13_withdraw_uses_complete_grid_when_fixed_anchors_are_missing/brawl-withdraw-before.png",
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_round21_ten_units_01.png"
+    ],
+    "sha256": "43a6c3dcf9cd14c1cc1a574715360d5dc22ad47abd50237f9d95b92594a9fa02"
+  },
+  {
+    "id": "fixture_1100",
+    "name": "brawl_prepare_round_eight_upgrade_available_01.png",
+    "description_zh": "第8回合等级4，人数5/5，右上金币205。",
+    "visible_facts": [
+      "第8回合等级4，人数5/5，右上金币205。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-upgrade-before.png",
+    "source_aliases": [
+      ".cache/brawl-upgrade-real-case-20261013/failures/tests.brawl.test_upgrade.UpgradeReplayTests.test_real_sequence_confirms_level_capacity_and_exact_debit_once/brawl-upgrade-before.png",
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_round_eight_upgrade_available_01.png"
+    ],
+    "sha256": "6f7d8623fdd3348bc3cd3a4841af43ce8ee6b32dc51dbe60428fa91aaf443e1c"
+  },
+  {
+    "id": "fixture_1101",
+    "name": "brawl_prepare_round_five_bench_card_01.png",
+    "description_zh": "第5回合显示5/5，右侧仍有一张带加号的候补卡。",
+    "visible_facts": [
+      "第5回合显示5/5，右侧仍有一张带加号的候补卡。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-field-five-bench.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_round_five_bench_card_01.png"
+    ],
+    "sha256": "11732859206eb6e5dd1dc51a7d79334e780b824cafbd7e0a20595d63f86e7351"
+  },
+  {
+    "id": "fixture_1102",
+    "name": "brawl_prepare_round_five_no_bench_01.png",
+    "description_zh": "第5回合显示5/5，右侧未显示候补卡。",
+    "visible_facts": [
+      "第5回合显示5/5，右侧未显示候补卡。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-field-five-next.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_round_five_no_bench_01.png",
+      "test/screenshots/brawl_field/field_karin.png"
+    ],
+    "sha256": "1fb09f0861484eab04b67c626dd7728e88e7f0a57710a0de9eba8418be2940eb"
+  },
+  {
+    "id": "fixture_1103",
+    "name": "brawl_prepare_round_four_five_deployed_01.png",
+    "description_zh": "第4回合显示5/5，队员集中在棋盘中间。",
+    "visible_facts": [
+      "第4回合显示5/5，队员集中在棋盘中间。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-field-five.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_round_four_five_deployed_01.png",
+      "test/screenshots/brawl_field/field_auxiliary_lots.png"
+    ],
+    "sha256": "be1c0c1a7b0c81864898c89f671fd6e9c90b423e2d18f9a8f49d3f5599736e42"
+  },
+  {
+    "id": "fixture_1104",
+    "name": "brawl_prepare_carrot_d_gold_10_01.png",
+    "description_zh": "第1回合高亮卡萝，刻印D，金币10。",
+    "visible_facts": [
+      "第1回合高亮卡萝，刻印D，金币10。",
+      "场上人数为0/4。",
+      "候补卡左侧显示黄色加号。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-normal-first-summon.png",
+    "source_aliases": [
+      ".cache/brawl-scan-progress-20261024/reuse-before/failures/tests.brawl.test_scanner.BenchScannerTests.test_completed_scan_reuses_selection_only_in_its_unchanged_current_frame/brawl-normal-first-summon.png",
+      ".cache/brawl-talents-captures-20261015/failures/tests.brawl.test_vision.OpeningTalentTests.test_captured_empty_openings_read_all_six_current_talents/brawl-normal-first-summon.png",
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_round_one_carrot_bench_01.png"
+    ],
+    "sha256": "59424135766267b7e53f0f5df4d9101b5ebaf94651e69a66fac94df655221b1d"
+  },
+  {
+    "id": "fixture_1105",
+    "name": "brawl_prepare_carrot_d_gold_0_01.png",
+    "description_zh": "第1回合高亮卡萝，刻印D，金币0。",
+    "visible_facts": [
+      "第1回合高亮卡萝，刻印D，金币0。",
+      "场上人数为1/4。",
+      "候补卡左侧显示黄色加号。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-normal-deployed.png",
+    "source_aliases": [
+      ".cache/brawl-one-round-rewards-20261015/failures/tests.brawl.test_combat.RoundFlowTests.test_new_hero_and_imprint_upgrade_are_recorded_once_despite_repeated_frames/brawl-normal-deployed.png",
+      ".cache/brawl-post-battle-20261021/full-final/failures/tests.brawl.test_combat.RoundFlowTests.test_long_combat_and_temporary_unknown_frames_have_no_short_battle_deadline/brawl-normal-deployed.png",
+      ".cache/brawl-post-battle-20261021/long-before/failures/tests.brawl.test_combat.RoundFlowTests.test_long_combat_and_temporary_unknown_frames_have_no_short_battle_deadline/brawl-normal-deployed.png",
+      ".cache/brawl-report-case-20261012/failures/tests.brawl.test_brawl.AnalysisTests.test_visible_bench_and_grid_do_not_become_a_complete_roster/brawl-normal-deployed.png",
+      ".cache/brawl-round-reward-diagnostic-20261015/failures/tests.brawl.test_combat.RoundFlowTests.test_new_hero_and_imprint_upgrade_are_recorded_once_despite_repeated_frames/brawl-normal-deployed.png",
+      ".cache/brawl-state-20261027/combat-final-1/failures/tests.brawl.test_combat.RoundFlowTests.test_failed_round13_keeps_both_rewards_and_confirms_real_same_round_return/brawl-normal-deployed.png",
+      ".cache/brawl-state-20261027/combat-final-2/failures/tests.brawl.test_combat.RoundFlowTests.test_missed_failed_banner_uses_one_lost_heart_and_keeps_both_rewards/brawl-normal-deployed.png",
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_round_one_one_of_four_01.png",
+      "test/screenshots/brawl/roster-mumu-20261011-230016-304.png"
+    ],
+    "sha256": "aa46eee8ac231cf62332be65c597e38d43ccc5ee21a6556b8daed128eeba94cf"
+  },
+  {
+    "id": "fixture_1106",
+    "name": "brawl_prepare_round_one_single_unit_01.png",
+    "description_zh": "第1回合场上仅一名角色，人数1/4。",
+    "visible_facts": [
+      "第1回合场上仅一名角色，人数1/4。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-field-glen.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_round_one_single_unit_01.png",
+      "test/screenshots/brawl_field/field_glen.png",
+      "test/screenshots/brawl_traits/glen.png"
+    ],
+    "sha256": "92a5c396be4751379ed76dc8d767c3314bda05fda5546a9ac6f61ad8f390a468"
+  },
+  {
+    "id": "fixture_1107",
+    "name": "brawl_prepare_round_one_two_units_01.png",
+    "description_zh": "第1回合等级2，人数2/3，有两名角色在场，右侧没有候补。",
+    "visible_facts": [
+      "第1回合等级2，人数2/3，有两名角色在场，右侧没有候补。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/global_cn/brawl-resume-preparation.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_round_one_two_units_01.png"
+    ],
+    "sha256": "a9ebb67079ed8488dd24d53ae30e8c14bcee8b7dd21fa5dc48fe6021f5c8b702"
+  },
+  {
+    "id": "fixture_1108",
+    "name": "brawl_prepare_round_three_four_deployed_01.png",
+    "description_zh": "第3回合显示4/5，右侧没有候补卡。",
+    "visible_facts": [
+      "第3回合显示4/5，右侧没有候补卡。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-field-four.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_round_three_four_deployed_01.png"
+    ],
+    "sha256": "c1eb1392c7f354d385d44665549402ccce2daad5fbba4009f988652089432af2"
+  },
+  {
+    "id": "fixture_1110",
+    "name": "brawl_prepare_round_twenty_transfer_available_01.png",
+    "description_zh": "第20回合显示10/10，右上金币44，右下可见传送英雄入口。",
+    "visible_facts": [
+      "第20回合显示10/10，右上金币44，右下可见传送英雄入口。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-prepare-transfer-return.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_round_twenty_transfer_available_01.png"
+    ],
+    "sha256": "037883dd11ed977ab5a573c05ef7c28007e6e4fab4a2b4b0998c4ad47513935e"
+  },
+  {
+    "id": "fixture_1111",
+    "name": "brawl_prepare_round_two_last_piece_karin_01.png",
+    "description_zh": "第2回合场上一人，候补栏高亮最后的碎片卡琳。",
+    "visible_facts": [
+      "第2回合场上一人，候补栏高亮最后的碎片卡琳。",
+      "刻印C，下面一张候补卡为萝季。",
+      "金币70，缘分币0。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-normal-after-loss.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_round_two_one_unit_01.png"
+    ],
+    "sha256": "7ed0e4a183fc6b54aa209213d4d0b3d0934e2b7cd4e9d8f6584f718a10f823c7"
+  },
+  {
+    "id": "fixture_1112",
+    "name": "brawl_prepare_round_two_achates_01.png",
+    "description_zh": "第2回合候补栏高亮未知可能性雅卡泰丝。",
+    "visible_facts": [
+      "第2回合候补栏高亮未知可能性雅卡泰丝。",
+      "刻印C，上方可见萝季。",
+      "金币55，缘分币0。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-normal-round2.png",
+    "source_aliases": [
+      ".cache/brawl-one-round-rewards-20261015/failures/tests.brawl.test_combat.RoundFlowTests.test_new_hero_and_imprint_upgrade_are_recorded_once_despite_repeated_frames/brawl-normal-round2.png",
+      ".cache/brawl-post-battle-20261021/full-final/failures/tests.brawl.test_combat.RoundFlowTests.test_long_combat_and_temporary_unknown_frames_have_no_short_battle_deadline/brawl-normal-round2.png",
+      ".cache/brawl-post-battle-20261021/long-before/failures/tests.brawl.test_combat.RoundFlowTests.test_long_combat_and_temporary_unknown_frames_have_no_short_battle_deadline/brawl-normal-round2.png",
+      ".cache/brawl-round-reward-diagnostic-20261015/failures/tests.brawl.test_combat.RoundFlowTests.test_new_hero_and_imprint_upgrade_are_recorded_once_despite_repeated_frames/brawl-normal-round2.png",
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_round_two_two_bench_01.png"
+    ],
+    "sha256": "01dd496ba3b4731a5da57845ad6b06ee4aa6d1bf5f1179168878dcdd6b5f3bf7"
+  },
+  {
+    "id": "fixture_1113",
+    "name": "brawl_prepare_token_summon_available_01.png",
+    "description_zh": "第21回合人数10/10，底部标价40的召唤按钮亮起。",
+    "visible_facts": [
+      "第21回合人数10/10，底部标价40的召唤按钮亮起。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-synergy-summon-before.png",
+    "source_aliases": [
+      ".cache/brawl-overflow-full-20261018/failures/tests.brawl.test_summon.SynergySummonReplayTests.test_lower_then_upper_draws_verify_exact_debits_and_each_result/brawl-synergy-summon-before.png",
+      ".cache/brawl-overflow-full-20261018/failures/tests.brawl.test_summon.SynergySummonReplayTests.test_paid_upper_result_may_obscure_mode_but_still_closes_once/brawl-synergy-summon-before.png",
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_token_summon_available_01.png",
+      "test/screenshots/brawl_actions/summon.png"
+    ],
+    "sha256": "5ea62f2a17ee004b8f3038ee3e052400f53acc753fac770bc761419ba541673e"
+  },
+  {
+    "id": "fixture_1114",
+    "name": "brawl_prepare_token_tooltip_01.png",
+    "description_zh": "第16回合，右上展开带彩色圆形图标的缘分币说明。",
+    "visible_facts": [
+      "第16回合，右上展开带彩色圆形图标的缘分币说明。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-token-tooltip.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_token_tooltip_01.png",
+      "test/screenshots/brawl/token-tooltip.png"
+    ],
+    "sha256": "38742c2a2c5e3ea16f5ee4692f808d7d24cc281abd3cefc5e92c58239caf034d"
+  },
+  {
+    "id": "fixture_1115",
+    "name": "brawl_rank_up_fifteen_01.png",
+    "description_zh": "深色弹窗中央发光数字为15，上方显示排名提升。",
+    "visible_facts": [
+      "深色弹窗中央发光数字为15，上方显示排名提升。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-rank-up15.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_rank_up_fifteen_01.png",
+      "test/screenshots/brawl/new-recognition-20.png"
+    ],
+    "sha256": "c0cf2f6f859e35bb6494d4ebd2ea995152d87e875d1dad041025a2520b732341"
+  },
+  {
+    "id": "fixture_1116",
+    "name": "brawl_rank_up_sixteen_01.png",
+    "description_zh": "深色弹窗中央发光数字为16，上方显示排名提升。",
+    "visible_facts": [
+      "深色弹窗中央发光数字为16，上方显示排名提升。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-rank-up16.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_rank_up_sixteen_01.png"
+    ],
+    "sha256": "a295180350f69f3f8a4de387a0db932faf9c30e2448637ea26868ebd57fb6794"
+  },
+  {
+    "id": "fixture_1117",
+    "name": "brawl_relic_earth_hp_bonus_currency_visible_01.png",
+    "description_zh": "大地遗物页选中白色爱心节点，顶栏货币数可见。",
+    "visible_facts": [
+      "大地遗物页选中白色爱心节点，顶栏货币数可见。",
+      "右侧已激活的效果为所有英雄生命值提升10%。",
+      "顶部可见资源数字236,802,509。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/global_cn/brawl-relic-earth-missed-tab.png",
+    "source_aliases": [
+      ".cache/brawl-relic-retry-20261028/before/failures/tests.brawl.test_relics.RelicFlowTests.test_reported_earth_page_retries_harmony_only_after_same_action_interval/brawl-relic-earth-missed-tab.png",
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_relic_earth_selected_01.png"
+    ],
+    "sha256": "f8c398dc6ee402489ff5dd196194de5a327fa3770d2697f0bb93512ab8f392be"
+  },
+  {
+    "id": "fixture_1118",
+    "name": "brawl_relic_earth_hp_bonus_top_bar_masked_01.png",
+    "description_zh": "大地遗物页选中白色爱心节点，右上资源栏被黑色矩形遮挡。",
+    "visible_facts": [
+      "大地遗物页选中白色爱心节点，右上资源栏被黑色矩形遮挡。",
+      "中间有剑、爱心和盾三个分支。",
+      "右侧显示所有英雄生命值提升10%。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/global_cn/brawl-relic-earth.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_relic_earth_selected_02.png",
+      "test/screenshots/brawl_relics/relic_earth.png"
+    ],
+    "sha256": "ec473d462bba9d62a961b14e203a6ec53c72a4f218285d934c0267a39ec38531"
+  },
+  {
+    "id": "fixture_1119",
+    "name": "brawl_relic_harmony_selected_01.png",
+    "description_zh": "左侧和谐遗物高亮，中央有青色连线和六个职业图标节点。",
+    "visible_facts": [
+      "左侧和谐遗物高亮，中央有青色连线和六个职业图标节点。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/global_cn/brawl-relic-harmony.png",
+    "source_aliases": [
+      ".cache/brawl-relic-retry-20261028/before/failures/tests.brawl.test_relics.RelicFlowTests.test_reported_earth_page_retries_harmony_only_after_same_action_interval/brawl-relic-harmony.png",
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_relic_harmony_selected_01.png",
+      "test/screenshots/brawl_relics/relic_harmony.png"
+    ],
+    "sha256": "af8e3c55647b938ea0fdcb3ab66f289dcfc281c07d3d95d5f23df248e3111f8a"
+  },
+  {
+    "id": "fixture_1120",
+    "name": "brawl_relic_sky_selected_01.png",
+    "description_zh": "天空遗物高亮，中央有多列节点，右侧列出多项效果。",
+    "visible_facts": [
+      "天空遗物高亮，中央有多列节点，右侧列出多项效果。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/global_cn/brawl-relic-sky.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_relic_sky_selected_01.png"
+    ],
+    "sha256": "5a771e4b5828e3f0100a66850245b7fdc9790a49f39be2c14c9189b795d2967c"
+  },
+  {
+    "id": "fixture_1121",
+    "name": "brawl_relic_stars_selected_01.png",
+    "description_zh": "星辰遗物所在的第三个标签高亮，中间为剑、心形和盾形节点。",
+    "visible_facts": [
+      "星辰遗物所在的第三个标签高亮，中间为剑、心形和盾形节点。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/global_cn/brawl-relic-stars.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_relic_stars_selected_01.png",
+      "test/screenshots/brawl_relics/relic_stars.png"
+    ],
+    "sha256": "f94eb6bee07f034e64549dbe342ccec2ca1e657fa41aa039d6b30e042489064c"
+  },
+  {
+    "id": "fixture_1122",
+    "name": "brawl_relic_trials_selected_01.png",
+    "description_zh": "左侧末项遗物标签高亮，中间一排三个节点由青线连接。",
+    "visible_facts": [
+      "左侧末项遗物标签高亮，中间一排三个节点由青线连接。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/global_cn/brawl-relic-trials.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_relic_trials_selected_01.png"
+    ],
+    "sha256": "35b65eed8309d3d4d1bee0295b5b075647d8aecdc51324689a6cb5c284cea97f"
+  },
+  {
+    "id": "fixture_1123",
+    "name": "brawl_summon_probability_tables_01.png",
+    "description_zh": "棋盘上同时展开一般召唤与缘分召唤概率表，可见当前与下一等级。",
+    "visible_facts": [
+      "棋盘上同时展开一般召唤与缘分召唤概率表，可见当前与下一等级。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-probabilities.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_summon_probability_tables_01.png",
+      "test/screenshots/brawl/recognition-37.png"
+    ],
+    "sha256": "a6b18f2d11c1ed0e607c3b3435d6c07d78a43d2c29d9ac856ff07ae16fb3556b"
+  },
+  {
+    "id": "fixture_1124",
+    "name": "brawl_transfer_currency_banner_01.png",
+    "description_zh": "棋盘上方有收益横幅，两类货币分别标有加11和加9。",
+    "visible_facts": [
+      "棋盘上方有收益横幅，两类货币分别标有加11和加9。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-multi-transmit-proceeds.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_transfer_currency_banner_01.png"
+    ],
+    "sha256": "2afa632a6e11d79fcd7a34cd0779953aad0a2158106e878a6f443a9e9c25644e"
+  },
+  {
+    "id": "fixture_1125",
+    "name": "brawl_transfer_empty_list_01.png",
+    "description_zh": "左侧传送栏为空，下方两项收益均为0，右侧仍有候补。",
+    "visible_facts": [
+      "左侧传送栏为空，下方两项收益均为0，右侧仍有候补。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-multi-transmit-empty.png",
+    "source_aliases": [
+      ".cache/brawl-observation-20261025/target-20261026-21/failures/tests.brawl.test_multi_transmit.MultiTransmitReadingTests.test_static_transfer_names_reuse_text_but_selected_cards_and_positions_stay_current/brawl-multi-transmit-empty.png",
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_transfer_empty_list_01.png"
+    ],
+    "sha256": "61ca847597b81ef25abef7adf7045682dd7ef5d1a570a88786a75442b8dff988"
+  },
+  {
+    "id": "fixture_1126",
+    "name": "brawl_transfer_gold_plus_two_01.png",
+    "description_zh": "第9回合棋盘上方显示金币加2横幅，右侧候补卡可见。",
+    "visible_facts": [
+      "第9回合棋盘上方显示金币加2横幅，右侧候补卡可见。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-transmit-return.png",
+    "source_aliases": [
+      ".cache/brawl-transmit-review-case-20261012/failures/tests.brawl.test_transmit.TransmitConfirmationTests.test_unread_return_balances_wait_but_never_allow_a_second_sale/brawl-transmit-return.png",
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_transfer_gold_plus_two_01.png"
+    ],
+    "sha256": "303c2c7cd251a39e8744be2aa2cc8078b74370264c9d1560ef1cf8c4777e2e68"
+  },
+  {
+    "id": "fixture_1127",
+    "name": "brawl_transfer_no_hero_selected_01.png",
+    "description_zh": "第9回合，传送栏未放入头像，底部两类收益均为0。",
+    "visible_facts": [
+      "第9回合，传送栏未放入头像，底部两类收益均为0。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-transmit.png",
+    "source_aliases": [
+      ".cache/brawl-roster-suite-20261012/failures/tests.brawl.test_bench.BenchRecognitionTests.test_occluded_and_bottom_clipped_rows_are_not_complete_entries/brawl-transmit.png",
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_transfer_no_hero_selected_01.png",
+      "test/screenshots/brawl/recognition-15.png",
+      "test/screenshots/brawl/roster-mumu-20261011-153620-072.png"
+    ],
+    "sha256": "f78cdaf08a186245a6a4d94733ae090adbc1c453c02d7429cfa147506a9096d1"
+  },
+  {
+    "id": "fixture_1128",
+    "name": "brawl_transfer_one_portrait_01.png",
+    "description_zh": "传送栏上方只有一枚头像，下方显示两项收益。",
+    "visible_facts": [
+      "传送栏上方只有一枚头像，下方显示两项收益。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-multi-transmit-one.png",
+    "source_aliases": [
+      ".cache/brawl-observation-20261025/target-20261026-21/failures/tests.brawl.test_multi_transmit.MultiTransmitReadingTests.test_static_transfer_names_reuse_text_but_selected_cards_and_positions_stay_current/brawl-multi-transmit-one.png",
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_transfer_one_portrait_01.png"
+    ],
+    "sha256": "2424277208e0797ebcef2d6fe30d63cdc4007a8bbb990eca2126b1b11a6887b3"
+  },
+  {
+    "id": "fixture_1129",
+    "name": "brawl_transfer_single_selected_01.png",
+    "description_zh": "第9回合，传送栏中已有一枚头像，底部金币收益为2。",
+    "visible_facts": [
+      "第9回合，传送栏中已有一枚头像，底部金币收益为2。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-transmit-selected.png",
+    "source_aliases": [
+      ".cache/brawl-transmit-review-case-20261012/failures/tests.brawl.test_transmit.TransmitConfirmationTests.test_unread_return_balances_wait_but_never_allow_a_second_sale/brawl-transmit-selected.png",
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_transfer_single_selected_01.png",
+      "test/screenshots/brawl/roster-mumu-20261011-153621-616.png",
+      "test/screenshots/brawl/transmit-token-quote-fix.png"
+    ],
+    "sha256": "55b4a959fda997b923347768ac18f3efe7295477fab1cd50fd838cdbe0e8fea0"
+  },
+  {
+    "id": "fixture_1130",
+    "name": "brawl_transfer_three_portraits_01.png",
+    "description_zh": "传送栏上方排列三枚头像，两类收益为11和9。",
+    "visible_facts": [
+      "传送栏上方排列三枚头像，两类收益为11和9。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-multi-transmit-three.png",
+    "source_aliases": [
+      ".cache/brawl-overflow-full-20261018/failures/tests.brawl.test_multi_transmit.AutoTransferReplayTests.test_discontinuous_gift_chain_never_closes_the_second_result/brawl-multi-transmit-three.png",
+      ".cache/brawl-overflow-full-20261018/failures/tests.brawl.test_multi_transmit.AutoTransferReplayTests.test_repeated_gift_frames_close_once_then_verify_exact_return/brawl-multi-transmit-three.png",
+      ".cache/brawl-overflow-full-20261018/failures/tests.brawl.test_multi_transmit.AutoTransferReplayTests.test_successive_same_hero_gifts_require_a_continuous_imprint_chain/brawl-multi-transmit-three.png",
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_transfer_three_portraits_01.png",
+      "test/screenshots/brawl_actions/quote.png",
+      "test/screenshots/brawl_bench/small_imprint_a.png"
+    ],
+    "sha256": "9333fd7f045f21b2a161b567ee5333a6624b07841478ee14e83cd6806e86e713"
+  },
+  {
+    "id": "fixture_1131",
+    "name": "brawl_transfer_two_portraits_01.png",
+    "description_zh": "传送栏上方排列两枚头像，两类收益为8和7。",
+    "visible_facts": [
+      "传送栏上方排列两枚头像，两类收益为8和7。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-multi-transmit-two.png",
+    "source_aliases": [
+      ".cache/brawl-observation-20261025/target-20261026-21/failures/tests.brawl.test_multi_transmit.MultiTransmitReadingTests.test_static_transfer_names_reuse_text_but_selected_cards_and_positions_stay_current/brawl-multi-transmit-two.png",
+      ".cache/brawl-selected-a-after-1-20261028/failures/tests.brawl.test_bench.BenchRecognitionTests.test_selected_a_repeated_frames_and_other_factions_do_not_need_imprint_ocr/brawl-multi-transmit-two.png",
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_transfer_two_portraits_01.png"
+    ],
+    "sha256": "58ce058caa7556e4e225975894bde8e5defe6267659e50dffc14b44542258568"
+  },
+  {
+    "id": "fixture_1132",
+    "name": "brawl_upgrade_four_to_five_01.png",
+    "description_zh": "第8回合的升级弹窗显示从等级4升至5，按钮标价100。",
+    "visible_facts": [
+      "第8回合的升级弹窗显示从等级4升至5，按钮标价100。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-upgrade-dialog.png",
+    "source_aliases": [
+      ".cache/brawl-upgrade-real-case-20261013/failures/tests.brawl.test_upgrade.UpgradeReplayTests.test_real_sequence_confirms_level_capacity_and_exact_debit_once/brawl-upgrade-dialog.png",
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_upgrade_four_to_five_01.png"
+    ],
+    "sha256": "b2eb9be9e33081a4829e417893d81e02e94c52a8f8d4359acbac8736f77ee533"
+  },
+  {
+    "id": "fixture_1133",
+    "name": "brawl_upgrade_four_to_five_02.png",
+    "description_zh": "第7回合的升级弹窗显示从等级4升至5，下方是取消与升级按钮。",
+    "visible_facts": [
+      "第7回合的升级弹窗显示从等级4升至5，下方是取消与升级按钮。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-upgrade.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_upgrade_four_to_five_02.png",
+      "test/screenshots/brawl/recognition-04.png",
+      "test/screenshots/brawl_upgrade/dialog.png"
+    ],
+    "sha256": "218f0cbc385f53044c305f3fc9c76d168ce2efb8e159792ceacdeb18b53bb9f9"
+  },
+  {
+    "id": "fixture_1134",
+    "name": "brawl_victory_rank15_full_roster_01.png",
+    "description_zh": "金色结算徽章下是一排满级阵容头像，底部排名15。",
+    "visible_facts": [
+      "金色结算徽章下是一排满级阵容头像，底部排名15。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-normal-victory15.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_victory_rank15_full_roster_01.png",
+      "test/screenshots/brawl/new-recognition-22.png"
+    ],
+    "sha256": "84e5fa02bda6cf69c7257caf8d3c1e6e703dedc533a5e964f6de47e8c9e1ffcf"
+  },
+  {
+    "id": "fixture_1135",
+    "name": "brawl_victory_rank16_full_roster_01.png",
+    "description_zh": "金色结算徽章下排列英雄头像，底部排名16。",
+    "visible_facts": [
+      "金色结算徽章下排列英雄头像，底部排名16。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/brawl/brawl-normal-victory16.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_victory_rank16_full_roster_01.png"
+    ],
+    "sha256": "e4a4f25d855663505b299fe0a321782b6f7b70eb6f2938e438f93a42e185869b"
+  }
+]

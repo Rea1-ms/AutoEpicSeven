@@ -1,0 +1,3461 @@
+[
+  {
+    "sha256": "8d144da9236a231b51a508b6ec625ade518ba4bff5560e030efffc063ae8fb60",
+    "sources": [
+      ".cache/unused-assets/global_cn/brawl/HERO_RESULT_CHECK.9.png"
+    ],
+    "definitions": [],
+    "current_paths": [],
+    "status": "历史素材"
+  },
+  {
+    "sha256": "7880ba548497f72608d157a028fd98d32876726b1aeb03bcdf928b1f967d299b",
+    "sources": [
+      "assets/global_cn/brawl/actions/SUMMON_LOWER.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/actions/SUMMON_LOWER.png",
+        "group": "actions",
+        "symbol": "SUMMON_LOWER",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/actions/SUMMON_LOWER.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "c2f874ad7ec133bc73b3efe3d3e4f3f0efcacc5e6502e9d8f39d29806ccae73f",
+    "sources": [
+      "assets/global_cn/brawl/actions/SUMMON_NORMAL.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/actions/SUMMON_NORMAL.png",
+        "group": "actions",
+        "symbol": "SUMMON_NORMAL",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/actions/SUMMON_NORMAL.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "a04b75edaef13613e10c56dbbf9dc90c52b6f6c037af28dab0e326cdb719fde2",
+    "sources": [
+      "assets/global_cn/brawl/actions/SUMMON_UPPER.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/actions/SUMMON_UPPER.png",
+        "group": "actions",
+        "symbol": "SUMMON_UPPER",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/actions/SUMMON_UPPER.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "b594bb72262d63f2be5381ed09ba600e04b06b43074f1e6c91fd9d371d66ea36",
+    "sources": [
+      "assets/global_cn/brawl/actions/SWAP_GRID_ANCHOR.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/actions/SWAP_GRID_ANCHOR.png",
+        "group": "actions",
+        "symbol": "SWAP_GRID_ANCHOR",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/actions/SWAP_GRID_ANCHOR.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "188c53e959b305a04b2ec319d87774d1f653741b393b2f5fec6fa9c460b57923",
+    "sources": [
+      "assets/global_cn/brawl/actions/SWAP_GRID_ANCHOR.SEARCH.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/actions/SWAP_GRID_ANCHOR.SEARCH.png",
+        "group": "actions",
+        "symbol": "SWAP_GRID_ANCHOR",
+        "frame": null,
+        "role": "搜索区域"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/actions/SWAP_GRID_ANCHOR.SEARCH.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "8cde273a29213647639005830f9b8f565875ecac7150a78066c5d9d850b5c65e",
+    "sources": [
+      "assets/global_cn/brawl/actions/TRANSMIT_COIN_ICON.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/actions/TRANSMIT_COIN_ICON.png",
+        "group": "actions",
+        "symbol": "TRANSMIT_COIN_ICON",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/actions/TRANSMIT_COIN_ICON.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "36a25e8287f226f960bfa2c824a9342c5b95da3d44ede91f269de813e1e96417",
+    "sources": [
+      "assets/global_cn/brawl/actions/TRANSMIT_COIN_ICON.SEARCH.png",
+      "assets/global_cn/brawl/actions/TRANSMIT_TOKEN_ICON.SEARCH.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/actions/TRANSMIT_COIN_ICON.SEARCH.png",
+        "group": "actions",
+        "symbol": "TRANSMIT_COIN_ICON",
+        "frame": null,
+        "role": "搜索区域"
+      },
+      {
+        "path": "assets/global_cn/brawl/actions/TRANSMIT_TOKEN_ICON.SEARCH.png",
+        "group": "actions",
+        "symbol": "TRANSMIT_TOKEN_ICON",
+        "frame": null,
+        "role": "搜索区域"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/actions/TRANSMIT_COIN_ICON.SEARCH.png",
+      "assets/global_cn/brawl/actions/TRANSMIT_TOKEN_ICON.SEARCH.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "a942c6b72dbbb5d81d9d5e1a8a445229f8ef41a6bdcea8b59c75243fe35bc9d8",
+    "sources": [
+      "assets/global_cn/brawl/actions/TRANSMIT_TOKEN_ICON.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/actions/TRANSMIT_TOKEN_ICON.png",
+        "group": "actions",
+        "symbol": "TRANSMIT_TOKEN_ICON",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/actions/TRANSMIT_TOKEN_ICON.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "5921afc4300dcec7d2a250d0c2d94c19daa90e389c16f103884c1cf2d52d7a0a",
+    "sources": [
+      "assets/global_cn/brawl/BENCH_IMPRINT_A.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/BENCH_IMPRINT_A.png",
+        "group": "brawl",
+        "symbol": "BENCH_IMPRINT_A",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/BENCH_IMPRINT_A.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "e36f20fe6c34b25ca9bd19b41865d71d3fabe41b372eab2ddc55973a736c1077",
+    "sources": [
+      "assets/global_cn/brawl/BENCH_IMPRINT_B.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/BENCH_IMPRINT_B.png",
+        "group": "brawl",
+        "symbol": "BENCH_IMPRINT_B",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/BENCH_IMPRINT_B.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "b04db49a2b9c3f9d5b3ac5647e3cbfe7abff8312305cb82788b12fdaef95c219",
+    "sources": [
+      "assets/global_cn/brawl/BENCH_IMPRINT_C.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/BENCH_IMPRINT_C.png",
+        "group": "brawl",
+        "symbol": "BENCH_IMPRINT_C",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/BENCH_IMPRINT_C.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "f41420d7ec9748212205b6530f0102262365780848d713162d23b419f8f78ae1",
+    "sources": [
+      "assets/global_cn/brawl/BENCH_IMPRINT_D.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/BENCH_IMPRINT_D.png",
+        "group": "brawl",
+        "symbol": "BENCH_IMPRINT_D",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/BENCH_IMPRINT_D.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "f6f7f1c0e7f59638bb71e0670579afc1f134938d312e4e35adc0983056290184",
+    "sources": [
+      "assets/global_cn/brawl/BENCH_IMPRINT_NONE.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/BENCH_IMPRINT_NONE.png",
+        "group": "brawl",
+        "symbol": "BENCH_IMPRINT_NONE",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/BENCH_IMPRINT_NONE.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "e4411d3d45f8b0679049eea8077e3fa0ef07d639005c322cf19450352a1a7950",
+    "sources": [
+      "assets/global_cn/brawl/BENCH_NAME_CHRISTY.png",
+      "assets/global_cn/brawl/BENCH_NAME_CHRISTY.SEARCH.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/BENCH_NAME_CHRISTY.SEARCH.png",
+        "group": "brawl",
+        "symbol": "BENCH_NAME_CHRISTY",
+        "frame": null,
+        "role": "搜索区域"
+      },
+      {
+        "path": "assets/global_cn/brawl/BENCH_NAME_CHRISTY.png",
+        "group": "brawl",
+        "symbol": "BENCH_NAME_CHRISTY",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/BENCH_NAME_CHRISTY.png",
+      "assets/global_cn/brawl/BENCH_NAME_CHRISTY.SEARCH.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "0ef8a5dde9d814bc236dbcbfffc6bd5063c5bb4fb3441495d5ae5270bd406764",
+    "sources": [
+      "assets/global_cn/brawl/BENCH_PLUS.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/BENCH_PLUS.png",
+        "group": "brawl",
+        "symbol": "BENCH_PLUS",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/BENCH_PLUS.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "7cf2f6b682854acb86a73ae88bafb8d0e618b92f889e6ab2f748f88295537847",
+    "sources": [
+      "assets/global_cn/brawl/BENCH_SMALL_IMPRINT_A.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/BENCH_SMALL_IMPRINT_A.png",
+        "group": "brawl",
+        "symbol": "BENCH_SMALL_IMPRINT_A",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/BENCH_SMALL_IMPRINT_A.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "69613ccc6c99596dfedf7f8ff88fb5ffd26448684d76cee7626b01bba8aca114",
+    "sources": [
+      "assets/global_cn/brawl/BENCH_SMALL_IMPRINT_C.2.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/BENCH_SMALL_IMPRINT_C.2.png",
+        "group": "brawl",
+        "symbol": "BENCH_SMALL_IMPRINT_C",
+        "frame": 2,
+        "role": "多帧模板"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/BENCH_SMALL_IMPRINT_C.2.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "da911577c1b4c6c215ca6163dd5306b2652993f81fe1d01661779b6df85e502f",
+    "sources": [
+      "assets/global_cn/brawl/BENCH_SMALL_IMPRINT_C.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/BENCH_SMALL_IMPRINT_C.png",
+        "group": "brawl",
+        "symbol": "BENCH_SMALL_IMPRINT_C",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/BENCH_SMALL_IMPRINT_C.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "ab79b481fe1b908db0b9f8ea185def397548266becb2e1621f0ff1fb35505c2b",
+    "sources": [
+      "assets/global_cn/brawl/BRAWL_CHALLENGE_CHECK.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/BRAWL_CHALLENGE_CHECK.png",
+        "group": "brawl",
+        "symbol": "BRAWL_CHALLENGE_CHECK",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/BRAWL_CHALLENGE_CHECK.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "e2e6e36f3c122ea41a60c39ff83174cd69f0fa5b32919b69772264d2ea212a1d",
+    "sources": [
+      "assets/global_cn/brawl/BRAWL_CHECK.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/BRAWL_CHECK.png",
+        "group": "brawl",
+        "symbol": "BRAWL_CHECK",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/BRAWL_CHECK.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "ae4cc6e65123811ed85a880bd4e37bd26cce4f84a203a88ddcd62afb811a6a00",
+    "sources": [
+      "assets/global_cn/brawl/COIN_ICON.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/COIN_ICON.png",
+        "group": "brawl",
+        "symbol": "COIN_ICON",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/COIN_ICON.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "b150b5df3f4443b2ff9be28ae27d214971d7eba02d75a44a1ad925b0f379af62",
+    "sources": [
+      "assets/global_cn/brawl/COMBAT_CHECK.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/COMBAT_CHECK.png",
+        "group": "brawl",
+        "symbol": "COMBAT_CHECK",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/COMBAT_CHECK.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "339c8194da7b87529c95a73456ce5792bd903201560a0eb39ec16f1fc94d5ed2",
+    "sources": [
+      "assets/global_cn/brawl/CURRENCY_TOOLTIP_CHECK.2.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/CURRENCY_TOOLTIP_CHECK.2.png",
+        "group": "brawl",
+        "symbol": "CURRENCY_TOOLTIP_CHECK",
+        "frame": 2,
+        "role": "多帧模板"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/CURRENCY_TOOLTIP_CHECK.2.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "52b9351772aa5254cb7ba71fa9937a6274c3a7f6c5a5e82d821693a96dd46e8f",
+    "sources": [
+      "assets/global_cn/brawl/CURRENCY_TOOLTIP_CHECK.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/CURRENCY_TOOLTIP_CHECK.png",
+        "group": "brawl",
+        "symbol": "CURRENCY_TOOLTIP_CHECK",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/CURRENCY_TOOLTIP_CHECK.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "f7aeb881bec7e771dfafb420bf23720653f22935c461c4837910817c0129cb27",
+    "sources": [
+      "assets/global_cn/brawl/entry/BRAWL_ENTRY.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/entry/BRAWL_ENTRY.png",
+        "group": "entry",
+        "symbol": "BRAWL_ENTRY",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/entry/BRAWL_ENTRY.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "b02b9dfdc96cf64495b8dfe245fd4f496d45ca7a23b71ebb71f78e4342319545",
+    "sources": [
+      "assets/global_cn/brawl/entry/BRAWL_ENTRY.SEARCH.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/entry/BRAWL_ENTRY.SEARCH.png",
+        "group": "entry",
+        "symbol": "BRAWL_ENTRY",
+        "frame": null,
+        "role": "搜索区域"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/entry/BRAWL_ENTRY.SEARCH.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "035c690b2006bc8d353714f919cd2f0a5d33aeeb83955c21f27ba8f3a2ce69ad",
+    "sources": [
+      "assets/global_cn/brawl/entry/LOBBY_CHALLENGE_CHECK.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/entry/LOBBY_CHALLENGE_CHECK.png",
+        "group": "entry",
+        "symbol": "LOBBY_CHALLENGE_CHECK",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/entry/LOBBY_CHALLENGE_CHECK.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "2c58b8968bab6a0d36b10c93fecd278bac047ed1787a1e86b347cc4c6f79a8ee",
+    "sources": [
+      "assets/global_cn/brawl/entry/LOBBY_CONTINUE.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/entry/LOBBY_CONTINUE.png",
+        "group": "entry",
+        "symbol": "LOBBY_CONTINUE",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/entry/LOBBY_CONTINUE.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "0b811d4cb721a5542cb887df8132d352d700be0f714e34936334a082a4441b9b",
+    "sources": [
+      "assets/global_cn/brawl/entry/LOBBY_ENTER.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/entry/LOBBY_ENTER.png",
+        "group": "entry",
+        "symbol": "LOBBY_ENTER",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/entry/LOBBY_ENTER.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "59e8663ed0115e733bb545852226c6c31b1a79ea126318664229054fc006f70d",
+    "sources": [
+      "assets/global_cn/brawl/entry/LOBBY_FREE_CHECK.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/entry/LOBBY_FREE_CHECK.png",
+        "group": "entry",
+        "symbol": "LOBBY_FREE_CHECK",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/entry/LOBBY_FREE_CHECK.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "3f37518c9121165c3de4bc2071588056d1dc27db00704a5b89bda89fe02d4b98",
+    "sources": [
+      "assets/global_cn/brawl/entry/LOBBY_NORMAL_CHECK.2.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/entry/LOBBY_NORMAL_CHECK.2.png",
+        "group": "entry",
+        "symbol": "LOBBY_NORMAL_CHECK",
+        "frame": 2,
+        "role": "多帧模板"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/entry/LOBBY_NORMAL_CHECK.2.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "6abf03717f69bbc0ab2de2c0772b637752b569866b42c047170a03409def6e0c",
+    "sources": [
+      "assets/global_cn/brawl/entry/LOBBY_NORMAL_CHECK.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/entry/LOBBY_NORMAL_CHECK.png",
+        "group": "entry",
+        "symbol": "LOBBY_NORMAL_CHECK",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/entry/LOBBY_NORMAL_CHECK.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "12361667f6f92b8a07b5620198ba50b23985fceb0f7ae30ff8b516c3d590d2ae",
+    "sources": [
+      "assets/global_cn/brawl/field/FIELD_AUXILIARY_LOTS.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/field/FIELD_AUXILIARY_LOTS.png",
+        "group": "field",
+        "symbol": "FIELD_AUXILIARY_LOTS",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/field/FIELD_AUXILIARY_LOTS.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "d47349bde07ac8b0e5cbb4cd84fd97d9f006cac85a136055c5330827519145b6",
+    "sources": [
+      "assets/global_cn/brawl/field/FIELD_AUXILIARY_LOTS.SEARCH.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/field/FIELD_AUXILIARY_LOTS.SEARCH.png",
+        "group": "field",
+        "symbol": "FIELD_AUXILIARY_LOTS",
+        "frame": null,
+        "role": "搜索区域"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/field/FIELD_AUXILIARY_LOTS.SEARCH.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "35d74cf47b121165431fb2e38d810774a1fa44d6163655755f6ae38a2803385b",
+    "sources": [
+      "assets/global_cn/brawl/field/FIELD_BATTLE_MAYA.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/field/FIELD_BATTLE_MAYA.png",
+        "group": "field",
+        "symbol": "FIELD_BATTLE_MAYA",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/field/FIELD_BATTLE_MAYA.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "761b00c3751e4d684a6dddb534907f35f5ab5b5b68f28d904b3b7f7a4024557b",
+    "sources": [
+      "assets/global_cn/brawl/field/FIELD_BATTLE_MAYA.SEARCH.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/field/FIELD_BATTLE_MAYA.SEARCH.png",
+        "group": "field",
+        "symbol": "FIELD_BATTLE_MAYA",
+        "frame": null,
+        "role": "搜索区域"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/field/FIELD_BATTLE_MAYA.SEARCH.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "4775ef74bbad55bcccb5cc254d6b32e7e540a1201dc3e6ab118f7a89707e1345",
+    "sources": [
+      "assets/global_cn/brawl/field/FIELD_GLEN.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/field/FIELD_GLEN.png",
+        "group": "field",
+        "symbol": "FIELD_GLEN",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/field/FIELD_GLEN.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "5378189dc4e2abbbe3e3604282d6c215e69c3a336d01364c4eccddafd70a3b89",
+    "sources": [
+      "assets/global_cn/brawl/field/FIELD_GLEN.SEARCH.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/field/FIELD_GLEN.SEARCH.png",
+        "group": "field",
+        "symbol": "FIELD_GLEN",
+        "frame": null,
+        "role": "搜索区域"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/field/FIELD_GLEN.SEARCH.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "b540614e3704ca7d89225a3bfe65b4d38c5cb1e15c6773679586f6650ee68fb7",
+    "sources": [
+      "assets/global_cn/brawl/field/FIELD_KARIN.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/field/FIELD_KARIN.png",
+        "group": "field",
+        "symbol": "FIELD_KARIN",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/field/FIELD_KARIN.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "a627c22c32c1305f4f5b6db3d1e93643e57a34826fb0bc190e99a1f7e407b39c",
+    "sources": [
+      "assets/global_cn/brawl/field/FIELD_KARIN.SEARCH.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/field/FIELD_KARIN.SEARCH.png",
+        "group": "field",
+        "symbol": "FIELD_KARIN",
+        "frame": null,
+        "role": "搜索区域"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/field/FIELD_KARIN.SEARCH.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "fa6d65b0368cd809b0b690f0493d4120faeb06b259836c305d57fdea8f3b7806",
+    "sources": [
+      "assets/global_cn/brawl/field/FIELD_XIAOCHUN.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/field/FIELD_XIAOCHUN.png",
+        "group": "field",
+        "symbol": "FIELD_XIAOCHUN",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/field/FIELD_XIAOCHUN.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "ab7f11014b1b7b90d3dfed8735a10a94ac1cc8203812973e5dd659b5ee8ce0ae",
+    "sources": [
+      "assets/global_cn/brawl/field/FIELD_XIAOCHUN.SEARCH.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/field/FIELD_XIAOCHUN.SEARCH.png",
+        "group": "field",
+        "symbol": "FIELD_XIAOCHUN",
+        "frame": null,
+        "role": "搜索区域"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/field/FIELD_XIAOCHUN.SEARCH.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "44ac40c1578ec5da437dcdf516d4119966fcae5924a99a62bacff9674c1ac7a1",
+    "sources": [
+      "assets/global_cn/brawl/FORMATION_CHECK.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/FORMATION_CHECK.png",
+        "group": "brawl",
+        "symbol": "FORMATION_CHECK",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/FORMATION_CHECK.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "46cf7a1787634860bde92d9ba561a4567850105b6198de36c40515960d84fe03",
+    "sources": [
+      "assets/global_cn/brawl/FORMATION_GRID_CHECK.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/FORMATION_GRID_CHECK.png",
+        "group": "brawl",
+        "symbol": "FORMATION_GRID_CHECK",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/FORMATION_GRID_CHECK.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "7560edaae9f00ebc07a17e6155bf3b969d99f94495b0e3de804f08235afe235a",
+    "sources": [
+      "assets/global_cn/brawl/FORMATION_MOVE_SOURCE.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/FORMATION_MOVE_SOURCE.png",
+        "group": "brawl",
+        "symbol": "FORMATION_MOVE_SOURCE",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/FORMATION_MOVE_SOURCE.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "4ea7752c1cd88974091a01ce788b6b025608453aa6eafe33bc7e86318bc70601",
+    "sources": [
+      "assets/global_cn/brawl/FORMATION_MOVE_SOURCE.SEARCH.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/FORMATION_MOVE_SOURCE.SEARCH.png",
+        "group": "brawl",
+        "symbol": "FORMATION_MOVE_SOURCE",
+        "frame": null,
+        "role": "搜索区域"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/FORMATION_MOVE_SOURCE.SEARCH.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "0de82be61e8b38dfc57931b3f3e8fff0f211a40d5a07e01752c7461198749115",
+    "sources": [
+      "assets/global_cn/brawl/FORMATION_SOURCE_SELECTED.2.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/FORMATION_SOURCE_SELECTED.2.png",
+        "group": "brawl",
+        "symbol": "FORMATION_SOURCE_SELECTED",
+        "frame": 2,
+        "role": "多帧模板"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/FORMATION_SOURCE_SELECTED.2.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "6a4d5047b55eadad186a05e05bc15ad0001635fd9e1b3e2d24a3a2f0d9cdbdd8",
+    "sources": [
+      "assets/global_cn/brawl/FORMATION_SOURCE_SELECTED.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/FORMATION_SOURCE_SELECTED.png",
+        "group": "brawl",
+        "symbol": "FORMATION_SOURCE_SELECTED",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/FORMATION_SOURCE_SELECTED.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "746422f4cb1b3fa37eea67535fa7291522fa32222ce168d1d92d4b68156a11d0",
+    "sources": [
+      "assets/global_cn/brawl/FORMATION_SOURCE_SELECTED.SEARCH.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/FORMATION_SOURCE_SELECTED.SEARCH.png",
+        "group": "brawl",
+        "symbol": "FORMATION_SOURCE_SELECTED",
+        "frame": null,
+        "role": "搜索区域"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/FORMATION_SOURCE_SELECTED.SEARCH.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "a7cce9ddb0d30af9e407de207b48fb8fae07b06a70ceb4144ea980b97fec0331",
+    "sources": [
+      "assets/global_cn/brawl/GIVE_UP_CHECK.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/GIVE_UP_CHECK.png",
+        "group": "brawl",
+        "symbol": "GIVE_UP_CHECK",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/GIVE_UP_CHECK.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "4f721fc5dac972d3971dad5179927276b26e95600f572e24c829590065ca9847",
+    "sources": [
+      "assets/global_cn/brawl/HERO_OBTAIN_CHECK.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/HERO_OBTAIN_CHECK.png",
+        "group": "brawl",
+        "symbol": "HERO_OBTAIN_CHECK",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/HERO_OBTAIN_CHECK.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "485ac08a56ea55c289bf50b92cdd8aee3643d718fe5423b36698c6322bdef7c4",
+    "sources": [
+      "assets/global_cn/brawl/HERO_OVERFLOW_CHECK.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/HERO_OVERFLOW_CHECK.png",
+        "group": "brawl",
+        "symbol": "HERO_OVERFLOW_CHECK",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/HERO_OVERFLOW_CHECK.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "82a8edd00199d7c5f3c2c546de29a88b07bb4962485531ee78647d564326010e",
+    "sources": [
+      "assets/global_cn/brawl/HERO_RESULT_CHECK.2.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/HERO_RESULT_CHECK.2.png",
+        "group": "brawl",
+        "symbol": "HERO_RESULT_CHECK",
+        "frame": 2,
+        "role": "多帧模板"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/HERO_RESULT_CHECK.2.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "7dd8f27fdc2ec5f91d5d93b22e708b6ce7edf761f77c5c14bf359c9b1e8f36d5",
+    "sources": [
+      "assets/global_cn/brawl/HERO_RESULT_CHECK.3.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/HERO_RESULT_CHECK.3.png",
+        "group": "brawl",
+        "symbol": "HERO_RESULT_CHECK",
+        "frame": 3,
+        "role": "多帧模板"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/HERO_RESULT_CHECK.3.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "2093d072443c18492d270ff0b8e8b9db43541906b5fcf191e2f5f2611e13dc82",
+    "sources": [
+      "assets/global_cn/brawl/HERO_RESULT_CHECK.4.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/HERO_RESULT_CHECK.4.png",
+        "group": "brawl",
+        "symbol": "HERO_RESULT_CHECK",
+        "frame": 4,
+        "role": "多帧模板"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/HERO_RESULT_CHECK.4.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "cf21aa6492afa0f0f11ff258ec01b5292b7866548f4f54679aa5e7095ce3953f",
+    "sources": [
+      "assets/global_cn/brawl/HERO_RESULT_CHECK.5.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/HERO_RESULT_CHECK.5.png",
+        "group": "brawl",
+        "symbol": "HERO_RESULT_CHECK",
+        "frame": 5,
+        "role": "多帧模板"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/HERO_RESULT_CHECK.5.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "d1e13f8e3e66c68aa66ec7bb284d3ea1a78ff18006a16fc94a80e57750c32e66",
+    "sources": [
+      "assets/global_cn/brawl/HERO_RESULT_CHECK.6.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/HERO_RESULT_CHECK.6.png",
+        "group": "brawl",
+        "symbol": "HERO_RESULT_CHECK",
+        "frame": 6,
+        "role": "多帧模板"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/HERO_RESULT_CHECK.6.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "32c53add82445758ced480058632ce4a1b439e348909e65082ee156e466b5006",
+    "sources": [
+      "assets/global_cn/brawl/HERO_RESULT_CHECK.7.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/HERO_RESULT_CHECK.7.png",
+        "group": "brawl",
+        "symbol": "HERO_RESULT_CHECK",
+        "frame": 7,
+        "role": "多帧模板"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/HERO_RESULT_CHECK.7.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "84827154e502c6a1a98745f11418978dc732ed712698b64497085cb918559fb0",
+    "sources": [
+      "assets/global_cn/brawl/HERO_RESULT_CHECK.8.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/HERO_RESULT_CHECK.8.png",
+        "group": "brawl",
+        "symbol": "HERO_RESULT_CHECK",
+        "frame": 8,
+        "role": "多帧模板"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/HERO_RESULT_CHECK.8.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "d2219aecc6a2a9de3ca1a92684e4f1335b50e9f8d7075a5b54c483a4b8464d33",
+    "sources": [
+      "assets/global_cn/brawl/HERO_RESULT_CHECK.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/HERO_RESULT_CHECK.png",
+        "group": "brawl",
+        "symbol": "HERO_RESULT_CHECK",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/HERO_RESULT_CHECK.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "7a72a5a6b1a0a1b0cae86f42c5604c5516f19bb4245da1831b644f6e92c2f8ee",
+    "sources": [
+      "assets/global_cn/brawl/HERO_UNLOCK_CHECK.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/HERO_UNLOCK_CHECK.png",
+        "group": "brawl",
+        "symbol": "HERO_UNLOCK_CHECK",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/HERO_UNLOCK_CHECK.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "1f0418c30e077fa21865f18429bf3f5286c4f2d791ee64c458a14d7f9bb8927c",
+    "sources": [
+      "assets/global_cn/brawl/IMPRINT_A.2.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/IMPRINT_A.2.png",
+        "group": "brawl",
+        "symbol": "IMPRINT_A",
+        "frame": 2,
+        "role": "多帧模板"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/IMPRINT_A.2.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "49f953cabe94e0b1f029d27c09830796be2a37312d4322c84d4151d0ec5f1dbf",
+    "sources": [
+      "assets/global_cn/brawl/IMPRINT_A.3.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/IMPRINT_A.3.png",
+        "group": "brawl",
+        "symbol": "IMPRINT_A",
+        "frame": 3,
+        "role": "多帧模板"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/IMPRINT_A.3.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "fa4dfe4e2738f0b45ad67f797494a3736d7b7e4d42035bce43a2ad5006298f9f",
+    "sources": [
+      "assets/global_cn/brawl/IMPRINT_A.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/IMPRINT_A.png",
+        "group": "brawl",
+        "symbol": "IMPRINT_A",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/IMPRINT_A.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "391eef0d4831b822722671d87d6b4b5f9b1cf40378287aa17656829fdef902cb",
+    "sources": [
+      "assets/global_cn/brawl/IMPRINT_ARROW.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/IMPRINT_ARROW.png",
+        "group": "brawl",
+        "symbol": "IMPRINT_ARROW",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/IMPRINT_ARROW.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "baa2bceea0ef362f0d915883efe26b984ad0c33aed4066f6d199323773d877aa",
+    "sources": [
+      "assets/global_cn/brawl/IMPRINT_B.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/IMPRINT_B.png",
+        "group": "brawl",
+        "symbol": "IMPRINT_B",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/IMPRINT_B.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "4f548f3f42a827bd0687bb80b325701ea55c591e4ebe88a729681ccc921d05e8",
+    "sources": [
+      "assets/global_cn/brawl/IMPRINT_C.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/IMPRINT_C.png",
+        "group": "brawl",
+        "symbol": "IMPRINT_C",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/IMPRINT_C.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "a11a056c238fae344aa807528965cb2bf6b25b324298f1cf83b750a4b1b2fd53",
+    "sources": [
+      "assets/global_cn/brawl/IMPRINT_D.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/IMPRINT_D.png",
+        "group": "brawl",
+        "symbol": "IMPRINT_D",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/IMPRINT_D.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "e8567faebce37a6788941abc45d96ccd70713c61523ab05223169e0833100ccd",
+    "sources": [
+      "assets/global_cn/brawl/IMPRINT_NONE.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/IMPRINT_NONE.png",
+        "group": "brawl",
+        "symbol": "IMPRINT_NONE",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/IMPRINT_NONE.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "ec5f55a5e6ce96d48f8dfd90d97e776082d6fe6c7d0a352d5e8d394e4a9ad4ec",
+    "sources": [
+      "assets/global_cn/brawl/IMPRINT_S.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/IMPRINT_S.png",
+        "group": "brawl",
+        "symbol": "IMPRINT_S",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/IMPRINT_S.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "53a16174cd3ea1d7372b63fcac81eae0f19b9d3f7c246d3998f88be4df4e5227",
+    "sources": [
+      "assets/global_cn/brawl/IMPRINT_SS.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/IMPRINT_SS.png",
+        "group": "brawl",
+        "symbol": "IMPRINT_SS",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/IMPRINT_SS.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "aab4ef10cc3bc974d0da70bedc90d1817c717a1d055474fd6b66da1fa96a7b22",
+    "sources": [
+      "assets/global_cn/brawl/IMPRINT_SSS.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/IMPRINT_SSS.png",
+        "group": "brawl",
+        "symbol": "IMPRINT_SSS",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/IMPRINT_SSS.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "7edff4b763439eb392ab662f6277db66909e7e18ae4488355e192d2d98f286a6",
+    "sources": [
+      "assets/global_cn/brawl/INCOME_TOOLTIP_CHECK.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/INCOME_TOOLTIP_CHECK.png",
+        "group": "brawl",
+        "symbol": "INCOME_TOOLTIP_CHECK",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/INCOME_TOOLTIP_CHECK.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "24be1548e433dc71b7a5d12ef6da3c5f5e709ac84db3bb9eca52f12915224600",
+    "sources": [
+      "assets/global_cn/brawl/LEVEL_STABLE_CHECK.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/LEVEL_STABLE_CHECK.png",
+        "group": "brawl",
+        "symbol": "LEVEL_STABLE_CHECK",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/LEVEL_STABLE_CHECK.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "93d63f3f20ec156617e269818f2c3451035bdb5fae9e791d6ea789423aacc983",
+    "sources": [
+      "assets/global_cn/brawl/LEVEL_UP_CHECK.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/LEVEL_UP_CHECK.png",
+        "group": "brawl",
+        "symbol": "LEVEL_UP_CHECK",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/LEVEL_UP_CHECK.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "e3b3be265cba25ea4aac3e031825945c27c499b6c429f80d8a4902d98321c9dd",
+    "sources": [
+      "assets/global_cn/brawl/lives/LIFE_ACTIVE.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/lives/LIFE_ACTIVE.png",
+        "group": "lives",
+        "symbol": "LIFE_ACTIVE",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/lives/LIFE_ACTIVE.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "7c5d74fad2b4880608445747ea8ff102658131434bf5567715dfcbdfa210b6fe",
+    "sources": [
+      "assets/global_cn/brawl/lives/LIFE_LOST.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/lives/LIFE_LOST.png",
+        "group": "lives",
+        "symbol": "LIFE_LOST",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/lives/LIFE_LOST.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "362c0c4c17e165b2d6d0ac1dfd6a1e4584e304ee1af28a1d101dc7410de02c3f",
+    "sources": [
+      "assets/global_cn/brawl/LOBBY_CHECK.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/LOBBY_CHECK.png",
+        "group": "brawl",
+        "symbol": "LOBBY_CHECK",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/LOBBY_CHECK.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "c2b7b847f27368a86a9db41db983ddfe12e72e0138567a0b239b2a77ffdbff37",
+    "sources": [
+      "assets/global_cn/brawl/LOBBY_EMPTY_CHECK.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/LOBBY_EMPTY_CHECK.png",
+        "group": "brawl",
+        "symbol": "LOBBY_EMPTY_CHECK",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/LOBBY_EMPTY_CHECK.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "efc9d99b2c4bf68ee28cf3be0d5f39d9cbbd3a2ba9471709909f3525a3166b3c",
+    "sources": [
+      "assets/global_cn/brawl/OCR_BENCH.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/OCR_BENCH.png",
+        "group": "brawl",
+        "symbol": "OCR_BENCH",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/OCR_BENCH.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "620cb6e0f61a370d9ae93131d1e4232f036b504476205ec24dd713d6b4201c91",
+    "sources": [
+      "assets/global_cn/brawl/OCR_DEPLOYMENT.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/OCR_DEPLOYMENT.png",
+        "group": "brawl",
+        "symbol": "OCR_DEPLOYMENT",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/OCR_DEPLOYMENT.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "74a5730dea6ae0ec28ee516d7820eeb7bb959d5cbdeb608385e00796532d576a",
+    "sources": [
+      "assets/global_cn/brawl/OCR_HERO_NAME.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/OCR_HERO_NAME.png",
+        "group": "brawl",
+        "symbol": "OCR_HERO_NAME",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/OCR_HERO_NAME.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "edbb7eea91d1cb3bb679878ac9185e84ac7ed431631be1b323f6fa41071db378",
+    "sources": [
+      "assets/global_cn/brawl/OCR_LEVEL.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/OCR_LEVEL.png",
+        "group": "brawl",
+        "symbol": "OCR_LEVEL",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/OCR_LEVEL.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "e1b1072e3d13e1ef994c4ce5bd9b3668d80a949d61c102fc4231e8c18cb21d20",
+    "sources": [
+      "assets/global_cn/brawl/OCR_ROUND.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/OCR_ROUND.png",
+        "group": "brawl",
+        "symbol": "OCR_ROUND",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/OCR_ROUND.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "be7cc70eff2b0c0c96932c2e2a4a17036408f800cc8ce59769ae0b0358e453c3",
+    "sources": [
+      "assets/global_cn/brawl/OCR_TRANSMIT_COINS.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/OCR_TRANSMIT_COINS.png",
+        "group": "brawl",
+        "symbol": "OCR_TRANSMIT_COINS",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/OCR_TRANSMIT_COINS.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "906a73069faba67cd2df84faabd8eb56ce8d4672838cbbb6f59c988a75e3ec01",
+    "sources": [
+      "assets/global_cn/brawl/OCR_TRANSMIT_TOKENS.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/OCR_TRANSMIT_TOKENS.png",
+        "group": "brawl",
+        "symbol": "OCR_TRANSMIT_TOKENS",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/OCR_TRANSMIT_TOKENS.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "8311fef459169e66f77eb54c9da04c9df6abd2640f780caba5a35e4cf50f0efa",
+    "sources": [
+      "assets/global_cn/brawl/PREPARATION_CHECK.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/PREPARATION_CHECK.png",
+        "group": "brawl",
+        "symbol": "PREPARATION_CHECK",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/PREPARATION_CHECK.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "41f017bcaf3cdb64e4352193dfa1fe1c4a92156e6766ebbb0e540a61ee79a724",
+    "sources": [
+      "assets/global_cn/brawl/PROBABILITY_CHECK.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/PROBABILITY_CHECK.png",
+        "group": "brawl",
+        "symbol": "PROBABILITY_CHECK",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/PROBABILITY_CHECK.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "06e291e4d89265bcab5f4775512d3ed0a5587cdc616ef5caf807a49c25fec066",
+    "sources": [
+      "assets/global_cn/brawl/QUEUE_BOTTOM_CHECK.png",
+      "assets/global_cn/brawl/QUEUE_BOTTOM_CHECK.SEARCH.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/QUEUE_BOTTOM_CHECK.SEARCH.png",
+        "group": "brawl",
+        "symbol": "QUEUE_BOTTOM_CHECK",
+        "frame": null,
+        "role": "搜索区域"
+      },
+      {
+        "path": "assets/global_cn/brawl/QUEUE_BOTTOM_CHECK.png",
+        "group": "brawl",
+        "symbol": "QUEUE_BOTTOM_CHECK",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/QUEUE_BOTTOM_CHECK.png",
+      "assets/global_cn/brawl/QUEUE_BOTTOM_CHECK.SEARCH.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "3e33bd44523be4a95c5926119ac03552c88650b6b6b84ebfd6142b3ee8dbefc0",
+    "sources": [
+      "assets/global_cn/brawl/QUEUE_EMPTY_CHECK.png",
+      "assets/global_cn/brawl/QUEUE_EMPTY_CHECK.SEARCH.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/QUEUE_EMPTY_CHECK.SEARCH.png",
+        "group": "brawl",
+        "symbol": "QUEUE_EMPTY_CHECK",
+        "frame": null,
+        "role": "搜索区域"
+      },
+      {
+        "path": "assets/global_cn/brawl/QUEUE_EMPTY_CHECK.png",
+        "group": "brawl",
+        "symbol": "QUEUE_EMPTY_CHECK",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/QUEUE_EMPTY_CHECK.png",
+      "assets/global_cn/brawl/QUEUE_EMPTY_CHECK.SEARCH.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "04cd87a9052591f8257268a004a37fac560b43639f4652475789da0955a83d01",
+    "sources": [
+      "assets/global_cn/brawl/QUEUE_NEXT_CHECK.png",
+      "assets/global_cn/brawl/QUEUE_NEXT_CHECK.SEARCH.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/QUEUE_NEXT_CHECK.SEARCH.png",
+        "group": "brawl",
+        "symbol": "QUEUE_NEXT_CHECK",
+        "frame": null,
+        "role": "搜索区域"
+      },
+      {
+        "path": "assets/global_cn/brawl/QUEUE_NEXT_CHECK.png",
+        "group": "brawl",
+        "symbol": "QUEUE_NEXT_CHECK",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/QUEUE_NEXT_CHECK.png",
+      "assets/global_cn/brawl/QUEUE_NEXT_CHECK.SEARCH.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "b7c2a3bac3a20cf2c5c4dc4d30bd94c3cf89bbb19d163210e21e3e60cee1b182",
+    "sources": [
+      "assets/global_cn/brawl/QUEUE_TOP_CHECK.png",
+      "assets/global_cn/brawl/QUEUE_TOP_CHECK.SEARCH.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/QUEUE_TOP_CHECK.SEARCH.png",
+        "group": "brawl",
+        "symbol": "QUEUE_TOP_CHECK",
+        "frame": null,
+        "role": "搜索区域"
+      },
+      {
+        "path": "assets/global_cn/brawl/QUEUE_TOP_CHECK.png",
+        "group": "brawl",
+        "symbol": "QUEUE_TOP_CHECK",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/QUEUE_TOP_CHECK.png",
+      "assets/global_cn/brawl/QUEUE_TOP_CHECK.SEARCH.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "e615540e4624b77e44ef88ab6e49c99f128eb3ca87461a056271b2b1c1896789",
+    "sources": [
+      "assets/global_cn/brawl/RANK_UP_CHECK.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/RANK_UP_CHECK.png",
+        "group": "brawl",
+        "symbol": "RANK_UP_CHECK",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/RANK_UP_CHECK.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "da45b91a648ac4943732bd462ec0e46dff573ad4ed828bfa1cee1dce36a79944",
+    "sources": [
+      "assets/global_cn/brawl/relics/HARMONY_SELECTED.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/relics/HARMONY_SELECTED.png",
+        "group": "relics",
+        "symbol": "HARMONY_SELECTED",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/relics/HARMONY_SELECTED.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "042ddce74cd63cffc7a2d46e66864a63adca9439188d6b4a2add27202f2bce5e",
+    "sources": [
+      "assets/global_cn/brawl/relics/HARMONY_TAB.BUTTON.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/relics/HARMONY_TAB.BUTTON.png",
+        "group": "relics",
+        "symbol": "HARMONY_TAB",
+        "frame": null,
+        "role": "点击区域"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/relics/HARMONY_TAB.BUTTON.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "620c36dcc1d061d19af3d79738f1e8766e6206e753b5e1e5afde2e14df2ddee3",
+    "sources": [
+      "assets/global_cn/brawl/relics/HARMONY_TAB.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/relics/HARMONY_TAB.png",
+        "group": "relics",
+        "symbol": "HARMONY_TAB",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/relics/HARMONY_TAB.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "09fe86b24d3232b50b31925391867a89448c45147102f10dc3f998aa993027fb",
+    "sources": [
+      "assets/global_cn/brawl/relics/LOBBY_RELICS.BUTTON.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/relics/LOBBY_RELICS.BUTTON.png",
+        "group": "relics",
+        "symbol": "LOBBY_RELICS",
+        "frame": null,
+        "role": "点击区域"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/relics/LOBBY_RELICS.BUTTON.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "e5f14e442686fda1400ff6de68779791d2b99f70e617a9eab7ebe56fe104f9ab",
+    "sources": [
+      "assets/global_cn/brawl/relics/LOBBY_RELICS.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/relics/LOBBY_RELICS.png",
+        "group": "relics",
+        "symbol": "LOBBY_RELICS",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/relics/LOBBY_RELICS.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "9ef7eb27dbd146bb221c123edf2a5a9cda549738b2782794ee5276d1e30f2b12",
+    "sources": [
+      "assets/global_cn/brawl/relics/NODE_ACTIVE.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/relics/NODE_ACTIVE.png",
+        "group": "relics",
+        "symbol": "NODE_ACTIVE",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/relics/NODE_ACTIVE.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "26be254d2256ff3fcc49f7ed62b50a4acceb3cb9e411cac23250a6be91fb5014",
+    "sources": [
+      "assets/global_cn/brawl/relics/NODE_AVAILABLE.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/relics/NODE_AVAILABLE.png",
+        "group": "relics",
+        "symbol": "NODE_AVAILABLE",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/relics/NODE_AVAILABLE.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "88624e5b378ec06f473a4ef933d70b6f3c67e34aa173ba981d6f152832f590d6",
+    "sources": [
+      "assets/global_cn/brawl/relics/NODE_INACTIVE.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/relics/NODE_INACTIVE.png",
+        "group": "relics",
+        "symbol": "NODE_INACTIVE",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/relics/NODE_INACTIVE.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "423f4c26431874b53c07c64b5f87c7ddc92568584612592c0dd54bccefaba854",
+    "sources": [
+      "assets/global_cn/brawl/relics/PAUSE_BUTTON.BUTTON.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/relics/PAUSE_BUTTON.BUTTON.png",
+        "group": "relics",
+        "symbol": "PAUSE_BUTTON",
+        "frame": null,
+        "role": "点击区域"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/relics/PAUSE_BUTTON.BUTTON.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "e13c55396a67dc8fad69b65c8698b64c3b63721c3b9e2dd0ce238cf8c942524b",
+    "sources": [
+      "assets/global_cn/brawl/relics/PAUSE_BUTTON.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/relics/PAUSE_BUTTON.png",
+        "group": "relics",
+        "symbol": "PAUSE_BUTTON",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/relics/PAUSE_BUTTON.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "4bff7363ef9881293f9d23fa15898a07b41efcd9244bb529c442b61c9fccf4fa",
+    "sources": [
+      "assets/global_cn/brawl/relics/PAUSE_MENU_CHECK.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/relics/PAUSE_MENU_CHECK.png",
+        "group": "relics",
+        "symbol": "PAUSE_MENU_CHECK",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/relics/PAUSE_MENU_CHECK.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "47bb677916da4ec055c2bc5b630b9e3af78f511c4eff9d04afb85f5964f9ef25",
+    "sources": [
+      "assets/global_cn/brawl/relics/PAUSE_RETURN.BUTTON.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/relics/PAUSE_RETURN.BUTTON.png",
+        "group": "relics",
+        "symbol": "PAUSE_RETURN",
+        "frame": null,
+        "role": "点击区域"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/relics/PAUSE_RETURN.BUTTON.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "5b040ed1bd8341e9309b7bc97ba10562a38829683179083d7822dba61de8650d",
+    "sources": [
+      "assets/global_cn/brawl/relics/PAUSE_RETURN.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/relics/PAUSE_RETURN.png",
+        "group": "relics",
+        "symbol": "PAUSE_RETURN",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/relics/PAUSE_RETURN.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "12116acae033c47c767bc04a4d94c66c24fca4170be4e30ca1607c2e092e1203",
+    "sources": [
+      "assets/global_cn/brawl/relics/RELIC_EFFECTS_CHECK.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/relics/RELIC_EFFECTS_CHECK.png",
+        "group": "relics",
+        "symbol": "RELIC_EFFECTS_CHECK",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/relics/RELIC_EFFECTS_CHECK.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "a1aa8935fdeb041c703c8becc14ac3db637e38092e4dbd60340ac032e99ab55c",
+    "sources": [
+      "assets/global_cn/brawl/relics/RELIC_KNIGHT.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/relics/RELIC_KNIGHT.png",
+        "group": "relics",
+        "symbol": "RELIC_KNIGHT",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/relics/RELIC_KNIGHT.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "43fe0a8804ff150699b048982e5a11e386daec46d06bdb61fb3165534b3f236e",
+    "sources": [
+      "assets/global_cn/brawl/relics/RELIC_MAGE.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/relics/RELIC_MAGE.png",
+        "group": "relics",
+        "symbol": "RELIC_MAGE",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/relics/RELIC_MAGE.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "fea24757a4dfedcad197306b57e94e85e5abaad21b90fb7909d075c48756beb8",
+    "sources": [
+      "assets/global_cn/brawl/relics/RELIC_PAGE_CHECK.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/relics/RELIC_PAGE_CHECK.png",
+        "group": "relics",
+        "symbol": "RELIC_PAGE_CHECK",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/relics/RELIC_PAGE_CHECK.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "5e68667ca67cfe038e3cbe58c9eb3736f6f191365faa1e229c97d73c9d41e1ca",
+    "sources": [
+      "assets/global_cn/brawl/relics/RELIC_RANGER.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/relics/RELIC_RANGER.png",
+        "group": "relics",
+        "symbol": "RELIC_RANGER",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/relics/RELIC_RANGER.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "6c8052abba68bb76feaab5b7989b21385383b1c0917b6d6a2a5724de79d41e50",
+    "sources": [
+      "assets/global_cn/brawl/relics/RELIC_SOUL_WEAVER.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/relics/RELIC_SOUL_WEAVER.png",
+        "group": "relics",
+        "symbol": "RELIC_SOUL_WEAVER",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/relics/RELIC_SOUL_WEAVER.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "231bf1a23aa56c5575765974b7e4658ce70d0c1c0692d888324d8b6d1a8faca0",
+    "sources": [
+      "assets/global_cn/brawl/relics/RELIC_THIEF.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/relics/RELIC_THIEF.png",
+        "group": "relics",
+        "symbol": "RELIC_THIEF",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/relics/RELIC_THIEF.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "6a95f78a825b15382b8240c041dfbb5fb757e2a7bb4a7136a37a114a31ff12ed",
+    "sources": [
+      "assets/global_cn/brawl/relics/RELIC_WARRIOR.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/relics/RELIC_WARRIOR.png",
+        "group": "relics",
+        "symbol": "RELIC_WARRIOR",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/relics/RELIC_WARRIOR.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "9732f5b167706ba930798272220372b8abe5a1650e1d1212411f088a5d11dc4d",
+    "sources": [
+      "assets/global_cn/brawl/relics/SAVE_EXIT.BUTTON.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/relics/SAVE_EXIT.BUTTON.png",
+        "group": "relics",
+        "symbol": "SAVE_EXIT",
+        "frame": null,
+        "role": "点击区域"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/relics/SAVE_EXIT.BUTTON.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "16e9f168b8cdb0f685468b9862b98860c1b62154ae1a80b5c24e115bb00e0c76",
+    "sources": [
+      "assets/global_cn/brawl/relics/SAVE_EXIT.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/relics/SAVE_EXIT.png",
+        "group": "relics",
+        "symbol": "SAVE_EXIT",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/relics/SAVE_EXIT.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "2ace05942a3b85f2a09f6e930de11bd47479c2e4a3e569e9068c3cb99ca541bf",
+    "sources": [
+      "assets/global_cn/brawl/RESOURCE_INFO_CHECK.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/RESOURCE_INFO_CHECK.png",
+        "group": "brawl",
+        "symbol": "RESOURCE_INFO_CHECK",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/RESOURCE_INFO_CHECK.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "cc62c406584ebbb6ca63261528b9192be43d4873ee2d816f5a069052a2bf58a3",
+    "sources": [
+      "assets/global_cn/brawl/ROUND_CHECK.2.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/ROUND_CHECK.2.png",
+        "group": "brawl",
+        "symbol": "ROUND_CHECK",
+        "frame": 2,
+        "role": "多帧模板"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/ROUND_CHECK.2.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "7f5b43b0d567a5ca48aef09b5db5f7ed848f5b75849947828fa8f72c09192c20",
+    "sources": [
+      "assets/global_cn/brawl/ROUND_CHECK.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/ROUND_CHECK.png",
+        "group": "brawl",
+        "symbol": "ROUND_CHECK",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/ROUND_CHECK.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "475500ddbbb9d4881aa0661a80e0b532914750f369885b28e5bf3d1011de67bd",
+    "sources": [
+      "assets/global_cn/brawl/ROUND_CLEAR_CHECK.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/ROUND_CLEAR_CHECK.png",
+        "group": "brawl",
+        "symbol": "ROUND_CLEAR_CHECK",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/ROUND_CLEAR_CHECK.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "211446b46e03b9a7e9f954c4bf69260d4e62eb45e09060e65fee47451dd540a9",
+    "sources": [
+      "assets/global_cn/brawl/ROUND_FAILED_CHECK.2.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/ROUND_FAILED_CHECK.2.png",
+        "group": "brawl",
+        "symbol": "ROUND_FAILED_CHECK",
+        "frame": 2,
+        "role": "多帧模板"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/ROUND_FAILED_CHECK.2.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "130f4f45b8457ef87248e498593a6cb5fe115018a129fa32b639c614ebe227a9",
+    "sources": [
+      "assets/global_cn/brawl/ROUND_FAILED_CHECK.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/ROUND_FAILED_CHECK.png",
+        "group": "brawl",
+        "symbol": "ROUND_FAILED_CHECK",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/ROUND_FAILED_CHECK.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "b8660548437b13f2082b0c8e3c7c8b734291cbd32576d2d22ea4490a5fe207f4",
+    "sources": [
+      "assets/global_cn/brawl/RUN_DEFEAT_CHECK.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/RUN_DEFEAT_CHECK.png",
+        "group": "brawl",
+        "symbol": "RUN_DEFEAT_CHECK",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/RUN_DEFEAT_CHECK.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "e5339f1c94c87f14ea2a4d8c9a40af5e0e2b184e9efb0f2161953f909def1c33",
+    "sources": [
+      "assets/global_cn/brawl/RUN_RETURN_CHECK.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/RUN_RETURN_CHECK.png",
+        "group": "brawl",
+        "symbol": "RUN_RETURN_CHECK",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/RUN_RETURN_CHECK.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "beeeb7aedd8405fd84d347171f53de965d62e23b4bb28f87655dddb424de34d5",
+    "sources": [
+      "assets/global_cn/brawl/RUN_VICTORY_CHECK.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/RUN_VICTORY_CHECK.png",
+        "group": "brawl",
+        "symbol": "RUN_VICTORY_CHECK",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/RUN_VICTORY_CHECK.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "835542da158bd201d69efe3204b0b3cf07479be942a0496725060551739f2ec3",
+    "sources": [
+      "assets/global_cn/brawl/SPEED_ONE_CHECK.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/SPEED_ONE_CHECK.png",
+        "group": "brawl",
+        "symbol": "SPEED_ONE_CHECK",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/SPEED_ONE_CHECK.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "42b57f347c16ed4bc6926b43e263c6a74b6f8854d841ef8fd6a5cb19ceff6324",
+    "sources": [
+      "assets/global_cn/brawl/SPEED_TWO_CHECK.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/SPEED_TWO_CHECK.png",
+        "group": "brawl",
+        "symbol": "SPEED_TWO_CHECK",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/SPEED_TWO_CHECK.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "191d6c9e2697cf9129775faba4029ba32625e29912439d9d9dba455890081b1d",
+    "sources": [
+      "assets/global_cn/brawl/talents/SYNERGY_TAB_SELECTED.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/talents/SYNERGY_TAB_SELECTED.png",
+        "group": "talents",
+        "symbol": "SYNERGY_TAB_SELECTED",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/talents/SYNERGY_TAB_SELECTED.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "114d240d1cc47d13263bf04f2d249997543400a2f90a86a446bb11daf76126c8",
+    "sources": [
+      "assets/global_cn/brawl/talents/TALENT_KNIGHT_ICON.2.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/talents/TALENT_KNIGHT_ICON.2.png",
+        "group": "talents",
+        "symbol": "TALENT_KNIGHT_ICON",
+        "frame": 2,
+        "role": "多帧模板"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/talents/TALENT_KNIGHT_ICON.2.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "eeec3cf09e4790690e381b2dddb21747383f42e81e2261937abbf488800c9c81",
+    "sources": [
+      "assets/global_cn/brawl/talents/TALENT_KNIGHT_ICON.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/talents/TALENT_KNIGHT_ICON.png",
+        "group": "talents",
+        "symbol": "TALENT_KNIGHT_ICON",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/talents/TALENT_KNIGHT_ICON.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "d0a0d732c37854a6624531e216b9580333c7584536c4bcd5ae43f331eaa69246",
+    "sources": [
+      "assets/global_cn/brawl/talents/TALENT_KNIGHT_ICON.SEARCH.png",
+      "assets/global_cn/brawl/talents/TALENT_MAGE_ICON.SEARCH.png",
+      "assets/global_cn/brawl/talents/TALENT_RANGER_ICON.SEARCH.png",
+      "assets/global_cn/brawl/talents/TALENT_SOUL_WEAVER_ICON.SEARCH.png",
+      "assets/global_cn/brawl/talents/TALENT_THIEF_ICON.SEARCH.png",
+      "assets/global_cn/brawl/talents/TALENT_WARRIOR_ICON.SEARCH.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/talents/TALENT_KNIGHT_ICON.SEARCH.png",
+        "group": "talents",
+        "symbol": "TALENT_KNIGHT_ICON",
+        "frame": null,
+        "role": "搜索区域"
+      },
+      {
+        "path": "assets/global_cn/brawl/talents/TALENT_MAGE_ICON.SEARCH.png",
+        "group": "talents",
+        "symbol": "TALENT_MAGE_ICON",
+        "frame": null,
+        "role": "搜索区域"
+      },
+      {
+        "path": "assets/global_cn/brawl/talents/TALENT_RANGER_ICON.SEARCH.png",
+        "group": "talents",
+        "symbol": "TALENT_RANGER_ICON",
+        "frame": null,
+        "role": "搜索区域"
+      },
+      {
+        "path": "assets/global_cn/brawl/talents/TALENT_SOUL_WEAVER_ICON.SEARCH.png",
+        "group": "talents",
+        "symbol": "TALENT_SOUL_WEAVER_ICON",
+        "frame": null,
+        "role": "搜索区域"
+      },
+      {
+        "path": "assets/global_cn/brawl/talents/TALENT_THIEF_ICON.SEARCH.png",
+        "group": "talents",
+        "symbol": "TALENT_THIEF_ICON",
+        "frame": null,
+        "role": "搜索区域"
+      },
+      {
+        "path": "assets/global_cn/brawl/talents/TALENT_WARRIOR_ICON.SEARCH.png",
+        "group": "talents",
+        "symbol": "TALENT_WARRIOR_ICON",
+        "frame": null,
+        "role": "搜索区域"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/talents/TALENT_KNIGHT_ICON.SEARCH.png",
+      "assets/global_cn/brawl/talents/TALENT_MAGE_ICON.SEARCH.png",
+      "assets/global_cn/brawl/talents/TALENT_RANGER_ICON.SEARCH.png",
+      "assets/global_cn/brawl/talents/TALENT_SOUL_WEAVER_ICON.SEARCH.png",
+      "assets/global_cn/brawl/talents/TALENT_THIEF_ICON.SEARCH.png",
+      "assets/global_cn/brawl/talents/TALENT_WARRIOR_ICON.SEARCH.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "e20825a26ffac4fc1d83070c7f9f5a50a40c4d32e8e4cc7f7c1a5f9d05f01a8c",
+    "sources": [
+      "assets/global_cn/brawl/talents/TALENT_MAGE_ICON.2.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/talents/TALENT_MAGE_ICON.2.png",
+        "group": "talents",
+        "symbol": "TALENT_MAGE_ICON",
+        "frame": 2,
+        "role": "多帧模板"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/talents/TALENT_MAGE_ICON.2.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "952dac2c4be6b41b7561a86e8a2c7442b43a42f62989aa016d89b87c395659f1",
+    "sources": [
+      "assets/global_cn/brawl/talents/TALENT_MAGE_ICON.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/talents/TALENT_MAGE_ICON.png",
+        "group": "talents",
+        "symbol": "TALENT_MAGE_ICON",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/talents/TALENT_MAGE_ICON.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "a7a74502a0a90b21298412232c0bcaf3c414d1fbbdc5167b1d6d5ffecebda0c3",
+    "sources": [
+      "assets/global_cn/brawl/talents/TALENT_RANGER_ICON.2.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/talents/TALENT_RANGER_ICON.2.png",
+        "group": "talents",
+        "symbol": "TALENT_RANGER_ICON",
+        "frame": 2,
+        "role": "多帧模板"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/talents/TALENT_RANGER_ICON.2.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "54df89745a03628810e0fd1de51836f0ad8f79b06511e1b96bc50f1d39e27f04",
+    "sources": [
+      "assets/global_cn/brawl/talents/TALENT_RANGER_ICON.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/talents/TALENT_RANGER_ICON.png",
+        "group": "talents",
+        "symbol": "TALENT_RANGER_ICON",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/talents/TALENT_RANGER_ICON.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "6fe79081909cf4b1ce4e164301b113a12419be95ca7f64bc0bd73d159341daea",
+    "sources": [
+      "assets/global_cn/brawl/talents/TALENT_SOUL_WEAVER_ICON.2.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/talents/TALENT_SOUL_WEAVER_ICON.2.png",
+        "group": "talents",
+        "symbol": "TALENT_SOUL_WEAVER_ICON",
+        "frame": 2,
+        "role": "多帧模板"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/talents/TALENT_SOUL_WEAVER_ICON.2.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "0bec6babd518cec593f214dd87307b0da8384b9f757ce85d71f107a78ce243ba",
+    "sources": [
+      "assets/global_cn/brawl/talents/TALENT_SOUL_WEAVER_ICON.3.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/talents/TALENT_SOUL_WEAVER_ICON.3.png",
+        "group": "talents",
+        "symbol": "TALENT_SOUL_WEAVER_ICON",
+        "frame": 3,
+        "role": "多帧模板"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/talents/TALENT_SOUL_WEAVER_ICON.3.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "021b76c6c40774bb6ea823d78cf7d1c53fb18aeb979f4f1c5ca3ee56254b785c",
+    "sources": [
+      "assets/global_cn/brawl/talents/TALENT_SOUL_WEAVER_ICON.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/talents/TALENT_SOUL_WEAVER_ICON.png",
+        "group": "talents",
+        "symbol": "TALENT_SOUL_WEAVER_ICON",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/talents/TALENT_SOUL_WEAVER_ICON.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "241bbc3ce143298c560d361e77208aadad1f4d43cc3599ec6f1ba2912cf18e5c",
+    "sources": [
+      "assets/global_cn/brawl/talents/TALENT_THIEF_ICON.2.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/talents/TALENT_THIEF_ICON.2.png",
+        "group": "talents",
+        "symbol": "TALENT_THIEF_ICON",
+        "frame": 2,
+        "role": "多帧模板"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/talents/TALENT_THIEF_ICON.2.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "0027c490701c8f8f1573e3c9ddac3012fd62371030dfd5dedd1589c1ce376083",
+    "sources": [
+      "assets/global_cn/brawl/talents/TALENT_THIEF_ICON.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/talents/TALENT_THIEF_ICON.png",
+        "group": "talents",
+        "symbol": "TALENT_THIEF_ICON",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/talents/TALENT_THIEF_ICON.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "067bfc904413dd61658722c1942ce4fcd96ba1d9cba27f42f3bbc10b258383b6",
+    "sources": [
+      "assets/global_cn/brawl/talents/TALENT_WARRIOR_ICON.2.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/talents/TALENT_WARRIOR_ICON.2.png",
+        "group": "talents",
+        "symbol": "TALENT_WARRIOR_ICON",
+        "frame": 2,
+        "role": "多帧模板"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/talents/TALENT_WARRIOR_ICON.2.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "eb1753ecf9c3a4588fc2e209e884f338374dbef94cedcd538b1acf52cc00be3b",
+    "sources": [
+      "assets/global_cn/brawl/talents/TALENT_WARRIOR_ICON.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/talents/TALENT_WARRIOR_ICON.png",
+        "group": "talents",
+        "symbol": "TALENT_WARRIOR_ICON",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/talents/TALENT_WARRIOR_ICON.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "be4b6c8fb906622c5172dae5cd085265637a16c61bc1a601f241be0489ca871a",
+    "sources": [
+      "assets/global_cn/brawl/TOKEN_ICON.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/TOKEN_ICON.png",
+        "group": "brawl",
+        "symbol": "TOKEN_ICON",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/TOKEN_ICON.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "8e205925dbf17a4b9730c2b2f0fe6e56dc0e98da2d74eaa6698577be3382bc7b",
+    "sources": [
+      "assets/global_cn/brawl/traits/FACTION_ARTIFICIAL.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/traits/FACTION_ARTIFICIAL.png",
+        "group": "traits",
+        "symbol": "FACTION_ARTIFICIAL",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/traits/FACTION_ARTIFICIAL.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "23495bed67047db781d43654ab114cb88f9f8fe35c71d9a5321fa645ce564bd8",
+    "sources": [
+      "assets/global_cn/brawl/traits/FACTION_ARTIFICIAL.SEARCH.png",
+      "assets/global_cn/brawl/traits/PROFESSION_KNIGHT.SEARCH.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/traits/FACTION_ARTIFICIAL.SEARCH.png",
+        "group": "traits",
+        "symbol": "FACTION_ARTIFICIAL",
+        "frame": null,
+        "role": "搜索区域"
+      },
+      {
+        "path": "assets/global_cn/brawl/traits/PROFESSION_KNIGHT.SEARCH.png",
+        "group": "traits",
+        "symbol": "PROFESSION_KNIGHT",
+        "frame": null,
+        "role": "搜索区域"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/traits/FACTION_ARTIFICIAL.SEARCH.png",
+      "assets/global_cn/brawl/traits/PROFESSION_KNIGHT.SEARCH.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "44d5ad1dea938c207281842ae45571bf793971c365463dfa4deb0889560c7613",
+    "sources": [
+      "assets/global_cn/brawl/traits/FACTION_CHAOS.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/traits/FACTION_CHAOS.png",
+        "group": "traits",
+        "symbol": "FACTION_CHAOS",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/traits/FACTION_CHAOS.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "8d5068d122708ebb22491bdeb699fabe2f32aa91f5a1dd12c287c881793ea66e",
+    "sources": [
+      "assets/global_cn/brawl/traits/FACTION_CHAOS.SEARCH.png",
+      "assets/global_cn/brawl/traits/PROFESSION_WARRIOR.SEARCH.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/traits/FACTION_CHAOS.SEARCH.png",
+        "group": "traits",
+        "symbol": "FACTION_CHAOS",
+        "frame": null,
+        "role": "搜索区域"
+      },
+      {
+        "path": "assets/global_cn/brawl/traits/PROFESSION_WARRIOR.SEARCH.png",
+        "group": "traits",
+        "symbol": "PROFESSION_WARRIOR",
+        "frame": null,
+        "role": "搜索区域"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/traits/FACTION_CHAOS.SEARCH.png",
+      "assets/global_cn/brawl/traits/PROFESSION_WARRIOR.SEARCH.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "806b12e527e911e257b1aaf4022dff9556596cdf66338b6e9df262ce27c50628",
+    "sources": [
+      "assets/global_cn/brawl/traits/FACTION_CLASS_CHANGE.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/traits/FACTION_CLASS_CHANGE.png",
+        "group": "traits",
+        "symbol": "FACTION_CLASS_CHANGE",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/traits/FACTION_CLASS_CHANGE.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "6f65b77a052b8c257047ba2c799a4ea012c08a474092ee02ba6e1f08d03488ca",
+    "sources": [
+      "assets/global_cn/brawl/traits/FACTION_CLASS_CHANGE.SEARCH.png",
+      "assets/global_cn/brawl/traits/PROFESSION_RANGER.SEARCH.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/traits/FACTION_CLASS_CHANGE.SEARCH.png",
+        "group": "traits",
+        "symbol": "FACTION_CLASS_CHANGE",
+        "frame": null,
+        "role": "搜索区域"
+      },
+      {
+        "path": "assets/global_cn/brawl/traits/PROFESSION_RANGER.SEARCH.png",
+        "group": "traits",
+        "symbol": "PROFESSION_RANGER",
+        "frame": null,
+        "role": "搜索区域"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/traits/FACTION_CLASS_CHANGE.SEARCH.png",
+      "assets/global_cn/brawl/traits/PROFESSION_RANGER.SEARCH.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "fa2d634a86f06f413e46d4a8c7e4bfa1b03f325baf22dca042f36565c3dc972f",
+    "sources": [
+      "assets/global_cn/brawl/traits/FACTION_SUMMER.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/traits/FACTION_SUMMER.png",
+        "group": "traits",
+        "symbol": "FACTION_SUMMER",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/traits/FACTION_SUMMER.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "05b87a1f8119a4e685658783b6f34893fe450906c58e751bd307303054cb9e4e",
+    "sources": [
+      "assets/global_cn/brawl/traits/FACTION_SUMMER.SEARCH.png",
+      "assets/global_cn/brawl/traits/PROFESSION_MAGE.SEARCH.png",
+      "assets/global_cn/brawl/traits/PROFESSION_THIEF.SEARCH.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/traits/FACTION_SUMMER.SEARCH.png",
+        "group": "traits",
+        "symbol": "FACTION_SUMMER",
+        "frame": null,
+        "role": "搜索区域"
+      },
+      {
+        "path": "assets/global_cn/brawl/traits/PROFESSION_MAGE.SEARCH.png",
+        "group": "traits",
+        "symbol": "PROFESSION_MAGE",
+        "frame": null,
+        "role": "搜索区域"
+      },
+      {
+        "path": "assets/global_cn/brawl/traits/PROFESSION_THIEF.SEARCH.png",
+        "group": "traits",
+        "symbol": "PROFESSION_THIEF",
+        "frame": null,
+        "role": "搜索区域"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/traits/FACTION_SUMMER.SEARCH.png",
+      "assets/global_cn/brawl/traits/PROFESSION_MAGE.SEARCH.png",
+      "assets/global_cn/brawl/traits/PROFESSION_THIEF.SEARCH.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "54c72185cada923dcbc73b7e8a8b7c37b17836b83bb10d0b971d197094f4087a",
+    "sources": [
+      "assets/global_cn/brawl/traits/PROFESSION_KNIGHT.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/traits/PROFESSION_KNIGHT.png",
+        "group": "traits",
+        "symbol": "PROFESSION_KNIGHT",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/traits/PROFESSION_KNIGHT.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "80da5e0c3c60b8b56f4314a74a9f64d656b65835cc6248bfdb99715b907a3979",
+    "sources": [
+      "assets/global_cn/brawl/traits/PROFESSION_MAGE.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/traits/PROFESSION_MAGE.png",
+        "group": "traits",
+        "symbol": "PROFESSION_MAGE",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/traits/PROFESSION_MAGE.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "6844eba69b0435fc12111fe420e4624c725ee9eb4a527bed4ded5456fcbb5d6d",
+    "sources": [
+      "assets/global_cn/brawl/traits/PROFESSION_RANGER.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/traits/PROFESSION_RANGER.png",
+        "group": "traits",
+        "symbol": "PROFESSION_RANGER",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/traits/PROFESSION_RANGER.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "413ef8fd890f595a7a047e2916cf0c4656afb85f2a5c308c769ac1b9e7908067",
+    "sources": [
+      "assets/global_cn/brawl/traits/PROFESSION_THIEF.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/traits/PROFESSION_THIEF.png",
+        "group": "traits",
+        "symbol": "PROFESSION_THIEF",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/traits/PROFESSION_THIEF.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "0b4fdebe8664646a4dd91f8cd2020af1a254e1e73b88434044c90a59230687c7",
+    "sources": [
+      "assets/global_cn/brawl/traits/PROFESSION_WARRIOR.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/traits/PROFESSION_WARRIOR.png",
+        "group": "traits",
+        "symbol": "PROFESSION_WARRIOR",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/traits/PROFESSION_WARRIOR.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "1a7b46feed4fd36f7ea05b33a693f58aa79a4d056c8cdeceace166f20c0fe5bf",
+    "sources": [
+      "assets/global_cn/brawl/transfer/OCR_TRANSFER_CARDS.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/transfer/OCR_TRANSFER_CARDS.png",
+        "group": "transfer",
+        "symbol": "OCR_TRANSFER_CARDS",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/transfer/OCR_TRANSFER_CARDS.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "3c918403e4b17374e0dede3fb6c40807670c54b3c4d3d08eff40c2b90ee07121",
+    "sources": [
+      "assets/global_cn/brawl/transfer/TRANSMIT_ENTER.BUTTON.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/transfer/TRANSMIT_ENTER.BUTTON.png",
+        "group": "transfer",
+        "symbol": "TRANSMIT_ENTER",
+        "frame": null,
+        "role": "点击区域"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/transfer/TRANSMIT_ENTER.BUTTON.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "c67d34d1ae7c7e8b1dc15beb6b838dac2b91f2ddb7f27b9e32116a10d5eceb79",
+    "sources": [
+      "assets/global_cn/brawl/transfer/TRANSMIT_ENTER.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/transfer/TRANSMIT_ENTER.png",
+        "group": "transfer",
+        "symbol": "TRANSMIT_ENTER",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/transfer/TRANSMIT_ENTER.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "672908fdff91a177efec7f49746ebd2d76d6e7f5d59b5de302a3d9c12d5cd3e3",
+    "sources": [
+      "assets/global_cn/brawl/TRANSMIT_CHECK.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/TRANSMIT_CHECK.png",
+        "group": "brawl",
+        "symbol": "TRANSMIT_CHECK",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/TRANSMIT_CHECK.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "09285a46072042cc03a870d02cf5cfbb14e4228d0005028caafe4cdce3b6200b",
+    "sources": [
+      "assets/global_cn/brawl/TRANSMIT_CONFIRM.BUTTON.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/TRANSMIT_CONFIRM.BUTTON.png",
+        "group": "brawl",
+        "symbol": "TRANSMIT_CONFIRM",
+        "frame": null,
+        "role": "点击区域"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/TRANSMIT_CONFIRM.BUTTON.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "3edaba522130833458952acbb82dd3c9f2a42afd8f7adc103276120d6b2b891d",
+    "sources": [
+      "assets/global_cn/brawl/TRANSMIT_CONFIRM.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/TRANSMIT_CONFIRM.png",
+        "group": "brawl",
+        "symbol": "TRANSMIT_CONFIRM",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/TRANSMIT_CONFIRM.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "f1391a0e93bb237298a7a31ed0e4d0fa2abbc05b79f448215d83bbc2d08bc825",
+    "sources": [
+      "assets/global_cn/brawl/TRANSMIT_EMPTY_CHECK.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/TRANSMIT_EMPTY_CHECK.png",
+        "group": "brawl",
+        "symbol": "TRANSMIT_EMPTY_CHECK",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/TRANSMIT_EMPTY_CHECK.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "339506194707a73f6cf7fcf8171a2019cccaf234f785fa12b4586f8d2b5b8e36",
+    "sources": [
+      "assets/global_cn/brawl/upgrade/OCR_UPGRADE_COST.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/upgrade/OCR_UPGRADE_COST.png",
+        "group": "upgrade",
+        "symbol": "OCR_UPGRADE_COST",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/upgrade/OCR_UPGRADE_COST.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "d2331966d11a0777c8f8b71b583f4dd80563bbb88b4feeaeb010b5b95c018d87",
+    "sources": [
+      "assets/global_cn/brawl/upgrade/OCR_UPGRADE_CURRENT_CAPACITY.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/upgrade/OCR_UPGRADE_CURRENT_CAPACITY.png",
+        "group": "upgrade",
+        "symbol": "OCR_UPGRADE_CURRENT_CAPACITY",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/upgrade/OCR_UPGRADE_CURRENT_CAPACITY.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "a2cc1bc483ed88037968b02e439ad0f8234961cd2ac51995fef141096952459d",
+    "sources": [
+      "assets/global_cn/brawl/upgrade/OCR_UPGRADE_CURRENT_LEVEL.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/upgrade/OCR_UPGRADE_CURRENT_LEVEL.png",
+        "group": "upgrade",
+        "symbol": "OCR_UPGRADE_CURRENT_LEVEL",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/upgrade/OCR_UPGRADE_CURRENT_LEVEL.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "bb128077ee2982767ffcba4a9c7e27825e1cdccc7f8138a710d7c5593d64f80c",
+    "sources": [
+      "assets/global_cn/brawl/upgrade/OCR_UPGRADE_NEXT_CAPACITY.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/upgrade/OCR_UPGRADE_NEXT_CAPACITY.png",
+        "group": "upgrade",
+        "symbol": "OCR_UPGRADE_NEXT_CAPACITY",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/upgrade/OCR_UPGRADE_NEXT_CAPACITY.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "a9a3475ac205e5fefb5d6175833fbc6453605888c618971273a0bceb38639a95",
+    "sources": [
+      "assets/global_cn/brawl/upgrade/OCR_UPGRADE_NEXT_LEVEL.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/upgrade/OCR_UPGRADE_NEXT_LEVEL.png",
+        "group": "upgrade",
+        "symbol": "OCR_UPGRADE_NEXT_LEVEL",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/upgrade/OCR_UPGRADE_NEXT_LEVEL.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "afa3e90c951a19eb8ca53a8b5f010d2ef3ea7393334ad5c83aa65a26e0072557",
+    "sources": [
+      "assets/global_cn/brawl/upgrade/UPGRADE_CONFIRM.BUTTON.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/upgrade/UPGRADE_CONFIRM.BUTTON.png",
+        "group": "upgrade",
+        "symbol": "UPGRADE_CONFIRM",
+        "frame": null,
+        "role": "点击区域"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/upgrade/UPGRADE_CONFIRM.BUTTON.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "8aa67bb874594b8ea441aa439f4a5bbecf00102f9983c43badc73594f019f611",
+    "sources": [
+      "assets/global_cn/brawl/upgrade/UPGRADE_CONFIRM.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/upgrade/UPGRADE_CONFIRM.png",
+        "group": "upgrade",
+        "symbol": "UPGRADE_CONFIRM",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/upgrade/UPGRADE_CONFIRM.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "00b12d5bf2c58e265a01beb585fbbf699a49b37d38593d5a213498cbfd6d1fd7",
+    "sources": [
+      "assets/global_cn/brawl/upgrade/UPGRADE_ENTRY.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/upgrade/UPGRADE_ENTRY.png",
+        "group": "upgrade",
+        "symbol": "UPGRADE_ENTRY",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/upgrade/UPGRADE_ENTRY.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "59458db43c4ac9cc89a83113cf8b8e04763f1add8427ac3fbd9cd2855e1ca940",
+    "sources": [
+      "assets/global_cn/brawl/withdraw/FIELD_WITHDRAW.BUTTON.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/withdraw/FIELD_WITHDRAW.BUTTON.png",
+        "group": "withdraw",
+        "symbol": "FIELD_WITHDRAW",
+        "frame": null,
+        "role": "点击区域"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/withdraw/FIELD_WITHDRAW.BUTTON.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "bed70380b4b5fd7b2ddfdd8eea50446d64ac2a29828dc376e5a042e21c858c59",
+    "sources": [
+      "assets/global_cn/brawl/withdraw/FIELD_WITHDRAW.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/withdraw/FIELD_WITHDRAW.png",
+        "group": "withdraw",
+        "symbol": "FIELD_WITHDRAW",
+        "frame": null,
+        "role": "基础素材"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/withdraw/FIELD_WITHDRAW.png"
+    ],
+    "status": "当前素材"
+  },
+  {
+    "sha256": "ee2cb6c5e7519c54d4a960cfbc6118e1f84d5d232fec447f27f35a1a1b73f2d8",
+    "sources": [
+      "assets/global_cn/brawl/withdraw/FIELD_WITHDRAW.SEARCH.png"
+    ],
+    "definitions": [
+      {
+        "path": "assets/global_cn/brawl/withdraw/FIELD_WITHDRAW.SEARCH.png",
+        "group": "withdraw",
+        "symbol": "FIELD_WITHDRAW",
+        "frame": null,
+        "role": "搜索区域"
+      }
+    ],
+    "current_paths": [
+      "assets/global_cn/brawl/withdraw/FIELD_WITHDRAW.SEARCH.png"
+    ],
+    "status": "当前素材"
+  }
+]

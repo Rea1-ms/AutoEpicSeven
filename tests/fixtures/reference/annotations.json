@@ -1,0 +1,124 @@
+[
+  {
+    "id": "fixture_1056",
+    "name": "brawl_hero_christy_imprint_d_01.png",
+    "description_zh": "克莉丝媞的结果页显示刻印D。",
+    "visible_facts": [
+      "克莉丝媞的结果页显示刻印D。",
+      "三颗金星下方是两枚绿色图标。",
+      "攻击数值为59。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/reference/images/brawl_hero_christy_imprint_d_01.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_hero_christy_shield_01.png",
+      "test/screenshots/brawl/hero-christy-continue.png"
+    ],
+    "replay_variant": {
+      "sha256": "b88a3026f4e19f6b455874416eff91ba06d0649358f4fe037262d3a0e309b38b",
+      "paths": [
+        "tests/fixtures/brawl/global_cn/brawl-normal-summon-christy.png"
+      ],
+      "difference_box": [
+        0,
+        680,
+        180,
+        720
+      ]
+    },
+    "sha256": "8284a600258a1390e194f23d1a6aa0f8df6ce9ce060c3b7f4664c6eb0d98d8e8"
+  },
+  {
+    "id": "fixture_1077",
+    "name": "brawl_opening_empty_two_candidates_01.png",
+    "description_zh": "第1回合人数0/3，右侧候补栏已有上下两张角色卡。",
+    "visible_facts": [
+      "第1回合人数0/3，右侧候补栏已有上下两张角色卡。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/reference/images/brawl_opening_empty_two_candidates_01.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_opening_empty_two_candidates_01.png",
+      "test/screenshots/brawl_talents/opening-talents.png"
+    ],
+    "replay_variant": {
+      "sha256": "eaef93deb3f0cac5fc0be4ee9bdcde7e2396ae8f025ecddd9e1ba7fd1115a205",
+      "paths": [
+        "tests/fixtures/brawl/global_cn/brawl-opening-lorina-carmainerose.png"
+      ],
+      "difference_box": [
+        0,
+        680,
+        180,
+        720
+      ]
+    },
+    "sha256": "41153faea89b0007564ac7e57890cd86714179d81a720bc73ef1aadd56c43e29"
+  },
+  {
+    "id": "fixture_1078",
+    "name": "brawl_pause_three_actions_01.png",
+    "description_zh": "棋盘变暗，中间暂停菜单显示保存并退出、设置和返回三项。",
+    "visible_facts": [
+      "棋盘变暗，中间暂停菜单显示保存并退出、设置和返回三项。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/reference/images/brawl_pause_three_actions_01.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_pause_three_actions_01.png",
+      "test/screenshots/brawl_relics/relic_paused.png"
+    ],
+    "replay_variant": {
+      "sha256": "bc7b580ba9245d10b934d69b8fe2353862fdedd2b9255a20574630a815599326",
+      "paths": [
+        "tests/fixtures/brawl/global_cn/brawl-relic-paused.png"
+      ],
+      "difference_box": [
+        0,
+        680,
+        180,
+        720
+      ]
+    },
+    "sha256": "94b778f95ae0b87834239e73aa642c33cf32a9f9e90a193bfd9f6b595e1b2fb6"
+  },
+  {
+    "id": "fixture_1109",
+    "name": "brawl_prepare_round_three_four_units_01.png",
+    "description_zh": "第3回合人数4/4，右上金币60，右侧没有候补卡。",
+    "visible_facts": [
+      "第3回合人数4/4，右上金币60，右侧没有候补卡。"
+    ],
+    "uncertain": [],
+    "confidence": "仅限画面中可见的状态。",
+    "review_status": "needs_revision",
+    "review_note": "已有初次看图记录，待独立复核名称和可见事实。",
+    "image": "tests/fixtures/reference/images/brawl_prepare_round_three_four_units_01.png",
+    "source_aliases": [
+      "experiments/fixture_naming/大乱斗/逐图复核/brawl_prepare_round_three_four_units_01.png",
+      "test/screenshots/brawl_relics/relic_preparation.png"
+    ],
+    "replay_variant": {
+      "sha256": "09b009b818c8185cede93507cb405ac33534ff520854c9c9033f8f74c0ec9b00",
+      "paths": [
+        "tests/fixtures/brawl/global_cn/brawl-relic-preparation.png"
+      ],
+      "difference_box": [
+        0,
+        680,
+        180,
+        720
+      ]
+    },
+    "sha256": "39aa4ca4a53afa8313db08fc863be860005c3a7b94d9fbab029cc5870403b30f"
+  }
+]
