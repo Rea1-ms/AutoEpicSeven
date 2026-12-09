@@ -271,3 +271,4 @@ adb_port.ini
 !popup.exe
 *.zip
 .vscode/*
+/自我迭代验证初步设想.md
