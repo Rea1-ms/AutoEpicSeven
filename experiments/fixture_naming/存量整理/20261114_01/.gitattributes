@@ -1,0 +1,17 @@
+# These historical records are referenced by the digest of their original bytes.
+batches/batch_06/reviews/fixture_0284_cross_wave_observation.json -text -eol
+batches/batch_06/reviews/fixture_0284_cross_wave_revision_review.json -text -eol
+batches/batch_06/reviews/fixture_0290_cross_issue_observation.json -text -eol
+batches/batch_06/reviews/fixture_0290_cross_issue_revision_review.json -text -eol
+batches/batch_06/reviews/fixture_0299_cross_issue_observation.json -text -eol
+batches/batch_06/reviews/fixture_0299_cross_issue_revision_review.json -text -eol
+batches/batch_07/reviews/fixture_0334_by_author_0333_observation.json -text -eol
+batches/batch_08/reviews/fixture_0356_full_reaudit_observation.json -text -eol
+batches/batch_08/reviews/fixture_0356_full_reaudit_revision_review.json -text -eol
+batches/batch_08/reviews/fixture_0361_by_author_0365_observation.json -text -eol
+batches/batch_08/reviews/fixture_0371_full_reaudit_observation.json -text -eol
+batches/batch_08/reviews/fixture_0371_full_reaudit_revision_review.json -text -eol
+batches/batch_08/reviews/fixture_0373_full_reaudit_independent_observation.json -text -eol
+batches/batch_08/reviews/fixture_0373_full_reaudit_independent_revision_review.json -text -eol
+batches/batch_08/reviews/fixture_0374_full_reaudit_observation.json -text -eol
+batches/batch_08/reviews/fixture_0374_full_reaudit_revision_review.json -text -eol
