@@ -439,6 +439,8 @@ if {lang!r} == 'global_cn':
         target = page.Page.all_pages[name]
         ui = object.__new__(UI)
         ui.device = SimpleNamespace(image=object(), screenshot=Mock(side_effect=AssertionError('device')))
+        ui.interval_timer = {{}}
+        ui._is_login_startup_state = lambda: False
         ui.is_in_main = lambda interval=0: False
         ui.appear = lambda button, **kwargs: button is target.check_button
         assert ui.ui_get_current_page() is target

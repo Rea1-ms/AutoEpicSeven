@@ -227,6 +227,8 @@ if {lang!r} == 'global_cn':
     assert modal.links[page.page_common_activity].name == 'EPIC_PATH_TASK_CLOSE'
     ui = object.__new__(UI)
     ui.device = SimpleNamespace(image=object(), screenshot=Mock(side_effect=AssertionError('real device call')))
+    ui.interval_timer = {{}}
+    ui._is_login_startup_state = lambda: False
     ui.is_in_main = lambda interval=0: False
     ui.appear = lambda button, **kwargs: button is modal.check_button
     assert ui.ui_get_current_page() is modal

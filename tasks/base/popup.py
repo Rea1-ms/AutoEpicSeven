@@ -2,6 +2,7 @@ from typing import Callable
 
 from module.base.base import ModuleBase
 from module.base.utils import color_similarity_2d
+from module.exception import SessionInterrupted
 from module.logger import logger
 from module.ocr.ocr import Duration, OcrWhiteLetterOnComplexBackground
 from tasks.base.assets.assets_base_page import BACK
@@ -9,6 +10,10 @@ from tasks.base.assets.assets_base_popup import *
 
 
 class PopupHandler(ModuleBase):
+    # Login owns its startup loop. Other tasks must unwind when the game has
+    # lost its session, even when an inner page handler initiated the retry.
+    _owns_login_flow = False
+
     # def reward_appear(self) -> bool:
     #     for button in GET_REWARD.buttons:
     #         image = self.image_crop(button.search, copy=False)
@@ -330,7 +335,7 @@ class PopupHandler(ModuleBase):
         Handle network error popups in Epic Seven.
 
         Case 1: "与服务器的连接已中断" (Server connection lost)
-            -> Click retry -> Handoff to login state machine
+            -> Click retry -> Interrupt the current task for login recovery
         Case 2: "网络连接异常" (Network connection abnormal)
         这里我为了偷懒，把 “设备时间异常” 作为同样逻辑处理了，反正都是需要踢回来到登录界面的
             -> Wait 3s -> Click retry -> Stay in place
@@ -345,15 +350,8 @@ class PopupHandler(ModuleBase):
         if self.appear(NETWORK_ERROR_DISCONNECT, interval=interval):
             logger.warning('Network disconnected, clicking retry')
             self.device.click(TOUCH_TO_CLOSE)
-            # Disconnect often drops the client back into login-domain startup.
-            # Global tasks should hand off to Login so CN-only login popups and
-            # re-enter flow are handled there instead of getting stuck.
-            if self.__class__.__name__ != 'Login':
-                logger.warning('Network disconnected, handoff to login flow')
-                self.device.click_record_clear()
-                self.device.stuck_record_clear()
-                from tasks.login.login import Login
-                Login(self.config, device=self.device).handle_app_login()
+            if not self._owns_login_flow:
+                raise SessionInterrupted('server connection lost')
             return True
 
         # Case 2: Network abnormal (need to wait before retry)

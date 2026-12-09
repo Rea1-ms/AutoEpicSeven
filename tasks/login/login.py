@@ -69,8 +69,6 @@ from tasks.login.assets.assets_login_popup import (
     ACTIVITY_2026SUMMER,
     ADVERTISE_RHIANNALUCIELLA,
     ADVERTISE_STATUE,
-    LOGIN_NETWORK_ERROR_10001,
-    LOGIN_NETWORK_ERROR_CONFIRM,
 )
 from tasks.login.assets.assets_login_update import PATCH_CHECKING, PATCH_DOWNLOADING
 from tasks.login.update import UpdateHandler
@@ -84,6 +82,7 @@ class Login(UI):
     单循环模式：从游戏启动到进入主界面一气呵成
     """
     LOGIN_DOMAIN_POPUP_TIMEOUT_SECONDS = 12
+    _owns_login_flow = True
     _maintenance_backup = None
 
     def _handle_login_domain_popup(self, interval=2) -> bool:
@@ -112,15 +111,6 @@ class Login(UI):
 
         return server_.is_cn_server(self.config.Emulator_PackageName) and self.appear(
             LOGIN_ANNOUNCEMENT_CLOSE, interval=0
-        )
-
-    def _is_login_network_error_10001(self) -> bool:
-        # The native dialog has a separate appearance from in-game network
-        # popups. Match the code itself tightly so adjacent codes do not restart.
-        return (
-            server_.lang == 'global_cn'
-            and self.appear(LOGIN_NETWORK_ERROR_10001, similarity=0.96)
-            and self.appear(LOGIN_NETWORK_ERROR_CONFIRM)
         )
 
     def _is_login_progress_state(self) -> bool:

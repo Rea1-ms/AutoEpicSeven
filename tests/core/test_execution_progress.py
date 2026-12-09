@@ -10,13 +10,24 @@ from unittest.mock import Mock, call, patch
 from aes import AutoEpicSeven
 from module.alas import AzurLaneAutoScript
 from module.config.config import TaskEnd
-from module.exception import HandledError, ScriptError
+from module.exception import (
+    GameNotRunningError,
+    HandledError,
+    ScriptError,
+    SessionInterrupted,
+    SessionRecoveryFailed,
+)
 from module.execution_progress import (
     ExecutionProgress,
     report_task_progress,
     run_tool_with_progress,
 )
 from module.runtime_events import RuntimeEvents
+from module.session import (
+    recover_session,
+    run_with_session_recovery,
+    session_recovery_scope,
+)
 
 
 class ExecutionProgressTests(unittest.TestCase):
@@ -208,18 +219,128 @@ class SchedulerProgressIntegrationTests(unittest.TestCase):
                         runner.config.task_delay.assert_called_once_with(success=False, task='Pets')
 
     def test_three_explicit_failures_reach_the_scheduler_takeover_limit(self):
-        runner = self.runner(AutoEpicSeven)
-        runner.get_next_task = Mock(side_effect=['RedeemCode'] * 3)
-        runner.config.cross_get.return_value = datetime.now() - timedelta(minutes=1)
-        with patch('tasks.redeem_code.redeem_code.RedeemCode') as constructor:
-            constructor.return_value.run.return_value = False
-            with self.assertRaises(SystemExit) as error:
-                runner.loop()
-        self.assertEqual(error.exception.code, 1)
-        self.assertEqual(runner.failure_record, {'RedeemCode': 3})
-        self.assertEqual(constructor.return_value.run.call_count, 3)
-        self.assertEqual(runner.execution_progress.completed, 0)
-        self.notify.assert_called_once()
+        for disconnected in (False, True):
+            with self.subTest(disconnected=disconnected), patch('tasks.login.login.Login') as login:
+                self.notify.reset_mock()
+                runner = self.runner(AutoEpicSeven)
+                runner.get_next_task = Mock(side_effect=['RedeemCode'] * 3)
+                runner.config.cross_get.return_value = datetime.now() - timedelta(minutes=1)
+                runner.device.app_is_running = Mock(return_value=True)
+                with patch('tasks.redeem_code.redeem_code.RedeemCode') as constructor:
+                    action = constructor.return_value.run
+                    action.return_value = False
+                    if disconnected:
+                        action.side_effect = SessionInterrupted('disconnect')
+                        login.return_value.handle_app_login.side_effect = GameNotRunningError('10001')
+                    with self.assertRaises(SystemExit) as error:
+                        runner.loop()
+                self.assertEqual(error.exception.code, 1)
+                self.assertEqual(runner.failure_record, {'RedeemCode': 3})
+                self.assertEqual(action.call_count, 3)
+                self.assertEqual(login.return_value.handle_app_login.call_count, 3 if disconnected else 0)
+                self.assertEqual(runner.execution_progress.completed, 0)
+                self.notify.assert_called_once()
+
+    def test_session_loss_restarts_safe_command_from_a_fresh_screenshot(self):
+        for scheduled in (False, True):
+            with self.subTest(scheduled=scheduled), patch('tasks.login.login.Login') as login:
+                runner = self.runner()
+                runner._scheduler_active = scheduled
+                runner.device.app_is_running = Mock(return_value=True)
+                order = []
+                runner.device.screenshot.side_effect = partial(order.append, 'screenshot')
+                login.return_value.handle_app_login.side_effect = partial(order.append, 'login')
+
+                def read_data(order=order):
+                    if 'login' not in order:
+                        order.append('old task')
+                        try:
+                            raise SessionInterrupted('disconnected')
+                        finally:
+                            order.append('old task exited')
+                    order.append('new task')
+                    return True
+
+                runner.data_update = read_data
+                self.assertTrue(runner.run('data_update'))
+                self.assertEqual(order, ['screenshot', 'old task', 'old task exited', 'login',
+                                         'screenshot', 'new task'])
+                login.return_value.app_start.assert_not_called()
+                runner.device.click_record_clear.assert_called_once_with()
+                runner.device.stuck_record_clear.assert_called_once_with()
+                runner.config.task_call.assert_not_called()
+                runner.config.task_delay.assert_not_called()
+
+    def test_session_loss_requires_permission_to_replay_an_unconfirmed_action(self):
+        for command, custom, retry, expected_calls in (
+            ('store', False, None, 1),
+            ('data_update', True, None, 1),
+            ('gacha', False, None, 2),
+            ('store', False, True, 2),
+            ('mission_reward', False, False, 1),
+        ):
+            with self.subTest(command=command, custom=custom, retry=retry), patch('tasks.login.login.Login') as login:
+                runner = self.runner()
+                runner.device.app_is_running = Mock(return_value=False)
+                action = Mock(side_effect=[SessionInterrupted('disconnected', retry_task=retry), True])
+                if custom:
+                    result = run_with_session_recovery(runner, command, action)
+                else:
+                    setattr(runner, command, action)
+                    result = runner.run(command)
+                self.assertIs(result, expected_calls == 2)
+                self.assertEqual(action.call_count, expected_calls)
+                login.return_value.app_start.assert_called_once_with()
+                login.return_value.handle_app_login.assert_not_called()
+                runner.config.task_call.assert_not_called()
+                runner.config.task_delay.assert_not_called()
+
+    def test_session_recovery_failure_keeps_maintenance_schedule_and_never_queues_another_restart(self):
+        for login_error in (TaskEnd('maintenance'), GameNotRunningError('10001'), SessionInterrupted('title')):
+            with self.subTest(login_error=type(login_error)), patch('tasks.login.login.Login') as login:
+                runner = self.runner()
+                runner._scheduler_active = True
+                runner.device.app_is_running = Mock(return_value=True)
+                runner.data_update = Mock(side_effect=SessionInterrupted('disconnect'))
+                next_run = datetime.now() + timedelta(minutes=30) if isinstance(login_error, TaskEnd) else None
+                runner.config.cross_get.return_value = next_run
+                login.return_value.handle_app_login.side_effect = login_error
+                self.assertFalse(runner.run('data_update'))
+                runner.data_update.assert_called_once_with()
+                login.return_value.handle_app_login.assert_called_once_with()
+                runner.config.task_call.assert_not_called()
+                if next_run is None:
+                    runner.config.task_delay.assert_called_once_with(success=False, task='DataUpdate')
+                else:
+                    runner.config.task_delay.assert_not_called()
+
+    def test_nested_payment_and_reentered_command_share_one_login_attempt(self):
+        for local_recovery in (False, True):
+            with self.subTest(local_recovery=local_recovery), patch('tasks.login.login.Login') as login:
+                runner = self.runner()
+                runner.device.app_is_running = Mock(return_value=True)
+
+                def disconnect(local_recovery=local_recovery, runner=runner):
+                    if local_recovery:
+                        with session_recovery_scope():
+                            recover_session(runner.config, runner.device)
+                    raise SessionInterrupted('again')
+
+                runner.data_update = Mock(side_effect=disconnect)
+                self.assertFalse(runner.run('data_update'))
+                self.assertEqual(runner.data_update.call_count, 1 if local_recovery else 2)
+                login.return_value.handle_app_login.assert_called_once_with()
+                runner.config.task_call.assert_not_called()
+                self.events.publish_progress.assert_called_with(
+                    'offline-test', 'error', completed=0, total=1, task='',
+                )
+                # A later dispatch has its own budget. A bare helper call must
+                # not allocate one, or a direct transaction loop could spin.
+                with self.assertRaises(SessionRecoveryFailed):
+                    recover_session(runner.config, runner.device)
+                runner.data_update.side_effect = [SessionInterrupted('new dispatch'), True]
+                self.assertTrue(runner.run('data_update'))
+                self.assertEqual(login.return_value.handle_app_login.call_count, 2)
 
     def test_task_details_are_scoped_to_the_current_command(self):
         runner = self.runner()
@@ -252,6 +373,33 @@ class SchedulerProgressIntegrationTests(unittest.TestCase):
             'offline-test', 'stopped', completed=0, total=1, task='AutomatonTower',
             task_detail={'standalone': True, 'metrics': {'floor': (18, None)}},
         )
+
+    def test_registered_game_tools_recover_without_replaying_a_manual_batch(self):
+        from module.webui.submodule.utils import get_tool_runner
+
+        for name, module_path in (
+            ('BuyPenguins', 'tasks.sanctuary.buy_penguins'),
+            ('DimensionalExploration', 'tasks.dimensional_exploration.dimensional_exploration'),
+            ('AutomatonTower', 'tasks.automaton_tower.automaton_tower'),
+        ):
+            with self.subTest(tool=name):
+                run_tool = get_tool_runner(name)
+                with (
+                    patch(f'{run_tool.__module__}.AzurLaneConfig') as config,
+                    patch('module.device.device.Device') as device,
+                    patch(f'{module_path}.{name}') as implementation,
+                    patch('tasks.login.login.Login') as login,
+                ):
+                    device.return_value.app_is_running.return_value = True
+                    task = implementation.return_value
+                    task.config, task.device = config.return_value, device.return_value
+                    task.run.side_effect = SessionInterrupted('server connection lost')
+                    self.assertIs(run_tool('offline-test'), False)
+                    task.run.assert_called_once_with()
+                    device.assert_called_once_with(config=config.return_value)
+                    login.assert_called_once_with(config.return_value, device=device.return_value)
+                    login.return_value.handle_app_login.assert_called_once_with()
+                    config.return_value.task_delay.assert_not_called()
 
     def test_standalone_fatal_error_and_keyboard_interrupt_do_not_claim_completion(self):
         for ending, propagated, state in (

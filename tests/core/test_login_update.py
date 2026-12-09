@@ -10,7 +10,11 @@ server.set_lang('global_cn')
 
 from module.base.utils import extract_white_letters
 from module.config.config import TaskEnd
-from module.exception import GameNotRunningError, RequestHumanTakeover
+from module.exception import (
+    GameNotRunningError,
+    RequestHumanTakeover,
+    SessionInterrupted,
+)
 from module.ocr.ocr import OcrWhiteLetterOnComplexBackground
 from tasks.base.assets.assets_base_popup import (
     NETWORK_ERROR_ABNORMAL,
@@ -463,26 +467,26 @@ class LoginStartTests(unittest.TestCase):
             with self.subTest(frame=name):
                 replay = LoginUpdateReplay(UI, [scene(fixture=START_CAPTURES[0])], self.clock)
                 replay.image = fixture_image(arena_manifest, name)
-                replay.task._ui_handoff_to_login = Mock()
                 with patch('tasks.base.ui.OcrWhiteLetterOnComplexBackground') as ocr:
                     ocr.return_value.ocr_single_line.return_value = ''
                     self.assertFalse(replay.task.handle_ui_recovery())
                     ocr.assert_not_called()
-                replay.task._ui_handoff_to_login.assert_not_called()
                 self.assertEqual(replay.actions, [])
 
     def test_recovery_checks_first_title_frame_after_unrelated_screen(self):
         replay = LoginUpdateReplay(UI, [scene(), scene(fixture=START_CAPTURES[0]),
                                        scene(), scene(fixture=START_CAPTURES[1])], self.clock)
-        replay.task._ui_handoff_to_login = Mock(return_value=True)
         with patch('tasks.base.ui.OcrWhiteLetterOnComplexBackground',
                    wraps=OcrWhiteLetterOnComplexBackground) as ocr:
             for index, expected in enumerate((False, True, False, True)):
                 if index:
                     replay.screenshot()
-                self.assertEqual(replay.task.handle_ui_recovery(), expected)
+                if expected:
+                    with self.assertRaisesRegex(SessionInterrupted, 'login startup state'):
+                        replay.task.handle_ui_recovery()
+                else:
+                    self.assertFalse(replay.task.handle_ui_recovery())
             self.assertEqual(ocr.call_count, 2)
-        self.assertEqual(replay.task._ui_handoff_to_login.call_count, 2)
         self.assertEqual(replay.actions, [])
 
     def test_start_glyph_filter_ignores_background_and_keeps_phrase_validation(self):
@@ -539,18 +543,15 @@ class LoginStartTests(unittest.TestCase):
     def test_normal_task_recovery_hands_both_titles_to_login(self):
         for name in START_CAPTURES:
             replay = LoginUpdateReplay(UI, [scene(fixture=name)], self.clock)
-            replay.task._ui_handoff_to_login = Mock(return_value=True)
             replay.task.interval_reset(LOGIN_CONFIRM, interval=2)
-            self.assertTrue(replay.task.handle_ui_recovery())
-            replay.task._ui_handoff_to_login.assert_called_once_with('login startup state')
+            with self.assertRaisesRegex(SessionInterrupted, 'login startup state'):
+                replay.task.handle_ui_recovery()
             self.assertEqual(replay.actions, [])
 
     def test_normal_task_does_not_handoff_hidden_or_obstructed_title(self):
         for change in ({'hide_start_text': True}, {'brightness': .3}, {'overlay': (ANNOUNCEMENT_CLOSE,)}):
             replay = LoginUpdateReplay(UI, [scene(fixture=START_CAPTURES[0], **change)], self.clock)
-            replay.task._ui_handoff_to_login = Mock()
             self.assertFalse(replay.task.handle_ui_recovery())
-            replay.task._ui_handoff_to_login.assert_not_called()
             self.assertEqual(replay.actions, [])
 
     def test_other_asset_languages_keep_template_recognition(self):
@@ -736,6 +737,11 @@ class LoginStartFlowTests(unittest.TestCase):
 
     def test_native_network_error_10001_restarts_then_enters(self):
         error = scene(fixture=NETWORK_ERROR_10001_CAPTURE)
+        task_replay = LoginUpdateReplay(UI, [error], self.clock)
+        with self.assertRaisesRegex(SessionInterrupted, 'login startup state'):
+            task_replay.task.handle_ui_recovery()
+        self.assertEqual(task_replay.actions, [])
+        self.assertEqual(task_replay.lifecycle, [])
         prefixes = (
             ([], []),
             ([scene(fixture=START_CAPTURES[0], overlay=(ANNOUNCEMENT_CLOSE,))],
@@ -779,6 +785,10 @@ class LoginStartFlowTests(unittest.TestCase):
         without_confirm[357:382, 916:998] = image[356, 916]
         for variant, frame in (('other_code', other_code), ('no_confirm', without_confirm)):
             with self.subTest(variant=variant), patch('tests.support.login_update.fixture_image', return_value=frame):
+                task_replay = LoginUpdateReplay(UI, [scene(fixture=NETWORK_ERROR_10001_CAPTURE)], self.clock)
+                self.assertFalse(task_replay.task.handle_ui_recovery())
+                self.assertEqual(task_replay.actions, [])
+                self.assertEqual(task_replay.lifecycle, [])
                 replay = self.login([
                     scene(fixture=NETWORK_ERROR_10001_CAPTURE, seconds=6),
                     *[scene(page='main')] * 6,

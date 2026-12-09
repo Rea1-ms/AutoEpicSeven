@@ -9141,6 +9141,24 @@
       "migration_batch": "20261002-1",
       "cases": [
         {
+          "id": "tests.core.test_page_route.LegacyRuleTests.test_page_scan_prioritizes_network_popup_over_visible_page",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "先处理挡住已知页面的网络弹窗，再识别当前页；会话断开则直接退出。"
+        },
+        {
+          "id": "tests.core.test_page_route.LegacyRuleTests.test_title_during_main_confirmation_interrupts_before_resource_sync",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "首页确认期间退回标题时，立即退出且不写入资源。"
+        },
+        {
           "id": "tests.core.test_page_route.LegacyRuleTests.test_mission_reward_popup_returns_to_menu_chain",
           "original_id": "test.test_page_route.test_mission_reward_popup_returns_to_menu_chain",
           "category": "规则测试",
@@ -20080,6 +20098,15 @@
           "reason": "重复观察与假点击回归；使用受控时间和模拟画面，点击不改变输入"
         },
         {
+          "id": "tests.core.test_missed_clicks.SharedRecoveryTests.test_lost_session_unwinds_claim_summon_and_purchase_waits",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "在圣域、召唤和普通商店等待期间分别模拟断线与退回标题，确认当帧退出旧循环。"
+        },
+        {
           "id": "tests.core.test_missed_clicks.SharedRecoveryTests.test_popup_click_does_not_advance_input_or_bypass_interval",
           "category": "流程回放",
           "requires_device": false,
@@ -22952,6 +22979,51 @@
       "status": "新增",
       "reason": "本机事件传递、重复调度及通知渠道回归",
       "cases": [
+        {
+          "id": "tests.core.test_execution_progress.SchedulerProgressIntegrationTests.test_session_loss_restarts_safe_command_from_a_fresh_screenshot",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "安全任务在重登并获取新画面后从入口重建。"
+        },
+        {
+          "id": "tests.core.test_execution_progress.SchedulerProgressIntegrationTests.test_session_loss_requires_permission_to_replay_an_unconfirmed_action",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "已发出的动作只有在任务确认可重试时才允许重入。"
+        },
+        {
+          "id": "tests.core.test_execution_progress.SchedulerProgressIntegrationTests.test_session_recovery_failure_keeps_maintenance_schedule_and_never_queues_another_restart",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "登录恢复失败保留已有维护延期，不重复安排重启。"
+        },
+        {
+          "id": "tests.core.test_execution_progress.SchedulerProgressIntegrationTests.test_nested_payment_and_reentered_command_share_one_login_attempt",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "任务重入与嵌套付款共用一次登录恢复机会。"
+        },
+        {
+          "id": "tests.core.test_execution_progress.SchedulerProgressIntegrationTests.test_registered_game_tools_recover_without_replaying_a_manual_batch",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "手动批量工具恢复登录后结束本次运行，避免再次执行操作。"
+        },
         {
           "id": "tests.core.test_execution_progress.SchedulerProgressIntegrationTests.test_three_explicit_failures_reach_the_scheduler_takeover_limit",
           "category": "规则",

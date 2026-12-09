@@ -16,6 +16,7 @@ from module.execution_progress import (
 )
 from module.logger import logger, save_error_log
 from module.notify import handle_notify
+from module.session import run_with_session_recovery
 
 
 class AzurLaneAutoScript:
@@ -89,15 +90,25 @@ class AzurLaneAutoScript:
             # idle handling must not start independent batches or notifications.
             self.execution_progress = progress = ExecutionProgress(self.config_name)
             progress.start_task(task, standalone=True)
-        try:
+
+        def run_from_entry():
             self.device.screenshot()
             self.device.screenshot_tracking.clear()
+            return getattr(self, command)()
+
+        # Only entries that can decide what remains from the current screen.
+        retry_from_entry = command in {'goto_main', 'data_update', 'sanctuary_daily', 'mission_reward', 'gacha'}
+        try:
             with capture_task_progress(progress, task):
-                result = getattr(self, command)()
+                try:
+                    result = run_with_session_recovery(self, command, run_from_entry, retry_from_entry=retry_from_entry)
+                except SessionRecoveryFailed as error:
+                    logger.warning(f'{task}: {error}')
+                    result = False
             # Legacy actions return None, and a purchase count of zero is valid.
             # Only an explicit False reports a failed attempt.
             success = result is not False
-            if not success and self._scheduler_active:
+            if not success and self._scheduler_active and command != 'goto_main':
                 # Keep any retry time selected by the task. A failed task that is
                 # still due must yield to other work before its next attempt.
                 next_run = self.config.cross_get(f'{task}.Scheduler.NextRun')

@@ -31,6 +31,20 @@ class GameNotRunningError(Exception):
     pass
 
 
+class SessionInterrupted(Exception):
+    """The current task has lost its game session and must leave the old UI loop."""
+
+    def __init__(self, reason: str, *, retry_task: bool | None = None):
+        super().__init__(reason)
+        # A task can override the entry point's replay policy when it knows
+        # whether its last action is still safe to repeat.
+        self.retry_task = retry_task
+
+
+class SessionRecoveryFailed(Exception):
+    """The interrupted task could not recover within this execution."""
+
+
 class GameServerUnderMaintenance(Exception):
     # Server is under maintenance, task should be rescheduled
     pass

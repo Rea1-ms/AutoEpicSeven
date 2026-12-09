@@ -5,6 +5,7 @@ from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
 from module.config import server
+from module.exception import SessionInterrupted
 
 server.set_lang('global_cn')
 
@@ -98,13 +99,15 @@ class GachaMissedClickTests(MissedClickTests):
                 self.assertEqual(r.intervals, [(1.0,), ()])
 
     def test_continue_click_retries_without_duplicate_result_or_extra_summon(self):
-        r = self.gacha([scene('SUMMON_RESULT_BACK', 'SUMMON_FREE_CONTINUE')] * 8
+        result = scene('SUMMON_RESULT_BACK', 'SUMMON_FREE_CONTINUE', remaining_free=1)
+        r = self.gacha([result] * 8
                        + [scene('SUMMON_SKIP')] * 2 + [scene('SUMMON_RESULT_BACK')] * 2
                        + [scene(page='page_gacha')])
+        r.task._read_remaining_free_summons = Mock(side_effect=lambda frame: frame['remaining_free'])
         r.task._handle_summon_flow()
         r.assert_retried(self, 'SUMMON_FREE_CONTINUE', 1)
         self.assertEqual(r.task._save_result.call_count, 2)
-        self.assertEqual(r.task._read_next_free_summon_count.call_count, 1)
+        r.task._read_remaining_free_summons.assert_called_once_with(result)
         self.assertEqual(r.clicks('SUMMON_RESULT_BACK'), [10])
 
     def test_result_never_closes_reaches_real_click_guard_and_restart(self):
@@ -300,8 +303,12 @@ class ActivityMissedClickTests(MissedClickTests):
 
 class SanctuaryMissedClickTests(MissedClickTests):
     def test_monthly_entry_retries_until_positive_destination(self):
-        r = self.replay(Sanctuary, [scene('HEART_OF_EULERBIS')] * 8 + [scene('HEART_OF_EULERBIS_CHECK')])
-        self.assertTrue(r.task._enter_monthly())
+        destination = scene('HEART_OF_EULERBIS_CHECK', deposit_tiers=(None,) * 5)
+        r = self.replay(Sanctuary, [scene('HEART_OF_EULERBIS')] * 8 + [destination])
+        with patch('tasks.sanctuary.monthly.match_deposit_tiers',
+                   side_effect=lambda frame: frame['deposit_tiers']) as read_tiers:
+            self.assertTrue(r.task._enter_monthly())
+        read_tiers.assert_called_once_with(destination)
         r.assert_retried(self, 'HEART_OF_EULERBIS', 2)
         self.assertEqual(r.index, 8)
 
@@ -367,6 +374,30 @@ class HucheMissedClickTests(MissedClickTests):
 
 
 class SharedRecoveryTests(MissedClickTests):
+    def test_lost_session_unwinds_claim_summon_and_purchase_waits(self):
+        flows = (
+            (Sanctuary, lambda task: task._wait_daily_claim_settle()),
+            (Gacha, lambda task: task._collect_golden_inheritance_full(skip_first_screenshot=False)),
+            (CurrentStore, lambda task: task._wait_store_ready_after_purchase()),
+        )
+        for task_type, run in flows:
+            for interruption in ('disconnect', 'title'):
+                with self.subTest(task=task_type.__name__, interruption=interruption):
+                    lost = scene('NETWORK_ERROR_DISCONNECT') if interruption == 'disconnect' else scene(page='title')
+                    replay = self.replay(task_type, [scene(), lost, scene(page='page_main')])
+                    task = replay.task
+                    task.ui_additional = task.handle_ui_recovery
+                    task._is_login_startup_state = lambda replay=replay: replay.frame['page'] == 'title'
+                    if task_type is Sanctuary:
+                        task._daily_claim_signature = lambda: (0, -1)
+                    elif task_type is CurrentStore:
+                        task._detect_purchase_popup_layout = lambda: 'unknown'
+                        task._is_on_any_store_page = lambda: False
+                    with self.assertRaises(SessionInterrupted):
+                        run(task)
+                    self.assertEqual(replay.index, 1)
+                    self.assertEqual(replay.actions, [(1, 'TOUCH_TO_CLOSE')] if interruption == 'disconnect' else [])
+
     def test_popup_click_does_not_advance_input_or_bypass_interval(self):
         r = self.replay(PopupHandler, [scene('POPUP_CANCEL')] * 8 + [scene()])
         for index in range(len(r.frames)):

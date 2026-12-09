@@ -4,11 +4,13 @@
 import subprocess
 import sys
 import unittest
+from unittest.mock import Mock
 
 from module.config import server
 
 server.set_lang('global_cn')
 
+from module.exception import SessionInterrupted
 from tasks.base.page import (
     Page,
     page_episode,
@@ -18,6 +20,7 @@ from tasks.base.page import (
     page_knights,
     page_knights_team_battle,
     page_mail,
+    page_main,
     page_menu,
     page_mission_reward_daily,
     page_pets,
@@ -26,16 +29,57 @@ from tasks.base.page import (
     page_sanctuary_tower,
 )
 from tasks.base.ui import UI
+from tasks.dungeon.dungeon import Combat
 from tasks.dungeon.assets.assets_dungeon_episode_navigation import (
     EPISODE_SELECTOR_ENTRY,
 )
 from tests.support.history_main_navigation import Route, frame, image_from_asset
-from tests.support.offline import ROOT
+from tests.support.interaction import InteractionReplay, scene
+from tests.support.offline import ROOT, ControlledClock
 
 
 class LegacyRuleTests(unittest.TestCase):
     def setUp(self):
         self.addCleanup(Page.clear_connection)
+
+    def test_page_scan_prioritizes_network_popup_over_visible_page(self):
+        for popup in ('NETWORK_ERROR_ABNORMAL', 'NETWORK_ERROR_DISCONNECT'):
+            with self.subTest(popup=popup), ControlledClock() as clock:
+                covered = scene(popup, page=page_mail.name)
+                replay = InteractionReplay(UI, [covered, covered, scene(page=page_mail.name)], clock)
+                replay.task._is_login_startup_state = lambda: False
+                recover = Mock()
+                if popup == 'NETWORK_ERROR_DISCONNECT':
+                    with self.assertRaisesRegex(SessionInterrupted, 'server connection lost'):
+                        replay.task.ui_get_current_page(recover=recover)
+                    recover.assert_not_called()
+                    self.assertEqual(replay.index, 0)
+                else:
+                    self.assertIs(replay.task.ui_get_current_page(recover=recover), page_mail)
+                    recover.assert_called_once_with()
+                    self.assertEqual(replay.index, 2)
+                self.assertEqual(replay.clicks('TOUCH_TO_CLOSE'), [0])
+
+        for popup in ('NETWORK_ERROR_ABNORMAL', 'NETWORK_ERROR_DISCONNECT'):
+            with self.subTest(dungeon_popup=popup), ControlledClock() as clock:
+                covered = scene(popup, page=page_mail.name, seconds=.4)
+                replay = InteractionReplay(Combat, [covered] * 4 + [scene(page=page_mail.name)], clock)
+                replay.task._is_login_startup_state = lambda: False
+                self.assertIs(replay.task.ui_get_current_page(), page_mail)
+                self.assertEqual(replay.index, 4)
+                self.assertEqual(replay.clicks('TOUCH_TO_CLOSE'), [0, 3])
+                self.assertEqual(replay.task.interval_timer[popup].limit, 1)
+
+    def test_title_during_main_confirmation_interrupts_before_resource_sync(self):
+        with ControlledClock() as clock:
+            replay = InteractionReplay(UI, [scene('WHITE_STAR', page=page_main.name), scene(page='title')], clock)
+            replay.task._is_login_startup_state = lambda: replay.frame['page'] == 'title'
+            replay.task.sync_pending_resources = Mock()
+            with self.assertRaisesRegex(SessionInterrupted, 'login startup state'):
+                replay.task.ui_goto(page_main)
+            self.assertEqual(replay.index, 1)
+            self.assertEqual(replay.actions, [])
+            replay.task.sync_pending_resources.assert_not_called()
 
     def test_mission_reward_popup_returns_to_menu_chain(self):
         Page.init_connection(
@@ -137,6 +181,8 @@ if registered:
     assert selector.parent == page.page_episode
     ui = UI.__new__(UI)
     ui.device = SimpleNamespace(image=object(), screenshot=Mock(side_effect=AssertionError('Unexpected device call')))
+    ui.interval_timer = {{}}
+    ui._is_login_startup_state = lambda: False
     ui.is_in_main = lambda interval=0: False
     ui.appear = lambda button, **kwargs: button is selector.check_button
     assert ui.ui_get_current_page() == selector
