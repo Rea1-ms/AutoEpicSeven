@@ -125,8 +125,7 @@ class ShopReplay(SecretShop):
 
     def match_template_color(self, button, **kwargs):
         if button.name == 'REFRESH':
-            balance = self.device.image.balance
-            return balance is not None and balance[1] is not None and balance[1] >= 3
+            return self.device.image.page == 'shop'
         return super().match_template_color(button, **kwargs)
 
     def _shop_is_ready(self):

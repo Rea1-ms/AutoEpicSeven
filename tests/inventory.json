@@ -19070,7 +19070,7 @@
           "reason": "秘密商店购买、刷新与不确定付款回归；网络异常为模拟输入"
         },
         {
-          "id": "tests.secret_shop.test_payment.PaymentReplayTests.test_ordinary_scan_and_image_confirmed_refresh_do_not_read_resources",
+          "id": "tests.secret_shop.test_payment.PaymentReplayTests.test_image_confirmed_refresh_reads_only_the_pre_payment_stones",
           "category": "流程回放",
           "requires_device": false,
           "has_automatic_assertion": true,
@@ -19390,7 +19390,7 @@
           "reason": "秘密商店购买、刷新与不确定付款回归；网络异常为模拟输入"
         },
         {
-          "id": "tests.secret_shop.test_captures.CapturedShopTests.test_captured_visual_refresh_does_not_call_ocr",
+          "id": "tests.secret_shop.test_captures.CapturedShopTests.test_captured_visual_refresh_reads_only_pre_payment_stones",
           "category": "流程回放",
           "requires_device": false,
           "has_automatic_assertion": true,

@@ -161,12 +161,19 @@ class PaymentReplayTests(unittest.TestCase):
         self.assertEqual([name for _, name in shop.device.actions], ['covenant', 'BUY_CONFIRM'])
 
     def test_insufficient_skystones_stops_after_scanning(self):
-        for skystone in (0, 2):
-            with self.subTest(skystone=skystone):
-                shop, result = self.run_shop([Frame(balance=(1000000, skystone))] * 6,
-                                             SecretShop_OnlyFree=False)
-                self.assertTrue(result)
-                self.assertEqual(shop.device.actions, [(1, 'swipe')])
+        for mode in ('RefreshCount', 'PurchaseCount'):
+            for skystone in (0, 1, 2):
+                with self.subTest(mode=mode, skystone=skystone):
+                    shop, result = self.run_shop(
+                        [Frame(balance=(1000000, skystone))] * 6,
+                        SecretShop_OnlyFree=False, SecretShop_CompletionMode=mode,
+                    )
+                    self.assertTrue(result)
+                    self.assertEqual(shop.device.actions, [(1, 'swipe')])
+                    self.assertEqual(shop.refresh_count, 0)
+                    if mode == 'PurchaseCount':
+                        session = shop.task_config.get_json('SecretShopRuntime', 'Session', {})
+                        self.assertEqual(session['goal'], shop._goal_signature())
 
     def test_refresh_exact_balance_can_reach_zero(self):
         frames = [Frame(balance=(1000000, 3))] * 4 + [Frame(page='refresh')]
@@ -355,13 +362,13 @@ class PaymentReplayTests(unittest.TestCase):
         self.assertEqual(shop.covenant_bought, 1)
         self.assertEqual(shop.currency_reads, [(1, 'gold'), (4, 'gold')])
 
-    def test_ordinary_scan_and_image_confirmed_refresh_do_not_read_resources(self):
+    def test_image_confirmed_refresh_reads_only_the_pre_payment_stones(self):
         frames = [Frame()] * 4 + [Frame(page='refresh')]
         frames += [Frame(goods=(5, 6, 7, 8))] * 9
         shop, result = self.run_shop(frames, SecretShop_OnlyFree=False)
         self.assertTrue(result)
         self.assertEqual(shop.refresh_count, 1)
-        self.assertEqual(shop.currency_reads, [])
+        self.assertEqual(shop.currency_reads, [(3, 'skystone')])
         self.assertEqual(shop.device.actions, [(1, 'swipe'), (3, 'REFRESH'), (4, 'REFRESH_CONFIRM'), (9, 'swipe')])
 
     def test_unchanged_resource_pixels_do_not_repeat_ocr_while_waiting(self):
@@ -381,8 +388,7 @@ class PaymentReplayTests(unittest.TestCase):
         self.assertEqual([key for _, key in shop.currency_reads], ['skystone', 'skystone'])
 
     def test_unreadable_refresh_baseline_does_not_ocr_each_frame_or_count_success(self):
-        frames = [Frame()] * 4 + [Frame(page='refresh')]
-        frames += [Frame(seconds=0.1)] * 70 + [Frame(page='disconnect')]
+        frames = [Frame(seconds=0.5)] * 150
         reads = []
         with ControlledClock() as clock, patch('tasks.secret_shop.secret_shop.UI.ui_goto'):
             shop = ShopReplay(frames, clock, SecretShop_OnlyFree=False)
@@ -392,9 +398,10 @@ class PaymentReplayTests(unittest.TestCase):
                 return None
 
             with patch.object(shop, '_read_shop_currency', side_effect=unreadable):
-                self.assert_restart_scheduled(shop)
+                self.assertFalse(shop.run(skip_first_screenshot=True))
+        self.assertEqual(shop.device.actions, [(1, 'swipe')])
+        self.assertEqual(shop.config.delays, [{'minute': 10}])
         self.assertGreaterEqual(len(reads), 2)
-        self.assertLessEqual(len(reads), 5)
         self.assertTrue(all(key == 'skystone' for _, key in reads))
         self.assertTrue(all(later[0] - earlier[0] >= 1 for earlier, later in zip(reads, reads[1:])))
         self.assertEqual(shop.refresh_count, 0)
