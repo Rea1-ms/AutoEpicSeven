@@ -614,5 +614,47 @@
     ],
     "confidence": "0.99",
     "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0726",
+    "name": "login_statue_gaze_button_01.png",
+    "image": "tests/fixtures/login_update/cn/MuMu-20261207-131737-571.png",
+    "sha256": "77a35599b820dd2ac3a73153f4638774f1d80ce995e84338944fecc93d637763",
+    "description_zh": "圣像彩窗下方显示“凝望圣像”按钮。",
+    "visible_facts": [
+      "画面中央是一扇彩绘玻璃窗，窗上未见发光裂纹。",
+      "下方白色按钮写着“凝望圣像”。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0727",
+    "name": "login_statue_cracked_glass_countdown_d_minus_3_01.png",
+    "image": "tests/fixtures/login_update/cn/MuMu-20261207-131744-875.png",
+    "sha256": "dd41a958d28cd3c542dc38a38684468406192905ff0f1c0e3f9140e8d45c4487",
+    "description_zh": "圣像彩窗出现发光裂纹，中央显示距离终焉之日的倒计时。",
+    "visible_facts": [
+      "金色裂纹沿彩窗顶部与两侧向下延伸。",
+      "中央分两行显示“距离终焉之日”和“D-3”，下方没有白色按钮。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0728",
+    "name": "login_statue_observe_spreading_cracks_button_01.png",
+    "image": "tests/fixtures/login_update/cn/MuMu-20261208-213756-336.png",
+    "sha256": "80bd2ca751ca2f04b049c489090dafeca11eb3ce6cfedc1dcdeb1678cefe7ec3",
+    "description_zh": "圣像彩窗上可见发光裂纹，下方显示“观察不断蔓延的裂痕”按钮。",
+    "visible_facts": [
+      "彩窗上仍可见金色裂纹。",
+      "下方白色按钮写着“观察不断蔓延的裂痕”。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
   }
 ]

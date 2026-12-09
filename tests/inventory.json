@@ -25968,6 +25968,19 @@
           ],
           "status": "已纳入",
           "reason": "竞技场实图不调用启动识字；下一帧标题立即恢复；背景替换为明确模拟，完整文字与遮挡判断保持不变"
+        },
+        {
+          "id": "tests.core.test_login_update.UpdateReplayTests.test_cn_statue_ad_clicks_only_visible_button",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "20261207-131737-571",
+            "20261207-131744-875",
+            "20261208-213756-336"
+          ],
+          "status": "已纳入",
+          "reason": "验证两种广告文案的点击位置，倒计时动画中不点击"
         }
       ]
     },

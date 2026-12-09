@@ -112,6 +112,24 @@ class UpdateReplayTests(unittest.TestCase):
         self.assertEqual(replay.sleeps, [])
         self.assertEqual(replay.lifecycle, [])
 
+    def test_cn_statue_ad_clicks_only_visible_button(self):
+        server.set_lang('cn')
+        self.addCleanup(server.set_lang, 'global_cn')
+        first, animation, second = '20261207-131737-571', '20261207-131744-875', '20261208-213756-336'
+        replay = LoginUpdateReplay(Login, [
+            scene(fixture=name, seconds=3) for name in (first, animation, second)
+        ], self.clock)
+        replay.task.config.Emulator_PackageName = 'CN-Official'
+        self.assertTrue(replay.task.handle_login_popup())
+        replay.screenshot()
+        self.assertFalse(replay.task.handle_login_popup())
+        replay.screenshot()
+        self.assertTrue(replay.task.handle_login_popup())
+        self.assertEqual(replay.click_areas, [
+            (0, 'ADVERTISE_STATUE', (593, 544, 673, 568)),
+            (2, 'ADVERTISE_STATUE', (593, 544, 673, 568)),
+        ])
+
     def test_notice_and_update_retry_only_after_their_own_intervals(self):
         frames = [capture('194637-390')] * 8 + [capture('194642-189')] * 13
         frames += [capture(n) for n in ('194645-647', '194651-922', '194703-928')]

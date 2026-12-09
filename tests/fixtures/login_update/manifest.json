@@ -681,6 +681,42 @@
           720
         ]
       ]
+    },
+    "20261207-131737-571": {
+      "path": "tests/fixtures/login_update/cn/MuMu-20261207-131737-571.png",
+      "sha256": "77a35599b820dd2ac3a73153f4638774f1d80ce995e84338944fecc93d637763",
+      "server": "cn",
+      "scene": "statue_gaze_button",
+      "capture_type": "emulator_screenshot",
+      "used_by": [
+        "tests.core.test_login_update.UpdateReplayTests.test_cn_statue_ad_clicks_only_visible_button"
+      ],
+      "source": "user-provided MuMu-20261207-131737-571.png",
+      "privacy_redaction": []
+    },
+    "20261207-131744-875": {
+      "path": "tests/fixtures/login_update/cn/MuMu-20261207-131744-875.png",
+      "sha256": "dd41a958d28cd3c542dc38a38684468406192905ff0f1c0e3f9140e8d45c4487",
+      "server": "cn",
+      "scene": "statue_countdown_animation",
+      "capture_type": "emulator_screenshot",
+      "used_by": [
+        "tests.core.test_login_update.UpdateReplayTests.test_cn_statue_ad_clicks_only_visible_button"
+      ],
+      "source": "user-provided MuMu-20261207-131744-875.png",
+      "privacy_redaction": []
+    },
+    "20261208-213756-336": {
+      "path": "tests/fixtures/login_update/cn/MuMu-20261208-213756-336.png",
+      "sha256": "80bd2ca751ca2f04b049c489090dafeca11eb3ce6cfedc1dcdeb1678cefe7ec3",
+      "server": "cn",
+      "scene": "statue_cracks_button",
+      "capture_type": "emulator_screenshot",
+      "used_by": [
+        "tests.core.test_login_update.UpdateReplayTests.test_cn_statue_ad_clicks_only_visible_button"
+      ],
+      "source": "user-provided MuMu-20261208-213756-336.png",
+      "privacy_redaction": []
     }
   }
 }
