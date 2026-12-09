@@ -1,7 +1,7 @@
 from module.base.button import Button, ButtonWrapper
 
 # This file was auto-generated, do not modify it manually. To generate:
-# ``` python -m dev_tools.button_extract ```
+# ``` python -m dev_tools.assets.button_extract ```
 
 ALREADY_STORED = ButtonWrapper(
     name='ALREADY_STORED',
@@ -11,6 +11,16 @@ ALREADY_STORED = ButtonWrapper(
         search=(615, 630, 668, 720),
         color=(52, 91, 123),
         button=(622, 632, 660, 644),
+    ),
+)
+CURRENT_REWARD_EMPTY = ButtonWrapper(
+    name='CURRENT_REWARD_EMPTY',
+    share=Button(
+        file='./assets/share/sanctuary/heart_of_eulerbis/CURRENT_REWARD_EMPTY.png',
+        area=(358, 325, 402, 373),
+        search=(338, 305, 422, 393),
+        color=(24, 39, 44),
+        button=(358, 325, 402, 373),
     ),
 )
 CUSTODY = ButtonWrapper(
@@ -112,6 +122,24 @@ PURIFY = ButtonWrapper(
         color=(32, 49, 36),
         button=(134, 638, 168, 677),
     ),
+)
+REPURIFY_CONFIRM = ButtonWrapper(
+    name='REPURIFY_CONFIRM',
+    cn=Button(
+        file='./assets/cn/sanctuary/heart_of_eulerbis/REPURIFY_CONFIRM.png',
+        area=(530, 334, 750, 382),
+        search=(510, 314, 770, 402),
+        color=(63, 72, 82),
+        button=(684, 476, 812, 514),
+    ),
+    global_cn=Button(
+        file='./assets/global_cn/sanctuary/heart_of_eulerbis/REPURIFY_CONFIRM.png',
+        area=(530, 334, 750, 382),
+        search=(510, 314, 770, 402),
+        color=(61, 70, 80),
+        button=(684, 476, 812, 514),
+    ),
+    global_en=None,
 )
 REWARDS_TIER_A = ButtonWrapper(
     name='REWARDS_TIER_A',
