@@ -21992,6 +21992,33 @@
           "reason": "竞技场状态、入口与结算回归；真实截图和模拟观察分别登记"
         },
         {
+          "id": "tests.arena.test_npc_combat.NpcCombatReplayTests.test_disconnect_after_start_stops_unconfirmed_batch",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "开战请求发出后遇到断线，本批停止且不重复开战。"
+        },
+        {
+          "id": "tests.arena.test_npc_combat.NpcCombatReplayTests.test_disconnect_after_result_preserves_completed_rounds_and_live_balance",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "结算后断线保留完成局数，并核对重登后的实际余额。"
+        },
+        {
+          "id": "tests.arena.test_npc_combat.NpcCombatReplayTests.test_disconnect_before_start_resumes_from_verified_arena",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "开战前断线后，确认已返回竞技场才继续。"
+        },
+        {
           "id": "tests.arena.test_npc_combat.NpcCombatReplayTests.test_start_retry_keeps_result_handling_when_challenge_appears_next",
           "category": "流程回放",
           "requires_device": false,
@@ -24649,6 +24676,15 @@
       "status": "新增",
       "reason": "每日优先固定额度分批",
       "cases": [
+        {
+          "id": "tests.arena.test_daily_batch.ArenaDailyBatchTests.test_disconnect_after_reserved_start_holds_round_on_next_run",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "每日批次预留开战局数后断线，下次执行保留该局避免重复开战。"
+        },
         {
           "id": "tests.arena.test_daily_batch.ArenaDailyBatchTests.test_real_round_loop_reserves_once_for_retries_and_repeated_result",
           "category": "流程回放",

@@ -1,8 +1,13 @@
 """NPC round regressions: stale controls do not undo a pending battle."""
 
 import unittest
+from datetime import datetime, timedelta
+from unittest.mock import Mock, patch
 
 from module.config import server
+from module.config.config import TaskEnd
+from module.exception import SessionInterrupted, SessionRecoveryFailed
+from module.session import recover_session, session_recovery_scope
 from tests.support.arena import ArenaReplay
 from tests.support.interaction import scene
 from tests.support.offline import ControlledClock
@@ -14,6 +19,112 @@ class NpcCombatReplayTests(unittest.TestCase):
         self.clock = ControlledClock()
         self.clock.__enter__()
         self.addCleanup(self.clock.__exit__, None, None, None)
+
+    def disconnect_replay(self, frames, count):
+        replay = ArenaReplay(frames, self.clock)
+        replay.task.config.Arena_NPCCombatCount = count
+
+        def network_error():
+            if replay.frame.get("disconnect"):
+                raise SessionInterrupted("network")
+            return False
+
+        def enter_arena(skip_first_screenshot):
+            self.assertFalse(skip_first_screenshot)
+            replay.screenshot()
+            self.assertTrue(replay.home_ready())
+            return "entered"
+
+        replay.task.handle_network_error = network_error
+        replay.task.arena_goto = Mock(side_effect=enter_arena)
+        return replay
+
+    @patch("tasks.arena.npc_combat.recover_session")
+    def test_disconnect_after_start_stops_unconfirmed_batch(self, recover):
+        prepare = scene("BATTLE_START", "FAST_BATTLE_ON", fresh_flags=(3, 5))
+        for failed_login in (False, True):
+            with self.subTest(failed_login=failed_login):
+                r = self.disconnect_replay([
+                    prepare, prepare, scene(disconnect=True, home_ready=True),
+                    scene(home_ready=True, fresh_flags=(2, 5)),
+                ], count=3)
+                r.task.config.Arena_NPCCombat = True
+                r.task._update_arena_dashboard_snapshot = Mock()
+                recover.reset_mock()
+                if failed_login:
+                    recover.side_effect = SessionRecoveryFailed("login failed")
+                    with self.assertRaises(SessionRecoveryFailed):
+                        r.task.run()
+                else:
+                    self.assertFalse(r.task.run())
+                recover.assert_called_once_with(r.task.config, r)
+                self.assertEqual(r.actions, [(1, "BATTLE_START")])
+                self.assertEqual(r.task._arena_npc_completed_rounds, 0)
+                self.assertEqual(r.flags.value, 3 if failed_login else 2)
+                r.task._consume_stored_arena_flags.assert_not_called()
+                r.task.config.task_delay.assert_called_once_with(server_update=True)
+
+        # A completed first round would normally wake MissionReward. The next
+        # start loses the session and login postpones both tasks for maintenance.
+        r = self.disconnect_replay([
+            prepare, prepare, scene("FAST_BATTLE_RESULT_CONFIRM"), scene(home_ready=True),
+            prepare, prepare, scene(disconnect=True),
+        ], count=3)
+        config = r.task.config
+        config.Arena_NPCCombat = True
+        r.task._update_arena_dashboard_snapshot = Mock()
+        next_arena = datetime.now() + timedelta(hours=2)
+        next_reward = next_arena + timedelta(seconds=1)
+
+        def maintenance():
+            config.cross_set("Arena.Scheduler.NextRun", next_arena)
+            config.cross_set("MissionReward.Scheduler.NextRun", next_reward)
+            raise TaskEnd("server under maintenance")
+
+        recover.side_effect = recover_session
+        with patch("tasks.login.login.Login") as login, session_recovery_scope(), patch(
+            "tasks.arena.arena.should_schedule_mission_reward", return_value=True,
+        ):
+            login.return_value.handle_app_login.side_effect = maintenance
+            with self.assertRaises(SessionRecoveryFailed) as error:
+                r.task.run()
+        self.assertIsInstance(error.exception.__cause__, TaskEnd)
+        self.assertEqual(r.clicks("BATTLE_START"), [1, 5])
+        self.assertEqual(r.task._arena_npc_completed_rounds, 1)
+        config.task_delay.assert_not_called()
+        config.task_call.assert_not_called()
+        self.assertEqual(config.cross_get("Arena.Scheduler.NextRun"), next_arena)
+        self.assertEqual(config.cross_get("MissionReward.Scheduler.NextRun"), next_reward)
+
+    @patch("tasks.arena.npc_combat.recover_session")
+    def test_disconnect_after_result_preserves_completed_rounds_and_live_balance(self, recover):
+        prepare = scene("BATTLE_START", "FAST_BATTLE_ON", fresh_flags=(5, 5))
+        result, home = scene("FAST_BATTLE_RESULT_CONFIRM"), scene(home_ready=True)
+        r = self.disconnect_replay([
+            prepare, prepare, result, home, prepare, prepare, result,
+            scene(disconnect=True), scene(home_ready=True, fresh_flags=(3, 5)),
+            prepare, prepare, result, home,
+        ], count=3)
+        self.assertTrue(r.task._run_npc_combat())
+        recover.assert_called_once_with(r.task.config, r)
+        self.assertEqual(r.clicks("BATTLE_START"), [1, 5, 10])
+        self.assertEqual(r.task._arena_npc_completed_rounds, 3)
+        self.assertEqual(r.task._consume_stored_arena_flags.call_count, 2)
+        self.assertEqual(r.flags.value, 2)
+
+    @patch("tasks.arena.npc_combat.recover_session")
+    def test_disconnect_before_start_resumes_from_verified_arena(self, recover):
+        prepare = scene("BATTLE_START", "FAST_BATTLE_ON", fresh_flags=(3, 5))
+        result, home = scene("FAST_BATTLE_RESULT_CONFIRM"), scene(home_ready=True)
+        r = self.disconnect_replay([
+            prepare, prepare, result, home, scene(disconnect=True),
+            scene(home_ready=True, fresh_flags=(1, 5)), prepare, prepare, result, home,
+        ], count=3)
+        self.assertTrue(r.task._run_npc_combat())
+        recover.assert_called_once_with(r.task.config, r)
+        self.assertEqual(r.clicks("BATTLE_START"), [1, 7])
+        self.assertEqual(r.task._arena_npc_completed_rounds, 2)
+        self.assertEqual(r.flags.value, 0)
 
     def test_captured_zero_flags_override_stale_positive_at_task_start(self):
         for mode in ('Daily', 'Burnout'):

@@ -4,6 +4,7 @@ import unittest
 from types import SimpleNamespace
 from unittest.mock import Mock, call, patch
 
+from module.exception import SessionInterrupted
 from tasks.arena.arena import Arena
 from tasks.base.resource_scheduling import ResourceCoordinator
 from tasks.mission_reward.planning import DailyBudget, acknowledge_daily_review
@@ -15,6 +16,35 @@ from tests.support.resources import resource_values
 
 
 class ArenaDailyBatchTests(DailyPlanningCase, unittest.TestCase):
+    @patch("tasks.arena.npc_combat.recover_session")
+    def test_disconnect_after_reserved_start_holds_round_on_next_run(self, recover):
+        with ControlledClock() as clock:
+            prepare = scene("BATTLE_START", "FAST_BATTLE_ON", flags=(5, 5))
+            r = ArenaReplay([prepare, prepare, scene(disconnect=True),
+                             scene(home_ready=True, fresh_flags=(4, 5))], clock)
+            self.config.stored = r.task.config.stored
+            self.config.multi_set = r.task.config.multi_set
+            r.task.config = self.config
+            r.task.handle_network_error = Mock(side_effect=[False, False, SessionInterrupted("network")])
+
+            def enter_arena(skip_first_screenshot):
+                self.assertFalse(skip_first_screenshot)
+                r.screenshot()
+                return "entered"
+
+            r.task.arena_goto = enter_arena
+            self.assertFalse(r.task._run_npc_combat())
+            r.task._schedule_after_npc(False)
+            budget = r.task._arena_daily_budget
+            self.config.task_delay.assert_called_with(minute=budget.retry_minutes)
+            self.assertEqual(budget.pending["count"], 1)
+            self.assertEqual(budget.remaining("arena"), 4)
+            self.assertTrue(r.task._run_npc_combat())
+            self.assertEqual(r.task._arena_npc_completed_rounds, 0)
+            self.assertEqual(r.clicks("BATTLE_START"), [1])
+            self.assertEqual(r.flags.value, 4)
+            recover.assert_called_once_with(self.config, r)
+
     def test_real_round_loop_reserves_once_for_retries_and_repeated_result(self):
         with ControlledClock() as clock:
             prepare = scene("BATTLE_START", "FAST_BATTLE_ON", flags=(5, 5))

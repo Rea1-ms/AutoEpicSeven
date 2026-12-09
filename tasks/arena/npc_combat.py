@@ -13,9 +13,11 @@ if __name__ == "__main__":
     raise SystemExit(0)
 
 from module.base.timer import Timer
+from module.exception import SessionInterrupted
 from module.execution_progress import report_task_progress
 from module.logger import logger
 from module.ocr.ocr import DigitCounter
+from module.session import recover_session
 from tasks.arena.assets.assets_arena import (
     AUTO_BATTLE_RESULT_CONFIRM,
     AUTO_FIGHT,
@@ -203,7 +205,7 @@ class ArenaNpcCombatMixin:
         fast_times_checked = False
         auto_fight_clicks = 0
         auto_fight_checked = False
-        battle_result_seen = False
+        self._arena_round_state = "preparing"
         stage_log_timer = Timer(1.5, count=0).start()
         last_stage = None
 
@@ -217,16 +219,16 @@ class ArenaNpcCombatMixin:
                 logger.warning("Arena NPC round timeout")
                 return "failed"
 
+            if self.handle_network_error():
+                timeout.reset()
+                continue
+
             # End condition: one NPC fight settled and returned to arena home.
             if (
                 stage == self.ARENA_NPC_STAGE_BATTLE
                 and self._is_arena_combat_home_ready()
             ):
                 return "completed"
-
-            if self.handle_network_error():
-                timeout.reset()
-                continue
 
             if last_stage != stage or stage_log_timer.reached():
                 logger.attr("ArenaNPCStage", stage)
@@ -405,7 +407,7 @@ class ArenaNpcCombatMixin:
                     gray_retry = 0
                     auto_fight_clicks = 0
                     auto_fight_checked = False
-                    battle_result_seen = False
+                    self._arena_round_state = "started"
                     battle_start_pending_timer.reset()
                     battle_start_grace_timer.reset()
                     auto_fight_enter_timer.reset()
@@ -447,7 +449,7 @@ class ArenaNpcCombatMixin:
                 if fast_battle_effective:
                     if self.appear_then_click(FAST_BATTLE_RESULT_CONFIRM, interval=0.8):
                         logger.info("Arena NPC: fast battle result confirm")
-                        battle_result_seen = True
+                        self._arena_round_state = "result"
                         timeout.reset()
                         continue
 
@@ -456,11 +458,11 @@ class ArenaNpcCombatMixin:
                     interval=self.ARENA_NPC_AUTO_RESULT_INTERVAL_SECONDS,
                 ):
                     logger.info("Arena NPC: battle result confirm")
-                    battle_result_seen = True
+                    self._arena_round_state = "result"
                     timeout.reset()
                     continue
 
-                if (not fast_battle_effective) and (not battle_result_seen):
+                if (not fast_battle_effective) and self._arena_round_state != "result":
                     # OPPONENT visible => auto fight is OFF.
                     opponent_visible = self.appear(OPPONENT)
 
@@ -511,7 +513,7 @@ class ArenaNpcCombatMixin:
                 # Only the positive home check above completes this round;
                 # after a result has been seen, never start another battle.
                 if (
-                    not battle_result_seen
+                    self._arena_round_state != "result"
                     and battle_start_grace_timer.reached()
                     and battle_start_pending_timer.reached()
                     and self._is_battle_prepare_page()
@@ -564,7 +566,7 @@ class ArenaNpcCombatMixin:
         from tasks.mission_reward.planning import DailyBudget
 
         self._arena_npc_completed_rounds = 0
-        self._arena_daily_stop_reason = None
+        self._arena_npc_stop_reason = None
         self._arena_daily_budget = DailyBudget(
             self.config, "Arena", {"arena": getattr(self.config, "Arena_NPCCombatCount", 5)}
         )
@@ -591,7 +593,7 @@ class ArenaNpcCombatMixin:
                 "arena", affordable=flag_status[0] if flag_status is not None else 0
             )
             if decision.reason != "run":
-                self._arena_daily_stop_reason = decision.reason
+                self._arena_npc_stop_reason = decision.reason
                 logger.info(f"Arena daily batch: {decision.reason}")
                 return True
             daily_target = decision.count
@@ -639,20 +641,50 @@ class ArenaNpcCombatMixin:
             # Avoid stale click history across rounds triggering false-positive too-many-click.
             self.device.click_record_clear()
             self._arena_daily_round_reserved = False
-            status = self._npc_combat_once(
-                use_fast_battle=use_fast_battle,
-                skip_first_screenshot=skip_first_screenshot,
-                check_flags=completed == 0,
-            )
+            try:
+                status = self._npc_combat_once(
+                    use_fast_battle=use_fast_battle,
+                    skip_first_screenshot=skip_first_screenshot,
+                    check_flags=completed == 0,
+                )
+            except SessionInterrupted:
+                # An ordinary batch has no persistent per-round allowance.
+                # If recovery fails, a new invocation would repeat the batch.
+                if not self._arena_daily_budget.active and (
+                    completed or self._arena_round_state != "preparing"
+                ):
+                    self._arena_npc_stop_reason = "interrupted"
+                recover_session(self.config, self.device)
+                self._arena_entry_status = self.arena_goto(skip_first_screenshot=False)
+                if self._arena_entry_status not in {"entered", "settling_npc"}:
+                    return False
+                flag_status = self._ocr_arena_flag_status()
+                if self._arena_round_state == "started":
+                    logger.warning("Arena NPC: battle started before disconnect, result unknown; end batch")
+                    return False
+                if self._arena_round_state == "result":
+                    # The settlement was seen before login and arena entry has
+                    # since been verified. A fresh flag balance includes this round.
+                    status = "recovered_result"
+                elif flag_status is None:
+                    return False
+                elif flag_status[0] <= 0:
+                    return True
+                else:
+                    skip_first_screenshot = True
+                    continue
             skip_first_screenshot = True
 
-            if status == "completed":
+            if status in {"completed", "recovered_result"}:
                 self._arena_daily_budget.confirm()
                 completed += 1
                 self._arena_npc_completed_rounds = completed
-                self._consume_stored_arena_flags(1)
+                if status == "completed":
+                    self._consume_stored_arena_flags(1)
                 report_task_progress("Arena", battles=(progress_completed + completed, progress_total))
                 logger.info(f"Arena NPC round finished: {completed}/{target_count}")
+                if status == "recovered_result" and flag_status is None:
+                    return completed == target_count
                 flag_status = self._stored_arena_flag_status()
                 if (
                     flag_status is not None
