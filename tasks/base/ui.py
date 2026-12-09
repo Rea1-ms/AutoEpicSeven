@@ -31,9 +31,12 @@ from tasks.base.resource_bar import ResourceBarMixin
 from tasks.knights.assets.assets_knights_gvg import KNIGHTS_CREST, KNIGHTS_NOT_ENOUGH_PEOPLE
 from tasks.knights.assets.assets_knights_activity_entries import ACTIVITY_PANEL_CHECK
 from tasks.login.assets.assets_login import (
+    LOGGED_OUT,
+    LOGIN_AGE_RATING,
     LOGIN_AGREEMENT_UNCHECKED,
     LOGIN_ANNOUNCEMENT_CLOSE,
     LOGIN_CONFIRM,
+    LOGIN_ERROR,
     LOGIN_LOADING,
     OCR_LOGIN_START,
     PATCH_APPLY,
@@ -169,8 +172,7 @@ class UI(ResourceBarMixin, MainPage):
         return True
 
     def _is_login_startup_state(self) -> bool:
-        # CN may return to the title screen before its first agreement is checked.
-        # Hand it to Login as well; only the checked state permits entering game.
+        # The CN first-launch agreement needs its own action before entering.
         if server_.is_cn_server(self.config.Emulator_PackageName) and self.appear(
             LOGIN_AGREEMENT_UNCHECKED, interval=0
         ):
@@ -596,11 +598,26 @@ class UI(ResourceBarMixin, MainPage):
 
         return appear
 
+    def _match_login_start_text(self):
+        # The prompt can remain readable underneath a popup. Check the current
+        # frame even while its close button is on cooldown.
+        if any(self.appear(button, interval=0) for button in (
+            ANNOUNCEMENT_CLOSE, NETWORK_ERROR_DISCONNECT, NETWORK_ERROR_ABNORMAL, TOUCH_TO_CLOSE,
+        )):
+            return False
+        ocr = OcrWhiteLetterOnComplexBackground(OCR_LOGIN_START, lang=resolve_ocr_lang(self.config), name='LoginStart')
+        if ocr.ocr_single_line(self.device.image) != '轻触画面开始':
+            return False
+        # Text recognition provides no button offset. Click the original safe
+        # title area, independent of any previous template search.
+        LOGIN_CONFIRM.clear_offset()
+        return True
+
     def is_in_login_confirm(self, interval=0, *, use_luma=True):
         """Observe readiness; only a nonzero interval reserves an enter retry.
 
-        Keep existing template modes for other clients: recovery used luma,
-        while Login used RGB. Both paths share the global Chinese text check.
+        Recovery uses luma and Login uses RGB for legacy enter templates.
+        Chinese title screens can also display an explicit enter prompt.
         """
         self.device.stuck_record_add(LOGIN_CONFIRM)
 
@@ -628,23 +645,21 @@ class UI(ResourceBarMixin, MainPage):
             similarity = cv2.minMaxLoc(cv2.matchTemplate(observed, template, cv2.TM_CCOEFF_NORMED))[1]
             if similarity <= 0.85:
                 return False
-            # OCR can still read the title through a dim overlay. Popup presence
-            # is checked without action intervals: a close request in cooldown
-            # must not grant permission to click the background title.
-            if any(self.appear(button, interval=0) for button in (
-                ANNOUNCEMENT_CLOSE, NETWORK_ERROR_DISCONNECT, NETWORK_ERROR_ABNORMAL, TOUCH_TO_CLOSE,
-            )):
-                return False
-            appear = OcrWhiteLetterOnComplexBackground(
-                OCR_LOGIN_START, lang=resolve_ocr_lang(self.config), name='LoginStart',
-            ).ocr_single_line(self.device.image) == '轻触画面开始'
-            if appear:
-                # The old transparent icon no longer locates this action. Do not
-                # inherit its last match offset when clicking the safe title area.
-                LOGIN_CONFIRM.clear_offset()
+            appear = self._match_login_start_text()
         else:
             matcher = self.match_template_luma if use_luma else self.appear
             appear = matcher(LOGIN_CONFIRM, interval=0)
+            if not appear and server_.is_cn_server(self.config.Emulator_PackageName):
+                # Returning CN players can reach a title without the agreement
+                # checkbox. Its fixed age badge gates OCR on ordinary task
+                # frames, while the full prompt distinguishes it from loading.
+                if not self.match_template_color(LOGIN_AGE_RATING):
+                    return False
+                if any(self.appear(button, interval=0) for button in (
+                    LOGIN_AGREEMENT_UNCHECKED, LOGIN_ANNOUNCEMENT_CLOSE, LOGGED_OUT, LOGIN_ERROR,
+                )):
+                    return False
+                appear = self._match_login_start_text()
 
         if appear and interval:
             self.interval_reset(LOGIN_CONFIRM, interval=interval)
