@@ -130,7 +130,13 @@ class Scheduler:
     def __init__(self, config_name):
         self.config_name = config_name
 
+    def run_manual(self, task):
+        self._run(task)
+
     def run(self):
+        self._run(None)
+
+    def _run(self, manual_task):
         from alasio.backend.worker.bridge import BackendBridge
         from alasio.backend.worker.event import ConfigEvent
         backend = BackendBridge()
@@ -157,6 +163,10 @@ class Scheduler:
                     self.task_config.request_repair()
                     self._repair_requested = True
 
+            def consume_manual_task(self):
+                # Old persistent tool flags must never launch a paid tool in daily mode.
+                return None
+
             def get_next_task(self):
                 task = super().get_next_task()
                 self._request_config_repair()
@@ -182,4 +192,17 @@ class Scheduler:
         AzurLaneConfig.stop_event = backend.scheduler_stopping
 
         app = BridgeAES(config_name=self.config_name)
-        app.loop()
+        if manual_task is None:
+            app.loop()
+            return
+        if manual_task not in app.MANUAL_TOOL_TASKS:
+            raise ValueError(f'Unknown manual tool: {manual_task}')
+        import inflection
+        from module.config.config import name_to_function
+        from module.logger import logger
+
+        logger.set_file_logger(self.config_name)
+        app.set_running_task(manual_task)
+        app.config.task = name_to_function(manual_task)
+        app.config.bind(manual_task)
+        app.run(inflection.underscore(manual_task))
