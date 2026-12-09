@@ -19266,13 +19266,22 @@
           "reason": "秘密商店购买、刷新与不确定付款回归；网络异常为模拟输入"
         },
         {
-          "id": "tests.secret_shop.test_payment.PaymentReplayTests.test_disconnect_during_purchase_reaches_restart_immediately",
+          "id": "tests.secret_shop.test_payment.PaymentReplayTests.test_interrupted_purchase_reconciles_after_login_without_resubmitting",
           "category": "流程回放",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
           "status": "已纳入",
-          "reason": "秘密商店购买、刷新与不确定付款回归；网络异常为模拟输入"
+          "reason": "付款后断线或退回标题，重登后核对实际扣款，确认只付一次。"
+        },
+        {
+          "id": "tests.secret_shop.test_payment.PaymentReplayTests.test_uncertain_purchase_blocks_new_task_until_exact_debit",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "跨次执行保留未决付款，直到余额证实精确扣款才允许继续。"
         },
         {
           "id": "tests.secret_shop.test_payment.PaymentReplayTests.test_purchase_goal_scans_the_current_round_before_exiting_without_refresh",

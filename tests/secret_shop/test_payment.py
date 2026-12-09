@@ -5,7 +5,9 @@ from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
 from module.alas import AzurLaneAutoScript
-from module.exception import GameStuckError, GameTooManyClickError, RequestHumanTakeover
+from module.exception import (
+    GameStuckError, GameTooManyClickError, RequestHumanTakeover, SessionInterrupted, SessionRecoveryFailed,
+)
 from tasks.secret_shop.recognition import ShopCurrencyOcr
 from tasks.secret_shop.payment import ShopPayment
 from tasks.secret_shop.secret_shop import SecretShop
@@ -171,12 +173,19 @@ class PaymentReplayTests(unittest.TestCase):
         self.assertEqual([name for _, name in shop.device.actions], ['covenant', 'BUY_CONFIRM'])
 
     def test_insufficient_skystones_stops_after_scanning(self):
-        for skystone in (0, 2):
-            with self.subTest(skystone=skystone):
-                shop, result = self.run_shop([Frame(balance=(1000000, skystone))] * 6,
-                                             SecretShop_OnlyFree=False)
-                self.assertTrue(result)
-                self.assertEqual(shop.device.actions, [(1, 'swipe')])
+        for mode in ('RefreshCount', 'PurchaseCount'):
+            for skystone in (0, 1, 2):
+                with self.subTest(mode=mode, skystone=skystone):
+                    shop, result = self.run_shop(
+                        [Frame(balance=(1000000, skystone))] * 6,
+                        SecretShop_OnlyFree=False, SecretShop_CompletionMode=mode,
+                    )
+                    self.assertTrue(result)
+                    self.assertEqual(shop.device.actions, [(1, 'swipe')])
+                    self.assertEqual(shop.refresh_count, 0)
+                    if mode == 'PurchaseCount':
+                        session = shop.config.SecretShopRuntime_Session
+                        self.assertEqual(session['goal'], shop._goal_signature())
 
     def test_refresh_exact_balance_can_reach_zero(self):
         frames = [Frame(balance=(1000000, 3))] * 4 + [Frame(page='refresh')]
@@ -227,6 +236,7 @@ class PaymentReplayTests(unittest.TestCase):
                     shop.run(skip_first_screenshot=True)
         self.assertEqual(shop.covenant_bought, 0)
         self.assertTrue(shop._payment.submitted)
+        self.assertEqual(shop.config.SecretShopRuntime_Session['interrupted_payment']['before'], [1000000, None])
         self.assertEqual([name for _, name in shop.device.actions], ['covenant', 'BUY_CONFIRM'])
 
     def test_screenshot_error_after_confirmation_reaches_restart_handler(self):
@@ -243,6 +253,7 @@ class PaymentReplayTests(unittest.TestCase):
             with patch.object(shop.device, 'screenshot', side_effect=screenshot):
                 self.assert_restart_scheduled(shop)
         self.assertEqual(shop.covenant_bought, 0)
+        self.assertEqual(shop.config.SecretShopRuntime_Session['interrupted_payment']['kind'], 'covenant')
         self.assertEqual([name for _, name in shop.device.actions].count('BUY_CONFIRM'), 1)
 
     def assert_restart_scheduled(self, shop):
@@ -260,6 +271,12 @@ class PaymentReplayTests(unittest.TestCase):
         runner.save_error_log.assert_called_once_with()
         runner.device.sleep.assert_called_once_with(10)
         notify.assert_not_called()
+
+    def assert_login_failed(self, shop):
+        with patch('tasks.secret_shop.secret_shop.recover_session', side_effect=SessionRecoveryFailed) as recover:
+            with self.assertRaises(SessionRecoveryFailed):
+                shop.run(skip_first_screenshot=True)
+        recover.assert_called_once_with(shop.config, shop.device)
 
     def test_missed_purchase_confirmation_retries_until_debit(self):
         frames = [Frame(target='covenant')] * 2 + [Frame(page='buy', seconds=0.5)] * 6
@@ -324,6 +341,7 @@ class PaymentReplayTests(unittest.TestCase):
                 self.assertTrue(all(later - earlier == 3 for earlier, later in zip(clicks, clicks[1:])))
                 self.assertEqual(shop.device.index, before_count + 46)
                 self.assertEqual((shop.covenant_bought, shop.refresh_count), (0, 0))
+                self.assertEqual(shop.config.SecretShopRuntime_Session['interrupted_payment']['kind'], kind)
                 self.assertEqual(shop.config.delays, [])
 
     def test_framework_click_guard_still_restarts_after_confirmation(self):
@@ -341,6 +359,7 @@ class PaymentReplayTests(unittest.TestCase):
                 self.assert_restart_scheduled(shop)
         self.assertEqual(shop.covenant_bought, 0)
         self.assertEqual(shop.device.actions, [(1, 'covenant'), (2, 'BUY_CONFIRM'), (5, 'BUY_CONFIRM')])
+        self.assertEqual(shop.config.SecretShopRuntime_Session['interrupted_payment']['kind'], 'covenant')
 
     def test_refreshed_round_allows_same_item_but_never_second_refresh(self):
         before = Frame(target='covenant')
@@ -391,8 +410,7 @@ class PaymentReplayTests(unittest.TestCase):
         self.assertEqual([key for _, key in shop.currency_reads], ['skystone', 'skystone'])
 
     def test_unreadable_refresh_baseline_does_not_ocr_each_frame_or_count_success(self):
-        frames = [Frame()] * 4 + [Frame(page='refresh')]
-        frames += [Frame(seconds=0.1)] * 70 + [Frame(page='disconnect')]
+        frames = [Frame(seconds=0.5)] * 150
         reads = []
         with ControlledClock() as clock, patch('tasks.secret_shop.secret_shop.UI.ui_goto'):
             shop = ShopReplay(frames, clock, SecretShop_OnlyFree=False)
@@ -402,9 +420,10 @@ class PaymentReplayTests(unittest.TestCase):
                 return None
 
             with patch.object(shop, '_read_shop_currency', side_effect=unreadable):
-                self.assert_restart_scheduled(shop)
+                self.assertFalse(shop.run(skip_first_screenshot=True))
+        self.assertEqual(shop.device.actions, [(1, 'swipe')])
+        self.assertEqual(shop.config.delays, [{'minute': 10}])
         self.assertGreaterEqual(len(reads), 2)
-        self.assertLessEqual(len(reads), 5)
         self.assertTrue(all(key == 'skystone' for _, key in reads))
         self.assertTrue(all(later[0] - earlier[0] >= 1 for earlier, later in zip(reads, reads[1:])))
         self.assertEqual(shop.refresh_count, 0)
@@ -415,13 +434,54 @@ class PaymentReplayTests(unittest.TestCase):
         shop = self.assert_uncertain(frames, SecretShop_OnlyFree=False)
         self.assertEqual(shop.refresh_count, 0)
 
-    def test_disconnect_during_purchase_reaches_restart_immediately(self):
-        frames = [Frame(target='covenant')] * 2 + [Frame(page='buy'), Frame(page='disconnect')]
+    def test_interrupted_purchase_reconciles_after_login_without_resubmitting(self):
+        for interrupted in ('disconnect', 'title'):
+            with self.subTest(interrupted=interrupted), ControlledClock() as clock, \
+                    patch('tasks.secret_shop.secret_shop.UI.ui_goto') as navigate, \
+                    patch('tasks.secret_shop.secret_shop.recover_session') as recover:
+                frames = [Frame(target='covenant')] * 2 + [Frame(page='buy'), Frame(page=interrupted)]
+                frames += [Frame(balance=(816000, 100), target='covenant')] * 10
+                shop = ShopReplay(frames, clock)
+                self.assertTrue(shop.run(skip_first_screenshot=True))
+                recover.assert_called_once_with(shop.config, shop.device)
+                self.assertEqual(navigate.call_count, 2)
+                self.assertEqual(shop.covenant_bought, 1)
+                self.assertEqual([name for _, name in shop.device.actions].count('BUY_CONFIRM'), 1)
+                self.assertNotIn('interrupted_payment', shop.config.SecretShopRuntime_Session)
+
+    def test_uncertain_purchase_blocks_new_task_until_exact_debit(self):
         with ControlledClock() as clock, patch('tasks.secret_shop.secret_shop.UI.ui_goto'):
-            shop = ShopReplay(frames, clock)
-            self.assert_restart_scheduled(shop)
-        self.assertEqual(shop.device.index, 3)
-        self.assertEqual(shop.covenant_bought, 0)
+            frames = [Frame(target='covenant')] * 2 + [Frame(page='buy'), Frame(page='disconnect')]
+            first = ShopReplay(frames, clock)
+            self.assert_login_failed(first)
+            saved = first.config.SecretShopRuntime_Session
+            navigation = ShopReplay([Frame()], clock, SecretShopRuntime_Session=saved)
+            with (
+                patch.object(navigation, 'ui_goto', side_effect=SessionInterrupted('before shop entry')),
+                self.assertRaises(SessionInterrupted) as interrupted,
+            ):
+                navigation.run(skip_first_screenshot=True)
+            self.assertTrue(interrupted.exception.retry_task)
+            self.assertEqual(navigation.device.actions, [])
+            self.assertEqual(navigation.config.SecretShopRuntime_Session, saved)
+            unchanged = ShopReplay([Frame(target='covenant')] * 65, clock, SecretShopRuntime_Session=saved)
+            with self.assertRaisesRegex(RequestHumanTakeover, 'paid.*unpaid'):
+                unchanged.run(skip_first_screenshot=True)
+            self.assertEqual(unchanged.device.actions, [])
+            self.assertEqual(unchanged.config.SecretShopRuntime_Session, saved)
+            debited, ok = self.run_shop([Frame(balance=(816000, 100), target='covenant')] * 12,
+                                        SecretShopRuntime_Session=saved)
+            self.assertTrue(ok)
+            self.assertEqual(debited.covenant_bought, 1)
+            self.assertNotIn('BUY_CONFIRM', [name for _, name in debited.device.actions])
+            self.assertNotIn('interrupted_payment', debited.config.SecretShopRuntime_Session)
+            paid = {**saved, 'interrupted_payment': {**saved['interrupted_payment'], 'resolution': 'paid'}}
+            manual, ok = self.run_shop([Frame(target='covenant')] * 12, SecretShopRuntime_Session=paid)
+            self.assertTrue(ok)
+            self.assertEqual(manual.covenant_bought, 1)
+            self.assertNotIn('BUY_CONFIRM', [name for _, name in manual.device.actions])
+            self.assertNotIn('interrupted_payment', manual.config.SecretShopRuntime_Session)
+            self.assertEqual(manual.written_balances, [])
 
     def test_purchase_goal_scans_the_current_round_before_exiting_without_refresh(self):
         frames = [Frame(target='covenant')] * 2 + [Frame(page='buy')]
@@ -486,9 +546,11 @@ class PaymentReplayTests(unittest.TestCase):
                                       SecretShop_TargetCovenant=covenant, SecretShop_TargetMystic=mystic,
                                       SecretShop_BuyCovenantBookmark=buy_covenant,
                                       SecretShop_BuyMysticMedal=buy_mystic, SecretShop_OnlyFree=False)
-                    with patch.object(shop.device, 'app_is_running') as running:
-                        with self.assertRaisesRegex(RequestHumanTakeover, 'positive purchase target'):
-                            shop.run(skip_first_screenshot=True)
+                    with (
+                        patch.object(shop.device, 'app_is_running') as running,
+                        self.assertRaisesRegex(RequestHumanTakeover, 'positive purchase target'),
+                    ):
+                        shop.run(skip_first_screenshot=True)
                     running.assert_not_called()
                     navigate.assert_not_called()
                 self.assertEqual(shop.device.actions, [])
@@ -544,7 +606,7 @@ class PaymentReplayTests(unittest.TestCase):
             shop = ShopReplay(frames, clock, SecretShop_CompletionMode='PurchaseCount',
                               SecretShop_TargetCovenant=1, SecretShop_TargetMystic=1,
                               SecretShop_OnlyFree=False)
-            self.assert_restart_scheduled(shop)
+            self.assert_login_failed(shop)
             saved = shop.config.SecretShopRuntime_Session
             resumed = ShopReplay([Frame(balance=(816000, 100), target='mystic')] * 2 + [Frame(page='buy')]
                                  + [Frame(balance=(536000, 100))] * 8, clock,
@@ -561,7 +623,7 @@ class PaymentReplayTests(unittest.TestCase):
         frames = [before] * 4 + [Frame(page='refresh')] + [after] * 3 + [Frame(page='disconnect')]
         with ControlledClock() as clock, patch('tasks.secret_shop.secret_shop.UI.ui_goto'):
             shop = ShopReplay(frames, clock, SecretShop_OnlyFree=False, SecretShop_MaxRefresh=2)
-            self.assert_restart_scheduled(shop)
+            self.assert_login_failed(shop)
         session = shop.config.SecretShopRuntime_Session
         self.assertEqual(session['refresh_budget']['confirmed'], 1)
         paid_round = [before] * 4 + [Frame(page='refresh')] + [after] * 9
@@ -600,16 +662,31 @@ class PaymentReplayTests(unittest.TestCase):
             with patch('tasks.secret_shop.secret_shop.datetime.datetime', wraps=datetime) as wall, \
                     patch.object(shop.device, 'click', side_effect=approach_reset):
                 wall.now.return_value = self.cycle_end - timedelta(minutes=10)
-                self.assert_restart_scheduled(shop)
+                self.assert_login_failed(shop)
         self.assertGreater([name for _, name in shop.device.actions].count('REFRESH_CONFIRM'), 1)
         saved = shop.config.SecretShopRuntime_Session
         self.assertEqual(saved['refresh_budget']['used'], 1)
         self.assertEqual(saved['refresh_budget']['confirmed'], 0)
         self.assertGreater(saved['refresh_budget']['until'], self.cycle_end.timestamp())
-        capped, ok = self.run_shop([Frame()] * 8, SecretShop_OnlyFree=False, SecretShopRuntime_Session=saved)
-        self.assertTrue(ok)
+        with ControlledClock() as clock, patch('tasks.secret_shop.secret_shop.UI.ui_goto'):
+            capped = ShopReplay([Frame(goods=(5, 6, 7, 8))] * 65, clock, SecretShop_OnlyFree=False,
+                                SecretShopRuntime_Session=saved)
+            with self.assertRaisesRegex(RequestHumanTakeover, 'paid.*unpaid'):
+                capped.run(skip_first_screenshot=True)
         self.assertNotIn('REFRESH', [name for _, name in capped.device.actions])
         self.assertEqual(capped.refresh_count, 0)
+        debited, ok = self.run_shop([Frame(balance=(1000000, 97))] * 12, SecretShop_OnlyFree=False,
+                                    SecretShopRuntime_Session=saved)
+        self.assertTrue(ok)
+        self.assertEqual(debited.refresh_count, 1)
+        self.assertNotIn('REFRESH', [name for _, name in debited.device.actions])
+        unpaid = {**saved, 'interrupted_payment': {**saved['interrupted_payment'], 'resolution': 'unpaid'}}
+        manual, ok = self.run_shop([Frame()] * 4 + [Frame(page='refresh')] + [Frame(goods=(5, 6, 7, 8))] * 10,
+                                   SecretShop_OnlyFree=False, SecretShopRuntime_Session=unpaid)
+        self.assertTrue(ok)
+        self.assertEqual(manual.config.SecretShopRuntime_Session['refresh_budget']['used'], 1)
+        self.assertEqual(manual.refresh_count, 1)
+        self.assertEqual([name for _, name in manual.device.actions].count('REFRESH_CONFIRM'), 1)
 
     def test_unreadable_refresh_countdown_retains_budget_between_retries(self):
         self.read_countdown.return_value = None

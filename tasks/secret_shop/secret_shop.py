@@ -38,17 +38,18 @@ from copy import copy
 from module.base.button import ClickButton
 from module.base.timer import Timer
 from module.base.utils import color_similar, get_color
-from module.exception import GameStuckError, RequestHumanTakeover
+from module.exception import (
+    GameNotRunningError, GameStuckError, GameTooManyClickError, RequestHumanTakeover, SessionInterrupted,
+)
 from module.execution_progress import report_task_progress
 from module.logger import logger
 from module.ocr.ocr import Duration, OcrWhiteLetterOnComplexBackground
-from tasks.base.popup import PopupHandler
+from module.session import recover_session, session_recovery_scope
 from tasks.base.page import page_secret_shop
 from tasks.base.resource_bar import (
-    RESOURCE_BAR_LAYOUT_SECRET_SHOP, RESOURCE_BAR_SPECS, ResourceBarMixin, ResourceBarValue,
+    RESOURCE_BAR_LAYOUT_SECRET_SHOP, RESOURCE_BAR_SPECS, ResourceBarValue,
     get_resource_bar_segment_area,
 )
-from tasks.base.assets.assets_base_popup import NETWORK_ERROR_DISCONNECT
 from tasks.base.ui import UI
 from tasks.base.assets.assets_base_resource_bar import OCR_RESOURCE_BAR, SKYSTONE_ICON
 from tasks.dungeon.assets.assets_dungeon_repeat_common import REPEAT_COMBAT_CHECK
@@ -88,7 +89,7 @@ class SecretShopRefreshDuration(OcrWhiteLetterOnComplexBackground, Duration):
         return result
 
 
-class SecretShop(ResourceBarMixin, PopupHandler):
+class SecretShop(UI):
     """
     秘密商店刷书签
 
@@ -140,6 +141,7 @@ class SecretShop(ResourceBarMixin, PopupHandler):
         self._scrolled = False
         self._stable_count = 0
         self._payment: ShopPayment | None = None
+        self._interrupted_payment = None
         self._payment_timer = Timer(45, count=30)
         self._currency_candidate = None
         self._currency_observed = None
@@ -279,15 +281,13 @@ class SecretShop(ResourceBarMixin, PopupHandler):
             seconds=self.AUTO_REFRESH_MAX_SECONDS + self.AUTO_REFRESH_BUFFER_SECONDS,
         )
 
-    def _save_refresh_budget(self):
-        session = dict(getattr(self.config, 'SecretShopRuntime_Session', {}))
-        session['refresh_budget'] = {
+    def _refresh_budget_record(self):
+        return {
             'until': self._refresh_budget_until.timestamp(),
             'estimated': self._refresh_budget_estimated,
             'used': self._refresh_slots_used,
             'confirmed': self.refresh_count,
         }
-        self.config.SecretShopRuntime_Session = session
 
     def _reserve_refresh_slot(self, payment):
         if self._refresh_budget_until is None:
@@ -303,6 +303,11 @@ class SecretShop(ResourceBarMixin, PopupHandler):
         if not payment.submitted:
             self._refresh_slots_used += 1
         self._save_refresh_budget()
+
+    def _save_refresh_budget(self):
+        self.config.SecretShopRuntime_Session = {
+            **getattr(self.config, 'SecretShopRuntime_Session', {}), 'refresh_budget': self._refresh_budget_record(),
+        }
 
     def _is_shop_stable(self) -> bool:
         """
@@ -587,26 +592,85 @@ class SecretShop(ResourceBarMixin, PopupHandler):
         return [self.completion_mode, self.target_covenant, self.target_mystic,
                 self.buy_covenant, self.buy_mystic, self.only_free]
 
-    def _save_progress(self):
+    def _save_progress(self, *, clear_interrupted=False, save_budget=False):
+        previous = getattr(self.config, 'SecretShopRuntime_Session', {})
+        session = dict(previous)
+        if clear_interrupted:
+            session.pop('interrupted_payment')
+        if save_budget:
+            session['refresh_budget'] = self._refresh_budget_record()
         if self.completion_mode == 'PurchaseCount':
-            self.config.SecretShopRuntime_Session = {
-                **getattr(self.config, 'SecretShopRuntime_Session', {}),
+            session.update({
                 'goal': self._goal_signature(), 'covenant': self.covenant_bought,
                 'mystic': self.mystic_bought, 'refresh': self.refresh_count,
-            }
-            report_task_progress('SecretShop', **self._purchase_goals())
+            })
+            progress = self._purchase_goals()
         elif not self.only_free:
-            report_task_progress('SecretShop', refreshes=(self.refresh_count, self.max_refresh or None))
+            progress = {'refreshes': (self.refresh_count, self.max_refresh or None)}
         else:
-            purchases = {kind: (bought, None) for kind, bought in (
+            progress = {kind: (bought, None) for kind, bought in (
                 ('covenant', self.covenant_bought), ('mystic', self.mystic_bought),
             ) if self._needs_item(kind)}
-            report_task_progress('SecretShop', **purchases)
+        # Commit the receipt and counters as one replacement of the session.
+        if session != previous:
+            self.config.SecretShopRuntime_Session = session
+        report_task_progress('SecretShop', **progress)
 
-    def handle_network_error(self, interval=5):
-        if self.appear(NETWORK_ERROR_DISCONNECT):
-            raise GameStuckError('Secret shop disconnected; restart before continuing')
-        return super().handle_network_error(interval=interval)
+    def _remember_interrupted_payment(self):
+        payment = self._payment
+        if self._interrupted_payment or payment is None or not payment.submitted:
+            return
+        # Persist the pre-click balance so recovery can verify the debit before spending again.
+        self._interrupted_payment = {
+            'kind': payment.kind, 'before': list(payment.before), 'goal': self._goal_signature(),
+            'budget_until': self._refresh_budget_until.timestamp() if self._refresh_budget_until else None,
+        }
+        self.config.SecretShopRuntime_Session = {
+            **getattr(self.config, 'SecretShopRuntime_Session', {}),
+            'interrupted_payment': self._interrupted_payment,
+        }
+
+    def _resume_shop_scan(self):
+        self._scrolled = False
+        self._known_gold = None
+        self._reset_stable()
+        self._reset_currency_observation()
+        self._goods_before_refresh = self._goods_candidate = None
+        self._payment = None
+        saved = self._interrupted_payment
+        if saved:
+            self._payment = ShopPayment(saved['kind'], tuple(saved['before']), submitted=True)
+            self._payment_timer.reset()
+
+    def _check_interrupted_debit(self):
+        payment = self._payment
+        if not self._shop_is_ready():
+            self._reset_balance_evidence()
+            self.handle_ui_recovery()
+            return
+        # The currency bar is independent of the list position. It must
+        # settle on the reopened shop before any scroll or spending action.
+        key = 'skystone' if payment.kind == 'refresh' else 'gold'
+        value = self._poll_currency(key)
+        balance = (None, value) if key == 'skystone' else (value, None)
+        if value is not None and payment.observe(balance):
+            self._resolve_interrupted_payment(paid=True, observed=True)
+
+    def _resolve_interrupted_payment(self, *, paid, observed=False):
+        payment = self._payment
+        saved = self._interrupted_payment
+        budget_until = self._refresh_budget_until.timestamp() if self._refresh_budget_until else None
+        same_budget = saved['budget_until'] == budget_until
+        # Changed settings and a newly replenished budget have separate counters.
+        if paid and saved['goal'] == self._goal_signature() and same_budget:
+            self._finish_payment(observed=observed, clear_interrupted=True)
+        else:
+            release_slot = not paid and payment.kind == 'refresh' and same_budget and budget_until is not None
+            if release_slot:
+                self._refresh_slots_used -= 1
+            self._save_progress(clear_interrupted=True, save_budget=release_slot)
+        self._payment = None
+        self._interrupted_payment = None
 
     def _store_shop_balance(self, balance):
         self.write_resource_bar_status({
@@ -655,13 +719,12 @@ class SecretShop(ResourceBarMixin, PopupHandler):
         self.device.click(button)
         return True
 
-    def _finish_payment(self):
+    def _finish_payment(self, *, observed=True, clear_interrupted=False):
         payment = self._payment
-        self._store_shop_balance(payment.expected)
+        if observed:
+            self._store_shop_balance(payment.expected)
         if payment.kind == 'refresh':
             self.refresh_count += 1
-            if self._refresh_budget_until is not None:
-                self._save_refresh_budget()
             self._scrolled = False
             self._covenant_purchased_this_round = False
             self._mystic_purchased_this_round = False
@@ -672,9 +735,10 @@ class SecretShop(ResourceBarMixin, PopupHandler):
             self.mystic_bought += 1
             self._mystic_purchased_this_round = True
         logger.info(f'Secret shop {payment.kind} completed: {payment.before} -> {payment.expected}')
-        if payment.kind != 'refresh':
+        if observed and payment.kind != 'refresh':
             self._known_gold = payment.expected[0]
-        self._save_progress()
+        self._save_progress(clear_interrupted=clear_interrupted,
+                            save_budget=payment.kind == 'refresh' and self._refresh_budget_until is not None)
         self._payment = None
         self._reset_balance_evidence()
         self._reset_stable()
@@ -716,6 +780,21 @@ class SecretShop(ResourceBarMixin, PopupHandler):
 
             # Settlement is checked before actions. Confirmation disappearance,
             # a stable old list, or a timeout cannot release a pending payment.
+            if self._interrupted_payment:
+                self._check_interrupted_debit()
+                if not self._interrupted_payment:
+                    timeout.reset()
+                elif self._payment_timer.reached():
+                    profile = getattr(self.config, 'config_name', '<profile>')
+                    message = (
+                        f'Secret shop cannot verify {self._payment.kind} debit from {self._payment.before}. '
+                        f'Check the purchase in game. In config/{profile}.json, set "resolution" to '
+                        '"paid" or "unpaid" under SecretShop.SecretShopRuntime.Session.interrupted_payment '
+                        'and restart the task.'
+                    )
+                    logger.critical(message)
+                    raise RequestHumanTakeover(message)
+                continue
             if self._payment is not None:
                 ready = self._shop_is_ready() and self._is_shop_stable()
                 if ready and self._payment.submitted:
@@ -735,7 +814,7 @@ class SecretShop(ResourceBarMixin, PopupHandler):
                     self._stop_uncertain_payment('confirmation or debit timed out')
                 if self.handle_buy_confirm() or self.handle_refresh_confirm():
                     continue
-                if self.handle_network_error():
+                if not ready and self.handle_ui_recovery():
                     continue
                 if ready and self._handle_payment_entry():
                     continue
@@ -754,7 +833,7 @@ class SecretShop(ResourceBarMixin, PopupHandler):
                 self._reset_balance_evidence()
                 if shop_ready and self.handle_scan_scroll():
                     continue
-                if self.handle_network_error():
+                if self.handle_ui_recovery():
                     continue
                 continue
 
@@ -843,7 +922,14 @@ class SecretShop(ResourceBarMixin, PopupHandler):
         if not self.device.app_is_running():
             from tasks.login.login import Login
             Login(self.config, device=self.device).app_start()
-        UI(self.config, device=self.device).ui_goto(page_secret_shop)
+        try:
+            self.ui_goto(page_secret_shop)
+        except SessionInterrupted as error:
+            # No consuming action in this invocation. A previous invocation's
+            # interrupted receipt is still on disk and will be reconciled.
+            error.retry_task = True
+            raise
+        self._interrupted_payment = getattr(self.config, 'SecretShopRuntime_Session', {}).get('interrupted_payment')
         if self.completion_mode == 'PurchaseCount':
             session = getattr(self.config, 'SecretShopRuntime_Session', {})
             if session.get('goal') == self._goal_signature():
@@ -852,11 +938,31 @@ class SecretShop(ResourceBarMixin, PopupHandler):
                 self.refresh_count = session.get('refresh', 0)
         elif not self.only_free and self.max_refresh > 0 and not self._goal_complete():
             self._load_refresh_budget()
+        if self._interrupted_payment:
+            self._resume_shop_scan()
+            resolution = self._interrupted_payment.get('resolution')
+            if resolution in ('paid', 'unpaid'):
+                self._resolve_interrupted_payment(paid=resolution == 'paid')
         self._save_progress()
         logger.hr('Secret Shop Bookmark Farming', level=1)
         logger.info(f'Secret shop goal: mode={self.completion_mode}, refresh={self.max_refresh}, '
                     f'covenant={self.target_covenant}, mystic={self.target_mystic}; free only: {self.only_free}')
-        result = self._run_transactions(skip_first_screenshot)
+        with session_recovery_scope():
+            while True:
+                try:
+                    result = self._run_transactions(skip_first_screenshot)
+                    break
+                except SessionInterrupted:
+                    self._remember_interrupted_payment()
+                    recover_session(self.config, self.device)
+                    self.ui_goto(page_secret_shop)
+                    self._resume_shop_scan()
+                    skip_first_screenshot = False
+                except (GameStuckError, GameTooManyClickError, GameNotRunningError):
+                    # A confirmation may already have reached the server
+                    # even when the click transport or next screenshot fails.
+                    self._remember_interrupted_payment()
+                    raise
         logger.info(f'Secret shop finished: refresh={self.refresh_count}, '
                     f'covenant={self.covenant_bought}, mystic={self.mystic_bought}')
         if result:
