@@ -1,7 +1,7 @@
 from module.base.button import Button, ButtonWrapper
 
 # This file was auto-generated, do not modify it manually. To generate:
-# ``` python -m dev_tools.button_extract ```
+# ``` python -m dev_tools.assets.button_extract ```
 
 ACTIVITY_2026SUMMER = ButtonWrapper(
     name='ACTIVITY_2026SUMMER',
@@ -22,6 +22,18 @@ ADVERTISE_RHIANNALUCIELLA = ButtonWrapper(
         color=(92, 71, 93),
         button=(54, 666, 78, 689),
     ),
+)
+ADVERTISE_STATUE = ButtonWrapper(
+    name='ADVERTISE_STATUE',
+    cn=Button(
+        file='./assets/cn/login/popup/ADVERTISE_STATUE.png',
+        area=(598, 510, 666, 542),
+        search=(578, 490, 686, 562),
+        color=(225, 210, 189),
+        button=(593, 544, 673, 568),
+    ),
+    global_cn=None,
+    global_en=None,
 )
 CHECK_IN_CONFIRM = ButtonWrapper(
     name='CHECK_IN_CONFIRM',
