@@ -8,6 +8,18 @@ result or start the next floor from the wrong page.
 
 from __future__ import annotations
 
+if __name__ == "__main__":
+    if not __package__:
+        import sys
+        from pathlib import Path as _Path
+
+        sys.path[0] = str(_Path(__file__).resolve().parents[2])
+    from dev_tools.testing.task_debug import run_step
+
+    run_step("tasks.automaton_tower.automaton_tower", "AutomatonTower",
+             "进入月塔并停在恢复的塔内画面，不开战。")
+    raise SystemExit(0)
+
 from module.base.button import ClickButton
 from module.base.timer import Timer
 from module.config import server
@@ -736,3 +748,11 @@ class AutomatonTower(AutomatonTowerEntry):
                     success = False
 
         return success
+
+
+def debug_step(config, device):
+    task = AutomatonTower(config, device=device)
+    if task._unsupported():
+        raise SystemExit("月塔仅支持中文客户端")
+    if not task._enter_tower():
+        raise SystemExit("未能进入月塔")

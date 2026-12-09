@@ -1,3 +1,15 @@
+if __name__ == "__main__":
+    if not __package__:
+        import sys
+        from pathlib import Path as _Path
+
+        sys.path[0] = str(_Path(__file__).resolve().parents[2])
+    from dev_tools.testing.task_debug import run_step
+
+    run_step("tasks.item.data_update", "DataUpdate",
+             "进入装备背包并读取已用格数和容量，不更新统计。")
+    raise SystemExit(0)
+
 from module.game_info.context import level_cap
 from module.logger import logger
 from module.ocr.ocr import Digit, DigitCounter
@@ -145,3 +157,12 @@ class DataUpdate(ArenaEntryMixin, ArenaDashboardMixin, UI):
         self.config.task_delay(success=False)
         coordinator.finish_refresh(full=True)
         return False
+
+
+def debug_step(config, device):
+    task = DataUpdate(config, device=device)
+    task.ui_goto(page_inventory_equipment, skip_first_screenshot=True)
+    used, _, capacity = task._ocr_equipment_inventory_count()
+    if capacity <= 0:
+        raise SystemExit("装备背包容量未能识别")
+    print("装备背包", f"{used}/{capacity}")

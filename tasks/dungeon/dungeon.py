@@ -1,3 +1,15 @@
+if __name__ == "__main__":
+    if not __package__:
+        import sys
+        from pathlib import Path as _Path
+
+        sys.path[0] = str(_Path(__file__).resolve().parents[2])
+    from dev_tools.testing.task_debug import run_step
+
+    run_step("tasks.dungeon.dungeon", "Combat",
+             "进入战斗选择页，不选关或开战。")
+    raise SystemExit(0)
+
 import module.config.server as server
 from module.exception import RequestHumanTakeover
 from module.logger import logger
@@ -831,3 +843,8 @@ class Combat(
             schedule_activity_after_battle(self.config)
         self.config.task_delay(success=False)
         return False
+
+
+def debug_step(config, device):
+    task = Combat(config, device=device)
+    task.ui_goto(page_combat, skip_first_screenshot=True)

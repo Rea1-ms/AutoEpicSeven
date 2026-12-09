@@ -8,6 +8,18 @@ Epic Seven 宠物商店模块
         - ADOPTION_RESULT: 截图保存 -> 关闭 AD_BUFF_X_CLOSE 两次 -> 回到 PETS_CHECK
         - PETS_PACK_FULL: 直接报错并请求人工处理
 """
+if __name__ == "__main__":
+    if not __package__:
+        import sys
+        from pathlib import Path as _Path
+
+        sys.path[0] = str(_Path(__file__).resolve().parents[2])
+    from dev_tools.testing.task_debug import run_step
+
+    run_step("tasks.pets.pets", "Pets",
+             "进入宠物之家，不领养。")
+    raise SystemExit(0)
+
 from datetime import datetime
 from pathlib import Path
 
@@ -212,3 +224,8 @@ class Pets(UI):
         self.ui_goto(page_pets)
         self.config.task_delay(server_update=True)
         return True
+
+
+def debug_step(config, device):
+    task = Pets(config, device=device)
+    task._enter_pets()

@@ -1,3 +1,15 @@
+if __name__ == "__main__":
+    if not __package__:
+        import sys
+        from pathlib import Path as _Path
+
+        sys.path[0] = str(_Path(__file__).resolve().parents[2])
+    from dev_tools.testing.task_debug import run_step
+
+    run_step("tasks.redeem_code.redeem_code", "RedeemCode",
+             "打开国服兑换码表单，不填写或提交兑换码。")
+    raise SystemExit(0)
+
 from enum import Enum
 
 import numpy as np
@@ -331,3 +343,12 @@ class RedeemCode(UI):
         else:
             self.config.task_delay(success=False)
         return success
+
+
+def debug_step(config, device):
+    if not is_cn_server(config.Emulator_PackageName):
+        raise SystemExit("兑换码表单仅支持国服")
+    task = RedeemCode(config, device=device)
+    task.ui_goto(page_common_activity, skip_first_screenshot=True)
+    if not task._open_form():
+        raise SystemExit("未能打开兑换码表单")

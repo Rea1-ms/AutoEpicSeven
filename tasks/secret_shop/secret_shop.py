@@ -18,6 +18,18 @@ Pages:
     in: page_secret_shop
     out: page_secret_shop
 """
+if __name__ == "__main__":
+    if not __package__:
+        import sys
+        from pathlib import Path as _Path
+
+        sys.path[0] = str(_Path(__file__).resolve().parents[2])
+    from dev_tools.testing.task_debug import run_step
+
+    run_step("tasks.secret_shop.secret_shop", "SecretShop",
+             "在秘密商店货架读取金币和天空石，不购买或刷新。")
+    raise SystemExit(0)
+
 import datetime
 import re
 import statistics
@@ -857,3 +869,13 @@ class SecretShop(ResourceBarMixin, PopupHandler):
 
 # 保持向后兼容
 SecretShopRefresh = SecretShop
+
+
+def debug_step(config, device):
+    task = SecretShop(config, device=device)
+    if not task._shop_is_ready():
+        raise SystemExit("请先打开秘密商店货架")
+    balance = task._read_shop_balance()
+    if balance is None:
+        raise SystemExit("金币或天空石未能识别")
+    print("金币", balance[0], "天空石", balance[1])

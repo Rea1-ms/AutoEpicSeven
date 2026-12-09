@@ -1,3 +1,15 @@
+if __name__ == "__main__":
+    if not __package__:
+        import sys
+        from pathlib import Path as _Path
+
+        sys.path[0] = str(_Path(__file__).resolve().parents[2])
+    from dev_tools.testing.task_debug import run_step
+
+    run_step("tasks.activity.common_activity", "SpecialActivity",
+             "打开常驻活动页，不执行活动领奖。")
+    raise SystemExit(0)
+
 from module.base.timer import Timer
 from module.logger import logger
 from module.ocr.ocr import OcrResultButton
@@ -155,3 +167,8 @@ class CommonActivityBatch(ActivityNavigationMixin, UI):
                 return False
             if self.handle_network_error():
                 previous = None
+
+
+def debug_step(config, device):
+    task = CommonActivityBatch(config, device=device)
+    task.ui_goto(page_common_activity, skip_first_screenshot=True)

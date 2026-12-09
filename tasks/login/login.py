@@ -25,6 +25,18 @@ Epic Seven 登录模块
       - handle_login_popup() → special activity popups
       - handle_network_error() → 网络错误弹窗
 """
+if __name__ == "__main__":
+    if not __package__:
+        import sys
+        from pathlib import Path as _Path
+
+        sys.path[0] = str(_Path(__file__).resolve().parents[2])
+    from dev_tools.testing.task_debug import run_step
+
+    run_step("tasks.login.login", "Restart",
+             "在维护页读取剩余分钟，可能关闭遮挡的公告；识别超时沿用登录流程的 60 分钟估值，不改排期。")
+    raise SystemExit(0)
+
 from datetime import datetime, timedelta
 
 import module.config.server as server_
@@ -613,3 +625,10 @@ class Login(UI):
         self.device.app_stop()
         self.device.app_start()
         self.handle_app_login(wait_startup=True)
+
+
+def debug_step(config, device):
+    task = Login(config, device=device)
+    if not task.appear(UNDER_MAINTENANCE, interval=0):
+        raise SystemExit("请先打开维护页")
+    print("维护剩余分钟（含超时估值）", task._ocr_maintenance_minutes())

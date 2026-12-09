@@ -8,6 +8,18 @@ Pages:
     in: page_main, page_mail
     out: page_main
 """
+if __name__ == "__main__":
+    if not __package__:
+        import sys
+        from pathlib import Path as _Path
+
+        sys.path[0] = str(_Path(__file__).resolve().parents[2])
+    from dev_tools.testing.task_debug import run_step
+
+    run_step("tasks.mail.mail", "Mail",
+             "进入邮箱，停在收件箱，不领取邮件。")
+    raise SystemExit(0)
+
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 import re
@@ -724,3 +736,8 @@ class Mail(UI):
                 self.config.task_delay(success=False)
                 return False
             self._clear_click_history_after_claim_progress()
+
+
+def debug_step(config, device):
+    task = Mail(config, device=device)
+    task._enter_mail()

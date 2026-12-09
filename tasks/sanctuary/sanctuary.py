@@ -5,6 +5,18 @@ Epic Seven 圣域模块
     MAIN_GOTO_SANCTUARY -> SANCTUARY_CHECK
     日常 / 周常 / 月常 分开进入与处理
 """
+if __name__ == "__main__":
+    if not __package__:
+        import sys
+        from pathlib import Path as _Path
+
+        sys.path[0] = str(_Path(__file__).resolve().parents[2])
+    from dev_tools.testing.task_debug import run_step
+
+    run_step("tasks.sanctuary.sanctuary", "SanctuaryDaily",
+             "进入圣域，不收取或派遣。")
+    raise SystemExit(0)
+
 import datetime
 import re
 
@@ -405,3 +417,8 @@ class Sanctuary(SanctuaryMonthlyMixin, UI):
             target = get_server_next_update(self.config.Scheduler_ServerUpdate)
             self.config.task_delay(target=self._monthly_reminder_delay(target))
         return success
+
+
+def debug_step(config, device):
+    task = Sanctuary(config, device=device)
+    task._enter_sanctuary()

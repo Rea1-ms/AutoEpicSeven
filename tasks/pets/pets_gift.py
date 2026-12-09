@@ -1,3 +1,15 @@
+if __name__ == "__main__":
+    if not __package__:
+        import sys
+        from pathlib import Path as _Path
+
+        sys.path[0] = str(_Path(__file__).resolve().parents[2])
+    from dev_tools.testing.task_debug import run_step
+
+    run_step("tasks.pets.pets_gift", "PetsGift",
+             "打开宠物礼物所在的菜单，不领取礼物。")
+    raise SystemExit(0)
+
 from datetime import datetime, timedelta
 
 from module.base.timer import Timer
@@ -136,3 +148,8 @@ class PetsGift(UI):
             self._schedule_after_miss()
 
         return True
+
+
+def debug_step(config, device):
+    task = PetsGift(config, device=device)
+    task._enter_menu()

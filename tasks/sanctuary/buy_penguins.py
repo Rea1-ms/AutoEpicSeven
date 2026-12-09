@@ -1,4 +1,16 @@
 """Buy full batches of penguins from the Forest of Elves growth altar."""
+if __name__ == "__main__":
+    if not __package__:
+        import sys
+        from pathlib import Path as _Path
+
+        sys.path[0] = str(_Path(__file__).resolve().parents[2])
+    from dev_tools.testing.task_debug import run_step
+
+    run_step("tasks.sanctuary.buy_penguins", "BuyPenguins",
+             "在中文客户端的企鹅商店读取余额与单价，不购买。")
+    raise SystemExit(0)
+
 import re
 
 from module.base.timer import Timer
@@ -224,3 +236,15 @@ class BuyPenguins(UI):
             self.ui_goto(page_sanctuary_forest)
         logger.hr(f'Buy penguins: {batches} batches of {self.BATCH_SIZE}', level=1)
         return self.buy_batches(batches)
+
+
+def debug_step(config, device):
+    if config.Emulator_GameLanguage not in ("cn", "auto", "", None):
+        raise SystemExit("企鹅商店仅支持中文客户端")
+    task = BuyPenguins(config, device=device)
+    if not task._shop_is_ready():
+        raise SystemExit("请先打开企鹅商店")
+    values = task._read_shop_values()
+    if values is None:
+        raise SystemExit("余额或单价未能识别")
+    print("余额", values[0], "单价", values[1])

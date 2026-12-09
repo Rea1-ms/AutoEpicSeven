@@ -1,3 +1,15 @@
+if __name__ == "__main__":
+    if not __package__:
+        import sys
+        from pathlib import Path as _Path
+
+        sys.path[0] = str(_Path(__file__).resolve().parents[2])
+    from dev_tools.testing.task_debug import run_step
+
+    run_step("tasks.knights.knights", "Knights",
+             "进入骑士团主页，不执行签到、捐赠或战斗。")
+    raise SystemExit(0)
+
 from module.base.timer import Timer
 from module.logger import logger
 from tasks.base.page import page_knights
@@ -182,3 +194,8 @@ class Knights(
             self.config.task_delay(server_update=True)
         self._schedule_world_boss_wait()
         return success
+
+
+def debug_step(config, device):
+    task = Knights(config, device=device)
+    task._enter_knights()

@@ -1,3 +1,15 @@
+if __name__ == "__main__":
+    if not __package__:
+        import sys
+        from pathlib import Path as _Path
+
+        sys.path[0] = str(_Path(__file__).resolve().parents[2])
+    from dev_tools.testing.task_debug import run_step
+
+    run_step("tasks.store.current", "Store",
+             "进入普通商店的免费商品页，不购买或领取。")
+    raise SystemExit(0)
+
 from datetime import datetime
 from pathlib import Path
 from typing import Literal
@@ -1228,3 +1240,11 @@ class CurrentStore(FriendshipGiftMixin, UI):
         self.ui_goto(page_main, skip_first_screenshot=True)
         self.config.task_delay(server_update=True)
         return True
+
+
+def debug_step(config, device):
+    task = CurrentStore(config, device=device)
+    task._load_sub_store_entry_search()
+    task.ui_goto(page_store, skip_first_screenshot=True)
+    if not task._enter_free_store():
+        raise SystemExit("未能进入免费商品页")

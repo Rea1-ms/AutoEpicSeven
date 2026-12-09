@@ -1,10 +1,16 @@
-"""From the project root, run this file with an instance name to inspect one frame."""
+"""Run this file with an instance name to exercise the game's arena entry flow."""
 
-if __name__ == "__main__" and not __package__:
-    import sys
-    from pathlib import Path
+if __name__ == "__main__":
+    if not __package__:
+        import sys
+        from pathlib import Path as _Path
 
-    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+        sys.path[0] = str(_Path(__file__).resolve().parents[2])
+    from dev_tools.testing.task_debug import run_step
+
+    run_step("tasks.arena.npc_combat", "Arena",
+             "从当前画面实际进入竞技场。途中可能按配置领取周奖励，进入后停止，不发起挑战。")
+    raise SystemExit(0)
 
 from module.base.timer import Timer
 from module.execution_progress import report_task_progress
@@ -672,27 +678,14 @@ class ArenaNpcCombatMixin:
         return True
 
 
-if __name__ == "__main__":
-    import argparse
-
-    from module.config.config import AzurLaneConfig
-    from module.config.utils import alas_instance
-    from module.device.device import Device
-
-    parser = argparse.ArgumentParser(description="截取当前游戏画面一次，检查竞技场状态。")
-    parser.add_argument("config", help="网页中已有的实例名称")
-    args = parser.parse_args()
-    if args.config not in alas_instance(include_default=False):
-        parser.error("找不到该配置实例，请使用网页中的实例名称")
-
-    config = AzurLaneConfig(args.config, task="Arena")
-    device = Device(config=config)
-    # Device initialization selects the server before the page graph is imported.
+def debug_step(config, device):
     from tasks.arena.arena import Arena
 
     arena = Arena(config=config, device=device)
-    device.screenshot()
-    print("游戏大厅:", arena.is_in_main())
-    print("竞技场主页:", arena._is_arena_combat_home_ready())
-    print("挑战按钮可用:", arena._is_challenge_ready())
-    print("战斗准备页:", arena._is_battle_prepare_page())
+    result = arena.arena_goto(skip_first_screenshot=True)
+    if result == "entered":
+        logger.info("已进入普通竞技场")
+    elif result == "settling_npc":
+        logger.info("已进入结算期的人机竞技场")
+    else:
+        raise SystemExit(f"未能进入竞技场：{result}")

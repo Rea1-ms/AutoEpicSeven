@@ -1,5 +1,17 @@
 """Farm complete dimensional explorations, using one screenshot-driven loop."""
 
+if __name__ == "__main__":
+    if not __package__:
+        import sys
+        from pathlib import Path as _Path
+
+        sys.path[0] = str(_Path(__file__).resolve().parents[2])
+    from dev_tools.testing.task_debug import run_step
+
+    run_step("tasks.dimensional_exploration.dimensional_exploration", "DimensionalExploration",
+             "在国际服简中次元探查画面读取当前探索状态，不点击或开新局。")
+    raise SystemExit(0)
+
 from pathlib import Path
 from dataclasses import replace
 
@@ -717,3 +729,13 @@ class DimensionalExploration(StartingStrategyMixin, RestMixin, EventHealthMixin,
             logger.info(f"Exploration settlement: starlight +{starlight}, batch total {self.progress.starlight_total}, "
                         f"completed {self.progress.completed}/{self.target} runs.")
         return self.click_action(SETTLEMENT_CLOSE)
+
+
+def debug_step(config, device):
+    if not server.is_oversea_server(config.Emulator_PackageName) or server.lang != "global_cn":
+        raise SystemExit("次元探查仅支持国际服简中")
+    task = DimensionalExploration(config, device=device)
+    state = task.resolve_state(ExplorationVision(device.image, hero_name_ocr=task._hero_name_ocr))
+    if state == "unknown":
+        raise SystemExit("未识别到次元探查画面")
+    print("探索状态", state)

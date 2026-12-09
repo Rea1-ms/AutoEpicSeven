@@ -13,6 +13,18 @@ Epic Seven 召唤模块
     十连结果:
         等待自动传送结束 -> 保存最终整页 -> OCR 未传送卡位 -> 点击继续或返回
 """
+if __name__ == "__main__":
+    if not __package__:
+        import sys
+        from pathlib import Path as _Path
+
+        sys.path[0] = str(_Path(__file__).resolve().parents[2])
+    from dev_tools.testing.task_debug import run_step
+
+    run_step("tasks.gacha.gacha", "Gacha",
+             "进入召唤页，不召唤。")
+    raise SystemExit(0)
+
 from module.base.timer import Timer
 from module.exception import GameStuckError
 from module.execution_progress import report_task_progress
@@ -340,3 +352,8 @@ class Gacha(SummonResultRecorder, UI):
             self.config.task_call("MissionReward", force_call=False)
         self.config.task_delay(server_update=True)
         return True
+
+
+def debug_step(config, device):
+    task = Gacha(config, device=device)
+    task._enter_gacha()

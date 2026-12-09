@@ -1,5 +1,17 @@
 """Manually started tool for the steel workshop substat selection screen."""
 
+if __name__ == "__main__":
+    if not __package__:
+        import sys
+        from pathlib import Path as _Path
+
+        sys.path[0] = str(_Path(__file__).resolve().parents[2])
+    from dev_tools.testing.task_debug import run_step
+
+    run_step("tasks.equipment_reroll.equipment_reroll", "EquipmentReroll",
+             "在装备洗练页读取当前点数，不刷新、锁定或替换。")
+    raise SystemExit(0)
+
 import re
 from dataclasses import dataclass
 from time import monotonic
@@ -641,3 +653,12 @@ class EquipmentReroll(PopupHandler):
         reason = self.execute(policy, budget, lock_receipt=receipt)
         logger.info(f"EquipmentReroll: finished: {reason}, refreshes {budget.refreshes}, points spent {budget.spent}")
         return True
+
+
+def debug_step(config, device):
+    if config.Emulator_GameLanguage not in ("cn", "auto", "", None):
+        raise SystemExit("装备洗练仅支持简体中文")
+    task = EquipmentReroll(config, device=device)
+    if not task._is_ready():
+        raise SystemExit("请先打开装备洗练页并关闭弹窗")
+    print("洗练点数", task._read_points(fresh=True))

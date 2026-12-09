@@ -14475,7 +14475,9 @@
           "category": "截图识别",
           "requires_device": false,
           "has_automatic_assertion": true,
-          "fixtures": ["huche-20261119-rotating-sold-out"],
+          "fixtures": [
+            "huche-20261119-rotating-sold-out"
+          ],
           "status": "已纳入",
           "capture_server": "global_cn",
           "reason": "实图验证移到常驻商品后方的轮换奖牌确实售罄，只有零库存不确认",
@@ -14486,7 +14488,10 @@
           "category": "截图识别",
           "requires_device": false,
           "has_automatic_assertion": true,
-          "fixtures": ["huche-20261119-regular", "huche-20261119-partial"],
+          "fixtures": [
+            "huche-20261119-regular",
+            "huche-20261119-partial"
+          ],
           "status": "已纳入",
           "capture_server": "global_cn",
           "reason": "使用实图验证同一商品列表前后位移、静止和常驻候选",
@@ -21849,6 +21854,24 @@
           "fixtures": [],
           "status": "新增",
           "reason": ""
+        },
+        {
+          "id": "tests.core.test_task_entries.SharedEntryTests.test_manual_files_run_only_the_requested_step",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "用模拟配置及设备逐个启动单文件入口，核对各任务仅执行指定步骤。"
+        },
+        {
+          "id": "tests.core.test_task_entries.SharedEntryTests.test_manual_shop_debug_rejects_wrong_screen_and_unreadable_values",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "商店调试遇到错误页面或无法读取的余额时停止，不发起交易。"
         },
         {
           "id": "tests.core.test_task_entries.SharedEntryTests.test_fixed_task_entries_preserve_constructor_arguments",
