@@ -16,6 +16,7 @@ jobs:
           persist-credentials: false
 
       - name: 在 Windows 构建机打包
+        id: build
         shell: sh
         run: |
           set -eu
@@ -33,12 +34,18 @@ jobs:
           ssh -T windows-build pnpm --dir "$job/webapp" run test:preload
           ssh -T windows-build pnpm --dir "$job/webapp" run compile
           ssh -T windows-build pwsh.exe -NoProfile -NonInteractive -File "$job/deploy/package_windows.ps1" -OutputDirectory "$job/artifacts"
-          mkdir -p forgejo-artifacts
-          scp "windows-build:$job/artifacts/AutoEpicSeven-Windows-x64.zip" forgejo-artifacts/
+          printf 'directory=%s\n' "$job" >> "$GITHUB_OUTPUT"
 
-      - name: 上传 Windows 桌面包
-        uses: https://data.forgejo.org/forgejo/upload-artifact@v3
-        with:
-          name: AutoEpicSeven-Windows-x64
-          path: forgejo-artifacts/AutoEpicSeven-Windows-x64.zip
-          if-no-files-found: error
+      - name: 上传到 GitHub 发行草稿
+        if: startsWith(forgejo.ref, 'refs/tags/v')
+        shell: sh
+        env:
+          RELEASE_REF: ${{ forgejo.ref }}
+          BUILD_DIR: ${{ steps.build.outputs.directory }}
+          GH_TOKEN: ${{ secrets.AUTOEPICSEVEN_GITHUB_RELEASE_TOKEN }}
+        run: |
+          set -eu
+          tag=${RELEASE_REF#refs/tags/}
+          case "$tag" in *[!a-zA-Z0-9._-]*) echo '版本标签含不支持的字符' >&2; exit 1 ;; esac
+          commit=$(git rev-parse 'HEAD^{commit}')
+          printf '%s\n' "${GH_TOKEN:-}" | ssh -T windows-build pwsh.exe -NoProfile -NonInteractive -File "$BUILD_DIR/deploy/upload_github_draft.ps1" -Tag "$tag" -Commit "$commit"

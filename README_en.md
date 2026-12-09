@@ -23,7 +23,7 @@ Epic Seven automation script, based on the second-generation Alas framework and 
 
 ## Installation
 
-For the portable Windows x64 app, download the artifact from a successful build on your self-hosted Forgejo instance. See the [desktop guide](webapp/README.md) for download, startup, and build instructions.
+Download the portable Windows x64 app from a [published GitHub release](https://github.com/Rea1-ms/AutoEpicSeven/releases). See the [desktop guide](webapp/README.md) for download, startup, and build instructions.
 
 Install `uv`, then run these commands from the project root to install the runtime dependencies and start the local web interface.
 

@@ -23,7 +23,7 @@ Script de automatización para Epic Seven, basado en la segunda generación del 
 
 ## Instalación
 
-Para usar la aplicación portátil de Windows de 64 bits, descarga el paquete de una compilación completada con éxito en tu propia instancia de Forgejo. Consulta la [guía de escritorio](webapp/README.md) para descargar, iniciar o compilar la aplicación.
+Descarga la aplicación portátil para Windows de 64 bits desde las [versiones publicadas en GitHub](https://github.com/Rea1-ms/AutoEpicSeven/releases). Consulta la [guía de escritorio](webapp/README.md) para descargar, iniciar o compilar la aplicación.
 
 Instala `uv` y ejecuta estos comandos desde la carpeta raíz del proyecto para instalar las dependencias e iniciar la interfaz web local.
 
