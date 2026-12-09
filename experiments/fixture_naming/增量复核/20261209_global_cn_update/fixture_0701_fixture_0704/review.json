@@ -1,0 +1,33 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "session": "01a25a79-6ebb-7511-a987-8df804f39483",
+  "images": {
+    "fixture_0701": "7b2618fb44372db2ca33cc4d6869ad9d3cde87b0fb0993067fb01d56790968fd",
+    "fixture_0702": "ab09ae0ef99a4633fa3fe0c2d4eb927326286e389cab7c8a40eaac21de478b55",
+    "fixture_0703": "08e897aef0b5fe776f8d56197b00e44dac3f149560b5fdd6954892af49df1c37",
+    "fixture_0704": "8b49923a5c41b04ad23498b6fe05c12790890cd7f9cdbd52b8fb6b51bbc4511c"
+  },
+  "observation_sha256": "5855a4cbdf418a774440b083be0152ef85ca06dc6575fa132f328576aebc0b6f",
+  "rows": [
+    {
+      "id": "fixture_0701",
+      "draft_check": "pass",
+      "evidence": "“行动力不足”弹窗中，左侧是1换80、持有116，右侧是30换60、持有2497，右侧有黄框。“取消”和“购买”均可见，无法确认是否已购买。"
+    },
+    {
+      "id": "fixture_0702",
+      "draft_check": "pass",
+      "evidence": "第5阶段第18层备战页底部显示“购买成功！”，上方提示显示“入场券”“行动力”和80。顶部行动力为86/360，“战斗开始”显示25/86，未显示扣除的货币。"
+    },
+    {
+      "id": "fixture_0703",
+      "draft_check": "pass",
+      "evidence": "第18层备战页没有购买提示。四名队员均标为60级，两名敌人均标为57级。双方战斗力分别为920,338和903,000，“战斗开始”显示25/86。"
+    },
+    {
+      "id": "fixture_0704",
+      "draft_check": "pass",
+      "evidence": "中部和右侧大面积为黑色，左侧仍可辨“准备战斗”“欧多马顿塔1队”和“管理队伍”。顶部显示1:45和三角警示图标，底部可见三个导航键，无法判断是否已进入战斗。"
+    }
+  ]
+}

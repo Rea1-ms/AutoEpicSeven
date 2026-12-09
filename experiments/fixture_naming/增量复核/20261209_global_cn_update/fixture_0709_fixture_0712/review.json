@@ -1,0 +1,33 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "session": "01a25a79-a52a-78b1-b613-904b67aeb48a",
+  "images": {
+    "fixture_0709": "efba8dd11ab39df04eacc207558ac3b5e669e305b8360c2aa6cf8d7cc441f455",
+    "fixture_0710": "43bfac42461dcbc83676e9089f70ffa2dc4c57cab831fcd7c61d06ec1eabc0a3",
+    "fixture_0711": "e398c757e70434b5f4b295e6774e2f0c19330b2bb2fdac8579f90903555afec9",
+    "fixture_0712": "3a778f69c570f2cf8a01dc096542702fc8dd4e1ef37e8d0a87f35881ed6d6c6e"
+  },
+  "observation_sha256": "70a992235edf8f35bad447f23451d5fa64d0859ed435a2b2e3c3c5f1e2f2b9d6",
+  "rows": [
+    {
+      "id": "fixture_0709",
+      "draft_check": "pass",
+      "evidence": "“赛季信息”弹窗的正文、两张英雄头像和“点击关闭”均与草稿一致。背景可见第5阶段、第1层，顶部四项资源数字也吻合。"
+    },
+    {
+      "id": "fixture_0710",
+      "draft_check": "revise",
+      "evidence": "草稿把“艾莲西雅”写成了“艾莲西亚雅”，多了一个“亚”。左上标题应照图写为“名助手艾莲西雅的事件手册”。总进度18/18及五条可见成就的进度、对勾均吻合。"
+    },
+    {
+      "id": "fixture_0711",
+      "draft_check": "pass",
+      "evidence": "主界面中央可见带红色光环的暗色球体。右下“流浪商店”旁有橙色新内容标记和优惠券横幅，铃铛与信封角标分别为10和3。画面未显示已进入商店或使用兑换码。"
+    },
+    {
+      "id": "fixture_0712",
+      "draft_check": "pass",
+      "evidence": "“流浪商店”的开放时段和剩余4小时26分钟与草稿一致。四种具名商品的折扣、价格及购买按钮数字均吻合。顶部商品行被截断，画面未显示购买结果。"
+    }
+  ]
+}

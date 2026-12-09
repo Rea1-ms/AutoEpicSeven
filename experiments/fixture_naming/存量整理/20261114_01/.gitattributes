@@ -1,4 +1,6 @@
 # These historical records are referenced by the digest of their original bytes.
+batches/batch_06/reviews/fixture_0287_independent_20261127_a.md text eol=lf
+batches/batch_06/reviews/fixture_0287_new_independent_revision_review_20261127.md text eol=lf
 batches/batch_06/reviews/fixture_0284_cross_wave_observation.json -text -eol
 batches/batch_06/reviews/fixture_0284_cross_wave_revision_review.json -text -eol
 batches/batch_06/reviews/fixture_0290_cross_issue_observation.json -text -eol

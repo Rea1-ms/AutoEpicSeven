@@ -1,0 +1,33 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "session": "01a25a78-7fd3-79c1-a1c3-c374fa87f270",
+  "images": {
+    "fixture_0681": "93313857903ad928c0afe4c371b85cc70976d81b55fa134fb5e6a9cf409ba245",
+    "fixture_0682": "770b23e900b04b3121afd75a23abf4aa721d6a5927e6f656c0512f4e78544c18",
+    "fixture_0683": "324f2c59b9d6b335ddc7088e32b126dfb12241572112bebd97f37d69433815b4",
+    "fixture_0684": "0a4f930758e0eba4796c52869455e192cfed4cb9155aa63eaca8946b5e766596"
+  },
+  "observation_sha256": "3a99fb9ae4ae1e95b4563386f5a6b80c87bf51397d0975f539b9b4918b4ae6ea",
+  "rows": [
+    {
+      "id": "fixture_0681",
+      "draft_check": "pass",
+      "evidence": "第4层有金框并标为“可进行”，右侧显示第5阶段、生命之叶8和“选择队伍”。第1层状态文字被下缘截断。"
+    },
+    {
+      "id": "fixture_0682",
+      "draft_check": "pass",
+      "evidence": "第4层准备战斗页有四名60级角色，“套用装置效果”清晰可读。双方战斗力为550,039和405,000，“战斗开始”显示15/358，无法判断是否已点击。"
+    },
+    {
+      "id": "fixture_0683",
+      "draft_check": "pass",
+      "evidence": "第4层准备战斗页底部的“套用装置效果”呈半透明，仍可辨认。两名敌人均标为20级，下方有5枚强化装置图标。单帧无法判断提示正在淡入还是淡出。"
+    },
+    {
+      "id": "fixture_0684",
+      "draft_check": "pass",
+      "evidence": "左上显示“雅咪德”和“希望之手”，中央可见青白色光球与蓝紫色光晕。生命值为12686/12686，底部显示“灵魂不足 38点”。画面未标明层数或战斗结果。"
+    }
+  ]
+}

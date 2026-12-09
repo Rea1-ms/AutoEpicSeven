@@ -1,0 +1,33 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "session": "01a25a78-9e5f-7051-b17c-dc1a68df2ed9",
+  "images": {
+    "fixture_0697": "3f08ca2e89183ea5e0eeef852060aaaff6a319541d11abb2b211a17ccbfc1788",
+    "fixture_0698": "90c063ea06cba63ebb43bb32ecf3e93596bd52b7da2793c0ca004d388fec1846",
+    "fixture_0699": "d351feb3ff76d923d9aa44902abce534be581b01155a623bc5e0bf9c8d48edac",
+    "fixture_0700": "84cfd3f370283facede54f286d62df7aca93fac168cdb7b8f46100c05f6efc09"
+  },
+  "observation_sha256": "a8235870c1da07995413d26bc392429c8439a4d196bbc51e0c0f117ac20b2081",
+  "rows": [
+    {
+      "id": "fixture_0697",
+      "draft_check": "pass",
+      "evidence": "左侧盗贼装置高亮，“决定装置”按钮呈亮绿色。三张卡的说明分别写有使用2次基本技能、伤害量与暴击率提升40%、速攻值提升10%。右下为20/55，未显示确认结果。"
+    },
+    {
+      "id": "fixture_0698",
+      "draft_check": "pass",
+      "evidence": "三张卡均标“共用”，未见单卡选中高亮，“决定装置”按钮较暗。左卡标有1个/2个特殊钉及所受伤害量提升30%，中、右卡分别写有70%的发动几率和70%的效果命中提升。右下为20/69。"
+    },
+    {
+      "id": "fixture_0699",
+      "draft_check": "pass",
+      "evidence": "准备战斗页显示第5阶段第18层，四名队员均为60级，两个敌人头像均标57级。双方战斗力为920,338和903,000，右侧有五个强化装置图标及一个红色奖励图标，“战斗开始”按钮显示25/6。"
+    },
+    {
+      "id": "fixture_0700",
+      "draft_check": "pass",
+      "evidence": "“行动力不足”弹窗左侧有亮黄色边框，显示1片绿叶换80点行动力，持有116。右侧为30颗蓝色晶石换60点，持有2497。“取消”和“购买”均可见，未显示成交或扣款。"
+    }
+  ]
+}

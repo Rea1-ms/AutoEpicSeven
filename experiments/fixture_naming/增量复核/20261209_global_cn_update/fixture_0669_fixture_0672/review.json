@@ -1,0 +1,33 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "session": "01a25a78-69fd-74b2-a6e8-956956c50a43",
+  "images": {
+    "fixture_0669": "875bef24f9f5754534b3054e8951a95a56e87cddac2021af1538a2d68875c571",
+    "fixture_0670": "ce97db856e8aefb36921f3e7d6ffb5ccaab74aa4ec1225e287522f0a8f61da7b",
+    "fixture_0671": "f19ffc1810c26d5933602e4a1b2041ec39016b588f5fe1e698491969563a2bed",
+    "fixture_0672": "a0b668854f3c0359fd2f00419e1cf050c13e941613f380a07c9b2df8271a4fdf"
+  },
+  "observation_sha256": "9eb000f8f1181a50fa3a27c398389c7aeaa56e46b082058309ecf26bb70d0ec7",
+  "rows": [
+    {
+      "id": "fixture_0669",
+      "draft_check": "pass",
+      "evidence": "左侧可见四个60级标记及“速攻值提升”“技能伤害无效”，右侧五只怪物均标为15级。左下显示“雅咪德”和12686/12686，画面未显示行动结果。"
+    },
+    {
+      "id": "fixture_0670",
+      "draft_check": "pass",
+      "evidence": "三张共用装置卡均无选中高亮，“决定装置”按钮较暗。卡面数值与草稿一致，右卡等级为1/2，特殊钉持续2回合。"
+    },
+    {
+      "id": "fixture_0671",
+      "draft_check": "pass",
+      "evidence": "中央“职业强化装置”图标外有蓝圈，两侧卡片变暗，“决定装置”按钮亮绿。画面可确认中央卡已选中，无法判断是否已按下按钮。"
+    },
+    {
+      "id": "fixture_0672",
+      "draft_check": "pass",
+      "evidence": "中央显示第1层通关，占领奖励数量为21。左侧头像数字依次为9、2、15、15，右下“下一层”按钮显示15/172，未显示已进入下一层。"
+    }
+  ]
+}

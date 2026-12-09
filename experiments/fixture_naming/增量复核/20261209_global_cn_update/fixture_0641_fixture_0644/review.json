@@ -1,0 +1,33 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "session": "01a25a77-6d50-7341-9957-70e2c3188589",
+  "images": {
+    "fixture_0641": "0ecdd854e86fdcbf867c5ae23983efb9915816d7afedcf1b8f4a551668892a49",
+    "fixture_0642": "fda897de7276ae44cd2d4e2ecc68fc0ccac080072218c4afc7a669ff438e53b7",
+    "fixture_0643": "5b0657a46e9f61d8f5a66669cb4be7ba13e0be8356c033757296b1d6015e15a7",
+    "fixture_0644": "a22a57c7231b5af8d472af64ed66d8476da2b31cadc795ae115923e3a9466e31"
+  },
+  "observation_sha256": "f3b37dfe00d4e1ff846efbb1edf0637eed961e38186a40d37bb410a795a043c2",
+  "rows": [
+    {
+      "id": "fixture_0641",
+      "draft_check": "pass",
+      "evidence": "弹窗标题为「赛季信息」，说明文字与草稿一致。「英雄」栏左侧是红发头像，右侧是灰发头像。底部显示「点击关闭」，弹窗仍在画面中。"
+    },
+    {
+      "id": "fixture_0642",
+      "draft_check": "pass",
+      "evidence": "第3阶段高亮，标为「可进行」，建议战斗力为430,000。装置图标上排5个、下排4个，其中5个绿边图标图案相同。右下显示「入场」。"
+    },
+    {
+      "id": "fixture_0643",
+      "draft_check": "pass",
+      "evidence": "第2阶段高亮，带绿色对勾并标为「征服」，建议战斗力为320,000。装置图标有2个，右侧人偶双眼呈叉形。右下显示「入场」。"
+    },
+    {
+      "id": "fixture_0644",
+      "draft_check": "pass",
+      "evidence": "第1阶段高亮，带绿色对勾并标为「征服」，建议战斗力为130,000。可见1个金褐色装置图标、2个奖励图标和「入场」按钮。"
+    }
+  ]
+}
