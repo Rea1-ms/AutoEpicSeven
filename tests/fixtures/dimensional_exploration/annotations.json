@@ -181,18 +181,18 @@
     "sha256": "1c3caee40c27c4f0f2a2767a4e7e449b3bd45d95da5b89d272106c93825444b9",
     "description_zh": "彗星神殿外围区域的卡片选择页，沉重包袱卡片以金色边框高亮。",
     "visible_facts": [
-      "页标题显示彗星神殿·外围区域。",
-      "可见雇佣契约、痛苦机械装置、沉重包袱和基础锻炼铁锤卡片。",
-      "沉重包袱卡片金色高亮，文字显示战斗胜利时探查货币获得量提升20%。",
-      "右下显示选择按钮。"
+      "左上标题为“彗星神殿：外围区域”。",
+      "可见“雇佣契约”“痛苦机械装置”“沉重包袱”和“基础锻炼铁锤”四张完整卡片。",
+      "“沉重包袱”卡片呈金色高亮，效果文字为“战斗胜利时，探查货币获得量提升20%。”",
+      "右下显示“选择”按钮。"
     ],
     "uncertain": [
       "无法确认是否已经按下选择按钮。",
       "右侧未完整显示的卡片内容不确定。"
     ],
     "confidence": "0.97",
-    "review_status": "needs_revision",
-    "review_note": "原稿将左上标题“彗星神殿：外围区域”抄成了“彗星神殿·外围区域”，第三张“沉重包袱”的金色高亮及探查货币获得量提升20%的效果均与原稿一致。"
+    "review_status": "reviewed",
+    "review_note": "左上标题为“彗星神殿：外围区域”，中间是冒号。第三张“沉重包袱”带金色边框，效果文字为“战斗胜利时，探查货币获得量提升20%。”右下可见“选择”按钮。"
   },
   {
     "id": "fixture_0027",
@@ -570,7 +570,7 @@
     "sha256": "cbc291a348331b0b6855b07d8811ef60352687d8ea1faa4b82ce836f891e58c0",
     "description_zh": "彗星神殿深层区域的宝箱怪事件显示尝试安抚与径直离开两个选项。",
     "visible_facts": [
-      "页标题显示彗星神殿·深层区域。",
+      "左上标题为“彗星神殿：深层区域”。",
       "中央展示张开箱盖并伸出舌头的宝箱怪。",
       "描述文字称宝箱怪看起来已经没有攻击力气。",
       "底部左选项为尝试安抚宝箱怪，标注消耗1个战利品、获得1个随机战利品。",
@@ -582,8 +582,8 @@
       "无法确认随机战利品的具体内容。"
     ],
     "confidence": "0.99",
-    "review_status": "needs_revision",
-    "review_note": "草稿将左上角标题抄为“彗星神殿·深层区域”，原图显示“彗星神殿：深层区域”，中间是冒号。"
+    "review_status": "reviewed",
+    "review_note": "标题为“彗星神殿：深层区域”。宝箱怪张盖吐舌，左侧显示英雄6、战利品11。左项为“尝试安抚宝箱怪。”，注明消耗1个战利品、获得1个随机战利品。右项为“径直离开。”"
   },
   {
     "id": "fixture_0047",
@@ -630,7 +630,7 @@
     "sha256": "717fe8c8eb9669207977ef225b858a2bd4017cd727bf3e007958a32596846309",
     "description_zh": "彗星神殿深层区域的休整事件结果文字页，上方显示所有英雄生命值恢复20%。",
     "visible_facts": [
-      "左上标题为彗星神殿·深层区域。",
+      "左上标题为“彗星神殿：深层区域”。",
       "背景为蓝色森林与废墟。",
       "上方淡色文字为【所有英雄】生命值恢复20%。",
       "正文描述跟随精灵气息、伤口逐渐愈合、探查队休整。",
@@ -641,8 +641,8 @@
       "无法确认后续页面或继续操作的结果。"
     ],
     "confidence": "0.98",
-    "review_status": "needs_revision",
-    "review_note": "左上标题为“彗星神殿：深层区域”，草稿“彗星神殿·深层区域”将冒号误抄为间隔号。"
+    "review_status": "reviewed",
+    "review_note": "标题为“彗星神殿：深层区域”。上方淡字可辨“【所有英雄】生命值恢复20%”，正文写到伤口逐渐愈合、探查队充分休整，底部可见向下三角。"
   },
   {
     "id": "fixture_0050",
@@ -943,7 +943,7 @@
     "name": "dimensional_exploration_comet_temple_story_prayer_inscription_aftermath_01.png",
     "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261003-172757-001.png",
     "sha256": "77cdd9cbe03a08d609598ab65e3331a46cfe3d721f96c2dc14cfebe87b084d4d",
-    "description_zh": "彗星神殿深层区域的剧情结果画面，文字叙述诵读祈祷文字后感受到无名忏悔者的悔恨与决意，石塔上的微光变弱并继续赶路。",
+    "description_zh": "彗星神殿深层区域的剧情结果画面。正文写到低声诵读祈祷文字后，感受到了无名忏悔者留下的悔恨与决意。石塔上刻着的祈祷文字失去了微弱的光芒，探查队继续赶路。",
     "visible_facts": [
       "顶部标题为“彗星神殿：深层区域”",
       "中央显示叠放的石块和石塔",
@@ -957,8 +957,8 @@
       "无法确认继续赶路后的下一处地图节点"
     ],
     "confidence": "0.99",
-    "review_status": "needs_revision",
-    "review_note": "草稿写“石塔上的微光变弱并继续赶路”，画面原文明确写的是祈祷文字“失去微弱的光芒”，继续赶路的是探查队。"
+    "review_status": "reviewed",
+    "review_note": "中央可见石块叠成的石塔，左侧显示英雄5、战利品11。正文明确写着“石塔上刻着的祈祷文字失去微弱的光芒”，随后是“探查队将无名忏悔者的愿望留在身后，继续赶路”。"
   },
   {
     "id": "fixture_0065",
@@ -1163,10 +1163,10 @@
   },
   {
     "id": "fixture_0074",
-    "name": "dimensional_exploration_comet_temple_story_fire_rest_healing_displayed_02.png",
+    "name": "dimensional_exploration_comet_temple_story_fire_rest_next_passage_01.png",
     "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261004-140210-503.png",
     "sha256": "7fc40a46b29c644a6c2c6d2a88f6a885690dc1e10203d0ab3cacda7299a8a927",
-    "description_zh": "彗星神殿中心区域的剧情结果画面，文字叙述火光包裹全身、抚慰伤口并继续前往下一条通道。",
+    "description_zh": "彗星神殿中心区域的剧情结果画面。正文写到火光的温暖包裹全身，抚慰了伤口。探查队休整后将火焰留在身后，前往下一条通道。",
     "visible_facts": [
       "顶部标题为“彗星神殿：中心区域”",
       "中央显示岩壁间的橙色火光",
@@ -1176,15 +1176,16 @@
     ],
     "uncertain": [
       "无法仅凭此帧确认此前选择的具体选项",
-      "无法确认下一条通道的具体位置或内容"
+      "无法确认下一条通道的具体位置或内容",
+      "无法仅凭此帧确认英雄生命值是否恢复及恢复比例"
     ],
     "confidence": "0.99",
-    "review_status": "needs_revision",
-    "review_note": "文件名中的 healing_displayed（已显示恢复提示）与本帧不符，只有第一张图在火焰上方显示“【所有英雄】生命值恢复15%”。"
+    "review_status": "reviewed",
+    "review_note": "标题为“彗星神殿：中心区域”，左侧显示英雄6、战利品5。岩壁间可见橙色火焰，正文写到火光抚慰伤口，探查队休整后前往下一条通道。本帧未显示生命值恢复比例。"
   },
   {
     "id": "fixture_0075",
-    "name": "dimensional_exploration_network_dialog_reconnect_prompt_01.png",
+    "name": "dimensional_exploration_network_dialog_reconnect_prompt_red_digit_one_01.png",
     "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261004-140222-304.png",
     "sha256": "272b98bd0245a13bbbf842253f499cb2163e04329fc9b32dec75c616d86d972c",
     "description_zh": "画面中央显示网络连接异常提示框，提示“请重新连接”，下方有红色数字1。",
@@ -1198,8 +1199,8 @@
       "无法确认红色数字代表倒计时还是其他状态"
     ],
     "confidence": "0.99",
-    "review_status": "needs_revision",
-    "review_note": "文件名中的 reconnect_prompt（重新连接提示）适用于两张弹窗图，未体现本帧提示下方的红色数字“1”，而下一帧同一弹窗显示“点击重试”。"
+    "review_status": "reviewed",
+    "review_note": "中央显示“网络连接异常，请重新连接。”，正下方是红色数字“1”。画面未说明数字的含义。"
   },
   {
     "id": "fixture_0076",
@@ -1609,7 +1610,7 @@
   },
   {
     "id": "fixture_0095",
-    "name": "comet_temple_story_result_old_woman_continue_01.png",
+    "name": "comet_temple_story_clear_collapsed_wall_and_collect_ancient_item_01.png",
     "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261004-213403-036.png",
     "sha256": "cdd0f3bbcd614c064d1968ed4d3efaed01c3b278d6ef91c44873ddf83398c1b8",
     "description_zh": "彗星神殿：中心区域的无选项剧情结果待继续界面。画面中央为破损石柱废墟背景中戴兜帽、流泪并怀抱婴儿的老妇人插画，下方文本叙述探查队与老妇人一起清理倒塌的墙壁并收起残骸中显露的古老物品，底部正中显示向下小三角形继续提示符。",
@@ -1628,15 +1629,15 @@
       "无法确认老妇人的后续剧情及点击继续后的下一界面内容"
     ],
     "confidence": "medium",
-    "review_status": "needs_revision",
-    "review_note": "原名“story_result_old_woman_continue”（老妇人剧情结果待继续）也适用于下一帧，本帧独有的文字写明探查队与老妇人清理倒塌的墙壁并收起古老物品，草稿正文已准确记录。"
+    "review_status": "reviewed",
+    "review_note": "正文明确写着探查队与老妇人“一起清理倒塌的墙壁”，并将残骸间显露的古老物品收了起来。底部可见向下小三角，没有分支选项。"
   },
   {
     "id": "fixture_0096",
-    "name": "comet_temple_central_area_old_woman_story_01.png",
+    "name": "comet_temple_central_area_party_leaves_old_woman_behind_01.png",
     "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261004-213406-273.png",
     "sha256": "68f043d3c25639de580f97209ebd2f168c9e62600cac87f9d8a058f5f2b30634",
-    "description_zh": "彗星神殿中心区域显示老妇人怀抱襁褓的剧情。",
+    "description_zh": "彗星神殿中心区域的剧情文字写道，老妇人抱紧襁褓，默默低下头。探查队将她留在清理后的空地上，继续前行。",
     "visible_facts": [
       "标题为“彗星神殿：中心区域”。",
       "画面中央是一名怀抱襁褓的老妇人。",
@@ -1647,8 +1648,8 @@
       "后续画面和可操作选项。"
     ],
     "confidence": "0.88",
-    "review_status": "needs_revision",
-    "review_note": "原名“old_woman_story”（老妇人剧情）也适用于前一帧，本帧独有的文字写明老妇人抱紧襁褓低下头，探查队将她留在身后并继续前行，草稿正文已记录这一情节。"
+    "review_status": "reviewed",
+    "review_note": "正文写明老妇人将襁褓紧紧抱在怀中，默默低下了头。她仍留在清理后的空地上，探查队继续前行。左侧英雄和战利品均为4。"
   },
   {
     "id": "fixture_0097",
@@ -1990,10 +1991,10 @@
   },
   {
     "id": "fixture_0115",
-    "name": "comet_temple_deep_area_map_two_question_nodes_visible_01.png",
+    "name": "comet_temple_deep_area_map_four_question_nodes_two_marked_01.png",
     "image": "tests/fixtures/dimensional_exploration/events/sample-20261004-163946-6284416c-after-02-map.png",
     "sha256": "e66da653fbd3ac4c69280940d05fe1d834e9841ab33ec8d1427af7b6996d9c47",
-    "description_zh": "彗星神殿深层区域地图显示路线，右侧两个问号节点亮起并带向下三角标记。",
+    "description_zh": "彗星神殿深层区域地图上可见四个问号节点。右侧上下排列的两个问号节点上方各有一个向下三角标记。",
     "visible_facts": [
       "左上角标题为“彗星神殿：深层区域”。",
       "地图左侧火焰图标与其右上方问号图标亮起，两者之间有点状路线。",
@@ -2007,8 +2008,8 @@
       "节点此前是否已被选择或完成。"
     ],
     "confidence": "0.9",
-    "review_status": "needs_revision",
-    "review_note": "文件名中的“two_question_nodes_visible（两个可见问号节点）”与画面不符，地图共有四个可见问号节点，只有右侧上下排列的两个带向下三角标记，草稿描述对此记录正确。"
+    "review_status": "reviewed",
+    "review_note": "地图左侧一列有一亮一暗两个问号节点，右侧一列有两个亮起的问号节点，共四个。只有右侧两个节点上方各有一个向下三角。"
   },
   {
     "id": "fixture_0116",
@@ -2281,13 +2282,14 @@
   },
   {
     "id": "fixture_0130",
-    "name": "comet_temple_deep_area_ancient_pillars_corridor_story_01.png",
+    "name": "comet_temple_deep_area_dimmed_corridor_purple_line_01.png",
     "image": "tests/fixtures/dimensional_exploration/events/sample-20261004-181002-d240f890-after-02-reward.png",
     "sha256": "3edb5a59fabe984181c144f145ceba13bc7d024efdb9cbdac01975966f3c84f1",
-    "description_zh": "彗星神殿深层区域显示古老柱子排列的回廊剧情。",
+    "description_zh": "彗星神殿深层区域的石柱回廊整体暗下，画面中央可见一道淡紫色横光，底部显示“点击关闭”。",
     "visible_facts": [
       "左上角标题为“彗星神殿：深层区域”。",
-      "画面中排列着雕刻古老图案的柱子，右侧光线照入回廊。",
+      "回廊中排列着带雕刻图案的石柱，右上方有光线斜照进来。",
+      "整幅回廊及其下方的叙述文字均呈暗色，中央有一道淡紫色横光。",
       "文字描述灰尘弥漫的回廊、柱子后方隐约显露的宽阔空间，以及回廊尽头透入的光线。",
       "左侧显示英雄4、战利品9；底部显示“点击关闭”。"
     ],
@@ -2295,8 +2297,8 @@
       "柱子后方空间的具体内容和后续画面。"
     ],
     "confidence": "0.91",
-    "review_status": "needs_revision",
-    "review_note": "草稿的“回廊剧情”只描述了背景，漏掉了整幅回廊变暗、中央仅见一道淡紫色横光的状态，底部“点击关闭”已在草稿中记明。"
+    "review_status": "reviewed",
+    "review_note": "石柱回廊和下方叙述文字均已暗下，画面中央有一道淡紫色横光。底部显示“点击关闭”，左侧为英雄4、战利品9。"
   },
   {
     "id": "fixture_0131",
@@ -2926,24 +2928,25 @@
   },
   {
     "id": "fixture_0162",
-    "name": "dimensional_exploration_event_warning_sign_narration_01.png",
+    "name": "dimensional_exploration_warning_sign_leave_result_01.png",
     "image": "tests/fixtures/dimensional_exploration/events/sample-20261006-221623-e095a172-after-01-event.png",
     "sha256": "93fea2e8b4a96aa39180b55a5004e86ec878d1830842664737746c5758f9f6f4",
-    "description_zh": "彗星神殿深层区域的警告标牌事件叙述界面，画面中央为带红色字迹的破旧木牌。",
+    "description_zh": "彗星神殿深层区域的警告标牌事件显示离开结果，正文写明探查队遵循警告，远离了告示牌。",
     "visible_facts": [
       "顶部标题显示“彗星神殿：深层区域”。",
-      "中央显示由木板组成的破旧警告标牌，木板上有红色字迹。",
-      "下方文字描述标牌字迹模糊且带有禁止标记。",
+      "中央显示由木板组成的破旧告示牌，木板上有红色字迹。",
+      "正文写明文字模糊难辨，禁止标记清晰可见。",
+      "正文末句为“探查队牢记这份警告的含义，远离了告示牌。”",
       "底部中央有向下的小三角形提示。",
-      "左上侧显示英雄5和战利品9。"
+      "左侧显示英雄5、战利品9。"
     ],
     "uncertain": [
       "警告标牌上的完整文字内容无法辨认。",
       "叙述文字所对应的后续交互状态无法从当前画面确定。"
     ],
     "confidence": "0.96",
-    "review_status": "needs_revision",
-    "review_note": "原稿的“警告标牌事件叙述界面”漏掉了离开分支的结果，画面正文明确写着“探查队牢记这份警告的含义，远离了告示牌”。"
+    "review_status": "reviewed",
+    "review_note": "木牌上有红色字迹。正文先写“遵循警告转身离开”，末句为“探查队牢记这份警告的含义，远离了告示牌。”左侧为英雄5、战利品9。"
   },
   {
     "id": "fixture_0163",
@@ -3316,7 +3319,7 @@
   },
   {
     "id": "fixture_0180",
-    "name": "comet_temple_central_area_map_rest_node_01.png",
+    "name": "comet_temple_central_area_map_rest_node_details_open_01.png",
     "image": "tests/fixtures/dimensional_exploration/map/MuMu-20260925-113935-872.png",
     "sha256": "171c7c1152b5e746c007602b15e43b554f4d976aff0a6fc2852c8cda88dc769c",
     "description_zh": "彗星神殿中心区域的地图界面，当前选中休整篝火节点并显示右侧休整说明与进入按钮。",
@@ -3334,21 +3337,21 @@
       "无法仅凭单帧确定该界面所属的完整玩法或系统名称。"
     ],
     "confidence": "high",
-    "review_status": "needs_revision",
-    "review_note": "文件名中的 rest_node（休整节点）漏写了详情展开状态：0177 与本图均显示中心区域的高亮篝火，但只有本图右侧显示“休整”说明和“进入”按钮。"
+    "review_status": "reviewed",
+    "review_note": "左侧篝火上方有向下箭头，右侧已展开“休整”详情，写有“可整顿队伍或进行英雄升阶。”，下方显示“进入”按钮。顶部计数依次为2、23、208、3/3、13/16，底部三项均为4。"
   },
   {
     "id": "fixture_0181",
     "name": "dimensional_exploration_comet_temple_center_area_map_chest_route_visible_01.png",
     "image": "tests/fixtures/dimensional_exploration/map/MuMu-20260926-125324-000.png",
     "sha256": "56b9149e569d29914ee9f178d1a5bc28d8d4321a68cadcb1ea0725201c1719d5",
-    "description_zh": "彗星神殿中心区域的地图界面，黄色虚线路径连接多个节点并通向上方宝箱节点。",
+    "description_zh": "彗星神殿中心区域的地图上，黄色点线从左侧问号经双剑连到天平。天平与右上方宝箱之间的点线以浅色为主，靠近天平处局部泛黄。",
     "visible_facts": [
       "顶部标题显示“彗星神殿：中心区域”。",
-      "地图上可见交叉剑、怪物、火焰、问号、天平和宝箱等节点。",
-      "中央交叉剑节点与天平节点带蓝色高亮，黄色虚线路径连接多个节点，并延伸至上方带箭头的宝箱节点。",
-      "左侧部分问号节点带蓝白高亮。",
-      "底部显示可见数字5、战利品6和英雄4。",
+      "地图上可见交叉剑、怪物头像、篝火、问号、天平和宝箱图标。",
+      "左侧一个问号、其右上方的双剑及双剑右侧的天平均有高亮，三者之间由黄色点线连接。",
+      "天平至右上方宝箱的点线主要呈浅色，靠近天平处局部泛黄。宝箱上方有向下箭头。",
+      "底部显示数字5、战利品6和英雄4。",
       "顶部资源栏显示4、26、36、4/4和13/18等计数。"
     ],
     "uncertain": [
@@ -3357,8 +3360,8 @@
       "无法确定顶部各图标计数的具体资源名称。"
     ],
     "confidence": "0.93",
-    "review_status": "needs_revision",
-    "review_note": "草稿称“黄色虚线路径连接多个节点并通向上方宝箱节点”，图中黄色点线从左侧问号经双剑连到天平，天平至右上方宝箱的一段主要为浅色点线，仅局部泛黄，文件名只说宝箱路线可见，可以保留。"
+    "review_status": "reviewed",
+    "review_note": "黄色点线从左侧问号经双剑连到天平。天平至右上宝箱的斜线以浅色点为主，靠近天平处可见黄光，宝箱上方有向下箭头。顶部计数依次为4、26、36、4/4、13/18，底部为5、战利品6、英雄4。"
   },
   {
     "id": "fixture_0182",
@@ -4383,15 +4386,16 @@
   },
   {
     "id": "fixture_0231",
-    "name": "comet_temple_deep_area_shop_discount_items_visible_01.png",
+    "name": "comet_temple_deep_area_shop_all_eight_items_priced_01.png",
     "image": "tests/fixtures/dimensional_exploration/shop/MuMu-20260925-231015-103.png",
     "sha256": "f584abd443454e727541f48f6f63fa7e24c3dc0f86f44fa032a9b11c0334ef52",
-    "description_zh": "彗星神殿深层区域的商店显示商品及价格，商品基本价格下降20%。",
+    "description_zh": "彗星神殿深层区域的商店中，八项商品均显示价格，左下角提示商品基本价格下降了20%。",
     "visible_facts": [
-      "标题显示彗星神殿：深层区域。",
-      "页面显示未来投资、精灵师招募券、神殿灯盏、发光石头、资金提取、恢复生命体征、亡者指南针和大祭司戒指。",
-      "提示显示商品基本价格下降了20%。",
-      "精灵师招募券价格为69，神殿灯盏为153，发光石头为108，恢复生命体征为45，亡者指南针为130，大祭司戒指为126。",
+      "标题显示“彗星神殿：深层区域”。",
+      "上排从左到右为未来投资、精灵师招募券、神殿灯盏、发光石头，蓝色货币标价依次为50、69、153、108。",
+      "下排左侧的资金提取在卡面中央显示蓝色货币图标和50，底部标价为另一种货币1。",
+      "下排其余三项为恢复生命体征、亡者指南针、大祭司戒指，蓝色货币标价依次为45、130、126。",
+      "提示显示“商品基本价格下降了20%。”",
       "顶部显示蓝色货币495、生命体征2/3及另一计数16/20；底部显示战利品10、英雄5。",
       "右下角显示离开按钮。"
     ],
@@ -4400,8 +4404,8 @@
       "画面未显示的商店项目。"
     ],
     "confidence": "0.92",
-    "review_status": "needs_revision",
-    "review_note": "原文件名中的 discount_items_visible（折扣商品可见）同样适用于后一张图，漏掉了本图八项均显示价格的状态，其中“未来投资”标价50、“恢复生命体征”标价45，后一张图的这两项均显示“购买完毕”。"
+    "review_status": "reviewed",
+    "review_note": "八张商品卡底部均有标价，上排依次为50、69、153、108，下排为1、45、130、126。“资金提取”卡面中央另有蓝色货币图标和50。左下提示“商品基本价格下降了20%。”"
   },
   {
     "id": "fixture_0232",

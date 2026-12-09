@@ -20,13 +20,14 @@
   },
   {
     "id": "fixture_0237",
-    "name": "steel_workshop_equipment_substat_keep_or_replace_comparison_01.png",
+    "name": "steel_workshop_substat_comparison_all_four_left_substats_unlocked_01.png",
     "image": "tests/fixtures/equipment_reroll/initial.png",
     "sha256": "7174fcb30b99d1dfc0ba2c28b5c3a19b793dbb9795020016b057157a7622255d",
     "description_zh": "钢铁工坊装备制作界面显示副能力值对比，可选择保留或替换。",
     "visible_facts": [
       "页面标题为钢铁工坊，右侧提示选择副能力值。",
       "两侧主能力均为效果命中12%；左侧副能力为效果抗性7%、攻击力39、暴击率3%、速度3，装备分数26。",
+      "左栏四项副能力值旁均显示开锁图标。",
       "右侧副能力为生命值6%、攻击力8%、防御力6%、防御力33，装备分数29。",
       "两侧分别显示保留和替换按钮；下方显示变更副能力值及20，确定制作装备按钮呈暗色。",
       "右侧显示等级85的装备图标，持有点数为90,373。"
@@ -36,12 +37,12 @@
       "暗色的确定制作装备按钮是否可操作。"
     ],
     "confidence": "0.96",
-    "review_status": "needs_revision",
-    "review_note": "原名中的 keep_or_replace_comparison（保留或替换对比）适用于三张对比图，未体现本图左栏四项均未锁定。"
+    "review_status": "reviewed",
+    "review_note": "左栏四行均显示开锁图标，包括末行的速度3。左右装备分数分别为26和29，变更副能力值显示20，持有点数为90,373。"
   },
   {
     "id": "fixture_0238",
-    "name": "steel_workshop_substat_comparison_speed_locked_01.png",
+    "name": "steel_workshop_substat_comparison_left_speed_locked_only_01.png",
     "image": "tests/fixtures/equipment_reroll/lock_speed.png",
     "sha256": "a577addc30d1ea80b03a94a3d1594524f46fd24e794b587ec4a65a4577739ca5",
     "description_zh": "钢铁工坊显示装备副能力值对比，左侧速度行呈灰色并显示闭锁图标。",
@@ -58,12 +59,12 @@
       "装备名称及服务器未能从画面确认。"
     ],
     "confidence": "0.95",
-    "review_status": "needs_revision",
-    "review_note": "原名中的 speed_locked（速度锁定）未区分锁定位置，本图仅左栏的速度 3 显示闭锁，右栏同一行是生命值 7%，正文记录正确。"
+    "review_status": "reviewed",
+    "review_note": "仅左栏末行的速度3显示闭锁图标，前三行均为开锁。右栏末行为生命值7%，旁边是双箭头。两栏装备分数均为26，变更副能力值显示60，持有点数为90,353。"
   },
   {
     "id": "fixture_0239",
-    "name": "steel_workshop_substat_comparison_speed_locked_keep_or_replace_01.png",
+    "name": "steel_workshop_substat_comparison_speed_locked_in_both_columns_01.png",
     "image": "tests/fixtures/equipment_reroll/one_lock.png",
     "sha256": "d7afc956a4bd6e3b7c383987672bb9b8119f75aea43c5614bb9d68055cdb4aba",
     "description_zh": "钢铁工坊显示装备副能力值对比，并提供保留和替换选项。",
@@ -80,8 +81,8 @@
       "装备的具体名称。"
     ],
     "confidence": "0.94",
-    "review_status": "needs_revision",
-    "review_note": "原名中的 speed_locked_keep_or_replace（速度锁定、保留或替换）同样适用于上一张，本图左右两栏的速度 3 均显示闭锁，正文已准确记录。"
+    "review_status": "reviewed",
+    "review_note": "左右两栏末行均为速度3，均显示闭锁图标。右栏前三项为防御力4%、攻击力36、暴击率3%。左右装备分数分别为26和23，变更副能力值显示60，持有点数为90,293。"
   },
   {
     "id": "fixture_0240",
@@ -104,7 +105,7 @@
   },
   {
     "id": "fixture_0241",
-    "name": "steel_workshop_substat_change_apply_confirmation_speed_4_01.png",
+    "name": "steel_workshop_substat_change_apply_confirmation_speed_4_score_26_01.png",
     "image": "tests/fixtures/equipment_reroll/replace_confirm.png",
     "sha256": "f58b01ca7a4aa63926bcdef62ac4da9f25b676205ae29a0ae9f1af7d221fdccd",
     "description_zh": "钢铁工坊显示变更副能力值应用确认框，速度为4。",
@@ -118,12 +119,12 @@
       "应用后是否成功及应用前的数值。"
     ],
     "confidence": "0.95",
-    "review_status": "needs_revision",
-    "review_note": "原名与0242完全相同，两图均符合“speed_4”（速度4），可用本图的装备分数26与另一图的24区分。"
+    "review_status": "reviewed",
+    "review_note": "确认框内显示效果命中12%、攻击力38、速度4、攻击力6%和防御力33。速度行的箭头为黄色，装备分数为26，底部可见“取消”和“应用”。"
   },
   {
     "id": "fixture_0242",
-    "name": "steel_workshop_substat_change_apply_confirmation_speed_4_02.png",
+    "name": "steel_workshop_substat_change_apply_confirmation_speed_4_score_24_01.png",
     "image": "tests/fixtures/equipment_reroll/replace_health_percent_four.png",
     "sha256": "53a784956c5ea6e8cba58f9b772aea9c83efded0d5aefbd6f96e3bce28252020",
     "description_zh": "钢铁工坊显示变更副能力值的应用确认弹窗，速度为4。",
@@ -138,8 +139,8 @@
       "黄色箭头的具体业务含义无法仅凭画面确定。"
     ],
     "confidence": "0.95",
-    "review_status": "needs_revision",
-    "review_note": "原名与0241完全相同，“speed_4”（速度4）也符合本图，可用装备分数24区分，生命值4%和185均已在草稿中记明。"
+    "review_status": "reviewed",
+    "review_note": "确认框内显示效果命中12%、生命值4%、速度4、生命值185和效果抗性4%。仅速度行的箭头为黄色，装备分数为24，底部可见“取消”和“应用”。"
   },
   {
     "id": "fixture_0243",
@@ -287,10 +288,10 @@
   },
   {
     "id": "fixture_0250",
-    "name": "steel_workshop_substat_comparison_left_score_26_right_score_30_speed_3_locked_01.png",
+    "name": "steel_workshop_substat_comparison_scores_26_30_both_columns_resistance_7_speed_3_locked_01.png",
     "image": "tests/fixtures/equipment_reroll/two_lock_roll.png",
     "sha256": "5e5046c622212c6191e22077686fe71d0010322ede1b83cc14614d5bcfd2bdf4",
-    "description_zh": "钢铁工坊副能力值对比画面，左右装备分数分别为26和30，速度3显示锁定。",
+    "description_zh": "钢铁工坊副能力值对比画面，左右装备分数分别为26和30，两栏的效果抗性7%和速度3均显示闭锁图标。",
     "visible_facts": [
       "页面标题为“钢铁工坊”。",
       "左右主能力值均显示效果命中12%。",
@@ -303,8 +304,8 @@
       "尚无法从单帧确认是否已执行替换或后续制作结果。"
     ],
     "confidence": "0.94",
-    "review_status": "needs_revision",
-    "review_note": "原名“speed_3_locked（速度3锁定）”漏写锁定所在栏，图中左右两栏的速度3均显示闭锁，而同为26分和30分的0252仅右栏速度3显示闭锁。"
+    "review_status": "reviewed",
+    "review_note": "左右两栏的效果抗性7%和速度3均显示灰色闭锁图标。左栏装备分数为26，右栏为30，底部“变更副能力值”旁显示150。"
   },
   {
     "id": "fixture_0251",
@@ -328,7 +329,7 @@
   },
   {
     "id": "fixture_0252",
-    "name": "steel_workshop_substat_compare_scores_26_30_res7_spd3_locked_01.png",
+    "name": "steel_workshop_substat_comparison_scores_26_30_right_only_resistance_7_speed_3_locked_01.png",
     "image": "tests/fixtures/equipment_reroll/unlocked.png",
     "sha256": "1b58aad6133e26ed5448059bd8cd0881873b5f98787bac42454d7568528171a7",
     "description_zh": "钢铁工坊“选择副能力值”步骤的副能力值对比界面，左右两栏装备分数分别为26和30，右栏效果抗性7%与速度3均显示灰色闭锁图标及灰底行，另含暴击率3%与生命值8%，底部提供保留、替换及变更副能力值按钮。",
@@ -344,7 +345,7 @@
       "无法仅凭单帧图像确定右侧副能力值是否已最终替换应用。"
     ],
     "confidence": "high",
-    "review_status": "needs_revision",
-    "review_note": "原名“res7_spd3_locked（效果抗性7%与速度3锁定）”漏写仅右栏锁定，图中左栏四项均显示开锁，右栏这两项显示闭锁，与0250的双栏锁定可明确区分。"
+    "review_status": "reviewed",
+    "review_note": "左栏四行均显示白色开锁图标。右栏效果抗性7%和速度3显示灰色闭锁图标，暴击率3%和生命值8%显示循环箭头。左右装备分数分别为26和30，底部“变更副能力值”旁显示20。"
   }
 ]

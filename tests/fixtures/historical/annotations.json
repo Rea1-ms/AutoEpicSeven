@@ -78,7 +78,7 @@
   },
   {
     "id": "fixture_0257",
-    "name": "orbis_guide_three_sisters_diary_pts25_chests_10_20_dot_tasks_go_01.png",
+    "name": "orbis_guide_three_sisters_diary_pts25_chests_10_20_dot_first_stamina_ii_0_of_100_01.png",
     "image": "tests/fixtures/historical/cn/mission_reward/20261015-195336-031.png",
     "sha256": "cb7e746e4e117f8f3455f64bde55604292bd9d236d588fddd228a8dae3ad6813",
     "description_zh": "欧勒毕斯指南-三姐妹日记页面，当前进度25，10与20刻度宝箱高亮并带橙红点，可见的行动力与光谱核心每日任务均未完成（按钮均为前往），第4条任务底部截断。",
@@ -94,15 +94,15 @@
       "10与20刻度宝箱的具体奖励内容及点击交互结果，无法仅凭单帧确认。"
     ],
     "confidence": "high",
-    "review_status": "needs_revision",
-    "review_note": "文件名中的“tasks_go”仅体现两图共有的“前往”按钮，遗漏了本图可见首项为“使用行动力Ⅱ”、进度为0/100这一差异。"
+    "review_status": "reviewed",
+    "review_note": "首项为“使用行动力Ⅱ”，进度0/100。顶部显示25点，10和20刻度的宝箱均带橙点。第4项可见“前往”，进度与奖励数值未显示。"
   },
   {
     "id": "fixture_0258",
-    "name": "orbis_guide_three_sisters_diary_pts25_chests_10_20_claimable_tasks_go_01.png",
+    "name": "orbis_guide_three_sisters_diary_pts25_chests_10_20_dot_first_stamina_iii_0_of_150_01.png",
     "image": "tests/fixtures/historical/cn/mission_reward/20261015-195337-685.png",
     "sha256": "5cc4392686de5b3eea4ce2c06ab9232ae49c496934607e1a4fe2572e4ec67168",
-    "description_zh": "欧勒毕斯指南-三姐妹日记页面，当前点数为25，10与20刻度宝箱高亮并带有橙点（可领取），30至100刻度宝箱呈暗色未达成；前3条完整显示的每日任务进度均为0，4条可见任务右侧按钮均为“前往”。",
+    "description_zh": "欧勒毕斯指南的三姐妹日记页显示25点，10与20刻度的宝箱高亮并带橙点。列表首项为“使用行动力Ⅲ”，进度为0/150，其下两项光谱核心任务的进度为0/2和0/3。四项可见任务右侧均显示“前往”。",
     "visible_facts": [
       "界面左上角标题为“欧勒毕斯指南”，左侧栏当前选中“三姐妹日记”（图标左上角有橙点，下方显示“7小时”），其余页签依次为“继承之旅”、“货币说明”、“入门手册”、“世界竞技场之旅”。",
       "顶部进度圆圈显示数值25，绿色进度条位于20与30刻度之间；10与20刻度上方宝箱高亮且左上角带橙点，30、50、80、100刻度上方宝箱呈暗色且无橙点。",
@@ -110,13 +110,13 @@
       "任务列表第4条可见标题“【每日】自我修炼 Ⅱ”、说明“进行竞技场”及右侧“前往”按钮，其进度条与奖励图标下方数值被画面底部裁切。"
     ],
     "uncertain": [
-      "列表可视区域之外（未滚动显示部分）是否存在已完成或可领取的任务无法仅凭单帧确认。",
-      "第4条“【每日】自我修炼Ⅱ”的当前进度数值及奖励点数被底部边缘裁切，无法确认。",
-      "10与20刻度宝箱的具体奖励内容在未点击展开前无法确认。"
+      "列表可视区域之外是否存在已完成或可领取的任务，无法仅凭单帧确认。",
+      "第4条“【每日】自我修炼Ⅱ”的进度数值及奖励点数被底部边缘裁切，无法确认。",
+      "10与20刻度的宝箱带有橙点，画面未显示领取提示、具体奖励内容或领取结果。"
     ],
     "confidence": "high",
-    "review_status": "needs_revision",
-    "review_note": "文件名中的“claimable_tasks_go”未体现本图可见首项为“使用行动力Ⅲ”、进度为0/150，列表位置的疑点成立，画面未显示领取结果，不能据此断定“可领取”写错。"
+    "review_status": "reviewed",
+    "review_note": "首项为“使用行动力Ⅲ”，进度0/150。其下两项光谱核心任务分别为0/2、0/3。第4项为“自我修炼Ⅱ”，四项均显示“前往”。"
   },
   {
     "id": "fixture_0259",
@@ -302,7 +302,7 @@
   },
   {
     "id": "fixture_0268",
-    "name": "alencia_handbook_achievement_list_no_claimable_01.png",
+    "name": "alencia_handbook_chapter_3_two_in_progress_three_completed_checked_01.png",
     "image": "tests/fixtures/historical/global_cn/alencia_handbook_2026_11_01/000533-874.png",
     "sha256": "a98d291517fe616f89b9d02d2a5ec8510ebc9d69d685fd92312d812c3705240b",
     "description_zh": "名助手艾莲西雅的事件手册成就奖励列表（进行中与已完成状态，当前视野无可领取项）",
@@ -319,8 +319,8 @@
       "左下角纯黑色遮挡区域覆盖的内容不可见，无法确认被遮挡的文字或信息"
     ],
     "confidence": "high",
-    "review_status": "needs_revision",
-    "review_note": "文件名中的“no_claimable（无可领取项）”也适用于0267，遗漏了本图区别于0267的状态：第3章两项任务显示“进行中”，下方三项已完成并置灰打勾，草稿正文已准确记录。"
+    "review_status": "reviewed",
+    "review_note": "左侧成就进度为2/18。第3章两项任务分别为0/10、0/1，均显示“进行中”。下方三项分别为200/200、2/2、4/4，均已置灰，右侧带对勾。"
   },
   {
     "id": "fixture_0269",
@@ -1783,22 +1783,22 @@
   },
   {
     "id": "fixture_0339",
-    "name": "unknown_screen_red_frame_magnifier_footprints_01.png",
+    "name": "story_playback_red_frame_magnifier_footprints_01.png",
     "image": "tests/fixtures/historical/global_cn/story_push/20261029-210138-020.png",
     "sha256": "6d4adf311cf1909c9a96bfbe19d4e3d9ef48f318350bfe3a33f0e14e92ca2fd6",
-    "description_zh": "深色背景中央显示红金色装饰框，框内有放大镜和脚印图案。",
+    "description_zh": "故事播放界面中央显示红金色帷幕装饰框，框内有放大镜和一串脚印。",
     "visible_facts": [
-      "中央红金色装饰框内显示放大镜与多枚脚印图案。",
-      "装饰框上方有帷幕和金色装饰，两侧有星形装饰。",
-      "右上角有两个灰色图标。"
+      "框内的深色脚印从左上延伸至右下，其中一枚位于放大镜的镜圈内。",
+      "红色帷幕顶部有金色花饰，两侧垂有星形挂饰。",
+      "右上角并排显示两个灰色图标，左侧为环形箭头围住三角形，右侧为带时钟的卷轴。"
     ],
     "uncertain": [
-      "所属业务、具体页面及画面出现的原因无法从此图确认。",
-      "无法确认此画面是否为过渡画面或加载状态。"
+      "无法确认具体故事名称或章节。",
+      "无法确认这幅画面是否用于过渡或加载。"
     ],
     "confidence": "visible_facts=high，page_and_business=low",
-    "review_status": "needs_revision",
-    "review_note": "原稿的“unknown_screen（未知页面）”可改为“故事播放界面”，因为第四张在相同帷幕背景和右上角图标下明确询问“确定要跳过故事吗？”，具体故事名称和是否正在加载仍无法确认。"
+    "review_status": "reviewed",
+    "review_note": "与0340的帷幕和右上角图标一致，0340弹窗写着“确定要跳过故事吗？”，可确认是故事播放界面。本帧没有显示故事名。"
   },
   {
     "id": "fixture_0340",
@@ -1823,7 +1823,7 @@
     "name": "battle_skill_bunny_ilynav_unyielding_strike_01.png",
     "image": "tests/fixtures/historical/global_cn/story_push/20261029-210144-947.png",
     "sha256": "54b3d01ad5d44a2250a8456e09cca8de4cd9ad83ea8bbdfff431e73f77240cfb",
-    "description_zh": "战斗画面中兔女郎舞者伊莉娜芙施放不屈一击，中央显示向茉萝发动攻击的文字。",
+    "description_zh": "战斗画面中，兔女郎舞者伊莉娜芙施放“不屈一击”，中央红字提示她向茉萝发动攻击。",
     "visible_facts": [
       "左上显示“兔女郎舞者伊莉娜芙”和“不屈一击”。",
       "画面中上方显示“伊莉娜芙毫不犹豫地向茉萝发动攻击。”",
@@ -1834,8 +1834,8 @@
       "无法仅凭此帧确认攻击最终结果、战斗所属玩法及服务器。"
     ],
     "confidence": "high",
-    "review_status": "needs_revision",
-    "review_note": "中央红字写着“向莱萝发动攻击”，草稿描述和可见事实中的“茉萝”均应改为“莱萝”。"
+    "review_status": "reviewed",
+    "review_note": "中央红字写着“向茉萝发动攻击”。“茉”是艹下一个“末”，“萝”是艹下一个“罗”。原记录无误。"
   },
   {
     "id": "fixture_0342",
@@ -1860,10 +1860,10 @@
     "name": "battle_bunny_detective_vs_dancer_skill_unusable_01.png",
     "image": "tests/fixtures/historical/global_cn/story_push/20261029-210300-938.png",
     "sha256": "0f47447d7548d1c606d5b6616ac5ca4464eb6cc5c0e29416fcf675843fe27fbd",
-    "description_zh": "战斗画面中，兔女郎名侦探莱梦面对兔女郎舞者伊莉娜芙，右下方一个技能显示无法使用。",
+    "description_zh": "战斗画面中，兔女郎名侦探茉萝面对兔女郎舞者伊莉娜芙，右下方一个技能显示无法使用。",
     "visible_facts": [
       "顶部显示兔女郎舞者伊莉娜芙，等级 60，绿色血条可见。",
-      "左下显示兔女郎名侦探莱梦，生命值为 18114/19512。",
+      "左下显示兔女郎名侦探茉萝，生命值为 18114/19512。",
       "战斗画面左右各有一名角色，右下技能栏最右侧图标标有“无法使用”。",
       "左上显示 1/1，右上显示 2 倍速图标。"
     ],
@@ -1872,18 +1872,18 @@
       "技能无法使用的原因及此前战斗过程无法从单帧确定。"
     ],
     "confidence": "高",
-    "review_status": "needs_revision",
-    "review_note": "左下角显示“兔女郎名侦探莱萝”，草稿描述和可见事实中的“莱梦”均应改为“莱萝”。"
+    "review_status": "reviewed",
+    "review_note": "左下白色角色名中，“探”后两字都是草字头。首字下部是“末”，次字下部可见“罒”和“夕”，读作“茉萝”。"
   },
   {
     "id": "fixture_0344",
-    "name": "battle_detective_laia_facing_clue_board_01.png",
+    "name": "battle_detective_moluo_facing_clue_board_01.png",
     "image": "tests/fixtures/historical/global_cn/story_push/20261029-210303-621.png",
     "sha256": "68195611915dcaf8303bff05dccf2307ce9794a2cbbe846d0fd0ca01826493b6",
-    "description_zh": "战斗画面中，兔女郎名侦探莱梦背对画面，面向贴满线索的墙板。",
+    "description_zh": "战斗画面中，兔女郎名侦探茉萝背对画面，面向贴满线索的墙板。",
     "visible_facts": [
       "中央角色背对画面，面向由红线连接多张图片和文件的墙板。",
-      "左下角显示角色名称“兔女郎名侦探莱梦”及生命值 18114/19512。",
+      "左下角显示角色名称“兔女郎名侦探茉萝”及生命值 18114/19512。",
       "左上角显示 1/1，右上角显示倍速、自动及暂停等控件。"
     ],
     "uncertain": [
@@ -1891,18 +1891,18 @@
       "无法根据单帧确定角色动作及之后的战斗结果。"
     ],
     "confidence": "中",
-    "review_status": "needs_revision",
-    "review_note": "左下角显示“兔女郎名侦探莱萝”，草稿描述和可见事实中的“莱梦”均应改为“莱萝”。"
+    "review_status": "reviewed",
+    "review_note": "线索板画面左下方，黑底白字姓名末尾可辨“艹＋末”和“艹＋罗”，写作“茉萝”。"
   },
   {
     "id": "fixture_0345",
-    "name": "story_dialogue_bunny_detective_laimeng_warrior_praise_01.png",
+    "name": "story_dialogue_bunny_detective_moluo_warrior_praise_01.png",
     "image": "tests/fixtures/historical/global_cn/story_push/20261029-210341-110.png",
     "sha256": "f1dfcb1d66f1f0152f441eae55063ad511dba5b95bd22587354a736fb8b78637",
-    "description_zh": "故事对话画面中，兔女郎名侦探莱梦手持酒杯，谈及战士出身及几次惊险经历。",
+    "description_zh": "故事对话画面中，兔女郎名侦探茉萝手持酒杯，谈及战士出身及几次惊险经历。",
     "visible_facts": [
       "画面中央为红发兔耳人物，手持酒杯。",
-      "对话栏显示说话者为“兔女郎名侦探莱梦”。",
+      "对话栏显示说话者为“兔女郎名侦探茉萝”。",
       "对话文字为“战士出身什么的，真是不容小觑呢。好几次都惊险得不得了。”",
       "右上角显示跳过选项。"
     ],
@@ -1911,37 +1911,37 @@
       "人物手中饮品的具体内容无法确认。"
     ],
     "confidence": "高",
-    "review_status": "needs_revision",
-    "review_note": "对话栏署名为“兔女郎名侦探莱萝”，草稿将“莱萝”误写为“莱梦”，文件名中的“laimeng”应改为“lailuo”，举杯动作和台词均与草稿相符。"
+    "review_status": "reviewed",
+    "review_note": "对白上方的浅蓝色署名写着“兔女郎名侦探茉萝”。“茉”的草字头下是“末”，“萝”的草字头与下方的“罒”“夕”可分辨。"
   },
   {
     "id": "fixture_0346",
-    "name": "story_dialog_skip_confirmation_laimeng_01.png",
+    "name": "story_dialog_skip_confirmation_moluo_01.png",
     "image": "tests/fixtures/historical/global_cn/story_push/20261029-210344-997.png",
     "sha256": "4930237a59202981ab7f8e26c71e89021b783799775a91b8755217798771277b",
-    "description_zh": "故事画面显示跳过故事确认弹窗，背景可见兔女郎名侦探莱梦。",
+    "description_zh": "故事画面显示跳过故事确认弹窗，背景可见兔女郎名侦探茉萝。",
     "visible_facts": [
       "弹窗文字为“确定要跳过故事吗？”",
       "弹窗显示“取消”和“确认”按钮。",
-      "背景对话角色名显示“兔女郎名侦探莱梦”。"
+      "背景对话角色名显示“兔女郎名侦探茉萝”。"
     ],
     "uncertain": [
       "故事所属活动或章节无法从画面确认。",
       "无法判断弹窗后续操作和结果。"
     ],
     "confidence": "高",
-    "review_status": "needs_revision",
-    "review_note": "弹窗下方的署名为“兔女郎名侦探莱萝”，草稿将“莱萝”误写为“莱梦”，文件名中的“laimeng”应改为“lailuo”，跳过故事的问句及“取消”“确认”按钮均与草稿相符。"
+    "review_status": "reviewed",
+    "review_note": "弹窗下沿的背景署名较暗，对照本帧的放大裁剪，末两字分别是艹下“末”、艹下“罗”，写作“茉萝”。"
   },
   {
     "id": "fixture_0347",
-    "name": "battle_clear_bunny_detective_lailuo_01.png",
+    "name": "battle_clear_bunny_detective_moluo_01.png",
     "image": "tests/fixtures/historical/global_cn/story_push/20261029-210348-137.png",
     "sha256": "c8d40e0a4fd7941103aec6efa231fe3df65ea29d7bdf6a9d315c67134fe4ee1f",
-    "description_zh": "战斗画面中央显示通关字样，兔女郎名侦探莱萝位于左侧。",
+    "description_zh": "战斗画面中央显示通关字样，兔女郎名侦探茉萝位于左侧。",
     "visible_facts": [
       "画面中央显示 CLEAR 字样和橙色菱形光效图案。",
-      "左下角角色名称显示兔女郎名侦探莱萝，生命值显示 19512/19512，场上左侧角色等级显示 60。",
+      "左下角角色名称显示兔女郎名侦探茉萝，生命值显示 19512/19512，场上左侧角色等级显示 60。",
       "右侧可见手持长柄武器的人物，左上角显示 0 和 1/1。"
     ],
     "uncertain": [
@@ -1949,7 +1949,8 @@
       "画面未显示后续奖励及返回状态。"
     ],
     "confidence": "high",
-    "review_status": "reviewed"
+    "review_status": "reviewed",
+    "review_note": "通关画面较暗，左下角姓名仍可与第一行裁剪对应。首字是草字头下的“末”，末字是草字头下的“罗”，合为“茉萝”。"
   },
   {
     "id": "fixture_0348",
@@ -2141,13 +2142,13 @@
     "name": "story_chapter2_rensheng_jiushi_yichang_haodu_watch_20_of_37_01.png",
     "image": "tests/fixtures/historical/global_cn/story_push/20261029-210426-104.png",
     "sha256": "4f96b43d016b49fd5de3caf262ba60143afa29fde3a4fd5025b332fdc37e776d",
-    "description_zh": "观看故事第2章中，“人生就是一场豪赌”高亮，观看按钮旁显示20/37。",
+    "description_zh": "观看故事第2章中，“人生就是一场豪赌”高亮，右下方绿色按钮内显示20/37和“观看”。",
     "visible_facts": [
       "右侧标题为第2章，“人生就是一场豪赌”一项蓝色高亮。",
-      "右下方显示观看按钮，按钮左侧显示20/37。",
-      "“派对上的可疑卡牌”旁有绿色勾选标记；下方四项显示锁图标。",
+      "右下方绿色按钮内，左侧显示20/37，右侧显示“观看”。",
+      "“派对上的可疑卡牌”旁有绿色勾选标记，下方四项显示锁图标。",
       "故事奖励区域显示金币图标和150,000。",
-      "上方弹出“传说项链 家族领链”提示，图标标有88。"
+      "上方弹出“传说项链 家族颈链”提示，图标标有88。"
     ],
     "uncertain": [
       "20/37的具体资源含义及观看后变化无法由画面确认。",
@@ -2155,8 +2156,8 @@
       "服务器和采集时间未知。"
     ],
     "confidence": "0.95",
-    "review_status": "needs_revision",
-    "review_note": "顶部提示的白字为“家族颈链”，草稿将“颈”误写为“领”。"
+    "review_status": "reviewed",
+    "review_note": "20/37和“观看”都在同一个绿色按钮内。顶部提示为“传说项链 家族颈链”，图标标有88。故事奖励显示金币150,000。"
   },
   {
     "id": "fixture_0359",
@@ -2257,19 +2258,18 @@
     "name": "story_skip_confirmation_episode_11_01.png",
     "image": "tests/fixtures/historical/global_cn/story_push/20261029-212454-720.png",
     "sha256": "79e920b55769fa572c2159c7ff7c74c8e4445e2cc26d7ba63364379031756f29",
-    "description_zh": "第11集标题画面上显示跳过故事确认弹窗。",
+    "description_zh": "第11集“不可避的一战”的标题画面上显示跳过故事确认弹窗。",
     "visible_facts": [
       "弹窗文字为“确定要跳过故事吗？”。",
       "弹窗下方有“取消”和“确认”按钮。",
-      "背景中央可见“第11集”，右上角有“跳过”。"
+      "背景中央可见“第11集”，其下方的标题为“不可避的一战”，右上角有“跳过”。"
     ],
     "uncertain": [
-      "背景较暗，集标题无法可靠辨认。",
       "所属活动、服务器以及弹窗出现之前或之后的状态无法由单帧确认。"
     ],
     "confidence": "0.95",
-    "review_status": "needs_revision",
-    "review_note": "原稿称“集标题无法可靠辨认”，但弹窗背景中“第11集”下方可辨出标题“不可避的一战”。"
+    "review_status": "reviewed",
+    "review_note": "弹窗后方可辨出“第11集”和“不可避的一战”。弹窗询问“确定要跳过故事吗？”，下方有“取消”和“确认”按钮。"
   },
   {
     "id": "fixture_0365",
@@ -2328,12 +2328,12 @@
   },
   {
     "id": "fixture_0368",
-    "name": "battle_skill_bunny_detective_lailuo_detective_trick_01.png",
+    "name": "battle_skill_bunny_detective_moluo_detective_trick_01.png",
     "image": "tests/fixtures/historical/global_cn/story_push/20261029-212502-109.png",
     "sha256": "1003935e227006dc2bf81dcd0b5e5a8a759f8912c32ae8db5ffb832f54faaf67",
-    "description_zh": "战斗画面中兔女郎名侦探莱萝位于中央，左上方显示技能名“名侦探的妙招”。",
+    "description_zh": "战斗画面中兔女郎名侦探茉萝位于中央，左上方显示技能名“名侦探的妙招”。",
     "visible_facts": [
-      "左上角显示“兔女郎名侦探莱萝”和“名侦探的妙招”。",
+      "左上角显示“兔女郎名侦探茉萝”和“名侦探的妙招”。",
       "中央可见红发兔女郎角色，左下角显示角色名及生命值 19512/19512。",
       "左上角战斗计数显示 1/3。"
     ],
@@ -2342,7 +2342,8 @@
       "背景被遮暗，无法完整确认场景细节。"
     ],
     "confidence": "0.95",
-    "review_status": "reviewed"
+    "review_status": "reviewed",
+    "review_note": "左上技能栏与左下姓名栏均显示“茉萝”。左下白字较清楚，“茉”的中竖穿过两横并向下伸出，“萝”的草字头与“夕”之间有扁框。"
   },
   {
     "id": "fixture_0369",
@@ -2401,14 +2402,14 @@
   },
   {
     "id": "fixture_0372",
-    "name": "battle_bunny_detective_lailuo_hp_8559_vs_bunny_mafia_yufine_01.png",
+    "name": "battle_bunny_detective_moluo_hp_8559_vs_bunny_mafia_yufine_01.png",
     "image": "tests/fixtures/historical/global_cn/story_push/20261029-212612-942.png",
     "sha256": "31db1f1b4bbbbe705c94a97848fd79c5c8df55e3d89ad6acb10c4afe01642660",
-    "description_zh": "战斗界面中，兔女郎名侦探莱萝生命值为 8559/19512，顶部显示兔女郎黑手党优芬妮。",
+    "description_zh": "战斗界面中，兔女郎名侦探茉萝生命值为 8559/19512，顶部显示兔女郎黑手党优芬妮。",
     "visible_facts": [
       "顶部显示兔女郎黑手党优芬妮、等级 60 及绿色生命条。",
       "左上角显示 3/3。",
-      "底部显示兔女郎名侦探莱萝，生命值 8559/19512。",
+      "底部显示兔女郎名侦探茉萝，生命值 8559/19512。",
       "右下角三个技能图标中，最右侧显示无法使用。",
       "下方显示 Burn! Tap to burn。"
     ],
@@ -2417,25 +2418,27 @@
       "无法仅凭单帧确认前后操作及战斗结果。"
     ],
     "confidence": "0.95",
-    "review_status": "reviewed"
+    "review_status": "reviewed",
+    "review_note": "8559/19512 上方的白色姓名末两字为“茉萝”。首字草字头下是“末”，末字从上到下可分为“艹、罒、夕”。"
   },
   {
     "id": "fixture_0373",
-    "name": "battle_skill_lailuo_detective_trick_hp_8559_of_19512_01.png",
+    "name": "battle_skill_moluo_detective_trick_hp_8559_of_19512_01.png",
     "image": "tests/fixtures/historical/global_cn/story_push/20261029-212614-702.png",
     "sha256": "38b090aa03f52f423f576af25c3b524e449c55d05ead9e3eb084d274abaabc3f",
-    "description_zh": "战斗画面中显示兔女郎名侦探莱萝与“名侦探的妙招”，生命值为 8559/19512。",
+    "description_zh": "战斗画面中显示兔女郎名侦探茉萝与“名侦探的妙招”，生命值为 8559/19512。",
     "visible_facts": [
-      "左上显示“兔女郎名侦探莱萝”和“名侦探的妙招”。",
+      "左上显示“兔女郎名侦探茉萝”和“名侦探的妙招”。",
       "画面中央显示一名红发兔耳角色，背景为黑色。",
-      "左下显示兔女郎名侦探莱萝的生命值 8559/19512。",
+      "左下显示兔女郎名侦探茉萝的生命值 8559/19512。",
       "左上方交叉剑图标旁显示 3/3。"
     ],
     "uncertain": [
       "当前技能动作是否结束、战斗后续结果及所属具体关卡无法从单帧确认。"
     ],
     "confidence": "0.95",
-    "review_status": "reviewed"
+    "review_status": "reviewed",
+    "review_note": "黑底上，左上金字与左下白字的姓名一致。左下可辨“艹”下接“末”为“茉”，“艹”下接“罗”为“萝”。"
   },
   {
     "id": "fixture_0374",
@@ -2473,12 +2476,12 @@
   },
   {
     "id": "fixture_0376",
-    "name": "battle_scene_lailuo_hp_13722_of_19512_counter_3_of_3_01.png",
+    "name": "battle_scene_moluo_hp_13722_of_19512_counter_3_of_3_01.png",
     "image": "tests/fixtures/historical/global_cn/story_push/20261029-212714-667.png",
     "sha256": "992bf728b62f5e30cab146f54d0a5c35792ab4c045f2f486288c491a60b397a8",
-    "description_zh": "战斗画面中，兔女郎名侦探莱萝生命值为 13722/19512，左上显示 3/3。",
+    "description_zh": "战斗画面中，兔女郎名侦探茉萝生命值为 13722/19512，左上显示 3/3。",
     "visible_facts": [
-      "左下角显示兔女郎名侦探莱萝及生命值 13722/19512。",
+      "左下角显示兔女郎名侦探茉萝及生命值 13722/19512。",
       "左上交叉武器图标旁显示 3/3。",
       "画面左侧有两名角色，右侧有一名角色。"
     ],
@@ -2487,27 +2490,28 @@
       "画面中其余角色身份未确认。"
     ],
     "confidence": "0.94",
-    "review_status": "reviewed"
+    "review_status": "reviewed",
+    "review_note": "左下 13722/19512 上方，姓名末两字均有草字头，下部分别为“末”和“罗”，读作“茉萝”。"
   },
   {
     "id": "fixture_0377",
     "name": "battle_clear_detective_hp_13722_of_19512_counter_3_of_3_01.png",
     "image": "tests/fixtures/historical/global_cn/story_push/20261029-212717-178.png",
     "sha256": "7521be1ae5f6f6c3536463653ae1a59a7df20ae7145d490c4141e801705f7775",
-    "description_zh": "战斗画面中央显示通关字样，左下角角色名含“兔女郎名侦探”，生命值为 13722/19512。",
+    "description_zh": "战斗画面中央显示通关字样，左下角角色名为“兔女郎名侦探茉萝”，生命值为 13722/19512。",
     "visible_facts": [
       "画面中央显示 CLEAR 字样及橙色图案。",
       "左上角交叉剑图标旁显示 3/3。",
-      "左下角角色名称含“兔女郎名侦探”，生命值为 13722/19512。",
+      "左下角角色名称为“兔女郎名侦探茉萝”，生命值为 13722/19512。",
       "画面左侧有两名角色，右侧有一名角色。"
     ],
     "uncertain": [
-      "角色名末字在莱梦与莱萝之间存在辨认分歧，暂不确定。",
       "画面所属具体业务、关卡及 3/3 的含义无法仅凭本图确认。",
       "除左下角显示名称的角色外，其余角色身份无法确认。"
     ],
     "confidence": "0.9",
-    "review_status": "reviewed"
+    "review_status": "reviewed",
+    "review_note": "通关遮罩下，左下姓名与第六行裁剪一致。末字上部可见草字头和“罒”，下部为“夕”，确定是“萝”。原描述只说名称含“兔女郎名侦探”，表述准确。"
   },
   {
     "id": "fixture_0378",
@@ -2839,19 +2843,19 @@
     "name": "battle_nuotuosi_scout_mayiti_soul_insufficient_01.png",
     "image": "tests/fixtures/historical/global_cn/urgent_tasks/legacy-urgent-tasks-battle-manual-target.png",
     "sha256": "9ebf7790375c93f9c863a6bba81723d095199d19dc2aa0c169c5d84da76f43f0",
-    "description_zh": "战斗画面中诺托斯面对侦察兵玛伊堤，灵魂不足 40 点。",
+    "description_zh": "战斗画面中诺托斯面对侦察兵玛伊提，右下显示“灵魂不足 40点”。",
     "visible_facts": [
       "左下角色名为诺托斯，生命值为 25159/34178。",
-      "上方显示侦察兵玛伊堤，等级 80；左上显示 1/2。",
-      "右下显示灵魂不足 40 点，画面右侧有多名敌人。"
+      "上方显示侦察兵玛伊提，等级为80，左上显示1/2。",
+      "右下显示“灵魂不足 40点”，画面右侧有多名敌人。"
     ],
     "uncertain": [
       "所属业务及战斗前后状态无法从画面确认。",
       "左上 1/2 的具体含义无法仅凭此图确认。"
     ],
     "confidence": "high",
-    "review_status": "needs_revision",
-    "review_note": "顶部血条上方写的是“侦察兵玛伊提”，草稿两处“侦察兵玛伊堤”均将“提”抄成了“堤”。"
+    "review_status": "reviewed",
+    "review_note": "顶部血条上方写着“侦察兵玛伊提”，等级为80。左上显示1/2，左下诺托斯的生命值为25159/34178，右下分两行显示“灵魂不足”和“40点”。"
   },
   {
     "id": "fixture_0396",
@@ -3082,19 +3086,19 @@
     "sha256": "b7bb3ffc73a9a1d090c983d9f1e3099aed1229823a89ed9d706baad767f1b24b",
     "description_zh": "准备战斗页面显示伦克雷布圣所的悖逆者关卡，左侧是四名角色的队伍，右侧列出通关条件、敌人与可获得的奖励，底部显示进行任务按钮。",
     "visible_facts": [
-      "页面标题为准备战斗，左侧选中 Episode1 队",
-      "中央显示四名等级 60 的角色，队伍战斗力为 461,624",
-      "右侧显示伦克雷布圣所、悖逆者和无记录",
-      "通关条件包括闯关成功、3 名以上英雄存活、未使用攻略英雄继续战斗",
-      "登场的敌人有三个，等级均为 78",
-      "底部进行任务按钮旁显示 20/360，右侧 AUTO 开关呈绿色"
+      "页面标题为“准备战斗”，左侧选中“Episode1队”",
+      "中央显示四名等级为60的角色，队伍战斗力为461,624",
+      "右侧显示“伦克雷布圣所”“悖逆者”和“无记录”",
+      "三项条件依次为“闯关成功”“3名以上英雄存活”“未使用攻略英雄、继续战斗”",
+      "登场的敌人有三个，等级均为78",
+      "右下角“进行任务”按钮显示20/360，队伍区域右侧的自动开关呈绿色"
     ],
     "uncertain": [
       "无法仅凭画面确认关卡所属具体玩法、图标含义或圣所的官方英文名称"
     ],
     "confidence": "high",
-    "review_status": "needs_revision",
-    "review_note": "草稿「未使用攻略英雄继续战斗」漏了顿号，图中第三条条件为「未使用攻略英雄、继续战斗」，四名角色均为60级，队伍战斗力461,624也与草稿一致。",
+    "review_status": "reviewed",
+    "review_note": "四名角色均为60级，队伍战斗力为461,624。右侧第三项条件写着“未使用攻略英雄、继续战斗”，中间有顿号。三个敌人均为78级，进行任务按钮显示20/360。",
     "source_aliases": [
       "test/screenshots/episode_20261019/201925-028.png"
     ]
@@ -3274,20 +3278,20 @@
     "name": "battle_result_mvp_rewards_01.png",
     "image": "tests/fixtures/historical/input/episode/MuMu-20261019-202159-255.png",
     "sha256": "e1fa361f2a4ca675f7e7b1c434ac40794a764d3a6a5399fe383f010662bf53e8",
-    "description_zh": "战斗结果画面显示裴妮为最有价值角色，右侧列出获得的道具及确认按钮。",
+    "description_zh": "战斗结果画面显示斐妮为最有价值角色，右侧列出获得的道具及确认按钮。",
     "visible_facts": [
-      "左侧显示 MVP 和裴妮，中央显示角色立绘",
+      "左侧的MVP（最有价值角色）称号下写着“斐妮”，中央显示角色立绘",
       "右侧显示获得的道具及数量",
       "底部显示四名角色头像和等级",
-      "右下角有战斗结果和确认按钮",
-      "催化剂交易所点数显示贡献 89，增加 20"
+      "右下角有“战斗结果”和“确认”按钮",
+      "催化剂交易所点数显示贡献89，增加20"
     ],
     "uncertain": [
       "具体战斗关卡和各道具名称无法仅凭画面确定"
     ],
     "confidence": "high",
-    "review_status": "needs_revision",
-    "review_note": "左侧称号下方和底部最右侧头像旁均写着“斐妮”，草稿的描述和首条可见事实都误写为“裴妮”。"
+    "review_status": "reviewed",
+    "review_note": "左侧称号下方和底部最右侧头像旁均写着“斐妮”。右侧列出获得的道具，催化剂交易所点数处显示“贡献89”和向上标记后的20。"
   },
   {
     "id": "fixture_0418",
@@ -3460,24 +3464,24 @@
   },
   {
     "id": "fixture_0426",
-    "name": "story_battle_prepare_one_hero_three_empty_slots_01.png",
+    "name": "story_battle_prepare_one_hero_three_empty_slots_placement_prompt_01.png",
     "image": "tests/fixtures/historical/input/episode/MuMu-20261019-225014-473.png",
     "sha256": "855fb16f8ac1d1627648b50a1868c171d597dffc2041c2ab1e97fac7f501f040",
     "description_zh": "故事队伍的准备战斗页面，队伍中显示一名英雄和三个空位置，右侧显示关卡目标、敌人、奖励及进行任务按钮。",
     "visible_facts": [
-      "左上显示准备战斗，左侧选中故事队伍",
+      "左上显示“准备战斗”，左侧选中“故事队伍”",
       "中央显示一名英雄和三个发光的空位置",
-      "下方显示队伍战斗力 145,492 和需要配置英雄的位置",
-      "右侧显示前往救赎之路、奇迹向往之路，以及关卡目标、敌人和奖励",
-      "右下角显示进行任务按钮及 8/577"
+      "下方显示队伍战斗力145,492，蓝字提示为“需要配置英雄的位子”",
+      "右侧显示“前往救赎之路”“奇迹向往之路”，以及关卡目标、敌人和奖励",
+      "右下角显示“进行任务”按钮及8/577"
     ],
     "uncertain": [
       "无法仅凭画面确认空位置是否必须填满才能开始任务",
       "无法确认关卡或任务的实际执行结果"
     ],
     "confidence": "high",
-    "review_status": "needs_revision",
-    "review_note": "底部蓝字原文是“需要配置英雄的位子”，草稿将“位子”抄成了“位置”，且文件名只写了一名英雄和三个空位，漏掉了区别于上一图的配置提示。"
+    "review_status": "reviewed",
+    "review_note": "队伍中可见一名英雄和三个发光空位。底部战斗力为145,492，蓝字原文为“需要配置英雄的位子”，右下角进行任务按钮显示8/577。"
   },
   {
     "id": "fixture_0427",
@@ -3520,24 +3524,25 @@
   },
   {
     "id": "fixture_0429",
-    "name": "battle_support_hero_selection_first_highlighted_02.png",
+    "name": "battle_support_hero_selection_first_highlighted_no_goal_checkmarks_01.png",
     "image": "tests/fixtures/historical/input/episode/MuMu-20261021-193327-115.png",
     "sha256": "5019faf607e3e15db0961711b4682e73c9743a02b899a65f1c78fa19d42e07b1",
     "description_zh": "准备战斗页面显示辅助英雄选择列表，第一项带黄色边框；右侧显示前往救赎之路的关卡信息和选择队伍按钮。",
     "visible_facts": [
-      "页面标题为准备战斗，中央标题为选择辅助英雄",
-      "辅助英雄队长标签高亮，列表第一项带黄色边框",
+      "页面标题为“准备战斗”，中央标题为“选择辅助英雄”",
+      "“辅助英雄队长”标签高亮，列表第一项带黄色边框",
       "列表左侧内容被黑色区域遮挡，右侧可见最近上线时间和绿色心形图标",
-      "右侧显示前往救赎之路、奇迹向往之路、敌人及可获得的奖励",
-      "右下角显示选择队伍按钮"
+      "右侧显示“前往救赎之路”“奇迹向往之路”、敌人及可获得的奖励",
+      "右侧三项目标前均为金色菱形标记，均未显示绿色勾",
+      "右下角显示“选择队伍”按钮"
     ],
     "uncertain": [
       "黄色边框的具体交互含义无法仅凭画面确认",
       "黑色区域内的内容不可见"
     ],
     "confidence": "high",
-    "review_status": "needs_revision",
-    "review_note": "原名中的 first_highlighted（首项高亮）也适用于0431，漏了本图右侧三项目标均无绿勾的区别。",
+    "review_status": "reviewed",
+    "review_note": "辅助英雄列表首项有黄色边框。列表左侧被黑块遮挡，右侧可见最近上线时间和绿色心形图标。三项目标前均为金色菱形，未见绿色勾，底部按钮写着“选择队伍”。",
     "source_aliases": [
       "test/screenshots/episode/choose_team_20261021_193327.png"
     ]
@@ -3567,7 +3572,7 @@
   },
   {
     "id": "fixture_0431",
-    "name": "road_to_salvation_battle_preparation_support_hero_selection_01.png",
+    "name": "road_to_salvation_support_hero_selection_all_three_objectives_checked_01.png",
     "image": "tests/fixtures/historical/input/episode/MuMu-20261021-200843-005.png",
     "sha256": "472bb8a8eef4daeabd1e7453a1a08795967aff74255544c780082c20e512881f",
     "description_zh": "准备战斗页面显示选择辅助英雄，右侧显示“前往救赎之路”及“奇迹向往之路”的关卡信息。",
@@ -3581,8 +3586,8 @@
       "黑色遮挡区域内的内容及首行具体辅助英雄无法确认"
     ],
     "confidence": "高",
-    "review_status": "needs_revision",
-    "review_note": "原名中的 support_hero_selection（选择辅助英雄）也适用于0429，草稿正文已记对本图三项目标均有绿勾，文件名漏了这一状态。"
+    "review_status": "reviewed",
+    "review_note": "“辅助英雄队长”标签和列表首行高亮，首行英雄被黑块遮挡。“奇迹向往之路”的三项目标前各有一个绿色勾号。"
   },
   {
     "id": "fixture_0432",

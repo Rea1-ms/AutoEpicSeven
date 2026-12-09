@@ -275,10 +275,10 @@
       "画面中央显示简体中文游戏标题标志“第七史诗”（带数字“7”造型）",
       "标题下方居中显示白色文字提示“轻触画面开始”",
       "右上角显示半透明深色圆角按钮，文字为“修复资源”",
-      "右下角显示两个半透明圆形图标按钮：左侧为双向循环箭头图标，下方文字为“亚洲”；右侧为带钥匙样式的图标，无文字标签",
-      "画面底部居中显示版权文字“© Smilegate. All Rights Reserved.”",
+      "右下角显示两个半透明圆形图标按钮，左侧为双向循环箭头图标，下方文字为“亚洲”。右侧为钥匙样式图标，无文字标签",
+      "画面底部居中显示“© Smilegate. All Rights Reserved.”（版权声明）",
       "画面左下角有一块纯黑色矩形遮挡区域",
-      "背景为五名兔耳造型角色与华丽大厅吊灯的主视觉插画，画面上无弹窗、登录表单或资源下载进度条"
+      "背景是带吊灯的大厅，共有五名角色，其中四名可见兔耳，左下角的小角色头戴绿色蝴蝶结。画面上无弹窗、登录表单或资源下载进度条"
     ],
     "uncertain": [
       "左下角纯黑色矩形遮挡区域内的原始文字或信息（如版本号、账号标识等）不可见",
@@ -286,8 +286,8 @@
       "当前账号登录状态以及轻触画面后是否直接进入游戏大厅或触发更新无法仅从单帧确认"
     ],
     "confidence": "high",
-    "review_status": "needs_revision",
-    "review_note": "原稿“五名兔耳造型角色”多算了一名，画中仅四名角色可见兔耳，左下小角色戴绿色蝴蝶结，文件名无需补入地区或背景。"
+    "review_status": "reviewed",
+    "review_note": "背景共5名角色，其中4名可见兔耳，左下角小角色头戴绿色蝴蝶结。中央可见“第七史诗”和“轻触画面开始”，右下角可见“亚洲”及无文字标签的钥匙图标。"
   },
   {
     "id": "fixture_0503",
@@ -321,24 +321,24 @@
     "sha256": "d2f1d80719b0bff5d4a453c7d7360230b304d4b315fdd7c408dc98587db6fe26",
     "description_zh": "Google Play 横屏深色模式下的 Epic Seven（Smilegate, Inc.）应用详情页，当前显示为 Pending... 等待状态：应用图标外圈带有蓝白分段进度环，图标右侧显示“Pending...”和绿色盾牌标识“Verified by Play Protect”，操作区左侧可见被截断的浅蓝色按钮“Up...”，右侧为灰色描边按钮“Cancel”；页面右侧栏显示“App support”（Website、Email：Help_epic7@smilegate.com、Privacy policy）与“About the developer”（Smilegate, Inc.）。",
     "visible_facts": [
-      "顶部状态栏左侧显示时间 7:46，右侧显示 Wi-Fi、信号与电量图标",
-      "顶部应用栏显示返回箭头、“Google Play”标题及右侧三点菜单图标",
-      "左侧主内容区显示开发商“Smilegate, Inc.”与应用名称“Epic Seven”",
-      "圆形应用图标外围带有蓝白分段进度环，右侧显示“Pending...”及带绿色盾牌图标的“Verified by Play Protect”",
-      "背景变暗区域隐约可见“10M+”“Downloads”“16+”“Rated for 16+”以及被遮挡的评分与评论数信息",
-      "操作按钮行左侧有一个较窄的浅蓝色胶囊按钮显示“Up...”，右侧有一个较宽的深色描边胶囊按钮显示“Cancel”",
-      "按钮下方显示“Contains ads • In-app purchases”以及“Get items in this app or game with Play Points”",
-      "右侧栏显示“App support”（含 Website、Email 及地址 Help_epic7@smilegate.com、Privacy policy）与“About the developer”（含 Smilegate, Inc.）",
-      "底部导航栏显示 Games、Apps、Search、Books、You、Kids 六个标签，左下角边缘有一小块黑色遮挡区域"
+      "顶部状态栏左侧显示时间7:46，右侧显示无线网络、信号与电量图标",
+      "顶部应用栏显示返回箭头、“Google Play”（谷歌应用商店）标题及右侧三点菜单图标",
+      "左侧显示开发商“Smilegate, Inc.”（公司名称）与应用名“Epic Seven”（第七史诗）",
+      "应用图标外围有蓝白分段圆环，右侧显示“Pending...”（等待中）及带绿色盾牌图标的“Verified by Play Protect”（已通过安全验证）",
+      "等待和验证文案下方仍可读出评分4.6及“40K reviews”（约4万条评论）。右侧显示“10M+ Downloads”（下载量达一千万次以上）及“Rated for 16+”（适合16岁及以上）",
+      "左侧浅蓝色按钮仅显示“Up...”（截断文字），右侧较宽的描边按钮显示“Cancel”（取消）",
+      "按钮下方显示含广告、提供应用内购买及可使用商店积分兑换物品的提示",
+      "右侧应用支持区列有网站、电子邮箱和隐私政策，邮箱为Help_epic7@smilegate.com（支持邮箱）。下方开发者信息区显示“Smilegate, Inc.”（公司名称）",
+      "底部导航栏依次显示游戏、应用、搜索、图书、个人和儿童六个标签，左下角边缘有一块黑色遮挡区域"
     ],
     "uncertain": [
-      "左侧浅蓝色按钮文字被截断为“Up...”，无法仅凭单帧确认其完整文案，也无法确认本次等待操作是更新还是其他操作",
-      "“Pending...”与“Verified by Play Protect”文案叠压在下方变暗的评分数字与评论数上，具体评分数值及完整评论数被部分遮挡无法完全辨认",
-      "单帧画面无法判断等待状态后续是否进入下载、安装或取消流程"
+      "左侧浅蓝色按钮仅显示“Up...”（截断文字），无法确认完整文案或本次等待的具体操作",
+      "评论数以“40K”（约4万）缩写显示，未显示精确条数",
+      "单帧无法判断等待状态后续是否进入下载、安装或取消流程"
     ],
     "confidence": "high",
-    "review_status": "needs_revision",
-    "review_note": "原稿称“具体评分数值及完整评论数被部分遮挡无法完全辨认”，但叠字下仍可读出评分4.6和“40K reviews（约4万条评论）”，精确条数未显示。"
+    "review_status": "reviewed",
+    "review_note": "等待提示与评分区文字重叠，仍可辨认评分4.6和约4万条评论，未显示精确条数。左侧按钮文字被截断，右侧显示取消按钮。"
   },
   {
     "id": "fixture_0505",
