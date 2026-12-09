@@ -1,0 +1,36 @@
+{
+  "sample_id": "fixture_0524",
+  "batch_id": "batch_11",
+  "proposed_name": "heart_of_orbis_main_purify_ready_unselected_01.png",
+  "final_assigned_name": "heart_of_orbis_main_purify_ready_unselected_02.png",
+  "variant_adjusted": true,
+  "description_zh": "欧勒毕斯之心主页面：左上角显示标题“欧勒毕斯之心”，左侧中央徽记为空且下方绿色“净化”按钮显示“170/10”、“保管”按钮呈灰显状态；右侧显示“等级 11”、“欧勒毕斯之心已升级成长！”，保管箱内可见5个均标注为“S”的物品及“整理保管箱”按钮，下方显示“净化次数”带绿色对勾、“选择保管物品”为“-”、“距离欧勒毕斯之心重置 剩余9天”，右下角“获得奖励”按钮呈灰显状态。画面左上方、右上方与左下角存在三处黑色矩形遮挡。",
+  "visible_facts": [
+    "左上角显示返回箭头、页面标题“欧勒毕斯之心”和问号图标",
+    "顶部右侧资源栏依次显示数量“170”、金币“153,438,840”、蓝色水晶图标“1,234”，以及带数字“5”角标的铃铛、背包、带数字“4”角标的信封、聊天和带橙点的菜单图标",
+    "左侧中央蓝色菱形光效框内为深色徽记，未展示具体奖励物品",
+    "左下角绿色“净化”按钮内显示图标及“170/10”，右侧“保管”按钮呈灰显状态",
+    "右侧上方圆形徽章显示“等级 11”，旁侧可见被部分遮挡的“i 欧勒毕斯之心成长”区域，下方文字为“欧勒毕斯之心已升级成长！”",
+    "右侧“保管箱”内可见5个物品槽位，下方均标注金色“S”，依次为带数字“30”的橙色晶体图标、3件带“88”与右向双箭头标记的红色边框装备图标、1件红色边框书本状图标，槽位下方有“整理保管箱”按钮",
+    "保管箱下方状态行显示“净化次数”对应绿色对勾、“选择保管物品”对应“-”、“距离欧勒毕斯之心重置”对应“剩余9天”",
+    "右下角“获得奖励”按钮呈灰显状态"
+  ],
+  "uncertain": [
+    "画面左上方中央徽记上方存在黑色矩形遮挡，被遮挡区域的内容无法读取",
+    "画面右上方顶部资源栏下方存在黑色矩形遮挡，部分遮挡“欧勒毕斯之心成长”按钮上方内容，被遮挡信息无法确认",
+    "画面左下角“170/10 净化”按钮左下方存在黑色矩形遮挡，被遮挡内容无法读取",
+    "保管箱内5个物品的具体名称、属性及是否已达保管箱上限无法仅凭单帧确认",
+    "顶部资源栏与“170/10”旁图标对应的具体道具中文名称未在画面中以文字标出"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "8ec4db0ad80ed4f32c6b9851e0ee316ff3d6f09344a1042a004accd783b7e0a4",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\sanctuary\\deposit\\sanctuary-full-s-20260921.png"
+  ],
+  "current_draft_path": "batches/batch_11/workers/fixture_0524/proposal.json",
+  "current_draft_sha256": "c2361536efbe52ceb557a31af8a4931f13e54a995371e535593d0dfa65a91038",
+  "review_path": "batches/batch_11/reviews/review_ring_0524_by_0523.json",
+  "review_sha256": "e25205b37f0f43252b9b829a10a15983e6c33a06e48f8be8a63400620633f121",
+  "observation_path": "batches/batch_11/reviews/observation_ring_0524_by_0523.json",
+  "observation_sha256": "8976c1ee8d3ba184234da12d4e07b776e42a32609781260d8294a2e6e6ff1b26"
+}

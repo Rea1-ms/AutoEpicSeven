@@ -1,0 +1,8 @@
+{
+  "sample_id": "fixture_0194",
+  "reviewer_agent": "/root/review_evidence/batch_check_g",
+  "source_image_sha256": "41719c884fd408599636b246ff9090626922c961d54f9f1cf7c3ad8f8d819536",
+  "observation": "0194：标题「招募英雄」，左栏无选择，画面六张角色卡，包括亚敏、雅咪德、罪戾的安洁莉卡、起源拉斯、午时戏水芙兰、保健室老师律荷；卡上有绿色横条，底部战利品7、英雄6，右下空白。图中看不到确认弹框或招募结果，角色来源和绿条含义不能确认。",
+  "recorded_at_utc": "2026-12-07T08:09:36.961Z",
+  "recorder": "/root/review_evidence"
+}

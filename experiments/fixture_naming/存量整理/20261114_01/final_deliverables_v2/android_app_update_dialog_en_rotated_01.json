@@ -1,0 +1,33 @@
+{
+  "sample_id": "fixture_0493",
+  "batch_id": "batch_10",
+  "proposed_name": "android_app_update_dialog_en_rotated_01.png",
+  "final_assigned_name": "android_app_update_dialog_en_rotated_01.png",
+  "variant_adjusted": false,
+  "description_zh": "Android 系统应用更新确认弹窗截图（竖屏界面在横屏画幅中顺时针旋转 90 度）。深黑色背景中央弹出深灰色圆角弹窗，显示《第七史诗》应用图标与标题“第七史诗”，英文提示“Do you want to update this app?”，以及“CANCEL”和“UPDATE”两个按钮；画面右侧边缘可见时间“10:04”、网络与充电图标及顶栏文字“第七史诗”。",
+  "visible_facts": [
+    "画面整体为横屏画幅，内部 Android 竖屏界面顺时针旋转 90 度显示",
+    "画面最右侧系统状态栏显示时间“10:04”以及 Wi-Fi、移动信号和充电状态电池图标",
+    "状态栏左侧紧邻深灰色顶栏，显示暗灰色文字“第七史诗”",
+    "主背景为深黑色遮罩，中央为深灰色圆角矩形系统弹窗",
+    "弹窗标题区显示《第七史诗》应用图标及白色文字“第七史诗”",
+    "弹窗正文显示英文“Do you want to update this app?”",
+    "弹窗操作区显示两个白色大写文字按钮“CANCEL”和“UPDATE”"
+  ],
+  "uncertain": [
+    "安装包来源、目标版本号及 APK 具体信息在画面中未显示",
+    "触发该系统更新弹窗的前置操作及点击按钮后的结果无法从单帧确认",
+    "电池图标未显示具体电量百分比数值"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "85de343712397b5acbe5629aceb7b2932125810e8ff640c3fc0e0df2695458a1",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\login_update\\cn\\MuMu-20261029-220447-999.png"
+  ],
+  "current_draft_path": "batches/batch_10/workers/fixture_0493/proposal.json",
+  "current_draft_sha256": "43646782a73fa1141f0e274d5733f7c62397a4c9f4b3889c126e6993225a42b2",
+  "review_path": "batches/batch_10/reviews/review_ring_0493_by_0492.json",
+  "review_sha256": "a426907c1d74d21d8942e3237d999c20963d5c9b6c2b6027427c8713279d4ee8",
+  "observation_path": "batches/batch_10/reviews/observation_ring_0493_by_0492.json",
+  "observation_sha256": "929d05da06cb4437977685dc4b82495ea032b43b4fc830ca409286855964aa5f"
+}

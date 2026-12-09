@@ -1,0 +1,8 @@
+{
+  "sample_id": "fixture_0196",
+  "reviewer_agent": "/root/review_evidence/spot_0196",
+  "recorder": "/root/review_evidence",
+  "recorded_at_utc": "2026-12-07T07:49:00.322Z",
+  "source_image_sha256": "e5f552e48ef8299f51d41d4aa30093766bc7c70f559f6cffd4a2d827e6cd45c3",
+  "observation": "0196，左上标题“战士招募券”，左侧明确写“无选择的英雄。”，右侧三列英雄卡可见卡瓦朱、狮心王洁若米亚、赛珂兰特等。上方有“筛选”“搜索”，右上显示 1/4 与 10/22；底部“战利品 4”“英雄 3”，右下“招募英雄”按钮颜色较暗。画面未显示具体选择、按钮操作或招募结果；右上两组计数的含义也无文字说明。"
+}

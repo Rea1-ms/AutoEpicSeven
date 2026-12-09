@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0295",
+  "batch_id": "batch_06",
+  "proposed_name": "koharu_lottery_tickets_missions_season_incomplete_daily_checked_01.png",
+  "final_assigned_name": "koharu_lottery_tickets_missions_season_incomplete_daily_checked_01.png",
+  "variant_adjusted": false,
+  "description_zh": "与小春收集抽奖券活动任务列表显示多项赛季任务未完成，底部每日任务显示勾选。",
+  "visible_facts": [
+    "左侧选中“收集抽奖券”，标题为“与小春收集抽奖券”。",
+    "消耗行动力任务显示40/200；小春技能强化达到+12显示0/1，小春生命值达到22,000显示0/1，与小春在竞技场胜利5次显示0/5。",
+    "上述任务右侧显示“立即前往”；底部每日畅玩竞技场显示5/5，右侧和奖励图标上可见勾选。",
+    "右上角显示剩余19天10小时8分。"
+  ],
+  "uncertain": [
+    "勾选之外的实际领取或任务执行过程。",
+    "各奖励图标的具体名称。"
+  ],
+  "confidence": 0.95,
+  "source_image_sha256": "8e8d022fb16825c0a510b1697dec36192d232ec7c9f590cf6785e5846ea0b004",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\koharu_raffle\\legacy-koharu-raffle-scrolled-claimed-row.png"
+  ],
+  "current_draft_path": "batches/batch_06/workers/fixture_0295/proposal.json",
+  "current_draft_sha256": "95f2606dcaa448dc0de041898bc7e3dc012d0e936c6c3a15bde6def2f9f5142f",
+  "review_path": "batches/batch_06/reviews/review_root_author_0294_fixture_0295.json",
+  "review_sha256": "b949909cfa019b9a9fb7c2aaa3181c3bfc6e7ac1e3729030f0719510345cf7a6",
+  "observation_path": "batches/batch_06/reviews/observation_root_author_0294_fixture_0295.json",
+  "observation_sha256": "410b18b82ea2a1bd5c9df86f779d9f4ca7f4ef0b111ded795b7cc2da36dbc0ea"
+}

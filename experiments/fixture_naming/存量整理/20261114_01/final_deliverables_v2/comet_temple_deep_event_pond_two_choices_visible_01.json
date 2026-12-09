@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0038",
+  "batch_id": "batch_01",
+  "proposed_name": "comet_temple_deep_event_pond_two_choices_visible_01.png",
+  "final_assigned_name": "comet_temple_deep_event_pond_two_choices_visible_01.png",
+  "variant_adjusted": false,
+  "description_zh": "彗星神殿深层区域的池塘事件显示两项选择，分别注明生命体征消耗和奖励。",
+  "visible_facts": [
+    "左上标题为彗星神殿：深层区域，中央为池塘插画。",
+    "左侧选择为将手伸入水中，注明消耗1点生命体征、获得1个随机战利品。",
+    "右侧选择为俯身窥探池塘深处，注明消耗2点生命体征、获得月亮之书。",
+    "左侧显示英雄6、战利品13。"
+  ],
+  "uncertain": [
+    "画面不能确认是否已选择任何选项。",
+    "无法确认生命体征是否足够或选项点击后的响应。"
+  ],
+  "confidence": 0.99,
+  "source_image_sha256": "60fb8340fae34c0a4678facdff83b910f67d877d7a5ef7141fe01be5d199f633",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\events\\MuMu-20260923-233240-604.png"
+  ],
+  "current_draft_path": "batches/batch_01/workers/fixture_0038/revision_01.json",
+  "current_draft_sha256": "4e407c42f62e5a7f864ecb12c7ad2ec1b1c0d6a9eb85278f7a8ec3726496a861",
+  "review_path": "batches/batch_01/reviews/review_remed_0038.json",
+  "review_sha256": "292a8b3f3b5823a1c2bc41aca902bcf5a942a8634a1155b584ccc8f208b1e4a4",
+  "observation_path": "batches/batch_01/reviews/observation_remed_0038.json",
+  "observation_sha256": "44a7088e125d761342deb7723ff697f0a507b9b71fbe21ac99010773ae068baf"
+}

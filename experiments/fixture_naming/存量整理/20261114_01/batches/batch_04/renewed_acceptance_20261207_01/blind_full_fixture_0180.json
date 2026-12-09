@@ -1,0 +1,8 @@
+{
+  "sample_id": "fixture_0180",
+  "reviewer_agent": "/root/review_evidence/batch_check_e",
+  "source_image_sha256": "171c7c1152b5e746c007602b15e43b554f4d976aff0a6fc2852c8cda88dc769c",
+  "observation": "0180｜「彗星神殿：中心区域」，左侧篝火有框，右栏同样显示「休整」和「进入」；底部圆标4、战利品4、英雄4。不能据此断言休整已经执行。",
+  "recorded_at_utc": "2026-12-07T08:09:36.896Z",
+  "recorder": "/root/review_evidence"
+}

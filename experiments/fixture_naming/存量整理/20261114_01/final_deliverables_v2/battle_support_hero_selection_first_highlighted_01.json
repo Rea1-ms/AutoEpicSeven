@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0406",
+  "batch_id": "batch_09",
+  "proposed_name": "battle_support_hero_selection_first_highlighted_01.png",
+  "final_assigned_name": "battle_support_hero_selection_first_highlighted_01.png",
+  "variant_adjusted": false,
+  "description_zh": "准备战斗页面显示辅助英雄列表，第一项以黄色边框突出，右侧显示伦克雷布圣所关卡信息和选择队伍按钮。",
+  "visible_facts": [
+    "页面标题为准备战斗，中央标题为选择辅助英雄",
+    "辅助英雄队长标签处于高亮状态，列表第一项带黄色边框",
+    "右侧显示伦克雷布圣所、悖逆者及敌人和可获得的奖励",
+    "右下角显示选择队伍按钮"
+  ],
+  "uncertain": [
+    "黄色边框的具体交互含义无法仅凭画面确认"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "f5426b155905f0d50fa060d68b85d86c807c5a46ce50cda3d92881de4ff3a73b",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261019-201922-561.png"
+  ],
+  "current_draft_path": "batches/batch_09/workers/fixture_0406/proposal.json",
+  "current_draft_sha256": "9dc8d2e8c1fe207a489905b8049a44873c9e6656880bcdb60ee4089efef83fbc",
+  "review_path": "batches/batch_09/reviews/review_ring_0406_by_0407.json",
+  "review_sha256": "e9429df7e7042fd88940a07040261cfbbb720ddb70094a3173226e42d576b558",
+  "observation_path": "batches/batch_09/reviews/observation_ring_0406_by_0407.json",
+  "observation_sha256": "29967c09b7b0bbdc439389f38d5bb178baf07299c07aa4698413746433691eb8"
+}

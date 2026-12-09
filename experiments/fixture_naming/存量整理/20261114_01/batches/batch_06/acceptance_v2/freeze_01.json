@@ -1,0 +1,1036 @@
+{
+  "batch_id": "batch_06",
+  "round": 1,
+  "created_at_utc": "2026-12-07T07:46:33.119Z",
+  "previous_freeze_sha256": "423422167a6d3948778157dd341e48d7b695d44d00decf05ca06e46a6e325586",
+  "basis": "先核对原冻结清单，再取发布映射中的已复核版本。0294沿用原抽查后复核通过的修订，0287恢复已双重复核的修订。",
+  "samples": [
+    {
+      "sample_id": "fixture_0251",
+      "source_image_sha256": "765d7b669311da60d4fd35518a360b1ac49ee250f9eb7c17227fec1c1a6290f7",
+      "draft": "batches/batch_06/workers/fixture_0251/revision_03.json",
+      "draft_sha256": "5522940032b8570455445939945ada3861bb0e2dfc8eb24079d3f0f6fd56bdd4",
+      "proposed_name": "equipment_reroll_speed_locked_scores_26_23_01.png",
+      "author": "/root/batch_06_legacy_author_0251",
+      "accepted_reviews": [
+        {
+          "path": "reviews/review_remed_0251.json",
+          "sha256": "00f426a7c6a956106c0dc94bde170030025ee32a496d0f6fc95f23bfe24dda3b",
+          "reviewer": "/root/batch_06_remed_rev_0251",
+          "decision": "accept"
+        }
+      ],
+      "previous_spot_reviewers": []
+    },
+    {
+      "sample_id": "fixture_0252",
+      "source_image_sha256": "1b58aad6133e26ed5448059bd8cd0881873b5f98787bac42454d7568528171a7",
+      "draft": "batches/batch_06/workers/fixture_0252/revision_03.json",
+      "draft_sha256": "eed572e0a6f6ee85eb60bd9c33787c7b7b0e8139a74c1da49eeb24937b081b46",
+      "proposed_name": "steel_workshop_substat_compare_scores_26_30_res7_spd3_locked_01.png",
+      "author": "/root/batch_06_remed_reviser_0252",
+      "accepted_reviews": [
+        {
+          "path": "reviews/revision_review_remed_0252.json",
+          "sha256": "e75e927b362c69f820de0470846aa2a47608d10f5f3ff16eb6b49010310fdcba",
+          "reviewer": "/root/batch_06_remed_rev_0252",
+          "decision": "accept"
+        }
+      ],
+      "previous_spot_reviewers": []
+    },
+    {
+      "sample_id": "fixture_0253",
+      "source_image_sha256": "5712dbb2f142bbb4d6d77c9aefcbdde5840657e913d0e24e48a47954bb20a0da",
+      "draft": "batches/batch_06/workers/fixture_0253/revision_02.json",
+      "draft_sha256": "865401927f79648fc127dc6b90cac4a375e2dd0c5d70e3deae051c717fb2874f",
+      "proposed_name": "main_lobby_tavern_derang_shop_entry_visible_01.png",
+      "author": "/root/batch_06_legacy_author_0253",
+      "accepted_reviews": [
+        {
+          "path": "reviews/review_remed_0253.json",
+          "sha256": "d73710d24c939288d61667ef8668301f1ebb7bff2c6934db3c3808b12259e062",
+          "reviewer": "/root/batch_06_remed_rev_0253",
+          "decision": "accept"
+        }
+      ],
+      "previous_spot_reviewers": []
+    },
+    {
+      "sample_id": "fixture_0254",
+      "source_image_sha256": "faf1897bc208a5262eb515ae884c08a6bedeabb1a079bb501c2c9b110d2ed5e5",
+      "draft": "batches/batch_06/workers/fixture_0254/revision_03.json",
+      "draft_sha256": "3e18efd3567f52ecef80983a70a1760751fc9a0347bacd63d312ad4e36617a53",
+      "proposed_name": "orbis_guide_three_sisters_diary_chests_claimable_tasks_unstarted_01.png",
+      "author": "/root/batch_06_remed_reviser_0254",
+      "accepted_reviews": [
+        {
+          "path": "reviews/revision_review_remed_0254.json",
+          "sha256": "99f754410789c9dd319ca315eae4de4d195326a00f42826a1d81837a8a1b5ca0",
+          "reviewer": "/root/batch_06_remed_rev_0254",
+          "decision": "accept"
+        }
+      ],
+      "previous_spot_reviewers": []
+    },
+    {
+      "sample_id": "fixture_0255",
+      "source_image_sha256": "413ef5e8197966247db6b594614bbcd69959b2d2f893228f03167ca7ab2ab757",
+      "draft": "batches/batch_06/workers/fixture_0255/revision_02.json",
+      "draft_sha256": "9cb70a7f294c97a210338b09352b1edae87362f47320d532e5ed6871d3adeb3e",
+      "proposed_name": "orbis_guide_daily_arena_summon_forest_zero_progress_01.png",
+      "author": "/root/batch_06_legacy_author_0255",
+      "accepted_reviews": [
+        {
+          "path": "reviews/review_remed_0255.json",
+          "sha256": "a33687642d8b674ddd3c19c7dcc1204eb4ffa2ebb116580339ca9f60b27ced40",
+          "reviewer": "/root/batch_06_remed_rev_0255",
+          "decision": "accept"
+        },
+        {
+          "path": "spot_checks/spot_check_20261206_0255_01.json",
+          "sha256": "e8b94113ffa96df15b6a96e24f148836199449e6ab66fdede9018b8f44d4d7ad",
+          "reviewer": "/root/spot_batch_06_20261206_0255_01",
+          "decision": "accept"
+        }
+      ],
+      "previous_spot_reviewers": [
+        "/root/spot_batch_06_20261206_0255_01"
+      ]
+    },
+    {
+      "sample_id": "fixture_0256",
+      "source_image_sha256": "5b2e49dea9961d41e74f7e299a958f4740bc0b41e92322d9c853ab43e9482cef",
+      "draft": "batches/batch_06/workers/fixture_0256/revision_03.json",
+      "draft_sha256": "70a8783cccd4e29a1fc650a0dbc2ffd15d82e8e7b3e0a1243b280885e19ff2ab",
+      "proposed_name": "orbis_guide_daily_flower_hero_equipment_0of1_01.png",
+      "author": "/root/batch_06_legacy_author_0256",
+      "accepted_reviews": [
+        {
+          "path": "reviews/review_remed_0256.json",
+          "sha256": "21aac00de27393ca56a45eaa447ba853a7ae1101e0bbad42575b8cc221426ae0",
+          "reviewer": "/root/batch_06_remed_rev_0256",
+          "decision": "accept"
+        },
+        {
+          "path": "spot_checks/spot_check_20261206_0256_02.json",
+          "sha256": "edccf279072207a775f3e95b56ed6e0544a405b95728121890c50eec627353d2",
+          "reviewer": "/root/spot_batch_06_20261206_0256_02",
+          "decision": "accept"
+        }
+      ],
+      "previous_spot_reviewers": [
+        "/root/spot_batch_06_20261206_0256_02"
+      ]
+    },
+    {
+      "sample_id": "fixture_0257",
+      "source_image_sha256": "cb7e746e4e117f8f3455f64bde55604292bd9d236d588fddd228a8dae3ad6813",
+      "draft": "batches/batch_06/workers/fixture_0257/revision_04.json",
+      "draft_sha256": "bf4d1800f21cc59b190422ef33216fb4eff06f82522efa8eef22f86f127b067a",
+      "proposed_name": "orbis_guide_three_sisters_diary_pts25_chests_10_20_dot_tasks_go_01.png",
+      "author": "/root/batch_06_remed_reviser_0257",
+      "accepted_reviews": [
+        {
+          "path": "reviews/revision_review_remed_0257.json",
+          "sha256": "c0ddc11c6ed78af29595b6fb7950dc13b1bd0e1b86fe50a8c570f5389ba4323f",
+          "reviewer": "/root/batch_06_remed_rev_0257",
+          "decision": "accept"
+        }
+      ],
+      "previous_spot_reviewers": []
+    },
+    {
+      "sample_id": "fixture_0258",
+      "source_image_sha256": "5cc4392686de5b3eea4ce2c06ab9232ae49c496934607e1a4fe2572e4ec67168",
+      "draft": "batches/batch_06/workers/fixture_0258/revision_04.json",
+      "draft_sha256": "c1c80a883213893c547a980b9ccb52f646369dc815a18d298128152ec435035e",
+      "proposed_name": "orbis_guide_three_sisters_diary_pts25_chests_10_20_claimable_tasks_go_01.png",
+      "author": "/root/batch_06_remed_reviser_0258",
+      "accepted_reviews": [
+        {
+          "path": "reviews/revision_review_remed_0258.json",
+          "sha256": "7289a50eee9e238aa1801547f2cb898dac891a3458d660931bb614346b7fa541",
+          "reviewer": "/root/batch_06_remed_rev_0258",
+          "decision": "accept"
+        }
+      ],
+      "previous_spot_reviewers": []
+    },
+    {
+      "sample_id": "fixture_0259",
+      "source_image_sha256": "1b1e2bee667288bae6fd176e31a155d19e5e64d2f21105acac760a7371fcf324",
+      "draft": "batches/batch_06/workers/fixture_0259/revision_03.json",
+      "draft_sha256": "acf255660406f6e8e4d04b33940b9388dd0dc561d29c6dcb6b2dcda7d3e381bd",
+      "proposed_name": "orbis_guide_daily_core_iii_0of3_training_ii_0of10_login_1of1_checked_01.png",
+      "author": "/root/batch_06_legacy_author_0259",
+      "accepted_reviews": [
+        {
+          "path": "reviews/review_remed_0259.json",
+          "sha256": "04e93f07ecaf0031d56ddd8af82c97e003b4773a4f7715cccfb7a204b9bf10ff",
+          "reviewer": "/root/batch_06_remed_rev_0259",
+          "decision": "accept"
+        }
+      ],
+      "previous_spot_reviewers": []
+    },
+    {
+      "sample_id": "fixture_0260",
+      "source_image_sha256": "ec0edf89db9fb19b1bd44a409aa968730599689904ace5a29d0f51fa0cab83ef",
+      "draft": "batches/batch_06/workers/fixture_0260/revision_03.json",
+      "draft_sha256": "7f9b5598fd7c4819d970eafaf0b6f9a876ce6b3ce9237fb0c9228a85ab7893df",
+      "proposed_name": "activity_infinity_anniversary_free_summon_20_checked_web_event_checked_01.png",
+      "author": "/root/batch_06_legacy_author_0260",
+      "accepted_reviews": [
+        {
+          "path": "reviews/review_remed_0260.json",
+          "sha256": "0ecebaa1cd9a7c3e79cc5bbd4d7204ad3f3f264a88a39e9209023f3adf643e41",
+          "reviewer": "/root/batch_06_remed_rev_0260",
+          "decision": "accept"
+        }
+      ],
+      "previous_spot_reviewers": []
+    },
+    {
+      "sample_id": "fixture_0261",
+      "source_image_sha256": "9169953df01e05d39c9b8881edad9930bd8cc3c2a72532920acbc2565127881c",
+      "draft": "batches/batch_06/workers/fixture_0261/revision_02.json",
+      "draft_sha256": "fe2281e1749ebe8b6f494ca3f9081c1c4f25ed1a592d23681eea4e9a4208ac30",
+      "proposed_name": "activity_navigation_infinity_orange_highlight_01.png",
+      "author": "/root/batch_06_legacy_author_0261",
+      "accepted_reviews": [
+        {
+          "path": "reviews/review_remed_0261.json",
+          "sha256": "838553b1136e19352ab84117161b7f766b92249ac3bceff67d21218bf2fa44d6",
+          "reviewer": "/root/batch_06_remed_rev_0261",
+          "decision": "accept"
+        }
+      ],
+      "previous_spot_reviewers": []
+    },
+    {
+      "sample_id": "fixture_0262",
+      "source_image_sha256": "63e2c26bbf03ea5356330e2cb3e3fbf264dd27abd0147c177d166562b93d4797",
+      "draft": "batches/batch_06/workers/fixture_0262/revision_02.json",
+      "draft_sha256": "cecd1f8179aea19e69f61bb8aa41edbf3c44bfba98490fd99573ba8b8d7403ba",
+      "proposed_name": "home_secret_rabbit_den_entry_visible_01.png",
+      "author": "/root/batch_06_legacy_author_0262",
+      "accepted_reviews": [
+        {
+          "path": "reviews/review_remed_0262.json",
+          "sha256": "f517446639fdb70507d3b656a46eede2d035ca7b8af9c67ec098ec912c8ff9e0",
+          "reviewer": "/root/batch_06_remed_rev_0262",
+          "decision": "accept"
+        }
+      ],
+      "previous_spot_reviewers": []
+    },
+    {
+      "sample_id": "fixture_0263",
+      "source_image_sha256": "98c568c0a535ab1af69d7c6031f3a935c49849c3a677337bb193563bef86df0c",
+      "draft": "batches/batch_06/workers/fixture_0263/revision_03.json",
+      "draft_sha256": "fd9a18f31c3711fd9d33f969f81399a93af92f1d90aa876c8861735175ea1ef8",
+      "proposed_name": "secret_rabbit_den_home_story_88_handbook_0_of_3_01.png",
+      "author": "/root/batch_06_legacy_author_0263",
+      "accepted_reviews": [
+        {
+          "path": "reviews/review_remed_0263.json",
+          "sha256": "ee1be6b9177aa4bccfc88d45d2727dbc022b7a7d6db126c2df88d74c5e3f6f77",
+          "reviewer": "/root/batch_06_remed_rev_0263",
+          "decision": "accept"
+        }
+      ],
+      "previous_spot_reviewers": []
+    },
+    {
+      "sample_id": "fixture_0264",
+      "source_image_sha256": "9d0979052d9c5e32e5d433a9fea9eed57cd4715a37cf336c3c6aac7e4e8b5da2",
+      "draft": "batches/batch_06/workers/fixture_0264/revision_04.json",
+      "draft_sha256": "aee0ba5ae0838ba7ff40e29d82c9c64ceede827cbf936cd6fc4cd72df98a4104",
+      "proposed_name": "event_handbook_room_progress_4_of_14_questions_check_01.png",
+      "author": "/root/batch_06_legacy_author_0264",
+      "accepted_reviews": [
+        {
+          "path": "reviews/review_remed_0264.json",
+          "sha256": "2c2134ff96e472d3e3cba2661b6772a7ab4b7282cbc2125a4ed2c029f25d2968",
+          "reviewer": "/root/batch_06_remed_rev_0264",
+          "decision": "accept"
+        }
+      ],
+      "previous_spot_reviewers": []
+    },
+    {
+      "sample_id": "fixture_0265",
+      "source_image_sha256": "f1304f0fa143bf7ae0888250febee599008a5b97e2ed8961c3c64820a250ca30",
+      "draft": "batches/batch_06/workers/fixture_0265/revision_03.json",
+      "draft_sha256": "16183871341f088649217b2f1e9e4538258011fdb227ea5c569fde4df2644346",
+      "proposed_name": "handbook_achievement_daily_energy_200_of_200_claim_01.png",
+      "author": "/root/batch_06_legacy_author_0265",
+      "accepted_reviews": [
+        {
+          "path": "reviews/review_remed_0265.json",
+          "sha256": "450eb83996bd9f487b70ad2fb466e162b6f8abe0e2b896f0c6f3e9319af27eb3",
+          "reviewer": "/root/batch_06_remed_rev_0265",
+          "decision": "accept"
+        },
+        {
+          "path": "spot_checks/spot_check_20261206_0265_03.json",
+          "sha256": "c14acab120454719d072f58e122cc9021179a6b35e266c814517c553e746e504",
+          "reviewer": "/root/spot_batch_06_20261206_0265_03",
+          "decision": "accept"
+        }
+      ],
+      "previous_spot_reviewers": [
+        "/root/spot_batch_06_20261206_0265_03"
+      ]
+    },
+    {
+      "sample_id": "fixture_0266",
+      "source_image_sha256": "1febe3173e98937cf41cde40dc4f65bfcd38d4e057eed0848ab0fd7fd9320261",
+      "draft": "batches/batch_06/workers/fixture_0266/revision_03.json",
+      "draft_sha256": "9df96660d31d34f5dd97b849dd0ab030fde8d26117b1476f22f498f465a9bc08",
+      "proposed_name": "event_handbook_reward_popup_01.png",
+      "author": "/root/revise_0266",
+      "accepted_reviews": [
+        {
+          "path": "reviews/review_remed_0266.json",
+          "sha256": "3ddfeded199262819629606f322c3b7bd56c546445a3032cc2216c517f1704c4",
+          "reviewer": "/root/batch_06_remed_rev_0266",
+          "decision": "accept"
+        },
+        {
+          "path": "spot_checks/spot_check_20261206_0266_04.json",
+          "sha256": "dcbea757bbe499a66973f0a64fa4bbd50b6d2277256d310fbc4fdc1fc3297699",
+          "reviewer": "/root/spot_batch_06_20261206_0266_04",
+          "decision": "accept"
+        }
+      ],
+      "previous_spot_reviewers": [
+        "/root/spot_batch_06_20261206_0266_04"
+      ]
+    },
+    {
+      "sample_id": "fixture_0267",
+      "source_image_sha256": "db1301dabf899164e7e66ae6a6bd2996fdbc4b0073afeb9e4b2030bcfe88d3cb",
+      "draft": "batches/batch_06/workers/fixture_0267/revision_03.json",
+      "draft_sha256": "8cab1071afc58d79c0943d4aad37b2556ea8772c980b57367b5536193391f153",
+      "proposed_name": "assistant_handbook_achievement_progress_chapter1_01.png",
+      "author": "/root/revise_0267",
+      "accepted_reviews": [
+        {
+          "path": "reviews/review_remed_0267.json",
+          "sha256": "7140e2b895a68c47039bb7f2a8f03f88512047ca8e50f8c893a1c259bacdaf9f",
+          "reviewer": "/root/batch_06_remed_rev_0267",
+          "decision": "accept"
+        }
+      ],
+      "previous_spot_reviewers": []
+    },
+    {
+      "sample_id": "fixture_0268",
+      "source_image_sha256": "a98d291517fe616f89b9d02d2a5ec8510ebc9d69d685fd92312d812c3705240b",
+      "draft": "batches/batch_06/workers/fixture_0268/revision_03.json",
+      "draft_sha256": "7ec3fee1f6ab0b13e4af97f37b45eaef8a8d102d571835a85bf93fac4933c273",
+      "proposed_name": "alencia_handbook_achievement_list_no_claimable_01.png",
+      "author": "/root/batch_06_remed_reviser_0268",
+      "accepted_reviews": [
+        {
+          "path": "reviews/revision_review_remed_0268.json",
+          "sha256": "c9952f072fc7fe766cd66e71a661dd85369c01ad48e60f61f43274638866af87",
+          "reviewer": "/root/batch_06_remed_rev_0268",
+          "decision": "accept"
+        }
+      ],
+      "previous_spot_reviewers": []
+    },
+    {
+      "sample_id": "fixture_0269",
+      "source_image_sha256": "1e37dda6c10e769cac37ba7ea909be3063d0470e21a3657398125411f27f7e97",
+      "draft": "batches/batch_06/workers/fixture_0269/revision_04.json",
+      "draft_sha256": "1770a753faaf3afb4251597f3fe42004a19a7291190d7486e03a19bf536ca814",
+      "proposed_name": "event_handbook_hall_red_question_and_green_check_01.png",
+      "author": "/root/batch_06_remed_reviser_0269",
+      "accepted_reviews": [
+        {
+          "path": "reviews/revision_review_remed_0269.json",
+          "sha256": "ca44dd43b85a5827b916d2e92a5aed763276228cc4e31a4acd07bc4ad5fd2c92",
+          "reviewer": "/root/batch_06_remed_rev_0269",
+          "decision": "accept"
+        }
+      ],
+      "previous_spot_reviewers": []
+    },
+    {
+      "sample_id": "fixture_0270",
+      "source_image_sha256": "d9823af1eb3d636a2b1c89f54058974651b4e2f59ed0b5fba15d1a05d75def30",
+      "draft": "batches/batch_06/workers/fixture_0270/revision_04.json",
+      "draft_sha256": "f3077a51a5874a5d4c499c7abb09471f21a238cbeda64a090e83e09a8775045f",
+      "proposed_name": "secret_rabbit_den_home_01.png",
+      "author": "未知",
+      "accepted_reviews": [
+        {
+          "path": "reviews/review_remed_0270.json",
+          "sha256": "60b2e21a5e890bcc9741ec0ceb017f166b24653dd9ba6f8dac9daff472c15b66",
+          "reviewer": "/root/batch_06_remed_rev_0270",
+          "decision": "accept"
+        }
+      ],
+      "previous_spot_reviewers": []
+    },
+    {
+      "sample_id": "fixture_0271",
+      "source_image_sha256": "c35a045639be09a29e6a9ed24c8997e0e87079d8bfe8c7b8d16ccb3aa32e0cdc",
+      "draft": "batches/batch_06/workers/fixture_0271/revision_03.json",
+      "draft_sha256": "f9ff20f79a5dede3841d381636b03aa55556c8a18e917cbed2ceb40cb97f814f",
+      "proposed_name": "main_lobby_dark_disc_red_ring_navigation_visible_01.png",
+      "author": "未知；历史执行记录及首稿字节的对应关系尚未核实",
+      "accepted_reviews": [
+        {
+          "path": "reviews/review_remed_0271.json",
+          "sha256": "de3358655950b824536d802c5663cb072d7ec8f81ec5dae0b223c9080b772631",
+          "reviewer": "/root/batch_06_remed_rev_0271",
+          "decision": "accept"
+        }
+      ],
+      "previous_spot_reviewers": []
+    },
+    {
+      "sample_id": "fixture_0272",
+      "source_image_sha256": "ce17bdd6b1bf40360a3d9b1a915e59b0fe995172e8ea3304d587c81f29a5e2e8",
+      "draft": "batches/batch_06/workers/fixture_0272/revision_01.json",
+      "draft_sha256": "85131ad30d3e8cacba011f88a96199198c73ea2190d6ee552f8d0c4993cddca7",
+      "proposed_name": "event_3000_day_party_progress_main_01.png",
+      "author": "/root/batch_06_legacy_author_0272",
+      "accepted_reviews": [
+        {
+          "path": "reviews/review_remed_0272.json",
+          "sha256": "82b02614d1347d6ffd2f96beed9b003473c6253fad395e34d2aeb3412b58864e",
+          "reviewer": "/root/batch_06_remed_rev_0272",
+          "decision": "accept"
+        }
+      ],
+      "previous_spot_reviewers": []
+    },
+    {
+      "sample_id": "fixture_0273",
+      "source_image_sha256": "0b4ec2e520b9e1fc2a83a87daeb1c64a0b2ef89d67a3d35f94eb5da112cf7025",
+      "draft": "batches/batch_06/workers/fixture_0273/revision_03.json",
+      "draft_sha256": "0cc989ea1a7a151e1821dd1c44f013d04f3cdc5f6d919a82d3900afb220054b2",
+      "proposed_name": "event_collect_carrots_acquisition_rules_popup_01.png",
+      "author": "/root/batch_06_remed_reviser_0273",
+      "accepted_reviews": [
+        {
+          "path": "reviews/revision_review_remed_0273.json",
+          "sha256": "46dcd27e678481f50ca57c101df774077001b2732b9ffd2c4c038f512cea49f9",
+          "reviewer": "/root/batch_06_remed_rev_0273",
+          "decision": "accept"
+        }
+      ],
+      "previous_spot_reviewers": []
+    },
+    {
+      "sample_id": "fixture_0274",
+      "source_image_sha256": "d6ef32b27de2d3b02ca345a3926d34445166b5fdd227977658d2b63c460afdc1",
+      "draft": "batches/batch_06/workers/fixture_0274/revision_02.json",
+      "draft_sha256": "9abbb9ab741a7089c4d0db9427c4eecbfa92c543da4a37bb0bcd42a8ecf7310d",
+      "proposed_name": "event_carrot_collection_four_reward_tiers_claim_visible_01.png",
+      "author": "/root",
+      "accepted_reviews": [
+        {
+          "path": "reviews/review_remed_0274.json",
+          "sha256": "9c394203913132eacd588a6d5e19a6f80318f97ff5aa82859240c04d748ed9f7",
+          "reviewer": "/root/batch_06_remed_rev_0274",
+          "decision": "accept"
+        }
+      ],
+      "previous_spot_reviewers": []
+    },
+    {
+      "sample_id": "fixture_0275",
+      "source_image_sha256": "db9f1f1b2ba5e33671c9bad4488654c33116c2b98b8fdba7b6c9d1e6927688a7",
+      "draft": "batches/batch_06/workers/fixture_0275/revision_01.json",
+      "draft_sha256": "d066dd0409e227fd0a593f7477e2ed2946c8e55899f34a632de0ade417476cc0",
+      "proposed_name": "event_carrot_collection_reward_obtained_popup_01.png",
+      "author": "/root/batch_06_legacy_author_0275",
+      "accepted_reviews": [
+        {
+          "path": "reviews/review_remed_0275.json",
+          "sha256": "a11747af7d10099fdfe43ce7104b47b2fdb261b43f0855ea435a9de06fc1d0bd",
+          "reviewer": "/root/batch_06_remed_rev_0275",
+          "decision": "accept"
+        },
+        {
+          "path": "spot_checks/spot_check_20261206_0275_05.json",
+          "sha256": "f7dd3b1106b12348c28086a61ea2889c84343f53e1a9433c52e7420da1a82a71",
+          "reviewer": "/root/spot_batch_06_20261206_0275_05",
+          "decision": "accept"
+        }
+      ],
+      "previous_spot_reviewers": [
+        "/root/spot_batch_06_20261206_0275_05"
+      ]
+    },
+    {
+      "sample_id": "fixture_0276",
+      "source_image_sha256": "6f76a034a883e3d826cd91780c0d68ee7d7141371dd2ed67eefa98ed67b97ba8",
+      "draft": "batches/batch_06/workers/fixture_0276/proposal.json",
+      "draft_sha256": "b26bacd42fe463508a80d48dafc3d881ba5d24f1b7ee0abffb06f6dfa534be6c",
+      "proposed_name": "collect_carrots_event_daily_880_rewards_200_800_checked_01.png",
+      "author": "/root/author_0276",
+      "accepted_reviews": [
+        {
+          "path": "reviews/review_root_author_0280_fixture_0276.json",
+          "sha256": "63bea453c712d814a3dd88435331680a9275a26dc63a617a2eb87253128a4eca",
+          "reviewer": "/root/author_0280",
+          "decision": "accept"
+        }
+      ],
+      "previous_spot_reviewers": []
+    },
+    {
+      "sample_id": "fixture_0277",
+      "source_image_sha256": "3c17bb1eba508f8eef7d73c1d0b2b119bd19d2d96f95d5cf306cceb802fbe488",
+      "draft": "batches/batch_06/workers/fixture_0277/revision_01.json",
+      "draft_sha256": "da68570a35767ac92e9efa914c6040ae447428aaf2c47d2334dbfc716179b4fd",
+      "proposed_name": "e7wc_2026_battle_gate_asia_rankings_daily_rewards_orange_dots_01.png",
+      "author": "/root/author_0277",
+      "accepted_reviews": [
+        {
+          "path": "reviews/review_blind_0277_revision_01_20261126.json",
+          "sha256": "82bbecb2c2d7ff9aff28982dc0738c6c289b8bae517252496c6cf02d2ae672fc",
+          "reviewer": "/root/blind_0277",
+          "decision": "accept"
+        },
+        {
+          "path": "reviews/review_root_author_0276_fixture_0277_revision_01.json",
+          "sha256": "da41e9a025b5b72c84c3e23b16a90efb54ca71917a62933e2c06d4e0b94e7719",
+          "reviewer": "/root/author_0276",
+          "decision": "accept"
+        }
+      ],
+      "previous_spot_reviewers": []
+    },
+    {
+      "sample_id": "fixture_0278",
+      "source_image_sha256": "4d2ec29310b97cc611208d606a4dbe2116e3beb4abe63dd141c2f6c0e73fad7a",
+      "draft": "batches/batch_06/workers/fixture_0278/proposal.json",
+      "draft_sha256": "8d4a35d34f2a8a60cd2f0afba67091f9f0f30213fbfe7e9a54f89e4aaa91b2f4",
+      "proposed_name": "e7wc_2026_battle_gate_asia_rankings_daily_rewards_checked_01.png",
+      "author": "/root/author_0278",
+      "accepted_reviews": [
+        {
+          "path": "reviews/review_blind_0278_20261126.json",
+          "sha256": "d3ff1c16df18cade81d580164b79e31b200c9ab76cd5d311e5de9c92eb401c47",
+          "reviewer": "/root/blind_0278",
+          "decision": "accept"
+        },
+        {
+          "path": "reviews/review_root_author_0277_fixture_0278.json",
+          "sha256": "eb4eface795fb8017468ad096d20d6f6711744e2d4602601fe93fbb33f35fea4",
+          "reviewer": "/root/author_0277",
+          "decision": "accept"
+        }
+      ],
+      "previous_spot_reviewers": []
+    },
+    {
+      "sample_id": "fixture_0279",
+      "source_image_sha256": "7f01001e3927ceed7a53c11b5004caaa8b42df2c7c9f04b5bdcfb74db3ac343b",
+      "draft": "batches/batch_06/workers/fixture_0279/proposal.json",
+      "draft_sha256": "a7f44182c427213189aa07423a86b7a55343ca33aa0ec02a0af4424b65077b1d",
+      "proposed_name": "shop_general_friendship_gift_selection_chest_purchase_confirmation_800_01.png",
+      "author": "/root/author_0279",
+      "accepted_reviews": [
+        {
+          "path": "reviews/review_blind_0279_20261126.json",
+          "sha256": "99f21cffbcbaa99a41ee36936db712d52d0a4df039f4290302afdf40c28151fd",
+          "reviewer": "/root/blind_0279",
+          "decision": "accept"
+        },
+        {
+          "path": "reviews/review_root_author_0278_fixture_0279.json",
+          "sha256": "884e67007569b0ef78486854f7394da000242b1d86d8cca5468f1451c7aaf65e",
+          "reviewer": "/root/author_0278",
+          "decision": "accept"
+        },
+        {
+          "path": "spot_checks/spot_check_20261206_0279_06.json",
+          "sha256": "9ae682abc356746757b06978e58c56b99be77651b9b002dee8de796cec07ee17",
+          "reviewer": "/root/spot_batch_06_20261206_0279_06",
+          "decision": "accept"
+        }
+      ],
+      "previous_spot_reviewers": [
+        "/root/spot_batch_06_20261206_0279_06"
+      ]
+    },
+    {
+      "sample_id": "fixture_0280",
+      "source_image_sha256": "12a4e4c1f02d990f6340533461cedaf958218ab599c3f27b73b9c55f34b498f4",
+      "draft": "batches/batch_06/workers/fixture_0280/proposal.json",
+      "draft_sha256": "4c023f62175091bdda93eaacdc56f8592247c834c4e0e9eb541361f384a84710",
+      "proposed_name": "shop_purchase_dialog_price_info_third_purchase_800_highlighted_01.png",
+      "author": "/root/author_0280",
+      "accepted_reviews": [
+        {
+          "path": "reviews/review_blind_0280_20261126.json",
+          "sha256": "38bedd8f7e4d4fb8a321c37d8fc50b26d6229184a1efcbfdb174cd690ccef341",
+          "reviewer": "/root/blind_0280",
+          "decision": "accept"
+        },
+        {
+          "path": "reviews/review_root_author_0279_fixture_0280.json",
+          "sha256": "035e1463fe3231ea33d049db737d3c12b9b68dc684b336f1a6fbfaddf34c2010",
+          "reviewer": "/root/author_0279",
+          "decision": "accept"
+        }
+      ],
+      "previous_spot_reviewers": []
+    },
+    {
+      "sample_id": "fixture_0281",
+      "source_image_sha256": "3b45e8a0d52ddfff45ffe1e0278dbe43f651c0983f1504d25bcd6b01ffbedf35",
+      "draft": "batches/batch_06/workers/fixture_0281/proposal.json",
+      "draft_sha256": "4030a7c58fa2564622f7575488a4c12ac397cdedabc949785ac99d68e69fdcb4",
+      "proposed_name": "shop_general_daily_free_goods_unavailable_01.png",
+      "author": "/root/author_0281",
+      "accepted_reviews": [
+        {
+          "path": "reviews/review_root_author_0285_fixture_0281.json",
+          "sha256": "ac7a74dc558a943919b5c654af610329c5bf3ca6cbed58b0af587b97e801936b",
+          "reviewer": "/root/author_0285",
+          "decision": "accept"
+        }
+      ],
+      "previous_spot_reviewers": []
+    },
+    {
+      "sample_id": "fixture_0282",
+      "source_image_sha256": "76a0daeaf357949b3f0af37c5a44927c91a08336f0aeb1f9e19e8e5131dae2f3",
+      "draft": "batches/batch_06/workers/fixture_0282/proposal.json",
+      "draft_sha256": "7035582a8687d0ebaf7f4e485b7ed0f457b3578b459c18ac962577d801fac025",
+      "proposed_name": "shop_general_daily_free_item_unavailable_timer_01.png",
+      "author": "/root/author_0282",
+      "accepted_reviews": [
+        {
+          "path": "reviews/fixture_0282_review_20261126_codex.json",
+          "sha256": "d2cd1361182bf5e0ce80502fda481ae920a2a41b7402f9e0e7f5e49d9960a669",
+          "reviewer": "/root/blind_0282",
+          "decision": "accept"
+        },
+        {
+          "path": "reviews/review_root_author_0281_fixture_0282.json",
+          "sha256": "d65afa2999d7beb97bbf4ecdaa7f4dcf0df65493440d85c687f3591bcfc70f54",
+          "reviewer": "/root/author_0281",
+          "decision": "accept"
+        }
+      ],
+      "previous_spot_reviewers": []
+    },
+    {
+      "sample_id": "fixture_0283",
+      "source_image_sha256": "3eb80b0aa2a9410c5c4fab9ecd642a8b474644d825dc4e58b6fc1693612dac67",
+      "draft": "batches/batch_06/workers/fixture_0283/proposal.json",
+      "draft_sha256": "c7826888ccdffe4903da86f6dade7f59f6d94d5fdd2faaabae95f3ae32af712c",
+      "proposed_name": "shop_general_affinity_gift_selection_chest_weekly_8_of_10_01.png",
+      "author": "/root/author_0283",
+      "accepted_reviews": [
+        {
+          "path": "reviews/review_root_author_0282_fixture_0283.json",
+          "sha256": "af0e52b67b1f90e3c83f5225b1917ad6efb3a43cc0713bc3c49b19deffa6178f",
+          "reviewer": "/root/author_0282",
+          "decision": "accept"
+        },
+        {
+          "path": "reviews/review_root_blind_0283_fixture_0283_20261126.json",
+          "sha256": "e3745e8a24b7c43dcb317c98e2a339a65ac4916237b4cba95a02d31138c8900e",
+          "reviewer": "/root/blind_0283",
+          "decision": "accept"
+        }
+      ],
+      "previous_spot_reviewers": []
+    },
+    {
+      "sample_id": "fixture_0284",
+      "source_image_sha256": "0a6a89fc6d4d2e484af839671a302a41fbd21b28adf3edbea0a0104e82567ae5",
+      "draft": "batches/batch_06/workers/fixture_0284/revision_01.json",
+      "draft_sha256": "e725d7553ba79b57694f934bff519672a64ff9315371eb9578360a4994048f4e",
+      "proposed_name": "shop_general_spectrum_core_daily_purchase_3_of_3_displayed_01.png",
+      "author": "/root/author_0284",
+      "accepted_reviews": [
+        {
+          "path": "reviews/review_root_author_0283_fixture_0284_revision_01.json",
+          "sha256": "25c9fdf6cfeb67acb8240529dfd2a069708a4faa23c07703e569e263ade444a3",
+          "reviewer": "/root/author_0283",
+          "decision": "accept"
+        }
+      ],
+      "previous_spot_reviewers": []
+    },
+    {
+      "sample_id": "fixture_0285",
+      "source_image_sha256": "c158c43c2651d31b729a42cbdcb2ee792771af386f1ed8c448e71144fcd66569",
+      "draft": "batches/batch_06/workers/fixture_0285/proposal.json",
+      "draft_sha256": "84259af4d5a38fe1ae7eb6278c86c1c727fb6c8f857134d370acd983debf934e",
+      "proposed_name": "derlang_shop_bookmarks_mystic_medals_discounted_01.png",
+      "author": "/root/author_0285",
+      "accepted_reviews": [
+        {
+          "path": "reviews/review_root_author_0284_fixture_0285.json",
+          "sha256": "d605364235cf93ca0d7110287ec76b251de02ad46f3aaf7b65698e3734f36cad",
+          "reviewer": "/root/author_0284",
+          "decision": "accept"
+        },
+        {
+          "path": "reviews/review_root_retry_0285_fixture_0285.json",
+          "sha256": "b90ebd836cd02b29094da4fa1f7d81fbcb0a184aaf2f0542844ec9cb1e3ca417",
+          "reviewer": "/root/retry_0285",
+          "decision": "accept"
+        },
+        {
+          "path": "spot_checks/spot_check_20261206_0285_07.json",
+          "sha256": "2ec6f330f72ad8d7f7700f6e556fff416a734686452945ee3cbe4d3332827cbb",
+          "reviewer": "/root/spot_batch_06_20261206_0285_07",
+          "decision": "accept"
+        }
+      ],
+      "previous_spot_reviewers": [
+        "/root/spot_batch_06_20261206_0285_07"
+      ]
+    },
+    {
+      "sample_id": "fixture_0286",
+      "source_image_sha256": "d4bcfd6da3f525f2682582eaaa23e387f629bfa686d6e88f99ca45fd67283c6a",
+      "draft": "batches/batch_06/workers/fixture_0286/proposal.json",
+      "draft_sha256": "eac550fcc0fc6487cadae27258ca07e8a763d394c47c898601d3d8d6bd64f457",
+      "proposed_name": "derron_shop_mystic_medals_purchase_confirmation_quantity_1_of_2_01.png",
+      "author": "/root/author_0286",
+      "accepted_reviews": [
+        {
+          "path": "reviews/review_root_author_0290_fixture_0286.json",
+          "sha256": "3926d92b37976f7ebfaaf44c94c94a6032f383f5dc09bbd4bd5133dc4576ec06",
+          "reviewer": "/root/author_0290",
+          "decision": "accept"
+        },
+        {
+          "path": "reviews/review_root_blind_0286_fixture_0286_20261127.json",
+          "sha256": "451161d14858821fddd9b8a2eae62154a0fafb2bcb9a458db5160c281f580cec",
+          "reviewer": "/root/blind_0286",
+          "decision": "accept"
+        }
+      ],
+      "previous_spot_reviewers": []
+    },
+    {
+      "sample_id": "fixture_0287",
+      "source_image_sha256": "424a47fb5e22447402bf39466f8ad44133ceddc797bc8ee16c8ec7b2300f872b",
+      "draft": "batches/batch_06/workers/fixture_0287/proposal_revision_20261127.json",
+      "draft_sha256": "b1847d3cb822c6a7ada2b52b8965b9efb5a6388db75381f1286e5e4536ebe676",
+      "proposed_name": "derang_shop_hero_ticket_1900_random_accessory_catalog_01.png",
+      "author": "/root/revision_0287",
+      "accepted_reviews": [
+        {
+          "path": "reviews/fixture_0287_revision_review_20261127.md",
+          "sha256": "25596e821af1124ea828a47a880254a523ff2a8e9d4e78769753a727e5686b57",
+          "reviewer": "/root/blind_0287",
+          "decision": "accept"
+        },
+        {
+          "path": "reviews/fixture_0287_new_independent_revision_review_20261127.md",
+          "sha256": "a1644e2cbaea339c8970f7ff734a8a3244af11af2eafdc3ecabcac74accb40e6",
+          "reviewer": "/root/new_review_0287",
+          "decision": "accept"
+        }
+      ],
+      "previous_spot_reviewers": []
+    },
+    {
+      "sample_id": "fixture_0288",
+      "source_image_sha256": "d8c53da37229a70787b178b4ff59e2409974d9a4d23a74893bfc851b91ca76c4",
+      "draft": "batches/batch_06/workers/fixture_0288/proposal.json",
+      "draft_sha256": "e9cda8fb650436ab02ed7ec42dd284370cf9bda40ebdac499aaebf37f97b75b7",
+      "proposed_name": "derang_shop_five_star_artifact_ticket_50_percent_off_01.png",
+      "author": "/root/author_0288",
+      "accepted_reviews": [
+        {
+          "path": "reviews/review_blind_0288_20261127.json",
+          "sha256": "46fca116e06540d2a503471f555a347a18177622d06ff8c7687adeb6bf03d9bf",
+          "reviewer": "/root/blind_0288",
+          "decision": "accept"
+        },
+        {
+          "path": "reviews/review_root_author_0287_fixture_0288.json",
+          "sha256": "1c4fecfd3a4fc6c1a64bb49b7d533728bca388169d5e065f4b697f8d7c12c1f2",
+          "reviewer": "/root/author_0287",
+          "decision": "accept"
+        }
+      ],
+      "previous_spot_reviewers": []
+    },
+    {
+      "sample_id": "fixture_0289",
+      "source_image_sha256": "8e25e70ced5e7db223afaed2977daf762c5002214f4e8e6d32b75b3459150869",
+      "draft": "batches/batch_06/workers/fixture_0289/proposal.json",
+      "draft_sha256": "d967179f03ae433f6a99466a4c449092ca5a02be36e58755a1e7d3be2cffdf99",
+      "proposed_name": "derang_shop_life_leaf_two_for_60_discount_01.png",
+      "author": "/root/author_0289",
+      "accepted_reviews": [
+        {
+          "path": "reviews/review_root_author_0288_fixture_0289.json",
+          "sha256": "f4a0c7a9d36d610e30f8d021a8221f97d1d94a20670af62d61b56c37de677356",
+          "reviewer": "/root/author_0288",
+          "decision": "accept"
+        },
+        {
+          "path": "reviews/review_root_blind_0289_fixture_0289.json",
+          "sha256": "91dc4330b2b8ec7cf8b03e833ff2accefa99e91a4cd67618356e793627d07fd3",
+          "reviewer": "/root/blind_0289",
+          "decision": "accept"
+        }
+      ],
+      "previous_spot_reviewers": []
+    },
+    {
+      "sample_id": "fixture_0290",
+      "source_image_sha256": "d90888838b41aed20cefe1cde6a0ccf1b2d3059a467b9ed074aa92c96444c81f",
+      "draft": "batches/batch_06/workers/fixture_0290/revision_01.json",
+      "draft_sha256": "d11a9a30bec4c2a51a2de01b878a7ac5cd8f2f25e4fb48bdfcc81bdef80cf517",
+      "proposed_name": "lobby_main_red_ring_dark_disc_free_summon_and_derang_shop_visible_01.png",
+      "author": "/root/author_0290",
+      "accepted_reviews": [
+        {
+          "path": "reviews/review_root_author_0289_fixture_0290_revision_01.json",
+          "sha256": "974b2d5e2be4479c9c1a5c591477687378d9abe37be627cb41c896629f981e6b",
+          "reviewer": "/root/author_0289",
+          "decision": "accept"
+        },
+        {
+          "path": "spot_checks/spot_check_20261206_0290_08.json",
+          "sha256": "546396f630bbe6da8327b2e9a92f2c380954faf65bfd63ef36681af0616e9a19",
+          "reviewer": "/root/spot_batch_06_20261206_0290_08",
+          "decision": "accept"
+        }
+      ],
+      "previous_spot_reviewers": [
+        "/root/spot_batch_06_20261206_0290_08"
+      ]
+    },
+    {
+      "sample_id": "fixture_0291",
+      "source_image_sha256": "55a5d1faad8f27738f44f794b87cf514cd10114555871635f64a2485543ff742",
+      "draft": "batches/batch_06/workers/fixture_0291/proposal.json",
+      "draft_sha256": "f200b3a23dcc7f7dffafd5cfe5f7ac461670cf802455d3aacd2ba668f1087a49",
+      "proposed_name": "deron_shop_awakening_elixir_available_mystic_medals_sold_out_01.png",
+      "author": "/root/author_0291",
+      "accepted_reviews": [
+        {
+          "path": "reviews/review_root_author_0295_fixture_0291.json",
+          "sha256": "2c0495fedd0367c14cc4f20644b25349ec1b5ba15566bf0ffdb29184db0a2bb1",
+          "reviewer": "/root/author_0295",
+          "decision": "accept"
+        },
+        {
+          "path": "reviews/review_root_blind_0291_fixture_0291.json",
+          "sha256": "f269247323549a32336753d1d7100538f12b838bde58ca0c6b01ebbb2bdcb5e0",
+          "reviewer": "/root/blind_0291",
+          "decision": "accept"
+        }
+      ],
+      "previous_spot_reviewers": []
+    },
+    {
+      "sample_id": "fixture_0292",
+      "source_image_sha256": "6402d49d4f0aea7a7d3f3d3c4f2312afeefec4c277bb7e028346820f477d2371",
+      "draft": "batches/batch_06/workers/fixture_0292/proposal.json",
+      "draft_sha256": "2782663682155bb71c53a64c5beed733b1075af0896105e94b0b4979c2ee8301",
+      "proposed_name": "derang_shop_covenant_bookmarks_available_mystic_medals_sold_out_01.png",
+      "author": "/root/author_0292",
+      "accepted_reviews": [
+        {
+          "path": "reviews/review_blind_0292_20261127.json",
+          "sha256": "9d0a56ed66a355871918c43e48821fa31d6ae51a928d1c6e28308ddd775296e2",
+          "reviewer": "/root/blind_0292",
+          "decision": "accept"
+        },
+        {
+          "path": "reviews/review_root_author_0291_fixture_0292.json",
+          "sha256": "0881332594dd755716a445423e7baf28490f206bd47667ff8826e822c9dff8b8",
+          "reviewer": "/root/author_0291",
+          "decision": "accept"
+        }
+      ],
+      "previous_spot_reviewers": []
+    },
+    {
+      "sample_id": "fixture_0293",
+      "source_image_sha256": "1acebc203734a264e7a00117097c2e2069eccb740609be57f1632b56d7a42ac5",
+      "draft": "batches/batch_06/workers/fixture_0293/proposal.json",
+      "draft_sha256": "3b00fa675d01d19c34378bd3a7f69939ea797db0986e437a4e062404b89768ae",
+      "proposed_name": "guild_war_map_three_forts_countdown_zero_hours_01.png",
+      "author": "/root/author_0293",
+      "accepted_reviews": [
+        {
+          "path": "reviews/review_root_author_0292_fixture_0293.json",
+          "sha256": "6a9ad63c45717815806c89263815a5644a9fee95a6c6296fcac02f23e79c21a4",
+          "reviewer": "/root/author_0292",
+          "decision": "accept"
+        }
+      ],
+      "previous_spot_reviewers": []
+    },
+    {
+      "sample_id": "fixture_0294",
+      "source_image_sha256": "0b253d793c7d909d80fe00f95a6de5478e0ac49daaeef8a8496aa4899069e886",
+      "draft": "batches/batch_06/workers/fixture_0294/revision_01.json",
+      "draft_sha256": "1f2abb95f7b3f65949cfca9de446f5f29c8cafd51ddf0c94b7ab485884ee3069",
+      "proposed_name": "event_xiaochun_ticket_collection_daily_arena_5of5_claim_visible_01.png",
+      "author": "/root/author_0294",
+      "accepted_reviews": [
+        {
+          "path": "spot_checks/respot_check_20261206_0294_09.json",
+          "sha256": "9c52ab0278df1a4047d607c0b40143b0064c54a2ac87203ce5a598634977db80",
+          "reviewer": "/root/respot_batch_06_20261206_0294_09",
+          "decision": "accept"
+        },
+        {
+          "path": "spot_checks/revision_review_spot_20261206_0294_09.json",
+          "sha256": "cc76c78e27c842d06f80e3ac980134ee8dc20a162739e0aa72c392c01ff4455f",
+          "reviewer": "/root/spot_batch_06_20261206_0294_09",
+          "decision": "accept"
+        }
+      ],
+      "previous_spot_reviewers": [
+        "/root/respot_batch_06_20261206_0294_09",
+        "/root/spot_batch_06_20261206_0294_09"
+      ]
+    },
+    {
+      "sample_id": "fixture_0295",
+      "source_image_sha256": "8e8d022fb16825c0a510b1697dec36192d232ec7c9f590cf6785e5846ea0b004",
+      "draft": "batches/batch_06/workers/fixture_0295/proposal.json",
+      "draft_sha256": "95f2606dcaa448dc0de041898bc7e3dc012d0e936c6c3a15bde6def2f9f5142f",
+      "proposed_name": "koharu_lottery_tickets_missions_season_incomplete_daily_checked_01.png",
+      "author": "/root/author_0295",
+      "accepted_reviews": [
+        {
+          "path": "reviews/review_root_author_0294_fixture_0295.json",
+          "sha256": "b949909cfa019b9a9fb7c2aaa3181c3bfc6e7ac1e3729030f0719510345cf7a6",
+          "reviewer": "/root/author_0294",
+          "decision": "accept"
+        }
+      ],
+      "previous_spot_reviewers": []
+    },
+    {
+      "sample_id": "fixture_0296",
+      "source_image_sha256": "bfa74654abc4cb07b9e65a4af767eb02bf1a9d2b519ff66e63e7e387cc13435b",
+      "draft": "batches/batch_06/workers/fixture_0296/proposal.json",
+      "draft_sha256": "944240fb46dee3ff69d878fb4dab98ceb917bb3fd8548838d220faa563a444ad",
+      "proposed_name": "home_menu_derang_shop_new_marker_visible_01.png",
+      "author": "/root/author_0296",
+      "accepted_reviews": [
+        {
+          "path": "reviews/fixture_0296_content_review_20261127_codex.json",
+          "sha256": "4c312d00242c42577ede6eae639eb9a854a9a51d4bfd57ab40ad2f8373bf47b7",
+          "reviewer": "/root/blind_0296",
+          "decision": "accept"
+        },
+        {
+          "path": "reviews/review_root_author_0300_fixture_0296.json",
+          "sha256": "6f878a13fa6dff759cfd3c1777909124c7bafbd3e4ca537b9ab22a5ad64100b7",
+          "reviewer": "/root/author_0300",
+          "decision": "accept"
+        }
+      ],
+      "previous_spot_reviewers": []
+    },
+    {
+      "sample_id": "fixture_0297",
+      "source_image_sha256": "1d47d7f282d3bf0ccb02f1b5004e88b37c8db0bd10a6d4522aa1db4d69434ee1",
+      "draft": "batches/batch_06/workers/fixture_0297/proposal.json",
+      "draft_sha256": "60c0f933193cf09b78b8ac8c862f7aef29a90913bfe76cd1d6ddbe2a5164ca33",
+      "proposed_name": "activity_meiling_daily_spend_energy_200_of_200_claim_visible_01.png",
+      "author": "/root/author_0297",
+      "accepted_reviews": [
+        {
+          "path": "reviews/review_root_author_0296_fixture_0297.json",
+          "sha256": "e656337ffede63cbdae46c339dd6c09cf3765d1eb1a16fa9b58d1018f578fdee",
+          "reviewer": "/root/author_0296",
+          "decision": "accept"
+        }
+      ],
+      "previous_spot_reviewers": []
+    },
+    {
+      "sample_id": "fixture_0298",
+      "source_image_sha256": "330a7b6f1c9d8482478202b85aeba380ea1eb564402734be1b11fd3af032bd94",
+      "draft": "batches/batch_06/workers/fixture_0298/proposal.json",
+      "draft_sha256": "b10c201917e02c46bd37d1fa0e4c44df02617492e36cf2fcc5404e4d1c00857c",
+      "proposed_name": "event_meiling_tasks_arena_daily_5_of_5_claim_visible_01.png",
+      "author": "/root/author_0298",
+      "accepted_reviews": [
+        {
+          "path": "reviews/review_blind_0273_fixture_0298_20261127.json",
+          "sha256": "bc65415c5faf54b94b19b3e04bebd130c3d15935fb4c7c7a37a8266ab4f65027",
+          "reviewer": "/root/blind_0273",
+          "decision": "accept"
+        },
+        {
+          "path": "reviews/review_root_author_0297_fixture_0298.json",
+          "sha256": "7dc5aa451781e5a5782ff2be08bc32f6e1e413696141e396d4bf2af160a921ee",
+          "reviewer": "/root/author_0297",
+          "decision": "accept"
+        }
+      ],
+      "previous_spot_reviewers": []
+    },
+    {
+      "sample_id": "fixture_0299",
+      "source_image_sha256": "cbabef187b6ba13c80ed1b093d36557b8a7d58b1ef87d4819000feb2efb59d37",
+      "draft": "batches/batch_06/workers/fixture_0299/revision_01.json",
+      "draft_sha256": "92120d223e7f3f860b3420a64ef7c31af764742bfceb5106f9169879e46e2895",
+      "proposed_name": "home_screen_red_glowing_ring_dark_disc_derang_shop_visible_01.png",
+      "author": "/root/author_0299",
+      "accepted_reviews": [
+        {
+          "path": "reviews/review_root_author_0298_fixture_0299_revision_01.json",
+          "sha256": "bbca9b7742c1b3523194954e9bc5f33d064c29e43b82c53fb900e9f8099094e0",
+          "reviewer": "/root/author_0298",
+          "decision": "accept"
+        }
+      ],
+      "previous_spot_reviewers": []
+    },
+    {
+      "sample_id": "fixture_0300",
+      "source_image_sha256": "30b4be9d6121d4a9281350085f42dc8566d98a262c8de3480aab1f9ec1df8464",
+      "draft": "batches/batch_06/workers/fixture_0300/revision_01.json",
+      "draft_sha256": "8c7db91d61b435132bc4f71eac07bb39b045706f20b7691833e59bbc3be4706c",
+      "proposed_name": "activity_meiling_daily_arena_5_of_5_claim_visible_dimmed_white_diamond_01.png",
+      "author": "/root/author_0300",
+      "accepted_reviews": [
+        {
+          "path": "reviews/fixture_0300_independent_review_20261127_codex.json",
+          "sha256": "09c9a04bc5be186c749a5db94dd314a06ec830f93bdfd3bc001234a9ba4f1967",
+          "reviewer": "/root/blind_0275",
+          "decision": "accept"
+        },
+        {
+          "path": "reviews/review_root_author_0299_fixture_0300_revision_01.json",
+          "sha256": "0c44ab503ab826a21f8719e78f0718e3769930c4d0a749aa0fe22f049b05dd04",
+          "reviewer": "/root/author_0299",
+          "decision": "accept"
+        },
+        {
+          "path": "spot_checks/spot_check_20261206_0300_10.json",
+          "sha256": "742c4006c3d3ef2167531450d7955a3dc6a935b8ee03950a9115d56135572525",
+          "reviewer": "/root/spot_batch_06_20261206_0300_10",
+          "decision": "accept"
+        }
+      ],
+      "previous_spot_reviewers": [
+        "/root/spot_batch_06_20261206_0300_10"
+      ]
+    }
+  ]
+}

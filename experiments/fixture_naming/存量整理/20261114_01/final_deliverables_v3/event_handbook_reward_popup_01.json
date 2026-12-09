@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0266",
+  "batch_id": "batch_06",
+  "proposed_name": "event_handbook_reward_popup_01.png",
+  "final_assigned_name": "event_handbook_reward_popup_01.png",
+  "variant_adjusted": false,
+  "description_zh": "事件手册奖励弹窗",
+  "visible_facts": [
+    "顶部标题为“获得事件手册奖励！”",
+    "正文显示已解决事件并获得成就奖励",
+    "中央展示一个蓝色手持镜样式奖励图标",
+    "底部提示点击关闭并有向下箭头"
+  ],
+  "uncertain": [
+    "背景左上标题中的人名末字读法有“亚”与“雅”的分歧，无法可靠确认",
+    "无法仅凭单帧确认奖励图标的具体名称"
+  ],
+  "confidence": 0.95,
+  "source_image_sha256": "1febe3173e98937cf41cde40dc4f65bfcd38d4e057eed0848ab0fd7fd9320261",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\alencia_handbook_2026_11_01\\000524-767.png"
+  ],
+  "current_draft_path": "batches/batch_06/workers/fixture_0266/revision_03.json",
+  "current_draft_sha256": "9df96660d31d34f5dd97b849dd0ab030fde8d26117b1476f22f498f465a9bc08",
+  "review_path": "batches/batch_06/reviews/review_remed_0266.json",
+  "review_sha256": "3ddfeded199262819629606f322c3b7bd56c546445a3032cc2216c517f1704c4",
+  "observation_path": "batches/batch_06/reviews/observation_remed_0266.json",
+  "observation_sha256": "548d824e65e06cd2031a67b2ce22d6f076f70db23a0ec9d70123605337e0d574"
+}

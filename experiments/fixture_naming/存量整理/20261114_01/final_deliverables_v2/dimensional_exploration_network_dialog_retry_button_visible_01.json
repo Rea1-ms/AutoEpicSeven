@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0076",
+  "batch_id": "batch_02",
+  "proposed_name": "dimensional_exploration_network_dialog_retry_button_visible_01.png",
+  "final_assigned_name": "dimensional_exploration_network_dialog_retry_button_visible_01.png",
+  "variant_adjusted": false,
+  "description_zh": "画面中央显示网络连接异常提示，并在下方显示“点击重试”按钮。",
+  "visible_facts": [
+    "中央提示文字为“网络连接异常，请重新连接。”",
+    "提示下方可见“点击重试”文字和向下箭头按钮",
+    "背景隐约可见彗星神殿中心区域画面"
+  ],
+  "uncertain": [
+    "无法确认是否点击了重试按钮",
+    "无法确认网络是否已经恢复"
+  ],
+  "confidence": 0.99,
+  "source_image_sha256": "196e30eff29741e8e29b74a9fb958736176732fbc765c915a07b9d904a519267",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\events\\MuMu-20261004-140225-272.png"
+  ],
+  "current_draft_path": "batches/batch_02/workers/fixture_0076/revision_02.json",
+  "current_draft_sha256": "f0fce8ebcc52c397c8d9e8045a4002352ad46ad212852e441e2c78220ed6c0b5",
+  "review_path": "batches/batch_02/reviews/review_remed_0076.json",
+  "review_sha256": "0477cec3e349ea4870eadff2e45618eaf45f491a20e7908fd84ff7f1e35c7ee6",
+  "observation_path": "batches/batch_02/reviews/observation_remed_0076.json",
+  "observation_sha256": "8737b88e0fccba16f999970a885da02f736205bbcdbbd911ecba96830271656a"
+}

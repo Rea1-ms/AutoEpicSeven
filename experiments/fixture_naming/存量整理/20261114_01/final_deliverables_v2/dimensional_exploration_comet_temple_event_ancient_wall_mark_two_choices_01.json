@@ -1,0 +1,31 @@
+{
+  "sample_id": "fixture_0077",
+  "batch_id": "batch_02",
+  "proposed_name": "dimensional_exploration_comet_temple_event_ancient_wall_mark_two_choices_01.png",
+  "final_assigned_name": "dimensional_exploration_comet_temple_event_ancient_wall_mark_two_choices_01.png",
+  "variant_adjusted": false,
+  "description_zh": "彗星神殿外围区域的事件选择画面，狂风从崖底刮来，对面墙壁刻有古老标记，底部提供投掷硬币或转身离开两个选项。",
+  "visible_facts": [
+    "顶部标题为“彗星神殿：外围区域”",
+    "中央显示岩壁和古老标记场景",
+    "说明文字提到悬崖挡住去路、狂风从崖底刮来",
+    "底部有“朝标记投掷硬币”和“不投硬币，转身离开”两个选项",
+    "左侧显示英雄4、战利品1",
+    "投掷选项显示消耗30个次元碎片，有50%的几率获得2倍"
+  ],
+  "uncertain": [
+    "无法确认会选择哪个选项",
+    "无法确认投掷硬币后的实际结果"
+  ],
+  "confidence": 0.99,
+  "source_image_sha256": "8e696fd92dfde6e47c7f652f907c0802bef710324a53ad1aeb0b1d8459c39d66",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\events\\MuMu-20261004-143741-000.png"
+  ],
+  "current_draft_path": "batches/batch_02/workers/fixture_0077/revision_02.json",
+  "current_draft_sha256": "796aa14243ec239de4cfdcbf28b6f36cdb5ae6d37d966380c8da7c65b2e57a0e",
+  "review_path": "batches/batch_02/reviews/review_remed_0077.json",
+  "review_sha256": "993f34f03481d065465c7ae2ba1f4a64980e916d110cd41eb8ce9b22de1fa08a",
+  "observation_path": "batches/batch_02/reviews/observation_remed_0077.json",
+  "observation_sha256": "dbd657913def8469682e65c18e510bf695c4181ec8a73bee9536bd783612c38f"
+}

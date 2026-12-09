@@ -1,0 +1,35 @@
+{
+  "sample_id": "fixture_0527",
+  "batch_id": "batch_11",
+  "proposed_name": "heart_of_orbis_main_s_reward_one_stored_claim_disabled_01.png",
+  "final_assigned_name": "heart_of_orbis_main_s_reward_one_stored_claim_disabled_01.png",
+  "variant_adjusted": false,
+  "description_zh": "欧勒毕斯之心主界面：左侧菱形框内展示1个S级方块礼盒图标奖励，下方可见“300/10 净化”与“保管”按钮；右侧显示“等级 11”及“欧勒毕斯之心已升级成长！”，保管箱5个栏位中第1格放有1个S级书本图标物品、其余4格为空，下方显示净化次数10/40、选择保管物品为“-”、距离欧勒毕斯之心重置剩余1个月，底部“获得奖励”按钮呈暗色不可用外观。",
+  "visible_facts": [
+    "顶部栏左侧显示返回箭头、页面标题“欧勒毕斯之心”和问号图标",
+    "顶部栏右侧显示净化货币图标及数值300、金币194,917,522、天空石1,326，以及带数字3的通知铃铛、背包、带数字4的邮箱、聊天与带红点的菜单图标",
+    "画面左侧蓝色发光菱形框中央展示1个红框方块礼盒样式图标，下方标注金色“S”",
+    "菱形框右侧有蓝色双右箭头指向保管箱区域",
+    "画面左下角显示绿色高亮外观的“300/10 净化”按钮和深色外观的“保管 >>”按钮",
+    "画面右侧上方圆形徽章显示“等级 11”，其右侧可见被部分遮挡的“欧勒毕斯之心成长”条及提示文字“欧勒毕斯之心已升级成长！”",
+    "“保管箱”面板共有5个栏位，第1格内为1个红框书本样式图标且下方标注金色“S”，其余4格为空；面板底部有“整理保管箱”按钮",
+    "保管箱下方依次显示“净化次数 10/40”、“选择保管物品 -”、“距离欧勒毕斯之心重置 剩余1个月”",
+    "画面右下角“获得奖励”按钮呈低亮度灰暗外观"
+  ],
+  "uncertain": [
+    "画面左上菱形框上方、右上“欧勒毕斯之心成长”区域上方及左下角存在三处黑色矩形遮挡，被遮挡区域的内容无法读取",
+    "左侧菱形框内与右侧保管箱第1格的两个S级物品仅展示图标与“S”等级标识，具体物品名称、属性与数量在当前单帧中不可见",
+    "各按钮（“净化”“保管”“整理保管箱”“获得奖励”）仅可观察到当前视觉明暗状态，无法仅凭单帧确认实际交互结果"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "91bd9e0086cc4f85031cfb13572f93092dc01a57d49ad81bc9883bdc99d3716c",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\sanctuary\\global_cn\\monthly_custody\\MuMu-20261001-160538-174.png"
+  ],
+  "current_draft_path": "batches/batch_11/workers/fixture_0527/proposal.json",
+  "current_draft_sha256": "9749f3440fcdbc28cdf044587620b0f47a35177ec394cb864d2ece03caa7f994",
+  "review_path": "batches/batch_11/reviews/review_ring_0527_by_0526.json",
+  "review_sha256": "a350f77e7e0f5765976f3b22d2e76b350c916fcac136b36632a2c6a78bb82de9",
+  "observation_path": "batches/batch_11/reviews/observation_ring_0527_by_0526.json",
+  "observation_sha256": "fbc8df3c0de56fbf88bdf4c34984423d081fd48a525933ddf0a28fa6686c58a9"
+}

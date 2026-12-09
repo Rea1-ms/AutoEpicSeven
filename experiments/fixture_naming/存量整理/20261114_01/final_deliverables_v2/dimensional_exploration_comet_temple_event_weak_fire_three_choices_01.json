@@ -1,0 +1,30 @@
+{
+  "sample_id": "fixture_0072",
+  "batch_id": "batch_02",
+  "proposed_name": "dimensional_exploration_comet_temple_event_weak_fire_three_choices_01.png",
+  "final_assigned_name": "dimensional_exploration_comet_temple_event_weak_fire_three_choices_01.png",
+  "variant_adjusted": false,
+  "description_zh": "彗星神殿中心区域的事件选择画面，岩壁间有一簇微弱火光，说明文字提到火焰缓慢跳动且不足以照亮黑暗，底部提供三个选项。",
+  "visible_facts": [
+    "顶部标题为“彗星神殿：中心区域”",
+    "中央显示岩壁间的一簇橙色火光",
+    "说明文字写明微弱火光没有熄灭、缓慢摆动且照亮黑暗不足",
+    "底部有“在火光旁稍作休息”“调查火光的源头”“将手伸入火光之中”三个选项",
+    "选项下方可见生命恢复、生命降低及获得道具等效果文字"
+  ],
+  "uncertain": [
+    "无法仅凭此帧确认会选择哪个选项",
+    "无法确认选项下方效果是否会实际生效"
+  ],
+  "confidence": 0.99,
+  "source_image_sha256": "56e315f65eb54bf8d884652bb0e4ed0c426e2e6b4cc9c006f6c84c1dc926ac20",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\events\\MuMu-20261004-134120-334.png"
+  ],
+  "current_draft_path": "batches/batch_02/workers/fixture_0072/revision_02.json",
+  "current_draft_sha256": "95f8c23ef37ac3528f33b1f672e9c6ed0916377c94c61aedc4de4c79472ee89f",
+  "review_path": "batches/batch_02/reviews/review_remed_0072.json",
+  "review_sha256": "5df0709fbb0b56a8338be8ed6febd66e830510ea833f94965441e44668e0d7b1",
+  "observation_path": "batches/batch_02/reviews/observation_remed_0072.json",
+  "observation_sha256": "4115a2c0edfe664fdeeecbdecf9e98b7c53ead62cf71f4072021ed85ef56c5c9"
+}

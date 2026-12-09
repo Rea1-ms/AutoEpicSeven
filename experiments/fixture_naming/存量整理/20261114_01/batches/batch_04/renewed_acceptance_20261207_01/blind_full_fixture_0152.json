@@ -1,0 +1,8 @@
+{
+  "sample_id": "fixture_0152",
+  "reviewer_agent": "/root/review_evidence/batch_check_a",
+  "source_image_sha256": "d3ad1fcb4ee9ea7375a17293c07842222b4152474444699d97d69ee517939edd",
+  "observation": "0152｜「彗星神殿：外围区域」回廊事件。石柱间有斜射的金色光束，正文说回廊尽头似乎有人活动。两项选项分别是「清理柱子周围的灰尘和残骸。／招募额度提升1」和「查看光线彼端的动静。／招募1名随机英雄」；左侧「英雄 3」。未见已选选项或招募结果。",
+  "recorded_at_utc": "2026-12-07T08:09:36.816Z",
+  "recorder": "/root/review_evidence"
+}

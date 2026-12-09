@@ -1,0 +1,19 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a50-74f4-7a43-98ec-5e01c75a0c78",
+  "bindings": {
+    "fixture_0603": {
+      "image": "8786ce1067b423febb048390b3a5d095461086efe6b5c374a2872d6a09af2220",
+      "draft": "5aa9eb9d29fdd9a92dc27e37f5eac39c5c41a8e7cd5f4438ce9d24cdc24acfe2"
+    }
+  },
+  "observation_sha256": "de7a091a8da5514c16e7680a43544a231db1bfac77004f3c9b5aab67d5f43c53",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0603",
+      "verdict": "pass",
+      "evidence": "左侧“商店”和顶部“一般”均高亮。“40点行动力”“普琳每日免费商品”“5面旗帜”三张商品卡均置灰，并显示“11小时后可购买”。其余七张可见商品卡均显示绿色价格按钮。"
+    }
+  ]
+}

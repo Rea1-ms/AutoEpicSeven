@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0370",
+  "batch_id": "batch_08",
+  "proposed_name": "story_skip_confirm_dialog_yufine_dialogue_01.png",
+  "final_assigned_name": "story_skip_confirm_dialog_yufine_dialogue_01.png",
+  "variant_adjusted": false,
+  "description_zh": "兔女郎黑手党优芬妮对话背景上显示跳过故事确认弹窗。",
+  "visible_facts": [
+    "弹窗文字为“确定要跳过故事吗？”",
+    "弹窗有“取消”和“确认”按钮。",
+    "背景可见兔女郎黑手党优芬妮与对话“还挺会东躲西藏的嘛。”"
+  ],
+  "uncertain": [
+    "未确认故事所属章节及弹窗出现前后的操作。",
+    "仅凭当前画面无法确认是否已跳过故事。"
+  ],
+  "confidence": 0.95,
+  "source_image_sha256": "d4d0378a6854c9fc8fad10a2376dfb8e1f31a83e2869526ba9a40b8a7f4fc198",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\story_push\\20261029-212606-278.png"
+  ],
+  "current_draft_path": "batches/batch_08/workers/fixture_0370/proposal.json",
+  "current_draft_sha256": "de6b3e4b8233a9eb95ebad0138b19ad1bacb2d40bb35be2265609b7c05ec8af3",
+  "review_path": "batches/batch_08/reviews/fixture_0370_by_author_0369_review.json",
+  "review_sha256": "f5241617b099f11a4247d6215006c6364bc341d89441007fb43602f595042a44",
+  "observation_path": "batches/batch_08/reviews/fixture_0370_by_author_0369_observation.json",
+  "observation_sha256": "9cba417c991dc0197700955ec8d859224a75ffdc960cfa682077078467fe8d83"
+}

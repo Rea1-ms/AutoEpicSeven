@@ -1,0 +1,19 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a54-1551-75b1-b35d-71f8de3b9efd",
+  "bindings": {
+    "fixture_0621": {
+      "image": "0eb72e6aaabd569118e67bd9d2b9f2ece468943b054f6d756a6c785711f24a7e",
+      "draft": "f9d7ee7dbf77cb0a006393e127f203490afeb49e6ca297f505b6781866418641"
+    }
+  },
+  "observation_sha256": "f1e1ac8d6bd404c85b81ddab795d1aba93764d366cbbc3e60913a437b99833ad",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0621",
+      "verdict": "pass",
+      "evidence": "商店「一般」页的「购买商品」确认框显示「亲密度礼物箱」「亲密度献礼选择箱」及「剩余可购买次数：8次」。购买按钮标价800，配绿色心形图标。弹窗提示价格随购买次数变动，画面仍在等待确认。"
+    }
+  ]
+}

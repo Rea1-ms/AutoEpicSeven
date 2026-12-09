@@ -1,0 +1,30 @@
+{
+  "sample_id": "fixture_0324",
+  "batch_id": "batch_07",
+  "proposed_name": "activity_attendance_record_day01_highlighted_missed_days_0_01.png",
+  "final_assigned_name": "activity_attendance_record_day01_highlighted_missed_days_0_01.png",
+  "variant_adjusted": false,
+  "description_zh": "活动完成记录页面显示签到奖励表，第 1 天奖励格高亮，漏签天数为 0 天。",
+  "visible_facts": [
+    "左侧选中“完成记录”，页面列出第 01 至 42 天奖励及每七天的特别奖励。",
+    "第 01 天奖励格带黄色高亮边框。",
+    "右侧显示漏签天数为 0 天，下方有补签按钮。",
+    "页面说明每累计签到 7 天可获得特别奖励。"
+  ],
+  "uncertain": [
+    "第 1 天奖励是否已经领取或可领取，单凭画面不能确认。",
+    "活动服务器、采集时间和具体测试用途无法从画面确认。"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "2e0ffa070a069c368a5eb279a671fa4d1d1a7d8fcfa1049c0f6460ed12016aca",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\october_2026_10_29\\MuMu-20261029-204832-039.png",
+    "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\october_events_20261029\\204832-039.png"
+  ],
+  "current_draft_path": "batches/batch_07/workers/fixture_0324/proposal.json",
+  "current_draft_sha256": "4d31dda2f9ccea3d77e5fb9da9459ea473d0f64cc3c3d8c6272e06fca3a00434",
+  "review_path": "batches/batch_07/reviews/fixture_0324_by_author_0323_review.json",
+  "review_sha256": "cae38c6b442448645353fe34112e24861cd04e90de3f6562ebe62efebb369295",
+  "observation_path": "batches/batch_07/reviews/fixture_0324_by_author_0323_observation.json",
+  "observation_sha256": "47d5fa0bfe1eeca9872a63263436e1e920346ccec1a5c858a0146cbf2e297c46"
+}

@@ -1,0 +1,8 @@
+{
+  "sample_id": "fixture_0154",
+  "reviewer_agent": "/root/review_evidence/batch_check_a",
+  "source_image_sha256": "63a397c64fafbf2e9cca25aa5c8db32bf593c9b7422b73adce54c35e6e3f502e",
+  "observation": "0154｜「彗星神殿：中心区域」路线图。左侧明亮篝火与中间蓝圈问号、接下来上有向下三角的问号位于同一横排，由点线相连；上下另有暗色交叉双剑、问号、篝火等。左下圆标 5、「战利品 4」「英雄 4」。不能确认路线节点是否已经进入或下一事件内容。",
+  "recorded_at_utc": "2026-12-07T08:09:36.820Z",
+  "recorder": "/root/review_evidence"
+}

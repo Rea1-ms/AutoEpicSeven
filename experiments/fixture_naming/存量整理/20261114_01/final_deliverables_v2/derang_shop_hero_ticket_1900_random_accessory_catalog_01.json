@@ -1,0 +1,31 @@
+{
+  "sample_id": "fixture_0287",
+  "batch_id": "batch_06",
+  "proposed_name": "derang_shop_hero_ticket_1900_random_accessory_catalog_01.png",
+  "final_assigned_name": "derang_shop_hero_ticket_1900_random_accessory_catalog_01.png",
+  "variant_adjusted": false,
+  "description_zh": "德朗商店显示5星英雄召唤券售价1900天空石，随机Lv.85特化饰品显示刷新30/30及确认目录。",
+  "visible_facts": [
+    "5星英雄召唤券标示60%折扣，价格1900，购买栏显示1/1。",
+    "随机Lv.85特化饰品标示30%折扣，显示刷新30/30及确认目录按钮。",
+    "飞翔的灵药标示20%折扣，价格960，购买栏显示1/1。",
+    "黑曜石剑价格450，购买栏显示1/1；下方混沌之识部分可见。",
+    "顶部天空石为171，金币为150752832；距离下次道具更新还剩3小时36分钟。"
+  ],
+  "uncertain": [
+    "购买按钮是否可实际操作、购买是否成功。",
+    "画面以外商品和被裁切内容。"
+  ],
+  "confidence": 0.97,
+  "source_image_sha256": "424a47fb5e22447402bf39466f8ad44133ceddc797bc8ee16c8ec7b2300f872b",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\huche_shop\\legacy-huche-shop-discount-boundary.png",
+    "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\huche_shop\\discount_boundary.png"
+  ],
+  "current_draft_path": "batches/batch_06/workers/fixture_0287/proposal_revision_20261127.json",
+  "current_draft_sha256": "b1847d3cb822c6a7ada2b52b8965b9efb5a6388db75381f1286e5e4536ebe676",
+  "review_path": "batches/batch_06/reviews/fixture_0287_new_independent_revision_review_20261127.md",
+  "review_sha256": "a1644e2cbaea339c8970f7ff734a8a3244af11af2eafdc3ecabcac74accb40e6",
+  "observation_path": "batches/batch_06/reviews/fixture_0287_independent_20261127_a.md",
+  "observation_sha256": "0a615adc1381d511d0a4f79751736bbb1e042aff997e51c877086ad9b9ab223d"
+}

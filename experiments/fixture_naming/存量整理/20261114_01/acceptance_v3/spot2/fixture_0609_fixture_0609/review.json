@@ -1,0 +1,19 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a54-23e3-7ae1-9bdf-ff3f1c64d7d7",
+  "bindings": {
+    "fixture_0609": {
+      "image": "e6ab2121bbb6c6f975c6b91373b9b7c010ba778b9363f41c3e559a1d56649021",
+      "draft": "6a41bd25543e1d2205d7959696a704a518c330fc9acb211cdc8141a095130c9e"
+    }
+  },
+  "observation_sha256": "b1ab801c1f03f043cd5beb95689e17a69b33a74e4932aadb4af5950fde1224f1",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0609",
+      "verdict": "pass",
+      "evidence": "右下角双剑一侧高亮，右上紫色纹章显示3/3。团战结束倒数0小时，双方破坏分数为4230和4700。地图从左到右为蜂刺要塞（6/8）、黑森要塞（6/7）、漩涡要塞（6/9），与草稿一致。"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "model": "gpt-6.2-astra",
+  "reviewer_session": "01a25a40-3d7d-7573-940f-2e8a47fd105a",
+  "bindings": {
+    "fixture_0289": {
+      "image": "8e25e70ced5e7db223afaed2977daf762c5002214f4e8e6d32b75b3459150869",
+      "draft": "d967179f03ae433f6a99466a4c449092ca5a02be36e58755a1e7d3be2cffdf99"
+    },
+    "fixture_0290": {
+      "image": "d90888838b41aed20cefe1cde6a0ccf1b2d3059a467b9ed074aa92c96444c81f",
+      "draft": "d11a9a30bec4c2a51a2de01b878a7ac5cd8f2f25e4fb48bdfcc81bdef80cf517"
+    },
+    "fixture_0291": {
+      "image": "55a5d1faad8f27738f44f794b87cf514cd10114555871635f64a2485543ff742",
+      "draft": "f200b3a23dcc7f7dffafd5cfe5f7ac461670cf802455d3aacd2ba668f1087a49"
+    },
+    "fixture_0292": {
+      "image": "6402d49d4f0aea7a7d3f3d3c4f2312afeefec4c277bb7e028346820f477d2371",
+      "draft": "2782663682155bb71c53a64c5beed733b1075af0896105e94b0b4979c2ee8301"
+    }
+  },
+  "observation_sha256": "9cb3008f4f0fb8a3c681a75c0f3b371d457b20c73ef9232f81a5e978bbc3951d",
+  "rows": [
+    {
+      "id": "fixture_0289",
+      "verdict": "pass",
+      "evidence": "生命之叶数量2，八折，价格60，剩余2/2。银河书签、属性召唤缘分选择箱和智慧之眼的数量、价格及购买次数均与草稿一致。顶部货币、商店开放期间及更新倒计时也相符。"
+    },
+    {
+      "id": "fixture_0290",
+      "verdict": "pass",
+      "evidence": "大厅中央可见红色发光环围绕深色圆盘，召唤入口标有“免费1次！”，右下方可见德朗商店入口。左右两侧入口、铃铛11、邮件2及账户区域遮挡均与草稿一致。"
+    },
+    {
+      "id": "fixture_0291",
+      "verdict": "pass",
+      "evidence": "觉醒的灵药标为特别商品，价格1,400，显示1/1。两行神秘奖牌分别显示价格160、0/2和价格200、0/4，德朗的特别收藏品显示价格100、0/10，三项均明确显示已售罄。顶部货币及时间信息相符。"
+    },
+    {
+      "id": "fixture_0292",
+      "verdict": "pass",
+      "evidence": "圣约书签数量5，九折，价格90，显示2/2；神秘奖牌数量50，八折，价格160，显示0/2及“此商品已售罄”。两个选择箱的价格和购买次数、顶部货币及时间信息均与草稿一致。"
+    }
+  ]
+}

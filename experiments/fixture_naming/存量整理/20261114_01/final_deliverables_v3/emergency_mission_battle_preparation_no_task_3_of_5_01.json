@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0397",
+  "batch_id": "batch_08",
+  "proposed_name": "emergency_mission_battle_preparation_no_task_3_of_5_01.png",
+  "final_assigned_name": "emergency_mission_battle_preparation_no_task_3_of_5_01.png",
+  "variant_adjusted": false,
+  "description_zh": "紧急任务一般的准备战斗页面，显示没有可执行的任务，次数提示为 3/5。",
+  "visible_facts": [
+    "右侧显示“紧急任务一般”和“没有可执行的任务”。",
+    "画面有四名角色，均显示等级 60；登场敌人图标显示等级 66。",
+    "提示显示“3/5 一天可完成5次。”",
+    "战斗开始按钮可见，按钮左侧显示 15/305。"
+  ],
+  "uncertain": [
+    "3/5 的具体计数含义、任务不可执行的原因及按钮能否实际使用无法仅凭此图确认。",
+    "角色、敌人及奖励图标的具体名称未确认。"
+  ],
+  "confidence": 0.94,
+  "source_image_sha256": "a7d9caac0e52ce5d233aa30169c379dd5e8d7a94b7af6c3fffbd70624e919f00",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\urgent_tasks\\legacy-urgent-tasks-normal-prepare-large.png"
+  ],
+  "current_draft_path": "batches/batch_08/workers/fixture_0397/proposal.json",
+  "current_draft_sha256": "1333a5f8d04780cf0939072fc23163b6a49137d4c955027f8eed3933afca3a87",
+  "review_path": "batches/batch_08/reviews/fixture_0397_by_author_0396_review.json",
+  "review_sha256": "d6814cee095f1f19047a6a062788f4afbf9e3e278e5e0429a50c09e6b379999e",
+  "observation_path": "batches/batch_08/reviews/fixture_0397_by_author_0396_observation.json",
+  "observation_sha256": "294464fb4c0e46231d8c86ed0fb9077b3a2da62c1175a15596ae28d13cb7da4c"
+}

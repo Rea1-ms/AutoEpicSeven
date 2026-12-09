@@ -1,0 +1,27 @@
+{
+  "sample_id": "fixture_0374",
+  "batch_id": "batch_08",
+  "proposed_name": "story_dialog_shilipai_heishoudang_baohu_laoda_01.png",
+  "final_assigned_name": "story_dialog_shilipai_heishoudang_baohu_laoda_01.png",
+  "variant_adjusted": false,
+  "description_zh": "实力派黑手党在大厅背景中的对话画面。",
+  "visible_facts": [
+    "中央显示名为“实力派黑手党”的角色，旁边有涂鸦气泡。",
+    "对话显示“呃…… 保护……老大……”。",
+    "右上角显示“跳过”。"
+  ],
+  "uncertain": [
+    "所属活动、故事名称及对话前后情节无法仅凭此画面确认。"
+  ],
+  "confidence": 0.95,
+  "source_image_sha256": "1dbb42466b590ae3c35ebadaf0ce49bae6263c588f3d46478c5ab7934caa8b96",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\story_push\\20261029-212711-918.png"
+  ],
+  "current_draft_path": "batches/batch_08/workers/fixture_0374/proposal_revision_01.json",
+  "current_draft_sha256": "042ec4fb097bc5f537b9c14dd90397abb50b39aecab870b2eec19b7c26d83708",
+  "review_path": "batches/batch_08/reviews/fixture_0374_full_reaudit_revision_review.json",
+  "review_sha256": "269fb99f206df9a65aaf7efc0a94be7bb0a233a5444b418edb030efd44c9ae3e",
+  "observation_path": "batches/batch_08/reviews/fixture_0374_full_reaudit_observation.json",
+  "observation_sha256": "63a85c47bc73eaebe1e127f96043573a12e5f85227776bd6435e76a30a21bdf6"
+}

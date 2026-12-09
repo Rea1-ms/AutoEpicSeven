@@ -1,0 +1,15 @@
+{
+  "sample_id": "fixture_0628",
+  "reviewer_agent": "/root/visual_late/spot_0628",
+  "source_image_sha256": "d1c2042554bfa7fb67e558c7236e6ccc00d4f6f379d3e606dcbba0ccd53c32c2",
+  "observation_sha256": "a97bb21f4bc660a6ce0a5a90317312d78a3418d1c72df44f454d82d25d294115",
+  "reviewed_proposal_sha256": "54f1b00d08c6441879ad5593c579b145638c00ed27c3835b1d23cdb73583680a",
+  "decision": "accept",
+  "findings": [
+    "拟名 battle_result_rewards_confirm_01.png 与右侧「获得的道具」和右下角「战斗结果」「确认」相符。",
+    "左上「S.Rank.20」、翅膀 +2、经验与金币加成各 +10%，左侧「MVP」「血剑卡琳」、左下 62.2% 与 ▲3066 均可见。",
+    "底部四名角色的头像、姓名、10／11／10／2 及满级标记与稿件相符，第三人有 MVP 标记。",
+    "右上有图标 +3 和「整理」，物品数量依次为 250、27,000、68。右下按钮位置和颜色与说明相符。",
+    "截图没有标注关卡、第一项物品名称和 +2 的具体含义，也不能验证「整理」可否点击，当前稿将其列为未确定项。"
+  ]
+}

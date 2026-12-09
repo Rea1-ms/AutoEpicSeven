@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0359",
+  "batch_id": "batch_08",
+  "proposed_name": "story_dialogue_bunny_mob_yufine_wager_doubled_01.png",
+  "final_assigned_name": "story_dialogue_bunny_mob_yufine_wager_doubled_01.png",
+  "variant_adjusted": false,
+  "description_zh": "兔女郎黑手党优芬妮的对话画面，显示下注加倍的台词。",
+  "visible_facts": [
+    "画面中央有白发兔耳角色，姓名显示“兔女郎黑手党优芬妮”。",
+    "对话文字为“从现在起，赌注加倍。”",
+    "右上角显示“跳过”。"
+  ],
+  "uncertain": [
+    "当前故事的章节、活动归属和台词前后的情节无法从单帧确认。",
+    "对话文字本身不能证明实际发生了投注或数值变化。"
+  ],
+  "confidence": 0.96,
+  "source_image_sha256": "53999782745196b7b3a39cf55d44ea9695765c5ba9033c7bb9833cefbbdd9f6f",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\story_push\\20261029-212346-548.png"
+  ],
+  "current_draft_path": "batches/batch_08/workers/fixture_0359/proposal_revision_01.json",
+  "current_draft_sha256": "1783c6b793c040050fdee903d715e32196aa21517a7876b5a88a65bb8eaeaef4",
+  "review_path": "batches/batch_08/reviews/fixture_0359_by_author_0358_revision_review.json",
+  "review_sha256": "9ff0977d9243d2d9fc78df928e7238987ff6af2aecb0336d0c699e842d01ba7d",
+  "observation_path": "batches/batch_08/reviews/fixture_0359_by_author_0358_observation.json",
+  "observation_sha256": "8b3d54e3adb8bcbac99f8a0f919d149223992935bb38054401b7c6188a203315"
+}

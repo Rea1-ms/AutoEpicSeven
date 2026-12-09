@@ -1,0 +1,34 @@
+{
+  "sample_id": "fixture_0600",
+  "batch_id": "batch_12",
+  "proposed_name": "comet_shrine_shop_price_up_sale_01.png",
+  "final_assigned_name": "comet_shrine_shop_price_up_sale_01.png",
+  "variant_adjusted": false,
+  "description_zh": "“彗星神殿：中心区域”商店界面：左侧为NPC立绘及红色提示框“商品基本价格上升了10%。”，底部显示等级5、“战利品 5”与“英雄 4”（左下角局部被黑色矩形遮挡）；右侧为2×4共8张商品卡片，包含高亮边框的“未来投资”（50）与“资金提取”（1），文字呈灰暗状态的“恢复生命体征”（57），以及带有“SALE”标识的“地下怪兽鳞片”（149→108），右下角有“离开”按钮。",
+  "visible_facts": [
+    "左上角显示返回箭头、标题“彗星神殿：中心区域”及问号图标",
+    "右上角显示多项资源与状态数值：3、27、567、心形图标3/3、盾牌类图标14/18及钱袋图标",
+    "左侧显示戴护目镜的蓝白色兔耳NPC立绘，其下方叠加半透明红色提示框，显示红色三角图标与文字“商品基本价格上升了10%。”",
+    "左下角显示圆形数字5、宝箱图标“战利品 5”、头盔图标“英雄 4”，最左下边缘有一块黑色遮挡区域",
+    "右侧为2行4列共8张商品卡片，第一排依次为“未来投资”（售价50，带i图标、紫色高亮边框）、“盗贼招募券”（售价85）、“神殿灯盏”（售价183）、“次元核”（售价180）",
+    "第二排商品依次为“资金提取”（显示向上趋势图标、蓝晶50及售价1，带i图标、紫色高亮边框）、“恢复生命体征”（售价57，文字较暗）、“星辰之书”（售价143）、“地下怪兽鳞片”（带“SALE”字样，原价149划除，现价108）",
+    "右下角显示“离开”按钮"
+  ],
+  "uncertain": [
+    "左下角存在一块黑色矩形遮挡，无法辨认被遮挡区域的原始内容",
+    "右上角各项资源与计数图标（3、27、567、3/3、14/18及钱袋图标）在当前画面中无文字名称标注",
+    "“未来投资”与“资金提取”卡片右上角“i”图标对应的详细说明未展开，无法确认具体规则",
+    "“恢复生命体征”按钮文字呈灰暗状态，仅凭单帧无法确认其具体不可用原因是否为生命体征已满（3/3）"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "29c2a22ef1954ae0751bd0ef8786b0e2bcc8238b1f8019ad9e0055423517b919",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\exploration_runtime_20260926\\shop_discount.png"
+  ],
+  "current_draft_path": "batches/batch_12/workers/fixture_0600/proposal.json",
+  "current_draft_sha256": "938e04db5d6ce6e6a6686a1968074a9f7c6f23fadfdb8b4b00dbf818b6af9d2a",
+  "review_path": "batches/batch_12/reviews/review_ring_0600_by_0599.json",
+  "review_sha256": "05f1f14c69a708c378b1612e3ee2a1f8d2a7eba981fcb387ff9d744e52d1d5d4",
+  "observation_path": "batches/batch_12/reviews/observation_ring_0600_by_0599.json",
+  "observation_sha256": "f9a06a938dfefb172f2c5d4b5773546ffa96ba79ed5ab4ff423eb2987cb97e9d"
+}

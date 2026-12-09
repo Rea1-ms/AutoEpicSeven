@@ -1,0 +1,14 @@
+{
+  "source_image_sha256": "75515d9aa231ef85fa7ddfa77361460f8b76bc67b779d864b852332c96d0f0f3",
+  "previous_draft_sha256": "414fb3407a0973753f9234c6b819a113816ded39feceaca68b2d84a08b458d37",
+  "review_path": "acceptance_v3/expanded/fixture_0163_fixture_0166/review.json",
+  "review_sha256": "a60b61e417e70a3e4674c8c578392d1df3a1e682bd1840ee0f5153f2a8f83ad9",
+  "model": "codex-aeon/gpt-6.2-astra",
+  "session": "01a25a47-2f78-7e40-8318-26a5bc7f7b49",
+  "finding": {
+    "id": "fixture_0165",
+    "verdict": "pass",
+    "evidence": "原图左上显示“彗星神殿：中心区域”，中央是微弱火光，底部三张卡片分别供玩家选择休息、调查或将手伸入火光。现有文件名准确概括了事件选择画面，省略火光特征不构成内容错误。",
+    "annotation": null
+  }
+}

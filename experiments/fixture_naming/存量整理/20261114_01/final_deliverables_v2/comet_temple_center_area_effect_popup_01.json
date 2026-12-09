@@ -1,0 +1,31 @@
+{
+  "sample_id": "fixture_0157",
+  "batch_id": "batch_04",
+  "proposed_name": "comet_temple_center_area_effect_popup_01.png",
+  "final_assigned_name": "comet_temple_center_area_effect_popup_01.png",
+  "variant_adjusted": false,
+  "description_zh": "彗星神殿：中心区域界面中的暗色遮罩弹窗，上方显示“【所有英雄】生命值降低30%”，中央展示“地下怪兽鳞片”卡片及其效果说明。",
+  "visible_facts": [
+    "中央卡片上方提示文字显示“【所有英雄】生命值降低30%”，其中“30%”为红色。",
+    "中央卡片上方显示一枚红色鳞片图标，标题为“地下怪兽鳞片”，正文显示“射手英雄切换上场时，使自身获得爆炸物（无法解除）效果。”",
+    "底部中央显示关闭图标及“点击关闭”。",
+    "顶部栏左侧显示返回按钮及“彗星神殿：中心区域”，右侧显示多项资源与计数（5、59、470、4/4、14/20）。",
+    "暗色遮罩背景左侧可见“英雄 4”与“战利品 4”，中央卡片后方隐约可见被遮挡的背景文字。"
+  ],
+  "uncertain": [
+    "画面未直接标注所属玩法名称及触发该弹窗的具体前置事件。",
+    "无法仅凭单张截图确认“【所有英雄】生命值降低30%”与“地下怪兽鳞片”之间的具体关联及结算状态。",
+    "无法确认“地下怪兽鳞片”对应的完整道具分类。"
+  ],
+  "confidence": "medium",
+  "source_image_sha256": "f70bf0a1808a65a8ec36fa9f2e0b178ea5b35fa79a8131ba129f634b673e77a3",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\events\\sample-20261006-220951-e14a5f9a-after-02-reward.png"
+  ],
+  "current_draft_path": "batches/batch_04/workers/fixture_0157/revision_03.json",
+  "current_draft_sha256": "8c608d89579e170a2ac750decb1399a0f3430b46d1ea650add2039588814c523",
+  "review_path": "batches/batch_04/reviews/revision_review_remed_0157.json",
+  "review_sha256": "f923ae79c3dead4a11f524f24d884282c9509903e9b87d7ccf3bc5c987a1d2dd",
+  "observation_path": "batches/batch_04/reviews/observation_remed_0157.json",
+  "observation_sha256": "bc129bae9d04390bcfef78d8de2b35c1e92a9e296c53eb6874cb9ef20f40dda5"
+}

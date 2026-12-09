@@ -1,0 +1,19 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a54-7c3e-7301-b79a-61116fff9fc5",
+  "bindings": {
+    "fixture_0620": {
+      "image": "1f91bb68eb6e8674c4bfb8ad0e1009d42d1800457e071e546d47a54ddf79a492",
+      "draft": "a5663c9a3aadfd7f78b7df6f7bd25bec5e2b838c299867cd1cffa6d4ef17b588"
+    }
+  },
+  "observation_sha256": "614038a81ab320b5b851db61df6795def614d3b27f8a9adfc153afbef576d501",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0620",
+      "verdict": "pass",
+      "evidence": "黑色画面左上区域仅露出深蓝圆盘图标，可见粉色环纹和向右弯曲的浅色挂绳。与0333的同图标对照可确认是银河书签。“5张”指0333的商品标注，本图未显示数量、价格或购买按钮。"
+    }
+  ]
+}

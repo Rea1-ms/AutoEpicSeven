@@ -1,0 +1,8 @@
+{
+  "sample_id": "fixture_0159",
+  "reviewer_agent": "/root/review_evidence/batch_check_b",
+  "source_image_sha256": "06bfcf3061436ee7b5cc26daae86a89681f71b54efef50fc1615fa1e17f0b655",
+  "observation": "0159｜同为中心区域洞穴火光，只有探查队将小小火焰留在身后、前往下一条通道的叙述，底部向下三角；英雄4、战利品5。画面没写先前选择或具体获得物。",
+  "recorded_at_utc": "2026-12-07T08:09:36.835Z",
+  "recorder": "/root/review_evidence"
+}

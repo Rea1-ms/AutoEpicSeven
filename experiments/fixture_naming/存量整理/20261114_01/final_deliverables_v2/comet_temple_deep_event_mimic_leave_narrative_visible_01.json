@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0047",
+  "batch_id": "batch_01",
+  "proposed_name": "comet_temple_deep_event_mimic_leave_narrative_visible_01.png",
+  "final_assigned_name": "comet_temple_deep_event_mimic_leave_narrative_visible_01.png",
+  "variant_adjusted": false,
+  "description_zh": "彗星神殿深层区域的宝箱怪画面显示探查队径直离开的叙述。",
+  "visible_facts": [
+    "标题为彗星神殿：深层区域",
+    "中央绘有宝箱怪",
+    "叙述文字明确写有探查队径直离开了，并继续前行",
+    "底部只有向下三角提示，没有可见选择按钮；左侧统计显示英雄6、战利品11"
+  ],
+  "uncertain": [
+    "无法确认该叙述对应的具体历史操作",
+    "无法确认后续将进入哪个场景"
+  ],
+  "confidence": 0.99,
+  "source_image_sha256": "491ce74a962afd1d3dc4a890e6a9547ed17da43653f976287cde12d11483a561",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\events\\MuMu-20260929-230953-691.png"
+  ],
+  "current_draft_path": "batches/batch_01/workers/fixture_0047/revision_01.json",
+  "current_draft_sha256": "f2b31131ea0f3b8abd2e08a95c28c358d0b3d28fab35fcb5172967d9ffc70c96",
+  "review_path": "batches/batch_01/reviews/review_remed_0047.json",
+  "review_sha256": "80d4423596828248360ec702490cdfa3125b631d74a94d9c5686097869f27b85",
+  "observation_path": "batches/batch_01/reviews/observation_remed_0047.json",
+  "observation_sha256": "3da919eda78a39631edb773333d48267ffd0d8440135df0a7a984bf054dec0af"
+}

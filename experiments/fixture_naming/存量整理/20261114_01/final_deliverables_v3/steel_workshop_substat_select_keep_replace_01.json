@@ -1,0 +1,37 @@
+{
+  "sample_id": "fixture_0534",
+  "batch_id": "batch_11",
+  "proposed_name": "steel_workshop_substat_select_keep_replace_01.png",
+  "final_assigned_name": "steel_workshop_substat_select_keep_replace_01.png",
+  "variant_adjusted": false,
+  "description_zh": "钢铁工坊（左侧栏最底部页签选中）的“选择副能力值”界面，中央并列展示两组效果命中12%的副能力值对比：左侧（锁图标为解锁状态，装备分数29，含防御力32、速度4、攻击力40、防御力8%）下方为绿色“保留”按钮，右侧（刷新图标，装备分数22，含生命值4%、效果抗性4%、暴击率3%、暴击伤害4%）下方为绿色“替换”按钮，底部显示耗费20点数的“变更副能力值”按钮；右侧显示持有点数87,953、85级戒指制作进度环及暗色的“确定制作装备”按钮。",
+  "visible_facts": [
+    "左上角显示返回箭头、标题“钢铁工坊”与问号帮助图标",
+    "顶部栏可见资源数值：0、200、体力14/360、金币196,528,384、天空石1,370，以及带红点数字1的铃铛、背包、带红点数字2的邮箱、聊天与带橙点的菜单图标",
+    "左侧垂直导航栏共6个图标，最底部第6个铁砧带星光图标处于蓝色高亮选中状态",
+    "右侧上方显示“持有点数 87,953”与信息图标i，下方有橙色框标注“选择副能力值”及i图标",
+    "右侧中部为发光圆环进度图，中心为85级紫色龙晶戒指图标（右下角带速度套装图标），圆环四周节点分别为顶部速度套装图标、右侧戒指图标、底部效果命中图标与左侧滑块图标",
+    "右侧底部显示较暗的“确定制作装备”按钮",
+    "中央面板左侧列主属性为“效果命中 12%”，4条副属性均带解锁图标：防御力 32、速度 4、攻击力 40、防御力 8%，下方显示“装备分数 29”与绿色“保留”按钮",
+    "中央面板右侧列主属性为“效果命中 12%”，4条副属性均带循环箭头图标：生命值 4%、效果抗性 4%、暴击率 3%、暴击伤害 4%，下方显示“装备分数 22”与绿色“替换”按钮",
+    "中央两列按钮下方提示文字为“请选择要赋予装备的副能力值。未选择副能力值进行变更时，将维持已赋予的副能力值。”",
+    "中央最底部显示左侧标有“20”、右侧标有“变更副能力值”的按钮",
+    "画面右上角及左下角存在黑色遮挡区域"
+  ],
+  "uncertain": [
+    "右上角导航图标下方及左下角边缘存在黑色遮挡条，无法确认被遮挡的文字或活动信息（如活动名称或剩余时间）",
+    "右下角“确定制作装备”按钮呈现较暗色，单帧画面无法验证其实际可点击状态",
+    "左侧栏各未选中图标及顶部左侧两个素材图标（数量0与200）的具体中文名称在画面中未标出"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "f0c1e4397991ed124d5b12e2fe26646f63e2d3bda2533d28a0aaf61999e50c10",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\secret_shop\\global_cn\\MuMu-20261001-174909-267.png"
+  ],
+  "current_draft_path": "batches/batch_11/workers/fixture_0534/proposal.json",
+  "current_draft_sha256": "a15ab315841f491f612a7ebfaee7c8b990a428adfbfbe79ca3236d8bb37eb3ba",
+  "review_path": "batches/batch_11/reviews/review_ring_0534_by_0533.json",
+  "review_sha256": "38a5655e85eaebd8410059038aa0301d7cfaef722ce19850f5a9ac28c2a89ed3",
+  "observation_path": "batches/batch_11/reviews/observation_ring_0534_by_0533.json",
+  "observation_sha256": "35ae10ff3dc736e67eadf114b94fbeb8676a0e8209098e428dffe9746fab59eb"
+}

@@ -1,0 +1,45 @@
+{
+  "model": "gpt-6.2-astra",
+  "reviewer_session": "01a25a3b-ed02-7c72-8575-caa3274af781",
+  "bindings": {
+    "fixture_0171": {
+      "image": "4291d814faad33216a039861ff5ab38dfb6426355e44afb797f13b4b60068856",
+      "draft": "24a5b5d9ed1a414542b4f7454874f9e0e8cc53804f01fba1fc8b6c17cc27eed3"
+    },
+    "fixture_0172": {
+      "image": "4fc3c1f887786f88bd50d9289b521a837283b58fa9ef1fde0a117ce1833c1231",
+      "draft": "f68dfde97eb56c7f7a538fdff04fad13ed35978c8094b09ced994edae71aee29"
+    },
+    "fixture_0173": {
+      "image": "a1db09a684b8d00a246e63d7b9a43e32671cad1652421ae480872871c9ebe699",
+      "draft": "c947a57204ff9e7b4580c7a987aa8bb6d1fedfaf01b3fd2ef123069d8be567a9"
+    },
+    "fixture_0174": {
+      "image": "6322c49fc2bcd49916bbf0a0b2feb06fd64ed18523b9fa553a5aaf6613dbb368",
+      "draft": "922a8588310b86cd7dfc9abdc857ddf84849f1dd381f7563d0350b29961a816e"
+    }
+  },
+  "observation_sha256": "4b8b10d92d2d2bb7b7507a7f85b4d210334de7c6ac00470fea1598c51670e27d",
+  "rows": [
+    {
+      "id": "fixture_0171",
+      "verdict": "pass",
+      "evidence": "补给箱节点带有发光选中框，右侧显示“补给”“可招募英雄或获得战利品。”及“进入”，底部为战利品1、英雄3。"
+    },
+    {
+      "id": "fixture_0172",
+      "verdict": "pass",
+      "evidence": "第3列宝箱节点蓝圈高亮，第4列怪物配双剑节点和问号节点均有白色倒三角标记，并分别与宝箱节点连通。顶部数值及底部战利品1、英雄4均与草稿一致。"
+    },
+    {
+      "id": "fixture_0173",
+      "verdict": "pass",
+      "evidence": "问号节点带有发光选中框，右侧显示“事件”“无法得知即将发生什么。”及“进入”。底部为战利品1、英雄4，左下角可见黑色矩形遮挡。"
+    },
+    {
+      "id": "fixture_0174",
+      "verdict": "pass",
+      "evidence": "精英战斗节点高亮并带有倒三角标记，右侧显示“精英战斗”、两个60级敌人头像、蓝色资源与战利品箱图标，以及“进入”按钮。"
+    }
+  ]
+}

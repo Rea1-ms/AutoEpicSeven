@@ -1,0 +1,32 @@
+{
+  "sample_id": "fixture_0271",
+  "batch_id": "batch_06",
+  "proposed_name": "main_lobby_dark_disc_red_ring_navigation_visible_01.png",
+  "final_assigned_name": "main_lobby_dark_disc_red_ring_navigation_visible_01.png",
+  "variant_adjusted": false,
+  "description_zh": "游戏主界面中央显示深色圆盘和红色发光环背景，左右功能导航可见。",
+  "visible_facts": [
+    "画面中央是深色圆盘，周围有红色发光环及宇宙背景。",
+    "右侧菜单依次显示 Episode、支线故事、战斗、竞技场、召唤和商店。",
+    "左侧菜单显示圣域、光辉里程碑、秘密商店、活动和秘密♥狡兔窟。",
+    "顶部资源栏显示 0/5、350/360 和 417 等计数，并有通知及功能图标。",
+    "右下角显示一张红发角色横幅图。",
+    "右侧支线故事旁有 New Substory 标记，活动入口旁有提示点。"
+  ],
+  "uncertain": [
+    "无法仅凭画面确定中央圆盘的具体实体。",
+    "无法仅凭单帧确定当前主界面对应的具体活动或剧情章节。",
+    "无法确定各顶部资源图标的具体名称。"
+  ],
+  "confidence": 0.95,
+  "source_image_sha256": "c35a045639be09a29e6a9ed24c8997e0e87079d8bfe8c7b8d16ccb3aa32e0cdc",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\alencia_handbook_2026_11_01\\000555-014.png"
+  ],
+  "current_draft_path": "batches/batch_06/workers/fixture_0271/revision_03.json",
+  "current_draft_sha256": "f9ff20f79a5dede3841d381636b03aa55556c8a18e917cbed2ceb40cb97f814f",
+  "review_path": "batches/batch_06/reviews/review_remed_0271.json",
+  "review_sha256": "de3358655950b824536d802c5663cb072d7ec8f81ec5dae0b223c9080b772631",
+  "observation_path": "batches/batch_06/reviews/observation_remed_0271.json",
+  "observation_sha256": "6c3f3527419ea06e88f708beba200eaa228fa138c3308dc666288e6258f11b81"
+}

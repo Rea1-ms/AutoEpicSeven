@@ -1,0 +1,31 @@
+{
+  "sample_id": "fixture_0317",
+  "batch_id": "batch_07",
+  "proposed_name": "guild_war_map_end_countdown_0h_fortresses_8_10_9_10_8_10_01.png",
+  "final_assigned_name": "guild_war_map_end_countdown_0h_fortresses_8_10_9_10_8_10_01.png",
+  "variant_adjusted": false,
+  "description_zh": "骑士团团战地图显示团战结束倒数 0 小时，三个要塞分别显示 8/10、9/10、8/10。",
+  "visible_facts": [
+    "页面标题为骑士团团战。",
+    "团战结束倒数显示 0 小时。",
+    "蜂刺要塞、黑森要塞、漩涡要塞分别显示 8/10、9/10、8/10。",
+    "顶部紫色图标旁显示 0/3。",
+    "左侧部分区域被黑色矩形遮挡。"
+  ],
+  "uncertain": [
+    "要塞数字的具体含义和变化经过。",
+    "团战的实际结算状态以及遮挡区域的内容。",
+    "服务器和采集时间。"
+  ],
+  "confidence": 0.98,
+  "source_image_sha256": "3e76fa27937e8b7777fbc54bdf92c7faccca8c975ca1304d6a16b968e2eade22",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\navigation_recognition\\legacy-navigation-recognition-error.png"
+  ],
+  "current_draft_path": "batches/batch_07/workers/fixture_0317/proposal_revision_01.json",
+  "current_draft_sha256": "e7182d689f6f20d0ee1c2220302ec27e9a9f2b24a960aae2f4f819edbb9f5187",
+  "review_path": "batches/batch_07/reviews/review_remed_0317.json",
+  "review_sha256": "c98d4f4a7c33bf1ba042450290b1fc0e05bd0ed6da8ae06e7f3f717d388f476d",
+  "observation_path": "batches/batch_07/reviews/observation_remed_0317.json",
+  "observation_sha256": "a30ac977b83fd9f0730cdbdd34d89d8f8a22c16202eab70af122c47b6d100c9f"
+}

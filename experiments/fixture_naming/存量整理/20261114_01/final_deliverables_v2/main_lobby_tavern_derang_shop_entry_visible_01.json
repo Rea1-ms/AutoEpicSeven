@@ -1,0 +1,30 @@
+{
+  "sample_id": "fixture_0253",
+  "batch_id": "batch_06",
+  "proposed_name": "main_lobby_tavern_derang_shop_entry_visible_01.png",
+  "final_assigned_name": "main_lobby_tavern_derang_shop_entry_visible_01.png",
+  "variant_adjusted": false,
+  "description_zh": "主界面的酒馆场景，显示德朗商店及左右两侧功能入口。",
+  "visible_facts": [
+    "画面中央为角色和酒馆场景。",
+    "左侧显示圣域、秘密商店、史诗通行券和活动入口。",
+    "右侧显示 Episode、支线故事、战斗、竞技场、召唤和商店入口。",
+    "右下角可见德朗商店入口。",
+    "顶部显示多项资源计数及通知图标。"
+  ],
+  "uncertain": [
+    "左上角区域被黑色遮挡，无法确认遮挡内容。",
+    "无法仅凭画面确认服务器及各入口的点击结果。"
+  ],
+  "confidence": 0.95,
+  "source_image_sha256": "5712dbb2f142bbb4d6d77c9aefcbdde5840657e913d0e24e48a47954bb20a0da",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\cn\\mission_reward\\20261015-195327-585.png"
+  ],
+  "current_draft_path": "batches/batch_06/workers/fixture_0253/revision_02.json",
+  "current_draft_sha256": "865401927f79648fc127dc6b90cac4a375e2dd0c5d70e3deae051c717fb2874f",
+  "review_path": "batches/batch_06/reviews/review_remed_0253.json",
+  "review_sha256": "d73710d24c939288d61667ef8668301f1ebb7bff2c6934db3c3808b12259e062",
+  "observation_path": "batches/batch_06/reviews/observation_remed_0253.json",
+  "observation_sha256": "99c72461f65cccb01bcdaadd99ca6f1baca694009a1aa665f2ee3f2df4555dae"
+}

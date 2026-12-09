@@ -1,0 +1,8 @@
+{
+  "sample_id": "fixture_0187",
+  "reviewer_agent": "/root/review_evidence/batch_check_f",
+  "source_image_sha256": "c71b627c6ae3da4ff6e5716904a9538024f38ec8e36c5baf8bead96ef8d8a19e",
+  "observation": "0187：“彗星神殿：外围区域”，三列依次为起源拉斯、保健室老师律荷、罪戾的安洁莉卡，均写“招募完毕”，下方各有“重新招募”；右下“进入探查”亮紫色。不能确认已按下进入探查。",
+  "recorded_at_utc": "2026-12-07T08:09:36.931Z",
+  "recorder": "/root/review_evidence"
+}

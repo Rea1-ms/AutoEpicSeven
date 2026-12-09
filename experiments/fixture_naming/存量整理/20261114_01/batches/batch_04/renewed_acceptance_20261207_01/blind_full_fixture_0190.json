@@ -1,0 +1,8 @@
+{
+  "sample_id": "fixture_0190",
+  "reviewer_agent": "/root/review_evidence/batch_check_g",
+  "source_image_sha256": "da8737700e46a59cc6341e88a2adbab92d4322643f436f3c3a798c50e3cd7fc2",
+  "observation": "0190：同为「全职业招募券」，左栏无选择，首个完整列塔玛林尔、赛珂兰特、洁若米亚，右下招募按钮暗色；顶端2/3、13/20，底部战利品9、英雄4。与0189出现不同角色和计数，图中无法判定操作先后。",
+  "recorded_at_utc": "2026-12-07T08:09:36.945Z",
+  "recorder": "/root/review_evidence"
+}

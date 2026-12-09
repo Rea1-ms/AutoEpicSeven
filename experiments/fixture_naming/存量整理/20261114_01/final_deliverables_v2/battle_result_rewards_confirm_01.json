@@ -1,0 +1,35 @@
+{
+  "sample_id": "fixture_0628",
+  "batch_id": "batch_13",
+  "proposed_name": "battle_result_rewards_confirm_01.png",
+  "final_assigned_name": "battle_result_rewards_confirm_01.png",
+  "variant_adjusted": false,
+  "description_zh": "游戏战斗结算奖励界面（简体中文）。画面左侧偏上显示“MVP”与“血剑卡琳”及对应角色立绘；左上角显示头像、“S.Rank.20”及带“+2”角标的图标，顶部偏中显示“exp +10%”和金币“+10%”两个增益标签；左下角显示“距获得雌蕊圣叶还剩 62.2%”（▲3066）进度条，下方横向排列4名角色头像（灵眼的瑟琳、灰光森林的伊赛丽亚、血剑卡琳[MVP]、智武），均显示“Lv.Max /60”。右侧面板顶部显示背包图标“+3”、“获得的道具”标题及“整理”按钮，下方列出3项道具图标与数量（250、27,000、68）；右下角仅有“战斗结果”与绿色“确认 >”两个按钮。",
+  "visible_facts": [
+    "左上角显示头像、“S.Rank.20”以及带“+2”角标和向下箭头的白色翅膀图标",
+    "顶部偏中显示“exp +10%”与金币图标“+10%”两个增益标签",
+    "画面中左侧显示“MVP”标签、“血剑卡琳”文字及对应角色立绘",
+    "左下角显示雌蕊圣叶图标、“距获得雌蕊圣叶还剩”文字、进度条“62.2%”及“▲3066”",
+    "底部左侧横向排列4名角色头像与状态：灵眼的瑟琳（10、Lv.Max /60）、灰光森林的伊赛丽亚（11、Lv.Max /60）、血剑卡琳（10、Lv.Max /60、MVP）、智武（2、Lv.Max /60）",
+    "右侧面板顶部显示背包图标“+3”、“获得的道具”标题及“整理”按钮",
+    "右侧道具区显示3项图标与数量：黑底金纹硬币状图标“250”、带加号角标的金币图标“27,000”、雌蕊圣叶图标“68”",
+    "右下角并排显示“战斗结果”按钮与绿色“确认 >”按钮"
+  ],
+  "uncertain": [
+    "画面未显示具体关卡名称或所属战斗玩法类型",
+    "获得道具第一项（数量250、黑底金纹硬币状图标）的具体名称未以文字标注",
+    "左上角带“+2”角标的翅膀图标对应的具体增益内容未展开",
+    "右上角“整理”按钮当前为暗色描边样式，单帧无法确认其是否可点击"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "d1c2042554bfa7fb67e558c7236e6ccc00d4f6f379d3e606dcbba0ccd53c32c2",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\urgent_tasks\\battle-result.png"
+  ],
+  "current_draft_path": "batches/batch_13/workers/fixture_0628/proposal.json",
+  "current_draft_sha256": "54f1b00d08c6441879ad5593c579b145638c00ed27c3835b1d23cdb73583680a",
+  "review_path": "batches/batch_13/reviews/review_ring_0628_by_0627.json",
+  "review_sha256": "ab1a61cb7e93f05a4ff5d6fd473b8e27852f755de331023d2d1c2a163991d111",
+  "observation_path": "batches/batch_13/reviews/observation_ring_0628_by_0627.json",
+  "observation_sha256": "eea08a871beb2fd191f0f01c19cc0d640f697371a65d0e57c1e89c406b2e75a0"
+}

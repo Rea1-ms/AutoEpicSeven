@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0010",
+  "batch_id": "batch_01",
+  "proposed_name": "arena_npc_opponents_outer_space_contestant_selected_01.png",
+  "final_assigned_name": "arena_npc_opponents_outer_space_contestant_selected_01.png",
+  "variant_adjusted": false,
+  "description_zh": "竞技场的NPC交战对手列表，外太空参赛者条目高亮，挑战按钮可见。",
+  "visible_facts": [
+    "右侧NPC交战栏目处于选中状态",
+    "外太空参赛者一行呈金色高亮",
+    "列表另有和谐大草原、特务幻影队训练",
+    "底部绿色挑战按钮可见"
+  ],
+  "uncertain": [
+    "无法仅凭画面确认是否已发起挑战"
+  ],
+  "confidence": 0.97,
+  "source_image_sha256": "8e01c8fd3334d5791057470322f913f7dd088dc346cb4a1ff1039851d0756f80",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\arena\\global_cn\\MuMu-20261015-165622-212.png"
+  ],
+  "current_draft_path": "batches/batch_01/workers/fixture_0010/revision_02.json",
+  "current_draft_sha256": "e41a9a295d0c4b8d902815ce39b06f57e93d0ae1d776b72120ac37fa67b702b8",
+  "review_path": "batches/batch_01/reviews/review_remed_0010.json",
+  "review_sha256": "32180540794610026307f9f8d596cb54ffd96d2faca11861bd8e2de4effca175",
+  "observation_path": "batches/batch_01/reviews/observation_remed_0010.json",
+  "observation_sha256": "4117ec427c13f70cf813739269b055ff09a379dea36fa68b11e0497642e9d383"
+}

@@ -1,0 +1,19 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a53-20e1-7b41-b63d-654718b61bbb",
+  "bindings": {
+    "fixture_0296": {
+      "image": "bfa74654abc4cb07b9e65a4af767eb02bf1a9d2b519ff66e63e7e387cc13435b",
+      "draft": "944240fb46dee3ff69d878fb4dab98ceb917bb3fd8548838d220faa563a444ad"
+    }
+  },
+  "observation_sha256": "c51f64edd92ae624a2ede592a8ac134d9b0a10a427ef4cda441a1a46163d0bf9",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0296",
+      "verdict": "pass",
+      "evidence": "右下方“德朗商店”图标左上角可见橙色“N”标记，画面仍在主界面。战斗、竞技场和召唤均带活动标记，顶部数值依次为6/5、100/360、491，铃铛角标为4。"
+    }
+  ]
+}

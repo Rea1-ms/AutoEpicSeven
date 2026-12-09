@@ -1,0 +1,19 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a4e-e502-7ce0-8ec5-7a2850ddc7e3",
+  "bindings": {
+    "fixture_0183": {
+      "image": "181e7aeff418b445132971c341ab2ded9913b0bf5bebe20ed9013d0077cde4a6",
+      "draft": "b403a832a60e4e9f7310b19eadb04b130f2023c27cba48801315cd072e33c908"
+    }
+  },
+  "observation_sha256": "abcb8e0f0c6fa881252c99c318061712c6fa555b391f6e420625afbf3476d291",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0183",
+      "verdict": "pass",
+      "evidence": "标题为“彗星神殿：中心区域”。黄色虚线依次连接3个高亮问号，第3个问号位于第3列顶部，外圈泛蓝光。第4列上方的高亮宝箱带白色倒三角，同列下方有2个暗灰宝箱。右上读数依次为3、52、378、4/4、18/19，左下显示徽章4、战利品5、英雄6，均与草稿一致。"
+    }
+  ]
+}

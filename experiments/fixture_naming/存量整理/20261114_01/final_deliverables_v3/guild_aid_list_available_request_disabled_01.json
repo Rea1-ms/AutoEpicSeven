@@ -1,0 +1,36 @@
+{
+  "sample_id": "fixture_0463",
+  "batch_id": "batch_10",
+  "proposed_name": "guild_aid_list_available_request_disabled_01.png",
+  "final_assigned_name": "guild_aid_list_available_request_disabled_01.png",
+  "variant_adjusted": false,
+  "description_zh": "骑士团活动弹窗中的“资源支援”列表页面：左侧选中“资源支援”页签，右上角显示“今日支援上限 120/200”且“+ 请求支援”按钮呈暗灰状态；列表中可见多条含绿色“支援2个/支援4个”按钮的条目（初始企鹅、生命符文）以及一条整体置灰并带勾选图标的“下级精灵之花”条目，团员信息列与左下角存在黑色遮挡。",
+  "visible_facts": [
+    "界面为“骑士团活动”弹窗，左侧页签依次为“资源支援”（当前蓝色高亮选中）、“团员商店”、“每周任务”，弹窗底部中央显示“✕ 点击关闭”",
+    "右侧主标题为“资源支援”，右上角显示“今日支援上限 120/200”，其右侧“+ 请求支援”按钮呈暗灰样式",
+    "列表第1条（顶部裁剪）显示“初始企鹅”、进度“0/8”及右侧绿色“支援2个”按钮",
+    "列表第2条显示“英雄升等材料 / 初始企鹅”、进度“4/8”、右侧“持有 : 701”及绿色“支援2个”按钮",
+    "列表第3条显示“符文 / 生命符文”、进度“12/20”、右侧“持有 : 23”及绿色“支援4个”按钮",
+    "列表第4条整体呈暗灰样式，显示“英雄升级材料 / 下级精灵之花”、进度“3/4”、右侧“持有 : 8,473”及带勾选图标的灰色按钮",
+    "列表第5条（底部裁剪）可见“英雄升等材料”、“持有 : 701”及部分图标与按钮上沿",
+    "列表头像右侧区域有一条竖向黑色遮挡块，画面左下角有一块黑色矩形遮挡"
+  ],
+  "uncertain": [
+    "列表中间竖向黑色遮挡块覆盖的团员名称及其他文本信息不可见",
+    "画面左下角黑色矩形遮挡块覆盖的界面内容不可见",
+    "首行与末行条目被上下边界裁剪，完整文字、持有数量及按钮状态无法完全确认，且列表外是否还有更多条目无法从单帧判断",
+    "“+ 请求支援”按钮呈暗灰状态及第4条显示灰色勾选按钮的具体前置操作或冷却原因无法从单帧确认",
+    "弹窗后方背景界面模糊，具体状态无法辨认"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "17dfcef2c90750a5ee83fd31d26c8ff3943dc699e40f0a235781d4bb3adf4bb0",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\knights\\donate\\MuMu-20261018-184107-923.png"
+  ],
+  "current_draft_path": "batches/batch_10/workers/fixture_0463/proposal.json",
+  "current_draft_sha256": "bc0f6ad4d00565f78ef93952dea6ccf1a058cb9188424fd50b553e592d4577f3",
+  "review_path": "batches/batch_10/reviews/review_ring_0463_by_0462.json",
+  "review_sha256": "405f9cec44ce930b54f6fc03350b01983ca8bc1f304c059051ead78d84ad2415",
+  "observation_path": "batches/batch_10/reviews/observation_ring_0463_by_0462.json",
+  "observation_sha256": "23cdfe24afa765255d7d00572821ab42fcdfa1108ea49a155dc6b13f494720ba"
+}

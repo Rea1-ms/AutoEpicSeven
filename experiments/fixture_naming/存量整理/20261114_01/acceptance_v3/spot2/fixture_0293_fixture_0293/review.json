@@ -1,0 +1,19 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a53-3531-7fc2-85d7-1eaa36181396",
+  "bindings": {
+    "fixture_0293": {
+      "image": "1acebc203734a264e7a00117097c2e2069eccb740609be57f1632b56d7a42ac5",
+      "draft": "3b00fa675d01d19c34378bd3a7f69939ea797db0986e437a4e062404b89768ae"
+    }
+  },
+  "observation_sha256": "cb8110c84023fecde53db46aa3f8485f743a532d000349a5312bea2d0d0df36b",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0293",
+      "verdict": "pass",
+      "evidence": "左上显示“骑士团团战”和“团战结束 倒数0小时”。三个要塞从左到右为蜂刺要塞6/8、黑森要塞6/7、漩涡要塞6/9。右上紫色图标旁为3/3，左侧两组徽章下方均有黑块遮挡，右下交叉武器图标一侧为浅色背景。"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0323",
+  "batch_id": "batch_07",
+  "proposed_name": "epic_road_reward_tree_guiding_stones_zero_first_reward_cost_zero_01.png",
+  "final_assigned_name": "epic_road_reward_tree_guiding_stones_zero_first_reward_cost_zero_01.png",
+  "variant_adjusted": false,
+  "description_zh": "史诗之路活动奖励树，微光指引石为 0，左侧首个奖励显示消耗 0。",
+  "visible_facts": [
+    "活动页面选中“史诗之路”，右侧显示分支式奖励树。",
+    "微光指引石数量显示 0，下方有“任务”按钮。",
+    "最左侧叶子图标奖励数量为 2，消耗显示 0；后续两个叶子图标奖励数量均为 3，消耗均显示 20。",
+    "右侧四个高亮奖励各显示消耗 200。"
+  ],
+  "uncertain": [
+    "仅凭画面无法确认奖励是否已经领取、是否可领取，或当前分支的解锁条件。",
+    "无法确认服务器、采集时间和画面未标注的奖励名称。"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "c784a8cded884b7f5b7148b32c9503cfa8fb5b2972c7d5d41bb556d164fb3c39",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\october_2026_10_29\\MuMu-20261029-203917-664.png"
+  ],
+  "current_draft_path": "batches/batch_07/workers/fixture_0323/proposal.json",
+  "current_draft_sha256": "a730590fafd6b58169f73950137de558162d7f345fae20b55729ebd230cdaf43",
+  "review_path": "batches/batch_07/reviews/fixture_0323_by_author_0322_review.json",
+  "review_sha256": "57f23f370ce6fd5707d23cd06dcac2b465912b2df04ac23469e85a5155bf86bc",
+  "observation_path": "batches/batch_07/reviews/fixture_0323_by_author_0322_observation.json",
+  "observation_sha256": "20fa10614e448f7ecf91bdcdb6fd853850a7807ee364029ca86e62c128b997f0"
+}

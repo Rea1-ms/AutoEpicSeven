@@ -1,0 +1,19 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a4f-b458-74f2-bb5a-05bcd5f1eba8",
+  "bindings": {
+    "fixture_0291": {
+      "image": "55a5d1faad8f27738f44f794b87cf514cd10114555871635f64a2485543ff742",
+      "draft": "f200b3a23dcc7f7dffafd5cfe5f7ac461670cf802455d3aacd2ba668f1087a49"
+    }
+  },
+  "observation_sha256": "952443a8f28de15ce0a290fc2efb770a30da015917d0c8992a56e6cb8c54353d",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0291",
+      "verdict": "pass",
+      "evidence": "页首为“德朗商店”。觉醒的灵药标价1400，购买按钮显示1/1。两行神秘奖牌均为50枚，上行标有八折、160和0/2，下行显示200和0/4。德朗的特别收藏品标价100，显示0/10。这三行均注明“此商品已售罄”。顶部余额、商店开放时段及更新倒计时与草稿一致。"
+    }
+  ]
+}

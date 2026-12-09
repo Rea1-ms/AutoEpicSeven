@@ -1,0 +1,32 @@
+{
+  "sample_id": "fixture_0200",
+  "batch_id": "batch_04",
+  "proposed_name": "comet_temple_central_area_camp_promote_only_01.png",
+  "final_assigned_name": "comet_temple_central_area_camp_promote_only_01.png",
+  "variant_adjusted": false,
+  "description_zh": "“彗星神殿：中心区域”夜间营地休整界面：中央4名60级满血角色围坐篝火旁，右侧4个选项中仅第1项“进行英雄升阶。”呈亮色高亮状态，其余3项呈暗色置灰状态；右上角显示资源与状态栏（0、21、361、心形3/3、徽章16/18、背包图标），左下角显示圆形“5”、“战利品 4”与“英雄 5”，右下角显示“离开”按钮。",
+  "visible_facts": [
+    "左上角显示返回箭头、标题“彗星神殿：中心区域”及圆形问号图标。",
+    "右上角资源与状态栏依次显示三组图标及数值（0、21、361）、心形图标（3/3）、银色徽章图标（16/18）及背包图标。",
+    "画面中央为夜间森林营地帐篷与燃烧的篝火，左右两侧各有2名角色（共4名），4名角色均显示60级徽标（1个黄色、3个紫色）且绿色血条满格。",
+    "右侧纵向排列4个选项，仅第1项“进行英雄升阶。”呈亮色高亮状态，第2项“使死亡的英雄复活。”、第3项“恢复生命体征。”与第4项“英雄生命值恢复50%。”均呈暗色置灰状态。",
+    "左下角依次显示圆形数字“5”、“战利品 4”与“英雄 5”。",
+    "右下角显示“离开”按钮。"
+  ],
+  "uncertain": [
+    "画面仅显示标题“彗星神殿：中心区域”，未直接标出所属玩法总称（原草稿中的 dimensional_exploration 无法仅凭单图确认）。",
+    "右上角资源图标、心形图标（3/3）、徽章图标（16/18）、背包图标以及左下角圆形数字“5”的具体游戏内专有名称无法仅凭单图确认。",
+    "右侧第2至第4项置灰的具体触发条件（如是否因全员存活且满血）以及各选项是否已执行或对应消耗无法仅凭单图确认。"
+  ],
+  "confidence": "medium",
+  "source_image_sha256": "9df7c115a52a9653bddaac5dc3d4a941a2b5cf2ca05a4bfc68e4d2d718375b81",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\rest\\MuMu-20260923-232305-766.png"
+  ],
+  "current_draft_path": "batches/batch_04/workers/fixture_0200/revision_04.json",
+  "current_draft_sha256": "50f066804ebfbc2371a1898cb9ac28dddfd68d278d094bf89e86cd5f9de3a38c",
+  "review_path": "batches/batch_04/reviews/revision_review_remed_0200.json",
+  "review_sha256": "720e9fcb6b73f6c9403ce7285e514089f0f080e251a31a17e35c748fc1983cae",
+  "observation_path": "batches/batch_04/reviews/observation_remed_0200.json",
+  "observation_sha256": "8f8977b5cbc2e938c17ab6894055d33b4793cde59f81b2e461ec6120453d173c"
+}

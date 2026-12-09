@@ -1,0 +1,59 @@
+{
+  "model": "gpt-6.2-astra",
+  "reviewer_session": "01a25a3b-ecbd-7f43-8499-ae47bbe4a54a",
+  "bindings": {
+    "fixture_0159": {
+      "image": "06bfcf3061436ee7b5cc26daae86a89681f71b54efef50fc1615fa1e17f0b655",
+      "draft": "ba89e512d4b16dab30fd77c45b12d51ef21f12dae72eb2bac3ebcd3c15a12628"
+    },
+    "fixture_0160": {
+      "image": "1ec8970dc7cbee6584c81585f2c9b0c44c42ddfbac558c373a163a2f198886bf",
+      "draft": "3bb37309d28dcc600ea6b6f672f55281b62b9404d4c2f7bd47e6074c74631558"
+    },
+    "fixture_0161": {
+      "image": "488607614e221908069455e8525ca9a7b1bf5a1ed8ff57c18a328601eeae4196",
+      "draft": "999c4e327dcba0e418556aa214671c274d97b22662a118effed351df2ff329c6"
+    },
+    "fixture_0162": {
+      "image": "93fea2e8b4a96aa39180b55a5004e86ec878d1830842664737746c5758f9f6f4",
+      "draft": "6b5f4a2c16696df5e304465f9e58d2e69bde51b8a8bd548bbfd3c04672369b78"
+    }
+  },
+  "observation_sha256": "994fd9e7513f136ef6dbe5be747df947b2a830eb14aa465fa12bc3a4198684ec",
+  "rows": [
+    {
+      "id": "fixture_0159",
+      "verdict": "revise",
+      "evidence": "中央为橙色火焰，叙事文字明确提到将小火焰留在身后。原名称仅标明事件叙事，缺少区分其他事件叙事画面的火焰特征。",
+      "corrections": [
+        {
+          "field": "proposed_name",
+          "original": "dimensional_exploration_event_story_dialog_02.png",
+          "replacement": "dimensional_exploration_event_flame_narration_02.png"
+        }
+      ]
+    },
+    {
+      "id": "fixture_0160",
+      "verdict": "revise",
+      "evidence": "金色点状路径连接左侧问号、交叉双剑和中央蓝光问号。中央问号至右侧宝箱之间主要为灰白色点线，仅途中有金色亮点，无法认定整段金色路径已延伸至宝箱。",
+      "corrections": [
+        {
+          "field": "visible_facts[2]",
+          "original": "并延伸至第4列亮起宝箱节点。",
+          "replacement": "第3列问号节点与第4列亮起宝箱节点之间可见灰白色点线及金色亮点。"
+        }
+      ]
+    },
+    {
+      "id": "fixture_0161",
+      "verdict": "pass",
+      "evidence": "标题为“彗星神殿：中心区域”，中央为橙色火焰，下方两个紫色选项的文字与草稿一致，左侧显示英雄4、战利品5。"
+    },
+    {
+      "id": "fixture_0162",
+      "verdict": "pass",
+      "evidence": "标题为“彗星神殿：深层区域”，中央木牌带红色字迹，叙述明确提到模糊的文字和禁止标记，底部有向下三角，左侧显示英雄5、战利品9。"
+    }
+  ]
+}

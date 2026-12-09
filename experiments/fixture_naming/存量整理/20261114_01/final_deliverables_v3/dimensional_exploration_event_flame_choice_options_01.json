@@ -1,0 +1,30 @@
+{
+  "sample_id": "fixture_0161",
+  "batch_id": "batch_04",
+  "proposed_name": "dimensional_exploration_event_flame_choice_options_01.png",
+  "final_assigned_name": "dimensional_exploration_event_flame_choice_options_01.png",
+  "variant_adjusted": false,
+  "description_zh": "彗星神殿中心区域的火焰事件选择界面，中央显示火焰形象，下方提供两个选项。",
+  "visible_facts": [
+    "顶部标题显示“彗星神殿：中心区域”。",
+    "中央画面显示洞穴中的橙色火焰形象。",
+    "中部文字描述靠近火光后的观察内容。",
+    "底部有两个并列的紫色选项框，分别显示“将手伸向更深处”和“只带上目前获得的东西并撤离”。",
+    "左上侧显示英雄4和战利品5。"
+  ],
+  "uncertain": [
+    "火焰形象的具体事件名称无法仅凭截图确定。",
+    "两个选项是否已选择及其后续结果无法从当前画面确定。"
+  ],
+  "confidence": 0.94,
+  "source_image_sha256": "488607614e221908069455e8525ca9a7b1bf5a1ed8ff57c18a328601eeae4196",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\events\\sample-20261006-221008-fff5b37b-before.png"
+  ],
+  "current_draft_path": "batches/batch_04/workers/fixture_0161/revision_01.json",
+  "current_draft_sha256": "999c4e327dcba0e418556aa214671c274d97b22662a118effed351df2ff329c6",
+  "review_path": "batches/batch_04/reviews/review_remed_0161.json",
+  "review_sha256": "d383357186c12880cb83e994b7ccdeab63a07ac65065e2c877f8e6c07ae70f9d",
+  "observation_path": "batches/batch_04/reviews/observation_remed_0161.json",
+  "observation_sha256": "2492c58dd4d6e6843a16ef5619f2486d66946487869ce7a62e0ea7014eac85e8"
+}

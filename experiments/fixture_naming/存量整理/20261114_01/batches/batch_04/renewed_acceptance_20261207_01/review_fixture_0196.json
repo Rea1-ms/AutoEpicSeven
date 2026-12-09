@@ -1,0 +1,16 @@
+{
+  "sample_id": "fixture_0196",
+  "reviewer_agent": "/root/review_evidence/spot_0196",
+  "recorder": "/root/review_evidence",
+  "recorded_at_utc": "2026-12-07T08:07:08.171Z",
+  "source_image_sha256": "e5f552e48ef8299f51d41d4aa30093766bc7c70f559f6cffd4a2d827e6cd45c3",
+  "reviewed_file": "batches/batch_04/workers/fixture_0196/revision_03.json",
+  "reviewed_proposal_sha256": "6a99cb833d0b578a735ae65d1fc043cbeddde3e2a7cd125e38db6f17a51a8375",
+  "observation_path": "observation_fixture_0196.json",
+  "observation_sha256": "bb92953ac69d7dce9a24c1927a7518d4a54c150e04637830278d24624bc95c33",
+  "observation_confirmed": true,
+  "verdict": "request_revision",
+  "findings": [
+    "0196，核实代存观察与我的原文一致。结论：需修改。① 文件名和描述直接定为“次元探查”，原图只有“战士招募券”，且不确定项自己也承认玩法归属靠推断。建议保留可见的战士招募券、未选择英雄，移除未核实的玩法前缀或提供独立依据。② 右下按钮呈暗色、左侧提示无选择属实，单帧不能实测是否未激活，描述与末条事实均改为“呈暗色”。③ 卡片字段并非每张齐全，第二行第三列“洁若米亚”在星级与右侧数字之间未显示 SP 或强化等级，改为“部分卡片还显示 SP 或强化等级”。其余检查通过：返回图标、顶部筛选及搜索配色、右上两组数字及袋形图标、左侧提示、右侧三列五行且末列裁切、左下圆环和两项数字均与原图一致。关于筛选条件、是否滚动和计数含义的不确定项成立。"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "sample_id": "fixture_0451",
+  "batch_id": "batch_10",
+  "proposed_name": "hunt_dungeon_list_otherworldly_completed_01.png",
+  "final_assigned_name": "hunt_dungeon_list_otherworldly_completed_01.png",
+  "variant_adjusted": false,
+  "description_zh": "讨伐界面，左侧显示讨伐说明、可获得的套装与特别奖励，中右侧卡片显示“讨伐异界”带有绿色勾选与“完成”状态，右侧“可进入的地下城”列表展示讨伐双足飞龙、讨伐魔像（两者均可见“讨伐异界”副标题）以及底部被截断的讨伐报丧妖。",
+  "visible_facts": [
+    "顶部导航栏左侧显示返回箭头、“战斗”标题及问号图标，中间资源栏显示数量 2、体力 199/360、金币 197,829,064、天空石 1,341，右上角铃铛图标带数字 3 徽标、菜单图标带橙色角标",
+    "左侧显示“讨伐”标题及说明文字“击退强敌，获得各种套装装备吧！不同类型的地下城中将有不同强敌登场！”",
+    "左下方显示 4 个套装图标、“可获得的套装”按钮，以及“特别奖励”栏下的 85 级红色问号图标与紫色晶体图标（画面左下角存在一块黑色矩形遮挡）",
+    "中下方显示“攻掠情报”按钮",
+    "中右侧面板内的深紫色卡片显示标题“讨伐异界”、绿色勾选图标及“完成”字样，下方附带 85 级紫色问号图标和说明“可在讨伐异界中获得异界传说级别装备。”",
+    "右侧“可进入的地下城”列表自上而下依次可见“讨伐双足飞龙”（副标题“讨伐异界”、火属性图标）、“讨伐魔像”（副标题“讨伐异界”、自然属性图标）以及“讨伐报丧妖”（卡片底部被画面边缘截断，副标题与属性图标不可见）"
+  ],
+  "uncertain": [
+    "“讨伐报丧妖”卡片底部被画面边缘截断，其副标题文字与属性图标不可见",
+    "“可进入的地下城”列表底部截断处以下的条目不可见",
+    "左下角黑色矩形遮挡区域下方的原始画面内容不可见"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "19539d71c04403d7c3011c4426442854c5c31ea9e5e25b401764eae1cd33f7af",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\shared\\hunt_boss\\MuMu-20261003-175236-705.png",
+    "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\hunt_boss\\wyvern_golem_banshee.png"
+  ],
+  "current_draft_path": "batches/batch_10/workers/fixture_0451/revision_01.json",
+  "current_draft_sha256": "7ed7822133d1203816b26c79e9d526cc6bb8b6d64353d7d6fbd95ed948fa8676",
+  "review_path": "batches/batch_10/reviews/revision_review_ring_0451_by_0455.json",
+  "review_sha256": "3d42e60f082532f39265d02e9e157a19fd1677533fb2819c3ff73ad7fe33c7f9",
+  "observation_path": "batches/batch_10/reviews/observation_ring_0451_by_0455.json",
+  "observation_sha256": "d2d59d8d99088d0d6bf699f176660e799b1764eb9b94aec48480a4dcb3cece70"
+}

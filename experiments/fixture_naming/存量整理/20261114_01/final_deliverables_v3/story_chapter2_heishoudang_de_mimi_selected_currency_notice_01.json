@@ -1,0 +1,30 @@
+{
+  "sample_id": "fixture_0378",
+  "batch_id": "batch_08",
+  "proposed_name": "story_chapter2_heishoudang_de_mimi_selected_currency_notice_01.png",
+  "final_assigned_name": "story_chapter2_heishoudang_de_mimi_selected_currency_notice_01.png",
+  "variant_adjusted": false,
+  "description_zh": "观看故事页面第2章选中“黑手党的秘密”，上方显示光辉精髓20提示。",
+  "visible_facts": [
+    "右侧第2章列表中“黑手党的秘密”高亮。",
+    "右下角显示观看按钮及20/43。",
+    "画面上方显示“货币 光辉精髓”及20。",
+    "左下方故事奖励图标下显示2。",
+    "列表中“追踪恐怖袭击犯”旁显示锁图标。"
+  ],
+  "uncertain": [
+    "20/43所对应资源的具体含义及提示出现的原因无法由此画面确认。",
+    "服务器、语言配置和采集时间未知。"
+  ],
+  "confidence": 0.95,
+  "source_image_sha256": "3aa7dcffe4c81a58e54a2a17869d25ab786d5f1a778a3bb3180f6042f73e5c66",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\story_push\\20261029-212720-853.png"
+  ],
+  "current_draft_path": "batches/batch_08/workers/fixture_0378/proposal.json",
+  "current_draft_sha256": "682d9d7a9256d040a086e898c3a71ece0a91567e42d1c3d459603ba3f4754c35",
+  "review_path": "batches/batch_08/reviews/fixture_0378_by_author_0377_review.json",
+  "review_sha256": "b2317d2a9b58727a21cea29f6d6d244dd015842ecd9c525dc1180b9ebc85d26c",
+  "observation_path": "batches/batch_08/reviews/fixture_0378_by_author_0377_observation.json",
+  "observation_sha256": "b622600745a801758c4e8249f325938dbee307ababfdcd1b365c20f75e7dee02"
+}

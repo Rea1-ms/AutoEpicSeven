@@ -1,0 +1,8 @@
+{
+  "sample_id": "fixture_0182",
+  "reviewer_agent": "/root/review_evidence/batch_check_e",
+  "source_image_sha256": "6e64a88d5c9afdbaf7c6a3b7a57d48e57b97a642ec10696dbb7c82b28e0aea63",
+  "observation": "0182｜「彗星神殿：深层区域」全宽路线，左侧篝火接中间发蓝双剑，再接上方带白色倒三角的问号；底部圆标8、战利品8、英雄5。没有右栏或事件文字，问号的具体内容未知。",
+  "recorded_at_utc": "2026-12-07T08:09:36.903Z",
+  "recorder": "/root/review_evidence"
+}

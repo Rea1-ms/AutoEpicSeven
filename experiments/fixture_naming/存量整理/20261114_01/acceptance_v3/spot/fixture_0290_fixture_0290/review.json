@@ -1,0 +1,19 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a4f-c57f-7a02-b924-3819836c9133",
+  "bindings": {
+    "fixture_0290": {
+      "image": "d90888838b41aed20cefe1cde6a0ccf1b2d3059a467b9ed074aa92c96444c81f",
+      "draft": "d11a9a30bec4c2a51a2de01b878a7ac5cd8f2f25e4fb48bdfcc81bdef80cf517"
+    }
+  },
+  "observation_sha256": "ad30372c31cbe99b9143f42621c2803feea06a4c1d051fe7c0fca11159895455",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0290",
+      "verdict": "pass",
+      "evidence": "大厅中央可见红色光环围绕深色圆盘，右侧召唤入口标有“免费1次！”，右下方可见“德朗商店”。铃铛和邮件角标分别为11和2，左上账户区域有黑色遮挡。草稿未断言召唤已执行。"
+    }
+  ]
+}

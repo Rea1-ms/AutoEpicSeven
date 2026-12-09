@@ -1,0 +1,10 @@
+{
+  "sample_id": "fixture_0615",
+  "source_image_sha256": "776cf7b16bb66953c34edf12cf4bd70c5f25a6f915e8586f2fe69f577ee27f5f",
+  "reviewed_proposal_sha256": "f14aa4bddec979237da18bc9588634f7829188241eabc3de71756d9bccdede56",
+  "observation_sha256": "4c39feda407b0769d0f313f50886d83f1f35c882653d68fb472b01cd5a9d7702",
+  "observation_path": "acceptance_v3/expanded_decisions/fixture_0615/peer_observation.json",
+  "reviewer_session": "01a25a49-ac3d-77f1-9d23-d6ca986f668b",
+  "decision": "accept",
+  "evidence": "保管箱第3格可见蓝色宝石和银灰色戒环，支持将“头盔”修订为“戒指”。“净化”亮起并显示130/10，“保管”和“获得奖励”均灰显。稿件未声称净化或领奖已完成。"
+}

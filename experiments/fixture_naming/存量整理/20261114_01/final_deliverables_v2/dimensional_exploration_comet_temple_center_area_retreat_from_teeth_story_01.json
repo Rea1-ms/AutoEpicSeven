@@ -1,0 +1,30 @@
+{
+  "sample_id": "fixture_0105",
+  "batch_id": "batch_03",
+  "proposed_name": "dimensional_exploration_comet_temple_center_area_retreat_from_teeth_story_01.png",
+  "final_assigned_name": "dimensional_exploration_comet_temple_center_area_retreat_from_teeth_story_01.png",
+  "variant_adjusted": false,
+  "description_zh": "彗星神殿中心区域的剧情画面，文字描述探查队从锋利的牙齿前撤离。",
+  "visible_facts": [
+    "顶部标题显示“彗星神殿：中心区域”。",
+    "画面中央为黑暗背景和红黑色尖牙状大型图像。",
+    "中央文字描述从锋利牙齿前撤离、四周逐渐恢复原貌并加快脚步。",
+    "底部中央显示向下的小箭头提示。",
+    "左侧可见英雄数量为6、战利品数量为5。"
+  ],
+  "uncertain": [
+    "中央尖牙状图像对应的具体敌人或事件名称无法仅凭此帧确认。",
+    "顶部资源图标的具体含义未作推断。"
+  ],
+  "confidence": 0.96,
+  "source_image_sha256": "4c63e827ecec453f4542e7e9fff2fe9fc32a0e9c5b81e98b6cd7abd1cd18dd3e",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\events\\sample-20261004-132658-fb9c8b99-after-01-event.png"
+  ],
+  "current_draft_path": "batches/batch_03/workers/fixture_0105/revision_03.json",
+  "current_draft_sha256": "347d6b06da6d454f2e77efbbfa82fbf936434ab492de4bcea936bbbf93c0fc5a",
+  "review_path": "batches/batch_03/reviews/review_remed_0105.json",
+  "review_sha256": "ddd8e43249524f202eafaf52bb5b0187f7d8ad1d9b60260bb99ec678f2aed376",
+  "observation_path": "batches/batch_03/reviews/observation_remed_0105.json",
+  "observation_sha256": "49ccd75a65f55dc1ccc27599c7d385857829a08376d644af2fe05291c48f9afc"
+}

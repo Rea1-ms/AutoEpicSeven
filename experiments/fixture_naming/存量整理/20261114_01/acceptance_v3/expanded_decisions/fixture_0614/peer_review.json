@@ -1,0 +1,10 @@
+{
+  "sample_id": "fixture_0614",
+  "source_image_sha256": "36b53d21b5a293793e3e3ae059d116d697f4692e92956b45378a6a824c30de58",
+  "reviewed_proposal_sha256": "1ebaa65d5e8167bce3aadd24c7ed8bee2d7100a244d801466f4c13787dee5d49",
+  "observation_sha256": "7c04fbea2524ceed6ac918e5fb3da7d4786991253b988fc0829514f823df0eb9",
+  "observation_path": "acceptance_v3/expanded_decisions/fixture_0614/peer_observation.json",
+  "reviewer_session": "01a25a49-b474-7383-8250-6f14b94e0584",
+  "decision": "accept",
+  "evidence": "“圣域”和“史诗通行券”图标左上角各有一个橙色圆点。“光辉里程碑”图标周围是金色星芒，未见同样的橙点。修订稿与原图相符。"
+}

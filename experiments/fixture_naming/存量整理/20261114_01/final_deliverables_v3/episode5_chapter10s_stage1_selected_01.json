@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0440",
+  "batch_id": "batch_09",
+  "proposed_name": "episode5_chapter10s_stage1_selected_01.png",
+  "final_assigned_name": "episode5_chapter10s_stage1_selected_01.png",
+  "variant_adjusted": false,
+  "description_zh": "Episode 5（第五部）第10S章“连接”的关卡页面，选中第1关“消失”，右侧显示故事和可获得的奖励，底部显示准备战斗按钮。",
+  "visible_facts": [
+    "顶部显示 Episode 5，章节栏显示第10S章 连接",
+    "左侧第1关消失高亮，前四个关卡图标旁均有绿色勾选标记",
+    "右侧显示故事文字和三个奖励图标，其中一个图标旁显示 120,000 和绿色勾选标记",
+    "底部显示 18/18、三个带绿色勾选标记的奖励图标和准备战斗按钮"
+  ],
+  "uncertain": [
+    "奖励图标对应的具体物品名称未全部显示",
+    "绿色勾选标记的具体含义未在画面中说明"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "a4d614d0366694c6a81e2c9563074c543f9e691942194aff251f52ed999b5341",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode_materials\\MuMu-20261028-161748-124.png"
+  ],
+  "current_draft_path": "batches/batch_09/workers/fixture_0440/proposal.json",
+  "current_draft_sha256": "2fcc42a60e6b5893a865135924302f01d44c082dd16ab91b30ec1ccb756b871c",
+  "review_path": "batches/batch_09/reviews/review_ring_0440_by_0420.json",
+  "review_sha256": "4a1c14e149b87115d2b321902e2c8a43722891608e2314b45f1b15b3d9ffee6a",
+  "observation_path": "batches/batch_09/reviews/observation_ring_0440_by_0420.json",
+  "observation_sha256": "20761b8a163da0f24a67adecc7fb4798555c86a0079480300f2a9ed437f37300"
+}

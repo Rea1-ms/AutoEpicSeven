@@ -1,0 +1,36 @@
+{
+  "sample_id": "fixture_0462",
+  "batch_id": "batch_10",
+  "proposed_name": "guild_resource_aid_support_available_request_disabled_01.png",
+  "final_assigned_name": "guild_resource_aid_support_available_request_disabled_01.png",
+  "variant_adjusted": false,
+  "description_zh": "骑士团活动弹窗中当前选中“资源支援”页签，顶部显示“今日支援上限 120/200”且右上角“+ 请求支援”按钮呈置灰状态；列表区域可见 4 条资源支援记录，第 1 条为“英雄升级材料 下级精灵之花”（进度 4/4、持有：8,473、按钮“本人”置灰），第 2、3 条均为“英雄升等材料 初始企鹅”（进度分别为 0/8 和 4/8、持有：701、绿色按钮“支援2个”），第 4 条为“符文 生命符文”（进度 12/20、持有：23、绿色按钮“支援4个”），底部显示“× 点击关闭”。",
+  "visible_facts": [
+    "左侧栏标题为“骑士团活动”，包含“资源支援”（当前蓝色高亮选中）、“团员商店”、“每周任务”三个页签",
+    "主面板左上角标题为“资源支援”，顶部显示徽章图标与“今日支援上限 120/200”",
+    "主面板右上角“+ 请求支援”按钮呈暗色置灰状态",
+    "第 1 条记录：图标与文字为“英雄升级材料 下级精灵之花”，进度条满格显示“4/4”，右侧显示“持有：8,473”及暗色置灰的“本人”按钮",
+    "第 2 条记录：图标与文字为“英雄升等材料 初始企鹅”，进度条为空显示“0/8”，右侧显示“持有：701”及绿色“支援2个”按钮",
+    "第 3 条记录：图标与文字为“英雄升等材料 初始企鹅”，进度条半满显示“4/8”，右侧显示“持有：701”及绿色“支援2个”按钮",
+    "第 4 条记录：图标与文字为“符文 生命符文”，进度条部分填充显示“12/20”，右侧显示“持有：23”及绿色“支援4个”按钮",
+    "弹窗底部居中显示“× 点击关闭”提示",
+    "每条记录头像右侧至操作按钮左侧区域被一块黑色竖向矩形遮挡，画面左下角亦有一块黑色矩形遮挡"
+  ],
+  "uncertain": [
+    "4 条支援记录中头像与右侧操作按钮之间的大面积黑色矩形遮挡区域内容（可能为团员昵称或相关信息）无法识别",
+    "画面左下角黑色矩形遮挡区域下的内容无法识别",
+    "列表下方是否还有更多未显示的支援条目无法从单帧确认",
+    "右上角“+ 请求支援”按钮呈置灰状态的具体原因无法从单帧确认"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "a79611685d806226c17df21122fcfb0bef90a830c4a1b47a862ae77149e0f670",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\knights\\donate\\MuMu-20261018-184105-118.png"
+  ],
+  "current_draft_path": "batches/batch_10/workers/fixture_0462/proposal.json",
+  "current_draft_sha256": "256371bd8b994302916c44a1a3892c4b9a1a877fc812e71a884abda41fec364c",
+  "review_path": "batches/batch_10/reviews/review_ring_0462_by_0461.json",
+  "review_sha256": "a9ad25be707a83d9913ef948f5709fe531166ed4e6957319c7574f33f32c41fc",
+  "observation_path": "batches/batch_10/reviews/observation_ring_0462_by_0461.json",
+  "observation_sha256": "3334edd29cd04feb63e566b837a875c7f3eef2ff054c48a0f240b0b268d24763"
+}

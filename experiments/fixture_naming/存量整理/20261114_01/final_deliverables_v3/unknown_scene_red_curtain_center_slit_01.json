@@ -1,0 +1,27 @@
+{
+  "sample_id": "fixture_0380",
+  "batch_id": "batch_08",
+  "proposed_name": "unknown_scene_red_curtain_center_slit_01.png",
+  "final_assigned_name": "unknown_scene_red_curtain_center_slit_01.png",
+  "variant_adjusted": false,
+  "description_zh": "深色背景中央有带金色装饰的红色幕布，幕布中间有一道窄缝。",
+  "visible_facts": [
+    "画面中央为带金色装饰的红色幕布，中间有一道深色窄缝。",
+    "背景为深蓝至黑色，右上方可见两个灰色图标及竖线。"
+  ],
+  "uncertain": [
+    "所属业务及页面未知。",
+    "幕布前后的画面变化与右上图标的具体作用无法从单帧确认。"
+  ],
+  "confidence": 0.9,
+  "source_image_sha256": "d44d30de80a9edda354fb3a37225e8699a29477c0ec4f2fa35c3663fc079e63c",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\story_push\\20261029-story-intro-before.png"
+  ],
+  "current_draft_path": "batches/batch_08/workers/fixture_0380/proposal.json",
+  "current_draft_sha256": "e014fef8fa60ca1a5333cf7d439bc46af9d5b946fbe546ab05aca2b4290543d3",
+  "review_path": "batches/batch_08/reviews/fixture_0380_by_author_0379_review.json",
+  "review_sha256": "0b1d3a4950ff83f3e5ed1fcaf32a906c71dd477fe73f6f1907c01a90b74cda90",
+  "observation_path": "batches/batch_08/reviews/fixture_0380_by_author_0379_observation.json",
+  "observation_sha256": "b74af846d3f5a337a5c1d1e99f4cbcd34ef173fda12bed34b324db4513b77f89"
+}

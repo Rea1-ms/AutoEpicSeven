@@ -1,0 +1,8 @@
+{
+  "sample_id": "fixture_0167",
+  "reviewer_agent": "/root/review_evidence/batch_check_c",
+  "source_image_sha256": "bec9dae43705aae53ea0ec27efa91a8a403d779e3c5cb8dd80ecb792eec51dbf",
+  "observation": "0167 相同标题；左侧双剑节点发蓝光，亮点分成三路连接右邻一列的问号、双剑、营火，三节点上方各有白色倒三角，左下圆标2、英雄3；无法确定下一步点哪个。",
+  "recorded_at_utc": "2026-12-07T08:09:36.866Z",
+  "recorder": "/root/review_evidence"
+}

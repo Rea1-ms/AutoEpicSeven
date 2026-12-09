@@ -1,0 +1,32 @@
+{
+  "sample_id": "fixture_0520",
+  "batch_id": "batch_11",
+  "proposed_name": "penguin_nest_growth_complete_popup_01.png",
+  "final_assigned_name": "penguin_nest_growth_complete_popup_01.png",
+  "variant_adjusted": false,
+  "description_zh": "企鹅巢穴成长完成结果弹窗，标题显示“企鹅成长完成！”，提示“企鹅巢穴中的成长完成，已获得企鹅。”，中央展示3种企鹅图标（左、中下方分别标有数量37和12，右侧未标数字），底部显示“点击关闭”提示及向下箭头。",
+  "visible_facts": [
+    "画面主体为居中显示的深蓝色全宽结果弹窗，顶部白色大字标题为“企鹅成长完成！”",
+    "标题下方分隔线处显示文案“企鹅巢穴中的成长完成，已获得企鹅。”",
+    "弹窗中央横向展示3枚圆形企鹅图标：左侧图标下方显示数字“37”，中间图标下方显示数字“12”，右侧图标下方无数字显示",
+    "底部装饰分隔线下方居中显示“点击关闭”文字及向下箭头图标",
+    "背景为被压暗的界面，隐约可见“成长祭坛”字样与底部暗色“× 点击关闭”，左下角有一小块黑色矩形遮挡"
+  ],
+  "uncertain": [
+    "最右侧企鹅图标下方未显示数字，无法从单帧画面直接确认其具体获得数量",
+    "3枚企鹅图标对应的具体名称与星级未在当前弹窗中以文字标明",
+    "被深色蒙层压暗的背景页面内容（包括顶栏数值与底层卡片详情）模糊不可辨认",
+    "画面左下角存在纯黑色矩形遮挡区域，被遮挡内容不可见"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "c43c90fb528881139226f6f3b97ed580c70e04dbfb61edc2d62e6c66ee813459",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\sanctuary\\buy_penguins\\MuMu-20261001-144433-233.png"
+  ],
+  "current_draft_path": "batches/batch_11/workers/fixture_0520/proposal.json",
+  "current_draft_sha256": "dee54cee8279a943294aee128cf5c534037cf3565792edb6224ea71b45e16a52",
+  "review_path": "batches/batch_11/reviews/review_ring_0520_resume.json",
+  "review_sha256": "bd0a14b0b2d77477b4df8821991c48b2f7f6453604792b101b667251515b91a4",
+  "observation_path": "batches/batch_11/reviews/observation_ring_0520_resume.json",
+  "observation_sha256": "d578460661a3156038a20f8bacc53fe5aec5f30c5cf7112244510a2286d17e42"
+}

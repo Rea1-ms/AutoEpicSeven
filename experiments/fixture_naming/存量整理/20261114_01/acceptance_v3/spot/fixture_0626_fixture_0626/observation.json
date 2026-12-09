@@ -1,0 +1,13 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a50-8b61-7b92-a96a-acee4d294d7a",
+  "images": {
+    "fixture_0626": "a6fd295e5296713558df582ee324084416f2221fd0b05137035e30be9ba9dbac"
+  },
+  "rows": [
+    {
+      "id": "fixture_0626",
+      "observation": "战斗结束后的街道场景，四名角色站在画面左侧，右侧未见敌人。左上宝箱图标旁显示2，交叉双剑旁显示1/1，右上显示2倍速。底部可选“离开”“大厅”或“重新进行”，“重新进行”左侧显示30/330。"
+    }
+  ]
+}

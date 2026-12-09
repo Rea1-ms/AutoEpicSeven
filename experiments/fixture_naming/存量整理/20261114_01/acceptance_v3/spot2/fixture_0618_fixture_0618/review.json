@@ -1,0 +1,19 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a54-22d7-7552-9c02-2301257d2eca",
+  "bindings": {
+    "fixture_0618": {
+      "image": "20512cace062c0a49ef1b645925e7219326d677f6e03d6494bcf4f9f13574187",
+      "draft": "b16860948813d89f2e62ebe7768c26ff53c4c62369ce5a2f78683101235676ae"
+    }
+  },
+  "observation_sha256": "b68845269f685f407a9b75ff7dc1650f8eac370578ff7c6b13ef926973579f65",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0618",
+      "verdict": "pass",
+      "evidence": "原图显示等级11，绿色“净化”按钮标有170/10，“保管”和“获得奖励”均呈暗色。保管箱内5项均标有S，首项标有30，中间3件装备均标有88。“净化次数”旁为绿色对勾，“选择保管物品”旁为短横线，重置剩余9天。"
+    }
+  ]
+}

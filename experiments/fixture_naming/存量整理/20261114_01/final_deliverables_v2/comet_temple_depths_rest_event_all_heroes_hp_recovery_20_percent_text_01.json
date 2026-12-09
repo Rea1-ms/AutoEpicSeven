@@ -1,0 +1,30 @@
+{
+  "sample_id": "fixture_0049",
+  "batch_id": "batch_01",
+  "proposed_name": "comet_temple_depths_rest_event_all_heroes_hp_recovery_20_percent_text_01.png",
+  "final_assigned_name": "comet_temple_depths_rest_event_all_heroes_hp_recovery_20_percent_text_01.png",
+  "variant_adjusted": false,
+  "description_zh": "彗星神殿深层区域的休整事件结果文字页，上方显示所有英雄生命值恢复20%。",
+  "visible_facts": [
+    "左上标题为彗星神殿·深层区域。",
+    "背景为蓝色森林与废墟。",
+    "上方淡色文字为【所有英雄】生命值恢复20%。",
+    "正文描述跟随精灵气息、伤口逐渐愈合、探查队休整。",
+    "底部中央显示向下的小三角标记。"
+  ],
+  "uncertain": [
+    "各英雄恢复前后实际生命值未显示。",
+    "无法确认后续页面或继续操作的结果。"
+  ],
+  "confidence": 0.98,
+  "source_image_sha256": "717fe8c8eb9669207977ef225b858a2bd4017cd727bf3e007958a32596846309",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\events\\MuMu-20261001-133603-790.png"
+  ],
+  "current_draft_path": "batches/batch_01/workers/fixture_0049/revision_01.json",
+  "current_draft_sha256": "b7e2ef30c18e06b3bc98e5809bf73c9bbe511100ebf034222c25b0b5487e41e1",
+  "review_path": "batches/batch_01/reviews/review_remed_0049.json",
+  "review_sha256": "da0104d69f4fd76068666483ea8e60d9c2330aabe29ada4245023029f78b609d",
+  "observation_path": "batches/batch_01/reviews/observation_remed_0049.json",
+  "observation_sha256": "e7420f6a1bfd63e7d813ac51b90073d787e5f92e41dc95bab8f8dee71d30efc1"
+}

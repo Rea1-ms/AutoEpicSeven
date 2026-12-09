@@ -1,0 +1,8 @@
+{
+  "sample_id": "fixture_0177",
+  "reviewer_agent": "/root/review_evidence/spot_0177",
+  "recorder": "/root/review_evidence",
+  "recorded_at_utc": "2026-12-07T07:49:00.258Z",
+  "source_image_sha256": "95da5ad37b67bae12b44f69f3f88aa1cba9646ebf82c9a927f33dc00f2d7be2a",
+  "observation": "0177 第一阶段原图观察：左上标题“彗星神殿：中心区域”。暗色遗迹背景上，多列圆形节点以点线相连，可辨问号、交叉双剑、尖面具样图标。左侧火焰样圆标呈蓝白色，上方有向下三角，其余节点灰暗。左下圆形数字 5，旁有“战利品 4”“英雄 5”。右上可见 0、21、361、3/3、16/18。无法仅凭图确认节点的官方名称、可选/已完成状态、数字 5 的含义、之后操作。"
+}

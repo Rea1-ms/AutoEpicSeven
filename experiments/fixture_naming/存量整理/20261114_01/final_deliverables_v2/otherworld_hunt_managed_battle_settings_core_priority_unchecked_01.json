@@ -1,0 +1,35 @@
+{
+  "sample_id": "fixture_0452",
+  "batch_id": "batch_10",
+  "proposed_name": "otherworld_hunt_managed_battle_settings_core_priority_unchecked_01.png",
+  "final_assigned_name": "otherworld_hunt_managed_battle_settings_core_priority_unchecked_01.png",
+  "variant_adjusted": false,
+  "description_zh": "准备战斗界面上弹出的“托管战斗”窗口，当前位于“托管战斗设置”标签页，目标为讨伐异界-讨伐食人魔；“优先使用持有的光谱核心”未勾选，预计使用生命之叶为2/50（滑块在最左端），预计消耗0光谱核心与2生命之叶、完成约1次（约0小时2分钟），底部“开始”按钮为绿色。",
+  "visible_facts": [
+    "背景为暗化的“准备战斗”界面，左侧“讨伐6队”处于选中高亮状态",
+    "前景弹窗标题为“托管战斗”，弹窗下方显示“× 点击关闭”",
+    "弹窗右上角显示货币持有量：光谱核心图标旁为4，生命之叶图标旁为58",
+    "弹窗顶部两个标签中，左侧“托管战斗设置”为白底高亮状态，右侧“装备自动整理设置”为暗底状态",
+    "弹窗左侧显示首领头像及文字“讨伐异界”“讨伐食人魔”，下方“可获得的奖励”列出85级紫底问号、85级红底问号、蓝色晶体等图标",
+    "弹窗右侧“货币说明”显示“1次消耗货币”为光谱核心1、生命之叶2",
+    "复选框“优先使用持有的光谱核心”当前未勾选",
+    "“预计使用生命之叶”显示“2/50”，配有“最少”“-1”“+1”“最多”按钮，下方滑块圆点位于最左端",
+    "滑块下方预计栏显示光谱核心0、生命之叶2，并注明“预计完成：约1次 · 预计时长：约0小时2分钟”",
+    "弹窗底部显示绿色“开始”按钮"
+  ],
+  "uncertain": [
+    "“可获得的奖励”区域最右侧第四个奖励图标被部分截断，无法完整辨认",
+    "背景右下角提示框文字左侧被弹窗遮挡，仅可见“用行动力购买3次光谱核心”"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "1a4f0d6eb02c607a6ae2b1d50f91580b40bb48db6b930c83bfdbc79fe5ea1323",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\shared\\repeat_leif\\MuMu-20261004-224702-554.png"
+  ],
+  "current_draft_path": "batches/batch_10/workers/fixture_0452/proposal.json",
+  "current_draft_sha256": "b4ccd3f5b0e94a38349fa82c753e65395e1fc9a1de906b77a038cb1e0c60c8de",
+  "review_path": "batches/batch_10/reviews/review_ring_0452_by_0451.json",
+  "review_sha256": "c8ec2db3c5cc02ca8dbadc5f72b588da1850024cf01c49e9936ca686c769bf10",
+  "observation_path": "batches/batch_10/reviews/observation_ring_0452_by_0451.json",
+  "observation_sha256": "7cd473437368708fb99ad502570d0fde9e16f07f92841b2958b57558e5f72a48"
+}

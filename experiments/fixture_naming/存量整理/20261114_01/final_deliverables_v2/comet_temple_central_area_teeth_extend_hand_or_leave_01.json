@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0107",
+  "batch_id": "batch_03",
+  "proposed_name": "comet_temple_central_area_teeth_extend_hand_or_leave_01.png",
+  "final_assigned_name": "comet_temple_central_area_teeth_extend_hand_or_leave_01.png",
+  "variant_adjusted": false,
+  "description_zh": "彗星神殿中心区域出现锋利牙齿的剧情，画面提供伸出右手或远离两个选项。",
+  "visible_facts": [
+    "剧情文字中牙齿要求清白的人交出右手。",
+    "“伸出右手”选项写明消耗1个战利品、获得200个次元碎片。",
+    "另一选项为“远离锋利的牙齿”。",
+    "左侧显示英雄6、战利品5。"
+  ],
+  "uncertain": [
+    "选项执行后的实际结果。"
+  ],
+  "confidence": 0.98,
+  "source_image_sha256": "0e873d84e009bd05a9465baf07f16ce9abce6b0f854ac376b4665efca9c2cee8",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\events\\sample-20261004-132658-fb9c8b99-before.png"
+  ],
+  "current_draft_path": "batches/batch_03/workers/fixture_0107/proposal.json",
+  "current_draft_sha256": "8bd8894dc861d4ff055a7b107d9bf7f38b2be022126f657b5875997ada9631e7",
+  "review_path": "batches/batch_03/reviews/review_remed_0107.json",
+  "review_sha256": "cdfe596b948d569684f766d2741a80691d6ae1232d5f34f8cbfeccfb6351b70f",
+  "observation_path": "batches/batch_03/reviews/observation_remed_0107.json",
+  "observation_sha256": "8e6d928ef6a8f656c42dc56c8c6b3d475cdd5c5931f549d0d6b567716fd4f586"
+}

@@ -1,0 +1,27 @@
+{
+  "sample_id": "fixture_0620",
+  "batch_id": "batch_13",
+  "proposed_name": "item_masked_galaxy_bookmarks_icon_only_01.png",
+  "final_assigned_name": "item_masked_galaxy_bookmarks_icon_only_01.png",
+  "variant_adjusted": false,
+  "description_zh": "黑色遮罩中露出一枚深蓝圆盘状图标，带粉色圆环纹和浅色挂绳。对照编号0333，图标与标有“5张银河书签”的商品图标相同，可确认为银河书签。",
+  "visible_facts": [
+    "画面绝大部分为黑色，中部偏左上方有一小块深蓝色矩形图像。",
+    "图标主体是深蓝色圆盘，盘面有粉红色同心环和点状纹理，浅色挂绳向右弯曲。",
+    "画面没有可见文字、数量角标、价格或按钮。"
+  ],
+  "uncertain": [
+    "仅凭本图不能确定所属页面，也不能确定数量、价格及能否购买。"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "1f91bb68eb6e8674c4bfb8ad0e1009d42d1800457e071e546d47a54ddf79a492",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\store\\inheritance-list-start-unused.png"
+  ],
+  "current_draft_path": "batches/batch_13/acceptance_v2/fixture_0620_revision_02.json",
+  "current_draft_sha256": "a5663c9a3aadfd7f78b7df6f7bd25bec5e2b838c299867cd1cffa6d4ef17b588",
+  "review_path": "batches/batch_13/acceptance_v2/peer_0620_review.json",
+  "review_sha256": "694b9e459f8d10d78490cd60c09b39d075bcd016b90a59b700ec63bf53d8ee21",
+  "observation_path": "batches/batch_13/acceptance_v2/peer_0620_observation.json",
+  "observation_sha256": "f14407f969aa175f4ca9c5863ae3c92a5a71866636c2f70168a342710d3e0a8b"
+}

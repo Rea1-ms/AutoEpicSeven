@@ -1,0 +1,19 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a50-6cf4-7753-a123-a31064e80eca",
+  "bindings": {
+    "fixture_0609": {
+      "image": "e6ab2121bbb6c6f975c6b91373b9b7c010ba778b9363f41c3e559a1d56649021",
+      "draft": "6a41bd25543e1d2205d7959696a704a518c330fc9acb211cdc8141a095130c9e"
+    }
+  },
+  "observation_sha256": "07a22f17de5b2679d95356f7d1eb58e6acdcf4f5ece35a0af192457b9c18f6cb",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0609",
+      "verdict": "pass",
+      "evidence": "右下双剑侧高亮，顶部紫色纹章旁为3/3，左上显示“团战结束 倒数0小时”。蜂刺、黑森、漩涡三座要塞从左到右分别为6/8、6/7、6/9。双方破坏分数及下方两行数值均与草稿一致。"
+    }
+  ]
+}

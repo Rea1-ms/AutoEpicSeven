@@ -1,0 +1,30 @@
+{
+  "sample_id": "fixture_0319",
+  "batch_id": "batch_07",
+  "proposed_name": "epic_road_reward_tree_guidance_stones_zero_01.png",
+  "final_assigned_name": "epic_road_reward_tree_guidance_stones_zero_01.png",
+  "variant_adjusted": false,
+  "description_zh": "史诗之路活动奖励树页面，微光指引石显示为0。",
+  "visible_facts": [
+    "左侧选中史诗之路，主区域显示分支相连的奖励节点。",
+    "微光指引石数量显示为0，下方显示任务按钮。",
+    "起始节点显示0，后续节点显示20、30、40和200等数值。",
+    "右上角显示活动日期2026/10/29至2026/12/18。"
+  ],
+  "uncertain": [
+    "无法仅凭画面确认节点领取状态、解锁条件或之前是否发生操作。",
+    "无法确认奖励节点数值的具体含义及实际可操作性。"
+  ],
+  "confidence": 0.92,
+  "source_image_sha256": "59e042eb1c9134319d97d2656c9012085aa35eaeca2823755fd7910a9669b3cc",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\october_2026_10_29\\MuMu-20261029-203759-503.png",
+    "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\october_events_20261029\\203759-503.png"
+  ],
+  "current_draft_path": "batches/batch_07/workers/fixture_0319/proposal.json",
+  "current_draft_sha256": "130d98d30b94e8222d9601407a31b189ea404cced4b2284d91cbc7e7e2c7ed37",
+  "review_path": "batches/batch_07/reviews/fixture_0319_by_author_0318_review.json",
+  "review_sha256": "9eb4098f32679523317740431e1b06bc8ebdc8ff7ad14b314849d4005c8c84ea",
+  "observation_path": "batches/batch_07/reviews/fixture_0319_by_author_0318_observation.json",
+  "observation_sha256": "85da420058c5df28842cb103fa6108733e75e879b01d442392c7e8a475dfdd0e"
+}

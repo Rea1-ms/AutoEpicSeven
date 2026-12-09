@@ -1,0 +1,10 @@
+{
+  "sample_id": "fixture_0196",
+  "reviewer_agent": "/root",
+  "decision": "accept",
+  "reviewed_proposal_sha256": "8a9eb067f2f95173315423a6b51f6a6896216a16ed7b8054a017fd755129e229",
+  "source_image_sha256": "e5f552e48ef8299f51d41d4aa30093766bc7c70f559f6cffd4a2d827e6cd45c3",
+  "observation_sha256": "f1414a4f11e5099051cc60a7c04ab920c1b535cac76dd30bb17b4340bc9a2a33",
+  "reason": "战士招募券。左侧无选择的英雄，右侧三列卡片，只有部分有+15、+7或SP标记。顶部筛选白色、搜索黑色，1/4、10/22。底部4、战利品4、英雄3，招募英雄按钮暗紫色。",
+  "scope": "本次核对直接可见内容，批末重抽单独登记。"
+}

@@ -1,0 +1,33 @@
+{
+  "sample_id": "fixture_0502",
+  "batch_id": "batch_11",
+  "proposed_name": "login_title_screen_tap_to_start_01.png",
+  "final_assigned_name": "login_title_screen_tap_to_start_01.png",
+  "variant_adjusted": false,
+  "description_zh": "简体中文版《第七史诗》登录标题界面，画面中央显示“第七史诗”标志及“轻触画面开始”提示，右上角可见“修复资源”按钮，右下角显示标注“亚洲”的圆形图标按钮和右侧钥匙样式图标按钮，底部居中显示版权文字，左下角存在黑色矩形遮挡，无弹窗或加载进度条。",
+  "visible_facts": [
+    "画面中央显示简体中文游戏标题标志“第七史诗”（带数字“7”造型）",
+    "标题下方居中显示白色文字提示“轻触画面开始”",
+    "右上角显示半透明深色圆角按钮，文字为“修复资源”",
+    "右下角显示两个半透明圆形图标按钮：左侧为双向循环箭头图标，下方文字为“亚洲”；右侧为带钥匙样式的图标，无文字标签",
+    "画面底部居中显示版权文字“© Smilegate. All Rights Reserved.”",
+    "画面左下角有一块纯黑色矩形遮挡区域",
+    "背景为五名兔耳造型角色与华丽大厅吊灯的主视觉插画，画面上无弹窗、登录表单或资源下载进度条"
+  ],
+  "uncertain": [
+    "左下角纯黑色矩形遮挡区域内的原始文字或信息（如版本号、账号标识等）不可见",
+    "右下角最右侧无文字标签的钥匙样式圆形图标按钮的具体功能名称无法仅从单帧确认",
+    "当前账号登录状态以及轻触画面后是否直接进入游戏大厅或触发更新无法仅从单帧确认"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "1f8b1388ca9f572feaa4d73b35b604b79ce78b668e9cca7f637680a7d1fbf976",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\login_update\\global_cn\\login-start-event-20261105.png"
+  ],
+  "current_draft_path": "batches/batch_11/workers/fixture_0502/proposal.json",
+  "current_draft_sha256": "55784b2d7b5335f2ff54885107985fabe704181f5e2e3450a1131073a54b4710",
+  "review_path": "batches/batch_11/reviews/review_ring_0502_by_0501.json",
+  "review_sha256": "1096aa065410ee5349753b63d357c0e8a62e8a05fb4d85852682738b03757b8e",
+  "observation_path": "batches/batch_11/reviews/observation_ring_0502_by_0501.json",
+  "observation_sha256": "5454d867b70fdf5930ebcab366bda1c66c265f954597b8e8cdfe373907c8bc31"
+}

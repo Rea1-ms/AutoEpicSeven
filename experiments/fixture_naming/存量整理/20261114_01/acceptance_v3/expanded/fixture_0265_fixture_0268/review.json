@@ -1,0 +1,45 @@
+{
+  "model": "gpt-6.2-astra",
+  "reviewer_session": "01a25a40-3d2e-7f62-a33f-51cdd805e63f",
+  "bindings": {
+    "fixture_0265": {
+      "image": "f1304f0fa143bf7ae0888250febee599008a5b97e2ed8961c3c64820a250ca30",
+      "draft": "16183871341f088649217b2f1e9e4538258011fdb227ea5c569fde4df2644346"
+    },
+    "fixture_0266": {
+      "image": "1febe3173e98937cf41cde40dc4f65bfcd38d4e057eed0848ab0fd7fd9320261",
+      "draft": "9df96660d31d34f5dd97b849dd0ab030fde8d26117b1476f22f498f465a9bc08"
+    },
+    "fixture_0267": {
+      "image": "db1301dabf899164e7e66ae6a6bd2996fdbc4b0073afeb9e4b2030bcfe88d3cb",
+      "draft": "8cab1071afc58d79c0943d4aad37b2556ea8772c980b57367b5536193391f153"
+    },
+    "fixture_0268": {
+      "image": "a98d291517fe616f89b9d02d2a5ec8510ebc9d69d685fd92312d812c3705240b",
+      "draft": "7ec3fee1f6ab0b13e4af97f37b45eaef8a8d102d571835a85bf93fac4933c273"
+    }
+  },
+  "observation_sha256": "c1ea48d1f9f60e2d5a350f55e2b6f8efa983dda885fbc04d6f6970a105552491",
+  "rows": [
+    {
+      "id": "fixture_0265",
+      "verdict": "pass",
+      "evidence": "每日行动力进度200/200，右侧显示“领取”及橙点；其余进度320/400、4/6、4/8、4/10与草稿一致。"
+    },
+    {
+      "id": "fixture_0266",
+      "verdict": "pass",
+      "evidence": "弹窗显示“获得事件手册奖励！”及“已解决事件并获得成就奖励。”，中央为蓝色手持镜样式图标，底部提示点击关闭。"
+    },
+    {
+      "id": "fixture_0267",
+      "verdict": "pass",
+      "evidence": "左侧成就进度2/18，右侧五项进度依次为320/400、4/6、4/8、4/10、0/1，均显示“进行中”。"
+    },
+    {
+      "id": "fixture_0268",
+      "verdict": "pass",
+      "evidence": "标题为“名助手艾莲西雅的事件手册”。第3章两项进度为0/10、0/1，下方三项进度为200/200、2/2、4/4，均置灰并带对勾，当前视野无“领取”按钮。"
+    }
+  ]
+}

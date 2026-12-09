@@ -1,0 +1,30 @@
+{
+  "sample_id": "fixture_0409",
+  "batch_id": "batch_09",
+  "proposed_name": "story_cutscene_black_screen_no_skip_01.png",
+  "final_assigned_name": "story_cutscene_black_screen_no_skip_01.png",
+  "variant_adjusted": false,
+  "description_zh": "剧情过场黑屏画面，中央仅显示白色文字“凯隆，凯隆，凯隆～！”，无角色立绘与底部对话框；右上角可见循环播放样式图标、带时钟角标的卷轴样式图标及一条灰色竖线分隔符，分隔符右侧为空白，未见跳过按钮。",
+  "visible_facts": [
+    "整个画面为纯黑色背景，未显示场景背景图、角色立绘或底部对话框",
+    "画面正中央显示白色文字“凯隆，凯隆，凯隆～！”",
+    "右上角从左到右依次可见一个圆形循环箭头内含播放三角形的灰色图标、一个带时钟角标的卷轴样式灰色图标，以及一条灰色竖线分隔符",
+    "灰色竖线分隔符右侧为纯黑空白区域，未显示跳过按钮或其他文字"
+  ],
+  "uncertain": [
+    "仅凭当前黑屏画面无法确认所属的具体剧情章节、关卡或活动来源",
+    "右上角竖线分隔符右侧未显示跳过按钮的具体原因（如不可跳过、尚未出现或处于隐藏状态）无法仅凭单帧确认",
+    "右上角两个灰色图标当前的交互状态或开启状态无法仅凭静态画面完全确认"
+  ],
+  "confidence": "medium",
+  "source_image_sha256": "8e2cd9db327459686bca890c4b08b1a1b819a492dd064f43cde0ab84cf746a99",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261019-201935-800.png"
+  ],
+  "current_draft_path": "batches/batch_09/workers/fixture_0409/revision_02.json",
+  "current_draft_sha256": "c9ff7285025801788a6d9a48024f8d20092c473752900531d4f9e78245a44469",
+  "review_path": "batches/batch_09/spot_checks/respot_check_0409_2619ec21.json",
+  "review_sha256": "2a4202f45c2a6964664223173edb84ee399813c813b829fed1dde2392ada3cfe",
+  "observation_path": "batches/batch_09/spot_checks/observation_respot_0409_2619ec21.json",
+  "observation_sha256": "24e8a21328bd8eb87d334c0e2017e6b0975b4676a3b91bd0a9e582f01a4468fa"
+}

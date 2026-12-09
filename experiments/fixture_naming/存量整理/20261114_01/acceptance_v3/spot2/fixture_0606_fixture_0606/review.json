@@ -1,0 +1,19 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a54-1cbb-7ee0-a127-f1f42bfb3ffd",
+  "bindings": {
+    "fixture_0606": {
+      "image": "363ba245f41c469fb1bae3e00d29748f69fea83f947c6941ed4b93eab83ce3f1",
+      "draft": "53a8d7cef0830c8cc646abf3528f08c6291f49b9bbee0cc47b90f7a4af4c33b0"
+    }
+  },
+  "observation_sha256": "3b3a77501d6f86aad3e46e4ebe29ccee3303a8dbcd83ed949e3ec7eb870746fe",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0606",
+      "verdict": "pass",
+      "evidence": "原图为无弹窗的大厅，中央可见黑红球体与星云插画。头像角标为+2，等级为20，资源依次为6/5、282/360、491。铃铛和信封角标分别为11和2，召唤标有“免费1次！”，均与草稿一致。"
+    }
+  ]
+}

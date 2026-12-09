@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0343",
+  "batch_id": "batch_07",
+  "proposed_name": "battle_bunny_detective_vs_dancer_skill_unusable_01.png",
+  "final_assigned_name": "battle_bunny_detective_vs_dancer_skill_unusable_01.png",
+  "variant_adjusted": false,
+  "description_zh": "战斗画面中，兔女郎名侦探莱梦面对兔女郎舞者伊莉娜芙，右下方一个技能显示无法使用。",
+  "visible_facts": [
+    "顶部显示兔女郎舞者伊莉娜芙，等级 60，绿色血条可见。",
+    "左下显示兔女郎名侦探莱梦，生命值为 18114/19512。",
+    "战斗画面左右各有一名角色，右下技能栏最右侧图标标有“无法使用”。",
+    "左上显示 1/1，右上显示 2 倍速图标。"
+  ],
+  "uncertain": [
+    "具体关卡、服务器和语言版本的来源未知。",
+    "技能无法使用的原因及此前战斗过程无法从单帧确定。"
+  ],
+  "confidence": "高",
+  "source_image_sha256": "0f47447d7548d1c606d5b6616ac5ca4464eb6cc5c0e29416fcf675843fe27fbd",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\story_push\\20261029-210300-938.png"
+  ],
+  "current_draft_path": "batches/batch_07/workers/fixture_0343/proposal.json",
+  "current_draft_sha256": "d8e3db27fe7375e5cff005e900ed5c9138f20d44e4b37878e84ac6f48668ff22",
+  "review_path": "batches/batch_07/reviews/fixture_0343_by_author_0342_review.json",
+  "review_sha256": "98d1825e6c6994792acfdc46bad84903593b2987b6a728866ad52703d3140c2d",
+  "observation_path": "batches/batch_07/reviews/fixture_0343_by_author_0342_observation.json",
+  "observation_sha256": "f3a36947ac7fb60fd5cdd93fc563f9a346ad9bacb70059d057171665d659b7ac"
+}

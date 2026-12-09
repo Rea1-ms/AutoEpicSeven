@@ -1,0 +1,32 @@
+{
+  "sample_id": "fixture_0304",
+  "batch_id": "batch_07",
+  "proposed_name": "event_with_meiling_task_list_energy_0_of_200_01.png",
+  "final_assigned_name": "event_with_meiling_task_list_energy_0_of_200_01.png",
+  "variant_adjusted": false,
+  "description_zh": "“与梅铃一起吧！”活动任务页，每日消耗行动力任务进度为 0/200，底部露出一项带勾选标记的竞技场任务。",
+  "visible_facts": [
+    "左侧选中“与梅铃一起吧！”活动。",
+    "每日消耗行动力任务进度为 0/200，注明购买光谱核心除外。",
+    "梅铃技能强化达到 +12、攻击力达到 3,500 的任务进度均为 0/1。",
+    "与梅铃在竞技场胜利 5 次的任务进度为 0/5。",
+    "上述四项任务右侧均显示“立即前往”。",
+    "底部部分露出“每日 畅玩竞技场 (5/5)”和勾选标记。",
+    "顶部倒计时显示剩余 13 天 17 小时 32 分。"
+  ],
+  "uncertain": [
+    "底部任务的完整内容及勾选标记的具体含义无法仅凭裁切画面确定。",
+    "无法仅凭截图确认按钮点击后的结果。"
+  ],
+  "confidence": 0.96,
+  "source_image_sha256": "ad4e9c6f3c1bd12aefc38ad62df68c1728e2ea0b2b64b3ea018f7bcdf020578f",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\meirin_reward\\meirin-reward-unavailable.png"
+  ],
+  "current_draft_path": "batches/batch_07/workers/fixture_0304/proposal_v2.json",
+  "current_draft_sha256": "202d56bb18fc0d3c2f6a097d3ce7ac5d363e1c4281cfe88304a492078f49a0bc",
+  "review_path": "batches/batch_07/reviews/fixture_0304_independent_review.json",
+  "review_sha256": "9e567d7eb1f875393b343734f20c9935ef16692612bd7357808e263285cf59f1",
+  "observation_path": "batches/batch_07/reviews/fixture_0304_independent_observation.json",
+  "observation_sha256": "090f27274578f273275a97e31bb73bdfbe193b443a07427308fba40caf6cdac6"
+}

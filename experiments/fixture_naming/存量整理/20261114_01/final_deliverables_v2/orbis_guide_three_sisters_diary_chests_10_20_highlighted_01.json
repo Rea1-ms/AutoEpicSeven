@@ -1,0 +1,31 @@
+{
+  "sample_id": "fixture_0254",
+  "batch_id": "batch_06",
+  "proposed_name": "orbis_guide_three_sisters_diary_chests_10_20_highlighted_01.png",
+  "final_assigned_name": "orbis_guide_three_sisters_diary_chests_10_20_highlighted_01.png",
+  "variant_adjusted": false,
+  "description_zh": "三姐妹日记的顶部圆徽显示25。10档和20档的宝箱高亮并带有橙点，其余档位的宝箱颜色较暗。完整显示的三项任务进度均为零，按钮写着“前往”。",
+  "visible_facts": [
+    "界面左侧标题为“欧勒毕斯指南”，“三姐妹日记”标签处于选中状态且带橙红圆点提示，下方显示“7小时”。",
+    "顶部左侧圆形徽章显示当前积分“25”，右侧绿色进度条延伸至20与30刻度之间。",
+    "顶部6个里程碑宝箱均完整可见：10和20刻度宝箱高亮且左上角带橙红圆点，30、50、80、100刻度宝箱呈暗色且无红点。",
+    "下方完整可见3条每日任务：“【每日】使用行动力Ⅰ（0 / 50，积分20）”、“【每日】使用光谱核心Ⅰ（0 / 1，积分20）”和“【每日】自我修炼Ⅰ/进行竞技场（0 / 5，积分30）”，右侧均显示“前往”按钮。",
+    "列表底部第4条任务“【每日】誓约召唤”仅部分露出，其进度条与具体积分数值被裁切。"
+  ],
+  "uncertain": [
+    "无法从单帧确认列表下方未显示区域及底部被裁切的第4条任务“【每日】誓约召唤”的进度。",
+    "无法从单帧确认各里程碑宝箱内的具体奖励内容。",
+    "画面中未见宝箱状态文字或领取按钮，仅凭高亮和橙点无法确定10档和20档宝箱的领取状态。"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "faf1897bc208a5262eb515ae884c08a6bedeabb1a079bb501c2c9b110d2ed5e5",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\cn\\mission_reward\\20261015-195330-291.png"
+  ],
+  "current_draft_path": "batches/batch_06/acceptance_v2/repair_0254_1209.json",
+  "current_draft_sha256": "7c4b22d65205d1d8ae89fc9d232f7e1be1f4ce0908ffe0d24369848e8a343af1",
+  "review_path": "batches/batch_06/acceptance_v2/direct_review_0254_1209.json",
+  "review_sha256": "184962020356cfb138b2da97036971bbe6073dc374804400d0942e92bad66b63",
+  "observation_path": "batches/batch_06/acceptance_v2/direct_observation_0254_1209.json",
+  "observation_sha256": "05fd172c5a9accfbb6a4a2ba3d645d6694bc92a04fd66cc9ffb920de78630bd2"
+}

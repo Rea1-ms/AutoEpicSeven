@@ -1,0 +1,8 @@
+{
+  "sample_id": "fixture_0158",
+  "reviewer_agent": "/root/review_evidence/batch_check_b",
+  "source_image_sha256": "f00a5409bac0885c50ebee45b38052eaaa80cd5491b4a48741f384192d1f57b1",
+  "observation": "0158｜彗星神殿·中心区域，洞内橙色火光，叙述“微弱的火光没有熄灭，只是缓缓摇曳着”。底部三选项“在火光旁稍作休息”（所有英雄生命值恢复15%）、“调查火光的源头”（1名随机英雄生命值降低40%，获得2个次元骰子）、“将手伸入火光之中”（所有英雄消耗30%生命值，有50%的几率获得1个战利品）。英雄4、战利品4。未见选中哪项。",
+  "recorded_at_utc": "2026-12-07T08:09:36.832Z",
+  "recorder": "/root/review_evidence"
+}

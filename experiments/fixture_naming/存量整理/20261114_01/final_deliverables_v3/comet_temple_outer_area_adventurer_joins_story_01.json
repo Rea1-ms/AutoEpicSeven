@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0150",
+  "batch_id": "batch_03",
+  "proposed_name": "comet_temple_outer_area_adventurer_joins_story_01.png",
+  "final_assigned_name": "comet_temple_outer_area_adventurer_joins_story_01.png",
+  "variant_adjusted": false,
+  "description_zh": "彗星神殿外围区域显示探查队发现冒险家并与其同行的剧情文字。",
+  "visible_facts": [
+    "标题显示“彗星神殿：外围区域”。",
+    "画面是有光线照入的古老回廊。",
+    "剧情文字描述探查队发现躲藏的冒险家，清理残骸后冒险家决定同行，探查队离开回廊。",
+    "左侧显示英雄4，战利品为横线。"
+  ],
+  "uncertain": [
+    "冒险家的具体身份。",
+    "后续画面及操作。"
+  ],
+  "confidence": 0.95,
+  "source_image_sha256": "3a8ab251c89f2a195d8303e3cab54004b76955ee455055ae6e8035f6e232b3c6",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\events\\sample-20261005-171810-ce73998a-after-04-event.png"
+  ],
+  "current_draft_path": "batches/batch_03/workers/fixture_0150/proposal.json",
+  "current_draft_sha256": "e4f51eaea0aa179434040a2756c7f03c62c46f99bad623107fd1822d8af4c6c6",
+  "review_path": "batches/batch_03/reviews/review_root_author_0149_fixture_0150.json",
+  "review_sha256": "afd069486b14c5dbec1f6b0cbd4a74fdb8120322ef6024ee1e7133c42b0a2512",
+  "observation_path": "batches/batch_03/reviews/observation_root_author_0149_fixture_0150.json",
+  "observation_sha256": "f7e423a922e66eb046d9abac54ff664ed38abd3d0f440bc468ef1a68d71bd170"
+}

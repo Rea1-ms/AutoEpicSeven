@@ -1,0 +1,8 @@
+{
+  "sample_id": "fixture_0156",
+  "reviewer_agent": "/root/review_evidence/repairs_independent",
+  "source_image_sha256": "d19d2b8b15f31f2f50b1e592290c90a976b5a7c86ee163d30cd265c4691efcea",
+  "observation": "0156｜「彗星神殿：中心区域」暗色遮罩上写「【所有英雄】生命值降低30%」，下方可见火光叙述和「点击关闭」；无法确认先前选项或触发行为。",
+  "recorded_at_utc": "2026-12-07T08:14:19.689Z",
+  "recorder": "/root/review_evidence"
+}

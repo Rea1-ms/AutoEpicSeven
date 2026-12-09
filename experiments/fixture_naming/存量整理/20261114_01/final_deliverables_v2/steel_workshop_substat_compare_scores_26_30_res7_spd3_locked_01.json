@@ -1,0 +1,30 @@
+{
+  "sample_id": "fixture_0252",
+  "batch_id": "batch_06",
+  "proposed_name": "steel_workshop_substat_compare_scores_26_30_res7_spd3_locked_01.png",
+  "final_assigned_name": "steel_workshop_substat_compare_scores_26_30_res7_spd3_locked_01.png",
+  "variant_adjusted": false,
+  "description_zh": "钢铁工坊“选择副能力值”步骤的副能力值对比界面，左右两栏装备分数分别为26和30，右栏效果抗性7%与速度3均显示灰色闭锁图标及灰底行，另含暴击率3%与生命值8%，底部提供保留、替换及变更副能力值按钮。",
+  "visible_facts": [
+    "页面左上角标题显示“钢铁工坊”，右侧步骤标签显示“选择副能力值”及“持有点数 90,143”。",
+    "左右两栏主属性均为效果命中12%，装备分数分别为26和30。",
+    "左栏4条副能力值（效果抗性7%、攻击力39、暴击率3%、速度3）左侧均显示白色开锁图标。",
+    "右栏效果抗性7%和速度3均为灰底行且左侧显示灰色闭锁图标；暴击率3%旁为白色循环箭头图标，生命值8%旁为黄色循环箭头图标。",
+    "底部显示“保留”“替换”按钮及“20 | 变更副能力值”按钮，右下角显示“确定制作装备”按钮。"
+  ],
+  "uncertain": [
+    "无法仅凭单帧图像确认灰色闭锁图标与灰底行的具体交互规则。",
+    "无法仅凭单帧图像确定右侧副能力值是否已最终替换应用。"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "1b58aad6133e26ed5448059bd8cd0881873b5f98787bac42454d7568528171a7",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\equipment_reroll\\unlocked.png"
+  ],
+  "current_draft_path": "batches/batch_06/workers/fixture_0252/revision_03.json",
+  "current_draft_sha256": "eed572e0a6f6ee85eb60bd9c33787c7b7b0e8139a74c1da49eeb24937b081b46",
+  "review_path": "batches/batch_06/reviews/revision_review_remed_0252.json",
+  "review_sha256": "e75e927b362c69f820de0470846aa2a47608d10f5f3ff16eb6b49010310fdcba",
+  "observation_path": "batches/batch_06/reviews/observation_remed_0252.json",
+  "observation_sha256": "cc49eedd2323980cb7c602a58836914e21367a010ee2b0f67f05d5f0435071a4"
+}

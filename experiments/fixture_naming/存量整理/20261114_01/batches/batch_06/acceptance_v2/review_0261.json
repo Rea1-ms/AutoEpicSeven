@@ -1,0 +1,13 @@
+{
+  "sample_id": "fixture_0261",
+  "reviewer": "/root/early/spot0261",
+  "image_sha256": "9169953df01e05d39c9b8881edad9930bd8cc3c2a72532920acbc2565127881c",
+  "draft_sha256": "fe2281e1749ebe8b6f494ca3f9081c1c4f25ed1a592d23681eea4e9a4208ac30",
+  "observation_sha256": "269adc1db58ee60b7bc2b1e558b325bc776c9d713705d4a2e13ed8989ddd9864",
+  "decision": "accept",
+  "evidence": [
+    "原图左侧活动导航中，「8周年庆典」下的「INFINITY∞」一行呈橙色高亮，与拟名及描述相符。",
+    "文字、顺序及右侧黑色区域均与观察相符；「8周年庆典」的数字可直接辨读。截图不展示活动进度或领取信息，文稿也未声称已领取或确认加载故障。"
+  ],
+  "issues": []
+}

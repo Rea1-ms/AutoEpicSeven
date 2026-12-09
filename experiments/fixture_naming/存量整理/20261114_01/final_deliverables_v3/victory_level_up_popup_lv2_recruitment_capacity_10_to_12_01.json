@@ -1,0 +1,31 @@
+{
+  "sample_id": "fixture_0206",
+  "batch_id": "batch_05",
+  "proposed_name": "victory_level_up_popup_lv2_recruitment_capacity_10_to_12_01.png",
+  "final_assigned_name": "victory_level_up_popup_lv2_recruitment_capacity_10_to_12_01.png",
+  "variant_adjusted": false,
+  "description_zh": "VICTORY 胜利结算背景上的全屏暗化“升级”弹窗，显示升级至 2、招募额度提升 10 > 12，底部有“点击关闭”提示，背景底部可见暗化按钮“继续探查”。",
+  "visible_facts": [
+    "当前为全屏暗化遮罩形态的“升级”弹窗，覆盖在结算界面之上。",
+    "画面中央圆环图标内显示“升级”字样与大号数字“2”。",
+    "弹窗中下方显示图标及文案“招募额度提升”与数值变化“10 > 12”。",
+    "弹窗底部水平分隔线下方显示“点击关闭”文案及向下箭头图标。",
+    "暗化背景顶部可见“VICTORY”字样，左上可见“3/3”与“2”，右上可见“+150”。",
+    "暗化背景底部（位于“点击关闭”后方）可见暗化按钮“继续探查”。"
+  ],
+  "uncertain": [
+    "具体所属玩法/活动名称（画面未直接标注，仅背景底部可见“继续探查”按钮）。",
+    "“升级”至 2 对应的具体对象名称。"
+  ],
+  "confidence": "medium",
+  "source_image_sha256": "511d5258d3369cb2f3baf44e2df3ab88fcb1fb969809171df84780b2f4e95151",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\rewards\\MuMu-20260922-081507-280.png"
+  ],
+  "current_draft_path": "batches/batch_05/workers/fixture_0206/revision_03.json",
+  "current_draft_sha256": "ac0bf51ffdf0bc36a0c0f3d31da57cc561856159a229d584ac999c9a309bfcec",
+  "review_path": "batches/batch_05/reviews/revision_review_remed_0206.json",
+  "review_sha256": "a15bec11f971f9c3464ad6f7ba86c9eac0a1b10dd3d431d9ae35d3c036544c32",
+  "observation_path": "batches/batch_05/reviews/observation_remed_0206.json",
+  "observation_sha256": "0ff11788f603f7a13eae5eff7c6ac56c657e1fb199871a9f925eccea2803c25e"
+}

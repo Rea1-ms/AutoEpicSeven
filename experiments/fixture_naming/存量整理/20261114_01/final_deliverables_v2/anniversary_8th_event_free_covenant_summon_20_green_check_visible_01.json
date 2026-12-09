@@ -1,0 +1,31 @@
+{
+  "sample_id": "fixture_0303",
+  "batch_id": "batch_07",
+  "proposed_name": "anniversary_8th_event_free_covenant_summon_20_green_check_visible_01.png",
+  "final_assigned_name": "anniversary_8th_event_free_covenant_summon_20_green_check_visible_01.png",
+  "variant_adjusted": false,
+  "description_zh": "八周年活动页面显示免费圣约召唤加20次，图标上有绿色勾。",
+  "visible_facts": [
+    "页面显示“共发放 1,260 次圣约召唤！”",
+    "右侧显示“免费圣约召唤 +20 次”，图标上有绿色勾",
+    "下方“网页活动”按钮左侧的图标上有绿色勾",
+    "右上角显示剩余13天8小时32分",
+    "左侧活动列表有多个橙点，左下角部分画面被黑色遮挡"
+  ],
+  "uncertain": [
+    "绿色勾的具体含义及奖励领取状态",
+    "服务器、语言版本及截图采集时间",
+    "遮挡区域中的内容"
+  ],
+  "confidence": 0.95,
+  "source_image_sha256": "c9c0206210c04139cd578494329b1783cd105388a6e35f1f3bf2fedb858e73fe",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\meirin_reward\\meirin-reward-sidebar-visible.png"
+  ],
+  "current_draft_path": "batches/batch_07/workers/fixture_0303/revision_01.json",
+  "current_draft_sha256": "31cf2466400a28bbb0b0eee87fa60f3ee70e05b573032bad60e55db4c63bc8cb",
+  "review_path": "batches/batch_07/reviews/review_remed_0303.json",
+  "review_sha256": "897f7f728e190567d2c5f9986d3f524ae82f7b4d7df3848ef5be02fe85165faf",
+  "observation_path": "batches/batch_07/reviews/observation_remed_0303.json",
+  "observation_sha256": "b445e0f68440a54c7b6a7de8d2dacbb160235a919a6d7c7ac10ead64cb3c7cd4"
+}

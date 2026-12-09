@@ -1,0 +1,30 @@
+{
+  "sample_id": "fixture_0204",
+  "batch_id": "batch_05",
+  "proposed_name": "hero_revive_single_hero_selected_button_bright_01.png",
+  "final_assigned_name": "hero_revive_single_hero_selected_button_bright_01.png",
+  "variant_adjusted": false,
+  "description_zh": "复活英雄页面选中单个待复活英雄（转学生艾庭），左侧显示其属性详情，右下角“复活英雄”按钮文字呈亮色。",
+  "visible_facts": [
+    "左上角标题显示“复活英雄”。",
+    "中间偏左上（属性面板右侧）有一张带金色高亮边框的“需要复活”卡片。",
+    "左侧属性面板显示“转学生艾庭”、Lv. Max /60 及战斗力 172,859。",
+    "右下角“复活英雄”按钮文字呈亮色。",
+    "左下角显示战利品 10 与英雄 6。"
+  ],
+  "uncertain": [
+    "画面未显示所属玩法名称，无法仅凭单帧确认具体玩法归属。",
+    "无法仅凭单帧确认右下角“复活英雄”按钮实际能否操作或点击后的后续结果。"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "40b62e1fa57e2fb1d58bfa6e00201b183de0d02b61995e3d7dec0ec3ae32ffb7",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\rest\\MuMu-20260923-233117-847.png"
+  ],
+  "current_draft_path": "batches/batch_05/workers/fixture_0204/revision_05.json",
+  "current_draft_sha256": "8ca8bb39a990117d373898663d83d45ce4db02c998999592d7eaf08852d4c3cc",
+  "review_path": "batches/batch_05/reviews/revision_review_remed_0204.json",
+  "review_sha256": "73d8daf62dbcff4962ddf9f54b9a844d4b4ebd48d8facb25bc91853972f4164f",
+  "observation_path": "batches/batch_05/reviews/observation_remed_0204.json",
+  "observation_sha256": "47ad42cb32c78c93c5628f937f919aefe3b86aa9b1b7e96084ca38a2c61b3b0d"
+}

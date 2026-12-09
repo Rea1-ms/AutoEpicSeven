@@ -1,0 +1,13 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a4e-e502-7ce0-8ec5-7a2850ddc7e3",
+  "images": {
+    "fixture_0183": "181e7aeff418b445132971c341ab2ded9913b0bf5bebe20ed9013d0077cde4a6"
+  },
+  "rows": [
+    {
+      "id": "fixture_0183",
+      "observation": "「彗星神殿：中心区域」路线图。黄色点线从左下向右上串联三个问号节点，最上方的问号泛蓝光。右侧亮起的宝箱节点上方有白色倒三角，其余节点多为灰暗。右上依次显示3、52、378、4/4、18/19。左下圆标为4，战利品为5，英雄为6。"
+    }
+  ]
+}

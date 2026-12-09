@@ -1,0 +1,31 @@
+{
+  "sample_id": "fixture_0196",
+  "batch_id": "batch_04",
+  "proposed_name": "warrior_recruitment_ticket_no_hero_selected_01.png",
+  "final_assigned_name": "warrior_recruitment_ticket_no_hero_selected_01.png",
+  "variant_adjusted": false,
+  "description_zh": "“战士招募券”页面尚未选中英雄。左侧显示“无选择的英雄。”，右侧列出英雄卡片，右下角的“招募英雄”按钮呈暗色。",
+  "visible_facts": [
+    "左上角有返回箭头和标题“战士招募券”。顶部“筛选”为白底，“搜索”为深色底。",
+    "右上角图标旁分别显示1/4、10/22，最右侧为袋形图标。",
+    "左侧面板中央显示“无选择的英雄。”。",
+    "右侧可见三列五行英雄卡片，第三列的右边缘被截图裁切。卡片上可见头像、名称、图标、星级及右侧数字，部分另有绿色“SP”或橙色强化数值。",
+    "左下角圆环内为4，旁边是“战利品 4”和“英雄 3”。",
+    "右下角的“招募英雄”按钮呈暗色。"
+  ],
+  "uncertain": [
+    "单帧无法确认按钮的点击效果、当前筛选条件、列表滚动位置或是否还有其他英雄。",
+    "顶部两组数字和左下圆环数字的具体含义无法从本帧确定。"
+  ],
+  "confidence": "medium",
+  "source_image_sha256": "e5f552e48ef8299f51d41d4aa30093766bc7c70f559f6cffd4a2d827e6cd45c3",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\recruitment\\MuMu-20261003-112536-124.png"
+  ],
+  "current_draft_path": "batches/batch_04/renewed_acceptance_20261207_01/repair_fixture_0196.json",
+  "current_draft_sha256": "8a9eb067f2f95173315423a6b51f6a6896216a16ed7b8054a017fd755129e229",
+  "review_path": "batches/batch_04/renewed_acceptance_20261207_01/direct_review_0196_1209.json",
+  "review_sha256": "814a79f036edc1757795fea445a743a34a3b6b550ec649e1cdf1db1e20ccf4cf",
+  "observation_path": "batches/batch_04/renewed_acceptance_20261207_01/direct_observation_0196_1209.json",
+  "observation_sha256": "f1414a4f11e5099051cc60a7c04ab920c1b535cac76dd30bb17b4340bc9a2a33"
+}

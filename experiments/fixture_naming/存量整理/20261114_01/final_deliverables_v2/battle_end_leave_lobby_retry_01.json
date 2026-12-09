@@ -1,0 +1,33 @@
+{
+  "sample_id": "fixture_0626",
+  "batch_id": "batch_13",
+  "proposed_name": "battle_end_leave_lobby_retry_01.png",
+  "final_assigned_name": "battle_end_leave_lobby_retry_01.png",
+  "variant_adjusted": false,
+  "description_zh": "战斗结束后的战场界面：4名角色站立在沙漠石质庭院场景左侧，右侧无敌人且无血条与技能栏；左上角显示宝箱类图标及“2”、双剑图标及“1/1”，右上角依次显示问号、“x2”、“A”、聊天气泡和暂停图标；左下角显示“离开”（带左箭头）与“大厅”按钮，右下角显示带行动力类图标、“30/330”与“重新进行”文字的按钮。",
+  "visible_facts": [
+    "场景为沙漠风格石质建筑与庭院地面，画面中无敌人、无血条、无行动条及底部技能栏",
+    "画面左侧站立4名角色",
+    "左上角显示宝箱类图标及数字“2”，其右侧显示双剑图标及“1/1”",
+    "右上角从左到右依次显示圆形问号、“x2”、圆形箭头“A”、聊天气泡和双竖线暂停共5个白色图标",
+    "左下角显示两个深色圆角按钮，分别带有左箭头图标与文字“离开”，以及文字“大厅”",
+    "右下角显示一个深色圆角按钮，左侧为图标与黄色文字“30/330”，右侧为白色文字“重新进行”"
+  ],
+  "uncertain": [
+    "画面未显示具体关卡、副本或活动模式名称，无法仅凭单帧确认所属具体玩法分支",
+    "画面未出现胜利/失败弹窗或奖励详情，无法确认战斗结算详情及左上角“2”对应的具体掉落物品",
+    "右上角“x2”与“A”等图标呈统一白色显示，无法仅凭单帧静态画面确认其当前开关状态",
+    "无法仅凭单帧确认“30/330”的具体货币名称或点击“离开”“大厅”“重新进行”后的后续流程"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "a6fd295e5296713558df582ee324084416f2221fd0b05137035e30be9ba9dbac",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\urgent_tasks\\battle-leave.png"
+  ],
+  "current_draft_path": "batches/batch_13/workers/fixture_0626/proposal.json",
+  "current_draft_sha256": "1dd2bbda3adbea35755384923100f00142c3dc2d8170c94fd2f2d1c161755287",
+  "review_path": "batches/batch_13/reviews/review_ring_0626_by_0630.json",
+  "review_sha256": "7873715f64f6bf321e632f90b7470450f8e716b2048157d252ae34fe9e6a0581",
+  "observation_path": "batches/batch_13/reviews/observation_ring_0626_by_0630.json",
+  "observation_sha256": "3d6b4379c9e388e8ba207b7083ab663d19c8b443f4787c474edb2627c6e62df9"
+}

@@ -1,0 +1,32 @@
+{
+  "sample_id": "fixture_0498",
+  "batch_id": "batch_10",
+  "proposed_name": "patch_update_title_screen_download_confirm_dialog_01.png",
+  "final_assigned_name": "patch_update_title_screen_download_confirm_dialog_01.png",
+  "variant_adjusted": false,
+  "description_zh": "《第七史诗》启动标题画面上弹出“更新补丁”确认弹窗，提示“检测到新的补丁，要进行下载吗？”，显示补丁大小为 837.9 MB（建议使用WIFI下载）及后台下载与完成后推送通知说明，底部提供“取消”和“进行”两个按钮。",
+  "visible_facts": [
+    "背景为《第七史诗》国服启动标题画面，顶部可见健康游戏忠告、出版物号与APP备案号，左上角为“16+ 适龄提示”标识，底部有版权文字，右下角可见圆形列表图标按钮",
+    "画面中央弹出全宽半透明深色弹窗，标题为“更新补丁”",
+    "弹窗提示文本为“检测到新的补丁，要进行下载吗？”",
+    "弹窗显示“补丁大小：837.9 MB”与“(建议使用WIFI下载)”",
+    "弹窗显示“可在后台进行下载。下载完成后将推送通知。”",
+    "弹窗底部并排显示深绿色“取消”和“进行”两个按钮",
+    "画面左下角有一块纯黑色矩形遮挡区域"
+  ],
+  "uncertain": [
+    "画面左下角被纯黑色矩形遮挡区域的原始内容不可见",
+    "当前网络类型、账号登录状态及具体服务器未在单帧中显示"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "ce82c1ddcaeb5d71735ec1d66c1999bdba070f2cc2f3ff22d0e0c31e8b9fff50",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\login_update\\cn\\MuMu-20261029-222010-024.png"
+  ],
+  "current_draft_path": "batches/batch_10/workers/fixture_0498/proposal.json",
+  "current_draft_sha256": "60c95294ca741ae66d66e9ce2851a3bc438626f05a655162c1e1e7711f23c221",
+  "review_path": "batches/batch_10/reviews/review_ring_0498_by_0497.json",
+  "review_sha256": "5c360b5c3af1feb7f25fc0442db78267829385cf9bae66b24188e11e0008ebf5",
+  "observation_path": "batches/batch_10/reviews/observation_ring_0498_by_0497.json",
+  "observation_sha256": "be8ad1d92c36350bc841900129c6c16b53407cda9a17aa89f3655d1bacfe3f5e"
+}

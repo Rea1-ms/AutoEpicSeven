@@ -1,0 +1,30 @@
+{
+  "sample_id": "fixture_0432",
+  "batch_id": "batch_09",
+  "proposed_name": "story_battle_prepare_team_start_01.png",
+  "final_assigned_name": "story_battle_prepare_team_start_01.png",
+  "variant_adjusted": false,
+  "description_zh": "故事队伍的准备战斗页面显示四名角色、关卡信息和战斗开始按钮。",
+  "visible_facts": [
+    "左上角标题为准备战斗，左侧选中故事队伍",
+    "队伍区域显示四名角色及队伍战斗力 573,906",
+    "右侧显示前往救赎之路、奇迹向往之路和三条绿色条件",
+    "右侧显示等级 78 的敌人图标和可获得的奖励",
+    "右下角战斗开始按钮旁显示 8/382",
+    "队伍右侧的 AUTO 开关为绿色"
+  ],
+  "uncertain": [
+    "无法仅凭画面确定角色及敌人身份，或战斗是否已经开始"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "1896a21b567ce748e05c7a5434fc2d2515d876805b1b2bee30f56b676503618c",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261021-200846-129.png"
+  ],
+  "current_draft_path": "batches/batch_09/workers/fixture_0432/proposal.json",
+  "current_draft_sha256": "96daf4f75d1e6be3e76cda250e1b73ed035682cbdc85a7a6aad701fda4631300",
+  "review_path": "batches/batch_09/reviews/review_blind_0432.json",
+  "review_sha256": "ad748631ca665242bfe9369511de153532445e10a7ca13cb860c9b9a0573632b",
+  "observation_path": "batches/batch_09/reviews/observation_blind_0432.json",
+  "observation_sha256": "c3ab29698fcf7c744720e4f45f20c3e95d45fdbeddd9629a187fd64f735b0d95"
+}

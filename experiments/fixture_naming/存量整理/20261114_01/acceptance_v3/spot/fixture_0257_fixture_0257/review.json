@@ -1,0 +1,19 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a4f-c14f-75c3-81a3-e458481bc13e",
+  "bindings": {
+    "fixture_0257": {
+      "image": "cb7e746e4e117f8f3455f64bde55604292bd9d236d588fddd228a8dae3ad6813",
+      "draft": "bf4d1800f21cc59b190422ef33216fb4eff06f82522efa8eef22f86f127b067a"
+    }
+  },
+  "observation_sha256": "669c9c0627e684e6af1404d920d9acbf17d02d60ceabadaa28a987eb585e2611",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0257",
+      "verdict": "pass",
+      "evidence": "原图标题为“欧勒毕斯指南”，选中“三姐妹日记”，显示7小时。顶部进度为25，10与20刻度的宝箱亮起并带橙点。前三项任务进度依次为0/100、0/150、0/2，奖励均为20，按钮均为“前往”。第4项“使用光谱核心 III”也可见“前往”按钮，进度和奖励数值被画面下缘截断。"
+    }
+  ]
+}

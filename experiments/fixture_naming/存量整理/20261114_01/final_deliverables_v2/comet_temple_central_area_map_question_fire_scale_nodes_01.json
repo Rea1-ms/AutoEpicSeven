@@ -1,0 +1,27 @@
+{
+  "sample_id": "fixture_0106",
+  "batch_id": "batch_03",
+  "proposed_name": "comet_temple_central_area_map_question_fire_scale_nodes_01.png",
+  "final_assigned_name": "comet_temple_central_area_map_question_fire_scale_nodes_01.png",
+  "variant_adjusted": false,
+  "description_zh": "彗星神殿中心区域地图中，一个问号节点高亮，右侧可见问号、火焰和天平节点。",
+  "visible_facts": [
+    "标题为“彗星神殿：中心区域”。",
+    "地图中央问号节点高亮，右侧一列问号、火焰和天平节点上方均有白色三角标记。",
+    "底部显示战利品5、英雄6。"
+  ],
+  "uncertain": [
+    "节点具体含义及操作后的结果。"
+  ],
+  "confidence": 0.9,
+  "source_image_sha256": "7a1296ccc5cd563074383905fb145fae5e1ed32637ab760dc27ea83cee647a54",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\events\\sample-20261004-132658-fb9c8b99-after-02-map.png"
+  ],
+  "current_draft_path": "batches/batch_03/workers/fixture_0106/proposal.json",
+  "current_draft_sha256": "967593ae1012be9f447f9bf95c7dc00b21ecc4f79253824efe995f3eb9031853",
+  "review_path": "batches/batch_03/reviews/review_remed_0106.json",
+  "review_sha256": "6be224755f653e7f5aa99da6b42f4123a7fa04a8afb389cc2620d5924c3393ee",
+  "observation_path": "batches/batch_03/reviews/observation_remed_0106.json",
+  "observation_sha256": "738a1064b6dc8588e9723ffefb8092ab36d8a708d77aa0cce07ad510dfb79bd1"
+}

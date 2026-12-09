@@ -1,0 +1,30 @@
+{
+  "sample_id": "fixture_0034",
+  "batch_id": "batch_01",
+  "proposed_name": "comet_temple_center_broken_candlestick_event_three_choices_01.png",
+  "final_assigned_name": "comet_temple_center_broken_candlestick_event_three_choices_01.png",
+  "variant_adjusted": false,
+  "description_zh": "彗星神殿中心区域的破碎烛台事件，显示查看烛泪方向、重新燃起火种、修好烛台三个选项。",
+  "visible_facts": [
+    "左上标题为彗星神殿·中心区域。",
+    "中央显示破碎烛台与绿色烛泪。",
+    "左选项为查看烛泪流淌的方向，消耗1个战利品、获得300点探查经验值。",
+    "中选项为重新燃起残留的火种，1名随机英雄生命值降低40%、获得160点探查经验值。",
+    "右选项为修好烛台并将其放回原位，显示经验加60。"
+  ],
+  "uncertain": [
+    "无法确认已选择哪个选项。",
+    "无法确认各选项是否可直接执行。"
+  ],
+  "confidence": 0.99,
+  "source_image_sha256": "774dd626d7fca5a2ca4aa0744505039794944d1150f46b9b878c480b5f160c2c",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\events\\MuMu-20260923-232331-766.png"
+  ],
+  "current_draft_path": "batches/batch_01/workers/fixture_0034/revision_01.json",
+  "current_draft_sha256": "58953bd7e00e4f79e7c3ff6af6261b4457b851521aa237c7d5f56e300dcfb688",
+  "review_path": "batches/batch_01/reviews/review_remed_0034.json",
+  "review_sha256": "86107571f1b7f8cc2995508170513f88a62ff3c94de2ee2ea5836dc27dd0182a",
+  "observation_path": "batches/batch_01/reviews/observation_remed_0034.json",
+  "observation_sha256": "2f4013ef82eced4d03e875539514f5dec66a81fb5d62f163b2ea53ee920479de"
+}

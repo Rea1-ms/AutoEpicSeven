@@ -1,0 +1,14 @@
+{
+  "source_image_sha256": "f70bf0a1808a65a8ec36fa9f2e0b178ea5b35fa79a8131ba129f634b673e77a3",
+  "previous_draft_sha256": "8c608d89579e170a2ac750decb1399a0f3430b46d1ea650add2039588814c523",
+  "review_path": "acceptance_v3/expanded/fixture_0155_fixture_0158/review.json",
+  "review_sha256": "56cbccaf753cbec97cb1fc5542f8c74b48871bea5542c6d83ac479b6875bc2be",
+  "model": "gpt-6.2-astra",
+  "session": "01a25a3e-0359-7413-8197-5082eeb5d5df",
+  "finding": {
+    "id": "fixture_0157",
+    "verdict": "pass",
+    "evidence": "原图左上角显示“彗星神殿：中心区域”，中央弹窗展示“地下怪兽鳞片”及效果说明，上方显示“【所有英雄】生命值降低30%”。现稿文件名准确概括了页面及弹窗类型，省略具体道具名称属于通用分类，未构成事实错误。",
+    "annotation": null
+  }
+}

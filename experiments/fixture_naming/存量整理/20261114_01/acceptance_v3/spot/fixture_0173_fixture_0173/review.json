@@ -1,0 +1,19 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a4e-e504-7440-bca7-774df16d9b3b",
+  "bindings": {
+    "fixture_0173": {
+      "image": "a1db09a684b8d00a246e63d7b9a43e32671cad1652421ae480872871c9ebe699",
+      "draft": "c947a57204ff9e7b4580c7a987aa8bb6d1fedfaf01b3fd2ef123069d8be567a9"
+    }
+  },
+  "observation_sha256": "484b265f679bc0acb9f56273389baeb0ca45c2e2f7c08cc4d4b0b18c95fecc99",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0173",
+      "verdict": "pass",
+      "evidence": "左上标题为“彗星神殿：外围区域”。问号节点带发光方框，右侧“事件”面板显示“无法得知即将发生什么。”和“进入”按钮。顶部数值依次为2、21、148、3/3、12/14，左下显示圆形标记3、战利品1、英雄4，均与草稿一致。"
+    }
+  ]
+}

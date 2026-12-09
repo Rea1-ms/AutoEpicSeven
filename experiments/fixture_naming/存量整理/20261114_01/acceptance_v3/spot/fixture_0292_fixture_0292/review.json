@@ -1,0 +1,19 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a4f-a09e-77b0-adb6-15b47a0c2c63",
+  "bindings": {
+    "fixture_0292": {
+      "image": "6402d49d4f0aea7a7d3f3d3c4f2312afeefec4c277bb7e028346820f477d2371",
+      "draft": "2782663682155bb71c53a64c5beed733b1075af0896105e94b0b4979c2ee8301"
+    }
+  },
+  "observation_sha256": "0f7f9bf4ffa32d4d5cf98c60476b8bd87f12b67bf1214c6cd8bcb00718284715",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0292",
+      "verdict": "pass",
+      "evidence": "页面标题为“德朗商店”。圣约书签数量为5，优惠10%，售价90，绿色购买按钮显示2/2。神秘奖牌数量为50，优惠20%，售价160，该行变暗并显示“此商品已售罄”和0/2。两种选择箱的价格与限购数、顶部余额、开放时间及更新倒计时均与草稿一致。"
+    }
+  ]
+}

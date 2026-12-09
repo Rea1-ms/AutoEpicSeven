@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0221",
+  "batch_id": "batch_05",
+  "proposed_name": "comet_temple_central_area_dimensional_crystal_pillar_detail_01.png",
+  "final_assigned_name": "comet_temple_central_area_dimensional_crystal_pillar_detail_01.png",
+  "variant_adjusted": false,
+  "description_zh": "彗星神殿中心区域显示次元水晶柱说明。",
+  "visible_facts": [
+    "画面左上显示“彗星神殿：中心区域”。",
+    "中央显示次元水晶柱及紫色水晶图标。",
+    "说明为魔导士英雄回合开始时，使自身技能冷却时间减少1回合。",
+    "左侧显示英雄4、战利品3；底部显示点击关闭。"
+  ],
+  "uncertain": [
+    "该物品的获得方式和后续操作结果。"
+  ],
+  "confidence": 0.94,
+  "source_image_sha256": "b0c600d6a7aa7a8a28a90c773ab5a57882843037bac0c49b3236cc761f9d82d4",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\rewards\\MuMu-20261004-213359-426.png"
+  ],
+  "current_draft_path": "batches/batch_05/workers/fixture_0221/proposal.json",
+  "current_draft_sha256": "066b9a870679dc5e76a84f43dbdae8902f11671d779462ed014d82100b94908f",
+  "review_path": "batches/batch_05/reviews/review_root_author_0220_fixture_0221.json",
+  "review_sha256": "494526e278ad8daaa10376a239570aa5bfe5e89d8c96a5aee1e431f141e3f442",
+  "observation_path": "batches/batch_05/reviews/observation_root_author_0220_fixture_0221.json",
+  "observation_sha256": "432f5f86463c8bb75107f94d13173226e2045c23a3ca716c46a786f4101527d8"
+}

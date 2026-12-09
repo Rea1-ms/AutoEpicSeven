@@ -1,0 +1,8 @@
+{
+  "sample_id": "fixture_0157",
+  "reviewer_agent": "/root/review_evidence/batch_check_a",
+  "source_image_sha256": "f70bf0a1808a65a8ec36fa9f2e0b178ea5b35fa79a8131ba129f634b673e77a3",
+  "observation": "0157｜「彗星神殿：中心区域」事件画面上方叠有「【所有英雄】生命值降低30%」，正中是名为「地下怪兽鳞片」的红色鳞片卡，说明「射手英雄切换上场时，使自身获得爆炸物（无法解除）效果。」底部「点击关闭」。原图仅表明降血提示与卡片同时显示，不能据此将降血归为鳞片的常驻效果或确认之前点过哪个选项。",
+  "recorded_at_utc": "2026-12-07T08:09:36.827Z",
+  "recorder": "/root/review_evidence"
+}

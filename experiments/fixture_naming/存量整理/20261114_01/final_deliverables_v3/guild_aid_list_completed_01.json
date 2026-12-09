@@ -1,0 +1,35 @@
+{
+  "sample_id": "fixture_0466",
+  "batch_id": "batch_10",
+  "proposed_name": "guild_aid_list_completed_01.png",
+  "final_assigned_name": "guild_aid_list_completed_01.png",
+  "variant_adjusted": false,
+  "description_zh": "骑士团活动弹窗中的“资源支援”页面（左侧“资源支援”页签高亮选中）。顶部显示“今日支援上限 0/200”和“+ 请求支援”按钮；主列表可见4条支援请求（2条初始企鹅8/8、1条稀有慈爱催化剂2/2、1条寒气符文20/20），均显示满格绿色进度条及右侧灰色对勾按钮；列表中部有黑色矩形遮挡区域，弹窗下方显示“点击关闭”。",
+  "visible_facts": [
+    "界面为“骑士团活动”弹窗，左侧页签依次为“资源支援”（高亮选中）、“团员商店”、“每周任务”",
+    "右侧主区域标题为“资源支援”，顶部显示“今日支援上限 0/200”与“+ 请求支援”按钮",
+    "列表第1条：英雄升等材料 初始企鹅，绿色进度条满格显示“8/8”，右侧显示“持有：698”和灰色对勾按钮",
+    "列表第2条：英雄升等材料 初始企鹅，绿色进度条满格显示“8/8”，右侧显示“持有：698”和灰色对勾按钮",
+    "列表第3条：稀有催化剂 稀有慈爱催化剂，绿色进度条满格显示“2/2”，右侧显示“持有：3”和灰色对勾按钮",
+    "列表第4条：符文 寒气符文，绿色进度条满格显示“20/20”，右侧显示“持有：143”和灰色对勾按钮",
+    "4条列表项的头像右侧存在一块覆盖全列的黑色矩形遮挡区域",
+    "弹窗底部居中显示“× 点击关闭”提示"
+  ],
+  "uncertain": [
+    "4条列表项头像右侧被竖向黑色矩形遮挡的内容（如团员名称或其他信息）不可见，无法确认",
+    "当前视野下方是否还存在更多支援请求或未满进度的请求，单帧无法确认",
+    "右上角“+ 请求支援”按钮当前是否可点击或处于禁用状态，单帧无法确认",
+    "弹窗背后被虚化暗化的背景界面具体内容无法完整确认"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "894c86432828f560b15ad7c36210c0afa5f172ed004d026aa79dd7b95fda1f65",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\knights\\donate\\MuMu-20261020-211923-116.png"
+  ],
+  "current_draft_path": "batches/batch_10/workers/fixture_0466/proposal.json",
+  "current_draft_sha256": "27c6ffc3b50bc5924559e3e961633b68ba683f1725597dca467ac07feabe1782",
+  "review_path": "batches/batch_10/reviews/review_ring_0466_by_0470.json",
+  "review_sha256": "5fc2851e64ae56588c47b9df638457ad93bb1e6ce9f63cac3013986d8fcd72ef",
+  "observation_path": "batches/batch_10/reviews/observation_ring_0466_by_0470.json",
+  "observation_sha256": "dd4951542dac685bbeaca9611e90fff349ace60c0261a02bd858af30e48dc58a"
+}

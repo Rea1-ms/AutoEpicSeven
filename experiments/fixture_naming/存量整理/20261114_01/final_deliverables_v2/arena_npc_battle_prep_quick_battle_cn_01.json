@@ -1,0 +1,33 @@
+{
+  "sample_id": "fixture_0003",
+  "batch_id": "batch_01",
+  "proposed_name": "arena_npc_battle_prep_quick_battle_cn_01.png",
+  "final_assigned_name": "arena_npc_battle_prep_quick_battle_cn_01.png",
+  "variant_adjusted": false,
+  "description_zh": "简体中文《第七史诗》竞技场 NPC 对战准备（编队）界面：左侧选中“竞技场2队”，中央展示我方与 NPC 对手“萝菲之梦”各4名上阵角色及队伍战斗力 624,078，右侧为我方英雄选择列表（当前选中“蕾诺娅”）；顶部旗帜数量为 9/5，底部处于快速对战模式（本日快速对战剩余次数 9/10），显示“1/9 快速对战”按钮、右侧闪电图标按钮及“NPC对战 奖励 10”等信息。",
+  "visible_facts": [
+    "顶部左侧显示返回按钮、“竞技场”标题和帮助图标；顶部资源栏显示竞技场旗帜“9/5”、征服点数“10,703”、金币“220,292,617”和天空石“1,007”",
+    "左侧队伍栏列出“竞技场1队”至“竞技场9队”及底部“+ 添加队伍”，当前选中“竞技场2队”",
+    "中央为双方阵容预览区与“VS.”标志，我方与敌方各有4名上阵角色，角色上方均标注职业图标与等级“60”",
+    "右侧为我方英雄选择列表，顶部设有“能力值”筛选/排序栏和“搜索”框；当前选中卡片为“蕾诺娅”（战斗力95981，带黄色“+”号与锁图标），下方依次可见“小春”“丽希”“小恶魔路雅”“海上幽灵佛里蒂丝”“伊凡娜”“魔神的暗影”“操作员赛珂兰特”等带数值与锁图标的英雄卡片",
+    "阵型下方左侧显示“S.Rank.20”、黑色遮挡条（位于玩家名位置）和“积分4,992”；中央显示阵型图标与“队伍战斗力 624,078”；右侧显示对手名称“萝菲之梦”及“N”图标，下方标注“NPC对战 奖励 10”",
+    "底部左侧显示提示文字“该对战不会对连胜造成影响。”；中央显示“本日快速对战剩余次数 9/10”；右侧为主按钮“1/9 快速对战”（含旗帜图标）及紧邻的白底黑色闪电图标按钮",
+    "界面文字均为简体中文"
+  ],
+  "uncertain": [
+    "无法仅凭单帧截图确认所属服务器区域（如国服、国际服、亚服等）以及游戏版本或截图时间",
+    "中央双方各4名上阵角色立绘旁未标出文字名称，无法仅凭画面文字直接确认其角色名",
+    "左下角“S.Rank.20”与“积分4,992”之间存在黑色遮挡条，其覆盖的玩家名称不可见"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "cc145c6b2c1d2a669b9d4fe557fc62ab5ff2354d270efffaf5a03f5395774973",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\arena\\global_cn\\MuMu-20261015-165606-908.png"
+  ],
+  "current_draft_path": "batches/batch_01/workers/fixture_0003/revision_02.json",
+  "current_draft_sha256": "34ca0b3dbb3f648a2b9a8b0cf74c71fcfae0f02591e0247f09a331bac41d795a",
+  "review_path": "batches/batch_01/reviews/revision_review_remed_0003.json",
+  "review_sha256": "63aeb2f4458e1be899a4d7259facb60a439d06478cad6f294f8777a99208208f",
+  "observation_path": "batches/batch_01/reviews/observation_remed_0003.json",
+  "observation_sha256": "91be72c0ebebad5aac5ce2a8cfab66dc2ed99ad3b0b652fd0919bc7cd7378b90"
+}

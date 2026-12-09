@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0122",
+  "batch_id": "batch_03",
+  "proposed_name": "comet_temple_outer_area_pillars_recruitment_choice_01.png",
+  "final_assigned_name": "comet_temple_outer_area_pillars_recruitment_choice_01.png",
+  "variant_adjusted": false,
+  "description_zh": "彗星神殿外围区域的柱子回廊显示两个招募相关选项。",
+  "visible_facts": [
+    "页面标题为“彗星神殿：外围区域”，左侧显示英雄3、战利品为横线。",
+    "画面描述灰尘弥漫的回廊中古老柱子整齐排列，柱子后方隐约显露宽阔空间，回廊尽头透入的光线彼端似乎有什么人的动静。",
+    "左侧选项为“清理柱子周围的灰尘和残骸。”，显示“招募额度提升1”。",
+    "右侧选项为“查看光线彼端的动静。”，显示“招募1名随机英雄”。"
+  ],
+  "uncertain": [
+    "选择后的实际结果及后续画面。"
+  ],
+  "confidence": 0.97,
+  "source_image_sha256": "657bbf232712aa556084a5b907df32a70d1fbe2f19ec37706d3bcc2f84fa9053",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\events\\sample-20261004-174149-ddf76863-before.png"
+  ],
+  "current_draft_path": "batches/batch_03/workers/fixture_0122/proposal.json",
+  "current_draft_sha256": "08a6ccbc68655f67d671614d87c8fbf309608a571635ae762a7e21c497272279",
+  "review_path": "batches/batch_03/reviews/review_root_author_0121_fixture_0122.json",
+  "review_sha256": "79a024f154e99695cf42517cc54823145b50c6a6126c33f136521f20303a5383",
+  "observation_path": "batches/batch_03/reviews/observation_root_author_0121_fixture_0122.json",
+  "observation_sha256": "773355fdb883f8193b6491dc1bd211560dc13d68115c87121c814caf5b5a72ed"
+}

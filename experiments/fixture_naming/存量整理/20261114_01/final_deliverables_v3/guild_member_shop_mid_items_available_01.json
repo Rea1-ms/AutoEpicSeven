@@ -1,0 +1,33 @@
+{
+  "sample_id": "fixture_0484",
+  "batch_id": "batch_10",
+  "proposed_name": "guild_member_shop_mid_items_available_01.png",
+  "final_assigned_name": "guild_member_shop_mid_items_available_01.png",
+  "variant_adjusted": false,
+  "description_zh": "骑士团活动界面当前停留在“团员商店”页签，右上角显示三种货币数值（455、450、70,712），中间两行网格展示多件可购商品，包括进攻号角（4/6）、希望堡垒（5/6）、金光传承石（2/2）、清新自然之缘、选择指标（5/6）、最上级精灵之花（10/10）、50个神秘奖牌（1/1）与猛烈火焰之缘，左右两侧边缘卡片均有裁切，底部居中显示“点击关闭”按钮。",
+  "visible_facts": [
+    "左侧导航栏标题为“骑士团活动”，列有“资源支援”“团员商店”“每周任务”，当前高亮选中“团员商店”",
+    "主面板顶部标题为“团员商店”，右上角从左到右显示三种货币图标与数值：455、450、70,712",
+    "商品网格上行完整可见4张卡片：进攻号角（4/6，每个账号可购买6次，价格750）、希望堡垒（5/6，每个账号可购买6次，价格750）、金光传承石（2/2，一个月可购买2次，价格300）、清新自然之缘（一个月可购买5次，价格100，右上角可见5/5字样且右缘略裁切）",
+    "商品网格下行完整可见4张卡片：选择指标（5/6，每个账号可购买6次，价格750）、最上级精灵之花（10/10，一个月可购买10次，价格600）、50个神秘奖牌（1/1，一周可购买1次，价格200）、猛烈火焰之缘（一个月可购买5次，价格100，右上角可见5/5字样且右缘略裁切）",
+    "网格最左侧上下两张卡片被左侧栏边缘裁切，仅露出名称末字（上行“帜”、下行“征”）、限购标记“5/6”、文字“买6次”及绿色价格按钮最右端“0”",
+    "所有可见商品卡片下方均为绿色价格按钮，未见售罄遮罩",
+    "画面底部居中显示“× 点击关闭”按钮"
+  ],
+  "uncertain": [
+    "最左侧被遮挡裁切的两张商品卡片（仅见末字“帜”“征”）的完整名称、图标、限购周期与完整价格数字无法从单帧确认",
+    "最右侧“清新自然之缘”与“猛烈火焰之缘”卡片右上角限购数字右缘略被裁切，且列表左右边界之外是否还有更多商品无法从单帧确认",
+    "右上角三种货币图标的具体名称未在画面中以文字标出"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "70e74583af03e7c9a1a76240d8671698aedcab8dd8a9b6e7c689f111e9ab42e5",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\knights\\shop\\MuMu-20261012-125244-428.png"
+  ],
+  "current_draft_path": "batches/batch_10/workers/fixture_0484/proposal.json",
+  "current_draft_sha256": "2e4b470d0187b34e8f91da35db8bae9ff11d1b7f1a4a681b6a6e631947893f7d",
+  "review_path": "batches/batch_10/reviews/review_ring_0484_by_0483.json",
+  "review_sha256": "b99438a5fffc2e26e90cb92b8c10fa3993242282312bfe7728c78d5890340831",
+  "observation_path": "batches/batch_10/reviews/observation_ring_0484_by_0483.json",
+  "observation_sha256": "dc3e8b4f994e78f0d6a1da5dc3e4706f5d4944d198b4ff8f1adb4c25f9434023"
+}

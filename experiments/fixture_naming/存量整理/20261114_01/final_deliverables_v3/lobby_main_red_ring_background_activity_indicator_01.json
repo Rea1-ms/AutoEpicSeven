@@ -1,0 +1,30 @@
+{
+  "sample_id": "fixture_0386",
+  "batch_id": "batch_08",
+  "proposed_name": "lobby_main_red_ring_background_activity_indicator_01.png",
+  "final_assigned_name": "lobby_main_red_ring_background_activity_indicator_01.png",
+  "variant_adjusted": false,
+  "description_zh": "主界面中央显示红色环形天体背景，左侧活动入口带橙点。",
+  "visible_facts": [
+    "中央为红色环形天体背景",
+    "左侧可见圣域、光辉里程碑、秘密商店和活动入口，活动入口旁有橙点",
+    "右侧可见支线故事、战斗、竞技场、召唤和商店入口",
+    "召唤入口上方显示免费1次",
+    "右下可见德朗商店入口"
+  ],
+  "uncertain": [
+    "橙点的具体含义及活动内容无法从画面确认",
+    "服务器、采集时间及背景名称无法从画面确认"
+  ],
+  "confidence": 0.94,
+  "source_image_sha256": "31488c7aacec21bbb380fac86c34b99ab89a75579ff8d5e4f7d462686a12c9aa",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\support_reward\\support-reward-home-after.png"
+  ],
+  "current_draft_path": "batches/batch_08/workers/fixture_0386/proposal_revision_01.json",
+  "current_draft_sha256": "b910ea9d2858d2e03d2e2fda5e1832e09f7c85f13fab1197625b6a3d85b383fe",
+  "review_path": "batches/batch_08/reviews/fixture_0386_by_author_0390_revision_review.json",
+  "review_sha256": "611a9989d7fb0671677554beefa5c3385c54a89975876b2409707c9e7dffe4c3",
+  "observation_path": "batches/batch_08/reviews/fixture_0386_by_author_0390_observation.json",
+  "observation_sha256": "48ff75813634dddacfb7532fdf8d80321e33ec021ef3710d635758bfe8028421"
+}

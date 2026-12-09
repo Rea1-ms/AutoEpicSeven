@@ -1,0 +1,45 @@
+{
+  "model": "gpt-6.2-astra",
+  "reviewer_session": "01a25a40-3d6f-70d2-bc6e-24729f7afc41",
+  "bindings": {
+    "fixture_0293": {
+      "image": "1acebc203734a264e7a00117097c2e2069eccb740609be57f1632b56d7a42ac5",
+      "draft": "3b00fa675d01d19c34378bd3a7f69939ea797db0986e437a4e062404b89768ae"
+    },
+    "fixture_0294": {
+      "image": "0b253d793c7d909d80fe00f95a6de5478e0ac49daaeef8a8496aa4899069e886",
+      "draft": "1f2abb95f7b3f65949cfca9de446f5f29c8cafd51ddf0c94b7ab485884ee3069"
+    },
+    "fixture_0295": {
+      "image": "8e8d022fb16825c0a510b1697dec36192d232ec7c9f590cf6785e5846ea0b004",
+      "draft": "95f2606dcaa448dc0de041898bc7e3dc012d0e936c6c3a15bde6def2f9f5142f"
+    },
+    "fixture_0296": {
+      "image": "bfa74654abc4cb07b9e65a4af767eb02bf1a9d2b519ff66e63e7e387cc13435b",
+      "draft": "944240fb46dee3ff69d878fb4dab98ceb917bb3fd8548838d220faa563a444ad"
+    }
+  },
+  "observation_sha256": "228cce92f22b7fe40c64f9557ddcf25a9ba724231b93fff7f6b87327bd614249",
+  "rows": [
+    {
+      "id": "fixture_0293",
+      "verdict": "pass",
+      "evidence": "原图显示团战结束倒数0小时，蜂刺要塞6/8、黑森要塞6/7、漩涡要塞6/9，顶部资源3/3，右下交叉武器一侧为浅色背景。"
+    },
+    {
+      "id": "fixture_0294",
+      "verdict": "pass",
+      "evidence": "每日畅玩竞技场显示5/5及紫色领取按钮，奖励图标带橙点。行动力160/200，三项赛季任务进度依次为0/1、0/1、0/5，剩余20天17小时21分。"
+    },
+    {
+      "id": "fixture_0295",
+      "verdict": "pass",
+      "evidence": "行动力显示40/200，三项赛季任务进度依次为0/1、0/1、0/5。底部每日畅玩竞技场5/5，奖励图标和右侧均有勾选，剩余19天10小时8分。草稿未推断领取操作成功。"
+    },
+    {
+      "id": "fixture_0296",
+      "verdict": "pass",
+      "evidence": "右下德朗商店入口旁可见橙色新标记，中央为红色光环围绕的黑色圆形。顶部显示6/5、100/360、491，铃铛角标为4，两侧入口及活动标记与草稿一致。"
+    }
+  ]
+}

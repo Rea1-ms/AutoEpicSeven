@@ -1,0 +1,31 @@
+{
+  "sample_id": "fixture_0288",
+  "batch_id": "batch_06",
+  "proposed_name": "derang_shop_five_star_artifact_ticket_50_percent_off_01.png",
+  "final_assigned_name": "derang_shop_five_star_artifact_ticket_50_percent_off_01.png",
+  "variant_adjusted": false,
+  "description_zh": "德朗商店列表显示五折的5星神器召唤券及其他商品。",
+  "visible_facts": [
+    "页面标题为“德朗商店”。",
+    "5★神器召唤券显示50% Off，价格为1600，旁边显示1/1及购买按钮。",
+    "觉醒的灵药显示20% Off，价格为1120，旁边显示1/1及购买按钮。",
+    "随机Lv.85特化装备显示20% Off，右侧显示刷新30/30及确认目录按钮。",
+    "黑曜石剑显示价格450，旁边显示1/1及购买按钮。",
+    "顶部显示金币156,098,382及天空石1,786。",
+    "商店开放期间显示2026/09/17 11:00至2026/10/29 10:59，距离下次道具更新还剩11小时58分钟。"
+  ],
+  "uncertain": [
+    "画面未显示商品购买操作是否成功或实际扣费结果。"
+  ],
+  "confidence": 0.94,
+  "source_image_sha256": "d8c53da37229a70787b178b4ff59e2409974d9a4d23a74893bfc851b91ca76c4",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\huche_shop\\legacy-huche-shop-inertia-boundary.png"
+  ],
+  "current_draft_path": "batches/batch_06/workers/fixture_0288/proposal.json",
+  "current_draft_sha256": "e9cda8fb650436ab02ed7ec42dd284370cf9bda40ebdac499aaebf37f97b75b7",
+  "review_path": "batches/batch_06/reviews/review_root_author_0287_fixture_0288.json",
+  "review_sha256": "1c4fecfd3a4fc6c1a64bb49b7d533728bca388169d5e065f4b697f8d7c12c1f2",
+  "observation_path": "batches/batch_06/reviews/observation_root_author_0287_fixture_0288.json",
+  "observation_sha256": "4b6f13ccf20ad39291c0cb5dc6789f6cd56d53b6038b3dabb79ee7bbc732468d"
+}

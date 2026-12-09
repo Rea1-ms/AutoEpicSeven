@@ -1,0 +1,10 @@
+{
+  "sample_id": "fixture_0254",
+  "reviewer_agent": "/root",
+  "decision": "accept",
+  "reviewed_proposal_sha256": "7c4b22d65205d1d8ae89fc9d232f7e1be1f4ce0908ffe0d24369848e8a343af1",
+  "source_image_sha256": "faf1897bc208a5262eb515ae884c08a6bedeabb1a079bb501c2c9b110d2ed5e5",
+  "observation_sha256": "05fd172c5a9accfbb6a4a2ba3d645d6694bc92a04fd66cc9ffb920de78630bd2",
+  "reason": "三姐妹日记，徽章25，10和20宝箱上各有橙点，其他宝箱暗。三行分别0/50、0/1、0/5，按钮均写前往。",
+  "scope": "本次核对直接可见内容，批末重抽单独登记。"
+}

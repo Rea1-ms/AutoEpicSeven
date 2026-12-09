@@ -1,0 +1,14 @@
+{
+  "source_image_sha256": "e5f552e48ef8299f51d41d4aa30093766bc7c70f559f6cffd4a2d827e6cd45c3",
+  "previous_draft_sha256": "8a9eb067f2f95173315423a6b51f6a6896216a16ed7b8054a017fd755129e229",
+  "review_path": "acceptance_v3/expanded/fixture_0195_fixture_0198/review.json",
+  "review_sha256": "4d20dd9686b1acd9de08841bb41cf2cdb950707468a5e94b81c5b52751201b65",
+  "model": "codex-aeon/gpt-6.2-astra",
+  "session": "01a25a47-e86b-7a02-975f-5426c138d635",
+  "finding": {
+    "id": "fixture_0196",
+    "verdict": "pass",
+    "evidence": "原图标题为“战士招募券”，左侧显示“无选择的英雄。”，与文件名一致。右侧可见三列五行共15张卡片，第一列前三张带绿色“SP”标记。现稿已记录行列数和标记，文件名未写卡片数量不构成内容错误。",
+    "annotation": null
+  }
+}

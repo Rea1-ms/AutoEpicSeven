@@ -1,0 +1,19 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a50-84ec-77b1-acdb-839fb820320d",
+  "bindings": {
+    "fixture_0614": {
+      "image": "36b53d21b5a293793e3e3ae059d116d697f4692e92956b45378a6a824c30de58",
+      "draft": "1ebaa65d5e8167bce3aadd24c7ed8bee2d7100a244d801466f4c13787dee5d49"
+    }
+  },
+  "observation_sha256": "3c5e3000be934f032db515ab40ff7827fa0fe9d91d8a2ea0a5ae8f9049ddf35d",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0614",
+      "verdict": "pass",
+      "evidence": "原图为无弹窗的插画大厅，中央可见红色光环环绕的暗色球体。顶部资源依次为6/5、100/360、491，铃铛角标为4。圣域和史诗通行券旁有橙点，战斗、竞技场和召唤上方有活动标签，均与草稿一致。"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "sample_id": "fixture_0151",
+  "batch_id": "batch_04",
+  "proposed_name": "comet_temple_outer_area_map_question_node_active_01.png",
+  "final_assigned_name": "comet_temple_outer_area_map_question_node_active_01.png",
+  "variant_adjusted": false,
+  "description_zh": "彗星神殿：外围区域的路线地图界面，画面水平中央（第3列第2行）的问号节点亮起并带有蓝色发光圈，其左侧已连通路段呈黄色虚线，右上方（第4列第1行）亮起的问号节点正上方带白色向下三角指示标并以白色虚线相连。",
+  "visible_facts": [
+    "顶部左上角显示返回箭头、标题“彗星神殿：外围区域”及问号帮助图标；顶部右侧显示资源计数3、58、159，以及4/4、12/12计数与袋子图标。",
+    "画面主体为由5列节点构成的路线地图，节点图标包含交叉双剑、问号、篝火，以及最右侧第5列竖向排列的4个灰暗宝箱图标。",
+    "画面水平中央（第3列第2行）的问号节点处于亮起状态并带有蓝色发光圈；第1列交叉双剑节点与第2列第2行问号节点同样亮起，三者之间以黄色虚线相连。",
+    "第4列最上方（第1行）的问号节点处于亮起状态，其正上方有白色向下三角指示标，与第3列第2行蓝环问号节点之间以白色虚线相连；其余路径连线为灰暗虚线。",
+    "画面左下角显示带数字“2”的圆形标识，以及“战利品 -”和“英雄 4”两个信息栏。"
+  ],
+  "uncertain": [
+    "截图未直接显示所属玩法的总名称，无法仅凭单帧画面确认其业务模块归属。",
+    "带蓝色发光圈的问号节点与带白色向下三角指示标的问号节点对应的确切交互状态（如当前所在节点、选中态或下一步可选节点）及具体事件类型，无法仅凭静态截图确认。",
+    "顶部各项计数（3、58、159、4/4、12/12）及左下角圆形数字“2”的具体资源或层级含义无法仅凭截图确认。"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "e0ce7ba268b87b03f4f3930d41c87a32b85f314776d8b809bbfbea27af3f26a9",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\events\\sample-20261005-171810-ce73998a-after-05-map.png"
+  ],
+  "current_draft_path": "batches/batch_04/workers/fixture_0151/revision_02.json",
+  "current_draft_sha256": "65a9aead90013cac09ce1caebaf7910d303cb1b5af7096a53402d50bf0db78c7",
+  "review_path": "batches/batch_04/reviews/revision_review_remed_0151.json",
+  "review_sha256": "b1fd8ca64e4a990c8894c801e86746fc48791a4811cd5390cfd495d990a31ced",
+  "observation_path": "batches/batch_04/reviews/observation_remed_0151.json",
+  "observation_sha256": "2649ceba54e252ead328208cd833ffe8c9ab932a9f8f6b2f6da286ba7d5b3452"
+}

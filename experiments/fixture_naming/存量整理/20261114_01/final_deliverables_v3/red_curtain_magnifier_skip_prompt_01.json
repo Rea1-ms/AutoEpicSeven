@@ -1,0 +1,27 @@
+{
+  "sample_id": "fixture_0354",
+  "batch_id": "batch_08",
+  "proposed_name": "red_curtain_magnifier_skip_prompt_01.png",
+  "final_assigned_name": "red_curtain_magnifier_skip_prompt_01.png",
+  "variant_adjusted": false,
+  "description_zh": "画面中央显示红金幕布装饰与放大镜，底部提示再次点击画面即可跳过。",
+  "visible_facts": [
+    "中央是带金色装饰的红色幕布图案，内有放大镜和脚印图案。",
+    "右上角显示“跳过”及箭头。",
+    "底部显示“再次点击画面即可跳过。”"
+  ],
+  "uncertain": [
+    "所属活动、具体故事及画面前后状态无法从当前画面确认。"
+  ],
+  "confidence": 0.95,
+  "source_image_sha256": "41081cf11aa2885b6453b69a37da2b8c14d38257d674064264ee02d5d9b43cfe",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\story_push\\20261029-210411-778.png"
+  ],
+  "current_draft_path": "batches/batch_08/workers/fixture_0354/proposal_revision_01.json",
+  "current_draft_sha256": "bb20e2acbb603e9dc64cd3941ee9da40868b32d47e7d95ea48221332b5b80ddf",
+  "review_path": "batches/batch_08/reviews/fixture_0354_by_author_0353_revision_review.json",
+  "review_sha256": "cab19cb0ad5baa4a6a06b992a2030188179c36279498c2f9779d9f730850cd11",
+  "observation_path": "batches/batch_08/reviews/fixture_0354_by_author_0353_observation.json",
+  "observation_sha256": "94b98eb54cf7e226f42d6e971e98467f65cad3559e1558a73257893d23d5a2cd"
+}

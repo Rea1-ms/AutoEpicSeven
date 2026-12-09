@@ -1,0 +1,13 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a54-1cbb-7ee0-a127-f1f42bfb3ffd",
+  "images": {
+    "fixture_0606": "363ba245f41c469fb1bae3e00d29748f69fea83f947c6941ed4b93eab83ce3f1"
+  },
+  "rows": [
+    {
+      "id": "fixture_0606",
+      "observation": "游戏主界面，中央是红色光环环绕的黑色球体。左上玩家名为bababooey，等级显示为S.Rank.20，头像角标为+2。顶部三项资源依次为6/5、282/360、491，铃铛角标为11，邮件角标为2。左侧光辉里程碑入口呈金色；右侧章节入口标有新故事，战斗和竞技场均有活动标记，召唤显示免费1次。"
+    }
+  ]
+}

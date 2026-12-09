@@ -1,0 +1,14 @@
+{
+  "source_image_sha256": "5cc4392686de5b3eea4ce2c06ab9232ae49c496934607e1a4fe2572e4ec67168",
+  "previous_draft_sha256": "c1c80a883213893c547a980b9ccb52f646369dc815a18d298128152ec435035e",
+  "review_path": "acceptance_v3/expanded/fixture_0257_fixture_0260/review.json",
+  "review_sha256": "57d0470dbd616770348c8919153d0555218f3b879d1675240101fa33ddd393f3",
+  "model": "codex-aeon/gpt-6.2-astra",
+  "session": "01a25a48-4ee0-7dd2-8970-5eef84a4b0f5",
+  "finding": {
+    "id": "fixture_0258",
+    "verdict": "pass",
+    "evidence": "原图显示当前为25点，10与20刻度的宝箱均带橙点，四条可见任务的按钮均为“前往”。首条“使用行动力Ⅲ”的进度为0/150，底部露出“自我修炼Ⅱ”，现稿已准确记录。文件名未列出首条任务，不构成事实错误。",
+    "annotation": null
+  }
+}

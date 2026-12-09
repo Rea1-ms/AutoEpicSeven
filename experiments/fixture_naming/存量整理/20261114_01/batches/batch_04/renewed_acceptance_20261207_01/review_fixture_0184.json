@@ -1,0 +1,16 @@
+{
+  "sample_id": "fixture_0184",
+  "reviewer_agent": "/root/review_evidence/spot_0184",
+  "recorder": "/root/review_evidence",
+  "recorded_at_utc": "2026-12-07T08:07:08.166Z",
+  "source_image_sha256": "3d4e35d0b115c13be4df3c1fee81908cb53c7888966212d620e9ed7bedcb69d2",
+  "reviewed_file": "batches/batch_04/workers/fixture_0184/revision_03.json",
+  "reviewed_proposal_sha256": "3ab8a0c8bd708c5e104ebe2afbac94a28e9dc51a53dc7ba516f95554913557a9",
+  "observation_path": "observation_fixture_0184.json",
+  "observation_sha256": "8b63639f1f921a932b8fdcfab211814671b056713fb8cc7d811406e236ab271b",
+  "observation_confirmed": true,
+  "verdict": "request_revision",
+  "findings": [
+    "0184：代存观察与我先前报送的原文一致。对第三稿结论为需修改。标题、左侧火焰连至左上问号的黄色点线、右上白色指示三角、底部与顶部全部计数吻合，三项不确定说明成立。可见事实第 2 项把右侧暗色面具与交叉武器图标定为「怪物节点」，图上没有文字确认其功能，建议直接描述图标。第 3 项宜区别「左侧问号外有明显蓝色光圈，右侧问号呈蓝紫亮色，上方有白色向下三角」，以免混同两处状态。简述和文件名所表达的‘多处问号亮起’可保留；文件名中的玩法归属和序号仅凭本张图无法验证。"
+  ]
+}

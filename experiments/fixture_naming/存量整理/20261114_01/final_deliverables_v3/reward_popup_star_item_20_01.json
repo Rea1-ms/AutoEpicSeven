@@ -1,0 +1,30 @@
+{
+  "sample_id": "fixture_0328",
+  "batch_id": "batch_07",
+  "proposed_name": "reward_popup_star_item_20_01.png",
+  "final_assigned_name": "reward_popup_star_item_20_01.png",
+  "variant_adjusted": false,
+  "description_zh": "获得奖励弹窗中显示一个星光图案的椭圆形物品图标，数量为 20。",
+  "visible_facts": [
+    "弹窗标题为“获得奖励”，正文为“已获得奖励。”",
+    "中央有一个星光图案的椭圆形物品图标，数量为 20。",
+    "弹窗底部显示“点击关闭”和向下箭头。",
+    "弹窗后方可见被遮暗的任务列表。"
+  ],
+  "uncertain": [
+    "物品的具体名称和用途无法从画面确认。",
+    "弹窗的具体来源及服务器无法从画面确认。"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "3841e856c3b1a77036da4085be726844445bedffff0ddd951f7124879ef817ce",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\october_2026_10_29\\MuMu-20261029-213322-958.png",
+    "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\october_epic_claim_20261029\\213322-958.png"
+  ],
+  "current_draft_path": "batches/batch_07/workers/fixture_0328/proposal.json",
+  "current_draft_sha256": "8b46de73a5e80defad8f75aba0064cb9448449bcc68873e431ac35316fc14b40",
+  "review_path": "batches/batch_07/reviews/fixture_0328_by_author_0327_review.json",
+  "review_sha256": "9dbf483973d21d9b968895d8ac955719538d6c9d3d9650d526d4a9cf493dfb3a",
+  "observation_path": "batches/batch_07/reviews/fixture_0328_by_author_0327_observation.json",
+  "observation_sha256": "145316bacd72db2d72189d2054242b83fc8adea6b6e1a4b557930bec91351c1b"
+}

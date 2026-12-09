@@ -1,0 +1,14 @@
+{
+  "source_image_sha256": "be149b49059590ad5e478610b2dcda1d5e322d75b2d092e1ce2d437d6c3e24f0",
+  "previous_draft_sha256": "0f11d50a22798feebd499497eaa3b3bc51bce7a67915d67e57633e01b442f18b",
+  "review_path": "acceptance_v3/expanded/fixture_0629_fixture_0632/review.json",
+  "review_sha256": "48090da45e521f0b86b2ccd3014a27fa53f1f7b7406407d0cd88f8c611f57ded",
+  "model": "codex-aeon/gpt-6.2-astra",
+  "session": "01a25a49-8a45-7e52-b8ef-450657109f1a",
+  "finding": {
+    "id": "fixture_0630",
+    "verdict": "pass",
+    "evidence": "原图右下角的“战斗开始”按钮显示“15/305”，上方气泡写着“3/5　一天可完成5次。”，现稿已准确记录。文件名已说明画面包含每日次数提示，未写入“3/5”不构成事实错误。",
+    "annotation": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "source_image_sha256": "c875fbb107e3f2e32771cff283916ce7cc52c2e48a0dab2dbb6b66b22173374a",
+  "previous_draft_sha256": "87e03577a9ba0d102338b93472b7d2e614cb1fb9cefbbca6837ecadac75e7a75",
+  "review_path": "acceptance_v3/expanded/fixture_0621_fixture_0624/review.json",
+  "review_sha256": "081a8c8c9a18dcf4ea11d51b012f19c7215f96be17c9d15bbf3184b201960e05",
+  "model": "codex-aeon/gpt-6.2-astra",
+  "session": "01a25a49-1b2a-7252-9dc4-995a3ec621db",
+  "finding": {
+    "id": "fixture_0624",
+    "verdict": "pass",
+    "evidence": "顶部显示“盗贼团首领”和波次 1/1，原文件名对首领遭遇画面的概括准确。左侧四名角色的血条旁各有红色感叹号，右下角四个头像下方各有蓝底白勾，现稿已记录这两处特征。将感叹号加入文件名属于命名细化。",
+    "annotation": null
+  }
+}

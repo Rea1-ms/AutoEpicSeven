@@ -1,0 +1,8 @@
+{
+  "sample_id": "fixture_0173",
+  "reviewer_agent": "/root/review_evidence/batch_check_d",
+  "source_image_sha256": "a1db09a684b8d00a246e63d7b9a43e32671cad1652421ae480872871c9ebe699",
+  "observation": "0173：中央问号节点选框明显，右侧「事件」「无法得知即将发生什么。」，下方「进入」；左侧箱形路标、上面具双剑仍可见。不能确认具体事件或已进入。",
+  "recorded_at_utc": "2026-12-07T08:09:36.886Z",
+  "recorder": "/root/review_evidence"
+}

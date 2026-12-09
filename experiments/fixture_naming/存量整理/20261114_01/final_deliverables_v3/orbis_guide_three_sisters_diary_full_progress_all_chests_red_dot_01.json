@@ -1,0 +1,38 @@
+{
+  "sample_id": "fixture_0581",
+  "batch_id": "batch_12",
+  "proposed_name": "orbis_guide_three_sisters_diary_full_progress_all_chests_red_dot_01.png",
+  "final_assigned_name": "orbis_guide_three_sisters_diary_full_progress_all_chests_red_dot_01.png",
+  "variant_adjusted": false,
+  "description_zh": "“欧勒毕斯指南”弹窗中选中“三姐妹日记”页签（显示剩余时间“1小时”且图标带橙红圆点）。右侧顶部积分显示160，绿色进度条从0到100全满，10、20、30、50、80、100刻度上方的6个闭合宝箱图标左上角均带有橙红圆点；下方可见3条完整的每日任务（进度均为0/1，右侧按钮均为“前往”）及第4条被底边截断的“【每日】强化装备”任务，画面底部显示“点击关闭”。",
+  "visible_facts": [
+    "弹窗左上角标题为“欧勒毕斯指南”，底部居中显示“× 点击关闭”",
+    "左侧导航栏包含“三姐妹日记”“继承之旅”“货币说明”“入门手册”“世界竞技场之旅”，当前选中高亮为“三姐妹日记”",
+    "“三姐妹日记”页签图标左上角有橙红圆点，文字下方显示时钟图标与“1小时”",
+    "右侧顶部圆形徽章显示数字“160”，绿色进度条从0到100完全填满，刻度标注为0、10、20、30、50、80、100",
+    "10、20、30、50、80、100六个刻度上方各有1个闭合宝箱图标，且6个宝箱图标左上角均带有橙红圆点",
+    "任务列表第1条为“【每日】使用光谱核心 I”（描述“在副本内使用光谱核心”），进度“0 / 1”，奖励图标数值“20”，右侧按钮为“前往 >”",
+    "任务列表第2条为“【每日】培育精灵之花”（描述“在精灵之森培育精灵之花”），进度“0 / 1”，奖励图标数值“15”，右侧按钮为“前往 >”",
+    "任务列表第3条为“【每日】英雄升等”（描述“给英雄使用企鹅”），进度“0 / 1”，奖励图标数值“15”，右侧按钮为“前往 >”",
+    "任务列表第4条可见标题“【每日】强化装备”、描述“强化装备”及右侧部分截断的“前往 >”按钮与奖励图标",
+    "画面左下角存在一块纯黑色矩形遮挡区域"
+  ],
+  "uncertain": [
+    "第4条任务“【每日】强化装备”的进度数值、奖励数值及按钮下半部分被弹窗底边截断，无法完整辨认",
+    "任务列表下方是否存在更多未展示的条目无法从单帧画面确认",
+    "弹窗背后暗化模糊的大厅界面细节及画面左下角黑色遮挡区域下的内容无法辨认",
+    "各宝箱的具体奖励内容及点击宝箱或按钮后的实际响应无法从单帧确认"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "543dc17f1923b43b16584a5770f3d2da2d1f04c7b887141ff83235c8b8e13880",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\daily_missions_global_20261017\\list_top.png",
+    "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\daily_missions_global_20261017\\points.png"
+  ],
+  "current_draft_path": "batches/batch_12/workers/fixture_0581/proposal.json",
+  "current_draft_sha256": "7f4e9fbb2b751775948875c7dce776dc9f28fcc6fa86b7a1503fc73ac5c582af",
+  "review_path": "batches/batch_12/reviews/review_ring_0581_by_0585.json",
+  "review_sha256": "0a1d6a4d88f5344ee5b573c86b7fa6c47eb54cb39a295aebfe1a18fedb17a4a5",
+  "observation_path": "batches/batch_12/reviews/observation_ring_0581_by_0585.json",
+  "observation_sha256": "bc0869449c68ea155d6aaa6dbfaf4d0a40a9d2c734287b0409849f4bffcbe2eb"
+}

@@ -1,0 +1,19 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a4e-e4ee-7d83-af95-c6d6ffe8a337",
+  "bindings": {
+    "fixture_0159": {
+      "image": "06bfcf3061436ee7b5cc26daae86a89681f71b54efef50fc1615fa1e17f0b655",
+      "draft": "ba89e512d4b16dab30fd77c45b12d51ef21f12dae72eb2bac3ebcd3c15a12628"
+    }
+  },
+  "observation_sha256": "8668d0e1bfda9ce382ac2f532733c9226c6a3284b21562b044d3409f29fcf1b6",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0159",
+      "verdict": "pass",
+      "evidence": "标题为“彗星神殿：中心区域”。洞窟岩壁前有橙色火焰，两行叙事文字写到火光映照探查队的影子、探查队前往下一条通道，下方有倒三角提示。左侧为英雄4、战利品5，右上依次为5、59、470、4/4、14/20。"
+    }
+  ]
+}

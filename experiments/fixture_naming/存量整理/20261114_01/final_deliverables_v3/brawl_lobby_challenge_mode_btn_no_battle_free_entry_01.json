@@ -1,0 +1,34 @@
+{
+  "sample_id": "fixture_0565",
+  "batch_id": "batch_12",
+  "proposed_name": "brawl_lobby_challenge_mode_btn_no_battle_free_entry_01.png",
+  "final_assigned_name": "brawl_lobby_challenge_mode_btn_no_battle_free_entry_01.png",
+  "variant_adjusted": false,
+  "description_zh": "大乱斗主界面，右侧显示“无当前进行中的战斗。”，底部右侧可见带双向循环箭头的蓝色“挑战模式”按钮以及绿色“免费 入场”按钮与“可免费挑战3/3次！”气泡提示，左上显示Rank.15（480/700）与下一Rank奖励“遗物碎片”×6，右上显示最佳记录“冠军”，左下显示距赛季结束剩余17天，顶部右侧区域被纯黑色矩形遮挡。",
+  "visible_facts": [
+    "顶部左侧显示返回箭头、标题“大乱斗”和问号帮助图标",
+    "左上角显示“Rank.15”、进度“480/700”、“购买Rank”按钮及“下一Rank奖励”下带锁图标的“遗物碎片”数量6",
+    "左侧中部红色横幅显示“主要成就”及“【挑战】在大乱斗中获胜(0/3)”",
+    "左下角显示“剩余17天”与“距赛季结束”，底部左侧有“出战英雄”、“遗物”、“成就”、“纪念商店”四个入口图标",
+    "右侧上部显示“最佳记录”与“冠军”，右侧中部显示信息图标与“无当前进行中的战斗。”",
+    "底部右侧显示带双向循环箭头的蓝色“挑战模式”按钮和绿色“免费 入场”按钮，绿色按钮上方气泡提示“可免费挑战3/3次！”",
+    "画面顶部右侧区域存在纯黑色矩形遮挡"
+  ],
+  "uncertain": [
+    "底部右侧带双向循环箭头的蓝色“挑战模式”按钮文字代表当前已选中模式还是点击后切换的目标模式，无法仅凭单帧画面完全确定",
+    "顶部右侧被纯黑色矩形遮挡区域内的原有界面元素与数值无法查看",
+    "“挑战模式”切换按钮对应的其他模式名称在当前单帧不可见",
+    "页面内各按钮及入口点击后的具体交互或消耗变化在当前单帧无法验证"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "d7e9c7b53c15e262eee003506033cf8b89e6a9cfdac59688207059e7e481c7fb",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\brawl\\entry-normal-empty.png"
+  ],
+  "current_draft_path": "batches/batch_12/workers/fixture_0565/revision_01.json",
+  "current_draft_sha256": "0a7561a15eec6fcc0ca9341ffef06d6e333a3a9b77bb7b541bdb1d337471f143",
+  "review_path": "batches/batch_12/reviews/revision_review_ring_0565_by_0564.json",
+  "review_sha256": "9cd86e9a36afc4611d8d87d798709f734c731ce7dadd981f64d817d58955c7d1",
+  "observation_path": "batches/batch_12/reviews/observation_ring_0565_by_0564.json",
+  "observation_sha256": "18cb30457394d50de4b12d027582ec172cdf5c73b1ce84197be5443f5236f123"
+}

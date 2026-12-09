@@ -1,0 +1,100 @@
+{
+  "round": 1,
+  "freeze_sha256": "2f1afce6ead32688faf325c567b8f2c6cffc32fcf55433808b841bda1aecd22a",
+  "candidate_ids": [
+    "fixture_0251",
+    "fixture_0252",
+    "fixture_0253",
+    "fixture_0254",
+    "fixture_0255",
+    "fixture_0256",
+    "fixture_0257",
+    "fixture_0258",
+    "fixture_0259",
+    "fixture_0260",
+    "fixture_0261",
+    "fixture_0262",
+    "fixture_0263",
+    "fixture_0264",
+    "fixture_0265",
+    "fixture_0266",
+    "fixture_0267",
+    "fixture_0268",
+    "fixture_0269",
+    "fixture_0270",
+    "fixture_0271",
+    "fixture_0272",
+    "fixture_0273",
+    "fixture_0274",
+    "fixture_0275",
+    "fixture_0276",
+    "fixture_0277",
+    "fixture_0278",
+    "fixture_0279",
+    "fixture_0280",
+    "fixture_0281",
+    "fixture_0282",
+    "fixture_0283",
+    "fixture_0284",
+    "fixture_0285",
+    "fixture_0286",
+    "fixture_0287",
+    "fixture_0288",
+    "fixture_0289",
+    "fixture_0290",
+    "fixture_0291",
+    "fixture_0292",
+    "fixture_0293",
+    "fixture_0294",
+    "fixture_0295",
+    "fixture_0296",
+    "fixture_0297",
+    "fixture_0298",
+    "fixture_0299",
+    "fixture_0300"
+  ],
+  "seed": "batch_06/acceptance_v2/spot-01",
+  "algorithm": "Sort all 50 IDs by ascending SHA-256 of UTF-8 seed + LF + sample_id. Take the first ten, without replacement.",
+  "assignments": [
+    {
+      "sample_id": "fixture_0261",
+      "reviewer": "/root/early/spot0261"
+    },
+    {
+      "sample_id": "fixture_0286",
+      "reviewer": "/root/early/spot0286"
+    },
+    {
+      "sample_id": "fixture_0300",
+      "reviewer": "/root/early/spot0300"
+    },
+    {
+      "sample_id": "fixture_0268",
+      "reviewer": "/root/early/spot0268"
+    },
+    {
+      "sample_id": "fixture_0294",
+      "reviewer": "/root/early/spot0294"
+    },
+    {
+      "sample_id": "fixture_0264",
+      "reviewer": "/root/early/spot0264"
+    },
+    {
+      "sample_id": "fixture_0253",
+      "reviewer": "/root/early/spot0253"
+    },
+    {
+      "sample_id": "fixture_0293",
+      "reviewer": "/root/early/spot0293"
+    },
+    {
+      "sample_id": "fixture_0299",
+      "reviewer": "/root/early/spot0299"
+    },
+    {
+      "sample_id": "fixture_0258",
+      "reviewer": "/root/early/spot0258"
+    }
+  ]
+}

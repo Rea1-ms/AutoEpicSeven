@@ -1,0 +1,33 @@
+{
+  "sample_id": "fixture_0564",
+  "batch_id": "batch_12",
+  "proposed_name": "brawl_lobby_normal_mode_no_battle_free_entry_01.png",
+  "final_assigned_name": "brawl_lobby_normal_mode_no_battle_free_entry_01.png",
+  "variant_adjusted": false,
+  "description_zh": "大乱斗主界面，处于“一般模式”且提示“无当前进行中的战斗。”，右下角绿色“入场”按钮显示“免费”并带有“可免费挑战3/3次！”气泡提示；左侧显示Rank.15（480/700）、下一Rank奖励（带锁的遗物碎片×6）、主要成就及距赛季结束剩余17天，右上角区域被黑色色块遮挡。",
+  "visible_facts": [
+    "左上角显示返回箭头、标题“大乱斗”与问号帮助图标，右上角被纯黑色矩形遮挡。",
+    "左上方显示“Rank.15”、进度条与“480/700”以及“购买Rank”按钮。",
+    "左上方“下一Rank奖励”下方显示带锁图标的“遗物碎片”图标及数量“6”。",
+    "左下方显示“主要成就”横幅，文字为“【挑战】在大乱斗中获胜(0/3)”，下方显示“剩余17天”“距赛季结束”。",
+    "左下角依次显示4个底部导航入口：“出战英雄”、“遗物”、“成就”、“纪念商店”。",
+    "右上方显示红色标题“最佳记录”与白色文字“第4轮”。",
+    "右侧中部显示信息图标及提示“无当前进行中的战斗。”。",
+    "右下角显示蓝色按钮“一般模式”和绿色按钮“入场”，绿色按钮内左侧标有“免费”及门票图标，上方白色气泡提示“可免费挑战3/3次！”。"
+  ],
+  "uncertain": [
+    "右上角被纯黑色色块遮挡的资源数值或顶部菜单图标内容不可见。",
+    "界面中各功能入口及模式切换按钮的具体子页面内容或可用选项无法从单帧画面确认。"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "59144ae95c6429e91c75383869b3c55176a6b2aaf28433de4db704ac90756ab1",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\brawl\\entry-challenge-empty.png"
+  ],
+  "current_draft_path": "batches/batch_12/workers/fixture_0564/proposal.json",
+  "current_draft_sha256": "5c80da4809873fcb3725684880966d60cb53ec2fe572b4c339310a460bfe059a",
+  "review_path": "batches/batch_12/reviews/review_ring_0564_by_0563.json",
+  "review_sha256": "f6d4231a979388a695b151d96d73f8555519a3adbebf39e07e87429cb94cb448",
+  "observation_path": "batches/batch_12/reviews/observation_ring_0564_by_0563.json",
+  "observation_sha256": "bbad994bd059ee3c0f4133074f368392ea262e85d63dcf23eb24b5c13464a83d"
+}

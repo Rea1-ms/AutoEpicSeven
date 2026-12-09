@@ -1,0 +1,45 @@
+{
+  "model": "gpt-6.2-astra",
+  "reviewer_session": "01a25a40-b47c-7462-82b7-fff0b5f71639",
+  "bindings": {
+    "fixture_0297": {
+      "image": "1d47d7f282d3bf0ccb02f1b5004e88b37c8db0bd10a6d4522aa1db4d69434ee1",
+      "draft": "60c0f933193cf09b78b8ac8c862f7aef29a90913bfe76cd1d6ddbe2a5164ca33"
+    },
+    "fixture_0298": {
+      "image": "330a7b6f1c9d8482478202b85aeba380ea1eb564402734be1b11fd3af032bd94",
+      "draft": "b10c201917e02c46bd37d1fa0e4c44df02617492e36cf2fcc5404e4d1c00857c"
+    },
+    "fixture_0299": {
+      "image": "cbabef187b6ba13c80ed1b093d36557b8a7d58b1ef87d4819000feb2efb59d37",
+      "draft": "92120d223e7f3f860b3420a64ef7c31af764742bfceb5106f9169879e46e2895"
+    },
+    "fixture_0300": {
+      "image": "30b4be9d6121d4a9281350085f42dc8566d98a262c8de3480aab1f9ec1df8464",
+      "draft": "8c7db91d61b435132bc4f71eac07bb39b045706f20b7691833e59bbc3be4706c"
+    }
+  },
+  "observation_sha256": "e90095353992f8218802d7d44ae5cc46bf9d74cfc07142abff791c6ff751ce1d",
+  "rows": [
+    {
+      "id": "fixture_0297",
+      "verdict": "pass",
+      "evidence": "每日消耗行动力显示200/200，右侧为领取按钮，票券数量为3，两个奖励图标均有橙点。其余任务进度及剩余13天16小时48分均与草稿一致。"
+    },
+    {
+      "id": "fixture_0298",
+      "verdict": "pass",
+      "evidence": "每日畅玩竞技场显示5/5及领取按钮，两个奖励图标均有橙点。消耗行动力为0/200，其余任务进度及剩余13天17小时32分均与草稿一致。"
+    },
+    {
+      "id": "fixture_0299",
+      "verdict": "pass",
+      "evidence": "主界面中央可见红色光环与深色圆盘，右下方显示德朗商店。顶部资源为0/5、1/360、1,122，通知和邮件角标分别为4和2，左上及左下均有黑色遮挡。"
+    },
+    {
+      "id": "fixture_0300",
+      "verdict": "pass",
+      "evidence": "活动页面整体变暗，中央可见白色菱形图案。每日畅玩竞技场显示5/5及领取按钮，消耗行动力为0/200，技能强化和攻击力任务均为0/1。草稿未将领取结果判定为成功。"
+    }
+  ]
+}

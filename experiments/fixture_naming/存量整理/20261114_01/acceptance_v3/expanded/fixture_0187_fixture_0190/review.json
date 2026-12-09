@@ -1,0 +1,45 @@
+{
+  "model": "gpt-6.2-astra",
+  "reviewer_session": "01a25a3d-1568-7f72-9083-c08fb8f4172e",
+  "bindings": {
+    "fixture_0187": {
+      "image": "c71b627c6ae3da4ff6e5716904a9538024f38ec8e36c5baf8bead96ef8d8a19e",
+      "draft": "0be55d58da5803ff90b8fd0b710793f3ce22406318753183480e15987a28eaf8"
+    },
+    "fixture_0188": {
+      "image": "5b38c7b296a9ce5a234d66ec1245a15f3fac2a0c4bf369b8cd94cc703359e258",
+      "draft": "a807372d935a1156a4cccf41392c833a5ef9c53da782cc26373846752da66a08"
+    },
+    "fixture_0189": {
+      "image": "b2f89cd1c383b24d08790ac8858d406138d7338f3c29fa88bc75d662f1641262",
+      "draft": "7e2d45d4e4e6d3db9934d0e0d045561911ebb9baea35efaa6a6d56cfcabecd6e"
+    },
+    "fixture_0190": {
+      "image": "da8737700e46a59cc6341e88a2adbab92d4322643f436f3c3a798c50e3cd7fc2",
+      "draft": "0e0c9efe256a3d5f3f73c924f4d1e7c7f02ab45e0e53d1454275ac39c7813a7d"
+    }
+  },
+  "observation_sha256": "d1718189eb9fbcd2ea569f96886bf72296f18875d5bd47463ca035295ea34b45",
+  "rows": [
+    {
+      "id": "fixture_0187",
+      "verdict": "pass",
+      "evidence": "三张英雄卡片均显示“招募完毕”，底部可见“重新招募”“返回”和亮紫色“进入探查”按钮，顶部及左下角数字与草稿一致。"
+    },
+    {
+      "id": "fixture_0188",
+      "verdict": "pass",
+      "evidence": "左侧显示“无选择的英雄。”，右侧三列五行英雄卡片均可见绿色SP标识和数字2，招募按钮暗淡，顶部及底部数字与草稿一致。"
+    },
+    {
+      "id": "fixture_0189",
+      "verdict": "pass",
+      "evidence": "左侧显示“无选择的英雄。”，完整显示的英雄卡片右下角可见数字2或4，右上角为3/3、16/22，底部为7、战利品10、英雄5。"
+    },
+    {
+      "id": "fixture_0190",
+      "verdict": "pass",
+      "evidence": "标题为“全职业招募券”，左侧显示“无选择的英雄。”，右侧可见多个职业的英雄卡片，底部为6、战利品9、英雄4，招募按钮呈暗紫色。"
+    }
+  ]
+}

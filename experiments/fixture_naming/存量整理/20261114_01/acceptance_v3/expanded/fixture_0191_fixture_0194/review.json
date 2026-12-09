@@ -1,0 +1,52 @@
+{
+  "model": "gpt-6.2-astra",
+  "reviewer_session": "01a25a3d-1dbb-71d1-8a4f-4eefbceda7c4",
+  "bindings": {
+    "fixture_0191": {
+      "image": "17ec2ef48c704a5cfe74c27212c4854913a79cb6e8be5ef6b1e684d94664c799",
+      "draft": "63857c6137915755ab98c0522ccbe29662cb16056dd1f7c1dc0e9a4c35197446"
+    },
+    "fixture_0192": {
+      "image": "69e28174534330c0043ba1906b58cd59162ca37a36dea034e4f5bb92e9060b3f",
+      "draft": "82abc26c8d62997243998582c33c50bb81b1463b0628bbd016150d2543e13167"
+    },
+    "fixture_0193": {
+      "image": "2b76a5f044208ba81b60e81baaef0ea5e13eaadefb1043ababed2d0de805dfee",
+      "draft": "d95f76de478ff63790b8f50548f44a6f09a9afbf28c713a042a544cbd9df8970"
+    },
+    "fixture_0194": {
+      "image": "41719c884fd408599636b246ff9090626922c961d54f9f1cf7c3ad8f8d819536",
+      "draft": "11097e08491358f467faab73e9a5d6bdb61f02e239d81873c6b76f4fd1aca4d4"
+    }
+  },
+  "observation_sha256": "3e62169f6846172a2e5a9e8e0a4088f36522e92fd6983122d8a8bdfe3e0f7439",
+  "rows": [
+    {
+      "id": "fixture_0191",
+      "verdict": "pass",
+      "evidence": "标题为“魔导士招募券”，智武卡片金框高亮，左侧显示六星、满级60、战斗力227,194、+30神器和三个+5技能图标，顶部及底部计数与草稿一致。"
+    },
+    {
+      "id": "fixture_0192",
+      "verdict": "pass",
+      "evidence": "标题为“射手招募券”，左侧显示“无选择的英雄。”，列表无金框选中卡片，右下招募英雄按钮暗淡，底部显示7、战利品10、英雄5。"
+    },
+    {
+      "id": "fixture_0193",
+      "verdict": "pass",
+      "evidence": "海边的维尔萝娜卡片金框高亮，左侧显示战斗力213,878、攻击力4,709、防御力1,131、生命值14,104、速度193，三个技能分别标有+2、+1、+3，顶部及底部计数一致。"
+    },
+    {
+      "id": "fixture_0194",
+      "verdict": "revise",
+      "evidence": "六张英雄卡片的绿色进度条均有明显未填充区域，最长约为四分之三，没有已满的进度条。英雄数量、选中状态及各项计数与草稿一致。",
+      "corrections": [
+        {
+          "field": "visible_facts[4]",
+          "original": "部分接近或已满，部分明显未满",
+          "replacement": "均未填满，部分约为四分之三，部分不足一半"
+        }
+      ]
+    }
+  ]
+}

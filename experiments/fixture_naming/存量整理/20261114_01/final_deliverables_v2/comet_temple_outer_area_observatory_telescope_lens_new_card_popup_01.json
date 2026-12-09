@@ -1,0 +1,32 @@
+{
+  "sample_id": "fixture_0207",
+  "batch_id": "batch_05",
+  "proposed_name": "comet_temple_outer_area_observatory_telescope_lens_new_card_popup_01.png",
+  "final_assigned_name": "comet_temple_outer_area_observatory_telescope_lens_new_card_popup_01.png",
+  "variant_adjusted": false,
+  "description_zh": "彗星神殿：外围区域昏暗遮罩界面中，背景可见残缺事件文本，画面中央弹出带橙色“N”角标及光效的“观测站望远镜镜片”单张卡片弹窗，底部显示“× 点击关闭”提示。",
+  "visible_facts": [
+    "左上角标题为“彗星神殿：外围区域”，画面整体覆盖昏暗遮罩。",
+    "中央为带紫色光效的单张居中卡片弹窗，卡片左上角带橙色“N”角标，上方为圆形镜片图标。",
+    "卡片标题为“观测站望远镜镜片”，下方效果文字为“攻击时，伤害量降低30%，但额外伤害量提升200%。”。",
+    "卡片后方背景可见被遮挡的残缺文本“星光从崩塌的观测站顶部……”与“，装置旁还留有一个可以”。",
+    "画面底部居中显示“× 点击关闭”提示。",
+    "左侧遮罩下显示“英雄 3”与“战利品 -”，右上角显示多项计数（2、21、36、3/3、10/12）。"
+  ],
+  "uncertain": [
+    "所属大玩法模块名称不可从截图直接确认。",
+    "弹窗触发来源（事件新获得展示或主动查看卡片信息）无法仅凭单帧完全确认。",
+    "该物品的具体分类、获取路径及当前是否已装备或生效。"
+  ],
+  "confidence": "medium",
+  "source_image_sha256": "78b719054c7e59276c2ea9bbf4dd758ba04b8b7367792e9c53ca30315e6ab011",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\rewards\\MuMu-20260922-081544-299.png"
+  ],
+  "current_draft_path": "batches/batch_05/workers/fixture_0207/revision_03.json",
+  "current_draft_sha256": "77e02e68a3310b8c32b5c0d4de6f20b8dd042ee543d96749ca85f59fd3c39054",
+  "review_path": "batches/batch_05/reviews/revision_review_remed_0207.json",
+  "review_sha256": "046fc37782893df900db48fdea4965f8e5d4b099123469005bfd985088492d0d",
+  "observation_path": "batches/batch_05/reviews/observation_remed_0207.json",
+  "observation_sha256": "6de2da4e817be66fbe5d78bc6476a4d02af503062735908261e09be18c0fc6ee"
+}

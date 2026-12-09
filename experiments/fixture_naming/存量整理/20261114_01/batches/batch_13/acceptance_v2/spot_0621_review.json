@@ -1,0 +1,14 @@
+{
+  "sample_id": "fixture_0621",
+  "reviewer_agent": "/root/visual_late/spot_0621",
+  "reviewed_at_utc": "2026-12-07T08:11:14.6644303Z",
+  "source_image_sha256": "0eb72e6aaabd569118e67bd9d2b9f2ece468943b054f6d756a6c785711f24a7e",
+  "observation_sha256": "edad5ce17f7d9b3e700808fa329fa31e32ebb13d809f48944d737f0a3c04fe7c",
+  "reviewed_proposal_sha256": "f9d7ee7dbf77cb0a006393e127f203490afeb49e6ca297f505b6781866418641",
+  "decision": "accept",
+  "findings": [
+    "命名中的商店、一般页签、购买确认及礼物箱均能定位。商品名「亲密度献礼选择箱」和类别「亲密度礼物箱」位置正确。",
+    "标题、价格随购买次数变化的三句提示、剩余 8 次、宝箱折线角标与三个按钮均与原图一致。中间按钮由绿心图标、800 与「购买」组成；「友情点」是对图标的解释。",
+    "顶部五项资源数字与背景页签吻合。最右侧页签及后方商品被裁切或遮挡，左下黑块与未展开价格信息也符合稿件说明。"
+  ]
+}

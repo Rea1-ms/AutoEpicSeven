@@ -1,0 +1,15 @@
+{
+  "sample_id": "fixture_0605",
+  "reviewer_agent": "/root/visual_late/spot_0605",
+  "reviewed_at_utc": "2026-12-07T08:16:58.8748716Z",
+  "source_image_sha256": "7c3ef8e11d918b7e85ea9899bc722b39a549d73776acd0135566203cc7436a3a",
+  "observation_sha256": "b1377153e7c996a7f434272fcb2cbe8c7031dccb94d610cccd502b743170569a",
+  "reviewed_proposal_sha256": "087517140b17cba40593656a1d5b968c5ef6ec15d831ac5af7c3e6c2bf13a705",
+  "decision": "accept",
+  "findings": [
+    "“德朗商店”标题、商品数量、绿色购买按钮和剩余额度支持当前命名。",
+    "顶部货币和角标、左侧人物、开放时间和每12小时变更的说明与画面相符。",
+    "逐行核对4件完整商品，名称、数量、价格、时钟、折扣和购买额度均吻合；第3行没有红色折扣标。",
+    "第5行仅露出“转换石”分类、图标上部和价格300，描述和未确定项区分了分类与被截断的商品名，并保留了购买结果、列表总数的不确定性。"
+  ]
+}

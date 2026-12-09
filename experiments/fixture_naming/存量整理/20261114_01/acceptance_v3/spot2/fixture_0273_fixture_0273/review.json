@@ -1,0 +1,19 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a53-3a09-77c0-badb-77e571bc5d17",
+  "bindings": {
+    "fixture_0273": {
+      "image": "0b4ec2e520b9e1fc2a83a87daeb1c64a0b2ef89d67a3d35f94eb5da112cf7025",
+      "draft": "0cc989ea1a7a151e1821dd1c44f013d04f3cdc5f6d919a82d3900afb220054b2"
+    }
+  },
+  "observation_sha256": "7cccd26ac8a4129516f722a92d86c5da026fa1ba1473ba4e4ade43ab1be38c52",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0273",
+      "verdict": "pass",
+      "evidence": "暗化的“一起收集胡萝卜”页面上显示“活动规则”弹窗。胡萝卜获得规则写明，每消耗1点行动力得1个（购买货币时的消耗除外），世界竞技场每次得120个，竞技场每次得70个，每消耗1点光谱核心得160个。底部可见“点击关闭”和向下箭头。"
+    }
+  ]
+}

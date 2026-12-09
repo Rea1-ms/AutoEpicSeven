@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0314",
+  "batch_id": "batch_07",
+  "proposed_name": "orbis_guide_three_sisters_diary_daily_achievement_rewards_all_obtained_01.png",
+  "final_assigned_name": "orbis_guide_three_sisters_diary_daily_achievement_rewards_all_obtained_01.png",
+  "variant_adjusted": false,
+  "description_zh": "欧勒毕斯指南的三姐妹日记页面显示已获得所有每日成就奖励。",
+  "visible_facts": [
+    "左侧选中“三姐妹日记”，旁边显示“1小时”。",
+    "顶部圆形数值显示 160，奖励进度条标有 0、10、20、30、50、80、100，奖励图标上显示勾选标记。",
+    "中央显示“已获得所有每日成就奖励。”"
+  ],
+  "uncertain": [
+    "截图无法确认具体服务器、采集时间和此前操作。",
+    "无法仅凭此图确定“1小时”的具体含义。"
+  ],
+  "confidence": "高",
+  "source_image_sha256": "6954193e70c0633a10ea42dfc6ba8d6658dc95a0f9d99122a487451b058a72fb",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\mission_reward\\20261017-004607-640.png"
+  ],
+  "current_draft_path": "batches/batch_07/workers/fixture_0314/proposal.json",
+  "current_draft_sha256": "000b6ceb677e786295cb0d220f641cf5cdbfdf24c496581bd838d7a7530c2054",
+  "review_path": "batches/batch_07/reviews/fixture_0314_by_author_0313_review.json",
+  "review_sha256": "504eb4b8956a806561d79f9a163da3cb40d5ec83eac9c301b3c06a52a82627cd",
+  "observation_path": "batches/batch_07/reviews/fixture_0314_by_author_0313_observation.json",
+  "observation_sha256": "33252de71b8f54fb3770b6fe7a803a1ffee3f0ecaf1a029ad1234d81ed99fbe2"
+}

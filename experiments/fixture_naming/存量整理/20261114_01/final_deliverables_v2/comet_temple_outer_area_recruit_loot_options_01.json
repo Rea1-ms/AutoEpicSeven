@@ -1,0 +1,32 @@
+{
+  "sample_id": "fixture_0208",
+  "batch_id": "batch_05",
+  "proposed_name": "comet_temple_outer_area_recruit_loot_options_01.png",
+  "final_assigned_name": "comet_temple_outer_area_recruit_loot_options_01.png",
+  "variant_adjusted": false,
+  "description_zh": "彗星神殿：外围区域界面，石台左侧站立3名角色，中央偏下有1个关闭的蓝金色宝箱，右侧显示“招募英雄。”与“获得战利品。”两个选项，右下角为“离开”按钮。",
+  "visible_facts": [
+    "左上角显示返回箭头、标题“彗星神殿：外围区域”和问号帮助图标",
+    "右上角状态栏依次显示数值2、21、148、3/3、10/14及最右侧无数字的袋子图标",
+    "背景为灰暗石质遗迹场景，石台左侧站立3名角色，中央偏下放置1个关闭的蓝金色宝箱",
+    "画面右侧上下排列“招募英雄。”与“获得战利品。”两个选项框",
+    "左下角显示圆形数字3、战利品1、英雄3",
+    "右下角显示紫色“离开”按钮"
+  ],
+  "uncertain": [
+    "画面仅显示区域标题“彗星神殿：外围区域”，未标注该玩法的正式模式名称",
+    "无法仅凭单帧确认右侧“招募英雄。”与“获得战利品。”两个选项是否为互斥关系，也无法确定选择后的具体内容",
+    "右上角数值（2、21、148、3/3、10/14）对应的无标签图标、最右侧袋子图标及左下角圆形数字3的具体系统名称与含义无法仅凭本图确认"
+  ],
+  "confidence": "medium",
+  "source_image_sha256": "6d394e0fd7edd7bf183edda568459dbbbf093a34b8fb08badfd39e2a3b4c8be8",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\rewards\\MuMu-20260922-081730-252.png"
+  ],
+  "current_draft_path": "batches/batch_05/workers/fixture_0208/revision_03.json",
+  "current_draft_sha256": "5873d815cd05e31f2734bf7a25894fb55522177377d00f503272fa52e94773ab",
+  "review_path": "batches/batch_05/reviews/revision_review_remed_0208.json",
+  "review_sha256": "149ea022bf56f416ed6a255573c17b548b98fe52923452032508030a2944a191",
+  "observation_path": "batches/batch_05/reviews/observation_remed_0208.json",
+  "observation_sha256": "b6061364e3fac0e3583bae8d414f531f5ff17ad11f33d52b08d7c553f00b3081"
+}

@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0209",
+  "batch_id": "batch_05",
+  "proposed_name": "dimensional_exploration_comet_temple_open_chest_recruit_checkmark_01.png",
+  "final_assigned_name": "dimensional_exploration_comet_temple_open_chest_recruit_checkmark_01.png",
+  "variant_adjusted": false,
+  "description_zh": "彗星神殿外围区域，宝箱打开，招募英雄一行显示勾选标记。",
+  "visible_facts": [
+    "画面中央显示三名英雄及打开的宝箱。",
+    "右侧“招募英雄。”一行显示勾选标记，“获得战利品。”一行未显示勾选标记。",
+    "右下角显示“离开”。",
+    "底部圆形标记显示3、战利品1、英雄4，顶部显示3/3和12/14。"
+  ],
+  "uncertain": [
+    "两行标记所代表的完整业务状态。",
+    "招募的具体英雄及宝箱内容。"
+  ],
+  "confidence": 0.97,
+  "source_image_sha256": "2ed955a4d69bd3f331ba638166bb3e90363aaf9e4e69cb7de8c0ecb2043ca09a",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\rewards\\MuMu-20260922-081751-608.png"
+  ],
+  "current_draft_path": "batches/batch_05/workers/fixture_0209/revision_03.json",
+  "current_draft_sha256": "c16a0951f11c4b7b6e932febf8c1f364c57f5e27c0630fa7f789b1363dc7f08a",
+  "review_path": "batches/batch_05/reviews/review_remed_0209.json",
+  "review_sha256": "c09133a780a4bc9925cc130652b74c99c24b24d0a5f2f371372e034f82e05ea5",
+  "observation_path": "batches/batch_05/reviews/observation_remed_0209.json",
+  "observation_sha256": "5dfcb07ddffc307b9b1319d634835fa3fb70b38d5c7d61626110ec342938b86d"
+}

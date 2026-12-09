@@ -1,0 +1,30 @@
+{
+  "sample_id": "fixture_0031",
+  "batch_id": "batch_01",
+  "proposed_name": "comet_temple_center_map_question_node_blue_glow_01.png",
+  "final_assigned_name": "comet_temple_center_map_question_node_blue_glow_01.png",
+  "variant_adjusted": false,
+  "description_zh": "彗星神殿：中心区域地图界面，第2列顶部问号节点呈蓝色发光光环状态，第3列顶部问号节点点亮且正上方带白色倒三角标记。",
+  "visible_facts": [
+    "页标题显示“彗星神殿：中心区域”，右侧带问号图标。",
+    "地图共可见4列节点，包含篝火、问号和交叉双剑三种图标形状。",
+    "第1列篝火节点呈点亮状态，通过金色点状虚线连向第2列顶部带有蓝色发光光环的点亮问号节点。",
+    "第3列顶部问号节点呈点亮状态，正上方有白色倒三角标记，其余问号及交叉双剑节点呈暗色。",
+    "左下显示数字4、“战利品 4”和“英雄 5”；右上显示5、62、289以及4/4和16/16。"
+  ],
+  "uncertain": [
+    "无法单凭单帧确认各问号节点对应的具体事件内容。",
+    "无法单凭单帧确认蓝色发光光环、白色倒三角标记及金色点状连线对应的具体玩法或状态含义。"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "6816f00ce3a90c1f438d43e0a8abdb835b75181124f99407707c36edbc8d0ce1",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\events\\20261007-014348-592.png"
+  ],
+  "current_draft_path": "batches/batch_01/workers/fixture_0031/revision_03.json",
+  "current_draft_sha256": "0c9578f683cc7dff9bc72cb2c72af2ac1395aaa03715f6575273ba11a840e5d0",
+  "review_path": "batches/batch_01/reviews/revision_review_remed_0031.json",
+  "review_sha256": "bd5ba04a1cc366a9c61287a925a09a8aac0584cf178f8f8e04b1e10cb1d63aa4",
+  "observation_path": "batches/batch_01/reviews/observation_remed_0031.json",
+  "observation_sha256": "53a80745f0a2abfe0f02a8380e49a12f5ac31ff93b0c78e9bbb287f14c34a485"
+}

@@ -1,0 +1,36 @@
+{
+  "sample_id": "fixture_0616",
+  "batch_id": "batch_13",
+  "proposed_name": "heart_of_orbis_main_purify_ready_storage_full_01.png",
+  "final_assigned_name": "heart_of_orbis_main_purify_ready_storage_full_02.png",
+  "variant_adjusted": true,
+  "description_zh": "欧勒毕斯之心主界面：左侧中央法阵为空白状态，左下角“净化”按钮可用并显示“130/10”，“保管”按钮置灰；右侧显示等级 11 与“欧勒毕斯之心已升级成长！”提示，保管箱 5 个格子均已放入物品（4 个 S 级、1 个 A 级），底部显示“净化次数”已勾选、“选择保管物品”为“-”、“距离欧勒毕斯之心重置 剩余9天”，“获得奖励”按钮呈置灰状态。",
+  "visible_facts": [
+    "左上角显示返回箭头、页面标题“欧勒毕斯之心”与帮助图标“?”",
+    "顶部资源栏显示圆球图标数值 130、金币 153,438,840、天空石 1,234，右上角可见带数字 5 的铃铛、背包、带数字 4 的信封、聊天、带橙点的菜单图标及一条聊天浮窗“Zegionえ:ya ga aman lah, djb counter barrier”",
+    "左侧法阵上方显示两条滚动/公告文本：“光暗欧洲人召唤了+9 已净化的遗物项链。”与“林听召唤了+9 已净化的遗物项链。”",
+    "左侧中央蓝色菱形法阵的黑色圆心内仅显示暗色纹章，未展示已净化的物品结果",
+    "左下角绿色“净化”按钮呈亮起状态并标注“130/10”，其右侧“保管 >>”按钮呈暗色置灰状态",
+    "右侧上方显示圆形等级徽章“等级 11”、“i 欧勒毕斯之心成长”按钮及提示“✦ 欧勒毕斯之心已升级成长！”",
+    "“保管箱”区域内 5 个栏位全部被物品占满，从左到右依次为：数量 30 的 S 级物品、88 级 S 级项链、88 级 S 级戒指、88 级 S 级靴子、A 级书卷状物品，下方为“整理保管箱”按钮",
+    "保管箱下方状态区显示“净化次数”对应绿色对勾、“选择保管物品”对应“-”、“距离欧勒毕斯之心重置”对应“剩余9天”",
+    "右下角“获得奖励”按钮呈暗色置灰状态"
+  ],
+  "uncertain": [
+    "左下角存在一块黑色矩形遮挡区域，无法确认被遮挡的内容",
+    "保管箱内 5 个物品（30 数量橙色晶体状物品、3 件 88 级装备及 1 本书卷状物品）的确切名称与属性无法仅凭单帧图标确认",
+    "顶部资源栏与左下角“130/10”对应的圆球图标具体货币名称未在画面中标明",
+    "“整理保管箱”和“欧勒毕斯之心成长”等按钮点击后的具体界面或交互结果无法仅凭单帧确认"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "327334f1d721c0dcf08183f066bc2c6006393645714cf8bd9004fe1b2ad48144",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\sanctuary_monthly\\full_a_stable_20260921.png"
+  ],
+  "current_draft_path": "acceptance_v3/expanded_decisions/fixture_0616/revision.json",
+  "current_draft_sha256": "440de112298c76cd7410541e53c26685e775b46fccdf3e12ca50024ba72c1b21",
+  "review_path": "acceptance_v3/expanded_decisions/fixture_0616/peer_review.json",
+  "review_sha256": "d4213212b65127e2ec497f7931989f53cf1c1ede3c0d91d6415d8bc3f566e10f",
+  "observation_path": "acceptance_v3/expanded_decisions/fixture_0616/peer_observation.json",
+  "observation_sha256": "26188a399370827d3fc70ac29212b2748aa504c0104878c39af66aa7f432db9c"
+}

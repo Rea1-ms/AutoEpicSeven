@@ -1,0 +1,36 @@
+{
+  "sample_id": "fixture_0582",
+  "batch_id": "batch_12",
+  "proposed_name": "comet_temple_spoils_discard_modal_selected_1_of_1_01.png",
+  "final_assigned_name": "comet_temple_spoils_discard_modal_selected_1_of_1_01.png",
+  "variant_adjusted": false,
+  "description_zh": "彗星神殿：中心区域中的战利品选择弹窗（移除/消失战利品场景）。右侧“战利品”列表共显示5个战利品，第1个“探险提灯”已被选中（带高亮黄框与绿色对勾）；左侧详情卡展示“探险提灯”的名称、插图及效果说明“生命值和防御力降低30%，但攻击力提升100%。”；右侧下方提示“所选战利品将消失。”并展示带红底白叉角标的探险提灯预览；底部按钮显示“选择 (1/1)”。",
+  "visible_facts": [
+    "背景左上角（变暗）显示返回箭头及标题“彗星神殿：中心区域”",
+    "背景左侧（变暗）显示“英雄 4”和“战利品 5”",
+    "背景右上角（变暗）依次显示数值 3、52、391、3/4、13/21 及对应图标",
+    "前景弹窗右侧标题为“战利品”，横向排列5个战利品图标，其中第1个（提灯）带黄色高亮边框和绿色勾选标记，第4个带紫红色边框",
+    "前景弹窗左侧详情卡显示标题“探险提灯”、提灯插图、效果文案“生命值和防御力降低30%，但攻击力提升100%。”及底部文案“尚无相关记载的神秘战利品。”",
+    "前景弹窗右下区域显示“所选战利品将消失。”，下方单个槽位展示提灯图标且左上角带红底白叉标记",
+    "弹窗底部居中按钮显示“选择 (1/1)”",
+    "画面左下角存在纯黑色矩形遮挡块"
+  ],
+  "uncertain": [
+    "背景顶部各资源图标（3、52、391、3/4、13/21）对应的具体名称在当前单帧中未标明",
+    "战利品列表中其余4个未选中图标的名称与效果在当前单帧中未展示",
+    "弹窗后方被遮挡且变暗的事件选项完整文案无法完整辨认",
+    "左下角纯黑色矩形遮挡区域下的原始内容不可见",
+    "“彗星神殿：中心区域”所属的上级玩法名称在当前单帧中未直接显示"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "ff537e136252f844a5854e28e8273bcb7354627d5168151c0b1120600c42c964",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\dimensional_exploration_fork_oct04\\selected.png"
+  ],
+  "current_draft_path": "batches/batch_12/workers/fixture_0582/proposal.json",
+  "current_draft_sha256": "ada8073bd27f9fe7b8dc5431ced43aa018573fa8fd367168fc2cec312310453c",
+  "review_path": "batches/batch_12/reviews/review_ring_0582_by_0581.json",
+  "review_sha256": "a751515e380670128be4dae32651010bf61866a6d701f3acd8eb7f30b8786e0b",
+  "observation_path": "batches/batch_12/reviews/observation_ring_0582_by_0581.json",
+  "observation_sha256": "5afacc41708c78468eb0492096a7c5c5ef4ce7033f8ea6578425f82dbc393180"
+}

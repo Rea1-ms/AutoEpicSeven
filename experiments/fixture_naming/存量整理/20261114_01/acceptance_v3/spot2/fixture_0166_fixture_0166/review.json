@@ -1,0 +1,19 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a52-8301-7c62-9bd7-552e614d17db",
+  "bindings": {
+    "fixture_0166": {
+      "image": "cd4cf973e51516868352d48a5f4b5c2a560d519e15b9c904c675c203585a4212",
+      "draft": "c08e7d60e129e3e82ab542a4f88e758646e04da95df0a86e4363a703128784a4"
+    }
+  },
+  "observation_sha256": "50d7b8ccbcc759517341ca42edcec52a2e8a03669902465953bb786863f13814",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0166",
+      "verdict": "pass",
+      "evidence": "标题为“彗星神殿：外围区域”。最左侧交叉剑节点高亮，上方有白色倒三角，右侧交叉剑、问号和篝火节点均暗淡。顶部数值依次为2、21、30、3/3、10/10。左下圆标为1，“战利品”为“-”，“英雄”为3。"
+    }
+  ]
+}

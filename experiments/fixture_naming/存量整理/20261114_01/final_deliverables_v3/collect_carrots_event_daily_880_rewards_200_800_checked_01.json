@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0276",
+  "batch_id": "batch_06",
+  "proposed_name": "collect_carrots_event_daily_880_rewards_200_800_checked_01.png",
+  "final_assigned_name": "collect_carrots_event_daily_880_rewards_200_800_checked_01.png",
+  "variant_adjusted": false,
+  "description_zh": "一起收集胡萝卜活动页，今日获得880个胡萝卜，200至800档奖励显示勾选标记。",
+  "visible_facts": [
+    "活动菜单选中一起收集胡萝卜，页面标题相同。",
+    "今日获得胡萝卜显示880。",
+    "200、400、600、800四档奖励图标均覆盖绿色勾选标记，底部均显示红色勾选标记。",
+    "右上角显示剩余13天14小时45分。"
+  ],
+  "uncertain": [
+    "截图未展示其他档位或奖励获得过程。"
+  ],
+  "confidence": 0.94,
+  "source_image_sha256": "6f76a034a883e3d826cd91780c0d68ee7d7141371dd2ed67eefa98ed67b97ba8",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\carrot_reward_2026_11_12\\e7-activity-1112-5.png"
+  ],
+  "current_draft_path": "batches/batch_06/workers/fixture_0276/proposal.json",
+  "current_draft_sha256": "b26bacd42fe463508a80d48dafc3d881ba5d24f1b7ee0abffb06f6dfa534be6c",
+  "review_path": "batches/batch_06/reviews/review_root_author_0280_fixture_0276.json",
+  "review_sha256": "63bea453c712d814a3dd88435331680a9275a26dc63a617a2eb87253128a4eca",
+  "observation_path": "batches/batch_06/reviews/observation_root_author_0280_fixture_0276.json",
+  "observation_sha256": "20285d98a217353eb7aa457726c60ef2800af5f3acd9da684a746899c49d6a27"
+}

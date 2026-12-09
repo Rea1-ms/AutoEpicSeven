@@ -1,0 +1,35 @@
+{
+  "sample_id": "fixture_0523",
+  "batch_id": "batch_11",
+  "proposed_name": "heart_of_orbis_main_purify_ready_no_selection_01.png",
+  "final_assigned_name": "heart_of_orbis_main_purify_ready_no_selection_01.png",
+  "variant_adjusted": false,
+  "description_zh": "欧勒毕斯之心主界面（等级11），左侧中央圆环为空、“净化”按钮呈绿色高亮并显示160/10、“保管”按钮置灰；右侧保管箱展示5个物品（4个S级、1个B级）及“整理保管箱”按钮，“净化次数”为绿色对勾、“选择保管物品”为“-”、“获得奖励”按钮置灰，底部显示距离欧勒毕斯之心重置剩余9天。",
+  "visible_facts": [
+    "左上角标题为“欧勒毕斯之心”，旁有问号帮助图标；右上角资源栏显示160、153,438,840、1,234及通知(5)、背包、邮件(4)、聊天、菜单图标",
+    "左侧蓝色菱形光效框架中央为暗色圆形纹章，未展示具体物品",
+    "左下角“净化”按钮绿色高亮并显示“160/10”，右侧“保管”按钮呈暗色置灰",
+    "右上角圆形徽章显示“等级 11”，旁侧可见被部分遮挡的“欧勒毕斯之心成长”文字及“欧勒毕斯之心已升级成长！”提示",
+    "右侧“保管箱”区域内横向排列5个物品格，依次为数量30的S级道具、88级S级项链、88级S级头盔、88级S级靴子、数量20的B级道具，下方为“整理保管箱”按钮",
+    "保管箱下方显示“净化次数”对应绿色对勾，“选择保管物品”对应“-”，“距离欧勒毕斯之心重置”对应“剩余9天”",
+    "右下角“获得奖励”按钮呈暗色置灰状态",
+    "画面左上、右上及左下角存在三处黑色矩形遮挡块"
+  ],
+  "uncertain": [
+    "左上、右上及左下角三处黑色矩形遮挡区域下的原始内容不可见（右上遮挡覆盖了“欧勒毕斯之心成长”栏上半部分）",
+    "保管箱当前展示5个槽位均非空，但仅凭单帧无法确认是否已达容量上限或存在隐藏槽位",
+    "保管箱内5件物品的具体中文名称与装备详细属性无法仅凭图标和数字确认",
+    "顶部资源栏“160”及净化按钮左侧货币图标的具体中文名称未在画面中标出"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "972f723962bf6b711621bc6eeea4e3023e956423314f95b875e894371e2a383b",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\sanctuary\\deposit\\sanctuary-full-b-20260921.png"
+  ],
+  "current_draft_path": "batches/batch_11/workers/fixture_0523/proposal.json",
+  "current_draft_sha256": "f70f59434ec3c5d4bf159088f5a2303f2a4427ca1673130c837c665c14177096",
+  "review_path": "batches/batch_11/reviews/review_ring_0523_by_0522.json",
+  "review_sha256": "a9f03a13ddfc12d9289fb9ee2fd79d6c1b86d8fc2215556f108b6ec6026aa401",
+  "observation_path": "batches/batch_11/reviews/observation_ring_0523_by_0522.json",
+  "observation_sha256": "58de79829623f4b181591f61f3c47d517a058295628af11be978e2c3c5f70d8f"
+}

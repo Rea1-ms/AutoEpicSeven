@@ -1,0 +1,30 @@
+{
+  "sample_id": "fixture_0442",
+  "batch_id": "batch_09",
+  "proposed_name": "episode_selection_episode6_chapter3_highlighted_01.png",
+  "final_assigned_name": "episode_selection_episode6_chapter3_highlighted_01.png",
+  "variant_adjusted": false,
+  "description_zh": "选取篇章页面选中第六篇章终焉的挽歌，中央的第三章宣告终焉带蓝色高亮边框。",
+  "visible_facts": [
+    "页面左上显示选取 Episode，左侧第六篇章终焉的挽歌所在行高亮",
+    "中央显示 Part 1 终焉的挽歌和剧情简介",
+    "第三章宣告终焉卡片带蓝色高亮边框，显示 0/15",
+    "第二章阴影笼罩下的圣所显示 15/15 和勾选标记，第四章梦境彼端显示 0/15",
+    "右侧可见带锁图标的卡片"
+  ],
+  "uncertain": [
+    "截图顶部及左下角有黑色遮挡，遮挡内容无法确认",
+    "蓝色边框的具体交互含义无法仅凭画面确认"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "541f02df9ae3778947b10f0e366019b552493b2c5d25ace83bef1e1657e10286",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode_navigation\\MuMu-20261021-220728-697.png"
+  ],
+  "current_draft_path": "batches/batch_09/workers/fixture_0442/revision_01.json",
+  "current_draft_sha256": "051d6d726b022c2be74b54b5752f8951b8bb3797fd77b0da791b532916ee6326",
+  "review_path": "batches/batch_09/reviews/review_ring_0442_by_0408.json",
+  "review_sha256": "ad62e157a9686bc8a16ed4d982f9a8e5ed33385bc29f94335cbf6eaeec8117ee",
+  "observation_path": "batches/batch_09/reviews/observation_ring_0442_by_0408.json",
+  "observation_sha256": "a15c449b804e1bfce86292e1b73892ecc14469a7223a6f7a8b071904a0bc99d2"
+}

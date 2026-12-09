@@ -1,0 +1,8 @@
+{
+  "sample_id": "fixture_0151",
+  "reviewer_agent": "/root/review_evidence/batch_check_a",
+  "source_image_sha256": "e0ce7ba268b87b03f4f3930d41c87a32b85f314776d8b809bbfbea27af3f26a9",
+  "observation": "0151｜「彗星神殿：外围区域」路线图。左端交叉双剑沿亮点经过两个问号，中央问号带蓝色光圈，右上亮问号上方有向下三角。底部圆标 2、「战利品 -」「英雄 4」。能辨认标记，不能确认蓝圈和三角各代表当前位置、预选还是可达点，也看不出问号内具体事件。",
+  "recorded_at_utc": "2026-12-07T08:09:36.804Z",
+  "recorder": "/root/review_evidence"
+}

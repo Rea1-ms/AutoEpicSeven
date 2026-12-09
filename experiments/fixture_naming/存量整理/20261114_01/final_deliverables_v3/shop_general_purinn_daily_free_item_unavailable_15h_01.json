@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0335",
+  "batch_id": "batch_07",
+  "proposed_name": "shop_general_purinn_daily_free_item_unavailable_15h_01.png",
+  "final_assigned_name": "shop_general_purinn_daily_free_item_unavailable_15h_01.png",
+  "variant_adjusted": false,
+  "description_zh": "商店一般页的普琳每日免费商品灰显，显示 0/1 和 15 小时后可购买。",
+  "visible_facts": [
+    "商店的一般分类处于选中状态。",
+    "右下角普琳每日免费商品显示 0/1，商品区域灰显。",
+    "该商品下方显示“15小时后可购买”。",
+    "页面中还显示行动力、光谱核心及其他商品。"
+  ],
+  "uncertain": [
+    "截图不能确定商品之前是否已领取。",
+    "截图不能确认倒计时以外的购买条件或后续状态。"
+  ],
+  "confidence": 0.96,
+  "source_image_sha256": "97677c6c42f7aa437cca94ddf18003894550b6ca6cf8583e26e73b20e70ae624",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\store\\store-daily-free-claimed-20261014.png"
+  ],
+  "current_draft_path": "batches/batch_07/workers/fixture_0335/proposal.json",
+  "current_draft_sha256": "14acbf153e4f58104d32d41a8c756edaed796b9da0c54b6d89e92dbeaa825121",
+  "review_path": "batches/batch_07/reviews/fixture_0335_by_author_0334_review.json",
+  "review_sha256": "e692845e13fe9dfc0445bba6615a2cd67e2f642ce66b43b03538379ae5293f92",
+  "observation_path": "batches/batch_07/reviews/fixture_0335_by_author_0334_observation.json",
+  "observation_sha256": "6863011e482bfc94fc7f5e2f120204112706e70960554616f2d640e3848c1162"
+}

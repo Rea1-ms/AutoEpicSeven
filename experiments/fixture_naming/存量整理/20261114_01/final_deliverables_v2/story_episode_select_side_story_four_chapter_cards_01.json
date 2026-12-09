@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0443",
+  "batch_id": "batch_09",
+  "proposed_name": "story_episode_select_side_story_four_chapter_cards_01.png",
+  "final_assigned_name": "story_episode_select_side_story_four_chapter_cards_01.png",
+  "variant_adjusted": false,
+  "description_zh": "选取篇章页面选中外传亚奇熄灭余烬的悲歌，右侧显示四张带蓝色勾形图标的章节卡片。",
+  "visible_facts": [
+    "左上角标题为选取Episode，左侧列表高亮外传Episode：亚奇，副标题为熄灭余烬的悲歌",
+    "右侧标题为熄灭余烬的悲歌，下方显示故事简介",
+    "右侧显示四张章节卡片：精灵王的契约者、火之契约者、真相的异面、最后的火焰",
+    "四张卡片均有蓝色勾形图标，数量分别为9/9、12/12、12/12、9/9"
+  ],
+  "uncertain": [
+    "无法仅凭截图确认勾形图标的具体含义",
+    "无法确认各章节是否存在画面未显示的其他内容"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "a33a93da754d0d5f04d257268e18796e6d72c08370fe8cd06fb007321dccd7d7",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode_navigation\\MuMu-20261021-220732-535.png"
+  ],
+  "current_draft_path": "batches/batch_09/workers/fixture_0443/revision_01.json",
+  "current_draft_sha256": "0dbafa0c01adcda2e5ca6beac3c65416aac9ac476c2faf036af4217c18753668",
+  "review_path": "batches/batch_09/reviews/review_ring_0443_by_0410.json",
+  "review_sha256": "15431ebc415b363aefd9652b53803ca0baff701e64fb2b19c6ea3d705d36e103",
+  "observation_path": "batches/batch_09/reviews/observation_ring_0443_by_0410.json",
+  "observation_sha256": "bb0eb71fef275d1ec845f9842ee52958cd5eee5483ba2d07f86a125f04d0914e"
+}

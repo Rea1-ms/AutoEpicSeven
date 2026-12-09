@@ -1,0 +1,8 @@
+{
+  "sample_id": "fixture_0189",
+  "reviewer_agent": "/root/review_evidence/batch_check_g",
+  "source_image_sha256": "b2f89cd1c383b24d08790ac8858d406138d7338f3c29fa88bc75d662f1641262",
+  "observation": "0189：标题「全职业招募券」，左栏「无选择的英雄。」，首个完整列可读圣炎的艾庭、新绿的艾庭、冒险家拉斯，右下「招募英雄」暗色；顶端3/3、16/22，底部战利品10、英雄5。图中无法确定曾如何滚动或进入。",
+  "recorded_at_utc": "2026-12-07T08:09:36.940Z",
+  "recorder": "/root/review_evidence"
+}

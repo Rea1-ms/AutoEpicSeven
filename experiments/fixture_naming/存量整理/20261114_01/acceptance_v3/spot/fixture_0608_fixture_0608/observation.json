@@ -1,0 +1,13 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a50-5512-72d3-852c-c35c2ee19717",
+  "images": {
+    "fixture_0608": "5e013504ab5a06f770d03e561b005f6ea57c4fbed9dc386c453b7f8f3800d07a"
+  },
+  "rows": [
+    {
+      "id": "fixture_0608",
+      "observation": "讨伐异界选择页，左侧大面积为黑色。右侧从上到下可见3张卡片：讨伐双足飞龙带红色火焰图标，讨伐魔像带绿色树形图标，讨伐报丧妖的卡片下部超出画面。未见明确选中标记或可辨数字。"
+    }
+  ]
+}

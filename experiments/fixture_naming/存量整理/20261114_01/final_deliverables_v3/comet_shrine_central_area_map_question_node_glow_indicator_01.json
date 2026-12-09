@@ -1,0 +1,32 @@
+{
+  "sample_id": "fixture_0154",
+  "batch_id": "batch_04",
+  "proposed_name": "comet_shrine_central_area_map_question_node_glow_indicator_01.png",
+  "final_assigned_name": "comet_shrine_central_area_map_question_node_glow_indicator_01.png",
+  "variant_adjusted": false,
+  "description_zh": "“彗星神殿：中心区域”的节点路径地图界面，可见篝火/火焰、交叉剑、带交叉剑兽首与问号等多种圆形节点；第 1 列篝火节点与第 2 列中间问号节点呈亮白色高亮并以亮黄色虚线相连，其中第 2 列中间问号节点带有蓝白色发光外圈，第 3 列中间问号节点无此外发光圈、呈亮白色高亮且正上方带有白色倒三角指示标。",
+  "visible_facts": [
+    "顶部左上角显示返回箭头、标题“彗星神殿：中心区域”及圆形问号图标。",
+    "画面主体为由 4 列圆形节点和虚线路径构成的区域地图，节点图标包含篝火/火焰、交叉剑、带交叉剑的兽首以及问号。",
+    "第 1 列可见 1 个呈亮白色高亮的篝火节点，通过亮黄色虚线向右连接至第 2 列中间的问号节点。",
+    "第 2 列中间的问号节点呈亮白色高亮且带有明显的蓝白色发光外圈；第 3 列中间的问号节点无此外发光圈，呈亮白色高亮且正上方带有白色倒三角指示标。",
+    "其余节点（第 2 列上下交叉剑与问号、第 3 列上下交叉剑与问号，以及第 4 列 5 个节点）均呈暗灰色显示。",
+    "底部左下角依次显示圆形数字“5”、“战利品 4”和“英雄 4”；顶部右上角显示多组图标及计数（5、59、391、4/4、14/18 及钱袋图标）。"
+  ],
+  "uncertain": [
+    "问号、交叉剑、篝火/火焰及带交叉剑兽首图标各自对应的具体事件或关卡类型无法仅凭单帧截图确定。",
+    "第 2 列中间问号节点的蓝白色发光外圈与第 3 列中间问号节点正上方的白色倒三角指示标各自代表的具体进度或交互状态无法仅凭单帧截图确定。",
+    "顶部右上角各资源图标及计数、左下角数字“5”的具体含义，以及该页面所属的完整玩法模块名称无法仅凭单帧截图确定。"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "63a397c64fafbf2e9cca25aa5c8db32bf593c9b7422b73adce54c35e6e3f502e",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\events\\sample-20261006-220702-25919c11-after-02-map.png"
+  ],
+  "current_draft_path": "batches/batch_04/workers/fixture_0154/revision_03.json",
+  "current_draft_sha256": "fa5aff897f7821a14393a0ff601d7f734c04e21ae8a53263fe0dc43aa703dd8d",
+  "review_path": "batches/batch_04/reviews/revision_review_remed_0154.json",
+  "review_sha256": "6900c67849592343a4a606b3da08e5672008613079846432fca11c8c858e87ca",
+  "observation_path": "batches/batch_04/reviews/observation_remed_0154.json",
+  "observation_sha256": "331171cdafd139993f59bcf7a5e1e9fdded10a0871136af06bce2e22b406d0c9"
+}

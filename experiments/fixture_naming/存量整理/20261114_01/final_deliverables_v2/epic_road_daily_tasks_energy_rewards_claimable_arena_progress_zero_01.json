@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0327",
+  "batch_id": "batch_07",
+  "proposed_name": "epic_road_daily_tasks_energy_rewards_claimable_arena_progress_zero_01.png",
+  "final_assigned_name": "epic_road_daily_tasks_energy_rewards_claimable_arena_progress_zero_01.png",
+  "variant_adjusted": false,
+  "description_zh": "史诗之路每日任务弹窗显示两项行动力任务奖励可领取，竞技场任务进度均为零。",
+  "visible_facts": [
+    "每日任务标签被选中，旁边有赛季任务标签。",
+    "消耗行动力任务分别显示100/100和200/200，各有一个绿色领取按钮及数量10的奖励图标。",
+    "畅玩竞技场任务分别显示0/3和0/5，各有一个前往按钮及数量15的奖励图标。"
+  ],
+  "uncertain": [
+    "截图无法确认领取按钮是否已被操作或奖励是否到账。",
+    "无法从截图确认其他未显示任务的状态。"
+  ],
+  "confidence": 0.95,
+  "source_image_sha256": "cb32001270edbbd5203a63015e82c663ce432e0499f50e7cace6aaeb00526424",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\october_2026_10_29\\MuMu-20261029-213321-139.png"
+  ],
+  "current_draft_path": "batches/batch_07/workers/fixture_0327/proposal.json",
+  "current_draft_sha256": "ed717df3c47bebd646211b8bf2d998b37509e39bb9fa17875bd2407dccf05cee",
+  "review_path": "batches/batch_07/reviews/fixture_0327_by_author_0326_review.json",
+  "review_sha256": "5d3c8b7d3706cd3b63bd2e9c35be780bac9840b56fa90b20b4f25945d30db700",
+  "observation_path": "batches/batch_07/reviews/fixture_0327_by_author_0326_observation.json",
+  "observation_sha256": "2e41b0e0843f16699086ef196cfcfb1a8f2362d7bd16d0615cc5db82e250cd08"
+}

@@ -1,0 +1,13 @@
+{
+  "sample_id": "fixture_0607",
+  "reviewer_agent": "/root/independent_review",
+  "source_image_sha256": "68fd1b0af19859f0f1874ea6ee79c253c4f6c384156327a4626157649e40c9f2",
+  "region_xyxy": [
+    1039,
+    10,
+    1091,
+    55
+  ],
+  "representation": "灰度阈值158，白色轮廓",
+  "observation": "上方是一段分格的横向盖状轮廓，下方是较宽的箱体，中间两侧各有小扣或饰件。可以辨认为箱子／宝箱样式的图标。裁图内没有可读文字，仅凭这一图标不能确定奖励类型、领取状态或打开状态。"
+}

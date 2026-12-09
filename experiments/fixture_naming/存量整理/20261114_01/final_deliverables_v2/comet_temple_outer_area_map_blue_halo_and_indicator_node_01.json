@@ -1,0 +1,31 @@
+{
+  "sample_id": "fixture_0175",
+  "batch_id": "batch_04",
+  "proposed_name": "comet_temple_outer_area_map_blue_halo_and_indicator_node_01.png",
+  "final_assigned_name": "comet_temple_outer_area_map_blue_halo_and_indicator_node_01.png",
+  "variant_adjusted": false,
+  "description_zh": "“彗星神殿：外围区域”的地图上，前三列上方的节点由金色点线相连。第三列上方的面具与交叉武器图标有蓝色光圈，最右节点上方有白色倒三角。",
+  "visible_facts": [
+    "左上角有返回箭头、标题“彗星神殿：外围区域”和圆圈问号。",
+    "右上角图标旁从左到右显示0、21、248、3/3、12/18，最右侧是袋形图标。",
+    "地图分四列。第一列有三个箱形图标，上方亮、下方两个暗。第二列从上到下是亮色面具与交叉武器、暗色问号、暗色天平和暗色交叉双剑。",
+    "第三列的三个图标都呈面具与交叉武器形，上方图标有蓝色光圈，下方两个呈暗色。第四列仅见一个亮色尖角面具状图标，上方有白色倒三角。",
+    "金色点线从第一列上方的箱形图标，经第二列上方连至第三列蓝色光圈。光圈到右端图标之间仍有零星白色和黄色亮点，下方多条分支的点线较暗。",
+    "左下角圆环内为5，旁边是“战利品 3”和“英雄 4”。"
+  ],
+  "uncertain": [
+    "页面标题仅标明区域，单帧无法确认玩法全名、各节点图标的具体含义或问号事件的内容。",
+    "无法仅凭光圈和倒三角确定当前位置、通关进度或可选路线。"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "5aec204de17b58efd49655b9be2f34c303981fd348c31918338bcd2302733343",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\map\\MuMu-20260922-082926-197.png"
+  ],
+  "current_draft_path": "batches/batch_04/renewed_acceptance_20261207_01/repair_fixture_0175.json",
+  "current_draft_sha256": "e8cbb7831505f8ff251892649f2b92cce9add388f86d01b6fdbb0050d1e44909",
+  "review_path": "batches/batch_04/renewed_acceptance_20261207_01/direct_review_0175_1209.json",
+  "review_sha256": "2e145b1609da33afdf0ccf1d11ee45257136188ef52fbd00c0859f7c65d1f0bf",
+  "observation_path": "batches/batch_04/renewed_acceptance_20261207_01/direct_observation_0175_1209.json",
+  "observation_sha256": "a7fc8cb006f522046584f6f5242adf7a6af3f105f5a2abfa3c349954b2d05c34"
+}

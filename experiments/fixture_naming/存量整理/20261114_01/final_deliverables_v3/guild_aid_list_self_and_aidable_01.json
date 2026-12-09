@@ -1,0 +1,34 @@
+{
+  "sample_id": "fixture_0455",
+  "batch_id": "batch_10",
+  "proposed_name": "guild_aid_list_self_and_aidable_01.png",
+  "final_assigned_name": "guild_aid_list_self_and_aidable_01.png",
+  "variant_adjusted": false,
+  "description_zh": "骑士团活动弹窗的“资源支援”页签，显示今日支援上限0/200，列表含1条本人4/4下级精灵之花记录与3条可支援2个的初始企鹅记录。",
+  "visible_facts": [
+    "弹窗左侧标题为“骑士团活动”，包含“资源支援”（当前带蓝色高亮）、“团员商店”、“每周任务”三个页签",
+    "右侧内容区标题为“资源支援”，顶部显示“今日支援上限 0/200”，右上角显示暗色“+ 请求支援”按钮",
+    "列表第1行为“英雄升级材料 下级精灵之花”，进度条显示4/4，右侧显示“持有：8,438”及暗色“本人”按钮",
+    "列表第2行为“英雄升等材料 初始企鹅”，进度条显示0/8，右侧显示“持有：707”及绿色“支援2个”按钮",
+    "列表第3行为“英雄升等材料 初始企鹅”，进度条显示4/8，右侧显示“持有：707”及绿色“支援2个”按钮",
+    "列表第4行为“英雄升等材料 初始企鹅”，进度条显示4/8，右侧显示“持有：707”及绿色“支援2个”按钮",
+    "弹窗底部居中显示“× 点击关闭”",
+    "列表头像右侧存在竖向黑色矩形遮挡块，画面左下角亦有一处黑色矩形遮挡块"
+  ],
+  "uncertain": [
+    "列表头像右侧竖向黑色遮挡块覆盖的原始内容不可见",
+    "画面左下角黑色遮挡块覆盖的原始内容不可见",
+    "列表下方是否还有未显示出的更多支援记录单帧不可见"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "dbe476c1ebc05a6449b00c363685d47007db3d226b0a2a552b9a5dfde70b8d40",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\knights\\donate\\MuMu-20261018-142106-068.png"
+  ],
+  "current_draft_path": "batches/batch_10/workers/fixture_0455/proposal.json",
+  "current_draft_sha256": "6b61b937725d7125c94912cb224bfd196aca28b11910e6a5d2c151ff74bdee20",
+  "review_path": "batches/batch_10/reviews/review_ring_0455_by_0454.json",
+  "review_sha256": "5d671f9e4a823130b9d0ca439ab47358894fea63948a0918ef40c4e2d3b94353",
+  "observation_path": "batches/batch_10/reviews/observation_ring_0455_by_0454.json",
+  "observation_sha256": "1f43d49944cafff075da20c16242b61dd91adfc91dc6a7bb6fc7cd5ba2b7d47b"
+}

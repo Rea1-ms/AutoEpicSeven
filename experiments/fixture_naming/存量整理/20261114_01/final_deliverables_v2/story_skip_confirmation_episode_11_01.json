@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0364",
+  "batch_id": "batch_08",
+  "proposed_name": "story_skip_confirmation_episode_11_01.png",
+  "final_assigned_name": "story_skip_confirmation_episode_11_01.png",
+  "variant_adjusted": false,
+  "description_zh": "第11集标题画面上显示跳过故事确认弹窗。",
+  "visible_facts": [
+    "弹窗文字为“确定要跳过故事吗？”。",
+    "弹窗下方有“取消”和“确认”按钮。",
+    "背景中央可见“第11集”，右上角有“跳过”。"
+  ],
+  "uncertain": [
+    "背景较暗，集标题无法可靠辨认。",
+    "所属活动、服务器以及弹窗出现之前或之后的状态无法由单帧确认。"
+  ],
+  "confidence": 0.95,
+  "source_image_sha256": "79e920b55769fa572c2159c7ff7c74c8e4445e2cc26d7ba63364379031756f29",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\story_push\\20261029-212454-720.png"
+  ],
+  "current_draft_path": "batches/batch_08/workers/fixture_0364/proposal.json",
+  "current_draft_sha256": "4a628620d285143f66e00fb2d83e80264cb910ed662700cc6de604c4b3374cc6",
+  "review_path": "batches/batch_08/reviews/fixture_0364_by_author_0363_review.json",
+  "review_sha256": "81643d4823342fda4ed39b47604565cea49bd02ec895439a0b23fbb988711df2",
+  "observation_path": "batches/batch_08/reviews/fixture_0364_by_author_0363_observation.json",
+  "observation_sha256": "f59ccf269208dd11f295483c4064b19a61c6702f3f64134c6f5e36fd51c9c70b"
+}

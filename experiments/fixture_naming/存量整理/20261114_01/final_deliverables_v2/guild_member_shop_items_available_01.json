@@ -1,0 +1,33 @@
+{
+  "sample_id": "fixture_0470",
+  "batch_id": "batch_10",
+  "proposed_name": "guild_member_shop_items_available_01.png",
+  "final_assigned_name": "guild_member_shop_items_available_01.png",
+  "variant_adjusted": false,
+  "description_zh": "骑士团活动弹窗中的“团员商店”页面。左侧导航栏当前选中“团员商店”，上方显示“骑士团活动”，下方可见“资源支援”和“每周任务”。右侧商品网格完整展示8件有剩余购买次数的商品（购买按钮均为绿色），左侧边缘另有2张被部分遮挡的商品卡片，右上角显示3种货币余额（275、830、72,112），底部有“点击关闭”按钮。",
+  "visible_facts": [
+    "左侧栏标题为“骑士团活动”，包含“资源支援”、“团员商店”（高亮选中）、“每周任务”三个标签",
+    "主内容区标题为“团员商店”，底部显示“× 点击关闭”按钮",
+    "右上角显示3种货币图标及对应数值：275、830、72,112",
+    "商品区最左侧可见上下2张被部分截断的卡片，均露出“5/6”角标、部分“次”字及部分绿色按钮",
+    "上排完整可见4张商品卡片：希望堡垒（5/6，每个账号可购买6次，绿色按钮750）、金光传承石（2/2，一个月可购买2次，绿色按钮300）、50个神秘奖牌（1/1，一周可购买1次，绿色按钮200）、猛烈火焰之缘（5/5，一个月可购买5次，绿色按钮100）",
+    "下排完整可见4张商品卡片：最上级精灵之花（10/10，一个月可购买10次，绿色按钮600）、魔罗戈拉（5/5，一个月可购买5次，绿色按钮250）、清新自然之缘（5/5，一个月可购买5次，绿色按钮100）、冰凉寒气之缘（5/5，一个月可购买5次，绿色按钮100）"
+  ],
+  "uncertain": [
+    "商品列表最左侧2张被截断卡片的商品名称、图标及价格不可见",
+    "商品列表右侧边界之外是否还有更多商品无法从单帧确认",
+    "右上角3种货币图标的具体中文名称未以文字标注",
+    "弹窗背后被半透明遮罩覆盖的背景界面内容不可清晰辨认"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "f59c43016f66a3b84200403c2c2e689607a2fbbc309e247e0dd7e4b4d430589b",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\knights\\shop\\MuMu-20261001-171607-666.png"
+  ],
+  "current_draft_path": "batches/batch_10/workers/fixture_0470/proposal.json",
+  "current_draft_sha256": "cd049c6aead3607525240bbdedce9b9f7f15c4df79db647b57ef60387677a7ff",
+  "review_path": "batches/batch_10/reviews/review_ring_0470_by_0469.json",
+  "review_sha256": "7fe0db12df2f3ff8abe3e9ca31164f3eada6046e1608f0b542688487594db8d7",
+  "observation_path": "batches/batch_10/reviews/observation_ring_0470_by_0469.json",
+  "observation_sha256": "ebd1714e4f57f282cd1b4b09d120c27d0cc0aabdd9dd0125b9d7bccb25d6feb3"
+}

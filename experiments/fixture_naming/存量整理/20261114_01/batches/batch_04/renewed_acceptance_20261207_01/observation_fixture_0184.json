@@ -1,0 +1,8 @@
+{
+  "sample_id": "fixture_0184",
+  "reviewer_agent": "/root/review_evidence/spot_0184",
+  "recorder": "/root/review_evidence",
+  "recorded_at_utc": "2026-12-07T07:49:00.274Z",
+  "source_image_sha256": "3d4e35d0b115c13be4df3c1fee81908cb53c7888966212d620e9ed7bedcb69d2",
+  "observation": "0184 独立观察：左上标题「彗星神殿：中心区域」。画面是节点路线图；左侧白亮篝火沿金色点线连到偏左上方发蓝光的问号，右侧另一个亮问号上有白色向下三角，其余多为暗色的问号、篝火和交叉武器图标。底部「战利品 4」「英雄 4」，左下圆圈 5。图上没有事件名称或结算弹窗，无法确定问号的具体内容、蓝光与白三角分别代表何种状态，也无法从静帧判断玩家刚进行了哪项操作。"
+}

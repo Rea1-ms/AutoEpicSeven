@@ -1,0 +1,30 @@
+{
+  "sample_id": "fixture_0422",
+  "batch_id": "batch_09",
+  "proposed_name": "battle_result_clear_three_missions_checked_01.png",
+  "final_assigned_name": "battle_result_clear_three_missions_checked_01.png",
+  "variant_adjusted": false,
+  "description_zh": "战斗画面中央显示三颗星和 CLEAR，下方三项关卡任务均带绿色勾选标记，各显示数量为 5 的蓝色晶石图标。",
+  "visible_facts": [
+    "中央显示三颗星和 CLEAR",
+    "三项关卡任务分别显示闯关成功、3名以上英雄存活、未使用攻略英雄、继续战斗，均带绿色勾选标记",
+    "每项任务下方均显示蓝色晶石图标和数字 5",
+    "左上角显示 3/3，右下角有箭头"
+  ],
+  "uncertain": [
+    "具体关卡名称及所属玩法不可见",
+    "图标对应物品的名称无法确认"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "4604c1bc188e64a8a246b996691dc2c7d9fabc6ad33d334872eaeb677cfd7ff3",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\input\\episode\\MuMu-20261019-224016-279.png",
+    "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\episode\\clear_20261019.png"
+  ],
+  "current_draft_path": "batches/batch_09/workers/fixture_0422/proposal.json",
+  "current_draft_sha256": "f57f02c5440f82aff26ba3512e72356d3c9a05a6a02314102f332474ac63ccf0",
+  "review_path": "batches/batch_09/reviews/review_blind_0422.json",
+  "review_sha256": "1aa3e20dcf3ee30b0bbf86a639b03083e26f00d1311b11b8e332b1458188d14a",
+  "observation_path": "batches/batch_09/reviews/observation_blind_0422.json",
+  "observation_sha256": "0b9875a3b170a90a6532d5cb4749ca49e63091d1d8ddfca6a7ee5308db4e46a7"
+}

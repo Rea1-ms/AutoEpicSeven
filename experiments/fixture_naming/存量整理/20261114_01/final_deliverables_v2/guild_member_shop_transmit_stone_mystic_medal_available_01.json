@@ -1,0 +1,33 @@
+{
+  "sample_id": "fixture_0485",
+  "batch_id": "batch_10",
+  "proposed_name": "guild_member_shop_transmit_stone_mystic_medal_available_01.png",
+  "final_assigned_name": "guild_member_shop_transmit_stone_mystic_medal_available_01.png",
+  "variant_adjusted": false,
+  "description_zh": "骑士团活动界面中选中“团员商店”页签，主区域以两行多列卡片展示商品列表，完整可见进攻号角（4/6）、希望堡垒（5/6）、金光传承石（2/2）、选择指标（5/6）、最上级精灵之花（10/10）、50个神秘奖牌（1/1）等有剩余次数的商品，最左列（胜利旗帜、团结象征）与最右列卡片存在边缘遮挡或截断，右上角显示三种货币数值455、635、77,507，底部中央显示“× 点击关闭”。",
+  "visible_facts": [
+    "左侧栏标题为“骑士团活动”，包含“资源支援”“团员商店”“每周任务”三个页签，当前“团员商店”处于蓝色高亮选中状态",
+    "主面板左上角标题为“团员商店”，右上角依次显示三种货币图标及数值：455、635、77,507",
+    "第一行可见商品卡片依次为：胜利旗帜（5/6，红色图标750，左边缘微遮挡）、进攻号角（4/6，每个账号可购买6次，红色图标750）、希望堡垒（5/6，每个账号可购买6次，红色图标750）、金光传承石（2/2，一个月可购买2次，红色图标300），以及右边缘被截断的“清新自然”卡片（可见“一个月可购”及红色图标“10”）",
+    "第二行可见商品卡片依次为：团结象征（5/6，红色图标750，左边缘微遮挡）、选择指标（5/6，每个账号可购买6次，红色图标750）、最上级精灵之花（10/10，一个月可购买10次，金色图标600）、50个神秘奖牌（1/1，一周可购买1次，红色图标200），以及右边缘被截断的“猛烈火焰”卡片（可见“一个月可购”及红色图标“10”）",
+    "画面中所有可见商品的价格按钮均为绿色，且所有完整可见的限购次数均大于0",
+    "窗口底部中央显示“× 点击关闭”提示条"
+  ],
+  "uncertain": [
+    "最右侧第5列商品的完整名称、剩余次数标签及完整价格数字被画面右边界截断（仅可见“清新自然”“一个月可购”“10”和“猛烈火焰”“一个月可购”“10”）",
+    "最左侧第1列“胜利旗帜”和“团结象征”卡片左侧边缘被左侧栏遮挡，限购文案首字不可见（仅显示“个账号可购买6次”）",
+    "右上角三种货币（455、635、77,507）的具体名称未在画面中以文字标出",
+    "单帧仅展示静态列表状态，无法确认列表之外是否还有其他商品或点击绿色价格按钮后的交互结果"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "256572c15771e66d850b7ffbb1703e80dfabddfdfba7365dca62185b7acb5d68",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\knights\\shop\\MuMu-20261102-225245-730.png"
+  ],
+  "current_draft_path": "batches/batch_10/workers/fixture_0485/proposal.json",
+  "current_draft_sha256": "b2d1ad79a497000ad4af01e1c586b3ff1e1c987e055d11562fe93131ce764008",
+  "review_path": "batches/batch_10/reviews/review_ring_0485_by_0484.json",
+  "review_sha256": "d2d7aa9ca4be3587ef34502c45e1d983df5110c6e5483e21d6aadf58634594fd",
+  "observation_path": "batches/batch_10/reviews/observation_ring_0485_by_0484.json",
+  "observation_sha256": "7d2496ff0ac6df02d3caf0f8d22fd3e487fb542c824481b07bf156815b84e455"
+}

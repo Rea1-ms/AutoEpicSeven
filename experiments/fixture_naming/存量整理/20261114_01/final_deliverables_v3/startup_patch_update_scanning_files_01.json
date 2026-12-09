@@ -1,0 +1,32 @@
+{
+  "sample_id": "fixture_0512",
+  "batch_id": "batch_11",
+  "proposed_name": "startup_patch_update_scanning_files_01.png",
+  "final_assigned_name": "startup_patch_update_scanning_files_01.png",
+  "variant_adjusted": false,
+  "description_zh": "《第七史诗》启动标题界面上弹出“更新补丁”横向半透明遮罩，正处于收集更新下载信息与扫描待下载文件状态，显示“正在收集更新下载信息……”、“正在扫描待下载文件 (20%)”及“补丁大小 : 8.3 GB”，当前画面无交互按钮，左下角存在纯黑色矩形遮挡。",
+  "visible_facts": [
+    "背景为《第七史诗》标题界面插画，半透明遮罩后方中央可见“第七史诗”中文字样",
+    "画面底部中央显示“© Smilegate. All Rights Reserved.”",
+    "画面中央覆盖全宽半透明深色遮罩，顶部标题为“更新补丁”，下方有一条两端带菱形装饰的细分隔线",
+    "遮罩中部显示主提示语“正在收集更新下载信息……”",
+    "遮罩中下部两行文字分别显示“正在扫描待下载文件 (20%)”和“补丁大小 : 8.3 GB”",
+    "当前帧未显示任何可点击按钮（如确认、取消、重试）或进度条控件",
+    "画面左下角有一块纯黑色矩形遮挡区域"
+  ],
+  "uncertain": [
+    "左下角纯黑色矩形遮挡区域下的具体文字内容（如客户端版本号或其他状态信息）不可见",
+    "客户端所属区服、账号登录状态及扫描完成后的后续界面流转无法从单帧确认"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "60e2de870865695793e6e853ebd02b43f65bbd70509484c182d07871566c96eb",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\login_update\\global_cn\\MuMu-20261029-194725-016.png"
+  ],
+  "current_draft_path": "batches/batch_11/workers/fixture_0512/proposal.json",
+  "current_draft_sha256": "d828764b0f7e0d3545676aacd7cbc7ab9000a65d025d68bc0309a11785c48482",
+  "review_path": "batches/batch_11/reviews/review_ring_0512_by_0511.json",
+  "review_sha256": "bcf5e3b363d00aeb7b41496a42f74dd06465cb2fdb8ffb4db7b7b15db6b6e916",
+  "observation_path": "batches/batch_11/reviews/observation_ring_0512_by_0511.json",
+  "observation_sha256": "bea697fac3ab94946e767bf9e9bfa0d31cb1c8eeef2a1a5743a4cb2265d23656"
+}

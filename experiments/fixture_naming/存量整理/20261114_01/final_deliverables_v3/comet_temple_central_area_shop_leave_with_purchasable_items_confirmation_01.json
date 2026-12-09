@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0230",
+  "batch_id": "batch_05",
+  "proposed_name": "comet_temple_central_area_shop_leave_with_purchasable_items_confirmation_01.png",
+  "final_assigned_name": "comet_temple_central_area_shop_leave_with_purchasable_items_confirmation_01.png",
+  "variant_adjusted": false,
+  "description_zh": "彗星神殿中心区域的商店显示离开确认，提示尚有可购买商品。",
+  "visible_facts": [
+    "页面标题为彗星神殿：中心区域。",
+    "提示文字为“尚有可购买的商品。是否仍要离开商店？”",
+    "提示框显示取消和确认按钮。",
+    "背景可见商店商品列表，部分商品显示购买完毕。",
+    "底部显示战利品9、英雄5。"
+  ],
+  "uncertain": [
+    "确认或取消后的画面及后续操作结果。"
+  ],
+  "confidence": 0.98,
+  "source_image_sha256": "68a92af76a69b374e044d03693e652fc5f42799eb5d2edd6db70832b70147a39",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\shop\\MuMu-20260923-232913-867.png"
+  ],
+  "current_draft_path": "batches/batch_05/workers/fixture_0230/proposal.json",
+  "current_draft_sha256": "3dd2eb1b42427b934ae55190288c3c3381a680abf28de301036c5d795ebc70a7",
+  "review_path": "batches/batch_05/reviews/review_root_author_0234_fixture_0230.json",
+  "review_sha256": "54a5beb87030af8c020245b790243b68259d46714f920c74a6b2655cf20fef19",
+  "observation_path": "batches/batch_05/reviews/observation_root_author_0234_fixture_0230.json",
+  "observation_sha256": "a94b80c3a26a10592d053da9c4c15ce630576b9a4386a3df1befec78636bc450"
+}

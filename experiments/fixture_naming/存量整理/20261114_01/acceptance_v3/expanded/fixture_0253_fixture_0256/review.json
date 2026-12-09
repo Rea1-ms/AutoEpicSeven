@@ -1,0 +1,52 @@
+{
+  "model": "gpt-6.2-astra",
+  "reviewer_session": "01a25a3d-4500-74f0-a124-0ecc36748ddc",
+  "bindings": {
+    "fixture_0253": {
+      "image": "5712dbb2f142bbb4d6d77c9aefcbdde5840657e913d0e24e48a47954bb20a0da",
+      "draft": "865401927f79648fc127dc6b90cac4a375e2dd0c5d70e3deae051c717fb2874f"
+    },
+    "fixture_0254": {
+      "image": "faf1897bc208a5262eb515ae884c08a6bedeabb1a079bb501c2c9b110d2ed5e5",
+      "draft": "7c4b22d65205d1d8ae89fc9d232f7e1be1f4ce0908ffe0d24369848e8a343af1"
+    },
+    "fixture_0255": {
+      "image": "413ef5e8197966247db6b594614bbcd69959b2d2f893228f03167ca7ab2ab757",
+      "draft": "9cb70a7f294c97a210338b09352b1edae87362f47320d532e5ed6871d3adeb3e"
+    },
+    "fixture_0256": {
+      "image": "5b2e49dea9961d41e74f7e299a958f4740bc0b41e92322d9c853ab43e9482cef",
+      "draft": "70a8783cccd4e29a1fc650a0dbc2ffd15d82e8e7b3e0a1243b280885e19ff2ab"
+    }
+  },
+  "observation_sha256": "9e8b4bc7698936b1115f9d5ee8fa3d278faac06688c03b15838e60fb19c6159a",
+  "rows": [
+    {
+      "id": "fixture_0253",
+      "verdict": "pass",
+      "evidence": "酒馆主界面右下角明确显示德朗商店，左右两侧入口与草稿一致，左上角有黑色遮挡。"
+    },
+    {
+      "id": "fixture_0254",
+      "verdict": "revise",
+      "evidence": "0254至0256均显示25积分及10、20档宝箱高亮带橙点。0254特有的画面区分依据是完整显示使用行动力Ⅰ、使用光谱核心Ⅰ和自我修炼Ⅰ三项任务，进度分别为0/50、0/1、0/5。",
+      "corrections": [
+        {
+          "field": "proposed_name",
+          "original": "orbis_guide_three_sisters_diary_chests_10_20_highlighted_01.png",
+          "replacement": "orbis_guide_daily_energy_spectrum_core_arena_zero_progress_01.png"
+        }
+      ]
+    },
+    {
+      "id": "fixture_0255",
+      "verdict": "pass",
+      "evidence": "完整显示进行竞技场0/5、誓约召唤0/1、培育精灵之花0/1，三项均有前往按钮。顶部显示25，10和20档宝箱旁有橙点。"
+    },
+    {
+      "id": "fixture_0256",
+      "verdict": "pass",
+      "evidence": "培育精灵之花、英雄升等和强化装备进度均为0/1，右侧均显示前往按钮。底部部分显示使用行动力Ⅱ，顶部积分及宝箱橙点与草稿一致。"
+    }
+  ]
+}

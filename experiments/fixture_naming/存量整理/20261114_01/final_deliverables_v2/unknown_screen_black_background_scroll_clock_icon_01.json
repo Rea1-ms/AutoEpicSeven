@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0379",
+  "batch_id": "batch_08",
+  "proposed_name": "unknown_screen_black_background_scroll_clock_icon_01.png",
+  "final_assigned_name": "unknown_screen_black_background_scroll_clock_icon_01.png",
+  "variant_adjusted": false,
+  "description_zh": "黑色画面右上方可见一个卷轴与时钟形状的小图标。",
+  "visible_facts": [
+    "画面背景呈黑色。",
+    "右上方有浅紫灰色的卷轴与时钟形状图标。",
+    "画面未见文字或其他明显界面内容。"
+  ],
+  "uncertain": [
+    "图标具体含义及其是否可操作无法确认。",
+    "所属业务、画面状态及前后过程无法确认。"
+  ],
+  "confidence": 0.94,
+  "source_image_sha256": "81d8dd9019aec3dc36d4022ed89b139cb4c1ef083dcfc77a0b3e3e4126bae980",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\story_push\\20261029-story-history-asset.png"
+  ],
+  "current_draft_path": "batches/batch_08/workers/fixture_0379/proposal_revision_01.json",
+  "current_draft_sha256": "55bc0ce1340303ca9617530c24d11c5bb4d4102c3ee02b858c98de8b932f1855",
+  "review_path": "batches/batch_08/reviews/fixture_0379_by_author_0378_revision_01_review_correction.json",
+  "review_sha256": "e6eda93a2c30610e5327ab932bc75b1a876938dae418dda5405d867941af5352",
+  "observation_path": "batches/batch_08/reviews/fixture_0379_by_author_0378_observation.json",
+  "observation_sha256": "5b8fa032a4ed9255fa7e4aca6cd987bca7dc96ba90f48bfdeb36d33092e2c774"
+}

@@ -1,0 +1,16 @@
+{
+  "sample_id": "fixture_0168",
+  "reviewer_agent": "/root/review_evidence/spot_0168",
+  "recorder": "/root/review_evidence",
+  "recorded_at_utc": "2026-12-07T08:07:08.161Z",
+  "source_image_sha256": "cf66e4593b6a1cbedee4c7b876e82c5a99725403caaa1fa7450bf2591c5603f2",
+  "reviewed_file": "batches/batch_04/workers/fixture_0168/revision_02.json",
+  "reviewed_proposal_sha256": "9c5d576b8b573c5540cbefc897e4c28c4cd97aef08221d5ed696230b6873b4c7",
+  "observation_path": "observation_fixture_0168.json",
+  "observation_sha256": "0bcfe57ebfb58fa6bf9f0faa1109f5d7d3b98f34f4c65286bf0839051c7ce447",
+  "observation_confirmed": true,
+  "verdict": "accept",
+  "findings": [
+    "0168 通过。代存观察与第一阶段发出的文字逐字一致。第 2 版标题、点线路径和各列节点数量/位置均与原图一致，特别是两个亮双剑各有独立倒三角、右端三个灰暗箱形节点。顶部 2、21、36、3/3、10/12 及底部数字 2、“战利品 1”“英雄 3”也相符。双剑与问号连通、有一致的高亮与指示符，将它们称为“可选节点”符合画面提示，稿件没有断言实际点击或通关。探索模式英文前缀非截图直接文字，稿件已列为命名待确认项，其他不确定事项表述恰当。"
+  ]
+}

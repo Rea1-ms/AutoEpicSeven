@@ -1,0 +1,19 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a52-830c-7b70-b4b9-3b8eec0b16dc",
+  "bindings": {
+    "fixture_0188": {
+      "image": "5b38c7b296a9ce5a234d66ec1245a15f3fac2a0c4bf369b8cd94cc703359e258",
+      "draft": "a807372d935a1156a4cccf41392c833a5ef9c53da782cc26373846752da66a08"
+    }
+  },
+  "observation_sha256": "388a65514583c6fe58b4716933ca1191029cce28e431f8f47b6bbd912a90d3b8",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0188",
+      "verdict": "pass",
+      "evidence": "标题为“全职业招募券”，左侧写有“无选择的英雄。”，右侧可见三列五行英雄卡片，右下“招募英雄”按钮呈暗紫色。顶部数字为3/3、16/22，底部为7、战利品10、英雄5，均与草稿一致。"
+    }
+  ]
+}

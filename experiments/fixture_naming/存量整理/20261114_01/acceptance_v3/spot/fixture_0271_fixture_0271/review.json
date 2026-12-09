@@ -1,0 +1,19 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a4f-bd16-7203-8416-0759a71b1c17",
+  "bindings": {
+    "fixture_0271": {
+      "image": "c35a045639be09a29e6a9ed24c8997e0e87079d8bfe8c7b8d16ccb3aa32e0cdc",
+      "draft": "f9ff20f79a5dede3841d381636b03aa55556c8a18e917cbed2ceb40cb97f814f"
+    }
+  },
+  "observation_sha256": "40074fcfc103cd914305d3a468ae496a636de5d373816d1f07a389b1b5b9ea31",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0271",
+      "verdict": "pass",
+      "evidence": "主界面中央可见深色圆盘和红色光环，两侧菜单的名称与顺序符合草稿。顶部依次显示0/5、350/360和417。支线故事旁有新故事标记，左侧活动入口有橙色提示点，右下角横幅中可见红发角色。"
+    }
+  ]
+}

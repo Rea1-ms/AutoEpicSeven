@@ -1,0 +1,19 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a50-5a67-7f03-9c59-638ce8d34de5",
+  "bindings": {
+    "fixture_0617": {
+      "image": "071c82f64156334a372f40972db5271bceacb40302b8c3adb649f9b2461d8470",
+      "draft": "98496955420d8aa690fa8d13a5508138500ace950e0f7fd5f7617c6b2ae94d9b"
+    }
+  },
+  "observation_sha256": "aa3ce00b790a307eb240282dd06abd58087b9c9c5027f25ed9a3f2d3200beb24",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0617",
+      "verdict": "pass",
+      "evidence": "原图标题为“欧勒毕斯之心”，等级为11。绿色“净化”按钮显示160/10，“保管”和“获得奖励”按钮灰暗。保管箱五格评级依次为S、S、S、S、B，首末格分别标有30和20，中间三件装备均标有88。“净化次数”旁为绿勾，“选择保管物品”旁为横杠，重置剩余9天。"
+    }
+  ]
+}

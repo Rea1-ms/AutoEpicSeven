@@ -1,0 +1,30 @@
+{
+  "sample_id": "fixture_0226",
+  "batch_id": "batch_05",
+  "proposed_name": "comet_temple_shop_summoning_ritual_plate_purchase_confirmation_01.png",
+  "final_assigned_name": "comet_temple_shop_summoning_ritual_plate_purchase_confirmation_01.png",
+  "variant_adjusted": false,
+  "description_zh": "彗星神殿中心区域商店显示召唤仪式盘购买确认弹窗，价格为94。",
+  "visible_facts": [
+    "页面标题为彗星神殿：中心区域。",
+    "弹窗标题为购买商品，询问是否购买该商品。",
+    "商品类别显示战利品，名称为召唤仪式盘。",
+    "弹窗显示取消按钮和购买按钮，购买按钮旁显示蓝色货币图标及94。",
+    "顶部相同蓝色图标旁显示359，底部显示战利品8、英雄5。"
+  ],
+  "uncertain": [
+    "购买是否已完成以及购买后的资源变化。",
+    "蓝色货币图标的具体名称。"
+  ],
+  "confidence": 0.98,
+  "source_image_sha256": "58194b569a18e2d766b906359a650e5f65806e9e9ff7ad3d38a286ecd3f43ce8",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\shop\\MuMu-20260923-232843-964.png"
+  ],
+  "current_draft_path": "batches/batch_05/workers/fixture_0226/proposal.json",
+  "current_draft_sha256": "508b70d14e4e819d3d0676efbefdae63473b29bead5259fecd08f4f49aa76561",
+  "review_path": "batches/batch_05/reviews/review_root_author_0225_fixture_0226.json",
+  "review_sha256": "aec3d20ca47280fafd48d7e228a09b5a6441fc8627b7d23f0512cd1d6a11cb06",
+  "observation_path": "batches/batch_05/reviews/observation_root_author_0225_fixture_0226.json",
+  "observation_sha256": "a0959c4221bbd8459d7fc7eed597a3040e3fc23d6a9f07b5dc3fe02be8beac59"
+}

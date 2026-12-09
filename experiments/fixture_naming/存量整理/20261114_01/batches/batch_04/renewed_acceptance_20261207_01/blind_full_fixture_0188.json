@@ -1,0 +1,8 @@
+{
+  "sample_id": "fixture_0188",
+  "reviewer_agent": "/root/review_evidence/batch_check_f",
+  "source_image_sha256": "5b38c7b296a9ce5a234d66ec1245a15f3fac2a0c4bf369b8cd94cc703359e258",
+  "observation": "0188：页首“全职业招募券”，右侧多职业英雄列表，左侧显示“无选择的英雄。”，右下“招募英雄”灰暗。左下进度圈7、战利品10、英雄5。不能确认将招募哪位英雄。",
+  "recorded_at_utc": "2026-12-07T08:09:36.936Z",
+  "recorder": "/root/review_evidence"
+}

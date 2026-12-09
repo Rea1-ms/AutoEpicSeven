@@ -1,0 +1,31 @@
+{
+  "sample_id": "fixture_0213",
+  "batch_id": "batch_05",
+  "proposed_name": "dimensional_exploration_central_area_loot_and_soul_weaver_ticket_01.png",
+  "final_assigned_name": "dimensional_exploration_central_area_loot_and_soul_weaver_ticket_01.png",
+  "variant_adjusted": false,
+  "description_zh": "彗星神殿中心区域显示战利品和精灵师招募券两张卡片。",
+  "visible_facts": [
+    "背景为彗星神殿中心区域地图的暗化画面。",
+    "左侧卡片显示“战利品”，说明可选择1个战利品，并有“选择战利品”按钮。",
+    "右侧卡片显示“精灵师招募券”，说明可招募精灵师英雄，并有“招募英雄”按钮。",
+    "底部显示“继续探查”按钮。",
+    "顶部背景蓝色图标旁显示3/3，灰色图标旁显示10/16；左下方背景面板可见数字4、战利品3和英雄3。"
+  ],
+  "uncertain": [
+    "无法仅凭单帧确定两张卡片是否只能二选一，或继续探查按钮在未选择时是否可用。",
+    "无法仅凭单帧确认左下方数字4对应的具体字段含义。",
+    "顶部图标及3/3、10/16的具体含义无法从画面确认。"
+  ],
+  "confidence": 0.98,
+  "source_image_sha256": "5e0e4f98f201d166250f59e4961bd6b62cdad26cd19b1b0f0bd3c0ff612bceee",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\rewards\\MuMu-20260925-113540-999.png"
+  ],
+  "current_draft_path": "batches/batch_05/workers/fixture_0213/revision_04.json",
+  "current_draft_sha256": "3f57ab4587000fdc5cb57ba3ed364c4a3dfed0995c13f37bfe4b122aca08dcfa",
+  "review_path": "batches/batch_05/reviews/review_remed_0213.json",
+  "review_sha256": "47e5fb393d357431239de069269fad2d1b326e8fdad12d9c246e8e882dbd7789",
+  "observation_path": "batches/batch_05/reviews/observation_remed_0213.json",
+  "observation_sha256": "4e5160b3cff360d1750896ac09c2329568fe757cd6819bedaf96200de9844dfb"
+}

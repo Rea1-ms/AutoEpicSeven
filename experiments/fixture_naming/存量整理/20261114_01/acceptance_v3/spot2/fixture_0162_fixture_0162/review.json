@@ -1,0 +1,19 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a52-824a-7963-9653-76b057e614e8",
+  "bindings": {
+    "fixture_0162": {
+      "image": "93fea2e8b4a96aa39180b55a5004e86ec878d1830842664737746c5758f9f6f4",
+      "draft": "6b5f4a2c16696df5e304465f9e58d2e69bde51b8a8bd548bbfd3c04672369b78"
+    }
+  },
+  "observation_sha256": "ed80300eb616ecc0096c11157748476619f16b6907cf43a1223e106de33c77c5",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0162",
+      "verdict": "pass",
+      "evidence": "标题为“彗星神殿：深层区域”，中央破旧木牌上有红色字迹。下方叙述写明文字难辨、禁止标记清晰，探查队已远离告示牌。左侧显示英雄5、战利品9，底部可见向下三角。"
+    }
+  ]
+}

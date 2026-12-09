@@ -1,0 +1,30 @@
+{
+  "sample_id": "fixture_0149",
+  "batch_id": "batch_03",
+  "proposed_name": "comet_temple_outer_area_corridor_story_overlay_01.png",
+  "final_assigned_name": "comet_temple_outer_area_corridor_story_overlay_01.png",
+  "variant_adjusted": false,
+  "description_zh": "彗星神殿外围区域的回廊剧情画面，中央显示波形遮层。",
+  "visible_facts": [
+    "左上显示“彗星神殿：外围区域”。",
+    "画面是排列着柱子的昏暗回廊，右侧有光照。",
+    "中央显示紫色波形遮层，下方显示剧情文字及“点击关闭”。",
+    "左侧显示英雄 3、战利品为横线。",
+    "顶部显示 3、58、159、4/4 和 12/12。"
+  ],
+  "uncertain": [
+    "中央波形遮层的具体含义及其遮挡的画面内容。",
+    "关闭后的画面和后续操作。"
+  ],
+  "confidence": 0.87,
+  "source_image_sha256": "747a9b911901f81c3d50425fd3bfba78f944d8a6f8f7a0d5fb53594e3e7e2281",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\events\\sample-20261005-171810-ce73998a-after-03-reward.png"
+  ],
+  "current_draft_path": "batches/batch_03/workers/fixture_0149/proposal.json",
+  "current_draft_sha256": "626a389b85f9c7e1383c6cf24b03bd409a512fcc4345260e6e9327dcf7a69ce5",
+  "review_path": "batches/batch_03/reviews/review_root_author_0148_fixture_0149.json",
+  "review_sha256": "ff7c153c92715ebad618506549e77041840b508c8f67acc82c822fdb067ce398",
+  "observation_path": "batches/batch_03/reviews/observation_root_author_0148_fixture_0149.json",
+  "observation_sha256": "93ad13768ad286a7c683b5f13e0e847faef444774122930c9b33d7580870f997"
+}

@@ -1,0 +1,30 @@
+{
+  "sample_id": "fixture_0246",
+  "batch_id": "batch_05",
+  "proposed_name": "steel_workshop_substat_comparison_speed_4_replace_available_01.png",
+  "final_assigned_name": "steel_workshop_substat_comparison_speed_4_replace_available_01.png",
+  "variant_adjusted": false,
+  "description_zh": "钢铁工坊副能力值比较界面，右侧显示速度4，可选择保留或替换。",
+  "visible_facts": [
+    "左右主能力值均为效果命中12%。",
+    "左侧副能力值为效果抗性7%、攻击力39、暴击率3%和速度3，每行旁显示开启的锁图标。",
+    "右侧副能力值为攻击力38、速度4、攻击力6%和防御力33；速度旁的循环箭头为黄色。",
+    "两侧装备分数均为26，并分别显示保留和替换按钮。",
+    "页面显示持有点数90123、变更副能力值需20点，确定制作装备按钮呈灰色。"
+  ],
+  "uncertain": [
+    "是否已选择任何副能力值、两侧能力值的生成过程以及后续操作结果。",
+    "服务器及游戏语言以外的来源信息。"
+  ],
+  "confidence": 0.94,
+  "source_image_sha256": "095e68b78ecc7740ad813975ceff8d6d19a3c33f89d69c5984a0d791a7458fd7",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\equipment_reroll\\speed_four.png"
+  ],
+  "current_draft_path": "batches/batch_05/workers/fixture_0246/proposal.json",
+  "current_draft_sha256": "323f646cb6d5d37ed8624d7b536c281d77d1408e5c17f5a21b1c8bed2669f4e8",
+  "review_path": "batches/batch_05/reviews/review_root_author_0245_fixture_0246.json",
+  "review_sha256": "d60e207426922d48b8b9996106d194af4e1a9846bcdab127c9405717aa624609",
+  "observation_path": "batches/batch_05/reviews/observation_root_author_0245_fixture_0246.json",
+  "observation_sha256": "2f04beda8360678f8b11b8d03a569cc4a5d4f719b0baf0f7ac0850e4917a641e"
+}

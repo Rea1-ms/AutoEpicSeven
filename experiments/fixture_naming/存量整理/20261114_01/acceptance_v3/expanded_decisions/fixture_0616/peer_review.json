@@ -1,0 +1,10 @@
+{
+  "sample_id": "fixture_0616",
+  "source_image_sha256": "327334f1d721c0dcf08183f066bc2c6006393645714cf8bd9004fe1b2ad48144",
+  "reviewed_proposal_sha256": "440de112298c76cd7410541e53c26685e775b46fccdf3e12ca50024ba72c1b21",
+  "observation_sha256": "26188a399370827d3fc70ac29212b2748aa504c0104878c39af66aa7f432db9c",
+  "observation_path": "acceptance_v3/expanded_decisions/fixture_0616/peer_observation.json",
+  "reviewer_session": "01a25a49-c733-7740-82b3-ecf4c1044f6c",
+  "decision": "accept",
+  "evidence": "保管箱第3格可见镶蓝宝石的银色戒指，左上标有88，下方标有S。5个可见栏位均有物品，前4格为S，末格为A，文件名可保留。法阵中央仅见暗色纹章，未显示净化结果。右上可见白色聊天浮窗，单帧无法判断是否新增。"
+}

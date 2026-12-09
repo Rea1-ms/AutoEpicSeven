@@ -1,0 +1,57 @@
+{
+  "batch_id": "batch_04",
+  "records": [
+    {
+      "sample_id": "fixture_0156",
+      "batch_id": "batch_04",
+      "source_image_sha256": "d19d2b8b15f31f2f50b1e592290c90a976b5a7c86ee163d30cd265c4691efcea",
+      "current_draft_path": "batches/batch_04/renewed_acceptance_20261207_01/repair_fixture_0156.json",
+      "current_draft_sha256": "f1b0840e335120bd948b8f7d913f96328358def75ce486bf5c8dd1ed58e2c050",
+      "status": "accepted",
+      "review_path": "batches/batch_04/renewed_acceptance_20261207_01/direct_review_0156_1209.json",
+      "review_sha256": "ff506b0309a881cbe8c39777769e4b8a40db489ab8d2667b0f60a8ee20ceba79",
+      "reviewer": "/root",
+      "observation_path": "batches/batch_04/renewed_acceptance_20261207_01/direct_observation_0156_1209.json",
+      "observation_sha256": "80651c5852f13910ce88c7b264a9b3042461fd78bc03250857cd679409d6d8b1"
+    },
+    {
+      "sample_id": "fixture_0175",
+      "batch_id": "batch_04",
+      "source_image_sha256": "5aec204de17b58efd49655b9be2f34c303981fd348c31918338bcd2302733343",
+      "current_draft_path": "batches/batch_04/renewed_acceptance_20261207_01/repair_fixture_0175.json",
+      "current_draft_sha256": "e8cbb7831505f8ff251892649f2b92cce9add388f86d01b6fdbb0050d1e44909",
+      "status": "accepted",
+      "review_path": "batches/batch_04/renewed_acceptance_20261207_01/direct_review_0175_1209.json",
+      "review_sha256": "2e145b1609da33afdf0ccf1d11ee45257136188ef52fbd00c0859f7c65d1f0bf",
+      "reviewer": "/root",
+      "observation_path": "batches/batch_04/renewed_acceptance_20261207_01/direct_observation_0175_1209.json",
+      "observation_sha256": "a7fc8cb006f522046584f6f5242adf7a6af3f105f5a2abfa3c349954b2d05c34"
+    },
+    {
+      "sample_id": "fixture_0184",
+      "batch_id": "batch_04",
+      "source_image_sha256": "3d4e35d0b115c13be4df3c1fee81908cb53c7888966212d620e9ed7bedcb69d2",
+      "current_draft_path": "batches/batch_04/renewed_acceptance_20261207_01/repair_fixture_0184.json",
+      "current_draft_sha256": "471025ac7322b4c84d35306f3ce13889722c6938489d5c47021a59baf3126c80",
+      "status": "accepted",
+      "review_path": "batches/batch_04/renewed_acceptance_20261207_01/direct_review_0184_1209.json",
+      "review_sha256": "f77cbefb903326e376b41b1dfbb8fefc3c89868368730cf5f6b443a499d678c1",
+      "reviewer": "/root",
+      "observation_path": "batches/batch_04/renewed_acceptance_20261207_01/direct_observation_0184_1209.json",
+      "observation_sha256": "ccf11d2e22e9abebdc14bf51f17c66c0af04a45dd185628642fec21eba06bfa0"
+    },
+    {
+      "sample_id": "fixture_0196",
+      "batch_id": "batch_04",
+      "source_image_sha256": "e5f552e48ef8299f51d41d4aa30093766bc7c70f559f6cffd4a2d827e6cd45c3",
+      "current_draft_path": "batches/batch_04/renewed_acceptance_20261207_01/repair_fixture_0196.json",
+      "current_draft_sha256": "8a9eb067f2f95173315423a6b51f6a6896216a16ed7b8054a017fd755129e229",
+      "status": "accepted",
+      "review_path": "batches/batch_04/renewed_acceptance_20261207_01/direct_review_0196_1209.json",
+      "review_sha256": "814a79f036edc1757795fea445a743a34a3b6b550ec649e1cdf1db1e20ccf4cf",
+      "reviewer": "/root",
+      "observation_path": "batches/batch_04/renewed_acceptance_20261207_01/direct_observation_0196_1209.json",
+      "observation_sha256": "f1414a4f11e5099051cc60a7c04ab920c1b535cac76dd30bb17b4340bc9a2a33"
+    }
+  ]
+}

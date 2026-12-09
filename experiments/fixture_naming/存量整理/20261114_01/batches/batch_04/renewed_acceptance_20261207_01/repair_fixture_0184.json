@@ -1,0 +1,27 @@
+{
+  "sample_id": "fixture_0184",
+  "proposed_name": "comet_temple_center_area_map_question_nodes_blue_halo_and_triangle_03.png",
+  "description_zh": "“彗星神殿：中心区域”的地图上，左侧火焰图标通过金色点线连到上方带蓝色光圈的问号。它右边还有一个亮色问号，上方带白色倒三角。",
+  "visible_facts": [
+    "左上角标题为“彗星神殿：中心区域”。",
+    "地图中的节点由点线相连，可见多个问号、火焰形图标，以及右侧暗色的面具与交叉武器图形。",
+    "金色点线从左侧亮色火焰图标斜向右上，连接带蓝色光圈的问号。再向右是蓝紫亮色的问号，白色倒三角悬在其上。",
+    "左下角圆环内为5，旁边是“战利品 4”和“英雄 4”。",
+    "顶部图标旁依次显示3、58、407、3/4和13/18。"
+  ],
+  "uncertain": [
+    "单帧无法确定问号事件的内容、节点可进入状态或面具与交叉武器图形的具体含义。",
+    "单帧无法确认顶部图标对应的资源名称。"
+  ],
+  "confidence": 0.96,
+  "author_agent": "/root/review_evidence/corrections",
+  "revision_author_agent": "/root/review_evidence/corrections",
+  "recorded_by": "/root/review_evidence/corrections",
+  "recorded_at_utc": "2026-12-07T08:16:13.660695+00:00",
+  "source_image_sha256": "3d4e35d0b115c13be4df3c1fee81908cb53c7888966212d620e9ed7bedcb69d2",
+  "previous_proposal_path": "batches/batch_04/workers/fixture_0184/revision_03.json",
+  "previous_proposal_sha256": "3ab8a0c8bd708c5e104ebe2afbac94a28e9dc51a53dc7ba516f95554913557a9",
+  "prior_review_path": "batches/batch_04/renewed_acceptance_20261207_01/review_fixture_0184.json",
+  "prior_review_sha256": "136cd950fe496dd35a19346086bfda509952849ff3e4b421c05f235ccfa4b399",
+  "status": "待复核"
+}

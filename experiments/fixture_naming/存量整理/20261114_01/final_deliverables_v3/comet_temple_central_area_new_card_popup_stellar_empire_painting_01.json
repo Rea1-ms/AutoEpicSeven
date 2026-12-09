@@ -1,0 +1,30 @@
+{
+  "sample_id": "fixture_0220",
+  "batch_id": "batch_05",
+  "proposed_name": "comet_temple_central_area_new_card_popup_stellar_empire_painting_01.png",
+  "final_assigned_name": "comet_temple_central_area_new_card_popup_stellar_empire_painting_01.png",
+  "variant_adjusted": false,
+  "description_zh": "彗星神殿：中心区域变暗的节点地图背景上，居中弹出带“N”角标的紫色卡片弹窗“绘画：盛极一时的星辰帝国”（效果：探查经验值获得量提升20%。），底部提示“点击关闭”。",
+  "visible_facts": [
+    "左上角显示返回箭头、“彗星神殿：中心区域”标题与问号图标，右上角显示多项资源与进度数值（3、52、378、4/4、18/19）。",
+    "背景为变暗的节点地图，左下角可见“4”、“战利品 5”与“英雄 6”。",
+    "画面中央弹出单张紫色卡片，卡片左上角带有橙色“N”角标，上方为带画框的绘画图标。",
+    "卡片标题显示“绘画：盛极一时的星辰帝国”，下方正文显示“探查经验值获得量提升20%。”。",
+    "画面底部中央显示“× 点击关闭”提示。"
+  ],
+  "uncertain": [
+    "该卡片弹出前的触发途径与点击关闭后的界面变化。",
+    "该效果在当前探查中的具体持续范围与结算方式。"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "ed094e42380d6205c6eb2adbb69f9dc3784cc9b6a9f2c2b0113ce9887664f8a3",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\rewards\\MuMu-20261004-125521-108.png"
+  ],
+  "current_draft_path": "batches/batch_05/workers/fixture_0220/revision_01.json",
+  "current_draft_sha256": "d510732314760194af276a06552f8272ee69b164662d48af147d09a7eb133510",
+  "review_path": "batches/batch_05/spot_checks/respot_check_20261206_0220_04.json",
+  "review_sha256": "5b91bfc320dcd0d96b945ddf123bd1123c744953e2f2bfd37b27512908eb12a0",
+  "observation_path": "batches/batch_05/spot_checks/observation_respot_20261206_0220_04.json",
+  "observation_sha256": "96f254e964916aff1740db7397830e98f0068e725862f447952832d199157abf"
+}

@@ -1,0 +1,32 @@
+{
+  "sample_id": "fixture_0153",
+  "batch_id": "batch_04",
+  "proposed_name": "comet_temple_central_event_result_continue_01.png",
+  "final_assigned_name": "comet_temple_central_event_result_continue_01.png",
+  "variant_adjusted": false,
+  "description_zh": "彗星神殿：中心区域的事件结果叙事页面，中央显示发光骸骨王座插画，中下方显示事件结果文本且无选项按钮，底部正中显示向下倒三角继续提示图标。",
+  "visible_facts": [
+    "左上角有白色向左返回箭头，其右侧标题显示“彗星神殿：中心区域”。",
+    "画面左侧纵向显示“英雄 4”和“战利品 4”两个带图标的计数面板。",
+    "画面右上角依次显示带图标的数值 5、59、391、4/4、14/18，以及最右侧的钱袋图标。",
+    "画面中央显示暗色背景下的发光骸骨王座插画。",
+    "画面中下方显示两行中文事件结果叙事文本：“查看王座下方后，发现骸骨之间散落着碎片。探查队收起碎片后，警惕着骸骨之间掠过的动静，远离了王座。房间中央的王座依旧保持着古老的权威，沉重地陷入沉默。”",
+    "画面中无事件选项按钮，底部正中有一个向下倒三角继续提示图标。"
+  ],
+  "uncertain": [
+    "玩法模式总名称在单帧中不可见（截图中仅显示“彗星神殿：中心区域”）。",
+    "无法仅凭此单帧确定右上角各图标及钱袋图标对应的具体资源或进度名称。",
+    "无法仅凭此单帧确定点击继续后的具体跳转页面或后续流程。"
+  ],
+  "confidence": "medium",
+  "source_image_sha256": "02c5aff948f3bce1fb52d70d2d97694a9f1d42e076892e851f16b74508b3342a",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\events\\sample-20261006-220702-25919c11-after-01-event.png"
+  ],
+  "current_draft_path": "batches/batch_04/workers/fixture_0153/revision_02.json",
+  "current_draft_sha256": "3bc2b580e50f3b30c7fca693fcd1e94d5f04d5fcde8a68603979272dac39ac4a",
+  "review_path": "batches/batch_04/reviews/revision_review_remed_0153.json",
+  "review_sha256": "d7db8fe1d53000b9a16b5bddcefb8747efb4f65230487a29da5775a3515cddfb",
+  "observation_path": "batches/batch_04/reviews/observation_remed_0153.json",
+  "observation_sha256": "38d8d6dc81ab8b73b91a6af85959bde650a94809fc44c8b15555942882468b6c"
+}

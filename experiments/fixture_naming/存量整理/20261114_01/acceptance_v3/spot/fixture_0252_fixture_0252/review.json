@@ -1,0 +1,19 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a4f-bbad-7c23-966e-7625579f32f1",
+  "bindings": {
+    "fixture_0252": {
+      "image": "1b58aad6133e26ed5448059bd8cd0881873b5f98787bac42454d7568528171a7",
+      "draft": "eed572e0a6f6ee85eb60bd9c33787c7b7b0e8139a74c1da49eeb24937b081b46"
+    }
+  },
+  "observation_sha256": "ce2fb47b7e8f7f352e097912ffc025fa15a04158465990c21a6afd5bb0409b3e",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0252",
+      "verdict": "pass",
+      "evidence": "钢铁工坊“选择副能力值”界面的左右装备分数分别为26和30，主属性均为效果命中12%。左栏四项旁均为白色开锁图标。右栏效果抗性7%和速度3均为灰底闭锁行，暴击率3%旁为白色循环箭头，生命值8%旁为黄色循环箭头。画面同时显示“保留”和“替换”按钮，未显示替换已完成。"
+    }
+  ]
+}

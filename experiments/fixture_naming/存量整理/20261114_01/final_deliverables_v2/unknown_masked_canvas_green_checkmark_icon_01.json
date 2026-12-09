@@ -1,0 +1,30 @@
+{
+  "sample_id": "fixture_0596",
+  "batch_id": "batch_12",
+  "proposed_name": "unknown_masked_canvas_green_checkmark_icon_01.png",
+  "final_assigned_name": "unknown_masked_canvas_green_checkmark_icon_01.png",
+  "variant_adjusted": false,
+  "description_zh": "整张画面绝大部分区域为纯黑色遮罩，仅在偏中上方略靠左位置保留一处小型矩形可见区域；该区域内显示一个带有亮绿色对勾（✓）覆盖层的橙棕色图标，其余界面元素、文字及所属页面均不可见。",
+  "visible_facts": [
+    "画面绝大部分区域为纯黑色背景/遮罩，仅偏中上方略靠左存在一处小型矩形可见区域",
+    "该小型矩形可见区域中央叠加有一个亮绿色对勾（✓）标记",
+    "绿色对勾后方可见橙金色与棕褐色色调的局部图标，底色为深红褐色",
+    "画面中无任何可见文字、标题、按钮或周围页面结构"
+  ],
+  "uncertain": [
+    "周围画面完全为纯黑色遮罩，无法确认所属业务模块与具体页面",
+    "绿色对勾后方底层橙棕色图标的具体物品、装备或功能类别无法确认",
+    "无法仅凭单帧局部图标判断绿色对勾对应的具体业务语义（如已领取、已选中或已完成）"
+  ],
+  "confidence": "low",
+  "source_image_sha256": "1ef9320768f6e884397e408b98845624eb573a10af934c0fba8304273ca08a80",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\e7wc_battle_gate\\previous_crops\\E7WC_RIGHT_REWARD_RECEIVED.png"
+  ],
+  "current_draft_path": "batches/batch_12/workers/fixture_0596/proposal.json",
+  "current_draft_sha256": "3cf5d36dfb7c94dbc9233c7bb1f18fe2ae0300d3d20954d1fbfd686a9c44455b",
+  "review_path": "batches/batch_12/reviews/review_ring_0596_by_0600.json",
+  "review_sha256": "8917b24d660db3247e1e679c764f9c38852fb39ddfa7e90741565ab61644ff42",
+  "observation_path": "batches/batch_12/reviews/observation_ring_0596_by_0600.json",
+  "observation_sha256": "e145b80f193b0e6461c93928f999a6066d961ffe1ff47ef3a412229a83dbd6f4"
+}

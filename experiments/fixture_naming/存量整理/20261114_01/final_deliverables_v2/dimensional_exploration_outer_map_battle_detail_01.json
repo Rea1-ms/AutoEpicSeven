@@ -1,0 +1,30 @@
+{
+  "sample_id": "fixture_0169",
+  "batch_id": "batch_04",
+  "proposed_name": "dimensional_exploration_outer_map_battle_detail_01.png",
+  "final_assigned_name": "dimensional_exploration_outer_map_battle_detail_01.png",
+  "variant_adjusted": false,
+  "description_zh": "维度探索外围区域地图的普通战斗详情面板，显示敌人、奖励和进入按钮。",
+  "visible_facts": [
+    "顶部标题显示“彗星神殿：外围区域”。",
+    "右侧详情标题为“一般战斗”。",
+    "右侧列出“登场的敌人”并显示两个敌人图标及等级60标记。",
+    "右侧列出“可获得的奖励”并显示一个蓝色资源图标。",
+    "右下角有“进入”按钮。"
+  ],
+  "uncertain": [
+    "无法仅凭此单帧确定敌人图标的具体名称。",
+    "无法确定点击“进入”后是否会开始战斗。"
+  ],
+  "confidence": 0.99,
+  "source_image_sha256": "be52643caf45ae1a26eba8c8bee3e0254efcb3ba74d4388711ee4d8a92c54e29",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\map\\MuMu-20260922-081603-149.png"
+  ],
+  "current_draft_path": "batches/batch_04/workers/fixture_0169/revision_01.json",
+  "current_draft_sha256": "799ab8f85f01adaa212a153b23aeaa1fbace6210588e968436be0e501166ea9a",
+  "review_path": "batches/batch_04/reviews/review_remed_0169.json",
+  "review_sha256": "1f995b9be4979777015a28e6b351d2e57f2d124bab311d772bae0d21fc5ad3f2",
+  "observation_path": "batches/batch_04/reviews/observation_remed_0169.json",
+  "observation_sha256": "b0568244352db4fd80e4271c3c50bea519383e243276367b257d3ed2dc098f8f"
+}

@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0398",
+  "batch_id": "batch_08",
+  "proposed_name": "emergency_mission_prepare_battle_no_tasks_daily_5_of_5_01.png",
+  "final_assigned_name": "emergency_mission_prepare_battle_no_tasks_daily_5_of_5_01.png",
+  "variant_adjusted": false,
+  "description_zh": "紧急任务一般的准备战斗页面，显示没有可执行的任务及每日次数提示 5/5。",
+  "visible_facts": [
+    "右侧标题显示“紧急任务”及“紧急任务一般”，并显示“没有可执行的任务”。",
+    "底部提示显示“5/5”及“一天可完成5次。”。",
+    "画面显示四名角色、战斗开始按钮及其旁边的 15/6。"
+  ],
+  "uncertain": [
+    "5/5 的具体计数规则、当前能否开始战斗及 15/6 的含义无法仅凭该画面确认。",
+    "服务器、采集时间与前后操作未知。"
+  ],
+  "confidence": 0.95,
+  "source_image_sha256": "a9e022e739bc46d8351a33ef9b8829c62d82bd8c78a396be6f18657d1bec8c6a",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\urgent_tasks\\legacy-urgent-tasks-normal-prepare.png"
+  ],
+  "current_draft_path": "batches/batch_08/workers/fixture_0398/proposal.json",
+  "current_draft_sha256": "b2c242e2339d8b8f7f93821d6f61de98cc4af0e59d5c52419e80048c1915a5b1",
+  "review_path": "batches/batch_08/reviews/fixture_0398_by_author_0397_review.json",
+  "review_sha256": "0572f22183371c72fd45d96e8669a7220876efcbac8bfc044668213ad69d2dad",
+  "observation_path": "batches/batch_08/reviews/fixture_0398_by_author_0397_observation.json",
+  "observation_sha256": "a13cfdc082cfe490d8aecc735287c16d206488c99ea4c48f03481a776d2e0ce9"
+}

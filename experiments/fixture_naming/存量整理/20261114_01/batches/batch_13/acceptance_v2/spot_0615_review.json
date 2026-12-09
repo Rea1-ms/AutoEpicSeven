@@ -1,0 +1,13 @@
+{
+  "sample_id": "fixture_0615",
+  "reviewer_agent": "/root/visual_late/spot_0615",
+  "source_image_sha256": "776cf7b16bb66953c34edf12cf4bd70c5f25a6f915e8586f2fe69f577ee27f5f",
+  "observation_sha256": "16453c572b11e108459b7e187a8e8c9fbb4e8cee6b91de435fa2a773df9c088c",
+  "reviewed_proposal_sha256": "fbe5030cbf2ccb69ab02e14dde1a7172753ff955be3b68e4a90aefef48b96935",
+  "decision": "revise",
+  "findings": [
+    "建议名称与描述的主状态均有画面依据。页面标题、等级11、净化按钮亮起且显示130/10，以及获得奖励按钮灰显均可直接核对。",
+    "两条召唤公告、三个资源数量、五件可见物品的评级、整理保管箱、绿色对勾、短横线及剩余9天均与截图相符。遮挡区域、物品名称和保管容量均保留为未确定项。",
+    "可见事实第2条的“背包/活动图标”多写了“活动”。铃铛与信封之间可见白色双扣背包图标，旁边没有“活动”字样或打开后的页面来确定入口功能。改成“白色背包图标”即可；建议名称无需更改。"
+  ]
+}

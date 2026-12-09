@@ -1,0 +1,32 @@
+{
+  "sample_id": "fixture_0285",
+  "batch_id": "batch_06",
+  "proposed_name": "derlang_shop_bookmarks_mystic_medals_discounted_01.png",
+  "final_assigned_name": "derlang_shop_bookmarks_mystic_medals_discounted_01.png",
+  "variant_adjusted": false,
+  "description_zh": "德朗商店显示打折的圣约书签和神秘奖牌，以及其他商品。",
+  "visible_facts": [
+    "页面标题为德朗商店。",
+    "圣约书签5个标示10%折扣，价格90，购买按钮旁显示2/2。",
+    "神秘奖牌50个标示20%折扣，价格160，购买按钮旁显示2/2。",
+    "4~5星属性召唤缘分选择箱显示价格600及1/1，上级转换石选择箱显示价格300及1/1。",
+    "顶部显示金币150752832和天空石491。",
+    "商店开放期间显示2026/09/17 11:00至2026/10/29 10:59，距离下次道具更新剩余10小时58分钟。"
+  ],
+  "uncertain": [
+    "单张截图不能确认是否已经购买商品或之后的刷新结果。",
+    "画面下方部分商品名称与完整信息被截断。"
+  ],
+  "confidence": 0.92,
+  "source_image_sha256": "c158c43c2651d31b729a42cbdcb2ee792771af386f1ed8c448e71144fcd66569",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\huche_shop\\legacy-huche-shop-available.png",
+    "D:\\Files\\Python\\AutoEpicSeven\\test\\screenshots\\huche_shop\\available.png"
+  ],
+  "current_draft_path": "batches/batch_06/workers/fixture_0285/proposal.json",
+  "current_draft_sha256": "84259af4d5a38fe1ae7eb6278c86c1c727fb6c8f857134d370acd983debf934e",
+  "review_path": "batches/batch_06/reviews/review_root_author_0284_fixture_0285.json",
+  "review_sha256": "d605364235cf93ca0d7110287ec76b251de02ad46f3aaf7b65698e3734f36cad",
+  "observation_path": "batches/batch_06/reviews/observation_root_author_0284_fixture_0285.json",
+  "observation_sha256": "81f8a5431ac4f672c4456d5792c1c669723ad8fbeadef8784fb4f23434bae8c8"
+}

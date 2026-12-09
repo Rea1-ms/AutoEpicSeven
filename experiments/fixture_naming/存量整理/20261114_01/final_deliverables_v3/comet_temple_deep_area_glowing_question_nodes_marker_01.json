@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0127",
+  "batch_id": "batch_03",
+  "proposed_name": "comet_temple_deep_area_glowing_question_nodes_marker_01.png",
+  "final_assigned_name": "comet_temple_deep_area_glowing_question_nodes_marker_01.png",
+  "variant_adjusted": false,
+  "description_zh": "彗星神殿深层区域地图显示两个发亮的问号节点，其中右侧节点上方有三角标记。",
+  "visible_facts": [
+    "左上角标题为“彗星神殿：深层区域”。",
+    "地图中央偏左的问号节点发出蓝光，右侧另一个发亮的问号节点上方有三角标记。",
+    "底部显示战利品9、英雄4。",
+    "右上方可见数值3、57、142、4/4和13/20。"
+  ],
+  "uncertain": [
+    "三角标记的具体含义及节点能否操作。",
+    "各顶部数值对应的资源含义。"
+  ],
+  "confidence": 0.92,
+  "source_image_sha256": "e718be6af4f8c3795ea8ed191d11d3ecfd8804beac0dd80c4df3db64a61b44d0",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\events\\sample-20261004-180911-3d6c716f-after-02-map.png"
+  ],
+  "current_draft_path": "batches/batch_03/workers/fixture_0127/proposal.json",
+  "current_draft_sha256": "512edefecabb12b187b664841aeb2a5c8fa8f61f869729ff8e21927485e6ec6c",
+  "review_path": "batches/batch_03/reviews/review_root_author_0126_fixture_0127.json",
+  "review_sha256": "c6328690b29e48c8019bc24c48a377db3c51637a82340cf5f26fb8fff0249660",
+  "observation_path": "batches/batch_03/reviews/observation_root_author_0126_fixture_0127.json",
+  "observation_sha256": "90addd4b4d37499b48b6d0a7feef9b019a042f365ea7e68a61fb6cfa01cf8d2b"
+}

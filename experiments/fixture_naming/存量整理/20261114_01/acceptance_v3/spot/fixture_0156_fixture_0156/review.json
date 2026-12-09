@@ -1,0 +1,19 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a4e-e4f9-7643-adc1-8a6cee5e9301",
+  "bindings": {
+    "fixture_0156": {
+      "image": "d19d2b8b15f31f2f50b1e592290c90a976b5a7c86ee163d30cd265c4691efcea",
+      "draft": "f1b0840e335120bd948b8f7d913f96328358def75ce486bf5c8dd1ed58e2c050"
+    }
+  },
+  "observation_sha256": "3eae54ca2572145fc0403140ebbe8aca61714b9696a189ace9832c1ba3502eec",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0156",
+      "verdict": "pass",
+      "evidence": "左上标题为“彗星神殿：中心区域”。上方蓝色波纹中显示“【所有英雄】生命值降低30%”，“30%”为红字。背景可见火光和相关叙事文字，左侧英雄与战利品均显示4，底部显示叉形图标和“点击关闭”。"
+    }
+  ]
+}

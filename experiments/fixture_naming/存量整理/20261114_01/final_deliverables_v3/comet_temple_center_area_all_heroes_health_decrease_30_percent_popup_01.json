@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0156",
+  "batch_id": "batch_04",
+  "proposed_name": "comet_temple_center_area_all_heroes_health_decrease_30_percent_popup_01.png",
+  "final_assigned_name": "comet_temple_center_area_all_heroes_health_decrease_30_percent_popup_01.png",
+  "variant_adjusted": false,
+  "description_zh": "“彗星神殿：中心区域”的提示弹窗显示所有英雄生命值降低30%，底部有“点击关闭”。",
+  "visible_facts": [
+    "左上角标题为“彗星神殿：中心区域”。",
+    "画面上方的蓝色波纹中写着“【所有英雄】 生命值降低30%”，“30%”为红字。",
+    "背景压暗，中央可见火光，下方有关于火焰的叙事文字。",
+    "底部中央显示叉形图标和“点击关闭”。",
+    "左侧“英雄”和“战利品”各显示数字4。"
+  ],
+  "uncertain": [
+    "单帧无法确认关闭提示后显示的页面，也无法核实各英雄的实际生命值变化。"
+  ],
+  "confidence": 0.98,
+  "source_image_sha256": "d19d2b8b15f31f2f50b1e592290c90a976b5a7c86ee163d30cd265c4691efcea",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\events\\sample-20261006-220951-e14a5f9a-after-01-reward.png"
+  ],
+  "current_draft_path": "batches/batch_04/renewed_acceptance_20261207_01/repair_fixture_0156.json",
+  "current_draft_sha256": "f1b0840e335120bd948b8f7d913f96328358def75ce486bf5c8dd1ed58e2c050",
+  "review_path": "batches/batch_04/renewed_acceptance_20261207_01/direct_review_0156_1209.json",
+  "review_sha256": "ff506b0309a881cbe8c39777769e4b8a40db489ab8d2667b0f60a8ee20ceba79",
+  "observation_path": "batches/batch_04/renewed_acceptance_20261207_01/direct_observation_0156_1209.json",
+  "observation_sha256": "80651c5852f13910ce88c7b264a9b3042461fd78bc03250857cd679409d6d8b1"
+}

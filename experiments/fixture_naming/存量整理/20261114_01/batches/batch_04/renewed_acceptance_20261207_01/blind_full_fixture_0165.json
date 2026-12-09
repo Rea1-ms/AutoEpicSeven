@@ -1,0 +1,8 @@
+{
+  "sample_id": "fixture_0165",
+  "reviewer_agent": "/root/review_evidence/batch_check_c",
+  "source_image_sha256": "75515d9aa231ef85fa7ddfa77361460f8b76bc67b779d864b852332c96d0f0f3",
+  "observation": "0165 标题「彗星神殿：中心区域」，岩壁中有微弱橙色火光，三个选项为「在火光旁稍作休息。」「调查火光的源头。」「将手伸入火光之中。」均列有效果，未见已经执行。",
+  "recorded_at_utc": "2026-12-07T08:09:36.858Z",
+  "recorder": "/root/review_evidence"
+}

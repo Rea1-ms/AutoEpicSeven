@@ -1,0 +1,45 @@
+{
+  "model": "gpt-6.2-astra",
+  "reviewer_session": "01a25a3d-1458-7b92-83d6-cc3fe9097b99",
+  "bindings": {
+    "fixture_0183": {
+      "image": "181e7aeff418b445132971c341ab2ded9913b0bf5bebe20ed9013d0077cde4a6",
+      "draft": "b403a832a60e4e9f7310b19eadb04b130f2023c27cba48801315cd072e33c908"
+    },
+    "fixture_0184": {
+      "image": "3d4e35d0b115c13be4df3c1fee81908cb53c7888966212d620e9ed7bedcb69d2",
+      "draft": "471025ac7322b4c84d35306f3ce13889722c6938489d5c47021a59baf3126c80"
+    },
+    "fixture_0185": {
+      "image": "ede44fdd277f9ad53f5bfe57291508584d2d68d473fabdf7c4343fec4700ebdf",
+      "draft": "3d9077f21f10534c6eafed1f0c7a4c1cc3f53c7de2a7e8cf0ce23494b9d166b1"
+    },
+    "fixture_0186": {
+      "image": "eef68ad3c4e369af3b7640dfd80cb93358e2f3e433d480fe719bcd376016fcc1",
+      "draft": "b67ce243c49f513bb8d5b895bb7efea964491703ef7d3d20def5901e0853be78"
+    }
+  },
+  "observation_sha256": "46538973311afdfe592ef8accea12a8ca5daa4060a761b214ed5a659597c1231",
+  "rows": [
+    {
+      "id": "fixture_0183",
+      "verdict": "pass",
+      "evidence": "黄色虚线串联3个亮色问号，第3列顶部问号带蓝色光环，第4列亮色宝箱上方有白色倒三角，下方另有2个暗色宝箱。顶部及底部数字均与草稿一致。"
+    },
+    {
+      "id": "fixture_0184",
+      "verdict": "pass",
+      "evidence": "左侧亮色篝火通过金色点线连接蓝色光圈问号，右侧亮色问号上方有白色倒三角。顶部显示3、58、407、3/4、13/18，底部显示5、战利品4、英雄4。"
+    },
+    {
+      "id": "fixture_0185",
+      "verdict": "pass",
+      "evidence": "标题为“彗星神殿：外围区域”，四张招募券依次为骑士、战士、精灵师、盗贼。“进入探查”按钮呈灰紫暗色，顶部计数及左下角数字均与草稿一致。"
+    },
+    {
+      "id": "fixture_0186",
+      "verdict": "pass",
+      "evidence": "标题为“精灵师招募券”，罪戾的安洁莉卡卡片带金色选中边框，详情显示满级60、战斗力142,388。亮色卡片显示白色数字2，暗色卡片显示红色数字3或4，右上角显示3/3和8/10。"
+    }
+  ]
+}

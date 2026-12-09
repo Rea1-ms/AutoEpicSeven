@@ -1,0 +1,8 @@
+{
+  "sample_id": "fixture_0170",
+  "reviewer_agent": "/root/review_evidence/batch_check_d",
+  "source_image_sha256": "b13e425bb81ccc5fec511e2776257b362a83fd3209f51bdb6d01e559e4eed1ab",
+  "observation": "0170：同标题全宽路线图，无详情栏。中排偏左双剑带蓝色亮圈，中部有倒三角指向亮的箱形路标；左下圆标3、战利品1、英雄3。没有显示节点名称、选取结果。",
+  "recorded_at_utc": "2026-12-07T08:09:36.874Z",
+  "recorder": "/root/review_evidence"
+}

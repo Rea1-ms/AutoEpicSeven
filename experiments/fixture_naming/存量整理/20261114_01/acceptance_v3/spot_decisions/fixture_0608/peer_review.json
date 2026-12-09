@@ -1,0 +1,10 @@
+{
+  "sample_id": "fixture_0608",
+  "source_image_sha256": "5e013504ab5a06f770d03e561b005f6ea57c4fbed9dc386c453b7f8f3800d07a",
+  "reviewed_proposal_sha256": "a5cb85c9b9926026e2ea22cb27bf2efd865ee98aedbe9e7f7eeb70b9f0e5022f",
+  "observation_sha256": "3b081d1837b35c768eaa732ed45ff7f70ff6e360a35d8cf1ff5aaa009f358ded",
+  "observation_path": "acceptance_v3/spot_decisions/fixture_0608/peer_observation.json",
+  "reviewer_session": "01a25a51-e0ea-7ae0-96e2-969c45c1010b",
+  "decision": "accept",
+  "evidence": "双足飞龙和魔像卡片的标题均为白色，下方“讨伐异界”四字均为金棕色，修订与原图一致。第三张报丧妖卡片底部被裁切，副标题和右下角蓝色图标仅露出上部。"
+}

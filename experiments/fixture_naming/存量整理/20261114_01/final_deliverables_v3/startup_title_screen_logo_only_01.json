@@ -1,0 +1,31 @@
+{
+  "sample_id": "fixture_0510",
+  "batch_id": "batch_11",
+  "proposed_name": "startup_title_screen_logo_only_01.png",
+  "final_assigned_name": "startup_title_screen_logo_only_01.png",
+  "variant_adjusted": false,
+  "description_zh": "游戏启动标题界面截图，中央显示简体中文标题标志“第七7史诗”，背景为华丽大厅中的五名兔子主题装扮角色插画，底部中央有“© Smilegate. All Rights Reserved.”版权文字，左下角有黑色矩形遮挡；画面中无点击提示、进度条、按钮或弹窗。",
+  "visible_facts": [
+    "画面中央显示简体中文游戏标题标志“第七7史诗”",
+    "全屏背景为华丽宫殿大厅与大型吊灯，前景展示五名兔子主题装扮角色立绘（含左下角一名绿发配绿色蝴蝶结的小体型角色及四名兔耳角色）",
+    "画面底部中央显示白色文字“© Smilegate. All Rights Reserved.”",
+    "画面左下角存在纯黑色矩形遮挡块",
+    "画面中未见登录按钮、点击开始提示、加载进度条、服务器选择栏或任何弹窗界面"
+  ],
+  "uncertain": [
+    "左下角纯黑色矩形遮挡区域下的原始内容不可见，无法确认是否为版本号、服务器或账号相关信息",
+    "仅凭单帧无法判断当前处于启动加载中、过场过渡还是等待交互状态",
+    "无法从当前画面确认具体服务器区服及账号登录状态"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "f116fdde7bba054fd17c6f7daa88cb8352f94436fa5b72bfe90ddf66e84f2ca7",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\login_update\\global_cn\\MuMu-20261029-194709-969.png"
+  ],
+  "current_draft_path": "batches/batch_11/workers/fixture_0510/proposal.json",
+  "current_draft_sha256": "de3e77a37d12bafa31ff57852e2e09e651e562e1a3835fd951b55ba545ef959d",
+  "review_path": "batches/batch_11/reviews/review_ring_0510_by_0509.json",
+  "review_sha256": "59cbe98f368dc4ff46b295522156a026d7ceb44ffa0c5a25c3a8d9155407f940",
+  "observation_path": "batches/batch_11/reviews/observation_ring_0510_by_0509.json",
+  "observation_sha256": "e2fa95fe25378cab37ee7aa0e8836b8e5089b844c80ad4580cb0e24f8bf72085"
+}

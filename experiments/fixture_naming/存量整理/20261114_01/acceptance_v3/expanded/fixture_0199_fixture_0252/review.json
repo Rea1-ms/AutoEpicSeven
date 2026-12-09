@@ -1,0 +1,45 @@
+{
+  "model": "gpt-6.2-astra",
+  "reviewer_session": "01a25a3d-4019-7a62-962e-2fbfd3f70ce6",
+  "bindings": {
+    "fixture_0199": {
+      "image": "eb253ce4c3ae3cb87adcbe3f93df9e6a7dc96ece441ae6b88e479d097566129e",
+      "draft": "6c70430e0f8e34eba25d01698a1aa9c3ec5452e46e6ac11820076c758cdfde93"
+    },
+    "fixture_0200": {
+      "image": "9df7c115a52a9653bddaac5dc3d4a941a2b5cf2ca05a4bfc68e4d2d718375b81",
+      "draft": "50f066804ebfbc2371a1898cb9ac28dddfd68d278d094bf89e86cd5f9de3a38c"
+    },
+    "fixture_0251": {
+      "image": "765d7b669311da60d4fd35518a360b1ac49ee250f9eb7c17227fec1c1a6290f7",
+      "draft": "5522940032b8570455445939945ada3861bb0e2dfc8eb24079d3f0f6fd56bdd4"
+    },
+    "fixture_0252": {
+      "image": "1b58aad6133e26ed5448059bd8cd0881873b5f98787bac42454d7568528171a7",
+      "draft": "eed572e0a6f6ee85eb60bd9c33787c7b7b0e8139a74c1da49eeb24937b081b46"
+    }
+  },
+  "observation_sha256": "64bc28fcc6507381ae3ce1e8e1f055a15ad9e315f9a41b2bea9a8170c54ccaa9",
+  "rows": [
+    {
+      "id": "fixture_0199",
+      "verdict": "pass",
+      "evidence": "标题为“招募英雄”，共六张英雄卡片，左侧显示“无选择的英雄。”，底部显示战利品5、英雄6。"
+    },
+    {
+      "id": "fixture_0200",
+      "verdict": "pass",
+      "evidence": "营地中四名角色均为60级，绿色血条满格。右侧仅“进行英雄升阶。”高亮，其余三项置灰。资源及底部数字均与草稿一致。"
+    },
+    {
+      "id": "fixture_0251",
+      "verdict": "pass",
+      "evidence": "两栏效果命中均为12%，速度均为3且显示闭锁图标，装备分数分别为26和23，持有点数90,293。"
+    },
+    {
+      "id": "fixture_0252",
+      "verdict": "pass",
+      "evidence": "装备分数分别为26和30。左栏四项均显示开锁图标，右栏效果抗性7%和速度3显示闭锁图标，暴击率3%与生命值8%旁分别为白色和黄色循环箭头。持有点数90,143，变更消耗20。"
+    }
+  ]
+}

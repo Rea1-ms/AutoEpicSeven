@@ -1,0 +1,13 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a54-7c3e-7301-b79a-61116fff9fc5",
+  "images": {
+    "fixture_0620": "1f91bb68eb6e8674c4bfb8ad0e1009d42d1800457e071e546d47a54ddf79a492"
+  },
+  "rows": [
+    {
+      "id": "fixture_0620",
+      "observation": "画面为黑底，左上区域仅见1个深蓝底图标，图中是带粉色同心环纹的圆盘状物，旁有一条粉色环形细带。具体页面和物品状态无法辨明，未见文字或数字。"
+    }
+  ]
+}

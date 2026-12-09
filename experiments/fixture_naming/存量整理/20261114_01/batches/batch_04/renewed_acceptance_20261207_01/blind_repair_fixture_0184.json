@@ -1,0 +1,8 @@
+{
+  "sample_id": "fixture_0184",
+  "reviewer_agent": "/root/review_evidence/repairs_independent",
+  "source_image_sha256": "3d4e35d0b115c13be4df3c1fee81908cb53c7888966212d620e9ed7bedcb69d2",
+  "observation": "0184｜「彗星神殿：中心区域」路线图，左侧篝火连接上方蓝色高亮问号，其右侧另一亮色问号上有白色倒三角；无法确认问号对应事件或实际选择。",
+  "recorded_at_utc": "2026-12-07T08:14:19.704Z",
+  "recorder": "/root/review_evidence"
+}

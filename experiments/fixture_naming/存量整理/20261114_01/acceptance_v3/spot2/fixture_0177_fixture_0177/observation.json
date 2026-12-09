@@ -1,0 +1,13 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a52-8311-7171-b8e3-c12fc1951cb3",
+  "images": {
+    "fixture_0177": "95da5ad37b67bae12b44f69f3f88aa1cba9646ebf82c9a927f33dc00f2d7be2a"
+  },
+  "rows": [
+    {
+      "id": "fixture_0177",
+      "observation": "「彗星神殿：中心区域」路线图。左侧篝火节点亮起，上方有倒三角标记。虚线向右分支，连接灰暗的问号、双剑和兽首双剑节点。顶部从左到右显示0、21、361、3/3、16/18。左下圆标为5，战利品4，英雄5。"
+    }
+  ]
+}

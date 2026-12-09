@@ -1,0 +1,14 @@
+{
+  "source_image_sha256": "a6fd295e5296713558df582ee324084416f2221fd0b05137035e30be9ba9dbac",
+  "previous_draft_sha256": "1dd2bbda3adbea35755384923100f00142c3dc2d8170c94fd2f2d1c161755287",
+  "review_path": "acceptance_v3/expanded/fixture_0625_fixture_0628/review.json",
+  "review_sha256": "73414bc79c7a73fb3fd0fe377b79eb5ae276e8a95d17571d67e227df9ff7fe2c",
+  "model": "codex-aeon/gpt-6.2-astra",
+  "session": "01a25a49-845e-7ff0-a127-c3a4b5996930",
+  "finding": {
+    "id": "fixture_0626",
+    "verdict": "pass",
+    "evidence": "右下角“重新进行”按钮内，黄色“30/330”左侧可见白色马头形图标。马头是图标的外形，与原稿“行动力类图标”的概括并不冲突。原稿也已注明无法确认具体资源名称，疑点不足以证实实错。",
+    "annotation": null
+  }
+}

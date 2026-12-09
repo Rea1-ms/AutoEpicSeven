@@ -1,0 +1,28 @@
+{
+  "sample_id": "fixture_0341",
+  "batch_id": "batch_07",
+  "proposed_name": "battle_skill_bunny_ilynav_unyielding_strike_01.png",
+  "final_assigned_name": "battle_skill_bunny_ilynav_unyielding_strike_01.png",
+  "variant_adjusted": false,
+  "description_zh": "战斗画面中兔女郎舞者伊莉娜芙施放不屈一击，中央显示向茉萝发动攻击的文字。",
+  "visible_facts": [
+    "左上显示“兔女郎舞者伊莉娜芙”和“不屈一击”。",
+    "画面中上方显示“伊莉娜芙毫不犹豫地向茉萝发动攻击。”",
+    "顶部显示兔女郎舞者伊莉娜芙等级为 60。",
+    "左下显示生命值 76510/76510。"
+  ],
+  "uncertain": [
+    "无法仅凭此帧确认攻击最终结果、战斗所属玩法及服务器。"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "54b3d01ad5d44a2250a8456e09cca8de4cd9ad83ea8bbdfff431e73f77240cfb",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\story_push\\20261029-210144-947.png"
+  ],
+  "current_draft_path": "batches/batch_07/workers/fixture_0341/revision_01.json",
+  "current_draft_sha256": "4d4fabdc8d9c00d4d7544de45cb3390db870e653ac44a0c79e50315f17975f7c",
+  "review_path": "batches/batch_07/spot_checks/respot_check_20261206_0341_09.json",
+  "review_sha256": "b1b54fa05ed0ecd138d507e9c0d78ae2f81f8553c60fe2b5ef16151d686195a8",
+  "observation_path": "batches/batch_07/spot_checks/observation_respot_20261206_0341_09.json",
+  "observation_sha256": "e666a66873ad50577ae958b6c6c560dc25c47f4f8318f7705ae19c0be3de7da6"
+}

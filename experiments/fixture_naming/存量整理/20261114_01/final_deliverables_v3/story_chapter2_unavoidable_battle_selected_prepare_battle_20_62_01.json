@@ -1,0 +1,30 @@
+{
+  "sample_id": "fixture_0360",
+  "batch_id": "batch_08",
+  "proposed_name": "story_chapter2_unavoidable_battle_selected_prepare_battle_20_62_01.png",
+  "final_assigned_name": "story_chapter2_unavoidable_battle_selected_prepare_battle_20_62_01.png",
+  "variant_adjusted": false,
+  "description_zh": "观看故事第2章列表中，“不可避的一战”高亮，右下显示准备战斗及20/62。",
+  "visible_facts": [
+    "右侧为第2章故事列表，“不可避的一战”旁的交叉剑图标发光。",
+    "右下为准备战斗按钮，左侧显示20/62。",
+    "列表上方三个条目右侧有绿色勾号，“黑手党的秘密”右侧显示锁图标。",
+    "画面上方显示下级饰品强化石及数字2。"
+  ],
+  "uncertain": [
+    "20/62的具体含义和是否满足进入条件无法仅凭画面确定。",
+    "未能确认本次画面之前的操作，也不能判断强化石是否已领取。",
+    "最终变体序号待统一分配。"
+  ],
+  "confidence": 0.92,
+  "source_image_sha256": "648d48e3a4038fa0773440e6514b0baf597b1ee56d0604c5735d35ccd3b56681",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\historical\\global_cn\\story_push\\20261029-212443-661.png"
+  ],
+  "current_draft_path": "batches/batch_08/workers/fixture_0360/proposal.json",
+  "current_draft_sha256": "4248425096ad341a988968604264e3fa37d86be1845efc6e6769547f0b8e35e5",
+  "review_path": "batches/batch_08/reviews/fixture_0360_by_author_0359_review.json",
+  "review_sha256": "f5fa48d7ebcd1bc955879b3a54e4f4f1e3ecbdea33e6632725a15709ce9ff8b4",
+  "observation_path": "batches/batch_08/reviews/fixture_0360_by_author_0359_observation.json",
+  "observation_sha256": "e436c65f81bece763b103e1e8d4608118666091e026891d0f5575a695ca8f39e"
+}

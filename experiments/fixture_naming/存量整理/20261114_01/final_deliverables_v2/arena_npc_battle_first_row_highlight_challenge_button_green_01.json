@@ -1,0 +1,27 @@
+{
+  "sample_id": "fixture_0002",
+  "batch_id": "batch_01",
+  "proposed_name": "arena_npc_battle_first_row_highlight_challenge_button_green_01.png",
+  "final_assigned_name": "arena_npc_battle_first_row_highlight_challenge_button_green_01.png",
+  "variant_adjusted": false,
+  "description_zh": "竞技场 NPC 对战列表界面，首行对手卡片处于高亮状态，底部挑战按钮呈绿色可操作状态。",
+  "visible_facts": [
+    "页面标题为“竞技场”，当前分区为“NPC对战”。",
+    "左侧显示 2026-4 赛季、优胜者V段位、全体排名 28,681、积分 4,992。",
+    "中央列出三名 NPC 交战对手及各自四名英雄阵容，英雄等级显示为 60。",
+    "首行对手卡片以金色高亮显示。",
+    "右侧为竞技场功能菜单，底部中央“挑战”按钮呈绿色。"
+  ],
+  "uncertain": [],
+  "confidence": "high",
+  "source_image_sha256": "001b81adb03e873dc9dd37f0dc46fb81e8f763921ad132c520cb60943f51972d",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\arena\\global_cn\\MuMu-20261015-165601-001.png"
+  ],
+  "current_draft_path": "batches/batch_01/workers/fixture_0002/revision_03.json",
+  "current_draft_sha256": "9bc972f1e6def895b1eee295722f73890203934218648c05f2a735f2203bf0b4",
+  "review_path": "batches/batch_01/reviews/revision_review_remed_0002.json",
+  "review_sha256": "078a9f4316f35b6235dd3acd93a77b93449c39d70c7b57e02fd0e4315fb03017",
+  "observation_path": "batches/batch_01/reviews/observation_remed_0002.json",
+  "observation_sha256": "e3a4be9664b1aeb28fdfdb3e1273ed1ff07f21588f416a1e736c6df20bfb9ba0"
+}

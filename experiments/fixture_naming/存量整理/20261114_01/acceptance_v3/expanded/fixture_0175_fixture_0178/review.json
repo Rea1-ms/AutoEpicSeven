@@ -1,0 +1,45 @@
+{
+  "model": "gpt-6.2-astra",
+  "reviewer_session": "01a25a3b-ecf9-7ac2-974d-f017cabeb3e9",
+  "bindings": {
+    "fixture_0175": {
+      "image": "5aec204de17b58efd49655b9be2f34c303981fd348c31918338bcd2302733343",
+      "draft": "e8cbb7831505f8ff251892649f2b92cce9add388f86d01b6fdbb0050d1e44909"
+    },
+    "fixture_0176": {
+      "image": "7abed97ac19cc21ce9fc536ee3482c1c12fbda64c7624d99b378ff8d2d7e442b",
+      "draft": "b3c98531a5c2b411e0fcb14c320ab78b0e12aeaa55c2553d52f7572f2f118f0b"
+    },
+    "fixture_0177": {
+      "image": "95da5ad37b67bae12b44f69f3f88aa1cba9646ebf82c9a927f33dc00f2d7be2a",
+      "draft": "1da53d9ab6765bedfa3b652dbb206be1b3a7f8bc2cc9abd3ef5a4909bd367762"
+    },
+    "fixture_0178": {
+      "image": "c33c27696f2143052571bc4de08745c0d312b69d22bb2b8c2c3dac7d7d7e61ac",
+      "draft": "c86e1547a70cabd8c22c95751637329e01e5771a1318f7727d6624174d184f02"
+    }
+  },
+  "observation_sha256": "0c696c3081af415d077154648fd26c8e79a3033d7a50a92b7d75d548648934d7",
+  "rows": [
+    {
+      "id": "fixture_0175",
+      "verdict": "pass",
+      "evidence": "标题为“彗星神殿：外围区域”，第三列上方节点有蓝色光圈，最右节点上方有白色倒三角。节点排列、连线及各项数字均与草稿一致。"
+    },
+    {
+      "id": "fixture_0176",
+      "verdict": "pass",
+      "evidence": "外围区域地图右侧显示“首领战斗”、60级敌人头像、三个奖励图标及“进入”按钮，左下显示5、战利品3、英雄4。"
+    },
+    {
+      "id": "fixture_0177",
+      "verdict": "pass",
+      "evidence": "中心区域左侧篝火节点高亮并带白色倒三角，右侧三列各有4个灰暗节点，共12个。顶部及左下角数字均与草稿一致。"
+    },
+    {
+      "id": "fixture_0178",
+      "verdict": "pass",
+      "evidence": "深层区域首领节点带选中边框，右侧显示“首领战斗”、60级敌人头像及“进入”按钮。顶部显示1/3、22/24，左下显示8、战利品15、英雄7。"
+    }
+  ]
+}

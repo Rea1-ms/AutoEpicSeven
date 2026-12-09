@@ -1,0 +1,33 @@
+{
+  "sample_id": "fixture_0189",
+  "batch_id": "batch_04",
+  "proposed_name": "dimensional_exploration_recruitment_all_classes_heroes_unselected_02.png",
+  "final_assigned_name": "dimensional_exploration_recruitment_all_classes_heroes_unselected_01.png",
+  "variant_adjusted": true,
+  "description_zh": "全职业招募券的英雄列表界面，左侧显示无选择的英雄。",
+  "visible_facts": [
+    "顶部标题显示“全职业招募券”。",
+    "右侧英雄列表显示多列英雄卡片，包括圣炎的艾庭、新绿的艾庭、冒险家拉斯、光之瑞儿和伯里安等，完整显示的卡片右下角可见图标与数字（2 或 4）。",
+    "左侧详情面板显示“无选择的英雄。”。",
+    "顶部有“筛选”和“搜索”控件，右下角“招募英雄”按钮呈灰紫色。",
+    "底部显示可见数字7、战利品10和英雄5。",
+    "右上角蓝色图标旁显示 3/3，灰色图标旁显示 16/22。"
+  ],
+  "uncertain": [
+    "无法仅凭单帧确定列表滚动位置或排序规则。",
+    "无法仅凭界面文字确定英雄卡片右下角数字（2/4）是否对应招募消耗及其具体机制含义。",
+    "无法仅凭灰紫色外观确定“招募英雄”按钮的可用状态或变为可用的条件。",
+    "无法确定右上角两个图标旁数字的具体含义。"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "b2f89cd1c383b24d08790ac8858d406138d7338f3c29fa88bc75d662f1641262",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\dimensional_exploration\\recruitment\\MuMu-20260923-233036-793.png"
+  ],
+  "current_draft_path": "batches/batch_04/workers/fixture_0189/revision_04.json",
+  "current_draft_sha256": "7e2d45d4e4e6d3db9934d0e0d045561911ebb9baea35efaa6a6d56cfcabecd6e",
+  "review_path": "batches/batch_04/reviews/revision_review_remed_0189.json",
+  "review_sha256": "dbe8281ebd0eceeae5c5af3831145b12029beb26652fb43509f3b66e770df594",
+  "observation_path": "batches/batch_04/reviews/observation_remed_0189.json",
+  "observation_sha256": "da683e4a07c1143d3cc6a41506892c7eaf9b778f0e3cf1197acdd58cdfc48105"
+}

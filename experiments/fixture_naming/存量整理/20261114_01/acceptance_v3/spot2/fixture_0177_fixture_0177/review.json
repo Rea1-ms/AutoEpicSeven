@@ -1,0 +1,19 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a52-8311-7171-b8e3-c12fc1951cb3",
+  "bindings": {
+    "fixture_0177": {
+      "image": "95da5ad37b67bae12b44f69f3f88aa1cba9646ebf82c9a927f33dc00f2d7be2a",
+      "draft": "1da53d9ab6765bedfa3b652dbb206be1b3a7f8bc2cc9abd3ef5a4909bd367762"
+    }
+  },
+  "observation_sha256": "da0472bf4fb714d6372c13addb414e194a5a06387237189ea83d0e80c7af1892",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0177",
+      "verdict": "pass",
+      "evidence": "标题为“彗星神殿：中心区域”。左侧篝火节点高亮，上方有白色倒三角。右侧三列各有4个灰暗节点，由虚线相连。右上数值依次为0、21、361、3/3、16/18，左下显示徽章5、战利品4、英雄5，均与草稿一致。"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "sample_id": "fixture_0508",
+  "batch_id": "batch_11",
+  "proposed_name": "google_play_app_detail_downloading_01.png",
+  "final_assigned_name": "google_play_app_detail_downloading_01.png",
+  "variant_adjusted": false,
+  "description_zh": "Google Play 商店横屏深色模式下的《Epic Seven》应用详情页，当前处于下载中状态：应用图标外有圆形进度环，显示“13% of 65.08 MB”与“Verified by Play Protect”，主操作按钮显示为“Cancel”，右侧展示“App support”及开发者“Smilegate, Inc.”信息。",
+  "visible_facts": [
+    "顶部系统状态栏显示时间“7:46”及下载箭头图标，应用顶栏显示返回箭头、“Google Play”标题和右侧三点菜单。",
+    "画面为横屏深色界面，左侧显示蓝字“Smilegate, Inc.”及大字标题“Epic Seven”。",
+    "应用图标外环绕圆形进度环，右侧显示“13% of 65.08 MB”以及带绿色盾牌图标的“Verified by Play Protect”。",
+    "进度信息下方显示单个宽边框按钮“Cancel”，按钮下方为“Contains ads • In-app purchases”和“Get items in this app or game with Play Points”。",
+    "右侧栏目显示“App support”（含 Website、Email: Help_epic7@smilegate.com、Privacy policy）和“About the developer”（Smilegate, Inc.）。",
+    "底部导航栏依次显示 Games、Apps、Search、Books、You、Kids。"
+  ],
+  "uncertain": [
+    "无法仅凭单帧确认本次 65.08 MB 的下载属于首次安装还是应用更新。",
+    "页面未显示本次下载对应的具体应用版本号。",
+    "左下角边缘存在一小块黑色矩形遮挡区域，且页面未滚动展开的其余详情内容不可见。"
+  ],
+  "confidence": "high",
+  "source_image_sha256": "e95e6113aedb55f236baa0480c2e3504e5f83d1be8f9bb8920af0590379e84d9",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\login_update\\global_cn\\MuMu-20261029-194651-922.png"
+  ],
+  "current_draft_path": "batches/batch_11/workers/fixture_0508/proposal.json",
+  "current_draft_sha256": "6180b9674d1410436f3a0d3f79068b40cd04438335e34813c5ca07f406edc4ad",
+  "review_path": "batches/batch_11/reviews/review_ring_0508_by_0507.json",
+  "review_sha256": "df6d14d0bfd6629d4ba3f286a2ef1f5fdd630263f5ee5ed2d2cb74b63af8d73f",
+  "observation_path": "batches/batch_11/reviews/observation_ring_0508_by_0507.json",
+  "observation_sha256": "91410367431d07b47b25e8aeccaba1c3eec0aaa405ccf79fc81c60505b1dc9f8"
+}

@@ -1,0 +1,29 @@
+{
+  "sample_id": "fixture_0249",
+  "batch_id": "batch_05",
+  "proposed_name": "steel_workshop_substat_speed_4_vs_defense_31_01.png",
+  "final_assigned_name": "steel_workshop_substat_speed_4_vs_defense_31_01.png",
+  "variant_adjusted": false,
+  "description_zh": "钢铁工坊显示装备副能力值比较，提供保留或替换选项。",
+  "visible_facts": [
+    "页面标题为钢铁工坊，右侧显示选择副能力值。",
+    "两侧主能力均为效果命中12%；左侧副能力为生命值8%、防御力8%、生命值165、速度4，四行旁均显示开锁图标。",
+    "右侧副能力为防御力31、暴击率3%、生命值174、暴击伤害5%。",
+    "左右装备分数分别为32和22，下方分别显示保留和替换按钮。",
+    "持有点数为81,873；变更副能力值旁显示20，确定制作装备按钮呈灰色。"
+  ],
+  "uncertain": [
+    "图中无法确认此前操作及最终选择。"
+  ],
+  "confidence": 0.95,
+  "source_image_sha256": "c99949f62925656025895d0fc516c3b80f56e56244b144287ab11bc7203b0ef2",
+  "source_aliases": [
+    "D:\\Files\\Python\\AutoEpicSeven-flywheel\\tests\\fixtures\\equipment_reroll\\speed_four_unlocked_roll.png"
+  ],
+  "current_draft_path": "batches/batch_05/workers/fixture_0249/revision_01.json",
+  "current_draft_sha256": "6f8f3ac157b105e135c26f30bfbbf628e302a174135ca3c605e85de8ccf71b63",
+  "review_path": "batches/batch_05/reviews/review_remed_0249.json",
+  "review_sha256": "bd1645b19a9827d87693aeb336be42ffe798ecfff0c79193547f8ca88f247ef5",
+  "observation_path": "batches/batch_05/reviews/observation_remed_0249.json",
+  "observation_sha256": "ae02b22d513465866ac58c98ad194e2d9d6d16e21ca90b90493e19342638b581"
+}

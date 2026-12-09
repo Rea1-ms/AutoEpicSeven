@@ -1,0 +1,16 @@
+{
+  "sample_id": "fixture_0156",
+  "reviewer_agent": "/root/review_evidence/spot_0156",
+  "recorder": "/root/review_evidence",
+  "recorded_at_utc": "2026-12-07T08:07:08.162Z",
+  "source_image_sha256": "d19d2b8b15f31f2f50b1e592290c90a976b5a7c86ee163d30cd265c4691efcea",
+  "reviewed_file": "batches/batch_04/workers/fixture_0156/revision_01.json",
+  "reviewed_proposal_sha256": "b9c89750ca42a0a02a2bbd83ce365063cb9040053211ab159dbdce2b8657086e",
+  "observation_path": "observation_fixture_0156.json",
+  "observation_sha256": "6af9a746173fa0cea0bca41dd2219125993a416089c083f27c1d5fcd19cacf9d",
+  "observation_confirmed": true,
+  "verdict": "request_revision",
+  "findings": [
+    "0156 代存观察与我发送的原文一致。第二阶段判定需小修。6条事实里，标题、30% 红字、暗色事件背景及叙述、点击关闭、左侧英雄和战利品各4均与原图相符；第2条带引号却写成半角「[所有英雄]」，画面原文为「【所有英雄】」。描述中的生命值降低30%准确，文件名中的 health_debuff（减益状态）容易暗指持续效果，单帧仅见生命值降低提示，建议将其改为 health_decrease（生命值降低）。「维度探索」未直接显示，若仅凭本图命名，能确认的地点为「彗星神殿：中心区域」。两条不确定项均合理。"
+  ]
+}
