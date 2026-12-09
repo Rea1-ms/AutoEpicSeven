@@ -1,8 +1,0 @@
-{
-  "sample_id": "fixture_0197",
-  "reviewer_agent": "/root/review_evidence/batch_check_h",
-  "source_image_sha256": "e0464d02695e137d532505bc8ffd3e707095d947341d110874e2388a435687b7",
-  "observation": "0197：标题“射手招募券”，左侧同为未选，尤贝乌斯、贝洛妮卡、莉珈等前三张有绿色SP，另有一张尤贝乌斯，其他部分卡面暗化，顶部4/4、13/15，底部英雄4，暗色“招募英雄”。无法仅凭画面判断变暗原因。",
-  "recorded_at_utc": "2026-12-07T08:09:36.971Z",
-  "recorder": "/root/review_evidence"
-}

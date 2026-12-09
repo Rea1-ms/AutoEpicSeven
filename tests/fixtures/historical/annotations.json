@@ -1,0 +1,4286 @@
+[
+  {
+    "id": "fixture_0253",
+    "name": "main_lobby_tavern_derang_shop_entry_visible_01.png",
+    "image": "tests/fixtures/historical/cn/mission_reward/20261015-195327-585.png",
+    "sha256": "5712dbb2f142bbb4d6d77c9aefcbdde5840657e913d0e24e48a47954bb20a0da",
+    "description_zh": "主界面的酒馆场景，显示德朗商店及左右两侧功能入口。",
+    "visible_facts": [
+      "画面中央为角色和酒馆场景。",
+      "左侧显示圣域、秘密商店、史诗通行券和活动入口。",
+      "右侧显示 Episode、支线故事、战斗、竞技场、召唤和商店入口。",
+      "右下角可见德朗商店入口。",
+      "顶部显示多项资源计数及通知图标。"
+    ],
+    "uncertain": [
+      "左上角区域被黑色遮挡，无法确认遮挡内容。",
+      "无法仅凭画面确认服务器及各入口的点击结果。"
+    ],
+    "confidence": "0.95",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0254",
+    "name": "orbis_guide_three_sisters_diary_chests_10_20_highlighted_01.png",
+    "image": "tests/fixtures/historical/cn/mission_reward/20261015-195330-291.png",
+    "sha256": "faf1897bc208a5262eb515ae884c08a6bedeabb1a079bb501c2c9b110d2ed5e5",
+    "description_zh": "三姐妹日记的顶部圆徽显示25。10档和20档的宝箱高亮并带有橙点，其余档位的宝箱颜色较暗。完整显示的三项任务进度均为零，按钮写着“前往”。",
+    "visible_facts": [
+      "界面左侧标题为“欧勒毕斯指南”，“三姐妹日记”标签处于选中状态且带橙红圆点提示，下方显示“7小时”。",
+      "顶部左侧圆形徽章显示当前积分“25”，右侧绿色进度条延伸至20与30刻度之间。",
+      "顶部6个里程碑宝箱均完整可见：10和20刻度宝箱高亮且左上角带橙红圆点，30、50、80、100刻度宝箱呈暗色且无红点。",
+      "下方完整可见3条每日任务：“【每日】使用行动力Ⅰ（0 / 50，积分20）”、“【每日】使用光谱核心Ⅰ（0 / 1，积分20）”和“【每日】自我修炼Ⅰ/进行竞技场（0 / 5，积分30）”，右侧均显示“前往”按钮。",
+      "列表底部第4条任务“【每日】誓约召唤”仅部分露出，其进度条与具体积分数值被裁切。"
+    ],
+    "uncertain": [
+      "无法从单帧确认列表下方未显示区域及底部被裁切的第4条任务“【每日】誓约召唤”的进度。",
+      "无法从单帧确认各里程碑宝箱内的具体奖励内容。",
+      "画面中未见宝箱状态文字或领取按钮，仅凭高亮和橙点无法确定10档和20档宝箱的领取状态。"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed",
+    "review_note": "10档和20档宝箱确实高亮并带橙点，后两帧也有相同状态；本帧完整显示的三项任务及进度已在正文写明，文件名省略任务名称不影响辨认页面。"
+  },
+  {
+    "id": "fixture_0255",
+    "name": "orbis_guide_daily_arena_summon_forest_zero_progress_01.png",
+    "image": "tests/fixtures/historical/cn/mission_reward/20261015-195332-961.png",
+    "sha256": "413ef5e8197966247db6b594614bbcd69959b2d2f893228f03167ca7ab2ab757",
+    "description_zh": "欧勒毕斯指南三姐妹日记中，竞技场、誓约召唤和培育精灵之花每日任务进度均为零。",
+    "visible_facts": [
+      "左侧“三姐妹日记”标签选中，顶部显示25。",
+      "10和20刻度的宝箱旁各有橙色圆点。",
+      "进行竞技场进度为0/5，誓约召唤及培育精灵之花均为0/1。",
+      "三个任务旁显示奖励图标和“前往”按钮。"
+    ],
+    "uncertain": [
+      "无法从单帧确定其他未显示的任务或宝箱领取状态。"
+    ],
+    "confidence": "0.98",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0256",
+    "name": "orbis_guide_daily_flower_hero_equipment_0of1_01.png",
+    "image": "tests/fixtures/historical/cn/mission_reward/20261015-195334-507.png",
+    "sha256": "5b2e49dea9961d41e74f7e299a958f4740bc0b41e92322d9c853ab43e9482cef",
+    "description_zh": "三姐妹日记显示培育精灵之花、英雄升等和强化装备任务。",
+    "visible_facts": [
+      "顶部进度为25，10和20刻度的宝箱旁有橙点。",
+      "培育精灵之花、英雄升等、强化装备均为0/1，各有前往按钮。",
+      "下方部分显示使用行动力II。"
+    ],
+    "uncertain": [
+      "无法仅凭此单帧确认画面之外的内容。"
+    ],
+    "confidence": "0.98",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0257",
+    "name": "orbis_guide_three_sisters_diary_pts25_chests_10_20_dot_tasks_go_01.png",
+    "image": "tests/fixtures/historical/cn/mission_reward/20261015-195336-031.png",
+    "sha256": "cb7e746e4e117f8f3455f64bde55604292bd9d236d588fddd228a8dae3ad6813",
+    "description_zh": "欧勒毕斯指南-三姐妹日记页面，当前进度25，10与20刻度宝箱高亮并带橙红点，可见的行动力与光谱核心每日任务均未完成（按钮均为前往），第4条任务底部截断。",
+    "visible_facts": [
+      "左侧标题为“欧勒毕斯指南”，当前选中“三姐妹日记”页签（图标左上带橙红点，下方显示“7小时”），下方其余页签为“继承之旅”“货币说明”“入门手册”“世界竞技场之旅”。",
+      "顶部左侧圆环显示进度“25”，进度条刻度为0、10、20、30、50、80、100，绿色进度条延伸至20与30之间；10和20刻度上方宝箱高亮且左上带橙红点，30、50、80、100刻度宝箱呈暗色且无红点。",
+      "右侧任务列表完整显示3条未完成每日任务：“【每日】使用行动力 II”（0 / 100）、“【每日】使用行动力 III”（0 / 150）、“【每日】使用光谱核心 II”（0 / 2），奖励图标下方均标注“20”，右侧按钮均为“前往”。",
+      "列表底部第4条任务可见标题“【每日】使用光谱核心 III”、说明“在副本内使用光谱核心”及右侧“前往”按钮，其进度条区域因底部截断不可见。"
+    ],
+    "uncertain": [
+      "第4条任务“【每日】使用光谱核心 III”因画面底部截断，无法读取其进度数值与奖励数值。",
+      "任务列表上下滚出区域是否存在其他任务及其完成/领取状态，无法仅凭单帧确认。",
+      "10与20刻度宝箱的具体奖励内容及点击交互结果，无法仅凭单帧确认。"
+    ],
+    "confidence": "high",
+    "review_status": "needs_revision",
+    "review_note": "文件名中的“tasks_go”仅体现两图共有的“前往”按钮，遗漏了本图可见首项为“使用行动力Ⅱ”、进度为0/100这一差异。"
+  },
+  {
+    "id": "fixture_0258",
+    "name": "orbis_guide_three_sisters_diary_pts25_chests_10_20_claimable_tasks_go_01.png",
+    "image": "tests/fixtures/historical/cn/mission_reward/20261015-195337-685.png",
+    "sha256": "5cc4392686de5b3eea4ce2c06ab9232ae49c496934607e1a4fe2572e4ec67168",
+    "description_zh": "欧勒毕斯指南-三姐妹日记页面，当前点数为25，10与20刻度宝箱高亮并带有橙点（可领取），30至100刻度宝箱呈暗色未达成；前3条完整显示的每日任务进度均为0，4条可见任务右侧按钮均为“前往”。",
+    "visible_facts": [
+      "界面左上角标题为“欧勒毕斯指南”，左侧栏当前选中“三姐妹日记”（图标左上角有橙点，下方显示“7小时”），其余页签依次为“继承之旅”、“货币说明”、“入门手册”、“世界竞技场之旅”。",
+      "顶部进度圆圈显示数值25，绿色进度条位于20与30刻度之间；10与20刻度上方宝箱高亮且左上角带橙点，30、50、80、100刻度上方宝箱呈暗色且无橙点。",
+      "任务列表前3条完整可见：【每日】使用行动力 Ⅲ（在副本内使用行动力，0 / 150，奖励20）、【每日】使用光谱核心 Ⅱ（在副本内使用光谱核心，0 / 2，奖励20）、【每日】使用光谱核心 Ⅲ（在副本内使用光谱核心，0 / 3，奖励20），右侧均为“前往”按钮。",
+      "任务列表第4条可见标题“【每日】自我修炼 Ⅱ”、说明“进行竞技场”及右侧“前往”按钮，其进度条与奖励图标下方数值被画面底部裁切。"
+    ],
+    "uncertain": [
+      "列表可视区域之外（未滚动显示部分）是否存在已完成或可领取的任务无法仅凭单帧确认。",
+      "第4条“【每日】自我修炼Ⅱ”的当前进度数值及奖励点数被底部边缘裁切，无法确认。",
+      "10与20刻度宝箱的具体奖励内容在未点击展开前无法确认。"
+    ],
+    "confidence": "high",
+    "review_status": "needs_revision",
+    "review_note": "文件名中的“claimable_tasks_go”未体现本图可见首项为“使用行动力Ⅲ”、进度为0/150，列表位置的疑点成立，画面未显示领取结果，不能据此断定“可领取”写错。"
+  },
+  {
+    "id": "fixture_0259",
+    "name": "orbis_guide_daily_core_iii_0of3_training_ii_0of10_login_1of1_checked_01.png",
+    "image": "tests/fixtures/historical/cn/mission_reward/20261015-195339-394.png",
+    "sha256": "1b1e2bee667288bae6fd176e31a155d19e5e64d2f21105acac760a7371fcf324",
+    "description_zh": "三姐妹日记显示光谱核心、自我修炼和每日登录任务。",
+    "visible_facts": [
+      "顶部进度为25，10和20刻度的宝箱旁有橙点。",
+      "使用光谱核心III为0/3，自我修炼II为0/10；自我修炼II的说明为进行竞技场。",
+      "每日登录为1/1，整行呈灰色，标题和进度条为绿色，右侧显示勾。",
+      "上方部分显示光谱核心任务，进度为0/2，标题未完整显示。"
+    ],
+    "uncertain": [
+      "无法仅凭此单帧确认画面之外的内容。"
+    ],
+    "confidence": "0.98",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0260",
+    "name": "activity_infinity_anniversary_free_summon_20_checked_web_event_checked_01.png",
+    "image": "tests/fixtures/historical/global_cn/activity_navigation/infinity-page-selected-20261018.png",
+    "sha256": "ec0edf89db9fb19b1bd44a409aa968730599689904ace5a29d0f51fa0cab83ef",
+    "description_zh": "活动页面选中INFINITY∞八周年庆典，显示庆典主视觉和网页活动入口。",
+    "visible_facts": [
+      "左侧INFINITY∞入口以橙色高亮选中。",
+      "主画面显示第七史诗8周年庆典视觉和角色插画。",
+      "右上角显示活动剩余时间10天9小时39分。",
+      "右侧显示共发放1,260次圣约召唤，免费圣约召唤+20次图标上有绿色勾选标记。",
+      "网页活动入口图标上有绿色勾选标记。"
+    ],
+    "uncertain": [
+      "无法仅凭此单帧确认画面之外的内容。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed",
+    "source_aliases": [
+      "test/screenshots/activity_navigation/infinity_page_selected_20261018.png"
+    ]
+  },
+  {
+    "id": "fixture_0261",
+    "name": "activity_navigation_infinity_orange_highlight_01.png",
+    "image": "tests/fixtures/historical/global_cn/activity_navigation/legacy-activity-navigation-infinity-selected-oversea.png",
+    "sha256": "9169953df01e05d39c9b8881edad9930bd8cc3c2a72532920acbc2565127881c",
+    "description_zh": "活动导航列表中 INFINITY∞ 条目呈橙色高亮。",
+    "visible_facts": [
+      "画面左侧为纵向活动导航列表。",
+      "列表中“INFINITY∞”条目以橙色横条高亮。",
+      "同一列表可见小春、收集抽奖券、扑通扑通幸运奖盘、每日创伤中心、8周年庆典、璀璨时刻等文字。",
+      "画面右侧大部分区域为黑色空白。"
+    ],
+    "uncertain": [
+      "无法仅凭截图确认右侧内容是否加载失败或处于空白状态。",
+      "无法确认INFINITY∞条目对应的活动详情。"
+    ],
+    "confidence": "0.97",
+    "review_status": "reviewed",
+    "source_aliases": [
+      "test/screenshots/activity_navigation/infinity_selected_oversea.png"
+    ]
+  },
+  {
+    "id": "fixture_0262",
+    "name": "home_secret_rabbit_den_entry_visible_01.png",
+    "image": "tests/fixtures/historical/global_cn/alencia_handbook_2026_11_01/000455-285.png",
+    "sha256": "63e2c26bbf03ea5356330e2cb3e3fbf264dd27abd0147c177d166562b93d4797",
+    "description_zh": "主页显示秘密♥狡兔窟入口及其他功能入口。",
+    "visible_facts": [
+      "右侧显示“Episode”标题及“New Substory 支线故事”。",
+      "右侧纵向可见战斗、竞技场、召唤、商店入口。",
+      "左侧纵向可见圣域、光辉里程碑、秘密商店、活动、秘密♥狡兔窟入口。",
+      "中央为红黑色圆形背景，右下角有红发角色横幅。"
+    ],
+    "uncertain": [
+      "无法仅凭截图确认当前选中的具体入口。",
+      "中央背景对应的章节或活动名称未显示。"
+    ],
+    "confidence": "0.96",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0263",
+    "name": "secret_rabbit_den_home_story_88_handbook_0_of_3_01.png",
+    "image": "tests/fixtures/historical/global_cn/alencia_handbook_2026_11_01/000500-016.png",
+    "sha256": "98c568c0a535ab1af69d7c6031f3a935c49849c3a677337bb193563bef86df0c",
+    "description_zh": "秘密♥狡兔窟活动首页，显示事件手册及多个活动入口。",
+    "visible_facts": [
+      "左上角标题为“秘密♥狡兔窟”。",
+      "中央背景为多名角色的活动宣传画面，右侧文字为“兔女郎♥阵容”。",
+      "画面下方可见活动、支线故事、事件手册、特别礼包、兔族特别任务等入口。",
+      "左下角部分文字被黑色区域遮挡，可见“时55分”；右上角有系统功能图标。",
+      "支线故事显示 88%，事件手册显示 0/3，兔族特别任务显示 2/4。"
+    ],
+    "uncertain": [
+      "无法仅凭截图确认各入口是否已选中或可立即进入。",
+      "左下角文字的完整内容和用途无法确认。"
+    ],
+    "confidence": "0.98",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0264",
+    "name": "event_handbook_room_progress_4_of_14_questions_check_01.png",
+    "image": "tests/fixtures/historical/global_cn/alencia_handbook_2026_11_01/000510-920.png",
+    "sha256": "9d0979052d9c5e32e5d433a9fea9eed57cd4715a37cf336c3c6aac7e4e8b5da2",
+    "description_zh": "事件手册场景页面，显示角色和多个问号标记。",
+    "visible_facts": [
+      "左上角标题为“名助手艾莲西雅的事件手册”。",
+      "场景为带红色心形装饰的室内大厅，画面中有多名角色。",
+      "场景内分布多个红色问号标记，另有一个独立的绿色勾标记。",
+      "左侧事件手册显示 1/3，并可见成就奖励入口；右上角线索搜集现状为 4/14。",
+      "右上角可见系统图标；左下角部分文字被黑色区域遮挡，可见“时54分”。"
+    ],
+    "uncertain": [
+      "无法仅凭截图确认问号标记的含义。",
+      "部分角色和入口的具体名称未显示。",
+      "左下角文字的完整内容和用途无法确认。"
+    ],
+    "confidence": "0.98",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0265",
+    "name": "handbook_achievement_daily_energy_200_of_200_claim_01.png",
+    "image": "tests/fixtures/historical/global_cn/alencia_handbook_2026_11_01/000516-161.png",
+    "sha256": "f1304f0fa143bf7ae0888250febee599008a5b97e2ed8961c3c64820a250ca30",
+    "description_zh": "事件手册的成就奖励列表页面。",
+    "visible_facts": [
+      "左上角标题可辨为“名助手艾莲西……的事件手册”。",
+      "右侧纵向显示多条成就进度条和奖励图标。",
+      "每日使用 200 点行动力的任务进度为 200/200，右侧显示“领取”按钮，奖励图标旁有橙点。",
+      "每日使用 400 点行动力的任务进度为 320/400，右侧显示“进行中”。",
+      "下方可见收集事件手册第1章线索4/6、4/8、4/10等进度条。",
+      "左侧显示角色立绘、“达成成就奖励”和进度2/18。"
+    ],
+    "uncertain": [
+      "无法仅凭截图确认点击“领取”后的奖励结果。",
+      "奖励图标的具体名称未显示。",
+      "标题人名末字存在“亚”和“雅”的不同读法，无法可靠确认。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0266",
+    "name": "event_handbook_reward_popup_01.png",
+    "image": "tests/fixtures/historical/global_cn/alencia_handbook_2026_11_01/000524-767.png",
+    "sha256": "1febe3173e98937cf41cde40dc4f65bfcd38d4e057eed0848ab0fd7fd9320261",
+    "description_zh": "事件手册奖励弹窗",
+    "visible_facts": [
+      "顶部标题为“获得事件手册奖励！”",
+      "正文显示已解决事件并获得成就奖励",
+      "中央展示一个蓝色手持镜样式奖励图标",
+      "底部提示点击关闭并有向下箭头"
+    ],
+    "uncertain": [
+      "背景左上标题中的人名末字读法有“亚”与“雅”的分歧，无法可靠确认",
+      "无法仅凭单帧确认奖励图标的具体名称"
+    ],
+    "confidence": "0.95",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0267",
+    "name": "assistant_handbook_achievement_progress_chapter1_01.png",
+    "image": "tests/fixtures/historical/global_cn/alencia_handbook_2026_11_01/000527-127.png",
+    "sha256": "db1301dabf899164e7e66ae6a6bd2996fdbc4b0073afeb9e4b2030bcfe88d3cb",
+    "description_zh": "名助手事件手册成就进度列表",
+    "visible_facts": [
+      "顶部标题含“名助手艾莲西”及“的事件手册”，人名末字存在不同读法",
+      "左侧角色立绘与成就奖励进度2/18",
+      "右侧列出每日成就及第1章线索搜集任务，显示320/400、4/6、4/8、4/10和0/1等进度",
+      "多项任务右侧标记为进行中并显示对应奖励图标"
+    ],
+    "uncertain": [
+      "标题人名末字存在“亚／雅”两种读法，暂不确定",
+      "无法确认各奖励图标的具体名称"
+    ],
+    "confidence": "0.9",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0268",
+    "name": "alencia_handbook_achievement_list_no_claimable_01.png",
+    "image": "tests/fixtures/historical/global_cn/alencia_handbook_2026_11_01/000533-874.png",
+    "sha256": "a98d291517fe616f89b9d02d2a5ec8510ebc9d69d685fd92312d812c3705240b",
+    "description_zh": "名助手艾莲西雅的事件手册成就奖励列表（进行中与已完成状态，当前视野无可领取项）",
+    "visible_facts": [
+      "顶部左上角显示返回箭头与标题“名助手艾莲西雅的事件手册”",
+      "左侧显示角色Q版立绘、“Clear / 达成成就奖励”进度条“2/18”及下方两项奖励预览图标（左侧标注数量5，右侧无数量数字）",
+      "右侧列表顶部露出上一卡片边缘，前2条高亮未完成任务为“进行事件手册第3章线索搜集10次”（进度0/10，奖励数量2）和“完成事件手册第3章”（进度0/1，奖励数量2），右侧状态均显示“进行中”",
+      "右侧下方3条置灰已完成任务依次为“【每日成就】使用200点行动力（1光谱核心=160）”（进度200/200，奖励图标带绿色对勾且无数量数字）、“进行事件手册第1章线索搜集2次”（进度2/2，奖励图标带绿色对勾且标注数量5）与“进行事件手册第1章线索搜集4次”（进度4/4，奖励图标带绿色对勾且标注数量3）",
+      "下方3条置灰卡片右侧均为灰色圆角按钮配白色对勾，当前视野内无“领取”按钮",
+      "画面左下角存在一块纯黑色矩形遮挡区域"
+    ],
+    "uncertain": [
+      "列表当前视野之外（上方或下方未滚动显示区域）的任务内容与状态无法仅凭单帧确认",
+      "左下角纯黑色遮挡区域覆盖的内容不可见，无法确认被遮挡的文字或信息"
+    ],
+    "confidence": "high",
+    "review_status": "needs_revision",
+    "review_note": "文件名中的“no_claimable（无可领取项）”也适用于0267，遗漏了本图区别于0267的状态：第3章两项任务显示“进行中”，下方三项已完成并置灰打勾，草稿正文已准确记录。"
+  },
+  {
+    "id": "fixture_0269",
+    "name": "event_handbook_hall_red_question_and_green_check_01.png",
+    "image": "tests/fixtures/historical/global_cn/alencia_handbook_2026_11_01/000540-850.png",
+    "sha256": "1e37dda6c10e769cac37ba7ea909be3063d0470e21a3657398125411f27f7e97",
+    "description_zh": "简体中文《名助手艾莲西雅的事件手册》大厅界面，事件手册进度 1/3、线索搜集现状 4/14，场景中同时存在 4 个红底问号气泡与 1 个灰黑底绿色对勾气泡，左下角时间文字左侧被黑色矩形遮挡。",
+    "visible_facts": [
+      "顶部左上角显示返回箭头及简体中文标题“名助手艾莲西雅的事件手册”",
+      "顶部右侧可见放大镜图标及数量“1”、带橙点的时钟图标、带红色数字“3”角标的铃铛图标，以及好友、邮件、聊天和带橙点的四宫格菜单图标",
+      "左侧上方可见“事件手册”书本图标并标注“1/3”，其下方可见“成就奖励”卷轴图标，外圈带有金色发光环与红色兔子剪影装饰",
+      "右上角显示“4 /14”、“线索搜集现状”及“i”信息图标",
+      "大厅场景中分布 5 名角色，并可见双侧楼梯、中央心形舞台、左侧巨型兔子玩偶、牌桌与香槟塔等场景元素",
+      "场景中角色附近共存在 5 个气泡标记：4 个红底“?”气泡（左侧、中央舞台、中右女仆及右侧角色附近）与 1 个灰黑底绿色“✓”气泡（左中牌桌旁角色附近）",
+      "左下角存在一块黑色矩形遮挡区域，其右侧可见“时 54分”文字"
+    ],
+    "uncertain": [
+      "左下角黑色矩形遮挡区域覆盖的完整时间或倒计时前缀文字无法确认",
+      "点击 4 个红底“?”气泡、绿色“✓”气泡或“成就奖励”后的具体交互内容无法仅凭单帧截图确认"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0270",
+    "name": "secret_rabbit_den_home_01.png",
+    "image": "tests/fixtures/historical/global_cn/alencia_handbook_2026_11_01/000545-575.png",
+    "sha256": "d9823af1eb3d636a2b1c89f54058974651b4e2f59ed0b5fba15d1a05d75def30",
+    "description_zh": "“秘密♥狡兔窟”入口页面",
+    "visible_facts": [
+      "左上方标题为“秘密♥狡兔窟”，右侧横幅写有“兔女郎♥阵容”",
+      "画面显示多名人物插画",
+      "底部可见“活动”“支线故事”“事件手册”“特别礼包”和“兔族特别任务”入口",
+      "支线故事旁显示88%，事件手册旁显示0/3，兔族特别任务旁显示2/4",
+      "左下方文字部分被黑色区域遮挡，可见“时54分”"
+    ],
+    "uncertain": [
+      "无法仅凭截图确认页面所属活动期次及各入口点击后的内容",
+      "左下角被遮挡文字的完整内容及遮挡原因未知"
+    ],
+    "confidence": "0.95",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0271",
+    "name": "main_lobby_dark_disc_red_ring_navigation_visible_01.png",
+    "image": "tests/fixtures/historical/global_cn/alencia_handbook_2026_11_01/000555-014.png",
+    "sha256": "c35a045639be09a29e6a9ed24c8997e0e87079d8bfe8c7b8d16ccb3aa32e0cdc",
+    "description_zh": "游戏主界面中央显示深色圆盘和红色发光环背景，左右功能导航可见。",
+    "visible_facts": [
+      "画面中央是深色圆盘，周围有红色发光环及宇宙背景。",
+      "右侧菜单依次显示 Episode、支线故事、战斗、竞技场、召唤和商店。",
+      "左侧菜单显示圣域、光辉里程碑、秘密商店、活动和秘密♥狡兔窟。",
+      "顶部资源栏显示 0/5、350/360 和 417 等计数，并有通知及功能图标。",
+      "右下角显示一张红发角色横幅图。",
+      "右侧支线故事旁有 New Substory 标记，活动入口旁有提示点。"
+    ],
+    "uncertain": [
+      "无法仅凭画面确定中央圆盘的具体实体。",
+      "无法仅凭单帧确定当前主界面对应的具体活动或剧情章节。",
+      "无法确定各顶部资源图标的具体名称。"
+    ],
+    "confidence": "0.95",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0272",
+    "name": "event_3000_day_party_progress_main_01.png",
+    "image": "tests/fixtures/historical/global_cn/carrot_reward_2026_11_12/e7-activity-1112-1.png",
+    "sha256": "ce17bdd6b1bf40360a3d9b1a915e59b0fe995172e8ea3304d587c81f29a5e2e8",
+    "description_zh": "3000日庆祝派对活动主界面，显示蛋糕主题场景和胡萝卜收集进度。",
+    "visible_facts": [
+      "左侧活动导航顶部显示“活动”，当前选中“3000日庆祝派对”。",
+      "中央为多层蛋糕和多个角色，右上宣传文字为“3000日纪念派对蛋糕”。",
+      "右上角显示剩余13天14小时48分，右侧有“活动规则”按钮。",
+      "中部显示“我的收集贡献”880。",
+      "底部进度刻度显示210M、420M、630M、900M、1.17B、1.47B和1.8B，并有礼物节点。",
+      "左侧还列出一起收集胡萝卜、史诗之路和完成记录等活动页面。"
+    ],
+    "uncertain": [
+      "无法仅凭单帧确定各进度刻度对应的具体奖励内容。",
+      "无法确认贡献值880的计算方式。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0273",
+    "name": "event_collect_carrots_acquisition_rules_popup_01.png",
+    "image": "tests/fixtures/historical/global_cn/carrot_reward_2026_11_12/e7-activity-1112-2.png",
+    "sha256": "0b4ec2e520b9e1fc2a83a87daeb1c64a0b2ef89d67a3d35f94eb5da112cf7025",
+    "description_zh": "一起收集胡萝卜活动页面的规则弹窗，显示胡萝卜获得规则。",
+    "visible_facts": [
+      "弹窗标题为“活动规则”，正文标题为“【胡萝卜获得规则】”。",
+      "消耗1点行动力获得1个胡萝卜，购买货币时的消耗除外。",
+      "畅玩世界竞技场1次获得120个，畅玩竞技场1次获得70个，消耗1点光谱核心获得160个。",
+      "底部显示“点击关闭”和向下箭头。",
+      "背景为“一起收集胡萝卜”页面，画面处于暗化遮罩下。"
+    ],
+    "uncertain": [
+      "无法确认规则文本是否包含其他未显示的获取途径。"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0274",
+    "name": "event_carrot_collection_four_reward_tiers_claim_visible_01.png",
+    "image": "tests/fixtures/historical/global_cn/carrot_reward_2026_11_12/e7-activity-1112-3.png",
+    "sha256": "d6ef32b27de2d3b02ca345a3926d34445166b5fdd227977658d2b63c460afdc1",
+    "description_zh": "一起收集胡萝卜页面显示今日获得880，200、400、600、800四档奖励均显示领取按钮。",
+    "visible_facts": [
+      "左侧活动导航当前选中“一起收集胡萝卜”。",
+      "页面顶部标题为“一起收集胡萝卜”，并显示今日获得胡萝卜880。",
+      "中央横向排列200、400、600和800四个奖励卡片。",
+      "每张奖励卡片显示两种道具图标及底部“领取”按钮。",
+      "右上角显示剩余13天14小时45分。",
+      "左侧导航还显示3000日庆祝派对、史诗之路、完成记录和其他活动条目。"
+    ],
+    "uncertain": [
+      "无法仅凭单帧确认各奖励道具的正式名称。",
+      "无法仅凭单帧确认点击领取后的到账结果。"
+    ],
+    "confidence": "0.98",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0275",
+    "name": "event_carrot_collection_reward_obtained_popup_01.png",
+    "image": "tests/fixtures/historical/global_cn/carrot_reward_2026_11_12/e7-activity-1112-4.png",
+    "sha256": "db9f1f1b2ba5e33671c9bad4488654c33116c2b98b8fdba7b6c9d1e6927688a7",
+    "description_zh": "一起收集胡萝卜活动的获得奖励弹窗，展示已获得的多种道具。",
+    "visible_facts": [
+      "弹窗标题为“获得奖励”。",
+      "正文显示“已获得奖励。”并横向展示五种道具图标。",
+      "其中橙色道具显示数量2，绿色叶片道具显示数量4。",
+      "底部显示“点击关闭”和向下箭头提示。",
+      "背景为一起收集胡萝卜奖励卡片页面并处于暗化遮罩下。",
+      "弹窗中央为蓝色渐变面板。"
+    ],
+    "uncertain": [
+      "无法仅凭单帧确定五种道具的具体名称。",
+      "无法确定该奖励弹窗对应领取的是哪一个贡献门槛。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0276",
+    "name": "collect_carrots_event_daily_880_rewards_200_800_checked_01.png",
+    "image": "tests/fixtures/historical/global_cn/carrot_reward_2026_11_12/e7-activity-1112-5.png",
+    "sha256": "6f76a034a883e3d826cd91780c0d68ee7d7141371dd2ed67eefa98ed67b97ba8",
+    "description_zh": "一起收集胡萝卜活动页，今日获得880个胡萝卜，200至800档奖励显示勾选标记。",
+    "visible_facts": [
+      "活动菜单选中一起收集胡萝卜，页面标题相同。",
+      "今日获得胡萝卜显示880。",
+      "200、400、600、800四档奖励图标均覆盖绿色勾选标记，底部均显示红色勾选标记。",
+      "右上角显示剩余13天14小时45分。"
+    ],
+    "uncertain": [
+      "截图未展示其他档位或奖励获得过程。"
+    ],
+    "confidence": "0.94",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0277",
+    "name": "e7wc_2026_battle_gate_asia_rankings_daily_rewards_orange_dots_01.png",
+    "image": "tests/fixtures/historical/global_cn/e7wc_battle_gate/legacy-e7wc-battle-gate-battle-gate-available.png",
+    "sha256": "3c17bb1eba508f8eef7d73c1d0b2b119bd19d2d96f95d5cf306cceb802fbe488",
+    "description_zh": "活动激战门扉页面显示亚洲服务器排行榜与每日奖励。",
+    "visible_facts": [
+      "左侧活动分类显示 E7WC 2026，当前选中激战门扉。",
+      "页面上方显示每日奖励及两个物品图标，其中一个图标标有数量2。",
+      "服务器选择框显示亚洲服务器。",
+      "排行榜前三名的可见积分依次为1,709、1,705和1,677。",
+      "倒计时显示剩余12天21小时49分，排行列表中央部分被黑色区域遮挡。",
+      "两个每日奖励图标左上角各有橙色圆点。"
+    ],
+    "uncertain": [
+      "遮挡区域中的名称及其他内容。",
+      "每日奖励的领取状态及具体领取条件。"
+    ],
+    "confidence": "0.94",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0278",
+    "name": "e7wc_2026_battle_gate_asia_rankings_daily_rewards_checked_01.png",
+    "image": "tests/fixtures/historical/global_cn/e7wc_battle_gate/legacy-e7wc-battle-gate-battle-gate-received.png",
+    "sha256": "4d2ec29310b97cc611208d606a4dbe2116e3beb4abe63dd141c2f6c0e73fad7a",
+    "description_zh": "活动“激战门扉”亚洲服务器排行页面，两个每日奖励图标均带绿色勾选标记。",
+    "visible_facts": [
+      "左侧 E7WC 2026 分类下选中“激战门扉”。",
+      "每日奖励区显示两个带绿色勾选标记的图标，左侧图标下方显示数字 2。",
+      "服务器下拉框显示“亚洲服务器”。",
+      "排行可见第 1 名积分 1,221，两条第 2 名均为 1,200 分。",
+      "画面中央有黑色遮挡，遮住排行条目的大部分内容。",
+      "页面右上显示剩余 14 天 23 小时 55 分。"
+    ],
+    "uncertain": [
+      "遮挡区域内的排行条目内容及完整按钮文字。",
+      "绿色勾选标记对应的具体领取状态。",
+      "画面以外的排行和服务器信息。"
+    ],
+    "confidence": "0.94",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0279",
+    "name": "shop_general_friendship_gift_selection_chest_purchase_confirmation_800_01.png",
+    "image": "tests/fixtures/historical/global_cn/friendship_gift/gift-popup-8.png",
+    "sha256": "7f01001e3927ceed7a53c11b5004caaa8b42df2c7c9f04b5bdcfb74db3ac343b",
+    "description_zh": "商店一般商品页弹出亲密度献礼选择箱的购买确认框，显示价格800及剩余可购买8次。",
+    "visible_facts": [
+      "弹窗标题为“购买商品”，询问是否购买该商品。",
+      "商品名称为“亲密度献礼选择箱”，类别显示“亲密度礼物箱”。",
+      "显示剩余可购买次数为8次。",
+      "购买按钮旁显示绿色心形图标及800，另有取消和价格信息按钮。",
+      "提示商品价格会根据购买次数发生变化。"
+    ],
+    "uncertain": [
+      "购买后结果、实际扣费及价格后续变化。"
+    ],
+    "confidence": "0.98",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0280",
+    "name": "shop_purchase_dialog_price_info_third_purchase_800_highlighted_01.png",
+    "image": "tests/fixtures/historical/global_cn/friendship_gift/gift-price-info.png",
+    "sha256": "12a4e4c1f02d990f6340533461cedaf958218ab599c3f27b73b9c55f34b498f4",
+    "description_zh": "商店购买确认界面展开各购买次数价格，第三次购买价格800高亮。",
+    "visible_facts": [
+      "界面标题为“购买商品”，说明商品价格会随购买次数变化。",
+      "价格信息显示第1次200、第2次400、第3次800、第4次1600、第5次3200，第6至10次均为6400。",
+      "第三次价格一行显示灰色高亮背景，价格旁均显示绿色心形图标。",
+      "购买确认界面可见宝箱图标、取消按钮和价格信息按钮。"
+    ],
+    "uncertain": [
+      "商品具体名称被价格信息面板遮挡，无法确认。",
+      "该画面不能证明购买或扣费已经完成。"
+    ],
+    "confidence": "0.95",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0281",
+    "name": "shop_general_daily_free_goods_unavailable_01.png",
+    "image": "tests/fixtures/historical/global_cn/friendship_gift/gift-shelf-10.png",
+    "sha256": "3b45e8a0d52ddfff45ffe1e0278dbe43f651c0983f1504d25bcd6b01ffbedf35",
+    "description_zh": "商店一般页显示普琳每日免费商品暂不可购买，同时展示其他商品。",
+    "visible_facts": [
+      "商店中一般标签被选中。",
+      "普琳每日免费商品显示 0/1，底部显示 8 小时后可购买。",
+      "光谱核心显示 3/3，每日购买价格为 160；另一张光谱核心价格为 2 片叶子。",
+      "80点行动力价格为 1 片叶子，亲密度献礼选择箱显示 10/10、价格为 200 颗心。",
+      "老练企鹅显示 5/5、价格为 1000 颗心；混沌票券价格为 3 片叶子。",
+      "40点行动力显示 0/1、8小时后可购买；右侧部分商品被画面边缘截断。",
+      "画面右上与左下各有黑色遮挡。"
+    ],
+    "uncertain": [
+      "黑色遮挡区域的内容。",
+      "商品状态变化前后的操作与原因。"
+    ],
+    "confidence": "0.94",
+    "review_status": "reviewed",
+    "review_note": "普琳每日免费商品显示0/1和“8小时后可购买”，与原名一致，选择箱的10/10和售价200也已记入草稿。"
+  },
+  {
+    "id": "fixture_0282",
+    "name": "shop_general_daily_free_item_unavailable_timer_01.png",
+    "image": "tests/fixtures/historical/global_cn/friendship_gift/gift-shelf-7-20261015.png",
+    "sha256": "76a0daeaf357949b3f0af37c5a44927c91a08336f0aeb1f9e19e8e5131dae2f3",
+    "description_zh": "商店一般页显示多种商品，普琳每日免费商品呈灰色并显示11小时后可购买。",
+    "visible_facts": [
+      "左侧选中商店，上方选中一般。",
+      "普琳每日免费商品卡片呈灰色，显示0/1和11小时后可购买。",
+      "40点行动力及5面旗帜商品也呈灰色，显示0/1和11小时后可购买。",
+      "光谱核心每日购买显示3/3，价格为160；另一张光谱核心卡价格为2片叶子。",
+      "亲密度献礼选择箱显示7/10、每周购买及价格1600；老练企鹅显示5/5、每周购买及价格1000。",
+      "80点行动力价格为1片叶子，混沌票券价格为3片叶子，20点行动力价格为1张蓝色票券。"
+    ],
+    "uncertain": [
+      "灰色商品此前是否已经购买，以及计时结束后的实际状态。",
+      "画面以外的其他商品。"
+    ],
+    "confidence": "0.91",
+    "review_status": "reviewed",
+    "review_note": "免费商品显示“11小时后可购买”，原名已体现倒计时状态，草稿也写明了具体时长。"
+  },
+  {
+    "id": "fixture_0283",
+    "name": "shop_general_affinity_gift_selection_chest_weekly_8_of_10_01.png",
+    "image": "tests/fixtures/historical/global_cn/friendship_gift/gift-shelf-8.png",
+    "sha256": "3eb80b0aa2a9410c5c4fab9ecd642a8b474644d825dc4e58b6fc1693612dac67",
+    "description_zh": "商店一般页显示亲密度献礼选择箱，每周购买次数为8/10。",
+    "visible_facts": [
+      "左侧选中商店，顶部选中一般分类。",
+      "亲密度献礼选择箱商品显示每周购买、8/10，绿色价格栏显示800及绿色图标。",
+      "顶部显示亲密度献礼选择箱及数量1。",
+      "上排普琳每日免费商品显示0/1和8小时后可购买。",
+      "画面右上及左下存在黑色遮挡。"
+    ],
+    "uncertain": [
+      "无法从单帧确认此前购买或领取过程。",
+      "黑色遮挡下的内容不可见。",
+      "商品变体序号尚待统一分配。"
+    ],
+    "confidence": "0.95",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0284",
+    "name": "shop_general_spectrum_core_daily_purchase_3_of_3_displayed_01.png",
+    "image": "tests/fixtures/historical/global_cn/friendship_gift/gift-shelf-9.png",
+    "sha256": "0a6a89fc6d4d2e484af839671a302a41fbd21b28adf3edbea0a0104e82567ae5",
+    "description_zh": "商店一般分页的光谱核心商品卡显示每日购买和3/3，价格栏显示行动力图标及160。",
+    "visible_facts": [
+      "商店的一般分页处于选中状态。",
+      "上排光谱核心商品卡显示每日购买和3/3，价格栏显示行动力图标及160。",
+      "同排80点行动力显示价格1，亲密度献礼选择箱显示9/10、每周购买和价格400。",
+      "普琳每日免费商品及40点行动力均显示0/1和8小时后可购买。",
+      "下排另有光谱核心、老练企鹅、混沌票券和下级神器强化石。"
+    ],
+    "uncertain": [
+      "截图右侧部分商品被画面边缘裁切，顶部及左下角存在黑色遮挡。",
+      "无法仅凭截图确认此前购买行为或实际购买结果。",
+      "画面未以文字明确说明商品卡上3/3的具体含义。"
+    ],
+    "confidence": "0.94",
+    "review_status": "reviewed",
+    "review_note": "光谱核心确实显示“每日购买”和3/3，与原名一致，选择箱的9/10和售价400也已记入草稿。"
+  },
+  {
+    "id": "fixture_0285",
+    "name": "derlang_shop_bookmarks_mystic_medals_discounted_01.png",
+    "image": "tests/fixtures/historical/global_cn/huche_shop/legacy-huche-shop-available.png",
+    "sha256": "c158c43c2651d31b729a42cbdcb2ee792771af386f1ed8c448e71144fcd66569",
+    "description_zh": "德朗商店显示打折的圣约书签和神秘奖牌，以及其他商品。",
+    "visible_facts": [
+      "页面标题为德朗商店。",
+      "圣约书签5个标示10%折扣，价格90，购买按钮旁显示2/2。",
+      "神秘奖牌50个标示20%折扣，价格160，购买按钮旁显示2/2。",
+      "4~5星属性召唤缘分选择箱显示价格600及1/1，上级转换石选择箱显示价格300及1/1。",
+      "顶部显示金币150752832和天空石491。",
+      "商店开放期间显示2026/09/17 11:00至2026/10/29 10:59，距离下次道具更新剩余10小时58分钟。"
+    ],
+    "uncertain": [
+      "单张截图不能确认是否已经购买商品或之后的刷新结果。",
+      "画面下方部分商品名称与完整信息被截断。"
+    ],
+    "confidence": "0.92",
+    "review_status": "reviewed",
+    "source_aliases": [
+      "test/screenshots/huche_shop/available.png"
+    ]
+  },
+  {
+    "id": "fixture_0286",
+    "name": "derron_shop_mystic_medals_purchase_confirmation_quantity_1_of_2_01.png",
+    "image": "tests/fixtures/historical/global_cn/huche_shop/legacy-huche-shop-confirm.png",
+    "sha256": "d4bcfd6da3f525f2682582eaaa23e387f629bfa686d6e88f99ca45fd67283c6a",
+    "description_zh": "德朗商店显示神秘奖牌购买确认框，数量为1/2，价格160。",
+    "visible_facts": [
+      "背景标题为德朗商店。",
+      "购买商品确认框显示神秘奖牌，图标数量为50，剩余可购买次数为2次。",
+      "数量选择显示1/2，画面显示最少、减1、加1和最多按钮。",
+      "购买按钮旁显示蓝色货币图标和160，另有取消按钮。"
+    ],
+    "uncertain": [
+      "尚不能从当前画面确认购买是否完成或实际扣费。"
+    ],
+    "confidence": "0.98",
+    "review_status": "reviewed",
+    "source_aliases": [
+      "test/screenshots/huche_shop/confirm.png"
+    ]
+  },
+  {
+    "id": "fixture_0287",
+    "name": "derang_shop_hero_ticket_1900_random_accessory_catalog_01.png",
+    "image": "tests/fixtures/historical/global_cn/huche_shop/legacy-huche-shop-discount-boundary.png",
+    "sha256": "424a47fb5e22447402bf39466f8ad44133ceddc797bc8ee16c8ec7b2300f872b",
+    "description_zh": "德朗商店显示5星英雄召唤券售价1900天空石，随机Lv.85特化饰品显示刷新30/30及确认目录。",
+    "visible_facts": [
+      "5星英雄召唤券标示60%折扣，价格1900，购买栏显示1/1。",
+      "随机Lv.85特化饰品标示30%折扣，显示刷新30/30及确认目录按钮。",
+      "飞翔的灵药标示20%折扣，价格960，购买栏显示1/1。",
+      "黑曜石剑价格450，购买栏显示1/1；下方混沌之识部分可见。",
+      "顶部天空石为171，金币为150752832；距离下次道具更新还剩3小时36分钟。"
+    ],
+    "uncertain": [
+      "购买按钮是否可实际操作、购买是否成功。",
+      "画面以外商品和被裁切内容。"
+    ],
+    "confidence": "0.97",
+    "review_status": "reviewed",
+    "source_aliases": [
+      "test/screenshots/huche_shop/discount_boundary.png"
+    ]
+  },
+  {
+    "id": "fixture_0288",
+    "name": "derang_shop_five_star_artifact_ticket_50_percent_off_01.png",
+    "image": "tests/fixtures/historical/global_cn/huche_shop/legacy-huche-shop-inertia-boundary.png",
+    "sha256": "d8c53da37229a70787b178b4ff59e2409974d9a4d23a74893bfc851b91ca76c4",
+    "description_zh": "德朗商店列表显示五折的5星神器召唤券及其他商品。",
+    "visible_facts": [
+      "页面标题为“德朗商店”。",
+      "5★神器召唤券显示50% Off，价格为1600，旁边显示1/1及购买按钮。",
+      "觉醒的灵药显示20% Off，价格为1120，旁边显示1/1及购买按钮。",
+      "随机Lv.85特化装备显示20% Off，右侧显示刷新30/30及确认目录按钮。",
+      "黑曜石剑显示价格450，旁边显示1/1及购买按钮。",
+      "顶部显示金币156,098,382及天空石1,786。",
+      "商店开放期间显示2026/09/17 11:00至2026/10/29 10:59，距离下次道具更新还剩11小时58分钟。"
+    ],
+    "uncertain": [
+      "画面未显示商品购买操作是否成功或实际扣费结果。"
+    ],
+    "confidence": "0.94",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0289",
+    "name": "derang_shop_life_leaf_two_for_60_discount_01.png",
+    "image": "tests/fixtures/historical/global_cn/huche_shop/legacy-huche-shop-leif-batch.png",
+    "sha256": "8e25e70ced5e7db223afaed2977daf762c5002214f4e8e6d32b75b3459150869",
+    "description_zh": "德朗商店显示生命之叶两枚，标价60并带八折标记。",
+    "visible_facts": [
+      "页面标题为德朗商店。",
+      "生命之叶商品图标显示数量2，带20% Off标记，价格为60，购买按钮显示2/2。",
+      "银河书签数量5，带20% Off标记，价格720，购买按钮显示1/1。",
+      "4~5星属性召唤缘分选择箱（火焰/寒气/自然）数量5，价格600，购买按钮显示1/1。",
+      "智慧之眼数量40，带10% Off标记，价格135，购买按钮显示1/1。",
+      "顶部蓝色货币显示396，金币显示153,563,716。",
+      "商店开放期间显示2026/09/17 11:00至2026/10/29 10:59，距离下次道具更新显示2小时0分钟。"
+    ],
+    "uncertain": [
+      "画面底部未完整显示的商品名称和数量。",
+      "单张截图不能确认是否已购买商品。"
+    ],
+    "confidence": "0.96",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0290",
+    "name": "lobby_main_red_ring_dark_disc_free_summon_and_derang_shop_visible_01.png",
+    "image": "tests/fixtures/historical/global_cn/huche_shop/legacy-huche-shop-main.png",
+    "sha256": "d90888838b41aed20cefe1cde6a0ccf1b2d3059a467b9ed074aa92c96444c81f",
+    "description_zh": "大厅主界面显示红色发光环围绕深色圆盘的背景，召唤入口标有免费1次，德朗商店入口可见。",
+    "visible_facts": [
+      "中央背景为红色发光环围绕深色圆盘。",
+      "右侧显示 Episode、支线故事、战斗、竞技场、召唤和商店入口。",
+      "召唤入口上方显示“免费1次！”。",
+      "右下方显示“德朗商店”入口。",
+      "左侧显示圣域、光辉里程碑、秘密商店、史诗通行券和活动入口。",
+      "顶部铃铛显示11，邮件图标显示2。",
+      "部分账户区域被黑色遮挡。"
+    ],
+    "uncertain": [
+      "黑色遮挡区域的内容。",
+      "免费召唤是否仍可实际使用，以及各提示的具体内容。"
+    ],
+    "confidence": "0.91",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0291",
+    "name": "deron_shop_awakening_elixir_available_mystic_medals_sold_out_01.png",
+    "image": "tests/fixtures/historical/global_cn/huche_shop/legacy-huche-shop-sold-out-bottom.png",
+    "sha256": "55a5d1faad8f27738f44f794b87cf514cd10114555871635f64a2485543ff742",
+    "description_zh": "德朗商店中觉醒的灵药显示购买按钮，神秘奖牌与特别收藏品显示售罄。",
+    "visible_facts": [
+      "页面标题为德朗商店。",
+      "觉醒的灵药标为特别商品，价格1400，购买按钮旁显示1/1。",
+      "第一行神秘奖牌显示50、20% Off（八折）、价格160、0/2及此商品已售罄。",
+      "德朗的特别收藏品显示价格100、0/10及此商品已售罄。",
+      "下方另一行神秘奖牌显示50、价格200、0/4及此商品已售罄。",
+      "顶部显示金币150752832和蓝色货币171。",
+      "商店开放期间显示2026/09/17 11:00至2026/10/29 10:59，下次道具更新剩余10小时52分钟。"
+    ],
+    "uncertain": [
+      "顶部被画面裁切的商品名称与价格。",
+      "购买按钮显示不证明当前货币足够或购买会成功。",
+      "本图的服务器与采集时间。"
+    ],
+    "confidence": "0.95",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0292",
+    "name": "derang_shop_covenant_bookmarks_available_mystic_medals_sold_out_01.png",
+    "image": "tests/fixtures/historical/global_cn/huche_shop/legacy-huche-shop-sold-out.png",
+    "sha256": "6402d49d4f0aea7a7d3f3d3c4f2312afeefec4c277bb7e028346820f477d2371",
+    "description_zh": "德朗商店中圣约书签可购买，神秘奖牌显示售罄。",
+    "visible_facts": [
+      "页面标题为“德朗商店”。",
+      "圣约书签显示数量5、10%折扣、价格90，购买按钮旁显示2/2。",
+      "神秘奖牌显示数量50、20%折扣、价格160，显示“此商品已售罄”和0/2，购买按钮变暗。",
+      "4~5星属性召唤缘分选择箱显示价格600和1/1；上级转换石选择箱显示价格300和1/1。",
+      "顶部显示金币150,752,832和天空石171。",
+      "商店开放期间显示2026/09/17 11:00至2026/10/29 10:59，下次道具更新剩余10小时52分钟。"
+    ],
+    "uncertain": [
+      "截图无法确认先前购买行为及商品售罄原因。",
+      "画面底部部分商品内容未完整显示。"
+    ],
+    "confidence": "0.97",
+    "review_status": "reviewed",
+    "review_note": "圣约书签显示“2/2”和“购买”，神秘奖牌显示“0/2”和“此商品已售罄”，与原名一致；左侧对话气泡可见，但辨别该页面无需依赖气泡，单帧也无法确认其触发原因。",
+    "source_aliases": [
+      "test/screenshots/huche_shop/sold_out.png"
+    ]
+  },
+  {
+    "id": "fixture_0293",
+    "name": "guild_war_map_three_forts_countdown_zero_hours_01.png",
+    "image": "tests/fixtures/historical/global_cn/knights/legacy-knights-guild-war-3-of-3-20260919.png",
+    "sha256": "1acebc203734a264e7a00117097c2e2069eccb740609be57f1632b56d7a42ac5",
+    "description_zh": "骑士团团战地图显示团战结束倒数0小时及三个要塞。",
+    "visible_facts": [
+      "左上标题为“骑士团团战”，显示“团战结束 倒数0小时”。",
+      "地图显示蜂刺要塞6/8、黑森要塞6/7、漩涡要塞6/9。",
+      "右上紫色图标旁显示3/3。",
+      "左侧两组徽章下方部分内容被黑色区域遮挡。",
+      "右下交叉武器图标所在一侧为浅色背景。"
+    ],
+    "uncertain": [
+      "黑色区域遮挡的内容。",
+      "各要塞数字的具体含义及团战实际结束状态。"
+    ],
+    "confidence": "0.93",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0294",
+    "name": "event_xiaochun_ticket_collection_daily_arena_5of5_claim_visible_01.png",
+    "image": "tests/fixtures/historical/global_cn/koharu_raffle/legacy-koharu-raffle-available.png",
+    "sha256": "0b253d793c7d909d80fe00f95a6de5478e0ac49daaeef8a8496aa4899069e886",
+    "description_zh": "与小春收集抽奖券活动页中，每日畅玩竞技场进度为5/5，显示领取按钮。",
+    "visible_facts": [
+      "左侧选中收集抽奖券，页面标题为与小春收集抽奖券。",
+      "每日畅玩竞技场显示5/5，奖励图标分别显示抽奖券5和绿色叶片，两个图标左上有橙色圆点，右侧显示紫色领取按钮。",
+      "每日消耗行动力（购买光谱核心除外）显示160/200，右侧显示立即前往。",
+      "赛季任务小春技能强化达到+12显示0/1，小春生命值达到22,000显示0/1，右侧均显示立即前往。",
+      "底部还可见部分截断的赛季任务“与小春在竞技场胜利5次 (0/5)”，右侧显示立即前往。",
+      "右上角显示剩余20天17小时21分。"
+    ],
+    "uncertain": [
+      "绿色叶片图标的具体名称及橙色圆点的含义。",
+      "点击领取后的结果及其他未显示任务的状态。"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0295",
+    "name": "koharu_lottery_tickets_missions_season_incomplete_daily_checked_01.png",
+    "image": "tests/fixtures/historical/global_cn/koharu_raffle/legacy-koharu-raffle-scrolled-claimed-row.png",
+    "sha256": "8e8d022fb16825c0a510b1697dec36192d232ec7c9f590cf6785e5846ea0b004",
+    "description_zh": "与小春收集抽奖券活动任务列表显示多项赛季任务未完成，底部每日任务显示勾选。",
+    "visible_facts": [
+      "左侧选中“收集抽奖券”，标题为“与小春收集抽奖券”。",
+      "消耗行动力任务显示40/200；小春技能强化达到+12显示0/1，小春生命值达到22,000显示0/1，与小春在竞技场胜利5次显示0/5。",
+      "上述任务右侧显示“立即前往”；底部每日畅玩竞技场显示5/5，右侧和奖励图标上可见勾选。",
+      "右上角显示剩余19天10小时8分。"
+    ],
+    "uncertain": [
+      "勾选之外的实际领取或任务执行过程。",
+      "各奖励图标的具体名称。"
+    ],
+    "confidence": "0.95",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0296",
+    "name": "home_menu_derang_shop_new_marker_visible_01.png",
+    "image": "tests/fixtures/historical/global_cn/main_navigation/legacy-main-navigation-srank20-20260919.png",
+    "sha256": "bfa74654abc4cb07b9e65a4af767eb02bf1a9d2b519ff66e63e7e387cc13435b",
+    "description_zh": "主界面显示德朗商店入口及新标记，中央是红色环绕的黑色圆形背景。",
+    "visible_facts": [
+      "右下方德朗商店入口旁显示橙色 N 标记。",
+      "右侧显示支线故事、战斗、竞技场、召唤和商店入口，战斗、竞技场和召唤旁显示活动标记。",
+      "左侧显示圣域、光辉里程碑、秘密商店、史诗通行券和活动入口。",
+      "上方显示 6/5、100/360 和 491，铃铛旁显示 4。",
+      "中央背景为红色光环围绕的黑色圆形，部分区域有黑色遮挡。"
+    ],
+    "uncertain": [
+      "德朗商店标记对应的具体内容及领取状态。",
+      "黑色遮挡区域的内容。"
+    ],
+    "confidence": "0.95",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0297",
+    "name": "activity_meiling_daily_spend_energy_200_of_200_claim_visible_01.png",
+    "image": "tests/fixtures/historical/global_cn/meirin_reward/meirin-reward-available-shifted.png",
+    "sha256": "1d47d7f282d3bf0ccb02f1b5004e88b37c8db0bd10a6d4522aa1db4d69434ee1",
+    "description_zh": "“与梅铃一起吧！”活动页中，每日消耗行动力任务显示200/200和领取按钮。",
+    "visible_facts": [
+      "左侧选中“与梅铃一起吧！”。",
+      "每日消耗行动力任务标注购买光谱核心除外，进度为200/200，右侧显示领取按钮。",
+      "该任务展示数量为3的票券图标与绿色叶片图标，两者左上各有橙点。",
+      "梅铃技能强化达到+12、攻击力达到3500及竞技场胜利5次的任务分别显示0/1、0/1、0/5，均有立即前往按钮。",
+      "顶部显示剩余13天16小时48分。"
+    ],
+    "uncertain": [
+      "单帧不能确认领取按钮是否已点击或奖励是否已经领取。",
+      "画面底部任务未完整显示，具体内容和状态不作判断。"
+    ],
+    "confidence": "0.97",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0298",
+    "name": "event_meiling_tasks_arena_daily_5_of_5_claim_visible_01.png",
+    "image": "tests/fixtures/historical/global_cn/meirin_reward/meirin-reward-available.png",
+    "sha256": "330a7b6f1c9d8482478202b85aeba380ea1eb564402734be1b11fd3af032bd94",
+    "description_zh": "“与梅铃一起吧！”活动任务页，畅玩竞技场每日任务显示5/5及领取按钮。",
+    "visible_facts": [
+      "活动页选中“与梅铃一起吧！”。",
+      "每日畅玩竞技场任务显示5/5，右侧显示“领取”，两个奖励图标左上均有橙点。",
+      "每日消耗行动力显示0/200，技能强化达到+12显示0/1，攻击力达到3500显示0/1；各行显示“立即前往”。",
+      "底部部分可见与梅铃在竞技场胜利5次，进度0/5。",
+      "右上显示剩余13天17小时32分。"
+    ],
+    "uncertain": [
+      "领取按钮点击后的结果及任务后续状态。",
+      "画面之外的其他任务和活动条件。"
+    ],
+    "confidence": "0.94",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0299",
+    "name": "home_screen_red_glowing_ring_dark_disc_derang_shop_visible_01.png",
+    "image": "tests/fixtures/historical/global_cn/meirin_reward/meirin-reward-home.png",
+    "sha256": "cbabef187b6ba13c80ed1b093d36557b8a7d58b1ef87d4819000feb2efb59d37",
+    "description_zh": "主界面中央显示红色发光圆环围绕深色圆盘的背景，右下方可见德朗商店入口。",
+    "visible_facts": [
+      "画面中央是红色光环围绕的黑色圆形背景。",
+      "左侧可见圣域、光辉里程碑、秘密商店及活动入口。",
+      "右侧可见支线故事、战斗、竞技场、召唤及商店入口；商店旁有新标记。",
+      "右下方可见德朗商店入口。",
+      "顶部显示 0/5、1/360 和 1,122，通知和邮件图标分别显示 4 和 2。",
+      "左上角及左下角部分区域被黑色矩形遮挡。"
+    ],
+    "uncertain": [
+      "黑色遮挡区域的内容。",
+      "各入口的可操作状态及通知具体内容。"
+    ],
+    "confidence": "0.93",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0300",
+    "name": "activity_meiling_daily_arena_5_of_5_claim_visible_dimmed_white_diamond_01.png",
+    "image": "tests/fixtures/historical/global_cn/meirin_reward/meirin-reward-loading.png",
+    "sha256": "30b4be9d6121d4a9281350085f42dc8566d98a262c8de3480aab1f9ec1df8464",
+    "description_zh": "“与梅铃一起吧！”活动任务页画面变暗，中央显示白色菱形图案；每日竞技场任务显示5/5及领取按钮。",
+    "visible_facts": [
+      "左侧活动菜单选中“与梅铃一起吧！”。",
+      "每日畅玩竞技场任务显示5/5，右侧显示“领取”按钮。",
+      "每日消耗行动力任务显示0/200，右侧显示“立即前往”。",
+      "梅铃技能强化达到+12、攻击力达到3,500的任务均显示0/1和“立即前往”。",
+      "页面变暗，中央显示白色菱形图案。",
+      "右上角显示剩余13天17小时32分。"
+    ],
+    "uncertain": [
+      "中央白色菱形图案的含义和后续页面状态。",
+      "领取操作是否生效。",
+      "遮挡区域内的完整内容。"
+    ],
+    "confidence": "0.95",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0301",
+    "name": "event_meiling_reward_popup_ticket_two_green_leaf_01.png",
+    "image": "tests/fixtures/historical/global_cn/meirin_reward/meirin-reward-popup.png",
+    "sha256": "1d94f2e486b8fd5e80a2d216bae7411a2c86b83b98283cd7aa0a35b36faed7da",
+    "description_zh": "梅铃活动页面的获得奖励弹窗，显示两张票券和绿色叶片图标。",
+    "visible_facts": [
+      "背景显示“与梅铃一起吧！”活动页面",
+      "前景弹窗标题为“获得奖励”，内容为“已获得奖励。”",
+      "弹窗显示票券图标及数量 2，另有绿色叶片图标",
+      "弹窗下方显示“点击关闭”"
+    ],
+    "uncertain": [
+      "两种物品的正式名称",
+      "绿色叶片的数量",
+      "奖励的具体来源"
+    ],
+    "confidence": "0.85",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0302",
+    "name": "anniversary_eighth_infinity_free_summon_web_event_checked_01.png",
+    "image": "tests/fixtures/historical/global_cn/meirin_reward/meirin-reward-sidebar-top.png",
+    "sha256": "c4f7198680e6d3512009c8b211659afa14cf7158ae4bfd0866a08ea3c22c06d5",
+    "description_zh": "8周年庆典活动页显示免费圣约召唤与网页活动入口，两处图标均有绿色勾。",
+    "visible_facts": [
+      "左侧“8周年庆典”下的“INFINITY∞”条目以橙色背景显示。",
+      "右侧写有“共发放1,260次圣约召唤！”。",
+      "“免费圣约召唤+20次”图标上显示绿色勾。",
+      "“网页活动”入口左侧图标显示绿色勾。",
+      "右上显示剩余13天8小时32分。",
+      "底部文字说明活动奖励及免费圣约召唤每日服务器重置时更新，未使用召唤次数在重置时清空。"
+    ],
+    "uncertain": [
+      "绿色勾的具体业务含义及后续状态。",
+      "左下角黑色遮挡区域的内容。",
+      "服务器与采集时间。"
+    ],
+    "confidence": "0.93",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0303",
+    "name": "anniversary_8th_event_free_covenant_summon_20_green_check_visible_01.png",
+    "image": "tests/fixtures/historical/global_cn/meirin_reward/meirin-reward-sidebar-visible.png",
+    "sha256": "c9c0206210c04139cd578494329b1783cd105388a6e35f1f3bf2fedb858e73fe",
+    "description_zh": "八周年活动页面显示免费圣约召唤加20次，图标上有绿色勾。",
+    "visible_facts": [
+      "页面显示“共发放 1,260 次圣约召唤！”",
+      "右侧显示“免费圣约召唤 +20 次”，图标上有绿色勾",
+      "下方“网页活动”按钮左侧的图标上有绿色勾",
+      "右上角显示剩余13天8小时32分",
+      "左侧活动列表有多个橙点，左下角部分画面被黑色遮挡"
+    ],
+    "uncertain": [
+      "绿色勾的具体含义及奖励领取状态",
+      "服务器、语言版本及截图采集时间",
+      "遮挡区域中的内容"
+    ],
+    "confidence": "0.95",
+    "review_status": "reviewed",
+    "review_note": "本图左栏顶部确实显示“卡厄思梦境”，但右侧仍显示八周年活动的“免费圣约召唤+20次”和绿色勾，左栏可见条目的差异不影响页面辨认，无需改名。"
+  },
+  {
+    "id": "fixture_0304",
+    "name": "event_with_meiling_task_list_energy_0_of_200_01.png",
+    "image": "tests/fixtures/historical/global_cn/meirin_reward/meirin-reward-unavailable.png",
+    "sha256": "ad4e9c6f3c1bd12aefc38ad62df68c1728e2ea0b2b64b3ea018f7bcdf020578f",
+    "description_zh": "“与梅铃一起吧！”活动任务页，每日消耗行动力任务进度为 0/200，底部露出一项带勾选标记的竞技场任务。",
+    "visible_facts": [
+      "左侧选中“与梅铃一起吧！”活动。",
+      "每日消耗行动力任务进度为 0/200，注明购买光谱核心除外。",
+      "梅铃技能强化达到 +12、攻击力达到 3,500 的任务进度均为 0/1。",
+      "与梅铃在竞技场胜利 5 次的任务进度为 0/5。",
+      "上述四项任务右侧均显示“立即前往”。",
+      "底部部分露出“每日 畅玩竞技场 (5/5)”和勾选标记。",
+      "顶部倒计时显示剩余 13 天 17 小时 32 分。"
+    ],
+    "uncertain": [
+      "底部任务的完整内容及勾选标记的具体含义无法仅凭裁切画面确定。",
+      "无法仅凭截图确认按钮点击后的结果。"
+    ],
+    "confidence": "0.96",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0305",
+    "name": "lobby_main_red_ring_dark_disc_01.png",
+    "image": "tests/fixtures/historical/global_cn/mission_reward/20261017-004551-316.png",
+    "sha256": "8c55172a10ffe26602ca435204423c2f13601a1a429c977738ee2cb028567ee4",
+    "description_zh": "主界面中央显示红色发光圆环和深色圆盘，左右两侧有功能入口。",
+    "visible_facts": [
+      "画面中央是红色光环包围的黑色圆形背景。",
+      "左侧显示圣域、光辉里程碑、秘密商店和活动入口。",
+      "右侧显示 Episode、支线故事、战斗、竞技场、召唤和商店入口。",
+      "右下角显示德朗商店入口和 E7WC 26 横幅。",
+      "左上角有黑色遮挡区域。"
+    ],
+    "uncertain": [
+      "无法仅凭画面确认背景的正式名称或当前是否存在隐藏弹窗。"
+    ],
+    "confidence": "0.94",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0306",
+    "name": "lobby_menu_achievement_badge_3_shop_indicator_01.png",
+    "image": "tests/fixtures/historical/global_cn/mission_reward/20261017-004552-856.png",
+    "sha256": "8683a87c47addd0a566309d38f2aacf73d73d525dcc27a86130bace03c6a4f0a",
+    "description_zh": "大厅菜单展开，成就图标显示数字3，商店入口显示橙点。",
+    "visible_facts": [
+      "右侧展开菜单，显示成就、英雄、图鉴等入口。",
+      "成就图标左上方有数字3标记。",
+      "商店入口左侧有橙色标记。",
+      "左侧显示圣域、光辉里程碑、秘密商店和活动入口。"
+    ],
+    "uncertain": [
+      "数字标记对应的具体内容和状态。",
+      "橙色标记对应的具体原因。",
+      "服务器、采集时间及此前操作。"
+    ],
+    "confidence": "0.94",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0307",
+    "name": "orbis_guide_three_sisters_diary_daily_spectrum_core_spirit_flower_penguin_0_of_1_01.png",
+    "image": "tests/fixtures/historical/global_cn/mission_reward/20261017-004555-650.png",
+    "sha256": "684ed2f2ff9bc382fdd12990dda876f6e1a7e95d34d0ec75da9b53b0de654821",
+    "description_zh": "欧勒毕斯指南的三姐妹日记页显示每日任务，使用光谱核心、培育精灵之花、英雄升等均为 0/1。",
+    "visible_facts": [
+      "顶部显示 160，进度线上标有 0、10、20、30、50、80、100 及宝箱图标。",
+      "每日使用光谱核心任务显示 0/1，奖励图标下方为 20，右侧显示前往。",
+      "每日培育精灵之花与英雄升等任务均显示 0/1，奖励图标下方均为 15，右侧显示前往。",
+      "底部可见部分每日强化装备任务，左侧三姐妹日记下显示 1 小时。"
+    ],
+    "uncertain": [
+      "截图不能证明宝箱是否已经领取。",
+      "底部强化装备任务的完整进度不可见。",
+      "服务器和采集时间无法仅凭画面确认。"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0308",
+    "name": "orbis_guide_three_sisters_diary_daily_hero_level_equipment_upgrade_spectrum_core_incomplete_01.png",
+    "image": "tests/fixtures/historical/global_cn/mission_reward/20261017-004557-957.png",
+    "sha256": "fb2ff98331dcc4fb1af6fcead504445c105c1b79cd24b3ea54a00e5f4fc8161e",
+    "description_zh": "欧勒毕斯指南的三姐妹日记页面显示每日任务列表，英雄升等和强化装备进度均为 0/1，使用光谱核心 II 进度为 0/2。",
+    "visible_facts": [
+      "页面左侧选中三姐妹日记，旁边显示 1 小时。",
+      "上方数值为 160，进度线上显示 10、20、30、50、80、100 等节点及宝箱图标。",
+      "每日英雄升等任务要求给英雄使用企鹅，进度 0/1，右侧显示前往。",
+      "每日强化装备任务进度 0/1，右侧显示前往。",
+      "每日使用光谱核心 II 任务要求在副本内使用光谱核心，进度 0/2，右侧显示前往。",
+      "下方部分露出每日使用光谱核心 III 任务。"
+    ],
+    "uncertain": [
+      "宝箱是否已经领取不能仅凭画面确认。",
+      "底部部分露出的任务完整进度不可见。",
+      "服务器、采集时间以及各任务实际完成条件以外的背景不可从该画面确定。"
+    ],
+    "confidence": "0.98",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0309",
+    "name": "orbis_guide_three_sisters_diary_daily_spectral_core_0_of_3_01.png",
+    "image": "tests/fixtures/historical/global_cn/mission_reward/20261017-004559-319.png",
+    "sha256": "a26cca02eea4fb84edf74f83b632dedc36f3b9c6f623a364871f7748afe39018",
+    "description_zh": "欧勒毕斯指南的三姐妹日记页面，每日使用光谱核心Ⅲ任务进度为 0/3。",
+    "visible_facts": [
+      "选中三姐妹日记，顶部显示 160 和多个带橙点的宝箱。",
+      "每日使用光谱核心Ⅲ显示在副本内使用光谱核心，进度为 0/3，右侧有前往按钮。",
+      "每日登录显示 1/1，每日使用行动力Ⅰ显示 50/50，右侧均为勾号。"
+    ],
+    "uncertain": [
+      "服务器和采集时间无法从画面确认。",
+      "顶部宝箱的领取状态无法仅凭橙点确认。"
+    ],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0310",
+    "name": "orbis_guide_three_sisters_diary_chests_dot_visible_tasks_checked_01.png",
+    "image": "tests/fixtures/historical/global_cn/mission_reward/20261017-004600-561.png",
+    "sha256": "ba6f3e4b901ae18c655644b182ce0831db2d107540befa106fb3d02a969a6468",
+    "description_zh": "欧勒毕斯指南的三姐妹日记页面，顶部点数为 160、进度条呈绿色填满且 6 个宝箱均带橙色提示点，下方可见每日任务进度均已满格且右侧显示对勾。",
+    "visible_facts": [
+      "左侧导航标题为“欧勒毕斯指南”，当前选中“三姐妹日记”（图标左上角带橙色提示点，下方显示“1小时”）。",
+      "顶部左侧显示点数 160，奖励进度条标有 0、10、20、30、50、80、100；10、20、30、50、80、100 六个未开启宝箱左上角均带有橙色提示点，进度条呈绿色填满。",
+      "任务列表顶部另有一条被截断的任务，可见进度 1/1 与点数 25。",
+      "下方完整可见三条每日任务：“【每日】使用行动力 I”显示 50/50（点数 20）、“【每日】自我修炼 I”显示 5/5（点数 30）、“【每日】圣约召唤”显示 1/1（点数 15），三条任务进度条均满格且右侧按钮均显示对勾。"
+    ],
+    "uncertain": [
+      "不能仅凭对勾、进度条和橙色提示点判断宝箱或任务奖励的实际领取状态。",
+      "不能确定任务列表中被截断或滚动区域外的其他任务状态，也不能确定所属服务器。"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed",
+    "review_note": "六个宝箱均带橙点，三条完整任务右侧均有勾号，原稿也已逐项记录使用行动力Ⅰ50/50、自我修炼Ⅰ5/5和圣约召唤1/1。"
+  },
+  {
+    "id": "fixture_0311",
+    "name": "orbis_guide_three_sisters_diary_milestone_chests_dot_daily_tasks_checked_01.png",
+    "image": "tests/fixtures/historical/global_cn/mission_reward/20261017-004601-643.png",
+    "sha256": "fb42dc3fe27da8709430b98e88fec6adbd9a6547224a6ced2e02a4628cdcea32",
+    "description_zh": "欧勒毕斯指南的三姐妹日记页面，顶部进度为160且10/20/30/50/80/100处6个里程碑宝箱均带橙点，下方可见的每日圣约召唤及使用行动力Ⅱ/Ⅲ任务进度已满且右侧灰色按钮均显示勾号。",
+    "visible_facts": [
+      "左侧面板标题为“欧勒毕斯指南”，当前选中“三姐妹日记”页签，图标左上角带橙点，下方显示“1小时”。",
+      "右侧顶部圆环显示点数160，进度条0至100全绿，10、20、30、50、80、100刻度上方共6个里程碑宝箱均带有橙点。",
+      "下方列表可见“【每日】圣约召唤”进度1/1（奖励图标标注15），右侧灰色按钮显示勾号。",
+      "可见“【每日】使用行动力Ⅱ”进度100/100与“【每日】使用行动力Ⅲ”进度150/150（奖励图标均标注20），两行右侧灰色按钮均显示勾号。",
+      "列表最上方露出一行被裁切的任务，进度为5/5，奖励图标标注30，右侧仅露出灰色按钮底部。"
+    ],
+    "uncertain": [
+      "列表顶部被裁切任务的完整名称及其右侧按钮图标无法从单帧确认。",
+      "无法从单帧确认未滚入视野的其余任务状态、宝箱内具体奖励内容、服务器及采集时间。"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed",
+    "review_note": "宝箱橙点和每日任务勾号均与文件名相符，原稿已区分完整显示的圣约召唤1/1、使用行动力Ⅱ100/100、使用行动力Ⅲ150/150及顶部裁切行的5/5。"
+  },
+  {
+    "id": "fixture_0312",
+    "name": "orbis_guide_three_sisters_diary_visible_daily_tasks_progress_full_01.png",
+    "image": "tests/fixtures/historical/global_cn/mission_reward/20261017-004602-994.png",
+    "sha256": "9c67d213e1a494e18440e2819d902234e6f7c592ee90009ca26687f393ee58e7",
+    "description_zh": "欧勒毕斯指南的三姐妹日记页，上方显示160点及多个带橙点的宝箱，下方可见每日任务进度已满。",
+    "visible_facts": [
+      "左侧选中三姐妹日记，旁边显示1小时。",
+      "顶部显示160，进度线上10、20、30、50、80、100处宝箱旁均有橙点。",
+      "可见每日使用行动力II和III进度分别为100/100、150/150，右侧为勾号。",
+      "可见每日自我修炼II进度为10/10，右侧为勾号。",
+      "上方部分露出的圣约召唤一项显示1/1。"
+    ],
+    "uncertain": [
+      "仅凭画面不能确认所有任务的状态或宝箱是否已经领取。",
+      "服务器、采集时间以及1小时所代表的具体含义无法确认。"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed",
+    "review_note": "可见任务进度均已满，底部“自我修炼Ⅱ”10/10及右侧勾号也已写入原稿，未单独写入文件名不构成状态遗漏。"
+  },
+  {
+    "id": "fixture_0313",
+    "name": "orbis_guide_achievement_points_reward_popup_01.png",
+    "image": "tests/fixtures/historical/global_cn/mission_reward/20261017-004606-299.png",
+    "sha256": "f974610965cf5931a467461e9ace3dd08f88f27292336b98cd626769c2a48adf",
+    "description_zh": "欧勒毕斯指南页面显示获得成就点数奖励弹窗。",
+    "visible_facts": [
+      "弹窗标题为“获得成就点数奖励”，说明通过累积成就点数奖励获得了成就分数与奖励。",
+      "弹窗中显示六个奖励图标，其中三个显示数量 140,000、50 和 65。",
+      "弹窗底部显示“点击关闭”。",
+      "背景左上显示“欧勒毕斯指南”。"
+    ],
+    "uncertain": [
+      "没有显示数量的奖励图标具体名称与数量无法仅从画面确认。",
+      "无法仅从此画面确认弹窗关闭后的状态。"
+    ],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0314",
+    "name": "orbis_guide_three_sisters_diary_daily_achievement_rewards_all_obtained_01.png",
+    "image": "tests/fixtures/historical/global_cn/mission_reward/20261017-004607-640.png",
+    "sha256": "6954193e70c0633a10ea42dfc6ba8d6658dc95a0f9d99122a487451b058a72fb",
+    "description_zh": "欧勒毕斯指南的三姐妹日记页面显示已获得所有每日成就奖励。",
+    "visible_facts": [
+      "左侧选中“三姐妹日记”，旁边显示“1小时”。",
+      "顶部圆形数值显示 160，奖励进度条标有 0、10、20、30、50、80、100，奖励图标上显示勾选标记。",
+      "中央显示“已获得所有每日成就奖励。”"
+    ],
+    "uncertain": [
+      "截图无法确认具体服务器、采集时间和此前操作。",
+      "无法仅凭此图确定“1小时”的具体含义。"
+    ],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0315",
+    "name": "lobby_main_red_orb_derang_shop_visible_01.png",
+    "image": "tests/fixtures/historical/global_cn/mission_reward/20261017-004609-828.png",
+    "sha256": "999602b4b60c0d18ed4b2a8242c8386c0018625ac7f96250935de5ec907bec41",
+    "description_zh": "游戏主界面以红黑色圆球为背景，画面中可见德朗商店入口及多项导航。",
+    "visible_facts": [
+      "右下方显示德朗商店入口，旁边有橙色 N 标记。",
+      "左侧可见圣域、光辉里程碑、秘密商店和活动入口。",
+      "右侧可见 Episode、支线故事、战斗、竞技场、召唤和商店入口。",
+      "上方显示 0/5、99/360 和 1,367，通知图标显示 6，邮件图标显示 2。",
+      "左上角有一块黑色矩形区域。"
+    ],
+    "uncertain": [
+      "无法从单帧确认各入口是否可以正常进入。",
+      "无法从单帧判断黑色矩形区域出现的原因。",
+      "服务器、采集时间和此前操作无法从画面确认。"
+    ],
+    "confidence": "0.93",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0316",
+    "name": "unknown_screen_black_frame_01.png",
+    "image": "tests/fixtures/historical/global_cn/navigation_recognition/legacy-navigation-recognition-black.png",
+    "sha256": "7efdbbfeb59ec43fc9584c5027bfb5a906d7980f68ffa20f617083617c6cf574",
+    "description_zh": "整张画面为纯黑色，未显示可辨认的页面或内容。",
+    "visible_facts": [
+      "画面为 1280×720，所有像素均为黑色。",
+      "未见可辨认的文字、按钮或其他界面元素。"
+    ],
+    "uncertain": [
+      "无法从画面判断所属业务、页面、服务器或语言。",
+      "无法判断黑屏原因、前后状态，以及是否为有意构造的样本。"
+    ],
+    "confidence": "高：黑色画面；业务和状态原因未知",
+    "review_status": "reviewed",
+    "source_aliases": [
+      "tests/fixtures/historical/global_cn/story_push/20261029-210414-192.png",
+      "tests/fixtures/historical/global_cn/story_push/20261029-210424-139.png"
+    ]
+  },
+  {
+    "id": "fixture_0317",
+    "name": "guild_war_map_end_countdown_0h_fortresses_8_10_9_10_8_10_01.png",
+    "image": "tests/fixtures/historical/global_cn/navigation_recognition/legacy-navigation-recognition-error.png",
+    "sha256": "3e76fa27937e8b7777fbc54bdf92c7faccca8c975ca1304d6a16b968e2eade22",
+    "description_zh": "骑士团团战地图显示团战结束倒数 0 小时，三个要塞分别显示 8/10、9/10、8/10。",
+    "visible_facts": [
+      "页面标题为骑士团团战。",
+      "团战结束倒数显示 0 小时。",
+      "蜂刺要塞、黑森要塞、漩涡要塞分别显示 8/10、9/10、8/10。",
+      "顶部紫色图标旁显示 0/3。",
+      "左侧部分区域被黑色矩形遮挡。"
+    ],
+    "uncertain": [
+      "要塞数字的具体含义和变化经过。",
+      "团战的实际结算状态以及遮挡区域的内容。",
+      "服务器和采集时间。"
+    ],
+    "confidence": "0.98",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0318",
+    "name": "guild_war_map_three_fortresses_counts_8_9_8_01.png",
+    "image": "tests/fixtures/historical/global_cn/navigation_recognition/legacy-navigation-recognition-war.png",
+    "sha256": "69b77ad4925b3a36d667ff69f108a77d362b6e5323c23874fd3da447ee2e836a",
+    "description_zh": "骑士团团战地图显示三个要塞及各自数字。",
+    "visible_facts": [
+      "页面标题为骑士团团战，左上显示团战结束倒数0小时。",
+      "地图上蜂刺要塞显示8/10、黑森要塞显示9/10、漩涡要塞显示8/10。",
+      "右上方的紫色图标旁显示0/3，右下方交叉剑选项高亮。",
+      "左侧两组徽章及部分被黑色遮挡的区域可见。"
+    ],
+    "uncertain": [
+      "三个要塞数字的具体含义、实际战斗结果及可执行动作无法从本帧确认。",
+      "无法确认服务器、采集时间及遮挡区域内容。"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0319",
+    "name": "epic_road_reward_tree_guidance_stones_zero_01.png",
+    "image": "tests/fixtures/historical/global_cn/october_2026_10_29/MuMu-20261029-203759-503.png",
+    "sha256": "59e042eb1c9134319d97d2656c9012085aa35eaeca2823755fd7910a9669b3cc",
+    "description_zh": "史诗之路活动奖励树页面，微光指引石显示为0。",
+    "visible_facts": [
+      "左侧选中史诗之路，主区域显示分支相连的奖励节点。",
+      "微光指引石数量显示为0，下方显示任务按钮。",
+      "起始节点显示0，后续节点显示20、30、40和200等数值。",
+      "右上角显示活动日期2026/10/29至2026/12/18。"
+    ],
+    "uncertain": [
+      "无法仅凭画面确认节点领取状态、解锁条件或之前是否发生操作。",
+      "无法确认奖励节点数值的具体含义及实际可操作性。"
+    ],
+    "confidence": "0.92",
+    "review_status": "reviewed",
+    "source_aliases": [
+      "test/screenshots/october_events_20261029/203759-503.png"
+    ]
+  },
+  {
+    "id": "fixture_0320",
+    "name": "event_detective_daily_investigation_points_720_four_claim_buttons_01.png",
+    "image": "tests/fixtures/historical/global_cn/october_2026_10_29/MuMu-20261029-203901-709.png",
+    "sha256": "0cdf135a937d2a5329f39d27f942ffe39751ac069de313a0a267de03f83c36ca",
+    "description_zh": "名侦探的每日搜查页面显示今日获得点数 720/720，四档积分奖励均显示领取按钮。",
+    "visible_facts": [
+      "标题为“名侦探的每日搜查”。",
+      "今日获得点数显示为 720/720。",
+      "180、360、540、720 四档奖励下均显示“领取”按钮。",
+      "每档奖励图标旁均有橙色圆点。"
+    ],
+    "uncertain": [
+      "按钮点击后的结果及奖励是否已领取无法由本画面确认。",
+      "服务器和采集时间无法由画面确认。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed",
+    "source_aliases": [
+      "test/screenshots/october_events_20261029/203901-709.png"
+    ]
+  },
+  {
+    "id": "fixture_0321",
+    "name": "activity_reward_popup_ticket_12_leaf_3_01.png",
+    "image": "tests/fixtures/historical/global_cn/october_2026_10_29/MuMu-20261029-203905-985.png",
+    "sha256": "a16504fe57853719a7c93e2db98bd3bdb81cb738011f6836d3e95815fcec3967",
+    "description_zh": "活动页面显示获得奖励弹窗，弹窗中有数量为 12 的券状图标和数量为 3 的绿色叶片图标。",
+    "visible_facts": [
+      "背景为活动页面，左上角可见“活动”及左侧“特别活动”、左下角“幸运抽奖派对！”等列表文字，右上角可见“剩余 20天 14小时 20分”。",
+      "中央弹窗标题为“获得奖励”，正文为“已获得奖励。”",
+      "弹窗显示两个奖励图标：券状图标下方为 12，绿色叶片图标下方为 3。",
+      "弹窗底部显示“点击关闭”及向下箭头图标。"
+    ],
+    "uncertain": [
+      "弹窗遮罩压暗的背景区域中，活动标题及进度条文字与数值（如隐约可见的“720/720”等）对比度极低，无法清晰确认。",
+      "两个奖励图标对应的具体物品名称无法从画面文字中确认。",
+      "无法仅凭该画面确定获取奖励前的操作、具体奖励来源或服务器。"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed",
+    "source_aliases": [
+      "test/screenshots/october_events_20261029/203905-985.png"
+    ]
+  },
+  {
+    "id": "fixture_0322",
+    "name": "event_detective_daily_investigation_points_720_of_720_rewards_checkmarked_01.png",
+    "image": "tests/fixtures/historical/global_cn/october_2026_10_29/MuMu-20261029-203908-514.png",
+    "sha256": "a6a23111112cc5cfeb0e61bde5b0ffa871db570ee5de81e60e72e0277069d900",
+    "description_zh": "活动中“名侦探的每日搜查”页面，今日获得点数为 720/720，四档奖励均显示勾号。",
+    "visible_facts": [
+      "左侧活动菜单选中“名侦探的每日搜查”。",
+      "今日获得点数显示 720/720。",
+      "奖励档位分别显示 180、360、540、720，每档奖励图标和下方区域均显示勾号。",
+      "右上角显示剩余 20 天 14 小时 20 分。"
+    ],
+    "uncertain": [
+      "奖励图标的具体物品名称。",
+      "勾号出现的操作过程及采集时间。",
+      "服务器信息。"
+    ],
+    "confidence": "0.96",
+    "review_status": "reviewed",
+    "source_aliases": [
+      "test/screenshots/october_events_20261029/203908-514.png"
+    ]
+  },
+  {
+    "id": "fixture_0323",
+    "name": "epic_road_reward_tree_guiding_stones_zero_first_reward_cost_zero_01.png",
+    "image": "tests/fixtures/historical/global_cn/october_2026_10_29/MuMu-20261029-203917-664.png",
+    "sha256": "c784a8cded884b7f5b7148b32c9503cfa8fb5b2972c7d5d41bb556d164fb3c39",
+    "description_zh": "史诗之路活动奖励树，微光指引石为 0，左侧首个奖励显示消耗 0。",
+    "visible_facts": [
+      "活动页面选中“史诗之路”，右侧显示分支式奖励树。",
+      "微光指引石数量显示 0，下方有“任务”按钮。",
+      "最左侧叶子图标奖励数量为 2，消耗显示 0；后续两个叶子图标奖励数量均为 3，消耗均显示 20。",
+      "右侧四个高亮奖励各显示消耗 200。"
+    ],
+    "uncertain": [
+      "仅凭画面无法确认奖励是否已经领取、是否可领取，或当前分支的解锁条件。",
+      "无法确认服务器、采集时间和画面未标注的奖励名称。"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0324",
+    "name": "activity_attendance_record_day01_highlighted_missed_days_0_01.png",
+    "image": "tests/fixtures/historical/global_cn/october_2026_10_29/MuMu-20261029-204832-039.png",
+    "sha256": "2e0ffa070a069c368a5eb279a671fa4d1d1a7d8fcfa1049c0f6460ed12016aca",
+    "description_zh": "活动完成记录页面显示签到奖励表，第 1 天奖励格高亮，漏签天数为 0 天。",
+    "visible_facts": [
+      "左侧选中“完成记录”，页面列出第 01 至 42 天奖励及每七天的特别奖励。",
+      "第 01 天奖励格带黄色高亮边框。",
+      "右侧显示漏签天数为 0 天，下方有补签按钮。",
+      "页面说明每累计签到 7 天可获得特别奖励。"
+    ],
+    "uncertain": [
+      "第 1 天奖励是否已经领取或可领取，单凭画面不能确认。",
+      "活动服务器、采集时间和具体测试用途无法从画面确认。"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed",
+    "source_aliases": [
+      "test/screenshots/october_events_20261029/204832-039.png"
+    ]
+  },
+  {
+    "id": "fixture_0325",
+    "name": "epic_pass_daily_tasks_arena_zero_energy_40_01.png",
+    "image": "tests/fixtures/historical/global_cn/october_2026_10_29/MuMu-20261029-205440-353.png",
+    "sha256": "a01c715fad89910e0c1e2ff37c9055d2465f6ac2274baed3547fb178b6549047",
+    "description_zh": "史诗之路每日任务弹窗，竞技场任务进度为零，消耗行动力任务均为40。",
+    "visible_facts": [
+      "每日任务标签被选中，旁边有赛季任务标签。",
+      "畅玩竞技场两项进度分别为0/3、0/5，奖励图标数量均为15。",
+      "消耗行动力（购买光谱核心除外）两项进度分别为40/100、40/200，奖励图标数量均为10。",
+      "四项右侧均显示前往按钮。"
+    ],
+    "uncertain": [
+      "无法由单帧确认此前操作及后续任务变化。",
+      "奖励图标的具体名称未在弹窗中显示。"
+    ],
+    "confidence": "页面和可见状态=高，奖励图标具体名称=未知",
+    "review_status": "reviewed",
+    "source_aliases": [
+      "test/screenshots/october_events_20261029/205440-353.png"
+    ]
+  },
+  {
+    "id": "fixture_0326",
+    "name": "epic_road_reward_tree_guiding_stone_zero_01.png",
+    "image": "tests/fixtures/historical/global_cn/october_2026_10_29/MuMu-20261029-213319-743.png",
+    "sha256": "40f20c4c415c7e35cb2a0835e50f5e3c00af7fbe14a7a4f43abbde476734eb73",
+    "description_zh": "史诗之路奖励树页面，微光指引石数量为 0，当前显示多项奖励及对应消耗。",
+    "visible_facts": [
+      "左侧选中“史诗之路”，页面展示分支相连的奖励格。",
+      "微光指引石数量显示为 0。",
+      "画面中的奖励格标有 20、30、40 和 200 等消耗数值；右侧四个奖励各显示 200。",
+      "下方显示“任务”按钮。"
+    ],
+    "uncertain": [
+      "奖励图标的具体名称及领取状态无法仅凭该画面确认。",
+      "无法判断数量为 0 的原因或此前操作。",
+      "服务器、采集时间及测试用途无法从画面确认。"
+    ],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0327",
+    "name": "epic_road_daily_tasks_energy_rewards_claimable_arena_progress_zero_01.png",
+    "image": "tests/fixtures/historical/global_cn/october_2026_10_29/MuMu-20261029-213321-139.png",
+    "sha256": "cb32001270edbbd5203a63015e82c663ce432e0499f50e7cace6aaeb00526424",
+    "description_zh": "史诗之路每日任务弹窗显示两项行动力任务奖励可领取，竞技场任务进度均为零。",
+    "visible_facts": [
+      "每日任务标签被选中，旁边有赛季任务标签。",
+      "消耗行动力任务分别显示100/100和200/200，各有一个绿色领取按钮及数量10的奖励图标。",
+      "畅玩竞技场任务分别显示0/3和0/5，各有一个前往按钮及数量15的奖励图标。"
+    ],
+    "uncertain": [
+      "截图无法确认领取按钮是否已被操作或奖励是否到账。",
+      "无法从截图确认其他未显示任务的状态。"
+    ],
+    "confidence": "0.95",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0328",
+    "name": "reward_popup_star_item_20_01.png",
+    "image": "tests/fixtures/historical/global_cn/october_2026_10_29/MuMu-20261029-213322-958.png",
+    "sha256": "3841e856c3b1a77036da4085be726844445bedffff0ddd951f7124879ef817ce",
+    "description_zh": "获得奖励弹窗中显示一个星光图案的椭圆形物品图标，数量为 20。",
+    "visible_facts": [
+      "弹窗标题为“获得奖励”，正文为“已获得奖励。”",
+      "中央有一个星光图案的椭圆形物品图标，数量为 20。",
+      "弹窗底部显示“点击关闭”和向下箭头。",
+      "弹窗后方可见被遮暗的任务列表。"
+    ],
+    "uncertain": [
+      "物品的具体名称和用途无法从画面确认。",
+      "弹窗的具体来源及服务器无法从画面确认。"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed",
+    "source_aliases": [
+      "test/screenshots/october_epic_claim_20261029/213322-958.png"
+    ]
+  },
+  {
+    "id": "fixture_0329",
+    "name": "epic_road_daily_tasks_arena_zero_stamina_checked_01.png",
+    "image": "tests/fixtures/historical/global_cn/october_2026_10_29/MuMu-20261029-213324-130.png",
+    "sha256": "fb552aa8fbad129fb946619a21c462c922f2a63bef293cec9888b64e6f096157",
+    "description_zh": "史诗之路每日任务弹窗，竞技场两项进度为零，行动力两项进度已满且显示勾号。",
+    "visible_facts": [
+      "每日任务标签选中，旁边有赛季任务标签。",
+      "畅玩竞技场两项分别为 0/3、0/5，右侧显示前往。",
+      "消耗行动力两项分别为 100/100、200/200，右侧均显示勾号。",
+      "竞技场两项奖励数字均为 15，行动力两项奖励数字均为 10。"
+    ],
+    "uncertain": [
+      "勾号之前发生的操作及奖励实际领取过程无法从单帧确认。",
+      "奖励图标的具体名称无法仅凭画面确认。"
+    ],
+    "confidence": "高",
+    "review_status": "reviewed",
+    "source_aliases": [
+      "test/screenshots/october_epic_claim_20261029/213324-130.png"
+    ]
+  },
+  {
+    "id": "fixture_0330",
+    "name": "epic_road_reward_tree_guiding_stones_20_first_reward_cost_20_01.png",
+    "image": "tests/fixtures/historical/global_cn/october_2026_10_29/MuMu-20261029-213328-666.png",
+    "sha256": "2a973f187ef6cfcc8534d76ca1672891ad384b07968e93956225159a7313c180",
+    "description_zh": "史诗之路奖励树页面，微光指引石显示20，首个奖励标价20并带橙点。",
+    "visible_facts": [
+      "左侧选中史诗之路，中央显示分支奖励树。",
+      "微光指引石显示20，首个绿色叶片图标奖励数量为3、标价20，并带橙点。",
+      "第二个绿色叶片图标奖励数量为3、标价20；其他可见奖励标价30、40或200。",
+      "下方显示任务按钮，右侧显示四个标价200的奖励。"
+    ],
+    "uncertain": [
+      "橙点的具体含义及奖励是否已经领取无法仅凭此图确认。",
+      "图标所代表物品的准确名称无法确认。"
+    ],
+    "confidence": "0.95",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0331",
+    "name": "reward_popup_star_pattern_item_40_01.png",
+    "image": "tests/fixtures/historical/global_cn/october_2026_10_29/MuMu-20261102-225549-949.png",
+    "sha256": "c7b23dbe74ca84d0120bd6220e08320edc145bcba36b164a24e8793d782bd323",
+    "description_zh": "获得奖励弹窗显示一个星光图案物品，数量为 40。",
+    "visible_facts": [
+      "标题显示“获得奖励”，正文显示“已获得奖励。”",
+      "中央显示一个星光图案物品图标，数量为 40。",
+      "下方显示“点击关闭”。"
+    ],
+    "uncertain": [
+      "物品名称无法从画面确认。",
+      "弹窗来源及此前操作无法从单帧确认。",
+      "背景页面内容被遮挡，不能完整确认。"
+    ],
+    "confidence": "中",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0332",
+    "name": "shop_transmit_stone_galaxy_bookmarks_hero_ticket_cost_6_balance_5_01.png",
+    "image": "tests/fixtures/historical/global_cn/store/legacy-store-inheritance-charms.png",
+    "sha256": "c90ae185c6f511cc6e6b04d3b590d27f7ba4df95b00538482f96874d40bdd084",
+    "description_zh": "商店传承石页显示5张银河书签和4-5星英雄召唤券，各标价6个橙色传承石，顶部橙色传承石数量为5。",
+    "visible_facts": [
+      "顶部选中传承石标签，橙色传承石数量为5，绿色传承石数量为2923。",
+      "5张银河书签和4-5星英雄召唤券的价格均显示为6个橙色传承石。",
+      "画面还显示上级精灵之花、装备炼制石选择箱、神器强化石等商品及其价格。"
+    ],
+    "uncertain": [
+      "橙色传承石不足时点击商品的具体反馈。",
+      "本画面此前是否发生过购买。",
+      "服务器和采集时间。"
+    ],
+    "confidence": "0.96",
+    "review_status": "reviewed",
+    "source_aliases": [
+      "test/screenshots/store/inheritance-charms.png"
+    ]
+  },
+  {
+    "id": "fixture_0333",
+    "name": "shop_transmit_stone_partial_sold_out_01.png",
+    "image": "tests/fixtures/historical/global_cn/store/legacy-store-inheritance-cooldown-20260925.png",
+    "sha256": "eaecafddc45d277a40042f85efdcafcd3c77a30c51a72e9e0b8e55561a0ebe61",
+    "description_zh": "商店的传承石页可见商品列表，前3列6件商品显示绿色价格按钮处于可购买状态，后2列4件商品已售罄置灰并显示“2天后可购买”。",
+    "visible_facts": [
+      "左侧导航栏选中“商店”，顶部子标签栏选中“传承石”，画面中无商品详情弹窗或单项高亮选中态。",
+      "顶部资源栏显示橙色传承石14、绿色传承石4,175、金币168,840,858、天空石1,477。",
+      "前3列共6件商品显示绿色价格按钮处于可购买状态：5张银河书签与4-5★英雄召唤券各标价橙色传承石6；纯白圣痕与盛放的黑玫瑰均标注“5/5”和“账号限定”，各标价橙色传承石10；上级精灵之花标注“1/1”和“每周购买”，标价绿色传承石3；老练企鹅标价绿色传承石3。",
+      "后2列共4件商品整体置灰且底部均显示“2天后可购买”：魔罗戈拉与潜能开发碎片均标注“0/2”，装备炼制石选择箱标注“0/1”，下级神器强化石标注“0/3”。",
+      "列表底部显示提示“长按商品图标即可查看详细信息。”，画面左下角存在黑色矩形遮挡区域。"
+    ],
+    "uncertain": [
+      "右侧第5列商品卡片右边缘略有裁切，无法确认商品列表右侧是否还有未滑出的商品。",
+      "仅凭单帧画面无法确认未标注限购次数的商品是否曾被购买，也无法确认后续是否执行购买操作。",
+      "具体区服、采集时间以及左下角黑色矩形遮挡区域下的内容无法从画面确认。"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed",
+    "source_aliases": [
+      "test/screenshots/store/inheritance-cooldown-20260925.png"
+    ]
+  },
+  {
+    "id": "fixture_0334",
+    "name": "shop_general_daily_free_item_available_01.png",
+    "image": "tests/fixtures/historical/global_cn/store/store-daily-free-available-20261014.png",
+    "sha256": "b08ac696e8dbae9778978f4ff3e225afa5d8f47fbb7a650aaf1fdd29d0869cb2",
+    "description_zh": "商店一般页显示普琳每日免费商品，标注 1/1，免费按钮可见。",
+    "visible_facts": [
+      "商店的一般分类被选中。",
+      "普琳每日免费商品标注 1/1，下方显示免费按钮和橙点。",
+      "页面还显示光谱核心、行动力等其他商品。"
+    ],
+    "uncertain": [
+      "截图不能证明免费商品已领取或点击后的结果。",
+      "服务器与采集时间未知。"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0335",
+    "name": "shop_general_purinn_daily_free_item_unavailable_15h_01.png",
+    "image": "tests/fixtures/historical/global_cn/store/store-daily-free-claimed-20261014.png",
+    "sha256": "97677c6c42f7aa437cca94ddf18003894550b6ca6cf8583e26e73b20e70ae624",
+    "description_zh": "商店一般页的普琳每日免费商品灰显，显示 0/1 和 15 小时后可购买。",
+    "visible_facts": [
+      "商店的一般分类处于选中状态。",
+      "右下角普琳每日免费商品显示 0/1，商品区域灰显。",
+      "该商品下方显示“15小时后可购买”。",
+      "页面中还显示行动力、光谱核心及其他商品。"
+    ],
+    "uncertain": [
+      "截图不能确定商品之前是否已领取。",
+      "截图不能确认倒计时以外的购买条件或后续状态。"
+    ],
+    "confidence": "0.96",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0336",
+    "name": "shop_general_purchase_reward_gold_150000_energy_40_01.png",
+    "image": "tests/fixtures/historical/global_cn/store/store-daily-free-reward-20261014.png",
+    "sha256": "b50a4099be8f64bfe9997fbef70169e6fe0bb616183b7b2fbded42c9975bbbf1",
+    "description_zh": "商店一般页上显示获得奖励弹窗，提示成功购买商品，奖励图标数量分别为 150,000 和 40。",
+    "visible_facts": [
+      "背景为商店，选中一般页。",
+      "弹窗标题为获得奖励，文字为成功购买商品，已获得以下道具。",
+      "左侧金币图标下显示 150,000，右侧行动力图标下显示 40。",
+      "底部显示点击关闭。"
+    ],
+    "uncertain": [
+      "具体购买的商品名称。",
+      "购买前后的资源变化与支付方式。"
+    ],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0337",
+    "name": "story_view_chapter1_pole_dancer_secret_prepare_battle_01.png",
+    "image": "tests/fixtures/historical/global_cn/story_push/20261029-210121-471.png",
+    "sha256": "56cce1d2038c26988724bb2be31b6068e218fc6571ac6f55aa9a9b5b4d82f173",
+    "description_zh": "观看故事的第1章中选中“钢管舞舞者的秘密”，显示准备战斗按钮。",
+    "visible_facts": [
+      "右侧第1章列表中“钢管舞舞者的秘密”以蓝色交叉剑图标高亮。",
+      "下方“被掩盖的历史”旁显示锁图标，上方四项旁显示绿色勾号。",
+      "右下角“准备战斗”按钮旁显示20/16。",
+      "左下显示故事奖励图标及说明文字。"
+    ],
+    "uncertain": [
+      "无法仅凭此图确认战斗是否开始、后续故事是否解锁或奖励是否已领取。",
+      "顶部16/360与按钮旁20/16的具体资源含义未确认。",
+      "活动完整名称、服务器及采集时间未知。"
+    ],
+    "confidence": "高",
+    "review_status": "reviewed",
+    "review_note": "原稿已准确记录按钮上的“20/16”，与第二张的“20/96”虽有差别，但两图选中的故事和“准备战斗”按钮相同，文件名无需补写数值。"
+  },
+  {
+    "id": "fixture_0338",
+    "name": "story_chapter1_pole_dancer_secret_battle_20_of_96_01.png",
+    "image": "tests/fixtures/historical/global_cn/story_push/20261029-210127-834.png",
+    "sha256": "89c7c80cb5c083dd65cbe5fded6bcae24b325d66e9c8afdacd29a2ea66c49849",
+    "description_zh": "观看故事的第1章列表中，钢管舞舞者的秘密高亮，准备战斗按钮旁显示20/96。",
+    "visible_facts": [
+      "页面标题为观看故事，右侧显示第1章故事列表。",
+      "钢管舞舞者的秘密一项以蓝色战斗标记高亮。",
+      "准备战斗按钮旁显示20/96。",
+      "下方被掩盖的历史一项显示锁图标。",
+      "左下方显示故事奖励图标。"
+    ],
+    "uncertain": [
+      "截图不能确认战斗是否已开始或资源是否已扣除。",
+      "无法仅凭画面确认服务器及采集时间。"
+    ],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0339",
+    "name": "unknown_screen_red_frame_magnifier_footprints_01.png",
+    "image": "tests/fixtures/historical/global_cn/story_push/20261029-210138-020.png",
+    "sha256": "6d4adf311cf1909c9a96bfbe19d4e3d9ef48f318350bfe3a33f0e14e92ca2fd6",
+    "description_zh": "深色背景中央显示红金色装饰框，框内有放大镜和脚印图案。",
+    "visible_facts": [
+      "中央红金色装饰框内显示放大镜与多枚脚印图案。",
+      "装饰框上方有帷幕和金色装饰，两侧有星形装饰。",
+      "右上角有两个灰色图标。"
+    ],
+    "uncertain": [
+      "所属业务、具体页面及画面出现的原因无法从此图确认。",
+      "无法确认此画面是否为过渡画面或加载状态。"
+    ],
+    "confidence": "visible_facts=high，page_and_business=low",
+    "review_status": "needs_revision",
+    "review_note": "原稿的“unknown_screen（未知页面）”可改为“故事播放界面”，因为第四张在相同帷幕背景和右上角图标下明确询问“确定要跳过故事吗？”，具体故事名称和是否正在加载仍无法确认。"
+  },
+  {
+    "id": "fixture_0340",
+    "name": "story_skip_confirmation_dialog_01.png",
+    "image": "tests/fixtures/historical/global_cn/story_push/20261029-210141-033.png",
+    "sha256": "b15c269d51f1da8a2acd6490bc3c887413f105ba08ff6b83569b851860c64185",
+    "description_zh": "故事画面显示跳过故事确认弹窗，提供取消和确认按钮。",
+    "visible_facts": [
+      "中央弹窗显示“确定要跳过故事吗？”",
+      "弹窗下方有“取消”和“确认”按钮。",
+      "背景右上角可见“跳过”字样。"
+    ],
+    "uncertain": [
+      "故事的名称和所属活动无法从画面确认。",
+      "无法从单帧确认是否已跳过故事。"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0341",
+    "name": "battle_skill_bunny_ilynav_unyielding_strike_01.png",
+    "image": "tests/fixtures/historical/global_cn/story_push/20261029-210144-947.png",
+    "sha256": "54b3d01ad5d44a2250a8456e09cca8de4cd9ad83ea8bbdfff431e73f77240cfb",
+    "description_zh": "战斗画面中兔女郎舞者伊莉娜芙施放不屈一击，中央显示向茉萝发动攻击的文字。",
+    "visible_facts": [
+      "左上显示“兔女郎舞者伊莉娜芙”和“不屈一击”。",
+      "画面中上方显示“伊莉娜芙毫不犹豫地向茉萝发动攻击。”",
+      "顶部显示兔女郎舞者伊莉娜芙等级为 60。",
+      "左下显示生命值 76510/76510。"
+    ],
+    "uncertain": [
+      "无法仅凭此帧确认攻击最终结果、战斗所属玩法及服务器。"
+    ],
+    "confidence": "high",
+    "review_status": "needs_revision",
+    "review_note": "中央红字写着“向莱萝发动攻击”，草稿描述和可见事实中的“茉萝”均应改为“莱萝”。"
+  },
+  {
+    "id": "fixture_0342",
+    "name": "story_skip_confirmation_bunny_dancer_ilynav_dialogue_01.png",
+    "image": "tests/fixtures/historical/global_cn/story_push/20261029-210255-424.png",
+    "sha256": "a7f2668234a7c6e82956cf199bb0ac9027911872a0b888f92f4830885741ccb2",
+    "description_zh": "故事对话中显示跳过故事确认弹窗，背景可见兔女郎舞者伊莉娜芙。",
+    "visible_facts": [
+      "弹窗显示“确定要跳过故事吗？”",
+      "弹窗有“取消”和“确认”按钮",
+      "背景角色名显示“兔女郎舞者伊莉娜芙”，对话为“为什么……”"
+    ],
+    "uncertain": [
+      "故事所属章节及触发弹窗之前的操作无法从单帧确定",
+      "是否已经选择按钮无法从当前画面确定"
+    ],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0343",
+    "name": "battle_bunny_detective_vs_dancer_skill_unusable_01.png",
+    "image": "tests/fixtures/historical/global_cn/story_push/20261029-210300-938.png",
+    "sha256": "0f47447d7548d1c606d5b6616ac5ca4464eb6cc5c0e29416fcf675843fe27fbd",
+    "description_zh": "战斗画面中，兔女郎名侦探莱梦面对兔女郎舞者伊莉娜芙，右下方一个技能显示无法使用。",
+    "visible_facts": [
+      "顶部显示兔女郎舞者伊莉娜芙，等级 60，绿色血条可见。",
+      "左下显示兔女郎名侦探莱梦，生命值为 18114/19512。",
+      "战斗画面左右各有一名角色，右下技能栏最右侧图标标有“无法使用”。",
+      "左上显示 1/1，右上显示 2 倍速图标。"
+    ],
+    "uncertain": [
+      "具体关卡、服务器和语言版本的来源未知。",
+      "技能无法使用的原因及此前战斗过程无法从单帧确定。"
+    ],
+    "confidence": "高",
+    "review_status": "needs_revision",
+    "review_note": "左下角显示“兔女郎名侦探莱萝”，草稿描述和可见事实中的“莱梦”均应改为“莱萝”。"
+  },
+  {
+    "id": "fixture_0344",
+    "name": "battle_detective_laia_facing_clue_board_01.png",
+    "image": "tests/fixtures/historical/global_cn/story_push/20261029-210303-621.png",
+    "sha256": "68195611915dcaf8303bff05dccf2307ce9794a2cbbe846d0fd0ca01826493b6",
+    "description_zh": "战斗画面中，兔女郎名侦探莱梦背对画面，面向贴满线索的墙板。",
+    "visible_facts": [
+      "中央角色背对画面，面向由红线连接多张图片和文件的墙板。",
+      "左下角显示角色名称“兔女郎名侦探莱梦”及生命值 18114/19512。",
+      "左上角显示 1/1，右上角显示倍速、自动及暂停等控件。"
+    ],
+    "uncertain": [
+      "画面所属关卡和具体阶段无法确定。",
+      "无法根据单帧确定角色动作及之后的战斗结果。"
+    ],
+    "confidence": "中",
+    "review_status": "needs_revision",
+    "review_note": "左下角显示“兔女郎名侦探莱萝”，草稿描述和可见事实中的“莱梦”均应改为“莱萝”。"
+  },
+  {
+    "id": "fixture_0345",
+    "name": "story_dialogue_bunny_detective_laimeng_warrior_praise_01.png",
+    "image": "tests/fixtures/historical/global_cn/story_push/20261029-210341-110.png",
+    "sha256": "f1dfcb1d66f1f0152f441eae55063ad511dba5b95bd22587354a736fb8b78637",
+    "description_zh": "故事对话画面中，兔女郎名侦探莱梦手持酒杯，谈及战士出身及几次惊险经历。",
+    "visible_facts": [
+      "画面中央为红发兔耳人物，手持酒杯。",
+      "对话栏显示说话者为“兔女郎名侦探莱梦”。",
+      "对话文字为“战士出身什么的，真是不容小觑呢。好几次都惊险得不得了。”",
+      "右上角显示跳过选项。"
+    ],
+    "uncertain": [
+      "故事所属活动、章节及前后情节无法从本帧确认。",
+      "人物手中饮品的具体内容无法确认。"
+    ],
+    "confidence": "高",
+    "review_status": "needs_revision",
+    "review_note": "对话栏署名为“兔女郎名侦探莱萝”，草稿将“莱萝”误写为“莱梦”，文件名中的“laimeng”应改为“lailuo”，举杯动作和台词均与草稿相符。"
+  },
+  {
+    "id": "fixture_0346",
+    "name": "story_dialog_skip_confirmation_laimeng_01.png",
+    "image": "tests/fixtures/historical/global_cn/story_push/20261029-210344-997.png",
+    "sha256": "4930237a59202981ab7f8e26c71e89021b783799775a91b8755217798771277b",
+    "description_zh": "故事画面显示跳过故事确认弹窗，背景可见兔女郎名侦探莱梦。",
+    "visible_facts": [
+      "弹窗文字为“确定要跳过故事吗？”",
+      "弹窗显示“取消”和“确认”按钮。",
+      "背景对话角色名显示“兔女郎名侦探莱梦”。"
+    ],
+    "uncertain": [
+      "故事所属活动或章节无法从画面确认。",
+      "无法判断弹窗后续操作和结果。"
+    ],
+    "confidence": "高",
+    "review_status": "needs_revision",
+    "review_note": "弹窗下方的署名为“兔女郎名侦探莱萝”，草稿将“莱萝”误写为“莱梦”，文件名中的“laimeng”应改为“lailuo”，跳过故事的问句及“取消”“确认”按钮均与草稿相符。"
+  },
+  {
+    "id": "fixture_0347",
+    "name": "battle_clear_bunny_detective_lailuo_01.png",
+    "image": "tests/fixtures/historical/global_cn/story_push/20261029-210348-137.png",
+    "sha256": "c8d40e0a4fd7941103aec6efa231fe3df65ea29d7bdf6a9d315c67134fe4ee1f",
+    "description_zh": "战斗画面中央显示通关字样，兔女郎名侦探莱萝位于左侧。",
+    "visible_facts": [
+      "画面中央显示 CLEAR 字样和橙色菱形光效图案。",
+      "左下角角色名称显示兔女郎名侦探莱萝，生命值显示 19512/19512，场上左侧角色等级显示 60。",
+      "右侧可见手持长柄武器的人物，左上角显示 0 和 1/1。"
+    ],
+    "uncertain": [
+      "具体关卡、活动归属和右侧人物身份无法仅凭画面确认。",
+      "画面未显示后续奖励及返回状态。"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0348",
+    "name": "story_chapter1_hidden_history_selected_legend_equipment_enhancement_stone_01.png",
+    "image": "tests/fixtures/historical/global_cn/story_push/20261029-210350-311.png",
+    "sha256": "8ae8d911b98c900892a8f4e6473763fc73b0d58c8bcb1999f5e962bda23a0d02",
+    "description_zh": "观看故事第1章中选中“被掩盖的历史”，顶部显示传说装备强化石数量1。",
+    "visible_facts": [
+      "右侧第1章列表中“被掩盖的历史”高亮。",
+      "顶部显示强化石“传说装备强化石”，数量为1。",
+      "底部故事奖励图标显示5，观看按钮旁显示20/77。",
+      "其他可见故事条目旁有绿色勾号。"
+    ],
+    "uncertain": [
+      "顶部物品提示出现的原因和具体来源。",
+      "故事奖励图标的物品名称。",
+      "服务器及画面出现前后的操作。"
+    ],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0349",
+    "name": "unknown_scene_red_curtain_center_gap_01.png",
+    "image": "tests/fixtures/historical/global_cn/story_push/20261029-210354-862.png",
+    "sha256": "607200217ef247a646a15c3ae9e3c61527fcae15bc4a5c59ee0356cd16216c2a",
+    "description_zh": "深色背景中央显示红色幕布装饰，幕布中间有一条深色窄缝，右上角有两个图标。",
+    "visible_facts": [
+      "中央为带金色装饰的红色幕布图案。",
+      "幕布中间可见深色窄缝。",
+      "右上角可见两个灰色图标。"
+    ],
+    "uncertain": [
+      "所属业务与页面用途无法由画面确认。",
+      "幕布是否正在移动以及此前或之后的状态无法确认。"
+    ],
+    "confidence": "中",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0350",
+    "name": "story_episode_06_hidden_history_title_skip_prompt_01.png",
+    "image": "tests/fixtures/historical/global_cn/story_push/20261029-210400-283.png",
+    "sha256": "9544a776ffb10b5b544dcdef5e2621c7ce471a98197a23a3553269e11d576698",
+    "description_zh": "故事标题画面显示第6集“被掩盖的历史”，下方提示再次点击画面即可跳过。",
+    "visible_facts": [
+      "中央红金装饰框内显示“第6集”和“被掩盖的历史”。",
+      "画面底部显示“再次点击画面即可跳过。”",
+      "右上角可见“跳过”和箭头。"
+    ],
+    "uncertain": [
+      "画面所属的具体活动或故事系列无法仅凭此图确认。",
+      "无法从此图确认此前或之后的操作与状态。"
+    ],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0351",
+    "name": "story_episode_6_skip_confirmation_01.png",
+    "image": "tests/fixtures/historical/global_cn/story_push/20261029-210401-363.png",
+    "sha256": "e06f18d63dfa61174f5e67b5e410625402032a47a5dfc175509662726f212b6b",
+    "description_zh": "第6集标题画面上的跳过故事确认弹窗。",
+    "visible_facts": [
+      "中央弹窗显示“确定要跳过故事吗？”",
+      "弹窗底部显示“取消”和“确认”按钮。",
+      "弹窗后方可见“第6集”字样。"
+    ],
+    "uncertain": [
+      "故事所属活动或业务；确认或取消后的画面。"
+    ],
+    "confidence": "0.95",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0352",
+    "name": "story_view_chapter2_suspicious_cards_watch_20_of_57_01.png",
+    "image": "tests/fixtures/historical/global_cn/story_push/20261029-210403-270.png",
+    "sha256": "4cfdfb9f38321820ef55d59ecf336759a0bd1ac7c715ee57cde95d6a1029c29c",
+    "description_zh": "观看故事页面显示第2章，选中“派对上的可疑卡牌”，观看按钮旁显示20/57。",
+    "visible_facts": [
+      "左上角显示“观看故事”，右侧章节为第2章。",
+      "“派对上的可疑卡牌”所在行高亮，右侧有蓝色图标。",
+      "下方多个故事条目旁有锁形图标。",
+      "右下角绿色“观看”按钮旁显示20/57及图标。",
+      "下方显示故事奖励，图标左上角显示88。",
+      "画面上方中央区域被亮光遮挡。"
+    ],
+    "uncertain": [
+      "20/57对应资源的名称及具体含义。",
+      "亮光遮挡处的内容。",
+      "该帧能否实际进入故事及未显示条目的状态。"
+    ],
+    "confidence": "0.95",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0353",
+    "name": "unknown_screen_red_curtain_parted_center_01.png",
+    "image": "tests/fixtures/historical/global_cn/story_push/20261029-210410-023.png",
+    "sha256": "e69eca00551eeed2693358c47ebe3ee5920548aa12746936283fcaca5ad4703c",
+    "description_zh": "深色背景中央显示金色装饰框和左右分开的红色幕布。",
+    "visible_facts": [
+      "中央为带金色顶部装饰及红金边框的红色幕布。",
+      "幕布左右分开，中间可见深红色区域。",
+      "右上方有两个图标。"
+    ],
+    "uncertain": [
+      "画面所属业务和具体页面无法确认。",
+      "幕布的前后变化及画面用途无法从单帧确认。"
+    ],
+    "confidence": "0.85",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0354",
+    "name": "red_curtain_magnifier_skip_prompt_01.png",
+    "image": "tests/fixtures/historical/global_cn/story_push/20261029-210411-778.png",
+    "sha256": "41081cf11aa2885b6453b69a37da2b8c14d38257d674064264ee02d5d9b43cfe",
+    "description_zh": "画面中央显示红金幕布装饰与放大镜，底部提示再次点击画面即可跳过。",
+    "visible_facts": [
+      "中央是带金色装饰的红色幕布图案，内有放大镜和脚印图案。",
+      "右上角显示“跳过”及箭头。",
+      "底部显示“再次点击画面即可跳过。”"
+    ],
+    "uncertain": [
+      "所属活动、具体故事及画面前后状态无法从当前画面确认。"
+    ],
+    "confidence": "0.95",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0355",
+    "name": "story_skip_confirmation_dialog_cancel_confirm_01.png",
+    "image": "tests/fixtures/historical/global_cn/story_push/20261029-210412-934.png",
+    "sha256": "0c4d780a673e674d50448af32671f62564ad8b19a883bb15400efb9f8b230133",
+    "description_zh": "画面显示跳过故事确认弹窗，提供取消和确认按钮。",
+    "visible_facts": [
+      "画面中央显示“确定要跳过故事吗？”",
+      "弹窗下方有“取消”和“确认”按钮",
+      "背景较暗，可见装饰框及右上角跳过入口"
+    ],
+    "uncertain": [
+      "背景所属页面、活动及章节无法确认",
+      "无法从当前画面确认按钮后续结果"
+    ],
+    "confidence": "0.95",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0356",
+    "name": "secret_rabbit_warren_title_illustration_skip_visible_01.png",
+    "image": "tests/fixtures/historical/global_cn/story_push/20261029-210421-767.png",
+    "sha256": "ebcdaae8f5af301ad599511dc084b12bbf39a5d3ff14cf164d283a4eb9617246",
+    "description_zh": "“秘密♥狡兔窟”标题插画画面，右上角显示跳过。",
+    "visible_facts": [
+      "左上角标志与底部文字显示“秘密♥狡兔窟”。",
+      "画面中有多名兔耳造型角色的插画。",
+      "右上角显示“跳过”。"
+    ],
+    "uncertain": [
+      "画面所属服务器及采集信息未知。",
+      "无法仅凭该画面确认所属页面用途、当前进度或此前操作。"
+    ],
+    "confidence": "0.95",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0357",
+    "name": "secret_rabbit_den_story_skip_confirmation_dialog_01.png",
+    "image": "tests/fixtures/historical/global_cn/story_push/20261029-210423-105.png",
+    "sha256": "64f6581bbae6d6bf35e092ff9a0a567ed1818c92c2d598eecb62617319660ac1",
+    "description_zh": "“秘密♥狡兔窟”标题插画上显示跳过故事确认弹窗。",
+    "visible_facts": [
+      "中央文字为“确定要跳过故事吗？”。",
+      "弹窗下方显示“取消”和“确认”按钮。",
+      "背景可见“秘密♥狡兔窟”标题及人物插画。",
+      "右上角可见“跳过”字样。"
+    ],
+    "uncertain": [
+      "当前故事的具体章节及后续操作结果无法由画面确认。",
+      "服务器和语言所属配置无法由此画面确认。"
+    ],
+    "confidence": "0.97",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0358",
+    "name": "story_chapter2_rensheng_jiushi_yichang_haodu_watch_20_of_37_01.png",
+    "image": "tests/fixtures/historical/global_cn/story_push/20261029-210426-104.png",
+    "sha256": "4f96b43d016b49fd5de3caf262ba60143afa29fde3a4fd5025b332fdc37e776d",
+    "description_zh": "观看故事第2章中，“人生就是一场豪赌”高亮，观看按钮旁显示20/37。",
+    "visible_facts": [
+      "右侧标题为第2章，“人生就是一场豪赌”一项蓝色高亮。",
+      "右下方显示观看按钮，按钮左侧显示20/37。",
+      "“派对上的可疑卡牌”旁有绿色勾选标记；下方四项显示锁图标。",
+      "故事奖励区域显示金币图标和150,000。",
+      "上方弹出“传说项链 家族领链”提示，图标标有88。"
+    ],
+    "uncertain": [
+      "20/37的具体资源含义及观看后变化无法由画面确认。",
+      "无法从单帧确认高亮故事的观看结果或奖励是否已领取。",
+      "服务器和采集时间未知。"
+    ],
+    "confidence": "0.95",
+    "review_status": "needs_revision",
+    "review_note": "顶部提示的白字为“家族颈链”，草稿将“颈”误写为“领”。"
+  },
+  {
+    "id": "fixture_0359",
+    "name": "story_dialogue_bunny_mob_yufine_wager_doubled_01.png",
+    "image": "tests/fixtures/historical/global_cn/story_push/20261029-212346-548.png",
+    "sha256": "53999782745196b7b3a39cf55d44ea9695765c5ba9033c7bb9833cefbbdd9f6f",
+    "description_zh": "兔女郎黑手党优芬妮的对话画面，显示下注加倍的台词。",
+    "visible_facts": [
+      "画面中央有白发兔耳角色，姓名显示“兔女郎黑手党优芬妮”。",
+      "对话文字为“从现在起，赌注加倍。”",
+      "右上角显示“跳过”。"
+    ],
+    "uncertain": [
+      "当前故事的章节、活动归属和台词前后的情节无法从单帧确认。",
+      "对话文字本身不能证明实际发生了投注或数值变化。"
+    ],
+    "confidence": "0.96",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0360",
+    "name": "story_chapter2_unavoidable_battle_selected_prepare_battle_20_62_01.png",
+    "image": "tests/fixtures/historical/global_cn/story_push/20261029-212443-661.png",
+    "sha256": "648d48e3a4038fa0773440e6514b0baf597b1ee56d0604c5735d35ccd3b56681",
+    "description_zh": "观看故事第2章列表中，“不可避的一战”高亮，右下显示准备战斗及20/62。",
+    "visible_facts": [
+      "右侧为第2章故事列表，“不可避的一战”旁的交叉剑图标发光。",
+      "右下为准备战斗按钮，左侧显示20/62。",
+      "列表上方三个条目右侧有绿色勾号，“黑手党的秘密”右侧显示锁图标。",
+      "画面上方显示下级饰品强化石及数字2。"
+    ],
+    "uncertain": [
+      "20/62的具体含义和是否满足进入条件无法仅凭画面确定。",
+      "未能确认本次画面之前的操作，也不能判断强化石是否已领取。",
+      "最终变体序号待统一分配。"
+    ],
+    "confidence": "0.92",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0361",
+    "name": "story_battle_preparation_bunny_dragon_team_one_hero_start_20_of_62_01.png",
+    "image": "tests/fixtures/historical/global_cn/story_push/20261029-212445-854.png",
+    "sha256": "57f209cc6144f60294a415034bb7eaf70ef773b5d7ac58a05eb0acb259d3abdc",
+    "description_zh": "准备战斗页面选择故事队伍“兔与龙”，队伍中显示一名角色，战斗开始按钮旁显示 20/62。",
+    "visible_facts": [
+      "页面标题为“准备战斗”，队伍名称为“兔与龙”。",
+      "四个站位中显示一名角色，其他三个站位为空。",
+      "右侧显示“万用牌”“不可避的一战”，并列出三名登场的敌人。",
+      "右下角“战斗开始”按钮旁显示 20/62。",
+      "右侧显示“没有可执行的任务”和“无法在该关卡获得奖励”。"
+    ],
+    "uncertain": [
+      "无法仅凭画面确认 20/62 的具体含义或战斗开始后的结果。",
+      "无法确认截图的服务器、采集时间及角色身份。"
+    ],
+    "confidence": "0.97",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0362",
+    "name": "scene_red_curtain_narrow_center_gap_01.png",
+    "image": "tests/fixtures/historical/global_cn/story_push/20261029-212449-450.png",
+    "sha256": "83a9b1ba0467faa111b5242e93df90868d802021d5803c8ad251d21920711ced",
+    "description_zh": "深色背景中央显示金色装饰边框与红色幕布，幕布中央有一条深色窄缝。",
+    "visible_facts": [
+      "中央为带金色装饰的红色幕布，幕布中央有深色窄缝。",
+      "背景左侧偏深蓝，右侧和下方接近黑色。",
+      "右上方可见两个灰色图标及一条竖线。"
+    ],
+    "uncertain": [
+      "画面所属业务、页面和幕布的前后状态无法确认。",
+      "右上方图标的具体作用无法仅凭当前画面确认。"
+    ],
+    "confidence": "0.9",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0363",
+    "name": "scene_red_gold_frame_magnifier_skip_prompt_01.png",
+    "image": "tests/fixtures/historical/global_cn/story_push/20261029-212452-590.png",
+    "sha256": "f7f5ebb13e8434ac64742fcec3045fa33b761d4827aa558162e7bb43a922ed56",
+    "description_zh": "深色背景中央显示红金装饰框和放大镜图案，底部出现再次点击画面即可跳过的提示。",
+    "visible_facts": [
+      "中央是带红色帷幕和金色装饰的框，框内有放大镜图案。",
+      "右上角显示“跳过”。",
+      "底部显示“再次点击画面即可跳过。”"
+    ],
+    "uncertain": [
+      "所属业务和具体页面无法仅凭画面确认。",
+      "当前画面的前后状态及点击后的结果无法确认。"
+    ],
+    "confidence": "0.9",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0364",
+    "name": "story_skip_confirmation_episode_11_01.png",
+    "image": "tests/fixtures/historical/global_cn/story_push/20261029-212454-720.png",
+    "sha256": "79e920b55769fa572c2159c7ff7c74c8e4445e2cc26d7ba63364379031756f29",
+    "description_zh": "第11集标题画面上显示跳过故事确认弹窗。",
+    "visible_facts": [
+      "弹窗文字为“确定要跳过故事吗？”。",
+      "弹窗下方有“取消”和“确认”按钮。",
+      "背景中央可见“第11集”，右上角有“跳过”。"
+    ],
+    "uncertain": [
+      "背景较暗，集标题无法可靠辨认。",
+      "所属活动、服务器以及弹窗出现之前或之后的状态无法由单帧确认。"
+    ],
+    "confidence": "0.95",
+    "review_status": "needs_revision",
+    "review_note": "原稿称“集标题无法可靠辨认”，但弹窗背景中“第11集”下方可辨出标题“不可避的一战”。"
+  },
+  {
+    "id": "fixture_0365",
+    "name": "unknown_hall_four_characters_skip_visible_01.png",
+    "image": "tests/fixtures/historical/global_cn/story_push/20261029-212457-623.png",
+    "sha256": "87987c67602e9394282be33c38945e77e3c6f02abef4aad007f73b3b05972aad",
+    "description_zh": "大厅场景中有四名角色，右上角显示跳过。",
+    "visible_facts": [
+      "画面为有石柱、吊灯及红色墙面的大厅。",
+      "画面中有四名角色，其中两名角色有兔耳装饰。",
+      "右上角显示跳过及箭头。"
+    ],
+    "uncertain": [
+      "角色的姓名和身份无法由画面文字确认。",
+      "所属业务、场景名称和前后状态无法确认。"
+    ],
+    "confidence": "0.9",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0366",
+    "name": "story_skip_dialog_mafia_dialogue_01.png",
+    "image": "tests/fixtures/historical/global_cn/story_push/20261029-212459-418.png",
+    "sha256": "38c4bee8e9b8cbc618146524371d55f137b1a873b4607b04e63d1bd1a2b5e1dd",
+    "description_zh": "故事画面上显示跳过故事确认弹窗，背景可见实力派黑手党的对话。",
+    "visible_facts": [
+      "中央弹窗显示“确定要跳过故事吗？”，下方有“取消”和“确认”按钮。",
+      "背景上方对话栏显示“实力派黑手党”和“竟敢在我们老大的面前口出狂言。”",
+      "右上角可见“跳过”。"
+    ],
+    "uncertain": [
+      "所属活动、故事章节和前后画面无法从此图确认。",
+      "尚不能判断是否已选择弹窗按钮。"
+    ],
+    "confidence": "0.95",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0367",
+    "name": "battle_enemy_encounter_unavoidable_battle_wildcard_01.png",
+    "image": "tests/fixtures/historical/global_cn/story_push/20261029-212500-658.png",
+    "sha256": "bf055eaa33788b13806a9a75d37b43e3f68c563932e067beda1e757ac664bd96",
+    "description_zh": "战斗遭遇画面中央显示“万用牌”和“不可避的一战”。",
+    "visible_facts": [
+      "中央显示 BATTLE、ENEMY ENCOUNTER，以及“万用牌”“不可避的一战”。",
+      "左上角显示 1/3 和背包图标旁数字 0。",
+      "画面中左侧有一名角色，右侧边缘可见另一人物的一部分。",
+      "右上方显示帮助、倍速、自动、聊天与暂停图标。"
+    ],
+    "uncertain": [
+      "所属活动及服务器无法从该帧确认。",
+      "无法仅凭此帧确认战斗结果或前后操作。"
+    ],
+    "confidence": "0.94",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0368",
+    "name": "battle_skill_bunny_detective_lailuo_detective_trick_01.png",
+    "image": "tests/fixtures/historical/global_cn/story_push/20261029-212502-109.png",
+    "sha256": "1003935e227006dc2bf81dcd0b5e5a8a759f8912c32ae8db5ffb832f54faaf67",
+    "description_zh": "战斗画面中兔女郎名侦探莱萝位于中央，左上方显示技能名“名侦探的妙招”。",
+    "visible_facts": [
+      "左上角显示“兔女郎名侦探莱萝”和“名侦探的妙招”。",
+      "中央可见红发兔女郎角色，左下角显示角色名及生命值 19512/19512。",
+      "左上角战斗计数显示 1/3。"
+    ],
+    "uncertain": [
+      "当前技能造成的效果和后续战斗结果无法从单帧确认。",
+      "背景被遮暗，无法完整确认场景细节。"
+    ],
+    "confidence": "0.95",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0369",
+    "name": "story_dialog_bunny_mafia_yufine_dongduoxicang_01.png",
+    "image": "tests/fixtures/historical/global_cn/story_push/20261029-212604-348.png",
+    "sha256": "c9b14d235a0744e86cab6ab046cfb5af74ac61c9f1c6b8e6aefa6f5535961311",
+    "description_zh": "兔女郎黑手党优芬妮对话画面，文字为“还挺会东躲西藏的嘛。”",
+    "visible_facts": [
+      "角色名显示“兔女郎黑手党优芬妮”。",
+      "对话文字显示“还挺会东躲西藏的嘛。”",
+      "右上角显示“跳过”。"
+    ],
+    "uncertain": [
+      "对话所属故事、前后情节及文字指向的对象无法从本画面确认。",
+      "服务器、采集时间及来源未知。"
+    ],
+    "confidence": "0.95",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0370",
+    "name": "story_skip_confirm_dialog_yufine_dialogue_01.png",
+    "image": "tests/fixtures/historical/global_cn/story_push/20261029-212606-278.png",
+    "sha256": "d4d0378a6854c9fc8fad10a2376dfb8e1f31a83e2869526ba9a40b8a7f4fc198",
+    "description_zh": "兔女郎黑手党优芬妮对话背景上显示跳过故事确认弹窗。",
+    "visible_facts": [
+      "弹窗文字为“确定要跳过故事吗？”",
+      "弹窗有“取消”和“确认”按钮。",
+      "背景可见兔女郎黑手党优芬妮与对话“还挺会东躲西藏的嘛。”"
+    ],
+    "uncertain": [
+      "未确认故事所属章节及弹窗出现前后的操作。",
+      "仅凭当前画面无法确认是否已跳过故事。"
+    ],
+    "confidence": "0.95",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0371",
+    "name": "battle_bunny_mafia_yufine_strength_mafia_double_attack_01.png",
+    "image": "tests/fixtures/historical/global_cn/story_push/20261029-212607-478.png",
+    "sha256": "b9fc33bbf3fe8a6de36498336f25e06895452cf4010db3b4198d88ad2ec032bc",
+    "description_zh": "战斗画面顶部显示兔女郎黑手党优芬妮，左上显示实力派黑手党二连击。",
+    "visible_facts": [
+      "顶部显示兔女郎黑手党优芬妮，等级 60。",
+      "左上显示实力派黑手党及二连击，交叉武器图标旁显示 3/3。",
+      "左下显示实力派黑手党，生命值为 4654/7654。"
+    ],
+    "uncertain": [
+      "无法仅凭此帧确认战斗结果、二连击造成的效果及所属玩法。",
+      "变体序号为暂定，等待统一分配。",
+      "交叉武器图标旁 3/3 的具体含义无法由画面明确确认。"
+    ],
+    "confidence": "0.95",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0372",
+    "name": "battle_bunny_detective_lailuo_hp_8559_vs_bunny_mafia_yufine_01.png",
+    "image": "tests/fixtures/historical/global_cn/story_push/20261029-212612-942.png",
+    "sha256": "31db1f1b4bbbbe705c94a97848fd79c5c8df55e3d89ad6acb10c4afe01642660",
+    "description_zh": "战斗界面中，兔女郎名侦探莱萝生命值为 8559/19512，顶部显示兔女郎黑手党优芬妮。",
+    "visible_facts": [
+      "顶部显示兔女郎黑手党优芬妮、等级 60 及绿色生命条。",
+      "左上角显示 3/3。",
+      "底部显示兔女郎名侦探莱萝，生命值 8559/19512。",
+      "右下角三个技能图标中，最右侧显示无法使用。",
+      "下方显示 Burn! Tap to burn。"
+    ],
+    "uncertain": [
+      "战斗所属具体活动及关卡名称无法从画面确认。",
+      "无法仅凭单帧确认前后操作及战斗结果。"
+    ],
+    "confidence": "0.95",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0373",
+    "name": "battle_skill_lailuo_detective_trick_hp_8559_of_19512_01.png",
+    "image": "tests/fixtures/historical/global_cn/story_push/20261029-212614-702.png",
+    "sha256": "38b090aa03f52f423f576af25c3b524e449c55d05ead9e3eb084d274abaabc3f",
+    "description_zh": "战斗画面中显示兔女郎名侦探莱萝与“名侦探的妙招”，生命值为 8559/19512。",
+    "visible_facts": [
+      "左上显示“兔女郎名侦探莱萝”和“名侦探的妙招”。",
+      "画面中央显示一名红发兔耳角色，背景为黑色。",
+      "左下显示兔女郎名侦探莱萝的生命值 8559/19512。",
+      "左上方交叉剑图标旁显示 3/3。"
+    ],
+    "uncertain": [
+      "当前技能动作是否结束、战斗后续结果及所属具体关卡无法从单帧确认。"
+    ],
+    "confidence": "0.95",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0374",
+    "name": "story_dialog_shilipai_heishoudang_baohu_laoda_01.png",
+    "image": "tests/fixtures/historical/global_cn/story_push/20261029-212711-918.png",
+    "sha256": "1dbb42466b590ae3c35ebadaf0ce49bae6263c588f3d46478c5ab7934caa8b96",
+    "description_zh": "实力派黑手党在大厅背景中的对话画面。",
+    "visible_facts": [
+      "中央显示名为“实力派黑手党”的角色，旁边有涂鸦气泡。",
+      "对话显示“呃…… 保护……老大……”。",
+      "右上角显示“跳过”。"
+    ],
+    "uncertain": [
+      "所属活动、故事名称及对话前后情节无法仅凭此画面确认。"
+    ],
+    "confidence": "0.95",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0375",
+    "name": "story_skip_dialog_mafia_dialogue_visible_01.png",
+    "image": "tests/fixtures/historical/global_cn/story_push/20261029-212713-459.png",
+    "sha256": "a9c5e8afbf42265afb0826f45d747d0a0caa0bd9235f044067858601a3ff3bf2",
+    "description_zh": "实力派黑手党对话背景上显示跳过故事确认弹窗。",
+    "visible_facts": [
+      "中央文字为“确定要跳过故事吗？”，下方有“取消”和“确认”按钮。",
+      "背景显示实力派黑手党及对话“呃…… 保护……老大……”。"
+    ],
+    "uncertain": [
+      "具体故事名称及前后情节无法由此画面确认。",
+      "尚不能判断是否已执行跳过操作。"
+    ],
+    "confidence": "0.96",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0376",
+    "name": "battle_scene_lailuo_hp_13722_of_19512_counter_3_of_3_01.png",
+    "image": "tests/fixtures/historical/global_cn/story_push/20261029-212714-667.png",
+    "sha256": "992bf728b62f5e30cab146f54d0a5c35792ab4c045f2f486288c491a60b397a8",
+    "description_zh": "战斗画面中，兔女郎名侦探莱萝生命值为 13722/19512，左上显示 3/3。",
+    "visible_facts": [
+      "左下角显示兔女郎名侦探莱萝及生命值 13722/19512。",
+      "左上交叉武器图标旁显示 3/3。",
+      "画面左侧有两名角色，右侧有一名角色。"
+    ],
+    "uncertain": [
+      "无法仅凭画面确认所属活动、战斗结果及前后操作。",
+      "画面中其余角色身份未确认。"
+    ],
+    "confidence": "0.94",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0377",
+    "name": "battle_clear_detective_hp_13722_of_19512_counter_3_of_3_01.png",
+    "image": "tests/fixtures/historical/global_cn/story_push/20261029-212717-178.png",
+    "sha256": "7521be1ae5f6f6c3536463653ae1a59a7df20ae7145d490c4141e801705f7775",
+    "description_zh": "战斗画面中央显示通关字样，左下角角色名含“兔女郎名侦探”，生命值为 13722/19512。",
+    "visible_facts": [
+      "画面中央显示 CLEAR 字样及橙色图案。",
+      "左上角交叉剑图标旁显示 3/3。",
+      "左下角角色名称含“兔女郎名侦探”，生命值为 13722/19512。",
+      "画面左侧有两名角色，右侧有一名角色。"
+    ],
+    "uncertain": [
+      "角色名末字在莱梦与莱萝之间存在辨认分歧，暂不确定。",
+      "画面所属具体业务、关卡及 3/3 的含义无法仅凭本图确认。",
+      "除左下角显示名称的角色外，其余角色身份无法确认。"
+    ],
+    "confidence": "0.9",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0378",
+    "name": "story_chapter2_heishoudang_de_mimi_selected_currency_notice_01.png",
+    "image": "tests/fixtures/historical/global_cn/story_push/20261029-212720-853.png",
+    "sha256": "3aa7dcffe4c81a58e54a2a17869d25ab786d5f1a778a3bb3180f6042f73e5c66",
+    "description_zh": "观看故事页面第2章选中“黑手党的秘密”，上方显示光辉精髓20提示。",
+    "visible_facts": [
+      "右侧第2章列表中“黑手党的秘密”高亮。",
+      "右下角显示观看按钮及20/43。",
+      "画面上方显示“货币 光辉精髓”及20。",
+      "左下方故事奖励图标下显示2。",
+      "列表中“追踪恐怖袭击犯”旁显示锁图标。"
+    ],
+    "uncertain": [
+      "20/43所对应资源的具体含义及提示出现的原因无法由此画面确认。",
+      "服务器、语言配置和采集时间未知。"
+    ],
+    "confidence": "0.95",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0379",
+    "name": "unknown_screen_black_background_scroll_clock_icon_01.png",
+    "image": "tests/fixtures/historical/global_cn/story_push/20261029-story-history-asset.png",
+    "sha256": "81d8dd9019aec3dc36d4022ed89b139cb4c1ef083dcfc77a0b3e3e4126bae980",
+    "description_zh": "黑色画面右上方可见一个卷轴与时钟形状的小图标。",
+    "visible_facts": [
+      "画面背景呈黑色。",
+      "右上方有浅紫灰色的卷轴与时钟形状图标。",
+      "画面未见文字或其他明显界面内容。"
+    ],
+    "uncertain": [
+      "图标具体含义及其是否可操作无法确认。",
+      "所属业务、画面状态及前后过程无法确认。"
+    ],
+    "confidence": "0.94",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0380",
+    "name": "unknown_scene_red_curtain_center_slit_01.png",
+    "image": "tests/fixtures/historical/global_cn/story_push/20261029-story-intro-before.png",
+    "sha256": "d44d30de80a9edda354fb3a37225e8699a29477c0ec4f2fa35c3663fc079e63c",
+    "description_zh": "深色背景中央有带金色装饰的红色幕布，幕布中间有一道窄缝。",
+    "visible_facts": [
+      "画面中央为带金色装饰的红色幕布，中间有一道深色窄缝。",
+      "背景为深蓝至黑色，右上方可见两个灰色图标及竖线。"
+    ],
+    "uncertain": [
+      "所属业务及页面未知。",
+      "幕布前后的画面变化与右上图标的具体作用无法从单帧确认。"
+    ],
+    "confidence": "0.9",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0381",
+    "name": "unknown_scene_red_gold_frame_magnifying_glass_skip_prompt_01.png",
+    "image": "tests/fixtures/historical/global_cn/story_push/20261029-story-intro-skip.png",
+    "sha256": "a1272e74832bf8faeb792f283b1e6c6699526d2e563255199059a6bd3ac737e2",
+    "description_zh": "深色背景中显示红金装饰框和放大镜图案，画面提示再次点击即可跳过。",
+    "visible_facts": [
+      "中央是红金装饰框，框内有放大镜图案。",
+      "右上角显示“跳过”。",
+      "下方显示“再次点击画面即可跳过。”"
+    ],
+    "uncertain": [
+      "所属业务、页面及前后画面状态无法确定。",
+      "装饰图案的具体用途无法确认。"
+    ],
+    "confidence": "0.9",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0382",
+    "name": "title_card_episode_06_hidden_history_01.png",
+    "image": "tests/fixtures/historical/global_cn/story_push/20261029-story-title-asset.png",
+    "sha256": "31c37f03592867de3e355d63a730341705b17afb80a361389b0b8ee6eebed8e1",
+    "description_zh": "深色背景中央显示第6集“被掩盖的历史”标题。",
+    "visible_facts": [
+      "中央红金装饰框中显示“第6集”。",
+      "标题显示“被掩盖的历史”。",
+      "背景大部分为黑色。"
+    ],
+    "uncertain": [
+      "所属活动或业务未显示。",
+      "画面前后的状态无法由单帧确认。"
+    ],
+    "confidence": "0.98",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0383",
+    "name": "battle_boss_auto_off_turn_ready_01.png",
+    "image": "tests/fixtures/historical/global_cn/story_push/20261101-000305-158.png",
+    "sha256": "2bb9f58ee09451204e542d22d1d2fc87992aa83d486708cd591678f8c2439c41",
+    "description_zh": "首领战回合操作界面：顶部中央首领状态栏显示“兔女郎女仆赛西莉亚”Lv.60 及满格绿色血条，战场右侧站立一名持大剑的敌方角色；右上角 2 倍速（x2）按钮亮起、自动战斗（A）按钮呈灰色未开启状态；左下角显示当前行动角色“兔女郎黑手党优芬妮”（生命值 26824/26824）且立绘左下角边缘有纯黑矩形遮挡；右下角一技能亮起金色光效，二、三技能带有锁定图标。",
+    "visible_facts": [
+      "顶部中央首领状态栏显示“兔女郎女仆赛西莉亚”、Lv.60、满格绿色生命条及首领头像，血条下方排列多个图标；战场右侧可见一名持大剑的敌方角色。",
+      "战场左侧可见四名 Lv.60 我方角色及各自头顶的绿色生命条，画面最左侧边缘有纵向行动条与角色头像。",
+      "左上方显示 0 与 1/1 计数；右上角功能栏中 2 倍速（x2）图标亮起，自动战斗（A）按钮呈灰色未开启状态，旁侧可见帮助（?）、聊天与暂停图标。",
+      "左下角显示“兔女郎黑手党优芬妮”立绘与名称，生命值为 26824/26824 且绿色血条满格，立绘左下角边缘存在纯黑矩形遮挡。",
+      "右下方显示三个技能图标，最左侧一技能外围有金色光效，右侧二、三技能右下角均带有锁定图标。"
+    ],
+    "uncertain": [
+      "战斗所属具体活动、关卡与难度未能仅凭单帧画面确认。",
+      "左下角立绘边缘纯黑矩形遮挡的成因未能从单帧确认。",
+      "二、三技能锁定图标对应的具体限制条件及一技能金色光效的触发原因未能仅凭单帧确认。"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0384",
+    "name": "story_view_chapter4_new_partner_selected_01.png",
+    "image": "tests/fixtures/historical/global_cn/story_push/20261101-010130-746.png",
+    "sha256": "d2ee0e1914b629236dcc7f163ba5ecef072031544da684f2a874d13e5613f2fd",
+    "description_zh": "观看故事页面的第4章列表中，“新搭档”高亮，右下显示观看按钮。",
+    "visible_facts": [
+      "左上角显示“观看故事”，右侧显示“第4章”。",
+      "右侧列表中的“新搭档”以蓝色高亮，右下角显示“观看”按钮。",
+      "列表中“那天的真相”“留存下来的人们”“狡兔窟♥爆炸危机”“和解的兔子”及“新搭档”旁均有绿色勾号。",
+      "下方故事奖励图标上显示绿色勾号。"
+    ],
+    "uncertain": [
+      "仅凭此画面无法确认绿色勾号所表示的具体条件，无法确认故事奖励的具体名称。",
+      "服务器、采集时间和测试用途无法由画面确认。"
+    ],
+    "confidence": "0.96",
+    "review_status": "reviewed",
+    "source_aliases": [
+      "test/screenshots/story_end_20261101/010130-746.png"
+    ]
+  },
+  {
+    "id": "fixture_0385",
+    "name": "e7wc_support_tasks_daily_arena_10of10_claim_visible_01.png",
+    "image": "tests/fixtures/historical/global_cn/support_reward/support-reward-available.png",
+    "sha256": "1e4385dcffc8c196e983e70f77d3f5ee82bd13e630d533755083b9527e080424",
+    "description_zh": "E7WC应援任务中，每日畅玩竞技场显示10/10及领取按钮。",
+    "visible_facts": [
+      "页面标题为“E7WC应援任务”。",
+      "每日畅玩竞技场显示10/10，奖励图标下显示500，旁边有领取按钮。",
+      "每周应援券持有天数分别显示0/1和0/3，旁边均显示立即前往。"
+    ],
+    "uncertain": [
+      "未确认奖励图标对应的物品名称。",
+      "无法从单帧确认奖励是否已领取或前后操作。"
+    ],
+    "confidence": "0.96",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0386",
+    "name": "lobby_main_red_ring_background_activity_indicator_01.png",
+    "image": "tests/fixtures/historical/global_cn/support_reward/support-reward-home-after.png",
+    "sha256": "31488c7aacec21bbb380fac86c34b99ab89a75579ff8d5e4f7d462686a12c9aa",
+    "description_zh": "主界面中央显示红色环形天体背景，左侧活动入口带橙点。",
+    "visible_facts": [
+      "中央为红色环形天体背景",
+      "左侧可见圣域、光辉里程碑、秘密商店和活动入口，活动入口旁有橙点",
+      "右侧可见支线故事、战斗、竞技场、召唤和商店入口",
+      "召唤入口上方显示免费1次",
+      "右下可见德朗商店入口"
+    ],
+    "uncertain": [
+      "橙点的具体含义及活动内容无法从画面确认",
+      "服务器、采集时间及背景名称无法从画面确认"
+    ],
+    "confidence": "0.94",
+    "review_status": "reviewed",
+    "review_note": "红色环形背景和活动入口橙点均与原稿一致，右下蓝发角色横幅虽能区分两图，但不影响主界面识别。"
+  },
+  {
+    "id": "fixture_0387",
+    "name": "lobby_main_activity_shop_badges_free_summon_01.png",
+    "image": "tests/fixtures/historical/global_cn/support_reward/support-reward-home.png",
+    "sha256": "2cdd814c8c65c82f72bab72e2a93030bdd87a59220f87a4c7f289cd314053dde",
+    "description_zh": "红色发光环形背景的主界面，活动与商店入口带橙点，召唤入口显示免费1次。",
+    "visible_facts": [
+      "中央为红色发光环形背景。",
+      "左侧可见圣域、光辉里程碑、秘密商店、活动入口；活动入口旁有橙点。",
+      "右侧可见支线故事、战斗、竞技场、召唤、商店入口；召唤入口上方显示免费1次，商店旁有橙点。",
+      "右下可见德朗商店入口。"
+    ],
+    "uncertain": [
+      "服务器及语言分区未由该画面确认。",
+      "橙点对应的具体未处理内容无法从画面确认。"
+    ],
+    "confidence": "0.9",
+    "review_status": "reviewed",
+    "review_note": "活动与商店入口均有橙点，召唤入口显示“免费1次！”，与原稿一致，右下蓝色赛事横幅无需写入文件名。"
+  },
+  {
+    "id": "fixture_0388",
+    "name": "e7wc_support_missions_daily_arena_0_of_10_weekly_ticket_0_of_1_0_of_3_01.png",
+    "image": "tests/fixtures/historical/global_cn/support_reward/support-reward-incomplete.png",
+    "sha256": "0226193c56a57e17a38bdebea22c5c870e29a8cc3c98a2ceb07a2f52b638cb00",
+    "description_zh": "E7WC应援任务页显示每日畅玩竞技场0/10、每周应援券持有天数0/1和0/3。",
+    "visible_facts": [
+      "活动页选中应援任务，标题为E7WC应援任务。",
+      "每日畅玩竞技场进度为0/10，奖励图标标注500，右侧显示立即前往。",
+      "两项每周应援券持有天数分别为0/1和0/3，右侧均显示立即前往。",
+      "三项可见奖励图标右上角均有锁形标记，第三项奖励图标标注10。",
+      "页面右上角显示剩余41天13小时56分。"
+    ],
+    "uncertain": [
+      "奖励图标对应的物品名称无法从画面确认。",
+      "单帧无法确认此前操作和后续结果。"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0389",
+    "name": "event_reward_popup_blue_emblem_500_01.png",
+    "image": "tests/fixtures/historical/global_cn/support_reward/support-reward-popup.png",
+    "sha256": "a1ca493797c069a8e6c9cc0913fc10bbb0032a75e9f3438595866ad3c6a26df0",
+    "description_zh": "活动页面上的获得奖励弹窗，中央蓝色徽记图标下方显示 500。",
+    "visible_facts": [
+      "弹窗标题为“获得奖励”，说明为“已获得奖励。”",
+      "中央蓝色徽记图标下方显示数字 500。",
+      "底部显示“点击关闭”。",
+      "背景左上显示“活动”，底部可见每周应援券持有天数 0/5。"
+    ],
+    "uncertain": [
+      "蓝色徽记所代表的物品名称及奖励取得的具体条件无法从画面确定。",
+      "服务器、语言对应的服务器及采集时间无法从画面确定。"
+    ],
+    "confidence": "0.94",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0390",
+    "name": "e7wc_support_tasks_arena_10_of_10_checked_weekly_0_of_3_0_of_5_01.png",
+    "image": "tests/fixtures/historical/global_cn/support_reward/support-reward-received.png",
+    "sha256": "8a5f706b707950b3581b7fc1e14e869b308aa57ef6b5bc50abc63cd26bc2f505",
+    "description_zh": "应援任务页显示每日畅玩竞技场 10/10 并带勾号，每周应援券持有天数分别为 0/3 和 0/5。",
+    "visible_facts": [
+      "页面标题为“E7WC应援任务”。",
+      "每日畅玩竞技场显示 10/10，右侧按钮区域显示勾号，奖励图标旁标有 500。",
+      "每周应援券持有天数分别显示 0/3、0/5，各有“立即前往”按钮。",
+      "两项每周任务的奖励图标旁分别显示 10 和 2，图标上方可见锁形标记。"
+    ],
+    "uncertain": [
+      "无法仅凭此图确认奖励物品名称、此前操作或后续变化。",
+      "无法确认服务器和采集时间。"
+    ],
+    "confidence": "0.98",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0391",
+    "name": "e7wc_support_tasks_weekly_ticket_days_zero_01.png",
+    "image": "tests/fixtures/historical/global_cn/support_reward/support-reward-weekly.png",
+    "sha256": "d90a751b4ad8e679a676e912b073b4ce721eca3babaf66f4a811b69e68862ae2",
+    "description_zh": "应援任务页面显示三项每周应援券持有天数均为零，各行有立即前往按钮。",
+    "visible_facts": [
+      "页面标题为 E7WC应援任务，左侧选中应援任务。",
+      "三项每周应援券持有天数分别为 0/1、0/3、0/5。",
+      "三行奖励图标旁均有锁形标记，右侧均显示立即前往。",
+      "第二项奖励图标显示 10，第三项奖励图标显示 2。"
+    ],
+    "uncertain": [
+      "奖励物品的具体名称与立即前往按钮点击后的页面无法由此画面确认。",
+      "服务器、采集时间与画面前后操作未知。"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0392",
+    "name": "battle_bandit_leader_lv99_four_heroes_01.png",
+    "image": "tests/fixtures/historical/global_cn/urgent_tasks/legacy-urgent-tasks-battle-auto-on.png",
+    "sha256": "9a876c1ff0268007b16f6ed0ea09c2e3691f1e7d8faf7ac8d275ef6ccf9e1fe3",
+    "description_zh": "战斗画面中，四名角色面对等级 99 的盗贼团首领。",
+    "visible_facts": [
+      "上方显示“盗贼团首领”、Lv.99 及绿色生命条。",
+      "左侧有四名等级 60 的角色，右侧有一名持刀敌人。",
+      "左上角显示 1/1，右下角显示四个角色头像。"
+    ],
+    "uncertain": [
+      "战斗所属玩法与关卡未知。",
+      "单帧无法确认战斗结果、先前行动及状态图标含义。"
+    ],
+    "confidence": "0.94",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0393",
+    "name": "battle_clear_four_characters_01.png",
+    "image": "tests/fixtures/historical/global_cn/urgent_tasks/legacy-urgent-tasks-battle-clear.png",
+    "sha256": "97f1d326fe3f45a675fc0fe7fc85b36b726571b47231ae5ac7caaf8108673897",
+    "description_zh": "战斗场景中央显示通关字样，左侧有四名角色。",
+    "visible_facts": [
+      "中央显示 CLEAR 字样和金色图案。",
+      "左侧可见四名角色。",
+      "左上角交叉武器图标旁显示 1/1，另一图标旁显示 2。"
+    ],
+    "uncertain": [
+      "具体关卡、服务器及角色身份无法从画面确认。",
+      "两个数字的具体含义无法确认。"
+    ],
+    "confidence": "0.9",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0394",
+    "name": "battle_scene_leave_lobby_retry_30_of_330_01.png",
+    "image": "tests/fixtures/historical/global_cn/urgent_tasks/legacy-urgent-tasks-battle-leave.png",
+    "sha256": "5076fd72f136b93ad62fc1d4a2004ae59aa838a5fbf3f85b6e66e16d3f0bab91",
+    "description_zh": "战斗场景中四名角色站在左侧，底部显示离开、大厅和重新进行按钮，重新进行旁显示 30/330。",
+    "visible_facts": [
+      "街道场景左侧可见四名角色，画面中未见敌人。",
+      "左上显示宝箱图标旁数字 2，交叉剑图标旁显示 1/1。",
+      "底部显示离开、大厅和重新进行按钮，重新进行左侧显示 30/330。"
+    ],
+    "uncertain": [
+      "当前场景所属业务及角色身份。",
+      "30/330 的资源种类、实际消耗及此前战斗结果。",
+      "各按钮后续操作的结果。"
+    ],
+    "confidence": "0.91",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0395",
+    "name": "battle_nuotuosi_scout_mayiti_soul_insufficient_01.png",
+    "image": "tests/fixtures/historical/global_cn/urgent_tasks/legacy-urgent-tasks-battle-manual-target.png",
+    "sha256": "9ebf7790375c93f9c863a6bba81723d095199d19dc2aa0c169c5d84da76f43f0",
+    "description_zh": "战斗画面中诺托斯面对侦察兵玛伊堤，灵魂不足 40 点。",
+    "visible_facts": [
+      "左下角色名为诺托斯，生命值为 25159/34178。",
+      "上方显示侦察兵玛伊堤，等级 80；左上显示 1/2。",
+      "右下显示灵魂不足 40 点，画面右侧有多名敌人。"
+    ],
+    "uncertain": [
+      "所属业务及战斗前后状态无法从画面确认。",
+      "左上 1/2 的具体含义无法仅凭此图确认。"
+    ],
+    "confidence": "high",
+    "review_status": "needs_revision",
+    "review_note": "顶部血条上方写的是“侦察兵玛伊提”，草稿两处“侦察兵玛伊堤”均将“提”抄成了“堤”。"
+  },
+  {
+    "id": "fixture_0396",
+    "name": "battle_result_rewards_confirm_only_01.png",
+    "image": "tests/fixtures/historical/global_cn/urgent_tasks/legacy-urgent-tasks-battle-result.png",
+    "sha256": "45d8bb5b362d82ee25bfa63127728a33c963c15c414157f5a7d1db3fa4671f7a",
+    "description_zh": "战斗结算页面，左侧展示 MVP 角色血剑卡琳及四名满级参战角色，右侧展示“获得的道具”与“整理”按钮，右下角仅有“战斗结果”和“确认”按钮（无“再次战斗”按钮）。",
+    "visible_facts": [
+      "画面中央展示角色血剑卡琳，左上方显示“MVP”与“血剑卡琳”。",
+      "右侧顶部显示背包图标“+3”、“获得的道具”与“整理”按钮，下方列出三项奖励图标及数量 250、27,000、68。",
+      "右下角仅显示“战斗结果”与“确认”两个按钮，无“再次战斗”按钮或宠物重复战斗面板。",
+      "左下角显示“距获得雌蕊圣叶还剩”，进度为 62.2%，下方显示 3066；底部依次列出灵眼的瑟琳、灰光森林的伊赛丽亚、血剑卡琳（带“MVP”标记）、智武四名 Lv.Max /60 角色。",
+      "顶部中央显示两个“+10%”增益图标（分别为 exp+ 与金币图标）。"
+    ],
+    "uncertain": [
+      "三项奖励图标对应的完整道具名称及本次战斗所属的具体关卡无法仅凭单帧画面确认。",
+      "左上角玩家昵称大部分区域被黑色遮挡，无法辨认完整名称。"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0397",
+    "name": "emergency_mission_battle_preparation_no_task_3_of_5_01.png",
+    "image": "tests/fixtures/historical/global_cn/urgent_tasks/legacy-urgent-tasks-normal-prepare-large.png",
+    "sha256": "a7d9caac0e52ce5d233aa30169c379dd5e8d7a94b7af6c3fffbd70624e919f00",
+    "description_zh": "紧急任务一般的准备战斗页面，显示没有可执行的任务，次数提示为 3/5。",
+    "visible_facts": [
+      "右侧显示“紧急任务一般”和“没有可执行的任务”。",
+      "画面有四名角色，均显示等级 60；登场敌人图标显示等级 66。",
+      "提示显示“3/5 一天可完成5次。”",
+      "战斗开始按钮可见，按钮左侧显示 15/305。"
+    ],
+    "uncertain": [
+      "3/5 的具体计数含义、任务不可执行的原因及按钮能否实际使用无法仅凭此图确认。",
+      "角色、敌人及奖励图标的具体名称未确认。"
+    ],
+    "confidence": "0.94",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0398",
+    "name": "emergency_mission_prepare_battle_no_tasks_daily_5_of_5_01.png",
+    "image": "tests/fixtures/historical/global_cn/urgent_tasks/legacy-urgent-tasks-normal-prepare.png",
+    "sha256": "a9e022e739bc46d8351a33ef9b8829c62d82bd8c78a396be6f18657d1bec8c6a",
+    "description_zh": "紧急任务一般的准备战斗页面，显示没有可执行的任务及每日次数提示 5/5。",
+    "visible_facts": [
+      "右侧标题显示“紧急任务”及“紧急任务一般”，并显示“没有可执行的任务”。",
+      "底部提示显示“5/5”及“一天可完成5次。”。",
+      "画面显示四名角色、战斗开始按钮及其旁边的 15/6。"
+    ],
+    "uncertain": [
+      "5/5 的具体计数规则、当前能否开始战斗及 15/6 的含义无法仅凭该画面确认。",
+      "服务器、采集时间与前后操作未知。"
+    ],
+    "confidence": "0.95",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0399",
+    "name": "urgent_mission_advanced_prepare_quick_battle_daily_3of5_01.png",
+    "image": "tests/fixtures/historical/global_cn/urgent_tasks/legacy-urgent-tasks-prepare-times-hint.png",
+    "sha256": "49d833a485f56f1f596a0d6a3aef5919f0ac2bfd83f78c9fa4c6bb77719af50e",
+    "description_zh": "紧急任务上级的准备战斗页面，显示快速战斗及每日次数提示 3/5。",
+    "visible_facts": [
+      "右侧显示“紧急任务上级”和可获得的奖励图标。",
+      "快速战斗区域显示本日快速战斗剩余次数 9。",
+      "提示框显示“3/5”和“一天可完成5次。”",
+      "快速战斗按钮旁显示 30/475；画面显示四名角色。"
+    ],
+    "uncertain": [
+      "截图未证明任务是否已执行或奖励是否已获得。",
+      "3/5 与快速战斗剩余次数之间的具体关系无法由单帧确定。"
+    ],
+    "confidence": "0.96",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0400",
+    "name": "urgent_mission_catalyst_search_advanced_battle_ready_5_of_5_01.png",
+    "image": "tests/fixtures/historical/global_cn/urgent_tasks/legacy-urgent-tasks-superior-detail.png",
+    "sha256": "7e63d4046190b784acc0b5233c3729a7e7f279a6062f635ee7fdb552d3b08c21",
+    "description_zh": "紧急任务的搜索催化剂页面，选中上级难度，战斗准备显示 5/5。",
+    "visible_facts": [
+      "页面标题为紧急任务，副标题为搜索催化剂。",
+      "一般难度和上级难度均显示可进行，上级难度有高亮边框。",
+      "右下方战斗准备按钮显示 5/5，页面显示剩余 6 天。",
+      "左侧兑换按钮旁显示 100，顶部对应图标旁显示 0。"
+    ],
+    "uncertain": [
+      "5/5 的具体计数含义、任务是否实际能够进入以及此前操作未知。",
+      "兑换按钮的实际可用性和兑换结果未知。",
+      "服务器、采集时间与图片来源未知。"
+    ],
+    "confidence": "0.98",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0401",
+    "name": "urgent_mission_battle_preparation_upper_daily_4_of_5_01.png",
+    "image": "tests/fixtures/historical/global_cn/urgent_tasks/legacy-urgent-tasks-superior-fast-off.png",
+    "sha256": "c18e41086cd9408f1aefc38d93fba1f820260a37ab03436fa1810d353e7873c0",
+    "description_zh": "紧急任务上级的准备战斗页面，提示一天可完成5次并显示4/5。",
+    "visible_facts": [
+      "页面标题为准备战斗，右侧显示紧急任务上级和无记录。",
+      "右侧提示没有可执行的任务，登场的敌人显示99级。",
+      "提示框覆盖奖励区域下部、位于战斗开始按钮上方，显示4/5及一天可完成5次。",
+      "队伍中显示四名60级角色，队伍战斗力为723,389。",
+      "神兽和宠物位置显示添加图标，辅助英雄无法参与。",
+      "战斗开始按钮旁显示30/331。"
+    ],
+    "uncertain": [
+      "4/5的具体计数含义及当前是否可以开始战斗。",
+      "敌人身份和奖励图标的具体名称。"
+    ],
+    "confidence": "0.96",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0402",
+    "name": "urgent_mission_battle_preparation_upper_quick_battle_3_of_5_01.png",
+    "image": "tests/fixtures/historical/global_cn/urgent_tasks/legacy-urgent-tasks-superior-fast-on.png",
+    "sha256": "a4c54c3464fe8e8aa0a800ebc7aaf10de5d0a7ac659578e63b37f94901b499a0",
+    "description_zh": "紧急任务上级的准备战斗页面，快速战斗提示显示3/5及一天可完成5次。",
+    "visible_facts": [
+      "页面标题为准备战斗，右侧显示紧急任务上级。",
+      "活动1队显示四名60级角色，队伍战斗力为723389。",
+      "神兽和宠物栏显示加号，页面提示辅助英雄无法参与。",
+      "快速战斗区域显示本日快速战斗剩余次数10，提示框显示3/5及一天可完成5次。",
+      "快速战斗按钮旁显示90/305。",
+      "顶部显示500、305/360、108482849和1299等资源数字。"
+    ],
+    "uncertain": [
+      "提示框3/5的具体计数含义及其与快速战斗剩余次数的关系。",
+      "按钮是否可实际操作以及操作后的结果。",
+      "左下方被黑色区域遮挡的内容。"
+    ],
+    "confidence": "0.94",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0403",
+    "name": "urgent_mission_battle_prepare_daily_5_of_5_01.png",
+    "image": "tests/fixtures/historical/global_cn/urgent_tasks/legacy-urgent-tasks-superior-prepare.png",
+    "sha256": "f08714a8b4873fae1c06e286d238e9c5e6a9238df3d470109b665b7090ab4c12",
+    "description_zh": "紧急任务上级的准备战斗页面，显示每日次数为 5/5。",
+    "visible_facts": [
+      "页面标题为准备战斗",
+      "右侧显示紧急任务上级及没有可执行的任务",
+      "画面中有四名角色和一名敌人头像",
+      "右下提示 5/5，一天可完成 5 次",
+      "战斗开始按钮旁显示 30/6"
+    ],
+    "uncertain": [
+      "5/5 的具体计数含义无法仅凭画面确定",
+      "30/6 数值的具体含义无法仅凭画面确定"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0404",
+    "name": "game_lobby_red_ring_dark_sphere_01.png",
+    "image": "tests/fixtures/historical/input/episode/MuMu-20261019-201915-057.png",
+    "sha256": "85ce1cd253defaa16fd82283f8f6231acbb5acbbe535d167a0c83f91d97a8d45",
+    "description_zh": "游戏主界面，中央显示红色光环包围的深色球体，左右两侧排列功能入口。",
+    "visible_facts": [
+      "左侧显示圣域、光辉里程碑、秘密商店、活动。",
+      "右侧显示 Episode、支线故事、战斗、竞技场、召唤、商店。",
+      "右下角显示 E7WC 26 图示。"
+    ],
+    "uncertain": [
+      "中央球体的具体名称和背景所属活动无法仅凭画面确认。"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0405",
+    "name": "story_episode6_ch1_stage3_select_battle_ready_01.png",
+    "image": "tests/fixtures/historical/input/episode/MuMu-20261019-201919-177.png",
+    "sha256": "ce9532e5eb072078a1e4e7fa83dccb559a95d3a54f2bd331d6cade2dc7569550",
+    "description_zh": "Episode 6 第1章「夜之福音书与黑暗圣杯」的关卡选择页面，左侧第3关「悖逆者」处于青色光圈高亮状态，右侧展示对应故事、可获得的奖励、登场的敌人及「准备战斗」按钮。",
+    "visible_facts": [
+      "顶部左侧显示返回箭头、「Episode 6」标题与问号图标，顶部右侧显示资源数值（360/360、221,421,200、102）及多个顶部功能图标。",
+      "左侧上方显示完整章节名称「第1章 夜之福音书与黑暗圣杯 >」。",
+      "左侧关卡列表可见第2至第6关：第2关图标右下角带绿色对勾标记且名称顶部被截断；第3关「悖逆者」处于青色光圈高亮状态；第4关「奇迹降临之地」、第5关「奇迹降临之法」、第6关「奇迹向往之路」图标右下角均带锁图标。",
+      "左下角显示星级进度「3/15」及6、12、15三个档位奖励图标（图标上分别可见88、1、50），画面最左下角存在黑色矩形遮挡。",
+      "右侧「故事」区域显示文本：凯隆问道……「你准备好献出你的血肉之躯了吗？」。",
+      "右侧「可获得的奖励」区域显示4个完整奖励图标（前两项下方分别标注10与5、右上角带1标记）及最右侧被边缘截断的第5个奖励图标。",
+      "右侧「登场的敌人」区域显示3个敌人头像图标，等级均标注为78。",
+      "右下角显示绿色「准备战斗」按钮，其左侧有两个图标按钮（灰色天平图标与亮蓝色结构图标）。"
+    ],
+    "uncertain": [
+      "第2关名称因上方边缘截断无法完整辨认。",
+      "右侧「可获得的奖励」第5个奖励图标被右边缘截断，具体内容不可见。",
+      "左下角黑色矩形遮挡区域下的画面内容不可见。",
+      "各奖励图标与3名78级敌人的具体道具/角色名称无法仅凭单帧确认。"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed",
+    "source_aliases": [
+      "test/screenshots/episode_20261019/201919-177.png"
+    ]
+  },
+  {
+    "id": "fixture_0406",
+    "name": "battle_support_hero_selection_first_highlighted_01.png",
+    "image": "tests/fixtures/historical/input/episode/MuMu-20261019-201922-561.png",
+    "sha256": "f5426b155905f0d50fa060d68b85d86c807c5a46ce50cda3d92881de4ff3a73b",
+    "description_zh": "准备战斗页面显示辅助英雄列表，第一项以黄色边框突出，右侧显示伦克雷布圣所关卡信息和选择队伍按钮。",
+    "visible_facts": [
+      "页面标题为准备战斗，中央标题为选择辅助英雄",
+      "辅助英雄队长标签处于高亮状态，列表第一项带黄色边框",
+      "右侧显示伦克雷布圣所、悖逆者及敌人和可获得的奖励",
+      "右下角显示选择队伍按钮"
+    ],
+    "uncertain": [
+      "黄色边框的具体交互含义无法仅凭画面确认"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0407",
+    "name": "battle_preparation_sanctuary_rebel_01.png",
+    "image": "tests/fixtures/historical/input/episode/MuMu-20261019-201925-028.png",
+    "sha256": "b7bb3ffc73a9a1d090c983d9f1e3099aed1229823a89ed9d706baad767f1b24b",
+    "description_zh": "准备战斗页面显示伦克雷布圣所的悖逆者关卡，左侧是四名角色的队伍，右侧列出通关条件、敌人与可获得的奖励，底部显示进行任务按钮。",
+    "visible_facts": [
+      "页面标题为准备战斗，左侧选中 Episode1 队",
+      "中央显示四名等级 60 的角色，队伍战斗力为 461,624",
+      "右侧显示伦克雷布圣所、悖逆者和无记录",
+      "通关条件包括闯关成功、3 名以上英雄存活、未使用攻略英雄继续战斗",
+      "登场的敌人有三个，等级均为 78",
+      "底部进行任务按钮旁显示 20/360，右侧 AUTO 开关呈绿色"
+    ],
+    "uncertain": [
+      "无法仅凭画面确认关卡所属具体玩法、图标含义或圣所的官方英文名称"
+    ],
+    "confidence": "high",
+    "review_status": "needs_revision",
+    "review_note": "草稿「未使用攻略英雄继续战斗」漏了顿号，图中第三条条件为「未使用攻略英雄、继续战斗」，四名角色均为60级，队伍战斗力461,624也与草稿一致。",
+    "source_aliases": [
+      "test/screenshots/episode_20261019/201925-028.png"
+    ]
+  },
+  {
+    "id": "fixture_0408",
+    "name": "unknown_screen_dark_background_top_right_icons_01.png",
+    "image": "tests/fixtures/historical/input/episode/MuMu-20261019-201930-080.png",
+    "sha256": "25984c8d91bb87e75d7560f40078f1b86e2c445c2b63bc7c53c7406e3ea2b496",
+    "description_zh": "画面以深蓝至黑色背景为主，右上方可见两个灰色图标和一条竖线。",
+    "visible_facts": [
+      "背景左上部呈深蓝色，向右下方渐变为黑色",
+      "右上方有一个圆形箭头包围三角形的图标",
+      "其右侧有一个带小时钟的图标及一条竖线",
+      "画面中未见可辨认文字"
+    ],
+    "uncertain": [
+      "无法确定所属业务和页面",
+      "无法确定图标的具体功能及画面所处状态"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0409",
+    "name": "story_cutscene_black_screen_no_skip_01.png",
+    "image": "tests/fixtures/historical/input/episode/MuMu-20261019-201935-800.png",
+    "sha256": "8e2cd9db327459686bca890c4b08b1a1b819a492dd064f43cde0ab84cf746a99",
+    "description_zh": "剧情过场黑屏画面，中央仅显示白色文字“凯隆，凯隆，凯隆～！”，无角色立绘与底部对话框；右上角可见循环播放样式图标、带时钟角标的卷轴样式图标及一条灰色竖线分隔符，分隔符右侧为空白，未见跳过按钮。",
+    "visible_facts": [
+      "整个画面为纯黑色背景，未显示场景背景图、角色立绘或底部对话框",
+      "画面正中央显示白色文字“凯隆，凯隆，凯隆～！”",
+      "右上角从左到右依次可见一个圆形循环箭头内含播放三角形的灰色图标、一个带时钟角标的卷轴样式灰色图标，以及一条灰色竖线分隔符",
+      "灰色竖线分隔符右侧为纯黑空白区域，未显示跳过按钮或其他文字"
+    ],
+    "uncertain": [
+      "仅凭当前黑屏画面无法确认所属的具体剧情章节、关卡或活动来源",
+      "右上角竖线分隔符右侧未显示跳过按钮的具体原因（如不可跳过、尚未出现或处于隐藏状态）无法仅凭单帧确认",
+      "右上角两个灰色图标当前的交互状态或开启状态无法仅凭静态画面完全确认"
+    ],
+    "confidence": "medium",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0410",
+    "name": "story_dialogue_liana_good_morning_01.png",
+    "image": "tests/fixtures/historical/input/episode/MuMu-20261019-201941-878.png",
+    "sha256": "17bc40a54ec69818c769ed880842592ab7c807f428d9a36b28c428342533ffab",
+    "description_zh": "剧情对话画面，两名金发角色出现在画面中央；说话者标签显示“里安娜”，台词为“天亮了！快起床～！睡得好吗～？”",
+    "visible_facts": [
+      "左侧角色佩戴粉色蝴蝶饰品，右侧角色佩戴蓝色蝴蝶饰品",
+      "右上角显示“跳过”，底部显示对话文字"
+    ],
+    "uncertain": [
+      "无法仅凭画面确定两名角色各自的身份，也无法确定说话者标签对应哪位角色及剧情所属章节"
+    ],
+    "confidence": "高",
+    "review_status": "reviewed",
+    "source_aliases": [
+      "test/screenshots/episode_20261019/201941-878.png"
+    ]
+  },
+  {
+    "id": "fixture_0411",
+    "name": "story_dialogue_skip_confirmation_01.png",
+    "image": "tests/fixtures/historical/input/episode/MuMu-20261019-201943-776.png",
+    "sha256": "f10ceaacadf5b9697c833f8898a5ce50baf46db6ade3bd4cca48478043dac273",
+    "description_zh": "故事画面中央显示跳过故事的确认提示，包含取消和确认按钮。",
+    "visible_facts": [
+      "中央提示‘确定要跳过故事吗？’",
+      "提示下方有‘取消’和‘确认’按钮",
+      "背景可见人物立绘及文字‘路西艾拉’、‘天亮’",
+      "右上角可见‘跳过’"
+    ],
+    "uncertain": [
+      "仅凭画面无法确定故事所属章节及触发提示前的操作"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed",
+    "source_aliases": [
+      "test/screenshots/episode_20261019/201943-776.png"
+    ]
+  },
+  {
+    "id": "fixture_0412",
+    "name": "battle_encounter_enemy_banner_01.png",
+    "image": "tests/fixtures/historical/input/episode/MuMu-20261019-201947-654.png",
+    "sha256": "b5781f369ba2510f2c10ef69830721a2f98956a90f34913796231576cc732efc",
+    "description_zh": "雪地战斗画面中央显示敌人遭遇提示，左侧有四名角色，右侧有敌方角色。",
+    "visible_facts": [
+      "中央显示 BATTLE 和 ENEMY ENCOUNTER 字样及红色圆环特效",
+      "左上角显示 1/3",
+      "左侧四名角色上方可见红色感叹号",
+      "右侧敌方区域可见两个显示 78 的标记及绿色条形指示",
+      "右下角显示四个角色头像"
+    ],
+    "uncertain": [
+      "具体关卡与敌人身份无法仅凭画面确定"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0413",
+    "name": "battle_scene_equipment_enhancement_powder_banner_01.png",
+    "image": "tests/fixtures/historical/input/episode/MuMu-20261019-202147-227.png",
+    "sha256": "7fd99faeb3bdfedac26db6c1f0378815249d2148116ae1bd00c86705df0a350f",
+    "description_zh": "雪地战斗画面中，顶部显示装备强化粉末及数量 6。",
+    "visible_facts": [
+      "雪地场景左侧有两名角色，右侧有两名持武器的蒙面人物。",
+      "顶部显示强化石、装备强化粉末及数字 6。",
+      "右上角显示跳过。"
+    ],
+    "uncertain": [
+      "无法仅凭画面确定物品是否已获得或战斗所处阶段。"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0414",
+    "name": "story_skip_confirmation_dialog_02.png",
+    "image": "tests/fixtures/historical/input/episode/MuMu-20261019-202152-519.png",
+    "sha256": "2437a08d2283c7015c806df4a73b575efa69dcbe37b00b2984a59cf7e79fded5",
+    "description_zh": "故事画面上显示跳过故事的确认弹窗，提供取消和确认按钮。",
+    "visible_facts": [
+      "弹窗文字为“确定要跳过故事吗？”",
+      "下方有“取消”和“确认”按钮",
+      "右上角显示“跳过”",
+      "背景可见昏暗的雪地和人物身影"
+    ],
+    "uncertain": [
+      "无法仅凭画面确定故事所属章节或后续操作结果"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0415",
+    "name": "battle_screen_obtained_currency_01.png",
+    "image": "tests/fixtures/historical/input/episode/MuMu-20261019-202154-364.png",
+    "sha256": "941c0a2a7144d57695ffa62bf0168a76b6c33ecc61118d710cba4cc36da8f020",
+    "description_zh": "雪地战斗画面中央显示获得的货币，两个图标下分别标有 +4120 和 +7。",
+    "visible_facts": [
+      "中央显示‘获得的货币’及两个货币图标，数值分别为 +4120、+7",
+      "左侧有四名角色与一只小型生物，背景为雪地",
+      "左上角显示背包图标和数字 3、交叉武器图标和 3/3",
+      "右上角显示倍速、自动和暂停等图标"
+    ],
+    "uncertain": [
+      "两个货币图标的具体名称及战斗所属玩法无法仅凭画面确定",
+      "无法仅凭单帧确定结算是否完成"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0416",
+    "name": "battle_result_three_star_clear_01.png",
+    "image": "tests/fixtures/historical/input/episode/MuMu-20261019-202155-839.png",
+    "sha256": "88f84700e483999becbb927cbce8cf4fd9873194764fa6a4e6d017f4e8345868",
+    "description_zh": "战斗场景中央显示三颗星和通关字样，下方列出三个带绿色勾选标记的关卡任务及各自数量为 5 的蓝色水晶图标。",
+    "visible_facts": [
+      "中央显示三颗星和 CLEAR 字样",
+      "下方三个关卡任务旁均有绿色勾选标记",
+      "三个任务下方各显示蓝色水晶图标和数字 5",
+      "左侧可见四名角色，右下角有箭头"
+    ],
+    "uncertain": [
+      "具体关卡名称和水晶用途无法仅凭画面确定"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0417",
+    "name": "battle_result_mvp_rewards_01.png",
+    "image": "tests/fixtures/historical/input/episode/MuMu-20261019-202159-255.png",
+    "sha256": "e1fa361f2a4ca675f7e7b1c434ac40794a764d3a6a5399fe383f010662bf53e8",
+    "description_zh": "战斗结果画面显示裴妮为最有价值角色，右侧列出获得的道具及确认按钮。",
+    "visible_facts": [
+      "左侧显示 MVP 和裴妮，中央显示角色立绘",
+      "右侧显示获得的道具及数量",
+      "底部显示四名角色头像和等级",
+      "右下角有战斗结果和确认按钮",
+      "催化剂交易所点数显示贡献 89，增加 20"
+    ],
+    "uncertain": [
+      "具体战斗关卡和各道具名称无法仅凭画面确定"
+    ],
+    "confidence": "high",
+    "review_status": "needs_revision",
+    "review_note": "左侧称号下方和底部最右侧头像旁均写着“斐妮”，草稿的描述和首条可见事实都误写为“裴妮”。"
+  },
+  {
+    "id": "fixture_0418",
+    "name": "story_episode6_completion_rewards_popup_01.png",
+    "image": "tests/fixtures/historical/input/episode/MuMu-20261019-202201-945.png",
+    "sha256": "f3415bb876aa574c0322ef1144d8c52a8215f46a2b7d3a0f558781baffa67136",
+    "description_zh": "第六部故事页面显示完成故事弹窗，列出第1章及两项奖励图标。",
+    "visible_facts": [
+      "顶部显示 Episode 6",
+      "弹窗标题为完成故事，文字显示故事完成奖励已正常发放",
+      "弹窗中显示第1章、悖逆者、伦克雷布圣所",
+      "两项奖励图标下分别显示数字5和10",
+      "弹窗底部显示点击关闭"
+    ],
+    "uncertain": [
+      "两项奖励图标的具体名称无法从画面确认"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed",
+    "source_aliases": [
+      "test/screenshots/episode_20261019/202201-945.png"
+    ]
+  },
+  {
+    "id": "fixture_0419",
+    "name": "story_episode6_star_reward_popup_01.png",
+    "image": "tests/fixtures/historical/input/episode/MuMu-20261019-202204-254.png",
+    "sha256": "615a8afedd7c659d64cea7455f22199d998a0032f886cbb1249bc855251e08ce",
+    "description_zh": "第六篇故事页面显示星星奖励的获得奖励弹窗，中央有一个标注 88 的物品图标。",
+    "visible_facts": [
+      "背景左上显示 Episode 6，页面下方显示星星进度 6/15",
+      "弹窗标题为获得奖励，文字为获得星星奖励已正常发放。",
+      "中央显示标有 88 的红底物品图标",
+      "底部显示点击关闭"
+    ],
+    "uncertain": [
+      "物品的具体名称和属性无法从画面确认"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed",
+    "source_aliases": [
+      "test/screenshots/episode_20261019/202204-254.png"
+    ]
+  },
+  {
+    "id": "fixture_0420",
+    "name": "battle_prepare_support_hero_selection_01.png",
+    "image": "tests/fixtures/historical/input/episode/MuMu-20261019-221856-229.png",
+    "sha256": "10d153fd9718bee1c80501fa438c844c793156dd3bbe53489a8c4678ad8a11d8",
+    "description_zh": "准备战斗页面显示选择辅助英雄列表，右侧展示关卡信息和选择队伍按钮。",
+    "visible_facts": [
+      "页面标题为准备战斗，中央标题为选择辅助英雄",
+      "辅助英雄队长标签处于高亮状态，列表首行带亮色边框",
+      "列表左侧大部分区域为黑色，右侧可见最近上线时间和绿色爱心图标",
+      "右侧显示伦克雷布圣所、奇迹降临之法、三星条件、敌人和可获得的奖励",
+      "右下角显示选择队伍按钮"
+    ],
+    "uncertain": [
+      "黑色区域遮挡的内容无法确认",
+      "无法仅凭画面确认是否已选择辅助英雄"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0421",
+    "name": "battle_prepare_four_level_60_heroes_auto_on_01.png",
+    "image": "tests/fixtures/historical/input/episode/MuMu-20261019-222835-132.png",
+    "sha256": "1f5204c0f0677dee4ff58d6f65197b8312a6b3b0656cd6fde67e1105075cee62",
+    "description_zh": "准备战斗页面，左侧「Episode1队」呈蓝色高亮底纹且左下角“管理队伍”被黑色块部分遮挡，中央显示四名60级英雄、托管战斗按钮、神兽(01)/宠物(10)/60级辅助位及绿色开启状态的AUTO开关，右侧为伦克雷布圣所“奇迹降临之法”信息与进行任务按钮。",
+    "visible_facts": [
+      "顶部显示“准备战斗”标题及资源数值 597/360、222,589,714、282",
+      "左侧「Episode1队」呈蓝色高亮底纹，下方列有「Episode2队」「Episode3队」",
+      "左下角存在黑色遮挡块，部分遮挡“管理队伍”字样",
+      "中央站位显示四名等级均为 60 的英雄，下方显示队伍战斗力 529,369 与“托管战斗”按钮",
+      "中央偏右纵向显示神兽位（01）、宠物位（10）及 60 级辅助位，辅助位下方带有绿色开启状态的“AUTO”开关",
+      "右侧显示“伦克雷布圣所”“奇迹降临之法”“无记录”及三项带亮色菱形图标的条件（闯关成功、3名以上英雄存活、未使用攻略英雄、继续战斗）",
+      "右侧“登场的敌人”显示三名等级为 78 的敌人头像，“可获得的奖励”区域显示“贡献20”及若干奖励图标",
+      "右下角“进行任务”按钮显示 20/597"
+    ],
+    "uncertain": [
+      "无法仅凭画面确认四名英雄、神兽、宠物、辅助角色及各奖励图标的具体名称",
+      "无法仅凭画面确认左下角黑色遮挡块遮盖区域的完整内容"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0422",
+    "name": "battle_result_clear_three_missions_checked_01.png",
+    "image": "tests/fixtures/historical/input/episode/MuMu-20261019-224016-279.png",
+    "sha256": "4604c1bc188e64a8a246b996691dc2c7d9fabc6ad33d334872eaeb677cfd7ff3",
+    "description_zh": "战斗画面中央显示三颗星和 CLEAR，下方三项关卡任务均带绿色勾选标记，各显示数量为 5 的蓝色晶石图标。",
+    "visible_facts": [
+      "中央显示三颗星和 CLEAR",
+      "三项关卡任务分别显示闯关成功、3名以上英雄存活、未使用攻略英雄、继续战斗，均带绿色勾选标记",
+      "每项任务下方均显示蓝色晶石图标和数字 5",
+      "左上角显示 3/3，右下角有箭头"
+    ],
+    "uncertain": [
+      "具体关卡名称及所属玩法不可见",
+      "图标对应物品的名称无法确认"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed",
+    "source_aliases": [
+      "test/screenshots/episode/clear_20261019.png"
+    ]
+  },
+  {
+    "id": "fixture_0423",
+    "name": "story_episode6_stage6_selected_01.png",
+    "image": "tests/fixtures/historical/input/episode/MuMu-20261019-225007-086.png",
+    "sha256": "b5e41f29102f5cb523de218d2c2aeaafbc47e6f440bc91ba16dd7c96d0f68c4c",
+    "description_zh": "第六部第一章关卡列表中选中了第六关，右侧显示故事、可获得的奖励及准备战斗按钮。",
+    "visible_facts": [
+      "顶部显示 Episode 6 和第1章 夜之福音书与黑暗圣杯",
+      "左侧第6关奇迹向往之路高亮，第7关和第8关带锁图标",
+      "右侧显示故事文字及四个奖励图标",
+      "底部显示9/15和准备战斗按钮"
+    ],
+    "uncertain": [
+      "奖励图标的具体物品名称无法仅凭画面确认"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0424",
+    "name": "battle_preparation_support_hero_first_row_highlighted_01.png",
+    "image": "tests/fixtures/historical/input/episode/MuMu-20261019-225009-755.png",
+    "sha256": "83dbc424e64a3818394fe8d2cc1567edc8452e2b1ca43d21cef623872b38a225",
+    "description_zh": "准备战斗页面显示辅助英雄选择列表，首行带高亮边框，右侧显示关卡信息和选择队伍按钮。",
+    "visible_facts": [
+      "页面标题为准备战斗，中央标题为选择辅助英雄",
+      "辅助英雄队长标签处于选中样式，列表首行带亮色边框",
+      "列表主体被黑色区域遮挡，右侧可见最近上线时间和绿色心形图标数量",
+      "右侧显示前往救赎之路、奇迹向往之路、关卡条件、敌人及可获得的奖励",
+      "右下方显示选择队伍按钮"
+    ],
+    "uncertain": [
+      "黑色遮挡区域内的英雄和玩家信息不可见",
+      "无法仅凭画面确认首行是否已实际选定"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0425",
+    "name": "story_battle_preparation_single_hero_01.png",
+    "image": "tests/fixtures/historical/input/episode/MuMu-20261019-225011-385.png",
+    "sha256": "e6d128c302c2c2c59ec36cef2fb66156d4a08c19bfe42be37ad394a2486c70f4",
+    "description_zh": "故事队伍的准备战斗页面，队伍中显示一名角色，右侧显示关卡目标、敌人和奖励。",
+    "visible_facts": [
+      "页面标题为准备战斗，左侧选中故事队伍",
+      "中央显示一名角色和三个空的队伍位置",
+      "右侧显示前往救赎之路、奇迹向往之路及三条关卡目标",
+      "右侧显示等级为 78 的敌人图标和可获得的奖励",
+      "队伍战斗力为 145,492，自动开关显示 AUTO，底部按钮为进行任务，显示 8/577"
+    ],
+    "uncertain": [
+      "无法仅凭画面确认三个空位置是否可以调整或补充角色",
+      "无法确认任务是否已开始或完成"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed",
+    "source_aliases": [
+      "test/screenshots/episode/story_team_20261019.png"
+    ]
+  },
+  {
+    "id": "fixture_0426",
+    "name": "story_battle_prepare_one_hero_three_empty_slots_01.png",
+    "image": "tests/fixtures/historical/input/episode/MuMu-20261019-225014-473.png",
+    "sha256": "855fb16f8ac1d1627648b50a1868c171d597dffc2041c2ab1e97fac7f501f040",
+    "description_zh": "故事队伍的准备战斗页面，队伍中显示一名英雄和三个空位置，右侧显示关卡目标、敌人、奖励及进行任务按钮。",
+    "visible_facts": [
+      "左上显示准备战斗，左侧选中故事队伍",
+      "中央显示一名英雄和三个发光的空位置",
+      "下方显示队伍战斗力 145,492 和需要配置英雄的位置",
+      "右侧显示前往救赎之路、奇迹向往之路，以及关卡目标、敌人和奖励",
+      "右下角显示进行任务按钮及 8/577"
+    ],
+    "uncertain": [
+      "无法仅凭画面确认空位置是否必须填满才能开始任务",
+      "无法确认关卡或任务的实际执行结果"
+    ],
+    "confidence": "high",
+    "review_status": "needs_revision",
+    "review_note": "底部蓝字原文是“需要配置英雄的位子”，草稿将“位子”抄成了“位置”，且文件名只写了一名英雄和三个空位，漏掉了区别于上一图的配置提示。"
+  },
+  {
+    "id": "fixture_0427",
+    "name": "battle_prepare_support_hero_selection_02.png",
+    "image": "tests/fixtures/historical/input/episode/MuMu-20261021-180926-061.png",
+    "sha256": "adced1097a07e6421f109abf2e9b5fc23b64587e0e3bf102bff82667a0177d27",
+    "description_zh": "准备战斗页面显示选择辅助英雄，右侧显示关卡目标、敌人、奖励及选择队伍按钮。",
+    "visible_facts": [
+      "页面标题为准备战斗，中央标题为选择辅助英雄",
+      "辅助英雄队长标签处于高亮状态，列表首行带亮色边框",
+      "右侧显示前往救赎之路、奇迹向往之路，以及三条关卡目标",
+      "右侧显示敌人图标、可获得的奖励和选择队伍按钮",
+      "辅助英雄列表的大部分区域被黑色遮挡"
+    ],
+    "uncertain": [
+      "黑色区域遮挡的英雄身份和具体内容无法确认",
+      "仅凭画面无法确认是否已经选择辅助英雄或进入战斗"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0428",
+    "name": "episode6_chapter1_stage6_selected_01.png",
+    "image": "tests/fixtures/historical/input/episode/MuMu-20261021-193325-307.png",
+    "sha256": "9cb679840f5bd2e80bca74fdbadfbf3a1b96c550cb2f43e9e15739c392f14a83",
+    "description_zh": "Episode 6（第六部）第1章的关卡页面，选中第六关“奇迹向往之路”，右侧显示故事和可获得的奖励，底部显示准备战斗按钮。",
+    "visible_facts": [
+      "顶部显示 Episode 6，章节栏显示第1章 夜之福音书与黑暗圣杯",
+      "左侧第六关奇迹向往之路处于高亮状态，第七关和第八关旁显示锁图标",
+      "右侧显示故事文字和四个可获得的奖励图标",
+      "底部显示 9/15 和准备战斗按钮"
+    ],
+    "uncertain": [
+      "奖励图标对应的具体物品名称未全部显示",
+      "画面无法确认关卡是否已经通关"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0429",
+    "name": "battle_support_hero_selection_first_highlighted_02.png",
+    "image": "tests/fixtures/historical/input/episode/MuMu-20261021-193327-115.png",
+    "sha256": "5019faf607e3e15db0961711b4682e73c9743a02b899a65f1c78fa19d42e07b1",
+    "description_zh": "准备战斗页面显示辅助英雄选择列表，第一项带黄色边框；右侧显示前往救赎之路的关卡信息和选择队伍按钮。",
+    "visible_facts": [
+      "页面标题为准备战斗，中央标题为选择辅助英雄",
+      "辅助英雄队长标签高亮，列表第一项带黄色边框",
+      "列表左侧内容被黑色区域遮挡，右侧可见最近上线时间和绿色心形图标",
+      "右侧显示前往救赎之路、奇迹向往之路、敌人及可获得的奖励",
+      "右下角显示选择队伍按钮"
+    ],
+    "uncertain": [
+      "黄色边框的具体交互含义无法仅凭画面确认",
+      "黑色区域内的内容不可见"
+    ],
+    "confidence": "high",
+    "review_status": "needs_revision",
+    "review_note": "原名中的 first_highlighted（首项高亮）也适用于0431，漏了本图右侧三项目标均无绿勾的区别。",
+    "source_aliases": [
+      "test/screenshots/episode/choose_team_20261021_193327.png"
+    ]
+  },
+  {
+    "id": "fixture_0430",
+    "name": "story_battle_preparation_one_hero_three_empty_slots_01.png",
+    "image": "tests/fixtures/historical/input/episode/MuMu-20261021-194836-087.png",
+    "sha256": "5a8349e0ac1bd64d6960da24d59f16da63d80ad609ffb85fc11eb2f83e957c64",
+    "description_zh": "故事队伍的准备战斗页面，队伍区域显示一名角色和三个空位置，右侧显示关卡目标、敌人、奖励及进行任务按钮。",
+    "visible_facts": [
+      "左上角标题为准备战斗，左侧选中故事队伍",
+      "队伍区域有一名标注故事的角色，另有三个发光的空位置",
+      "右侧显示前往救赎之路、奇迹向往之路及三条关卡目标",
+      "敌人头像旁显示数字78，奖励区域显示多个奖励图标",
+      "右下角进行任务按钮显示8/351，队伍战斗力显示145,916"
+    ],
+    "uncertain": [
+      "无法仅凭画面确定空位置是否可由玩家自由配置",
+      "无法确定进入任务后的实际战斗状态"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed",
+    "source_aliases": [
+      "test/screenshots/episode/story_team_sidebar_20261021_194836.png"
+    ]
+  },
+  {
+    "id": "fixture_0431",
+    "name": "road_to_salvation_battle_preparation_support_hero_selection_01.png",
+    "image": "tests/fixtures/historical/input/episode/MuMu-20261021-200843-005.png",
+    "sha256": "472bb8a8eef4daeabd1e7453a1a08795967aff74255544c780082c20e512881f",
+    "description_zh": "准备战斗页面显示选择辅助英雄，右侧显示“前往救赎之路”及“奇迹向往之路”的关卡信息。",
+    "visible_facts": [
+      "辅助英雄队长标签处于选中样式，首行带有高亮边框",
+      "右侧三项关卡条件均显示绿色勾选标记",
+      "右下角显示“选择队伍”按钮",
+      "辅助英雄列表中央有大块黑色遮挡"
+    ],
+    "uncertain": [
+      "黑色遮挡区域内的内容及首行具体辅助英雄无法确认"
+    ],
+    "confidence": "高",
+    "review_status": "needs_revision",
+    "review_note": "原名中的 support_hero_selection（选择辅助英雄）也适用于0429，草稿正文已记对本图三项目标均有绿勾，文件名漏了这一状态。"
+  },
+  {
+    "id": "fixture_0432",
+    "name": "story_battle_prepare_team_start_01.png",
+    "image": "tests/fixtures/historical/input/episode/MuMu-20261021-200846-129.png",
+    "sha256": "1896a21b567ce748e05c7a5434fc2d2515d876805b1b2bee30f56b676503618c",
+    "description_zh": "故事队伍的准备战斗页面显示四名角色、关卡信息和战斗开始按钮。",
+    "visible_facts": [
+      "左上角标题为准备战斗，左侧选中故事队伍",
+      "队伍区域显示四名角色及队伍战斗力 573,906",
+      "右侧显示前往救赎之路、奇迹向往之路和三条绿色条件",
+      "右侧显示等级 78 的敌人图标和可获得的奖励",
+      "右下角战斗开始按钮旁显示 8/382",
+      "队伍右侧的 AUTO 开关为绿色"
+    ],
+    "uncertain": [
+      "无法仅凭画面确定角色及敌人身份，或战斗是否已经开始"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed",
+    "review_note": "草稿已写明四名角色，原名中的 prepare（准备）和 start（开始）与准备页及“战斗开始”按钮相符，已能区别于0430的“进行任务”按钮，无须再写人数。"
+  },
+  {
+    "id": "fixture_0433",
+    "name": "story_battle_preparation_single_hero_02.png",
+    "image": "tests/fixtures/historical/input/episode/MuMu-20261021-200850-486.png",
+    "sha256": "4b0922bc0b1489f6cb3b31d3e584d4bad2146bfa681c21726a9fa15608a47a22",
+    "description_zh": "故事队伍的准备战斗页面，队伍阵位中显示一名角色，右侧显示关卡目标、敌人和可获得的奖励。",
+    "visible_facts": [
+      "页面标题为“准备战斗”，左侧选中“故事队伍”",
+      "队伍名称显示“打破虚假诺言之人”，四个阵位中显示一名角色",
+      "右侧显示“前往救赎之路”和“首领出现”，并列出三个关卡目标",
+      "登场的敌人显示两个等级为 78 的头像",
+      "右下方显示“进行任务”按钮及 8/382"
+    ],
+    "uncertain": [
+      "无法仅凭画面确定其他阵位是否可配置或任务的后续结果"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed",
+    "source_aliases": [
+      "test/screenshots/episode/last_star_condition_20261021.png"
+    ]
+  },
+  {
+    "id": "fixture_0434",
+    "name": "battle_screen_salome_two_skills_unavailable_01.png",
+    "image": "tests/fixtures/historical/input/episode/MuMu-20261021-202808-776.png",
+    "sha256": "1d15350830780b14c3bdda3c560f657f5c0aaa96730fa188b050975d5efb6340",
+    "description_zh": "战斗画面中显示萨洛美及虚假化身，右下角三个技能图标中，两个标有无法使用。",
+    "visible_facts": [
+      "顶部显示虚假化身、Lv.78 和绿色血条",
+      "左下显示萨洛美及数值 11467/13412",
+      "右下三个技能图标中，左侧图标发光，另外两个显示无法使用",
+      "左上显示 1/1"
+    ],
+    "uncertain": [
+      "技能无法使用的原因无法从画面确定"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed",
+    "source_aliases": [
+      "test/screenshots/episode/auto_combat_unavailable_20261021.png"
+    ]
+  },
+  {
+    "id": "fixture_0435",
+    "name": "battle_preparation_suspicious_authority_team_selected_01.png",
+    "image": "tests/fixtures/historical/input/episode/MuMu-20261021-203153-292.png",
+    "sha256": "7103307de05a7314d04f2d97be3ad5b7a54c8812fc52aea06fe8113adab24799",
+    "description_zh": "准备战斗页面选中 Episode1 队，右侧显示伊杰拉边界的可疑的权能任务信息。",
+    "visible_facts": [
+      "左侧选中 Episode1队，另列出 Episode2队和 Episode3队",
+      "中央显示四名角色，队伍战斗力为527,865",
+      "右侧显示伊杰拉边界、可疑的权能及三条通关条件",
+      "右侧登场的敌人有三个头像，均显示78级",
+      "可获得的奖励区域显示多个图标",
+      "底部显示进行任务按钮和20/374，AUTO开关呈绿色"
+    ],
+    "uncertain": [
+      "奖励图标的具体名称无法从画面确认"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0436",
+    "name": "adventure_episode6_chapter2_northern_star_ii_blue_glow_01.png",
+    "image": "tests/fixtures/historical/input/episode/MuMu-20261021-211204-367.png",
+    "sha256": "329621214591a663f7fd04f92879c34b4829bccc90b7153ec0bb3df475fc5c04",
+    "description_zh": "第六篇第二章的关卡列表中高亮显示“北方升起之星Ⅱ”，右侧展示故事、任务进度和可获得的奖励。",
+    "visible_facts": [
+      "顶部显示 Episode 6，章节显示“第2章 阴影笼罩下的圣所”",
+      "左侧列表中“5. 北方升起之星Ⅱ”带蓝色光效，后续第六至第八项旁有锁形图标",
+      "右侧任务进度分别显示 0/6、0/5、0/2",
+      "右侧可获得的奖励下有两个图标，各标有数字 3",
+      "底部显示 6/15，右下角有“探险”按钮"
+    ],
+    "uncertain": [
+      "画面无法证明关卡已经进入或完成",
+      "锁形图标的具体解锁条件无法由画面确定"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed",
+    "source_aliases": [
+      "test/screenshots/episode/exploration_stage_20261021.png"
+    ]
+  },
+  {
+    "id": "fixture_0437",
+    "name": "quick_battle_progress_stage_7_10_three_of_six_01.png",
+    "image": "tests/fixtures/historical/input/episode_fast_combat/MuMu-20261028-174355-065.png",
+    "sha256": "1238e9bf9c2b4fb60ae265da5112f4075638633328f02e9a2f61d7b5bb3d2db9",
+    "description_zh": "准备战斗页面上方显示快速战斗进度弹窗，关卡为 7-10 迷路灵魂的圣所，当前显示 3/6、3胜0败及各次战斗的物品图标。",
+    "visible_facts": [
+      "弹窗标题显示快速战斗进行中：3/6（3胜/0败）",
+      "左侧显示星辰都市寇斯特拉、7-10.迷路灵魂的圣所及一名角色",
+      "右侧第2次和第3次均标为成功，下面显示物品图标及数量",
+      "弹窗底部有三个分页圆点，第一个为亮色"
+    ],
+    "uncertain": [
+      "具体物品名称无法仅凭图标确认",
+      "弹窗后续进度及最终结果不可见"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0438",
+    "name": "battle_preparation_quick_battle_attempts_exhausted_tip_01.png",
+    "image": "tests/fixtures/historical/input/episode_fast_combat/MuMu-20261028-174449-194.png",
+    "sha256": "0005f0c9b5ad3520cfcb0fce6ad1bd1d550f25e2a1909e97f7b6f356f2188a9e",
+    "description_zh": "准备战斗页面显示四名队伍角色，右下角提示快速战斗次数已耗尽，可使用天空石额外购买。",
+    "visible_facts": [
+      "左侧 Episode1 队处于高亮状态，中央显示四名角色，角色旁均显示数字 60",
+      "右侧显示迷路灵魂的圣所、仅存的希望，以及带绿色勾选标记的关卡条件",
+      "右下角提示快速战斗次数已耗尽，可使用天空石额外购买",
+      "底部显示战斗开始按钮及 12/701",
+      "队伍战斗力显示 522,771"
+    ],
+    "uncertain": [
+      "无法从单张画面确认提示出现前的操作或购买结果"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0439",
+    "name": "story_episode5_chapter10_first_stage_selected_01.png",
+    "image": "tests/fixtures/historical/input/episode_materials/MuMu-20261028-161745-685.png",
+    "sha256": "fa22007103f37253d482b5e682fdc7f9f008e667fcc7634adffc367d13b63d19",
+    "description_zh": "第五部第十章地图页面，左侧选中第一关前往目的地，右侧显示故事与奖励，底部显示24/24及准备战斗按钮。",
+    "visible_facts": [
+      "左上显示 Episode 5 和第10章 不完整的意义",
+      "左侧第一关前往目的地高亮，前四个关卡旁均有绿色勾选标记",
+      "背景是一幅雪山地图",
+      "右侧显示故事文字及三个奖励图标",
+      "底部显示24/24，7、13、24三个奖励节点带绿色勾选标记",
+      "右下角显示准备战斗按钮"
+    ],
+    "uncertain": [
+      "绿色勾选标记的具体业务含义无法仅凭画面确定",
+      "无法确认点击准备战斗后的状态"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0440",
+    "name": "episode5_chapter10s_stage1_selected_01.png",
+    "image": "tests/fixtures/historical/input/episode_materials/MuMu-20261028-161748-124.png",
+    "sha256": "a4d614d0366694c6a81e2c9563074c543f9e691942194aff251f52ed999b5341",
+    "description_zh": "Episode 5（第五部）第10S章“连接”的关卡页面，选中第1关“消失”，右侧显示故事和可获得的奖励，底部显示准备战斗按钮。",
+    "visible_facts": [
+      "顶部显示 Episode 5，章节栏显示第10S章 连接",
+      "左侧第1关消失高亮，前四个关卡图标旁均有绿色勾选标记",
+      "右侧显示故事文字和三个奖励图标，其中一个图标旁显示 120,000 和绿色勾选标记",
+      "底部显示 18/18、三个带绿色勾选标记的奖励图标和准备战斗按钮"
+    ],
+    "uncertain": [
+      "奖励图标对应的具体物品名称未全部显示",
+      "绿色勾选标记的具体含义未在画面中说明"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0441",
+    "name": "epic7_episode6_chapter3_stage1_story_highlighted_01.png",
+    "image": "tests/fixtures/historical/input/episode_navigation/MuMu-20261021-220726-466.png",
+    "sha256": "e56b36834f225f4c6873fe1ba180639181e0e005a6a401a469fa0a9f111a4750",
+    "description_zh": "Episode 6 第3章的关卡选择画面，左侧第1项“传播的外典”处于高亮状态。",
+    "visible_facts": [
+      "顶部显示 Episode 6，左侧显示第3章“宣告终焉”。",
+      "左侧第1项“传播的外典”带高亮环，第2至第4项旁显示锁形图标。",
+      "右侧显示故事文字及两项可获得的奖励，数量分别为3和50。",
+      "右下角显示“观看故事”按钮。",
+      "底部显示0/15及三个奖励节点。"
+    ],
+    "uncertain": [
+      "人物与奖励图标的具体名称无法仅凭画面确认。"
+    ],
+    "confidence": "0.98",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0442",
+    "name": "episode_selection_episode6_chapter3_highlighted_01.png",
+    "image": "tests/fixtures/historical/input/episode_navigation/MuMu-20261021-220728-697.png",
+    "sha256": "541f02df9ae3778947b10f0e366019b552493b2c5d25ace83bef1e1657e10286",
+    "description_zh": "选取篇章页面选中第六篇章终焉的挽歌，中央的第三章宣告终焉带蓝色高亮边框。",
+    "visible_facts": [
+      "页面左上显示选取 Episode，左侧第六篇章终焉的挽歌所在行高亮",
+      "中央显示 Part 1 终焉的挽歌和剧情简介",
+      "第三章宣告终焉卡片带蓝色高亮边框，显示 0/15",
+      "第二章阴影笼罩下的圣所显示 15/15 和勾选标记，第四章梦境彼端显示 0/15",
+      "右侧可见带锁图标的卡片"
+    ],
+    "uncertain": [
+      "截图顶部及左下角有黑色遮挡，遮挡内容无法确认",
+      "蓝色边框的具体交互含义无法仅凭画面确认"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0443",
+    "name": "story_episode_select_side_story_four_chapter_cards_01.png",
+    "image": "tests/fixtures/historical/input/episode_navigation/MuMu-20261021-220732-535.png",
+    "sha256": "a33a93da754d0d5f04d257268e18796e6d72c08370fe8cd06fb007321dccd7d7",
+    "description_zh": "选取篇章页面选中外传亚奇熄灭余烬的悲歌，右侧显示四张带蓝色勾形图标的章节卡片。",
+    "visible_facts": [
+      "左上角标题为选取Episode，左侧列表高亮外传Episode：亚奇，副标题为熄灭余烬的悲歌",
+      "右侧标题为熄灭余烬的悲歌，下方显示故事简介",
+      "右侧显示四张章节卡片：精灵王的契约者、火之契约者、真相的异面、最后的火焰",
+      "四张卡片均有蓝色勾形图标，数量分别为9/9、12/12、12/12、9/9"
+    ],
+    "uncertain": [
+      "无法仅凭截图确认勾形图标的具体含义",
+      "无法确认各章节是否存在画面未显示的其他内容"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0444",
+    "name": "episode_selection_episode_5_eternal_shadow_regions_01.png",
+    "image": "tests/fixtures/historical/input/episode_navigation/MuMu-20261021-220734-052.png",
+    "sha256": "012ceb64510a042d6a7171d7bfc0feb1da4f9aa83b4455e83f6131f5d0416ca9",
+    "description_zh": "选取 Episode 页面中 Episode 5“永恒暗影”所在行高亮，右侧展示简介及地区卡片。",
+    "visible_facts": [
+      "左侧 Episode 5“永恒暗影”行高亮",
+      "右侧标题为“永恒暗影”",
+      "可见地区卡片分别显示 21/21、24/24、15/15、18/18，右边缘另有一张显示 18/18 的部分卡片",
+      "可见地区卡片带蓝色勾选图标"
+    ],
+    "uncertain": [
+      "截图无法确认右侧画面之外是否还有其他地区卡片"
+    ],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0445",
+    "name": "story_episode_select_episode4_regions_01.png",
+    "image": "tests/fixtures/historical/input/episode_navigation/MuMu-20261021-220735-802.png",
+    "sha256": "879a64e74b85c147e757244ee3005f4a3ede8a3db0780245e2712b7ccf6f5b4b",
+    "description_zh": "选取 Episode 页面中 Episode 4「开辟之章」所在行高亮，右侧显示简介及地区卡片。",
+    "visible_facts": [
+      "左上角显示选取 Episode，左侧列表高亮 Episode 4 开辟之章",
+      "右侧标题为开辟之章，下方有剧情简介",
+      "地区卡片显示泰拉纳德南部、暗影山脉、大草原西部、卡安东部，以及右侧部分露出的第五张卡片",
+      "前四张卡片分别显示 30/30、30/30、30/30 和 27/27，并带蓝色勾选图标"
+    ],
+    "uncertain": [
+      "第五张卡片名称未完整显示，无法确定完整名称",
+      "无法仅凭单帧确定蓝色勾选图标的具体含义"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0446",
+    "name": "story_episode_selection_episode_3_selected_01.png",
+    "image": "tests/fixtures/historical/input/episode_navigation/MuMu-20261021-220737-336.png",
+    "sha256": "08ee8cb294216ab3466b067f24d0bc622dce368d5d7d719d2e3dc1feca319cd7",
+    "description_zh": "故事的 Episode（篇章）选择页面选中 Episode 3（第三篇章）“响彻雪原的颂歌”，右侧显示简介和多个区域卡片。",
+    "visible_facts": [
+      "页面标题为“选取Episode”",
+      "左侧高亮“Episode 3 响彻雪原的颂歌”",
+      "右侧显示“响彻雪原的颂歌”标题及文字简介",
+      "可见编号 1 至 5 的区域卡片，其中第 5 张仅部分显示",
+      "可见区域卡片均显示 30/30 和蓝色勾选标记"
+    ],
+    "uncertain": [
+      "无法仅凭画面确定蓝色标记的确切含义或未显示的区域内容"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0447",
+    "name": "episode_selection_episode2_selected_01.png",
+    "image": "tests/fixtures/historical/input/episode_navigation/MuMu-20261021-220738-490.png",
+    "sha256": "f2d457fdcec785007e7f81854d7a446bad054b03b1f9cb557bad3a6af12b7f7a",
+    "description_zh": "选取 Episode 页面左侧选中 Episode 2“弑神者”，右侧显示简介和带星数的地区卡片。",
+    "visible_facts": [
+      "左侧 Episode 2 弑神者一行高亮",
+      "右侧标题为弑神者，其下显示一段简介",
+      "右侧可见五张地区卡片，其中最右侧卡片部分显示",
+      "可见卡片星数分别为 30/30、27/27、30/30、30/30 和 36/36，均带蓝色勾选标记"
+    ],
+    "uncertain": [
+      "仅凭画面无法确定未显示区域的其他地区状态"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0448",
+    "name": "story_episode_selection_episode1_chapter_list_01.png",
+    "image": "tests/fixtures/historical/input/episode_navigation/MuMu-20261021-220739-548.png",
+    "sha256": "b33ddb543caa2792b5398f893570792c5a9d1a3782c6e536ae75b7aae575608c",
+    "description_zh": "选取 Episode 页面选中 Episode 1 圣约继承者，右侧显示章节卡片。",
+    "visible_facts": [
+      "左侧 Episode 1 圣约继承者一行高亮",
+      "右侧标题为圣约继承者，下面有故事简介",
+      "右侧显示伊杰拉、雷茵格尔、黎塔尼亚西部、桐伯莱亚等章节卡片",
+      "前四张章节卡片分别显示12/12、12/12、15/15和9/9",
+      "右侧边缘还有部分显示的第五张卡片，标有21/21",
+      "左侧列表还显示其他 Episode 项目"
+    ],
+    "uncertain": [
+      "画面外是否还有其他章节卡片无法确认"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0449",
+    "name": "episode_selection_inherited_will_selected_01.png",
+    "image": "tests/fixtures/historical/input/episode_navigation/MuMu-20261021-220740-914.png",
+    "sha256": "95179a40c43b40e1a92df01878bdf4e8e1e394ef54801b75c55b2317d2c6e1da",
+    "description_zh": "选取篇章页面高亮“继承的意志”，右侧显示故事简介及四张章节卡片。",
+    "visible_facts": [
+      "左上标题为“选取Episode”，左侧“第6时代Episode 继承的意志”所在行高亮",
+      "左侧还列出第一至第六篇及外传篇章",
+      "右侧标题为“继承的意志”，下方有故事简介",
+      "四张章节卡片分别显示威德瑞莫、桐伯莱亚、塔拉诺尔、伊杰拉，进度依次为9/9、15/15、15/15、15/15",
+      "四张卡片均有蓝色勾形图标，画面顶部及左下角有黑色区域"
+    ],
+    "uncertain": [
+      "黑色区域覆盖的内容无法确认",
+      "仅凭画面无法确认各勾形图标代表的具体状态"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0450",
+    "name": "hunt_dungeon_list_ogre_highlighted_border_01.png",
+    "image": "tests/fixtures/historical/shared/hunt_boss/MuMu-20261003-175150-414.png",
+    "sha256": "537b77222025d565b2c8bff3a303cbe0dcb304b14827178f8ca97aa5585847a0",
+    "description_zh": "讨伐页面右侧显示可进入的地下城列表，讨伐食人魔卡片带亮色边框，中间讨伐异界卡片显示完成。",
+    "visible_facts": [
+      "页面标题为讨伐",
+      "右侧可进入的地下城列表可见讨伐阿吉玛纳克、讨伐卡戴斯和讨伐食人魔",
+      "讨伐食人魔卡片带亮色边框",
+      "中间讨伐异界卡片显示绿色勾选与完成",
+      "左侧显示可获得的套装和特别奖励"
+    ],
+    "uncertain": [
+      "亮色边框的具体交互状态未由文字说明",
+      "特别奖励图标对应的完整物品名称不可见"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed",
+    "source_aliases": [
+      "test/screenshots/hunt_boss/azimanak_caides_ogre.png",
+      "test/screenshots/hunt_boss/ogre_dimensional_entry.png"
+    ]
+  },
+  {
+    "id": "fixture_0451",
+    "name": "hunt_dungeon_list_otherworldly_completed_01.png",
+    "image": "tests/fixtures/historical/shared/hunt_boss/MuMu-20261003-175236-705.png",
+    "sha256": "19539d71c04403d7c3011c4426442854c5c31ea9e5e25b401764eae1cd33f7af",
+    "description_zh": "讨伐界面，左侧显示讨伐说明、可获得的套装与特别奖励，中右侧卡片显示“讨伐异界”带有绿色勾选与“完成”状态，右侧“可进入的地下城”列表展示讨伐双足飞龙、讨伐魔像（两者均可见“讨伐异界”副标题）以及底部被截断的讨伐报丧妖。",
+    "visible_facts": [
+      "顶部导航栏左侧显示返回箭头、“战斗”标题及问号图标，中间资源栏显示数量 2、体力 199/360、金币 197,829,064、天空石 1,341，右上角铃铛图标带数字 3 徽标、菜单图标带橙色角标",
+      "左侧显示“讨伐”标题及说明文字“击退强敌，获得各种套装装备吧！不同类型的地下城中将有不同强敌登场！”",
+      "左下方显示 4 个套装图标、“可获得的套装”按钮，以及“特别奖励”栏下的 85 级红色问号图标与紫色晶体图标（画面左下角存在一块黑色矩形遮挡）",
+      "中下方显示“攻掠情报”按钮",
+      "中右侧面板内的深紫色卡片显示标题“讨伐异界”、绿色勾选图标及“完成”字样，下方附带 85 级紫色问号图标和说明“可在讨伐异界中获得异界传说级别装备。”",
+      "右侧“可进入的地下城”列表自上而下依次可见“讨伐双足飞龙”（副标题“讨伐异界”、火属性图标）、“讨伐魔像”（副标题“讨伐异界”、自然属性图标）以及“讨伐报丧妖”（卡片底部被画面边缘截断，副标题与属性图标不可见）"
+    ],
+    "uncertain": [
+      "“讨伐报丧妖”卡片底部被画面边缘截断，其副标题文字与属性图标不可见",
+      "“可进入的地下城”列表底部截断处以下的条目不可见",
+      "左下角黑色矩形遮挡区域下方的原始画面内容不可见"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed",
+    "review_note": "原名所指的“讨伐异界”已完成与画面一致，右侧可见双足飞龙、魔像和部分报丧妖卡片，草稿已准确记录这些条目，无需在文件名中逐项列出。",
+    "source_aliases": [
+      "test/screenshots/hunt_boss/wyvern_golem_banshee.png"
+    ]
+  },
+  {
+    "id": "fixture_0452",
+    "name": "otherworld_hunt_managed_battle_settings_core_priority_unchecked_01.png",
+    "image": "tests/fixtures/historical/shared/repeat_leif/MuMu-20261004-224702-554.png",
+    "sha256": "1a4f0d6eb02c607a6ae2b1d50f91580b40bb48db6b930c83bfdbc79fe5ea1323",
+    "description_zh": "准备战斗界面上弹出的“托管战斗”窗口，当前位于“托管战斗设置”标签页，目标为讨伐异界-讨伐食人魔；“优先使用持有的光谱核心”未勾选，预计使用生命之叶为2/50（滑块在最左端），预计消耗0光谱核心与2生命之叶、完成约1次（约0小时2分钟），底部“开始”按钮为绿色。",
+    "visible_facts": [
+      "背景为暗化的“准备战斗”界面，左侧“讨伐6队”处于选中高亮状态",
+      "前景弹窗标题为“托管战斗”，弹窗下方显示“× 点击关闭”",
+      "弹窗右上角显示货币持有量：光谱核心图标旁为4，生命之叶图标旁为58",
+      "弹窗顶部两个标签中，左侧“托管战斗设置”为白底高亮状态，右侧“装备自动整理设置”为暗底状态",
+      "弹窗左侧显示首领头像及文字“讨伐异界”“讨伐食人魔”，下方“可获得的奖励”列出85级紫底问号、85级红底问号、蓝色晶体等图标",
+      "弹窗右侧“货币说明”显示“1次消耗货币”为光谱核心1、生命之叶2",
+      "复选框“优先使用持有的光谱核心”当前未勾选",
+      "“预计使用生命之叶”显示“2/50”，配有“最少”“-1”“+1”“最多”按钮，下方滑块圆点位于最左端",
+      "滑块下方预计栏显示光谱核心0、生命之叶2，并注明“预计完成：约1次 · 预计时长：约0小时2分钟”",
+      "弹窗底部显示绿色“开始”按钮"
+    ],
+    "uncertain": [
+      "“可获得的奖励”区域最右侧第四个奖励图标被部分截断，无法完整辨认",
+      "背景右下角提示框文字左侧被弹窗遮挡，仅可见“用行动力购买3次光谱核心”"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0453",
+    "name": "otherworldly_hunt_delegated_battle_settings_leif_4_of_50_01.png",
+    "image": "tests/fixtures/historical/shared/repeat_leif/MuMu-20261004-224705-176.png",
+    "sha256": "6c2664033cb5bea8d1863eb6c3e5a967994a3edc30ba59910da0db4599d700a7",
+    "description_zh": "讨伐异界（讨伐食人魔）的托管战斗弹窗，当前位于“托管战斗设置”页签，“优先使用持有的光谱核心”未勾选，预计使用生命之叶为 4/50，预计完成约 2 次、时长约 0 小时 4 分钟，底部显示绿色“开始”按钮。",
+    "visible_facts": [
+      "画面中央弹出“托管战斗”窗口，下方提示“× 点击关闭”，背景为变暗的“准备战斗”界面",
+      "弹窗右上角显示红色核心图标数量 4、生命之叶图标数量 58",
+      "弹窗顶部两个页签中，“托管战斗设置”呈白底高亮状态，“装备自动整理设置”呈深色未选中状态",
+      "弹窗左侧显示暗属性首领头像与文字“讨伐异界”“讨伐食人魔”，下方“可获得的奖励”区域可见 85 级紫色问号、85 级红色问号、蓝色晶体及部分露出的第 4 个图标",
+      "弹窗右侧“货币说明”显示“1次消耗货币”为红色图标 1、生命之叶图标 2",
+      "“优先使用持有的光谱核心”复选框处于未勾选状态",
+      "“预计使用生命之叶”区域显示“最少”“-1”“4/50”“+1”“最多”以及位于左侧低位的滑块",
+      "滑块下方汇总区域显示红色图标 0、生命之叶图标 4，并标注“预计完成：约2次 · 预计时长：约0小时4分钟”",
+      "弹窗底部显示绿色“开始”按钮"
+    ],
+    "uncertain": [
+      "“可获得的奖励”区域第 4 个图标被右边界裁切，无法辨认具体道具",
+      "背景中被弹窗遮挡的队伍成员与右侧部分提示文字不完整"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0710",
+    "name": "event_handbook_achievements_all_complete_01.png",
+    "image": "tests/fixtures/historical/global_cn/alencia_handbook_2026_11_01/alencia-handbook-20261115-completed.png",
+    "sha256": "43bfac42461dcbc83676e9089f70ffa2dc4c57cab831fcd7c61d06ec1eabc0a3",
+    "description_zh": "“名助手艾莲西雅的事件手册”成就页显示总进度18/18，右侧五条完整可见的成就均已满进度。",
+    "visible_facts": [
+      "左侧为浅绿色头发、戴深绿色蝴蝶结的角色。“达成成就奖励”旁显示Clear（完成），下方两个奖励图标都有绿色对勾，第一个标有5。",
+      "两条每日成就分别要求使用200点和400点行动力，均注明“1光谱核心=160”，进度分别为200/200和400/400。",
+      "三条事件手册第1章线索搜集成就的进度分别为2/2、4/4和6/6，对应奖励图标数量分别为5、3和3。",
+      "五行奖励图标上均有绿色对勾，每行最右侧均有白色对勾。"
+    ],
+    "uncertain": [
+      "画面未直接写明奖励是否已发放，底部下一条成就的内容不可见。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed",
+    "review_note": "已对照左上标题更正为“名助手艾莲西雅的事件手册”。"
+  },
+  {
+    "id": "fixture_0711",
+    "name": "lobby_home_wandering_shop_new_01.png",
+    "image": "tests/fixtures/historical/global_cn/huche_shop/huche-20261119-lobby.png",
+    "sha256": "e398c757e70434b5f4b295e6774e2f0c19330b2bb2fdac8579f90903555afec9",
+    "description_zh": "游戏主界面中央是带亮红色光环的暗色球体，右下角的“流浪商店”入口带有橙色标记。",
+    "visible_facts": [
+      "左侧依次可见“圣域”“光辉里程碑”“秘密商店”“活动”“秘密♥狡兔窟”。秘密商店和活动旁有N（新内容标记）。",
+      "右侧依次可见Episode（章节）、支线故事、战斗、竞技场、召唤和商店。支线故事旁显示New Substory（新支线故事），商店上方显示New（新）。",
+      "右上角铃铛角标为10，信封角标为3。右下角流浪商店旁有优惠券横幅，写有MAJESTIC_LUNA10（横幅上的兑换码）。"
+    ],
+    "uncertain": [
+      "顶部两处黑色遮挡内的内容、各入口打开后的页面及兑换码是否有效均未知。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0712",
+    "name": "wandering_shop_catalog_discounted_items_01.png",
+    "image": "tests/fixtures/historical/global_cn/huche_shop/huche-20261119-partial.png",
+    "sha256": "3a778f69c570f2cf8a01dc096542702fc8dd4e1ef37e8d0a87f35881ed6d6c6e",
+    "description_zh": "流浪商店页面左侧显示戴黄色护目镜的蓝白色长耳商人，右侧列出折扣商品、蓝色晶石价格和绿色购买按钮。",
+    "visible_facts": [
+      "商店开放期间为2026/11/19 03:00至2026/11/26 02:59。距离下次道具更新还剩4小时26分钟，说明写有“标有时间图标的商品每12小时将会发生变更”。",
+      "顶部商品行被截断，可见数量50、减价20%、“特别商品”和“4/4 购买”。",
+      "银河书签图标数量为5，减价10%，价格810，按钮显示2/2。魔罗戈拉减价50%，价格250，按钮显示10/10。",
+      "飞翔的灵药减价50%，价格600，按钮显示1/1。觉醒的灵药减价50%，价格700，按钮显示1/1。上述四行均标有“特别商品”和“购买”。",
+      "右上角铃铛角标为9，信封角标为3。"
+    ],
+    "uncertain": [
+      "顶部商品的名称有遮挡，价格不可见。当前晶石余额及购买结果未知。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0713",
+    "name": "shop_wandering_special_goods_01.png",
+    "image": "tests/fixtures/historical/global_cn/huche_shop/huche-20261119-regular.png",
+    "sha256": "fe143db2441c1138d21da1ab3feef66679f233b1a0cbc60c2c03098c164b4e9a",
+    "description_zh": "流浪商店的特别商品列表。左侧是戴黄色护目镜的蓝色长耳商人，右侧四行完整商品均显示绿色“购买”按钮。",
+    "visible_facts": [
+      "商人对白为“只要买下我的货，你就能变强！”",
+      "商店开放期间为2026/11/19 03:00至2026/11/26 02:59，距离下次道具更新还剩4小时27分钟。提示写明标有时间图标的商品每12小时会发生变更。",
+      "胡奇的幸运箱归类为“幸运箱”，蓝色晶石图标旁标价100，购买栏显示10/10。",
+      "神秘奖牌归类为“召唤”，图标数量50，优惠20%，标价160，购买栏显示4/4。",
+      "银河书签归类为“召唤”，图标数量5，优惠10%，标价810，购买栏显示2/2。",
+      "魔罗戈拉归类为“强化技能材料”，优惠50%，标价250，购买栏显示10/10。",
+      "底部露出“英雄升级材料”“飞翔的灵药”和标价600。右上铃铛角标为9，信封角标为3。"
+    ],
+    "uncertain": [
+      "飞翔的灵药一行下部超出画面，购买栏数字未知。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0714",
+    "name": "shop_wandering_mystic_medals_sold_out_01.png",
+    "image": "tests/fixtures/historical/global_cn/huche_shop/huche-20261119-rotating-sold-out.png",
+    "sha256": "034fd5f034b83ba19a9e4ba8cb1d825de8778c99529efde49b19914bc9bde794",
+    "description_zh": "流浪商店显示魔罗戈拉和两种灵药，底部的神秘奖牌一行变暗，并标明已售罄。",
+    "visible_facts": [
+      "左侧蓝色长耳商人没有对白框。商店开放期间为2026/11/19 03:00至2026/11/26 02:59，距离下次道具更新还剩0小时55分钟。",
+      "顶部书签商品行被截断，可见图标数量5、优惠10%、“特别商品”和“2/2 购买”。",
+      "魔罗戈拉为强化技能材料，标价250，购买栏显示10/10。飞翔的灵药为英雄升级材料，标价600，购买栏显示1/1。觉醒的灵药为觉醒材料，标价700，购买栏显示1/1。三行均标有优惠50%和绿色“购买”按钮。",
+      "底部神秘奖牌带时钟图标，数量50，优惠20%，标价160，购买栏显示0/2，文字为“此商品已售罄”。",
+      "左下提示标有时间图标的商品每12小时会发生变更。右上铃铛角标为4，信封角标为3。"
+    ],
+    "uncertain": [
+      "顶部书签商品的价格未显示。无法从单帧判断神秘奖牌何时售罄。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0715",
+    "name": "shop_wandering_timed_summon_goods_01.png",
+    "image": "tests/fixtures/historical/global_cn/huche_shop/huche-20261119-rotating.png",
+    "sha256": "1e9368fba9fcde0a758a19df0ad909c3ac1eb487ba70340e913d21e79028b2f5",
+    "description_zh": "流浪商店展示四行带时钟图标的召唤商品，每行均可见折扣、晶石标价和绿色“购买”按钮。",
+    "visible_facts": [
+      "左侧商人对白为“神出鬼没！见到胡奇算你幸运！”",
+      "商店开放期间为2026/11/19 03:00至2026/11/26 02:59，距离下次道具更新还剩4小时27分钟。提示写明标有时间图标的商品每12小时会发生变更。",
+      "史诗书签数量5，优惠20%，标价80，购买栏显示2/2。",
+      "圣约书签数量5，优惠10%，标价90，购买栏显示2/2。",
+      "神秘奖牌数量50，优惠20%，标价160，购买栏显示2/2。",
+      "4~5★属性召唤缘分选择箱（火焰/寒气/自然）数量5，优惠20%，标价480，购买栏显示1/1。",
+      "底部另露出一行带时钟图标的“货币”商品，标价135。右上铃铛角标为9，信封角标为3。"
+    ],
+    "uncertain": [
+      "底部货币商品的名称、数量和购买栏未显示。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0716",
+    "name": "battle_dispatch_equipment_bag_full_01.png",
+    "image": "tests/fixtures/historical/global_cn/repeat_combat/equipment-inventory-full.png",
+    "sha256": "f9d7de34ea799d88a7f00f2a7a1d8d8fcd1e0640db28af321e80f980e069966f",
+    "description_zh": "准备战斗页的“托管战斗”窗口上覆盖着装备背包已满提示，背景变暗。",
+    "visible_facts": [
+      "前景原文为“装备背包已满。请整理或扩充装备背包后再重试。”下方显示“点击关闭”和向下箭头。",
+      "背景窗口可辨“托管战斗设置”“装备自动整理设置”“出售”“萃取”和“开始”。“装备自动整理设置”和“萃取”呈浅色。",
+      "背景可辨“装备分数设置”旁的28。“排除速度副能力值设置”下方的两项是“英雄”和“传说”，数值均为4。",
+      "托管战斗窗口右上两枚图标旁分别显示410和202，外层页面右下可见3/10和“快速战斗”。"
+    ],
+    "uncertain": [
+      "当前装备件数和背包容量未显示。触发提示的具体操作、关闭提示后的状态及战斗结果未知。"
+    ],
+    "confidence": "0.98",
+    "review_status": "reviewed",
+    "review_note": "对照原图背景局部，两项实为“英雄”和“传说”，阈值均为4；保留原始二审意见并纠正其替换建议。"
+  },
+  {
+    "id": "fixture_0717",
+    "name": "battle_equipment_sorting_extract_selected_01.png",
+    "image": "tests/fixtures/historical/global_cn/repeat_combat/gear-start-available.png",
+    "sha256": "e13642c0b6b83b6f064b0e46b3523b953664be0be807435f81522d65f87a4092",
+    "description_zh": "准备战斗页上方打开了“托管战斗”窗口，当前显示装备自动整理的萃取设置。",
+    "visible_facts": [
+      "“装备自动整理设置”和“萃取”高亮，“托管战斗设置”和“出售”呈暗色。",
+      "装备分数设为28，说明为“将选择低于所选装备分数的装备”。",
+      "“排除速度副能力值设置”中，“英雄”和“传说”均已勾选，速度阈值均为4。",
+      "“必选主能力值固值词条装备（速度除外）”已勾选，适用装备显示项链、戒指和靴子图标。“不选异界传说级别装备”未勾选。",
+      "窗口右上两种资源的数量分别为410和202，底部可见“开始”和“点击关闭”。"
+    ],
+    "uncertain": [
+      "画面未显示实际选中的装备或萃取结果。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0718",
+    "name": "event_palace_maid_daily_rewards_orange_dots_01.png",
+    "image": "tests/fixtures/historical/global_cn/royal_maid_2026_11_26/royal-maid-claim-ready.png",
+    "sha256": "0ebcd8f0a73efe015846ad97fdd95a6dde82acd49bb13f00b93d8ae8bba0315c",
+    "description_zh": "活动页选中“王宫女仆的日常”，进度为400/400，各档奖励图标旁均有橙点。",
+    "visible_facts": [
+      "页面显示“1周目进行中”“活动规则”和“剩余20天19小时28分”。首个双剑节点高亮，后面六个节点带锁。",
+      "八档奖励门槛依次为50、100、150、200、250、300、350、400，底部绿色进度线延伸至400。",
+      "每档均显示数量为15的圆形代币，300、350、400三档还各有一个绿叶图标。所有奖励图标旁均有橙点，未见绿色对勾。",
+      "左侧选中的“王宫女仆的日常”旁也有橙点，下方可见“派对失物招领处”。"
+    ],
+    "uncertain": [
+      "绿叶奖励未标明数量，画面未显示领取结果。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0719",
+    "name": "event_palace_maid_daily_rewards_checked_01.png",
+    "image": "tests/fixtures/historical/global_cn/royal_maid_2026_11_26/royal-maid-claim-received.png",
+    "sha256": "12cb813b6a8d1036d9d9e3211e632e5bd9985f3e10b663821394c9e7c0fb7043",
+    "description_zh": "活动页选中“王宫女仆的日常”，进度为400/400，八档奖励中的每个图标都覆盖绿色对勾。",
+    "visible_facts": [
+      "页面显示“1周目进行中”“活动规则”和“剩余20天19小时27分”。首个双剑节点高亮，后面六个节点带锁。",
+      "奖励门槛依次为50、100、150、200、250、300、350、400，绿色进度线延伸至最后一档。",
+      "八档均可见数量为15的圆形代币，最后三档各有一个绿叶图标。共11个奖励图标均已淡化并显示绿色对勾。",
+      "左侧“派对失物招领处”旁有橙点。"
+    ],
+    "uncertain": [
+      "无法从单帧确认奖励如何领取或是否已计入库存。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0720",
+    "name": "event_party_lost_and_found_tokens_held_01.png",
+    "image": "tests/fixtures/historical/global_cn/royal_maid_2026_11_26/royal-maid-exchange-page.png",
+    "sha256": "e56953f02261c12639b344fb7a43aad49abc74863519daa48d128d61bd5b842d",
+    "description_zh": "活动页选中“派对失物招领处”，显示持有代币120枚，两排各有四张完整可见的物品卡。",
+    "visible_facts": [
+      "页面显示“帮忙找回失物并领取谢礼吧！”和“剩余20天19小时27分”。各卡价格旁的代币图标与“持有：120”旁的图标相同。",
+      "上排从左到右为圆盘挂绳（数量5，2/2，价格200）、红金色书册（1/1，90）、白金色箱子（3/3，60）、星形挂绳（数量5，3/3，40）。",
+      "下排从左到右为根须状物品（2/2，价格150）、蓝色封面书册（1/1，90）、橙色晶体（3/3，50）、灰黑色箱子（数量2，4/4，40）。",
+      "右侧还露出上下两张卡片的边缘。"
+    ],
+    "uncertain": [
+      "物品正式名称、右上角分数的具体含义及右侧被截断的物品未知。画面未显示兑换结果。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0721",
+    "name": "event_royal_maid_daily_reward_claimed_01.png",
+    "image": "tests/fixtures/historical/global_cn/royal_maid_2026_11_26/royal-maid-reward-notice.png",
+    "sha256": "a193797b9794eb65fb1e4cde14a546e37e83edb50f00dff2b784d250e4af3483",
+    "description_zh": "「王宫女仆的日常」活动页上覆盖着「活动说明」弹窗，中央显示「已领取奖励。」。",
+    "visible_facts": [
+      "弹窗底部写有「点击关闭」，下方有向下箭头。",
+      "背景可辨「1周目进行中」「400/400」「活动规则」，右上角显示「剩余20天19小时27分」。",
+      "底部奖励进度依次标有50、100、150、200、250、300、350、400，多张奖励卡上可见勾选标记。"
+    ],
+    "uncertain": [
+      "弹窗未列出此次领取的奖励名称、数量或对应档位。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0722",
+    "name": "urgent_mission_catalyst_search_upper_selected_01.png",
+    "image": "tests/fixtures/historical/global_cn/urgent_tasks/urgent-tasks-detail-no-attempts.png",
+    "sha256": "8266f4ac65ecc1ad711f783b5e1dacbb5505732a4a45e08c7a00154dc463b857",
+    "description_zh": "「紧急任务」的「搜索催化剂」页面正在选择难度，「上级难度」带有亮色边框。",
+    "visible_facts": [
+      "「一般难度」和「上级难度」均标有「可进行」。右下方显示「剩余3天」和「战斗准备（0/5）」。",
+      "「可在此任务中获得！」下方画有金币宝箱、灰色箱子、白色礼盒和带叶根状物。绿色「兑换」按钮标价100，旁边有宝箱图标。",
+      "顶部与兑换价格相同的货币图标旁显示50，另外两项资源显示960/360和602，铃铛角标为4。",
+      "底部写有「紧急任务无延长期。紧急任务结束时，持有的活动货币也将立即清空。」"
+    ],
+    "uncertain": [
+      "画面未说明0/5的具体含义，也未显示兑换或进入战斗的结果。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  }
+]

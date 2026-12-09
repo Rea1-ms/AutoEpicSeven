@@ -1,8 +1,0 @@
-{
-  "sample_id": "fixture_0179",
-  "reviewer_agent": "/root/review_evidence/batch_check_e",
-  "source_image_sha256": "1dd9ce1257f8e957312b24e54335fcfd9d53c2ed4a1b0313d8b3c7c6732f9ecb",
-  "observation": "0179｜外围区域路线，右上篝火节点有框，右栏「休整」「可整顿队伍或进行英雄升阶。」，右下「进入」；下方英雄3。尚看不出玩家选择哪项休整操作。",
-  "recorded_at_utc": "2026-12-07T08:09:36.893Z",
-  "recorder": "/root/review_evidence"
-}

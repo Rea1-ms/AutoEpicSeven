@@ -1,9 +1,0 @@
-{
-  "sample_id": "fixture_0238",
-  "revision_author_agent": "/root/author_0238",
-  "source_image_sha256": "a577addc30d1ea80b03a94a3d1594524f46fd24e794b587ec4a65a4577739ca5",
-  "previous_proposal_sha256": "83a0f47df8f6d9a44b2860c8e7d6d94a08722cda8c36c9039fae00678f68bffd",
-  "revision_sha256": "b847cd37f93796df8290d0883e31e2d7851e87f0fe014af70a05d398480a0ffe",
-  "review_sha256": "cbd07f4fbd5e4d20c02997ac7eceb10e8a220adf27fc199338cd8e0e8b702ee2",
-  "reason": "对照原图补充左侧速度行灰色和闭锁图标，并在名称中体现此状态。"
-}

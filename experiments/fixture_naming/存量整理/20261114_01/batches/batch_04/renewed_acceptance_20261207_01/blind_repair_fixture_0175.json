@@ -1,8 +1,0 @@
-{
-  "sample_id": "fixture_0175",
-  "reviewer_agent": "/root/review_evidence/repairs_independent",
-  "source_image_sha256": "5aec204de17b58efd49655b9be2f34c303981fd348c31918338bcd2302733343",
-  "observation": "0175｜「彗星神殿：外围区域」路线图，中间交叉双剑与面具图标呈蓝色高亮，右侧头盔状图标上有白色倒三角；图中未给节点名称，无法确认进入或完成战斗。",
-  "recorded_at_utc": "2026-12-07T08:14:19.702Z",
-  "recorder": "/root/review_evidence"
-}

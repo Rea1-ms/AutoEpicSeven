@@ -1,9 +1,0 @@
-{
-  "sample_id": "fixture_0375",
-  "operator": "/root/author_0375",
-  "reason": "初稿包含回车，另存单换行版本",
-  "original_sha256": "99009fc869fc0981a670c32335394e05861d07669f7924ce6678f8890e18a933",
-  "revision_sha256": "9892ce4a68ac6166536591a51c94f7689ac9544a699c4ed6c36f7316d90b2c8f",
-  "source_image_sha256": "a9c5e8afbf42265afb0826f45d747d0a0caa0bd9235f044067858601a3ff3bf2",
-  "content_equal_after_newline_normalization": true
-}

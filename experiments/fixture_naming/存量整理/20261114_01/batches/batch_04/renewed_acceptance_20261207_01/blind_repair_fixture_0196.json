@@ -1,8 +1,0 @@
-{
-  "sample_id": "fixture_0196",
-  "reviewer_agent": "/root/review_evidence/repairs_independent",
-  "source_image_sha256": "e5f552e48ef8299f51d41d4aa30093766bc7c70f559f6cffd4a2d827e6cd45c3",
-  "observation": "0196｜「战士招募券」候选英雄列表，左栏写「无选择的英雄。」，底部「招募英雄」按钮暗淡；无法确认已选中或招募任何英雄。",
-  "recorded_at_utc": "2026-12-07T08:14:19.705Z",
-  "recorder": "/root/review_evidence"
-}

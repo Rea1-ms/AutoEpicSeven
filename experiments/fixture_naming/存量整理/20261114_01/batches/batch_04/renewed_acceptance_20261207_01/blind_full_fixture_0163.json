@@ -1,8 +1,0 @@
-{
-  "sample_id": "fixture_0163",
-  "reviewer_agent": "/root/review_evidence/batch_check_c",
-  "source_image_sha256": "ecd10d37a6df60503b122292063638c1859cbec99e2682a1e67fd5f88a70d8bb",
-  "observation": "0163 可见「彗星神殿：深层区域」路线图，左方营火经亮点连至蓝光问号，向右再连上方带白色倒三角的亮问号；底部圆标6、战利品9、英雄5。问号事件内容和是否已点击无法确认。",
-  "recorded_at_utc": "2026-12-07T08:09:36.851Z",
-  "recorder": "/root/review_evidence"
-}

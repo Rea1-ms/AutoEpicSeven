@@ -1,9 +1,0 @@
-{
-  "fixture": "fixture_0380",
-  "reviewer": "/root/batch08_reaudit_0380",
-  "observed_at_utc": "2026-11-16T19:40:14.849Z",
-  "image_file": "inputs/fixture_0380.png",
-  "image_sha256": "d44d30de80a9edda354fb3a37225e8699a29477c0ec4f2fa35c3663fc079e63c",
-  "observation": "深蓝至黑色背景中央有金色装饰框和红色闭合帷幕，帷幕中央有暗色竖缝；右上角有两个灰色图标及一条竖线。画面没有可辨文字、数字或人物。",
-  "uncertainty": "单帧不能确认页面用途、所属业务、前后状态或图标功能。"
-}

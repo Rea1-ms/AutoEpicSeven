@@ -1,9 +1,0 @@
-{
-  "sample_id": "fixture_0274",
-  "reviewer_agent": "/root/review_0271",
-  "image_sha256": "d6ef32b27de2d3b02ca345a3926d34445166b5fdd227977658d2b63c460afdc1",
-  "independent_observation": [
-    "一起收集胡萝卜页面，今日获得 880。",
-    "200、400、600、800 四档均显示领取按钮，物品图标旁有橙点。"
-  ]
-}

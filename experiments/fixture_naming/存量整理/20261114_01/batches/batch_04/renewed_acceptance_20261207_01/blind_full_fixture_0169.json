@@ -1,8 +1,0 @@
-{
-  "sample_id": "fixture_0169",
-  "reviewer_agent": "/root/review_evidence/batch_check_d",
-  "source_image_sha256": "be52643caf45ae1a26eba8c8bee3e0254efcb3ba74d4388711ee4d8a92c54e29",
-  "observation": "0169：标题「彗星神殿：外围区域」，地图右侧同列有两个亮的双剑节点，下方双剑带选框；侧栏「一般战斗」「胜利时可获得探查经验值。」，两名60级敌人、蓝色奖励图标、「进入」。不能确认敌名、奖励名称及是否已开战。",
-  "recorded_at_utc": "2026-12-07T08:09:36.870Z",
-  "recorder": "/root/review_evidence"
-}

@@ -1,8 +1,0 @@
-{
-  "sample_id": "fixture_0200",
-  "reviewer_agent": "/root/review_evidence/batch_check_h",
-  "source_image_sha256": "9df7c115a52a9653bddaac5dc3d4a941a2b5cf2ca05a4bfc68e4d2d718375b81",
-  "observation": "0200：标题“彗星神殿：中心区域”，夜间帐篷营火旁四个60级角色；右侧依次显示“进行英雄升阶。”“使死亡的英雄复活。”“恢复生命体征。”“英雄生命值恢复50%。”，第一项亮，其余较暗；右下“离开”，底部战利品4、英雄5，顶部3/3、16/18。图中未展示选择或执行结果。",
-  "recorded_at_utc": "2026-12-07T08:09:36.989Z",
-  "recorder": "/root/review_evidence"
-}

@@ -1,1 +1,0 @@
-{"sample_id":"fixture_0414","observer":"/root/blind_0414","recorder":"/root","observation":"画面中央弹窗写着“确定要跳过故事吗？”，下方左侧为“取消”，右侧为“确认”；背景被压暗，能看到雪地、人物，右上角有“跳过”。无法从单帧确认故事具体内容、点击后的结果或弹窗出现前的操作。","suggested_name":"story_skip_confirmation_dialog_01.png","image_sha256":"2437a08d2283c7015c806df4a73b575efa69dcbe37b00b2984a59cf7e79fded5"}

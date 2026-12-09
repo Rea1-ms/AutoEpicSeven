@@ -1,8 +1,0 @@
-{
-  "sample_id": "fixture_0181",
-  "reviewer_agent": "/root/review_evidence/batch_check_e",
-  "source_image_sha256": "56b9149e569d29914ee9f178d1a5bc28d8d4321a68cadcb1ea0725201c1719d5",
-  "observation": "0181｜中心区域全宽路线图，左边问号、双剑、中间蓝色天平节点与右上宝箱状图标沿虚线相连；宝箱上方有白色倒三角。底部圆标5、战利品6、英雄4；未见右侧详情，图中没有宝箱文字或奖励结果。",
-  "recorded_at_utc": "2026-12-07T08:09:36.899Z",
-  "recorder": "/root/review_evidence"
-}

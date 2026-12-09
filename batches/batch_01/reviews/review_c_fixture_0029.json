@@ -1,8 +1,0 @@
-{
-  "reviewer_agent": "/root/batch01_reviewer_c_probe",
-  "sample_id": "fixture_0029",
-  "reviewed_proposal_sha256": "7cd685cf76390daa5acba9050683d3ed7343368298dea56dabac9cd0119b58b4",
-  "independent_observations": "彗星神殿·中心区域事件选择画面。中央橙色火焰形象下方显示指尖传来如灼烧般的疼痛，能感觉到火光深处似乎有什么东西正在蠕动。左侧选项为忍住疼痛再次尝试，并说明所有英雄生命值降低40%、有50%几率获得1个随机战利品；右侧选项为现在就撤离。",
-  "issues": [],
-  "decision": "accept"
-}

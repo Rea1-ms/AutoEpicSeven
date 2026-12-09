@@ -1,8 +1,0 @@
-{
-  "sample_id": "fixture_0172",
-  "reviewer_agent": "/root/review_evidence/batch_check_d",
-  "source_image_sha256": "4fc3c1f887786f88bd50d9289b521a837283b58fa9ef1fde0a117ce1833c1231",
-  "observation": "0172：同标题全宽地图，中部箱形路标带蓝色亮圈，其右上面具双剑状节点和右侧问号均发亮，各有倒三角。左下圆标3、战利品1、英雄4，右上12/14。没有文字能确认面具节点正式名称或选定了哪条路线。",
-  "recorded_at_utc": "2026-12-07T08:09:36.882Z",
-  "recorder": "/root/review_evidence"
-}

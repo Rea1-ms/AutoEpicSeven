@@ -1,8 +1,0 @@
-{
-  "sample_id": "fixture_0160",
-  "reviewer_agent": "/root/review_evidence/batch_check_b",
-  "source_image_sha256": "1ec8970dc7cbee6584c81585f2c9b0c44c42ddfbac558c373a163a2f198886bf",
-  "observation": "0160｜中心区域节点路线图。亮起的左侧问号、交叉双剑、中央蓝色发光问号和右上宝箱以点线相接，宝箱上有白色倒三角；其余节点暗淡。底部圆圈6、战利品5、英雄4。单帧无法确认节点已点击或右上宝箱已领取。",
-  "recorded_at_utc": "2026-12-07T08:09:36.839Z",
-  "recorder": "/root/review_evidence"
-}

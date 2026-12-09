@@ -1,9 +1,0 @@
-{
-  "sample_id": "fixture_0207",
-  "reviewer": "/root/review_0206",
-  "image_sha256": "78b719054c7e59276c2ea9bbf4dd758ba04b8b7367792e9c53ca30315e6ab011",
-  "observations": [
-    "彗星神殿外围区域，弹出观测站望远镜镜片。",
-    "攻击时伤害量降低30%，但额外伤害量提升200%；底部点击关闭。"
-  ]
-}

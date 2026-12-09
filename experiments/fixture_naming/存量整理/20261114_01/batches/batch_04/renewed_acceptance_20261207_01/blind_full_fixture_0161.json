@@ -1,8 +1,0 @@
-{
-  "sample_id": "fixture_0161",
-  "reviewer_agent": "/root/review_evidence/batch_check_b",
-  "source_image_sha256": "488607614e221908069455e8525ca9a7b1bf5a1ed8ff57c18a328601eeae4196",
-  "observation": "0161｜中心区域，洞中火光，文字“靠近火光后，暖意顺着指尖蔓延而上。隐约能看到里面有什么东西正在闪烁。”底部两项“将手伸向更深处”（所有英雄生命值降低30%，有50%的几率获得1个随机战利品）和“只带上目前获得的东西并撤离”。英雄4、战利品5。尚无选择结果。",
-  "recorded_at_utc": "2026-12-07T08:09:36.843Z",
-  "recorder": "/root/review_evidence"
-}

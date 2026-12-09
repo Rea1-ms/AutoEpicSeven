@@ -1,8 +1,0 @@
-{
-  "sample_id": "fixture_0192",
-  "reviewer_agent": "/root/review_evidence/batch_check_g",
-  "source_image_sha256": "69e28174534330c0043ba1906b58cd59162ca37a36dea034e4f5bb92e9060b3f",
-  "observation": "0192：标题「射手招募券」，左栏无选择，尤贝乌斯、贝洛妮卡、莉珈等射手卡；海上幽灵佛里蒂丝和小恶魔路雅旁有黄色星形标记，右下招募按钮暗色；顶端4/4、17/22。标记具体用途和此前操作不能确认。",
-  "recorded_at_utc": "2026-12-07T08:09:36.956Z",
-  "recorder": "/root/review_evidence"
-}

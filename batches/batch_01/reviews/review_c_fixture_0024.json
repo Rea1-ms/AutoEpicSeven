@@ -1,8 +1,0 @@
-{
-  "reviewer_agent": "/root/batch01_reviewer_c_probe",
-  "sample_id": "fixture_0024",
-  "reviewed_proposal_sha256": "2ef1424695be2e0b23835d138ffb3f24db9eed8e8998b60e535f387da6ad09c7",
-  "independent_observations": "次元探查主界面，左上标题为次元探查。中央可见研究、舰桥、次元核共鸣和探查记录档案入口；舰桥入口上方有黄色数字2标记。右下显示第4阶段及开始探查按钮，左下显示主题等级Lv.20。",
-  "issues": [],
-  "decision": "accept"
-}

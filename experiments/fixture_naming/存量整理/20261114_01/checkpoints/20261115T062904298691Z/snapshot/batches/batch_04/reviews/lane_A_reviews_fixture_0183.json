@@ -1,9 +1,0 @@
-{
-  "reviewer": "lane_A",
-  "sample_id": "fixture_0183",
-  "scores": {"page_accuracy": 5,"object_accuracy": 5,"state_accuracy": 4,"fact_boundary": 4,"format": 5,"overall": 4},
-  "issues": [
-    "图片可见黄色虚线路径向右上方延伸，但描述中的“路线指向”带有目标或方向关系推断；建议改为仅描述路径位置和宝箱节点。"
-  ],
-  "decision": "accept"
-}

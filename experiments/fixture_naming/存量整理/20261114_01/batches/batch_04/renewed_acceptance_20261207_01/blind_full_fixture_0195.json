@@ -1,8 +1,0 @@
-{
-  "sample_id": "fixture_0195",
-  "reviewer_agent": "/root/review_evidence/batch_check_h",
-  "source_image_sha256": "b54d5c2a975f947191e93c4071416634cd46157cd8ef931b74f0bc2fa170308d",
-  "observation": "0195：标题“战士招募券”，左侧“无选择的英雄。”，右侧可见赛珂兰特、赫卡特、传承雅蜜琪等卡，顶部1/4、10/22，底部战利品4、英雄3及暗色“招募英雄”。图中没有实际招募结果。",
-  "recorded_at_utc": "2026-12-07T08:09:36.966Z",
-  "recorder": "/root/review_evidence"
-}

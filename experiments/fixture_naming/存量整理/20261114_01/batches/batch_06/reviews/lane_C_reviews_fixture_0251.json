@@ -1,9 +1,0 @@
-{
-  "reviewer": "lane_C",
-  "sample_id": "fixture_0251",
-  "scores": {"page_accuracy": 5, "object_accuracy": 5, "state_accuracy": 4, "fact_boundary": 5, "format": 5, "overall": 4},
-  "issues": [
-    "提议名中的“two_locks”可能让人理解为画面只存在两个锁定图标；原图左右栏可见多个锁定图标，建议后续改用更中性的锁定状态描述。"
-  ],
-  "decision": "revise"
-}

@@ -1,9 +1,0 @@
-{
-  "reviewer": "lane_A",
-  "sample_id": "fixture_0181",
-  "scores": {"page_accuracy": 5,"object_accuracy": 5,"state_accuracy": 4,"fact_boundary": 4,"format": 5,"overall": 4},
-  "issues": [
-    "图中确有黄色虚线路径连接高亮节点与宝箱，但“显示经过战斗与特殊节点通往宝箱节点”带有路线先后和经过关系推断；建议改为描述可见节点及连线。"
-  ],
-  "decision": "accept"
-}

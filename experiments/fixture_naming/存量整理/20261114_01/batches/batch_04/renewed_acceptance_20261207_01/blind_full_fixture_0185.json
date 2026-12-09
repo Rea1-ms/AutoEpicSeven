@@ -1,8 +1,0 @@
-{
-  "sample_id": "fixture_0185",
-  "reviewer_agent": "/root/review_evidence/batch_check_f",
-  "source_image_sha256": "ede44fdd277f9ad53f5bfe57291508584d2d68d473fabdf7c4343fec4700ebdf",
-  "observation": "0185：“彗星神殿：外围区域”，四张职业招募券，依次为骑士、战士、精灵师、盗贼，每张均有“招募英雄”。底部有“返回”，右侧“进入探查”变暗。未显示选定职业或英雄。",
-  "recorded_at_utc": "2026-12-07T08:09:36.913Z",
-  "recorder": "/root/review_evidence"
-}

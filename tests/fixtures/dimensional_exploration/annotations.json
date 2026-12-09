@@ -1,0 +1,4492 @@
+[
+  {
+    "id": "fixture_0017",
+    "name": "battle_team_setup_three_heroes_one_empty_slot_01.png",
+    "image": "tests/fixtures/dimensional_exploration/combat/MuMu-20260922-081423-319.png",
+    "sha256": "b7664ec7894de2789e6b3553d35689006acdd3d5e7ca3cc81ad9a8c90df473d3",
+    "description_zh": "准备一般战斗页面中队伍有三名英雄与一个空位。",
+    "visible_facts": [
+      "左上角显示准备一般战斗",
+      "中央显示三名60级英雄及一个无人站立的蓝色位置",
+      "队伍战斗力显示361992，右下角有开始战斗按钮",
+      "右侧英雄列表突出显示起源拉斯"
+    ],
+    "uncertain": [
+      "无法从画面确定所属业务或关卡",
+      "无法确认空位能否在当前规则下添加英雄"
+    ],
+    "confidence": "0.96",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0018",
+    "name": "battle_field_sinful_angelica_skills_single_enemy_visible_01.png",
+    "image": "tests/fixtures/dimensional_exploration/combat/MuMu-20260922-081430-868.png",
+    "sha256": "eee65ef01afcb8bc72a19b00b892713b3c35d43d445953dd9fd41f50ba6af2d3",
+    "description_zh": "战斗场地中罪戾的安洁莉卡技能按钮可见，右侧有一名敌人。",
+    "visible_facts": [
+      "左下当前角色名称为罪戾的安洁莉卡，生命值为11463/11463。",
+      "右下有三个技能图标，其中左侧图标带发光边缘。",
+      "左侧三名角色站立，右侧有一名60级敌人。",
+      "顶部可见二倍速、自动和暂停图标。"
+    ],
+    "uncertain": [
+      "画面没有显示关卡或业务模式名称。",
+      "无法仅凭技能发光确认自动战斗是否开启或当前可执行动作。"
+    ],
+    "confidence": "0.9",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0019",
+    "name": "battle_skill_animation_nurse_yulha_rebirth_caption_visible_01.png",
+    "image": "tests/fixtures/dimensional_exploration/combat/MuMu-20260922-081440-084.png",
+    "sha256": "e8197f6b62f552267185e1313cc3a7354b8acfe81b40a6223ba5732bae447f8a",
+    "description_zh": "战斗技能演出画面，保健室老师律荷位于黑色背景中央，左上显示重生的时刻到了！。",
+    "visible_facts": [
+      "左上显示保健室老师律荷和重生的时刻到了！。",
+      "中央角色处于黑色背景和紫色光效中。",
+      "底部角色生命显示28769/28769。",
+      "右上可见两倍速、自动和暂停图标。"
+    ],
+    "uncertain": [
+      "无法确认所属战斗业务或关卡。",
+      "无法由画面确认技能结果及是否有人复活。"
+    ],
+    "confidence": "0.95",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0020",
+    "name": "exploration_victory_dimensional_fragments_claimed_continue_visible_01.png",
+    "image": "tests/fixtures/dimensional_exploration/combat/MuMu-20260922-081517-145.png",
+    "sha256": "50c883a8c2a54adedbe0828205d8b24c7e25480dbb8572ade6406616a7648e1e",
+    "description_zh": "探查胜利结算画面，顶部显示 VICTORY 与进度条，中央次元碎片奖励卡呈暗色（数量 56）且卡片底部按钮显示“完成领取”，画面底部“继续探查”按钮可见。",
+    "visible_facts": [
+      "顶部横幅显示“VICTORY”字样，左侧蓝色心形图标旁显示“3/3”",
+      "横幅下方进度条左侧显示圆形徽章“2”，中部显示“0 / 150”，右侧显示“+150”",
+      "中央“次元碎片”奖励卡呈暗色，上方显示碎片图标及数量“56”",
+      "中央奖励卡说明文案显示“可在探查中使用的货币。探查结束时将立即消失。”",
+      "中央奖励卡底部按钮呈暗色并显示“完成领取”",
+      "画面底部紫色金边“继续探查”按钮可见",
+      "暗色废墟背景左侧可见 3 名角色"
+    ],
+    "uncertain": [
+      "画面未显示该探查玩法的完整名称",
+      "左上蓝色图标旁“3/3”的具体含义无法仅凭单帧确认",
+      "顶部圆形徽章“2”及进度条“0 / 150”、“+150”对应的具体数值机制无法仅凭单帧确认",
+      "无法仅凭单帧确认当前次元碎片总持有量及左侧角色名称"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0021",
+    "name": "battle_general_menu_labyrinth_progress_93_percent_01.png",
+    "image": "tests/fixtures/dimensional_exploration/entry/MuMu-20260921-105748-548.png",
+    "sha256": "c1596e1e7408373f5a266b0fa394b16295cf98967c703b66b3310bbc263cd0bc",
+    "description_zh": "战斗菜单选中一般页签，迷宫卡片显示玛尔里库斯的意识总进度93%。",
+    "visible_facts": [
+      "左上显示战斗。",
+      "一般页签高亮，旁边可见赛季与事件页签。",
+      "可见次元探查、精灵祭坛、讨伐、迷宫卡片。",
+      "迷宫卡片下方显示玛尔里库斯的意识及总进度93%。"
+    ],
+    "uncertain": [
+      "无法确认未完整显示的右侧卡片名称。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0022",
+    "name": "dimensional_exploration_title_star_journey_return_level20_enter_visible_01.png",
+    "image": "tests/fixtures/dimensional_exploration/entry/MuMu-20260921-105750-804.png",
+    "sha256": "b3120ab9a97690c5a59003c93657234918dfb67f519554dcd458ed469c7a4d8e",
+    "description_zh": "次元探查主题星之旅程归途入口页显示主题等级20及进入探查按钮。",
+    "visible_facts": [
+      "左上角标题为次元探查",
+      "主题标题为星之旅程归途",
+      "左下角主题等级为Lv.20",
+      "右下角显示进入探查按钮"
+    ],
+    "uncertain": [
+      "无法确认当前探查进度",
+      "无法确认进入后具体阶段"
+    ],
+    "confidence": "0.98",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0023",
+    "name": "dimension_exploration_selection_star_journey_homecoming_visible_01.png",
+    "image": "tests/fixtures/dimensional_exploration/entry/MuMu-20260922-081145-848.png",
+    "sha256": "cc77a47a4a884b5e9ca02dd9f55b50685797b529915ade2fcd130d26834a5e3a",
+    "description_zh": "次元探查选择页显示星之旅程归途入口，其余可见节点标为未发现。",
+    "visible_facts": [
+      "左上标题为次元探查。",
+      "左上球形入口标有星之旅程，下方为归途。",
+      "其余可见球形节点显示未发现及锁形图标。",
+      "顶部资源数量为1154。"
+    ],
+    "uncertain": [
+      "无法从画面确认星之旅程入口点击后的进入条件。"
+    ],
+    "confidence": "0.98",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0024",
+    "name": "dimensional_exploration_hub_stage_4_start_exploration_visible_01.png",
+    "image": "tests/fixtures/dimensional_exploration/entry/MuMu-20260922-081153-551.png",
+    "sha256": "e66f555d51207010d74f010729d3a1b34e40746865fd27c9b74330af1f76fd3d",
+    "description_zh": "次元探查主界面，当前显示第4阶段，开始探查按钮可见。",
+    "visible_facts": [
+      "左上标题为次元探查。",
+      "右下阶段栏为第4阶段，下方显示开始探查按钮。",
+      "中央有研究、舰桥、次元核共鸣及探查记录档案入口。",
+      "舰桥入口上方显示黄色数字2标记。",
+      "左下主题等级为20。"
+    ],
+    "uncertain": [
+      "无法确认第4阶段的完成情况。",
+      "舰桥数字2的具体含义无法由画面确定。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0025",
+    "name": "comet_temple_outer_area_effect_selection_no_card_highlighted_01.png",
+    "image": "tests/fixtures/dimensional_exploration/entry/MuMu-20260922-081207-157.png",
+    "sha256": "2542e15b4d03c36f491764e84616d4e772335c9c6039ef25a9e5c16985f18a2b",
+    "description_zh": "彗星神殿外围区域的持续效果卡片选择页，多张卡片可见，未见选中高亮，选择按钮暗淡。",
+    "visible_facts": [
+      "左上标题为彗星神殿：外围区域",
+      "可见雇佣契约、痛苦机械装置、沉重包袱、基础锻炼铁锤卡片",
+      "各卡片均有持续效果和招募英雄区域",
+      "右下选择按钮文字和底色暗淡"
+    ],
+    "uncertain": [
+      "暗淡按钮的实际可点击性无法仅凭截图确认",
+      "未能确认是否有画面外的已选卡片"
+    ],
+    "confidence": "0.94",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0026",
+    "name": "comet_temple_outer_area_heavy_baggage_highlighted_01.png",
+    "image": "tests/fixtures/dimensional_exploration/entry/MuMu-20260922-081226-118.png",
+    "sha256": "1c3caee40c27c4f0f2a2767a4e7e449b3bd45d95da5b89d272106c93825444b9",
+    "description_zh": "彗星神殿外围区域的卡片选择页，沉重包袱卡片以金色边框高亮。",
+    "visible_facts": [
+      "页标题显示彗星神殿·外围区域。",
+      "可见雇佣契约、痛苦机械装置、沉重包袱和基础锻炼铁锤卡片。",
+      "沉重包袱卡片金色高亮，文字显示战斗胜利时探查货币获得量提升20%。",
+      "右下显示选择按钮。"
+    ],
+    "uncertain": [
+      "无法确认是否已经按下选择按钮。",
+      "右侧未完整显示的卡片内容不确定。"
+    ],
+    "confidence": "0.97",
+    "review_status": "needs_revision",
+    "review_note": "原稿将左上标题“彗星神殿：外围区域”抄成了“彗星神殿·外围区域”，第三张“沉重包袱”的金色高亮及探查货币获得量提升20%的效果均与原稿一致。"
+  },
+  {
+    "id": "fixture_0027",
+    "name": "dimensional_exploration_hub_stage4_continue_visible_01.png",
+    "image": "tests/fixtures/dimensional_exploration/entry/MuMu-20260924-091808-594.png",
+    "sha256": "f190190c22bc30c6d066d9ebb862abf6086b4a6fbc844d8d9f8742750686166f",
+    "description_zh": "次元探查内部区域页面显示第4阶段与继续按钮，舰桥有数字3标记。",
+    "visible_facts": [
+      "标题为次元探查",
+      "页面提供舰桥、研究、次元核共鸣、探查记录档案入口",
+      "舰桥上方黄色菱形标记为3",
+      "右下角显示第4阶段、放弃和继续，左下角主题等级为Lv.22"
+    ],
+    "uncertain": [
+      "数字3的业务含义无法确认",
+      "无法确认继续按钮对应的具体关卡内容"
+    ],
+    "confidence": "0.98",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0028",
+    "name": "dimension_exploration_abandon_dialog_cancel_confirm_visible_01.png",
+    "image": "tests/fixtures/dimensional_exploration/entry/MuMu-20260924-091811-816.png",
+    "sha256": "40303b73b8f1bf1d9f552b35064f7c3defd7933d7d22a81ce3304013045b4cc1",
+    "description_zh": "次元探查页面显示放弃正在进行中的探查确认弹窗。",
+    "visible_facts": [
+      "弹窗询问是否放弃正在进行中的探查。",
+      "弹窗提供取消和确认两个按钮。",
+      "背景可见次元探查标题及第4阶段文字。"
+    ],
+    "uncertain": [
+      "画面无法确认是否已选择放弃或探查最终结果。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0029",
+    "name": "comet_temple_center_fire_event_retry_or_retreat_choices_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/20261006-225005-148.png",
+    "sha256": "efcd12b6f95fbabf1a5bed97404466c8d5d42d8950f1c6b2447a334f9fc0627b",
+    "description_zh": "彗星神殿中心区域的火焰事件选择画面，可再次尝试或立即撤离。",
+    "visible_facts": [
+      "左上标题为彗星神殿·中心区域。",
+      "画面中央有橙色火焰形象，文字描述指尖灼烧疼痛。",
+      "左侧选项为忍住疼痛再次尝试，说明所有英雄生命值降低40%，有50%的几率获得1个随机战利品。",
+      "右侧选项为现在就撤离。"
+    ],
+    "uncertain": [
+      "无法确认已选择哪个选项。",
+      "无法由画面确认此前尝试次数或结果。"
+    ],
+    "confidence": "0.98",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0030",
+    "name": "comet_temple_center_area_story_small_flame_departure_text_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/20261007-014334-776.png",
+    "sha256": "382e5c56aa422d4fef06a6cb742bc0bee7d15e2a616c4f5665084b78272cff87",
+    "description_zh": "彗星神殿中心区域的剧情文字页，洞穴中央有小火焰，文字描述探查队将它留在身后并前往下一条通道。",
+    "visible_facts": [
+      "左上标题为彗星神殿：中心区域",
+      "洞穴中央显示橙色小火焰",
+      "文字写有将小小火焰留在身后，前往下一条通道",
+      "底部中央显示向下小三角",
+      "左侧显示英雄5、战利品4"
+    ],
+    "uncertain": [
+      "无法确认点击后会进入何种页面"
+    ],
+    "confidence": "0.98",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0031",
+    "name": "comet_temple_center_map_question_node_blue_glow_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/20261007-014348-592.png",
+    "sha256": "6816f00ce3a90c1f438d43e0a8abdb835b75181124f99407707c36edbc8d0ce1",
+    "description_zh": "彗星神殿：中心区域地图界面，第2列顶部问号节点呈蓝色发光光环状态，第3列顶部问号节点点亮且正上方带白色倒三角标记。",
+    "visible_facts": [
+      "页标题显示“彗星神殿：中心区域”，右侧带问号图标。",
+      "地图共可见4列节点，包含篝火、问号和交叉双剑三种图标形状。",
+      "第1列篝火节点呈点亮状态，通过金色点状虚线连向第2列顶部带有蓝色发光光环的点亮问号节点。",
+      "第3列顶部问号节点呈点亮状态，正上方有白色倒三角标记，其余问号及交叉双剑节点呈暗色。",
+      "左下显示数字4、“战利品 4”和“英雄 5”；右上显示5、62、289以及4/4和16/16。"
+    ],
+    "uncertain": [
+      "无法单凭单帧确认各问号节点对应的具体事件内容。",
+      "无法单凭单帧确认蓝色发光光环、白色倒三角标记及金色点状连线对应的具体玩法或状态含义。"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0032",
+    "name": "comet_temple_outer_event_observatory_coin_or_leave_choices_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20260922-081528-636.png",
+    "sha256": "e285f57a4ed8adaf3c15262cffc31499d328df0a96170ccaa92201bdb0204b1c",
+    "description_zh": "彗星神殿外围区域的破损观测站事件显示投币或直接离开两项选择。",
+    "visible_facts": [
+      "标题为彗星神殿：外围区域",
+      "中央绘有破损观测仪器，说明文字提及老旧投币口",
+      "左侧选项为尝试向投币口投入硬币，注明消耗50个次元碎片及30%概率获得观测站望远镜镜片",
+      "右侧选项为不投硬币，直接离开"
+    ],
+    "uncertain": [
+      "无法确认任一选项是否已被操作",
+      "无法确认投入硬币后的实际结果"
+    ],
+    "confidence": "0.98",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0033",
+    "name": "comet_temple_outer_event_broken_observatory_narrative_visible_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20260922-081548-987.png",
+    "sha256": "9f9d3542a2de58320e1c7722806607d89145f63bb2901d8267da13522848445f",
+    "description_zh": "彗星神殿外围区域显示破损观测仪插画及离开观测站的叙述。",
+    "visible_facts": [
+      "左上标题为彗星神殿：外围区域。",
+      "中央是破损的观测仪与坍塌屋顶插画。",
+      "文字叙述物品掉落在地并且探查队循星光走出观测站。",
+      "底部有向下三角标记，没有可见分支选项。",
+      "左侧显示英雄3、战利品1。"
+    ],
+    "uncertain": [
+      "掉落物的具体名称和是否计入持有数量无法确认。",
+      "向下标记的具体交互方式无法由单帧确认。"
+    ],
+    "confidence": "0.98",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0034",
+    "name": "comet_temple_center_broken_candlestick_event_three_choices_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20260923-232331-766.png",
+    "sha256": "774dd626d7fca5a2ca4aa0744505039794944d1150f46b9b878c480b5f160c2c",
+    "description_zh": "彗星神殿中心区域的破碎烛台事件，显示查看烛泪方向、重新燃起火种、修好烛台三个选项。",
+    "visible_facts": [
+      "左上标题为彗星神殿·中心区域。",
+      "中央显示破碎烛台与绿色烛泪。",
+      "左选项为查看烛泪流淌的方向，消耗1个战利品、获得300点探查经验值。",
+      "中选项为重新燃起残留的火种，1名随机英雄生命值降低40%、获得160点探查经验值。",
+      "右选项为修好烛台并将其放回原位，显示经验加60。"
+    ],
+    "uncertain": [
+      "无法确认已选择哪个选项。",
+      "无法确认各选项是否可直接执行。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0035",
+    "name": "comet_temple_center_area_courtyard_event_three_choices_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20260923-232358-161.png",
+    "sha256": "cf434fdcd7a0a5991a38def38fc960a881f87aaacbf5c821cf9383824dbd9f4f",
+    "description_zh": "彗星神殿中心区域的枯萎庭院事件页，显示跟随萤火虫、清理枯草、循着精灵气息前进三个选项。",
+    "visible_facts": [
+      "左上标题为彗星神殿：中心区域",
+      "画面为有蓝色光点的枯萎庭院",
+      "三个选项分别显示随机英雄阶级提升概率、经验120、全体英雄生命值恢复20%的说明",
+      "左侧显示英雄5、战利品4"
+    ],
+    "uncertain": [
+      "未见任何选项的已选择状态",
+      "无法确定各选项实际执行结果"
+    ],
+    "confidence": "0.98",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0036",
+    "name": "comet_temple_deep_event_abandoned_backpack_choices_visible_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20260923-233133-331.png",
+    "sha256": "a7a0fbbfbc9796fb9617cfe52c8bc6b95884658ebc70e0d12ab4b8234c051c58",
+    "description_zh": "彗星神殿深层区域出现无主背包与遗骸事件，显示拿走补给品和收殓遗骸两个选项。",
+    "visible_facts": [
+      "页标题显示彗星神殿·深层区域。",
+      "中央画面显示背包、头骨及卷起的地图。",
+      "描述文字提及无主背包、破旧地图以及未归的探险家。",
+      "拿走补给品选项标注所有英雄生命值降低25%、获得探险家指南针。",
+      "收殓遗骸选项标注经验加100。",
+      "左侧显示英雄6、战利品10。"
+    ],
+    "uncertain": [
+      "无法确认是否已选择任何选项。",
+      "无法确认选项效果是否已经执行。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0037",
+    "name": "comet_temple_deep_event_mimic_comfort_or_leave_choices_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20260923-233146-181.png",
+    "sha256": "8d95b49f29a63b1e11df8da91b4a89fef7fa533adc78cc4026296bde0da0df7d",
+    "description_zh": "彗星神殿深层区域的宝箱怪事件显示安抚或径直离开选项。",
+    "visible_facts": [
+      "标题为彗星神殿：深层区域",
+      "中央绘有露出舌头的宝箱怪，说明文字称其已没有攻击力气",
+      "左侧选项为尝试安抚宝箱怪，注明消耗1个战利品获得1个随机战利品",
+      "右侧选项为径直离开，左侧统计显示英雄6、战利品11"
+    ],
+    "uncertain": [
+      "无法确认选项是否已经执行",
+      "无法确认随机战利品的具体内容"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0038",
+    "name": "comet_temple_deep_event_pond_two_choices_visible_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20260923-233240-604.png",
+    "sha256": "60fb8340fae34c0a4678facdff83b910f67d877d7a5ef7141fe01be5d199f633",
+    "description_zh": "彗星神殿深层区域的池塘事件显示两项选择，分别注明生命体征消耗和奖励。",
+    "visible_facts": [
+      "左上标题为彗星神殿：深层区域，中央为池塘插画。",
+      "左侧选择为将手伸入水中，注明消耗1点生命体征、获得1个随机战利品。",
+      "右侧选择为俯身窥探池塘深处，注明消耗2点生命体征、获得月亮之书。",
+      "左侧显示英雄6、战利品13。"
+    ],
+    "uncertain": [
+      "画面不能确认是否已选择任何选项。",
+      "无法确认生命体征是否足够或选项点击后的响应。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0039",
+    "name": "comet_temple_outer_embedded_sword_event_three_choices_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20260924-193808-685.png",
+    "sha256": "4bb17b14bf2a50096fcf50d0b290ef550d3dd688d5bec2107ea3b528a5477be5",
+    "description_zh": "彗星神殿外围区域的古剑事件，显示拔剑、行礼后撤离、触碰剑中气息三个选项。",
+    "visible_facts": [
+      "左上标题为彗星神殿·外围区域。",
+      "中央古剑插在发蓝光的石台中。",
+      "左选项为尝试拔出剑，说明战斗后获得门卫之剑碎片。",
+      "中选项为行礼后撤离，说明消耗60个次元碎片、获得门卫之剑碎片。",
+      "右选项为触碰寄宿在剑中的气息，说明所有英雄生命值降低25%、获得2个次元骰子。"
+    ],
+    "uncertain": [
+      "无法确认已选择哪个选项。",
+      "无法从单帧确认选项执行后的结果。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0040",
+    "name": "comet_temple_outer_area_ritual_robe_event_discard_loot_insufficient_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20260926-201447-325.png",
+    "sha256": "72ed0630e1a97cc89a5ee34a8b635effa50bd283ebdaad577d13a2631eed882e",
+    "description_zh": "彗星神殿外围区域的祭服事件页，丢掉所有东西选项暗淡并提示战利品不足。",
+    "visible_facts": [
+      "左上标题为彗星神殿：外围区域",
+      "中央显示带红色痕迹的白色祭服",
+      "三个选项分别为染上红光、将陌生的气息逼出体外、扔掉手中的所有东西",
+      "第三个选项显示红色叉号及战利品不足",
+      "前两个选项分别标注全体英雄生命值降低30%、消耗1点生命体征"
+    ],
+    "uncertain": [
+      "无法确认前两个选项的实际执行结果"
+    ],
+    "confidence": "0.98",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0041",
+    "name": "comet_temple_outer_event_ritual_cloth_discard_insufficient_loot_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20260927-152340-604.png",
+    "sha256": "d106f8b527ea52729aa492c6bb1a6065e3891f04c30f5f523efee66aac3906f1",
+    "description_zh": "彗星神殿外围区域的染血祭服事件中，丢弃选项显示战利品不足。",
+    "visible_facts": [
+      "页标题显示彗星神殿·外围区域。",
+      "中央展示带血迹的白色祭服。",
+      "底部可见染上红光、将陌生的气息逼出体外、扔掉手中的所有东西三个选项。",
+      "左选项标注所有英雄生命值降低30%，中间选项标注消耗1点生命体征。",
+      "右选项变暗，显示红色叉号与战利品不足，并标注消耗1个战利品。",
+      "左侧显示英雄3。"
+    ],
+    "uncertain": [
+      "无法确认是否已选择左侧或中间选项。",
+      "左侧战利品数字无法明确读出。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0042",
+    "name": "comet_temple_deep_event_passage_ranger_thief_mage_recruit_choices_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20260929-230255-086.png",
+    "sha256": "4d8aa92cdcb16e052864456ce2ac0855f9fe7c28be362d3f9b213711ef9208d1",
+    "description_zh": "彗星神殿深层区域的通道事件提供三条道路，分别标注招募射手、盗贼和魔导士英雄。",
+    "visible_facts": [
+      "标题为彗星神殿：深层区域",
+      "中央为青绿色旋涡状通道",
+      "底部三项为前往狂风呼啸的道路、前往传来低沉呻吟的道路、返回通道入口",
+      "三项分别标注招募1名射手英雄、招募1名盗贼英雄、招募1名魔导士英雄"
+    ],
+    "uncertain": [
+      "无法确认任何道路是否被选择",
+      "无法确认可招募英雄的具体身份"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0043",
+    "name": "comet_temple_deep_event_wind_passage_adventurer_join_narrative_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20260929-230325-818.png",
+    "sha256": "800406bc9b1021dcc57fad3317cb68809bfc18e3f613bc102339019495c87f9e",
+    "description_zh": "彗星神殿深层区域显示狂风通道插画，叙述冒险家加入队伍。",
+    "visible_facts": [
+      "左上标题为彗星神殿：深层区域。",
+      "叙述写明顶着狂风深入通道，一名冒险家因目的相同加入队伍。",
+      "中央为青绿色风道插画，底部有向下三角标记。",
+      "左侧显示英雄6、战利品10，顶部可见4/4和20/22。"
+    ],
+    "uncertain": [
+      "冒险家的姓名和角色身份未显示。",
+      "仅有此帧无法确认队伍构成发生了怎样的数值变化。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0044",
+    "name": "comet_temple_depths_embedded_sword_event_three_choices_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20260929-230509-019.png",
+    "sha256": "5eb7c762fa64b294b27cf259b455469ad452c695d8a4eb4bd7f798fac85cb49b",
+    "description_zh": "彗星神殿深层区域的古剑事件，显示拔剑、行礼后撤离、触碰剑中气息三个选项。",
+    "visible_facts": [
+      "左上标题为彗星神殿·深层区域。",
+      "中央古剑插在发蓝光的石台中。",
+      "左选项为尝试拔出剑，说明战斗后获得门卫之剑碎片。",
+      "中选项为行礼后撤离，说明消耗60个次元碎片、获得门卫之剑碎片。",
+      "右选项为触碰寄宿在剑中的气息，说明所有英雄生命值降低25%、获得2个次元骰子。"
+    ],
+    "uncertain": [
+      "无法确认已选择哪个选项。",
+      "无法从单帧确认选项执行后的结果。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0045",
+    "name": "comet_temple_deep_area_story_ancient_sword_fragments_offering_text_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20260929-230830-517.png",
+    "sha256": "923dbbd80f9137284a01f560ae04cb9cb349fa552a65ef9223201f78624d8b6d",
+    "description_zh": "彗星神殿深层区域的古老剑剧情页，文字描述将部分碎片放在剑前并退去。",
+    "visible_facts": [
+      "左上标题为彗星神殿：深层区域",
+      "中央显示插在岩石中的古老剑",
+      "文字写有将持有的部分碎片放在剑前、行礼后退去",
+      "底部中央显示向下小三角",
+      "左侧显示英雄6、战利品11"
+    ],
+    "uncertain": [
+      "无法仅凭此页确定碎片实际扣除数量",
+      "无法确认点击后进入的页面"
+    ],
+    "confidence": "0.98",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0046",
+    "name": "comet_temple_deep_event_mimic_comfort_or_leave_choices_02.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20260929-230947-942.png",
+    "sha256": "cbc291a348331b0b6855b07d8811ef60352687d8ea1faa4b82ce836f891e58c0",
+    "description_zh": "彗星神殿深层区域的宝箱怪事件显示尝试安抚与径直离开两个选项。",
+    "visible_facts": [
+      "页标题显示彗星神殿·深层区域。",
+      "中央展示张开箱盖并伸出舌头的宝箱怪。",
+      "描述文字称宝箱怪看起来已经没有攻击力气。",
+      "底部左选项为尝试安抚宝箱怪，标注消耗1个战利品、获得1个随机战利品。",
+      "底部右选项为径直离开。",
+      "左侧显示英雄6、战利品11。"
+    ],
+    "uncertain": [
+      "无法确认是否已选择任何选项。",
+      "无法确认随机战利品的具体内容。"
+    ],
+    "confidence": "0.99",
+    "review_status": "needs_revision",
+    "review_note": "草稿将左上角标题抄为“彗星神殿·深层区域”，原图显示“彗星神殿：深层区域”，中间是冒号。"
+  },
+  {
+    "id": "fixture_0047",
+    "name": "comet_temple_deep_event_mimic_leave_narrative_visible_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20260929-230953-691.png",
+    "sha256": "491ce74a962afd1d3dc4a890e6a9547ed17da43653f976287cde12d11483a561",
+    "description_zh": "彗星神殿深层区域的宝箱怪画面显示探查队径直离开的叙述。",
+    "visible_facts": [
+      "标题为彗星神殿：深层区域",
+      "中央绘有宝箱怪",
+      "叙述文字明确写有探查队径直离开了，并继续前行",
+      "底部只有向下三角提示，没有可见选择按钮；左侧统计显示英雄6、战利品11"
+    ],
+    "uncertain": [
+      "无法确认该叙述对应的具体历史操作",
+      "无法确认后续将进入哪个场景"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0048",
+    "name": "comet_temple_deep_event_withered_courtyard_three_choices_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261001-132524-411.png",
+    "sha256": "82a97c83f0be7f6d71ad643570fd9d09b7487203c7682ff9876efad16c5f4544",
+    "description_zh": "彗星神殿深层区域的枯萎庭院事件显示三项选择及其效果说明。",
+    "visible_facts": [
+      "左上标题为彗星神殿：深层区域。",
+      "叙述写有枯萎庭院、小精灵气息与废墟间萤火虫。",
+      "三项选择分别为跟随发光的萤火虫、清理铺满地面的枯草、循着精灵的气息前进。",
+      "左项注明70%几率使1名随机英雄阶级提高1阶，中项显示经验增加120，右项注明所有英雄生命值恢复20%。",
+      "左侧显示英雄6、战利品7。"
+    ],
+    "uncertain": [
+      "无法确认任何选项是否已点击或所列效果是否已发生。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0049",
+    "name": "comet_temple_depths_rest_event_all_heroes_hp_recovery_20_percent_text_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261001-133603-790.png",
+    "sha256": "717fe8c8eb9669207977ef225b858a2bd4017cd727bf3e007958a32596846309",
+    "description_zh": "彗星神殿深层区域的休整事件结果文字页，上方显示所有英雄生命值恢复20%。",
+    "visible_facts": [
+      "左上标题为彗星神殿·深层区域。",
+      "背景为蓝色森林与废墟。",
+      "上方淡色文字为【所有英雄】生命值恢复20%。",
+      "正文描述跟随精灵气息、伤口逐渐愈合、探查队休整。",
+      "底部中央显示向下的小三角标记。"
+    ],
+    "uncertain": [
+      "各英雄恢复前后实际生命值未显示。",
+      "无法确认后续页面或继续操作的结果。"
+    ],
+    "confidence": "0.98",
+    "review_status": "needs_revision",
+    "review_note": "左上标题为“彗星神殿：深层区域”，草稿“彗星神殿·深层区域”将冒号误抄为间隔号。"
+  },
+  {
+    "id": "fixture_0050",
+    "name": "comet_temple_deep_area_story_courtyard_fireflies_departure_text_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261001-133740-628.png",
+    "sha256": "3d587bfe14859816a3132c84f9fb7845d857cbe5c43fcc71a2335cfb674969e7",
+    "description_zh": "彗星神殿深层区域的庭院剧情页，文字描述萤火虫散去、探查队悄然退去。",
+    "visible_facts": [
+      "左上标题为彗星神殿：深层区域",
+      "中央显示有蓝色光点的枯萎庭院",
+      "文字写有萤火虫一只只散去、探查队悄然退去",
+      "底部中央显示向下小三角",
+      "左侧显示英雄6、战利品7"
+    ],
+    "uncertain": [
+      "无法确认该文字页对应何种先前选择",
+      "无法确认点击后进入的页面"
+    ],
+    "confidence": "0.98",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0051",
+    "name": "dimensional_exploration_comet_temple_outer_area_observatory_restart_choice_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261001-140630-704.png",
+    "sha256": "c43237f027b9c4c3ff44d95a969c1d6acaa685a5aca890b0acc2468969f6bb08",
+    "description_zh": "彗星神殿外围区域的观测装置画面，提供再次投入硬币或离开的选项。",
+    "visible_facts": [
+      "左上角标题为“彗星神殿：外围区域”。",
+      "中央显示带齿轮的观测装置插画。",
+      "文字写投入硬币后，观测装置内部有东西亮起耀眼的光。",
+      "左侧选项为“投入硬币，再次启动。”，说明消耗70个次元碎片，有60%的几率获得观测站望远镜镜片。",
+      "右侧选项为“不投硬币，直接离开。”。",
+      "左侧显示英雄3和战利品3。"
+    ],
+    "uncertain": [
+      "无法仅凭此帧确认后续操作及结果。"
+    ],
+    "confidence": "0.96",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0052",
+    "name": "comet_temple_outer_area_observatory_failed_dimensional_shard_insufficient_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261001-140638-153.png",
+    "sha256": "62a8dfbc05fe157fe76f270ed4115b0b45b0e598ecfe376a4b97170df041aa51",
+    "description_zh": "彗星神殿：外围区域观测装置事件页面，中上方显示“可惜未能成功。”提示条，左侧“投入硬币，观察结果。”选项因次元碎片不足呈置灰并带红底白叉不可选状态，右侧“不投硬币，直接离开。”选项为可选状态。",
+    "visible_facts": [
+      "左上角显示返回箭头与标题“彗星神殿：外围区域”。",
+      "左侧边栏显示“英雄 3”和“战利品 3”两项计数卡片。",
+      "右上角状态栏依次显示三项图标数值（3、48、41）、“1/3”、“10/14”以及最右侧钱袋图标。",
+      "画面中央背景为带齿轮结构的观测/望远镜装置及散落卷轴，中上方横幅提示“可惜未能成功。”。",
+      "选项上方居中显示说明文字“投入硬币后，装置内部的光芒变得更加强烈。”。",
+      "左下选项卡片呈置灰暗化样式且左上角带有红底白叉禁用标记，内含置灰文字“投入硬币，观察结果。”、红字提示“次元碎片不足”以及说明“消耗100个次元碎片，有100%的几率获得观测站望远镜镜片”。",
+      "右下选项卡片呈常规高亮可选样式，显示“不投硬币，直接离开。”。"
+    ],
+    "uncertain": [
+      "具体玩法模式名称未在画面中直接标出，无法仅凭单帧确认该界面是否归属于特定模块前缀（如原草案中的 dimensional_exploration）。",
+      "右上角各图标（3、48、41、1/3、10/14 及钱袋图标）分别对应的具体资源或状态名称，以及其中哪一项对应“次元碎片”，无法仅凭单帧确认。",
+      "中上方“可惜未能成功。”提示条的触发来源与性质（如前一次判定失败的瞬时提示或阶段状态提示）无法仅凭单帧确认。",
+      "点击“不投硬币，直接离开。”或返回按钮后的后续页面及结果无法仅凭单帧确认。"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0053",
+    "name": "comet_temple_outer_area_observatory_evacuation_narration_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261001-140648-336.png",
+    "sha256": "0160340a0c2b172d6eef9fe08d2141b92ffbc7f9461e8ce4f8d115d3e6bfe3df",
+    "description_zh": "“彗星神殿：外围区域”中的观测站撤离纯叙述文本界面，无选项按钮，底部正中显示白色倒三角（▼）继续提示，中央为破损观测仪器插画，顶部与左侧显示状态及资源栏。",
+    "visible_facts": [
+      "顶部左侧显示白色返回箭头（<）及标题文字“彗星神殿：外围区域”。",
+      "左侧显示两个状态栏位：“英雄 3”（右侧附头盔徽记图标）与“战利品 3”（右侧附宝箱图标）。",
+      "顶部右侧状态与资源栏从左到右依次显示：20面骰图标及数值“3”、星芒/晶体图标及数值“48”、蓝紫碎片图标及数值“41”、裂纹心形图标及数值“1/3”、银色徽记图标及数值“10/14”，以及最右侧的钱袋图标。",
+      "画面中央为崩塌建筑内的破损带齿轮观测仪器插画，四周散落羊皮卷轴与碎石，上方崩塌屋顶处可见蓝绿色星空。",
+      "画面中下方显示两行白色居中叙述文本，第一行为“没有冒险，而是从崩塌的观测站撤离。破损的观测仪器依旧指向崩塌屋顶彼端的天空”，第二行为“。探查队循着洒落的星光走出了观测站。”。",
+      "底部正中显示一个白色倒三角（▼）继续提示图标。",
+      "界面为纯叙述文本展示状态，未显示任何选项按钮或弹窗。"
+    ],
+    "uncertain": [
+      "仅凭单帧画面无法确认所属玩法或系统的官方模块名称。",
+      "顶部右侧各图标（20面骰、星芒/晶体、蓝紫碎片、裂纹心形、银色徽记、钱袋图标）对应的具体游戏内资源或进度名称无法仅凭图标确认。",
+      "无法仅凭此帧确认点击底部倒三角（▼）后是否还有后续叙述文本，或直接返回地图/其他界面。"
+    ],
+    "confidence": "medium",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0054",
+    "name": "comet_temple_outer_area_flower_event_story_continue_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261001-143349-317.png",
+    "sha256": "dde66b5e8ec32780142bccd6afa48680fa2c8e32d3311c88bb2a23842f903aa7",
+    "description_zh": "彗星神殿：外围区域的花朵事件剧情继续画面，文字叙述陌生气息渗入探查队员体内、力量在体内萦绕，以及蓝色花瓣光芒暗淡与探查队撤离，当前无选项按钮或奖励弹窗，底部中央显示向下三角继续提示符（▼）。",
+    "visible_facts": [
+      "左上角显示返回箭头及标题“彗星神殿：外围区域”。",
+      "左侧入口栏显示“英雄 3”按钮，其下方“战利品”按钮呈暗淡状态。",
+      "右上角状态栏依次显示数值“3”、“48”、“119”、计数“4/4”、“10/12”以及最右侧的钱袋图标。",
+      "画面中央插图为暗色石板上发出蓝绿色光芒、花心呈亮蓝色星形光斑的花朵。",
+      "下方文本框显示剧情文字：“将手伸向花朵后，一股陌生的气息从花瓣之间散发出来，渗入靠近的探查队员体内。一股比之前更加强大的力量在体内萦绕。蓝色花瓣的光芒逐渐暗淡，石板缝隙中只剩下微弱的余光。探查队小心地撤离，以免伤到这朵宛如星光的花。”",
+      "当前画面无对话选项按钮，也无奖励或增益结算弹窗，底部正中央显示向下三角继续提示符（▼）。"
+    ],
+    "uncertain": [
+      "画面未直接标出所属玩法总称及右上角各图标的具体名称。",
+      "仅凭单帧无法确认本次事件是否产生实际增益或奖励，以及点击继续后的后续界面与结果。"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0055",
+    "name": "comet_temple_outer_area_supplies_or_bury_remains_choice_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261003-112252-000.png",
+    "sha256": "c5b913e5a7b99ff4fd4fa74c8a7a6ff3fb2685995e0d6821708ae31c4fc9c54d",
+    "description_zh": "彗星神殿：外围区域的事件选择画面，展示探险家遗留背包与骷髅插图，提供“拿走补给品。”与“收殓遗骸。”两个选项。",
+    "visible_facts": [
+      "顶部左上角显示返回箭头与标题“彗星神殿：外围区域”。",
+      "右上角依次显示多个图标及对应数值（3、48、230、1/4、10/22）以及一个钱袋样式图标。",
+      "左侧显示“英雄 3”与“战利品 2”两个信息栏。",
+      "中央插图为地面上的骷髅头、背包及前方一根长条状木棍。",
+      "插图下方说明文字显示：“无主的背包与破旧地图散落在地。探险家没能回来，但他的痕迹仍留在这里。”",
+      "底部并排显示两个选项卡片，标题分别为“拿走补给品。”和“收殓遗骸。”。",
+      "“拿走补给品。”选项卡片左上角带有放大镜图标，底部显示“所有英雄生命值降低25%，获得探险家指南针”；“收殓遗骸。”选项卡片底部显示“exp +”图标与数值“100”。"
+    ],
+    "uncertain": [
+      "画面仅显示顶部标题“彗星神殿：外围区域”，无法仅凭单帧确认所属总玩法的正式名称。",
+      "无法仅凭此帧确认右上角各图标及对应数值（3、48、230、1/4、10/22及钱袋样式图标）的具体业务含义。",
+      "无法仅凭此帧确认“探险家指南针”的具体效果，以及选择任一选项后的后续操作与结果。"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0056",
+    "name": "comet_temple_outer_area_explorer_backpack_event_result_continue_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261003-112252-001.png",
+    "sha256": "84678f3428aa30b76e111c2c784d34e3d2f3c20603c7f1e33f286f8ffca92c5e",
+    "description_zh": "彗星神殿外围区域的探险家背包事件结果叙述待继续画面，中央展示头骨、一个大型探险家背包（带多个外袋与卷起的睡袋）和棍状物品，下方文字叙述整理背包未找到补给品、摸到陌生物品并在收起战利品后离开，底部居中带有继续提示符（▼），无选项按钮与奖励弹窗。",
+    "visible_facts": [
+      "左上角显示返回箭头与标题“彗星神殿：外围区域”",
+      "左侧显示两个信息栏，分别为“英雄 3”与“战利品 3”",
+      "右上角状态栏依次显示数值 3、48、230、1/4、10/22 及最右侧的袋子图标",
+      "画面中央插图包含一个头骨、一个大型探险家背包（带多个外袋、绑带与右侧卷起的睡袋）以及前方一件一端缠绕布带的棍状物品",
+      "下方事件叙述文字完整内容为“觉得探险家的背包里或许还有堪用的东西，于是整理了一番包内的物品。整理完毕后继续摸索背包深处，却没有找到补给品，反而摸到了一件陌生的物品。收起战利品后离开了。”",
+      "底部居中显示一个向下的三角形继续提示符（▼），画面中无选项按钮，也无奖励弹窗"
+    ],
+    "uncertain": [
+      "画面仅显示区域名“彗星神殿：外围区域”，未直接写明所属玩法模式全称",
+      "未展示具体获得的战利品/陌生物品名称、属性与图标，也无法确认前景棍状物品的名称、用途及是否即所述陌生物品",
+      "右上角状态栏各图标对应的确切资源或进度名称未在当前帧以文字标出",
+      "无法仅凭当前单帧确认点击继续后的后续界面或事件走向"
+    ],
+    "confidence": "medium",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0057",
+    "name": "comet_temple_outer_area_map_question_highlighted_target_indicator_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261003-112252-002.png",
+    "sha256": "792343904a171a48ba1c49de2f4d809fffc9d2d9c0d47c09af62fbd71154e622",
+    "description_zh": "彗星神殿：外围区域的地图画面，场景中横向分布4列路径节点，包含宝箱、问号、战斗（双剑与兽首双剑）、篝火及右侧汇聚徽章节点。第3列第3行的问号节点以蓝色光效高亮显示，并有高亮虚线连向右侧第4列唯一的白色高亮带角/火焰状首领徽章节点，该节点上方可见白色向下三角指示。",
+    "visible_facts": [
+      "顶部左侧标题为“彗星神殿：外围区域”，旁侧可见返回箭头与问号帮助图标，顶部右侧显示数值3、48、230、1/4、10/22及背包图标",
+      "地图中可见4列路径节点，包含宝箱、问号、战斗（双剑与兽首双剑）、篝火以及第4列唯一的汇聚首领徽章节点；第1列第3行宝箱与第2列第3行兽首双剑节点呈白色高亮并由点状连线依次连接至第3列第3行",
+      "第3列第3行的问号节点带蓝色光效，并通过高亮虚线连向右侧第4列唯一的白色高亮带角/火焰状首领徽章节点，该节点上方可见白色向下三角指示",
+      "左下角紫色圆环内显示数字4，旁侧按钮显示“战利品 3”和“英雄 3”"
+    ],
+    "uncertain": [
+      "无法仅凭此帧确认左下角紫色圆环内数字“4”的具体业务含义（如层数、阶段或等级）",
+      "无法仅凭此帧确认蓝光高亮的问号节点与带白色向下三角指示的右侧徽章节点各自对应的具体交互状态或触发事件",
+      "无法仅凭此帧确认该界面所属的完整玩法模块名称及后续地图路径走向"
+    ],
+    "confidence": "medium",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0058",
+    "name": "dimensional_exploration_comet_temple_event_broken_mask_three_choices_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261003-171834-000.png",
+    "sha256": "f732af843adaec0338730b24bbc1ef9b258cff03221f2dfce0986c366d8c3a77",
+    "description_zh": "彗星神殿中心区域的事件选择画面，祭坛下方显示破碎面具，说明文字提到面具内侧纹样和风干香料，底部列出三个可选调查项及其消耗与显示效果。",
+    "visible_facts": [
+      "顶部标题为“彗星神殿：中心区域”",
+      "中央可见祭坛下方的破碎面具",
+      "说明文字提到面具内侧的小纹样与已经风干的香料",
+      "底部有三个选项，分别为查看面具内侧纹样、拼合面具碎片、刮下风干香料",
+      "左侧显示英雄4、战利品4，顶部资源数值可见"
+    ],
+    "uncertain": [
+      "无法仅凭此帧确认玩家会选择哪一个选项",
+      "无法确认选项执行后的实际结果或资源扣除"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0059",
+    "name": "dimensional_exploration_comet_temple_event_underground_moss_effect_popup_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261003-171834-001.png",
+    "sha256": "3d0e48c1271387efe64e40df5ec77c05557e7888f387e7384f030bec477bc178",
+    "description_zh": "彗星神殿中心区域的结果弹窗，中央展示“地下苔藓”及其效果说明，顶部文字显示所有英雄生命值降低30%。",
+    "visible_facts": [
+      "顶部结果文字显示“【所有英雄】生命值降低30%”",
+      "中央卡片标题为“地下苔藓”并有绿色物品图标",
+      "卡片说明可见攻击力、防御力和速度提升效果文字",
+      "底部提示“点击关闭”",
+      "背景仍可见彗星神殿中心区域的事件画面"
+    ],
+    "uncertain": [
+      "无法仅凭此帧确认该弹窗对应的具体选项或触发动作",
+      "无法确认弹窗关闭后的实际队伍生命值读数"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0060",
+    "name": "dimensional_exploration_comet_temple_story_mask_pattern_altar_opened_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261003-171834-002.png",
+    "sha256": "5107e52429630e144de6f3d5ab8ef8ad72da7b79868795cafc36b680525cf814",
+    "description_zh": "彗星神殿中心区域的剧情结果画面，文字叙述拼合面具碎片时碎片划伤探查队员，最后碎片归位后面具纹样发光并开启祭坛内部。",
+    "visible_facts": [
+      "顶部标题为“彗星神殿：中心区域”",
+      "中央显示破碎面具图像",
+      "底部剧情文字提到锋利碎片划伤探查队员、最后一块碎片归位、面具纹样亮起并开启祭坛内部",
+      "左侧显示英雄4、战利品5"
+    ],
+    "uncertain": [
+      "无法仅凭此帧确认祭坛内部的具体内容",
+      "无法确认剧情文字对应的后续可操作状态"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0061",
+    "name": "dimensional_exploration_comet_temple_story_carved_item_mask_left_on_altar_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261003-171834-003.png",
+    "sha256": "b08ceb599e328a20d5aa6061e7766a0f01008cc145228ef7959f71ac13ffd330",
+    "description_zh": "彗星神殿中心区域的剧情画面，文字说明面具内部放着带陌生纹样的物品，探查队收起物品后将复原的面具留在祭坛上并离开。",
+    "visible_facts": [
+      "顶部标题为“彗星神殿：中心区域”",
+      "中央显示带裂纹的面具图像",
+      "底部文字提到面具内有带陌生纹样的物品",
+      "底部文字提到探查队收起物品并将复原的面具留在祭坛上离开",
+      "左侧显示英雄4、战利品5"
+    ],
+    "uncertain": [
+      "无法仅凭此帧确认物品的具体名称或用途",
+      "无法确认离开后祭坛区域的后续状态"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0062",
+    "name": "comet_temple_central_area_map_question_node_highlighted_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261003-171834-004.png",
+    "sha256": "045213bb95b29230e001edf48ecc5734bde7e42a160087ce8d75c722d7792b39",
+    "description_zh": "彗星神殿：中心区域的路线地图画面，偏左上方（第2列顶部）的问号节点带蓝色高亮，顶部偏右（第3列顶部）的双剑节点上方可见白色向下三角指示，左中部（第1列）为高亮篝火节点。",
+    "visible_facts": [
+      "顶部左侧显示返回箭头、标题“彗星神殿：中心区域”和问号图标，顶部右侧显示多项资源数值与“2/4”、“13/22”等计数",
+      "地图区域由多列图标节点与点状连线组成，可见篝火、问号、双剑、天平等图标，左中部（第1列）为高亮篝火节点",
+      "偏左上方（第2列顶部）的问号节点带有明显蓝色高亮光效，并由明亮虚线连接左侧篝火节点与右上方双剑节点",
+      "顶部偏右（第3列顶部）的双剑图标节点呈高亮状态，其正上方可见白色向下三角指示",
+      "左下角紫色圆环内显示数字“4”，其右侧显示“战利品 5”和“英雄 4”"
+    ],
+    "uncertain": [
+      "无法仅凭单帧画面确认该玩法所属的完整系统名称或业务前缀（画面仅显示“彗星神殿：中心区域”）",
+      "无法确认左下角紫色圆环内数字“4”的具体业务含义（如层级、阶段或进度）",
+      "无法仅凭此帧确认偏左上方蓝色高亮问号节点与顶部偏右双剑节点的当前选中或可前往状态，以及白色向下三角指示的具体含义"
+    ],
+    "confidence": "medium",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0063",
+    "name": "dimensional_exploration_comet_temple_event_inscribed_stone_two_choices_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261003-172757-000.png",
+    "sha256": "7db4d4f25580514b2af93286cd14f697387203ca36be9bcd4f31da82f4b57c17",
+    "description_zh": "彗星神殿深层区域的事件选择画面，中央为叠放的石块，说明文字提到石塔前刻有某人留下的祈祷文字，底部提供两个选项。",
+    "visible_facts": [
+      "顶部标题为“彗星神殿：深层区域”",
+      "中央显示叠放的石块和石塔",
+      "说明文字为“石塔前刻着某人留下的祈祷文字”",
+      "底部有“再堆上一块石头”和“跟着祈祷文念诵”两个选项",
+      "左侧显示英雄5、战利品11，右侧选项可见exp+100标识"
+    ],
+    "uncertain": [
+      "无法仅凭此帧确认会选择哪个选项",
+      "无法确认选项下方效果文字是否会实际生效"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0064",
+    "name": "dimensional_exploration_comet_temple_story_prayer_inscription_aftermath_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261003-172757-001.png",
+    "sha256": "77cdd9cbe03a08d609598ab65e3331a46cfe3d721f96c2dc14cfebe87b084d4d",
+    "description_zh": "彗星神殿深层区域的剧情结果画面，文字叙述诵读祈祷文字后感受到无名忏悔者的悔恨与决意，石塔上的微光变弱并继续赶路。",
+    "visible_facts": [
+      "顶部标题为“彗星神殿：深层区域”",
+      "中央显示叠放的石块和石塔",
+      "底部文字提到诵读祈祷文字后感受到无名忏悔者留下的悔恨与决意",
+      "底部文字提到石塔上的祈祷文字失去微弱光芒、四周再次笼罩寂静",
+      "底部文字提到探查队将无名忏悔者的愿望留在身后并继续赶路",
+      "左侧显示英雄5、战利品11"
+    ],
+    "uncertain": [
+      "无法仅凭此帧确认此前选择的具体选项",
+      "无法确认继续赶路后的下一处地图节点"
+    ],
+    "confidence": "0.99",
+    "review_status": "needs_revision",
+    "review_note": "草稿写“石塔上的微光变弱并继续赶路”，画面原文明确写的是祈祷文字“失去微弱的光芒”，继续赶路的是探查队。"
+  },
+  {
+    "id": "fixture_0065",
+    "name": "comet_temple_deep_area_map_question_node_highlighted_battle_node_indicator_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261003-172757-002.png",
+    "sha256": "8297f165d06b1e8d12e5437bb83315ccc554c4765c73bb827870e9ce97101177",
+    "description_zh": "彗星神殿：深层区域的分支节点地图界面，左上方问号节点带蓝色光环高亮，右上方点亮的交叉双剑节点正上方可见白色向下三角指示，左下角显示带紫蓝色光环的圆形数字“7”及“战利品 11”“英雄 5”。",
+    "visible_facts": [
+      "顶部左侧显示返回箭头、标题“彗星神殿：深层区域”及圆形问号图标",
+      "顶部右侧依次显示多组图标与数值：3、49、162、3/4、15/28 及最右侧钱袋图标",
+      "画面中央为虚线连接的分支节点地图，节点图标外观包括带弯月的篝火、问号、交叉双剑、天平以及带交叉双剑的兽首面具图标",
+      "最左列带弯月的篝火节点与左上方问号节点均处于点亮状态，两者之间由明亮虚线连接，且该问号节点外围带有蓝色光环高亮",
+      "右上方交叉双剑节点处于点亮状态，与高亮问号节点之间由白色虚线连接，且其正上方可见白色向下三角指示",
+      "左下角显示带紫蓝色光环的圆形数字“7”（具体含义未标注），右侧分别显示“战利品 11”和“英雄 5”"
+    ],
+    "uncertain": [
+      "所属玩法大类的官方名称及业务前缀无法仅凭本图确认",
+      "左下角圆形数字“7”以及右上角各图标数值（3、49、162、3/4、15/28）的官方含义无法仅凭本图确认",
+      "带蓝色光环的问号节点与带白色向下三角指示的交叉双剑节点各自对应的具体交互状态（如当前所在节点、已选中状态或下一步可选目标）无法仅凭单帧确认",
+      "地图中各节点图标（包括带弯月的篝火、交叉双剑、天平、带交叉双剑的兽首面具图标等）对应的官方玩法功能名称无法仅凭本图确认"
+    ],
+    "confidence": "medium",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0066",
+    "name": "comet_shrine_exploration_archer_recruit_ticket_popup_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261004-120256-056.png",
+    "sha256": "7a0b303de470f3f6f46a4962196dc230ddefc4e092c99518f3deb5ea1f99a0f4",
+    "description_zh": "彗星神殿：外围区域探查界面中的射手招募券卡片弹窗，中央卡片显示弓箭图标、“射手招募券”标题、说明文字“可招募射手英雄的票券”及“招募英雄”按钮，底部可见“继续探查”按钮，压暗背景显示探索界面与被部分遮挡的剧情文字。",
+    "visible_facts": [
+      "左上角压暗背景显示返回图标及标题“彗星神殿：外围区域”",
+      "左侧压暗背景可见“英雄 4”与“战利品”探索界面入口",
+      "中央竖版卡片弹窗顶部显示弓箭图标，标题为“射手招募券”",
+      "中央卡片内说明文字为“可招募射手英雄的票券”，下方可见“招募英雄”按钮",
+      "画面底部中央可见“继续探查”按钮",
+      "中央卡片后方的压暗背景中可见被部分遮挡的多行中文剧情文字"
+    ],
+    "uncertain": [
+      "无法从单帧画面确认所属大玩法的正式名称",
+      "无法确认被中央卡片遮挡的背景剧情文字完整内容",
+      "无法确认玩家后续会点击“招募英雄”还是“继续探查”，以及该招募券是否已被消耗"
+    ],
+    "confidence": "medium",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0067",
+    "name": "comet_shrine_outer_event_narrative_continue_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261004-120454-897.png",
+    "sha256": "8acbcd751b44031570ed754ca418366f44ef2456f56813213a2a095ea360cf71",
+    "description_zh": "彗星神殿：外围区域的事件剧情纯文本推进页，界面无选项或确认按钮，底部居中显示向下三角继续提示，左上角显示“英雄 5”与变暗的“战利品”栏，中下部文本叙述顶着狂风深入通道后遇到倚靠在石墙上的冒险家，对方因与探查队目的地相同而加入队伍。",
+    "visible_facts": [
+      "左上角显示白色返回箭头及区域标题“彗星神殿：外围区域”",
+      "左侧上方显示“英雄 5”栏位（附头盔图标），其下方显示变暗的“战利品”栏位（数值处为“-”，附宝箱图标）",
+      "右上角状态栏依次显示图标及数值：3、52、140、4/4、15/15，最右侧显示卷轴与羽毛笔图标",
+      "画面中央为青绿色发光体，周围环绕灰黑色与青绿色漩涡特效及细碎光点",
+      "中下部文本区域显示：“顶着狂风深入通道后，一名倚靠在石墙上的冒险家显露了身影。独自观察风向寻找出口的冒险家发现自己与探查队目的地相同后，加入了队伍。”",
+      "界面未出现选项按钮或确认按钮，底部居中显示向下三角（▼）继续提示图标"
+    ],
+    "uncertain": [
+      "无法仅凭单帧确认所属玩法的完整官方名称",
+      "无法确认本页是事件选择后的结果页还是自动触发的剧情过渡页",
+      "无法仅凭单帧确认加入队伍的冒险家身份、职业及后续队伍编成变化"
+    ],
+    "confidence": "medium",
+    "review_status": "reviewed",
+    "review_note": "正文写明冒险家“加入了队伍”，草稿描述已记录这一情节，原文件名也与画面底部向下三角提示继续的剧情页状态相符。"
+  },
+  {
+    "id": "fixture_0068",
+    "name": "comet_temple_central_area_story_giant_eye_gaze_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261004-125347-490.png",
+    "sha256": "07791007ea3be50be22d2555145292e2b7e5dca385afa263eff8d7582cabc18a",
+    "description_zh": "彗星神殿：中心区域的剧情旁白画面，中央出现多对羽翼环绕的巨大眼睛形象，下方两行白色旁白叙述脚下裂隙蔓延至绝对黑暗、巨大眼睛缓缓浮现并缓慢眨动、视线准确地落在“你”的身上，界面未显示选项或跳过按钮。",
+    "visible_facts": [
+      "左上角有返回箭头及标题“彗星神殿：中心区域”",
+      "左侧信息栏显示“英雄 6”和“战利品 4”",
+      "右上角状态栏依次显示数值 3、52、378、4/4、18/19 及最右侧图标",
+      "画面中央为多对白色羽翼环绕的巨大眼睛形象，背景为深色暗底与星点效果",
+      "底部半透明文本框第一行白色文字为“脚下的裂隙无声地蔓延，彼端是无尽的黑暗，是连光与声音都无法触及的绝对黑暗。”",
+      "底部半透明文本框第二行白色文字为“黑暗之中，一只巨大的眼睛缓缓浮现。眼球缓慢眨动，视线准确地落在了你的身上。”",
+      "界面未见选项按钮或确认/跳过按钮"
+    ],
+    "uncertain": [
+      "仅凭截图无法确认“彗星神殿：中心区域”所属的具体玩法模块名称",
+      "无法仅凭此帧确认巨大眼睛是否代表具体敌人、首领或事件对象",
+      "无法仅凭此帧确认右上角各图标及数值的具体业务含义",
+      "无法确认后续是否出现选项、继续旁白或进入战斗"
+    ],
+    "confidence": "medium",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0069",
+    "name": "comet_temple_center_area_event_giant_eye_three_choices_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261004-125352-386.png",
+    "sha256": "71513c340ba8320830fe702719b414165bfe13178263ca4cfc8b8be2f78b9d93",
+    "description_zh": "“彗星神殿：中心区域”的带羽翼巨眼事件选择界面，底部提供“与巨眼对视。”、“用帷幕遮住眼睛。”、“攻击眼瞳。”三个选项，左侧显示“英雄 6”“战利品 4”，右上角显示“4/4”“18/19”等状态数值。",
+    "visible_facts": [
+      "顶部左上角可见返回箭头与标题“彗星神殿：中心区域”",
+      "左侧状态栏显示“英雄 6”和“战利品 4”",
+      "右上角显示多组图标与数值，依次为“3”“52”“378”“4/4”“18/19”及最右侧图标",
+      "画面中央显示带多层白色羽翼的巨大眼睛，下方叙述文案包含“与那只眼睛对视的瞬间”“陌生的房间、崩塌的大门、空无一物的奖励箱，以及未能抵达的出口”及“探查队”等内容",
+      "底部并排三个选项卡片，标题依次为“与巨眼对视。”、“用帷幕遮住眼睛。”、“攻击眼瞳。”",
+      "左侧选项下方写有“消耗1点生命体征，获得1个随机战利品”，中间选项下方写有“消耗1个战利品，获得1个首领战利品”",
+      "右侧“攻击眼瞳。”选项卡片左上角带有放大镜图标，下方写有“战斗后，获得绘画：盛极一时的星辰帝国”，其中“绘画：盛极一时的星辰帝国”以橙黄色高亮显示"
+    ],
+    "uncertain": [
+      "画面仅显示“彗星神殿：中心区域”，未直接显示所属玩法大类名称",
+      "仅凭单帧无法确认右上角各数值图标（3、52、378、4/4、18/19）对应的完整游戏内术语",
+      "无法仅凭此帧确认会选择哪个选项以及后续战斗或奖励结算结果"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0070",
+    "name": "dimensional_exploration_comet_temple_story_many_eyes_watch_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261004-125528-432.png",
+    "sha256": "964dd4abc0f7afec66f0ea20e167aacf87ecb14147896f39097f7abdeddaae59",
+    "description_zh": "彗星神殿：中心区域的剧情叙述画面，黑暗背景中遍布红色眼睛，下方文字叙述一道视线分裂成两道、数十道，数不清的眼睛从次元裂隙的各个角落俯视着你，底部居中带有继续提示小三角，当前无选项按钮。",
+    "visible_facts": [
+      "左上角显示白色返回箭头及标题文字“彗星神殿：中心区域”",
+      "左侧栏显示“英雄 6”和“战利品 5”两个信息入口",
+      "右上角状态栏依次显示图标及数值：3、52、378、4/4、18/19，最右侧另有一个卷轴样式图标",
+      "画面主体为黑暗背景中遍布的多个红色眼睛图像，中上方有一只较大的红色眼睛",
+      "画面下方居中显示叙述文字：“原本只有一道的视线变成两道，两道又分裂成数十道。不知不觉间，数不清的眼睛已经从次元裂隙的各个角落俯视着你。”",
+      "当前画面无任何选项按钮，底部正中有一个向下的小三角继续提示符"
+    ],
+    "uncertain": [
+      "画面未直接显示玩法或模式的正式名称（仅见区域标题“彗星神殿：中心区域”及叙述中的“次元裂隙”），无法仅凭单帧确认命名前缀对应的正式玩法名称",
+      "无法仅凭单帧判断该段叙述属于事件开场、分支结果还是过场剧情",
+      "无法仅凭此帧确认画面中的眼睛是否对应具体敌人，也无法确认后续是否会触发战斗、选项或其他事件"
+    ],
+    "confidence": "medium",
+    "review_status": "reviewed",
+    "review_note": "原名“多眼注视”与画面及旁白相符，草稿也已抄明“两道又分裂成数十道”，无需将这句旁白写入文件名。"
+  },
+  {
+    "id": "fixture_0071",
+    "name": "comet_temple_center_narration_eyes_continue_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261004-125532-398.png",
+    "sha256": "1f90d403c1f87489dc25952e074c89a26a6e08af5263649574cf0d79dab9ef82",
+    "description_zh": "彗星神殿：中心区域的纯文本旁白点击继续界面，黑色背景布满多只红色眼睛，当前无选项按钮且底部中央有向下继续提示三角；文字叙述“一直以来凝视着你的，并非只有一只眼睛。这个次元本身早已在注视着你。所有眼睛都消失得无影无踪，但直到探索结束，都从未有过那道视线已经移开的感觉。”",
+    "visible_facts": [
+      "左上角显示返回箭头及标题“彗星神殿：中心区域”",
+      "左侧显示“英雄 6”和“战利品 5”两个信息栏",
+      "右上角状态与资源栏依次显示对应图标及数值 3、52、378、4/4、18/19，最右侧另有一个白色书页/地图样式图标",
+      "黑色背景布满多只大小不一的红色眼睛，画面中央有一只较大的红色眼睛",
+      "画面下方居中显示两行纯文本旁白：“一直以来凝视着你的，并非只有一只眼睛。这个次元本身早已在注视着你。所有眼睛都消失得无影无踪，但直到探索结束，都从未有过那道视线已经移开的感觉。”",
+      "当前画面无选项按钮，底部中央显示一个向下的小三角形继续提示图标"
+    ],
+    "uncertain": [
+      "画面未直接标注所属大玩法的官方名称",
+      "右上角各图标（对应数值 3、52、378、4/4、18/19 及最右侧图标）的官方名称无法仅凭单帧确认",
+      "无法仅凭此帧确认点击继续后的后续场景变化、战斗或奖励"
+    ],
+    "confidence": "medium",
+    "review_status": "reviewed",
+    "review_note": "原名所指的红眼与继续提示均清晰可见，草稿也已准确引用“这个次元本身早已在注视着你”，没有漏记页面状态。"
+  },
+  {
+    "id": "fixture_0072",
+    "name": "dimensional_exploration_comet_temple_event_weak_fire_three_choices_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261004-134120-334.png",
+    "sha256": "56e315f65eb54bf8d884652bb0e4ed0c426e2e6b4cc9c006f6c84c1dc926ac20",
+    "description_zh": "彗星神殿中心区域的事件选择画面，岩壁间有一簇微弱火光，说明文字提到火焰缓慢跳动且不足以照亮黑暗，底部提供三个选项。",
+    "visible_facts": [
+      "顶部标题为“彗星神殿：中心区域”",
+      "中央显示岩壁间的一簇橙色火光",
+      "说明文字写明微弱火光没有熄灭、缓慢摆动且照亮黑暗不足",
+      "底部有“在火光旁稍作休息”“调查火光的源头”“将手伸入火光之中”三个选项",
+      "选项下方可见生命恢复、生命降低及获得道具等效果文字"
+    ],
+    "uncertain": [
+      "无法仅凭此帧确认会选择哪个选项",
+      "无法确认选项下方效果是否会实际生效"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0073",
+    "name": "dimensional_exploration_comet_temple_story_fire_rest_healing_displayed_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261004-140207-882.png",
+    "sha256": "1ee301d94499f1a67b8492304d8d49498a2d2ac135909216a44e3684b23e4b50",
+    "description_zh": "彗星神殿中心区域的剧情结果画面，顶部提示所有英雄生命值恢复15%，文字叙述火光包裹全身、抚慰伤口并继续前往下一条通道。",
+    "visible_facts": [
+      "顶部结果文字显示“【所有英雄】生命值恢复15%”",
+      "中央显示岩壁间的橙色火光",
+      "底部文字提到火光温暖包裹全身并抚慰伤口",
+      "底部文字提到探查队休整后继续前往下一条通道，残留火焰留在身后",
+      "左侧显示英雄6、战利品5"
+    ],
+    "uncertain": [
+      "无法仅凭此帧确认生命值恢复后的具体数值",
+      "无法确认下一条通道的具体位置或内容"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0074",
+    "name": "dimensional_exploration_comet_temple_story_fire_rest_healing_displayed_02.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261004-140210-503.png",
+    "sha256": "7fc40a46b29c644a6c2c6d2a88f6a885690dc1e10203d0ab3cacda7299a8a927",
+    "description_zh": "彗星神殿中心区域的剧情结果画面，文字叙述火光包裹全身、抚慰伤口并继续前往下一条通道。",
+    "visible_facts": [
+      "顶部标题为“彗星神殿：中心区域”",
+      "中央显示岩壁间的橙色火光",
+      "底部文字提到火光温暖包裹全身并抚慰伤口",
+      "底部文字提到探查队休整后继续前往下一条通道，残留火焰留在身后",
+      "左侧显示英雄6、战利品5"
+    ],
+    "uncertain": [
+      "无法仅凭此帧确认此前选择的具体选项",
+      "无法确认下一条通道的具体位置或内容"
+    ],
+    "confidence": "0.99",
+    "review_status": "needs_revision",
+    "review_note": "文件名中的 healing_displayed（已显示恢复提示）与本帧不符，只有第一张图在火焰上方显示“【所有英雄】生命值恢复15%”。"
+  },
+  {
+    "id": "fixture_0075",
+    "name": "dimensional_exploration_network_dialog_reconnect_prompt_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261004-140222-304.png",
+    "sha256": "272b98bd0245a13bbbf842253f499cb2163e04329fc9b32dec75c616d86d972c",
+    "description_zh": "画面中央显示网络连接异常提示框，提示“请重新连接”，下方有红色数字1。",
+    "visible_facts": [
+      "中央提示文字为“网络连接异常，请重新连接。”",
+      "提示文字下方可见红色数字“1”",
+      "背景仍隐约可见彗星神殿中心区域画面"
+    ],
+    "uncertain": [
+      "无法仅凭此帧确认是否已重新连接网络",
+      "无法确认红色数字代表倒计时还是其他状态"
+    ],
+    "confidence": "0.99",
+    "review_status": "needs_revision",
+    "review_note": "文件名中的 reconnect_prompt（重新连接提示）适用于两张弹窗图，未体现本帧提示下方的红色数字“1”，而下一帧同一弹窗显示“点击重试”。"
+  },
+  {
+    "id": "fixture_0076",
+    "name": "dimensional_exploration_network_dialog_retry_button_visible_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261004-140225-272.png",
+    "sha256": "196e30eff29741e8e29b74a9fb958736176732fbc765c915a07b9d904a519267",
+    "description_zh": "画面中央显示网络连接异常提示，并在下方显示“点击重试”按钮。",
+    "visible_facts": [
+      "中央提示文字为“网络连接异常，请重新连接。”",
+      "提示下方可见“点击重试”文字和向下箭头按钮",
+      "背景隐约可见彗星神殿中心区域画面"
+    ],
+    "uncertain": [
+      "无法确认是否点击了重试按钮",
+      "无法确认网络是否已经恢复"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0077",
+    "name": "dimensional_exploration_comet_temple_event_ancient_wall_mark_two_choices_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261004-143741-000.png",
+    "sha256": "8e696fd92dfde6e47c7f652f907c0802bef710324a53ad1aeb0b1d8459c39d66",
+    "description_zh": "彗星神殿外围区域的事件选择画面，狂风从崖底刮来，对面墙壁刻有古老标记，底部提供投掷硬币或转身离开两个选项。",
+    "visible_facts": [
+      "顶部标题为“彗星神殿：外围区域”",
+      "中央显示岩壁和古老标记场景",
+      "说明文字提到悬崖挡住去路、狂风从崖底刮来",
+      "底部有“朝标记投掷硬币”和“不投硬币，转身离开”两个选项",
+      "左侧显示英雄4、战利品1",
+      "投掷选项显示消耗30个次元碎片，有50%的几率获得2倍"
+    ],
+    "uncertain": [
+      "无法确认会选择哪个选项",
+      "无法确认投掷硬币后的实际结果"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0078",
+    "name": "dimensional_exploration_comet_temple_event_coin_toss_wind_stronger_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261004-145456-631.png",
+    "sha256": "38f4f5308372cc17f18aef0b8390bd4644ae325000ec4580f332955528f0da52",
+    "description_zh": "彗星神殿：外围区域的事件界面，中央展示黑色背景上的灰蓝色岩壁/悬崖插画，插画下方叙事文本写明“硬币朝标记飞去。崖底吹来的风变得更加猛烈。”，底部并排显示“朝标记投掷硬币。”与“不投硬币，转身离开。”两个选项卡片。",
+    "visible_facts": [
+      "顶部左侧带有返回箭头及标题“彗星神殿：外围区域”",
+      "画面中央显示黑色背景上的灰蓝色岩壁/悬崖插画",
+      "插画下方叙事文本写明“硬币朝标记飞去。崖底吹来的风变得更加猛烈。”",
+      "底部并排显示“朝标记投掷硬币。”和“不投硬币，转身离开。”两个选项卡片",
+      "左侧选项卡片下方写明“消耗50个次元碎片，有50%的几率获得2倍”",
+      "左侧边栏显示“英雄 4”与“战利品 1”两个带图标的信息框",
+      "右上角状态栏依次显示无文字标签的图标与数值/进度：3、52、80、4/4、13/15，以及最右侧一个无数值图标"
+    ],
+    "uncertain": [
+      "右上角状态栏中的图标及对应数值/进度（3、52、80、4/4、13/15）和最右侧图标均无文字标签，仅凭单图无法确认各自对应的具体资源或属性名称",
+      "仅凭单张静态截图无法确认此前是否已执行过投掷硬币操作及当前事件的前序状态",
+      "无法确认硬币是否命中标记、是否已产生奖励，或后续将选择哪个选项"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0079",
+    "name": "dimensional_exploration_comet_temple_story_leave_cliff_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261004-145530-255.png",
+    "sha256": "61cc23aeab9b869d3c2fe7d0444699037bb658f24c8d89a98995ecfbbe4f189b",
+    "description_zh": "彗星神殿外围区域的事件叙事继续画面，文字描述探查队没有投掷硬币、从无尽的悬崖边撤离，在狂风中将对面模糊的标记留在身后并开始寻找安全道路，底部居中显示倒三角继续提示且无选项按钮或结算弹窗。",
+    "visible_facts": [
+      "左上角显示返回箭头与标题“彗星神殿：外围区域”",
+      "右上角显示资源与进度栏（3、52、80、4/4、13/15）及右侧图标",
+      "左侧显示“英雄 4”与“战利品 1”两个信息框",
+      "中央为深黑背景上的灰蓝色岩石悬崖插画",
+      "中下部文字为：“没有投掷硬币，而是从无尽的悬崖边撤离。从崖底吹来的狂风仿佛要吞噬一切痕迹般怒号着。探查队将对面模糊的标记留在身后，开始寻找安全的道路。”",
+      "底部居中可见向下倒三角（▼）继续提示图标",
+      "画面无选项按钮，也无奖励结算弹窗"
+    ],
+    "uncertain": [
+      "右上角各资源与进度图标的具体名称在画面中未标注",
+      "点击继续后的跳转画面及是否改变地图节点状态无法仅凭单帧确认"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0080",
+    "name": "comet_temple_central_area_fork_choice_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261004-161405-470.png",
+    "sha256": "500ffb073bf1468e39060d2128574f9477f07f0875c875e4a70d68f5307d4dff",
+    "description_zh": "彗星神殿：中心区域的岔路选择画面，前方呈现分别透出蓝光与暖光的左右两条洞穴岔路，底部提供“前往左侧岔路。”和“前往右侧岔路。”两个选项。",
+    "visible_facts": [
+      "左上角显示返回箭头及标题“彗星神殿：中心区域”",
+      "左侧状态栏显示“英雄 4”与“战利品 5”两个信息框",
+      "右上角状态栏依次显示带图标的数值“3”“52”“391”，以及“3/4”“13/21”和最右侧的图标按钮",
+      "画面主体为左右两条洞穴岔路，左侧洞口透出蓝绿色光、右侧洞口透出暖黄色光",
+      "画面中下方提示文字为“眼前出现了两条岔路。”",
+      "底部左侧选项为“前往左侧岔路。”，下方说明为“1名随机英雄生命值降低50%，获得1个随机战利品”",
+      "底部右侧选项为“前往右侧岔路。”，下方说明为“消耗1个战利品，所有英雄生命值恢复100%”"
+    ],
+    "uncertain": [
+      "画面未出现具体玩法总名称，仅显示区域标题“彗星神殿：中心区域”",
+      "右上角各图标与数值（3、52、391、3/4、13/21）及最右侧图标按钮的确切含义无法仅凭当前单帧确认",
+      "无法确认当前会选择左侧还是右侧岔路，以及点击后对应效果的实际结算结果"
+    ],
+    "confidence": "medium",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0081",
+    "name": "hero_recruitment_list_no_selection_needs_revive_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261004-161414-135.png",
+    "sha256": "240798ef77f407a2228dc527c4413e5c5e00f685722df6231d4c5b29a3d813fc",
+    "description_zh": "招募英雄页面未选中任何英雄，左侧面板显示“无选择的英雄。”；中左部纵向列出4张英雄卡片（右半屏为暗色空白背景），其中第1张为红色阵亡状态并提示“需要复活”（空血条、未显示角色名），其余3张依次为“罪戾的安洁莉卡”“起源拉斯”“保健室老师律荷”且显示不同剩余血量，底部显示“战利品 5”与“英雄 4”。",
+    "visible_facts": [
+      "左上角可见返回箭头及页面标题“招募英雄”",
+      "左侧暗蓝紫色边框面板中央显示文字“无选择的英雄。”",
+      "画面中左部（紧邻左侧面板，右半屏为暗色空白背景）纵向排列4张英雄卡片",
+      "第1张卡片为红色底色，左上带阵亡表情图标与状态提示“需要复活”，未显示角色名，血条为空，下方可见数字“1”、水滴图标、“+15”及蓝色徽章图标",
+      "第2至第4张卡片依次显示角色名“罪戾的安洁莉卡”“起源拉斯”“保健室老师律荷”，对应下方分别可见数字“1”“3”“1”、职业与属性图标、“+15”标识及不同剩余比例的绿色血条（其中第3张“起源拉斯”卡片还带有蓝色徽章图标）",
+      "底部左下角可见圆形数字“5”以及“战利品 5”“英雄 4”两个按钮区域",
+      "右上角状态栏依次显示数值“3”“52”“391”“3/4”“13/21”及最右侧一个图标按钮"
+    ],
+    "uncertain": [
+      "截图未以文字标出当前页面所属的玩法或模式名称",
+      "第1张红色“需要复活”卡片未显示角色名称",
+      "右上角各数值图标、左下角圆形数字“5”及卡片上数字“1/3”、“+15”与蓝色徽章等图标的具体业务含义未以文字说明"
+    ],
+    "confidence": "medium",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0082",
+    "name": "comet_temple_loot_discard_selection_unselected_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261004-161432-079.png",
+    "sha256": "a343fa769ea5c61f7b3c711aa94bcc5ed255c1ce8fc8aaf6e20599212185eb82",
+    "description_zh": "位于“彗星神殿：中心区域”背景上的战利品消耗/移除选择弹窗（未选择 0/1 状态）：左侧展示“探险提灯”详情卡片，右侧“战利品”栏列出5个战利品图标，下方“所选战利品将消失。”提示下为带“+”号的空槽位，底部按钮显示“选择 (0/1)”。",
+    "visible_facts": [
+      "左上角被压暗的背景标题显示“彗星神殿：中心区域”，右上角状态栏可见 3、52、391、3/4、13/21 等计数",
+      "左侧背景边栏可见“英雄 4”和“战利品 5”",
+      "弹窗左侧详情卡标题为“探险提灯”，配有提灯图标，下方说明文字为“生命值和防御力降低30%，但攻击力提升100%。”及“尚无相关记载的神秘战利品。”",
+      "弹窗右侧标题为“战利品”，横向排列5个战利品图标，其中第4个画框状图标带有紫红色边框与底色",
+      "弹窗右侧下方提示“所选战利品将消失。”，其下方为一个带白色“+”号的空槽位（尚未选入待消失战利品）",
+      "弹窗底部中央按钮显示“选择 (0/1)”",
+      "弹窗底部后方背景隐约可见被遮挡的选项文案（包含“生命值降低50%”“消耗1个战利品”“所有英雄生命值恢复100%”等字样）"
+    ],
+    "uncertain": [
+      "图内仅显示区域标题“彗星神殿：中心区域”，未明示所属玩法大类名称",
+      "右侧第4个战利品图标的紫红色边框与底色无法仅凭单帧确认是品质框还是高亮/状态标记（当前左侧预览的是第1个图标对应的“探险提灯”）",
+      "弹窗后方被遮挡的底部事件选项完整文案及触发来源无法完全确认",
+      "“选择 (0/1)”按钮当前是否为不可点击的禁用态无法仅凭静态单帧完全确认"
+    ],
+    "confidence": "medium",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0083",
+    "name": "comet_shrine_loot_discard_selection_adventure_lantern_selected_1_of_1_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261004-161439-143.png",
+    "sha256": "6c6103e6bc7cf4c960f30278510559afb7063f9c91cddff08e5268dcf4eb8c96",
+    "description_zh": "在背景顶部暗化栏显示“彗星神殿：中心区域”的界面上弹出“战利品”移除选择弹窗，右侧共5个战利品槽位中第1个“探险提灯”呈黄色高亮边框并带绿色勾选标记，左侧展示其详情与效果，右下方提示“所选战利品将消失。”并列出带红色叉号标记的“探险提灯”，底部“选择 (1/1)”按钮处于已选满1/1、待确认状态。",
+    "visible_facts": [
+      "背景顶部左侧暗化栏显示返回箭头与“彗星神殿：中心区域”，右侧显示资源与进度计数（3、52、391、3/4、13/21）",
+      "背景左侧暗化栏显示“英雄 4”与“战利品 5”",
+      "前景弹窗左侧战利品详情卡标题为“探险提灯”，正文显示“生命值和防御力降低30%，但攻击力提升100%。”与“尚无相关记载的神秘战利品。”",
+      "前景弹窗右侧标题为“战利品”，下方横向排列共5个战利品槽位，第1个槽位为“探险提灯”并带有黄色高亮边框和绿色勾选标记，其余4个槽位为未勾选的其他战利品图标（其中第4个带紫色边框）",
+      "弹窗右下方提示区显示“所选战利品将消失。”，下方槽位显示“探险提灯”图标，图标左上角带有红底白叉标记",
+      "弹窗底部居中按钮显示“选择 (1/1)”，前景弹窗仍处于打开待确认状态",
+      "弹窗底部后方暗化背景中隐约可见被部分遮挡的选项文字片段（如“所有英雄生命值恢复100%”）"
+    ],
+    "uncertain": [
+      "画面仅在顶部暗化栏显示“彗星神殿：中心区域”，未直接标明所属玩法大类名称",
+      "右侧其余4个战利品槽位仅可见图标，其具体名称、品质及效果不可见",
+      "背景底部事件选项卡片被前景弹窗及“选择 (1/1)”按钮部分遮挡，完整文案与触发该移除弹窗的前置事件条件无法确认"
+    ],
+    "confidence": "medium",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0084",
+    "name": "dimensional_exploration_comet_temple_story_right_path_full_heal_displayed_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261004-161443-261.png",
+    "sha256": "f1541ec5a776149f225f9744ce11f7c5429644a97baf44aae2311f03f43d3f75",
+    "description_zh": "彗星神殿中心区域的剧情结果画面，顶部提示所有英雄生命值恢复100%，文字叙述在右侧岔路献上一件持有的战利品后探查队完全恢复。",
+    "visible_facts": [
+      "顶部结果文字显示“【所有英雄】生命值恢复100%”",
+      "画面中可见左右两条洞穴通路",
+      "底部文字提到在右侧岔路献上一件持有的战利品作为祭品",
+      "底部文字提到柔和光芒笼罩探查队并使成员恢复",
+      "左侧显示英雄4、战利品4"
+    ],
+    "uncertain": [
+      "无法确认献上的具体战利品名称",
+      "无法确认后续通路的具体内容"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0085",
+    "name": "dimensional_exploration_comet_temple_story_unselected_path_fades_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261004-161448-012.png",
+    "sha256": "0a9de9a7747e2e0f7ce9a4a3ab30b492b6bdccb5148b982e7871b444cbee702c",
+    "description_zh": "彗星神殿中心区域的剧情结果画面，文字叙述未选择的道路逐渐隐没在迷雾中，探查队继续朝选择道路的尽头前进。",
+    "visible_facts": [
+      "顶部标题为“彗星神殿：中心区域”",
+      "画面中可见左右两条洞穴通路",
+      "底部文字提到未选择的道路逐渐隐没在迷雾中",
+      "底部文字提到探查队继续朝自己所选道路的尽头前进",
+      "左侧显示英雄4、战利品4"
+    ],
+    "uncertain": [
+      "无法确认选择的具体道路是左侧还是右侧",
+      "无法确认道路尽头的后续场景"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0086",
+    "name": "hero_recruitment_no_selection_one_needs_revival_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261004-161453-293.png",
+    "sha256": "2b13b45d008015e84c8c971cc1e974fbb5e58089b22d2fc79174408a22e58e78",
+    "description_zh": "招募英雄页面显示英雄列表，左侧提示“无选择的英雄。”，中左侧英雄列表首行显示“需要复活”。",
+    "visible_facts": [
+      "页面左上角标题为“招募英雄”",
+      "左侧区域显示“无选择的英雄。”",
+      "中左侧英雄列表首行显示“需要复活”，其余三行依次显示“罪戾的安洁莉卡”“起源拉斯”和“保健室老师律荷”",
+      "底部左侧显示数字5、“战利品 4”和“英雄 4”",
+      "右上角状态栏依次显示数值 3、52、391、3/4 和 13/21，画面右侧为空白背景"
+    ],
+    "uncertain": [
+      "中左侧英雄列表首张显示“需要复活”的卡片未展示该英雄的原名",
+      "截图画面未显示该“招募英雄”页面所属的具体玩法名称"
+    ],
+    "confidence": "medium",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0087",
+    "name": "dimensional_exploration_comet_temple_event_ancient_inscription_two_choices_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261004-175956-091.png",
+    "sha256": "49b5b91b417eed13409f79372b0ccbf5025606a1d597796423860e4ea40220bf",
+    "description_zh": "彗星神殿中心区域的事件选择画面，残破石碑上刻有古代文字，底部提供查看石碑下方缝隙和拓印无名纹样两个选项。",
+    "visible_facts": [
+      "顶部标题为“彗星神殿：中心区域”",
+      "中央显示刻有古代文字的残破石碑",
+      "说明文字提到孤零零伫立的残破古老石碑映入眼帘",
+      "底部有“查看石碑下方的缝隙”和“拓印无名纹样”两个选项",
+      "查看石碑下方的缝隙选项显示图标和50；拓印无名纹样的说明为所有英雄生命值降低25%、获得1个随机战利品"
+    ],
+    "uncertain": [
+      "无法确认会选择哪个选项",
+      "无法确认选项效果是否会实际生效"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0088",
+    "name": "hero_recruitment_list_no_selection_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261004-180237-343.png",
+    "sha256": "204d5974dfe5a3faeef477bdb17bcee2d518d9b55e5cc4a03378d82cf88c549b",
+    "description_zh": "“招募英雄”页面，左侧信息框提示“无选择的英雄。”，中偏左纵向列出罪戾的安洁莉卡、午时戏水芙兰、智武3张英雄卡片，右上角显示多项数值计数，左下角显示圆形数字“5”及“战利品 3”“英雄 3”。",
+    "visible_facts": [
+      "左上角显示返回箭头图标及页面标题“招募英雄”",
+      "左侧纵向信息框中央显示“无选择的英雄。”",
+      "左侧信息框右侧（画面中偏左）纵向排列罪戾的安洁莉卡、午时戏水芙兰、智武3张英雄卡片，卡片均包含名称左侧白色图标、下方三角符号“1”、紫色弯月或红色火焰图标、绿色横条（前两张为满条、智武卡片未满）、橙色“+15”标识及右侧角色立绘",
+      "右上角横向显示5组图标与数值计数，依次为3、56、344、4/4、9/18，最右侧带有齿轮状图标",
+      "左下角显示圆形数字“5”，其右侧并排显示“战利品 3”与“英雄 3”两个卡片区域"
+    ],
+    "uncertain": [
+      "截图未以文字显示所属具体玩法或活动模块名称",
+      "右上角各项计数（3、56、344、4/4、9/18）对应图标及左下角数字“5”的具体业务含义未以文字标注",
+      "英雄卡片中三角符号“1”、绿色横条及橙色“+15”标识的具体业务含义未以文字标注"
+    ],
+    "confidence": "medium",
+    "review_status": "reviewed",
+    "review_note": "画面显示“招募英雄”和“无选择的英雄。”，与原文件名一致，正文已注明三张卡中仅智武的绿条未满，图中也未标明绿条代表生命值，无需改名。"
+  },
+  {
+    "id": "fixture_0089",
+    "name": "dimensional_exploration_loot_watchers_breastplate_effect_popup_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261004-180244-044.png",
+    "sha256": "66da411b74627ea35e8b78597055f6688ffc0c3fb97896c62a6e4912a9d5d6e4",
+    "description_zh": "战利品效果弹窗显示“守望者胸甲”，说明精灵师英雄速度提升20%、效果抗性提升100%。",
+    "visible_facts": [
+      "中央弹窗标题为“守望者胸甲”",
+      "弹窗效果文字显示精灵师英雄速度提升20%",
+      "弹窗效果文字显示效果抗性提升100%",
+      "底部提示“点击关闭”"
+    ],
+    "uncertain": [
+      "无法确认该物品是否已被选择或装备",
+      "无法确认效果是否已实际应用"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0090",
+    "name": "dimensional_exploration_comet_temple_story_inscription_rubbing_hidden_object_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261004-180247-666.png",
+    "sha256": "d0d03ebeea9e12db8060bf4268d7cdbdcfefb14c48da5e0fe44f3e4756bfc279",
+    "description_zh": "彗星神殿中心区域的剧情结果画面，文字叙述拓印石碑纹样时手指被锋利边缘划伤，纹样下方显露出不明物品。",
+    "visible_facts": [
+      "顶部标题为“彗星神殿：中心区域”",
+      "中央显示刻有古代文字的石碑",
+      "底部文字提到拓印时手指被锋利边缘划伤",
+      "底部文字提到伴随疼痛，纹样下方的不明物品显露出来",
+      "左侧显示英雄3、战利品4"
+    ],
+    "uncertain": [
+      "无法确认显露出的不明物品具体是什么",
+      "无法确认后续是否会获得或选择该物品"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0091",
+    "name": "hero_recruitment_list_no_selection_02.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261004-180348-232.png",
+    "sha256": "df1e77324b87001c3dbe9ac58f5f76bbe5993c14d94cbbb1050ee855847076be",
+    "description_zh": "招募英雄页面左侧面板显示“无选择的英雄。”，左侧信息面板右侧（画面中偏左）纵向展示 3 张英雄卡片（罪戾的安洁莉卡、午时戏水芙兰、智武），当前未选中任何英雄且画面右侧为空白暗色背景、无操作按钮。",
+    "visible_facts": [
+      "左上角显示返回按钮及页面标题“招募英雄”",
+      "左侧信息面板中央显示“无选择的英雄。”",
+      "左侧信息面板右侧（画面中偏左）纵向排列 3 张英雄卡片，自上而下分别为“罪戾的安洁莉卡”、“午时戏水芙兰”和“智武”；画面右侧为空白暗色背景，无操作按钮",
+      "3 张英雄卡片均包含头像、职业与属性图标、数字“1”标记、绿色条状槽（“罪戾的安洁莉卡”与“午时戏水芙兰”为满格，“智武”未满）以及橙色“+15”标记",
+      "顶部右侧依次显示多组图标与数值（3、56、344、4/4、9/18）及最右侧的齿轮图标",
+      "底部左侧依次显示带数字“5”的圆形图标、“战利品 4”和“英雄 3”"
+    ],
+    "uncertain": [
+      "画面未以文字明示所属的具体玩法或活动模块名称",
+      "顶部右侧图标数值（3、56、344、4/4、9/18）及左下角圆形数字“5”的具体含义无法仅凭单帧画面确认",
+      "3 张英雄卡片属于已持有英雄列表还是待招募候选列表无法仅凭静态画面确认（“智武”绿色进度条未满且底部显示“英雄 3”）",
+      "英雄卡片中数字“1”及橙色“+15”标记的具体含义未在画面中以文字明示"
+    ],
+    "confidence": "medium",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0092",
+    "name": "dimensional_exploration_comet_temple_story_inscription_object_collected_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261004-180354-458.png",
+    "sha256": "cf65a99fd3595e103b7880bdab09627c2a07db0902ba40e6939a0eb8af210fb5",
+    "description_zh": "彗星神殿中心区域的剧情结果画面，文字叙述收起不明物品后石碑古代文字最后一次泛起微光并沉寂，探查队将被遗忘的名字留在身后离开。",
+    "visible_facts": [
+      "顶部标题为“彗星神殿：中心区域”",
+      "中央显示刻有古代文字的石碑",
+      "底部文字提到收起不明物品后石碑上的古代文字最后一次泛起微光",
+      "底部文字提到文字随后再次沉寂，探查队将被遗忘的名字留在身后离开",
+      "左侧显示英雄3、战利品4"
+    ],
+    "uncertain": [
+      "无法确认收起的不明物品具体名称",
+      "无法确认离开后的下一处场景"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0093",
+    "name": "dimensional_exploration_comet_temple_story_giant_eye_gaze_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261004-201104-292.png",
+    "sha256": "9d08b4066049de817a4613e0a6c4e2dd1adff1c5ad30702f36dc8e99b6b822b2",
+    "description_zh": "彗星神殿中心区域的剧情画面，中央出现带巨大眼睛的羽翼形象，文字叙述裂隙蔓延至绝对黑暗并有眼球缓慢眨动、视线落在“你的身上”。",
+    "visible_facts": [
+      "顶部标题为“彗星神殿：中心区域”",
+      "中央显示羽翼和巨大眼睛的形象",
+      "底部文字提到脚下裂隙蔓延、彼端是无法触及的绝对黑暗",
+      "底部文字提到一只巨大的眼睛缓缓浮现，眼球缓慢眨动，视线准确地落在“你的身上”",
+      "左侧显示英雄6、战利品6"
+    ],
+    "uncertain": [
+      "无法仅凭此帧确认巨大眼睛是否代表具体敌人或事件对象",
+      "无法确认后续是否发生战斗或其他动作"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed",
+    "source_aliases": [
+      "test/screenshots/dimensional_exploration/giant_eye_intro.png"
+    ]
+  },
+  {
+    "id": "fixture_0094",
+    "name": "dimensional_exploration_comet_temple_event_old_woman_three_choices_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261004-213353-845.png",
+    "sha256": "7914253f9ce2b3778cc5c2c43d390f0c21d7d4629a1cbedf26fd9a6820ebc4c0",
+    "description_zh": "彗星神殿中心区域的事件选择画面，披着破旧披肩的老妇人站在崩塌墙前，底部提供交出袋中碎片、拥抱安慰和清理墙壁三个选项。",
+    "visible_facts": [
+      "顶部标题为“彗星神殿：中心区域”",
+      "中央显示披着破旧披肩的老妇人和崩塌墙壁",
+      "说明文字提到老妇人的目光始终没有离开怀中的襁褓",
+      "底部有“将袋中的碎片交出去”“拥抱老妇人，安慰她”“一起清理崩塌的墙壁”三个选项",
+      "交出碎片选项显示消耗100个次元碎片，获得1个随机战利品",
+      "拥抱安慰选项显示1名随机英雄生命值降低40%，获得1个随机战利品",
+      "清理墙壁选项显示消耗1点生命体征，获得1个随机战利品"
+    ],
+    "uncertain": [
+      "无法确认会选择哪个选项",
+      "无法确认选项效果是否会实际生效"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0095",
+    "name": "comet_temple_story_result_old_woman_continue_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261004-213403-036.png",
+    "sha256": "cdd0f3bbcd614c064d1968ed4d3efaed01c3b278d6ef91c44873ddf83398c1b8",
+    "description_zh": "彗星神殿：中心区域的无选项剧情结果待继续界面。画面中央为破损石柱废墟背景中戴兜帽、流泪并怀抱婴儿的老妇人插画，下方文本叙述探查队与老妇人一起清理倒塌的墙壁并收起残骸中显露的古老物品，底部正中显示向下小三角形继续提示符。",
+    "visible_facts": [
+      "左上角显示返回箭头图标及标题“彗星神殿：中心区域”",
+      "右上角显示资源与进度栏，数值依次为3、58、407、3/4、13/18，最右侧为钱袋图标",
+      "左侧显示两个信息栏，分别为“英雄 4”和“战利品 4”",
+      "画面中央为破损石柱废墟背景中一名戴兜帽、流泪并怀抱婴儿的老妇人插画",
+      "下方文本框显示剧情文字：“探查队用尽剩余的力量，与老妇人一起清理倒塌的墙壁。残骸之间显露出一件古老的物品，探查队将其收了起来。”",
+      "画面无分支选项按钮",
+      "底部正中可见向下小三角形继续提示符"
+    ],
+    "uncertain": [
+      "画面未显示所属玩法系统的完整名称，无法仅凭单帧确认具体玩法模块前缀",
+      "无法确认文本中“古老的物品”的具体名称与属性",
+      "无法确认老妇人的后续剧情及点击继续后的下一界面内容"
+    ],
+    "confidence": "medium",
+    "review_status": "needs_revision",
+    "review_note": "原名“story_result_old_woman_continue”（老妇人剧情结果待继续）也适用于下一帧，本帧独有的文字写明探查队与老妇人清理倒塌的墙壁并收起古老物品，草稿正文已准确记录。"
+  },
+  {
+    "id": "fixture_0096",
+    "name": "comet_temple_central_area_old_woman_story_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261004-213406-273.png",
+    "sha256": "68f043d3c25639de580f97209ebd2f168c9e62600cac87f9d8a058f5f2b30634",
+    "description_zh": "彗星神殿中心区域显示老妇人怀抱襁褓的剧情。",
+    "visible_facts": [
+      "标题为“彗星神殿：中心区域”。",
+      "画面中央是一名怀抱襁褓的老妇人。",
+      "文字描述老妇人低头，探查队继续前行。",
+      "左侧显示英雄4、战利品4。"
+    ],
+    "uncertain": [
+      "后续画面和可操作选项。"
+    ],
+    "confidence": "0.88",
+    "review_status": "needs_revision",
+    "review_note": "原名“old_woman_story”（老妇人剧情）也适用于前一帧，本帧独有的文字写明老妇人抱紧襁褓低下头，探查队将她留在身后并继续前行，草稿正文已记录这一情节。"
+  },
+  {
+    "id": "fixture_0097",
+    "name": "comet_temple_deep_area_hero_recruitment_limit_warning_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261006-214829-360.png",
+    "sha256": "e194305e93445660c55dd922b7b16b53b9490197eb48a7f8c9b839ed1d1d8822",
+    "description_zh": "彗星神殿深层区域显示招募额度不足的确认提示。",
+    "visible_facts": [
+      "标题为“招募英雄”。",
+      "提示剩余招募额度不足，即使获得奖励也无法招募英雄，询问是否继续。",
+      "弹窗显示取消与确认按钮。"
+    ],
+    "uncertain": [
+      "选择按钮后的结果。"
+    ],
+    "confidence": "0.95",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0098",
+    "name": "comet_temple_deep_area_ranger_recruitment_ticket_recruit_button_visible_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261006-214929-415.png",
+    "sha256": "aec3095a4b7ec77a835da33ab1fab8dec55576a81b3d40c423afcf00f2ada436",
+    "description_zh": "彗星神殿深层区域显示射手招募券及招募英雄按钮。",
+    "visible_facts": [
+      "卡片显示“射手招募券”和“可招募射手英雄的票券”。",
+      "卡片上显示“招募英雄”，下方显示“继续探查”。"
+    ],
+    "uncertain": [
+      "实际招募结果。"
+    ],
+    "confidence": "0.95",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0099",
+    "name": "comet_temple_deep_area_unselected_reward_warning_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261006-214941-942.png",
+    "sha256": "a7eb7bf51f3231395a6120898288ed5fccc5d8157d5734b7531ba0ac25d8b9ca",
+    "description_zh": "彗星神殿深层区域显示尚未选择奖励的确认提示。",
+    "visible_facts": [
+      "提示“有尚未选择的奖励。未选择的奖励无法再次获得。”",
+      "弹窗显示取消与确认按钮。",
+      "背景可见射手招募券卡片及继续探查按钮。"
+    ],
+    "uncertain": [
+      "选择按钮后的结果。"
+    ],
+    "confidence": "0.95",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0100",
+    "name": "comet_temple_deep_area_adventurer_joins_story_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261006-214945-513.png",
+    "sha256": "e375baf987b9d8dfce0707f9db28bc19d2355e8e0c27663b5cf35254b8fafab2",
+    "description_zh": "彗星神殿深层区域显示冒险家加入队伍的剧情文字。",
+    "visible_facts": [
+      "标题为“彗星神殿：深层区域”。",
+      "剧情文字描述一名冒险家发现与探查队目的地相同后加入队伍。",
+      "左侧显示英雄6、战利品8。"
+    ],
+    "uncertain": [
+      "后续画面和可操作选项。"
+    ],
+    "confidence": "0.9",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0101",
+    "name": "comet_temple_deep_region_map_blue_question_marked_campfire_scales_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/MuMu-20261006-215003-689.png",
+    "sha256": "a4d213bd510faccbe6fda201ae377fe4d74fae11d5650332a8bb2dd761418f0d",
+    "description_zh": "彗星神殿：深层区域地图页面，中央问号节点呈蓝光高亮，其右侧带白色向下三角标记的篝火节点与天平节点处于亮色状态。",
+    "visible_facts": [
+      "左上角显示返回箭头、标题‘彗星神殿：深层区域’以及问号帮助图标",
+      "主区域为虚线连接的多列节点地图，中央一个问号节点呈蓝光高亮并带圆形光环，其左侧可见亮色篝火节点、亮色问号节点及亮色虚线连线",
+      "蓝光问号节点右侧有亮色虚线分别连向一个亮色篝火节点和一个亮色天平节点，这两个节点上方各有一个白色向下三角标记，地图其余节点（问号、篝火、天平、双剑及怪兽双剑图标）呈暗色",
+      "顶部右侧栏依次显示三个图标及对应数值7、58、601，心形图标旁显示4/4计数，盾牌/徽记图标旁显示19/20计数，最右侧为一个袋子图标",
+      "左下角显示圆圈内数字6，以及‘战利品 8’和‘英雄 6’两个按钮"
+    ],
+    "uncertain": [
+      "画面未给出‘彗星神殿：深层区域’所属的上级玩法或模式名称",
+      "无法从单帧确定蓝光问号节点对应的具体事件内容或当前交互状态",
+      "无法从单帧确定顶部各图标的名称，以及心形图标旁4/4、盾牌/徽记图标旁19/20计数与最右侧袋子图标的具体含义",
+      "无法从单帧确定左下角圆圈数字‘6’的含义，也无法判断带三角标记的篝火与天平节点是否可直接点击进入或当前地图的整体探索状态"
+    ],
+    "confidence": "medium",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0102",
+    "name": "comet_temple_center_area_bone_throne_fragments_collected_story_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261004-114223-25b08ac6-after-01-event.png",
+    "sha256": "522b8563c02fac55ffe0edd5747fce7be2d70bafaa8d787a00e23214b3d1ffe7",
+    "description_zh": "彗星神殿中心区域的骸骨王座剧情界面，文字描述探查队在王座下方骸骨间收起碎片后远离王座。",
+    "visible_facts": [
+      "左上角可见返回箭头及标题“彗星神殿：中心区域”。",
+      "画面中央是一座由骸骨与骷髅构成的骸骨王座，中部带有粉色高光，周围环境较暗。",
+      "下方居中文字显示：“查看王座下方后，发现骸骨之间散落着碎片。探查队收起碎片后，警惕着骸骨之间掠过的动静，远离了王座。房间中央的王座依旧保持着古老的权威，沉重地陷入沉默。”",
+      "底部中央可见向下三角形提示图标。",
+      "左侧面板显示“英雄 5”和“战利品 3”；顶部右侧状态栏依次显示数字或计数 3、50、334、4/4、16/19 及最右侧卷轴状图标。"
+    ],
+    "uncertain": [
+      "单帧画面中未直接显示所属大玩法或模式名称，无法仅凭此截图确认。",
+      "无法仅凭此单帧确定继续提示后的后续事件分支或界面跳转。",
+      "顶部状态栏各图标及其数字（3、50、334、4/4、16/19）的具体业务名称无法仅凭单帧完全确认。"
+    ],
+    "confidence": "medium",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0103",
+    "name": "comet_temple_center_area_map_blue_glow_question_node_triangle_marked_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261004-114223-25b08ac6-after-02-map.png",
+    "sha256": "9cd7f41a966d599a7a1924ed504f861c4db9f79047ff1966dcbe3aed2c90011c",
+    "description_zh": "彗星神殿：中心区域节点地图界面，左侧篝火节点呈明亮状态，上方一个问号节点带蓝色发光外圈，其右侧另一问号节点上方带白色倒三角标记。",
+    "visible_facts": [
+      "左上角显示返回箭头、区域标题“彗星神殿：中心区域”和问号帮助图标。",
+      "主界面为由多列圆形节点和虚线路径组成的地图，节点图标包括篝火、问号、交叉双剑、天平及双剑兽首样式。",
+      "左侧篝火节点呈明亮状态，其右上方一个问号节点发亮并带蓝色发光外圈，更右侧一个发亮的问号节点上方带有白色倒三角标记，这三个节点之间的虚线路径上有亮色光点。",
+      "顶部右侧状态栏依次显示图标及数值 3、50、334，以及 4/4、16/19 和最右侧卷轴样式图标。",
+      "左下角显示带数字 4 的圆形图标，以及“战利品 3”和“英雄 5”按钮。"
+    ],
+    "uncertain": [
+      "画面未显示所属玩法/模式总名称，仅可见区域标题“彗星神殿：中心区域”。",
+      "带蓝光问号节点、带白色倒三角标记问号节点以及左侧明亮篝火节点的确切交互状态无法仅凭静态截图确认。",
+      "问号、交叉双剑、天平、双剑兽首等节点图标对应的具体事件或战斗类型无法仅凭画面确认。",
+      "顶部及左下角无文字标注的图标数值（3、50、334、4/4、16/19、4）的具体含义无法仅凭画面确认。"
+    ],
+    "confidence": "medium",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0104",
+    "name": "dimensional_exploration_comet_temple_center_area_throne_three_choices_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261004-114223-25b08ac6-before.png",
+    "sha256": "d172995e4cf591131e06af644ed345f5fecc16cdd4134efe19f19ad374cb8cf2",
+    "description_zh": "彗星神殿中心区域的王座事件选择界面，画面展示骷髅王座及三种处理方式。",
+    "visible_facts": [
+      "顶部标题为“彗星神殿：中心区域”。",
+      "中央显示由骸骨构成、带红色光芒的王座场景。",
+      "说明文字描述王座位于房间中央，红光从骸骨之间渗出。",
+      "底部从左到右有“坐上王座”“收起王座下方的碎片”“向王座献上碎片并行礼”三个选项。",
+      "左侧选项显示“1名随机英雄死亡，招募1名英雄”；中间选项下显示图标和50。",
+      "右侧选项标明消耗50个次元碎片，并使英雄Rank提升1阶。",
+      "左侧显示英雄数量5和战利品数量3，顶部显示多种资源计数。"
+    ],
+    "uncertain": [
+      "无法仅凭该单帧确认选择任一选项后的后续结果。",
+      "无法确认顶部资源图标对应的完整业务名称。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0105",
+    "name": "dimensional_exploration_comet_temple_center_area_retreat_from_teeth_story_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261004-132658-fb9c8b99-after-01-event.png",
+    "sha256": "4c63e827ecec453f4542e7e9fff2fe9fc32a0e9c5b81e98b6cd7abd1cd18dd3e",
+    "description_zh": "彗星神殿中心区域的剧情画面，文字描述探查队从锋利的牙齿前撤离。",
+    "visible_facts": [
+      "顶部标题显示“彗星神殿：中心区域”。",
+      "画面中央为黑暗背景和红黑色尖牙状大型图像。",
+      "中央文字描述从锋利牙齿前撤离、四周逐渐恢复原貌并加快脚步。",
+      "底部中央显示向下的小箭头提示。",
+      "左侧可见英雄数量为6、战利品数量为5。"
+    ],
+    "uncertain": [
+      "中央尖牙状图像对应的具体敌人或事件名称无法仅凭此帧确认。",
+      "顶部资源图标的具体含义未作推断。"
+    ],
+    "confidence": "0.96",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0106",
+    "name": "comet_temple_central_area_map_question_fire_scale_nodes_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261004-132658-fb9c8b99-after-02-map.png",
+    "sha256": "7a1296ccc5cd563074383905fb145fae5e1ed32637ab760dc27ea83cee647a54",
+    "description_zh": "彗星神殿中心区域地图中，一个问号节点高亮，右侧可见问号、火焰和天平节点。",
+    "visible_facts": [
+      "标题为“彗星神殿：中心区域”。",
+      "地图中央问号节点高亮，右侧一列问号、火焰和天平节点上方均有白色三角标记。",
+      "底部显示战利品5、英雄6。"
+    ],
+    "uncertain": [
+      "节点具体含义及操作后的结果。"
+    ],
+    "confidence": "0.9",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0107",
+    "name": "comet_temple_central_area_teeth_extend_hand_or_leave_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261004-132658-fb9c8b99-before.png",
+    "sha256": "0e873d84e009bd05a9465baf07f16ce9abce6b0f854ac376b4665efca9c2cee8",
+    "description_zh": "彗星神殿中心区域出现锋利牙齿的剧情，画面提供伸出右手或远离两个选项。",
+    "visible_facts": [
+      "剧情文字中牙齿要求清白的人交出右手。",
+      "“伸出右手”选项写明消耗1个战利品、获得200个次元碎片。",
+      "另一选项为“远离锋利的牙齿”。",
+      "左侧显示英雄6、战利品5。"
+    ],
+    "uncertain": [
+      "选项执行后的实际结果。"
+    ],
+    "confidence": "0.98",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0108",
+    "name": "comet_temple_deep_area_altar_rift_resealed_text_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261004-142337-95345fac-after-01-event.png",
+    "sha256": "0c2922d085b76334b195c451f15807bc8d783a353eaac642dfb408f64829972a",
+    "description_zh": "彗星神殿深层区域显示重新封闭祭坛裂缝的叙述文字。",
+    "visible_facts": [
+      "标题为“彗星神殿：深层区域”。",
+      "文字说明既不选择光明也不选择黑暗，而是重新封闭祭坛的裂缝，祭坛沉入寂静。",
+      "画面有红色发光边缘的暗色圆形图案和中央带柱状结构的平台；左侧显示英雄7、战利品8。"
+    ],
+    "uncertain": [
+      "画面中各结构及圆形图案的具体性质。",
+      "文字出现前的实际操作及后续画面。"
+    ],
+    "confidence": "0.96",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0109",
+    "name": "comet_temple_deep_area_map_question_node_marked_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261004-142337-95345fac-after-02-map.png",
+    "sha256": "d482675b0a7571528d81686046aff42469b4f51120304e16dcf0c1feed028754",
+    "description_zh": "彗星神殿深层区域地图中，问号节点高亮，右侧另一问号节点上方有三角标记。",
+    "visible_facts": [
+      "标题为“彗星神殿：深层区域”。",
+      "画面中上方一个问号节点高亮，右侧另一问号节点上方有白色三角标记。",
+      "左侧可见火焰节点，底部显示战利品8、英雄7。"
+    ],
+    "uncertain": [
+      "节点具体含义及操作后的结果。"
+    ],
+    "confidence": "0.92",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0110",
+    "name": "comet_temple_deep_area_altar_light_dark_seal_choices_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261004-142337-95345fac-before.png",
+    "sha256": "cd6371c93b502821d905270032b146a6ae5eba7036b408bcf06b869701ecba05",
+    "description_zh": "彗星神殿深层区域的祭坛画面显示献上光明、接纳黑暗和维持封印三个选项。",
+    "visible_facts": [
+      "剧情文字提到露娜利思之光无法照及的边界和被封印的裂隙。",
+      "选项分别为“献上光明”、“接纳黑暗”和“维持封印”。",
+      "“献上光明”显示1名随机英雄生命值降低99%，获得黯月圣杯；“接纳黑暗”显示1名随机英雄生命值降低99%，获得黑暗月蚀碎片；“维持封印”未显示效果文字。",
+      "左侧显示英雄7、战利品8。"
+    ],
+    "uncertain": [
+      "选项执行后的实际结果。"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0111",
+    "name": "comet_temple_central_area_erased_footprints_story_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261004-163255-fe35b495-after-01-event.png",
+    "sha256": "4631bb610e73e1a5d1015f7e4fb2e6fa0a88487b25e14166abe6b1cfc0003ab0",
+    "description_zh": "彗星神殿中心区域显示探查队掩去脚印并改变方向的剧情。",
+    "visible_facts": [
+      "页面标题为“彗星神殿：中心区域”。",
+      "画面中央的泥土地面上可见发光的蓝色脚印。",
+      "文字叙述探查队将湿润的泥土铺平，用落叶与残骸掩去诡异的脚印，确认没有留下痕迹后，为避免与身份不明的存在相遇而改变方向离开。",
+      "左侧显示英雄5、战利品5。"
+    ],
+    "uncertain": [
+      "身份不明的存在具体是谁。",
+      "后续画面及可操作选项。"
+    ],
+    "confidence": "0.94",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0112",
+    "name": "comet_temple_central_area_map_glowing_question_node_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261004-163255-fe35b495-after-02-map.png",
+    "sha256": "6e59788e3f3c10364342055e97fb5b9aee5eee5769e0a0adaa08082d0a7d205f",
+    "description_zh": "彗星神殿中心区域的路线图上显示多个问号节点，其中一个节点发出蓝光。",
+    "visible_facts": [
+      "左上方标题为“彗星神殿：中心区域”。",
+      "路线图中有多个问号节点，左上方一个问号节点发出蓝光，右侧另一个问号节点上方有白色三角标记。",
+      "左侧火焰图标与发光问号节点之间显示黄色点状路线。",
+      "底部显示战利品5、英雄5，左下角圆形标记内为数字5。",
+      "顶部依次显示3、53、404，以及4/4和16/21。"
+    ],
+    "uncertain": [
+      "问号节点的具体内容及白色三角标记的含义。",
+      "左下角数字和顶部各数值的具体含义。"
+    ],
+    "confidence": "0.9",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0113",
+    "name": "comet_temple_central_area_footprints_tracking_choices_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261004-163255-fe35b495-before.png",
+    "sha256": "0f5c0a6bfbbc1774546571ae1f30d0989428d4ffc28a7052357f1b9854bb947d",
+    "description_zh": "彗星神殿中心区域出现脚印，画面提供追踪小脚印、追踪大脚印或离开的选项。",
+    "visible_facts": [
+      "标题显示“彗星神殿：中心区域”，左侧显示英雄5、战利品5。",
+      "画面显示湿润泥土上的脚印，文字称脚印身份不明、方向一致但步距错乱。",
+      "“追踪小脚印”选项显示战斗后招募1名随机英雄。",
+      "“追踪大脚印”选项显示精英战斗后招募1名英雄。",
+      "“抹去痕迹并离开”选项显示经验值50。"
+    ],
+    "uncertain": [
+      "脚印的主人和各选项执行后的实际结果。"
+    ],
+    "confidence": "0.95",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0114",
+    "name": "comet_temple_deep_area_altar_prayer_story_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261004-163946-6284416c-after-01-event.png",
+    "sha256": "90b80b04c7c49d93f881f9c2712fefdec03e2b755b3dfc034aa044c4d5885039",
+    "description_zh": "彗星神殿深层区域显示祭坛祈祷后的剧情文字。",
+    "visible_facts": [
+      "标题为“彗星神殿：深层区域”。",
+      "画面显示一扇敞开的木门和内侧亮着的祭坛。",
+      "文字描述面向祭坛进行了简短的祈祷，风没有回应，只是在祈祷室中盘旋；探查队意识到没有继续停留的理由后安静地离开。",
+      "左侧显示英雄6、战利品8。"
+    ],
+    "uncertain": [
+      "后续画面及可操作选项。"
+    ],
+    "confidence": "0.94",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0115",
+    "name": "comet_temple_deep_area_map_two_question_nodes_visible_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261004-163946-6284416c-after-02-map.png",
+    "sha256": "e66da653fbd3ac4c69280940d05fe1d834e9841ab33ec8d1427af7b6996d9c47",
+    "description_zh": "彗星神殿深层区域地图显示路线，右侧两个问号节点亮起并带向下三角标记。",
+    "visible_facts": [
+      "左上角标题为“彗星神殿：深层区域”。",
+      "地图左侧火焰图标与其右上方问号图标亮起，两者之间有点状路线。",
+      "地图中上部两个问号图标亮起，其上方各有一个向下三角标记。",
+      "其余可见节点包括较暗的交叉剑、火焰、问号、兽首和天平图标。",
+      "左下显示战利品8、英雄6，圆形标记内显示7。",
+      "右上显示数值3、53、683、4/4和20/25。"
+    ],
+    "uncertain": [
+      "各问号节点的具体内容，以及圆形数字7和右上各数值的具体含义。",
+      "节点此前是否已被选择或完成。"
+    ],
+    "confidence": "0.9",
+    "review_status": "needs_revision",
+    "review_note": "文件名中的“two_question_nodes_visible（两个可见问号节点）”与画面不符，地图共有四个可见问号节点，只有右侧上下排列的两个带向下三角标记，草稿描述对此记录正确。"
+  },
+  {
+    "id": "fixture_0116",
+    "name": "comet_temple_deep_area_prayer_room_empty_potion_choice_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261004-163946-6284416c-before.png",
+    "sha256": "a725851d8ce297aeda2770440e09bc15e72b942155536f3df7f734d63ed22c96",
+    "description_zh": "彗星神殿深层区域的祈祷室画面，显示消耗战利品获得空药瓶和祈祷两个选项。",
+    "visible_facts": [
+      "标题显示“彗星神殿：深层区域”。",
+      "画面文字描述风仿佛被困在祈祷室中不断盘旋，散落的纸片上都写着同一句话的片段。",
+      "“顺着风的流向前进”选项显示消耗2个战利品，获得空药瓶。",
+      "“进行简短的祈祷”选项显示经验80。",
+      "左侧显示英雄6、战利品8。"
+    ],
+    "uncertain": [
+      "选择任一选项后的画面和实际结果。"
+    ],
+    "confidence": "0.94",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0117",
+    "name": "comet_temple_outer_area_inscribed_wall_story_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261004-170645-95c2667e-after-01-event.png",
+    "sha256": "511af2e63e567f0558b62e62f0a3a07b8c9464e2e03a189e83b8263f6205c2e6",
+    "description_zh": "彗星神殿外围区域的剧情画面，中央显示刻有潦草文字的墙壁。",
+    "visible_facts": [
+      "页面标题为“彗星神殿：外围区域”。",
+      "中央显示一面带红色痕迹、刻有文字的墙壁。",
+      "剧情文字称发现散落的碎片，鲜红的痕迹已不再蔓延，探查队将刻着潦草文字的墙壁留在了身后。",
+      "左侧显示英雄4，战利品处显示短横线。",
+      "画面下方显示向下的小三角。"
+    ],
+    "uncertain": [
+      "墙上文字的具体含义。",
+      "后续画面及可用选项。"
+    ],
+    "confidence": "0.91",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0118",
+    "name": "comet_temple_outer_area_glowing_question_and_marked_battle_nodes_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261004-170645-95c2667e-after-02-map.png",
+    "sha256": "8c09091eeb25363dd301f92fba646ffb612425ad3abe10820a9476d21bdbae39",
+    "description_zh": "彗星神殿外围区域地图中，一个问号节点发出蓝光，右侧交叉剑节点上方显示三角标记。",
+    "visible_facts": [
+      "左上角标题为“彗星神殿：外围区域”。",
+      "地图中部的问号节点带蓝色光环，左侧另一个问号节点也亮起。",
+      "右侧交叉剑节点亮起，其上方有向下的三角标记；部分交叉剑、问号、篝火和宝箱图标呈暗色。",
+      "左下角显示战利品为短横线、英雄为4；右上方显示4/4和13/15。"
+    ],
+    "uncertain": [
+      "蓝色光环和三角标记分别表示的具体游戏状态。",
+      "各图标的后续可操作性及操作结果。"
+    ],
+    "confidence": "0.9",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0119",
+    "name": "comet_temple_outer_area_inscription_battle_or_fragments_choice_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261004-170645-95c2667e-before.png",
+    "sha256": "f3ad7697876ce675f63acfb9b45f088de49c87d917abe2564e34e6a89fb95b58",
+    "description_zh": "彗星神殿外围区域出现刻有文字的石壁，画面提供交战或收起碎片撤离的选择。",
+    "visible_facts": [
+      "标题为“彗星神殿：外围区域”。",
+      "中央石壁上有粗糙刻写的文字和红色痕迹。",
+      "文字描述建造这里的人们所留下的愤怒似乎至今仍残留在空气中。",
+      "左侧选项为“与愤怒的幸存者们交战。”，下方显示“战斗后，招募额度提升1”。",
+      "右侧选项为“收起遗留的碎片并撤离。”，下方图标旁显示40。",
+      "左侧显示英雄4，战利品位置显示短横线。"
+    ],
+    "uncertain": [
+      "右侧图标所代表的资源名称及选择后的实际结果。",
+      "当前画面不能证明任一选项已经执行。"
+    ],
+    "confidence": "0.94",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0120",
+    "name": "comet_temple_outer_area_recruitment_capacity_increased_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261004-174149-ddf76863-after-01-event.png",
+    "sha256": "2d8f75d694d6c53db0469bf914a8dd12133fa093734f2bbf4bc1b1a5489d17a0",
+    "description_zh": "彗星神殿外围区域显示招募额度由12提升至13的剧情画面。",
+    "visible_facts": [
+      "左上角显示“彗星神殿：外围区域”。",
+      "画面中央提示“招募额度提升”，数字由12指向13。",
+      "剧情文字称清理柱子周围的灰尘和残骸后显露出通往回廊后方的宽阔空间，探查队记录位置后离开古老的回廊。",
+      "左侧显示英雄3，战利品为横线。",
+      "右上角显示4/4和9/13。"
+    ],
+    "uncertain": [
+      "此前的操作过程及后续画面。",
+      "画面中各资源图标的具体含义。"
+    ],
+    "confidence": "0.95",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0121",
+    "name": "comet_temple_outer_area_map_question_node_blue_glow_camp_visible_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261004-174149-ddf76863-after-02-map.png",
+    "sha256": "d8c029764b597d0a21a8161b77449e4ce347d3b92d2ecfb2d8bc77c353b378b3",
+    "description_zh": "彗星神殿外围区域地图中，下方问号节点发出蓝光，右侧篝火节点上方有白色指示标记。",
+    "visible_facts": [
+      "左上角标题为“彗星神殿：外围区域”。",
+      "地图下方的问号节点发出蓝光，右侧篝火图标上方显示白色三角标记。",
+      "画面左侧交叉双剑节点、左中部问号节点与下方问号节点之间显示黄色点状连线。",
+      "左下角显示战利品为短横线、英雄为3，圆形标记中为2。",
+      "右上方显示3、55、110、4/4和9/13。"
+    ],
+    "uncertain": [
+      "发光问号节点与篝火节点的具体交互结果。",
+      "圆形标记中的数字所代表的含义。"
+    ],
+    "confidence": "0.88",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0122",
+    "name": "comet_temple_outer_area_pillars_recruitment_choice_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261004-174149-ddf76863-before.png",
+    "sha256": "657bbf232712aa556084a5b907df32a70d1fbe2f19ec37706d3bcc2f84fa9053",
+    "description_zh": "彗星神殿外围区域的柱子回廊显示两个招募相关选项。",
+    "visible_facts": [
+      "页面标题为“彗星神殿：外围区域”，左侧显示英雄3、战利品为横线。",
+      "画面描述灰尘弥漫的回廊中古老柱子整齐排列，柱子后方隐约显露宽阔空间，回廊尽头透入的光线彼端似乎有什么人的动静。",
+      "左侧选项为“清理柱子周围的灰尘和残骸。”，显示“招募额度提升1”。",
+      "右侧选项为“查看光线彼端的动静。”，显示“招募1名随机英雄”。"
+    ],
+    "uncertain": [
+      "选择后的实际结果及后续画面。"
+    ],
+    "confidence": "0.97",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0123",
+    "name": "comet_temple_outer_area_wall_inscription_dimensional_fragments_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261004-175315-bfe09e3a-after-01-event.png",
+    "sha256": "df340ea989e8af22c0ee566a14567844ca0b86cba3d6dd08ade8f71295001f63",
+    "description_zh": "彗星神殿外围区域显示刻字墙壁的剧情，画面上方显示次元碎片40。",
+    "visible_facts": [
+      "左上角标题为“彗星神殿：外围区域”。",
+      "中央显示带有红色痕迹和潦草文字的墙壁，上方显示“货币 次元碎片”和数量40。",
+      "剧情文字描述发现散落的碎片，鲜红的痕迹已不再蔓延，探查队将刻着潦草文字的墙壁留在身后。",
+      "左侧显示英雄3，战利品处为短横线。"
+    ],
+    "uncertain": [
+      "次元碎片显示项的具体触发原因，以及后续画面。"
+    ],
+    "confidence": "0.92",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0124",
+    "name": "comet_temple_outer_area_glowing_question_node_two_marked_nodes_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261004-175315-bfe09e3a-after-02-map.png",
+    "sha256": "8e00cc2dc9646bbc597994976933dfc726e52d23485b0f84100609b6b940cd05",
+    "description_zh": "彗星神殿外围区域地图中，问号节点发出蓝光，右侧剑和火焰节点上方有白色标记。",
+    "visible_facts": [
+      "左上角标题为“彗星神殿：外围区域”。",
+      "上方中央问号节点周围发出蓝光。",
+      "右侧上方剑节点及其下方火焰节点上方均有白色三角标记。",
+      "地图中还有灰色节点、点线和右侧宝箱图标。",
+      "左下显示战利品为横线、英雄为3；顶部显示4/4及9/12。"
+    ],
+    "uncertain": [
+      "节点的具体可操作条件及各标记的含义。",
+      "画面形成前的操作以及后续状态。"
+    ],
+    "confidence": "0.93",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0125",
+    "name": "comet_temple_outer_area_inscribed_stone_battle_or_fragments_choice_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261004-175315-bfe09e3a-before.png",
+    "sha256": "d41e3d02f58b7db5b1de3dc8482a713fa9513330b2d7fe86e388111b7a43c3e0",
+    "description_zh": "彗星神殿外围区域显示刻字石碑，以及交战或收起碎片撤离的两个选项。",
+    "visible_facts": [
+      "页面标题为“彗星神殿：外围区域”，画面中央是一块刻有文字及红色痕迹的石碑。",
+      "说明文字提到粗糙雕刻的文字、红色痕迹及建造这里的人们留下的愤怒。",
+      "左侧选项为“与愤怒的幸存者们交战”，下方写有“战斗后，招募额度提升1”。",
+      "右侧选项为“收起遗留的碎片并撤离”，下方显示蓝色图标和数字40。",
+      "左侧显示英雄3，战利品处显示横线；顶部可见数字3、56、110、4/4及9/12。"
+    ],
+    "uncertain": [
+      "蓝色图标代表的资源名称，以及选择任一选项后的实际结果。"
+    ],
+    "confidence": "0.94",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0126",
+    "name": "comet_temple_deep_area_warning_sign_leave_story_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261004-180911-3d6c716f-after-01-event.png",
+    "sha256": "67915925d602903b68633677ec01f09d417043f2d2c02c545e0eab0b28d066b4",
+    "description_zh": "彗星神殿深层区域显示探查队遵循告示牌警告、远离告示牌的剧情文字。",
+    "visible_facts": [
+      "页面标题为“彗星神殿：深层区域”。",
+      "画面中央显示带红色痕迹的木制告示牌。",
+      "剧情文字写明模糊文字无法辨认，禁止标记清晰，探查队牢记警告的含义并远离告示牌。",
+      "左侧显示英雄4、战利品9。"
+    ],
+    "uncertain": [
+      "告示牌模糊文字的具体内容，以及后续画面。"
+    ],
+    "confidence": "0.96",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0127",
+    "name": "comet_temple_deep_area_glowing_question_nodes_marker_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261004-180911-3d6c716f-after-02-map.png",
+    "sha256": "e718be6af4f8c3795ea8ed191d11d3ecfd8804beac0dd80c4df3db64a61b44d0",
+    "description_zh": "彗星神殿深层区域地图显示两个发亮的问号节点，其中右侧节点上方有三角标记。",
+    "visible_facts": [
+      "左上角标题为“彗星神殿：深层区域”。",
+      "地图中央偏左的问号节点发出蓝光，右侧另一个发亮的问号节点上方有三角标记。",
+      "底部显示战利品9、英雄4。",
+      "右上方可见数值3、57、142、4/4和13/20。"
+    ],
+    "uncertain": [
+      "三角标记的具体含义及节点能否操作。",
+      "各顶部数值对应的资源含义。"
+    ],
+    "confidence": "0.92",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0128",
+    "name": "comet_temple_deep_area_warning_sign_three_options_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261004-180911-3d6c716f-before.png",
+    "sha256": "9753728e04da4611aabbbd82e7a285c84af531300dc645684e8180d678cf89be",
+    "description_zh": "彗星神殿深层区域显示老旧警告标牌及三个选项。",
+    "visible_facts": [
+      "标题为“彗星神殿：深层区域”。",
+      "中央显示歪斜的老旧警告标牌，文字模糊，禁止标记清晰。",
+      "左侧显示英雄4、战利品9。",
+      "“无视警告，查看周围。”消耗1点生命体征，有25%的几率获得1个随机战利品，失败时获得50个次元碎片。",
+      "“深入警告标牌后方。”消耗2点生命体征，有50%的几率获得1个随机战利品，失败时获得50个次元碎片。",
+      "第三个选项为“遵循警告，转身离开。”"
+    ],
+    "uncertain": [
+      "各选项选择后的实际结果。"
+    ],
+    "confidence": "0.96",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0129",
+    "name": "comet_temple_deep_area_soul_weaver_recruitment_ticket_hero_recruit_button_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261004-181002-d240f890-after-01-resume_rewards.png",
+    "sha256": "947419ab8c1b61ee5ebac78e7cec385495a4347324cabc265c4f02364b0a290b",
+    "description_zh": "彗星神殿深层区域显示精灵师招募券及招募英雄按钮。",
+    "visible_facts": [
+      "页面标题为“彗星神殿：深层区域”。",
+      "中央卡片显示“精灵师招募券”，说明为“可招募精灵师英雄的票券”。",
+      "卡片上显示“招募英雄”按钮，底部显示“继续探查”按钮。",
+      "左侧显示英雄4、战利品9。"
+    ],
+    "uncertain": [
+      "招募英雄按钮操作后的画面和结果。"
+    ],
+    "confidence": "0.95",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0130",
+    "name": "comet_temple_deep_area_ancient_pillars_corridor_story_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261004-181002-d240f890-after-02-reward.png",
+    "sha256": "3edb5a59fabe984181c144f145ceba13bc7d024efdb9cbdac01975966f3c84f1",
+    "description_zh": "彗星神殿深层区域显示古老柱子排列的回廊剧情。",
+    "visible_facts": [
+      "左上角标题为“彗星神殿：深层区域”。",
+      "画面中排列着雕刻古老图案的柱子，右侧光线照入回廊。",
+      "文字描述灰尘弥漫的回廊、柱子后方隐约显露的宽阔空间，以及回廊尽头透入的光线。",
+      "左侧显示英雄4、战利品9；底部显示“点击关闭”。"
+    ],
+    "uncertain": [
+      "柱子后方空间的具体内容和后续画面。"
+    ],
+    "confidence": "0.91",
+    "review_status": "needs_revision",
+    "review_note": "草稿的“回廊剧情”只描述了背景，漏掉了整幅回廊变暗、中央仅见一道淡紫色横光的状态，底部“点击关闭”已在草稿中记明。"
+  },
+  {
+    "id": "fixture_0131",
+    "name": "comet_temple_deep_area_amid_recruit_complete_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261004-181002-d240f890-after-03-reward.png",
+    "sha256": "97cccecf00a1e7982b497bc49c1ca0f2235bb89ff6eb3776d4506afc30ee8cc0",
+    "description_zh": "彗星神殿深层区域显示雅咪德招募完毕的角色卡。",
+    "visible_facts": [
+      "页面标题为“彗星神殿：深层区域”。",
+      "中央角色卡显示“招募完毕”和“雅咪德”。",
+      "左侧显示英雄4、战利品9。",
+      "底部显示“点击关闭”。"
+    ],
+    "uncertain": [
+      "角色卡背后的部分剧情文字被遮挡。",
+      "招募前的选择及后续画面。"
+    ],
+    "confidence": "0.95",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0132",
+    "name": "comet_temple_deep_area_rescued_adventurer_story_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261004-181002-d240f890-after-04-event.png",
+    "sha256": "cd450703bdf7ee0e8c87940a5d2bbc20876d1c7545bc36a09e3e01682dd6fdf0",
+    "description_zh": "彗星神殿深层区域显示探查队发现冒险家并与其同行的剧情。",
+    "visible_facts": [
+      "页面标题为彗星神殿：深层区域。",
+      "画面是光线照入的古老回廊，左侧显示英雄5、战利品9。",
+      "剧情文字称探查队在崩塌的阶梯下发现独自躲藏的冒险家，清理残骸后冒险家决定同行，探查队在光芒消失前离开回廊。",
+      "页面底部显示向下的三角形标记。"
+    ],
+    "uncertain": [
+      "冒险家的具体身份及后续画面。"
+    ],
+    "confidence": "0.96",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0133",
+    "name": "comet_temple_deep_area_map_glowing_question_two_marked_chests_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261004-181002-d240f890-after-05-map.png",
+    "sha256": "d94ad6fce48626ac9231f10b102c3a412367f7bb561297d3e08df85a09f10f9b",
+    "description_zh": "彗星神殿深层区域地图中，问号节点发蓝光，右侧两个宝箱图标节点带三角标记。",
+    "visible_facts": [
+      "页面标题为“彗星神殿：深层区域”。",
+      "地图中央的问号节点发出蓝光，右侧两个宝箱图标节点上方各有一个向下的三角标记。",
+      "黄色点线经过左侧发亮的问号节点和火焰图标节点，延伸至中央问号节点附近。",
+      "左下显示战利品9、英雄5，圆形图标内显示数字6。",
+      "右上可见数字3、57、142、4/4和16/20。"
+    ],
+    "uncertain": [
+      "节点是否可操作及各节点的实际效果。",
+      "截图之前或之后的操作和状态变化。"
+    ],
+    "confidence": "0.93",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0134",
+    "name": "comet_temple_deep_area_pillars_dust_and_light_choices_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261004-181002-d240f890-before.png",
+    "sha256": "9d952de3aa28e8108996e5947b776ce965d90259c9534a0f20d32620c63e4ff6",
+    "description_zh": "彗星神殿深层区域的回廊中，画面显示清理柱子周围或查看光线彼端动静的两个选项。",
+    "visible_facts": [
+      "标题显示“彗星神殿：深层区域”。",
+      "画面中有排列的古老柱子，一束光照进回廊。",
+      "剧情文字描述柱子后方隐约显露宽阔空间，光线彼端似乎有什么人的动静。",
+      "左侧选项为“清理柱子周围的灰尘和残骸。”，显示“招募额度提升1”。",
+      "右侧选项为“查看光线彼端的动静。”，显示“招募1名随机英雄”。",
+      "左侧显示英雄4、战利品9。"
+    ],
+    "uncertain": [
+      "光线彼端动静的具体来源。",
+      "选择选项后的实际结果。"
+    ],
+    "confidence": "0.96",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0135",
+    "name": "comet_temple_outer_area_scribbled_wall_fragment_story_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261004-195213-651053fc-after-01-event.png",
+    "sha256": "6d6d33eb0f85ba6c4dfb00b697ac9771880c8c20990106935b11ee060f5289ad",
+    "description_zh": "彗星神殿外围区域显示刻有潦草文字的墙壁及发现碎片的剧情。",
+    "visible_facts": [
+      "页面标题为彗星神殿：外围区域。",
+      "画面中央为刻有潦草文字和红色痕迹的墙壁。",
+      "剧情文字描述发现散落的碎片，探查队将刻着潦草文字的墙壁留在身后。",
+      "画面上方隐约显示次元碎片和数字40。",
+      "左侧显示英雄3，战利品为横线。"
+    ],
+    "uncertain": [
+      "上方次元碎片提示较淡，其具体获得过程及后续画面无法由本图确认。"
+    ],
+    "confidence": "0.93",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0136",
+    "name": "comet_temple_outer_area_map_glowing_question_node_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261004-195213-651053fc-after-02-map.png",
+    "sha256": "4cef7ab08517b88f6dc5bc4b6fb55ae45205bbfeb8e1276598f3dadf5e42c360",
+    "description_zh": "彗星神殿外围区域地图中，一个问号节点发出蓝光。",
+    "visible_facts": [
+      "页面标题为彗星神殿：外围区域。",
+      "地图中间的问号节点发出蓝光，左侧另有一个明亮的问号节点，两者之间有点状路线。",
+      "右上方的火焰图标上方有向下的白色标记。",
+      "底部显示英雄3，战利品为横线；左下圆圈显示2。",
+      "顶部依次显示3、58、200、4/4和10/12。"
+    ],
+    "uncertain": [
+      "节点的可操作状态和后续结果。",
+      "底部圆圈数字的具体含义。"
+    ],
+    "confidence": "0.94",
+    "review_status": "reviewed",
+    "review_note": "文件名已写明外围区域地图和发光问号节点，右上营火上方的白色倒三角也已记入草稿，无需再写入文件名。"
+  },
+  {
+    "id": "fixture_0137",
+    "name": "comet_temple_outer_area_inscribed_stone_battle_or_fragment_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261004-195213-651053fc-before.png",
+    "sha256": "ca101e0cea1c3e62f6551db397262696dba1445d64186faf75267dbb77273c91",
+    "description_zh": "彗星神殿外围区域显示刻字石板，以及交战或收起碎片撤离的选项。",
+    "visible_facts": [
+      "页面标题为“彗星神殿：外围区域”。",
+      "画面中央的石板上有粗糙文字和红色痕迹；叙述提及建造这里的人们留下的愤怒。",
+      "左侧选项为“与愤怒的幸存者们交战”，显示战斗后招募额度提升1。",
+      "右侧选项为“收起遗留的碎片并撤离”，下方显示碎片图标和40。",
+      "左侧显示英雄3，战利品为横线。"
+    ],
+    "uncertain": [
+      "右侧碎片图标对应的资源名称及其收取结果尚未确认。",
+      "选项执行后的实际画面与结果。"
+    ],
+    "confidence": "0.94",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0138",
+    "name": "comet_temple_outer_area_recruitment_limit_increased_15_to_16_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261004-195956-7d30c8de-after-01-event.png",
+    "sha256": "d766d8f50cbac265fea2435aa3740c052fc4eb0b97871ca077b54272e02dba86",
+    "description_zh": "彗星神殿外围区域显示招募额度由15提升至16，画面展示古老回廊的剧情。",
+    "visible_facts": [
+      "页面标题为“彗星神殿：外围区域”。",
+      "画面中央提示“招募额度提升”，显示15到16。",
+      "剧情文字描述清理柱子周围灰尘和残骸后，显露回廊后方的宽阔空间，探查队记录位置后离开古老回廊。",
+      "左侧显示英雄5，战利品为横线。",
+      "右上方显示4/4和15/16。"
+    ],
+    "uncertain": [
+      "后续页面及操作。"
+    ],
+    "confidence": "0.96",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0139",
+    "name": "comet_temple_outer_area_glowing_question_and_marked_chest_nodes_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261004-195956-7d30c8de-after-02-map.png",
+    "sha256": "c8e2e3aca1f390c2294e679dcdc337f080cdf3b82598e9fcdccefa42e84296d1",
+    "description_zh": "彗星神殿外围区域地图上，一个问号节点发出蓝光，右侧宝箱节点上方有三角标记。",
+    "visible_facts": [
+      "页面标题为“彗星神殿：外围区域”。",
+      "地图中央偏下的问号节点发出蓝光，右侧宝箱节点上方显示白色三角标记。",
+      "画面中另有问号、篝火、交叉剑、宝箱和交叉武器图标节点，部分节点由虚线连接。",
+      "左下角显示数字2，战利品栏显示横线，英雄数量为5。",
+      "顶部显示数字3、58、110，以及4/4和15/16。"
+    ],
+    "uncertain": [
+      "问号节点和宝箱节点对应的具体事件与可操作状态。",
+      "各节点之间是否已经发生移动或选择。",
+      "顶部数字和左下角数字的具体含义。"
+    ],
+    "confidence": "0.91",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0140",
+    "name": "comet_temple_outer_area_pillar_corridor_recruit_choices_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261004-195956-7d30c8de-before.png",
+    "sha256": "5da14fb0a1ad587e66580a28093820350cc3615ba74142454eff3f5c02b12e95",
+    "description_zh": "彗星神殿外围区域的柱廊剧情，显示清理柱子和查看光线彼端的两个选项。",
+    "visible_facts": [
+      "标题显示“彗星神殿：外围区域”，画面中排列着柱子，右侧有光线照入。",
+      "剧情描述灰尘弥漫的回廊、柱子后方的空间以及光线彼端似乎有人的动静。",
+      "选项“清理柱子周围的灰尘和残骸”显示招募额度提升1。",
+      "选项“查看光线彼端的动静”显示招募1名随机英雄。",
+      "左侧显示英雄5、战利品为横杠。"
+    ],
+    "uncertain": [
+      "光线彼端是否有人及选择后的实际结果。"
+    ],
+    "confidence": "0.95",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0141",
+    "name": "comet_temple_central_area_armory_departure_story_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261004-200837-5d9ab035-after-01-event.png",
+    "sha256": "e93bc9f521e8b7903ed7c4fdb0ac64ed1d9b18d765a0115a7fdeb00a2852b49f",
+    "description_zh": "彗星神殿中心区域显示探查队离开武器库的剧情。",
+    "visible_facts": [
+      "标题显示彗星神殿：中心区域。",
+      "画面中央是陈列武器的架子，两侧铁门敞开。",
+      "剧情文字称一侧区域的骚动平息后，探查队决定不再继续深入，警惕残余敌人的动静，离开了武器库。",
+      "左侧显示英雄6、战利品5。"
+    ],
+    "uncertain": [
+      "后续画面及可操作选项。"
+    ],
+    "confidence": "0.95",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0142",
+    "name": "comet_temple_central_area_glowing_question_and_marked_battle_nodes_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261004-200837-5d9ab035-after-02-map.png",
+    "sha256": "c4eb3d82b85bd240cbf78d765423efd5e30842bca37f5a3d63518d4c4e2e7625",
+    "description_zh": "彗星神殿中心区域地图中，问号节点发出蓝光，交叉剑节点上方有白色三角标记。",
+    "visible_facts": [
+      "页面标题为“彗星神殿：中心区域”。",
+      "地图下方的问号加号节点发出蓝光，右侧交叉剑节点上方显示白色三角标记。",
+      "左侧发光的火焰图标与问号节点之间有黄色点状连线。",
+      "左下显示战利品 5、英雄 6，圆形标记显示 4。",
+      "顶部显示 3、58、358、4/4 和 18/20。"
+    ],
+    "uncertain": [
+      "节点可否选择及标记的具体含义。",
+      "画面之外的路径与之前的操作。"
+    ],
+    "confidence": "0.94",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0143",
+    "name": "comet_temple_central_area_armory_left_enemy_battle_or_leave_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261004-200837-5d9ab035-before.png",
+    "sha256": "d94bb25bd1c75dc84827ffb409c838002138b596ae0eecee0d7f489a3a57cf33",
+    "description_zh": "彗星神殿中心区域的武器库画面显示与左侧敌人战斗或离开武器库两个选项。",
+    "visible_facts": [
+      "页面标题为“彗星神殿：中心区域”，画面中央显示武器架与打开的铁门。",
+      "文字表示清理右侧区域并收起战利品期间左侧区域传来动静，现在还能继续查看剩余区域。",
+      "左侧选项为“与左侧的敌人战斗。”，其说明为“战斗后，获得1个随机战利品”。",
+      "右侧选项为“离开武器库。”。",
+      "左侧显示英雄6、战利品5。"
+    ],
+    "uncertain": [
+      "左侧敌人的具体身份及后续战斗结果。"
+    ],
+    "confidence": "0.96",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0144",
+    "name": "comet_temple_outer_area_inscribed_wall_dimensional_fragments_40_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261005-171748-6ab3fed8-after-01-event.png",
+    "sha256": "e9f87ed8097074635b6a11356bbc8de64c5818047f4758f49e44d7d4cf409fd8",
+    "description_zh": "彗星神殿外围区域的墙壁剧情画面，显示次元碎片40。",
+    "visible_facts": [
+      "页面标题为彗星神殿：外围区域。",
+      "画面中央是一面刻有潦草文字和红色痕迹的墙壁。",
+      "上方显示货币次元碎片，数量为40。",
+      "剧情文字称发现散落的碎片，探查队将刻着潦草文字的墙壁留在身后。",
+      "左侧显示英雄3，战利品为横线。"
+    ],
+    "uncertain": [
+      "后续页面和动作。",
+      "次元碎片显示数值是否已经计入右上角总数。"
+    ],
+    "confidence": "0.94",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0145",
+    "name": "comet_temple_outer_area_two_marked_question_nodes_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261005-171748-6ab3fed8-after-02-map.png",
+    "sha256": "5c94e7a1d9b33f29fe8e1f820d9407f670ce7f25e66611c9a34c138444c604e7",
+    "description_zh": "彗星神殿外围区域的路线图显示两个带三角标记的问号节点。",
+    "visible_facts": [
+      "标题显示“彗星神殿：外围区域”。",
+      "路线图中一个问号节点发出蓝光，其右侧纵向排列的两个问号节点上方均有三角标记。",
+      "左侧交叉剑节点发亮，其他节点包含灰色问号和交叉剑图标。",
+      "左下显示英雄3，战利品为横线，圆形标记内为2。",
+      "顶部显示数值3、58、159、4/4和10/12。"
+    ],
+    "uncertain": [
+      "节点是否可以选择，以及各节点后续内容。",
+      "顶部资源图标的具体含义。"
+    ],
+    "confidence": "0.92",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0146",
+    "name": "comet_temple_outskirts_inscription_fight_or_collect_fragments_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261005-171748-6ab3fed8-before.png",
+    "sha256": "fd172eb6e76caeda4a5a70196d970822d861231f95ed25bca11200d40a70e18d",
+    "description_zh": "彗星神殿外围区域的刻字石壁前，显示交战与收起碎片撤离两个选项。",
+    "visible_facts": [
+      "页面标题为“彗星神殿：外围区域”，左侧显示英雄3、战利品为横线。",
+      "画面中央石壁上有粗糙雕刻的文字与红色痕迹，说明文字提到建造这里的人们留下的愤怒。",
+      "左侧选项为“与愤怒的幸存者们交战”，注明战斗后招募额度提升1。",
+      "右侧选项为“收起遗留的碎片并撤离”，下方显示碎片图标及40。"
+    ],
+    "uncertain": [
+      "尚未选择任何选项，不能确认实际战斗结果或碎片获得情况。"
+    ],
+    "confidence": "0.95",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0147",
+    "name": "comet_temple_outer_area_pillared_corridor_continue_exploration_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261005-171810-ce73998a-after-01-resume_rewards.png",
+    "sha256": "20aa91f8eb43fec7ea7d17f0578f17263417a5adc99f545003b351c4567a005d",
+    "description_zh": "彗星神殿外围区域显示柱子排列的回廊剧情，底部显示继续探查按钮。",
+    "visible_facts": [
+      "左上角显示彗星神殿：外围区域。",
+      "画面中央显示排列的石柱，右侧有光线照入。",
+      "剧情文字描述灰尘弥漫的回廊、柱子后方隐约显露的宽阔空间，以及回廊尽头透入的光线。",
+      "左侧显示英雄3，底部显示继续探查按钮。"
+    ],
+    "uncertain": [
+      "画面变暗及中央紫色光线的具体含义。",
+      "后续探查结果。"
+    ],
+    "confidence": "0.91",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0148",
+    "name": "comet_temple_outer_area_warrior_recruit_ticket_recruit_button_visible_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261005-171810-ce73998a-after-02-resume_rewards.png",
+    "sha256": "a17c34d9fcd0bb3b4b8d393c550cce439cd31a72bb7ac9ad8079d3da2f627992",
+    "description_zh": "彗星神殿外围区域显示战士招募券及招募英雄按钮。",
+    "visible_facts": [
+      "左上角显示“彗星神殿：外围区域”。",
+      "中央卡片显示“战士招募券”和“可招募战士英雄的票券”。",
+      "卡片下方显示“招募英雄”按钮，画面底部显示“继续探查”按钮。",
+      "左侧显示英雄数量为3。"
+    ],
+    "uncertain": [
+      "是否已招募英雄及选择按钮后的结果。",
+      "卡片遮挡的背景剧情全文。"
+    ],
+    "confidence": "0.96",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0149",
+    "name": "comet_temple_outer_area_corridor_story_overlay_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261005-171810-ce73998a-after-03-reward.png",
+    "sha256": "747a9b911901f81c3d50425fd3bfba78f944d8a6f8f7a0d5fb53594e3e7e2281",
+    "description_zh": "彗星神殿外围区域的回廊剧情画面，中央显示波形遮层。",
+    "visible_facts": [
+      "左上显示“彗星神殿：外围区域”。",
+      "画面是排列着柱子的昏暗回廊，右侧有光照。",
+      "中央显示紫色波形遮层，下方显示剧情文字及“点击关闭”。",
+      "左侧显示英雄 3、战利品为横线。",
+      "顶部显示 3、58、159、4/4 和 12/12。"
+    ],
+    "uncertain": [
+      "中央波形遮层的具体含义及其遮挡的画面内容。",
+      "关闭后的画面和后续操作。"
+    ],
+    "confidence": "0.87",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0150",
+    "name": "comet_temple_outer_area_adventurer_joins_story_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261005-171810-ce73998a-after-04-event.png",
+    "sha256": "3a8ab251c89f2a195d8303e3cab54004b76955ee455055ae6e8035f6e232b3c6",
+    "description_zh": "彗星神殿外围区域显示探查队发现冒险家并与其同行的剧情文字。",
+    "visible_facts": [
+      "标题显示“彗星神殿：外围区域”。",
+      "画面是有光线照入的古老回廊。",
+      "剧情文字描述探查队发现躲藏的冒险家，清理残骸后冒险家决定同行，探查队离开回廊。",
+      "左侧显示英雄4，战利品为横线。"
+    ],
+    "uncertain": [
+      "冒险家的具体身份。",
+      "后续画面及操作。"
+    ],
+    "confidence": "0.95",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0151",
+    "name": "comet_temple_outer_area_map_question_node_active_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261005-171810-ce73998a-after-05-map.png",
+    "sha256": "e0ce7ba268b87b03f4f3930d41c87a32b85f314776d8b809bbfbea27af3f26a9",
+    "description_zh": "彗星神殿：外围区域的路线地图界面，画面水平中央（第3列第2行）的问号节点亮起并带有蓝色发光圈，其左侧已连通路段呈黄色虚线，右上方（第4列第1行）亮起的问号节点正上方带白色向下三角指示标并以白色虚线相连。",
+    "visible_facts": [
+      "顶部左上角显示返回箭头、标题“彗星神殿：外围区域”及问号帮助图标；顶部右侧显示资源计数3、58、159，以及4/4、12/12计数与袋子图标。",
+      "画面主体为由5列节点构成的路线地图，节点图标包含交叉双剑、问号、篝火，以及最右侧第5列竖向排列的4个灰暗宝箱图标。",
+      "画面水平中央（第3列第2行）的问号节点处于亮起状态并带有蓝色发光圈；第1列交叉双剑节点与第2列第2行问号节点同样亮起，三者之间以黄色虚线相连。",
+      "第4列最上方（第1行）的问号节点处于亮起状态，其正上方有白色向下三角指示标，与第3列第2行蓝环问号节点之间以白色虚线相连；其余路径连线为灰暗虚线。",
+      "画面左下角显示带数字“2”的圆形标识，以及“战利品 -”和“英雄 4”两个信息栏。"
+    ],
+    "uncertain": [
+      "截图未直接显示所属玩法的总名称，无法仅凭单帧画面确认其业务模块归属。",
+      "带蓝色发光圈的问号节点与带白色向下三角指示标的问号节点对应的确切交互状态（如当前所在节点、选中态或下一步可选节点）及具体事件类型，无法仅凭静态截图确认。",
+      "顶部各项计数（3、58、159、4/4、12/12）及左下角圆形数字“2”的具体资源或层级含义无法仅凭截图确认。"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0152",
+    "name": "comet_temple_outer_recruit_event_two_options_unselected_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261005-171810-ce73998a-before.png",
+    "sha256": "d3ad1fcb4ee9ea7375a17293c07842222b4152474444699d97d69ee517939edd",
+    "description_zh": "彗星神殿：外围区域的双选项招募事件选择界面（未选中态），底部展示“招募额度提升1”与“招募1名随机英雄”两个可选卡片",
+    "visible_facts": [
+      "左上角有白色返回箭头图标与区域标题“彗星神殿：外围区域”",
+      "画面左侧（返回键与标题下方）纵向排列两个入口卡片：上方为亮色“英雄 3”（配头盔图标），下方为暗色“战利品 -”（配宝箱图标）",
+      "右上角状态栏从左到右依次显示图标与数值 3、58、159、4/4、10/12，以及最右侧的钱袋图标",
+      "画面中央背景为带光束的石柱回廊，下方叙述文本为“灰尘弥漫的回廊中，古老的柱子整齐排列。柱子后方隐约显露了出一片宽阔的空间，回廊尽头透入的光线彼端似乎什么人的动静。”",
+      "画面底部并排显示两个未选中态的选项卡片：左卡片主文本为“清理柱子周围的灰尘和残骸。”、底部效果文本为“招募额度提升1”；右卡片主文本为“查看光线彼端的动静。”、底部效果文本为“招募1名随机英雄”"
+    ],
+    "uncertain": [
+      "画面仅显示区域标题“彗星神殿：外围区域”，未出现所属玩法模式全称，仅凭单帧无法确认其归属玩法（如是否属于 dimensional_exploration）及对应的业务前缀",
+      "仅凭单帧无法确定当前是首次进入该事件还是返回该事件页，也无法确定点击选项后的后续剧情/节点走向或右选项随机招募到的具体英雄",
+      "右上角状态栏各项图标（对应 3、58、159、4/4、10/12 及钱袋图标）的具体名称与含义未在画面中以文字标明"
+    ],
+    "confidence": "medium",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0153",
+    "name": "comet_temple_central_event_result_continue_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261006-220702-25919c11-after-01-event.png",
+    "sha256": "02c5aff948f3bce1fb52d70d2d97694a9f1d42e076892e851f16b74508b3342a",
+    "description_zh": "彗星神殿：中心区域的事件结果叙事页面，中央显示发光骸骨王座插画，中下方显示事件结果文本且无选项按钮，底部正中显示向下倒三角继续提示图标。",
+    "visible_facts": [
+      "左上角有白色向左返回箭头，其右侧标题显示“彗星神殿：中心区域”。",
+      "画面左侧纵向显示“英雄 4”和“战利品 4”两个带图标的计数面板。",
+      "画面右上角依次显示带图标的数值 5、59、391、4/4、14/18，以及最右侧的钱袋图标。",
+      "画面中央显示暗色背景下的发光骸骨王座插画。",
+      "画面中下方显示两行中文事件结果叙事文本：“查看王座下方后，发现骸骨之间散落着碎片。探查队收起碎片后，警惕着骸骨之间掠过的动静，远离了王座。房间中央的王座依旧保持着古老的权威，沉重地陷入沉默。”",
+      "画面中无事件选项按钮，底部正中有一个向下倒三角继续提示图标。"
+    ],
+    "uncertain": [
+      "玩法模式总名称在单帧中不可见（截图中仅显示“彗星神殿：中心区域”）。",
+      "无法仅凭此单帧确定右上角各图标及钱袋图标对应的具体资源或进度名称。",
+      "无法仅凭此单帧确定点击继续后的具体跳转页面或后续流程。"
+    ],
+    "confidence": "medium",
+    "review_status": "reviewed",
+    "review_note": "画面没有选项按钮，底部有向下三角，原文件名已准确标明事件结果和继续提示，骸骨王座与“探查队收起碎片后”也已记入草稿，无需补入文件名。"
+  },
+  {
+    "id": "fixture_0154",
+    "name": "comet_shrine_central_area_map_question_node_glow_indicator_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261006-220702-25919c11-after-02-map.png",
+    "sha256": "63a397c64fafbf2e9cca25aa5c8db32bf593c9b7422b73adce54c35e6e3f502e",
+    "description_zh": "“彗星神殿：中心区域”的节点路径地图界面，可见篝火/火焰、交叉剑、带交叉剑兽首与问号等多种圆形节点；第 1 列篝火节点与第 2 列中间问号节点呈亮白色高亮并以亮黄色虚线相连，其中第 2 列中间问号节点带有蓝白色发光外圈，第 3 列中间问号节点无此外发光圈、呈亮白色高亮且正上方带有白色倒三角指示标。",
+    "visible_facts": [
+      "顶部左上角显示返回箭头、标题“彗星神殿：中心区域”及圆形问号图标。",
+      "画面主体为由 4 列圆形节点和虚线路径构成的区域地图，节点图标包含篝火/火焰、交叉剑、带交叉剑的兽首以及问号。",
+      "第 1 列可见 1 个呈亮白色高亮的篝火节点，通过亮黄色虚线向右连接至第 2 列中间的问号节点。",
+      "第 2 列中间的问号节点呈亮白色高亮且带有明显的蓝白色发光外圈；第 3 列中间的问号节点无此外发光圈，呈亮白色高亮且正上方带有白色倒三角指示标。",
+      "其余节点（第 2 列上下交叉剑与问号、第 3 列上下交叉剑与问号，以及第 4 列 5 个节点）均呈暗灰色显示。",
+      "底部左下角依次显示圆形数字“5”、“战利品 4”和“英雄 4”；顶部右上角显示多组图标及计数（5、59、391、4/4、14/18 及钱袋图标）。"
+    ],
+    "uncertain": [
+      "问号、交叉剑、篝火/火焰及带交叉剑兽首图标各自对应的具体事件或关卡类型无法仅凭单帧截图确定。",
+      "第 2 列中间问号节点的蓝白色发光外圈与第 3 列中间问号节点正上方的白色倒三角指示标各自代表的具体进度或交互状态无法仅凭单帧截图确定。",
+      "顶部右上角各资源图标及计数、左下角数字“5”的具体含义，以及该页面所属的完整玩法模块名称无法仅凭单帧截图确定。"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0155",
+    "name": "comet_temple_center_area_bone_throne_event_choice_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261006-220702-25919c11-before.png",
+    "sha256": "386c39faa124afde6009bc1aeeb3b3b256f1e367d16926c03852858acc423736",
+    "description_zh": "彗星神殿：中心区域的骸骨王座事件选项界面，底部并排显示三个可选处理选项。",
+    "visible_facts": [
+      "左上角返回按钮右侧标题显示“彗星神殿：中心区域”。",
+      "中央画面为骷髅与骸骨砌成的王座，散发红/粉红色光效。",
+      "中部事件说明文字为：“由骷髅与骸骨砌成的王座孤零零地摆放在房间中央。红光从骸骨之间渗出，古老的权威沉重地压迫着四周。”",
+      "底部并排显示三个选项卡片：“坐上王座。”（1名随机英雄死亡，招募1名英雄）、“收起王座下方的碎片。”（图标+50）、“向王座献上碎片并行礼。”（消耗50个次元碎片，英雄Rank提升1阶）。",
+      "左侧栏显示“英雄 4”和“战利品 4”；右上角状态栏显示图标及数值 5、59、341、4/4、14/18，以及最右侧一个无数字的袋子图标。"
+    ],
+    "uncertain": [
+      "截图未显示所属玩法/活动的正式名称（仅见区域标题“彗星神殿：中心区域”及选项文案“次元碎片”）。",
+      "右上角各资源与进度图标（数值 5、59、341、4/4、14/18 及袋子图标）的正式名称与具体含义仅凭单帧无法完全确认。",
+      "仅凭单张截图无法确认是否已点击任一选项或选择后的具体结果。"
+    ],
+    "confidence": "medium",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0156",
+    "name": "comet_temple_center_area_all_heroes_health_decrease_30_percent_popup_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261006-220951-e14a5f9a-after-01-reward.png",
+    "sha256": "d19d2b8b15f31f2f50b1e592290c90a976b5a7c86ee163d30cd265c4691efcea",
+    "description_zh": "“彗星神殿：中心区域”的提示弹窗显示所有英雄生命值降低30%，底部有“点击关闭”。",
+    "visible_facts": [
+      "左上角标题为“彗星神殿：中心区域”。",
+      "画面上方的蓝色波纹中写着“【所有英雄】 生命值降低30%”，“30%”为红字。",
+      "背景压暗，中央可见火光，下方有关于火焰的叙事文字。",
+      "底部中央显示叉形图标和“点击关闭”。",
+      "左侧“英雄”和“战利品”各显示数字4。"
+    ],
+    "uncertain": [
+      "单帧无法确认关闭提示后显示的页面，也无法核实各英雄的实际生命值变化。"
+    ],
+    "confidence": "0.98",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0157",
+    "name": "comet_temple_center_area_effect_popup_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261006-220951-e14a5f9a-after-02-reward.png",
+    "sha256": "f70bf0a1808a65a8ec36fa9f2e0b178ea5b35fa79a8131ba129f634b673e77a3",
+    "description_zh": "彗星神殿：中心区域界面中的暗色遮罩弹窗，上方显示“【所有英雄】生命值降低30%”，中央展示“地下怪兽鳞片”卡片及其效果说明。",
+    "visible_facts": [
+      "中央卡片上方提示文字显示“【所有英雄】生命值降低30%”，其中“30%”为红色。",
+      "中央卡片上方显示一枚红色鳞片图标，标题为“地下怪兽鳞片”，正文显示“射手英雄切换上场时，使自身获得爆炸物（无法解除）效果。”",
+      "底部中央显示关闭图标及“点击关闭”。",
+      "顶部栏左侧显示返回按钮及“彗星神殿：中心区域”，右侧显示多项资源与计数（5、59、470、4/4、14/20）。",
+      "暗色遮罩背景左侧可见“英雄 4”与“战利品 4”，中央卡片后方隐约可见被遮挡的背景文字。"
+    ],
+    "uncertain": [
+      "画面未直接标注所属玩法名称及触发该弹窗的具体前置事件。",
+      "无法仅凭单张截图确认“【所有英雄】生命值降低30%”与“地下怪兽鳞片”之间的具体关联及结算状态。",
+      "无法确认“地下怪兽鳞片”对应的完整道具分类。"
+    ],
+    "confidence": "medium",
+    "review_status": "reviewed",
+    "review_note": "中央卡片确实写着“地下怪兽鳞片”，草稿已准确记录，文件名用“效果弹窗”足以辨别页面，无须补入道具名。"
+  },
+  {
+    "id": "fixture_0158",
+    "name": "comet_temple_central_area_flame_event_choice_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261006-220951-e14a5f9a-before.png",
+    "sha256": "f00a5409bac0885c50ebee45b38052eaaa80cd5491b4a48741f384192d1f57b1",
+    "description_zh": "彗星神殿：中心区域的火焰事件选择界面",
+    "visible_facts": [
+      "左上角显示返回箭头与标题“彗星神殿：中心区域”",
+      "中央画面为黑暗洞窟中微弱的橙色火光，下方叙述文字为“微弱的火光没有熄灭，只是缓缓摇曳着。火焰微弱，要照亮这里的黑暗似乎还差一些。”",
+      "底部并排显示三个选项卡片：在火光旁稍作休息。、调查火光的源头。、将手伸入火光之中。",
+      "三个选项对应的效果文本分别为“所有英雄生命值恢复15%”、“1名随机英雄生命值降低40%，获得2个次元骰子”、“所有英雄消耗30%生命值，有50%的几率获得1个战利品”",
+      "左侧显示“英雄 4”与“战利品 4”，顶部右侧资源及状态栏显示数字5、59、470以及4/4、14/20和最右侧袋子图标"
+    ],
+    "uncertain": [
+      "彗星神殿：中心区域所属上层玩法名称未在画面中直接标注",
+      "顶部右侧各图标资源及计数项的具体名称未在画面中直接标注",
+      "无法仅凭单帧确定选择任一选项后的实际结果或后续剧情"
+    ],
+    "confidence": "medium",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0159",
+    "name": "dimensional_exploration_event_story_dialog_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261006-221008-fff5b37b-after-01-event.png",
+    "sha256": "06bfcf3061436ee7b5cc26daae86a89681f71b54efef50fc1615fa1e17f0b655",
+    "description_zh": "彗星神殿中心区域的事件叙事画面，中央显示黑暗洞窟中的橙色火焰，底部显示事件文字。",
+    "visible_facts": [
+      "顶部标题显示“彗星神殿：中心区域”。",
+      "画面中央可见黑暗洞窟中的橙色火焰和岩壁。",
+      "底部中央有两行中文叙事文本，内容描述火光映照探查队的影子并前往下一条通道。",
+      "底部中央下方有向下的小三角形提示图标。",
+      "左侧显示“英雄 4”和“战利品 5”两个计数面板。",
+      "右上角显示多项资源或进度图标及数值，包括5、59、470、4/4和14/20。"
+    ],
+    "uncertain": [
+      "无法仅凭单帧确定点击提示后的具体页面或事件结果。",
+      "无法确定右上角各图标对应的具体资源名称。",
+      "无法仅凭单帧确认叙事文本是否对应固定事件分支。"
+    ],
+    "confidence": "0.98",
+    "review_status": "reviewed",
+    "review_note": "草稿已记录探查队“前往下一条通道”和底部向下三角，文件名中的“事件叙事”也能与有三张选项卡的画面区分，无须补写“收尾”。"
+  },
+  {
+    "id": "fixture_0160",
+    "name": "comet_temple_central_area_map_active_question_chest_arrow_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261006-221008-fff5b37b-after-02-map.png",
+    "sha256": "1ec8970dc7cbee6584c81585f2c9b0c44c42ddfbac558c373a163a2f198886bf",
+    "description_zh": "彗星神殿中心区域的地图界面，可见金色点亮路径经由亮起问号与交叉双剑节点连至中央带蓝光圈的问号节点，右侧亮起宝箱节点上方带白色倒三角指示标记，其余可见交叉双剑、篝火、天平、问号、宝箱及怪物头配双剑等未点亮节点。",
+    "visible_facts": [
+      "顶部左侧显示返回箭头、标题“彗星神殿：中心区域”及圆形问号帮助图标。",
+      "顶部右侧依次显示多组图标与数值（5、59、470、4/4、14/20）及最右侧的钱袋图标。",
+      "画面主体为带点状路径连线的多列节点地图，可见金色点亮路径依次连接第1列亮起问号节点、第2列亮起交叉双剑节点、第3列带蓝色发光圈的问号节点。第3列问号节点与第4列亮起宝箱节点之间可见灰白色点线，途中有一处金色亮点。",
+      "第4列中部亮起的宝箱图标上方有白色倒三角指示标记。",
+      "地图其余位置还可见未点亮的交叉双剑、篝火、天平、问号、宝箱以及怪物头配交叉双剑等图标节点。",
+      "底部左侧显示圆圈数字“6”，以及“战利品 5”和“英雄 4”两个面板。"
+    ],
+    "uncertain": [
+      "该地图所属的上级玩法模式名称未在截图中显示，无法仅凭截图确定。",
+      "各类节点图标（问号、交叉双剑、篝火、天平、宝箱、怪物头配双剑等）对应的具体事件类型无法仅凭截图确定。",
+      "亮起宝箱节点上方白色倒三角指示标记的具体含义无法仅凭截图确定。",
+      "顶部右侧各图标及对应数值（5、59、470、4/4、14/20）的具体含义无法仅凭截图确定。",
+      "左下角圆圈内数字“6”的具体含义无法仅凭截图确定。"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0161",
+    "name": "dimensional_exploration_event_flame_choice_options_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261006-221008-fff5b37b-before.png",
+    "sha256": "488607614e221908069455e8525ca9a7b1bf5a1ed8ff57c18a328601eeae4196",
+    "description_zh": "彗星神殿中心区域的火焰事件选择界面，中央显示火焰形象，下方提供两个选项。",
+    "visible_facts": [
+      "顶部标题显示“彗星神殿：中心区域”。",
+      "中央画面显示洞穴中的橙色火焰形象。",
+      "中部文字描述靠近火光后的观察内容。",
+      "底部有两个并列的紫色选项框，分别显示“将手伸向更深处”和“只带上目前获得的东西并撤离”。",
+      "左上侧显示英雄4和战利品5。"
+    ],
+    "uncertain": [
+      "火焰形象的具体事件名称无法仅凭截图确定。",
+      "两个选项是否已选择及其后续结果无法从当前画面确定。"
+    ],
+    "confidence": "0.94",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0162",
+    "name": "dimensional_exploration_event_warning_sign_narration_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261006-221623-e095a172-after-01-event.png",
+    "sha256": "93fea2e8b4a96aa39180b55a5004e86ec878d1830842664737746c5758f9f6f4",
+    "description_zh": "彗星神殿深层区域的警告标牌事件叙述界面，画面中央为带红色字迹的破旧木牌。",
+    "visible_facts": [
+      "顶部标题显示“彗星神殿：深层区域”。",
+      "中央显示由木板组成的破旧警告标牌，木板上有红色字迹。",
+      "下方文字描述标牌字迹模糊且带有禁止标记。",
+      "底部中央有向下的小三角形提示。",
+      "左上侧显示英雄5和战利品9。"
+    ],
+    "uncertain": [
+      "警告标牌上的完整文字内容无法辨认。",
+      "叙述文字所对应的后续交互状态无法从当前画面确定。"
+    ],
+    "confidence": "0.96",
+    "review_status": "needs_revision",
+    "review_note": "原稿的“警告标牌事件叙述界面”漏掉了离开分支的结果，画面正文明确写着“探查队牢记这份警告的含义，远离了告示牌”。"
+  },
+  {
+    "id": "fixture_0163",
+    "name": "comet_shrine_deep_area_map_question_node_indicator_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261006-221623-e095a172-after-02-map.png",
+    "sha256": "ecd10d37a6df60503b122292063638c1859cbec99e2682a1e67fd5f88a70d8bb",
+    "description_zh": "彗星神殿：深层区域地图界面，4列路径地图中第1列点亮篝火节点经亮色虚线连至第2列顶部带蓝色外发光环的问号节点，再经亮色虚线连至第3列顶部无蓝环但正上方带白色倒三角标记的点亮问号节点，其余节点及第4列兽头双剑、交叉剑节点呈暗色。",
+    "visible_facts": [
+      "顶部左侧显示返回箭头、标题“彗星神殿：深层区域”以及圆形问号帮助图标。",
+      "顶部右侧状态栏依次显示图标及数值：5、60、253、4/4、18/20，最右侧为一个带硬币的钱袋图标。",
+      "画面主体为4列节点组成的暗色调路径地图，节点间以虚线相连。",
+      "第1列（最左侧）可见1个点亮的篝火图标节点，并通过亮色（偏金白色）虚线向右上方连至第2列顶部节点。",
+      "第2列（画面中上部偏左）顶部为带蓝色发光外环的点亮问号节点，其下方另有3个暗色节点（自上而下依次为交叉剑、问号、交叉剑图标）；第2列顶部节点向右通过亮色虚线连至第3列顶部节点。",
+      "第3列（画面中上部偏右）顶部为点亮状态（无蓝色外发光环）且正上方带白色倒三角指示标记的问号节点，其下方另有3个暗色节点（自上而下依次为问号、篝火、篝火图标）。",
+      "第4列（最右侧）可见3个暗色节点，自上而下依次为兽头双剑、交叉剑、兽头双剑图标。",
+      "底部左侧显示圆形紫色边框数字“6”，以及“战利品 9”和“英雄 5”两个信息按钮。"
+    ],
+    "uncertain": [
+      "画面仅显示“彗星神殿：深层区域”，未直接显示所属玩法总名称。",
+      "各类节点图标（篝火、问号、交叉剑、兽头双剑）的具体事件或战斗类型无法仅凭单帧截图确定。",
+      "第2列顶部蓝色外发光环与第3列顶部白色倒三角指示标记各自代表的具体交互或进度状态含义无法仅凭单帧截图确定。",
+      "右上角状态栏各图标与数值以及左下角圆形数字“6”的具体游戏机制含义无法仅凭单帧截图确定。"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0164",
+    "name": "dimensional_exploration_event_warning_sign_choice_options_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261006-221623-e095a172-before.png",
+    "sha256": "6d19b7568e1d407f8b4fe9f1dc0e52327409cff59cd517d3915a1fb22a96e8e2",
+    "description_zh": "彗星神殿深层区域的警告标牌选择界面，中央为破旧木牌，下方提供三个行动选项。",
+    "visible_facts": [
+      "顶部标题显示“彗星神殿：深层区域”。",
+      "中央显示带红色字迹的破旧警告标牌。",
+      "中部文字描述标牌倾斜且字迹模糊，但禁止标记清晰。",
+      "底部有三个并列的紫色选项框，分别为查看周围、深入警告标牌后方和遵循警告转身离开。",
+      "左上侧显示英雄5和战利品9。"
+    ],
+    "uncertain": [
+      "警告标牌上的完整文字内容无法辨认。",
+      "三个选项的具体结果和是否已选择无法从当前画面确定。"
+    ],
+    "confidence": "0.96",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0165",
+    "name": "comet_shrine_event_choice_01.png",
+    "image": "tests/fixtures/dimensional_exploration/events/sample-20261006-224551-d6a022b4-before.png",
+    "sha256": "75515d9aa231ef85fa7ddfa77361460f8b76bc67b779d864b852332c96d0f0f3",
+    "description_zh": "彗星神殿：中心区域的事件选择画面，中央显示微弱火光插画与事件描述，底部并列展示3张待选事件选项卡片。",
+    "visible_facts": [
+      "左上角返回图标旁显示标题“彗星神殿：中心区域”。",
+      "左侧面板显示“英雄 5”与“战利品 4”；顶部右侧依次显示无文字标签的图标与数值（5、62、289、4/4、16/16）以及最右侧的袋子图标。",
+      "画面中央为暗色岩洞背景中的橙色人形火光插画，下方显示事件文案“微弱的火光没有熄灭，只是缓缓摇曳着。火焰微弱，要照亮这里的黑暗似乎还差一些。”。",
+      "底部并列展示3张待选事件选项卡片：左侧为“在火光旁稍作休息。”（所有英雄生命值恢复15%）；中间为“调查火光的源头。”（1名随机英雄生命值降低40%，获得2个次元骰子）；右侧为“将手伸入火光之中。”（所有英雄消耗30%生命值，有50%的几率获得1个战利品）。"
+    ],
+    "uncertain": [
+      "画面未直接标注该区域所属大玩法的官方名称，文件名前缀仅依据可见标题“彗星神殿”暂定。",
+      "顶部右侧各资源图标及数值（5、62、289、4/4、16/16）与最右侧背包图标均缺少文字标签，无法仅凭此单帧确认其官方名称。",
+      "无法仅凭此单帧确定最终会选择哪张事件卡片及其执行结果。"
+    ],
+    "confidence": "medium",
+    "review_status": "reviewed",
+    "review_note": "图中三张待选卡片与文件名所指的“事件选择”一致，草稿也已写明“微弱火光”，无需在文件名中补写事件主题。"
+  },
+  {
+    "id": "fixture_0166",
+    "name": "comet_temple_outer_map_first_battle_node_01.png",
+    "image": "tests/fixtures/dimensional_exploration/map/MuMu-20260922-081413-154.png",
+    "sha256": "cd4cf973e51516868352d48a5f4b5c2a560d519e15b9c904c675c203585a4212",
+    "description_zh": "彗星神殿：外围区域分支节点地图，左侧高亮且带向下箭头指示的交叉剑节点可见，右侧其余交叉剑、问号与篝火节点均呈暗淡状态。",
+    "visible_facts": [
+      "顶部左侧显示返回箭头、标题“彗星神殿：外围区域”及问号图标。",
+      "顶部右侧显示多组图标与数值，包括 2、21、30、3/3、10/10 以及背包图标。",
+      "画面中央为虚线连接的分支节点地图，最左侧有单个高亮的交叉剑图标节点，其上方带有一个向下的白色三角箭头。",
+      "最左侧节点右侧的多列分支节点包含交叉剑、问号和篝火图标，均呈暗淡未高亮状态。",
+      "底部左侧有一个无文字标签的圆形数字“1”图标。",
+      "底部面板显示“战利品”下方为“-”，“英雄”下方为“3”。"
+    ],
+    "uncertain": [
+      "画面未显示所属玩法或模式名称，无法仅凭单帧确认“彗星神殿：外围区域”对应的具体玩法前缀。",
+      "无法仅凭此单帧确定左侧高亮交叉剑节点是否已被选中或处于等待进入状态。",
+      "底部左侧无文字标签的圆形数字“1”的具体语义无法仅凭单帧确认。",
+      "地图中的问号节点、篝火节点以及顶部部分资源图标的具体业务含义无法仅凭单帧确认。"
+    ],
+    "confidence": "medium",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0167",
+    "name": "comet_temple_outer_area_node_map_branch_select_01.png",
+    "image": "tests/fixtures/dimensional_exploration/map/MuMu-20260922-081522-090.png",
+    "sha256": "bec9dae43705aae53ea0ec27efa91a8a403d779e3c5cb8dd80ecb792eec51dbf",
+    "description_zh": "彗星神殿：外围区域横向分叉节点地图界面，第1列最左侧交叉双剑图标节点带蓝色发光光晕，经虚线分叉连接至第2列纵向排列的3个蓝白高亮节点（自上而下为问号、交叉双剑、篝火图标，正上方均带白色倒三角标记），右侧第3、4列节点呈暗色未激活状态，右上角显示多组数值与比例计数，左下角紫色圆环图标显示数字2并并列显示“战利品 -”与“英雄 3”面板。",
+    "visible_facts": [
+      "左上角显示白色返回箭头、标题文字“彗星神殿：外围区域”以及一个圆形问号图标。",
+      "右上角状态/资源栏自左向右依次显示数值为2、21、86的图标，以及3/3、10/12的计数条和最右侧的钱袋图标。",
+      "画面中央为从左向右横向展开的分叉节点地图：第1列最左侧1个交叉双剑图标节点带有蓝色发光光晕，通过白色虚线向右分叉连接至第2列。",
+      "第2列纵向排列3个蓝白高亮节点，自上而下图标依次为问号、交叉双剑与篝火，且每个节点正上方均带有白色倒三角标记。",
+      "第2列向右以虚线连接至暗色未激活的后续节点列：第3列纵向显示4个暗色节点（自上而下为交叉双剑、交叉双剑、问号、交叉双剑），第4列显示3个暗色节点（自上而下为交叉双剑、交叉双剑、篝火）。",
+      "左下角紫色圆环图标内显示数字2，其右侧依次排列“战利品”（下方为“-”）与“英雄”（下方为“3”）两个暗色面板。"
+    ],
+    "uncertain": [
+      "无法仅凭此单帧确定该玩法的完整官方名称及所属系统模块。",
+      "无法仅凭此单帧确定左下角紫色圆环中数字“2”的具体含义。",
+      "无法仅凭此单帧确定右上角各计数图标（2、21、86、3/3、10/12）及最右侧钱袋图标的官方名称与用途。",
+      "无法仅凭此单帧确定问号、交叉双剑、篝火等节点图标的官方名称、具体事件内容，以及第1列发光节点与第2列高亮节点的确切状态语义。"
+    ],
+    "confidence": "medium",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0168",
+    "name": "dimensional_exploration_outer_map_battle_nodes_selectable_01.png",
+    "image": "tests/fixtures/dimensional_exploration/map/MuMu-20260922-081554-067.png",
+    "sha256": "cf66e4593b6a1cbedee4c7b876e82c5a99725403caaa1fa7450bf2591c5603f2",
+    "description_zh": "“彗星神殿：外围区域”节点地图界面，第1列顶部问号节点呈发光状态并连向第2列上方两个带白色倒三角标记的高亮双剑可选节点，其余路径节点及右侧三个宝箱节点均为灰暗状态。",
+    "visible_facts": [
+      "左上角显示返回按钮、标题“彗星神殿：外围区域”以及圆形问号帮助图标。",
+      "右上角状态栏依次显示数值 2、21、36、心形图标 3/3、盾徽图标 10/12 以及钱袋图标。",
+      "地图第1列顶部问号节点呈蓝色发光状态，左侧有黄色虚线连入，右侧有虚线分别连向第2列上方两个节点；第1列下方双剑节点与篝火节点呈灰暗状态。",
+      "地图第2列上方两个交叉双剑节点呈高亮状态，且各自正上方均带有白色倒三角指示符；第2列下方问号节点与双剑节点呈灰暗状态。",
+      "地图第3列可见两个双剑节点与一个篝火节点，均呈灰暗状态；地图最右侧（第4列）纵向排列三个宝箱图标节点，均呈灰暗未高亮状态。",
+      "左下角显示圆形数字“2”徽章，以及“战利品 1”和“英雄 3”两个面板按钮。"
+    ],
+    "uncertain": [
+      "画面文字仅显示“彗星神殿：外围区域”，未直接出现“维度探索”字样，文件名中的 dimensional_exploration 前缀是否沿用需按项目既有命名规范确认。",
+      "单帧无法确定发光问号节点是当前停留还是已完成状态，以及两个带倒三角高亮双剑节点各自对应的具体战斗类型或敌人配置。",
+      "单帧无法确定右侧三个灰暗宝箱节点的具体奖励内容或解锁条件。"
+    ],
+    "confidence": "medium",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0169",
+    "name": "dimensional_exploration_outer_map_battle_detail_01.png",
+    "image": "tests/fixtures/dimensional_exploration/map/MuMu-20260922-081603-149.png",
+    "sha256": "be52643caf45ae1a26eba8c8bee3e0254efcb3ba74d4388711ee4d8a92c54e29",
+    "description_zh": "维度探索外围区域地图的普通战斗详情面板，显示敌人、奖励和进入按钮。",
+    "visible_facts": [
+      "顶部标题显示“彗星神殿：外围区域”。",
+      "右侧详情标题为“一般战斗”。",
+      "右侧列出“登场的敌人”并显示两个敌人图标及等级60标记。",
+      "右侧列出“可获得的奖励”并显示一个蓝色资源图标。",
+      "右下角有“进入”按钮。"
+    ],
+    "uncertain": [
+      "无法仅凭此单帧确定敌人图标的具体名称。",
+      "无法确定点击“进入”后是否会开始战斗。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0170",
+    "name": "comet_temple_outer_area_route_map_battle_to_chest_01.png",
+    "image": "tests/fixtures/dimensional_exploration/map/MuMu-20260922-081721-752.png",
+    "sha256": "b13e425bb81ccc5fec511e2776257b362a83fd3209f51bdb6d01e559e4eed1ab",
+    "description_zh": "“彗星神殿：外围区域”路线节点地图，第1列第2行双剑节点已点亮并经黄色发光虚线连至第2列第2行蓝环高亮双剑节点，第3列第2行宝箱节点呈白色高亮且正上方有白色向下三角指示标记。",
+    "visible_facts": [
+      "左上角显示返回箭头、标题“彗星神殿：外围区域”及圆形问号图标。",
+      "右上角显示多组图标与计数，依次为2、21、148、3/3、10/14，最右侧为钱袋图标。",
+      "中央地图包含多列由虚线连接的圆形节点，可见图标形态包括双剑、宝箱、篝火、天平、问号及带双剑的兽头。",
+      "第1列第2行双剑节点呈白色点亮状态，通过黄色发光虚线向右连接至第2列第2行带蓝色发光外环的高亮双剑节点。",
+      "第3列第2行宝箱节点呈白色高亮状态，其正上方有一个白色向下三角指示标记；其余大多数节点呈暗色未高亮状态。",
+      "左下角显示带紫色圆环的数字3，以及“战利品 1”和“英雄 3”两个信息面板。"
+    ],
+    "uncertain": [
+      "截图未显示具体玩法模式名称，无法仅凭画面确认所属系统。",
+      "无法仅凭截图确认蓝环高亮双剑节点与带倒三角标记的高亮宝箱节点对应的精确交互状态（如当前位置或下一步可选节点）。",
+      "右上角各项计数图标（2、21、148、3/3、10/14）及左下角紫色圆环数字3的具体游戏内含义无法仅凭截图确认。",
+      "地图中各类图标（双剑、宝箱、篝火、天平、问号、带双剑的兽头）对应的具体事件或奖励内容未在画面中显示。"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0171",
+    "name": "dimensional_exploration_comet_temple_outer_area_map_supply_panel_visible_01.png",
+    "image": "tests/fixtures/dimensional_exploration/map/MuMu-20260922-081725-462.png",
+    "sha256": "4291d814faad33216a039861ff5ab38dfb6426355e44afb797f13b4b60068856",
+    "description_zh": "次元探索外围区域地图打开补给节点说明面板。",
+    "visible_facts": [
+      "标题显示“彗星神殿：外围区域”。",
+      "地图中部补给箱节点高亮并带有闪光标记。",
+      "右侧面板标题为“补给”，说明文字为“可招募英雄或获得战利品”。",
+      "右下角显示“进入”按钮。",
+      "底部显示战利品1和英雄3。"
+    ],
+    "uncertain": [
+      "无法仅凭截图确认点击“进入”后的具体内容。",
+      "无法确认补给节点可提供的具体英雄或战利品。"
+    ],
+    "confidence": "0.98",
+    "review_status": "reviewed",
+    "source_aliases": [
+      "test/screenshots/dimensional_exploration_preview_oct04/supply.png"
+    ]
+  },
+  {
+    "id": "fixture_0172",
+    "name": "comet_temple_outer_area_map_chest_node_active_branch_selectable_01.png",
+    "image": "tests/fixtures/dimensional_exploration/map/MuMu-20260922-081757-281.png",
+    "sha256": "4fc3c1f887786f88bd50d9289b521a837283b58fa9ef1fde0a117ce1833c1231",
+    "description_zh": "“彗星神殿：外围区域”路线地图界面，第3列宝箱节点以蓝圈高亮，右侧第4列上方的怪物头骨配双剑节点与问号（？）节点均带白色倒三角标记并由亮色虚线相连。",
+    "visible_facts": [
+      "左上角显示返回箭头、标题“彗星神殿：外围区域”以及带问号的圆形图标。",
+      "右上角依次显示多个图标及数值：2、21、148、心形图标 3/3、徽章类图标 12/14 及最右侧钱袋类图标。",
+      "第1列第2行与第2列第2行的普通双剑节点呈亮色，并通过亮黄色虚线向右连接至第3列第2行的宝箱节点。",
+      "第3列第2行的宝箱节点（图标样式与左下角“战利品”一致）外圈呈蓝色发光高亮，其下方另有2个暗色宝箱节点。",
+      "第4列第1行（怪物头骨配双剑图标，区别于地图上其他普通双剑节点）与第4列第2行（问号“？”图标）均呈亮色、顶部带有白色向下三角标记（▼），且与蓝圈高亮宝箱节点之间有亮色虚线连接。",
+      "地图其余位置还可见暗色普通双剑、问号、篝火、天平及右侧边缘的怪物头骨配双剑等节点。",
+      "左下角显示带数字“3”的圆形标识，以及“战利品 1”和“英雄 4”两个信息栏。"
+    ],
+    "uncertain": [
+      "画面未显示所属玩法模式名称，无法仅凭截图确认。",
+      "各类地图节点（宝箱、普通双剑、怪物头骨配双剑、问号、篝火、天平）的官方名称及具体玩法效果无法仅凭截图确认。",
+      "无法仅凭截图确认当前蓝圈高亮的宝箱节点是否已完成交互，以及带白色倒三角标记（▼）的两个分支节点对应的具体事件内容。",
+      "右上角各项图标数值（2、21、148、3/3、12/14）及左下角圆形数字“3”的具体游戏内含义未在画面中以文字标注。"
+    ],
+    "confidence": "medium",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0173",
+    "name": "comet_temple_outer_area_map_event_node_selected_01.png",
+    "image": "tests/fixtures/dimensional_exploration/map/MuMu-20260922-081803-041.png",
+    "sha256": "a1db09a684b8d00a246e63d7b9a43e32671cad1652421ae480872871c9ebe699",
+    "description_zh": "彗星神殿外围区域地图中选中事件节点，右侧显示事件说明面板与进入按钮。",
+    "visible_facts": [
+      "顶部左侧显示返回箭头、标题“彗星神殿：外围区域”和圆形问号图标，顶部右侧显示多组图标与数值（2、21、148、3/3、12/14 及最右侧袋子图标）。",
+      "地图区域中，第一列中间双剑节点与第二列上方宝箱节点呈高亮状态，其中第二列上方宝箱节点带有明显圆形光环并以虚线连通前后节点。",
+      "地图第三列上方两个节点（怪物加双剑节点、问号节点）均呈高亮状态且上方均带有白色向下三角标记，其中问号节点外围带有发光方框选中框；第三列下方天平与双剑节点呈暗色。",
+      "右侧面板标题显示“事件”与问号图标，说明文字为“无法得知即将发生什么。”，右下角显示“进入”按钮。",
+      "底部左侧显示带数字“3”的圆形标记以及“战利品 1”、“英雄 4”，最左下角存在一块黑色矩形遮挡。"
+    ],
+    "uncertain": [
+      "无法仅凭截图确认该地图所属更高层级的玩法系统名称。",
+      "无法仅凭截图确认点击进入后会出现的具体事件类型或选项。",
+      "无法仅凭截图确认右上角各图标数值（2、21、148、3/3、12/14）及左下角圆形数字“3”的具体名称与含义。",
+      "无法仅凭截图确认左下角黑色矩形块所遮挡的区域内容。"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed",
+    "source_aliases": [
+      "test/screenshots/dimensional_exploration_preview_oct04/event.png"
+    ]
+  },
+  {
+    "id": "fixture_0174",
+    "name": "dimensional_exploration_map_elite_battle_panel_visible_01.png",
+    "image": "tests/fixtures/dimensional_exploration/map/MuMu-20260922-081805-941.png",
+    "sha256": "6322c49fc2bcd49916bbf0a0b2feb06fd64ed18523b9fa553a5aaf6613dbb368",
+    "description_zh": "次元探索外围区域地图打开精英战斗说明面板。",
+    "visible_facts": [
+      "右侧面板标题为“精英战斗”，说明胜利可获得更好的战利品。",
+      "面板显示“登场的敌人”，并展示两个等级60的敌人头像。",
+      "面板显示“可获得的奖励”，包含蓝色资源图标和战利品箱图标。",
+      "地图中的精英战斗节点高亮并带有向下三角标记。",
+      "右下角显示“进入”按钮。"
+    ],
+    "uncertain": [
+      "无法仅凭截图确认进入后战斗的具体阵容和流程。",
+      "奖励图标的具体名称和数量未显示。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0175",
+    "name": "comet_temple_outer_area_map_blue_halo_and_indicator_node_01.png",
+    "image": "tests/fixtures/dimensional_exploration/map/MuMu-20260922-082926-197.png",
+    "sha256": "5aec204de17b58efd49655b9be2f34c303981fd348c31918338bcd2302733343",
+    "description_zh": "“彗星神殿：外围区域”的地图上，前三列上方的节点由金色点线相连。第三列上方的面具与交叉武器图标有蓝色光圈，最右节点上方有白色倒三角。",
+    "visible_facts": [
+      "左上角有返回箭头、标题“彗星神殿：外围区域”和圆圈问号。",
+      "右上角图标旁从左到右显示0、21、248、3/3、12/18，最右侧是袋形图标。",
+      "地图分四列。第一列有三个箱形图标，上方亮、下方两个暗。第二列从上到下是亮色面具与交叉武器、暗色问号、暗色天平和暗色交叉双剑。",
+      "第三列的三个图标都呈面具与交叉武器形，上方图标有蓝色光圈，下方两个呈暗色。第四列仅见一个亮色尖角面具状图标，上方有白色倒三角。",
+      "金色点线从第一列上方的箱形图标，经第二列上方连至第三列蓝色光圈。光圈到右端图标之间仍有零星白色和黄色亮点，下方多条分支的点线较暗。",
+      "左下角圆环内为5，旁边是“战利品 3”和“英雄 4”。"
+    ],
+    "uncertain": [
+      "页面标题仅标明区域，单帧无法确认玩法全名、各节点图标的具体含义或问号事件的内容。",
+      "无法仅凭光圈和倒三角确定当前位置、通关进度或可选路线。"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0176",
+    "name": "dimensional_exploration_outer_area_boss_battle_entry_01.png",
+    "image": "tests/fixtures/dimensional_exploration/map/MuMu-20260922-082932-782.png",
+    "sha256": "7abed97ac19cc21ce9fc536ee3482c1c12fbda64c7624d99b378ff8d2d7e442b",
+    "description_zh": "彗星神殿外围区域的首领战斗节点详情界面",
+    "visible_facts": [
+      "左上角标题为“彗星神殿：外围区域”",
+      "右侧详情标题为“首领战斗”，说明胜利后可前往其他区域探索",
+      "右侧显示登场敌人头像及等级60，并列出可获得的三个奖励图标",
+      "右下角有“进入”按钮，地图中的首领节点被高亮",
+      "左下显示可见数字5、战利品3、英雄4"
+    ],
+    "uncertain": [
+      "无法仅凭单帧确认进入后战斗的具体敌人名称和奖励内容"
+    ],
+    "confidence": "0.97",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0177",
+    "name": "comet_shrine_central_area_map_campfire_node_01.png",
+    "image": "tests/fixtures/dimensional_exploration/map/MuMu-20260922-083127-685.png",
+    "sha256": "95da5ad37b67bae12b44f69f3f88aa1cba9646ebf82c9a927f33dc00f2d7be2a",
+    "description_zh": "彗星神殿：中心区域分支路线地图界面，左侧高亮显示带白色倒三角指示的篝火节点，右侧分布多列以虚线相连的灰暗分支节点",
+    "visible_facts": [
+      "左上角显示返回箭头、标题“彗星神殿：中心区域”及圆形问号帮助图标",
+      "主界面为暗色调遗迹背景上的分支路线地图，各圆形节点之间由虚线连接",
+      "左侧有 1 个高亮发光的蓝白色圆形节点，内含带小弯月图案的篝火图标，其正上方有白色倒三角指示标志",
+      "右侧可见 3 列共 12 个灰暗圆形分支节点，节点图标包括“?”、双剑交叉，以及最右侧一列中的带角面具配双剑图标",
+      "右上角状态栏依次显示数值 0、21、361、3/3、16/18 以及最右侧的钱袋图标",
+      "左下角显示圆形徽章数字 5，以及“战利品 4”和“英雄 5”两个信息栏"
+    ],
+    "uncertain": [
+      "无法仅凭单帧确定该界面所属的玩法模块名称",
+      "无法仅凭单帧确定篝火、问号、双剑交叉及带角面具配双剑等节点图标对应的具体玩法机制与交互状态",
+      "无法确定右上角各图标数值与左下角圆形数字“5”对应的具体游戏内术语"
+    ],
+    "confidence": "medium",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0178",
+    "name": "dimensional_exploration_deep_area_boss_battle_entry_01.png",
+    "image": "tests/fixtures/dimensional_exploration/map/MuMu-20260923-233512-883.png",
+    "sha256": "c33c27696f2143052571bc4de08745c0d312b69d22bb2b8c2c3dac7d7d7e61ac",
+    "description_zh": "彗星神殿深层区域的首领战斗节点详情界面",
+    "visible_facts": [
+      "左上角标题为“彗星神殿：深层区域”",
+      "右侧详情标题为“首领战斗”，说明胜利后可前往其他区域探索",
+      "右侧显示登场敌人头像及等级60",
+      "右下角提供“进入”按钮，地图中的首领战斗节点处于选中状态",
+      "左下显示可见数字8、战利品15、英雄7，顶部显示1/3和22/24等计数"
+    ],
+    "uncertain": [
+      "无法仅凭单帧确认敌人名称及进入后的战斗结果"
+    ],
+    "confidence": "0.97",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0179",
+    "name": "dimensional_exploration_outer_area_rest_node_entry_01.png",
+    "image": "tests/fixtures/dimensional_exploration/map/MuMu-20260925-113034-953.png",
+    "sha256": "1dd9ce1257f8e957312b24e54335fcfd9d53c2ed4a1b0313d8b3c7c6732f9ecb",
+    "description_zh": "彗星神殿外围区域的休整节点详情界面",
+    "visible_facts": [
+      "左上角标题为“彗星神殿：外围区域”",
+      "右侧详情标题为“休整”，说明可整顿队伍或进行英雄升阶",
+      "地图中休整图标节点被高亮并显示右侧详情面板",
+      "右下角提供“进入”按钮",
+      "左下显示可见数字3、英雄3，顶部显示3/3和10/14等计数"
+    ],
+    "uncertain": [
+      "无法仅凭单帧确认进入休整节点后的可用操作和消耗"
+    ],
+    "confidence": "0.97",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0180",
+    "name": "comet_temple_central_area_map_rest_node_01.png",
+    "image": "tests/fixtures/dimensional_exploration/map/MuMu-20260925-113935-872.png",
+    "sha256": "171c7c1152b5e746c007602b15e43b554f4d976aff0a6fc2852c8cda88dc769c",
+    "description_zh": "彗星神殿中心区域的地图界面，当前选中休整篝火节点并显示右侧休整说明与进入按钮。",
+    "visible_facts": [
+      "顶部标题显示“彗星神殿：中心区域”。",
+      "地图中央可见多条虚线路径及问号、交叉剑和篝火节点。",
+      "左侧篝火节点带蓝白高亮和向下指示箭头，右侧详情栏标题为“休整”并显示说明文字“可整顿队伍或进行英雄升阶。”。",
+      "右侧下方显示紫色“进入”按钮。",
+      "底部显示可见数字4、战利品4和英雄4。",
+      "顶部资源栏显示2、23、208、3/3和13/16等计数。"
+    ],
+    "uncertain": [
+      "无法仅凭单帧确定点击“进入”后的具体交互界面与数值效果。",
+      "无法确定顶部各图标计数的具体资源名称。",
+      "无法仅凭单帧确定该界面所属的完整玩法或系统名称。"
+    ],
+    "confidence": "high",
+    "review_status": "needs_revision",
+    "review_note": "文件名中的 rest_node（休整节点）漏写了详情展开状态：0177 与本图均显示中心区域的高亮篝火，但只有本图右侧显示“休整”说明和“进入”按钮。"
+  },
+  {
+    "id": "fixture_0181",
+    "name": "dimensional_exploration_comet_temple_center_area_map_chest_route_visible_01.png",
+    "image": "tests/fixtures/dimensional_exploration/map/MuMu-20260926-125324-000.png",
+    "sha256": "56b9149e569d29914ee9f178d1a5bc28d8d4321a68cadcb1ea0725201c1719d5",
+    "description_zh": "彗星神殿中心区域的地图界面，黄色虚线路径连接多个节点并通向上方宝箱节点。",
+    "visible_facts": [
+      "顶部标题显示“彗星神殿：中心区域”。",
+      "地图上可见交叉剑、怪物、火焰、问号、天平和宝箱等节点。",
+      "中央交叉剑节点与天平节点带蓝色高亮，黄色虚线路径连接多个节点，并延伸至上方带箭头的宝箱节点。",
+      "左侧部分问号节点带蓝白高亮。",
+      "底部显示可见数字5、战利品6和英雄4。",
+      "顶部资源栏显示4、26、36、4/4和13/18等计数。"
+    ],
+    "uncertain": [
+      "无法仅凭单帧确定蓝色高亮节点的具体事件名称或执行顺序。",
+      "无法确定上方宝箱节点是否为当前可进入目标。",
+      "无法确定顶部各图标计数的具体资源名称。"
+    ],
+    "confidence": "0.93",
+    "review_status": "needs_revision",
+    "review_note": "草稿称“黄色虚线路径连接多个节点并通向上方宝箱节点”，图中黄色点线从左侧问号经双剑连到天平，天平至右上方宝箱的一段主要为浅色点线，仅局部泛黄，文件名只说宝箱路线可见，可以保留。"
+  },
+  {
+    "id": "fixture_0182",
+    "name": "comet_temple_deep_area_map_highlighted_swords_and_indicated_question_node_01.png",
+    "image": "tests/fixtures/dimensional_exploration/map/MuMu-20260926-200142-567.png",
+    "sha256": "6e64a88d5c9afdbaf7c6a3b7a57d48e57b97a642ec10696dbb7c82b28e0aea63",
+    "description_zh": "“彗星神殿：深层区域”节点地图界面，第1列高亮篝火图标节点以黄色虚线连接至第2列高亮双剑图标节点，第2列高亮双剑图标节点再以亮白色虚线连接至第3列顶部带白色倒三角指示符的高亮问号图标节点。",
+    "visible_facts": [
+      "左上角可见返回箭头、标题“彗星神殿：深层区域”及问号帮助图标。",
+      "右上角资源栏可见多组图标与计数，依次显示3、30、261、2/3、15/30及右侧钱袋图标。",
+      "地图主区域由左至右排列4列圆形节点，包含篝火图标、双剑图标、问号图标、天平图标及带双剑的兽首图标节点。",
+      "第1列篝火图标节点与第2列第2个双剑图标节点均呈高亮状态，两者之间由黄色虚线连接。",
+      "第3列顶部问号图标节点呈蓝白高亮状态且上方带有白色倒三角指示符，与第2列高亮双剑图标节点之间由亮白色虚线连接；其余节点与连线呈暗灰状态。",
+      "左下角显示带圆环的数字8，以及“战利品 8”和“英雄 5”两项显示。"
+    ],
+    "uncertain": [
+      "画面未显示一级玩法名称，无法仅凭单帧确认该地图所属的具体玩法模块。",
+      "无法仅凭单帧确定篝火、双剑、问号、天平及带双剑的兽首等节点图标对应的具体玩法含义。",
+      "无法仅凭单帧确定第3列顶部问号图标节点上方白色倒三角指示符及黄、白虚线连线的具体规则含义。",
+      "无法仅凭单帧确定右上角各图标计数及左下角圆环数字8的具体资源或属性名称。"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0183",
+    "name": "comet_temple_center_area_map_question_path_chest_pointer_01.png",
+    "image": "tests/fixtures/dimensional_exploration/map/MuMu-20261004-140228-740.png",
+    "sha256": "181e7aeff418b445132971c341ab2ded9913b0bf5bebe20ed9013d0077cde4a6",
+    "description_zh": "彗星神殿中心区域的路线地图界面，黄色虚线路径串联起3个高亮的问号节点并止于第3列顶部带外圈蓝色光环的问号节点，第4列上方带有白色倒三角指示标的宝箱节点呈高亮状态，同列下方另有2个暗灰宝箱节点。",
+    "visible_facts": [
+      "顶部左侧显示返回箭头、标题“彗星神殿：中心区域”及圆形问号图标。",
+      "顶部右侧状态栏依次显示数字3、52、378、4/4、18/19及对应图标，最右侧可见卷轴与羽毛笔样式图标。",
+      "地图共可见5列由虚线连接的节点，包含问号、兽头双剑、交叉双剑、篝火、天平和宝箱图标。",
+      "第1列中下方、第2列上方及第3列顶部的3个问号节点呈蓝白高亮，由黄色虚线路径向右上方依次串联，其中第3列顶部问号节点外圈带有蓝色光环。",
+      "第4列上方可见1个蓝白高亮的宝箱节点，其正上方带有白色倒三角指示标；同列下方另有2个暗灰状态的宝箱节点。",
+      "底部左下角可见圆形徽章内的数字“4”，其右侧依次显示“战利品 5”和“英雄 6”两个按钮卡片。"
+    ],
+    "uncertain": [
+      "画面未显示该地图所属的上级玩法或模式名称，无法仅凭单帧确认。",
+      "无法仅凭单帧确认问号节点与宝箱节点的具体事件或奖励内容。",
+      "无法仅凭单帧确认顶部各图标计数（3、52、378、4/4、18/19）的具体资源或进度名称。",
+      "无法仅凭单帧确认左下角圆形徽章内数字“4”的具体含义。"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0184",
+    "name": "comet_temple_center_area_map_question_nodes_blue_halo_and_triangle_03.png",
+    "image": "tests/fixtures/dimensional_exploration/map/MuMu-20261004-214924-687.png",
+    "sha256": "3d4e35d0b115c13be4df3c1fee81908cb53c7888966212d620e9ed7bedcb69d2",
+    "description_zh": "“彗星神殿：中心区域”的地图上，左侧火焰图标通过金色点线连到上方带蓝色光圈的问号。它右边还有一个亮色问号，上方带白色倒三角。",
+    "visible_facts": [
+      "左上角标题为“彗星神殿：中心区域”。",
+      "地图中的节点由点线相连，可见多个问号、火焰形图标，以及右侧暗色的面具与交叉武器图形。",
+      "金色点线从左侧亮色火焰图标斜向右上，连接带蓝色光圈的问号。再向右是蓝紫亮色的问号，白色倒三角悬在其上。",
+      "左下角圆环内为5，旁边是“战利品 4”和“英雄 4”。",
+      "顶部图标旁依次显示3、58、407、3/4和13/18。"
+    ],
+    "uncertain": [
+      "单帧无法确定问号事件的内容、节点可进入状态或面具与交叉武器图形的具体含义。",
+      "单帧无法确认顶部图标对应的资源名称。"
+    ],
+    "confidence": "0.96",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0185",
+    "name": "dimensional_exploration_recruitment_ticket_categories_01.png",
+    "image": "tests/fixtures/dimensional_exploration/recruitment/MuMu-20260922-081258-807.png",
+    "sha256": "ede44fdd277f9ad53f5bfe57291508584d2d68d473fabdf7c4343fec4700ebdf",
+    "description_zh": "彗星神殿外围区域的英雄招募类别选择界面，显示四种职业招募券。",
+    "visible_facts": [
+      "顶部标题显示“彗星神殿：外围区域”。",
+      "中央横向排列骑士、战士、精灵师和盗贼四种招募券卡片。",
+      "每张卡片下方都有“招募英雄”按钮，并说明可招募对应职业英雄的票券。",
+      "底部左侧显示一个带有数字1的圆形徽章。",
+      "底部右侧并列显示“返回”按钮与呈灰紫色不可用状态的“进入探查”按钮。",
+      "顶部资源栏显示2、21、30、3/3和0/13等计数。"
+    ],
+    "uncertain": [
+      "无法仅凭单帧确定各职业招募券的实际消耗或可招募数量。",
+      "无法确定“进入探查”按钮不可用的具体原因。"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0186",
+    "name": "soul_weaver_recruitment_ticket_hero_selected_01.png",
+    "image": "tests/fixtures/dimensional_exploration/recruitment/MuMu-20260922-081352-852.png",
+    "sha256": "eef68ad3c4e369af3b7640dfd80cb93358e2f3e433d480fe719bcd376016fcc1",
+    "description_zh": "精灵师招募券对应的英雄列表界面，左侧显示已选英雄详情。",
+    "visible_facts": [
+      "左上角返回按钮旁标题显示“精灵师招募券”。",
+      "右侧为多列精灵师英雄列表，左下“罪戾的安洁莉卡”卡片带金色选中边框；高亮卡片右下角徽章显示白色数字2，变暗卡片右下角徽章显示红色数字3或4。",
+      "左侧详情面板显示罪戾的安洁莉卡、Lv. Max / 60、战斗力142,388以及攻击力、防御力、生命值、速度等属性。",
+      "顶部有“筛选”和“搜索”控件，右下角有“招募英雄”按钮。",
+      "右上方蓝色图标旁显示3/3，灰色图标旁显示8/10。",
+      "多张英雄卡片显示属性图标、星级以及SP或+11/+12/+15等标记。"
+    ],
+    "uncertain": [
+      "无法仅凭单帧确定“招募英雄”按钮会消耗哪种资源。",
+      "无法仅凭单帧确认变暗卡片的不可选原因及卡片右下角徽章数字2、3、4的具体含义。",
+      "无法仅凭单帧确定右上方3/3与8/10的具体含义。"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0187",
+    "name": "dimensional_exploration_recruitment_results_01.png",
+    "image": "tests/fixtures/dimensional_exploration/recruitment/MuMu-20260922-081357-541.png",
+    "sha256": "c71b627c6ae3da4ff6e5716904a9538024f38ec8e36c5baf8bead96ef8d8a19e",
+    "description_zh": "外围区域英雄招募完成结果界面，显示三名已招募英雄。",
+    "visible_facts": [
+      "顶部标题显示“彗星神殿：外围区域”。",
+      "中央并列显示起源拉斯、保健室老师律荷和罪戾的安洁莉卡三张结果卡片。",
+      "三张卡片均显示“招募完毕”，下方有“重新招募”按钮。",
+      "底部中央有“返回”按钮，右侧“进入探查”按钮可用。",
+      "顶部依次显示图标及其旁的数字 2、21、30；蓝色图标旁为 3/3，灰色图标旁为 10/10。",
+      "底部左侧显示数字 1。"
+    ],
+    "uncertain": [
+      "无法仅凭单帧确定“重新招募”是否会替换对应英雄。",
+      "无法确认三名英雄的具体招募消耗和后续编入状态。",
+      "顶部图标及数字的具体业务含义无法仅凭此截图确定。",
+      "底部数字 1 的具体含义无法仅凭此截图确定。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0188",
+    "name": "all_classes_recruitment_heroes_unselected_button_dimmed_01.png",
+    "image": "tests/fixtures/dimensional_exploration/recruitment/MuMu-20260923-233032-963.png",
+    "sha256": "5b38c7b296a9ce5a234d66ec1245a15f3fac2a0c4bf369b8cd94cc703359e258",
+    "description_zh": "全职业招募券的英雄列表界面，当前未选中英雄，右下角“招募英雄”按钮呈暗淡状态。",
+    "visible_facts": [
+      "顶部左上角有返回箭头，标题显示“全职业招募券”。",
+      "顶部中间有“筛选”和“搜索”按钮，右上角蓝色图标旁显示“3/3”，灰色图标旁显示“16/22”，最右侧可见袋子图标。",
+      "左侧详情面板居中显示“无选择的英雄。”，无英雄详情内容。",
+      "右侧展示三列五行英雄卡片（最右列右缘略有裁切），可见亚敏、贝洛妮卡、吉祥物海兹、拉兹、塔拉诺尔禁卫队员、守护天使蒙茉朗西等名称，各卡片均无选中高亮，每张卡片上可见职业图标、属性图标、星级、绿色“SP”标识及灰色徽章与数字“2”。",
+      "底部左侧依次显示圆圈数字“7”、“战利品 10”和“英雄 5”，右下角“招募英雄”按钮呈暗灰紫色。"
+    ],
+    "uncertain": [
+      "单帧画面未直接显示所属玩法或模块名称。",
+      "无法仅凭单帧确定英雄列表的排序规则及未选中英雄的原因。",
+      "无法仅凭单帧确认“招募英雄”按钮当前是否可点击及其触发条件。",
+      "无法仅凭单帧确认顶部“3/3”“16/22”、底部“7”“战利品 10”“英雄 5”以及卡片上“SP”和数字“2”的具体玩法含义。"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0189",
+    "name": "dimensional_exploration_recruitment_all_classes_heroes_unselected_01.png",
+    "image": "tests/fixtures/dimensional_exploration/recruitment/MuMu-20260923-233036-793.png",
+    "sha256": "b2f89cd1c383b24d08790ac8858d406138d7338f3c29fa88bc75d662f1641262",
+    "description_zh": "全职业招募券的英雄列表界面，左侧显示无选择的英雄。",
+    "visible_facts": [
+      "顶部标题显示“全职业招募券”。",
+      "右侧英雄列表显示多列英雄卡片，包括圣炎的艾庭、新绿的艾庭、冒险家拉斯、光之瑞儿和伯里安等，完整显示的卡片右下角可见图标与数字（2 或 4）。",
+      "左侧详情面板显示“无选择的英雄。”。",
+      "顶部有“筛选”和“搜索”控件，右下角“招募英雄”按钮呈灰紫色。",
+      "底部显示可见数字7、战利品10和英雄5。",
+      "右上角蓝色图标旁显示 3/3，灰色图标旁显示 16/22。"
+    ],
+    "uncertain": [
+      "无法仅凭单帧确定列表滚动位置或排序规则。",
+      "无法仅凭界面文字确定英雄卡片右下角数字（2/4）是否对应招募消耗及其具体机制含义。",
+      "无法仅凭灰紫色外观确定“招募英雄”按钮的可用状态或变为可用的条件。",
+      "无法确定右上角两个图标旁数字的具体含义。"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0190",
+    "name": "dimensional_exploration_recruitment_all_jobs_unselected_01.png",
+    "image": "tests/fixtures/dimensional_exploration/recruitment/MuMu-20260925-114714-801.png",
+    "sha256": "da8737700e46a59cc6341e88a2adbab92d4322643f436f3c3a798c50e3cd7fc2",
+    "description_zh": "全职业招募券界面，英雄列表显示多个职业角色，当前没有选择英雄。",
+    "visible_facts": [
+      "顶部标题显示“全职业招募券”。",
+      "右上方有筛选和搜索按钮。",
+      "中央区域按多列显示多个英雄卡片及职业、属性、星级和强化标记。",
+      "左侧面板显示“无选择的英雄”。",
+      "右下角显示“招募英雄”按钮。",
+      "底部圆形标记显示数字6，战利品9和英雄4。"
+    ],
+    "uncertain": [
+      "各英雄卡片的具体招募条件无法仅凭截图确定。",
+      "招募按钮的可用性和点击结果无法从当前画面确定。"
+    ],
+    "confidence": "0.95",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0191",
+    "name": "dimensional_exploration_recruitment_mage_selected_01.png",
+    "image": "tests/fixtures/dimensional_exploration/recruitment/MuMu-20260926-181057-614.png",
+    "sha256": "17ec2ef48c704a5cfe74c27212c4854913a79cb6e8be5ef6b1e684d94664c799",
+    "description_zh": "魔导士招募券界面，英雄列表中选中智武，左侧显示其等级、技能/神器图标和属性详情。",
+    "visible_facts": [
+      "顶部标题显示“魔导士招募券”，顶部栏可见“筛选”“搜索”按钮，右上角显示“4/4”和“15/20”计数。",
+      "中央区域按多列显示魔导士英雄卡片，列表中的“智武”卡片带金色边框高亮。",
+      "左侧详情面板显示选中英雄“智武”、Lv. Max /60、六颗星、战斗力227,194及攻击力、防御力、生命值、速度等属性数值。",
+      "左侧详情面板中可见+30神器图标、SSS印记图标及3个+5技能图标。",
+      "右下角显示“招募英雄”按钮。",
+      "底部圆形标记显示数字6，右侧依次显示“战利品 8”和“英雄 5”。"
+    ],
+    "uncertain": [
+      "画面未直接标注所属大玩法名称（dimensional_exploration 仅作为既定业务前缀，非截图直出文字）。",
+      "选中英雄是否已经招募无法从当前画面确定。",
+      "招募按钮的具体消耗和结果无法仅凭截图确定。"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0192",
+    "name": "dimensional_exploration_recruitment_shooter_unselected_01.png",
+    "image": "tests/fixtures/dimensional_exploration/recruitment/MuMu-20260929-230307-455.png",
+    "sha256": "69e28174534330c0043ba1906b58cd59162ca37a36dea034e4f5bb92e9060b3f",
+    "description_zh": "射手招募券界面，显示多名射手英雄卡片，当前没有选择英雄。",
+    "visible_facts": [
+      "顶部标题显示“射手招募券”。",
+      "右上方筛选按钮处于白色高亮状态，旁边有搜索按钮。",
+      "中央区域显示多列射手英雄卡片及属性、星级和强化标记。",
+      "左侧面板显示“无选择的英雄”。",
+      "右下角显示“招募英雄”按钮。",
+      "底部圆形标记显示数字7，战利品10和英雄5。"
+    ],
+    "uncertain": [
+      "英雄卡片中的具体招募条件无法仅凭截图确定。",
+      "招募按钮的可用性和点击结果无法从当前画面确定。"
+    ],
+    "confidence": "0.96",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0193",
+    "name": "ranger_recruitment_ticket_hero_selected_01.png",
+    "image": "tests/fixtures/dimensional_exploration/recruitment/MuMu-20260929-230315-796.png",
+    "sha256": "2b76a5f044208ba81b60e81baaef0ea5e13eaadefb1043ababed2d0de805dfee",
+    "description_zh": "射手招募券英雄选择界面，当前选中“海边的维尔萝娜”，左侧详情面板展示其 Lv. Max /60 等级、战斗力 213,878、+30 神器与技能图标及详细属性，顶部显示高亮“筛选”与“搜索”按钮及右上角“4/4”“17/22”计数，底部显示“战利品 10”“英雄 5”与“招募英雄”按钮。",
+    "visible_facts": [
+      "顶部左上角显示返回箭头及标题“射手招募券”。",
+      "顶部中右区域显示白色高亮的“筛选”按钮与深色“搜索”按钮，右上角显示“4/4”“17/22”两项计数及袋子图标。",
+      "中央及右侧区域以多列卡片展示多名带弓箭图标的射手英雄，其中“海边的维尔萝娜”卡片带有金色高亮边框。",
+      "左侧详情面板显示“海边的维尔萝娜”、Lv. Max /60、六颗星、水/冰属性与弓箭图标、+30 神器图标、带“I”标记的图标与锁定槽位、三枚带 +2/+1/+3 标记的技能图标，以及战斗力 213,878 和攻击力 4,709、防御力 1,131、生命值 14,104、速度 193 等详细属性数值。",
+      "底部左侧显示圆形数字“7”、“战利品 10”与“英雄 5”，底部右侧显示“招募英雄”按钮。"
+    ],
+    "uncertain": [
+      "仅凭单张截图无法确认该界面所属的具体玩法模块名称（画面未直接显示玩法名称）。",
+      "顶部“筛选”按钮呈高亮状态，但仅凭单图无法确认是否已启用筛选条件及具体筛选内容。",
+      "选中英雄是否已招募以及点击“招募英雄”的具体消耗与结果无法仅凭当前画面确定。"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0194",
+    "name": "recruitment_hero_list_unselected_01.png",
+    "image": "tests/fixtures/dimensional_exploration/recruitment/MuMu-20261001-133151-873.png",
+    "sha256": "41719c884fd408599636b246ff9090626922c961d54f9f1cf7c3ad8f8d819536",
+    "description_zh": "招募英雄界面，左侧面板显示“无选择的英雄。”，中右侧网格展示 6 名未选中状态的英雄卡片（左列 5 张、右列 1 张），卡片包含角色名称、向上箭头图标与数字 1/5、绿色进度条及 SP/+15 角标。",
+    "visible_facts": [
+      "顶部左上角显示返回箭头图标和标题“招募英雄”。",
+      "最左侧竖向面板中央显示“无选择的英雄。”，当前未选中任何英雄。",
+      "左侧面板右侧（画面中偏右区域）以两列网格展示共 6 张英雄卡片，左列 5 张（亚敏、罪戾的安洁莉卡、起源拉斯、午时戏水芙兰、保健室老师律荷），右列 1 张（雅咪德），卡片下方与最右侧大片区域为空白背景。",
+      "每张英雄卡片均包含角色头像、名称、左上角小图标、向上箭头图标与数字（起源拉斯为 5，其余 5 张为 1）、属性风格图标、绿色进度条及右侧角标（亚敏为绿色 SP，其余 5 张为橙色 +15）。",
+      "六张英雄卡片上的绿色进度条均未填满。罪戾的安洁莉卡和午时戏水芙兰的进度条填充不足一半，其余四张约为四分之三。",
+      "顶部右侧依次显示多组图标与数值：3、43、592、3/3、18/22，最右侧有一个袋子图标。",
+      "底部左下角依次显示带数字 7 的圆形标记、“战利品 7”以及“英雄 6”。"
+    ],
+    "uncertain": [
+      "该界面所属的具体玩法模块无法仅凭单帧截图确认（画面中无对应模块名称文字）。",
+      "英雄卡片上向上箭头图标旁数字（1、5）、绿色进度条及 SP/+15 角标的具体业务含义无法仅凭截图确认。",
+      "顶部 3、43、592、3/3、18/22 与底部圆形标记 7 的具体含义，以及英雄招募条件无法仅凭截图确认。"
+    ],
+    "confidence": "medium",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0195",
+    "name": "dimensional_exploration_warrior_recruitment_ticket_unselected_01.png",
+    "image": "tests/fixtures/dimensional_exploration/recruitment/MuMu-20261003-112531-836.png",
+    "sha256": "b54d5c2a975f947191e93c4071416634cd46157cd8ef931b74f0bc2fa170308d",
+    "description_zh": "战士招募券列表页（按界面样式归类为次元探查），当前未选择英雄，左侧显示“无选择的英雄。”，右下角“招募英雄”按钮呈置灰外观。",
+    "visible_facts": [
+      "页面左上角返回箭头旁标题显示“战士招募券”。",
+      "顶部显示“筛选”和“搜索”控件，右上角显示“1/4”与“10/22”计数及行囊图标。",
+      "左侧区域显示“无选择的英雄。”。",
+      "右侧三列网格共展示11名带有战士职业图标的英雄卡片（前两列各5名，第三列1名）。",
+      "底部左侧依次显示数字“4”圆形徽章、“战利品 4”和“英雄 3”，右下角“招募英雄”按钮文字呈暗灰色（未选择英雄时的置灰外观）。"
+    ],
+    "uncertain": [
+      "画面未直接出现“次元探查”等所属玩法名称文字，玩法归类基于界面样式推断。",
+      "无法仅凭此单帧确定列表下方是否还有可滚动显示的更多候选英雄。",
+      "右下角“招募英雄”按钮虽呈暗灰色置灰外观，但无法仅凭单帧验证点击后的实际交互反馈。"
+    ],
+    "confidence": "medium",
+    "review_status": "reviewed",
+    "review_note": "画面可见11张卡，与草稿所写“前两列各5名，第三列1名”一致，文件名已说明战士招募券未选英雄的状态，无需补写卡数。"
+  },
+  {
+    "id": "fixture_0196",
+    "name": "warrior_recruitment_ticket_no_hero_selected_01.png",
+    "image": "tests/fixtures/dimensional_exploration/recruitment/MuMu-20261003-112536-124.png",
+    "sha256": "e5f552e48ef8299f51d41d4aa30093766bc7c70f559f6cffd4a2d827e6cd45c3",
+    "description_zh": "“战士招募券”页面尚未选中英雄。左侧显示“无选择的英雄。”，右侧列出英雄卡片，右下角的“招募英雄”按钮呈暗色。",
+    "visible_facts": [
+      "左上角有返回箭头和标题“战士招募券”。顶部“筛选”为白底，“搜索”为深色底。",
+      "右上角图标旁分别显示1/4、10/22，最右侧为袋形图标。",
+      "左侧面板中央显示“无选择的英雄。”。",
+      "右侧可见三列五行英雄卡片，第三列的右边缘被截图裁切。卡片上可见头像、名称、图标、星级及右侧数字，部分另有绿色“SP”或橙色强化数值。",
+      "左下角圆环内为4，旁边是“战利品 4”和“英雄 3”。",
+      "右下角的“招募英雄”按钮呈暗色。"
+    ],
+    "uncertain": [
+      "单帧无法确认按钮的点击效果、当前筛选条件、列表滚动位置或是否还有其他英雄。",
+      "顶部两组数字和左下圆环数字的具体含义无法从本帧确定。"
+    ],
+    "confidence": "medium",
+    "review_status": "reviewed",
+    "review_note": "画面可见三列五行共15张卡，第三列右缘被裁切，草稿已准确记录，文件名也已说明战士招募券未选英雄的状态。"
+  },
+  {
+    "id": "fixture_0197",
+    "name": "dimensional_exploration_archer_recruitment_ticket_unselected_partial_dimmed_01.png",
+    "image": "tests/fixtures/dimensional_exploration/recruitment/MuMu-20261004-120409-871.png",
+    "sha256": "e0464d02695e137d532505bc8ffd3e707095d947341d110874e2388a435687b7",
+    "description_zh": "维度探索射手招募券页面，当前未选择英雄，右侧列表中前4张候选英雄卡片高亮显示、其余卡片呈灰暗状态。",
+    "visible_facts": [
+      "左上角返回箭头旁页面标题显示“射手招募券”。",
+      "顶部偏右显示白底黑字的“筛选”按钮与黑底白字的“搜索”按钮，右上角依次显示带心形图标的“4/4”、带徽章图标的“13/15”以及右侧券状图标。",
+      "左侧大面积面板中央显示“无选择的英雄。”。",
+      "右侧以三列五行展示15张射手英雄卡片（最右列右边缘略有裁切），其中左列前4张卡片（尤贝乌斯、贝洛妮卡、莉珈、尤贝乌斯）保持高亮显示，右下角徽章旁为白色数字“2”（前3张带绿色“SP”标识，第4张带橙色“+10”标识）；其余11张卡片整体呈灰暗状态，右下角徽章旁为红色数字“3”或“4”。",
+      "底部左下角可见紫色圆圈数字“2”，其右侧依次为“战利品 -”面板与“英雄 4”面板，右下角为暗色未激活外观的“招募英雄”按钮。"
+    ],
+    "uncertain": [
+      "画面文字中未直接出现“维度探索”模式名称，文件名前缀与描述中的“维度探索”系基于界面视觉风格的上下文归属，而非截图直出文字。",
+      "无法仅凭单帧确认灰暗卡片与高亮卡片之间的确切游戏规则含义（例如费用不足、不可招募或其他状态限制）。",
+      "无法仅凭单帧确认顶部白底“筛选”按钮是否表示当前已启用筛选条件。",
+      "无法仅凭单帧确认右上角“4/4”“13/15”、左下角圆圈“2”以及卡片上“SP”标识的确切游戏术语含义。",
+      "右下角“招募英雄”按钮外观偏暗，无法仅凭单帧完全确认其实际交互状态是否禁用。"
+    ],
+    "confidence": "medium",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0198",
+    "name": "recruit_hero_six_cards_unselected_01.png",
+    "image": "tests/fixtures/dimensional_exploration/recruitment/MuMu-20261004-134045-652.png",
+    "sha256": "5d3374761f42f122ea2e4095830a87a978bfc5d9ae270a348b9349e6fae2f033",
+    "description_zh": "“招募英雄”页面列表，展示6张英雄卡片，左侧显示“无选择的英雄。”。",
+    "visible_facts": [
+      "页面左上角显示返回箭头与标题“招募英雄”，右上角数值栏依次可见3、52、378、4/4与18/19。",
+      "中央列表共显示6张英雄卡片，名称分别为“尤贝乌斯”“保健室老师律荷”“赛珂兰特”“罪戾的安洁莉卡”“布里克”“起源拉斯”。",
+      "每张卡片均可见职业图标、三角形图标及数字（起源拉斯为3，其余5张为1）、属性图标、绿色横条，以及右侧的SP/+15/+12徽章（尤贝乌斯为SP，布里克为+12，其余4张为+15）。",
+      "绿色横条中仅“赛珂兰特”卡片未满，其余5张均为满格；“赛珂兰特”“布里克”“起源拉斯”3张卡片的头像上叠加有蓝色发光徽记。",
+      "左侧区域中央显示“无选择的英雄。”。",
+      "底部左侧显示圆形数字“4”，以及“战利品 5”与“英雄 6”两个面板。"
+    ],
+    "uncertain": [
+      "无法仅凭此单帧确认该页面所属的具体玩法模式名称。",
+      "无法仅凭此单帧确定三角形图标及数字、绿色横条、SP/+15/+12徽章以及头像蓝色发光徽记的具体游戏机制含义。",
+      "无法仅凭此单帧确认列表中英雄当前是否已招募或可招募状态。"
+    ],
+    "confidence": "medium",
+    "review_status": "reviewed",
+    "review_note": "赛珂兰特的绿条约占四成，与原稿“未满”一致，具体比例不影响识别六张卡片均未选中的招募页面。"
+  },
+  {
+    "id": "fixture_0199",
+    "name": "dimensional_exploration_recruitment_six_hero_cards_unselected_01.png",
+    "image": "tests/fixtures/dimensional_exploration/recruitment/MuMu-20261004-140215-765.png",
+    "sha256": "eb253ce4c3ae3cb87adcbe3f93df9e6a7dc96ece441ae6b88e479d097566129e",
+    "description_zh": "次元探索招募英雄列表，显示六张英雄卡片，左侧显示无选择的英雄。",
+    "visible_facts": [
+      "页面标题显示“招募英雄”。",
+      "列表显示六张英雄卡片。",
+      "每张卡片可见等级数字、属性图标和绿色横条。",
+      "左侧区域显示“无选择的英雄”。",
+      "底部面板显示战利品5、英雄6。"
+    ],
+    "uncertain": [
+      "无法仅凭此单帧确定绿色横条的具体含义。",
+      "无法仅凭此单帧确认英雄是否已经招募或当前是否可招募。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed",
+    "review_note": "赛珂兰特的绿条略过半，其余五条满格，原稿“每张卡片可见……绿色横条”与画面相符，无需把比例写入文件名。"
+  },
+  {
+    "id": "fixture_0200",
+    "name": "comet_temple_central_area_camp_promote_only_01.png",
+    "image": "tests/fixtures/dimensional_exploration/rest/MuMu-20260923-232305-766.png",
+    "sha256": "9df7c115a52a9653bddaac5dc3d4a941a2b5cf2ca05a4bfc68e4d2d718375b81",
+    "description_zh": "“彗星神殿：中心区域”夜间营地休整界面：中央4名60级满血角色围坐篝火旁，右侧4个选项中仅第1项“进行英雄升阶。”呈亮色高亮状态，其余3项呈暗色置灰状态；右上角显示资源与状态栏（0、21、361、心形3/3、徽章16/18、背包图标），左下角显示圆形“5”、“战利品 4”与“英雄 5”，右下角显示“离开”按钮。",
+    "visible_facts": [
+      "左上角显示返回箭头、标题“彗星神殿：中心区域”及圆形问号图标。",
+      "右上角资源与状态栏依次显示三组图标及数值（0、21、361）、心形图标（3/3）、银色徽章图标（16/18）及背包图标。",
+      "画面中央为夜间森林营地帐篷与燃烧的篝火，左右两侧各有2名角色（共4名），4名角色均显示60级徽标（1个黄色、3个紫色）且绿色血条满格。",
+      "右侧纵向排列4个选项，仅第1项“进行英雄升阶。”呈亮色高亮状态，第2项“使死亡的英雄复活。”、第3项“恢复生命体征。”与第4项“英雄生命值恢复50%。”均呈暗色置灰状态。",
+      "左下角依次显示圆形数字“5”、“战利品 4”与“英雄 5”。",
+      "右下角显示“离开”按钮。"
+    ],
+    "uncertain": [
+      "画面仅显示标题“彗星神殿：中心区域”，未直接标出所属玩法总称（原草稿中的 dimensional_exploration 无法仅凭单图确认）。",
+      "右上角资源图标、心形图标（3/3）、徽章图标（16/18）、背包图标以及左下角圆形数字“5”的具体游戏内专有名称无法仅凭单图确认。",
+      "右侧第2至第4项置灰的具体触发条件（如是否因全员存活且满血）以及各选项是否已执行或对应消耗无法仅凭单图确认。"
+    ],
+    "confidence": "medium",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0201",
+    "name": "dimensional_exploration_hero_promotion_no_hero_selected_button_dim_01.png",
+    "image": "tests/fixtures/dimensional_exploration/rest/MuMu-20260923-232309-289.png",
+    "sha256": "513a1522bd37b06418752d31c619541c41e9b7b0dcb0e6728350782d3817df84",
+    "description_zh": "英雄升阶页面未选择英雄，升阶按钮文字呈灰色。",
+    "visible_facts": [
+      "标题显示“英雄升阶”。",
+      "左侧显示“无选择的英雄”。",
+      "右侧列出五张英雄卡片，均可见数字1和+15标记。",
+      "右下角“英雄升阶”按钮文字呈灰色。",
+      "底部显示战利品4和英雄5。"
+    ],
+    "uncertain": [
+      "无法仅凭单帧确认按钮实际能否操作或后续结果。"
+    ],
+    "confidence": "0.95",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0202",
+    "name": "hero_promotion_hero_selected_button_bright_01.png",
+    "image": "tests/fixtures/dimensional_exploration/rest/MuMu-20260923-232312-127.png",
+    "sha256": "d63b3f7a52d53e2e6e0c16c500df86d6d17fc58889629be398e05cddbcd860cc",
+    "description_zh": "英雄升阶页面已选中起源拉斯，左侧显示其属性详情，右下角“英雄升阶”按钮呈亮色。",
+    "visible_facts": [
+      "左上角页面标题显示“英雄升阶”。",
+      "中间英雄列表中“起源拉斯”卡片以金色边框高亮选中，列表可见5名英雄。",
+      "左侧详情面板显示“起源拉斯”、“Lv. Max /60”以及“战斗力 140,977”等属性数值。",
+      "右下角“英雄升阶”按钮文字呈亮色。",
+      "底部显示数字“5”、“战利品 4”和“英雄 5”。"
+    ],
+    "uncertain": [
+      "画面未直接显示所属玩法文字名称，无法仅凭单帧确认具体玩法归属。",
+      "无法仅凭单帧确认“英雄升阶”按钮实际能否点击及点击后的后续结果。"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0203",
+    "name": "dimensional_exploration_hero_revive_no_hero_selected_button_dim_01.png",
+    "image": "tests/fixtures/dimensional_exploration/rest/MuMu-20260923-233115-192.png",
+    "sha256": "7d8415d3daee0997c147ac529e4db8d4769b076df86f14b995a535980458b290",
+    "description_zh": "复活英雄页面未选择英雄，一张卡片显示需要复活，按钮文字呈灰色。",
+    "visible_facts": [
+      "标题显示“复活英雄”。",
+      "左侧显示“无选择的英雄”。",
+      "右侧红色卡片显示“需要复活”。",
+      "右下角“复活英雄”按钮文字呈灰色。",
+      "底部显示战利品10和英雄6。"
+    ],
+    "uncertain": [
+      "无法仅凭单帧确认按钮实际能否操作或后续结果。"
+    ],
+    "confidence": "0.95",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0204",
+    "name": "hero_revive_single_hero_selected_button_bright_01.png",
+    "image": "tests/fixtures/dimensional_exploration/rest/MuMu-20260923-233117-847.png",
+    "sha256": "40b62e1fa57e2fb1d58bfa6e00201b183de0d02b61995e3d7dec0ec3ae32ffb7",
+    "description_zh": "复活英雄页面选中单个待复活英雄（转学生艾庭），左侧显示其属性详情，右下角“复活英雄”按钮文字呈亮色。",
+    "visible_facts": [
+      "左上角标题显示“复活英雄”。",
+      "中间偏左上（属性面板右侧）有一张带金色高亮边框的“需要复活”卡片。",
+      "左侧属性面板显示“转学生艾庭”、Lv. Max /60 及战斗力 172,859。",
+      "右下角“复活英雄”按钮文字呈亮色。",
+      "左下角显示战利品 10 与英雄 6。"
+    ],
+    "uncertain": [
+      "画面未显示所属玩法名称，无法仅凭单帧确认具体玩法归属。",
+      "无法仅凭单帧确认右下角“复活英雄”按钮实际能否操作或点击后的后续结果。"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0205",
+    "name": "hero_promotion_four_heroes_no_selection_button_dim_01.png",
+    "image": "tests/fixtures/dimensional_exploration/rest/MuMu-20261004-151606-257.png",
+    "sha256": "c489d1466f5534ae388b416d35b6da843ecb68ab8caf51b2ccb4d2682cdb1725",
+    "description_zh": "英雄升阶页面列出四名英雄，左侧提示无选择的英雄，右下角“英雄升阶”按钮文字呈灰色。",
+    "visible_facts": [
+      "左上角标题显示“英雄升阶”，左侧有返回箭头图标。",
+      "左侧面板中央显示“无选择的英雄。”。",
+      "中部竖排列出四张英雄卡片，依次为赛珂兰特、罪戾的安洁莉卡、起源拉斯、保健室老师律荷。",
+      "四张英雄卡片均显示绿色进度条与橙色“+15”标记；起源拉斯左侧三角图标旁显示数字2，其余三名显示数字1；赛珂兰特与起源拉斯头像上叠加有蓝色羽翼状标记。",
+      "右上角依次显示带图标的数值3、52、274、4/4、13/19。",
+      "左下角显示圆形标记数字4、“战利品 4”和“英雄 4”。",
+      "右下角“英雄升阶”按钮文字呈灰色。"
+    ],
+    "uncertain": [
+      "截图未直接标注所属具体玩法模式名称，无法仅凭单帧文字确认其玩法归属。",
+      "顶部计数图标（3、52、274、4/4、13/19）、英雄卡片上的三角数字/绿条/+15标记以及英雄头像上的蓝色羽翼状标记的具体系统名称与含义无法仅凭单帧文字确认。",
+      "无法仅凭单帧确认右下角“英雄升阶”按钮实际能否操作或点击后的结果。"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0206",
+    "name": "victory_level_up_popup_lv2_recruitment_capacity_10_to_12_01.png",
+    "image": "tests/fixtures/dimensional_exploration/rewards/MuMu-20260922-081507-280.png",
+    "sha256": "511d5258d3369cb2f3baf44e2df3ab88fcb1fb969809171df84780b2f4e95151",
+    "description_zh": "VICTORY 胜利结算背景上的全屏暗化“升级”弹窗，显示升级至 2、招募额度提升 10 > 12，底部有“点击关闭”提示，背景底部可见暗化按钮“继续探查”。",
+    "visible_facts": [
+      "当前为全屏暗化遮罩形态的“升级”弹窗，覆盖在结算界面之上。",
+      "画面中央圆环图标内显示“升级”字样与大号数字“2”。",
+      "弹窗中下方显示图标及文案“招募额度提升”与数值变化“10 > 12”。",
+      "弹窗底部水平分隔线下方显示“点击关闭”文案及向下箭头图标。",
+      "暗化背景顶部可见“VICTORY”字样，左上可见“3/3”与“2”，右上可见“+150”。",
+      "暗化背景底部（位于“点击关闭”后方）可见暗化按钮“继续探查”。"
+    ],
+    "uncertain": [
+      "具体所属玩法/活动名称（画面未直接标注，仅背景底部可见“继续探查”按钮）。",
+      "“升级”至 2 对应的具体对象名称。"
+    ],
+    "confidence": "medium",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0207",
+    "name": "comet_temple_outer_area_observatory_telescope_lens_new_card_popup_01.png",
+    "image": "tests/fixtures/dimensional_exploration/rewards/MuMu-20260922-081544-299.png",
+    "sha256": "78b719054c7e59276c2ea9bbf4dd758ba04b8b7367792e9c53ca30315e6ab011",
+    "description_zh": "彗星神殿：外围区域昏暗遮罩界面中，背景可见残缺事件文本，画面中央弹出带橙色“N”角标及光效的“观测站望远镜镜片”单张卡片弹窗，底部显示“× 点击关闭”提示。",
+    "visible_facts": [
+      "左上角标题为“彗星神殿：外围区域”，画面整体覆盖昏暗遮罩。",
+      "中央为带紫色光效的单张居中卡片弹窗，卡片左上角带橙色“N”角标，上方为圆形镜片图标。",
+      "卡片标题为“观测站望远镜镜片”，下方效果文字为“攻击时，伤害量降低30%，但额外伤害量提升200%。”。",
+      "卡片后方背景可见被遮挡的残缺文本“星光从崩塌的观测站顶部……”与“，装置旁还留有一个可以”。",
+      "画面底部居中显示“× 点击关闭”提示。",
+      "左侧遮罩下显示“英雄 3”与“战利品 -”，右上角显示多项计数（2、21、36、3/3、10/12）。"
+    ],
+    "uncertain": [
+      "所属大玩法模块名称不可从截图直接确认。",
+      "弹窗触发来源（事件新获得展示或主动查看卡片信息）无法仅凭单帧完全确认。",
+      "该物品的具体分类、获取路径及当前是否已装备或生效。"
+    ],
+    "confidence": "medium",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0208",
+    "name": "comet_temple_outer_area_recruit_loot_options_01.png",
+    "image": "tests/fixtures/dimensional_exploration/rewards/MuMu-20260922-081730-252.png",
+    "sha256": "6d394e0fd7edd7bf183edda568459dbbbf093a34b8fb08badfd39e2a3b4c8be8",
+    "description_zh": "彗星神殿：外围区域界面，石台左侧站立3名角色，中央偏下有1个关闭的蓝金色宝箱，右侧显示“招募英雄。”与“获得战利品。”两个选项，右下角为“离开”按钮。",
+    "visible_facts": [
+      "左上角显示返回箭头、标题“彗星神殿：外围区域”和问号帮助图标",
+      "右上角状态栏依次显示数值2、21、148、3/3、10/14及最右侧无数字的袋子图标",
+      "背景为灰暗石质遗迹场景，石台左侧站立3名角色，中央偏下放置1个关闭的蓝金色宝箱",
+      "画面右侧上下排列“招募英雄。”与“获得战利品。”两个选项框",
+      "左下角显示圆形数字3、战利品1、英雄3",
+      "右下角显示紫色“离开”按钮"
+    ],
+    "uncertain": [
+      "画面仅显示区域标题“彗星神殿：外围区域”，未标注该玩法的正式模式名称",
+      "无法仅凭单帧确认右侧“招募英雄。”与“获得战利品。”两个选项是否为互斥关系，也无法确定选择后的具体内容",
+      "右上角数值（2、21、148、3/3、10/14）对应的无标签图标、最右侧袋子图标及左下角圆形数字3的具体系统名称与含义无法仅凭本图确认"
+    ],
+    "confidence": "medium",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0209",
+    "name": "dimensional_exploration_comet_temple_open_chest_recruit_checkmark_01.png",
+    "image": "tests/fixtures/dimensional_exploration/rewards/MuMu-20260922-081751-608.png",
+    "sha256": "2ed955a4d69bd3f331ba638166bb3e90363aaf9e4e69cb7de8c0ecb2043ca09a",
+    "description_zh": "彗星神殿外围区域，宝箱打开，招募英雄一行显示勾选标记。",
+    "visible_facts": [
+      "画面中央显示三名英雄及打开的宝箱。",
+      "右侧“招募英雄。”一行显示勾选标记，“获得战利品。”一行未显示勾选标记。",
+      "右下角显示“离开”。",
+      "底部圆形标记显示3、战利品1、英雄4，顶部显示3/3和12/14。"
+    ],
+    "uncertain": [
+      "两行标记所代表的完整业务状态。",
+      "招募的具体英雄及宝箱内容。"
+    ],
+    "confidence": "0.97",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0210",
+    "name": "victory_loot_select_unselected_reroll_01.png",
+    "image": "tests/fixtures/dimensional_exploration/rewards/MuMu-20260922-082448-905.png",
+    "sha256": "a891ae358a26d0ba088d3f01d5b9eb0ce4b493162b05ab73b7aaaff8a13f3759",
+    "description_zh": "顶部压暗背景显示“VICTORY”，前景为“选择战利品”三选一弹窗；三张卡片（石板：迫害时代、骰子：复苏、石板：彗星祭坛）均无选中高亮，每张卡下方各有消耗1的“重新抽取”按钮，右上角显示同图标余量为2，底部“选择战利品”按钮呈灰暗态。",
+    "visible_facts": [
+      "顶部压暗背景中央显示“VICTORY”，其左侧隐约可见“3/3”；背景其余内容被卡片遮挡压暗，仅在间隙处隐约可见“次元…”“探查中…”“…利品”等残缺字样与数值。",
+      "前景并排展示三张战利品选择卡片，三张卡片边框一致，均无选中高亮。",
+      "左卡标题为“石板：迫害时代”，正文为“初始4★、5★英雄速度提升15%，攻击时，造成50%的防御力穿透。”。",
+      "中卡标题为“骰子：复苏”，正文为“速度提升10%。若持有全部3个骰子战利品，则效果提升为3倍。”。",
+      "右卡标题为“石板：彗星祭坛”，正文为“切换上场时，技能冷却时间重置。每个英雄在战斗中仅能发动2次。”。",
+      "每张卡片下方均有一个带多面骰图标、数字“1”和“重新抽取”字样的按钮；画面右上角显示相同多面骰图标与数字“2”。",
+      "画面底部中央显示“选择战利品”按钮，文字与底框呈灰暗态。"
+    ],
+    "uncertain": [
+      "背景被遮挡压暗，无法仅凭画面确认完整玩法或副本名称（卡片间隙仅隐约可见“次元…”“探查中…”等残缺字样）。",
+      "仅凭单帧无法确认右上角多面骰图标对应的完整资源名称及后续选中或重新抽取的交互状态变化。"
+    ],
+    "confidence": "medium",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0211",
+    "name": "dimensional_exploration_loot_selection_comet_altar_gold_border_01.png",
+    "image": "tests/fixtures/dimensional_exploration/rewards/MuMu-20260922-082458-438.png",
+    "sha256": "e5374bada03046d33c40627f2c48a2dce85e808c4e810190ee9f2ae584344b6a",
+    "description_zh": "战斗胜利后的战利品选择画面，右侧彗星祭坛石板带金色边框。",
+    "visible_facts": [
+      "顶部显示“VICTORY”，右上计数为0。",
+      "三张卡片分别为“石板：迫害时代”“骰子：英雄”和“石板：彗星祭坛”；右侧卡片带金色边框。",
+      "左卡描述初始4星、5星英雄速度提升15%，攻击时造成50%的防御力穿透。",
+      "中卡描述生命值提升30%，持有全部3个骰子战利品时效果提升为3倍。",
+      "右卡描述切换上场时技能冷却时间重置，每个英雄在战斗中仅能发动2次。",
+      "三张卡下方均显示消耗1的“重新抽取”，底部显示“选择战利品”。"
+    ],
+    "uncertain": [
+      "无法从单帧确认金色边框是否表示已完成选择或后续结算结果。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0212",
+    "name": "victory_loot_selection_left_highlighted_reroll_01.png",
+    "image": "tests/fixtures/dimensional_exploration/rewards/MuMu-20260925-113419-624.png",
+    "sha256": "5b6c473e566d7b46f263663982f717d739de76d527a836c86caf78b58d1b2868",
+    "description_zh": "战斗胜利后的三选一战利品选择界面，左侧绘画战利品卡片处于高亮状态，每张卡片下方均带有可消耗骰子次数的“重新抽取”按钮，底部为“选择战利品”确认按钮。",
+    "visible_facts": [
+      "顶部背景中央显示“VICTORY”字样。",
+      "右上角显示一个金色多面体骰子图标（正面可见数字“20”）及计数“2”。",
+      "画面中央并排展示3张带画框插图的战利品卡片：左卡标题为“绘画：被遗忘的传说”，描述为“获得2个随机战利品。首领战利品除外。”；中卡标题为“绘画：以守护星之名”，描述为“额外攻击、反击、夹攻时，使属性值降低5。”；右卡标题为“绘画：通往天空之门的路”，描述为“在自身回合攻击时，目标的弱化效果延长1回合。2回合仅能发动1次。”。",
+      "左侧卡片边框呈亮色高亮且卡片上半部底色呈橙色渐变，中、右两张卡片整体为紫色边框与紫色底色。",
+      "三张卡片下方各有一个黑色圆角按钮，均包含金色多面体骰子图标、消耗数字“1”与文字“重新抽取”。",
+      "画面底部中央显示带金边装饰的紫色“选择战利品”按钮。"
+    ],
+    "uncertain": [
+      "具体所属玩法或模式名称无法仅凭单帧画面确认。",
+      "左侧卡片的高亮边框与橙色渐变底色表示当前已选中、聚焦状态还是卡片自身稀有度样式，无法仅凭单帧确认。",
+      "无法从单帧确认后续最终选择的卡片或是否会执行重新抽取。"
+    ],
+    "confidence": "medium",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0213",
+    "name": "dimensional_exploration_central_area_loot_and_soul_weaver_ticket_01.png",
+    "image": "tests/fixtures/dimensional_exploration/rewards/MuMu-20260925-113540-999.png",
+    "sha256": "5e0e4f98f201d166250f59e4961bd6b62cdad26cd19b1b0f0bd3c0ff612bceee",
+    "description_zh": "彗星神殿中心区域显示战利品和精灵师招募券两张卡片。",
+    "visible_facts": [
+      "背景为彗星神殿中心区域地图的暗化画面。",
+      "左侧卡片显示“战利品”，说明可选择1个战利品，并有“选择战利品”按钮。",
+      "右侧卡片显示“精灵师招募券”，说明可招募精灵师英雄，并有“招募英雄”按钮。",
+      "底部显示“继续探查”按钮。",
+      "顶部背景蓝色图标旁显示3/3，灰色图标旁显示10/16；左下方背景面板可见数字4、战利品3和英雄3。"
+    ],
+    "uncertain": [
+      "无法仅凭单帧确定两张卡片是否只能二选一，或继续探查按钮在未选择时是否可用。",
+      "无法仅凭单帧确认左下方数字4对应的具体字段含义。",
+      "顶部图标及3/3、10/16的具体含义无法从画面确认。"
+    ],
+    "confidence": "0.98",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0214",
+    "name": "exploration_victory_reward_unselected_confirmation_01.png",
+    "image": "tests/fixtures/dimensional_exploration/rewards/MuMu-20260926-202057-530.png",
+    "sha256": "529457a1de390b6f0d5b4a4a407ca4867de9141d04783df3ca61a4fa8f1d46c4",
+    "description_zh": "战斗胜利（探查）奖励未选择时的确认弹窗，提示未选奖励将无法再次获得。",
+    "visible_facts": [
+      "画面中央显示确认弹窗，提示文案为“有尚未选择的奖励。未选择的奖励无法再次获得。”",
+      "弹窗底部提供“取消”和“确认”两个按钮，其中“取消”呈棕黄色底部高亮，“确认”呈蓝色底部高亮。",
+      "顶部背景可见“VICTORY”结算横幅，其左侧显示心形图标及“4/4”数值。",
+      "“VICTORY”横幅下方可见圆形数字“4”、紫色进度条以及“150 / 230”“+200”数值。",
+      "弹窗遮罩使后方奖励界面变暗，右侧卡片隐约可见“盗贼招募券”文案及下方“招募英雄”按钮。",
+      "画面底部中央可见变暗的“继续探查”按钮。"
+    ],
+    "uncertain": [
+      "画面未直接标注具体玩法/活动名称（仅可见“继续探查”“招募英雄”“盗贼招募券”等文案），无法从单帧确认所属具体玩法。",
+      "无法仅凭单帧确定点击“确认”后会跳过哪些具体未选奖励。",
+      "无法仅凭单帧确定该弹窗是由点击“继续探查”还是其他离开操作触发。"
+    ],
+    "confidence": "medium",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0215",
+    "name": "comet_temple_deep_area_archer_recruit_ticket_recruit_button_visible_01.png",
+    "image": "tests/fixtures/dimensional_exploration/rewards/MuMu-20260929-230259-128.png",
+    "sha256": "9dd9962770bd9c0d5ffb305ca82d6e3149fafac5ccd48661f8d41d1d5673e1e5",
+    "description_zh": "彗星神殿深层区域显示射手招募券及招募英雄按钮。",
+    "visible_facts": [
+      "左上标题为“彗星神殿：深层区域”。",
+      "中央显示射手招募券，说明为“可招募射手英雄的票券”。",
+      "票券下方显示“招募英雄”按钮，画面下方显示“继续探查”按钮。",
+      "左侧显示英雄5、战利品10。"
+    ],
+    "uncertain": [
+      "实际招募结果及后续探查状态。",
+      "遮罩后部分剧情文字被遮挡，无法完整确认。"
+    ],
+    "confidence": "0.95",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0216",
+    "name": "comet_temple_deep_area_seaside_bellona_recruitment_complete_01.png",
+    "image": "tests/fixtures/dimensional_exploration/rewards/MuMu-20260929-230320-094.png",
+    "sha256": "dfce3082df068532028ce88e12208dd4bf7c0f186a441ea0aa0e0f8c329a9276",
+    "description_zh": "彗星神殿深层区域显示海边的维尔萝娜招募完毕。",
+    "visible_facts": [
+      "页面标题为“彗星神殿：深层区域”。",
+      "中央卡片显示“招募完毕”和“海边的维尔萝娜”。",
+      "左侧显示英雄5、战利品10。",
+      "底部显示“点击关闭”。"
+    ],
+    "uncertain": [
+      "弹窗遮挡的背景文字及此前操作。"
+    ],
+    "confidence": "0.96",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0217",
+    "name": "comet_temple_deep_area_guardian_sword_fragment_detail_01.png",
+    "image": "tests/fixtures/dimensional_exploration/rewards/MuMu-20260929-230827-172.png",
+    "sha256": "0ff6b251e47d2c18aafd2dc28c364b3da648ecd2301778601541683b116a8cc1",
+    "description_zh": "彗星神殿深层区域显示门卫之剑碎片的效果说明。",
+    "visible_facts": [
+      "页面标题为“彗星神殿：深层区域”。",
+      "中央显示“门卫之剑碎片”及其图标。",
+      "说明写明回合开始时，将自身的部分弱化效果变更为相反的持续2回合的强化效果。",
+      "列出的部分弱化效果包括攻击力降低、防御力降低、速度降低和命中降低。",
+      "左侧显示英雄6、战利品10，底部显示点击关闭。"
+    ],
+    "uncertain": [
+      "该碎片的获得方式和关闭后画面。"
+    ],
+    "confidence": "0.95",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0218",
+    "name": "comet_temple_outer_area_hero_promotion_available_01.png",
+    "image": "tests/fixtures/dimensional_exploration/rewards/MuMu-20261001-143340-283.png",
+    "sha256": "b8c97f9cfc400a90fe2ce96fb1556398e9ed166f33f8a54469cc7156f685dce8",
+    "description_zh": "彗星神殿外围区域显示英雄升阶提示，英雄升阶按钮可见。",
+    "visible_facts": [
+      "页面标题为“彗星神殿：外围区域”。",
+      "中央提示标题为“英雄升阶”，说明为“英雄可升阶”。",
+      "提示中显示“英雄升阶”按钮，底部显示“继续探查”按钮。",
+      "左侧英雄数量为3。"
+    ],
+    "uncertain": [
+      "具体可升阶英雄和升阶后的结果。"
+    ],
+    "confidence": "0.95",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0219",
+    "name": "comet_temple_outer_area_white_haired_archer_recruitment_complete_01.png",
+    "image": "tests/fixtures/dimensional_exploration/rewards/MuMu-20261004-120450-584.png",
+    "sha256": "960b980ee0b84bf21eb0a1e6fe423eb35212511dd5971e295647e7585a2f1f1d",
+    "description_zh": "彗星神殿外围区域显示尤贝乌斯招募完毕的角色卡。",
+    "visible_facts": [
+      "页面标题为“彗星神殿：外围区域”。",
+      "中央角色卡显示“招募完毕”和“尤贝乌斯”。",
+      "左侧显示英雄4，战利品为横线。",
+      "角色卡下方显示数字1、水滴及弓形图标。",
+      "底部显示“点击关闭”。"
+    ],
+    "uncertain": [
+      "背景剧情文字被角色卡遮挡，无法完整确认。",
+      "无法仅凭此图确认招募前的操作或消耗。"
+    ],
+    "confidence": "0.93",
+    "review_status": "reviewed",
+    "review_note": "卡面写有“招募完毕”和“尤贝乌斯”，草稿描述已准确记录两者，文件名中的“白发弓手”也与白发肖像和弓形图标相符，无需改名。"
+  },
+  {
+    "id": "fixture_0220",
+    "name": "comet_temple_central_area_new_card_popup_stellar_empire_painting_01.png",
+    "image": "tests/fixtures/dimensional_exploration/rewards/MuMu-20261004-125521-108.png",
+    "sha256": "ed094e42380d6205c6eb2adbb69f9dc3784cc9b6a9f2c2b0113ce9887664f8a3",
+    "description_zh": "彗星神殿：中心区域变暗的节点地图背景上，居中弹出带“N”角标的紫色卡片弹窗“绘画：盛极一时的星辰帝国”（效果：探查经验值获得量提升20%。），底部提示“点击关闭”。",
+    "visible_facts": [
+      "左上角显示返回箭头、“彗星神殿：中心区域”标题与问号图标，右上角显示多项资源与进度数值（3、52、378、4/4、18/19）。",
+      "背景为变暗的节点地图，左下角可见“4”、“战利品 5”与“英雄 6”。",
+      "画面中央弹出单张紫色卡片，卡片左上角带有橙色“N”角标，上方为带画框的绘画图标。",
+      "卡片标题显示“绘画：盛极一时的星辰帝国”，下方正文显示“探查经验值获得量提升20%。”。",
+      "画面底部中央显示“× 点击关闭”提示。"
+    ],
+    "uncertain": [
+      "该卡片弹出前的触发途径与点击关闭后的界面变化。",
+      "该效果在当前探查中的具体持续范围与结算方式。"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0221",
+    "name": "comet_temple_central_area_dimensional_crystal_pillar_detail_01.png",
+    "image": "tests/fixtures/dimensional_exploration/rewards/MuMu-20261004-213359-426.png",
+    "sha256": "b0c600d6a7aa7a8a28a90c773ab5a57882843037bac0c49b3236cc761f9d82d4",
+    "description_zh": "彗星神殿中心区域显示次元水晶柱说明。",
+    "visible_facts": [
+      "画面左上显示“彗星神殿：中心区域”。",
+      "中央显示次元水晶柱及紫色水晶图标。",
+      "说明为魔导士英雄回合开始时，使自身技能冷却时间减少1回合。",
+      "左侧显示英雄4、战利品3；底部显示点击关闭。"
+    ],
+    "uncertain": [
+      "该物品的获得方式和后续操作结果。"
+    ],
+    "confidence": "0.94",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0222",
+    "name": "combat_result_failed_dark_beast_visible_01.png",
+    "image": "tests/fixtures/dimensional_exploration/settlement/MuMu-20260923-233811-030.png",
+    "sha256": "c853e476bfc573aeb1a3efcab6914afb946b0e5ba4442b8cee937c8f4edde624",
+    "description_zh": "战斗画面中央显示失败标志，右侧可见黑色兽形敌人。",
+    "visible_facts": [
+      "画面中央显示紫色标志和“FAILED”字样。",
+      "左侧站着一名披风人物，右侧可见黑色兽形敌人。",
+      "右上角可见倍速、自动和暂停图标。"
+    ],
+    "uncertain": [
+      "具体战斗玩法、双方角色名称及失败原因。",
+      "失败提示结束后的界面。"
+    ],
+    "confidence": "0.91",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0223",
+    "name": "star_journey_result_score_2216_stardust_443_01.png",
+    "image": "tests/fixtures/dimensional_exploration/settlement/MuMu-20260923-233818-836.png",
+    "sha256": "3f15928e8d2c024db2e508777c9dcaba9242248d365d49743a40f4f2a67254d9",
+    "description_zh": "星之旅程结果画面，最终分数为2216，获得星辰气息443。",
+    "visible_facts": [
+      "标题显示星之旅程。",
+      "一般战斗3次得30分、精英战斗5次得225分、首领战斗2次得240分。",
+      "完成节点23个得115分，招募英雄7名得35分，获得次元碎片682个得341分，获得战利品15个得375分。",
+      "画面展示获得战利品的图标列表，右侧部分图标被画面边缘截断。",
+      "最终分数为2216分，旁边显示倍率×1.42；获得星辰气息443。",
+      "底部显示点击关闭。"
+    ],
+    "uncertain": [
+      "战利品图标的具体名称及画面之外的完整列表。",
+      "倍率的具体计算规则及其他结算过程。"
+    ],
+    "confidence": "0.96",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0224",
+    "name": "star_journey_result_no_exploration_score_unavailable_01.png",
+    "image": "tests/fixtures/dimensional_exploration/settlement/MuMu-20260924-091819-235.png",
+    "sha256": "38dc613413866233e7426c6f2bcf243c81601758cd1c670f339e9a4415ba1dc1",
+    "description_zh": "星之旅程结算页显示未进行探查，无法结算最终分数，招募英雄3名且无获得的战利品。",
+    "visible_facts": [
+      "页面标题为“星之旅程”。",
+      "一般战斗、精英战斗、首领战斗均为0，得分均为0pt。",
+      "完成节点0，招募英雄3并显示15pt，获得次元碎片0，获得战利品0。",
+      "获得战利品区域显示“无获得的战利品”。",
+      "最终分数区域显示“未进行探查，无法结算最终分数。”，并显示乘数×1.45。",
+      "底部显示“点击关闭”。"
+    ],
+    "uncertain": [
+      "服务器、采集信息及画面出现前的操作。"
+    ],
+    "confidence": "0.96",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0225",
+    "name": "comet_temple_shop_ancient_key_purchase_complete_discount_01.png",
+    "image": "tests/fixtures/dimensional_exploration/shop/MuMu-20260923-232839-814.png",
+    "sha256": "ad9d1e93b533db4556a2441d58f599b7794d38e7d670d7bc37be3fb7dd119f33",
+    "description_zh": "彗星神殿中心区域的商品界面显示商品基础价格下降20%，古代钥匙标为购买完毕。",
+    "visible_facts": [
+      "左上标题为“彗星神殿：中心区域”，画面展示两行商品及离开按钮。",
+      "古代钥匙的按钮显示“购买完毕”。",
+      "提示写有“商品基本价格下降了20%”。",
+      "未来投资、战士招募券、陨星眼泪、神殿调查团徽章分别显示价格50、58、160、109；恢复生命体征和召唤仪式盘分别显示44、94。",
+      "资金提取卡片上显示50，其按钮显示1并带有与其他商品价格不同的图标。",
+      "左下显示战利品8、英雄5。"
+    ],
+    "uncertain": [
+      "各价格图标的资源名称和古代钥匙何时购买。"
+    ],
+    "confidence": "0.93",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0226",
+    "name": "comet_temple_shop_summoning_ritual_plate_purchase_confirmation_01.png",
+    "image": "tests/fixtures/dimensional_exploration/shop/MuMu-20260923-232843-964.png",
+    "sha256": "58194b569a18e2d766b906359a650e5f65806e9e9ff7ad3d38a286ecd3f43ce8",
+    "description_zh": "彗星神殿中心区域商店显示召唤仪式盘购买确认弹窗，价格为94。",
+    "visible_facts": [
+      "页面标题为彗星神殿：中心区域。",
+      "弹窗标题为购买商品，询问是否购买该商品。",
+      "商品类别显示战利品，名称为召唤仪式盘。",
+      "弹窗显示取消按钮和购买按钮，购买按钮旁显示蓝色货币图标及94。",
+      "顶部相同蓝色图标旁显示359，底部显示战利品8、英雄5。"
+    ],
+    "uncertain": [
+      "购买是否已完成以及购买后的资源变化。",
+      "蓝色货币图标的具体名称。"
+    ],
+    "confidence": "0.98",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0227",
+    "name": "comet_temple_shop_future_investment_purchase_confirmation_01.png",
+    "image": "tests/fixtures/dimensional_exploration/shop/MuMu-20260923-232848-721.png",
+    "sha256": "b343480fbec7b540b233e6aeac11ce3cf1d493edd760dd12317c942b538b5d34",
+    "description_zh": "彗星神殿中心区域的商店显示未来投资购买确认弹窗，购买按钮标示消耗50。",
+    "visible_facts": [
+      "页面标题为彗星神殿：中心区域。",
+      "购买商品弹窗询问是否购买该商品，商品名称为未来投资。",
+      "购买按钮旁显示蓝色图标及数字50，另有取消按钮。",
+      "背景商店左下角显示商品基本价格下降了20%。",
+      "画面上方蓝色资源图标旁显示359，底部显示战利品8、英雄5。"
+    ],
+    "uncertain": [
+      "蓝色资源的名称及购买后的结果。",
+      "弹窗下方被遮挡商品的完整信息。"
+    ],
+    "confidence": "0.96",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0228",
+    "name": "comet_temple_central_area_restore_vital_signs_purchase_confirmation_01.png",
+    "image": "tests/fixtures/dimensional_exploration/shop/MuMu-20260923-232858-477.png",
+    "sha256": "6c9c53732ccef327e37b0efabafafb1b906879aad11c6e0d1d0bcbe10150ca4c",
+    "description_zh": "彗星神殿中心区域显示恢复生命体征的购买确认弹窗，购买价格为44。",
+    "visible_facts": [
+      "弹窗标题为“购买商品”，询问是否购买该商品。",
+      "商品名称和说明均显示“恢复生命体征”。",
+      "购买按钮旁显示价格44，并有取消按钮。",
+      "顶部对应图标旁显示309，生命体征图标旁显示2/3。",
+      "左下角显示战利品8和英雄5。"
+    ],
+    "uncertain": [
+      "画面未显示购买后的结果。",
+      "价格图标所代表的资源名称。"
+    ],
+    "confidence": "0.94",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0229",
+    "name": "comet_temple_shop_summoning_ritual_disk_purchase_confirmation_01.png",
+    "image": "tests/fixtures/dimensional_exploration/shop/MuMu-20260923-232904-541.png",
+    "sha256": "b4b0d08b77c8160b643bcffdd1fab6901c71032e94bf41af5a99a0d4ed6a5fe7",
+    "description_zh": "彗星神殿中心区域的商品购买确认弹窗显示战利品召唤仪式盘。",
+    "visible_facts": [
+      "弹窗标题为“购买商品”，询问是否购买该商品。",
+      "商品类别显示“战利品”，名称为“召唤仪式盘”。",
+      "购买按钮旁显示蓝色货币图标和数字94，另有取消按钮。",
+      "背景顶部显示彗星神殿：中心区域；顶部相同图标旁显示265。",
+      "左下显示战利品8和英雄5。"
+    ],
+    "uncertain": [
+      "是否已购买该商品及后续结果。",
+      "蓝色货币的具体名称。"
+    ],
+    "confidence": "0.97",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0230",
+    "name": "comet_temple_central_area_shop_leave_with_purchasable_items_confirmation_01.png",
+    "image": "tests/fixtures/dimensional_exploration/shop/MuMu-20260923-232913-867.png",
+    "sha256": "68a92af76a69b374e044d03693e652fc5f42799eb5d2edd6db70832b70147a39",
+    "description_zh": "彗星神殿中心区域的商店显示离开确认，提示尚有可购买商品。",
+    "visible_facts": [
+      "页面标题为彗星神殿：中心区域。",
+      "提示文字为“尚有可购买的商品。是否仍要离开商店？”",
+      "提示框显示取消和确认按钮。",
+      "背景可见商店商品列表，部分商品显示购买完毕。",
+      "底部显示战利品9、英雄5。"
+    ],
+    "uncertain": [
+      "确认或取消后的画面及后续操作结果。"
+    ],
+    "confidence": "0.98",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0231",
+    "name": "comet_temple_deep_area_shop_discount_items_visible_01.png",
+    "image": "tests/fixtures/dimensional_exploration/shop/MuMu-20260925-231015-103.png",
+    "sha256": "f584abd443454e727541f48f6f63fa7e24c3dc0f86f44fa032a9b11c0334ef52",
+    "description_zh": "彗星神殿深层区域的商店显示商品及价格，商品基本价格下降20%。",
+    "visible_facts": [
+      "标题显示彗星神殿：深层区域。",
+      "页面显示未来投资、精灵师招募券、神殿灯盏、发光石头、资金提取、恢复生命体征、亡者指南针和大祭司戒指。",
+      "提示显示商品基本价格下降了20%。",
+      "精灵师招募券价格为69，神殿灯盏为153，发光石头为108，恢复生命体征为45，亡者指南针为130，大祭司戒指为126。",
+      "顶部显示蓝色货币495、生命体征2/3及另一计数16/20；底部显示战利品10、英雄5。",
+      "右下角显示离开按钮。"
+    ],
+    "uncertain": [
+      "各商品能否购买及购买后的结果。",
+      "画面未显示的商店项目。"
+    ],
+    "confidence": "0.92",
+    "review_status": "needs_revision",
+    "review_note": "原文件名中的 discount_items_visible（折扣商品可见）同样适用于后一张图，漏掉了本图八项均显示价格的状态，其中“未来投资”标价50、“恢复生命体征”标价45，后一张图的这两项均显示“购买完毕”。"
+  },
+  {
+    "id": "fixture_0232",
+    "name": "comet_temple_deep_area_shop_two_items_purchased_01.png",
+    "image": "tests/fixtures/dimensional_exploration/shop/MuMu-20260925-231033-887.png",
+    "sha256": "f2a8eb9640976732f6d16beebb18b5159527cdf263edefddd44c8335611e4ee8",
+    "description_zh": "彗星神殿深层区域商店显示未来投资与恢复生命体征购买完毕，其余商品及价格可见。",
+    "visible_facts": [
+      "左上标题为“彗星神殿：深层区域”。",
+      "未来投资和恢复生命体征显示“购买完毕”。",
+      "精灵师招募券、神殿灯盏、发光石头、亡者指南针、大祭司戒指分别显示价格69、153、108、130、126。",
+      "资金提取显示50及价格1。",
+      "提示商品基本价格下降了20%。",
+      "左下显示战利品10、英雄5，右下显示离开按钮。"
+    ],
+    "uncertain": [
+      "购买完毕状态的形成过程及各商品购买后的具体效果。",
+      "画面未显示的商品及商店后续状态。"
+    ],
+    "confidence": "0.95",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0233",
+    "name": "comet_temple_central_area_shop_price_increase_discounted_scales_01.png",
+    "image": "tests/fixtures/dimensional_exploration/shop/MuMu-20260926-192103-665.png",
+    "sha256": "e2b5bde262de6529f1d525949851dbbcc6601ec905ce0d07b2b9ae4b0264daa4",
+    "description_zh": "彗星神殿中心区域的商品界面显示价格上涨，地下怪兽鳞片正在折价出售。",
+    "visible_facts": [
+      "左上角显示“彗星神殿：中心区域”。",
+      "左下提示“商品基本价格上升了10%”。",
+      "地下怪兽鳞片标记 SALE，价格由149变为108。",
+      "恢复生命体征的价格57显示为灰色。",
+      "未来投资、盗贼招募券、神殿灯盏、次元核和星辰之书分别显示价格50、85、183、180和143。",
+      "资金提取显示50，底部价格为1；右下角有离开按钮。",
+      "底部显示战利品5、英雄4。"
+    ],
+    "uncertain": [
+      "商品价格上涨与折价同时显示的计算规则。",
+      "灰色恢复生命体征当前不可操作的原因。",
+      "服务器、语言以外的来源与采集时间。"
+    ],
+    "confidence": "0.95",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0234",
+    "name": "comet_temple_central_area_shop_future_investment_purchased_01.png",
+    "image": "tests/fixtures/dimensional_exploration/shop/MuMu-20260928-214032-646.png",
+    "sha256": "a8deef3fdab49b033f8bad5541d9afccc2e7639ee56e1236b9384ac851aa401a",
+    "description_zh": "彗星神殿中心区域商店显示未来投资购买完毕，商品基本价格下降40%。",
+    "visible_facts": [
+      "页面标题为“彗星神殿：中心区域”。",
+      "“未来投资”商品显示“购买完毕”。",
+      "画面提示“商品基本价格下降了40%”。",
+      "其余商品包括精灵师招募券、创造碎片、大祭司未完记录、资金提取、恢复生命体征、不祥水晶球及世界树叶。",
+      "恢复生命体征的35价格按钮呈灰色；精灵师招募券、创造碎片、大祭司未完记录、不祥水晶球和世界树叶分别显示50、121、85、99和97。",
+      "资金提取显示50和价格1；底部显示战利品6、英雄4。"
+    ],
+    "uncertain": [
+      "价格下降的触发原因及具体购买经过。",
+      "灰色按钮的禁用原因。"
+    ],
+    "confidence": "0.95",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0235",
+    "name": "comet_temple_outer_area_shop_purchased_items_funds_extraction_01.png",
+    "image": "tests/fixtures/dimensional_exploration/shop/MuMu-20261001-011604-278.png",
+    "sha256": "e3747c9f4c0305e8e2f95ce83790fb35820cc7996a81d40efff3e5b67203b8c6",
+    "description_zh": "彗星神殿外围区域的商品界面，未来投资与空虚眼瞳显示购买完毕，资金提取显示数量和价格。",
+    "visible_facts": [
+      "标题为“彗星神殿：外围区域”。",
+      "未来投资与空虚眼瞳下方均显示“购买完毕”。",
+      "盗贼招募券、闪电箭簇、恢复生命体征、古代钥匙和发光石头分别显示红色价格 86、182、63、152 和 143。",
+      "资金提取卡片显示 50，底部价格为 1。",
+      "提示文字为“商品基本价格上升了10%”。",
+      "左下角显示战利品 3、英雄 3，右下方有离开按钮。"
+    ],
+    "uncertain": [
+      "红色价格对应的具体限制原因。",
+      "本画面之前发生的购买过程和后续操作。"
+    ],
+    "confidence": "0.92",
+    "review_status": "reviewed"
+  }
+]

@@ -1,9 +1,0 @@
-{
-  "sample_id": "fixture_0396",
-  "reviewer_agent": "/root/author_0400",
-  "image_sha256": "45d8bb5b362d82ee25bfa63127728a33c963c15c414157f5a7d1db3fa4671f7a",
-  "observation_zh": "画面展示血剑卡琳及 MVP 标记，右侧为获得的道具三项，数量分别为 250、27,000、68；下方可见四名角色和战斗结果、确认按钮。左侧进度显示 62.2% 和 3066。",
-  "uncertain": [
-    "道具的具体名称和此前战斗过程无法仅凭本帧确认。"
-  ]
-}

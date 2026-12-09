@@ -1,8 +1,0 @@
-{
-  "sample_id": "fixture_0162",
-  "reviewer_agent": "/root/review_evidence/batch_check_b",
-  "source_image_sha256": "93fea2e8b4a96aa39180b55a5004e86ec878d1830842664737746c5758f9f6f4",
-  "observation": "0162｜彗星神殿·深层区域，中央带红色印记的木制告示牌。正文写“遵循警告转身离开”“探查队牢记这份警告的含义，远离了告示牌”。底部向下三角，英雄5、战利品9。图上没有其他选项或奖励提示，告示牌文字本身难辨。",
-  "recorded_at_utc": "2026-12-07T08:09:36.847Z",
-  "recorder": "/root/review_evidence"
-}

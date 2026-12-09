@@ -1,1 +1,0 @@
-{"reviewer":"lane_A","sample_id":"fixture_0195","scores":{"page_accuracy":4,"object_accuracy":5,"state_accuracy":5,"fact_boundary":5,"format":5,"overall":4},"issues":["页面标题明确为“战士招募”，提议文件名未体现 warrior（战士）页面，语义区分度略低；其余描述与事实边界准确。"],"decision":"accept"}

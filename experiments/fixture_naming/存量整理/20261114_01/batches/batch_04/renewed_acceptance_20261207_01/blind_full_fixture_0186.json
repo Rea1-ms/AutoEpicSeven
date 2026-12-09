@@ -1,8 +1,0 @@
-{
-  "sample_id": "fixture_0186",
-  "reviewer_agent": "/root/review_evidence/batch_check_f",
-  "source_image_sha256": "eef68ad3c4e369af3b7640dfd80cb93358e2f3e433d480fe719bcd376016fcc1",
-  "observation": "0186：页首“精灵师招募券”，五行英雄列表中“罪戾的安洁莉卡”有金框，左侧同名详情显示满级60、战斗力142,388；右下“招募英雄”。可见选中，不能据此确认已完成招募。",
-  "recorded_at_utc": "2026-12-07T08:09:36.918Z",
-  "recorder": "/root/review_evidence"
-}

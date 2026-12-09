@@ -1,7 +1,0 @@
-{
-  "reviewer": "lane_C",
-  "sample_id": "fixture_0253",
-  "scores": {"page_accuracy": 5, "object_accuracy": 5, "state_accuracy": 5, "fact_boundary": 5, "format": 5, "overall": 5},
-  "issues": [],
-  "decision": "accept"
-}

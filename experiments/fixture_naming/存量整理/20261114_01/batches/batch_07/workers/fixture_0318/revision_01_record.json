@@ -1,8 +1,0 @@
-{
-  "sample_id": "fixture_0318",
-  "reviser": "/root/author_0318",
-  "reason": "自行检查时发现首稿文件名将数字推断为攻击次数，图片不能确认其含义；改为中性数字描述。",
-  "image_sha256": "69b77ad4925b3a36d667ff69f108a77d362b6e5323c23874fd3da447ee2e836a",
-  "original_sha256": "e82e63dc8c78b726fb42d8eaaead9880093ffe92dbf18002982d04071adcf357",
-  "revised_sha256": "3874804ed273ede6b4f830dac25f749d8ed5b1872f5e6d1c4a5ad1fc967f08f0"
-}

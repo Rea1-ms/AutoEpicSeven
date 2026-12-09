@@ -1,8 +1,0 @@
-{
-  "sample_id": "fixture_0326",
-  "revision_author": "/root/author_0326",
-  "reason": "作者自查将名称中的 epic_pass 改为更贴近画面标题的 epic_road；其余内容不变。",
-  "image_sha256": "40f20c4c415c7e35cb2a0835e50f5e3c00af7fbe14a7a4f43abbde476734eb73",
-  "original_sha256": "e6fa5b167b42b6a26739fdac15f11f0217753a1df0968f1676bcaf65ca401f49",
-  "revision_sha256": "d783bc788a5ec6accdcecaa105e082a4d387eaff6add5fb7da5cbf53760fada4"
-}

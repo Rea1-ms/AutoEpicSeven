@@ -1,8 +1,0 @@
-{
-  "sample_id": "fixture_0171",
-  "reviewer_agent": "/root/review_evidence/batch_check_d",
-  "source_image_sha256": "4291d814faad33216a039861ff5ab38dfb6426355e44afb797f13b4b60068856",
-  "observation": "0171：中部箱形路标带选框；右栏「补给」「可招募英雄或获得战利品。」，下方「进入」；无具体英雄或战利品选择，不能确认领取。",
-  "recorded_at_utc": "2026-12-07T08:09:36.878Z",
-  "recorder": "/root/review_evidence"
-}

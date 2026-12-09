@@ -1,0 +1,324 @@
+[
+  {
+    "id": "fixture_0001",
+    "name": "arena_npc_opponents_unselected_01.png",
+    "image": "tests/fixtures/arena/global_cn/MuMu-20261015-165556-841.png",
+    "sha256": "1c13f893d61f2e1887ac37f61f5106db012e89fbbf600a835c4c60995e48fb33",
+    "description_zh": "竞技场NPC对战标签下的NPC交战对手列表界面，当前未选中任何NPC对手，底部挑战按钮呈置灰未激活状态，3组可见NPC对手均无冷却倒计时。",
+    "visible_facts": [
+      "左上角标题为“竞技场”，右侧导航中“NPC对战”处于选中高亮状态",
+      "顶部资源栏中竞技场旗帜显示为9/5",
+      "主区域标题为“NPC交战对手”，列表可见3个NPC条目：“萝菲之梦”“魔法人偶定期检查”“巴萨尔商团扩张计划”，每组右侧均显示4名60级角色头像",
+      "3个NPC条目均无选中高亮边框，也未显示冷却倒计时或遮罩",
+      "列表下方显示提示文字“在NPC对战中仅可获得一半通行券经验值。”",
+      "底部“挑战”按钮呈暗色置灰未激活状态"
+    ],
+    "uncertain": [
+      "无法从单帧确定列表中是否还有更多需向下滚动可见的NPC条目",
+      "无法从单帧确定该界面所属具体服务器或客户端版本"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0002",
+    "name": "arena_npc_battle_first_row_highlight_challenge_button_green_01.png",
+    "image": "tests/fixtures/arena/global_cn/MuMu-20261015-165601-001.png",
+    "sha256": "001b81adb03e873dc9dd37f0dc46fb81e8f763921ad132c520cb60943f51972d",
+    "description_zh": "竞技场 NPC 对战列表界面，首行对手卡片处于高亮状态，底部挑战按钮呈绿色可操作状态。",
+    "visible_facts": [
+      "页面标题为“竞技场”，当前分区为“NPC对战”。",
+      "左侧显示 2026-4 赛季、优胜者V段位、全体排名 28,681、积分 4,992。",
+      "中央列出三名 NPC 交战对手及各自四名英雄阵容，英雄等级显示为 60。",
+      "首行对手卡片以金色高亮显示。",
+      "右侧为竞技场功能菜单，底部中央“挑战”按钮呈绿色。"
+    ],
+    "uncertain": [],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0003",
+    "name": "arena_npc_battle_prep_quick_battle_cn_01.png",
+    "image": "tests/fixtures/arena/global_cn/MuMu-20261015-165606-908.png",
+    "sha256": "cc145c6b2c1d2a669b9d4fe557fc62ab5ff2354d270efffaf5a03f5395774973",
+    "description_zh": "简体中文《第七史诗》竞技场 NPC 对战准备（编队）界面：左侧选中“竞技场2队”，中央展示我方与 NPC 对手“萝菲之梦”各4名上阵角色及队伍战斗力 624,078，右侧为我方英雄选择列表（当前选中“蕾诺娅”）；顶部旗帜数量为 9/5，底部处于快速对战模式（本日快速对战剩余次数 9/10），显示“1/9 快速对战”按钮、右侧闪电图标按钮及“NPC对战 奖励 10”等信息。",
+    "visible_facts": [
+      "顶部左侧显示返回按钮、“竞技场”标题和帮助图标；顶部资源栏显示竞技场旗帜“9/5”、征服点数“10,703”、金币“220,292,617”和天空石“1,007”",
+      "左侧队伍栏列出“竞技场1队”至“竞技场9队”及底部“+ 添加队伍”，当前选中“竞技场2队”",
+      "中央为双方阵容预览区与“VS.”标志，我方与敌方各有4名上阵角色，角色上方均标注职业图标与等级“60”",
+      "右侧为我方英雄选择列表，顶部设有“能力值”筛选/排序栏和“搜索”框；当前选中卡片为“蕾诺娅”（战斗力95981，带黄色“+”号与锁图标），下方依次可见“小春”“丽希”“小恶魔路雅”“海上幽灵佛里蒂丝”“伊凡娜”“魔神的暗影”“操作员赛珂兰特”等带数值与锁图标的英雄卡片",
+      "阵型下方左侧显示“S.Rank.20”、黑色遮挡条（位于玩家名位置）和“积分4,992”；中央显示阵型图标与“队伍战斗力 624,078”；右侧显示对手名称“萝菲之梦”及“N”图标，下方标注“NPC对战 奖励 10”",
+      "底部左侧显示提示文字“该对战不会对连胜造成影响。”；中央显示“本日快速对战剩余次数 9/10”；右侧为主按钮“1/9 快速对战”（含旗帜图标）及紧邻的白底黑色闪电图标按钮",
+      "界面文字均为简体中文"
+    ],
+    "uncertain": [
+      "无法仅凭单帧截图确认所属服务器区域（如国服、国际服、亚服等）以及游戏版本或截图时间",
+      "中央双方各4名上阵角色立绘旁未标出文字名称，无法仅凭画面文字直接确认其角色名",
+      "左下角“S.Rank.20”与“积分4,992”之间存在黑色遮挡条，其覆盖的玩家名称不可见"
+    ],
+    "confidence": "high",
+    "review_status": "needs_revision",
+    "review_note": "原稿称“界面文字均为简体中文”，但中央可见“VS.”，左下可见“S.Rank.20”，应改为“界面文字以简体中文为主”。"
+  },
+  {
+    "id": "fixture_0004",
+    "name": "arena_npc_battle_prep_quick_battle_01.png",
+    "image": "tests/fixtures/arena/global_cn/MuMu-20261015-165612-396.png",
+    "sha256": "a8d8473665fbc19e1b371836ce6203cd5c62d72d466507f87b4d4065958a9b26",
+    "description_zh": "竞技场 NPC 对战（萝菲之梦）战前编队页面，当前选中竞技场2队，底部显示快速对战入口与剩余次数，右侧为己方英雄选择列表。",
+    "visible_facts": [
+      "顶部标题为“竞技场”，顶部资源栏显示竞技场旗帜“9/5”及右侧数值“10,703”“220,292,617”“1,007”。",
+      "左侧队伍列表中“竞技场2队”高亮选中，可见“竞技场1队”至“竞技场9队”及底部“+ 添加队伍”。",
+      "中央对战预览区显示双方各4名60级角色与“VS.”标志，下方中部显示“队伍战斗力 624,078”。",
+      "中下部左侧显示“S.Rank.20”和“积分4,992”，“S.Rank.20”下方存在一条遮挡玩家名的黑色矩形条。",
+      "中下部右侧显示对手“萝菲之梦”与方形“N”标识，下方显示“NPC对战奖励”及奖励数值“10”。",
+      "底部左侧提示“该对战不会对连胜造成影响。”，中部原文为“本日快速对战剩余次数 9/10”。",
+      "底部主操作按钮显示旗帜图标、“1/9”及“快速对战”，其右侧紧邻一个白底黑色闪电图标按钮。",
+      "右侧为己方英雄选择列表，顶部为“能力值”筛选与“搜索”框，当前高亮选中“蕾诺娅”（95981）并在左侧显示黄色“+”上阵按钮，列表角色带有锁头及部分强化等级标识（如“+12”“+2”）。"
+    ],
+    "uncertain": [
+      "“S.Rank.20”下方被黑色矩形遮挡的玩家名称无法辨认。",
+      "中央双方上阵的8名角色均未显示文本名称，且己方部分角色的职业图标被画面特效遮挡。",
+      "“萝菲之梦”旁的方形“N”标识与底部白底闪电图标按钮未附带文字说明，其具体含义或交互状态无法仅凭单帧文字确认。",
+      "右侧己方英雄选择列表中部分条目被高亮卡片或画面底部边缘遮挡（如“小春”顶部与“操作员赛珂兰特”底部数值区域）。"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed",
+    "review_note": "己方前排可见青色剑光，但“竞技场2队”仍对阵“萝菲之梦”，快速对战剩余次数仍为9/10，剑光不影响页面状态的辨别，无需改名。"
+  },
+  {
+    "id": "fixture_0005",
+    "name": "arena_npc_chibi_flame_overlay_01.png",
+    "image": "tests/fixtures/arena/global_cn/MuMu-20261015-165612-968.png",
+    "sha256": "c289c032cc3aee6fe387d83d42886be0f294ed71d1db5caa4d1d1f943922deae",
+    "description_zh": "竞技场（NPC对战对手）页面中央覆盖着一个带浅色细边框的黑底矩形覆盖框，框内为白发持剑Q版角色与底部火焰特效，无任何文字与按钮；后方竞技场界面变暗，上方隐约露出“NPC对战对手”，下方可见“挑战”按钮。",
+    "visible_facts": [
+      "顶部栏左侧可见返回箭头、“竞技场”标题与帮助问号图标，右侧可见资源栏（8/5、10,703、220,292,617、1,007）以及带红标7的通知、带红标2的邮件等功能图标",
+      "画面中央为一个带浅色细圆角边框的黑底矩形覆盖层，遮挡后方变暗的竞技场界面，框内无任何文字、数字或交互按钮",
+      "中央覆盖层内为一名白发（带深色挑染）、身穿橙褐色与紫色护甲的持剑Q版角色，角色下方及底部环绕明亮的橙黄色火焰与火星特效",
+      "覆盖层上边缘上方隐约露出变暗且部分被遮挡的“NPC对战对手”文字，下边缘正下方可见变暗的“挑战”按钮",
+      "画面左侧可见被部分遮挡的“2026-4赛季”、“结束 : 2”、“每周对战奖”、“(2/3)”以及左下角完整的“对战通行券”按钮（其上方两个带图标按钮的文字被覆盖层遮挡）",
+      "画面右侧下方边缘可见变暗且上部略被遮挡的“竞技场故事”文字"
+    ],
+    "uncertain": [
+      "中央Q版火焰覆盖层的确切业务触发时机与含义因框内无任何文字或按钮说明，无法仅凭单帧静态图确认（亦无法确认是否为动态过场动画中的一帧）",
+      "被中央覆盖层遮挡的NPC对战对手列表、完整赛季结束时间、当前段位名称、全体排名及积分数值无法确认",
+      "无法仅凭画面确认Q版白发持剑角色的具体名称与属性"
+    ],
+    "confidence": "medium",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0006",
+    "name": "arena_lobby_purple_white_effect_overlay_01.png",
+    "image": "tests/fixtures/arena/global_cn/MuMu-20261015-165613-439.png",
+    "sha256": "4739bf36068e71aeb1c3c98379c2f45146c87201b80602930f9988ea5f1945a0",
+    "description_zh": "竞技场页面中央显示大型紫白色特效覆盖层。",
+    "visible_facts": [
+      "左上角显示竞技场。",
+      "中央有带白色边框的矩形覆盖层，内有紫白色光效。",
+      "背景可见挑战按钮和每周对战奖励进度2/3。"
+    ],
+    "uncertain": [
+      "无法确认特效对应的奖励、段位或操作结果。",
+      "覆盖层遮挡了页面主要内容。"
+    ],
+    "confidence": "0.91",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0007",
+    "name": "arena_result_victory_score_4992_01.png",
+    "image": "tests/fixtures/arena/global_cn/MuMu-20261015-165615-527.png",
+    "sha256": "75a647ccf0306cd6798c42d260fa3ae547d79e25c8fcde98f0373f43fc464315",
+    "description_zh": "竞技场战斗结果画面显示胜利与积分4992。",
+    "visible_facts": [
+      "中央显示Victory胜利字样",
+      "左侧队伍积分为4992，右侧四名角色头像带红色叉号",
+      "底部显示两个图标及数量10和12，并有战斗结果、确认按钮"
+    ],
+    "uncertain": [
+      "无法仅凭此帧确认奖励是否已计入账户",
+      "无法确认具体竞技场赛制"
+    ],
+    "confidence": "0.94",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0008",
+    "name": "arena_result_victory_enemy_team_crossed_out_01.png",
+    "image": "tests/fixtures/arena/global_cn/MuMu-20261015-165616-798.png",
+    "sha256": "1b93ac5f4b598bfc28eea1d3c87452c3956292d37b93fb6690a5d010b0f0f276",
+    "description_zh": "竞技场对战结果显示胜利，右侧队伍四名角色头像均带红叉。",
+    "visible_facts": [
+      "中央显示胜利英文标题。",
+      "左侧积分为4992，右侧四名角色头像有红叉。",
+      "下方两个图标数量分别为10和12，底部有战斗结果与确认按钮。"
+    ],
+    "uncertain": [
+      "单帧无法确认奖励是否已经计入持有数量。"
+    ],
+    "confidence": "0.94",
+    "review_status": "needs_revision",
+    "review_note": "原名中的 enemy_team_crossed_out（敌方头像带红叉）在上一张也可见，漏写了本张结算画面整体变暗的状态，胜利标题、双方头像和底部按钮均明显变暗。"
+  },
+  {
+    "id": "fixture_0009",
+    "name": "arena_npc_opponents_three_rows_yellow_glow_challenge_dimmed_01.png",
+    "image": "tests/fixtures/arena/global_cn/MuMu-20261015-165618-643.png",
+    "sha256": "6dcaddb6dd0b4257f54d89dc0b7a6bef13a9369ec84e048d2612bc46fdb2a7e0",
+    "description_zh": "竞技场的NPC交战对手列表，三行对手区域覆盖黄色光效，下方挑战按钮暗淡。",
+    "visible_facts": [
+      "右侧NPC对战标签选中，中央标题为NPC交战对手。",
+      "三行对手区域均呈现强烈黄色光效。",
+      "底部挑战按钮文字和底色暗淡。"
+    ],
+    "uncertain": [
+      "黄色光效的业务含义无法由单帧确定。",
+      "无法确认是否已进行挑战。"
+    ],
+    "confidence": "0.93",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0010",
+    "name": "arena_npc_opponents_outer_space_contestant_selected_01.png",
+    "image": "tests/fixtures/arena/global_cn/MuMu-20261015-165622-212.png",
+    "sha256": "8e01c8fd3334d5791057470322f913f7dd088dc346cb4a1ff1039851d0756f80",
+    "description_zh": "竞技场的NPC交战对手列表，外太空参赛者条目高亮，挑战按钮可见。",
+    "visible_facts": [
+      "右侧NPC交战栏目处于选中状态",
+      "外太空参赛者一行呈金色高亮",
+      "列表另有和谐大草原、特务幻影队训练",
+      "底部绿色挑战按钮可见"
+    ],
+    "uncertain": [
+      "无法仅凭画面确认是否已发起挑战"
+    ],
+    "confidence": "0.97",
+    "review_status": "needs_revision",
+    "review_note": "草稿把右侧选中的栏目写成“NPC交战”，标签原文是“NPC对战”，中央列表标题才是“NPC交战对手”。"
+  },
+  {
+    "id": "fixture_0011",
+    "name": "lobby_home_red_black_orb_background_01.png",
+    "image": "tests/fixtures/arena/global_cn/MuMu-20261019-201526-416.png",
+    "sha256": "678d4af2255618be0d207b2d0ab7bd07adfece4047323b4eac4f91da536cb02f",
+    "description_zh": "主页中央为红黑色球体背景，两侧业务入口可见。",
+    "visible_facts": [
+      "中央显示红色光环包围的黑色球体。",
+      "左侧可见圣域、光辉里程碑、秘密商店和活动入口。",
+      "右侧可见支线故事、战斗、竞技场、召唤和商店入口。",
+      "左上及左下部分区域被黑色矩形遮挡。",
+      "画面右下可见“德朗商店”入口。"
+    ],
+    "uncertain": [
+      "无法确认背景的具体剧情名称。",
+      "无法确认黑色遮挡区域的原始内容。"
+    ],
+    "confidence": "0.96",
+    "review_status": "reviewed",
+    "review_note": "画面底部偏右的角色图标下清楚写着“德朗商店”，右侧菜单另有“商店”，草稿分别记录了两个入口。"
+  },
+  {
+    "id": "fixture_0012",
+    "name": "arena_lobby_e7wc_2026_winners_top16_day1_banner_01.png",
+    "image": "tests/fixtures/arena/global_cn/MuMu-20261019-201529-443.png",
+    "sha256": "52e231180f1f2d265e58dfd917b604648072850be3364c95ed063f2ada15c7e8",
+    "description_zh": "竞技场入口展示2026世界冠军赛淘汰赛胜者组16强第1天宣传横幅。",
+    "visible_facts": [
+      "左上角标题为竞技场",
+      "中央横幅写有淘汰赛胜者组16强第1天及2026.10.24 11:00",
+      "底部可见征召竞技场、竞技场、世界竞技场和世界竞技场锦标赛入口"
+    ],
+    "uncertain": [
+      "无法确认当前比赛是否正在直播",
+      "无法确认各入口是否都可进入"
+    ],
+    "confidence": "0.98",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0013",
+    "name": "arena_weekly_reward_choice_unselected_claim_disabled_01.png",
+    "image": "tests/fixtures/arena/global_cn/MuMu-20261019-201532-705.png",
+    "sha256": "896762837a2ecc1e638f1874bcf1e4a6556840483d700ea0d0d2a9e68cbbe3b3",
+    "description_zh": "竞技场每周排名选择奖励弹窗显示两项奖励，尚无明显选中标记，领取按钮暗淡。",
+    "visible_facts": [
+      "弹窗标题为每周排名选择奖励。",
+      "两项可选奖励数量为800和145，持有量为902和509。",
+      "领取选择的奖励按钮文字呈灰色，两项奖励均无明显选中边框。"
+    ],
+    "uncertain": [
+      "仅凭画面不能确认点击按钮后的响应。",
+      "第二项图标的道具名称未在弹窗中显示。"
+    ],
+    "confidence": "0.97",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0014",
+    "name": "arena_weekly_reward_selection_right_145_reward_selected_01.png",
+    "image": "tests/fixtures/arena/global_cn/MuMu-20261019-201534-380.png",
+    "sha256": "4ee1eceedd87b8df22c4b2ce1aeba2cc97869f87da8b43e82e5f6f7f65f21981",
+    "description_zh": "竞技场每周排名选择奖励弹窗，右侧数量145的奖励带黄色选中框。",
+    "visible_facts": [
+      "弹窗标题为每周排名选择奖励。",
+      "左侧奖励数量800，持有902；右侧奖励数量145，持有509。",
+      "右侧奖励带黄色边框，下方显示领取选择的奖励按钮。"
+    ],
+    "uncertain": [
+      "右侧奖励名称未显示。",
+      "无法确认是否已领取奖励。"
+    ],
+    "confidence": "0.98",
+    "review_status": "reviewed",
+    "source_aliases": [
+      "test/screenshots/arena_weekly_rewards/mystic_outer_right_20261019.png",
+      "test/screenshots/arena_weekly_rewards/mystic_selected_20261019.png"
+    ]
+  },
+  {
+    "id": "fixture_0015",
+    "name": "arena_weekly_reward_selection_blue_crystal_800_selected_01.png",
+    "image": "tests/fixtures/arena/global_cn/MuMu-20261019-201536-225.png",
+    "sha256": "2530d2b0e1177a6b2d2b8eba0ae338b0081aec4671f25a76d286cf418eb76878",
+    "description_zh": "竞技场每周排名选择奖励弹窗，800个蓝色晶石图标奖励被选中。",
+    "visible_facts": [
+      "标题为每周排名选择奖励",
+      "左侧蓝色晶石图标数量800，边框高亮",
+      "右侧另一奖励数量145",
+      "下方领取选择的奖励按钮可见"
+    ],
+    "uncertain": [
+      "蓝色晶石的正式道具名称未以文字显示",
+      "无法确认奖励已经领取"
+    ],
+    "confidence": "0.96",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0016",
+    "name": "arena_team_npc_quick_battle_one_remaining_01.png",
+    "image": "tests/fixtures/arena/global_cn/MuMu-20261021-001015-030.png",
+    "sha256": "4b900cb4e05363e1dd29e19c1ea342455dbb4fdbecf9cf40c2bfad364436f104",
+    "description_zh": "竞技场NPC对战队伍配置页选中竞技场2队，快速对战剩余次数为1/10，当前旗帜0/5。",
+    "visible_facts": [
+      "顶部标题为“竞技场”，旗帜数为0/5。",
+      "左侧竞技场2队高亮。",
+      "中央显示双方角色及队伍战斗力627,552。",
+      "中下部右侧显示“NPC对战 奖励 10”。",
+      "底部左侧提示“该对战不会对连胜造成影响。”",
+      "底部显示本日快速对战剩余次数1/10。",
+      "快速对战按钮显示旗帜图标和1/0。",
+      "右侧显示英雄列表。"
+    ],
+    "uncertain": [
+      "无法确认点击快速对战后是否能够开始战斗。",
+      "部分界面信息被黑色区域遮挡。"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  }
+]

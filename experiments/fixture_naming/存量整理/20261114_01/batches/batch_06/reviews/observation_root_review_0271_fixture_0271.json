@@ -1,9 +1,0 @@
-{
-  "sample_id": "fixture_0271",
-  "reviewer_agent": "/root/review_0271",
-  "image_sha256": "c35a045639be09a29e6a9ed24c8997e0e87079d8bfe8c7b8d16ccb3aa32e0cdc",
-  "independent_observation": [
-    "主页中央为红色黑洞背景；左侧活动、右侧战斗入口有橙点。",
-    "顶部显示 0/5、350/360、417；左上和左下有黑色遮挡。"
-  ]
-}

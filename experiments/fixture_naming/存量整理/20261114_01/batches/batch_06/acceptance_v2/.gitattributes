@@ -1,5 +1,0 @@
-# Preserve the exact bytes referenced by the acceptance records.
-observation_verify_0264.json -text -eol
-observation_wide_b.json -text -eol
-observation_wide_d.json -text -eol
-observation_wide_e.json -text -eol

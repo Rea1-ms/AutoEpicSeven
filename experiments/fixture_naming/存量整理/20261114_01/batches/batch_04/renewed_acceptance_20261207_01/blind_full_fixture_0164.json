@@ -1,8 +1,0 @@
-{
-  "sample_id": "fixture_0164",
-  "reviewer_agent": "/root/review_evidence/batch_check_c",
-  "source_image_sha256": "6d19b7568e1d407f8b4fe9f1dc0e52327409cff59cd517d3915a1fb22a96e8e2",
-  "observation": "0164 深层区域，中央歪斜木牌有红色符号，正文称「老旧的警告标牌」；三个选项为「无视警告，查看周围。」「深入警告标牌后方。」「遵循警告，转身离开。」未见选择或结果。",
-  "recorded_at_utc": "2026-12-07T08:09:36.854Z",
-  "recorder": "/root/review_evidence"
-}

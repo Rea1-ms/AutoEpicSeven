@@ -1,9 +1,0 @@
-{
-  "sample_id": "fixture_0103",
-  "reviewer": "/root/review_0101",
-  "image_sha256": "9cd7f41a966d599a7a1924ed504f861c4db9f79047ff1966dcbe3aed2c90011c",
-  "independent_observation": {
-    "page": "中心区域地图",
-    "facts": "问号节点蓝光，另一问号节点带三角标记；战利品3、英雄5"
-  }
-}

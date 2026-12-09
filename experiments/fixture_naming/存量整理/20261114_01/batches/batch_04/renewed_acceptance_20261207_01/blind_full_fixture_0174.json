@@ -1,8 +1,0 @@
-{
-  "sample_id": "fixture_0174",
-  "reviewer_agent": "/root/review_evidence/batch_check_e",
-  "source_image_sha256": "6322c49fc2bcd49916bbf0a0b2feb06fd64ed18523b9fa553a5aaf6613dbb368",
-  "observation": "0174｜「彗星神殿：外围区域」路线，右上方剑与冠形节点有框，右栏明写「精英战斗」「登场的敌人」，有两枚60级头像及两项可能奖励；右下为「进入」。无法据此确认敌人名称、是否已开战。",
-  "recorded_at_utc": "2026-12-07T08:09:36.890Z",
-  "recorder": "/root/review_evidence"
-}

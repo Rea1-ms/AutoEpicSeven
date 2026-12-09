@@ -1,9 +1,0 @@
-{
-  "sample_id": "fixture_0266",
-  "reviewer_agent": "/root/review_0266",
-  "image_sha256": "1febe3173e98937cf41cde40dc4f65bfcd38d4e057eed0848ab0fd7fd9320261",
-  "independent_observation": [
-    "事件手册奖励弹窗",
-    "标题获得事件手册奖励，文字称已解决事件并获得成就奖励，中央镜子图标，点击关闭"
-  ]
-}

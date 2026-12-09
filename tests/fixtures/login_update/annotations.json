@@ -1,0 +1,618 @@
+[
+  {
+    "id": "fixture_0490",
+    "name": "patch_update_dialog_new_version_ok_01.png",
+    "image": "tests/fixtures/login_update/cn/MuMu-20261029-220435-623.png",
+    "sha256": "fccde962e3c25fc7f705d3674c68bf2ecdfc43b72febb72896faa1617deab59e",
+    "description_zh": "纯黑背景中央显示金色圆角边框的“更新补丁”弹窗，标题下方带有金色装饰分隔线，正文显示英文提示“There is a new version, the size of reource is 79.29M, are you sure to update?”，底部居中仅有一个深蓝色“OK”按钮。",
+    "visible_facts": [
+      "画面整体为纯黑背景，中央显示一个金色细圆角边框的深色弹窗。",
+      "弹窗顶部居中为白色中文标题“更新补丁”，标题下方有一条带中央三连菱形图案的金色水平分隔线。",
+      "弹窗中部显示浅棕褐色英文提示文本：“There is a new version, the size of reource is 79.29M, are you sure to update?”（图中原文拼写为 reource）。",
+      "弹窗底部居中仅有一个蓝色发光边框的深蓝色按钮，按钮文字为白色“OK”，无取消按钮或右上角关闭按钮。"
+    ],
+    "uncertain": [
+      "单帧为纯黑背景且无其他界面元素，无法确认触发该弹窗前所在的具体页面或流程阶段。",
+      "无法从单帧确认点击“OK”后的实际更新行为或后续界面。",
+      "弹窗标题为中文而正文与按钮为英文，无法仅凭单帧确认客户端完整语言设置与区服。"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0491",
+    "name": "startup_update_downloading_01.png",
+    "image": "tests/fixtures/login_update/cn/MuMu-20261029-220437-897.png",
+    "sha256": "4e4e5395bac2e3d1e0a82f5ec9cae755cf0cda5389c982b3912fd95c3ea781ab",
+    "description_zh": "游戏启动更新资源下载页面，背景为角色宴会庆祝的全屏横屏插画，画面底部显示一条左侧带蓝色进度的横向进度条及居中文字“16.75MB/79.29MB”，左下角状态文字被黑色矩形遮挡仅露出末尾“ng”。",
+    "visible_facts": [
+      "全屏为多名角色在宴会厅举杯庆祝、前景有圆桌与蛋糕、空中飘落彩带的横屏插画背景",
+      "画面底部有一条横向细长进度条，左侧可见约五分之一长度的蓝色发光填充进度",
+      "进度条中央叠加显示白色文字“16.75MB/79.29MB”",
+      "画面左下角存在纯黑色矩形遮挡块，其右侧露出白色残缺字母“ng”",
+      "画面中未显示弹窗、按钮或点击进入游戏类提示文字"
+    ],
+    "uncertain": [
+      "左下角被纯黑色矩形遮挡的完整提示文字不可读（仅露出末尾“ng”及少量顶部边缘）",
+      "所属服务器、客户端版本号及账号登录状态无法从当前单帧确认",
+      "资源下载当前是否仍在持续推进或已暂停无法从静态单帧确认"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0492",
+    "name": "update_patch_popup_install_required_01.png",
+    "image": "tests/fixtures/login_update/cn/MuMu-20261029-220443-735.png",
+    "sha256": "b9f664ce5909de2474755113f8b8af9d8bec6055f3662bbcc745de3bcc98f4aa",
+    "description_zh": "横屏安卓桌面上方居中弹出“更新补丁”金边半透明弹窗，正文提示“Update requried to proceed, install now?”，底部仅显示单个“INSTALL”按钮。",
+    "visible_facts": [
+      "背景为横屏安卓桌面，顶部显示“Search games & apps”搜索栏，底部有5个应用图标，左下角有纯黑色矩形遮挡",
+      "背景桌面可见“游戏中心”“Play Store”“Settings”图标，半透明弹窗后方隐约可见“Clash Meta”与“第七史诗”图标",
+      "画面中央显示带金色细边框的半透明深色圆角弹窗，顶部白色标题为“更新补丁”，下方有带菱形装饰的金色分隔线",
+      "弹窗正文左侧显示橙褐色英文“Update requried to proceed, install now?”",
+      "弹窗下方居中仅有一个蓝黑发光按钮，白色文字为“INSTALL”，未见取消或关闭按钮"
+    ],
+    "uncertain": [
+      "弹窗标题正后方被遮挡的桌面应用图标与文字无法辨认",
+      "画面左下角纯黑色矩形遮挡区域下的原始内容不可见",
+      "单帧无法确认本次补丁的版本号、体积及点击INSTALL后的具体跳转流程"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0493",
+    "name": "android_app_update_dialog_en_rotated_01.png",
+    "image": "tests/fixtures/login_update/cn/MuMu-20261029-220447-999.png",
+    "sha256": "85de343712397b5acbe5629aceb7b2932125810e8ff640c3fc0e0df2695458a1",
+    "description_zh": "Android 系统应用更新确认弹窗截图（竖屏界面在横屏画幅中顺时针旋转 90 度）。深黑色背景中央弹出深灰色圆角弹窗，显示《第七史诗》应用图标与标题“第七史诗”，英文提示“Do you want to update this app?”，以及“CANCEL”和“UPDATE”两个按钮；画面右侧边缘可见时间“10:04”、网络与充电图标及顶栏文字“第七史诗”。",
+    "visible_facts": [
+      "画面整体为横屏画幅，内部 Android 竖屏界面顺时针旋转 90 度显示",
+      "画面最右侧系统状态栏显示时间“10:04”以及 Wi-Fi、移动信号和充电状态电池图标",
+      "状态栏左侧紧邻深灰色顶栏，显示暗灰色文字“第七史诗”",
+      "主背景为深黑色遮罩，中央为深灰色圆角矩形系统弹窗",
+      "弹窗标题区显示《第七史诗》应用图标及白色文字“第七史诗”",
+      "弹窗正文显示英文“Do you want to update this app?”",
+      "弹窗操作区显示两个白色大写文字按钮“CANCEL”和“UPDATE”"
+    ],
+    "uncertain": [
+      "安装包来源、目标版本号及 APK 具体信息在画面中未显示",
+      "触发该系统更新弹窗的前置操作及点击按钮后的结果无法从单帧确认",
+      "电池图标未显示具体电量百分比数值"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0494",
+    "name": "android_installer_dialog_app_installed_done_open_01.png",
+    "image": "tests/fixtures/login_update/cn/MuMu-20261029-220451-467.png",
+    "sha256": "7552c586a1eab020cae35891fc7e95e6926b7735f4038198c46102b2a73352d9",
+    "description_zh": "Android 桌面（启动器）正中弹出深灰色系统安装完成弹窗，标题显示应用图标与“第七史诗”，正文显示“App installed.”，右下角显示“DONE”和“OPEN”两个按钮；变暗的桌面背景中可见顶部状态栏时间“10:04”、“Search games & apps”搜索栏，以及“游戏中心”“Play Store”“Clash Meta”“Epic Seven”、带绿点标记的“第七史诗”和“Settings”等应用图标。",
+    "visible_facts": [
+      "背景为变暗的 Android 桌面，顶部状态栏左侧显示“10:04”，右侧显示 Wi-Fi、信号与电池图标。",
+      "桌面上方有显示“Search games & apps”的搜索栏，右侧带放大镜图标。",
+      "桌面中部一行应用图标从左到右依次为“游戏中心”、“Play Store”、“Clash Meta”、“Epic Seven”、名称左侧带绿色小圆点的“第七史诗”和“Settings”。",
+      "画面正中弹出深灰色圆角弹窗，左上角显示应用图标及标题“第七史诗”，正文显示“App installed.”，右下角显示“DONE”和“OPEN”两个按钮。",
+      "桌面底部停靠栏显示 5 个无文字标签的图标，画面左下角存在一块纯黑色矩形遮挡区域。"
+    ],
+    "uncertain": [
+      "无法从单帧确认安装包来源、版本号、渠道或具体游戏服务器（仅可见弹窗应用名为“第七史诗”）。",
+      "无法确认设备/模拟器的具体型号及 Android 系统版本。",
+      "无法确认左下角纯黑色矩形遮挡区域原本显示的内容。",
+      "底部停靠栏右侧文件夹内的小图标尺寸较小，无法完全辨认所有图标对应应用名称。"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0495",
+    "name": "login_patch_update_scanning_download_targets_01.png",
+    "image": "tests/fixtures/login_update/cn/MuMu-20261029-221739-381.png",
+    "sha256": "d0c26d87e7b53d85786f2e76e306d0df6aaaff0522754962f3cc4a91306e2f10",
+    "description_zh": "游戏启动/标题界面覆盖“更新补丁”半透明提示层，显示正在收集更新下载信息（Collecting update download information...）、扫描下载目标进度为20%（Scanning for download targets (20%)）及“补丁大小 : 8.4 GB”，无操作按钮，左下角有黑色矩形遮挡。",
+    "visible_facts": [
+      "背景为《第七史诗》启动/标题界面，可见“第七史诗”标志、左上角“16+ CADPA 适龄提示”图标、顶部健康游戏忠告与审批/出版/APP备案文字、底部“© Smilegate. All Rights Reserved. and Tianjin Qunyi Technology Co.,Ltd.”版权信息及右下角圆形列表图标",
+      "画面中部覆盖全宽深色半透明提示层，顶部居中显示标题“更新补丁”及细分割线",
+      "提示层中部显示英文主状态“Collecting update download information...”",
+      "主状态下方显示“Scanning for download targets (20%)”和“补丁大小 : 8.4 GB”",
+      "提示层上未显示任何确认、取消或交互按钮",
+      "画面左下角存在一块纯黑色矩形遮挡块"
+    ],
+    "uncertain": [
+      "左下角纯黑色矩形遮挡区域下方的内容不可见（无法确认原本显示的版本号或其他信息）",
+      "单帧画面无法确认当前账号/服务器信息，也无法确认扫描是否继续推进或后续是否自动开始下载"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0496",
+    "name": "startup_healthy_game_advice_displayed_01.png",
+    "image": "tests/fixtures/login_update/cn/MuMu-20261029-221833-219.png",
+    "sha256": "08bc649e5f796b2153fb0e4106618704da97daf86b663c97ad88fed6e4bcb92a",
+    "description_zh": "游戏启动阶段的健康游戏忠告全屏提示页，纯白背景居中展示黑色加粗标题“健康游戏忠告”及四行简体中文忠告正文，左下角存在一块实心黑色矩形区域，画面中无按钮、进度条或游戏标识。",
+    "visible_facts": [
+      "画面主体为纯白背景",
+      "画面中上部居中显示黑色加粗标题“健康游戏忠告”",
+      "标题下方居中显示四行黑色简体中文正文：“抵制不良游戏，拒绝盗版游戏。”“注意自我保护，谨防受骗上当。”“适度游戏益脑，沉迷游戏伤身。”“合理安排时间，享受健康生活。”",
+      "画面左下角边缘存在一块实心黑色矩形区域",
+      "画面中未见按钮、加载进度条、游戏Logo或版本号信息"
+    ],
+    "uncertain": [
+      "左下角实心黑色矩形区域的来源（遮挡、打码或渲染异常）无法从单帧画面确认",
+      "页面未显示游戏标识、版本号或进度提示，无法仅从单帧确认停留时长或是否可交互跳过"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0497",
+    "name": "startup_patch_update_scanning_download_targets_01.png",
+    "image": "tests/fixtures/login_update/cn/MuMu-20261029-221842-942.png",
+    "sha256": "507cbed80f68a3d72e7662fc6d62fcf7d19d2a84ee161609f2afb3b96d8b3d23",
+    "description_zh": "《第七史诗》启动标题界面中覆盖横向半透明“更新补丁”状态弹层，当前处于收集更新下载信息与扫描下载目标进度阶段，显示“Collecting update download information...”、“Scanning for download targets (20%)”及“补丁大小 : 8.3 GB”，弹层内无操作按钮，画面左下角存在纯黑色矩形遮挡。",
+    "visible_facts": [
+      "背景为《第七史诗》启动/标题界面，顶部显示中文健康游戏忠告、著作权人 Super Creative Inc.、版号及 APP 备案号信息，左上角可见“16+ 适龄提示”图标",
+      "画面中部覆盖全宽横向半透明深色弹层，标题为“更新补丁”，下方有一条细横线分隔",
+      "弹层内显示白色文本“Collecting update download information...”、“Scanning for download targets (20%)”以及“补丁大小 : 8.3 GB”",
+      "弹层内未见任何确认、取消或重试按钮",
+      "画面底部居中显示“© Smilegate. All Rights Reserved. and Tianjin Qunyi Technology Co.,Ltd.”，右下角可见一个圆形列表图标，左下角有一块纯黑色矩形遮挡区域"
+    ],
+    "uncertain": [
+      "画面左下角纯黑色矩形遮挡区域原本显示的内容无法辨认",
+      "右下角圆形列表图标的具体功能名称及可交互状态在单帧中无法确认",
+      "被半透明弹层遮盖的背景画面细节无法完全辨认",
+      "单帧画面无法判断后续是否会进入实际下载或弹出确认按钮"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0498",
+    "name": "patch_update_title_screen_download_confirm_dialog_01.png",
+    "image": "tests/fixtures/login_update/cn/MuMu-20261029-222010-024.png",
+    "sha256": "ce82c1ddcaeb5d71735ec1d66c1999bdba070f2cc2f3ff22d0e0c31e8b9fff50",
+    "description_zh": "《第七史诗》启动标题画面上弹出“更新补丁”确认弹窗，提示“检测到新的补丁，要进行下载吗？”，显示补丁大小为 837.9 MB（建议使用WIFI下载）及后台下载与完成后推送通知说明，底部提供“取消”和“进行”两个按钮。",
+    "visible_facts": [
+      "背景为《第七史诗》国服启动标题画面，顶部可见健康游戏忠告、出版物号与APP备案号，左上角为“16+ 适龄提示”标识，底部有版权文字，右下角可见圆形列表图标按钮",
+      "画面中央弹出全宽半透明深色弹窗，标题为“更新补丁”",
+      "弹窗提示文本为“检测到新的补丁，要进行下载吗？”",
+      "弹窗显示“补丁大小：837.9 MB”与“(建议使用WIFI下载)”",
+      "弹窗显示“可在后台进行下载。下载完成后将推送通知。”",
+      "弹窗底部并排显示深绿色“取消”和“进行”两个按钮",
+      "画面左下角有一块纯黑色矩形遮挡区域"
+    ],
+    "uncertain": [
+      "画面左下角被纯黑色矩形遮挡区域的原始内容不可见",
+      "当前网络类型、账号登录状态及具体服务器未在单帧中显示"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0499",
+    "name": "startup_title_downloading_resources_0pct_01.png",
+    "image": "tests/fixtures/login_update/cn/MuMu-20261029-222013-948.png",
+    "sha256": "a435db0b4f33b48a8447fff70432a7262cf2417a3027098dbccb7d02e52c09cb",
+    "description_zh": "《第七史诗》简体中文版启动标题页面，当前处于资源下载状态，进度条上方显示“Downloading Resources”、“0MB / 838MB”及“0%”，进度条为空，左上角可见“16+ CADPA 适龄提示”，顶部为健康游戏忠告与版号备案信息，左下角存在黑色矩形遮挡。",
+    "visible_facts": [
+      "画面中央显示“第七7史诗”游戏标志，背景为全屏角色立绘插画",
+      "左上角显示“16+ CADPA 适龄提示”标识",
+      "顶部居中显示健康游戏忠告及著作权人、著作权登记号、审批文号、出版物号（ISBN 978-7-498-09874-0）、出版单位与 APP 备案号文字",
+      "画面下方居中显示“Downloading Resources”提示文字",
+      "进度条上方左侧显示“0MB / 838MB”，右侧显示“0%”，下方横向进度条未见填充进度",
+      "右下角有一个圆形半透明深色按钮，内含列表样式图标",
+      "底部居中显示版权文字“© Smilegate. All Rights Reserved. and Tianjin Qunyi Technology Co.,Ltd.”",
+      "左下角被一块纯黑色矩形区域遮挡"
+    ],
+    "uncertain": [
+      "左下角存在纯黑色矩形遮挡，无法确认其下方原本显示的版本号、区服或其他文字信息",
+      "无法仅凭单帧确认资源下载是否正在正常推进或处于停滞状态",
+      "右下角圆形列表图标按钮的具体菜单内容与功能在当前画面中不可见",
+      "无法仅凭单帧确认当前账号登录状态或所连服务器信息"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0500",
+    "name": "startup_title_downloading_resources_01.png",
+    "image": "tests/fixtures/login_update/cn/MuMu-20261029-222031-002.png",
+    "sha256": "b65b6c9e4804156ab6388f4fd27a5e90a2458d2edfe06c9bb94a0175fc4cd290",
+    "description_zh": "《第七史诗》国服启动标题页正在下载资源的画面：中央显示游戏标志与角色立绘，底部显示“Downloading Resources”提示、横向下载进度条、进度“6%”及“55MB / 838MB 4MB/s”；左下角有黑色矩形遮挡，右下角可见列表图标按钮。",
+    "visible_facts": [
+      "画面中央显示“第七史诗”（含数字“7”）游戏标志，背景为多名兔女郎造型角色与大厅场景立绘",
+      "左上角显示“16+ CADPA 适龄提示”标识",
+      "顶部居中显示健康游戏忠告及著作权人、审批文号、出版物号、APP备案号等出版信息",
+      "底部居中显示“Downloading Resources”文本及横向进度条，进度条左侧有一小段蓝色填充",
+      "进度条左侧显示“55MB / 838MB 4MB/s”，右侧显示“6%”",
+      "画面最底部显示“© Smilegate. All Rights Reserved. and Tianjin Qunyi Technology Co.,Ltd.”版权信息",
+      "右下角可见一个带列表图标的圆形半透明按钮",
+      "左下角存在一块纯黑色矩形遮挡"
+    ],
+    "uncertain": [
+      "左下角黑色矩形遮挡区域下方的原始内容（如版本号或账号信息）不可见",
+      "右下角圆形列表图标按钮的具体交互功能仅凭单帧无法确认",
+      "资源下载完成后的后续跳转页面仅凭单帧无法确认"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed",
+    "review_note": "图中下载进度为6%，与草稿描述一致，和前一张的0%属于同一资源下载页面，文件名无需标明具体进度。"
+  },
+  {
+    "id": "fixture_0501",
+    "name": "login_title_screen_tap_to_start_asia_01.png",
+    "image": "tests/fixtures/login_update/global_cn/login-start-default-20261105.png",
+    "sha256": "309a8aa837bed93f4f4105918183f6ded8c014a5b843e1b190538773fac3a669",
+    "description_zh": "《第七史诗》启动/登录标题界面，中央显示“第七7史诗”标志，中下方显示“轻触画面开始”提示，右上角有“修复资源”按钮，右下角可见标注“亚洲”的切换图标按钮与钥匙样式图标按钮，底部中央为“© Smilegate. All Rights Reserved.”版权信息，左下角有黑色矩形遮挡区域，画面无弹窗或进度条。",
+    "visible_facts": [
+      "画面中央显示简体中文游戏标志“第七7史诗”，背景为蓝天白云、发光水晶树与湖泊场景",
+      "画面中下方显示文字“轻触画面开始”",
+      "画面右上角显示深色半透明圆角按钮，文字为“修复资源”",
+      "画面右下角显示两个半透明圆形图标按钮：左侧为双向循环箭头图标，下方文字为“亚洲”；右侧为带圆环箭头的钥匙样式图标，下方无文字",
+      "画面底部中央显示白色文字“© Smilegate. All Rights Reserved.”",
+      "画面左下角有一块纯黑色矩形遮挡区域",
+      "画面中未见弹窗、公告、更新进度条或错误提示"
+    ],
+    "uncertain": [
+      "左下角黑色矩形遮挡区域覆盖的原始内容不可见，无法确认是否为版本号或账号信息",
+      "右下角右侧钥匙样式圆形图标按钮未显示文字标签，具体对应功能名称无法仅凭单帧确认",
+      "当前账号登录状态、登录渠道及轻触画面后的实际跳转结果无法从单帧画面确认"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed",
+    "review_note": "画面显示“轻触画面开始”和“亚洲”，湖畔白树与蓝色水晶仅是背景差异，无需写入文件名。"
+  },
+  {
+    "id": "fixture_0502",
+    "name": "login_title_screen_tap_to_start_01.png",
+    "image": "tests/fixtures/login_update/global_cn/login-start-event-20261105.png",
+    "sha256": "1f8b1388ca9f572feaa4d73b35b604b79ce78b668e9cca7f637680a7d1fbf976",
+    "description_zh": "简体中文版《第七史诗》登录标题界面，画面中央显示“第七史诗”标志及“轻触画面开始”提示，右上角可见“修复资源”按钮，右下角显示标注“亚洲”的圆形图标按钮和右侧钥匙样式图标按钮，底部居中显示版权文字，左下角存在黑色矩形遮挡，无弹窗或加载进度条。",
+    "visible_facts": [
+      "画面中央显示简体中文游戏标题标志“第七史诗”（带数字“7”造型）",
+      "标题下方居中显示白色文字提示“轻触画面开始”",
+      "右上角显示半透明深色圆角按钮，文字为“修复资源”",
+      "右下角显示两个半透明圆形图标按钮：左侧为双向循环箭头图标，下方文字为“亚洲”；右侧为带钥匙样式的图标，无文字标签",
+      "画面底部居中显示版权文字“© Smilegate. All Rights Reserved.”",
+      "画面左下角有一块纯黑色矩形遮挡区域",
+      "背景为五名兔耳造型角色与华丽大厅吊灯的主视觉插画，画面上无弹窗、登录表单或资源下载进度条"
+    ],
+    "uncertain": [
+      "左下角纯黑色矩形遮挡区域内的原始文字或信息（如版本号、账号标识等）不可见",
+      "右下角最右侧无文字标签的钥匙样式圆形图标按钮的具体功能名称无法仅从单帧确认",
+      "当前账号登录状态以及轻触画面后是否直接进入游戏大厅或触发更新无法仅从单帧确认"
+    ],
+    "confidence": "high",
+    "review_status": "needs_revision",
+    "review_note": "原稿“五名兔耳造型角色”多算了一名，画中仅四名角色可见兔耳，左下小角色戴绿色蝴蝶结，文件名无需补入地区或背景。"
+  },
+  {
+    "id": "fixture_0503",
+    "name": "login_app_update_notice_store_redirect_retry_01.png",
+    "image": "tests/fixtures/login_update/global_cn/MuMu-20261029-194637-390.png",
+    "sha256": "fa461d2649681d6f055047636add8f5d02e3f2e138610aa82c1079ef7d629e4a",
+    "description_zh": "《第七史诗》启动标题画面上弹出全宽深色半透明“应用程序更新通知”提示层，正文提示“有新的应用程序更新，点击跳转至商店。”，下方显示“点击重试”及向下箭头图标；底部中央可见“© Smilegate. All Rights Reserved.”，左下角存在黑色遮挡且右侧残留“P:0 HK”。",
+    "visible_facts": [
+      "背景为《第七史诗》标题界面风景画面，半透明遮罩后隐约可见“第七史诗”与“7”标志",
+      "画面中部为全宽深色半透明提示层，顶部白色标题显示“应用程序更新通知”",
+      "提示层正文居中显示两行文字：“有新的应用程序更新，”“点击跳转至商店。”",
+      "提示层上下各有带菱形端点的细分隔线，下方分隔线之下显示“点击重试”及向下箭头图标",
+      "画面底部中央显示“© Smilegate. All Rights Reserved.”",
+      "画面左下角被黑色矩形遮挡，其右侧可见残留字样“P:0 HK”"
+    ],
+    "uncertain": [
+      "左下角被黑色矩形遮挡区域内的完整版本号与服务器/构建信息不可见",
+      "当前客户端版本、目标更新版本及对应应用商店渠道无法从单帧画面确认",
+      "点击提示层或“点击重试”后的实际跳转或重试行为无法从静态单帧验证"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed",
+    "source_aliases": [
+      "test/screenshots/login_update_20261029/update_194637_390.png"
+    ]
+  },
+  {
+    "id": "fixture_0504",
+    "name": "google_play_app_detail_pending_cancel_01.png",
+    "image": "tests/fixtures/login_update/global_cn/MuMu-20261029-194638-366.png",
+    "sha256": "d2f1d80719b0bff5d4a453c7d7360230b304d4b315fdd7c408dc98587db6fe26",
+    "description_zh": "Google Play 横屏深色模式下的 Epic Seven（Smilegate, Inc.）应用详情页，当前显示为 Pending... 等待状态：应用图标外圈带有蓝白分段进度环，图标右侧显示“Pending...”和绿色盾牌标识“Verified by Play Protect”，操作区左侧可见被截断的浅蓝色按钮“Up...”，右侧为灰色描边按钮“Cancel”；页面右侧栏显示“App support”（Website、Email：Help_epic7@smilegate.com、Privacy policy）与“About the developer”（Smilegate, Inc.）。",
+    "visible_facts": [
+      "顶部状态栏左侧显示时间 7:46，右侧显示 Wi-Fi、信号与电量图标",
+      "顶部应用栏显示返回箭头、“Google Play”标题及右侧三点菜单图标",
+      "左侧主内容区显示开发商“Smilegate, Inc.”与应用名称“Epic Seven”",
+      "圆形应用图标外围带有蓝白分段进度环，右侧显示“Pending...”及带绿色盾牌图标的“Verified by Play Protect”",
+      "背景变暗区域隐约可见“10M+”“Downloads”“16+”“Rated for 16+”以及被遮挡的评分与评论数信息",
+      "操作按钮行左侧有一个较窄的浅蓝色胶囊按钮显示“Up...”，右侧有一个较宽的深色描边胶囊按钮显示“Cancel”",
+      "按钮下方显示“Contains ads • In-app purchases”以及“Get items in this app or game with Play Points”",
+      "右侧栏显示“App support”（含 Website、Email 及地址 Help_epic7@smilegate.com、Privacy policy）与“About the developer”（含 Smilegate, Inc.）",
+      "底部导航栏显示 Games、Apps、Search、Books、You、Kids 六个标签，左下角边缘有一小块黑色遮挡区域"
+    ],
+    "uncertain": [
+      "左侧浅蓝色按钮文字被截断为“Up...”，无法仅凭单帧确认其完整文案，也无法确认本次等待操作是更新还是其他操作",
+      "“Pending...”与“Verified by Play Protect”文案叠压在下方变暗的评分数字与评论数上，具体评分数值及完整评论数被部分遮挡无法完全辨认",
+      "单帧画面无法判断等待状态后续是否进入下载、安装或取消流程"
+    ],
+    "confidence": "high",
+    "review_status": "needs_revision",
+    "review_note": "原稿称“具体评分数值及完整评论数被部分遮挡无法完全辨认”，但叠字下仍可读出评分4.6和“40K reviews（约4万条评论）”，精确条数未显示。"
+  },
+  {
+    "id": "fixture_0505",
+    "name": "google_play_app_detail_cancelling_01.png",
+    "image": "tests/fixtures/login_update/global_cn/MuMu-20261029-194640-422.png",
+    "sha256": "b0bcfda3d859bed1e0e4e19067ff4e99dd27b1b32fd633c2ae89d6a8b23ec30a",
+    "description_zh": "横屏深色主题的 Google Play 应用详情页（目标应用为 Smilegate, Inc. 的 Epic Seven），应用图标旁显示“Cancelling...”及“Verified by Play Protect”，下方并排显示浅蓝色“Uninstall”按钮与灰字深色描边“Cancel”按钮，右侧展示“App support”与“About the developer”信息，底部为导航栏。",
+    "visible_facts": [
+      "顶栏显示返回箭头、Google Play 标题与右上角三点菜单图标，系统状态栏时间为 7:46",
+      "左侧显示开发者 Smilegate, Inc. 与应用名 Epic Seven",
+      "应用小图标右侧显示状态文本 Cancelling... 以及绿色盾牌图标和 Verified by Play Protect",
+      "状态文本下方并排显示浅蓝色填充按钮 Uninstall 与深色描边灰字按钮 Cancel",
+      "按钮下方显示 Contains ads • In-app purchases 与 Get items in this app or game with Play Points",
+      "右侧显示 App support（含 Website、Email Help_epic7@smilegate.com、Privacy policy）和 About the developer（Smilegate, Inc.）",
+      "底部导航栏显示 Games、Apps、Search、Books、You、Kids，左下角有一小块黑色矩形局部遮挡 Games 底部边缘"
+    ],
+    "uncertain": [
+      "无法仅从单帧确认正在取消的操作是更新还是其他下载任务，也无法确认触发原因",
+      "界面未显示 Epic Seven 的当前版本号或目标版本号",
+      "左下角黑色矩形遮挡处下方内容不可见"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0506",
+    "name": "google_play_app_detail_update_button_01.png",
+    "image": "tests/fixtures/login_update/global_cn/MuMu-20261029-194642-189.png",
+    "sha256": "ab5562c5f0bc645a224fcc95afaae5a10ba55e294fc433089517b62d5e0f187c",
+    "description_zh": "横屏深色主题的 Google Play 应用详情页，目标应用为 Smilegate, Inc. 的 Epic Seven。左侧展示应用图标、4.6 评分（40K reviews）、10M+ 下载量、16+ 分级，主操作区并排显示蓝底“Update”按钮与深色描边“Uninstall”按钮，下方有“Contains ads • In-app purchases”及 Play Points 提示；右侧展示“App support”（Website、Email: Help_epic7@smilegate.com、Privacy policy）和“About the developer”（Smilegate, Inc.）；顶部为返回箭头、Google Play 标题与更多菜单图标，底部为 Games、Apps、Search、Books、You、Kids 导航栏。",
+    "visible_facts": [
+      "顶部状态栏显示时间 7:46、Wi-Fi、信号与电池图标",
+      "顶部导航栏显示返回箭头、“Google Play”标题和右侧三点菜单图标",
+      "左侧显示开发商“Smilegate, Inc.”、应用名“Epic Seven”及应用图标",
+      "应用信息行显示“4.6 ★ / 40K reviews”、“10M+ / Downloads”、“16+ / Rated for 16+”",
+      "主操作区并排显示浅蓝色实心“Update”按钮和深色描边“Uninstall”按钮",
+      "按钮下方显示“Contains ads • In-app purchases”及“Get items in this app or game with Play Points”",
+      "右侧显示“App support”区块（Website、Email: Help_epic7@smilegate.com、Privacy policy）及“About the developer”（Smilegate, Inc.）",
+      "底部导航栏包含 Games、Apps、Search、Books、You、Kids 六个入口"
+    ],
+    "uncertain": [
+      "未显示当前已安装版本号、待更新版本号及更新包大小",
+      "左下角 Games 导航项下方边缘存在一小块黑色矩形遮挡区域，被遮挡内容不可见",
+      "仅凭单帧静态画面无法判断界面是否刚打开或此前是否进行过滚动/点击操作"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0507",
+    "name": "google_play_epic_seven_detail_pending_cancel_01.png",
+    "image": "tests/fixtures/login_update/global_cn/MuMu-20261029-194645-647.png",
+    "sha256": "1c69ca20be310cb32a9ba79bd99a798556e54a86db7eb4932cb217e9b8bef1af",
+    "description_zh": "Google Play 横屏暗色模式下的《Epic Seven》应用详情页，应用图标外圈带加载环，状态显示为“Pending...”且主操作区显示单个“Cancel”按钮，右侧展示“App support”与“About the developer”信息，底部为商店导航栏。",
+    "visible_facts": [
+      "横屏暗色界面，顶部状态栏显示时间 7:46 及网络、电量图标，导航栏左侧有返回箭头与“Google Play”标题，右侧有三点菜单图标。",
+      "左侧显示开发者“Smilegate, Inc.”与应用名“Epic Seven”。",
+      "应用图标外围有蓝色环形加载指示，右侧显示“Pending...”与绿色盾牌图标及“Verified by Play Protect”。",
+      "主操作区显示单个描边圆角按钮“Cancel”，按钮下方可见“Contains ads • In-app purchases”及带图标的“Get items in this app or game with Play Points”。",
+      "右侧显示“App support”栏（含“Website”、“Email”及“Help_epic7@smilegate.com”、“Privacy policy”）以及“About the developer”栏（含“Smilegate, Inc.”）。",
+      "底部导航栏依次显示“Games”、“Apps”、“Search”、“Books”、“You”、“Kids”。"
+    ],
+    "uncertain": [
+      "无法仅凭单帧判断当前“Pending...”状态对应的是首次安装还是版本更新。",
+      "无法确认当前等待原因、具体下载进度或版本号/安装包大小等未显示信息。",
+      "左下角存在一小块黑色矩形遮挡区域，覆盖了“Games”图标下方边缘，无法确认其下原始画面。"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0508",
+    "name": "google_play_app_detail_downloading_01.png",
+    "image": "tests/fixtures/login_update/global_cn/MuMu-20261029-194651-922.png",
+    "sha256": "e95e6113aedb55f236baa0480c2e3504e5f83d1be8f9bb8920af0590379e84d9",
+    "description_zh": "Google Play 商店横屏深色模式下的《Epic Seven》应用详情页，当前处于下载中状态：应用图标外有圆形进度环，显示“13% of 65.08 MB”与“Verified by Play Protect”，主操作按钮显示为“Cancel”，右侧展示“App support”及开发者“Smilegate, Inc.”信息。",
+    "visible_facts": [
+      "顶部系统状态栏显示时间“7:46”及下载箭头图标，应用顶栏显示返回箭头、“Google Play”标题和右侧三点菜单。",
+      "画面为横屏深色界面，左侧显示蓝字“Smilegate, Inc.”及大字标题“Epic Seven”。",
+      "应用图标外环绕圆形进度环，右侧显示“13% of 65.08 MB”以及带绿色盾牌图标的“Verified by Play Protect”。",
+      "进度信息下方显示单个宽边框按钮“Cancel”，按钮下方为“Contains ads • In-app purchases”和“Get items in this app or game with Play Points”。",
+      "右侧栏目显示“App support”（含 Website、Email: Help_epic7@smilegate.com、Privacy policy）和“About the developer”（Smilegate, Inc.）。",
+      "底部导航栏依次显示 Games、Apps、Search、Books、You、Kids。"
+    ],
+    "uncertain": [
+      "无法仅凭单帧确认本次 65.08 MB 的下载属于首次安装还是应用更新。",
+      "页面未显示本次下载对应的具体应用版本号。",
+      "左下角边缘存在一小块黑色矩形遮挡区域，且页面未滚动展开的其余详情内容不可见。"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0509",
+    "name": "google_play_app_detail_play_uninstall_01.png",
+    "image": "tests/fixtures/login_update/global_cn/MuMu-20261029-194703-928.png",
+    "sha256": "84777525fefa09ddeaee14b60dde26944265c1a4be41cd744849e5f83820b036",
+    "description_zh": "横屏深色主题的 Google Play 应用详情页，当前展示 Smilegate, Inc. 发布的 Epic Seven 应用信息；左侧可见应用图标、4.6 评分（40K reviews）、10M+ 下载量、16+ 分级，以及并排的 Play 和 Uninstall 按钮；右侧可见 App support（Website、Email: Help_epic7@smilegate.com、Privacy policy）与 About the developer（Smilegate, Inc.）；底部为 Games、Apps、Search、Books、You、Kids 导航栏（左下角有小块黑色遮挡）。",
+    "visible_facts": [
+      "顶部状态栏显示时间 7:47 及右侧 Wi-Fi、信号、电量图标",
+      "顶部应用栏显示返回箭头、Google Play 标题和右侧三点菜单图标",
+      "深色主题横屏布局，左侧显示开发商 Smilegate, Inc.、应用标题 Epic Seven 及应用图标",
+      "应用信息行显示 4.6 星（40K reviews）、10M+ Downloads、16+ Rated for 16+",
+      "操作区并排显示浅蓝色填充按钮 Play 和深色描边按钮 Uninstall",
+      "按钮下方显示 Contains ads • In-app purchases 及 Get items in this app or game with Play Points",
+      "右侧栏显示 App support（Website、Email: Help_epic7@smilegate.com、Privacy policy）及 About the developer（Smilegate, Inc.）",
+      "底部导航栏显示 Games、Apps、Search、Books、You、Kids，其中左下角有一小块黑色遮挡覆盖 Games 图标底边"
+    ],
+    "uncertain": [
+      "无法从单帧确认已安装 Epic Seven 的具体版本号及是否存在待检测更新",
+      "页面下方及右侧未展开或需滚动查看的详情内容（如截图、版本更新说明等）不可见",
+      "左下角覆盖在 Games 图标下缘的小块纯黑矩形遮挡原因不可确认"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0510",
+    "name": "startup_title_screen_logo_only_01.png",
+    "image": "tests/fixtures/login_update/global_cn/MuMu-20261029-194709-969.png",
+    "sha256": "f116fdde7bba054fd17c6f7daa88cb8352f94436fa5b72bfe90ddf66e84f2ca7",
+    "description_zh": "游戏启动标题界面截图，中央显示简体中文标题标志“第七7史诗”，背景为华丽大厅中的五名兔子主题装扮角色插画，底部中央有“© Smilegate. All Rights Reserved.”版权文字，左下角有黑色矩形遮挡；画面中无点击提示、进度条、按钮或弹窗。",
+    "visible_facts": [
+      "画面中央显示简体中文游戏标题标志“第七7史诗”",
+      "全屏背景为华丽宫殿大厅与大型吊灯，前景展示五名兔子主题装扮角色立绘（含左下角一名绿发配绿色蝴蝶结的小体型角色及四名兔耳角色）",
+      "画面底部中央显示白色文字“© Smilegate. All Rights Reserved.”",
+      "画面左下角存在纯黑色矩形遮挡块",
+      "画面中未见登录按钮、点击开始提示、加载进度条、服务器选择栏或任何弹窗界面"
+    ],
+    "uncertain": [
+      "左下角纯黑色矩形遮挡区域下的原始内容不可见，无法确认是否为版本号、服务器或账号相关信息",
+      "仅凭单帧无法判断当前处于启动加载中、过场过渡还是等待交互状态",
+      "无法从当前画面确认具体服务器区服及账号登录状态"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0511",
+    "name": "startup_patch_update_checking_info_01.png",
+    "image": "tests/fixtures/login_update/global_cn/MuMu-20261029-194712-614.png",
+    "sha256": "c4c4f94d7c3942146d269ea79515ce8a74f75573fe39e79817471f5f144eafc6",
+    "description_zh": "《第七史诗》启动标题画面上叠加了“更新补丁”全宽深色半透明提示面板，显示“正在收集更新下载信息……”、“正在检查更新信息 (1%)”以及“补丁大小：0.0 MB”，无交互按钮，左下角有黑色矩形遮挡。",
+    "visible_facts": [
+      "背景为《第七史诗》标题画面，半透明遮罩后隐约可见“第七史诗”标志及角色立绘，底部中央有“© Smilegate. All Rights Reserved.”字样",
+      "画面中部为全宽深色半透明遮罩面板，顶部标题为“更新补丁”，下方有带菱形端点的细分隔线",
+      "面板中部显示状态文字“正在收集更新下载信息……”",
+      "面板中下方显示“正在检查更新信息 (1%)”及“补丁大小：0.0 MB”",
+      "面板内未见确认、取消或重试等按钮",
+      "画面左下角存在一块纯黑色矩形遮挡区域"
+    ],
+    "uncertain": [
+      "左下角纯黑色矩形遮挡区域下的原始内容不可见",
+      "单帧画面无法判断后续实际补丁大小、更新进度变化或是否会出现下载确认提示"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed",
+    "source_aliases": [
+      "test/screenshots/login_update_20261029/update_194712_614.png"
+    ]
+  },
+  {
+    "id": "fixture_0512",
+    "name": "startup_patch_update_scanning_files_01.png",
+    "image": "tests/fixtures/login_update/global_cn/MuMu-20261029-194725-016.png",
+    "sha256": "60e2de870865695793e6e853ebd02b43f65bbd70509484c182d07871566c96eb",
+    "description_zh": "《第七史诗》启动标题界面上弹出“更新补丁”横向半透明遮罩，正处于收集更新下载信息与扫描待下载文件状态，显示“正在收集更新下载信息……”、“正在扫描待下载文件 (20%)”及“补丁大小 : 8.3 GB”，当前画面无交互按钮，左下角存在纯黑色矩形遮挡。",
+    "visible_facts": [
+      "背景为《第七史诗》标题界面插画，半透明遮罩后方中央可见“第七史诗”中文字样",
+      "画面底部中央显示“© Smilegate. All Rights Reserved.”",
+      "画面中央覆盖全宽半透明深色遮罩，顶部标题为“更新补丁”，下方有一条两端带菱形装饰的细分隔线",
+      "遮罩中部显示主提示语“正在收集更新下载信息……”",
+      "遮罩中下部两行文字分别显示“正在扫描待下载文件 (20%)”和“补丁大小 : 8.3 GB”",
+      "当前帧未显示任何可点击按钮（如确认、取消、重试）或进度条控件",
+      "画面左下角有一块纯黑色矩形遮挡区域"
+    ],
+    "uncertain": [
+      "左下角纯黑色矩形遮挡区域下的具体文字内容（如客户端版本号或其他状态信息）不可见",
+      "客户端所属区服、账号登录状态及扫描完成后的后续界面流转无法从单帧确认"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0513",
+    "name": "login_patch_update_popup_download_confirm_01.png",
+    "image": "tests/fixtures/login_update/global_cn/MuMu-20261029-194905-434.png",
+    "sha256": "19474e1011f30a75b62b6bba6e6a8755d6164cf1725355f47749639d81b22a3a",
+    "description_zh": "《第七史诗》启动/标题界面上方弹出“更新补丁”确认弹窗，提示检测到新的补丁并询问是否进行下载，显示补丁大小为513.6 MB（建议使用WIFI下载）及后台下载与完成推送提示，底部并排提供“取消”与“进行”两个绿色按钮；画面左下角有黑色矩形遮挡。",
+    "visible_facts": [
+      "背景为《第七史诗》启动/标题界面，半透明遮罩后可见“第七史诗”标志与角色插画，底部中央显示“© Smilegate. All Rights Reserved.”",
+      "画面中央显示横向全宽半透明深色弹窗，标题为“更新补丁”，下方有细分隔线",
+      "弹窗正文显示“检测到新的补丁，要进行下载吗？”",
+      "弹窗中部显示“补丁大小：513.6 MB”及“(建议使用WIFI下载)”",
+      "弹窗中下部显示“可在后台进行下载。下载完成后将推送通知。”",
+      "弹窗底部并排显示两个绿色圆角按钮，左侧为“取消”，右侧为“进行”",
+      "画面左下角存在黑色矩形遮挡区域"
+    ],
+    "uncertain": [
+      "画面左下角被黑色矩形遮挡的具体内容（如版本号或标识信息）不可见",
+      "当前服务器、账号登录状态及网络连接类型无法从单帧画面确认"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed",
+    "source_aliases": [
+      "test/screenshots/login_update_20261029/update_194905_434.png"
+    ]
+  },
+  {
+    "id": "fixture_0514",
+    "name": "launch_title_downloading_resources_01.png",
+    "image": "tests/fixtures/login_update/global_cn/MuMu-20261029-194911-593.png",
+    "sha256": "45be8a7edba4385dcd9b64f6211bc18f86a5e1f153c826dc0ef54aedda629482",
+    "description_zh": "游戏启动标题页处于“正在下载资源”状态，进度条显示 0MB/514MB（0%），左下角有黑色矩形遮挡。",
+    "visible_facts": [
+      "全屏为《第七史诗》简体中文启动/标题画面，中央显示“第七7史诗”标志",
+      "背景为大厅场景及多名兔女郎装扮角色插画",
+      "画面底部居中进度条上方显示“正在下载资源”",
+      "进度条左侧上方显示“0MB/514MB”，右侧上方显示“0%”，进度条未见明显填充",
+      "进度条下方居中显示“© Smilegate. All Rights Reserved.”",
+      "画面左下角存在纯黑色矩形遮挡区域"
+    ],
+    "uncertain": [
+      "左下角被纯黑色矩形遮挡区域下的原始内容不可见",
+      "单帧画面无法确认当前下载是否正常推进或网络状态",
+      "画面未显示具体服务器、客户端版本号及账号登录状态"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed",
+    "review_note": "画面显示“正在下载资源”，草稿已准确记录进度为0%，现有文件名足以辨别资源下载页。",
+    "source_aliases": [
+      "test/screenshots/login_update_20261029/update_194911_593.png"
+    ]
+  },
+  {
+    "id": "fixture_0515",
+    "name": "startup_title_screen_downloading_resources_01.png",
+    "image": "tests/fixtures/login_update/global_cn/MuMu-20261029-194922-656.png",
+    "sha256": "a6eb06f3392bd69516998fb53000aae7df0a4b971a385784f0e64908792ad2d3",
+    "description_zh": "第七史诗简体中文版启动标题界面，画面中央显示“第七史诗”主标题Logo，底部处于资源下载状态，显示“正在下载资源”及进度条，可见进度为 28MB / 514MB、8MB/s、5%，底部居中显示“© Smilegate. All Rights Reserved.”，左下角有一处纯黑色矩形遮挡。",
+    "visible_facts": [
+      "画面中央显示简体中文游戏标题“第七史诗”与中央“7”字标识",
+      "背景为大厅与五名兔女郎主题装扮角色的整屏插画",
+      "底部进度条上方居中显示“正在下载资源”",
+      "底部进度条左上方显示“28MB / 514MB 8MB/s”，进度条左侧有小段蓝色进度填充",
+      "底部进度条右上方显示“5%”",
+      "画面最底部居中显示“© Smilegate. All Rights Reserved.”",
+      "画面左下角存在一块纯黑色矩形遮挡区域"
+    ],
+    "uncertain": [
+      "左下角纯黑色矩形遮挡区域下方的内容不可见，无法确认具体文字或版本信息",
+      "单帧画面无法确认所属服务器大区、登录状态或下载是否会成功完成"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed",
+    "review_note": "画面仍显示“正在下载资源”，草稿已准确记录5%进度和蓝色填充，下载进度的变化无需另写入文件名。"
+  },
+  {
+    "id": "fixture_0725",
+    "name": "startup_title_network_error_10001_01.png",
+    "image": "tests/fixtures/login_update/global_cn/login-network-error-10001-20261129.png",
+    "sha256": "e5d4898b514b134c82bca4597af3d436efd7e6695aa78bc22d88301d73fec24e",
+    "description_zh": "游戏标题画面被压暗，中央灰色弹窗显示网络错误，提示检查连接后再试。",
+    "visible_facts": [
+      "弹窗原文为“[10001] A network error has occurred. Check your connection and try again.”（发生网络错误，请检查连接后重试）。",
+      "弹窗右下角有青色“Confirm”（确认）按钮。",
+      "背景可见多名角色和中央高塔，下方有“Epic Seven”（第七史诗）与“WORLD CHAMPIONSHIP”（世界锦标赛）标志。",
+      "左下角显示“App:1.0.1030 R:0 HK”（应用版本及附加标记）。"
+    ],
+    "uncertain": [
+      "网络错误的具体原因未知。",
+      "点击确认后的页面和重试结果未知。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  }
+]

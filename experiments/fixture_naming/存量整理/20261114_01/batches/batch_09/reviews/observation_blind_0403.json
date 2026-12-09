@@ -1,8 +1,0 @@
-{
-  "sample_id": "fixture_0403",
-  "proposed_name": "urgent_mission_battle_prep_daily_count_5of5_01.png",
-  "description_zh": "紧急任务上级的准备战斗页面，右下方显示每日完成次数 5/5 提示。",
-  "visible_facts": ["标题为准备战斗，队伍中显示四名角色", "右侧显示紧急任务上级、登场的敌人和可获得的奖励", "右下方提示 5/5、一天可完成5次", "战斗开始按钮旁显示 30/6"],
-  "uncertain": ["单帧不能确认每日次数是否已经耗尽或能否开始战斗", "30/6 的具体含义不能仅凭本图确认"],
-  "confidence": "high"
-}

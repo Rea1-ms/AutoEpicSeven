@@ -39,6 +39,7 @@ docs/
 !/docs/
 /docs/*
 !/docs/dependencies.md
+!/docs/testing/
 conversation-*
 .claude/
 dev_tools/goc

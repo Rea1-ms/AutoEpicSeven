@@ -1,9 +1,0 @@
-{
-  "fixture": "fixture_0377",
-  "observer": "/root/batch08_reaudit_0377_independent",
-  "image_sha256": "7521be1ae5f6f6c3536463653ae1a59a7df20ae7145d490c4141e801705f7775",
-  "observed_at_utc": "2026-11-16T19:24:14.1015423Z",
-  "observation": "画面中央金色图案及 CLEAR；背景为室内战斗场景，场上三名人物；左上交叉武器图标旁 3/3；左下角色名放大后读为兔女郎名侦探莱萝，生命值 13722/19512；上方两人各显示 60。",
-  "uncertainty": "单张截图无法确认图标数字的业务含义及前后过程。",
-  "crop": "C:\\Users\\rea1m\\.codex\\visualizations\\2026\\11\\15\\01a1df04-817c-7e23-9a45-0cdaff15ee8a\\fixture_0377_independent_crop.png"
-}

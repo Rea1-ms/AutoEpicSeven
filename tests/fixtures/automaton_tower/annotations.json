@@ -1,0 +1,1345 @@
+[
+  {
+    "id": "fixture_0637",
+    "name": "lobby_tavern_event_banner_01.png",
+    "image": "tests/fixtures/automaton_tower/cn/MuMu-20261115-221936-261.png",
+    "sha256": "30212a1657f0c2da1266a1a1f9be1e27bc2ce1ba25620eee23b0552e844eac71",
+    "description_zh": "酒馆主页中，四名角色围坐在点着蜡烛的圆桌旁，右下角展示「秘密♡狡兔窟」横幅。",
+    "visible_facts": [
+      "吧台后站着一名角色，圆桌旁的矮凳上有一只绿色小生物。",
+      "左侧入口为「圣域」「秘密商店」「史诗通行券」「活动」「秘密♡狡兔窟」。",
+      "右侧可见 Episode（章节）、「支线故事」「战斗」「竞技场」「召唤」「商店」。支线故事旁有 New Substory（新支线故事），战斗旁有 EVENT（活动），召唤标有「免费1次！」，商店标有 New（新增）。",
+      "顶部资源数值为 5/5、14,391/348、8,770。铃铛角标为 15，信封角标为 2。",
+      "右下横幅旁可见「德朗商店」。"
+    ],
+    "uncertain": [
+      "左上和左下黑色遮挡区域的内容未知。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0638",
+    "name": "battle_season_tower_stage_unset_01.png",
+    "image": "tests/fixtures/automaton_tower/cn/MuMu-20261115-221939-032.png",
+    "sha256": "969f492d32b28059023c5550b679b758061de298535fc9556083b82c6f7448b5",
+    "description_zh": "战斗页选中「赛季」。左侧显示暗影情报商人委托，右侧三张副本卡片中，欧多马顿塔的阶段显示「未设置」。",
+    "visible_facts": [
+      "顶部标签为「一般」「赛季」「活动」。「赛季」蓝色高亮，「活动」带锁。",
+      "「暗影情报商人委托」显示 Rank.1（等级1），进度为 0/100。绿色晶体和金色硬币图标下分别标有 3 和 50。",
+      "「持有的暗影硬币」为 0，下方显示「剩余3天」及「暗影商会」入口。",
+      "「战术档案」卡片变暗，底部标有「锁定」和锁图标。「欧多马顿塔」显示「选择阶段」「未设置」。「星座考验」底部写有「精灵圆舞曲」。后两张卡片左上角各有一个橙点。",
+      "顶部资源为 14,391/348、140,498,695、8,770。铃铛角标为 14，信封角标为 2。"
+    ],
+    "uncertain": [
+      "画面未说明战术档案的解锁条件，也未说明奖励是否可领取。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0639",
+    "name": "battle_season_new_commission_notice_01.png",
+    "image": "tests/fixtures/automaton_tower/cn/MuMu-20261115-221940-408.png",
+    "sha256": "0363d1376823c5fdd92509e98ffd2157eaa28f1c49ec23fecb6cd7fec3bda004",
+    "description_zh": "战斗页上覆盖着「暗影情报商人全新委托」提示，背景变暗并模糊。",
+    "visible_facts": [
+      "标题下写有「暗影情报商人发来紧急调查委托。」",
+      "中央横排三个白色图标，从左到右标为「战术档案」「欧多马顿塔」「星座考验」。",
+      "说明文字为「攻略不同副本完成任务，即可获得情报商人所准备的多种奖励。」",
+      "底部显示「点击关闭」和向下箭头。"
+    ],
+    "uncertain": [
+      "提示中未列出具体任务目标、奖励数量或领取状态。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0640",
+    "name": "battle_season_commission_rank_one_01.png",
+    "image": "tests/fixtures/automaton_tower/cn/MuMu-20261115-221941-499.png",
+    "sha256": "feadca05513a07c6fa4d3ff452c21145a9a9a8126d1c3d390e5bfa580b1abfbd",
+    "description_zh": "战斗页的「赛季」标签高亮，暗影情报商人委托显示等级1、进度 0/100，三张副本卡片均可见。",
+    "visible_facts": [
+      "「一般」和「赛季」标签旁有橙点，「活动」标签带锁。",
+      "委托面板显示 Rank.1（等级1）和 0/100。绿色晶体图标标有 3，金色硬币图标标有 50。持有的暗影硬币为 0。",
+      "左下显示「剩余3天」及「暗影商会」入口。",
+      "「战术档案」显示「锁定」。「欧多马顿塔」显示「选择阶段」「未设置」。「星座考验」显示「精灵圆舞曲」。欧多马顿塔和星座考验卡片上各有一个橙点。",
+      "顶部资源为 14,391/348、140,498,695、8,770。铃铛角标为 14，信封角标为 2。"
+    ],
+    "uncertain": [
+      "无法从本帧判断此前是否关闭过提示或操作过副本入口。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0641",
+    "name": "automaton_tower_season_info_two_heroes_01.png",
+    "image": "tests/fixtures/automaton_tower/cn/MuMu-20261115-221944-879.png",
+    "sha256": "0ecdd854e86fdcbf867c5ae23983efb9915816d7afedcf1b8f4a551668892a49",
+    "description_zh": "欧多马顿塔的「赛季信息」弹窗已打开，背景变暗，弹窗内显示两名英雄的头像。",
+    "visible_facts": [
+      "弹窗说明为「欧多马顿塔因未知能量而不断变化。请查看本赛季的全新装置。」",
+      "「英雄」栏下横排两个红金边框的圆形头像，左侧角色为红发，右侧角色为灰发。",
+      "底部显示「点击关闭」。",
+      "背景可辨「剩余3天」。第1、2阶段标为「征服」，第3阶段高亮并标为「可进行」，第4、5阶段标为「锁定」。"
+    ],
+    "uncertain": [
+      "弹窗未显示英雄姓名或装置效果，点击关闭后的画面未知。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0642",
+    "name": "automaton_tower_stage_selection_stage_three_available_01.png",
+    "image": "tests/fixtures/automaton_tower/cn/MuMu-20261115-221946-748.png",
+    "sha256": "fda897de7276ae44cd2d4e2ecc68fc0ccac080072218c4afc7a669ff438e53b7",
+    "description_zh": "欧多马顿塔的「选择阶段」页选中第3阶段，状态为「可进行」，建议战斗力为430,000。",
+    "visible_facts": [
+      "左侧显示高塔、「剩余3天」和「编队」，右下显示「入场」。",
+      "第3阶段条目有亮色边框，对应蓝色「第3阶段」横幅。第1、2阶段标为「征服」，第4、5阶段标为「锁定」。",
+      "「怪物强化装置」下有9个圆形图标，上排5个、下排4个，其中5个为相同的绿边图标。",
+      "「主要奖励」下有两个图标，分别呈青色箱状和橙色晶体状。",
+      "阶段说明为「随着阶段的提升，怪物也会增加更高级别的装置。」",
+      "顶部资源数值依次为463,026、14,391/348、140,498,695、8,770。铃铛角标为14，信封角标为2。"
+    ],
+    "uncertain": [
+      "装置效果和奖励名称未显示，点击入场后的结果未知。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0643",
+    "name": "automaton_tower_stage_selection_stage_two_conquered_01.png",
+    "image": "tests/fixtures/automaton_tower/cn/MuMu-20261115-221950-315.png",
+    "sha256": "5b0657a46e9f61d8f5a66669cb4be7ba13e0be8356c033757296b1d6015e15a7",
+    "description_zh": "欧多马顿塔的「选择阶段」页选中第2阶段，状态为「征服」，建议战斗力为320,000。",
+    "visible_facts": [
+      "左侧显示高塔、「剩余3天」和「编队」，右下显示「入场」。",
+      "第2阶段条目有亮色边框和绿色对勾，对应绿色「第2阶段」横幅。第1阶段也标为「征服」，第3阶段标为「可进行」，第4、5阶段标为「锁定」。",
+      "「怪物强化装置」下并排显示2个圆形图标，右侧图标中的人偶双眼呈叉形。",
+      "「主要奖励」下有青色箱状和橙色晶体状图标各1个。",
+      "阶段说明为「随着阶段的提升，怪物也会增加更高级别的装置。」",
+      "顶部资源数值依次为463,026、14,391/348、140,498,695、8,770。铃铛角标为14，信封角标为2。"
+    ],
+    "uncertain": [
+      "装置效果和奖励名称未显示，点击入场后的结果未知。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0644",
+    "name": "automaton_tower_stage_selection_stage_one_conquered_01.png",
+    "image": "tests/fixtures/automaton_tower/cn/MuMu-20261115-221952-911.png",
+    "sha256": "a22a57c7231b5af8d472af64ed66d8476da2b31cadc795ae115923e3a9466e31",
+    "description_zh": "欧多马顿塔的「选择阶段」页选中第1阶段，状态为「征服」，建议战斗力为130,000。",
+    "visible_facts": [
+      "左侧显示高塔、「剩余3天」和「编队」，右下显示「入场」。",
+      "第1阶段条目有亮色边框和绿色对勾，对应绿色「第1阶段」横幅。第2阶段也标为「征服」，第3阶段标为「可进行」，第4、5阶段标为「锁定」。",
+      "「怪物强化装置」下显示1个金褐色圆形图标。",
+      "「主要奖励」下有青色箱状和橙色晶体状图标各1个。",
+      "阶段说明为「随着阶段的提升，怪物也会增加更高级别的装置。」",
+      "顶部资源数值依次为463,026、14,391/348、140,498,695、8,770。铃铛角标为14，信封角标为2。"
+    ],
+    "uncertain": [
+      "装置效果和奖励名称未显示，点击入场后的结果未知。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0645",
+    "name": "automaton_tower_stage_selection_stage_four_locked_01.png",
+    "image": "tests/fixtures/automaton_tower/cn/MuMu-20261115-221954-929.png",
+    "sha256": "4eef6df777a2447a7c836d2e348eb5ebf544bdc86149ffd69f4b4044387efac6",
+    "description_zh": "欧多马顿塔阶段选择页，右侧黄框选中第4阶段。该阶段已锁定，详情区显示入场条件。",
+    "visible_facts": [
+      "左侧为高塔插画，可见“战斗”“欧多马顿塔”“剩余3天”和“编队”。",
+      "“选择阶段”下写有“随着阶段的提升，怪物也会增加更高级别的装置。”",
+      "第1、2阶段标为“征服”，第3阶段标为“可进行”，第4、5阶段标为“锁定”。",
+      "蓝色横幅显示“第4阶段”，建议战斗力为530,000。“怪物强化装置”下写有“完成欧多马顿塔第3阶段或深渊第100层即可入场。”",
+      "“主要奖励”下有箱形和橙黄色晶体状图标。右下“入场”按钮暗显并带锁。",
+      "顶部数值依次为463,026、14,391/348、140,498,695、8,770。铃铛和信封角标分别为14和2。"
+    ],
+    "uncertain": [
+      "未显示奖励名称、数量或具体装置效果。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0646",
+    "name": "automaton_tower_stage_selection_stage_five_locked_01.png",
+    "image": "tests/fixtures/automaton_tower/cn/MuMu-20261115-221956-184.png",
+    "sha256": "413b6d14ea42680593ee5e600e8d90ea58b035fd436ff5c47dd2c285f2e0e004",
+    "description_zh": "欧多马顿塔阶段选择页，右侧黄框选中第5阶段。该阶段已锁定，详情区提示需完成第4阶段。",
+    "visible_facts": [
+      "左侧为高塔插画，可见“战斗”“欧多马顿塔”“剩余3天”和“编队”。",
+      "“选择阶段”下写有“随着阶段的提升，怪物也会增加更高级别的装置。”",
+      "第1、2阶段标为“征服”，第3阶段标为“可进行”，第4、5阶段标为“锁定”。",
+      "橙色横幅显示“第5阶段”，建议战斗力为560,000。“怪物强化装置”下写有“完成欧多马顿塔第4阶段时即可入场。”",
+      "“主要奖励”下有箱形和橙黄色晶体状图标。右下“入场”按钮暗显并带锁。",
+      "顶部数值依次为463,026、14,391/348、140,498,695、8,770。铃铛和信封角标分别为14和2。"
+    ],
+    "uncertain": [
+      "未显示奖励名称、数量或具体装置效果。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0647",
+    "name": "automaton_tower_stage_selection_stage_three_available_02.png",
+    "image": "tests/fixtures/automaton_tower/cn/MuMu-20261115-222000-640.png",
+    "sha256": "5fe6d55ae62ef3ee2e95a48cc98f87a76e6def43402efe02cac10e204ee41606",
+    "description_zh": "欧多马顿塔阶段选择页，右侧黄框选中可进行的第3阶段。详情区展示怪物强化装置，右下显示绿色“入场”按钮。",
+    "visible_facts": [
+      "左侧为高塔插画，可见“战斗”“欧多马顿塔”“剩余3天”和“编队”。",
+      "第1、2阶段标为“征服”，第3阶段标为“可进行”，第4、5阶段标为“锁定”。",
+      "蓝色横幅显示“第3阶段”，建议战斗力为430,000。",
+      "“怪物强化装置”下共有9个圆形图标，上排5个、下排4个。上排最右及下排4个均带绿色边框，图案相同。",
+      "“主要奖励”下有箱形和橙黄色晶体状图标。“入场”按钮带向右箭头。",
+      "顶部数值依次为463,026、14,391/348、140,498,695、8,770。铃铛和信封角标分别为14和2。"
+    ],
+    "uncertain": [
+      "未显示各装置的名称和效果，也未显示入场后的画面。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0648",
+    "name": "automaton_tower_entry_dialog_stage_three_pending_01.png",
+    "image": "tests/fixtures/automaton_tower/cn/MuMu-20261115-222002-635.png",
+    "sha256": "deb3505bbb77bc1541ddb2360367f35008492894312a66a10183e2d361565672",
+    "description_zh": "欧多马顿塔第3阶段的开始确认弹窗覆盖在变暗的阶段选择页上，等待选择。",
+    "visible_facts": [
+      "弹窗标题为“欧多马顿塔第3阶段”，正文询问“确定要从选择的阶段开始吗？”",
+      "说明写有“在进行欧多马顿塔时，可随时重置阶段。重置阶段后，将从1层开始进行。”",
+      "底部左侧为金棕色“取消”按钮，右侧为蓝色“确认”按钮。",
+      "背景仍可辨认第3阶段的选中框、“可进行”、“剩余3天”和“入场”。"
+    ],
+    "uncertain": [
+      "未显示选择了哪个按钮，也无法判断是否已经入场。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0649",
+    "name": "automaton_tower_floor_selection_health_tip_visible_01.png",
+    "image": "tests/fixtures/automaton_tower/cn/MuMu-20261115-222005-252.png",
+    "sha256": "48121b82bd23b8914e726e170d1523c730d218ada14ec9f9e022f967d6baef4e",
+    "description_zh": "欧多马顿塔第3阶段的楼层选择页，第1层已选中，右下方显示生命值保存提示。",
+    "visible_facts": [
+      "第1层以黄色边框突出，标注“可进行”。第2至第4层均有锁图标，标注“不可进行”。",
+      "第1层的“占领奖励”为“下级装备强化石”，数量为13。",
+      "“套用中的装置”下显示“未应用任何装置。”，左下“装置背包”按钮带橙色“N”角标。",
+      "绿色“选择队伍”按钮上方显示“战斗结束时，保存我军队伍和怪物的生命值。”",
+      "顶部资源栏从左到右为463,026、14,391/348、140,498,695、8,770。铃铛角标为14，信封角标为2。"
+    ],
+    "uncertain": [
+      "本帧未显示队伍配置或实际战斗结果。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0650",
+    "name": "automaton_tower_device_backpack_owned_filter_off_01.png",
+    "image": "tests/fixtures/automaton_tower/cn/MuMu-20261115-222007-993.png",
+    "sha256": "11c7228693e443388297ab8d4889de128bef293d6c6f8fa50be10e26835239cf",
+    "description_zh": "欧多马顿塔的“装置背包”弹窗中，“查看已获得的装置”未勾选，四个分类下均可见装置图标。",
+    "visible_facts": [
+      "右上说明为“可查看出现在欧多马顿塔中的装置信息。”",
+      "分类从左到右为“共用”“职业”“属性”“英雄”，每类图标分两列排列。",
+      "前三类可见剑、拳头、火焰等图案。“英雄”栏可见四整行共8个人物头像，首行两个头像均带橙色“N”角标。",
+      "下方还有部分图标被弹窗边缘截断。弹窗底部外侧显示“点击关闭”。"
+    ],
+    "uncertain": [
+      "图中未显示各装置的具体名称和效果，无法据此确定完整清单或已获得数量。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0651",
+    "name": "automaton_tower_device_backpack_owned_empty_01.png",
+    "image": "tests/fixtures/automaton_tower/cn/MuMu-20261115-222009-804.png",
+    "sha256": "ec77abdbb70a355c3d23fb4db4923b81c1380af5ce054ccd8c1dbed92a109b8b",
+    "description_zh": "欧多马顿塔的“装置背包”弹窗中，“查看已获得的装置”已勾选，列表为空。",
+    "visible_facts": [
+      "“查看已获得的装置”左侧有绿色对勾。",
+      "“共用”“职业”“属性”“英雄”四个分类标题均可见，下方没有装置图标。",
+      "列表中央显示信息图标和“没有获得的装置。”",
+      "右上显示“可查看出现在欧多马顿塔中的装置信息。”，弹窗底部外侧显示“点击关闭”。"
+    ],
+    "uncertain": [
+      "本帧未展示未获得装置的种类和数量。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0652",
+    "name": "automaton_tower_floor_selection_health_tip_absent_01.png",
+    "image": "tests/fixtures/automaton_tower/cn/MuMu-20261115-222011-239.png",
+    "sha256": "8c4d4eb2d5b86ebc27e41732037062fa9d4ec72bf019bb4f089ffae033f3900d",
+    "description_zh": "欧多马顿塔第3阶段的楼层选择页，第1层已选中，“选择队伍”按钮上方未显示提示气泡。",
+    "visible_facts": [
+      "第1层以黄色边框突出，标注“可进行”。第2至第4层均有锁图标，标注“不可进行”。",
+      "右侧显示“第3阶段”“第1层”和“占领奖励”，奖励为13个“下级装备强化石”。",
+      "左下显示“未应用任何装置。”和“装置背包”按钮，按钮上未见橙色“N”角标。",
+      "右下可见绿色“选择队伍”按钮。",
+      "顶部资源栏从左到右为463,026、14,391/348、140,498,695、8,770。铃铛角标为14，信封角标为2。"
+    ],
+    "uncertain": [
+      "本帧无法确定此前是否打开过装置背包，也未显示队伍配置。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0653",
+    "name": "automaton_tower_preparation_stage3_floor1_01.png",
+    "image": "tests/fixtures/automaton_tower/cn/MuMu-20261115-222014-084.png",
+    "sha256": "b18c88415add1aa99857b08f1452c6935f8d4bc492b6ee5665f848cc185c3bd0",
+    "description_zh": "欧多马顿塔第3阶段第1层的准备战斗页面，左侧为四人阵容，右侧列出敌人、强化装置和可获得的奖励。",
+    "visible_facts": [
+      "队名为「欧多马顿塔1队」，四名角色均为60级。队伍战斗力430,667，怪物战斗力301,000。",
+      "「登场的敌人」有两种头像，均标15级。「怪物强化装置」有四个图标，奖励栏有一个带黄色标记的物品图标。",
+      "神兽栏显示加号，下方写有「辅助英雄无法参与」。另可见「装置背包」「套用装置效果」「托管战斗」和绿色「战斗开始」按钮，按钮显示15/14391。",
+      "顶部资源依次显示463,026、14,391/348、140,498,695、8,770。铃铛角标为14，信封角标为2，阵容上方另有+9标记。"
+    ],
+    "uncertain": [
+      "奖励物品和四种强化装置的名称未显示。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0654",
+    "name": "automaton_tower_battle_allies_only_01.png",
+    "image": "tests/fixtures/automaton_tower/cn/MuMu-20261115-222020-688.png",
+    "sha256": "61ac16faf0cc5165790f7807c017d1238ed798c1901987533845e549f4fe5d49",
+    "description_zh": "战斗场景中，四名我方角色站在书架前的圆形平台左侧，右侧未见敌人。",
+    "visible_facts": [
+      "左上宝箱图标旁为0，交叉双剑旁为1/1。",
+      "顶部「怪物强化装置」旁为向上箭头，上方显示四个圆形装置图标。",
+      "右上显示两倍速和暂停图标，右下四个角色头像下方均有蓝底对勾。"
+    ],
+    "uncertain": [
+      "单帧无法判断敌人尚未出现还是已经退场，也未显示战斗结果。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0655",
+    "name": "automaton_tower_battle_muwi_wind_cutter_six_hits_01.png",
+    "image": "tests/fixtures/automaton_tower/cn/MuMu-20261115-222023-418.png",
+    "sha256": "6d9f4b807bffa5a03910f8f87ce33db298accc8214c161896f2676b0c6e77f06",
+    "description_zh": "战斗画面显示武蔚的「风刃」和六次命中提示，敌群中可见蓝白色攻击特效及伤害数字。",
+    "visible_facts": [
+      "左上显示「武蔚」「风刃」及「6 Hits!（六次命中）」。左下武蔚生命为10125/10125。",
+      "左侧四名我方角色均标60级，阵中浮现「攻击力提升」，剑形状态图标旁标有2。",
+      "右侧可见三只绿色甲壳怪和两只黑金色装甲怪，多只标15级。可完整辨认两处1178和两处1570，另有数字被亮光遮住。",
+      "左上计数为0和1/1，右上为一倍速，顶部「怪物强化装置」栏展开。"
+    ],
+    "uncertain": [
+      "被特效遮挡的完整伤害值未知，未显示本次攻击的最终结果。"
+    ],
+    "confidence": "0.98",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0656",
+    "name": "automaton_tower_battle_enemy_attack_speed_up_01.png",
+    "image": "tests/fixtures/automaton_tower/cn/MuMu-20261115-222029-545.png",
+    "sha256": "2fd5bfa829fb6a8cacfc9e85dd810c2f51f8115837aafc972fdf5869751fab0a",
+    "description_zh": "战斗画面下方显示尤贝乌斯及技能图标，右侧敌群上方叠有攻击力、速度提升提示。",
+    "visible_facts": [
+      "左侧四名我方角色均标60级。左下显示「尤贝乌斯」、水滴和弓形图标，生命为12917/12917。",
+      "右侧可见绿色甲壳怪、黑金色装甲怪及紫色烟雾。多只敌人标15级，红色编号可见1、2、3、4。",
+      "敌群上方多处显示「攻击力、速度提升 x2（两倍标记）」。右下可见技能图标，最右图标仅部分入画。",
+      "左上计数为0和1/1，右上为一倍速。顶部「怪物强化装置」旁为向下箭头，装置图标栏未展开。"
+    ],
+    "uncertain": [
+      "紫色烟雾遮挡了部分敌人，无法确认其状态。画面未显示技能选择或后续行动结果。"
+    ],
+    "confidence": "0.98",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0657",
+    "name": "battle_field_first_skill_highlighted_01.png",
+    "image": "tests/fixtures/automaton_tower/cn/MuMu-20261115-222031-986.png",
+    "sha256": "0494b508277931be44f5b03b3e263833d42234d8a94384ead56f66f6488fa4bb",
+    "description_zh": "战斗画面中，左侧四名英雄与右侧四只怪物对阵，右下第一个技能图标泛着金光。",
+    "visible_facts": [
+      "顶部写有“怪物强化装置”，左上显示背包图标旁的0和交叉双剑旁的1/1，右上显示两倍速标记。",
+      "四名英雄的等级均为60。三只绿色甲壳怪分别标为1、2、3，右侧金色重甲怪标为4，四只怪物的等级均为15。",
+      "左下显示“尤贝乌斯”、水滴与弓形图标，生命值为12917/12917。",
+      "右下并列三个技能图标，第一个带金色亮边；画面左缘排列多个角色与怪物头像。"
+    ],
+    "uncertain": [
+      "当前选定的攻击目标及技能是否已发动未知。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0658",
+    "name": "battle_skill_ally_targets_visible_01.png",
+    "image": "tests/fixtures/automaton_tower/cn/MuMu-20261115-222033-491.png",
+    "sha256": "534f79b7b45c453de469b6cc961805891168562a458c92ec82270c9c5115678c",
+    "description_zh": "战斗画面聚焦四名友方英雄，左上显示尤贝乌斯的“增进士气”，右下列出四个友方头像。",
+    "visible_facts": [
+      "左上蓝色人形技能图标旁写有“尤贝乌斯”和“增进士气”。顶部可见“怪物强化装置”、背包计数0、战斗进度1/1和两倍速标记。",
+      "四名英雄头顶均显示60级与绿色生命条，队列中可见一个带数字2的蓝色交叉双剑标记。",
+      "右下四个头像下方各有白色对勾，左下尤贝乌斯的生命值为12917/12917。"
+    ],
+    "uncertain": [
+      "未见某个头像被单独选中，技能是否生效及实际受益对象未知。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0659",
+    "name": "device_selection_no_card_selected_01.png",
+    "image": "tests/fixtures/automaton_tower/cn/MuMu-20261115-222856-893.png",
+    "sha256": "bbfd4626bda8c565d40cae63ebee0a9334e21c1a24f431a9d6e4b93ae05203ce",
+    "description_zh": "装置选择页并列展示三张共用装置卡，没有单张卡片被突出显示，“决定装置”按钮暗淡。",
+    "visible_facts": [
+      "左侧稀有卡为“后排英雄强化装置”，说明写明后排英雄在战斗开始时暴击伤害提升，无法解除。",
+      "中间稀有卡为“前排产生反抗1级装置”，上方显示等级1/3。说明写明前排英雄在战斗开始时获得反抗，并在1回合内挑衅全体敌人。反抗伤害随装置等级提升25%、50%、100%，其中25%呈亮橙色。",
+      "右侧一般卡为“产生多重特殊钉装置”。说明写明我军单一攻击时在1回合内造成1个无法解除的特殊钉，效果无视效果抗性，特殊钉使所受伤害量提升30%。",
+      "三卡均标有“All（全部） 共用”。下方提示“请选择装置后按下决定装置按钮。”，并显示“打开装置背包”和暗淡的“决定装置”。背景可辨“返回”“15/14376”和“下一层”。"
+    ],
+    "uncertain": [
+      "最终会选择哪件装置未知。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0660",
+    "name": "device_selection_front_row_resistance_selected_01.png",
+    "image": "tests/fixtures/automaton_tower/cn/MuMu-20261115-222858-926.png",
+    "sha256": "c55edd5d7da3552cebef4a28b27d23e94191b13b271d1548d2722ddafe9aad69",
+    "description_zh": "装置选择页中央的“前排产生反抗1级装置”已选中，图标外圈亮蓝，两侧卡片变暗，“决定装置”按钮呈亮绿色。",
+    "visible_facts": [
+      "中央卡标为稀有、共用，顶部显示等级1/3。说明写明前排英雄在战斗开始时获得反抗，并在1回合内挑衅全体敌人。反抗伤害提升值列为25%、50%、100%，其中25%高亮。",
+      "中央卡还写明该效果无视效果抗性。反抗说明写有受到攻击后，在有人回合结束时，根据施展者最大生命值对全体敌人造成等比伤害。",
+      "左侧为稀有的“后排英雄强化装置”，右侧为一般的“产生多重特殊钉装置”，右卡可辨所受伤害量提升30%。",
+      "下方显示“请选择装置后按下决定装置按钮。”“打开装置背包”和“决定装置”。背景可辨“返回”“15/14376”和“下一层”。"
+    ],
+    "uncertain": [
+      "是否已按下“决定装置”、装置是否已获得或生效未知。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0661",
+    "name": "automaton_tower_result_floor_one_cleared_01.png",
+    "image": "tests/fixtures/automaton_tower/cn/MuMu-20261115-222900-237.png",
+    "sha256": "8c6535fef35e83d3f253e55f639017e78d68923cc7cdcdbec6a6fb13d3462f83",
+    "description_zh": "第1层通关结算画面。中央显示金色通关标志和占领奖励，四名角色位于左侧。",
+    "visible_facts": [
+      "中央可读到“CLEAR（通关）”“第1层”和“占领奖励”，石片状奖励图标下方显示13。",
+      "顶部可见“怪物强化装置”、交叉双剑图标旁的1/1和二倍速标记，左侧角色头像上方显示12。",
+      "左下按钮为“返回”，右下绿色按钮为“下一层”，按钮内显示15/14376。"
+    ],
+    "uncertain": [
+      "本帧未显示塔名和奖励物品的完整名称，也未显示是否进入下一层。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed",
+    "review_note": "第1层及占领奖励可直接从画面读出，塔名由采集分组和前后帧佐证，保留业务名。"
+  },
+  {
+    "id": "fixture_0662",
+    "name": "automaton_tower_battle_preparation_floor_two_ready_01.png",
+    "image": "tests/fixtures/automaton_tower/cn/MuMu-20261115-222903-191.png",
+    "sha256": "db4613df3cde7aa716094473b8cd75d233ddd3ef5e8cc702f7c1deeb911ef516",
+    "description_zh": "欧多马顿塔第3阶段第2层的准备战斗页面。中央展示出战队伍，右侧列出敌人、怪物强化装置和可获得的奖励。",
+    "visible_facts": [
+      "页面标题为“准备战斗”，左侧选中“欧多马顿塔1队”。四名角色均标为60级，各自上方可见绿色条。",
+      "“神兽”栏显示加号，下方写有“辅助英雄无法参与”。另可见“托管战斗”“套用装置效果”“装置背包”和带+9标记的图标。",
+      "“登场的敌人”下有两个头像，均标为16级。“怪物强化装置”下有四个金色图标，“可获得的奖励”下有一个石片状图标。",
+      "队伍战斗力为452,823，怪物战斗力为303,000。右下“战斗开始”按钮内显示15/14376。",
+      "顶部资源栏依次显示463,026、14,376/348、140,498,695、8,770，铃铛及信封角标分别为14和2。"
+    ],
+    "uncertain": [
+      "未显示敌人和奖励物品的名称、四种装置的具体效果或战斗结果。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0663",
+    "name": "automaton_tower_floor_selection_floor_two_available_01.png",
+    "image": "tests/fixtures/automaton_tower/cn/MuMu-20261115-222909-462.png",
+    "sha256": "a9b55e868cd8c352671e30fa93e364e0e7662550dc2e42fa4a94e3fcb2b421f9",
+    "description_zh": "欧多马顿塔第3阶段的楼层选择页面。第2层被亮框选中，右侧显示该层的占领奖励和“选择队伍”按钮。",
+    "visible_facts": [
+      "第1层带绿色勾，标为“完成占领”。第2层标为“可进行”。第3、4、5层均带锁，标为“不可进行”。",
+      "第2层占领奖励的类别为“强化石”，名称为“下级饰品强化石”，数量为13。",
+      "左侧“套用中的装置”下有一个带数字1的图标，下方为“装置背包”。",
+      "右下提示写着“战斗结束时，保存我军队伍和怪物的生命值。”",
+      "顶部资源栏依次显示463,026、14,376/348、140,498,695、8,770，铃铛及信封角标分别为14和2。"
+    ],
+    "uncertain": [
+      "未显示当前装置的名称和效果，也未显示选择队伍后的画面。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0664",
+    "name": "battle_season_menu_tower_floor_one_01.png",
+    "image": "tests/fixtures/automaton_tower/global_cn/2026-11-15_00-20-10-741272.png",
+    "sha256": "cc323da680a89ad4a728c813d5e1f7de3923a354aa5ed236b31a364884a3dc0b",
+    "description_zh": "战斗页面选中“赛季”页签。左侧显示暗影情报商人委托进度，右侧并排展示三个玩法入口。",
+    "visible_facts": [
+      "顶部页签为“一般”“赛季”“活动”，“赛季”高亮，“活动”旁有锁。",
+      "“暗影情报商人委托”显示“Rank.7（等级7）”和进度0/100。蓝色箱子图标下为2，金色硬币图标下为100。另显示“持有的暗影硬币”25、“剩余4天”和“暗影商会”按钮。",
+      "三个入口从左到右为“战术档案”“欧多马顿塔”“星座考验”。塔卡片底部写有“进行状况 第1层”，星座考验卡片底部写有“精灵圆舞曲”。",
+      "顶部资源栏依次显示187/360、287,906,315、1,398，铃铛及信封角标分别为4和3。"
+    ],
+    "uncertain": [
+      "卡片未显示欧多马顿塔第1层是否已完成，也未显示委托奖励是否可领取。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0665",
+    "name": "automaton_tower_overview_stage_five_floor_one_01.png",
+    "image": "tests/fixtures/automaton_tower/global_cn/2026-11-15_00-20-15-516532.png",
+    "sha256": "583f184aa1bb9e84f70bf7ea5846dc6ca2826b66432e52a55d78d798bc416029",
+    "description_zh": "欧多马顿塔总览页，中央展示塔楼，右侧列出第5阶段第1层的完成奖励。",
+    "visible_facts": [
+      "左上显示“战斗”。塔楼说明为“因来历不明的能量而不断变化的塔，请调查欧多马顿塔获取丰厚的奖励吧！”",
+      "右侧显示“目前楼层完成奖励”，物品为“下级装备强化石”，数量21。",
+      "左下显示“剩余4天”和“重置阶段3/3”，右下有绿色“入场”按钮。",
+      "顶部资源数值依次为1,083,473、187/360、287,906,315、1,398，铃铛和信封角标分别为4和3。"
+    ],
+    "uncertain": [
+      "本帧未显示入场、重置或领取奖励的结果。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0666",
+    "name": "automaton_tower_floor_selection_floor_one_available_01.png",
+    "image": "tests/fixtures/automaton_tower/global_cn/2026-11-15_00-20-19-772479.png",
+    "sha256": "09223ea122223fd062ddcd6115d25ceef0d4728f5723812021499fc7f8395e6e",
+    "description_zh": "欧多马顿塔楼层选择页，第5阶段第1层被金框选中，标为“可进行”。",
+    "visible_facts": [
+      "第2、3、4层均有锁图标并标为“不可进行”。",
+      "“套用中的装置”下显示“未应用任何装置。”，下方有“装置背包”按钮。",
+      "右侧“占领奖励”为下级装备强化石，数量21。",
+      "“选择队伍”按钮上方提示“战斗结束时，保存我军队伍和怪物的生命值。”",
+      "顶部资源数值依次为1,083,473、187/360、287,906,315、1,398，铃铛和信封角标分别为4和3。"
+    ],
+    "uncertain": [
+      "更高楼层的状态未显示，本帧也未显示队伍选择结果。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0667",
+    "name": "automaton_tower_battle_preparation_four_heroes_01.png",
+    "image": "tests/fixtures/automaton_tower/global_cn/2026-11-15_00-20-23-753144.png",
+    "sha256": "01253bc923584e1d33433818ccb4986b60fc29142c95a468501cfa317481a8ae",
+    "description_zh": "第5阶段第1层的准备战斗页，中央展示“欧多马顿塔1队”的四名英雄，右侧列出敌人、强化装置和奖励。",
+    "visible_facts": [
+      "四名英雄均标为60级。辅助栏显示头像、数字01和“辅助英雄无法参与”。",
+      "“登场的敌人”下有两个头像，均标为15级。“怪物强化装置”下有五个图标，“可获得的奖励”下有一个物品图标。",
+      "队伍战斗力为484,216，怪物战斗力为392,000。“战斗开始”按钮旁显示15/187。",
+      "下方可见“管理队伍”“装置背包”“套用装置效果”和灰色的“托管战斗”。队伍区域上方有加2标记。",
+      "顶部资源数值依次为1,083,473、187/360、287,906,315、1,398，铃铛和信封角标分别为4和3。"
+    ],
+    "uncertain": [
+      "本帧未列出敌人名称、五个装置的具体效果或奖励数量，也未显示战斗结果。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0668",
+    "name": "automaton_tower_battle_wave_one_encounter_01.png",
+    "image": "tests/fixtures/automaton_tower/global_cn/2026-11-15_00-20-31-060817.png",
+    "sha256": "9bee26c713e1cfcaa96afa7e8630027693ded61c398cfc4efe533d71d7b547c6",
+    "description_zh": "战斗画面中央出现红色遇敌提示，左侧四名英雄与右侧一只披甲怪物相对，背景可见书架。",
+    "visible_facts": [
+      "中央叠加“WAVE（波次）”和“ENEMY ENCOUNTER（遭遇敌人）”，后方有红色数字1。",
+      "左上宝箱图标旁为0，交叉双剑图标旁为1/1。左侧四名英雄均标为60级，右侧可见的怪物标为15级。",
+      "顶部“怪物强化装置”上方有五个圆形图标，右上可见一倍速标记和暂停图标。",
+      "右下有四个角色头像，头像下方均有勾形标记。"
+    ],
+    "uncertain": [
+      "右侧怪物仅部分入镜，无法确认敌方总数。本帧未显示伤害数值或胜负。"
+    ],
+    "confidence": "0.98",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0669",
+    "name": "tower_battle_party_buffs_visible_01.png",
+    "image": "tests/fixtures/automaton_tower/global_cn/2026-11-15_00-20-34-671936.png",
+    "sha256": "875bef24f9f5754534b3054e8951a95a56e87cddac2021af1538a2d68875c571",
+    "description_zh": "书架大厅内的战斗画面，左侧队伍被蓝白色光效覆盖，右侧有五只怪物。",
+    "visible_facts": [
+      "顶部显示“怪物强化装置”，左上背包图标旁为0，交叉双剑旁为1/1，右上显示两倍速标记。",
+      "左侧可见四个60级标记，多处叠有“速攻值提升”和“技能伤害无效”，另有粉色文字“昏明之扇”。",
+      "右侧有三只绿色甲壳怪物和两只深色铠甲怪物，均标为15级，头顶各有状态条。",
+      "左下显示“雅咪德”和12686/12686，右下有四个角色头像及“灵魂不足 40点”。"
+    ],
+    "uncertain": [
+      "部分角色被光效和文字遮挡，本帧无法确定本次行动的最终结果。"
+    ],
+    "confidence": "0.98",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0670",
+    "name": "tower_device_selection_no_card_selected_01.png",
+    "image": "tests/fixtures/automaton_tower/global_cn/2026-11-15_00-21-33-720501.png",
+    "sha256": "ce97db856e8aefb36921f3e7d6ffb5ccaab74aa4ec1225e287522f0a8f61da7b",
+    "description_zh": "装置选择页并排显示三张共用装置卡，未见选中标记，“决定装置”按钮较暗。",
+    "visible_facts": [
+      "左侧绿色高级装置为“效果命中强化装置”，说明为“我军人员的效果命中提升70%。”",
+      "中间红色传说装置为“职业强化装置”。盗贼、射手、魔导士英雄的攻击力提升30%，战士、骑士的最大生命值提升30%，且防御力降低15%。",
+      "右侧紫色英雄装置为“首次回合产生特殊钉1级装置”，顶部显示等级1/2。说明写明战斗开始时使全体敌人在2回合内产生【1个/2个】特殊钉，无法解除，所受伤害量提升30%。",
+      "三张卡均标有“All 共用”。下方提示“请选择装置后按下决定装置按钮。”，并显示“打开装置背包”和“决定装置”。背景底部可见“返回”、15/172和“下一层”。"
+    ],
+    "uncertain": [
+      "未显示最终选用的装置。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0671",
+    "name": "tower_device_selection_profession_device_selected_01.png",
+    "image": "tests/fixtures/automaton_tower/global_cn/2026-11-15_00-21-36-380571.png",
+    "sha256": "f19ffc1810c26d5933602e4a1b2041ec39016b588f5fe1e698491969563a2bed",
+    "description_zh": "装置选择页中，中央的“职业强化装置”保持明亮，图标外有蓝色光圈，两侧卡片变暗，“决定装置”按钮亮绿。",
+    "visible_facts": [
+      "中央卡标为“传说装置”和“All 共用”。说明写明盗贼、射手、魔导士英雄的攻击力提升30%，战士、骑士的最大生命值提升30%，且防御力降低15%。",
+      "左卡为高级“效果命中强化装置”，标为共用，效果命中提升70%。",
+      "右卡为英雄“首次回合产生特殊钉1级装置”，标为共用，顶部等级为1/2。说明包含全体敌人、2回合、【1个/2个】特殊钉、无法解除及所受伤害量提升30%。",
+      "下方提示“请选择装置后按下决定装置按钮。”，可见“打开装置背包”和“决定装置”。背景底部可见“返回”、15/172和“下一层”。"
+    ],
+    "uncertain": [
+      "可见中央卡被选中，是否已按下“决定装置”或取得装置未知。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0672",
+    "name": "tower_floor_result_floor_one_cleared_01.png",
+    "image": "tests/fixtures/automaton_tower/global_cn/2026-11-15_00-21-39-738751.png",
+    "sha256": "a0b668854f3c0359fd2f00419e1cf050c13e941613f380a07c9b2df8271a4fdf",
+    "description_zh": "第1层通关结果页，中央金色徽记显示“CLEAR（通关）”，下方列出占领奖励。",
+    "visible_facts": [
+      "中央显示“第1层”和“占领奖励”，下方有一枚带金色符号的奖励图标，数量为21。",
+      "左侧纵列四个角色头像，上方数字从上到下为9、2、15、15；大厅内可见四名队员。",
+      "左下为“返回”，右下绿色“下一层”按钮内有马头图标和15/172。",
+      "背景顶部仍可见“怪物强化装置”，左上背包图标旁为1，交叉双剑旁为1/1。"
+    ],
+    "uncertain": [
+      "奖励名称、头像数字及15/172的含义未明示，是否已进入下一层未知。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0673",
+    "name": "automaton_tower_preparation_stage_five_floor_two_01.png",
+    "image": "tests/fixtures/automaton_tower/global_cn/2026-11-15_00-21-44-601809.png",
+    "sha256": "045da1c928f5875385fba609888e96978863da66a35b1140f9d036e144a426fb",
+    "description_zh": "欧多马顿塔第5阶段第2层的准备战斗页，左侧显示四人队伍，右侧列出敌人、强化装置和奖励。",
+    "visible_facts": [
+      "当前队伍为“欧多马顿塔1队”，四名角色均为60级。旁侧头像标有“01”，下方写有“辅助英雄无法参与”。",
+      "“登场的敌人”下有两个头像，均标为16级。“怪物强化装置”下有五枚图标，“可获得的奖励”下有一件物品图标。",
+      "队伍战斗力为513,267，怪物战斗力为397,000。“战斗开始”按钮显示15/172。",
+      "可见“管理队伍”“装置背包”“套用装置效果”和“托管战斗”。顶部资源数值依次为1,083,473、172/360、287,906,315和1,398。"
+    ],
+    "uncertain": [
+      "未显示强化装置和奖励物品的名称，也未显示战斗结果。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0674",
+    "name": "automaton_tower_battle_status_effects_visible_01.png",
+    "image": "tests/fixtures/automaton_tower/global_cn/2026-11-15_00-21-53-337939.png",
+    "sha256": "6b14dcd9ecd5a8aade2db9e296dc4e46b747ba5b875055c1859f21e17f60068f",
+    "description_zh": "战斗画面中，左侧四名60级角色与右侧六名16级敌人相对，两边同时显示状态文字。",
+    "visible_facts": [
+      "场景中可见书架、管风琴和圆形地面。左上显示宝箱计数0、交叉双剑计数1/1，右上显示二倍速和暂停图标。",
+      "顶部“怪物强化装置”上方有五枚图标。左侧角色上方可见盾牌图案、“速攻值提升”“技能伤害无效”和“昏明之扇”。",
+      "右侧敌人分为持刀的绷带人形和戴尖帽的深色人形，可见“攻击力、速度提升”字样。",
+      "左下显示“雅咪德”和生命值12686/12686。右下显示“灵魂不足38点”及四个角色头像。"
+    ],
+    "uncertain": [
+      "状态文字互相遮挡，无法逐一确认各角色获得的全部效果。画面未显示胜负。"
+    ],
+    "confidence": "0.98",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0675",
+    "name": "lobby_home_red_orb_menu_visible_01.png",
+    "image": "tests/fixtures/automaton_tower/global_cn/2026-11-15_14-42-58-668558.png",
+    "sha256": "02f910f99df6d54b37d4c6b743ed018161d397b790be2a36fba6c6986c9ab5eb",
+    "description_zh": "游戏主界面中央是被红色光环和云雾围绕的暗色球体，两侧可见功能入口。",
+    "visible_facts": [
+      "左侧依次为“圣域”“光辉里程碑”“秘密商店”“活动”“秘密♥狡兔窟”。",
+      "右侧依次为“Episode（章节）”“支线故事”“战斗”“竞技场”“召唤”“商店”。支线故事旁显示“New Substory（新支线故事）”，召唤上方显示“免费1次！”，商店上方显示“New（新增）”。",
+      "顶部显示5/5、357/360和1,398，铃铛角标为9，信封角标为6。",
+      "左上有黑色矩形遮挡，底部可见系统导航栏，右下角有角色横幅。"
+    ],
+    "uncertain": [
+      "左上遮挡内容及右下横幅对应的活动名称未知。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0676",
+    "name": "battle_menu_general_tab_selected_02.png",
+    "image": "tests/fixtures/automaton_tower/global_cn/2026-11-15_14-43-02-635705.png",
+    "sha256": "e7a4ae68a42d16de0fb5b7e443dd47cb3bc084461f1d8e51fad7d3404b19dcc0",
+    "description_zh": "战斗菜单选中“一般”页签，横向排列的玩法卡片中有四张完整可见。",
+    "visible_facts": [
+      "“一般”以蓝色高亮，“赛季”未选中，“活动”呈灰色并带锁形图标。",
+      "从左到右为“次元探查”“精灵祭坛”“讨伐”“迷宫”，配图依次为两名角色、绿色巨树、浮空陆地和石质迷宫。",
+      "次元探查卡片底部写有“星之旅程”，精灵祭坛写有“所有属性”，迷宫写有“玛尔里库斯的意识”和“总进度93%”。",
+      "顶部显示357/360、287,906,315和1,398，铃铛角标为9，信封角标为6。"
+    ],
+    "uncertain": [
+      "最右侧仅露出下一张卡片的一小部分，名称无法辨认。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0677",
+    "name": "battle_season_tower_floor_four_01.png",
+    "image": "tests/fixtures/automaton_tower/global_cn/2026-11-15_14-43-06-134378.png",
+    "sha256": "b47c503aa68af35aab0f456b16b3079a6e5fcc77c03998f3941b8bdd081702f3",
+    "description_zh": "战斗页面选中「赛季」，左侧显示暗影情报商人委托，右侧并列三个玩法入口。",
+    "visible_facts": [
+      "「赛季」呈蓝色高亮，左侧是「一般」，右侧「活动」带锁图标。",
+      "「暗影情报商人委托」显示 Rank.7（等级7），进度为0/100，箱子和硬币图标下分别标有2和100。",
+      "「持有的暗影硬币」为25，下方显示「剩余3天」和「暗影商会」按钮。",
+      "三个入口从左到右为「战术档案」「欧多马顿塔」「星座考验」。塔入口显示「进行状况 第4层」，星座考验入口显示「精灵圆舞曲」。",
+      "顶部显示357/360、287,906,315和1,398，铃铛与邮件角标分别为9和6。"
+    ],
+    "uncertain": [
+      "画面未显示第4层是否已完成。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0678",
+    "name": "automaton_tower_entry_stage_five_floor_four_01.png",
+    "image": "tests/fixtures/automaton_tower/global_cn/2026-11-15_14-43-11-056885.png",
+    "sha256": "7576af745f1eb87278d37807ece29b6ffeb86090de0bc0bfe531be6c73db26a5",
+    "description_zh": "欧多马顿塔入场页以高塔为背景，右侧显示第5阶段第4层及该层完成奖励。",
+    "visible_facts": [
+      "左侧标题为「欧多马顿塔」，说明为「因来历不明的能量而不断变化的塔，请调查欧多马顿塔获取丰厚的奖励吧！」",
+      "右侧显示「第5阶段」「第4层」「目前楼层完成奖励」。绿色叶片图标旁标有「货币」「生命之叶」，数量为8。",
+      "左下显示「剩余3天」「重置阶段3/3」，右下有绿色「入场」按钮。",
+      "顶部显示1,083,473、358/360、287,906,315和1,398，铃铛与邮件角标分别为9和6。"
+    ],
+    "uncertain": [
+      "画面未显示入场结果或奖励领取结果。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0679",
+    "name": "automaton_tower_device_selection_none_selected_01.png",
+    "image": "tests/fixtures/automaton_tower/global_cn/2026-11-15_14-43-15-991275.png",
+    "sha256": "496de683a8d993c02dfaad0a1800e7bba9b5d91b2c853ffafe018dfe4c24dea7",
+    "description_zh": "装置选择弹层并列展示三张英雄装置卡，未见选中标记，「决定装置」按钮暗显。",
+    "visible_facts": [
+      "左卡「（战士）冷却时间减少装置」说明战士英雄受到攻击时，有30%的几率使技能冷却时间减少1回合。",
+      "中卡「（射手）伤害量提升装置」说明射手英雄攻击时，目标的生命值状况越好，伤害量越大。",
+      "右卡「（战士）获得资源装置」说明战士英雄战斗开始时，获得最大值的专注力和斗志。",
+      "底部提示「请选择装置后按下决定装置按钮。」，下方可见「打开装置背包」和「决定装置」。",
+      "背景右下可辨「选择队伍」及提示「战斗结束时，保存我军队伍和怪物的生命值。」"
+    ],
+    "uncertain": [
+      "画面未显示最终会选择哪件装置。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0680",
+    "name": "automaton_tower_device_selection_warrior_cooldown_selected_01.png",
+    "image": "tests/fixtures/automaton_tower/global_cn/2026-11-15_14-43-21-857733.png",
+    "sha256": "91569b5273ebffcb622231432d3257f2b9e1b1ee61bd73237c0a7c7f44422337",
+    "description_zh": "装置选择弹层中，左侧战士冷却时间减少装置已选中，底部「决定装置」按钮呈亮绿色。",
+    "visible_facts": [
+      "左卡「（战士）冷却时间减少装置」的拳头图标外有亮蓝色圆环。说明为战士英雄受到攻击时，有30%的几率使技能冷却时间减少1回合。",
+      "中卡「（射手）伤害量提升装置」暗显，说明射手英雄攻击时，目标的生命值状况越好，伤害量越大。",
+      "右卡「（战士）获得资源装置」暗显，说明战士英雄战斗开始时，获得最大值的专注力和斗志。",
+      "三张卡均标有「英雄装置」。底部显示「请选择装置后按下决定装置按钮。」及「打开装置背包」「决定装置」两个按钮。"
+    ],
+    "uncertain": [
+      "画面未显示确认结果，无法判断装置是否已获得或生效。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0681",
+    "name": "automaton_tower_floor_selection_floor_four_available_01.png",
+    "image": "tests/fixtures/automaton_tower/global_cn/2026-11-15_14-43-24-984899.png",
+    "sha256": "93313857903ad928c0afe4c371b85cc70976d81b55fa134fb5e6a9cf409ba245",
+    "description_zh": "欧多马顿塔第5阶段的楼层选择页，第4层以金框高亮，标为“可进行”。",
+    "visible_facts": [
+      "左上角为“战斗”，左侧塔图上方可见锁形图标。",
+      "第2、3层均有绿勾和“完成占领”。第1层可见层号，状态文字被画面下缘截断。第5至7层均有锁形图标和“不可进行”。",
+      "右侧显示“第5阶段”“第4层”“占领奖励”，奖励为“货币 生命之叶”，数量8。右下角为“选择队伍”。",
+      "左下方“套用中的装置”下有3枚图标，“装置背包”带橙色提示标记。",
+      "顶部资源数值依次为1,083,473、358/360、287,906,315、1,398。铃铛和信封角标分别为9和6。"
+    ],
+    "uncertain": [
+      "第1层的完整状态文字及3枚装置的具体效果无法确认。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0682",
+    "name": "automaton_tower_battle_preparation_device_effects_tip_visible_01.png",
+    "image": "tests/fixtures/automaton_tower/global_cn/2026-11-15_14-43-29-271926.png",
+    "sha256": "770b23e900b04b3121afd75a23abf4aa721d6a5927e6f656c0512f4e78544c18",
+    "description_zh": "第5阶段第4层的准备战斗页，四名角色已列阵，底部清晰显示“套用装置效果”提示。",
+    "visible_facts": [
+      "左侧选中“欧多马顿塔1队”，四名角色均标为60级。旁边头像标有“01”，下方写有“辅助英雄无法参与”。",
+      "“登场的敌人”下有两枚头像，均标为20级。“怪物强化装置”下有5枚图标，“可获得的奖励”下有绿色叶片图标。",
+      "队伍战斗力550,039，怪物战斗力405,000。绿色“战斗开始”按钮显示15/358。",
+      "可见“管理队伍”“装置背包”和灰色“托管战斗”。队伍区域上方有“+2”标记。",
+      "顶部资源数值依次为1,083,473、358/360、287,906,315、1,398。铃铛和信封角标分别为9和6。"
+    ],
+    "uncertain": [
+      "5枚强化装置的名称与效果未显示，无法确认是否已点击开始。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0683",
+    "name": "automaton_tower_battle_preparation_device_effects_tip_dim_01.png",
+    "image": "tests/fixtures/automaton_tower/global_cn/2026-11-15_14-43-32-175894.png",
+    "sha256": "324f2c59b9d6b335ddc7088e32b126dfb12241572112bebd97f37d69433815b4",
+    "description_zh": "第5阶段第4层的准备战斗页，四名角色已列阵，底部“套用装置效果”提示呈半透明。",
+    "visible_facts": [
+      "左侧选中“欧多马顿塔1队”，四名角色均标为60级。旁边头像标有“01”，下方写有“辅助英雄无法参与”。",
+      "右侧两枚敌人头像均标为20级，下方可见5枚怪物强化装置图标和1枚绿色叶片奖励图标。",
+      "队伍战斗力550,039，怪物战斗力405,000。右下角“战斗开始”显示15/358。",
+      "可见“管理队伍”“装置背包”和灰色“托管战斗”。队伍区域上方有“+2”标记。",
+      "顶部资源数值依次为1,083,473、358/360、287,906,315、1,398。铃铛和信封角标分别为9和6。"
+    ],
+    "uncertain": [
+      "单帧无法判断提示透明度的变化方向，也无法确认后续操作。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0684",
+    "name": "automaton_tower_battle_amid_hand_of_hope_visible_01.png",
+    "image": "tests/fixtures/automaton_tower/global_cn/2026-11-15_14-43-39-909021.png",
+    "sha256": "0a4f930758e0eba4796c52869455e192cfed4cb9155aa63eaca8946b5e766596",
+    "description_zh": "战斗画面左上显示雅咪德的“希望之手”，中央可见青白色光球和蓝紫色光晕。",
+    "visible_facts": [
+      "左上宝箱图标旁为0，交叉双剑旁为1/1。顶部中央显示“怪物强化装置”和红色向下箭头。",
+      "左侧竖列可见红框敌方图标和角色头像。左下显示“雅咪德”，生命值为12686/12686。",
+      "底部圆形区域显示“灵魂不足 38点”，右侧有4枚角色头像，各带蓝底白色勾号。",
+      "右上可见双倍速、自动战斗和暂停图标。"
+    ],
+    "uncertain": [
+      "此帧未显示塔的阶段或层数，无法确认技能目标、实际效果及战斗结果。"
+    ],
+    "confidence": "0.98",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0685",
+    "name": "tower_device_selection_three_options_01.png",
+    "image": "tests/fixtures/automaton_tower/global_cn/2026-11-15_15-19-29-075489.png",
+    "sha256": "fae9b52b3f4b6a4fc1b678e0d5866fb6608b9863a642d10f2090b500de59d510",
+    "description_zh": "装置选择页并列展示三张高级装置卡，尚未见选中标记。",
+    "visible_facts": [
+      "三张卡均标有“高级装置”和“All 共用”。",
+      "左卡“暴击率强化装置”写明我军人员的暴击率提升50%。",
+      "中卡“首次攻击穿透1级强化装置”显示等级1/3，首次攻击的防御力穿透数值为25%／50%／75%，其中25%高亮。",
+      "右卡“单一攻击1级强化装置”显示等级1/3，说明提到单一攻击时根据自身攻击力对全体敌人造成额外伤害，列出130%／160%／190%，其中130%高亮。",
+      "下方提示“请选择装置后按下决定装置按钮。”可见“打开装置背包”和较暗的“决定装置”，背景下方还有“返回”“15/321”“下一层”。"
+    ],
+    "uncertain": [
+      "最终选择的装置及是否进入下一层未知。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0686",
+    "name": "battle_skill_selection_amid_double_speed_01.png",
+    "image": "tests/fixtures/automaton_tower/global_cn/2026-11-15_15-22-23-137734.png",
+    "sha256": "4607afb4b798096a38d4894637561ddefa7906b81023e12de0b109827d1a428c",
+    "description_zh": "战斗页中雅咪德脚下有亮圈，右下展示三个技能，右上显示二倍速。",
+    "visible_facts": [
+      "顶部可见“怪物强化装置”，左上两个计数为0和1/1。",
+      "左侧四名我方角色均为60级。右侧六名敌人均为27级，三只披甲兽形敌人标号1至3，三个缠面人形敌人标号4至6。",
+      "左下显示“雅咪德”和生命值12686/12686，右下圆形提示显示“灵魂不足”“38点”。",
+      "三个技能图标中，左侧图标有金色亮边，中间标有“3回合”。右上速度标记为×2。"
+    ],
+    "uncertain": [
+      "本帧无法确认将使用哪个技能、目标是谁或行动结果。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0687",
+    "name": "battle_skill_selection_amid_normal_speed_01.png",
+    "image": "tests/fixtures/automaton_tower/global_cn/2026-11-15_15-22-26-688830.png",
+    "sha256": "0b65ccd9b636365c62b4d3f4b700e94f64365e8ea09519cf371af0f22b79cc09",
+    "description_zh": "战斗页中雅咪德持蓝白发光物站在队伍前方，右下展示三个技能，右上显示一倍速。",
+    "visible_facts": [
+      "顶部可见“怪物强化装置”，左上两个计数为0和1/1。",
+      "左侧四名我方角色均为60级。右侧六名敌人均为27级，编号1至3为披甲兽形，编号4至6为缠面人形。",
+      "左下显示“雅咪德”和生命值12686/12686，右下圆形提示显示“灵魂不足”“38点”。",
+      "左侧技能图标有金色亮边，中间技能标有“3回合”，右侧为蓝色技能图标。右上速度标记为×1。"
+    ],
+    "uncertain": [
+      "本帧无法确认是否切换过速度，也无法确认接下来使用的技能。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0688",
+    "name": "battle_skill_amid_hopeful_touch_black_background_01.png",
+    "image": "tests/fixtures/automaton_tower/global_cn/2026-11-15_15-22-31-914685.png",
+    "sha256": "cbd37b7750ea8106e3c0601e4d3fc7560fd677213a85a4bfd510f15c70824f05",
+    "description_zh": "雅咪德的“希望之手”界面中，战场背景变黑，右下列出四个带勾的角色头像。",
+    "visible_facts": [
+      "左上蓝色技能图标旁分两行显示“雅咪德”“希望之手”。",
+      "黑色场景中央偏下仅见雅咪德的全身形象，手边有蓝白光效。左侧仍可见行动顺序头像。",
+      "右下四个角色头像下方各有一个白色勾号，左侧圆形提示显示“灵魂不足”“38点”。",
+      "左下显示雅咪德生命值12686/12686。顶部可见“怪物强化装置”、计数0和1/1，以及×1速度标记。"
+    ],
+    "uncertain": [
+      "勾号的具体含义、最终作用目标及技能效果均无法由本帧确认。"
+    ],
+    "confidence": "0.98",
+    "review_status": "reviewed",
+    "review_note": "黑底技能画面和四个带勾头像可见，单帧不足以证明正在选择目标，建议名已改。"
+  },
+  {
+    "id": "fixture_0689",
+    "name": "character_portrait_lavender_hair_closeup_01.png",
+    "image": "tests/fixtures/automaton_tower/global_cn/2026-11-15_15-22-35-147595.png",
+    "sha256": "51da0e4a9f0064ba4c2bd219a92c56c0455101aca0f13f808bac6ffebff34c38",
+    "description_zh": "全屏角色特写。浅紫色长发角色面向画面右侧，一只手抬在头饰旁。",
+    "visible_facts": [
+      "角色双眼呈青绿色，头饰为蓝白配色，带金色边饰。",
+      "手腕上有蓝色细带和白色花饰，背景由白色过渡到浅青色。",
+      "画面内未见可辨文字、数字、按钮或页面标题。"
+    ],
+    "uncertain": [
+      "角色身份、所属页面及出现这幅画面的原因未知。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0690",
+    "name": "automaton_tower_floor_selection_floor_ten_available_01.png",
+    "image": "tests/fixtures/automaton_tower/global_cn/2026-11-15_17-13-16-352244.png",
+    "sha256": "b69b0cbfbc85d080d892a84f8734e1a9d4c97bc364200f713cfeaa79353b56dc",
+    "description_zh": "欧多马顿塔楼层选择页，第5阶段的第10层以金框突出，标为“可进行”。",
+    "visible_facts": [
+      "左上角显示“战斗”。左侧标题为“欧多马顿塔”，背景是带圆形钟面的高塔。",
+      "第11至13层带锁，标为“不可进行”。第8、9层带绿色勾号，标为“完成占领”。第7层条目在画面下缘部分可见。",
+      "右侧显示“第5阶段”“第10层”“占领奖励”，奖励为金币420,000，右下角有“选择队伍”按钮。",
+      "左侧“套用中的装置”下有9个圆形图标，其中两个带数字1。下方有“装置背包”按钮。",
+      "顶部资源数字从左至右为1,083,969、115/360、289,065,479、1,467。铃铛和信封角标分别为3和6。"
+    ],
+    "uncertain": [
+      "当前队伍组成和第10层挑战结果未知。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0691",
+    "name": "tower_device_selection_legendary_hero_device_highlighted_01.png",
+    "image": "tests/fixtures/automaton_tower/global_cn/2026-11-15_18-05-42-922214.png",
+    "sha256": "09175aea6c144d7d7db0aa59f3775106e2e718435cf1118993f5abfd19f2b8a7",
+    "description_zh": "三张装置卡并排显示，中间的传说英雄装置高亮，角色头像外有蓝色光圈。",
+    "visible_facts": [
+      "中卡为“未知开拓者佛里蒂丝强化装置”，类别为“传说装置”“英雄”。说明写明“划破终焉之光”的伤害量提升100%，使用“亡星遗言”时技能冷却时间重置。",
+      "左卡为稀有共用装置“前排产生反抗1级装置”，等级1/3，说明中列出25%、50%、100%三档数值。",
+      "右卡为一般共用装置“属性相克强化装置”，说明写明属性有利时伤害量提升50%，只适用于火焰、寒气、自然属性。",
+      "下方提示“请选择装置后按下决定装置按钮。”可见“打开装置背包”和“决定装置”。暗化的背景右下角可辨“20/109”和“下一层”。"
+    ],
+    "uncertain": [
+      "是否已确认选择、装置是否生效未知。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0692",
+    "name": "tower_device_selection_rare_frontline_device_highlighted_01.png",
+    "image": "tests/fixtures/automaton_tower/global_cn/2026-11-15_18-05-46-907553.png",
+    "sha256": "7e2e8a9f8c781f9b3d3f4d1c1ec783d7460abdf01e27679668b883c45549d0c8",
+    "description_zh": "三张装置卡并排显示，左侧稀有装置高亮，剑形图标外有蓝色光圈。",
+    "visible_facts": [
+      "左卡为“前排产生反抗1级装置”，标为“稀有装置”“共用”，等级1/3。说明写明前排英雄在战斗开始时获得反抗，并在1回合内挑衅全体敌人。",
+      "反抗伤害量随装置等级提升，列出25%、50%、100%，其中25%最亮。说明还写明该效果无视效果抗性，反抗伤害与施展者最大生命值有关。",
+      "中卡为传说英雄装置“未知开拓者佛里蒂丝强化装置”，说明中可见100%。右卡为一般共用装置“属性相克强化装置”，说明中可见50%。两卡均暗化。",
+      "下方提示“请选择装置后按下决定装置按钮。”可见“打开装置背包”和“决定装置”。背景右下角可辨“20/109”和“下一层”。"
+    ],
+    "uncertain": [
+      "是否已确认左侧装置、是否进入下一层未知。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0693",
+    "name": "device_selection_elemental_advantage_highlighted_01.png",
+    "image": "tests/fixtures/automaton_tower/global_cn/2026-11-15_18-05-52-680786.png",
+    "sha256": "34d42e08caff0d99b0f54ba79b060093943ba78c9e9a9fac68a141f9bc862ea1",
+    "description_zh": "装置选择页并列显示三张卡，右侧「属性相克强化装置」高亮，「决定装置」按钮亮绿。",
+    "visible_facts": [
+      "左卡是稀有共用装置「前排产生反抗1级装置」，顶部显示1/3级。说明写明前排英雄战斗开始时获得反抗，并在1回合内挑衅全体敌人。反抗伤害按等级提升25%／50%／100%，其中25%高亮。该效果无视效果抗性。",
+      "左卡说明还写明，受到攻击后，有人回合结束时，根据施展者最大生命值对全体敌人造成等比伤害。",
+      "中卡是带角色头像的传说装置「未知开拓者佛里蒂丝强化装置」，标记为「英雄」。说明写明「划破终焉之光」伤害量提升100%，使用「亡星遗言」时技能冷却时间重置。",
+      "右卡是一般共用装置「属性相克强化装置」，图标外有明亮蓝环。说明写明攻击处于属性优势时伤害量提升50%，仅适用于火焰、寒气、自然属性。",
+      "底部提示「请选择装置后按下决定装置按钮。」，下方有「打开装置背包」和「决定装置」。背景可见「返回」、20/109和「下一层」。"
+    ],
+    "uncertain": [
+      "画面未显示确认结果或装置实际生效情况。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0694",
+    "name": "device_selection_shared_options_unselected_01.png",
+    "image": "tests/fixtures/automaton_tower/global_cn/2026-11-15_18-10-02-444204.png",
+    "sha256": "1ac5882163db915125b61306cee962641b74181a0e5f8374b8ffb09bf5c90941",
+    "description_zh": "装置选择页显示三张共用装置卡，均无明显选中高亮，「决定装置」呈暗色。",
+    "visible_facts": [
+      "左卡是高级装置「暴击率强化装置」，说明为「我军人员的暴击率提升50%。」",
+      "中卡是稀有装置「后排英雄强化装置」，说明写明后排英雄战斗开始时暴击伤害提升，无法解除。",
+      "右卡是稀有装置「单一攻击2级强化装置」，顶部显示2/3级。说明写明我军人员发动单一攻击时，根据自身攻击力对全体敌人造成额外伤害。等级数值为130%／160%／190%，其中160%高亮。",
+      "底部提示「请选择装置后按下决定装置按钮。」，下方可见「打开装置背包」和「决定装置」。背景可见「返回」、20/94和「下一层」。"
+    ],
+    "uncertain": [
+      "中卡未注明暴击伤害提升的数值。最终选择未知。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0695",
+    "name": "device_selection_elemental_crit_options_unselected_01.png",
+    "image": "tests/fixtures/automaton_tower/global_cn/2026-11-15_18-11-36-127159.png",
+    "sha256": "e1932deeea89f3759690d00d31ebd657cf785d516b979831449be87a24c22b01",
+    "description_zh": "装置选择页显示三张按属性区分的稀有暴击强化装置，均无明显选中高亮。",
+    "visible_facts": [
+      "三张卡顶部均为蓝框拳头图标。左卡「（光明/黑暗）暴击强化装置」标有星月图标，说明写明光明、黑暗属性英雄的暴击率和暴击伤害提升30%。",
+      "中卡「（自然）暴击强化装置」标有绿色树形图标，说明写明自然属性英雄的暴击率和暴击伤害提升40%。",
+      "右卡「（火焰）暴击强化装置」标有红色火焰图标，说明写明火焰属性英雄的暴击率和暴击伤害提升40%。",
+      "底部提示「请选择装置后按下决定装置按钮。」，「打开装置背包」可见，「决定装置」呈暗色。背景可见「返回」、20/74和「下一层」。"
+    ],
+    "uncertain": [
+      "最终选择及装置实际生效情况未知。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0696",
+    "name": "device_selection_class_options_unselected_01.png",
+    "image": "tests/fixtures/automaton_tower/global_cn/2026-11-15_18-18-38-564782.png",
+    "sha256": "a5890438726b8914696dd7c9fbe0ba88c6b50c509190d92aca53cee349d43edc",
+    "description_zh": "装置选择页显示盗贼、战士和精灵师三种职业装置，均无明显选中高亮。",
+    "visible_facts": [
+      "左卡是紫框英雄装置「（盗贼）基本技能连射装置」，说明为「盗贼英雄首次发动攻击后，使用2次基本技能。」",
+      "中卡是蓝框稀有装置「（战士）攻击强化装置」，说明为「战士英雄的伤害量、暴击率提升40%。」",
+      "右卡是蓝框稀有装置「（精灵师）行动强化装置」，说明为「某人回合结束时，精灵师英雄的速攻值提升10%。」",
+      "底部提示「请选择装置后按下决定装置按钮。」，「打开装置背包」可见，「决定装置」呈暗色。背景可见「返回」、20/55和「下一层」。"
+    ],
+    "uncertain": [
+      "最终选择及装置实际生效情况未知。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0697",
+    "name": "tower_device_selection_thief_device_highlighted_01.png",
+    "image": "tests/fixtures/automaton_tower/global_cn/2026-11-15_18-18-48-486917.png",
+    "sha256": "3f08ca2e89183ea5e0eeef852060aaaff6a319541d11abb2b211a17ccbfc1788",
+    "description_zh": "装置选择页并排显示三张职业装置卡，左侧盗贼装置高亮，“决定装置”按钮呈亮绿色。",
+    "visible_facts": [
+      "左卡带拳头图标，标为“英雄装置”。“（盗贼）基本技能连射装置”的说明为“盗贼英雄首次发动攻击后，使用2次基本技能。”",
+      "中卡为稀有装置“（战士）攻击强化装置”，说明写明战士英雄的伤害量、暴击率提升40%。",
+      "右卡为稀有装置“（精灵师）行动强化装置”，说明写明某人回合结束时，精灵师英雄的速攻值提升10%。",
+      "下方提示“请选择装置后按下决定装置按钮。”，旁边可见“打开装置背包”。暗色背景右下可见“20/55”和“下一层”。"
+    ],
+    "uncertain": [
+      "未显示确认结果，无法判断装置是否已获得。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0698",
+    "name": "tower_device_selection_no_card_highlighted_01.png",
+    "image": "tests/fixtures/automaton_tower/global_cn/2026-11-18_21-17-55-551.png",
+    "sha256": "90c063ea06cba63ebb43bb32ecf3e93596bd52b7da2793c0ca004d388fec1846",
+    "description_zh": "装置选择页显示三张共用装置卡，未见单张卡片高亮，“决定装置”按钮较暗。",
+    "visible_facts": [
+      "左卡为传说装置“首次回合产生特殊钉2级装置”，顶部显示“Lv.Max/2”。说明写明战斗开始时使全体敌人在2回合内产生【1个/2个】特殊钉，无法解除，特殊钉使所受伤害量提升30%。",
+      "中卡为高级装置“基本技能发动装置”。说明写明我军人员发动单一攻击后，有70%的几率额外发动基本技能。基本技能不会触发此效果，每回合仅能发动一次。",
+      "右卡为高级装置“效果命中强化装置”，说明写明我军人员的效果命中提升70%。三张卡都标有“共用”。",
+      "下方提示“请选择装置后按下决定装置按钮。”，可见“打开装置背包”。暗色背景右下可见“20/69”和“下一层”。"
+    ],
+    "uncertain": [
+      "未显示最终选择或装置生效情况。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0699",
+    "name": "tower_battle_preparation_stage_five_floor_eighteen_01.png",
+    "image": "tests/fixtures/automaton_tower/global_cn/Scrcpy-20261118-214443-322.png",
+    "sha256": "d351feb3ff76d923d9aa44902abce534be581b01155a623bc5e0bf9c8d48edac",
+    "description_zh": "欧多马顿塔第5阶段第18层的准备战斗页，左侧显示出战队伍，右侧列出敌人、怪物强化装置和可获得的奖励。",
+    "visible_facts": [
+      "队名为“欧多马顿塔1队”。阵中有四名角色，均标为60级。旁边的圆形头像标有“01”，下方写有“辅助英雄无法参与”。",
+      "队伍战斗力为920,338，怪物战斗力为903,000。“登场的敌人”下有两个头像，均标为57级。",
+      "“怪物强化装置”下有五个圆形图标，边框从左到右为蓝、蓝、蓝、绿、紫。“可获得的奖励”下有一个红色图标。",
+      "顶部资源数字依次为1,086,269、6/360、295,233,289和2,497。铃铛与信封角标分别为6和8。",
+      "底部可见“管理队伍”“装置背包”“托管战斗”，绿色“战斗开始”按钮内显示行动力图标和25/6。"
+    ],
+    "uncertain": [
+      "未显示奖励名称、五个装置的具体效果或战斗结果。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0700",
+    "name": "tower_energy_purchase_leaf_option_highlighted_01.png",
+    "image": "tests/fixtures/automaton_tower/global_cn/Scrcpy-20261118-214446-585.png",
+    "sha256": "84cfd3f370283facede54f286d62df7aca93fac168cdb7b8f46100c05f6efc09",
+    "description_zh": "准备战斗页上覆盖“行动力不足”购买弹窗，左侧绿叶兑换方案带亮黄色边框。",
+    "visible_facts": [
+      "弹窗提示“可使用以下货币立即购买行动力。”",
+      "左侧显示1个绿叶图标兑换80点行动力，下方写有“持有：116”。",
+      "右侧显示30个蓝色晶石兑换60点行动力，下方写有“持有：2497”。",
+      "下方写有“此商品与商店中出售的商品相同。”，底部有“取消”和“购买”按钮。",
+      "背景变暗，仍可见战斗开始按钮上的25/6。屏幕左上显示1:44，底部可见系统导航键。"
+    ],
+    "uncertain": [
+      "未显示是否购买、取消或扣除货币。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0701",
+    "name": "automaton_tower_battle_prep_insufficient_energy_01.png",
+    "image": "tests/fixtures/automaton_tower/global_cn/Scrcpy-20261118-214532-584.png",
+    "sha256": "7b2618fb44372db2ca33cc4d6869ad9d3cde87b0fb0993067fb01d56790968fd",
+    "description_zh": "欧多马顿塔备战页上显示“行动力不足”弹窗，右侧购买方案有黄色边框。",
+    "visible_facts": [
+      "弹窗写有“可使用以下货币立即购买行动力。”",
+      "左侧方案为1片绿叶兑换80行动力，显示“持有：116”。",
+      "右侧方案为30颗蓝色晶石兑换60行动力，显示“持有：2497”。",
+      "下方写有“此商品与商店中出售的商品相同。”，并列显示“取消”和“购买”按钮。",
+      "背景可辨“准备战斗”“欧多马顿塔第5阶段”“第18层”，顶部行动力为6/360，“战斗开始”旁显示25/6。"
+    ],
+    "uncertain": [
+      "是否确认购买、实际消耗哪种货币未知。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0702",
+    "name": "automaton_tower_battle_prep_purchase_success_01.png",
+    "image": "tests/fixtures/automaton_tower/global_cn/Scrcpy-20261118-214538-002.png",
+    "sha256": "ab09ae0ef99a4633fa3fe0c2d4eb927326286e389cab7c8a40eaac21de478b55",
+    "description_zh": "欧多马顿塔第5阶段第18层备战页显示“购买成功！”，上方同时显示80行动力提示。",
+    "visible_facts": [
+      "上方提示含“入场券”“行动力”和数字80。顶部行动力为86/360，蓝色晶石为2,497。",
+      "左侧标有“欧多马顿塔1队”，场上四名角色均标为60级。旁边头像标有01，下方写有“辅助英雄无法参与”。",
+      "右侧“登场的敌人”有两个57级头像，“怪物强化装置”有五个图标，“可获得的奖励”有一个红色图标。",
+      "底部队伍战斗力为920,338，怪物战斗力为903,000。绿色“战斗开始”按钮显示25/86。"
+    ],
+    "uncertain": [
+      "购买所用货币及其扣除数量未显示。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0703",
+    "name": "automaton_tower_battle_prep_floor_eighteen_ready_01.png",
+    "image": "tests/fixtures/automaton_tower/global_cn/Scrcpy-20261118-214539-811.png",
+    "sha256": "08e897aef0b5fe776f8d56197b00e44dac3f149560b5fdd6954892af49df1c37",
+    "description_zh": "欧多马顿塔第5阶段第18层备战页完整显示队伍、敌人和“战斗开始”按钮，画面中没有购买提示。",
+    "visible_facts": [
+      "“欧多马顿塔1队”有四名60级角色。旁边头像标有01，下方写有“辅助英雄无法参与”。",
+      "顶部资源栏依次显示1,086,269、86/360、295,233,289、2,497。",
+      "右侧有两个57级敌人头像、五个怪物强化装置图标和一个红色奖励图标。",
+      "队伍战斗力为920,338，怪物战斗力为903,000。绿色“战斗开始”按钮显示25/86。",
+      "下方可见“管理队伍”“装置背包”和“托管战斗”。"
+    ],
+    "uncertain": [
+      "奖励名称未显示，是否随后开始战斗未知。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0704",
+    "name": "automaton_tower_battle_prep_mostly_black_01.png",
+    "image": "tests/fixtures/automaton_tower/global_cn/Scrcpy-20261118-214542-792.png",
+    "sha256": "8b49923a5c41b04ad23498b6fe05c12790890cd7f9cdbd52b8fb6b51bbc4511c",
+    "description_zh": "游戏画面大部分呈黑色，左侧仍可辨认欧多马顿塔备战页的部分内容，顶部和底部可见系统栏。",
+    "visible_facts": [
+      "左上仍可辨“准备战斗”和“欧多马顿塔1队”，左下可辨“管理队伍”。",
+      "左侧隐约可见角色轮廓和一小段蓝色站位圆环，中部及右侧大面积为黑色。",
+      "左上系统时间为1:45，旁有三角警示图标。底部系统导航栏显示三角形、圆形和方形按键。"
+    ],
+    "uncertain": [
+      "画面变暗的原因未知，无法判断是否正在加载或已进入战斗。"
+    ],
+    "confidence": "0.98",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0705",
+    "name": "battle_encounter_wave_01.png",
+    "image": "tests/fixtures/automaton_tower/global_cn/Scrcpy-20261118-214546-109.png",
+    "sha256": "b02078a72f72c2633dda6ada17812b154212e7355541538ed99b9470074dfbd5",
+    "description_zh": "战斗画面中央出现红色遭遇提示，左侧四名角色与右侧五个敌方单位对峙。",
+    "visible_facts": [
+      "中央叠字为“WAVE（波次）”和“ENEMY ENCOUNTER（遭遇敌人）”。",
+      "左侧四名角色均标为60级。右侧有三个橙黑人形单位和两只紫色兽形单位，均标为57级。双方头顶可见绿色血条。",
+      "顶部“怪物强化装置”旁有向上箭头，上方横栏有五枚圆形图标。",
+      "左上角两个图标旁分别显示0和1/1。右上角有两倍速标记和暂停图标，右下角四个角色头像下方均有勾号。"
+    ],
+    "uncertain": [
+      "本帧未显示关卡名称、楼层或战斗结果。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0706",
+    "name": "tower_results_floor_twenty_five_clear_01.png",
+    "image": "tests/fixtures/automaton_tower/global_cn/Scrcpy-20261119-002339-641.png",
+    "sha256": "5cba8cdaa4ccd95aa125629406a3647ca33dbf8624b04f0d995ad357b60b6991",
+    "description_zh": "第25层通关结算画面显示占领奖励，右下角有“征服”按钮。",
+    "visible_facts": [
+      "中央金色徽记上显示“CLEAR（通关）”，下方写有“第25层”和“占领奖励”。",
+      "橙黄色晶体状奖励图标下标有13。",
+      "左侧四个角色头像上方的数字从上到下为10、3、15、15。背景中可见四名站立的角色。",
+      "顶部可见“怪物强化装置”和向下箭头，左上角显示1和1/1。"
+    ],
+    "uncertain": [
+      "奖励的正式名称、是否已到账及头像数字的含义未显示。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0707",
+    "name": "tower_conquest_notice_displayed_01.png",
+    "image": "tests/fixtures/automaton_tower/global_cn/Scrcpy-20261119-002347-457.png",
+    "sha256": "7f406255efca271c804ad1921517beeba3ea3beeb724d8d480cc989112d68ff1",
+    "description_zh": "标题为“征服欧多马顿塔”的蓝色弹窗覆盖在变暗的第25层结算画面上。",
+    "visible_facts": [
+      "正文为“已击败了欧多马顿塔里的所有敌人，但不祥的能量依然笼罩着整座塔，感觉再过不久，塔又会恢复原状了吧。”",
+      "弹窗底部写有“点击关闭”，下方有向下箭头。",
+      "背景仍可辨认“第25层”、奖励数量13和右下角的“征服”按钮。"
+    ],
+    "uncertain": [
+      "关闭弹窗后的页面及塔恢复原状的具体时间未知。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0708",
+    "name": "tower_overview_stage_five_conquered_01.png",
+    "image": "tests/fixtures/automaton_tower/global_cn/Scrcpy-20261119-002351-615.png",
+    "sha256": "35861511ef883c79efc303fcde58996ef7bcb2d0c6bbbd98ad3bd19fd60f286d",
+    "description_zh": "欧多马顿塔总览页显示第5阶段已征服，右侧文字确认该层奖励已领取。",
+    "visible_facts": [
+      "左上角写有“战斗”。高塔插画旁标题为“欧多马顿塔”，说明为“因来历不明的能量而不断变化的塔，请调查欧多马顿塔获取丰厚的奖励吧！”",
+      "右侧显示“第5阶段”“征服”和“已占领该层并领取了奖励。”，底部有绿色“入场”按钮。",
+      "左下角显示“剩余10小时”，下方暗色按钮显示“重置阶段0/3”。",
+      "顶部资源数值依次为1,086,269、80/360、297,768,989、2,947，铃铛角标为6。"
+    ],
+    "uncertain": [
+      "本帧未标出具体楼层号，也未显示点击“入场”后的页面。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0709",
+    "name": "automaton_tower_season_info_two_hero_portraits_01.png",
+    "image": "tests/fixtures/automaton_tower/global_cn/e7-tower-popup.png",
+    "sha256": "efba8dd11ab39df04eacc207558ac3b5e669e305b8360c2aa6cf8d7cc441f455",
+    "description_zh": "欧多马顿塔页面上打开了“赛季信息”弹窗，“英雄”栏并排显示两张头像。",
+    "visible_facts": [
+      "正文为“欧多马顿塔因未知能量而不断变化。请查看本赛季的全新装置。”",
+      "左侧头像为红发角色，右侧头像为灰发角色，均未显示姓名。弹窗下方写有“点击关闭”。",
+      "变暗的背景可见“第5阶段”“第1层”“目前楼层完成奖励”“下级装备强化石”“剩余11天”“重置阶段3/3”和“入场”。",
+      "顶部资源栏可辨数字为1,078,293、360/360、276,760,352和550。"
+    ],
+    "uncertain": [
+      "头像对应的英雄姓名、装置效果及点击头像后的结果未知。"
+    ],
+    "confidence": "0.99",
+    "review_status": "reviewed"
+  }
+]

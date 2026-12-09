@@ -1,9 +1,0 @@
-{
-  "sample_id": "fixture_0275",
-  "reviewer_agent": "/root/review_0271",
-  "image_sha256": "db9f1f1b2ba5e33671c9bad4488654c33116c2b98b8fdba7b6c9d1e6927688a7",
-  "independent_observation": [
-    "获得奖励弹窗展示五种物品，橙色物品数量 2、绿叶数量 4。",
-    "背景部分可见勾号。"
-  ]
-}

@@ -1,8 +1,0 @@
-{
-  "sample_id": "fixture_0191",
-  "reviewer_agent": "/root/review_evidence/batch_check_g",
-  "source_image_sha256": "17ec2ef48c704a5cfe74c27212c4854913a79cb6e8be5ef6b1e684d94664c799",
-  "observation": "0191：标题「魔导士招募券」，智武卡片金框，左栏有智武、满级60、战斗力227,194和属性，右下紫色「招募英雄」；顶端4/4、15/20。看得出选中，不能确认招募已执行或筛选条件。",
-  "recorded_at_utc": "2026-12-07T08:09:36.951Z",
-  "recorder": "/root/review_evidence"
-}

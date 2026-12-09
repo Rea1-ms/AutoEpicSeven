@@ -1,8 +1,0 @@
-{
-  "sample_id": "fixture_0199",
-  "reviewer_agent": "/root/review_evidence/batch_check_h",
-  "source_image_sha256": "eb253ce4c3ae3cb87adcbe3f93df9e6a7dc96ece441ae6b88e479d097566129e",
-  "observation": "0199：标题、队伍六人、顶部及底部计数同0198；赛珂兰特绿条约过半，其余五条看起来满。可见差异是赛珂兰特绿条比0198长，来源和确切数值不明。",
-  "recorded_at_utc": "2026-12-07T08:09:36.979Z",
-  "recorder": "/root/review_evidence"
-}

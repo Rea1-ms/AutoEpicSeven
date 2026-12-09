@@ -1,8 +1,0 @@
-# fixture_0271 第二版图文复核
-
-复核者：/root/blind_0271，为此前独立内容复核者；记录者：/root，按复核者原文代存。首稿作者身份尚未核实，不能据此证明与首稿作者不同。
-原图及图文图片 SHA-256：C35A045639BE09A29E6A9ED24C8997E0E87079D8BFE8C7B8D16CCB3AA32E0CDC
-图文标注 SHA-256：DDFF90A3BBB1B492B15AEC518E76D3792B08739E46605D12CEF0C6B3813B3D5A
-修订稿 revision_02.json SHA-256：21DED3B91C09032C2CBB9421D576A16B6044DD6C4C64681CC1D5F422C7F52EE0
-
-结论：通过。图文图片与此前查看的原图哈希一致；标注的 sample_id、proposed_name、description_zh、visible_facts、uncertain、confidence 六项与第二版修订稿一致。图片和标注文件同名，图片名与 proposed_name 一致。该结论仅覆盖所列文件及其当前哈希，不确认首稿作者身份。

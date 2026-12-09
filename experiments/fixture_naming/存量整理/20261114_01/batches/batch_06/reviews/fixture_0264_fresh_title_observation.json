@@ -1,8 +1,0 @@
-{
-  "fixture": "fixture_0264",
-  "image_sha256": "9d0979052d9c5e32e5d433a9fea9eed57cd4715a37cf336c3c6aac7e4e8b5da2",
-  "observer": "OpenAI Codex（GPT-6），独立子代理 /root/batch06_0264_title_blind_fresh",
-  "observation": "画面左上角标题：名助手艾莲西亚的事件手册",
-  "uncertainty": "无明显不确定字",
-  "method": "先独立查看原图，未读取稿件或已有观察"
-}

@@ -1,8 +1,0 @@
-{
-  "sample_id": "fixture_0193",
-  "reviewer_agent": "/root/review_evidence/spot_0193",
-  "recorder": "/root/review_evidence",
-  "recorded_at_utc": "2026-12-07T07:49:00.295Z",
-  "source_image_sha256": "2b76a5f044208ba81b60e81baaef0ea5e13eaadefb1043ababed2d0de805dfee",
-  "observation": "0193 独立看图记录：左上标题“射手招募券”。列表中“海边的维尔萝娜”有金框，左栏同名，显示满级 60、战斗力 213,878。上方有“筛选”“搜索”，右下按钮为“招募英雄”。图中只能确认当前选中的英雄，没有招募完成提示，无法确认是否点击或招募成功。"
-}

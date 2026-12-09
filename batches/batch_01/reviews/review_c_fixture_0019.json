@@ -1,8 +1,0 @@
-{
-  "reviewer_agent": "/root/batch01_reviewer_c_probe",
-  "sample_id": "fixture_0019",
-  "reviewed_proposal_sha256": "ba887cec6da702173fb9e881cecb925caaa4ceaa11118b127264a2a6cac2b7d2",
-  "independent_observations": "战斗技能演出画面，整体为黑色背景与紫色光效；中央显示持有书本的女性角色，左下显示保健室老师律荷及生命值28769/28769，左上文字为重生的时刻到了！。右上可见两倍速、自动和暂停控件，底部有角色行动条与三个队伍头像。",
-  "issues": [],
-  "decision": "accept"
-}

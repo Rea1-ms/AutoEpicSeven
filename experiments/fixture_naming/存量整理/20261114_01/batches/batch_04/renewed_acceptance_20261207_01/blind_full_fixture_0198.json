@@ -1,8 +1,0 @@
-{
-  "sample_id": "fixture_0198",
-  "reviewer_agent": "/root/review_evidence/batch_check_h",
-  "source_image_sha256": "5d3374761f42f122ea2e4095830a87a978bfc5d9ae270a348b9349e6fae2f033",
-  "observation": "0198：标题“招募英雄”，左侧未选；六张卡，尤贝乌斯、赛珂兰特、罪戾的安洁莉卡、布里克、起源拉斯、保健室老师律荷，顶部3、52、378、4/4、18/19；赛珂兰特绿条约四成，其他绿条接近满，底部战利品5、英雄6。绿色条的精确数值和前后操作未显示。",
-  "recorded_at_utc": "2026-12-07T08:09:36.975Z",
-  "recorder": "/root/review_evidence"
-}

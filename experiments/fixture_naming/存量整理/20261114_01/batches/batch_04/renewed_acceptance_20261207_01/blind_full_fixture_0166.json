@@ -1,8 +1,0 @@
-{
-  "sample_id": "fixture_0166",
-  "reviewer_agent": "/root/review_evidence/batch_check_c",
-  "source_image_sha256": "cd4cf973e51516868352d48a5f4b5c2a560d519e15b9c904c675c203585a4212",
-  "observation": "0166 标题「彗星神殿：外围区域」，路线图只有最左交叉双剑显亮、上方白色倒三角，其余节点暗，左下圆标1、英雄3；没有战斗画面或选定后的变化。",
-  "recorded_at_utc": "2026-12-07T08:09:36.862Z",
-  "recorder": "/root/review_evidence"
-}

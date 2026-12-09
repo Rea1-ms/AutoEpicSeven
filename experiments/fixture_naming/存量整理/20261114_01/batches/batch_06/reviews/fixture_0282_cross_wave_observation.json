@@ -1,8 +1,0 @@
-{
-  "fixture": "fixture_0282",
-  "observer": "/root/cross_issue_0282",
-  "observed_at_utc": "2026-11-17T03:12:24.7020484Z",
-  "image_sha256": "76a0daeaf357949b3f0af37c5a44927c91a08336f0aeb1f9e19e8e5131dae2f3",
-  "observation": "商店页面选中一般分类；左上光谱核心商品卡右上显示 3/3，卡片底部写每日购买及 160，另有商品卡显示 7/10、5/5 等数字。画面未单独解释 3/3 的确切含义。",
-  "scope": "观察于读取稿件及输出名称之前保存"
-}

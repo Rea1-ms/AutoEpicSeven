@@ -1,8 +1,0 @@
-{
-  "sample_id": "fixture_0155",
-  "reviewer_agent": "/root/review_evidence/batch_check_a",
-  "source_image_sha256": "386c39faa124afde6009bc1aeeb3b3b256f1e367d16926c03852858acc423736",
-  "observation": "0155｜「彗星神殿：中心区域」骷髅与骸骨王座事件。三项选项「坐上王座。」显示 1 名随机英雄死亡、招募 1 名英雄；「收起王座下方的碎片。」下方标碎片图标 50；「向王座献上碎片并行礼。」标消耗 50 个次元碎片、英雄 Rank（阶级）提升 1 阶。未显示已选或结算结果。",
-  "recorded_at_utc": "2026-12-07T08:09:36.823Z",
-  "recorder": "/root/review_evidence"
-}

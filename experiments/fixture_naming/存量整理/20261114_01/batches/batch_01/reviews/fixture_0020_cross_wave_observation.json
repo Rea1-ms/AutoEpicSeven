@@ -1,7 +1,0 @@
-{
-  "fixture": "fixture_0020",
-  "observer": "/root/cross_issue_0020",
-  "observed_at_utc": "2026-11-16T21:01:40.6503755Z",
-  "image_sha256": "50c883a8c2a54adedbe0828205d8b24c7e25480dbb8572ade6406616a7648e1e",
-  "observation": "画面上方显示 VICTORY，左上蓝色图标旁为 3/3，未见其含义的文字说明；下方圆形标记为 2，横条上显示 0/150 和 +150。中央显示次元碎片及 56，底部为继续探查按钮。"
-}

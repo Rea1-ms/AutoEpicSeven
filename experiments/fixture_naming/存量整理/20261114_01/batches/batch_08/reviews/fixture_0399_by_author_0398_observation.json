@@ -1,9 +1,0 @@
-{
-  "sample_id": "fixture_0399",
-  "observer_agent": "/root/author_0398",
-  "image_sha256": "49d833a485f56f1f596a0d6a3aef5919f0ac2bfd83f78c9fa4c6bb77719af50e",
-  "observation_zh": "准备战斗页右侧显示紧急任务上级和快速战斗；本日快速战斗剩余次数为 9，提示框显示 3/5 和一天可完成5次。左侧有四名角色，底部快速战斗按钮旁显示 30/475。",
-  "uncertainty": [
-    "3/5 的具体计数含义无法仅从画面确认。"
-  ]
-}

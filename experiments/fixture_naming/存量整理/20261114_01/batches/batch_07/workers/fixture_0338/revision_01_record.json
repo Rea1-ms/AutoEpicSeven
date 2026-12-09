@@ -1,8 +1,0 @@
-{
-  "sample_id": "fixture_0338",
-  "revision_author": "/root/author_0338",
-  "reason": "自查移除名称中未经确认的消耗含义，只保留画面显示的20/96。",
-  "image_sha256": "89c7c80cb5c083dd65cbe5fded6bcae24b325d66e9c8afdacd29a2ea66c49849",
-  "original_sha256": "b68051bd14aea8e9dd586d05ce3cad4fcfbb26ee6bddcfd17a996397b1042026",
-  "revised_sha256": "0a9e119858ac96d50f1cac765da84b6f84654b9892aaa8f34f0916c92856cc85"
-}

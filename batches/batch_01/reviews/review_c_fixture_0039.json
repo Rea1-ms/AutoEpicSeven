@@ -1,8 +1,0 @@
-{
-  "reviewer_agent": "/root/batch01_reviewer_c_probe",
-  "sample_id": "fixture_0039",
-  "reviewed_proposal_sha256": "9f4af98a2df67293ba0d8d318f020322c7f8c57b3996d91ba7a705ded0575261",
-  "independent_observations": "彗星神殿·外围区域的古剑事件画面，中央古剑插在发蓝光的石台中。提示文字描述古老的剑深深插入地面，剑柄充满灰尘，剑刃闪烁污浊冷冽的光芒。底部三个选项分别为尝试拔出剑（战斗后获得门卫之剑碎片）、行礼后撤离（消耗60个次元碎片，获得门卫之剑碎片）、触碰寄宿在剑中的气息（所有英雄生命值降低25%，获得2个次元骰子）。",
-  "issues": [],
-  "decision": "accept"
-}

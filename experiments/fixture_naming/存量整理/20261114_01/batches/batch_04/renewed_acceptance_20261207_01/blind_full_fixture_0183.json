@@ -1,8 +1,0 @@
-{
-  "sample_id": "fixture_0183",
-  "reviewer_agent": "/root/review_evidence/batch_check_f",
-  "source_image_sha256": "181e7aeff418b445132971c341ab2ded9913b0bf5bebe20ed9013d0077cde4a6",
-  "observation": "0183：页首“彗星神殿：中心区域”。分岔路线图有问号、营火、天秤、宝箱等图标。黄色点线朝蓝色发光问号延伸，右侧另有上方带白色倒三角的亮宝箱。左下进度圈4、战利品5、英雄6。不能确定宝箱是否已开，或点击哪个节点。",
-  "recorded_at_utc": "2026-12-07T08:09:36.907Z",
-  "recorder": "/root/review_evidence"
-}

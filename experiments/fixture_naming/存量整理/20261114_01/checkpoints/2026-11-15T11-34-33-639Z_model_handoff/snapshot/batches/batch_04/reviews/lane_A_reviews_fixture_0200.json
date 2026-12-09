@@ -1,1 +1,0 @@
-{"reviewer":"lane_A","sample_id":"fixture_0200","scores":{"page_accuracy":3,"object_accuracy":5,"state_accuracy":5,"fact_boundary":3,"format":5,"overall":3},"issues":["可见标题为“彗星神殿：中心区域”，提案事实写成“普星神殿”属于页面名称错误；应修正标题并复核页面层级。"],"decision":"revise"}

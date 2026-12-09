@@ -1,1 +1,0 @@
-{"agent_id":"/root/blind_0402","sample_id":"fixture_0402","proposed_name":"emergency_mission_battle_preparation_quick_battle_3_of_5_01.png","description_zh":"紧急任务上级的准备战斗页面，显示四名队员、快速战斗选项及一天可完成五次的提示，提示内显示3/5。","visible_facts":["页面标题为准备战斗","右侧显示紧急任务上级","画面中有四名队员","快速战斗区域显示本日剩余次数10","提示框显示3/5和一天可完成5次","快速战斗按钮旁显示90/305"],"uncertain":["提示中的3/5具体对应的计数对象无法仅凭画面确定"],"confidence":"high"}

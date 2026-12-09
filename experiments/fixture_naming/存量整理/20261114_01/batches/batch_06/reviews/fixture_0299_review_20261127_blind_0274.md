@@ -1,7 +1,0 @@
-# fixture_0299 独立复核
-
-复核者：/root/blind_0274。记录者：/root（按复核者原文代存）。
-独立观察：batches/batch_06/reviews/fixture_0299_independent_20261127_blind_0274.md；SHA-256：c89d4f4a8a1fe8e2fd14f6053a28fdcaebfe2ac3b899be8849081eaa8dded7fb。正文与本人观察一致，原图 SHA-256：cbabef187b6ba13c80ed1b093d36557b8a7d58b1ef87d4819000feb2efb59d37。
-复核版本：batches/batch_06/workers/fixture_0299/revision_01.json；SHA-256：92120d223e7f3f860b3420a64ef7c31af764742bfceb5106f9169879e46e2895。
-结论：接受。名称和描述中的红色发光圆环、深色圆盘、主界面及德朗商店入口均有画面依据；遮挡内容及入口状态保持不确定。
-身份：该版本及其证据文件记载修订者为 /root/author_0299；本人未参与写作或修订。作者字段与证据记录本身不能独立证明历史执行身份，身份仍有未核实之处。
