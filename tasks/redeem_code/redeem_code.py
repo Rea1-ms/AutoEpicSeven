@@ -40,6 +40,7 @@ class RedeemResult(str, Enum):
 ALREADY_REDEEMED_MESSAGES = frozenset({
     "礼包码已兑换", "该礼包码已兑换", "已兑换过该礼包码", "您已兑换过该礼包码",
     "礼包码已领取", "该礼包码已领取", "已领取过该礼包码", "您已领取过该礼包码",
+    "礼包码已使用",
 })
 
 
@@ -140,16 +141,20 @@ class RedeemCode(UI):
             return False
         finally:
             active_ime, shown = keyboard.current_ime()
-            if shown:
-                keyboard.press("back")
-            if previous_ime and active_ime != previous_ime:
-                keyboard.shell(["ime", "set", previous_ime])
+            try:
+                if shown:
+                    keyboard.press("back")
+            finally:
+                if previous_ime and previous_ime != "null" and active_ime != previous_ime:
+                    keyboard.shell(["ime", "set", previous_ime])
 
-    def _redeem_result(self) -> RedeemResult | None:
+    def _redeem_result(self, *, read_text=True) -> RedeemResult | None:
         if self.appear(REDEEM_SUCCESS, similarity=0.95):
             return RedeemResult.SUCCESS
         if self.appear(REDEEM_NOT_FOUND, similarity=0.95):
             return RedeemResult.NOT_FOUND
+        if not read_text:
+            return None
         text = "".join(self.result_ocr.ocr_single_line(self.device.image).split()).rstrip("。.!！")
         if text in ALREADY_REDEEMED_MESSAGES:
             return RedeemResult.ALREADY_REDEEMED
@@ -168,16 +173,33 @@ class RedeemCode(UI):
         submit_timeout = Timer(15)
         input_timeout = Timer(25).start()
         input_settle = Timer(1)
+        focus_retry = Timer(3)
+        poll_input = Timer(0.35)
         poll_result = Timer(1)
+        last_input = last_result = None
+        value = ""
         for image in self.loop(skip_first=skip_first_screenshot):
             in_form = self.appear(REDEEM_FORM)
             popup = in_form and self.appear(REDEEM_RESULT_CLOSE)
             if submit_timeout.started():
-                if popup and poll_result.reached():
-                    result = self._redeem_result()
-                    if result is not None:
-                        return result
-                    poll_result.reset()
+                if popup:
+                    # The background may keep animating behind the popup. Only
+                    # changes to its message can turn an unknown reply into a
+                    # confirmed result. Never carry a sample to the next code.
+                    pixels = self.image_crop(OCR_REDEEM_RESULT, copy=False).tobytes()
+                    if pixels != last_result:
+                        # Known templates can finish on the first changed
+                        # frame even while OCR of an animating label is gated.
+                        read_text = poll_result.reached()
+                        result = self._redeem_result(read_text=read_text)
+                        if result is not None:
+                            return result
+                        if read_text:
+                            last_result = pixels
+                            poll_result.reset()
+                else:
+                    last_result = None
+                    poll_result.clear()
                 # A missed or delayed response is ambiguous. Keep the code
                 # pending without clicking submit again during this run.
                 if submit_timeout.reached():
@@ -189,6 +211,7 @@ class RedeemCode(UI):
             elif popup:
                 # A popup left over from a previous code or an interrupted run
                 # cannot confirm this code. Close it before entering any text.
+                entered = focus_pending = False
                 if self.appear_then_click(REDEEM_RESULT_CLOSE, interval=2):
                     continue
             else:
@@ -200,21 +223,32 @@ class RedeemCode(UI):
                     input_attempts += 1
                     input_timeout.reset()
                     input_settle.reset()
+                    last_input = None
+                    poll_input.clear()
                     continue
                 if in_form and self.appear(REDEEM_SUBMIT) and self.appear(REDEEM_INPUT):
-                    if entered:
-                        value = self.code_ocr.ocr_single_line(image).strip()
-                        if value == code:
-                            if cooldown.reached():
+                    if entered and cooldown.reached() and poll_input.reached():
+                        # Verify the current field when submission is possible.
+                        # A blinking caret may be read as a trailing '|'. Wait
+                        # for the clean frame instead of stripping a character
+                        # or typing the code again. In particular I and 1 are
+                        # valid characters and must match exactly.
+                        pixels = self.image_crop(OCR_REDEEM_CODE, copy=False).tobytes()
+                        if pixels != last_input:
+                            value = self.code_ocr.ocr_single_line(image).strip()
+                            last_input = pixels
+                            poll_input.reset()
+                            if value == code:
                                 self.device.click(REDEEM_SUBMIT)
                                 cooldown.reset()
                                 submit_timeout.start()
-                            continue
-                        if not input_settle.reached():
-                            continue
-                        entered = False
-                    if input_attempts < 2 and self.appear_then_click(REDEEM_INPUT, interval=2):
+                                continue
+                        if value != code + "|" and input_settle.reached() and input_attempts < 2:
+                            entered = False
+                    if not entered and (not focus_pending or focus_retry.reached()) and input_attempts < 2:
+                        self.device.click(REDEEM_INPUT)
                         focus_pending = True
+                        focus_retry.reset()
                         continue
 
             if self.handle_network_error():
