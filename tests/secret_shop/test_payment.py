@@ -365,13 +365,13 @@ class PaymentReplayTests(unittest.TestCase):
         self.assertEqual(shop.covenant_bought, 1)
         self.assertEqual(shop.currency_reads, [(1, 'gold'), (4, 'gold')])
 
-    def test_ordinary_scan_and_image_confirmed_refresh_do_not_read_resources(self):
+    def test_image_confirmed_refresh_reads_only_the_pre_payment_stones(self):
         frames = [Frame()] * 4 + [Frame(page='refresh')]
         frames += [Frame(goods=(5, 6, 7, 8))] * 9
         shop, result = self.run_shop(frames, SecretShop_OnlyFree=False)
         self.assertTrue(result)
         self.assertEqual(shop.refresh_count, 1)
-        self.assertEqual(shop.currency_reads, [])
+        self.assertEqual(shop.currency_reads, [(3, 'skystone')])
         self.assertEqual(shop.device.actions, [(1, 'swipe'), (3, 'REFRESH'), (4, 'REFRESH_CONFIRM'), (9, 'swipe')])
 
     def test_unchanged_resource_pixels_do_not_repeat_ocr_while_waiting(self):

@@ -167,7 +167,7 @@
         "tests.secret_shop.test_captures.CapturedShopTests.test_page_and_confirmation_states",
         "tests.secret_shop.test_captures.CapturedShopTests.test_visible_resource_balances",
         "tests.secret_shop.test_captures.CapturedShopTests.test_currency_image_cache_ignores_background_and_detects_last_digit_change",
-        "tests.secret_shop.test_captures.CapturedShopTests.test_captured_visual_refresh_does_not_call_ocr",
+        "tests.secret_shop.test_captures.CapturedShopTests.test_captured_visual_refresh_reads_only_pre_payment_stones",
         "tests.secret_shop.test_captures.CapturedShopTests.test_goods_snapshot_ignores_sale_dimming_and_rejects_new_goods",
         "tests.secret_shop.test_captures.CapturedShopTests.test_available_and_sold_targets_in_both_scroll_positions",
         "tests.secret_shop.test_captures.CapturedShopTests.test_covenant_and_mystic_debits_match_the_displayed_price",
@@ -206,7 +206,7 @@
         "tests.secret_shop.test_captures.CapturedShopTests.test_page_and_confirmation_states",
         "tests.secret_shop.test_captures.CapturedShopTests.test_visible_resource_balances",
         "tests.secret_shop.test_captures.CapturedShopTests.test_captured_refresh_network_error_keeps_one_pending_payment",
-        "tests.secret_shop.test_captures.CapturedShopTests.test_captured_visual_refresh_does_not_call_ocr",
+        "tests.secret_shop.test_captures.CapturedShopTests.test_captured_visual_refresh_reads_only_pre_payment_stones",
         "tests.secret_shop.test_captures.CapturedShopTests.test_goods_snapshot_ignores_sale_dimming_and_rejects_new_goods",
         "tests.secret_shop.test_captures.CapturedShopTests.test_available_and_sold_targets_in_both_scroll_positions",
         "tests.secret_shop.test_captures.CapturedShopTests.test_first_refresh_has_exactly_one_debit",
@@ -245,7 +245,7 @@
       "used_by": [
         "tests.secret_shop.test_captures.CapturedShopTests.test_page_and_confirmation_states",
         "tests.secret_shop.test_captures.CapturedShopTests.test_captured_refresh_network_error_keeps_one_pending_payment",
-        "tests.secret_shop.test_captures.CapturedShopTests.test_captured_visual_refresh_does_not_call_ocr",
+        "tests.secret_shop.test_captures.CapturedShopTests.test_captured_visual_refresh_reads_only_pre_payment_stones",
         "tests.secret_shop.test_captures.CapturedShopTests.test_captured_refresh_confirms_exact_debit",
         "tests.secret_shop.test_captures.CapturedShopTests.test_captured_refresh_retries_persistent_confirmation"
       ]
@@ -281,7 +281,7 @@
         "tests.secret_shop.test_captures.CapturedShopTests.test_visible_resource_balances",
         "tests.secret_shop.test_captures.CapturedShopTests.test_captured_refresh_network_error_keeps_one_pending_payment",
         "tests.secret_shop.test_captures.CapturedShopTests.test_currency_image_cache_ignores_background_and_detects_last_digit_change",
-        "tests.secret_shop.test_captures.CapturedShopTests.test_captured_visual_refresh_does_not_call_ocr",
+        "tests.secret_shop.test_captures.CapturedShopTests.test_captured_visual_refresh_reads_only_pre_payment_stones",
         "tests.secret_shop.test_captures.CapturedShopTests.test_goods_snapshot_ignores_sale_dimming_and_rejects_new_goods",
         "tests.secret_shop.test_captures.CapturedShopTests.test_available_and_sold_targets_in_both_scroll_positions",
         "tests.secret_shop.test_captures.CapturedShopTests.test_first_refresh_has_exactly_one_debit",
