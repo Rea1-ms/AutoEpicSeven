@@ -1,0 +1,12 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "session": "01a25a6d-5c53-77a1-88d1-d266c7a581d6",
+  "review_sha256": "0a76f1139a2d570331806144ed18b9971975582306fed22f573aefd835887abb",
+  "rows": [
+    {
+      "id": "fixture_0596",
+      "decision": "retain",
+      "evidence": "原名所写的绿色对勾清晰可见，草稿也已写明勾后的橙棕色图标，与相邻叶片图的差异不足以要求改名。"
+    }
+  ]
+}

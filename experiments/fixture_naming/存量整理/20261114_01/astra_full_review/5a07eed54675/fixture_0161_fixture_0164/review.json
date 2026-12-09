@@ -1,0 +1,58 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a60-a17a-7a90-a45e-2c8bdd9fa764",
+  "bindings": {
+    "fixture_0161": {
+      "image": "488607614e221908069455e8525ca9a7b1bf5a1ed8ff57c18a328601eeae4196",
+      "draft": "999c4e327dcba0e418556aa214671c274d97b22662a118effed351df2ff329c6"
+    },
+    "fixture_0162": {
+      "image": "93fea2e8b4a96aa39180b55a5004e86ec878d1830842664737746c5758f9f6f4",
+      "draft": "6b5f4a2c16696df5e304465f9e58d2e69bde51b8a8bd548bbfd3c04672369b78"
+    },
+    "fixture_0163": {
+      "image": "ecd10d37a6df60503b122292063638c1859cbec99e2682a1e67fd5f88a70d8bb",
+      "draft": "e83cfbdc6de60671aef504f74f2ba2e74bb8fc6f8d1a65518be497f747494faa"
+    },
+    "fixture_0164": {
+      "image": "6d19b7568e1d407f8b4fe9f1dc0e52327409cff59cd517d3915a1fb22a96e8e2",
+      "draft": "43f0d6a3ea7997ccaedfc3de803c277458e427b1139f82cce78a7d128cec6129"
+    }
+  },
+  "observation_sha256": "02afc6e8c654eae75184fdc9a036e03d87bfb14c1ef1a9998b4920288de842a4",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0161",
+      "verdict": "pass",
+      "evidence": "中心区域的岩壁前有橙色火焰，下方并列“将手伸向更深处”和“只带上目前获得的东西并撤离”两个选项。左侧显示英雄4、战利品5。"
+    },
+    {
+      "id": "fixture_0162",
+      "verdict": "revise",
+      "evidence": "正文明确写着“遵循警告转身离开”和“探查队牢记这份警告的含义，远离了告示牌”。这是离开标牌的结果画面，草稿只写“叙述”，漏掉了区分事件分支的事实。",
+      "corrections": [
+        {
+          "字段": "proposed_name",
+          "原词": "warning_sign_narration",
+          "替换文本": "warning_sign_leave_result"
+        },
+        {
+          "字段": "description_zh",
+          "原词": "警告标牌事件叙述界面",
+          "替换文本": "探查队遵循警告、远离标牌的结果界面"
+        }
+      ]
+    },
+    {
+      "id": "fixture_0163",
+      "verdict": "pass",
+      "evidence": "亮色虚线从左侧篝火连至第2列顶部带蓝环的问号，再连至第3列顶部带白色倒三角的问号。顶部依次显示5、60、253、4/4、18/20，左下显示6、战利品9、英雄5。"
+    },
+    {
+      "id": "fixture_0164",
+      "verdict": "pass",
+      "evidence": "深层区域的旧木牌下方同时显示查看周围、深入标牌后方、转身离开三个选项。前两项标有消耗和概率，画面尚未显示实际结果。左侧显示英雄5、战利品9。"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a5f-c56c-74f1-9968-3bc9ab9a4ad9",
+  "bindings": {
+    "fixture_0121": {
+      "image": "d8c029764b597d0a21a8161b77449e4ce347d3b92d2ecfb2d8bc77c353b378b3",
+      "draft": "28a448e7b3d106c401ba8bbeccaca8163f4bf0fe850efbdb8a575edd30e496a1"
+    },
+    "fixture_0122": {
+      "image": "657bbf232712aa556084a5b907df32a70d1fbe2f19ec37706d3bcc2f84fa9053",
+      "draft": "08a6ccbc68655f67d671614d87c8fbf309608a571635ae762a7e21c497272279"
+    },
+    "fixture_0123": {
+      "image": "df340ea989e8af22c0ee566a14567844ca0b86cba3d6dd08ade8f71295001f63",
+      "draft": "381466fcf49cd4b4c3c204ce7979cdcb9b45c9f0bcbfcf2631d7e6873a62ab55"
+    },
+    "fixture_0124": {
+      "image": "8e00cc2dc9646bbc597994976933dfc726e52d23485b0f84100609b6b940cd05",
+      "draft": "bb1c2278a1e8283d289f021350d92cab3ca6967695a60742f2ce8e764b7585f4"
+    }
+  },
+  "observation_sha256": "00a8dc16b533f0c7a1d7033594c49841572af417c33b06f68dc1477c8c0f9308",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0121",
+      "verdict": "pass",
+      "evidence": "下方问号节点发蓝光，右侧篝火上方有白色倒三角。顶部依次显示3、55、110、4/4、9/13，左下圆标为2，英雄为3，战利品为横线。"
+    },
+    {
+      "id": "fixture_0122",
+      "verdict": "pass",
+      "evidence": "石柱回廊下方并列两个选项：左侧“清理柱子周围的灰尘和残骸。”对应“招募额度提升1”，右侧“查看光线彼端的动静。”对应“招募1名随机英雄”。"
+    },
+    {
+      "id": "fixture_0123",
+      "verdict": "pass",
+      "evidence": "墙面可见潦草文字和红色痕迹，剧情文字写明发现散落的碎片。上方提示显示“货币”“次元碎片”和数量40，与顶部栏的150可明确区分。"
+    },
+    {
+      "id": "fixture_0124",
+      "verdict": "pass",
+      "evidence": "中央偏上的问号节点发蓝光，右侧双剑节点和其下的篝火节点上方各有一个白色倒三角。顶部显示4/4、9/12，左下英雄为3，战利品为横线。"
+    }
+  ]
+}

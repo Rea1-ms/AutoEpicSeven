@@ -1,0 +1,27 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "session": "01a25a64-73e1-75e0-809b-abaac7b05684",
+  "review_sha256": "636d5cc4fc1745fa424a3d4bf3127dd6e7074b01eb7a7c25a8a0038dde5099f4",
+  "rows": [
+    {
+      "id": "fixture_0241",
+      "decision": "confirmed",
+      "evidence": "原名与0242完全相同，两图均符合“speed_4”（速度4），可用本图的装备分数26与另一图的24区分。"
+    },
+    {
+      "id": "fixture_0242",
+      "decision": "confirmed",
+      "evidence": "原名与0241完全相同，“speed_4”（速度4）也符合本图，可用装备分数24区分，生命值4%和185均已在草稿中记明。"
+    },
+    {
+      "id": "fixture_0243",
+      "decision": "retain",
+      "evidence": "原名所述的速度与防御力锁定均可见，右栏暴击率5%高亮和装备分数34也已记入草稿，无需再写入文件名。"
+    },
+    {
+      "id": "fixture_0244",
+      "decision": "retain",
+      "evidence": "原名准确描述了副能力值对比及锁定状态，与0243并未重名，右栏生命值8%、暴击率5%和装备分数38均已记明。"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a64-b487-7a51-a6dc-fe03d717fe3c",
+  "bindings": {
+    "fixture_0325": {
+      "image": "a01c715fad89910e0c1e2ff37c9055d2465f6ac2274baed3547fb178b6549047",
+      "draft": "bfc73dd5258cb0a468ff3fe52f65641985b9c349ccc8a9d542bceb61039010fb"
+    },
+    "fixture_0326": {
+      "image": "40f20c4c415c7e35cb2a0835e50f5e3c00af7fbe14a7a4f43abbde476734eb73",
+      "draft": "d783bc788a5ec6accdcecaa105e082a4d387eaff6add5fb7da5cbf53760fada4"
+    },
+    "fixture_0327": {
+      "image": "cb32001270edbbd5203a63015e82c663ce432e0499f50e7cace6aaeb00526424",
+      "draft": "ed717df3c47bebd646211b8bf2d998b37509e39bb9fa17875bd2407dccf05cee"
+    },
+    "fixture_0328": {
+      "image": "3841e856c3b1a77036da4085be726844445bedffff0ddd951f7124879ef817ce",
+      "draft": "8b46de73a5e80defad8f75aba0064cb9448449bcc68873e431ac35316fc14b40"
+    }
+  },
+  "observation_sha256": "0143bb9ae745a1e44c67130bc9302bd288e921b99504bd700c8f28319df5271c",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0325",
+      "verdict": "pass",
+      "evidence": "选中“每日任务”。两项竞技场进度为0/3、0/5，奖励各15；两项行动力进度为40/100、40/200，奖励各10。四项均显示“前往”。"
+    },
+    {
+      "id": "fixture_0326",
+      "verdict": "pass",
+      "evidence": "左侧选中“史诗之路”，分支奖励格显示20、30、40等消耗，最右侧四格均显示200。左下“微光指引石”数量为0，下方可见“任务”按钮。"
+    },
+    {
+      "id": "fixture_0327",
+      "verdict": "pass",
+      "evidence": "两项行动力任务显示100/100、200/200，奖励各10，按钮均为“领取”。两项竞技场任务显示0/3、0/5，奖励各15，按钮均为“前往”。"
+    },
+    {
+      "id": "fixture_0328",
+      "verdict": "pass",
+      "evidence": "弹窗显示“获得奖励”和“已获得奖励。”，中央椭圆形星光图标下标有20，未列出道具名称。底部可见“点击关闭”和向下箭头，背景为遮暗的任务列表。"
+    }
+  ]
+}

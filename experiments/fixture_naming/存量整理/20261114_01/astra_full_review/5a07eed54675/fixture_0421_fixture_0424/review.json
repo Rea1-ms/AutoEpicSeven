@@ -1,0 +1,46 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a66-c403-7050-ac7d-20cd9850d950",
+  "bindings": {
+    "fixture_0421": {
+      "image": "1f5204c0f0677dee4ff58d6f65197b8312a6b3b0656cd6fde67e1105075cee62",
+      "draft": "3be65fc85fd6a5519eca39308fabb6513d60a4d1dc7b14c5c0ae7c2c000e0dbb"
+    },
+    "fixture_0422": {
+      "image": "4604c1bc188e64a8a246b996691dc2c7d9fabc6ad33d334872eaeb677cfd7ff3",
+      "draft": "f57f02c5440f82aff26ba3512e72356d3c9a05a6a02314102f332474ac63ccf0"
+    },
+    "fixture_0423": {
+      "image": "b5e41f29102f5cb523de218d2c2aeaafbc47e6f440bc91ba16dd7c96d0f68c4c",
+      "draft": "f2fb08802cd8bc08c9fcbfb070b28e4fdfc4f4eb03e219ffeee5c11236ebe081"
+    },
+    "fixture_0424": {
+      "image": "83dbc424e64a3818394fe8d2cc1567edc8452e2b1ca43d21cef623872b38a225",
+      "draft": "c3ecae687d333d3a2b8d7905005254957f7a14258c84236703751a338f38c76f"
+    }
+  },
+  "observation_sha256": "8312a73f3096ea9a3c6c70d64719b9487cb2b331eb0f33466bdf0de87ddf0ec4",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0421",
+      "verdict": "pass",
+      "evidence": "第一队高亮，四名英雄的等级均为60，队伍战斗力为529,369。自动开关为绿色，滑钮在右侧。关卡名为“奇迹降临之法”，进行任务按钮显示20/597。"
+    },
+    {
+      "id": "fixture_0422",
+      "verdict": "pass",
+      "evidence": "中央显示三颗星和通关字样。下方三项任务均带绿勾，每项蓝色晶石图标下都标有5。左上角显示3/3。"
+    },
+    {
+      "id": "fixture_0423",
+      "verdict": "pass",
+      "evidence": "第六部第一章列表中，第6关“奇迹向往之路”高亮，第7、8关带锁。右侧有故事文字和四个奖励图标，底部显示9/15及“准备战斗”按钮。"
+    },
+    {
+      "id": "fixture_0424",
+      "verdict": "pass",
+      "evidence": "“选择辅助英雄”列表首行有亮色边框。黑块遮住候选者资料，右侧仍可见上线时间和绿心数量。右下角显示“选择队伍”，单帧只能确认首行高亮。"
+    }
+  ]
+}

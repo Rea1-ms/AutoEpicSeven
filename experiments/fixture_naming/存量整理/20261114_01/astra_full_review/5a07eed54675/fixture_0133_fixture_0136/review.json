@@ -1,0 +1,53 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a5f-e0b6-7511-8136-7ac20089b0c1",
+  "bindings": {
+    "fixture_0133": {
+      "image": "d94ad6fce48626ac9231f10b102c3a412367f7bb561297d3e08df85a09f10f9b",
+      "draft": "737cd27f9b5a4661d45b56d53721e962c066d52ee87d91b7f6122ee043548f82"
+    },
+    "fixture_0134": {
+      "image": "9d952de3aa28e8108996e5947b776ce965d90259c9534a0f20d32620c63e4ff6",
+      "draft": "df3a151d7ac612b4dd47462dd6e95579f1c50df13937ea2a80639a2569e85c7f"
+    },
+    "fixture_0135": {
+      "image": "6d6d33eb0f85ba6c4dfb00b697ac9771880c8c20990106935b11ee060f5289ad",
+      "draft": "b8a64088384596eb6e977e9eb79a0b4164aec6b8bc16f040f051909b34ad05fa"
+    },
+    "fixture_0136": {
+      "image": "4cef7ab08517b88f6dc5bc4b6fb55ae45205bbfeb8e1276598f3dadf5e42c360",
+      "draft": "963e98ea0119965d8791a896d397b91ca83983d0a0c17f81276c222672df1a14"
+    }
+  },
+  "observation_sha256": "6a487a484bdb4b60c71cb9c4fd88406bebe33bcfdd4918c2cd0afac50670b9e6",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0133",
+      "verdict": "pass",
+      "evidence": "深层区域地图中央的问号发蓝光，右侧两个宝箱上方各有一个白色倒三角。左下显示圆标6、战利品9、英雄5，顶部数值与草稿一致。"
+    },
+    {
+      "id": "fixture_0134",
+      "verdict": "pass",
+      "evidence": "回廊中石柱成排，右侧有光照入。左侧选项写着“清理柱子周围的灰尘和残骸。”和“招募额度提升1”，右侧写着“查看光线彼端的动静。”和“招募1名随机英雄”。"
+    },
+    {
+      "id": "fixture_0135",
+      "verdict": "pass",
+      "evidence": "外围区域画面中央的墙壁上有潦草文字和红色痕迹。剧情明确写着“发现了散落的碎片”，上方可辨“次元碎片”和数字40。草稿未断言碎片已到账。"
+    },
+    {
+      "id": "fixture_0136",
+      "verdict": "revise",
+      "evidence": "外围区域地图中央的问号发蓝光，右上方还有一个亮起的营火节点，其上方带白色倒三角。草稿已记录营火标记，但名称漏掉了这一区分路线画面的特征。",
+      "corrections": [
+        {
+          "字段": "proposed_name",
+          "原词": "comet_temple_outer_area_map_glowing_question_node_01.png",
+          "替换文本": "comet_temple_outer_area_map_glowing_question_marked_campfire_01.png"
+        }
+      ]
+    }
+  ]
+}

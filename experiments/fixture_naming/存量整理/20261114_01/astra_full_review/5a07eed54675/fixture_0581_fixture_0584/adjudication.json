@@ -1,0 +1,12 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "session": "01a25a6d-030b-75c3-b575-d6b9e3194f5b",
+  "review_sha256": "37e17209caf2fdea36e80eb3b9a213b46ec4d3c0e1a4aea50e08a9785c4e2c72",
+  "rows": [
+    {
+      "id": "fixture_0584",
+      "decision": "retain",
+      "evidence": "原图底部确有三个选项，文件名准确概括了神殿事件的选择界面，草稿也已写明中央的多翼巨眼，文件名省略“巨眼”不影响辨别页面状态。"
+    }
+  ]
+}

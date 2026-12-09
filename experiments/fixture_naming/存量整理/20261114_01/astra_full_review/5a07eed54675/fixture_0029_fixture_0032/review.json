@@ -1,0 +1,46 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a5c-7774-7e30-805b-41cea0b0b2df",
+  "bindings": {
+    "fixture_0029": {
+      "image": "efcd12b6f95fbabf1a5bed97404466c8d5d42d8950f1c6b2447a334f9fc0627b",
+      "draft": "80c119af5b1b6591d78333b0d64c6c01e7bb831049e3204a9a14ccf9a1876bde"
+    },
+    "fixture_0030": {
+      "image": "382e5c56aa422d4fef06a6cb742bc0bee7d15e2a616c4f5665084b78272cff87",
+      "draft": "a8f011f672247cb0899ba932cf0a4a4e6ecb976596211f61fb3f25127ea3f09c"
+    },
+    "fixture_0031": {
+      "image": "6816f00ce3a90c1f438d43e0a8abdb835b75181124f99407707c36edbc8d0ce1",
+      "draft": "0c9578f683cc7dff9bc72cb2c72af2ac1395aaa03715f6575273ba11a840e5d0"
+    },
+    "fixture_0032": {
+      "image": "e285f57a4ed8adaf3c15262cffc31499d328df0a96170ccaa92201bdb0204b1c",
+      "draft": "9cf22f57c43cdb56b95392c76410bc7525e515eaf2a48a7bdccf3d4bdf89c726"
+    }
+  },
+  "observation_sha256": "a43bec8a651ab2088b0c9f2d380beb298db7eaa02ce0b89447d08c97c06fccee",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0029",
+      "verdict": "pass",
+      "evidence": "橙色火焰下方并列显示“忍住疼痛再次尝试”和“现在就撤离”。再次尝试的说明写明所有英雄生命值降低40%，有50%的几率获得1个随机战利品。"
+    },
+    {
+      "id": "fixture_0030",
+      "verdict": "pass",
+      "evidence": "中央仍有橙色小火焰，剧情文字写明探查队将火焰留在身后，前往下一条通道。底部显示向下三角，画面中没有选择按钮。"
+    },
+    {
+      "id": "fixture_0031",
+      "verdict": "pass",
+      "evidence": "地图可见四列节点。金色点线从篝火连到第二列顶部带蓝色光环的问号，白色倒三角位于第三列顶部亮起的问号上方。右上可辨数字为5、62、289、4/4、16/16。"
+    },
+    {
+      "id": "fixture_0032",
+      "verdict": "pass",
+      "evidence": "破损观测仪器下方有投币和直接离开两项选择。投币说明写明消耗50个次元碎片，有30%的几率获得观测站望远镜镜片，画面未显示获得结果。"
+    }
+  ]
+}

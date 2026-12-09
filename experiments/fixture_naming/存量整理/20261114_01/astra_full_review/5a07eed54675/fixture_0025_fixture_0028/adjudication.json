@@ -1,0 +1,12 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "session": "01a25a60-5493-7793-bc67-0971ee771736",
+  "review_sha256": "3006123ed7d9698a4e064639becc1d17cb0a00d61eae0bc8000566c2c063d43e",
+  "rows": [
+    {
+      "id": "fixture_0026",
+      "decision": "confirmed",
+      "evidence": "原稿将左上标题“彗星神殿：外围区域”抄成了“彗星神殿·外围区域”，第三张“沉重包袱”的金色高亮及探查货币获得量提升20%的效果均与原稿一致。"
+    }
+  ]
+}

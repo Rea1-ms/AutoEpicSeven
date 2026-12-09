@@ -1,0 +1,12 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "session": "01a25a62-05dc-79a2-a711-c0d69766b150",
+  "review_sha256": "2b284ec48c821e0bb2aeb80b49a1e86867cec60a6fd02ce79282da868e6aa5c6",
+  "rows": [
+    {
+      "id": "fixture_0153",
+      "decision": "retain",
+      "evidence": "画面没有选项按钮，底部有向下三角，原文件名已准确标明事件结果和继续提示，骸骨王座与“探查队收起碎片后”也已记入草稿，无需补入文件名。"
+    }
+  ]
+}

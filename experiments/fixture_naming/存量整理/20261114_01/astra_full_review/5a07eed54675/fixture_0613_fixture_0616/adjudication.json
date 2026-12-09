@@ -1,0 +1,12 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "session": "01a25a6d-dcef-7f21-8f64-b403d44ae42e",
+  "review_sha256": "be166d4fcf59b86bb2193a3b4fa3c6331a42eaf14d4bbc4393bdfd07e0206227",
+  "rows": [
+    {
+      "id": "fixture_0616",
+      "decision": "retain",
+      "evidence": "保管箱可见的五格均有物品，与原稿描述一致；右上角聊天气泡也已记录，不影响页面状态的辨别，无需改名。"
+    }
+  ]
+}

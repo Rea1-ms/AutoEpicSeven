@@ -1,0 +1,12 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "session": "01a25a67-9afe-7363-b053-a5daaa9b6c32",
+  "review_sha256": "37006b4d90ad9ea82065b9f91cef70f1a570d1d6b2e985ca419ef1aae36c1240",
+  "rows": [
+    {
+      "id": "fixture_0364",
+      "decision": "confirmed",
+      "evidence": "原稿称“集标题无法可靠辨认”，但弹窗背景中“第11集”下方可辨出标题“不可避的一战”。"
+    }
+  ]
+}

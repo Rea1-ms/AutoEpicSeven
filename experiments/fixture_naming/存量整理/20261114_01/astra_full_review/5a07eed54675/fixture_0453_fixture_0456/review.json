@@ -1,0 +1,60 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a67-275e-76c3-9fb3-7b8786af02c7",
+  "bindings": {
+    "fixture_0453": {
+      "image": "6c2664033cb5bea8d1863eb6c3e5a967994a3edc30ba59910da0db4599d700a7",
+      "draft": "f8532880b61b9088059f611bc144f9fd63a84b2e9fbc9e48f98fa9eec3148230"
+    },
+    "fixture_0454": {
+      "image": "6df47c14250ea9068e5becfed9f197fe9176b65228ee366441d18ccec3e1f809",
+      "draft": "c675888e19f806f9d8c9e0382307084dce2827ece6c9ff7b06013ddbcccb302b"
+    },
+    "fixture_0455": {
+      "image": "dbe476c1ebc05a6449b00c363685d47007db3d226b0a2a552b9a5dfde70b8d40",
+      "draft": "6b61b937725d7125c94912cb224bfd196aca28b11910e6a5d2c151ff74bdee20"
+    },
+    "fixture_0456": {
+      "image": "26353a42a0297b56cb6cb569a711dd5d1bea96b80e1b40ddc70e6eec7d1520b7",
+      "draft": "9efefc66cb9e7f1986a602da9b67451f05508234c27e07591331b11b3180ea78"
+    }
+  },
+  "observation_sha256": "d8923282fc97cb4377b41c8b399ff401ecb7b7786d10cd6f4ac073ec5221bc99",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0453",
+      "verdict": "pass",
+      "evidence": "托管战斗设置中，“优先使用持有的光谱核心”未勾选，生命之叶显示4/50，预计完成约2次、用时约4分钟。底部显示“开始”。"
+    },
+    {
+      "id": "fixture_0454",
+      "verdict": "revise",
+      "evidence": "本图与0455均显示本人请求4/4及三个“支援2个”按钮。区分两图的是初始企鹅持有数，本图三行均为1，原文件名未体现。",
+      "corrections": [
+        {
+          "字段": "proposed_name",
+          "原词": "guild_aid_list_self_full_and_aid_buttons_01.png",
+          "替换文本": "guild_aid_list_self_full_penguin_owned_1_01.png"
+        }
+      ]
+    },
+    {
+      "id": "fixture_0455",
+      "verdict": "revise",
+      "evidence": "三条初始企鹅请求均显示持有707，按钮均为“支援2个”。原文件名未体现与0454持有1个企鹅的区别。",
+      "corrections": [
+        {
+          "字段": "proposed_name",
+          "原词": "guild_aid_list_self_and_aidable_01.png",
+          "替换文本": "guild_aid_list_self_full_penguin_owned_707_01.png"
+        }
+      ]
+    },
+    {
+      "id": "fixture_0456",
+      "verdict": "pass",
+      "evidence": "弹窗明确写有“成功支援，已获得下列的奖励。”，今日支援上限显示30/200，金色纹章图标下标有30，未显示道具名称。"
+    }
+  ]
+}

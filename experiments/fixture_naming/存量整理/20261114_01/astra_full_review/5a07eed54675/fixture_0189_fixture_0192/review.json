@@ -1,0 +1,46 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a60-f31c-7641-869f-ac01ce09094d",
+  "bindings": {
+    "fixture_0189": {
+      "image": "b2f89cd1c383b24d08790ac8858d406138d7338f3c29fa88bc75d662f1641262",
+      "draft": "7e2d45d4e4e6d3db9934d0e0d045561911ebb9baea35efaa6a6d56cfcabecd6e"
+    },
+    "fixture_0190": {
+      "image": "da8737700e46a59cc6341e88a2adbab92d4322643f436f3c3a798c50e3cd7fc2",
+      "draft": "0e0c9efe256a3d5f3f73c924f4d1e7c7f02ab45e0e53d1454275ac39c7813a7d"
+    },
+    "fixture_0191": {
+      "image": "17ec2ef48c704a5cfe74c27212c4854913a79cb6e8be5ef6b1e684d94664c799",
+      "draft": "63857c6137915755ab98c0522ccbe29662cb16056dd1f7c1dc0e9a4c35197446"
+    },
+    "fixture_0192": {
+      "image": "69e28174534330c0043ba1906b58cd59162ca37a36dea034e4f5bb92e9060b3f",
+      "draft": "82abc26c8d62997243998582c33c50bb81b1463b0628bbd016150d2543e13167"
+    }
+  },
+  "observation_sha256": "a18be06f570b420cd11738943d2a474cd23d1c8813f25e5819572bc16a93c141",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0189",
+      "verdict": "pass",
+      "evidence": "标题为“全职业招募券”，左侧显示“无选择的英雄。”。圣炎的艾庭卡片右下为2，光之瑞儿为4。右上为3/3、16/22，底部为圆标7、战利品10、英雄5。"
+    },
+    {
+      "id": "fixture_0190",
+      "verdict": "pass",
+      "evidence": "标题为“全职业招募券”，左侧显示“无选择的英雄。”。列表可见塔玛林尔、魔勒、兰蒂等英雄，右上为2/3、13/20，底部为圆标6、战利品9、英雄4。"
+    },
+    {
+      "id": "fixture_0191",
+      "verdict": "pass",
+      "evidence": "标题为“魔导士招募券”，智武卡片有金色选中框。左侧显示六星、满级60、战斗力227,194，神器标有+30，三个技能各标有+5。右上为4/4、15/20，底部为圆标6、战利品8、英雄5。画面未显示招募结果。"
+    },
+    {
+      "id": "fixture_0192",
+      "verdict": "pass",
+      "evidence": "标题为“射手招募券”，“筛选”按钮为白底。列表可见尤贝乌斯、贝洛妮卡等射手，左侧显示“无选择的英雄。”。右上为4/4、17/22，底部为圆标7、战利品10、英雄5。"
+    }
+  ]
+}

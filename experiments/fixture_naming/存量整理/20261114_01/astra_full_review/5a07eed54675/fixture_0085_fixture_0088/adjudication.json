@@ -1,0 +1,12 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "session": "01a25a60-f6c5-7850-890f-620856d756c9",
+  "review_sha256": "c714139dc810a63566bcdcc27e95ccdb72686d5455f0636e0f3f817c88586aaf",
+  "rows": [
+    {
+      "id": "fixture_0088",
+      "decision": "retain",
+      "evidence": "画面显示“招募英雄”和“无选择的英雄。”，与原文件名一致，正文已注明三张卡中仅智武的绿条未满，图中也未标明绿条代表生命值，无需改名。"
+    }
+  ]
+}

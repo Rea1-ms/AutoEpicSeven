@@ -1,0 +1,60 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a60-f343-7273-985c-7170fe4a8eb0",
+  "bindings": {
+    "fixture_0193": {
+      "image": "2b76a5f044208ba81b60e81baaef0ea5e13eaadefb1043ababed2d0de805dfee",
+      "draft": "d95f76de478ff63790b8f50548f44a6f09a9afbf28c713a042a544cbd9df8970"
+    },
+    "fixture_0194": {
+      "image": "41719c884fd408599636b246ff9090626922c961d54f9f1cf7c3ad8f8d819536",
+      "draft": "a4ef1b46b2fe029c689efbb424977d583f6cc2914df1a0596e9aeb6f690ee00a"
+    },
+    "fixture_0195": {
+      "image": "b54d5c2a975f947191e93c4071416634cd46157cd8ef931b74f0bc2fa170308d",
+      "draft": "41bb371cf54e15bee1ecf1a9ae8b005900423f27edcac89e10f21e61b7defc60"
+    },
+    "fixture_0196": {
+      "image": "e5f552e48ef8299f51d41d4aa30093766bc7c70f559f6cffd4a2d827e6cd45c3",
+      "draft": "8a9eb067f2f95173315423a6b51f6a6896216a16ed7b8054a017fd755129e229"
+    }
+  },
+  "observation_sha256": "8e1d24498e26ed3a5cb4d819fa3a73c61e34bb4d9cdbf945eb95d486ef166b3f",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0193",
+      "verdict": "pass",
+      "evidence": "“海边的维尔萝娜”卡片有金色选中框，左侧显示满级60、战斗力213,878及+30神器。右上计数为4/4、17/22，底部为战利品10、英雄5。草稿未将选中写成已招募。"
+    },
+    {
+      "id": "fixture_0194",
+      "verdict": "pass",
+      "evidence": "左侧写着“无选择的英雄。”，列表左列5张、右列1张。起源拉斯的箭头旁为5，其余为1。亚敏带绿色SP角标，其余5张均为+15。顶部和底部数字与草稿一致。"
+    },
+    {
+      "id": "fixture_0195",
+      "verdict": "revise",
+      "evidence": "画面确为战士招募券未选中状态，可见11张卡，第三列仅有传承雅蜜琪。草稿正文已写明数量，文件名漏掉了与下一幅15张卡画面的区别。",
+      "corrections": [
+        {
+          "字段": "proposed_name",
+          "原词": "dimensional_exploration_warrior_recruitment_ticket_unselected_01.png",
+          "替换文本": "dimensional_exploration_warrior_recruitment_ticket_unselected_11_visible_cards_01.png"
+        }
+      ]
+    },
+    {
+      "id": "fixture_0196",
+      "verdict": "revise",
+      "evidence": "画面同为战士招募券未选中状态，可见三列各5张卡，共15张，第三列右缘被裁切。草稿正文记录了布局，文件名未体现与上一幅11张卡画面的区别。",
+      "corrections": [
+        {
+          "字段": "proposed_name",
+          "原词": "warrior_recruitment_ticket_no_hero_selected_01.png",
+          "替换文本": "warrior_recruitment_ticket_no_hero_selected_15_visible_cards_01.png"
+        }
+      ]
+    }
+  ]
+}

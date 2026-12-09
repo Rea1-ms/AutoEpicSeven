@@ -1,0 +1,72 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a69-d7c2-7c30-9eca-4bb5681001a7",
+  "bindings": {
+    "fixture_0577": {
+      "image": "f10f3e009cc314a84f6ef64ee261c791841acd7ee9b2a0426099c5cd58511b12",
+      "draft": "42b3cee62dd85d20c7c9559cf8fc99b9fcd453fc46deac91e8fc0509ee2f58bb"
+    },
+    "fixture_0578": {
+      "image": "4844a0c63f2e16aef6b20791689c2977310e5c44a3143a4d606c4dc8030f55c6",
+      "draft": "0f74292deeee7805f05d13ad4067f362f5745ee955351213c1d61243eb7c954c"
+    },
+    "fixture_0579": {
+      "image": "2ca6d5dead65e350dd1c4afb511170f1f509c836277c5e77b10486d74519adf0",
+      "draft": "2d692add508558ddcf281fd91cd19ed3abc441899c15012cb07a2c1418ac3a7b"
+    },
+    "fixture_0580": {
+      "image": "344e0e0171ca1677ac98b4c6cca187bcba9d31ca94eda659363db3a605d2c62f",
+      "draft": "12f348cd2fbed7820da7b2807ca117550e365841cab3af45f3a70999d535bae8"
+    }
+  },
+  "observation_sha256": "50182325c077943579358907bcc0ae35620df42e080a6b24cd5d092abd87fa70",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0577",
+      "verdict": "pass",
+      "evidence": "顶部为第13回合，底部为7级、8/8，右侧明确显示“无可显示的英雄。”。2红1灰的心形图标及资源数160、0均与草稿一致。"
+    },
+    {
+      "id": "fixture_0578",
+      "verdict": "revise",
+      "evidence": "这是第21回合，右侧突出显示的英雄是“小春”。草稿正文已写明，文件名仅写选中英雄和满级，遗漏了选中对象。",
+      "corrections": [
+        {
+          "字段": "proposed_name",
+          "原词": "brawl_prep_hero_selected_lv_max_01.png",
+          "替换文本": "brawl_normal_prep_round21_xiaochun_selected_lv_max_01.png"
+        }
+      ]
+    },
+    {
+      "id": "fixture_0579",
+      "verdict": "revise",
+      "evidence": "这是第7回合，突出显示的是“维多丽卡”，底部为4级、5/5。上一幅也有英雄高亮且已满编，原文件名未体现两幅图的这一区别。",
+      "corrections": [
+        {
+          "字段": "proposed_name",
+          "原词": "brawl_prep_hero_selected_full_slots_01.png",
+          "替换文本": "brawl_normal_prep_round7_weiduolika_selected_5_of_5_01.png"
+        }
+      ]
+    },
+    {
+      "id": "fixture_0580",
+      "verdict": "revise",
+      "evidence": "“三姐妹日记”进度为25，10与20档宝箱均带圆点。第4条任务虽被底边截断，但右侧“前往”两字完整可读。",
+      "corrections": [
+        {
+          "字段": "visible_facts",
+          "原词": "其余部分被截断",
+          "替换文本": "右侧可见奖励图标上部及“前往”按钮，进度与奖励数值未显示"
+        },
+        {
+          "字段": "uncertain",
+          "原词": "其进度、奖励数值与按钮文字不完整",
+          "替换文本": "其进度与奖励数值不可见，按钮文字“前往”可辨"
+        }
+      ]
+    }
+  ]
+}

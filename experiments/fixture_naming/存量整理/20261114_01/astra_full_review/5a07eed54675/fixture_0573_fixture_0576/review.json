@@ -1,0 +1,53 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a69-d02d-7062-9b81-8c3ce8a37b45",
+  "bindings": {
+    "fixture_0573": {
+      "image": "078603683eff8cc9a3b606bcaca3f72c8c862cbc4082556aced1add16a12eb83",
+      "draft": "10feecbeecb01cda3760eb533c171991f86eb3f009a61c92f8159a895dff7abc"
+    },
+    "fixture_0574": {
+      "image": "6447bfbcded2c8c90a4bf84d82a217bbf1b540eac668b3afeb68c293de58118a",
+      "draft": "3909199687bf827d80d36ead750e9d0bf681e6be70842f35544c3bdbd288b1ba"
+    },
+    "fixture_0575": {
+      "image": "8029a6bdfad4c98829b1e62dcf91b90ff1e0e694301301fec1e5bb585b04d84b",
+      "draft": "b56b89527151d6e5d2d2dec4e53dbfb25bd41e2053a4c201ce5970533efe39f3"
+    },
+    "fixture_0576": {
+      "image": "04f62112f316c1251f6c50055e95e469d82e3795fbd431d2d71697de6c86a808",
+      "draft": "0a8614146b528e7c36c06e5585916852cd1063ac2e09efd3571c27d1ff443d9f"
+    }
+  },
+  "observation_sha256": "4d33e6bfad49ea98c026f8cafd086350ce04815ca3c7c831bcf0bc1d11e39e31",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0573",
+      "verdict": "pass",
+      "evidence": "第13回合备战，场上左侧2人、右侧5人，底部显示等级7和7/8。右侧“未知可能性雅卡泰丝”卡片带黄色加号、A级标记和4颗紫星。"
+    },
+    {
+      "id": "fixture_0574",
+      "verdict": "revise",
+      "evidence": "黎洁特的刻印由A升至S，攻击由135升至189，生命由1757升至2459。草稿描述准确，但文件名漏掉了与另一张黎洁特升级画面相区分的刻印阶段。",
+      "corrections": [
+        {
+          "字段": "proposed_name",
+          "原词": "brawl_hero_imprint_upgrade_tap_to_continue_01.png",
+          "替换文本": "brawl_hero_imprint_upgrade_a_to_s_tap_to_continue_01.png"
+        }
+      ]
+    },
+    {
+      "id": "fixture_0575",
+      "verdict": "pass",
+      "evidence": "小春名称旁有5颗金星。画面明确提示重复英雄“已自动传送”，两个返还图标下分别显示7和10，与右上角资源余额116和35可清楚区分。"
+    },
+    {
+      "id": "fixture_0576",
+      "verdict": "pass",
+      "evidence": "黎洁特的刻印由S升至SS，攻击由189升至264，生命由2459升至3442。底部显示“轻触后继续”，文件名和描述均标明了本次升阶。"
+    }
+  ]
+}

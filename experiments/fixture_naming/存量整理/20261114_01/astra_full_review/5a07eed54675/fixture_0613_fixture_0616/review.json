@@ -1,0 +1,53 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a6b-0e0f-7eb1-b49a-637873b82960",
+  "bindings": {
+    "fixture_0613": {
+      "image": "a45432f5348749f773b447948fa551ce48f5c2443ebf83bf47df8d14f95ca3f7",
+      "draft": "7bf2e1fc64a96d09d8475c2ca741ccc7c4504badfb858cbf3f6450f437ec7bb8"
+    },
+    "fixture_0614": {
+      "image": "36b53d21b5a293793e3e3ae059d116d697f4692e92956b45378a6a824c30de58",
+      "draft": "1ebaa65d5e8167bce3aadd24c7ed8bee2d7100a244d801466f4c13787dee5d49"
+    },
+    "fixture_0615": {
+      "image": "776cf7b16bb66953c34edf12cf4bd70c5f25a6f915e8586f2fe69f577ee27f5f",
+      "draft": "f14aa4bddec979237da18bc9588634f7829188241eabc3de71756d9bccdede56"
+    },
+    "fixture_0616": {
+      "image": "327334f1d721c0dcf08183f066bc2c6006393645714cf8bd9004fe1b2ad48144",
+      "draft": "440de112298c76cd7410541e53c26685e775b46fccdf3e12ca50024ba72c1b21"
+    }
+  },
+  "observation_sha256": "bbcf5ce8ad1d8438357b40b78529f6578642168e06465e296fabe01494a6dada",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0613",
+      "verdict": "pass",
+      "evidence": "《第七史诗》标题下显示“轻触画面开始”，协议文字前的方框内没有勾。左上角为16+适龄提示，左下角黑块右侧可见“M:1484 S:1511 P:0”。"
+    },
+    {
+      "id": "fixture_0614",
+      "verdict": "pass",
+      "evidence": "大厅中央是暗红球体与星云插画，两侧菜单可见，无弹窗遮挡。玩家名为“bababooey”，等级显示“S.Rank.20”，顶部资源依次为6/5、100/360、491，铃铛角标为4。"
+    },
+    {
+      "id": "fixture_0615",
+      "verdict": "pass",
+      "evidence": "欧勒毕斯之心为11级，法阵中央没有物品图标。“净化”按钮绿色亮起并显示130/10，“保管”和“获得奖励”均灰显。保管箱可见5件物品，前4件标S，末件标A，距重置剩余9天。"
+    },
+    {
+      "id": "fixture_0616",
+      "verdict": "revise",
+      "evidence": "本图与0615都显示5个有物品的格子，画面未标明保管箱容量上限。本图可直接区分的特征是右上角聊天图标下方出现了白色消息气泡。",
+      "corrections": [
+        {
+          "field": "proposed_name",
+          "original": "heart_of_orbis_main_purify_ready_storage_full_01.png",
+          "replacement": "heart_of_orbis_main_purify_ready_chat_banner_01.png"
+        }
+      ]
+    }
+  ]
+}

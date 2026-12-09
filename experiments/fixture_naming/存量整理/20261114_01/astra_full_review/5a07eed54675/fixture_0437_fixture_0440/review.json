@@ -1,0 +1,46 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a66-fc48-72b0-9306-592b2519a724",
+  "bindings": {
+    "fixture_0437": {
+      "image": "1238e9bf9c2b4fb60ae265da5112f4075638633328f02e9a2f61d7b5bb3d2db9",
+      "draft": "875741b214b85e60e4b99c19919d84f105bd18b4d59d699a62be0164d8e17fd5"
+    },
+    "fixture_0438": {
+      "image": "0005f0c9b5ad3520cfcb0fce6ad1bd1d550f25e2a1909e97f7b6f356f2188a9e",
+      "draft": "0e56ae815f0b9cc779b2597f45f56eb2273c3526b826d94e4159290684a9c3d8"
+    },
+    "fixture_0439": {
+      "image": "fa22007103f37253d482b5e682fdc7f9f008e667fcc7634adffc367d13b63d19",
+      "draft": "92887074df0448a462b5488eff91c49a17873492f51c620e1294d4ff940a6907"
+    },
+    "fixture_0440": {
+      "image": "a4d614d0366694c6a81e2c9563074c543f9e691942194aff251f52ed999b5341",
+      "draft": "2fcc42a60e6b5893a865135924302f01d44c082dd16ab91b30ec1ccb756b871c"
+    }
+  },
+  "observation_sha256": "63a9c00685cdcb503e849a826e4c57c5bcb1986b133d000672124ecb7b4d2cee",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0437",
+      "verdict": "pass",
+      "evidence": "弹窗显示关卡7-10「迷路灵魂的圣所」，快速战斗进行中，进度为3/6，战绩为3胜0败。第2次和第3次均标为「成功」。"
+    },
+    {
+      "id": "fixture_0438",
+      "verdict": "pass",
+      "evidence": "右下提示原文为「快速战斗次数已耗尽，可使用天空石额外购买。」四名角色均标为60级，队伍战斗力为522,771，「战斗开始」旁显示12/701。"
+    },
+    {
+      "id": "fixture_0439",
+      "verdict": "pass",
+      "evidence": "雪山地图的章节栏显示第10章「不完整的意义」，第1关「前往目的地」高亮，前四关均有绿勾。底部显示24/24，7、13、24三个奖励节点均有绿勾。"
+    },
+    {
+      "id": "fixture_0440",
+      "verdict": "pass",
+      "evidence": "章节栏显示第10S章「连接」，第1关「消失」高亮，前四关均有绿勾。右侧第三个奖励图标带绿勾并标有120,000，底部显示18/18和「准备战斗」按钮。"
+    }
+  ]
+}

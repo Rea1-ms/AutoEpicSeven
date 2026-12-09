@@ -1,0 +1,22 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "session": "01a25a6c-e91c-77f2-9e00-df68bb8d60a6",
+  "review_sha256": "6e12dd4a27a5753e66e05145060c28408de74a55c9f5570a8749b14e09f69c84",
+  "rows": [
+    {
+      "id": "fixture_0578",
+      "decision": "retain",
+      "evidence": "第21回合选中“小春”，底部显示满级，原文件名已体现选中与满级状态，回合和人名在正文中均有记录。"
+    },
+    {
+      "id": "fixture_0579",
+      "decision": "retain",
+      "evidence": "第7回合选中“维多丽卡”，底部显示4级、5/5，符合原文件名所写的选中与满编状态，无须补入回合或人名。"
+    },
+    {
+      "id": "fixture_0580",
+      "decision": "confirmed",
+      "evidence": "第4条任务的“其余部分被截断”和“按钮文字不完整”均不准确，右侧“前往”两字完整可读，奖励图标上部可见，任务进度和奖励数值未显示。"
+    }
+  ]
+}

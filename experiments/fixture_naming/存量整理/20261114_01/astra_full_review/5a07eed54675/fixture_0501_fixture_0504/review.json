@@ -1,0 +1,77 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a68-51e6-7dd0-9be3-9a473a983f3e",
+  "bindings": {
+    "fixture_0501": {
+      "image": "309a8aa837bed93f4f4105918183f6ded8c014a5b843e1b190538773fac3a669",
+      "draft": "97d8dd91e260b91463ceaf2b59b050663edb74db5326090c375abbc98c1d9369"
+    },
+    "fixture_0502": {
+      "image": "1f8b1388ca9f572feaa4d73b35b604b79ce78b668e9cca7f637680a7d1fbf976",
+      "draft": "55784b2d7b5335f2ff54885107985fabe704181f5e2e3450a1131073a54b4710"
+    },
+    "fixture_0503": {
+      "image": "fa461d2649681d6f055047636add8f5d02e3f2e138610aa82c1079ef7d629e4a",
+      "draft": "b4091964327314017634ced2a0e100df18a3e2980119b40764077adc4dbc5ae2"
+    },
+    "fixture_0504": {
+      "image": "d2f1d80719b0bff5d4a453c7d7360230b304d4b315fdd7c408dc98587db6fe26",
+      "draft": "0c73ec9c3dbc4dd80a5fab20d781bde111d3f7ed167334001f3b156a2627dd84"
+    }
+  },
+  "observation_sha256": "93e1070c9b02e19e2f7693a677880f65288b634b7bbbaadb9ff2951ed0b46f83",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0501",
+      "verdict": "revise",
+      "evidence": "本图与下一幅都显示“轻触画面开始”和“亚洲”。本图可由湖畔白树及树冠上方的蓝色水晶区分，现名未体现这一点。",
+      "corrections": [
+        {
+          "字段": "proposed_name",
+          "原词": "login_title_screen_tap_to_start_asia_01.png",
+          "替换文本": "login_title_screen_tap_to_start_asia_crystal_tree_01.png"
+        }
+      ]
+    },
+    {
+      "id": "fixture_0502",
+      "verdict": "revise",
+      "evidence": "本图同样显示“亚洲”和“轻触画面开始”，区别在于吊灯大厅中的角色插画。画中有4名角色可见兔耳，左下另有1名戴绿蝴蝶结的小角色，不能把5名都记作兔耳角色。",
+      "corrections": [
+        {
+          "字段": "proposed_name",
+          "原词": "login_title_screen_tap_to_start_01.png",
+          "替换文本": "login_title_screen_tap_to_start_asia_bunny_ballroom_01.png"
+        },
+        {
+          "字段": "visible_facts",
+          "原词": "五名兔耳造型角色与华丽大厅吊灯",
+          "替换文本": "4名兔耳造型角色、左下角1名戴绿蝴蝶结的小角色与大厅吊灯"
+        }
+      ]
+    },
+    {
+      "id": "fixture_0503",
+      "verdict": "pass",
+      "evidence": "弹层标题为“应用程序更新通知”，正文为“有新的应用程序更新，点击跳转至商店。”，下方显示“点击重试”。草稿未将跳转或重试记为已成功。"
+    },
+    {
+      "id": "fixture_0504",
+      "verdict": "revise",
+      "evidence": "商店页显示等待状态和取消按钮。叠字下仍可辨出评分4.6及约4万条评论；评论数为缩写，不能据此确定精确条数。",
+      "corrections": [
+        {
+          "字段": "visible_facts",
+          "原词": "被遮挡的评分与评论数信息",
+          "替换文本": "部分被叠字覆盖的评分4.6和“40K reviews”（约4万条评论）"
+        },
+        {
+          "字段": "uncertain",
+          "原词": "具体评分数值及完整评论数被部分遮挡无法完全辨认",
+          "替换文本": "评分可辨为4.6，评论数显示为约4万条，精确条数未显示"
+        }
+      ]
+    }
+  ]
+}

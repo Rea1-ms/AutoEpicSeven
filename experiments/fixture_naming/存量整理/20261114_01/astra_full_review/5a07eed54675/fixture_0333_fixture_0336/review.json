@@ -1,0 +1,46 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a64-d0ed-7f12-84d6-ea7181a86dce",
+  "bindings": {
+    "fixture_0333": {
+      "image": "eaecafddc45d277a40042f85efdcafcd3c77a30c51a72e9e0b8e55561a0ebe61",
+      "draft": "1dd5131c77b296a2c4880a5c56bccf11bb481233886659960d0838831a5bae37"
+    },
+    "fixture_0334": {
+      "image": "b08ac696e8dbae9778978f4ff3e225afa5d8f47fbb7a650aaf1fdd29d0869cb2",
+      "draft": "4a204af72c7da0209f83c3af31451c98eb78256d278f96e4e85c70c98b2f60d5"
+    },
+    "fixture_0335": {
+      "image": "97677c6c42f7aa437cca94ddf18003894550b6ca6cf8583e26e73b20e70ae624",
+      "draft": "14acbf153e4f58104d32d41a8c756edaed796b9da0c54b6d89e92dbeaa825121"
+    },
+    "fixture_0336": {
+      "image": "b50a4099be8f64bfe9997fbef70169e6fe0bb616183b7b2fbded42c9975bbbf1",
+      "draft": "9d95310d1aeece4384ad4974bbae5ea1ec6716586adaea3cdf3f9b2bd325fefd"
+    }
+  },
+  "observation_sha256": "97eeab7b9db15c41afdfb021bd983b91c042381d41ba707dfdc782d6b9e51bcb",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0333",
+      "verdict": "pass",
+      "evidence": "商店选中“传承石”页。左侧三列六件商品均有绿色价格按钮，两行从左到右的标价均为6、10、3。右侧四件商品灰显，魔罗戈拉与潜能开发碎片均为0/2，装备炼制石选择箱为0/1，下级神器强化石为0/3，均提示“2天后可购买”。"
+    },
+    {
+      "id": "fixture_0334",
+      "verdict": "pass",
+      "evidence": "商店选中“一般”页。左上角“普琳每日免费商品”显示1/1，绿色按钮写着“免费”，按钮左上角有橙点。"
+    },
+    {
+      "id": "fixture_0335",
+      "verdict": "pass",
+      "evidence": "商店选中“一般”页。右下角“普琳每日免费商品”灰显，次数为0/1，底部写着“15小时后可购买”。"
+    },
+    {
+      "id": "fixture_0336",
+      "verdict": "pass",
+      "evidence": "商店“一般”页上显示“获得奖励”弹窗，原文为“成功购买商品，已获得以下道具。”左侧金币数量为150,000，右侧行动力数量为40，底部写着“点击关闭”。"
+    }
+  ]
+}

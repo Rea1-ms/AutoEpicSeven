@@ -1,0 +1,46 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a5c-762a-7770-9273-0c44bce42559",
+  "bindings": {
+    "fixture_0021": {
+      "image": "c1596e1e7408373f5a266b0fa394b16295cf98967c703b66b3310bbc263cd0bc",
+      "draft": "b61f3eaf82570979176d6200f0a36d4ffafd7337e146bd3adb9ee2ca2f999d54"
+    },
+    "fixture_0022": {
+      "image": "b3120ab9a97690c5a59003c93657234918dfb67f519554dcd458ed469c7a4d8e",
+      "draft": "258aabc8dfc78d3399df39b3a8e9b90ee538992e5b23492431e57e296ed79154"
+    },
+    "fixture_0023": {
+      "image": "cc77a47a4a884b5e9ca02dd9f55b50685797b529915ade2fcd130d26834a5e3a",
+      "draft": "485c276864c20ece34e1a90e42a53dfe5abe377a673d796be7dff059a38b8e56"
+    },
+    "fixture_0024": {
+      "image": "e66f555d51207010d74f010729d3a1b34e40746865fd27c9b74330af1f76fd3d",
+      "draft": "d6044d6be765071b5259e9d2c338e76e5f24828d2723fe676dcf45f733b9278d"
+    }
+  },
+  "observation_sha256": "4c44f4504188d89769f715f78d74dfca41ac9c16a2902f0914273feacb927214",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0021",
+      "verdict": "pass",
+      "evidence": "战斗菜单中“一般”页签高亮，迷宫卡片下方写有“玛尔里库斯的意识”和“总进度93%”。"
+    },
+    {
+      "id": "fixture_0022",
+      "verdict": "pass",
+      "evidence": "左上标题为“次元探查”，主题画面写有“星之旅程”和“归途”。左下显示主题等级20，右下按钮为“进入探查”。"
+    },
+    {
+      "id": "fixture_0023",
+      "verdict": "pass",
+      "evidence": "次元探查星图左上节点写有“星之旅程”和“归途”，其余可见节点标为“未发现”。顶部资源数量为1,154。"
+    },
+    {
+      "id": "fixture_0024",
+      "verdict": "pass",
+      "evidence": "舱室画面可见“舰桥”“研究”“次元核共鸣”和“探查记录档案”。舰桥上方标有黄色数字2，左下主题等级为20，右下显示“第4阶段”和“开始探查”按钮。"
+    }
+  ]
+}

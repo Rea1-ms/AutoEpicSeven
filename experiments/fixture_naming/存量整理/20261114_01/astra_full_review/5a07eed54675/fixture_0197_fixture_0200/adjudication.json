@@ -1,0 +1,17 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "session": "01a25a63-d883-75c2-80ed-c5d1b8ebb2d1",
+  "review_sha256": "cee8e3b858f6459bc500295f010c4f0fcc8516240439da5b2a5f5eccd4c4df86",
+  "rows": [
+    {
+      "id": "fixture_0198",
+      "decision": "retain",
+      "evidence": "赛珂兰特的绿条约占四成，与原稿“未满”一致，具体比例不影响识别六张卡片均未选中的招募页面。"
+    },
+    {
+      "id": "fixture_0199",
+      "decision": "retain",
+      "evidence": "赛珂兰特的绿条略过半，其余五条满格，原稿“每张卡片可见……绿色横条”与画面相符，无需把比例写入文件名。"
+    }
+  ]
+}

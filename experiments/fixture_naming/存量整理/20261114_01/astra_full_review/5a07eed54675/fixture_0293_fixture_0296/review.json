@@ -1,0 +1,46 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a63-dd66-7b31-b884-9bb8541e8c04",
+  "bindings": {
+    "fixture_0293": {
+      "image": "1acebc203734a264e7a00117097c2e2069eccb740609be57f1632b56d7a42ac5",
+      "draft": "3b00fa675d01d19c34378bd3a7f69939ea797db0986e437a4e062404b89768ae"
+    },
+    "fixture_0294": {
+      "image": "0b253d793c7d909d80fe00f95a6de5478e0ac49daaeef8a8496aa4899069e886",
+      "draft": "1f2abb95f7b3f65949cfca9de446f5f29c8cafd51ddf0c94b7ab485884ee3069"
+    },
+    "fixture_0295": {
+      "image": "8e8d022fb16825c0a510b1697dec36192d232ec7c9f590cf6785e5846ea0b004",
+      "draft": "95f2606dcaa448dc0de041898bc7e3dc012d0e936c6c3a15bde6def2f9f5142f"
+    },
+    "fixture_0296": {
+      "image": "bfa74654abc4cb07b9e65a4af767eb02bf1a9d2b519ff66e63e7e387cc13435b",
+      "draft": "944240fb46dee3ff69d878fb4dab98ceb917bb3fd8548838d220faa563a444ad"
+    }
+  },
+  "observation_sha256": "9ba50b9d9dddf1b3da0f56a425594f1bdd403b7cbd60d2f7e4a6681d6e6f8edb",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0293",
+      "verdict": "pass",
+      "evidence": "团战地图显示「团战结束 倒数0小时」，蜂刺、黑森、漩涡三个要塞旁依次为6/8、6/7、6/9。草稿未据此断定团战已经结束。"
+    },
+    {
+      "id": "fixture_0294",
+      "verdict": "pass",
+      "evidence": "每日畅玩竞技场为5/5，右侧显示紫色「领取」按钮。消耗行动力为160/200，右上剩余20天17小时21分。草稿只描述按钮可见。"
+    },
+    {
+      "id": "fixture_0295",
+      "verdict": "pass",
+      "evidence": "三项赛季任务依次为0/1、0/1、0/5，右侧均显示「立即前往」。底部每日畅玩竞技场为5/5，奖励图标上可见勾选。"
+    },
+    {
+      "id": "fixture_0296",
+      "verdict": "pass",
+      "evidence": "主界面右下德朗商店入口旁可见橙色新标记。中央暗色圆形外围有红色光环，顶部数值为6/5、100/360和491，铃铛旁为4。"
+    }
+  ]
+}

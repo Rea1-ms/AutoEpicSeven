@@ -1,0 +1,12 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "session": "01a25a6f-367c-7792-90aa-356f9f15ebe7",
+  "review_sha256": "4f4a6715cb8d0748967b24012236028d352510087d6b0de98d8cf4901cdd345d",
+  "rows": [
+    {
+      "id": "fixture_0630",
+      "decision": "retain",
+      "evidence": "右下气泡显示“3/5 一天可完成5次。”，草稿已准确记录，文件名也已标明每日次数提示，区分同页截图无需再写入具体计数。"
+    }
+  ]
+}

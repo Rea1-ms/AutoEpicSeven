@@ -1,0 +1,12 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "session": "01a25a6a-502f-7a90-9192-40a563df4131",
+  "review_sha256": "ccbb771b4ab85aca116e34fbf6d03c0acc07c6a2e3a39c27a96dddea34a8e55a",
+  "rows": [
+    {
+      "id": "fixture_0463",
+      "decision": "confirmed",
+      "evidence": "原名中的“available_request_disabled”（可支援、请求按钮置灰）也适用于0462，漏写了本图可区分两者的状态：下级精灵之花进度为3/4，整行置灰且右侧有勾号；列表上下条目虽被裁剪，这一点无需单独写入文件名。"
+    }
+  ]
+}

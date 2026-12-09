@@ -1,0 +1,17 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "session": "01a25a65-bb23-7c01-88f3-36c39a6e29f0",
+  "review_sha256": "315d8a2635dcca09c3095ef1afbffdacec04bbcc29f8c5199f47e6fb831360d5",
+  "rows": [
+    {
+      "id": "fixture_0257",
+      "decision": "confirmed",
+      "evidence": "文件名中的“tasks_go”仅体现两图共有的“前往”按钮，遗漏了本图可见首项为“使用行动力Ⅱ”、进度为0/100这一差异。"
+    },
+    {
+      "id": "fixture_0258",
+      "decision": "confirmed",
+      "evidence": "文件名中的“claimable_tasks_go”未体现本图可见首项为“使用行动力Ⅲ”、进度为0/150，列表位置的疑点成立，画面未显示领取结果，不能据此断定“可领取”写错。"
+    }
+  ]
+}

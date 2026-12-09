@@ -1,0 +1,46 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a65-87fc-7e13-bfa2-5a220a646d01",
+  "bindings": {
+    "fixture_0365": {
+      "image": "87987c67602e9394282be33c38945e77e3c6f02abef4aad007f73b3b05972aad",
+      "draft": "28351aa294e4074de0d09a8bd973c6e7ddfead0b9e6e86ebfffdd100275c4784"
+    },
+    "fixture_0366": {
+      "image": "38c4bee8e9b8cbc618146524371d55f137b1a873b4607b04e63d1bd1a2b5e1dd",
+      "draft": "69fb9a420f3c82fd59e7a96b81bbd8573668cd3d3d679a30c895fd890229402d"
+    },
+    "fixture_0367": {
+      "image": "bf055eaa33788b13806a9a75d37b43e3f68c563932e067beda1e757ac664bd96",
+      "draft": "6cb3943eb671894d5c28328424acea68e7e4a2307ade17e673fa4e8f65021c75"
+    },
+    "fixture_0368": {
+      "image": "1003935e227006dc2bf81dcd0b5e5a8a759f8912c32ae8db5ffb832f54faaf67",
+      "draft": "ba65325e3988ced1af2ec7df3582128b26239663de567a3b327e4fca258b1a3a"
+    }
+  },
+  "observation_sha256": "5607a69b16c3c547c691bcf85fb76b5162b55376894c4b9ebab2a3fcff7ce897",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0365",
+      "verdict": "pass",
+      "evidence": "大厅内可数出四名角色，其中两名戴有兔耳装饰。右上角显示“跳过”和向右箭头。"
+    },
+    {
+      "id": "fixture_0366",
+      "verdict": "pass",
+      "evidence": "弹窗显示“确定要跳过故事吗？”，下方为“取消”和“确认”。背景对话栏可见“实力派黑手党”和“竟敢在我们老大的面前口出狂言。”"
+    },
+    {
+      "id": "fixture_0367",
+      "verdict": "pass",
+      "evidence": "中央遇敌提示下方依次显示“万用牌”和“不可避的一战”。左上角可见计数0和1/3，右侧边缘露出另一人物的一部分。"
+    },
+    {
+      "id": "fixture_0368",
+      "verdict": "pass",
+      "evidence": "左上和左下的角色名均写作“兔女郎名侦探莱萝”，左上技能名为“名侦探的妙招”。生命值为19512/19512，战斗计数为1/3。"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a5f-cd12-7673-a535-d49aa41b5006",
+  "bindings": {
+    "fixture_0125": {
+      "image": "d41e3d02f58b7db5b1de3dc8482a713fa9513330b2d7fe86e388111b7a43c3e0",
+      "draft": "22daff307238dfa8dbd9d45dec0872d83201cca674e67945e87a5e9351e2f148"
+    },
+    "fixture_0126": {
+      "image": "67915925d602903b68633677ec01f09d417043f2d2c02c545e0eab0b28d066b4",
+      "draft": "75ae6a3793919736864bb444d888e5b55701bfe1695985f8f4c56e7733eb6d44"
+    },
+    "fixture_0127": {
+      "image": "e718be6af4f8c3795ea8ed191d11d3ecfd8804beac0dd80c4df3db64a61b44d0",
+      "draft": "512edefecabb12b187b664841aeb2a5c8fa8f61f869729ff8e21927485e6ec6c"
+    },
+    "fixture_0128": {
+      "image": "9753728e04da4611aabbbd82e7a285c84af531300dc645684e8180d678cf89be",
+      "draft": "7e6f90722e3a24413237e0dd1f03885a5ad303266363a92521ea0347ccd7efe9"
+    }
+  },
+  "observation_sha256": "3798df12d41ac61ce5aeb2310c2cd8eaacfa46a8a449ba11b0094e6c069d5939",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0125",
+      "verdict": "pass",
+      "evidence": "中央石面可见刻字和红色痕迹。左项写明与愤怒的幸存者们交战，战斗后招募额度提升1；右项写明收起遗留的碎片并撤离，蓝色图标旁为40。"
+    },
+    {
+      "id": "fixture_0126",
+      "verdict": "pass",
+      "evidence": "木制告示牌下方的剧情原文写着“探查队牢记警告的含义，远离了告示牌”。左侧显示英雄4、战利品9。"
+    },
+    {
+      "id": "fixture_0127",
+      "verdict": "pass",
+      "evidence": "深层区域地图上有两个明亮的问号节点，左侧节点泛蓝光，右侧节点上方有白色倒三角。底部显示战利品9、英雄4，顶部数字为3、57、142、4/4和13/20。"
+    },
+    {
+      "id": "fixture_0128",
+      "verdict": "pass",
+      "evidence": "警告标牌下方并列三个选项。前两项分别消耗1点和2点生命体征，获得1个随机战利品的几率分别为25%和50%，失败时均获得50个次元碎片。第三项为“遵循警告，转身离开。”"
+    }
+  ]
+}

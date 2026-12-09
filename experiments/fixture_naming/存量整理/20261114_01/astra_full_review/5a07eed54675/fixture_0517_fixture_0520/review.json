@@ -1,0 +1,46 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a68-add8-74a1-a64c-81f20fceb2d2",
+  "bindings": {
+    "fixture_0517": {
+      "image": "c1f3f30ae1a1d808ea498840fea6920ee83fa8e65405985f08e6227c5ec340d6",
+      "draft": "7702776451e10a099724199d384eca07925d74ac27f556db3810c964372eeac9"
+    },
+    "fixture_0518": {
+      "image": "b3350dbee9be6b0480009ddbd6c8e395e71d740dedde1f776002c0e0c3225958",
+      "draft": "1423c25f2fa9a86f885359e156a9de6250a738a8198313b3335dc8410bf1b033"
+    },
+    "fixture_0519": {
+      "image": "603ec33589e8ef3481510a3bfa13046870fb07a47a9e4e81321a87468147c259",
+      "draft": "13561d2a27af3dd1392dcff29438e257c89ffa88b98c51a9a45a9e0bc3761766"
+    },
+    "fixture_0520": {
+      "image": "c43c90fb528881139226f6f3b97ed580c70e04dbfb61edc2d62e6c66ee813459",
+      "draft": "dee54cee8279a943294aee128cf5c534037cf3565792edb6224ea71b45e16a52"
+    }
+  },
+  "observation_sha256": "bf5f3e748a9a722121a51c6e9ce35a8016ca27b562250aa95664960999eb4100",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0517",
+      "verdict": "pass",
+      "evidence": "弹窗标题为“成长祭坛”，右上余额为1,213,099。“企鹅巢穴”下方的购买价为102，“精灵之泉”三种花的购买价依次为170、850、4,250。"
+    },
+    {
+      "id": "fixture_0518",
+      "verdict": "pass",
+      "evidence": "“购买商品”弹窗列出“英雄升等材料”和“企鹅巢穴”。数量为1/50，滑块在最左端，购买按钮显示102。"
+    },
+    {
+      "id": "fixture_0519",
+      "verdict": "pass",
+      "evidence": "“企鹅巢穴”的购买确认弹窗显示50/50，滑块在最右端，购买按钮显示5,100。画面仍在询问是否购买。"
+    },
+    {
+      "id": "fixture_0520",
+      "verdict": "pass",
+      "evidence": "弹窗明确写着“企鹅成长完成！”和“已获得企鹅”。三个图标中，左侧标有37，中间标有12，右侧未标数量。"
+    }
+  ]
+}

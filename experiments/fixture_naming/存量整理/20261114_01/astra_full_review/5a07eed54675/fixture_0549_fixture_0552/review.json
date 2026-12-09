@@ -1,0 +1,60 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a69-2ae5-72d3-9146-04a57d78b4c9",
+  "bindings": {
+    "fixture_0549": {
+      "image": "d0f845776eea2e03584b27dee3b29b377e5e0feb843caa8e3fc2ffcbf09c2f33",
+      "draft": "5c22a14c3c07d334dde61e636a84616655756e10fbaabdb623f71e8b50c5574d"
+    },
+    "fixture_0550": {
+      "image": "916d1e59a1f0af4ec7cc6123fcd171ecb0836690d4d21e9eb97fc1765775eb19",
+      "draft": "0086102f18998a6bf1ecb9876fa91e6940d8324541c7b00e91c73354ad184e3e"
+    },
+    "fixture_0551": {
+      "image": "062bda1711b0f82ddfa41fc2b22c7f4c372bcac19a388a132842e980a30a08f6",
+      "draft": "1275e3cf080e5f3a5813358e496921a91a015e2974f0969aa1cc7b8a5dcb1f22"
+    },
+    "fixture_0552": {
+      "image": "7e3d6bf2ccb31f9ad1c7e6a90a01dd9d646d0544bc7e1195570d05e86c2110f6",
+      "draft": "c0171095126af5fcfaa1518a6d23ef83030e40f6c3e692b1d10609cce8fa4f0c"
+    }
+  },
+  "observation_sha256": "d934a8cf3af31cfe20826ad5f31010d3e64a8f69c38c33530f5120299f6eeaf6",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0549",
+      "verdict": "pass",
+      "evidence": "顶部横幅显示圣约书签5个。底部同名商品标价184,000金币，整行变暗，按钮显示“0/1 购买”。草稿准确区分了横幅与售罄条目。"
+    },
+    {
+      "id": "fixture_0550",
+      "verdict": "revise",
+      "evidence": "中央是立即更新确认弹窗，背景底部的圣约书签显示“0/1 购买”。草稿名称与0552完全相同，遗漏了这项可见区别。",
+      "corrections": [
+        {
+          "field": "proposed_name",
+          "original": "secret_shop_refresh_confirm_dialog_01.png",
+          "replacement": "secret_shop_refresh_confirm_dialog_covenant_bookmark_sold_out_01.png"
+        }
+      ]
+    },
+    {
+      "id": "fixture_0551",
+      "verdict": "pass",
+      "evidence": "秘密商店列表没有弹窗。完整可见的两名英雄各售29,000金币，两件55级装备各售360,000金币，四项按钮均显示“1/1 购买”。"
+    },
+    {
+      "id": "fixture_0552",
+      "verdict": "revise",
+      "evidence": "中央是立即更新确认弹窗，背景底部为友情点数50点，标价18,000金币，显示“1/1 购买”。草稿名称与0550完全相同，遗漏了这项可见区别。",
+      "corrections": [
+        {
+          "field": "proposed_name",
+          "original": "secret_shop_refresh_confirm_dialog_01.png",
+          "replacement": "secret_shop_refresh_confirm_dialog_friendship_points_50_available_01.png"
+        }
+      ]
+    }
+  ]
+}

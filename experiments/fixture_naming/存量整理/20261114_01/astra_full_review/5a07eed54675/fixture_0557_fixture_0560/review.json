@@ -1,0 +1,53 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a69-74db-79b1-ba32-82f6542c4d78",
+  "bindings": {
+    "fixture_0557": {
+      "image": "4270065a3c498a57f830550bce21a4c10bab0fdff66d40e8b1c38057a140062a",
+      "draft": "c7ecd71b5bcf6af7ced902fc50dcd571e9421ffc4ba4efcc8a7b53a5d4c1b848"
+    },
+    "fixture_0558": {
+      "image": "a9ad69887e28c253c7500ed629338cdc958b195552438be4b922f1f4fa688757",
+      "draft": "cae9b651d45d1609656be5a86064391b064d309d26e3ec13b5347f7c9e9a4aa4"
+    },
+    "fixture_0559": {
+      "image": "caafebdb76b3f87b7a81241e7d517d387c2674094e02ddee16c60a4a6491f44d",
+      "draft": "ee74fd6630735d3ab2abf0d67d8f4166adf1fa1b15244714f336c2a5f10ae81a"
+    },
+    "fixture_0560": {
+      "image": "b45e8822f33b6c23430f6cd78618a951b441e981473b7efe304e7ec00b6b0959",
+      "draft": "28c0a5aacffadf9e0b472872768341724a7bcbc7032f69cd0f0b90df33b0143d"
+    }
+  },
+  "observation_sha256": "67bd6a784cd77e4190ac3a382df3e43d5aba57a173cf5d6baa3c7151290df2e8",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0557",
+      "verdict": "pass",
+      "evidence": "第2行圣约书签图标标有5，价格为184,000金币，整行置灰，按钮显示“0/1 购买”。其余三个完整条目均显示“1/1 购买”。"
+    },
+    {
+      "id": "fixture_0558",
+      "verdict": "pass",
+      "evidence": "秘密商店背景压暗，中央横幅显示“网络连接异常，请重新连接。”，下方为红色数字“1”。草稿未将其解释为重连成功。"
+    },
+    {
+      "id": "fixture_0559",
+      "verdict": "revise",
+      "evidence": "第2行圣约书签同样置灰并显示“0/1 购买”，但本图店主前有“你问我是卖什么的？嗯哼，你想买什么呢？”的对话气泡。草稿名称与0557完全相同，遗漏了这一区别。",
+      "corrections": [
+        {
+          "字段": "proposed_name",
+          "原词": "secret_shop_list_covenant_bookmark_sold_out_01.png",
+          "替换文本": "secret_shop_list_covenant_bookmark_sold_out_with_shopkeeper_dialogue_01.png"
+        }
+      ]
+    },
+    {
+      "id": "fixture_0560",
+      "verdict": "pass",
+      "evidence": "首行圣约书签图标标有5，价格为184,000金币，绿色按钮显示“1/1 购买”。下方长袍、铁血弓兵和靴子的按钮也均显示“1/1 购买”。"
+    }
+  ]
+}

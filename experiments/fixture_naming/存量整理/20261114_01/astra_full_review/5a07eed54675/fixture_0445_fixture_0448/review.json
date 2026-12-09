@@ -1,0 +1,46 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a67-1da0-7ca3-87dc-474069a8b4d2",
+  "bindings": {
+    "fixture_0445": {
+      "image": "879a64e74b85c147e757244ee3005f4a3ede8a3db0780245e2712b7ccf6f5b4b",
+      "draft": "f28ba385e48ab8a941d0035800dfa6f23af3d26fdf67eac3b8d4a7de734792ff"
+    },
+    "fixture_0446": {
+      "image": "08ee8cb294216ab3466b067f24d0bc622dce368d5d7d719d2e3dc1feca319cd7",
+      "draft": "7d6118536eff88b50f62090115a055f6e7680a32729b749501775bef1500c1f0"
+    },
+    "fixture_0447": {
+      "image": "f2d457fdcec785007e7f81854d7a446bad054b03b1f9cb557bad3a6af12b7f7a",
+      "draft": "4fb73e17a2305797e6c151fea06c64c9ed8b905eecf85d6afa809ef069ee86be"
+    },
+    "fixture_0448": {
+      "image": "b33ddb543caa2792b5398f893570792c5a9d1a3782c6e536ae75b7aae575608c",
+      "draft": "e25e1da4b1ebb9c34a5990eb3fc044c3a229ee255658ac4fd9349b432c4e699e"
+    }
+  },
+  "observation_sha256": "12c6823ff289e05e0eef62516f7d8f9351517210e5615c98dc5c0bfd548be55c",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0445",
+      "verdict": "pass",
+      "evidence": "左侧第4篇章「开辟之章」高亮，右侧标题与之对应。前四张地区卡依次为泰拉纳德南部、暗影山脉、大草原西部、卡安东部，分别显示30/30、30/30、30/30、27/27，均有蓝色勾选标记。第五张卡仅部分可见。"
+    },
+    {
+      "id": "fixture_0446",
+      "verdict": "pass",
+      "evidence": "左侧第3篇章「响彻雪原的颂歌」高亮，右侧显示同名标题和简介。编号1至5的卡片均可见30/30和蓝色勾选标记，第五张仅部分可见。"
+    },
+    {
+      "id": "fixture_0447",
+      "verdict": "pass",
+      "evidence": "左侧第2篇章「弑神者」高亮，右侧显示同名标题和简介。五张地区卡依次显示30/30、27/27、30/30、30/30、36/36，均有蓝色勾选标记，第五张仅部分可见。"
+    },
+    {
+      "id": "fixture_0448",
+      "verdict": "pass",
+      "evidence": "左侧第1篇章「圣约继承者」高亮，右侧显示同名标题和简介。伊杰拉、雷茵格尔、黎塔尼亚西部、桐伯莱亚四张卡依次显示12/12、12/12、15/15、9/9，右缘部分可见的第五张显示21/21。"
+    }
+  ]
+}

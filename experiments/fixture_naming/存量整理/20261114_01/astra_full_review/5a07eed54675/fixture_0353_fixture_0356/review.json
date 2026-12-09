@@ -1,0 +1,46 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a65-5e29-7810-96e7-b59e13c1d7fe",
+  "bindings": {
+    "fixture_0353": {
+      "image": "e69eca00551eeed2693358c47ebe3ee5920548aa12746936283fcaca5ad4703c",
+      "draft": "5c5fd895962926765c4031a9e327a2c5afb42f45f4405dbf5d149584ff79406c"
+    },
+    "fixture_0354": {
+      "image": "41081cf11aa2885b6453b69a37da2b8c14d38257d674064264ee02d5d9b43cfe",
+      "draft": "bb20e2acbb603e9dc64cd3941ee9da40868b32d47e7d95ea48221332b5b80ddf"
+    },
+    "fixture_0355": {
+      "image": "0c4d780a673e674d50448af32671f62564ad8b19a883bb15400efb9f8b230133",
+      "draft": "f5bbdb9f702ba1e677a71f8b501fb4506a4fec1543608429581d32332c344cb3"
+    },
+    "fixture_0356": {
+      "image": "ebcdaae8f5af301ad599511dc084b12bbf39a5d3ff14cf164d283a4eb9617246",
+      "draft": "88cc54e3730a85d93940bca61070daefd8f45e0cc5e373f8f72158c1c4c7cbaf"
+    }
+  },
+  "observation_sha256": "8131f10ed81adda3a8e4c16b722581f1b0296c4b13a1bde9f857b98627bc4a02",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0353",
+      "verdict": "pass",
+      "evidence": "金色装饰框内的红幕在中央分开，露出深红色区域。右上角可见两个图标。"
+    },
+    {
+      "id": "fixture_0354",
+      "verdict": "pass",
+      "evidence": "红幕之间可见金色放大镜和脚印。右上角显示“跳过”及向右箭头，底部提示“再次点击画面即可跳过。”"
+    },
+    {
+      "id": "fixture_0355",
+      "verdict": "pass",
+      "evidence": "变暗的背景前显示“确定要跳过故事吗？”，下方左侧为“取消”，右侧为“确认”。画面停留在询问状态。"
+    },
+    {
+      "id": "fixture_0356",
+      "verdict": "pass",
+      "evidence": "左上角标志和底部标题均为“秘密♥狡兔窟”。插画中有多名兔耳造型角色，右上角显示“跳过”。"
+    }
+  ]
+}

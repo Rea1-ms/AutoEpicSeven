@@ -1,0 +1,80 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a65-555f-7dd2-b54b-a131d34dd9fa",
+  "bindings": {
+    "fixture_0345": {
+      "image": "f1dfcb1d66f1f0152f441eae55063ad511dba5b95bd22587354a736fb8b78637",
+      "draft": "b5585eb5ad1678ef1b00742a9254db7d2eb4a7e462c784ca33d6d2bad9e27b2d"
+    },
+    "fixture_0346": {
+      "image": "4930237a59202981ab7f8e26c71e89021b783799775a91b8755217798771277b",
+      "draft": "c5d4434784c2fd8601fa816a384bb0de402f4c131f65ec51ecad40a90f9d8de4"
+    },
+    "fixture_0347": {
+      "image": "c8d40e0a4fd7941103aec6efa231fe3df65ea29d7bdf6a9d315c67134fe4ee1f",
+      "draft": "246fc312872458b5cf482fdae0e25bb8d21cf7cf40c50691ce426c9871c99d07"
+    },
+    "fixture_0348": {
+      "image": "8ae8d911b98c900892a8f4e6473763fc73b0d58c8bcb1999f5e962bda23a0d02",
+      "draft": "4edf737628553e45ee00645f6c515f9d4fa5b46c2ee04c5e79c409551b4f70d4"
+    }
+  },
+  "observation_sha256": "27ed07839d7be9210ded57e6d97a925739efb4b647ed82955d0e8f136e04d52c",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0345",
+      "verdict": "revise",
+      "evidence": "对话栏署名为“兔女郎名侦探莱萝”，末字是“萝”。举杯立绘和谈及战士出身的台词均与草稿相符。",
+      "corrections": [
+        {
+          "field": "proposed_name",
+          "original": "laimeng",
+          "replacement": "lailuo"
+        },
+        {
+          "field": "description_zh",
+          "original": "莱梦",
+          "replacement": "莱萝"
+        },
+        {
+          "field": "visible_facts",
+          "original": "莱梦",
+          "replacement": "莱萝"
+        }
+      ]
+    },
+    {
+      "id": "fixture_0346",
+      "verdict": "revise",
+      "evidence": "弹窗下方的角色署名为“兔女郎名侦探莱萝”。弹窗显示“确定要跳过故事吗？”及“取消”“确认”两个按钮，画面仍在等待选择。",
+      "corrections": [
+        {
+          "field": "proposed_name",
+          "original": "laimeng",
+          "replacement": "lailuo"
+        },
+        {
+          "field": "description_zh",
+          "original": "莱梦",
+          "replacement": "莱萝"
+        },
+        {
+          "field": "visible_facts",
+          "original": "莱梦",
+          "replacement": "莱萝"
+        }
+      ]
+    },
+    {
+      "id": "fixture_0347",
+      "verdict": "pass",
+      "evidence": "中央显示通关字样，左下角色名为“兔女郎名侦探莱萝”，生命值为19512/19512。左侧角色头顶显示60，左上角显示0和1/1，右侧人物持长柄武器。"
+    },
+    {
+      "id": "fixture_0348",
+      "verdict": "pass",
+      "evidence": "第1章列表中“被掩盖的历史”呈蓝色高亮。顶部“传说装备强化石”图标标有1，底部故事奖励图标标有5，“观看”按钮旁显示20/77。"
+    }
+  ]
+}

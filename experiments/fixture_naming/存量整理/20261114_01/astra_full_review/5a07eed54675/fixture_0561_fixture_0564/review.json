@@ -1,0 +1,46 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a69-918d-7b01-81ab-d51a3f8ad564",
+  "bindings": {
+    "fixture_0561": {
+      "image": "46f5370dc59abf23ec8e6627ae54c4c605635fd4d0b296382cdf5b6982c8b016",
+      "draft": "4b48f501a67610c748508937004b583b2be893bf787000377cdda9e4efaffcb0"
+    },
+    "fixture_0562": {
+      "image": "7954239f6ecf94725d0667cfa1d6c642cc8ed87e9674e97ab9ac30734f845325",
+      "draft": "01c683344005379a40313d38892c9455f17ce3988528f1b3e2a57f146d37ba88"
+    },
+    "fixture_0563": {
+      "image": "ee49de816c00d9882cf7d1fef6a0b08ddb7ccad1044f91e559ab839063ba056e",
+      "draft": "f857ce819863bbe47539637466ab3afd3f5296484671ab21473473c89b30c2f2"
+    },
+    "fixture_0564": {
+      "image": "59144ae95c6429e91c75383869b3c55176a6b2aaf28433de4db704ac90756ab1",
+      "draft": "5c80da4809873fcb3725684880966d60cb53ec2fe572b4c339310a460bfe059a"
+    }
+  },
+  "observation_sha256": "bb5594eb6118a6c468424808178f0a43e4ef3b149cd3043d13b8f3944a0b51c7",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0561",
+      "verdict": "pass",
+      "evidence": "第4行明确显示“圣约书签”，图标数量为5，售价184,000金币，按钮为“1/1 购买”。草稿准确区分了书签可购买与已购买。"
+    },
+    {
+      "id": "fixture_0562",
+      "verdict": "pass",
+      "evidence": "顶部商品仅部分可见。下方四行依次为泰拉重甲、蜘蛛君主的胸甲、50友情点数和二星漆黑陆龟，售价依次为560,000、380,000、18,000和29,000金币，均显示“1/1 购买”。"
+    },
+    {
+      "id": "fixture_0563",
+      "verdict": "pass",
+      "evidence": "大乱斗一般模式显示第1回合，中央场地未见英雄，右侧写有“无可显示的英雄。”，右下仍显示“战斗开始”按钮。3颗红心、2倍速、货币70和0均与草稿一致。"
+    },
+    {
+      "id": "fixture_0564",
+      "verdict": "pass",
+      "evidence": "大乱斗主页显示“一般模式”和“无当前进行中的战斗。”，入场按钮标有“免费”，气泡写明“可免费挑战3/3次！”。阶级15、进度480/700、最佳记录第4轮及赛季剩余17天均与草稿一致。"
+    }
+  ]
+}

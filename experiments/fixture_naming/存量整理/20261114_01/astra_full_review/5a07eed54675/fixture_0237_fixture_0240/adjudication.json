@@ -1,0 +1,22 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "session": "01a25a64-5bc2-73a3-a883-9f99abed2770",
+  "review_sha256": "93b0d5a3d2df7ce11d18a622f861d2ad43fd82728442079c38f8b1afd24830ba",
+  "rows": [
+    {
+      "id": "fixture_0237",
+      "decision": "confirmed",
+      "evidence": "原名中的 keep_or_replace_comparison（保留或替换对比）适用于三张对比图，未体现本图左栏四项均未锁定。"
+    },
+    {
+      "id": "fixture_0238",
+      "decision": "confirmed",
+      "evidence": "原名中的 speed_locked（速度锁定）未区分锁定位置，本图仅左栏的速度 3 显示闭锁，右栏同一行是生命值 7%，正文记录正确。"
+    },
+    {
+      "id": "fixture_0239",
+      "decision": "confirmed",
+      "evidence": "原名中的 speed_locked_keep_or_replace（速度锁定、保留或替换）同样适用于上一张，本图左右两栏的速度 3 均显示闭锁，正文已准确记录。"
+    }
+  ]
+}

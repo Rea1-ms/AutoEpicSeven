@@ -1,0 +1,60 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a66-1719-7991-a952-3494bf2b1bd1",
+  "bindings": {
+    "fixture_0385": {
+      "image": "1e4385dcffc8c196e983e70f77d3f5ee82bd13e630d533755083b9527e080424",
+      "draft": "e9eb40cce327cda69168501f43879fc4ff15f05058aba4c5d39833fd3c183bfe"
+    },
+    "fixture_0386": {
+      "image": "31488c7aacec21bbb380fac86c34b99ab89a75579ff8d5e4f7d462686a12c9aa",
+      "draft": "b910ea9d2858d2e03d2e2fda5e1832e09f7c85f13fab1197625b6a3d85b383fe"
+    },
+    "fixture_0387": {
+      "image": "2cdd814c8c65c82f72bab72e2a93030bdd87a59220f87a4c7f289cd314053dde",
+      "draft": "530186ec21336ff9260be7e5b3069bcb9f8fdcb3ebf43d123d8f356cb7719487"
+    },
+    "fixture_0388": {
+      "image": "0226193c56a57e17a38bdebea22c5c870e29a8cc3c98a2ceb07a2f52b638cb00",
+      "draft": "28da08e5d057c869e6b726e8de593f0d49be9d451b75d03c17c2b30c517847d6"
+    }
+  },
+  "observation_sha256": "90e1f9501b2643aa04e7a2381a8243791d39ede4ebaed90d0cc10c39f9bfeaf6",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0385",
+      "verdict": "pass",
+      "evidence": "应援任务页的每日“畅玩竞技场”显示10/10，奖励标注500，按钮为“领取”。两项每周任务分别显示0/1和0/3，按钮均为“立即前往”。"
+    },
+    {
+      "id": "fixture_0386",
+      "verdict": "revise",
+      "evidence": "红色环形背景和活动入口橙点在0387中也可见。本图右下是带有“STEAM”字样和蓝发角色的横幅，可据此区分两图。",
+      "corrections": [
+        {
+          "field": "proposed_name",
+          "original": "lobby_main_red_ring_background_activity_indicator_01.png",
+          "replacement": "lobby_main_red_ring_background_activity_indicator_steam_banner_01.png"
+        }
+      ]
+    },
+    {
+      "id": "fixture_0387",
+      "verdict": "revise",
+      "evidence": "活动和商店入口的橙点、召唤入口的“免费1次”在0386中也可见。本图右下是写有“E7WC 26”的蓝色横幅，可据此区分两图。",
+      "corrections": [
+        {
+          "field": "proposed_name",
+          "original": "lobby_main_activity_shop_badges_free_summon_01.png",
+          "replacement": "lobby_main_activity_shop_badges_free_summon_e7wc_26_banner_01.png"
+        }
+      ]
+    },
+    {
+      "id": "fixture_0388",
+      "verdict": "pass",
+      "evidence": "每日“畅玩竞技场”显示0/10，两项每周任务分别显示0/1和0/3。三项奖励均带锁，按钮均为“立即前往”。第一项和第三项奖励分别标注500和10，右上角显示剩余41天13小时56分。"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a65-5a07-73d3-8b69-bb787837732d",
+  "bindings": {
+    "fixture_0349": {
+      "image": "607200217ef247a646a15c3ae9e3c61527fcae15bc4a5c59ee0356cd16216c2a",
+      "draft": "3e41eac723a1f5676512cec8ee0f39f9ca3fe42309b7313f5861094edef0cb69"
+    },
+    "fixture_0350": {
+      "image": "9544a776ffb10b5b544dcdef5e2621c7ce471a98197a23a3553269e11d576698",
+      "draft": "131170349723f6f6925768e8335181058dc79123a768fabebcf488f1cb50f427"
+    },
+    "fixture_0351": {
+      "image": "e06f18d63dfa61174f5e67b5e410625402032a47a5dfc175509662726f212b6b",
+      "draft": "ec411dc0bb72816ffb14915709db1c782651c98650d7a245c48753259308d431"
+    },
+    "fixture_0352": {
+      "image": "4cfdfb9f38321820ef55d59ecf336759a0bd1ac7c715ee57cde95d6a1029c29c",
+      "draft": "b166ed91a7cbb0a1f63580536995eb8c193e27508344f40a37a06215823e4cf3"
+    }
+  },
+  "observation_sha256": "2540ca059e857b19fdb53317231fb90c997f6f7c7338401e1aad956332f22928",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0349",
+      "verdict": "pass",
+      "evidence": "中央红色幕布带金色装饰，中间留有深色窄缝，右上角可见两个灰色图标。单帧无法判断幕布的移动方向。"
+    },
+    {
+      "id": "fixture_0350",
+      "verdict": "pass",
+      "evidence": "中央显示“第6集”和“被掩盖的历史”，右上角有“跳过”和箭头，底部提示“再次点击画面即可跳过。”"
+    },
+    {
+      "id": "fixture_0351",
+      "verdict": "pass",
+      "evidence": "弹窗后方可见“第6集”，弹窗内写有“确定要跳过故事吗？”，下方分别为“取消”和“确认”。画面仍在等待选择。"
+    },
+    {
+      "id": "fixture_0352",
+      "verdict": "pass",
+      "evidence": "左上角显示“观看故事”，右侧第2章中“派对上的可疑卡牌”高亮，下方四项带锁。“观看”按钮旁显示20/57，故事奖励图标左上角显示88。"
+    }
+  ]
+}

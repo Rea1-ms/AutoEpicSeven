@@ -1,0 +1,12 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "session": "01a25a68-1324-7b10-9435-d7bfc5a3496e",
+  "review_sha256": "a65e40afa5bbd2003e63915f48bfa23ebde502a9f73c7032349ceeb0b47da9d1",
+  "rows": [
+    {
+      "id": "fixture_0395",
+      "decision": "confirmed",
+      "evidence": "顶部血条上方写的是“侦察兵玛伊提”，草稿两处“侦察兵玛伊堤”均将“提”抄成了“堤”。"
+    }
+  ]
+}

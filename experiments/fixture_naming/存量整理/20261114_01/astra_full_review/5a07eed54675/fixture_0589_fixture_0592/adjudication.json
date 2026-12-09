@@ -1,0 +1,22 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "session": "01a25a6d-4894-7622-9fc8-99479e67b04f",
+  "review_sha256": "45c17c85c685dabb04bf661140cd56bb3d489d8613d211fa7759d9f56e758672",
+  "rows": [
+    {
+      "id": "fixture_0589",
+      "decision": "confirmed",
+      "evidence": "原稿写“最右侧设置齿轮图标”，实际可见的是带链条的圆环，画面未标明其功能。"
+    },
+    {
+      "id": "fixture_0590",
+      "decision": "retain",
+      "evidence": "“无选择的英雄。”与文件名所述状态一致，原稿也已记明列表有五人，人数无需写入文件名。"
+    },
+    {
+      "id": "fixture_0591",
+      "decision": "confirmed",
+      "evidence": "原稿将保健室老师律荷的绿色条写为“已满绿色进度条”，实际右端仍有一小段空槽，四人列表已在描述中注明，无需改名。"
+    }
+  ]
+}

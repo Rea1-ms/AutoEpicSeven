@@ -1,0 +1,46 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a5c-7537-7663-a950-8bce2e20d383",
+  "bindings": {
+    "fixture_0013": {
+      "image": "896762837a2ecc1e638f1874bcf1e4a6556840483d700ea0d0d2a9e68cbbe3b3",
+      "draft": "ed5263f64ca1ac3001924a3cff4b6bd5fa1e5978308a63cb7a58ca5c23c0f2a4"
+    },
+    "fixture_0014": {
+      "image": "4ee1eceedd87b8df22c4b2ce1aeba2cc97869f87da8b43e82e5f6f7f65f21981",
+      "draft": "e34c90d32b2abdba010bed045382614a8a01001819b965e524a3c769de6fbe42"
+    },
+    "fixture_0015": {
+      "image": "2530d2b0e1177a6b2d2b8eba0ae338b0081aec4671f25a76d286cf418eb76878",
+      "draft": "11194ad4f03a999e89bd7256fce51cd1e1a51cec5d3ae595eff7489333ef9dfe"
+    },
+    "fixture_0016": {
+      "image": "4b900cb4e05363e1dd29e19c1ea342455dbb4fdbecf9cf40c2bfad364436f104",
+      "draft": "d948e638525f8b5e4b82a7d717400b69d3b691b1f6c6a219d5ea91712bfbda00"
+    }
+  },
+  "observation_sha256": "8445f8efcbe0bc8df339148553758c737ec84694a6330742f2513adf32a3890a",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0013",
+      "verdict": "pass",
+      "evidence": "左右奖励数量分别为800和145，持有量分别为902和509。两项均无黄色选中框，领取按钮暗淡。"
+    },
+    {
+      "id": "fixture_0014",
+      "verdict": "pass",
+      "evidence": "黄色选中框位于右侧数量为145的奖励上，左侧数量为800的奖励无选中框。"
+    },
+    {
+      "id": "fixture_0015",
+      "verdict": "pass",
+      "evidence": "黄色选中框位于左侧数量为800的蓝色晶石图标上，右侧数量为145的奖励无选中框。"
+    },
+    {
+      "id": "fixture_0016",
+      "verdict": "pass",
+      "evidence": "“竞技场2队”高亮，队伍战斗力为627,552，对战奖励为10。本日快速对战剩余次数显示1/10，顶部旗帜显示0/5，快速对战按钮内显示1/0。"
+    }
+  ]
+}

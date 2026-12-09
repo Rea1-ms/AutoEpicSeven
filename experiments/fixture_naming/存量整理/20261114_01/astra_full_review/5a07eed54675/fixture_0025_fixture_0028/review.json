@@ -1,0 +1,53 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a5c-7540-7d93-bcfd-99ef3ab15f84",
+  "bindings": {
+    "fixture_0025": {
+      "image": "2542e15b4d03c36f491764e84616d4e772335c9c6039ef25a9e5c16985f18a2b",
+      "draft": "034cce16423e90a03b8bf82089a1bd475dd47ffc0bd8351e784b54fd6fd0bc7c"
+    },
+    "fixture_0026": {
+      "image": "1c3caee40c27c4f0f2a2767a4e7e449b3bd45d95da5b89d272106c93825444b9",
+      "draft": "d74d2f4ba301d545f150f16f4a585617dfe3964d4fe236da4137a1cdea6db88a"
+    },
+    "fixture_0027": {
+      "image": "f190190c22bc30c6d066d9ebb862abf6086b4a6fbc844d8d9f8742750686166f",
+      "draft": "d7fcd1a2ae3f490409e1e809e7b905fd141344fc5d01f0612ecb4b2fc8bfe42a"
+    },
+    "fixture_0028": {
+      "image": "40303b73b8f1bf1d9f552b35064f7c3defd7933d7d22a81ce3304013045b4cc1",
+      "draft": "f933b426ca6513da501389e90af80d8c30c1bace69fbd73d8d39b51a2eb5aaef"
+    }
+  },
+  "observation_sha256": "7b1e6d5f04b66ef18a88da9d376b066c2140a5a67af7741198fbaf26b92e4ec3",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0025",
+      "verdict": "pass",
+      "evidence": "四张完整可见的卡片均未见金色高亮，右下“选择”按钮暗淡。"
+    },
+    {
+      "id": "fixture_0026",
+      "verdict": "revise",
+      "evidence": "左上标题中“神殿”与“外围区域”之间是冒号。第3张“沉重包袱”金色高亮，卡面写明探查货币获得量提升20%。",
+      "corrections": [
+        {
+          "field": "visible_facts[0]",
+          "original": "彗星神殿·外围区域",
+          "replacement": "彗星神殿：外围区域"
+        }
+      ]
+    },
+    {
+      "id": "fixture_0027",
+      "verdict": "pass",
+      "evidence": "舰桥上方的黄色标记为3，左下主题等级为22，右下显示“第4阶段”“放弃”和“继续”。"
+    },
+    {
+      "id": "fixture_0028",
+      "verdict": "pass",
+      "evidence": "中央弹窗询问“是否放弃正在进行中的探查？”，下方可见“取消”和“确认”。画面未显示放弃结果。"
+    }
+  ]
+}

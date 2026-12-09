@@ -1,0 +1,70 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a69-c245-7380-9338-13dc58fcbba4",
+  "bindings": {
+    "fixture_0565": {
+      "image": "d7e9c7b53c15e262eee003506033cf8b89e6a9cfdac59688207059e7e481c7fb",
+      "draft": "0a7561a15eec6fcc0ca9341ffef06d6e333a3a9b77bb7b541bdb1d337471f143"
+    },
+    "fixture_0566": {
+      "image": "836586122019d80f4ff24e6106d2d33c535c0ac734ffcc969296806998efbb57",
+      "draft": "bf004177c6af35130c6148001de10e1e2d1f2bc85f7618db293585df393a337e"
+    },
+    "fixture_0567": {
+      "image": "ca1bab8ae69253ae63d5489d45c6633ba07e6cbc006c451b39ce915168df5262",
+      "draft": "40ecb190cb1bd8bf1ba8a13971619013c9e7bd1b9e6c0c940d244d3829341af6"
+    },
+    "fixture_0568": {
+      "image": "e9e34f9f06afb02db59439fc2dd47b7713c1a87e3dce769f9cda5148be1ccc3e",
+      "draft": "7a9b1f2c6a1cb3732ed3b361b36fbf1846890b0c5bab1d77d1524b7ac93f5131"
+    }
+  },
+  "observation_sha256": "6305875bb27aa0f7a9c959c50c123c9cba3595944cf871581370893719ecedda",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0565",
+      "verdict": "pass",
+      "evidence": "右侧明确显示“无当前进行中的战斗。”，底部可见“挑战模式”“免费”“入场”和“可免费挑战3/3次！”。等级15、进度480/700、遗物碎片6个及剩余17天均与草稿一致。"
+    },
+    {
+      "id": "fixture_0566",
+      "verdict": "pass",
+      "evidence": "右下显示“进行中的战斗”“第1轮”、3颗红心、两个三星英雄头像及“继续战斗”按钮。等级17、进度610/800、遗物碎片7个及剩余13天均与草稿一致。"
+    },
+    {
+      "id": "fixture_0567",
+      "verdict": "revise",
+      "evidence": "“赛季”页签高亮，三张入口卡片和左侧数字均与草稿一致。右上角菜单图标由两行两列共4个蓝色方格组成，草稿两处写成了九宫格。",
+      "corrections": [
+        {
+          "字段": "visible_facts",
+          "原词": "九宫格（带橙色圆点）",
+          "替换文本": "四格菜单（带橙色圆点）"
+        },
+        {
+          "字段": "uncertain",
+          "原词": "九宫格橙点",
+          "替换文本": "四格菜单橙点"
+        }
+      ]
+    },
+    {
+      "id": "fixture_0568",
+      "verdict": "revise",
+      "evidence": "浮层明确显示英雄名“卡萝”和提示“轻触后继续”，文件名漏掉了可区分英雄展示画面的角色名。立绘在大腿处被画面下缘截断，未显示全身。",
+      "corrections": [
+        {
+          "字段": "proposed_name",
+          "原词": "brawl_hero_reveal_tap_to_continue_01.png",
+          "替换文本": "brawl_hero_reveal_carrot_tap_to_continue_01.png"
+        },
+        {
+          "字段": "visible_facts",
+          "原词": "角色「卡萝」全身立绘",
+          "替换文本": "角色「卡萝」立绘，下缘截至大腿"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "session": "01a25a62-8fc7-7df3-878f-95df95506f30",
+  "review_sha256": "014307cfef271cdbc8cd047360177dc3ba10b138545e6ecce8767838b31e9538",
+  "rows": [
+    {
+      "id": "fixture_0165",
+      "decision": "retain",
+      "evidence": "图中三张待选卡片与文件名所指的“事件选择”一致，草稿也已写明“微弱火光”，无需在文件名中补写事件主题。"
+    }
+  ]
+}

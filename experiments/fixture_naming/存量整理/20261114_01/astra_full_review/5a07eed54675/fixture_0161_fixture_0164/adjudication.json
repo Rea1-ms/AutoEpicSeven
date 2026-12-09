@@ -1,0 +1,12 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "session": "01a25a62-05a5-7252-944e-f105f6ced49f",
+  "review_sha256": "b9ca211971567b4c2323ada15d670d6936327d6f7ad31556ebc3390ffefed12a",
+  "rows": [
+    {
+      "id": "fixture_0162",
+      "decision": "confirmed",
+      "evidence": "原稿的“警告标牌事件叙述界面”漏掉了离开分支的结果，画面正文明确写着“探查队牢记这份警告的含义，远离了告示牌”。"
+    }
+  ]
+}

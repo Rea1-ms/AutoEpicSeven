@@ -1,0 +1,46 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a61-fa41-7961-a297-a49327bb0c96",
+  "bindings": {
+    "fixture_0221": {
+      "image": "b0c600d6a7aa7a8a28a90c773ab5a57882843037bac0c49b3236cc761f9d82d4",
+      "draft": "066b9a870679dc5e76a84f43dbdae8902f11671d779462ed014d82100b94908f"
+    },
+    "fixture_0222": {
+      "image": "c853e476bfc573aeb1a3efcab6914afb946b0e5ba4442b8cee937c8f4edde624",
+      "draft": "979abff51c67ddb15fc93f684b9c098731c0941d1250821c0fe4fc49e971a00b"
+    },
+    "fixture_0223": {
+      "image": "3f15928e8d2c024db2e508777c9dcaba9242248d365d49743a40f4f2a67254d9",
+      "draft": "a5815ed65c2a7591d8aaece4b28311e7826abdd384e47786417a330f09b8b9cf"
+    },
+    "fixture_0224": {
+      "image": "38dc613413866233e7426c6f2bcf243c81601758cd1c670f339e9a4415ba1dc1",
+      "draft": "eaab466cfcca3a211e0577510aee28da5fa9a2e37000fa4afed491c9f7207be3"
+    }
+  },
+  "observation_sha256": "5dfc39b7b68c39119510b60294a1749766055e7d1030b84328e8da2bced824d9",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0221",
+      "verdict": "pass",
+      "evidence": "左上显示“彗星神殿：中心区域”。中央卡片名称为“次元水晶柱”，配有紫色水晶图标，说明写明魔导士英雄回合开始时，自身技能冷却时间减少1回合。左侧英雄为4、战利品为3。"
+    },
+    {
+      "id": "fixture_0222",
+      "verdict": "pass",
+      "evidence": "中央紫色标志显示“FAILED（失败）”。左侧站着披风人物，右侧可见深色兽形敌人。右上可见2倍速、自动和暂停图标。"
+    },
+    {
+      "id": "fixture_0223",
+      "verdict": "pass",
+      "evidence": "“星之旅程”结算页中，一般、精英、首领战斗分别为3次30分、5次225分、2次240分。完成节点23个得115分，招募英雄7名得35分，次元碎片682个得341分，战利品15件得375分。下方显示倍率×1.42、最终分数2216和星辰气息443。"
+    },
+    {
+      "id": "fixture_0224",
+      "verdict": "pass",
+      "evidence": "“星之旅程”结算页中，三类战斗均为0次、0分，完成节点、次元碎片和战利品数量均为0，招募英雄3名得15分。战利品栏显示“无获得的战利品。”，下方显示倍率×1.45，并明确提示“未进行探查，无法结算最终分数。”"
+    }
+  ]
+}

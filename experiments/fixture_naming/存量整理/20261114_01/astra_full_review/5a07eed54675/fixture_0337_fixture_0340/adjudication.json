@@ -1,0 +1,17 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "session": "01a25a67-9af2-7313-9716-0910b0dccd6d",
+  "review_sha256": "949638d7532b46ba67a87f75332e5382a0c624d8bb97f30d6f0e15ac7c4f5326",
+  "rows": [
+    {
+      "id": "fixture_0337",
+      "decision": "retain",
+      "evidence": "原稿已准确记录按钮上的“20/16”，与第二张的“20/96”虽有差别，但两图选中的故事和“准备战斗”按钮相同，文件名无需补写数值。"
+    },
+    {
+      "id": "fixture_0339",
+      "decision": "confirmed",
+      "evidence": "原稿的“unknown_screen（未知页面）”可改为“故事播放界面”，因为第四张在相同帷幕背景和右上角图标下明确询问“确定要跳过故事吗？”，具体故事名称和是否正在加载仍无法确认。"
+    }
+  ]
+}

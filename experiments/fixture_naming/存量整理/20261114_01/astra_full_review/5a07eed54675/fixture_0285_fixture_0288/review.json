@@ -1,0 +1,46 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a63-8480-7213-87f1-1e1ad2986ea6",
+  "bindings": {
+    "fixture_0285": {
+      "image": "c158c43c2651d31b729a42cbdcb2ee792771af386f1ed8c448e71144fcd66569",
+      "draft": "84259af4d5a38fe1ae7eb6278c86c1c727fb6c8f857134d370acd983debf934e"
+    },
+    "fixture_0286": {
+      "image": "d4bcfd6da3f525f2682582eaaa23e387f629bfa686d6e88f99ca45fd67283c6a",
+      "draft": "eac550fcc0fc6487cadae27258ca07e8a763d394c47c898601d3d8d6bd64f457"
+    },
+    "fixture_0287": {
+      "image": "424a47fb5e22447402bf39466f8ad44133ceddc797bc8ee16c8ec7b2300f872b",
+      "draft": "b1847d3cb822c6a7ada2b52b8965b9efb5a6388db75381f1286e5e4536ebe676"
+    },
+    "fixture_0288": {
+      "image": "d8c53da37229a70787b178b4ff59e2409974d9a4d23a74893bfc851b91ca76c4",
+      "draft": "e9cda8fb650436ab02ed7ec42dd284370cf9bda40ebdac499aaebf37f97b75b7"
+    }
+  },
+  "observation_sha256": "f2636d9252ce01311c557d29b531faf854101d60de6bfff4e83b0dc299aae819",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0285",
+      "verdict": "pass",
+      "evidence": "德朗商店列出圣约书签5个，减价10%、售价90；神秘奖牌50个，减价20%、售价160。两项购买栏均显示2/2。"
+    },
+    {
+      "id": "fixture_0286",
+      "verdict": "pass",
+      "evidence": "“购买商品”确认框显示神秘奖牌，图标标有50，剩余可购买2次。当前选择1/2，购买按钮标价160，画面未显示成交结果。"
+    },
+    {
+      "id": "fixture_0287",
+      "verdict": "pass",
+      "evidence": "5星英雄召唤券减价60%，售价1,900，购买栏显示1/1。随机85级特化饰品减价30%，右侧显示“刷新：30/30”和“确认目录”。"
+    },
+    {
+      "id": "fixture_0288",
+      "verdict": "pass",
+      "evidence": "5星神器召唤券减价50%，售价1,600，购买栏显示1/1。觉醒的灵药售价1,120，随机85级特化装备减价20%，右侧显示“刷新：30/30”和“确认目录”。"
+    }
+  ]
+}

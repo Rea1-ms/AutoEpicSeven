@@ -1,0 +1,46 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a5f-eb62-78b1-aa48-26f70f3b7706",
+  "bindings": {
+    "fixture_0141": {
+      "image": "e93bc9f521e8b7903ed7c4fdb0ac64ed1d9b18d765a0115a7fdeb00a2852b49f",
+      "draft": "9a419c08073f43ce3994c57fabc93e0148d6ed0d5602a256291f1440656d1adb"
+    },
+    "fixture_0142": {
+      "image": "c4eb3d82b85bd240cbf78d765423efd5e30842bca37f5a3d63518d4c4e2e7625",
+      "draft": "b1ba887edfcb05744548d1619da7d434b6f65e57a6eddf08d595225eb5a26b6b"
+    },
+    "fixture_0143": {
+      "image": "d94bb25bd1c75dc84827ffb409c838002138b596ae0eecee0d7f489a3a57cf33",
+      "draft": "e3fc0c7dad0743ecccf385685310a4d2e5746a142fcb6311d922f62b507c7502"
+    },
+    "fixture_0144": {
+      "image": "e9f87ed8097074635b6a11356bbc8de64c5818047f4758f49e44d7d4cf409fd8",
+      "draft": "b459bfd60b1b7da31909af936da788c6b1b69018e85c766398f56e3f9cef096a"
+    }
+  },
+  "observation_sha256": "93471857d0c39aa6c2abf2752f9ddd09cdfc048dbcd89a60b597535599c1a079",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0141",
+      "verdict": "pass",
+      "evidence": "标题为“彗星神殿：中心区域”。剧情明确写着探查队“决定不再继续深入”，并“离开了武器库”。左侧显示英雄6、战利品5。"
+    },
+    {
+      "id": "fixture_0142",
+      "verdict": "pass",
+      "evidence": "中心区域地图下方的问号加号节点发出蓝光，黄色点线连接左侧营火与该节点。右侧交叉剑节点上方有白色倒三角。左下圆标为4，战利品5、英雄6，顶部数值为3、58、358、4/4、18/20。"
+    },
+    {
+      "id": "fixture_0143",
+      "verdict": "pass",
+      "evidence": "中心区域武器库的剧情写明清理右侧时，左侧又传来动静。下方并列显示“与左侧的敌人战斗。”和“离开武器库。”，战斗选项注明“战斗后，获得1个随机战利品”。"
+    },
+    {
+      "id": "fixture_0144",
+      "verdict": "pass",
+      "evidence": "标题为“彗星神殿：外围区域”。中央墙壁可见文字和红色痕迹，上方标有“货币”“次元碎片”，图标下的数量为40。左侧英雄为3，战利品栏为横线。"
+    }
+  ]
+}

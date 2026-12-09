@@ -1,0 +1,46 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a61-8798-7610-b4e4-33196ba4c5e1",
+  "bindings": {
+    "fixture_0209": {
+      "image": "2ed955a4d69bd3f331ba638166bb3e90363aaf9e4e69cb7de8c0ecb2043ca09a",
+      "draft": "c16a0951f11c4b7b6e932febf8c1f364c57f5e27c0630fa7f789b1363dc7f08a"
+    },
+    "fixture_0210": {
+      "image": "a891ae358a26d0ba088d3f01d5b9eb0ce4b493162b05ab73b7aaaff8a13f3759",
+      "draft": "88086151b2c9d2dfb9a91892acc079a443193f348d9d6806d003a188f62ab7f8"
+    },
+    "fixture_0211": {
+      "image": "e5374bada03046d33c40627f2c48a2dce85e808c4e810190ee9f2ae584344b6a",
+      "draft": "660720a178a5e184be352d4c92901a94362548cb670a0bae1683d565ee12622a"
+    },
+    "fixture_0212": {
+      "image": "5b6c473e566d7b46f263663982f717d739de76d527a836c86caf78b58d1b2868",
+      "draft": "6ac5342dd0095f2c43977d7c68c8f763fc72f08069e12935e31d10e532c0c106"
+    }
+  },
+  "observation_sha256": "1bcdc58a85f042180d658a8c7d6aa8e6a12112d726f9e8ed4ad8dfa53f03d20c",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0209",
+      "verdict": "pass",
+      "evidence": "宝箱已打开，旁边可见3名角色。“招募英雄”右侧有勾，“获得战利品”右侧无勾。底部显示圆标3、战利品1、英雄4，顶部显示3/3和12/14。"
+    },
+    {
+      "id": "fixture_0210",
+      "verdict": "pass",
+      "evidence": "胜利背景前的三张卡从左到右为“石板：迫害时代”“骰子：复苏”“石板：彗星祭坛”，均无高亮。每张卡的“重新抽取”均标1，右上同图标计数为2，底部“选择战利品”按钮暗淡。"
+    },
+    {
+      "id": "fixture_0211",
+      "verdict": "pass",
+      "evidence": "右侧“石板：彗星祭坛”有金色边框，中间“骰子：英雄”显示生命值提升30%。右上计数为0，三处重抽均标1。底部仍显示“选择战利品”，画面未显示领取结果。"
+    },
+    {
+      "id": "fixture_0212",
+      "verdict": "pass",
+      "evidence": "三张绘画卡中，仅左侧“被遗忘的传说”呈橙色高亮，说明为获得2个随机战利品，首领战利品除外。中卡写明属性值降低5，右卡写明延长1回合、2回合仅能发动1次。右上计数为2，三处重抽均标1。"
+    }
+  ]
+}

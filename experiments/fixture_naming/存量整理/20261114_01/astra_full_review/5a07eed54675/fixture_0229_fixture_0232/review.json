@@ -1,0 +1,53 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a62-0c49-7651-93af-49bfc04ca04d",
+  "bindings": {
+    "fixture_0229": {
+      "image": "b4b0d08b77c8160b643bcffdd1fab6901c71032e94bf41af5a99a0d4ed6a5fe7",
+      "draft": "4c3845c16872ba9ae007bb2d12cda64a69cf4680f96d516df40373ee46ca6a90"
+    },
+    "fixture_0230": {
+      "image": "68a92af76a69b374e044d03693e652fc5f42799eb5d2edd6db70832b70147a39",
+      "draft": "3dd2eb1b42427b934ae55190288c3c3381a680abf28de301036c5d795ebc70a7"
+    },
+    "fixture_0231": {
+      "image": "f584abd443454e727541f48f6f63fa7e24c3dc0f86f44fa032a9b11c0334ef52",
+      "draft": "209349076f5d42876911114ca09b0416c7b0d376c6d1e364c625e3d5e409f0f1"
+    },
+    "fixture_0232": {
+      "image": "f2a8eb9640976732f6d16beebb18b5159527cdf263edefddd44c8335611e4ee8",
+      "draft": "483fa384a9d5373b92b30f7dc370e2b52efc773583378b882032808ec83b225a"
+    }
+  },
+  "observation_sha256": "c42ef7bbbede9f951d877f7cbf8ecf05fe0890f27f88ff4db73adefa02412822",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0229",
+      "verdict": "pass",
+      "evidence": "弹窗询问是否购买战利品“召唤仪式盘”，购买按钮标价94，顶部同图标旁为265。草稿准确描述了待确认状态。"
+    },
+    {
+      "id": "fixture_0230",
+      "verdict": "pass",
+      "evidence": "弹窗写明“尚有可购买的商品。是否仍要离开商店？”，下方有“取消”和“确认”按钮。底部显示战利品9、英雄5。"
+    },
+    {
+      "id": "fixture_0231",
+      "verdict": "revise",
+      "evidence": "深层区域两幅图都显示商品及降价20%的提示。本图8项商品全部显示价格，其中未来投资为50、恢复生命体征为45。原文件名漏掉了区分两幅图的价格显示状态。",
+      "corrections": [
+        {
+          "field": "proposed_name",
+          "original": "comet_temple_deep_area_shop_discount_items_visible_01.png",
+          "replacement": "comet_temple_deep_area_shop_all_eight_items_show_prices_01.png"
+        }
+      ]
+    },
+    {
+      "id": "fixture_0232",
+      "verdict": "pass",
+      "evidence": "未来投资和恢复生命体征的价格栏均写着“购买完毕”，其余6项仍显示价格。草稿描述的是画面上已有的状态，未推断购买经过。"
+    }
+  ]
+}

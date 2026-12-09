@@ -1,0 +1,53 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a66-4896-7d60-832e-d3a0ae81058b",
+  "bindings": {
+    "fixture_0405": {
+      "image": "ce9532e5eb072078a1e4e7fa83dccb559a95d3a54f2bd331d6cade2dc7569550",
+      "draft": "297b4401be4975d3ab631df092fc2ddb2a5088a95a7d5a65a8be1ebc07b643b0"
+    },
+    "fixture_0406": {
+      "image": "f5426b155905f0d50fa060d68b85d86c807c5a46ce50cda3d92881de4ff3a73b",
+      "draft": "9dc8d2e8c1fe207a489905b8049a44873c9e6656880bcdb60ee4089efef83fbc"
+    },
+    "fixture_0407": {
+      "image": "b7bb3ffc73a9a1d090c983d9f1e3099aed1229823a89ed9d706baad767f1b24b",
+      "draft": "b43b05a038684763bcff1070c8864b2ff1049fe34f290fd3fd62e6a556c75c78"
+    },
+    "fixture_0408": {
+      "image": "25984c8d91bb87e75d7560f40078f1b86e2c445c2b63bc7c53c7406e3ea2b496",
+      "draft": "c0696f8d5d45114997e27c534ce5d711209b74d0422dbef070b82503d129f5cc"
+    }
+  },
+  "observation_sha256": "772111ba2afde788fd68c287d39d350b41e77f3543abeeed5642a5af4631ce46",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0405",
+      "verdict": "pass",
+      "evidence": "第6部第1章的第3关「悖逆者」带青色光圈，第4至6关带锁。左下进度为3/15，右侧3个敌人头像均标为78级，右下显示「准备战斗」。"
+    },
+    {
+      "id": "fixture_0406",
+      "verdict": "pass",
+      "evidence": "中央标题为「选择辅助英雄」，「辅助英雄队长」标签高亮，列表首项带黄色边框。右侧显示「伦克雷布圣所」「悖逆者」和「选择队伍」按钮。"
+    },
+    {
+      "id": "fixture_0407",
+      "verdict": "revise",
+      "evidence": "第三条条件原文为「未使用攻略英雄、继续战斗」。「攻略英雄」与「继续战斗」之间有顿号，草稿漏写后改变了两者的关系。四名角色均为60级，队伍战斗力为461,624。",
+      "corrections": [
+        {
+          "字段": "visible_facts[3]",
+          "原词": "未使用攻略英雄继续战斗",
+          "替换文本": "未使用攻略英雄、继续战斗"
+        }
+      ]
+    },
+    {
+      "id": "fixture_0408",
+      "verdict": "pass",
+      "evidence": "深蓝至黑色背景右上方可见环形箭头包围三角形的图标、带时钟的图标和一条竖线。画面没有可辨文字，无法据此确定页面或操作状态。"
+    }
+  ]
+}

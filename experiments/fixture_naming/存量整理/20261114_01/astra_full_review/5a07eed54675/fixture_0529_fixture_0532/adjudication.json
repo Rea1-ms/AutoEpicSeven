@@ -1,0 +1,17 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "session": "01a25a6c-1af2-7950-871a-53e0b4e1ae10",
+  "review_sha256": "608baa0f5a610300fdc49c710cbbbdfc380fd24db2ff075c4359a923dce9177a",
+  "rows": [
+    {
+      "id": "fixture_0531",
+      "decision": "retain",
+      "evidence": "原名所写的A级物品和已保管两件均与画面一致，草稿也已记明橙黄色晶体数量15及净化次数12/40，无须补入文件名。"
+    },
+    {
+      "id": "fixture_0532",
+      "decision": "retain",
+      "evidence": "原名所写的A级、保管箱占用2/5格及未选中物品均与画面一致，草稿也已记明绿色叶片数量50及净化次数13/40，无须补入文件名。"
+    }
+  ]
+}

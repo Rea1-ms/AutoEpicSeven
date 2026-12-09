@@ -1,0 +1,53 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a61-f87e-7a11-93c3-50781b3227a4",
+  "bindings": {
+    "fixture_0217": {
+      "image": "0ff6b251e47d2c18aafd2dc28c364b3da648ecd2301778601541683b116a8cc1",
+      "draft": "cb7cddc8d34e2aaaab6efa0261e5a2bbe67e64fee136f8ab49a27fcef4dc24ea"
+    },
+    "fixture_0218": {
+      "image": "b8c97f9cfc400a90fe2ce96fb1556398e9ed166f33f8a54469cc7156f685dce8",
+      "draft": "57f769d52d031a915c52a1170654264e1e062935f7205941c87527915a297cb4"
+    },
+    "fixture_0219": {
+      "image": "960b980ee0b84bf21eb0a1e6fe423eb35212511dd5971e295647e7585a2f1f1d",
+      "draft": "76ef0c560bc759ec40e47ad416b5a5f0349fbb8276620117be5952b5e505bc8c"
+    },
+    "fixture_0220": {
+      "image": "ed094e42380d6205c6eb2adbb69f9dc3784cc9b6a9f2c2b0113ce9887664f8a3",
+      "draft": "d510732314760194af276a06552f8272ee69b164662d48af147d09a7eb133510"
+    }
+  },
+  "observation_sha256": "a5a665dcde029286bba653f7a8127f7117fa0dbc6ea8cd0fa813af422171cd5a",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0217",
+      "verdict": "pass",
+      "evidence": "深层区域卡片题名为“门卫之剑碎片”。说明写明回合开始时将部分弱化效果转为相反的强化效果，持续2回合，列出的四种弱化效果与草稿一致。左侧显示英雄6、战利品10。"
+    },
+    {
+      "id": "fixture_0218",
+      "verdict": "pass",
+      "evidence": "外围区域弹窗写有“英雄可升阶”，可见“英雄升阶”和“继续探查”两个按钮，左侧显示英雄3。草稿准确记录了可升阶状态。"
+    },
+    {
+      "id": "fixture_0219",
+      "verdict": "revise",
+      "evidence": "外围区域角色卡明确写有“尤贝乌斯”和“招募完毕”。文件名仅写白发弓手，漏掉了能区分具体招募对象的角色名。描述中的招募状态有卡面文字佐证。",
+      "corrections": [
+        {
+          "field": "proposed_name",
+          "original": "white_haired_archer",
+          "replacement": "youbeiwusi"
+        }
+      ]
+    },
+    {
+      "id": "fixture_0220",
+      "verdict": "pass",
+      "evidence": "中心区域地图上的紫色卡片带有橙色“N”角标，标题为“绘画：盛极一时的星辰帝国”，效果为“探查经验值获得量提升20%”。顶部依次显示3、52、378、4/4、18/19，左下显示4、战利品5、英雄6。"
+    }
+  ]
+}

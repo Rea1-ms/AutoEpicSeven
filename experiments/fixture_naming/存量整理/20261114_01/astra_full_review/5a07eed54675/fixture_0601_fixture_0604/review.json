@@ -1,0 +1,58 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a6a-cde7-7602-9193-d6d4b7a44153",
+  "bindings": {
+    "fixture_0601": {
+      "image": "3db77e7e04637c1c3ce428e821ca19453a5e182288864a562326752b74f96f57",
+      "draft": "4c41fb0019360cc196161b8af368cc4e133aff76724bbb9baa237001ba9fe636"
+    },
+    "fixture_0602": {
+      "image": "2cd1dead5cbc92195ca14f7170067282271355d21b83307adc0b7bd728e1ef03",
+      "draft": "c5df2827789527d817c7048858488538b874a9cc3896213fb016ff25e98ddffa"
+    },
+    "fixture_0603": {
+      "image": "8786ce1067b423febb048390b3a5d095461086efe6b5c374a2872d6a09af2220",
+      "draft": "5aa9eb9d29fdd9a92dc27e37f5eac39c5c41a8e7cd5f4438ce9d24cdc24acfe2"
+    },
+    "fixture_0604": {
+      "image": "f1de2fd702ef22a6d29f711c738a09d1dc5f8fd3898dc978c35d67862597363a",
+      "draft": "5dc0af72e5727d2eb6a7fa1dc562fc8d298240a5251f011355683735e3545604"
+    }
+  },
+  "observation_sha256": "0c63e28d5fe11f279753bb8a5a8af739de024db870307845973a09e3e8b9c164",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0601",
+      "verdict": "pass",
+      "evidence": "地图从左到右可见4列节点。篝火与第2列第2个双剑节点之间有亮色点线，第3列顶部问号发光，上方有白色倒三角。左下角显示圆标8、战利品8、英雄5。"
+    },
+    {
+      "id": "fixture_0602",
+      "verdict": "pass",
+      "evidence": "中心区域商店提示“商品基本价格下降了40%”。“未来投资”显示“购买完毕”，“资金提取”图标下为50、价格为1，“恢复生命体征”的价格35呈灰色。"
+    },
+    {
+      "id": "fixture_0603",
+      "verdict": "pass",
+      "evidence": "商店的“一般”页签高亮。40点行动力、普琳每日免费商品和5面旗帜均呈灰色，显示0/1及“11小时后可购买”。其余可见商品的价格按钮为绿色。"
+    },
+    {
+      "id": "fixture_0604",
+      "verdict": "revise",
+      "evidence": "顶部铃铛与邮件之间显示白色宝箱图标，可见箱盖和中央锁扣。商品列表中的折扣、价格及“刷新 30/30”与草稿一致。",
+      "corrections": [
+        {
+          "字段": "description_zh",
+          "原词": "好友",
+          "替换文本": "宝箱"
+        },
+        {
+          "字段": "visible_facts[1]",
+          "原词": "好友",
+          "替换文本": "宝箱"
+        }
+      ]
+    }
+  ]
+}

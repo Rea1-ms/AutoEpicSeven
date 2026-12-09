@@ -1,0 +1,17 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "session": "01a25a69-905c-7980-8ee7-5d0213cd641f",
+  "review_sha256": "2508efef0d1b5c364ecca58caa69f3fd546c5ab67a054aa6b5aa107379b34499",
+  "rows": [
+    {
+      "id": "fixture_0454",
+      "decision": "confirmed",
+      "evidence": "原文件名中的“self_full_and_aid_buttons”只写了两图共有的状态，漏了本图三行初始企鹅均显示“持有：1”、少于按钮所示“支援2个”的区别，草稿描述已记对。"
+    },
+    {
+      "id": "fixture_0455",
+      "decision": "confirmed",
+      "evidence": "原文件名中的“self_and_aidable”未体现本图三行初始企鹅均显示“持有：707”，足够按钮所示的“支援2个”，这是与上一图持有1个的关键区别，草稿已正确记录数量。"
+    }
+  ]
+}

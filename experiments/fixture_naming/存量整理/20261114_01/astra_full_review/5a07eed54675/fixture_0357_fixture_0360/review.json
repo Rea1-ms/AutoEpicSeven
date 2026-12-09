@@ -1,0 +1,53 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a65-73ec-7983-ae96-d33afbf3e6e9",
+  "bindings": {
+    "fixture_0357": {
+      "image": "64f6581bbae6d6bf35e092ff9a0a567ed1818c92c2d598eecb62617319660ac1",
+      "draft": "d6f4d07b558850527e0b7a1d04801bf14b147587d1bab81158f8b3d8d2f3d832"
+    },
+    "fixture_0358": {
+      "image": "4f96b43d016b49fd5de3caf262ba60143afa29fde3a4fd5025b332fdc37e776d",
+      "draft": "00e6c1799c771e974bea16dff5467729a11e861195338c5702a0cd7d7f93f883"
+    },
+    "fixture_0359": {
+      "image": "53999782745196b7b3a39cf55d44ea9695765c5ba9033c7bb9833cefbbdd9f6f",
+      "draft": "1783c6b793c040050fdee903d715e32196aa21517a7876b5a88a65bb8eaeaef4"
+    },
+    "fixture_0360": {
+      "image": "648d48e3a4038fa0773440e6514b0baf597b1ee56d0604c5735d35ccd3b56681",
+      "draft": "4248425096ad341a988968604264e3fa37d86be1845efc6e6769547f0b8e35e5"
+    }
+  },
+  "observation_sha256": "c97da5164d501239873117cc5ba5ad7ef67e19728a2686400455130365292df6",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0357",
+      "verdict": "pass",
+      "evidence": "“秘密♥狡兔窟”插画上显示“确定要跳过故事吗？”，下方有“取消”和“确认”两个按钮。"
+    },
+    {
+      "id": "fixture_0358",
+      "verdict": "revise",
+      "evidence": "顶部提示中，红字为“传说项链”，下方白字为“家族颈链”，图标标有88。“人生就是一场豪赌”高亮，观看按钮显示20/37。",
+      "corrections": [
+        {
+          "字段": "visible_facts[4]",
+          "原词": "家族领链",
+          "替换文本": "家族颈链"
+        }
+      ]
+    },
+    {
+      "id": "fixture_0359",
+      "verdict": "pass",
+      "evidence": "姓名栏显示“兔女郎黑手党优芬妮”，台词为“从现在起，赌注加倍。”草稿准确记录了台词，未断言赌注数值已经变化。"
+    },
+    {
+      "id": "fixture_0360",
+      "verdict": "pass",
+      "evidence": "第2章列表中，“不可避的一战”以蓝色双剑图标高亮，右下显示“准备战斗”和20/62。顶部提示为“下级饰品强化石”，数量为2。"
+    }
+  ]
+}

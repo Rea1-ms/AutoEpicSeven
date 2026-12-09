@@ -1,0 +1,53 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a6b-0e4f-7723-a2df-cd230bb6421e",
+  "bindings": {
+    "fixture_0617": {
+      "image": "071c82f64156334a372f40972db5271bceacb40302b8c3adb649f9b2461d8470",
+      "draft": "98496955420d8aa690fa8d13a5508138500ace950e0f7fd5f7617c6b2ae94d9b"
+    },
+    "fixture_0618": {
+      "image": "20512cace062c0a49ef1b645925e7219326d677f6e03d6494bcf4f9f13574187",
+      "draft": "b16860948813d89f2e62ebe7768c26ff53c4c62369ce5a2f78683101235676ae"
+    },
+    "fixture_0619": {
+      "image": "23dfdc915b00d965df36a8413758616b140cf0e2c2e593cb69c387c2aee94107",
+      "draft": "40c4749a9be1528f2e0dc6051d566f35f6f706d5769455f945b5d041bce6abd2"
+    },
+    "fixture_0620": {
+      "image": "1f91bb68eb6e8674c4bfb8ad0e1009d42d1800457e071e546d47a54ddf79a492",
+      "draft": "a5663c9a3aadfd7f78b7df6f7bd25bec5e2b838c299867cd1cffa6d4ef17b588"
+    }
+  },
+  "observation_sha256": "8d46676c05ea974465189995ee41d3de7ef3ef927ff3b9aefc1d0863d8050854",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0617",
+      "verdict": "pass",
+      "evidence": "净化按钮显示160/10，保管箱前四格为S级，末格为B级并标有20。文件名已标出这幅画面的两个区别。"
+    },
+    {
+      "id": "fixture_0618",
+      "verdict": "revise",
+      "evidence": "净化按钮显示170/10，保管箱五格均为S级。草稿文件名只写了净化可用、奖励不可用，这两项状态在0617中也相同。",
+      "corrections": [
+        {
+          "字段": "proposed_name",
+          "原词": "heart_of_orbis_main_purify_ready_reward_disabled_01.png",
+          "替换文本": "heart_of_orbis_main_purify_170_of_10_all_five_slots_s_01.png"
+        }
+      ]
+    },
+    {
+      "id": "fixture_0619",
+      "verdict": "pass",
+      "evidence": "秘密商店第4行写着“圣约书签”，图标标有5，售价184,000金币，绿色购买按钮显示1/1。草稿准确记录了当前可购买状态。"
+    },
+    {
+      "id": "fixture_0620",
+      "verdict": "pass",
+      "evidence": "黑色区域中仅露出带粉色环纹和浅色挂绳的深蓝图标，没有数量文字。银河书签的身份有0333同图标佐证，草稿未将0333的数量套用到本图。"
+    }
+  ]
+}

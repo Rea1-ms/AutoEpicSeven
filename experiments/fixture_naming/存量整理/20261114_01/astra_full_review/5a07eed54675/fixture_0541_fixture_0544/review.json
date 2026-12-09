@@ -1,0 +1,58 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a68-fad6-7601-853b-9bbef923c665",
+  "bindings": {
+    "fixture_0541": {
+      "image": "c1a1ca418f2866fa4f582056dad244c9c56dc7a0a9983d0db070f73bfd360619",
+      "draft": "1aade6b7a43ed2120699806acef7ff3f498c10531856128d2e4759b2428c8018"
+    },
+    "fixture_0542": {
+      "image": "b6a8175b64e69732502fd0ba42621fd9e87f52c2160a43d6ff521f13ee9e65c4",
+      "draft": "9542c0efc8d363c976b939b1f8a8051e2ffd65b80242478b5d423f485aeb0c5b"
+    },
+    "fixture_0543": {
+      "image": "70a80cdfffb815f4030ee7d86ea53d01a6a97f1fc09d75be6fe029d852caa2b3",
+      "draft": "af1bff9aeb9ede211851e1df6fbe6fb5ae46b10b7a0d17fe0012bfc031b6ab0d"
+    },
+    "fixture_0544": {
+      "image": "b5ee0f2ba226d7535d71dd19310befcb8e5e94b5560f692e5e145dc78d12d908",
+      "draft": "33e39b706b08589ccc6e129f2177eaacffd5bd793a8e770c6afd6b628f9b6c9c"
+    }
+  },
+  "observation_sha256": "a3e3d2c4d593b7e15ddcd3bc4ff98e0b5dde6bdf641a58e825d01fb8a7236b53",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0541",
+      "verdict": "pass",
+      "evidence": "四个完整商品行依次为精巧的恶魔项链、卡洛斯战斗兵、泰拉重甲、精巧的恶魔戒指，按钮均显示“1/1 购买”。底部露出友情点数及价格18,000。"
+    },
+    {
+      "id": "fixture_0542",
+      "verdict": "pass",
+      "evidence": "首行写有“召唤”“神秘奖牌”，图标数量为50，售价280,000金币，按钮显示“1/1 购买”。下方依次可见友情点数、灿烂精髓王冠、普罗佩斯枪炮及部分装备行。"
+    },
+    {
+      "id": "fixture_0543",
+      "verdict": "pass",
+      "evidence": "前景弹窗询问“确定要购买该商品吗？”，商品为50枚神秘奖牌，底部有“取消”和标价280,000金币的“购买”按钮，画面处于待确认状态。"
+    },
+    {
+      "id": "fixture_0544",
+      "verdict": "revise",
+      "evidence": "横幅显示神秘奖牌和数量50，首行按钮变暗并显示“0/1”。黑条位于首行价格上方，金币图标的上半部分仍可见。第5行购买按钮在画面外，只有第2至4行可确认是“1/1”。",
+      "corrections": [
+        {
+          "字段": "uncertain",
+          "原词": "右上角黑色矩形条遮挡了第1行价格“280,000”左侧金币图标上半部分及该区域原有内容",
+          "替换文本": "右上角黑色矩形条位于第1行价格上方，被遮挡的内容无法确认。"
+        },
+        {
+          "字段": "description_zh",
+          "原词": "下方依次可见可购买（1/1）的友情点数、灿烂精髓王冠、普罗佩斯枪炮及底部截断的第5行装备",
+          "替换文本": "下方的友情点数、灿烂精髓王冠、普罗佩斯枪炮均显示“1/1”；第5行装备仅部分可见，购买状态未显示"
+        }
+      ]
+    }
+  ]
+}

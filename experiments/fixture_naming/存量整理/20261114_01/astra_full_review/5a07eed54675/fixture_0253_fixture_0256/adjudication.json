@@ -1,0 +1,12 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "session": "01a25a65-bb58-7532-8426-beef7a8bc1b0",
+  "review_sha256": "b2e01e44009fe29bef597631793656e086268325cbeaceecd4e190f821631452",
+  "rows": [
+    {
+      "id": "fixture_0254",
+      "decision": "retain",
+      "evidence": "10档和20档宝箱确实高亮并带橙点，后两帧也有相同状态；本帧完整显示的三项任务及进度已在正文写明，文件名省略任务名称不影响辨认页面。"
+    }
+  ]
+}

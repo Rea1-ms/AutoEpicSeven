@@ -1,0 +1,17 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "session": "01a25a6c-8d1d-75f1-be06-b0a14e8b35af",
+  "review_sha256": "592f588f1d0c5cf5c8e887b17f08f341d426925961154f6fb7990b1959934325",
+  "rows": [
+    {
+      "id": "fixture_0550",
+      "decision": "retain",
+      "evidence": "草稿已记录背景圣约书签显示“0/1 购买”，这项库存差异不影响辨认中央的立即更新确认弹窗。"
+    },
+    {
+      "id": "fixture_0552",
+      "decision": "retain",
+      "evidence": "草稿已记录背景中的50点友情点数标价18,000金币、显示“1/1 购买”，辨认立即更新确认弹窗无需在文件名中注明该商品。"
+    }
+  ]
+}

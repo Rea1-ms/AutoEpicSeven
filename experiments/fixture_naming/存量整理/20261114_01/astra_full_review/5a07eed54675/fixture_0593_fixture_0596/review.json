@@ -1,0 +1,53 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a6a-4819-7923-9270-d59f090fdc07",
+  "bindings": {
+    "fixture_0593": {
+      "image": "3977f1f97704fb082971673b1cebd9d51f3de0377b2d361c469f3dea52a31892",
+      "draft": "0ed6072ac36434f4742cb852c5ee12488303814ab41d4262b13460fd0362fd86"
+    },
+    "fixture_0594": {
+      "image": "416f5e5c2c66a3be1dd68986abd4d3ab04418b915b2a60468cfb30c476da1a99",
+      "draft": "9d9d57e6dedb52bbab761a83270c778131a328b2fdf03dcd1977b7c0944d6e35"
+    },
+    "fixture_0595": {
+      "image": "74aa03ebda0e6424dc5abe596960ab3f52c7811deaa132a1773c68b8c8eb2508",
+      "draft": "b704d1758a5e3d6c5a9c15e7aeca7d7d22be943f29658d5024678a55b252825f"
+    },
+    "fixture_0596": {
+      "image": "1ef9320768f6e884397e408b98845624eb573a10af934c0fba8304273ca08a80",
+      "draft": "3cf5d36dfb7c94dbc9233c7bb1f18fe2ae0300d3d20954d1fbfd686a9c44455b"
+    }
+  },
+  "observation_sha256": "5ebfa488e06c00dc68889d4b9df3f4330b3c929a2c80168e5bb1aff75c609f15",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0593",
+      "verdict": "pass",
+      "evidence": "「激战门扉」已高亮，亚洲服务器的活动倒计时为14天23小时55分。两项每日奖励均有绿勾，左项标有2。三条完整排名依次为第1名1,221分、并列第2名各1,200分。"
+    },
+    {
+      "id": "fixture_0594",
+      "verdict": "pass",
+      "evidence": "黑底上仅见活动侧栏。「激战门扉」呈橙色高亮，该项与「璀璨时刻」各有一个橙红色圆点。"
+    },
+    {
+      "id": "fixture_0595",
+      "verdict": "pass",
+      "evidence": "黑底局部可见绿色叶片图标，中央覆盖亮绿色对勾，没有可辨文字或数量。"
+    },
+    {
+      "id": "fixture_0596",
+      "verdict": "revise",
+      "evidence": "绿勾后可见橙金色尖角图标。相邻的绿色叶片图也有绿勾，原名漏掉了区分两图的底层图标特征。具体道具名和数量不可辨。",
+      "corrections": [
+        {
+          "字段": "proposed_name",
+          "原词": "unknown_masked_canvas_green_checkmark_icon_01.png",
+          "替换文本": "orange_gold_icon_masked_roi_checked_01.png"
+        }
+      ]
+    }
+  ]
+}

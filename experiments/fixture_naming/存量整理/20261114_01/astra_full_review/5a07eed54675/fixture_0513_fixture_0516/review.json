@@ -1,0 +1,60 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a68-a54e-7860-a77d-556fef0bd082",
+  "bindings": {
+    "fixture_0513": {
+      "image": "19474e1011f30a75b62b6bba6e6a8755d6164cf1725355f47749639d81b22a3a",
+      "draft": "bf6c4ed398ace9ca59f700fe9bb397d728dc79ec997a65b545eaaa8388250260"
+    },
+    "fixture_0514": {
+      "image": "45be8a7edba4385dcd9b64f6211bc18f86a5e1f153c826dc0ef54aedda629482",
+      "draft": "f5c34d164a879972ba66599ab2ed6c59f2a3084ea1aea0f4890cec73ff93a379"
+    },
+    "fixture_0515": {
+      "image": "a6eb06f3392bd69516998fb53000aae7df0a4b971a385784f0e64908792ad2d3",
+      "draft": "a5f9d848a1cfcf0561c0fa16212e0508f34572cfd5495633e4cc82667d4a6549"
+    },
+    "fixture_0516": {
+      "image": "cb7c198225e32418925ec64f33be10258634f21d2928898cf9e9db2d2e0d9844",
+      "draft": "920c119823cb74a3a59b9be66c142684f46e632c6ef4e8adf5b25045669e56e6"
+    }
+  },
+  "observation_sha256": "0786457e1d8409197b29195ff096d498538a798d97ce928ee89bf17672fceb07",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0513",
+      "verdict": "pass",
+      "evidence": "弹窗标题为“更新补丁”，正文询问是否下载，大小为513.6兆字节，底部按钮为“取消”和“进行”。名称准确体现了等待确认的状态。"
+    },
+    {
+      "id": "fixture_0514",
+      "verdict": "revise",
+      "evidence": "底部显示已下载0兆字节、总量514兆字节、进度0%。草稿描述正确，但文件名只写正在下载资源，漏掉了与下一幅图区分的0%进度。",
+      "corrections": [
+        {
+          "field": "proposed_name",
+          "original": "launch_title_downloading_resources_01.png",
+          "replacement": "launch_title_downloading_resources_0_percent_01.png"
+        }
+      ]
+    },
+    {
+      "id": "fixture_0515",
+      "verdict": "revise",
+      "evidence": "底部显示已下载28兆字节、总量514兆字节、速度每秒8兆字节、进度5%，进度条左端已有蓝色填充。草稿描述正确，但文件名漏掉了与上一幅图区分的5%进度。",
+      "corrections": [
+        {
+          "field": "proposed_name",
+          "original": "startup_title_screen_downloading_resources_01.png",
+          "replacement": "startup_title_screen_downloading_resources_5_percent_01.png"
+        }
+      ]
+    },
+    {
+      "id": "fixture_0516",
+      "verdict": "pass",
+      "evidence": "“精灵之森”右侧三个槽位依次显示07:18:25、06:41:57、144:07:46，下方显示00:07:46及较暗的“照料(0/3)”按钮。名称与草稿均保留了三个槽位倒计时和照料次数。"
+    }
+  ]
+}

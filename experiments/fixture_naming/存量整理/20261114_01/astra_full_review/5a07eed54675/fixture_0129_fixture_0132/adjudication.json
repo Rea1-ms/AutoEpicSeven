@@ -1,0 +1,12 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "session": "01a25a62-059f-7b60-a700-168dd9b561f9",
+  "review_sha256": "5c967370d908e006db8dabde07514dbef02d5afe4ae66725cda164b3821203a2",
+  "rows": [
+    {
+      "id": "fixture_0130",
+      "decision": "confirmed",
+      "evidence": "草稿的“回廊剧情”只描述了背景，漏掉了整幅回廊变暗、中央仅见一道淡紫色横光的状态，底部“点击关闭”已在草稿中记明。"
+    }
+  ]
+}

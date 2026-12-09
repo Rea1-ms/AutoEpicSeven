@@ -1,0 +1,74 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a62-3bea-7521-b7cc-d07dc004e239",
+  "bindings": {
+    "fixture_0241": {
+      "image": "f58b01ca7a4aa63926bcdef62ac4da9f25b676205ae29a0ae9f1af7d221fdccd",
+      "draft": "706d273acd5560f365e40fdcdaa17ba9fcab3d7825b13252e478272f8179c5a9"
+    },
+    "fixture_0242": {
+      "image": "53a784956c5ea6e8cba58f9b772aea9c83efded0d5aefbd6f96e3bce28252020",
+      "draft": "dc5336750ea1a081c428352edd158fa71aa72d2aa66c11ed403abf02b5a1190b"
+    },
+    "fixture_0243": {
+      "image": "00e84989cca23cc91483f21af3227e29b1079aa1f3bed7b0e4920c613dcc289e",
+      "draft": "efaf1210f7f93d1bc9eb71f78592ec940485d71eab1b7a077f257d54988d910e"
+    },
+    "fixture_0244": {
+      "image": "2828b45d44488249de3c22bf232a3e1ded10a360685228ff84c6a80d763ba82f",
+      "draft": "5b65b4560e9278ba834fb9b64d634a6b8cfcd22fe603b24f0647ad084c200264"
+    }
+  },
+  "observation_sha256": "bf49500c0ab70ff942d5ddd1175792c99fab83626adab18c3de815722452b5c3",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0241",
+      "verdict": "revise",
+      "evidence": "与0242同为速度4的应用确认框，两份草稿完全同名。本图装备分数为26，0242为24，可据此区分。",
+      "corrections": [
+        {
+          "字段": "proposed_name",
+          "原词": "steel_workshop_substat_change_apply_confirmation_speed_4_01.png",
+          "替换文本": "steel_workshop_substat_change_apply_confirmation_speed_4_score_26_01.png"
+        }
+      ]
+    },
+    {
+      "id": "fixture_0242",
+      "verdict": "revise",
+      "evidence": "本图同样显示速度4，但装备分数为24，副能力值中还有生命值4%和生命值185。原名与0241完全相同。",
+      "corrections": [
+        {
+          "字段": "proposed_name",
+          "原词": "steel_workshop_substat_change_apply_confirmation_speed_4_01.png",
+          "替换文本": "steel_workshop_substat_change_apply_confirmation_speed_4_score_24_01.png"
+        }
+      ]
+    },
+    {
+      "id": "fixture_0243",
+      "verdict": "revise",
+      "evidence": "速度5和防御力8%在本图与0244中均已锁定。本图右栏的暴击率5%一行高亮，右栏装备分数为34，原名未体现这两幅画面的差异。",
+      "corrections": [
+        {
+          "字段": "proposed_name",
+          "原词": "steel_workshop_substat_change_comparison_speed_defense_locked_01.png",
+          "替换文本": "steel_workshop_substat_change_comparison_speed_defense_locked_right_score_34_01.png"
+        }
+      ]
+    },
+    {
+      "id": "fixture_0244",
+      "verdict": "revise",
+      "evidence": "本图与0243均显示速度和防御力已锁定。此图右栏前两项为生命值8%、暴击率5%，右栏装备分数为38。原名仅凭是否含有“change”区分两图，未体现可见差异。",
+      "corrections": [
+        {
+          "字段": "proposed_name",
+          "原词": "steel_workshop_substat_comparison_speed_defense_locked_01.png",
+          "替换文本": "steel_workshop_substat_change_comparison_speed_defense_locked_right_score_38_01.png"
+        }
+      ]
+    }
+  ]
+}

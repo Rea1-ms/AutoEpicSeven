@@ -1,0 +1,28 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a63-6c90-7290-823b-14d38793976a",
+  "images": {
+    "fixture_0281": "3b45e8a0d52ddfff45ffe1e0278dbe43f651c0983f1504d25bcd6b01ffbedf35",
+    "fixture_0282": "76a0daeaf357949b3f0af37c5a44927c91a08336f0aeb1f9e19e8e5131dae2f3",
+    "fixture_0283": "3eb80b0aa2a9410c5c4fab9ecd642a8b474644d825dc4e58b6fc1693612dac67",
+    "fixture_0284": "0a6a89fc6d4d2e484af839671a302a41fbd21b28adf3edbea0a0104e82567ae5"
+  },
+  "rows": [
+    {
+      "id": "fixture_0281",
+      "observation": "商店「一般」页，亲密度献礼选择箱标注「每周购买」，剩余10/10，售价200绿心，顶部绿心余额为92,482。"
+    },
+    {
+      "id": "fixture_0282",
+      "observation": "商店「一般」页，亲密度献礼选择箱标注「每周购买」，剩余7/10，售价1,600绿心，顶部绿心余额为87,542。"
+    },
+    {
+      "id": "fixture_0283",
+      "observation": "商店「一般」页，上方出现亲密度献礼选择箱的获得提示，图标下显示数量1。商品卡标注「每周购买」，剩余8/10，售价800绿心，顶部绿心余额为91,882。"
+    },
+    {
+      "id": "fixture_0284",
+      "observation": "商店「一般」页，亲密度献礼选择箱标注「每周购买」，剩余9/10，售价400绿心，顶部绿心余额为92,282。"
+    }
+  ]
+}

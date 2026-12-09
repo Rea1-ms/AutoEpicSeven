@@ -1,0 +1,12 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "session": "01a25a6c-c12d-71b0-ab84-d5805b825e0b",
+  "review_sha256": "a46370aba45d7ca4a85fb5a68b9cc4d2ff9df63eb49b0a87a931d11e5fc602df",
+  "rows": [
+    {
+      "id": "fixture_0574",
+      "decision": "retain",
+      "evidence": "第二张与第四张均为黎洁特刻印升级后提示“轻触后继续”的页面，草稿已准确写明本图由A升至S，文件名省略具体等级不影响辨别页面状态。"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a68-d9d5-7cc2-b67b-f7ac843c07b4",
+  "bindings": {
+    "fixture_0533": {
+      "image": "b91b040fe915f8566f4a1bfa1353529983acbbf995501edb898d06bd33a5a6e9",
+      "draft": "d25358a34cf7d63633c79867b2bed3e80befc81ad077cdb9f76ba82c8605f98a"
+    },
+    "fixture_0534": {
+      "image": "f0c1e4397991ed124d5b12e2fe26646f63e2d3bda2533d28a0aaf61999e50c10",
+      "draft": "a15ab315841f491f612a7ebfaee7c8b990a428adfbfbe79ca3236d8bb37eb3ba"
+    },
+    "fixture_0535": {
+      "image": "b932328ee1fe8b14da48f43fe0f21f4bd02980ab586f1b9bc7190d0e53d1d5e6",
+      "draft": "7b9b4625ab9cd3d532aa795220748835b35e0924630eaf99f48633492b870f0e"
+    },
+    "fixture_0536": {
+      "image": "5c19acef0a7da9c5b54da65261aa3485d848dea0fbb3b68044da7f29c1a76c41",
+      "draft": "3b341490fd1ce23b03d557603d520b89901dce04268e2c963166c385ef621f10"
+    }
+  },
+  "observation_sha256": "5d6efe3927a5e5e647f93fbe816586cfff82563197935ac0ad841c69b2da0446",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0533",
+      "verdict": "pass",
+      "evidence": "中央圆盘没有物品图标，“270/10 净化”按钮为绿色，“保管”和“获得奖励”呈灰色。保管箱5格占3格，评级依次为S、S、A，叶片标有50。等级为11，净化次数为13/40。"
+    },
+    {
+      "id": "fixture_0534",
+      "verdict": "pass",
+      "evidence": "两栏顶部均为主属性“效果命中 12%”。左栏装备分数29，对应“保留”，右栏分数22，对应“替换”。戒指图标标有85，持有点数为87,953，“变更副能力值”按钮标有20。"
+    },
+    {
+      "id": "fixture_0535",
+      "verdict": "pass",
+      "evidence": "秘密商店列表第4行显示“召唤／圣约书签”，图标标有5，售价184,000金币，绿色购买按钮显示1/1。商店等级为13，距更新还剩59分，立即更新消耗3天空石。"
+    },
+    {
+      "id": "fixture_0536",
+      "verdict": "pass",
+      "evidence": "暗化的商店列表上方显示“购买商品”弹窗，询问“确定要购买该商品吗？”。圣约书签图标标有5，下方有“取消”和标价184,000金币的“购买”按钮，画面停在确认阶段。"
+    }
+  ]
+}

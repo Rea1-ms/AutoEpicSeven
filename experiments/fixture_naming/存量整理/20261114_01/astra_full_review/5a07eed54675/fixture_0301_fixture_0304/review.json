@@ -1,0 +1,53 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a64-4abf-70b2-b1de-f829c8f18acf",
+  "bindings": {
+    "fixture_0301": {
+      "image": "1d94f2e486b8fd5e80a2d216bae7411a2c86b83b98283cd7aa0a35b36faed7da",
+      "draft": "6ee23dcffb0f7ea3294f18582a264d65a336a1376342e5230042c73a3946e261"
+    },
+    "fixture_0302": {
+      "image": "c4f7198680e6d3512009c8b211659afa14cf7158ae4bfd0866a08ea3c22c06d5",
+      "draft": "a27d6d5b4c9b5cf4f3926e7c83d6a64eb47742a6a2587aa6bc6a822376deadee"
+    },
+    "fixture_0303": {
+      "image": "c9c0206210c04139cd578494329b1783cd105388a6e35f1f3bf2fedb858e73fe",
+      "draft": "31cf2466400a28bbb0b0eee87fa60f3ee70e05b573032bad60e55db4c63bc8cb"
+    },
+    "fixture_0304": {
+      "image": "ad4e9c6f3c1bd12aefc38ad62df68c1728e2ea0b2b64b3ea018f7bcdf020578f",
+      "draft": "202d56bb18fc0d3c2f6a097d3ce7ac5d363e1c4281cfe88304a492078f49a0bc"
+    }
+  },
+  "observation_sha256": "7e7ad661aae87d468852762e9dcde94208ac20d86e86af2040447ff407b8da57",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0301",
+      "verdict": "pass",
+      "evidence": "“与梅铃一起吧！”页面上显示“获得奖励”弹窗。票券下方标有2，绿色叶片未标数量，底部写着“点击关闭”。"
+    },
+    {
+      "id": "fixture_0302",
+      "verdict": "pass",
+      "evidence": "左栏“8周年庆典”下的“INFINITY∞”条目呈橙色。“免费圣约召唤+20次”和“网页活动”入口各有绿色勾。右侧写明共发放1,260次圣约召唤，剩余13天8小时32分。"
+    },
+    {
+      "id": "fixture_0303",
+      "verdict": "revise",
+      "evidence": "“免费圣约召唤+20次”和绿色勾在上一幅也可见。本幅的区别是左栏顶部显示“卡厄思梦境”，未显示上一幅橙色选中的“INFINITY∞”条目。原名遗漏了这一区别。",
+      "corrections": [
+        {
+          "字段": "proposed_name",
+          "原词": "anniversary_8th_event_free_covenant_summon_20_green_check_visible_01.png",
+          "替换文本": "anniversary_8th_free_covenant_summon_20_checked_kae_si_meng_jing_sidebar_01.png"
+        }
+      ]
+    },
+    {
+      "id": "fixture_0304",
+      "verdict": "pass",
+      "evidence": "左栏选中“与梅铃一起吧！”。行动力进度为0/200，技能强化+12和攻击力3,500两项均为0/1，竞技场胜利进度为0/5。四项均显示“立即前往”。底部另露出“畅玩竞技场”5/5及勾选标记。"
+    }
+  ]
+}

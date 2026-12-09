@@ -1,0 +1,60 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a5e-5c46-7a20-97dd-120ae56425a8",
+  "bindings": {
+    "fixture_0069": {
+      "image": "71513c340ba8320830fe702719b414165bfe13178263ca4cfc8b8be2f78b9d93",
+      "draft": "7857393038eb7506bb87f36e8955580fa86a6039f0283b5101dfbf57e8323e41"
+    },
+    "fixture_0070": {
+      "image": "964dd4abc0f7afec66f0ea20e167aacf87ecb14147896f39097f7abdeddaae59",
+      "draft": "add0f193a31cbd46ff9fc6d0baa4811c02f74841f94581652d610ea73baca968"
+    },
+    "fixture_0071": {
+      "image": "1f90d403c1f87489dc25952e074c89a26a6e08af5263649574cf0d79dab9ef82",
+      "draft": "088c601154a8ad0bc30693df88012c0e7950fb096e9c55efa599121e18e8c5a9"
+    },
+    "fixture_0072": {
+      "image": "56e315f65eb54bf8d884652bb0e4ed0c426e2e6b4cc9c006f6c84c1dc926ac20",
+      "draft": "95f8c23ef37ac3528f33b1f672e9c6ed0916377c94c61aedc4de4c79472ee89f"
+    }
+  },
+  "observation_sha256": "09572e2573f75ee45165d876d665239e4e04ce6f31cb8cf2f7ca2aacdfb32d81",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0069",
+      "verdict": "pass",
+      "evidence": "中央是带白色羽翼的巨眼，底部三个选项依次为“与巨眼对视。”“用帷幕遮住眼睛。”“攻击眼瞳。”左侧显示英雄6、战利品4，右上显示4/4、18/19。"
+    },
+    {
+      "id": "fixture_0070",
+      "verdict": "revise",
+      "evidence": "本帧与下一帧都有多只红眼注视和底部继续三角。本帧特有的旁白是“原本只有一道的视线变成两道，两道又分裂成数十道”。名称只写多眼注视，未体现视线分裂。",
+      "corrections": [
+        {
+          "字段": "proposed_name",
+          "原词": "dimensional_exploration_comet_temple_story_many_eyes_watch_01.png",
+          "替换文本": "dimensional_exploration_comet_temple_story_gaze_splits_01.png"
+        }
+      ]
+    },
+    {
+      "id": "fixture_0071",
+      "verdict": "revise",
+      "evidence": "红眼背景和继续三角也出现在上一帧。本帧的区别在旁白“这个次元本身早已在注视着你”，现有名称只写眼睛和继续提示。",
+      "corrections": [
+        {
+          "字段": "proposed_name",
+          "原词": "comet_temple_center_narration_eyes_continue_01.png",
+          "替换文本": "comet_temple_center_narration_dimension_itself_watches_01.png"
+        }
+      ]
+    },
+    {
+      "id": "fixture_0072",
+      "verdict": "pass",
+      "evidence": "岩壁间有微弱的橙色火光，底部并列休息、调查源头、将手伸入火光三个选项。效果文字列在各选项下，画面未显示已选择或结算。"
+    }
+  ]
+}

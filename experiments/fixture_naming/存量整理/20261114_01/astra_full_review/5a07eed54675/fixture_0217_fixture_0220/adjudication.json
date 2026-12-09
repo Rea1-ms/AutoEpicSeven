@@ -1,0 +1,12 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "session": "01a25a63-d7c3-7fe1-b9b8-eace434ab00a",
+  "review_sha256": "3bc9eff7260468210d73ec94317fccbff51e0da48d1e652b61f3048bf361512d",
+  "rows": [
+    {
+      "id": "fixture_0219",
+      "decision": "retain",
+      "evidence": "卡面写有“招募完毕”和“尤贝乌斯”，草稿描述已准确记录两者，文件名中的“白发弓手”也与白发肖像和弓形图标相符，无需改名。"
+    }
+  ]
+}

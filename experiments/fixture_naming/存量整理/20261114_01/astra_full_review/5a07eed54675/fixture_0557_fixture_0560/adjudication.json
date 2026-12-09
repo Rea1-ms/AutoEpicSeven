@@ -1,0 +1,12 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "session": "01a25a6c-96c7-78b1-b583-af7467d55923",
+  "review_sha256": "463986605a71d99b407e836063cb3a3ba18ff04cdb16d7b00295e479e7a52d62",
+  "rows": [
+    {
+      "id": "fixture_0559",
+      "decision": "retain",
+      "evidence": "第2行“圣约书签”置灰并显示“0/1 购买”，与文件名所述售罄状态一致，店主对话气泡已在草稿中记录，无需写入文件名。"
+    }
+  ]
+}

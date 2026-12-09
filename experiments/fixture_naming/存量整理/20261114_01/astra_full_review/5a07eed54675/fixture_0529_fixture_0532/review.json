@@ -1,0 +1,60 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a68-d452-7da2-83a8-22bdf8359475",
+  "bindings": {
+    "fixture_0529": {
+      "image": "17dfab63e5b580470c4e93ccf99c31f38b605dae178e11f5bf192d7ad89b2341",
+      "draft": "52ca67a6c56ea2fe16fa4f5a917fb36d5af52e55323fd60fbb9a6a738dabc364"
+    },
+    "fixture_0530": {
+      "image": "1ec96b8f05edca282eb7e27342d001732a3f28b49fc2b3cbb3cfc1f354ab832a",
+      "draft": "555076341fca0dc84341ea6e0e41b196f9e9712b6f21f755253bc72ae470e3d3"
+    },
+    "fixture_0531": {
+      "image": "63512a6b470167a806cc5b5edbce847c103d45e1ae51697a2e7ec1772ab9365d",
+      "draft": "203be7fd07745a3056e231872850e7437178c669bf6ed902d978f950d5349a73"
+    },
+    "fixture_0532": {
+      "image": "7584c3a0523d18b251f4070ec9cee19ee3cc5bdfb438670d6e65018fc15729bb",
+      "draft": "0f1327fc36579f1dafdb3203ed295034e13663011f969991e27c86da06c6da1b"
+    }
+  },
+  "observation_sha256": "c8b7301c545da618d6ac720a2d7d650cb1d6dc1e7cfcf1008f5dfe043bd9a7d7",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0529",
+      "verdict": "pass",
+      "evidence": "中央仅显示纹章，没有物品图标。“300/10 净化”呈绿色，“保管”和“获得奖励”灰显。保管箱前两格均标为S，后三格为空，净化次数为10/40。"
+    },
+    {
+      "id": "fixture_0530",
+      "verdict": "pass",
+      "evidence": "中央物品标为B级、数量5。保管箱内有两件S级物品，“选择保管物品”显示“-”。净化按钮显示290/10，净化次数为11/40。"
+    },
+    {
+      "id": "fixture_0531",
+      "verdict": "revise",
+      "evidence": "中央是橙黄色晶体状图标，标为A级、数量15。净化次数为12/40。下一幅同样是A级且已保管两件物品，现名未体现两幅图的区别。",
+      "corrections": [
+        {
+          "字段": "proposed_name",
+          "原词": "heart_of_orbis_main_rank_a_item_two_stored_01.png",
+          "替换文本": "heart_of_orbis_main_rank_a_orange_crystal_15_two_stored_01.png"
+        }
+      ]
+    },
+    {
+      "id": "fixture_0532",
+      "verdict": "revise",
+      "evidence": "中央是绿色叶片状图标，标为A级、数量50。净化次数为13/40。保管箱占用2/5格且未选择物品，这些状态与上一幅相同，现名未体现叶片或数量。",
+      "corrections": [
+        {
+          "字段": "proposed_name",
+          "原词": "heart_of_orbis_main_grade_a_storage_2_of_5_unselected_01.png",
+          "替换文本": "heart_of_orbis_main_grade_a_green_leaf_50_storage_2_of_5_unselected_01.png"
+        }
+      ]
+    }
+  ]
+}

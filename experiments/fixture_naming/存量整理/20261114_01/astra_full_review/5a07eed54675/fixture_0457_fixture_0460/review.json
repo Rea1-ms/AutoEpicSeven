@@ -1,0 +1,70 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a67-82d7-7d32-80f8-7b3a82e50c48",
+  "bindings": {
+    "fixture_0457": {
+      "image": "5346e481cd5d63cd68b92d83f2a74ec3e039b7527271f8299c2f6e00a8a9ceef",
+      "draft": "e610133fa012d4abba709d9870a5648037d7506dd8ca01bbd51d44e759ef8d2a"
+    },
+    "fixture_0458": {
+      "image": "03533d8b74abe3d393b37c650232f8d7914d82754a4bfb4acce7d79cc817518a",
+      "draft": "e8c1a70160f14f7241531a383de89481f7608576a74e86141928367cafb761bb"
+    },
+    "fixture_0459": {
+      "image": "c2456b165371157456d89eeb219360155881a6c400b5631b2b5a66b2c4f810e0",
+      "draft": "84070a31ed758e22060b6b0785c7db2f621545abcfbf4d959057a29fad56167a"
+    },
+    "fixture_0460": {
+      "image": "21af4bf0c1a8260a55df1f6150fee7a38bcf2cbce4c97c2afc983a5369046f9a",
+      "draft": "c07a12fac124e92f299901ab8ff2cfacf382394468ca38f0e7ff971e6065cd7e"
+    }
+  },
+  "observation_sha256": "85bb8a5c0a28ca411b64fc745367c567da9c4112e89be8dfbc66971dc63dab9c",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0457",
+      "verdict": "revise",
+      "evidence": "描述和数字与原图相符。名称只写了本人请求和可支援条目，0458也符合。此图区分点是今日支援上限显示30/200，且连续两条初始企鹅均为4/8。",
+      "corrections": [
+        {
+          "字段": "proposed_name",
+          "原词": "guild_aid_list_self_and_aidable_01.png",
+          "替换文本": "guild_aid_list_30_of_200_two_penguin_requests_01.png"
+        }
+      ]
+    },
+    {
+      "id": "fixture_0458",
+      "verdict": "revise",
+      "evidence": "名称与0457表达的是同一组状态。此图显示60/200，初始企鹅只有一条，末行是上级光明符文3/5。右上角按钮为深色底，文字和加号清晰，未呈现0460那样的置灰状态。",
+      "corrections": [
+        {
+          "字段": "proposed_name",
+          "原词": "guild_aid_list_own_request_aid_available_01.png",
+          "替换文本": "guild_aid_list_60_of_200_one_penguin_request_01.png"
+        },
+        {
+          "字段": "description_zh",
+          "原词": "右上角“+ 请求支援”按钮呈灰暗样式",
+          "替换文本": "右上角“+ 请求支援”按钮为深色底"
+        },
+        {
+          "字段": "visible_facts[1]",
+          "原词": "灰暗样式的“+ 请求支援”按钮",
+          "替换文本": "深色底的“+ 请求支援”按钮"
+        }
+      ]
+    },
+    {
+      "id": "fixture_0459",
+      "verdict": "pass",
+      "evidence": "今日支援上限显示90/200。首行为本人请求，中间两行有绿色支援按钮，末行初始企鹅为2/8、持有701，整行变暗且按钮显示对勾。草稿没有据此断言支援操作成功。"
+    },
+    {
+      "id": "fixture_0460",
+      "verdict": "pass",
+      "evidence": "今日支援上限显示90/200，右上角“请求支援”按钮置灰。首行下级精灵之花为4/4，标记“本人”。下方三行进度依次为0/8、2/4、4/8，绿色按钮依次显示支援2个、1个、2个。"
+    }
+  ]
+}

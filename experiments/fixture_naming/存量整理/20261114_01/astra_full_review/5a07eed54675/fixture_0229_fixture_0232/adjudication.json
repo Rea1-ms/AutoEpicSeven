@@ -1,0 +1,12 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "session": "01a25a63-d866-7502-9feb-61f5dd354193",
+  "review_sha256": "99d61ac830b8f6f8685faee6f018707fde0b71d4df35009b826b9bf410a3f5cd",
+  "rows": [
+    {
+      "id": "fixture_0231",
+      "decision": "confirmed",
+      "evidence": "原文件名中的 discount_items_visible（折扣商品可见）同样适用于后一张图，漏掉了本图八项均显示价格的状态，其中“未来投资”标价50、“恢复生命体征”标价45，后一张图的这两项均显示“购买完毕”。"
+    }
+  ]
+}

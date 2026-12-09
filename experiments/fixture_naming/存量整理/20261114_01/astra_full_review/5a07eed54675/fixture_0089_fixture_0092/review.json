@@ -1,0 +1,46 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a5e-e70c-7e13-84a4-6658c022bd38",
+  "bindings": {
+    "fixture_0089": {
+      "image": "66da411b74627ea35e8b78597055f6688ffc0c3fb97896c62a6e4912a9d5d6e4",
+      "draft": "a7f3b258a072c20a6dbca5c1946af2bea8da0014b8cc9cd76f1c420a9d039047"
+    },
+    "fixture_0090": {
+      "image": "d0d03ebeea9e12db8060bf4268d7cdbdcfefb14c48da5e0fe44f3e4756bfc279",
+      "draft": "a8c6f26197b9ee2934c1bbe40bb2593de72969ae049b6324efb2bdd1e809201c"
+    },
+    "fixture_0091": {
+      "image": "df1e77324b87001c3dbe9ac58f5f76bbe5993c14d94cbbb1050ee855847076be",
+      "draft": "b8eae5e2f14266f6f5709d7444d925bac44e0db056ba69d14c97b55c06358b27"
+    },
+    "fixture_0092": {
+      "image": "cf65a99fd3595e103b7880bdab09627c2a07db0902ba40e6939a0eb8af210fb5",
+      "draft": "365a05aeb25d71319c50e8c5321c92bddc12e2ebaf3bb042702fcc64b943fade"
+    }
+  },
+  "observation_sha256": "565624b04376928c87a291d45e3bae13b7e450c8132ee73bb894f971e000964f",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0089",
+      "verdict": "pass",
+      "evidence": "弹窗标题为“守望者胸甲”，效果文字写明精灵师英雄速度提升20%、效果抗性提升100%，底部提示“点击关闭”。草稿没有断言胸甲已装备或效果已生效。"
+    },
+    {
+      "id": "fixture_0090",
+      "verdict": "pass",
+      "evidence": "石碑下方的剧情文字写到，拓印时指尖被锋利的边缘划伤，纹样下方的不明物品显露出来。左侧显示英雄3、战利品4，画面未给出物品名称。"
+    },
+    {
+      "id": "fixture_0091",
+      "verdict": "pass",
+      "evidence": "左侧明确显示“无选择的英雄。”，旁边三张卡片自上而下为罪戾的安洁莉卡、午时戏水芙兰、智武，均标有1和+15，仅智武的绿色条未满。右侧主体区域为空，右上角另有齿轮图标。"
+    },
+    {
+      "id": "fixture_0092",
+      "verdict": "pass",
+      "evidence": "剧情文字明确写到收起不明物品后，石碑上的古代文字最后一次泛起微光，随后沉寂，探查队离开。“收起”有叙事文字直接支持，草稿未据此断言物品已加入背包。"
+    }
+  ]
+}

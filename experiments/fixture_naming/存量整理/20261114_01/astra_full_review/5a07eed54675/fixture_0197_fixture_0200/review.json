@@ -1,0 +1,60 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a61-4924-71e0-904e-f165d46f6c75",
+  "bindings": {
+    "fixture_0197": {
+      "image": "e0464d02695e137d532505bc8ffd3e707095d947341d110874e2388a435687b7",
+      "draft": "466d8bf0bef05cff1a2e831b404124665e53217f55661c9056f67bb132029cf3"
+    },
+    "fixture_0198": {
+      "image": "5d3374761f42f122ea2e4095830a87a978bfc5d9ae270a348b9349e6fae2f033",
+      "draft": "aa939e516144b73c75d0296cee65001845ed838c83b553ad7b1117b30894b20c"
+    },
+    "fixture_0199": {
+      "image": "eb253ce4c3ae3cb87adcbe3f93df9e6a7dc96ece441ae6b88e479d097566129e",
+      "draft": "6c70430e0f8e34eba25d01698a1aa9c3ec5452e46e6ac11820076c758cdfde93"
+    },
+    "fixture_0200": {
+      "image": "9df7c115a52a9653bddaac5dc3d4a941a2b5cf2ca05a4bfc68e4d2d718375b81",
+      "draft": "50f066804ebfbc2371a1898cb9ac28dddfd68d278d094bf89e86cd5f9de3a38c"
+    }
+  },
+  "observation_sha256": "be7767424a7871a865c2c6f7eb3a688ca37270ecd6008acbbc857c82b1945968",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0197",
+      "verdict": "pass",
+      "evidence": "标题为“射手招募券”，左侧显示“无选择的英雄。”。左列前4张卡片较亮，徽章旁均为白色数字2，其余11张较暗，数字为红色3或4。"
+    },
+    {
+      "id": "fixture_0198",
+      "verdict": "revise",
+      "evidence": "两幅招募图均显示6张卡片且未选中英雄。本图赛珂兰特的绿条约占槽长四成，明显未到一半；下一幅已过半。草稿名称未体现这一区别。",
+      "corrections": [
+        {
+          "字段": "proposed_name",
+          "原词": "recruit_hero_six_cards_unselected_01.png",
+          "替换文本": "recruit_hero_six_cards_unselected_sigret_bar_below_half_01.png"
+        }
+      ]
+    },
+    {
+      "id": "fixture_0199",
+      "verdict": "revise",
+      "evidence": "本图仍显示6张卡片，左侧仍提示未选择英雄。赛珂兰特的绿条已略过槽长一半，其余5条为满格。草稿名称未体现与上一幅的区别。",
+      "corrections": [
+        {
+          "字段": "proposed_name",
+          "原词": "dimensional_exploration_recruitment_six_hero_cards_unselected_02.png",
+          "替换文本": "dimensional_exploration_recruitment_six_hero_cards_unselected_sigret_bar_above_half_02.png"
+        }
+      ]
+    },
+    {
+      "id": "fixture_0200",
+      "verdict": "pass",
+      "evidence": "“彗星神殿：中心区域”的篝火旁可见4名角色，均标60，绿条满格。右侧仅“进行英雄升阶。”呈亮色，其余3项置灰。顶部为0、21、361、3/3、16/18，底部为圆标5、战利品4、英雄5。"
+    }
+  ]
+}

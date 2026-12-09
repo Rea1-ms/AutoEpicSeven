@@ -1,0 +1,12 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "session": "01a25a60-cf9d-7063-a2a2-b15d04eac1e7",
+  "review_sha256": "1130dcad39653e810515cb1d3ee20c81cbf5e0e5d170c11de8580d12beff1d89",
+  "rows": [
+    {
+      "id": "fixture_0064",
+      "decision": "confirmed",
+      "evidence": "草稿写“石塔上的微光变弱并继续赶路”，画面原文明确写的是祈祷文字“失去微弱的光芒”，继续赶路的是探查队。"
+    }
+  ]
+}

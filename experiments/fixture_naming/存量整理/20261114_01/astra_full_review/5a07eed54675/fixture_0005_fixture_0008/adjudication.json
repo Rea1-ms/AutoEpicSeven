@@ -1,0 +1,12 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "session": "01a25a60-5492-7583-8e76-8cccf627b4cd",
+  "review_sha256": "613e802a70492bc0a1d72c0db1df5ab0dcaa0e2fa31bec7d49ea14c725ee2082",
+  "rows": [
+    {
+      "id": "fixture_0008",
+      "decision": "confirmed",
+      "evidence": "原名中的 enemy_team_crossed_out（敌方头像带红叉）在上一张也可见，漏写了本张结算画面整体变暗的状态，胜利标题、双方头像和底部按钮均明显变暗。"
+    }
+  ]
+}

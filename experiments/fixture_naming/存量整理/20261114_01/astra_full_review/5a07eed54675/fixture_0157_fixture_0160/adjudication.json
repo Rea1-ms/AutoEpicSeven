@@ -1,0 +1,17 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "session": "01a25a62-04c1-7592-afb0-9bb69f68273c",
+  "review_sha256": "5bc87cb50ca623cf2d16c5f2026a89f5353afe17139f853bfa845e8c14273d69",
+  "rows": [
+    {
+      "id": "fixture_0157",
+      "decision": "retain",
+      "evidence": "中央卡片确实写着“地下怪兽鳞片”，草稿已准确记录，文件名用“效果弹窗”足以辨别页面，无须补入道具名。"
+    },
+    {
+      "id": "fixture_0159",
+      "decision": "retain",
+      "evidence": "草稿已记录探查队“前往下一条通道”和底部向下三角，文件名中的“事件叙事”也能与有三张选项卡的画面区分，无须补写“收尾”。"
+    }
+  ]
+}

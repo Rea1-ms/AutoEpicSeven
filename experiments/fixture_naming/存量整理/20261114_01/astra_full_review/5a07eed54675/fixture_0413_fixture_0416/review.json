@@ -1,0 +1,46 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a66-5ee0-7663-9390-f335da2bac4f",
+  "bindings": {
+    "fixture_0413": {
+      "image": "7fd99faeb3bdfedac26db6c1f0378815249d2148116ae1bd00c86705df0a350f",
+      "draft": "d151bf9cefb24c57c31121406dee72bd5cebca1435a194fe81e2c4c04399bd6a"
+    },
+    "fixture_0414": {
+      "image": "2437a08d2283c7015c806df4a73b575efa69dcbe37b00b2984a59cf7e79fded5",
+      "draft": "96c39cf211e5d885521baf1199afcc9f7fe8673254ad9d27afe0a2d6d4853f85"
+    },
+    "fixture_0415": {
+      "image": "941c0a2a7144d57695ffa62bf0168a76b6c33ecc61118d710cba4cc36da8f020",
+      "draft": "671c9b9451bfbec23b06772acbdf28e8bb4579cb4c108fac33de681952932efb"
+    },
+    "fixture_0416": {
+      "image": "88f84700e483999becbb927cbce8cf4fd9873194764fa6a4e6d017f4e8345868",
+      "draft": "fac2877482fcea2b6f9359ff047c9319e945162d45dd5eb66b586a488a6d6e31"
+    }
+  },
+  "observation_sha256": "1d576fbc092fdb6e1eb4a23191589d1e651f8aa20ff2380181b69388bc74c49e",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0413",
+      "verdict": "pass",
+      "evidence": "顶部横幅清楚显示“强化石”“装备强化粉末”和数量6。草稿描述的是横幅，未断言物品已领取。"
+    },
+    {
+      "id": "fixture_0414",
+      "verdict": "pass",
+      "evidence": "弹窗原文为“确定要跳过故事吗？”，下方左侧是“取消”，右侧是“确认”。画面仍在等待选择。"
+    },
+    {
+      "id": "fixture_0415",
+      "verdict": "pass",
+      "evidence": "中央标题为“获得的货币”，两个图标下从左到右分别显示+4120、+7。左上角可见3和3/3。"
+    },
+    {
+      "id": "fixture_0416",
+      "verdict": "pass",
+      "evidence": "中央显示三颗亮星和“CLEAR（通关）”。下方三项关卡任务均有绿色勾选标记，各自的蓝色水晶图标下均标有5。"
+    }
+  ]
+}

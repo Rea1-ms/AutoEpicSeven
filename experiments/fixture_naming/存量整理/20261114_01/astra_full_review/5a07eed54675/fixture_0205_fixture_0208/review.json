@@ -1,0 +1,46 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a61-7fac-7a11-bcf4-5696561e4860",
+  "bindings": {
+    "fixture_0205": {
+      "image": "c489d1466f5534ae388b416d35b6da843ecb68ab8caf51b2ccb4d2682cdb1725",
+      "draft": "b2839a88f687979e87c046868bcbb41412b34867eebe24dd4bf3de99eb111bd7"
+    },
+    "fixture_0206": {
+      "image": "511d5258d3369cb2f3baf44e2df3ab88fcb1fb969809171df84780b2f4e95151",
+      "draft": "ac0bf51ffdf0bc36a0c0f3d31da57cc561856159a229d584ac999c9a309bfcec"
+    },
+    "fixture_0207": {
+      "image": "78b719054c7e59276c2ea9bbf4dd758ba04b8b7367792e9c53ca30315e6ab011",
+      "draft": "77e02e68a3310b8c32b5c0d4de6f20b8dd042ee543d96749ca85f59fd3c39054"
+    },
+    "fixture_0208": {
+      "image": "6d394e0fd7edd7bf183edda568459dbbbf093a34b8fb08badfd39e2a3b4c8be8",
+      "draft": "5873d815cd05e31f2734bf7a25894fb55522177377d00f503272fa52e94773ab"
+    }
+  },
+  "observation_sha256": "f2e8a2ca80eb3fcbbe76a365f4315a990df78a13c573199d0cb292b61bed0e2c",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0205",
+      "verdict": "pass",
+      "evidence": "英雄升阶页列有四张英雄卡，左侧提示“无选择的英雄。”，右下“英雄升阶”文字呈灰色。四张卡均显示+15，三角图标旁的数字依次为1、1、2、1。"
+    },
+    {
+      "id": "fixture_0206",
+      "verdict": "pass",
+      "evidence": "暗化的胜利结算画面上显示“升级”和大号数字2，下方“招募额度提升”对应10到12。底部显示“点击关闭”，后方可见“继续探查”。"
+    },
+    {
+      "id": "fixture_0207",
+      "verdict": "pass",
+      "evidence": "彗星神殿外围区域中央显示一张带橙色N角标的“观测站望远镜镜片”卡片。卡面写明攻击时伤害量降低30%，但额外伤害量提升200%，底部提示“点击关闭”。"
+    },
+    {
+      "id": "fixture_0208",
+      "verdict": "pass",
+      "evidence": "彗星神殿外围区域中，三名角色站在关闭的蓝金色宝箱左侧。右侧同时显示“招募英雄。”和“获得战利品。”两个选项，右下显示“离开”。"
+    }
+  ]
+}

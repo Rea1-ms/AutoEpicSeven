@@ -1,0 +1,22 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "session": "01a25a6a-c32e-7ad3-b667-5d5ed77492ea",
+  "review_sha256": "24e281a5f600bdc457cbb7bf2d508d6626c1199deefc375335182c729b7bd596",
+  "rows": [
+    {
+      "id": "fixture_0501",
+      "decision": "retain",
+      "evidence": "画面显示“轻触画面开始”和“亚洲”，湖畔白树与蓝色水晶仅是背景差异，无需写入文件名。"
+    },
+    {
+      "id": "fixture_0502",
+      "decision": "confirmed",
+      "evidence": "原稿“五名兔耳造型角色”多算了一名，画中仅四名角色可见兔耳，左下小角色戴绿色蝴蝶结，文件名无需补入地区或背景。"
+    },
+    {
+      "id": "fixture_0504",
+      "decision": "confirmed",
+      "evidence": "原稿称“具体评分数值及完整评论数被部分遮挡无法完全辨认”，但叠字下仍可读出评分4.6和“40K reviews（约4万条评论）”，精确条数未显示。"
+    }
+  ]
+}

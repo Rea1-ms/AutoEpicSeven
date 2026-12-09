@@ -1,0 +1,22 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "session": "01a25a6a-71f7-7c63-94f5-0a8ad3a7c627",
+  "review_sha256": "f4e2a57447bf9721ebe1f60ee47afc5d21721dacbd6d7b541fcbb12a2851e46b",
+  "rows": [
+    {
+      "id": "fixture_0482",
+      "decision": "confirmed",
+      "evidence": "“所有可见商品均显示有剩余购买次数”仅对8张完整卡片成立，第5列两张卡片的次数均不可见，文件名保留即可。"
+    },
+    {
+      "id": "fixture_0483",
+      "decision": "retain",
+      "evidence": "8张完整卡片均有剩余购买次数，符合文件名所述状态，与0482展示的商品不同不足以要求改名。"
+    },
+    {
+      "id": "fixture_0484",
+      "decision": "confirmed",
+      "evidence": "上下两行的“完整可见4张卡片”均应为3张，右侧的“清新自然之缘”和“猛烈火焰之缘”虽能读出名称，但卡片右缘均被裁切。"
+    }
+  ]
+}

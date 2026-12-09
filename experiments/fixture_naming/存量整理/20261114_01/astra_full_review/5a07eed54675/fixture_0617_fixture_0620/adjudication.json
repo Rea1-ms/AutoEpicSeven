@@ -1,0 +1,12 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "session": "01a25a6f-366d-7112-9162-6fea45fe37e8",
+  "review_sha256": "07c443a9f9543601df8c6029c2684be923321b9b1d090eb21efed34f1b1809c6",
+  "rows": [
+    {
+      "id": "fixture_0618",
+      "decision": "retain",
+      "evidence": "两图均显示净化可用、获得奖励不可用，原文件名准确；0618 的“170/10”和保管箱五格均为 S 级已在草稿中写明，无需为区分同页截图而改名。"
+    }
+  ]
+}

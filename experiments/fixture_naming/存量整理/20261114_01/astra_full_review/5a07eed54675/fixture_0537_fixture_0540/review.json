@@ -1,0 +1,53 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a68-e329-7083-8edd-191b576317d3",
+  "bindings": {
+    "fixture_0537": {
+      "image": "895baf49124c8d7d149801bdbf38c0e2a87709e3a57f02b27f81c97523b6208b",
+      "draft": "ede6c7e537e704c8a53c38bd4a0eb39f182e2715a816a2a6a50f721f81201958"
+    },
+    "fixture_0538": {
+      "image": "de549fdb9e5a8de62fbc5d9c8eea5a5bc90e374bbe0907985dcb0035609d2363",
+      "draft": "b7920dad194109f4984252f0fd6bddd6f107430c2a3ffac43d225a60cc86ceca"
+    },
+    "fixture_0539": {
+      "image": "faf7190efbee34f625ae84c63041e703c4c4f8953f28f4ef5a00ea67713483fd",
+      "draft": "7d8ca7da56ead72babb0d32862572307aff194e9faae83a0d12c72fa28cb9da5"
+    },
+    "fixture_0540": {
+      "image": "7dbea7fef8919fce6ad0afef6529d4f7cf9f771a79fd1e83f9fd40c56794923e",
+      "draft": "7bc9e2486946261c8ef5166a8aa788802c196853070ba42bc813d1efe4d1188b"
+    }
+  },
+  "observation_sha256": "7761a1ef54efbb721ecf1a4f51ed31b18b2b33c73d3a69ad02f8eeb84d6f2226",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0537",
+      "verdict": "pass",
+      "evidence": "蓝色横幅显示「召唤」「圣约书签」及数量5，遮住首行商品的一部分。第四行圣约书签标价184,000金币，整行变暗，按钮显示「0/1 购买」。"
+    },
+    {
+      "id": "fixture_0538",
+      "verdict": "pass",
+      "evidence": "画面没有书签横幅，前三项均显示「1/1 购买」。第四项为5枚圣约书签，标价184,000金币，按钮置灰并显示「0/1 购买」。第五项仅部分露出。"
+    },
+    {
+      "id": "fixture_0539",
+      "verdict": "revise",
+      "evidence": "圣约书签仍显示「0/1 购买」，但列表已显示更下方的商品，顶部装备行被裁切，底部完整显示50友情点数及18,000金币售价。草稿名称与0538完全相同，未区分两个列表位置。",
+      "corrections": [
+        {
+          "field": "proposed_name",
+          "original": "secret_shop_list_covenant_bookmark_sold_out_01.png",
+          "replacement": "secret_shop_list_covenant_bookmark_sold_out_friendship_points_visible_01.png"
+        }
+      ]
+    },
+    {
+      "id": "fixture_0540",
+      "verdict": "pass",
+      "evidence": "中央弹窗写着「要消耗天空石立即更新吗？」，左侧为「取消」，右侧为「确认」。背景已暗化，左下更新按钮仍可见天空石图标和数字3。画面未显示更新结果。"
+    }
+  ]
+}

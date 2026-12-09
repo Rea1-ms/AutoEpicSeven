@@ -1,0 +1,77 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a67-c85e-7032-be9d-4b7b4975f2ec",
+  "bindings": {
+    "fixture_0481": {
+      "image": "35c5c7bd104ea61e879cc428d54304ac6b42a2a29c74cf8480484aa8b2f36041",
+      "draft": "22d13f12ee0f439a51bc9330a9f38b4200d9cd1fbab38f2762419690cfde37c2"
+    },
+    "fixture_0482": {
+      "image": "0aa33e72396d6b6611d6169e2b35841d66c56c71aa1a7db1b081941c0fda29bb",
+      "draft": "f6477ff54eb1ecf8fba48be355274bc37f2bb5684783d9a8974c5afc4337423f"
+    },
+    "fixture_0483": {
+      "image": "51587ad07a949e4542e7fdd8566f62e29c60b548d9cf3ee192b4f97014e11c26",
+      "draft": "99381dbd2168fd6204b78ef91d712b75e7daa8517880e2f205a3717ca3013abc"
+    },
+    "fixture_0484": {
+      "image": "70e74583af03e7c9a1a76240d8671698aedcab8dd8a9b6e7c689f111e9ab42e5",
+      "draft": "2e4b470d0187b34e8f91da35db8bae9ff11d1b7f1a4a681b6a6e631947893f7d"
+    }
+  },
+  "observation_sha256": "f8336bfbf11c41f3ef4d2c18b4db295bba3a5553d0de1ab07308a86c15b9ade3",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0481",
+      "verdict": "pass",
+      "evidence": "团员商店右段同时显示绿色价格按钮和灰色冷却按钮。魔罗戈拉、上排装备炼制石选择箱均为0/5，提示28天后可购买；50个神秘奖牌为0/1，提示1天后可购买。"
+    },
+    {
+      "id": "fixture_0482",
+      "verdict": "revise",
+      "evidence": "左侧首个完整商品列是装备和饰品魔控催化剂，两者均为1/1。共8张完整卡片显示剩余次数，第5列仅露出边缘，看不到次数。文件名仅写商品可购，无法与0483区分。",
+      "corrections": [
+        {
+          "字段": "proposed_name",
+          "原词": "guild_member_shop_items_available_01.png",
+          "替换文本": "guild_member_shop_magic_control_catalysts_01.png"
+        },
+        {
+          "字段": "description_zh",
+          "原词": "所有可见商品均显示有剩余购买次数与绿色价格按钮",
+          "替换文本": "8张完整卡片均显示剩余购买次数与绿色价格按钮"
+        }
+      ]
+    },
+    {
+      "id": "fixture_0483",
+      "verdict": "revise",
+      "evidence": "首个完整商品列是希望堡垒和最上级精灵之花，最右完整列是冰凉寒气之缘和上级转换石选择箱。8件商品均有余量，但这一状态也出现在0482，现名未区分两图。",
+      "corrections": [
+        {
+          "字段": "proposed_name",
+          "原词": "guild_member_shop_items_in_stock_01.png",
+          "替换文本": "guild_member_shop_bastion_and_ice_connection_01.png"
+        }
+      ]
+    },
+    {
+      "id": "fixture_0484",
+      "verdict": "revise",
+      "evidence": "每行只有中间3张卡片完整可见。上排的清新自然之缘和下排的猛烈火焰之缘均被右边界裁切，不能计入完整卡片。",
+      "corrections": [
+        {
+          "字段": "visible_facts",
+          "原词": "商品网格上行完整可见4张卡片",
+          "替换文本": "商品网格上行有3张完整卡片，另有1张右缘被裁切但名称可辨的卡片"
+        },
+        {
+          "字段": "visible_facts",
+          "原词": "商品网格下行完整可见4张卡片",
+          "替换文本": "商品网格下行有3张完整卡片，另有1张右缘被裁切但名称可辨的卡片"
+        }
+      ]
+    }
+  ]
+}

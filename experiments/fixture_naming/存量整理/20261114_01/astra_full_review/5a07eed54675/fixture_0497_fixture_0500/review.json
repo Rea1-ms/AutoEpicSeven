@@ -1,0 +1,53 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a68-3b70-79b0-a1c6-5d34018e39b0",
+  "bindings": {
+    "fixture_0497": {
+      "image": "507cbed80f68a3d72e7662fc6d62fcf7d19d2a84ee161609f2afb3b96d8b3d23",
+      "draft": "fbde5aac4ab3bc844b54f76976e6a17858c4c9f666f98f4d1f642546305287e1"
+    },
+    "fixture_0498": {
+      "image": "ce82c1ddcaeb5d71735ec1d66c1999bdba070f2cc2f3ff22d0e0c31e8b9fff50",
+      "draft": "60c95294ca741ae66d66e9ce2851a3bc438626f05a655162c1e1e7711f23c221"
+    },
+    "fixture_0499": {
+      "image": "a435db0b4f33b48a8447fff70432a7262cf2417a3027098dbccb7d02e52c09cb",
+      "draft": "7bcd80372d8e1183c664ddb1c301ea78acaf8ac9f1c0c97af819a857fcee190e"
+    },
+    "fixture_0500": {
+      "image": "b65b6c9e4804156ab6388f4fd27a5e90a2458d2edfe06c9bb94a0175fc4cd290",
+      "draft": "bf10660602060514c29cca67d610b7d5a4ace39cd07c5e01512455a32083488e"
+    }
+  },
+  "observation_sha256": "7a41ba413a636861c1a39dfa025f633ed8f0e1541879e1559d0e3891e19c19fd",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0497",
+      "verdict": "pass",
+      "evidence": "“更新补丁”弹层显示正在收集下载信息，扫描下载目标的进度为20%，补丁大小为8.3吉字节。弹层内未见操作按钮。"
+    },
+    {
+      "id": "fixture_0498",
+      "verdict": "pass",
+      "evidence": "“更新补丁”弹窗询问是否下载，补丁大小为837.9兆字节。下方说明可在后台下载，底部有“取消”和“进行”两个按钮。"
+    },
+    {
+      "id": "fixture_0499",
+      "verdict": "pass",
+      "evidence": "标题页底部显示已下载0兆字节，总量838兆字节，进度为0%，进度条未见填充。草稿名称已标明零进度。"
+    },
+    {
+      "id": "fixture_0500",
+      "verdict": "revise",
+      "evidence": "标题页底部显示已下载55兆字节，总量838兆字节，速度为每秒4兆字节，进度为6%。描述中的数字准确，但名称未标明6%，无法从名称区分本图与同页的0%画面。",
+      "corrections": [
+        {
+          "字段": "proposed_name",
+          "原词": "startup_title_downloading_resources_01.png",
+          "替换文本": "startup_title_downloading_resources_6pct_01.png"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "session": "01a25a68-3b2a-7a12-963b-7d7585b3c63c",
+  "review_sha256": "b118176e86be2a2a8f8f123c14cbaf365ef2c6ef608a351ce13b796838560537",
+  "rows": [
+    {
+      "id": "fixture_0417",
+      "decision": "confirmed",
+      "evidence": "左侧称号下方和底部最右侧头像旁均写着“斐妮”，草稿的描述和首条可见事实都误写为“裴妮”。"
+    }
+  ]
+}

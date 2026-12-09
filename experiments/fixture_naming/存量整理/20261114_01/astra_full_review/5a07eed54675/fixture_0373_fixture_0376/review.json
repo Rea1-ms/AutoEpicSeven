@@ -1,0 +1,46 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a65-8c71-7820-9cc0-db5b3a589fee",
+  "bindings": {
+    "fixture_0373": {
+      "image": "38b090aa03f52f423f576af25c3b524e449c55d05ead9e3eb084d274abaabc3f",
+      "draft": "0c4d0afce90d0e6c051cdc1d5d7b15f75952bbce589ec85b4bd217b4b5f3305b"
+    },
+    "fixture_0374": {
+      "image": "1dbb42466b590ae3c35ebadaf0ce49bae6263c588f3d46478c5ab7934caa8b96",
+      "draft": "042ec4fb097bc5f537b9c14dd90397abb50b39aecab870b2eec19b7c26d83708"
+    },
+    "fixture_0375": {
+      "image": "a9c5e8afbf42265afb0826f45d747d0a0caa0bd9235f044067858601a3ff3bf2",
+      "draft": "92fa8d55a3ae4f8ce8ef949fe5fee5166193e527956dd509724decee2b016552"
+    },
+    "fixture_0376": {
+      "image": "992bf728b62f5e30cab146f54d0a5c35792ab4c045f2f486288c491a60b397a8",
+      "draft": "98a78a53d70f6a581643a7005d860fc489d413a3297f6d5e3ae601aaf4b93458"
+    }
+  },
+  "observation_sha256": "44e5d20444c399fa4fd1eb227337148d3b80b494862ad951c2a0146016c979c1",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0373",
+      "verdict": "pass",
+      "evidence": "左上显示「兔女郎名侦探莱萝」和「名侦探的妙招」，交叉双剑旁为3/3。中央是黑色背景中的红发兔耳角色，左下生命值为8559/19512。"
+    },
+    {
+      "id": "fixture_0374",
+      "verdict": "pass",
+      "evidence": "大厅中的角色标为「实力派黑手党」，头旁有乱线气泡。台词分两行显示「呃……」和「保护……老大……」，右上可见「跳过」。"
+    },
+    {
+      "id": "fixture_0375",
+      "verdict": "pass",
+      "evidence": "中央弹窗询问「确定要跳过故事吗？」，左为「取消」，右为「确认」。变暗的背景中仍可见实力派黑手党及其台词，画面未显示跳过结果。"
+    },
+    {
+      "id": "fixture_0376",
+      "verdict": "pass",
+      "evidence": "战斗画面左侧有两名角色，右侧有一名。左下「兔女郎名侦探莱萝」的生命值为13722/19512，左上交叉双剑旁为3/3。"
+    }
+  ]
+}

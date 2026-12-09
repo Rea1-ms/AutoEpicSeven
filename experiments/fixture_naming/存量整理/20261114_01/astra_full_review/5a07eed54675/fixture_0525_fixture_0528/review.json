@@ -1,0 +1,53 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a68-d182-75b2-bbac-80074478eb2b",
+  "bindings": {
+    "fixture_0525": {
+      "image": "8c84a7104cdb5d7dba42fd63b95cd2adb2fb38cf1ca39fdebfeaf0172581c4ae",
+      "draft": "7f8a9ab21eefcaf811240a52e66cc4e4472e953e984f09e4886221dc0fa13c66"
+    },
+    "fixture_0526": {
+      "image": "d2a35857204e2d3d632cdd726d0295d1d55950a4f2231a34381e5f0ec25058c1",
+      "draft": "23272728b686e541cfee88a89bd0c2d273681e5da0aebf7c9688f2e11a18f76d"
+    },
+    "fixture_0527": {
+      "image": "91bd9e0086cc4f85031cfb13572f93092dc01a57d49ad81bc9883bdc99d3716c",
+      "draft": "9749f3440fcdbc28cdf044587620b0f47a35177ec394cb864d2ece03caa7f994"
+    },
+    "fixture_0528": {
+      "image": "2145600014fbf1649da2ccb4e40f63832d7e1fcb571ed8e6303f09fcd5e6ad3d",
+      "draft": "4dfe125f7e048d2fe0f2c2171b1d077785c2551dcfee01af08d463cac3f146b3"
+    }
+  },
+  "observation_sha256": "1f503677e7cbaaa4f9d501985138198a4101690ce625334e77879b42f824da74",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0525",
+      "verdict": "pass",
+      "evidence": "精灵之森右侧的企鹅巢穴、精灵之泉、魔罗戈拉种植地均显示“领取奖励”，右下角为“成长祭坛”。"
+    },
+    {
+      "id": "fixture_0526",
+      "verdict": "pass",
+      "evidence": "左侧核心没有物品图标，“310/10 净化”亮起，“保管”变暗。右侧保管箱首格有标为“S”的书本图标，其余4格为空，净化次数为9/40。"
+    },
+    {
+      "id": "fixture_0527",
+      "verdict": "pass",
+      "evidence": "左侧方盒图标下方标有“S”，蓝色双箭头指向保管箱。箱内仅首格有标为“S”的书本图标，净化次数为10/40，“获得奖励”呈暗色。草稿未将方盒写成已保管。"
+    },
+    {
+      "id": "fixture_0528",
+      "verdict": "revise",
+      "evidence": "“重新净化”弹窗的提示和两个按钮均与草稿一致。压暗背景右侧仍可辨净化次数为10/40，分母40可读。",
+      "corrections": [
+        {
+          "字段": "uncertain[1]",
+          "原词": "半透明弹窗遮罩后方的奖励物品详情、保管箱内物品及右侧次数分母等压暗区域文字无法清晰完整辨认",
+          "替换文本": "压暗背景中可辨净化次数为10/40，奖励与保管箱内物品的具体名称和属性无法确认"
+        }
+      ]
+    }
+  ]
+}

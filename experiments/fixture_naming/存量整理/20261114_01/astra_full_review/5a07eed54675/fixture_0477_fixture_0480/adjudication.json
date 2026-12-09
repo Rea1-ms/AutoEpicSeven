@@ -1,0 +1,17 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "session": "01a25a6a-6c4a-7883-9edb-03097a93a412",
+  "review_sha256": "c3f51459617b1791284a029c9a0b5def1e43e96a7b5af5de5fb4eb44c9b48473",
+  "rows": [
+    {
+      "id": "fixture_0479",
+      "decision": "retain",
+      "evidence": "魔罗戈拉显示0/5及“28天后可购买”，与文件名所述售罄状态一致，草稿也已准确记录“50个神秘奖牌”的1/1和标价200。"
+    },
+    {
+      "id": "fixture_0480",
+      "decision": "retain",
+      "evidence": "右下角魔罗戈拉显示0/5及“28天后可购买”，五件标价750的商品也已在草稿中逐项列明，两图虽重名，所见商品的差异不影响对页面及售罄状态的辨认。"
+    }
+  ]
+}

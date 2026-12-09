@@ -1,0 +1,46 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a60-e26b-7802-8eef-f8e7fc15cdac",
+  "bindings": {
+    "fixture_0173": {
+      "image": "a1db09a684b8d00a246e63d7b9a43e32671cad1652421ae480872871c9ebe699",
+      "draft": "c947a57204ff9e7b4580c7a987aa8bb6d1fedfaf01b3fd2ef123069d8be567a9"
+    },
+    "fixture_0174": {
+      "image": "6322c49fc2bcd49916bbf0a0b2feb06fd64ed18523b9fa553a5aaf6613dbb368",
+      "draft": "922a8588310b86cd7dfc9abdc857ddf84849f1dd381f7563d0350b29961a816e"
+    },
+    "fixture_0175": {
+      "image": "5aec204de17b58efd49655b9be2f34c303981fd348c31918338bcd2302733343",
+      "draft": "e8cbb7831505f8ff251892649f2b92cce9add388f86d01b6fdbb0050d1e44909"
+    },
+    "fixture_0176": {
+      "image": "7abed97ac19cc21ce9fc536ee3482c1c12fbda64c7624d99b378ff8d2d7e442b",
+      "draft": "b3c98531a5c2b411e0fcb14c320ab78b0e12aeaa55c2553d52f7572f2f118f0b"
+    }
+  },
+  "observation_sha256": "bd2e26fe37767198a6000093495503d0c85f89e07116620d56dbd182ad1d14e0",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0173",
+      "verdict": "pass",
+      "evidence": "问号节点带有发光选中框，右侧显示“事件”“无法得知即将发生什么。”和“进入”按钮。顶部数值依次为2、21、148、3/3、12/14，左下显示3、战利品1、英雄4。"
+    },
+    {
+      "id": "fixture_0174",
+      "verdict": "pass",
+      "evidence": "精英战斗节点带有选中框，右侧“精英战斗”面板列出两个均标有60的敌人头像，以及蓝色图标和箱形图标两项奖励。右下显示“进入”按钮。"
+    },
+    {
+      "id": "fixture_0175",
+      "verdict": "pass",
+      "evidence": "地图未展开详情面板。金色点线从左侧亮色箱形节点经上方节点连到第三列蓝色光圈，最右侧亮色节点上方有白色倒三角。顶部依次为0、21、248、3/3、12/18，左下显示5、战利品3、英雄4。"
+    },
+    {
+      "id": "fixture_0176",
+      "verdict": "pass",
+      "evidence": "首领节点带有选中框，右侧“首领战斗”面板写有“胜利时可前往其他层域探查。”，列出一个标有60的敌人头像和三个奖励图标。右下显示“进入”按钮，左下显示5、战利品3、英雄4。"
+    }
+  ]
+}

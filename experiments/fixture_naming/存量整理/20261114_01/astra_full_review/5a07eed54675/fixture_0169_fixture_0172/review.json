@@ -1,0 +1,46 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a60-cb87-7e61-8c60-71866c318903",
+  "bindings": {
+    "fixture_0169": {
+      "image": "be52643caf45ae1a26eba8c8bee3e0254efcb3ba74d4388711ee4d8a92c54e29",
+      "draft": "799ab8f85f01adaa212a153b23aeaa1fbace6210588e968436be0e501166ea9a"
+    },
+    "fixture_0170": {
+      "image": "b13e425bb81ccc5fec511e2776257b362a83fd3209f51bdb6d01e559e4eed1ab",
+      "draft": "0160c6da66e225ac91d2143f3c69607ccee9244b95c22dab61a50e12ea9065d0"
+    },
+    "fixture_0171": {
+      "image": "4291d814faad33216a039861ff5ab38dfb6426355e44afb797f13b4b60068856",
+      "draft": "24a5b5d9ed1a414542b4f7454874f9e0e8cc53804f01fba1fc8b6c17cc27eed3"
+    },
+    "fixture_0172": {
+      "image": "4fc3c1f887786f88bd50d9289b521a837283b58fa9ef1fde0a117ce1833c1231",
+      "draft": "f68dfde97eb56c7f7a538fdff04fad13ed35978c8094b09ced994edae71aee29"
+    }
+  },
+  "observation_sha256": "68bf3d245cf42bf8ee9f7fa7aaa79f1864a8ba4ba5efa1f2c500683546a703ac",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0169",
+      "verdict": "pass",
+      "evidence": "右侧面板标题为“一般战斗”，两个敌人图标均标有60。奖励栏显示一个蓝色资源图标，右下有“进入”按钮。"
+    },
+    {
+      "id": "fixture_0170",
+      "verdict": "pass",
+      "evidence": "第2行前两个双剑节点由黄色虚线相连，第2个带蓝色光环。其右侧宝箱亮起，上方有白色倒三角，右侧未展开详情。顶部计数为2、21、148、3/3、10/14，左下为3、战利品1、英雄3。"
+    },
+    {
+      "id": "fixture_0171",
+      "verdict": "pass",
+      "evidence": "中央宝箱节点带闪光边框，右侧“补给”面板写有“可招募英雄或获得战利品。”，下方有“进入”按钮。底部显示战利品1、英雄3。"
+    },
+    {
+      "id": "fixture_0172",
+      "verdict": "pass",
+      "evidence": "第3列宝箱带蓝色光环，虚线分别通向第4列的兽头双剑节点和问号节点，两者上方各有白色倒三角。右上显示12/14，左下显示战利品1、英雄4。画面未显示补给操作已完成。"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a69-c4c7-7e00-879f-b9a10d196790",
+  "bindings": {
+    "fixture_0569": {
+      "image": "d0a6f5768d166f3a5e5da6f8f4a0340f2934a56dac627942ea24893603b22edc",
+      "draft": "44c3821ee939e507115ad958ae0323bb48195bbefe8ae0da50fab501bdf85580"
+    },
+    "fixture_0570": {
+      "image": "9792def772a0cc083b7bf8b53758dc32f0fe9a892a4dfb392f77d590754947a4",
+      "draft": "7fb9572c427243b46d700f1daf5f00f93b8b691a564acb7d3f143ffbdf768428"
+    },
+    "fixture_0571": {
+      "image": "bf17ab138845469096d2caa01d8cdeff921cc4883384a1408d75c3e4837f12f8",
+      "draft": "402aebd5f79476aa388503e83f6ce1f866d81e3a08725abb98fce1f40a9f1616"
+    },
+    "fixture_0572": {
+      "image": "8d9d4b332a7f7c223e2de9a73c1c579cdc0b93953714ba02ed3a2eebea1e4789",
+      "draft": "05898a4d666189765f28f0f50b4a357fa737be3dd9486fcf7843df7e47fba1a8"
+    }
+  },
+  "observation_sha256": "383c58f71c537b5ce8938ba657a2a4b70ef17db131d84e38fa51a1fc3397447f",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0569",
+      "verdict": "pass",
+      "evidence": "未知可能性雅卡泰丝显示4颗紫星，刻印由B升至A，攻击由94升至112，生命由1188升至1425。底部可见“轻触后继续”。"
+    },
+    {
+      "id": "fixture_0570",
+      "verdict": "revise",
+      "evidence": "画面展示萝季、4颗金星和绿色C级刻印，属性为69、25、1122、0.2、15%、150%。未显示升阶箭头或明确的获取成功提示。",
+      "corrections": [
+        {
+          "字段": "proposed_name",
+          "原词": "brawl_hero_obtain_tap_to_continue_01.png",
+          "替换文本": "brawl_hero_rose_imprint_c_tap_to_continue_01.png"
+        },
+        {
+          "字段": "description_zh",
+          "原词": "英雄获取/展示覆盖界面",
+          "替换文本": "英雄展示界面"
+        }
+      ]
+    },
+    {
+      "id": "fixture_0571",
+      "verdict": "revise",
+      "evidence": "萝季的刻印明确由C升至B，攻击由69升至75，生命由1122升至1234。文件名漏了升阶方向，无法据此区分另一幅B升至A的刻印画面。",
+      "corrections": [
+        {
+          "字段": "proposed_name",
+          "原词": "brawl_hero_imprint_upgrade_tap_to_continue_01.png",
+          "替换文本": "brawl_hero_imprint_upgrade_c_to_b_tap_to_continue_01.png"
+        }
+      ]
+    },
+    {
+      "id": "fixture_0572",
+      "verdict": "pass",
+      "evidence": "顶部显示第21回合，底部显示满级和10/10。右侧卡琳条目呈蓝色高亮，旁有黄色加号，右下仍显示“战斗开始”。草稿描述的是当前选中状态，未断言卡琳已上场。"
+    }
+  ]
+}

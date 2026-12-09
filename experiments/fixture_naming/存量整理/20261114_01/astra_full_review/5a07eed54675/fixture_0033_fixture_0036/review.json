@@ -1,0 +1,46 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a5c-7769-79f3-9349-0baf0f7d3182",
+  "bindings": {
+    "fixture_0033": {
+      "image": "9f9d3542a2de58320e1c7722806607d89145f63bb2901d8267da13522848445f",
+      "draft": "38c080776532db1768af5425675f5910b81e9c2d3220c32c77406b68f01797e4"
+    },
+    "fixture_0034": {
+      "image": "774dd626d7fca5a2ca4aa0744505039794944d1150f46b9b878c480b5f160c2c",
+      "draft": "58953bd7e00e4f79e7c3ff6af6261b4457b851521aa237c7d5f56e300dcfb688"
+    },
+    "fixture_0035": {
+      "image": "cf434fdcd7a0a5991a38def38fc960a881f87aaacbf5c821cf9383824dbd9f4f",
+      "draft": "82d65250839d687b1998a164f2391f182cdf4f096f0ee16b67b2031f7aaf26df"
+    },
+    "fixture_0036": {
+      "image": "a7a0fbbfbc9796fb9617cfe52c8bc6b95884658ebc70e0d12ab4b8234c051c58",
+      "draft": "c62c0432f298aa4dc2b3c20c4137ca99a6c883795a87bd78b2060251ca46737c"
+    }
+  },
+  "observation_sha256": "94fe5c298b73f0e3463259703cd2a3602ff7411082aaee380dc9c7758dbaecde",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0033",
+      "verdict": "pass",
+      "evidence": "外围区域画面中可见破损的观测仪和坍塌的屋顶。叙述写到物品掉落、探查队走出观测站。底部有向下三角，未见分支选项。左侧为英雄3、战利品1。"
+    },
+    {
+      "id": "fixture_0034",
+      "verdict": "pass",
+      "evidence": "中心区域的破碎烛台下方有三个选项。查看烛泪方向标注消耗1个战利品、获得300点探查经验值。重燃火种标注1名随机英雄生命值降低40%、获得160点探查经验值。修好烛台标注经验加60。"
+    },
+    {
+      "id": "fixture_0035",
+      "verdict": "pass",
+      "evidence": "中心区域的枯萎庭院中可见蓝色光点。跟随萤火虫标注有70%的几率使1名随机英雄提升1阶，清理枯草标注经验加120，循着精灵气息前进标注所有英雄生命值恢复20%。左侧为英雄5、战利品4。"
+    },
+    {
+      "id": "fixture_0036",
+      "verdict": "pass",
+      "evidence": "深层区域画面中可见背包与头骨，叙述提到破旧地图和未归的探险家。拿走补给品标注所有英雄生命值降低25%、获得探险家指南针，收殓遗骸标注经验加100。左侧为英雄6、战利品10，未显示选项执行结果。"
+    }
+  ]
+}

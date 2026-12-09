@@ -1,0 +1,53 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a6b-2feb-7041-9a4d-b75eb96eeada",
+  "bindings": {
+    "fixture_0629": {
+      "image": "9432f34cc914f8f238520ae9beb6e81c8d7a2d0ea6839dd5e82d9520296a77a3",
+      "draft": "bd3b46c8aa6b5f717a3db4d084eb7b2e6a3bd3ef014bd2f804af0cdbac84b300"
+    },
+    "fixture_0630": {
+      "image": "be149b49059590ad5e478610b2dcda1d5e322d75b2d092e1ce2d437d6c3e24f0",
+      "draft": "0f11d50a22798feebd499497eaa3b3bc51bce7a67915d67e57633e01b442f18b"
+    },
+    "fixture_0631": {
+      "image": "01b737bba4e64dd33d9a6eae04ae0e31ace59dece8e7433917ec42f0271a27f1",
+      "draft": "2582a41b70158dd42e75bee8a2cb76429926fe19ded1716755cc9f51cde6d147"
+    },
+    "fixture_0632": {
+      "image": "e8dc38703f7ceba5981850ef6f69146afd3b9d8d8f288c5e957b0575d6387fb1",
+      "draft": "5454fcaef0b37908f9594e796d3f3b00c5b82d50dca2214548b7f17e78a92c03"
+    }
+  },
+  "observation_sha256": "23a2922e6db97a705d14461184e08d3133e5d4fc6f3c8bdbeacfddce2b121799",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0629",
+      "verdict": "pass",
+      "evidence": "“搜索催化剂”页中，两档难度均标为“可进行”，仅“上级难度”有亮框。右下显示“剩余4天”和“战斗准备（4/5）”，左侧兑换数值为100。"
+    },
+    {
+      "id": "fixture_0630",
+      "verdict": "revise",
+      "evidence": "“紧急任务一般”的普通战斗按钮上方明确显示“3/5 一天可完成5次。”。草稿描述准确，但文件名漏掉了与另一张同类提示画面相区分的3/5。",
+      "corrections": [
+        {
+          "字段": "proposed_name",
+          "原词": "urgent_mission_battle_prep_daily_limit_tooltip_01.png",
+          "替换文本": "urgent_mission_battle_prep_daily_limit_3_5_tooltip_01.png"
+        }
+      ]
+    },
+    {
+      "id": "fixture_0631",
+      "verdict": "pass",
+      "evidence": "“紧急任务一般”页的气泡显示“5/5 一天可完成5次。”，战斗按钮显示15/6，顶部体力为6/360。敌人头像带金黄色66级标记，队伍战斗力为723,389。"
+    },
+    {
+      "id": "fixture_0632",
+      "verdict": "pass",
+      "evidence": "“紧急任务上级”页显示本日快速战斗剩余9次，蓝色“快速战斗”按钮显示30/475。“3/5 一天可完成5次。”气泡部分遮住后方的1/10次数栏。草稿描述的是当前模式，未声称战斗已完成。"
+    }
+  ]
+}

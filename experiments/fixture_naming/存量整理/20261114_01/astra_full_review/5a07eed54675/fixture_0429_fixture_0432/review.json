@@ -1,0 +1,67 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a66-f497-7870-a920-78782b947150",
+  "bindings": {
+    "fixture_0429": {
+      "image": "5019faf607e3e15db0961711b4682e73c9743a02b899a65f1c78fa19d42e07b1",
+      "draft": "cacb35489c045b5316ee4d11ecad72434d54335b68fb44720249dfd03d9680fa"
+    },
+    "fixture_0430": {
+      "image": "5a8349e0ac1bd64d6960da24d59f16da63d80ad609ffb85fc11eb2f83e957c64",
+      "draft": "a7a3056356b26903f15a5972caf91e8f5b5437d99481cd647a5c3723a604db61"
+    },
+    "fixture_0431": {
+      "image": "472bb8a8eef4daeabd1e7453a1a08795967aff74255544c780082c20e512881f",
+      "draft": "39ae7e63cc11f34aa0124a4e10f1babc92c69ad5c25b838dcd7a40bc989265ed"
+    },
+    "fixture_0432": {
+      "image": "1896a21b567ce748e05c7a5434fc2d2515d876805b1b2bee30f56b676503618c",
+      "draft": "96daf4f75d1e6be3e76cda250e1b73ed035682cbdc85a7a6aad701fda4631300"
+    }
+  },
+  "observation_sha256": "06dc2da0f6566375e654dab1cdc1e71ddd276b6f9776e905b9f37fab5c36a2de",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0429",
+      "verdict": "revise",
+      "evidence": "本图和0431的辅助英雄列表首项都有黄色边框。区分两图的是右侧三项关卡目标，本图均无绿勾，0431则均有绿勾。",
+      "corrections": [
+        {
+          "field": "proposed_name",
+          "original": "battle_support_hero_selection_first_highlighted_01.png",
+          "replacement": "battle_support_hero_selection_first_highlighted_objectives_unchecked_01.png"
+        }
+      ]
+    },
+    {
+      "id": "fixture_0430",
+      "verdict": "pass",
+      "evidence": "场上有一名标注“故事”的角色和三个发光空位，与名称一致。队伍战斗力为145,916，“进行任务”按钮显示8/351。"
+    },
+    {
+      "id": "fixture_0431",
+      "verdict": "revise",
+      "evidence": "本图与0429的关卡、辅助英雄选择页和首行高亮状态相同。右侧三项目标均有绿勾，草稿已在可见事实中记对，名称漏了这一区别。",
+      "corrections": [
+        {
+          "field": "proposed_name",
+          "original": "road_to_salvation_battle_preparation_support_hero_selection_01.png",
+          "replacement": "road_to_salvation_battle_preparation_support_hero_selection_objectives_checked_01.png"
+        }
+      ]
+    },
+    {
+      "id": "fixture_0432",
+      "verdict": "revise",
+      "evidence": "四个站位均有角色，与0430的一人三空位不同。名称未体现四人阵容。“战斗开始”是可见的按钮文字，画面仍在准备页。",
+      "corrections": [
+        {
+          "field": "proposed_name",
+          "original": "story_battle_prepare_team_start_01.png",
+          "replacement": "story_battle_preparation_four_heroes_start_button_01.png"
+        }
+      ]
+    }
+  ]
+}

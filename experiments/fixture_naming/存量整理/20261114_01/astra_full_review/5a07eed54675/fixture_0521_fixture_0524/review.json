@@ -1,0 +1,84 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a68-cb4e-73b0-af6a-b097cc947a21",
+  "bindings": {
+    "fixture_0521": {
+      "image": "4ad0d722cd5938e5267591da828e580a688ff2a6a0723fc69a17c9c509282168",
+      "draft": "a214071a39c4c73eff50e7c81dc6b28a4cc9aae15a5c21341da6c949d80d2c2c"
+    },
+    "fixture_0522": {
+      "image": "9b7c13cfded19be8be11cc179c389c461a0eb1d1c10b77023b12ca6d54a6b1a8",
+      "draft": "9248d31e15a340bc64e157409ea8e2c282614e5f1b5c084cf302291eb4154d17"
+    },
+    "fixture_0523": {
+      "image": "972f723962bf6b711621bc6eeea4e3023e956423314f95b875e894371e2a383b",
+      "draft": "f70f59434ec3c5d4bf159088f5a2303f2a4427ca1673130c837c665c14177096"
+    },
+    "fixture_0524": {
+      "image": "8ec4db0ad80ed4f32c6b9851e0ee316ff3d6f09344a1042a004accd783b7e0a4",
+      "draft": "c2361536efbe52ceb557a31af8a4931f13e54a995371e535593d0dfa65a91038"
+    }
+  },
+  "observation_sha256": "846ea0c911280c1da40d393419e7c29365a27bdf9f3aa380071b6f631090a09f",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0521",
+      "verdict": "revise",
+      "evidence": "净化显示130/10，第五格是A级书状物。第三格可确认标有88和S，图标中央为蓝色宝石，无法据此确定是头盔。原名与0524完全相同。",
+      "corrections": [
+        {
+          "field": "visible_facts",
+          "original": "88级头盔(S)",
+          "replacement": "带蓝色宝石的88级装备(S)"
+        },
+        {
+          "field": "proposed_name",
+          "original": "heart_of_orbis_main_purify_ready_unselected_01.png",
+          "replacement": "heart_of_orbis_main_purify_ready_130_slot5_a_book_01.png"
+        }
+      ]
+    },
+    {
+      "id": "fixture_0522",
+      "verdict": "revise",
+      "evidence": "净化显示130/10，第五格是A级书状物，与0521一致。五个可见栏位都有物品，但画面没有容量上限或“已满”提示。",
+      "corrections": [
+        {
+          "field": "proposed_name",
+          "original": "heart_of_orbis_main_purify_ready_storage_full_01.png",
+          "replacement": "heart_of_orbis_main_purify_ready_130_slot5_a_book_02.png"
+        }
+      ]
+    },
+    {
+      "id": "fixture_0523",
+      "verdict": "revise",
+      "evidence": "净化显示160/10，第五格标有数量20和蓝色B，这是本帧的区分点。第三格可见蓝色宝石、88和S，无法据此确定是头盔。",
+      "corrections": [
+        {
+          "field": "visible_facts",
+          "original": "88级S级头盔",
+          "replacement": "带蓝色宝石的88级S级装备"
+        },
+        {
+          "field": "proposed_name",
+          "original": "heart_of_orbis_main_purify_ready_no_selection_01.png",
+          "replacement": "heart_of_orbis_main_purify_ready_160_slot5_b_qty20_01.png"
+        }
+      ]
+    },
+    {
+      "id": "fixture_0524",
+      "verdict": "revise",
+      "evidence": "净化显示170/10，五格均为S级，第五格是书状物。原名与0521完全相同，而0521显示130/10，第五格为A级。",
+      "corrections": [
+        {
+          "field": "proposed_name",
+          "original": "heart_of_orbis_main_purify_ready_unselected_01.png",
+          "replacement": "heart_of_orbis_main_purify_ready_170_slot5_s_book_01.png"
+        }
+      ]
+    }
+  ]
+}

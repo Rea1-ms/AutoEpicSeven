@@ -1,0 +1,65 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a69-efaa-7d82-851d-4bca116c9d92",
+  "bindings": {
+    "fixture_0585": {
+      "image": "21f2f0061292b46bb6e0ea57f1d3dfded460ce7587fcbc8368a2e7f49a15b72f",
+      "draft": "ed14d58f2856de087675953fc210bbe785e9fa01ee8e9074241582c87b989f84"
+    },
+    "fixture_0586": {
+      "image": "603e37c3491b23e93d86f94abacd1a52d637ff228154151a868129a707da73cb",
+      "draft": "1b9437db7d4ba2fb71050190fdceb79123f8979d3ea36fefc569bc8546696941"
+    },
+    "fixture_0587": {
+      "image": "ac356bb6115c425bc9ad62422184efb542f14185de812bbca023c3e6443d357a",
+      "draft": "2797add47dd616559b9688cb9872f827329c1bc71da6ee5793dce15c7d8749d1"
+    },
+    "fixture_0588": {
+      "image": "12d56340348b66e0752fe944a85fc7567f976aeaadbf1d7b118f6a2e18460fa2",
+      "draft": "8ee779a63aa92b51da9772f0b48be64e414e0a77500e8a0a2627a4aba1c71580"
+    }
+  },
+  "observation_sha256": "7f6788afe7e56ab09833947a733063574e4b6df63582df2ed7b3ec12912fd5a0",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0585",
+      "verdict": "revise",
+      "evidence": "第三列第二个双剑节点有选中框，右栏为“一般战斗”，两名敌人均为60级。顶部最右侧图标画的是束口袋和叠放的钱币，草稿两处写成了背包。",
+      "corrections": [
+        {
+          "字段": "visible_facts",
+          "原词": "背包图标",
+          "替换文本": "钱袋与钱币图标"
+        },
+        {
+          "字段": "uncertain",
+          "原词": "10/12、背包",
+          "替换文本": "10/12、钱袋与钱币图标"
+        }
+      ]
+    },
+    {
+      "id": "fixture_0586",
+      "verdict": "pass",
+      "evidence": "右侧首领节点有选中框，详情标题为“首领战斗”，显示1个60级敌人头像和3个奖励图标。顶部依次为0、21、248、3/3、12/18，左下为圆标5、战利品3、英雄4。"
+    },
+    {
+      "id": "fixture_0587",
+      "verdict": "revise",
+      "evidence": "精英节点有选中框。精英节点与下方问号节点的上方各有一个朝下的白色三角，草稿将两者都写成了精英节点的选中标记。右栏确实显示“精英战斗”、两个60级敌人头像和两个奖励格。",
+      "corrections": [
+        {
+          "字段": "visible_facts",
+          "原词": "被高亮方框与上下白色三角选中，其下方问号节点高亮显示",
+          "替换文本": "带有高亮选中框，其下方问号节点也亮起，两个节点上方各有一个白色倒三角"
+        }
+      ]
+    },
+    {
+      "id": "fixture_0588",
+      "verdict": "pass",
+      "evidence": "标题为“彗星神殿：中心区域”，左侧篝火节点有选中框。右栏显示“休整”“可整顿队伍或进行英雄升阶。”和“进入”按钮。顶部依次为2、23、208、3/3、13/16，左下圆标、战利品和英雄数均为4。"
+    }
+  ]
+}

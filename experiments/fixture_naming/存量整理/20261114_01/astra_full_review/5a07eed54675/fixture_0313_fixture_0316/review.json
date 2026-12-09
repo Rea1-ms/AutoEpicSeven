@@ -1,0 +1,46 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a64-9461-7933-be4d-963d66e58530",
+  "bindings": {
+    "fixture_0313": {
+      "image": "f974610965cf5931a467461e9ace3dd08f88f27292336b98cd626769c2a48adf",
+      "draft": "107d96be0cbca81f24dbbaf6fb4b2a16c721280d9841093a827c55bbac917379"
+    },
+    "fixture_0314": {
+      "image": "6954193e70c0633a10ea42dfc6ba8d6658dc95a0f9d99122a487451b058a72fb",
+      "draft": "000b6ceb677e786295cb0d220f641cf5cdbfdf24c496581bd838d7a7530c2054"
+    },
+    "fixture_0315": {
+      "image": "999602b4b60c0d18ed4b2a8242c8386c0018625ac7f96250935de5ec907bec41",
+      "draft": "86ed637e822fe9ecca8180fb24dd139ba6c45cf66bf0a7897fc1aca51eba7df4"
+    },
+    "fixture_0316": {
+      "image": "7efdbbfeb59ec43fc9584c5027bfb5a906d7980f68ffa20f617083617c6cf574",
+      "draft": "30bbe9426386e8629f8e355203e84fa706423392d58a00a6411df303a9d6e5a9"
+    }
+  },
+  "observation_sha256": "4b296d038cdc6cdea93ead431feea9414ea386e8d8945e48fd93c3baa0f8be3a",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0313",
+      "verdict": "pass",
+      "evidence": "背景标题为“欧勒毕斯指南”，弹窗标题为“获得成就点数奖励”。六个奖励图标中，金币标有140,000，绿叶标有50，蓝色晶石标有65。底部显示“点击关闭”。"
+    },
+    {
+      "id": "fixture_0314",
+      "verdict": "pass",
+      "evidence": "“三姐妹日记”已选中，下方显示“1小时”。圆形数值为160，进度刻度为0、10、20、30、50、80、100，六个奖励图标均有勾选标记。中央明确显示“已获得所有每日成就奖励。”"
+    },
+    {
+      "id": "fixture_0315",
+      "verdict": "pass",
+      "evidence": "主界面中央是红黑色圆球，右下“德朗商店”入口旁有橙色N标记，左上可见黑色矩形。顶部资源为0/5、99/360和1,367，铃铛与邮件角标分别为6和2。草稿仅描述入口可见，未声称已进入商店。"
+    },
+    {
+      "id": "fixture_0316",
+      "verdict": "pass",
+      "evidence": "整幅画面呈黑色，未见可辨认的文字、按钮或页面元素。草稿将其记为黑帧，并保留了对页面归属和黑屏原因的不确定性。"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a66-35b6-70a3-afa5-fc144972c749",
+  "bindings": {
+    "fixture_0397": {
+      "image": "a7d9caac0e52ce5d233aa30169c379dd5e8d7a94b7af6c3fffbd70624e919f00",
+      "draft": "1333a5f8d04780cf0939072fc23163b6a49137d4c955027f8eed3933afca3a87"
+    },
+    "fixture_0398": {
+      "image": "a9e022e739bc46d8351a33ef9b8829c62d82bd8c78a396be6f18657d1bec8c6a",
+      "draft": "b2c242e2339d8b8f7f93821d6f61de98cc4af0e59d5c52419e80048c1915a5b1"
+    },
+    "fixture_0399": {
+      "image": "49d833a485f56f1f596a0d6a3aef5919f0ac2bfd83f78c9fa4c6bb77719af50e",
+      "draft": "c6f04ffa187d70f41547626329324e0921b7686975b0dcdadf19ef10bcf964ae"
+    },
+    "fixture_0400": {
+      "image": "7e63d4046190b784acc0b5233c3729a7e7f279a6062f635ee7fdb552d3b08c21",
+      "draft": "c6e2c83536261309c25c989ae971bc13527b693a4cc064ae57ec2541a1ddf851"
+    }
+  },
+  "observation_sha256": "cb82ae6836978da13fc0a4deb25bc0ec1eb146ee0f72099b409235bd1fb7fb8a",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0397",
+      "verdict": "pass",
+      "evidence": "右侧显示“紧急任务一般”和“没有可执行的任务”。4名角色均为60级，敌人头像标注66级。每日次数提示为3/5，战斗开始按钮显示15/305。"
+    },
+    {
+      "id": "fixture_0398",
+      "verdict": "pass",
+      "evidence": "准备战斗页显示4名角色。右侧“紧急任务一般”下写有“没有可执行的任务”，底部提示为“5/5”“一天可完成5次。”，战斗开始按钮显示15/6。"
+    },
+    {
+      "id": "fixture_0399",
+      "verdict": "pass",
+      "evidence": "右侧显示“紧急任务上级”和奖励图标。“本日快速战斗剩余次数”为9，另一个提示框显示“3/5”“一天可完成5次。”。快速战斗按钮显示30/475。"
+    },
+    {
+      "id": "fixture_0400",
+      "verdict": "pass",
+      "evidence": "“搜索催化剂”页中，两档难度均标为“可进行”，上级难度有高亮边框。下方显示“剩余6天”和“战斗准备（5/5）”。兑换按钮标注100，顶部相同货币图标旁为0。"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "session": "01a25a65-ba4d-75d3-aeb8-d3cf5d47cc4d",
+  "review_sha256": "de14b8f9246c92e876cc02c9afa0107edd76ad3a1658e385f01dc23cbb11817d",
+  "rows": [
+    {
+      "id": "fixture_0292",
+      "decision": "retain",
+      "evidence": "圣约书签显示“2/2”和“购买”，神秘奖牌显示“0/2”和“此商品已售罄”，与原名一致；左侧对话气泡可见，但辨别该页面无需依赖气泡，单帧也无法确认其触发原因。"
+    }
+  ]
+}

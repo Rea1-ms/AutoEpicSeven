@@ -1,0 +1,46 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a63-2541-7910-922a-af017d18d9a1",
+  "bindings": {
+    "fixture_0261": {
+      "image": "9169953df01e05d39c9b8881edad9930bd8cc3c2a72532920acbc2565127881c",
+      "draft": "fe2281e1749ebe8b6f494ca3f9081c1c4f25ed1a592d23681eea4e9a4208ac30"
+    },
+    "fixture_0262": {
+      "image": "63e2c26bbf03ea5356330e2cb3e3fbf264dd27abd0147c177d166562b93d4797",
+      "draft": "cecd1f8179aea19e69f61bb8aa41edbf3c44bfba98490fd99573ba8b8d7403ba"
+    },
+    "fixture_0263": {
+      "image": "98c568c0a535ab1af69d7c6031f3a935c49849c3a677337bb193563bef86df0c",
+      "draft": "fd9a18f31c3711fd9d33f969f81399a93af92f1d90aa876c8861735175ea1ef8"
+    },
+    "fixture_0264": {
+      "image": "9d0979052d9c5e32e5d433a9fea9eed57cd4715a37cf336c3c6aac7e4e8b5da2",
+      "draft": "80bef3880e50c9bc95ec3070d18ecab8c23925ef9a83991b40434672a053718a"
+    }
+  },
+  "observation_sha256": "e95ac8d8d98428e34b746ad53af6182c306426c9759013394ff65e9bbf410819",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0261",
+      "verdict": "pass",
+      "evidence": "左侧“8周年庆典”下的“INFINITY∞”条目呈橙色高亮，右侧大片区域为黑色。草稿未断定加载失败。"
+    },
+    {
+      "id": "fixture_0262",
+      "verdict": "pass",
+      "evidence": "主页左侧可见“秘密♥狡兔窟”入口，右侧仍显示支线故事、战斗等入口。名称仅记录入口可见。"
+    },
+    {
+      "id": "fixture_0263",
+      "verdict": "pass",
+      "evidence": "活动首页底部的支线故事为88%，事件手册为0/3，兔族特别任务为2/4，与草稿逐项一致。"
+    },
+    {
+      "id": "fixture_0264",
+      "verdict": "pass",
+      "evidence": "左侧事件手册为1/3，右上角线索搜集现状为4/14，厅内可见4个红色问号和1个绿色对勾。草稿未把对勾解释为本次操作成功。"
+    }
+  ]
+}

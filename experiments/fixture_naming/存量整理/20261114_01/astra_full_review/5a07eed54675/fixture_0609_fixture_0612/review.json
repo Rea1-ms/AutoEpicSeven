@@ -1,0 +1,58 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a6b-0be8-77c0-9b65-15ab7347de5d",
+  "bindings": {
+    "fixture_0609": {
+      "image": "e6ab2121bbb6c6f975c6b91373b9b7c010ba778b9363f41c3e559a1d56649021",
+      "draft": "6a41bd25543e1d2205d7959696a704a518c330fc9acb211cdc8141a095130c9e"
+    },
+    "fixture_0610": {
+      "image": "34e96f9e0ab394ba86d60c863cbbbe7e38c72f54cb02dc01c056aba61e38a77e",
+      "draft": "b0f73b7188d3ca227f3ebcd227216314aabb29e272dd1fa9fed6da3ba256d63b"
+    },
+    "fixture_0611": {
+      "image": "53ddff01abd2df448bf31bc9fc6f8abbf7510dd600535e9e8c20bbc860ca0c6e",
+      "draft": "0c01c25c50731c32f3f5f29a3449babb6bb7b43a448a978b9f222fa6d494dced"
+    },
+    "fixture_0612": {
+      "image": "ee7b4df250e9cd56079d3676032c59427a018c0a9a3d70ee5b20ef016c1eecf2",
+      "draft": "d232694c0d356fcc2e4ada2cd9bb4fc33426bfca9ba02d2e47e10e8fcaed3147"
+    }
+  },
+  "observation_sha256": "d964e2abee3ee1ec1c1629ff193274bd762154cd7d63ada6e2498dc74802f5d6",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0609",
+      "verdict": "pass",
+      "evidence": "左侧要塞标注为“蜂刺要塞”6/8，另两座为黑森要塞6/7、漩涡要塞6/9。顶部纹章为3/3，右下双剑侧高亮，双方破坏分数为4230和4700。"
+    },
+    {
+      "id": "fixture_0610",
+      "verdict": "pass",
+      "evidence": "“收集抽奖券”页签高亮，剩余20天17小时21分。“畅玩竞技场”为5/5，两个奖励图标均有橙点，右侧显示“领取”。行动力进度为160/200。"
+    },
+    {
+      "id": "fixture_0611",
+      "verdict": "revise",
+      "evidence": "左侧“扑通扑通幸运奖盘！”旁有橙点，“激战门扉”旁没有。任务状态记录正确：行动力为40/200，底部“畅玩竞技场”为5/5，整行置灰并显示对勾。",
+      "corrections": [
+        {
+          "字段": "visible_facts",
+          "原词": "左侧“激战门扉”和“扑通扑通幸运奖盘！”左侧各有一个橙色圆点提示",
+          "替换文本": "左侧“扑通扑通幸运奖盘！”旁有一个橙色圆点提示"
+        },
+        {
+          "字段": "uncertain",
+          "原词": "左侧带橙色圆点的“激战门扉”与“扑通扑通幸运奖盘！”页签内部状态不可见",
+          "替换文本": "“激战门扉”与“扑通扑通幸运奖盘！”均未选中，页签内容不可见"
+        }
+      ]
+    },
+    {
+      "id": "fixture_0612",
+      "verdict": "pass",
+      "evidence": "中央为《第七史诗》标志，左上显示16+，底部协议复选框内有绿色对勾。画面未显示弹窗或加载进度条，草稿仅记录勾选状态，未推断登录成功。"
+    }
+  ]
+}

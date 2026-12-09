@@ -1,0 +1,46 @@
+{
+  "model": "codex-aeon/gpt-6.2-astra",
+  "reviewer_session": "01a25a5f-f8c5-7622-87b4-889462d2f257",
+  "bindings": {
+    "fixture_0149": {
+      "image": "747a9b911901f81c3d50425fd3bfba78f944d8a6f8f7a0d5fb53594e3e7e2281",
+      "draft": "626a389b85f9c7e1383c6cf24b03bd409a512fcc4345260e6e9327dcf7a69ce5"
+    },
+    "fixture_0150": {
+      "image": "3a8ab251c89f2a195d8303e3cab54004b76955ee455055ae6e8035f6e232b3c6",
+      "draft": "e4f51eaea0aa179434040a2756c7f03c62c46f99bad623107fd1822d8af4c6c6"
+    },
+    "fixture_0151": {
+      "image": "e0ce7ba268b87b03f4f3930d41c87a32b85f314776d8b809bbfbea27af3f26a9",
+      "draft": "65a9aead90013cac09ce1caebaf7910d303cb1b5af7096a53402d50bf0db78c7"
+    },
+    "fixture_0152": {
+      "image": "d3ad1fcb4ee9ea7375a17293c07842222b4152474444699d97d69ee517939edd",
+      "draft": "fc25641e38f2645d6b39e926cb388fcd4ee865ab05a3c68af3d42af27255bbbf"
+    }
+  },
+  "observation_sha256": "d61ad1ed7dd7383e44cbf88c6ed70d1f5a45cd1e3a6c4c993e4a00cd81a5348f",
+  "observation_file": "observation.json",
+  "rows": [
+    {
+      "id": "fixture_0149",
+      "verdict": "pass",
+      "evidence": "回廊中央可见紫色波形浮层，底部提示“点击关闭”。草稿准确区分了浮层仍在显示的状态。"
+    },
+    {
+      "id": "fixture_0150",
+      "verdict": "pass",
+      "evidence": "剧情文字写到探查队清理残骸后，冒险家决定与队伍同行，左侧显示“英雄 4”。名称所指的同行情节有文字依据。"
+    },
+    {
+      "id": "fixture_0151",
+      "verdict": "pass",
+      "evidence": "中央问号带蓝色光圈，白色倒三角位于右上问号上方。草稿区分了两个节点，也未断言已经移动到右上节点。"
+    },
+    {
+      "id": "fixture_0152",
+      "verdict": "pass",
+      "evidence": "底部并列显示两个选项，左侧效果为“招募额度提升1”，右侧为“招募1名随机英雄”。画面没有显示招募结果。"
+    }
+  ]
+}

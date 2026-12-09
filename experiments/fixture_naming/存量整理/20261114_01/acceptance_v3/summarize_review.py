@@ -8,7 +8,7 @@ from hashlib import sha256
 from astra_review import MODEL, ROOT, digest, read
 
 
-def summarize(commit):
+def summarize(commit, adjudicated=False):
     revision = subprocess.check_output(
         ["git", "rev-parse", "--verify", commit + "^{commit}"], cwd=ROOT, text=True
     ).strip()
@@ -30,6 +30,8 @@ def summarize(commit):
     sessions = set()
     flags = []
     counts = Counter()
+    decisions = {"confirmed": [], "uncertain": [], "retain": []}
+    peer_sessions = set()
     for group in groups:
         directory = folder / (group[0] + "_" + group[-1])
         review = read(directory / "review.json")
@@ -41,6 +43,16 @@ def summarize(commit):
         assert thread == obs["reviewer_session"] and thread and thread not in sessions
         sessions.add(thread)
         assert [r["id"] for r in review["rows"]] == [r["id"] for r in obs["rows"]] == group
+        flagged = [r["id"] for r in review["rows"] if r["verdict"] == "revise"]
+        if adjudicated and flagged:
+            peer = read(directory / "adjudication.json")
+            assert peer["model"] == MODEL and peer["review_sha256"] == digest(directory / "review.json")
+            assert peer["session"] and peer["session"] not in peer_sessions
+            peer_sessions.add(peer["session"])
+            assert [row["id"] for row in peer["rows"]] == flagged
+            for row in peer["rows"]:
+                assert row["evidence"].strip()
+                decisions[row["decision"]].append(f'- {row["id"]}　{row["evidence"]}')
         for finding, seen in zip(review["rows"], obs["rows"]):
             sid = finding["id"]
             r = records[sid]
@@ -60,11 +72,22 @@ def summarize(commit):
         f"其中 {counts['pass']} 张通过，{len(flags)} 张被标记为待核。下列为模型初审意见。",
         "", *flags,
     ]
-    (folder / "复核结果.md").write_bytes(("\n".join(summary) + "\n").encode())
+    if adjudicated:
+        assert not (peer_sessions & sessions) and sum(map(len, decisions.values())) == len(flags)
+        summary = summary[:3] + [
+            f"初审通过 {counts['pass']} 张，标出 {len(flags)} 张。另开 {len(peer_sessions)} 个会话对照原图和原稿，逐项复核这些疑点。",
+            "以下按截图计数。同一张可有多处意见。“确认需要修订”包括两次审阅都认可的事实更正和命名改进。第三版标注保留提交时的原稿。",
+        ]
+        for key, heading in [("confirmed", "确认需要修订"), ("uncertain", "仍待确认"), ("retain", "保留原稿")]:
+            summary.extend(["", f"## {heading}（{len(decisions[key])} 张）", "", *decisions[key]])
+        print({key: len(rows) for key, rows in decisions.items()})
+    (folder / "复核结果.md").write_bytes(("\n".join(summary).rstrip() + "\n").encode())
     print(counts)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("commit")
-    summarize(parser.parse_args().commit)
+    parser.add_argument("--adjudicated", action="store_true")
+    args = parser.parse_args()
+    summarize(args.commit, args.adjudicated)
