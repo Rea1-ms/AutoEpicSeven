@@ -498,6 +498,15 @@
       "reason": "免费商品领奖状态确认与局部超时",
       "cases": [
         {
+          "id": "tests.store.test_purchase.PurchaseReplayTests.test_disconnect_only_replays_store_before_any_claim_or_payment",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "断线前未付款可重入，已付款或已领取则等下次刷新。"
+        },
+        {
           "id": "tests.store.test_purchase.PurchaseReplayTests.test_submitted_purchase_cannot_retry_after_dialog_disappears",
           "category": "流程回放",
           "requires_device": false,
@@ -20290,6 +20299,15 @@
           "fixtures": [],
           "status": "已纳入",
           "reason": "企鹅购买截图与模拟回放；操作不推进画面，来源服务器待确认"
+        },
+        {
+          "id": "tests.sanctuary.test_buy_penguins.PenguinReplayTests.test_title_after_payment_interrupts_the_unconfirmed_purchase",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "购买企鹅已确认付款时退回标题，立即退出且不重复付款或增加完成批次。"
         },
         {
           "id": "tests.sanctuary.test_buy_penguins.PenguinReplayTests.test_full_batch_closes_overlays_and_counts_exact_debit_once",

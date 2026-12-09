@@ -18,7 +18,7 @@ from module.base.button import ButtonWrapper, ClickButton
 from module.base.timer import Timer
 from module.base.utils import save_image
 from module.config import server
-from module.exception import RequestHumanTakeover
+from module.exception import RequestHumanTakeover, SessionInterrupted
 from module.logger import logger
 from tasks.base.assets.assets_base_popup import (
     NETWORK_ERROR_ABNORMAL,
@@ -680,23 +680,16 @@ class CurrentStore(FriendshipGiftMixin, UI):
                     if self.handle_touch_to_close(interval=2):
                         reward_closed = True
                     continue
-                if reward_seen:
-                    if (
-                        reward_closed
-                        and self._is_on_any_store_page()
-                        and self._detect_purchase_popup_layout() == 'unknown'
-                    ):
-                        logger.info(f'{item.name}: reward closed, returned to store')
-                        return PurchaseResult(
-                            success=True,
-                            quantity=purchase_quantity,
-                            counter=purchase_counter,
-                            quantity_source=quantity_source,
-                        )
-                    continue
-                # Handle unrelated popups while the reward is in flight, but
-                # stay out of the ordinary purchase path. In particular, do
-                # not reinterpret a stale confirmation as a valid claim step.
+                if (reward_closed and self._is_on_any_store_page()
+                        and self._detect_purchase_popup_layout() == 'unknown'):
+                    logger.info(f'{item.name}: reward closed, returned to store')
+                    return PurchaseResult(
+                        success=True,
+                        quantity=purchase_quantity,
+                        counter=purchase_counter,
+                        quantity_source=quantity_source,
+                    )
+                # A return to the title can happen even after the reward closed.
                 if self.ui_additional():
                     timeout.reset()
                 continue
@@ -753,6 +746,7 @@ class CurrentStore(FriendshipGiftMixin, UI):
                 if self._click_purchase_target(item):
                     clicked_target = True
                     if item.requires_reward_popup:
+                        self._purchase_submitted = True
                         reward_timeout.start()
                     layout = 'unknown'
                     pending_target_resolution = needs_target_resolution
@@ -886,6 +880,7 @@ class CurrentStore(FriendshipGiftMixin, UI):
                 if not clicked_confirm:
                     reward_timeout.start()
                 clicked_confirm = True
+                self._purchase_submitted = True
                 progress = True
 
             if progress:
@@ -1204,6 +1199,19 @@ class CurrentStore(FriendshipGiftMixin, UI):
         return True
 
     def run(self):
+        self._purchase_submitted = False
+        try:
+            return self._run_store()
+        except SessionInterrupted as error:
+            error.retry_task = not self._purchase_submitted
+            if self._purchase_submitted:
+                # Starting over could repeat an earlier purchase even if the
+                # interruption itself happened while navigating to the next tab.
+                logger.warning('Store: purchase submitted before disconnect; wait for the next store reset')
+                self.config.task_delay(server_update=True)
+            raise
+
+    def _run_store(self):
         logger.hr('Store', level=1)
         if not self.device.app_is_running():
             from tasks.login.login import Login

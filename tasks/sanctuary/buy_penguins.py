@@ -123,6 +123,12 @@ class BuyPenguins(UI):
             else:
                 self.device.screenshot()
 
+            if self.handle_ui_recovery():
+                stable_values = None
+                stable_count = 0
+                debit_count = 0
+                continue
+
             # Only a usable forest frame proves every overlay was dismissed.
             if (completed >= batches or stop_reason) and self._forest_is_ready():
                 self.stop_reason = stop_reason
@@ -214,8 +220,6 @@ class BuyPenguins(UI):
                 continue
             if self._forest_is_ready() and baseline is None:
                 self.appear_then_click(ALTAR_OF_GROWTH, interval=2)
-                continue
-            if self.handle_network_error():
                 continue
 
     def run(self):

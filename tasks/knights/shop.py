@@ -11,9 +11,13 @@ from module.base.timer import Timer
 from module.base.utils import color_similar, crop, get_color
 from module.config import server
 from module.config.utils import server_time_offset
-from module.exception import RequestHumanTakeover
+from module.exception import (
+    GameNotRunningError, GamePageUnknownError, GameStuckError, GameTooManyClickError,
+    RequestHumanTakeover, SessionInterrupted, SessionRecoveryFailed,
+)
 from module.logger import logger
 from module.ocr.ocr import Ocr
+from module.session import recover_session, session_recovery_scope
 from tasks.base.assets.assets_base_popup import NETWORK_ERROR_ABNORMAL, NETWORK_ERROR_DISCONNECT
 from tasks.base.ui import UI
 from tasks.knights.assets.assets_knights_shop_actions import (
@@ -376,15 +380,34 @@ class KnightsShopMixin:
         return self.appear(NETWORK_ERROR_DISCONNECT) or self.appear(NETWORK_ERROR_ABNORMAL)
 
     def _recover_shop(self):
-        """Return after the shared network handler has completed login/retry.
+        """Return from a successful login to verify the pending purchase.
 
         Pages:
-            in: a network retry or login result handled by the shared handler.
+            in: main page after login.
             out: page_knights_shop; the pending payment still needs stock proof.
         """
         from tasks.base.page import page_knights_shop
 
         self.ui_goto(page_knights_shop, skip_first_screenshot=False)
+
+    def _restore_shop_session(self, network, attempt):
+        """Reopen the shop while its local payment and stock evidence is available."""
+        try:
+            if network:
+                self.handle_network_error()
+            else:
+                self._handle_login_handoff()
+        except SessionInterrupted:
+            try:
+                recover_session(self.config, self.device)
+                self._recover_shop()
+            except (SessionInterrupted, SessionRecoveryFailed, GameNotRunningError,
+                    GamePageUnknownError, GameStuckError, GameTooManyClickError):
+                if attempt is not None and attempt.confirmed:
+                    self._fail(f'could not verify payment for {attempt.item.option} after disconnect')
+                raise
+            return True
+        return False
 
     def _title_strip(self):
         image = self.device.image
@@ -406,6 +429,7 @@ class KnightsShopMixin:
         # preserves its error screenshot, and must not advance the daily run.
         raise RequestHumanTakeover(message)
 
+    @session_recovery_scope()
     def _execute_shop(self, purchases, skip_first_screenshot=True):
         """Buy the outstanding period targets, stopping on ambiguous payment.
 
@@ -723,25 +747,24 @@ class KnightsShopMixin:
                     attempt.evidence = None
 
             # Generic handlers must never consume a purchase confirmation.
-            if network:
+            outside_shop = not on_shop and not popup and not final_popup
+            if outside_shop and self._restore_shop_session(network, attempt):
+                # Login/navigation re-enters at the head. Restart observation
+                # there with the original stock and both submitted-click flags.
                 previous = None
-                if attempt is not None:
-                    attempt.evidence = None
-                if self.handle_network_error():
-                    self._recover_shop()
-                    quantity_interval.clear()
-                    quantity_settle.clear()
-                    # Login/navigation re-enters at the head like a normal
-                    # entry. Keep the payment latches, but start forwards.
-                    backwards = False
-                    may_have_reordered = False
-                    stationary_probes = 0
-                    swipes = 0
-                    scroll_origin = None
-                    scroll_interval.reset()
-                    deadline.reset()
+                quantity_interval.clear()
+                quantity_settle.clear()
+                backwards = False
+                may_have_reordered = False
+                stationary_probes = 0
+                swipes = 0
+                scroll_origin = None
+                scroll_interval.reset()
+                deadline.reset()
                 continue
-            if not on_shop and not popup and not final_popup and self.handle_touch_to_close(interval=2):
+            if network:
+                continue
+            if outside_shop and self.handle_touch_to_close(interval=2):
                 previous = None
                 continue
 

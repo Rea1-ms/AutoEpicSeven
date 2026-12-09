@@ -2,8 +2,11 @@
 
 import unittest
 from contextlib import ExitStack
+from unittest.mock import Mock
 
+from module.base.timer import Timer
 from module.config import server
+from module.exception import SessionInterrupted
 from tests.support.interaction import scene
 from tests.support.offline import ControlledClock, record_frame
 from tests.support.store_purchase import (
@@ -101,6 +104,37 @@ class PurchaseReplayTests(unittest.TestCase):
         result = r.task._purchase_item(ItemPurchasePlan('ordinary', DAILY_FREE_ITEM))
         self.assertFalse(result.success)
         self.assertEqual(r.clicks('BUY_CONFIRM_SINGLE'), [2], r.actions)
+
+    def test_disconnect_only_replays_store_before_any_claim_or_payment(self):
+        paid = ItemPurchasePlan('ordinary', DAILY_FREE_ITEM)
+        available = shelf(available=True)
+        disconnect = scene('NETWORK_ERROR_DISCONNECT')
+        confirm = scene('BUY_CONFIRM_SINGLE')
+        for item, observations, selections, payments, retry in (
+            (paid, [disconnect], [], [], True),
+            (paid, [available, disconnect], [2], [], True),
+            (paid, [available, confirm, disconnect], [2], [3], False),
+            (paid, [available, confirm, shelf(), disconnect], [2], [3], False),
+            (free_plan(), [available, scene('TOUCH_TO_CLOSE'), scene(page='title')], [2], [], False),
+        ):
+            with self.subTest(item=item.name, observations=observations):
+                r = self.replay([available, available] + observations)
+                r.task._purchase_switch_cooldown = Timer(1, count=0)
+                r.task.purchase_stats = {}
+                r.task.ui_goto = Mock()
+                r.task._build_free_store_items = Mock(return_value=[item])
+                r.task._is_login_startup_state = lambda replay=r: replay.frame['page'] == 'title'
+                r.task.ui_additional = r.task.handle_ui_recovery
+                with self.assertRaises(SessionInterrupted) as caught:
+                    r.task.run()
+                self.assertIs(caught.exception.retry_task, retry)
+                if retry:
+                    r.task.config.task_delay.assert_not_called()
+                else:
+                    r.task.config.task_delay.assert_called_once_with(server_update=True)
+                self.assertEqual(r.clicks('DAILY_FREE_ITEM'), selections, r.actions)
+                self.assertEqual(r.clicks('BUY_CONFIRM_SINGLE'), payments, r.actions)
+                self.assertEqual(r.index, len(r.frames) - 1)
 
     def test_single_requested_unit_checks_multi_dialog_quantity(self):
         r = self.replay([shelf(available=True)] * 2

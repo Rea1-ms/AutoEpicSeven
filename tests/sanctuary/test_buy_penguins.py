@@ -9,7 +9,7 @@ from unittest.mock import Mock, patch
 import yaml
 
 from module.config import server
-from module.exception import GameStuckError, ScriptError
+from module.exception import GameStuckError, ScriptError, SessionInterrupted
 
 server.set_lang('global_cn')
 
@@ -318,6 +318,14 @@ class PenguinReplayTests(unittest.TestCase):
         self.assertEqual(result, 1)
         self.assertIn('network_retry', actions)
         self.assertEqual(task.device.actions[-1], (6, 'PENGUIN_SHOP_CLOSE'))
+
+    def test_title_after_payment_interrupts_the_unconfirmed_purchase(self):
+        with ControlledClock() as clock:
+            task = PenguinReplay([Frame(), Frame(), Frame('purchase'), Frame('login')], clock)
+            with self.assertRaises(SessionInterrupted):
+                task.buy_batches(1)
+            self.assertEqual(task.completed_batches, 0)
+            self.assertEqual(task.device.actions, [(1, 'PENGUIN_BUY'), (2, 'PENGUIN_CONFIRM')])
 
     def test_bad_ocr_wrong_debit_and_permanent_dialog_fail_without_counting(self):
         scenarios = [

@@ -234,6 +234,7 @@ class FriendshipGiftMixin(ResourceBarMixin):
                     stop_result = PurchaseResult(True, bought, quantity_source='remaining_counter')
                 elif self.appear_then_click(FRIENDSHIP_GIFT_CONFIRM, interval=2):
                     pending = popup
+                    self._purchase_submitted = True
                     timeout.reset()
                 continue
 

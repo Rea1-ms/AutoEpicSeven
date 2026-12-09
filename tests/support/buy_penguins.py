@@ -95,3 +95,6 @@ class PenguinReplay(BuyPenguins):
             self.device.actions.append(record_action((self.device.index, 'network_retry')))
             return True
         return False
+
+    def _is_login_startup_state(self):
+        return self.device.image.page == 'login'

@@ -19,7 +19,7 @@ from tests.support.offline import ControlledClock, fixture_image, record_action,
 server.set_lang('global_cn')
 
 from module.base.button import ClickButton  # noqa: E402
-from module.exception import RequestHumanTakeover  # noqa: E402
+from module.exception import RequestHumanTakeover, SessionInterrupted, SessionRecoveryFailed  # noqa: E402
 from tasks.knights.shop import (  # noqa: E402
     ITEMS, KnightsShop, PurchaseAttempt, ShopCard, BUY_CONFIRM_MULTI, BALANCE_ICONS,
     BUY_CONFIRM_SINGLE, enabled_purchases, parse_amount, parse_stock, shop_period,
@@ -679,6 +679,7 @@ def replay_task(frames, clock):
     task._title_strip = lambda: np.full((2, 2, 3), device.frame['view'] * 50, dtype=np.int16)
     task._balance = lambda item: device.frame['balance']
     task._network_visible = lambda: device.frame['kind'] == 'network'
+    task._is_login_startup_state = lambda: device.frame['kind'] == 'title'
     task._recover_shop = lambda: record_action('recover_shop')
     def cards(item):
         frame = device.frame
@@ -748,10 +749,10 @@ class ShopReplayTests(unittest.TestCase):
         unrendered['content_ready'] = False
         frames = ([shop_frame()] * 2 + [popup_frame()] * 4 + [dict(kind='network')]
                   + [unrendered] * 5 + [shop_frame(9)] * 4)
-        with ControlledClock() as clock:
+        with ControlledClock() as clock, patch('tasks.knights.shop.recover_session'):
             task = replay_task(frames, clock)
             task._shop_content_ready = lambda: task.device.frame.get('content_ready', True)
-            task.handle_network_error = Mock(return_value=True)
+            task.handle_network_error = Mock(side_effect=SessionInterrupted('server connection lost'))
             task._recover_shop = Mock()
             self.assertTrue(task._execute_shop([(BLOOM, 1)]))
             self.assertEqual([a[1] for a in task.device.actions], ['PRICE', 'BUY_CONFIRM_MULTI'])
@@ -904,7 +905,7 @@ class ShopReplayTests(unittest.TestCase):
             task.handle_network_error = Mock(return_value=True)
             task._recover_shop = Mock()
             self.assertTrue(task._execute_shop([(BLOOM, 4)]))
-            task._recover_shop.assert_called_once()
+            task._recover_shop.assert_not_called()
             self.assertEqual([a[1] for a in task.device.actions], ['PRICE', 'multi_click', 'BUY_CONFIRM_MULTI'])
             self.assertGreater(task.device.actions[-1][0], 5)
 
@@ -1183,16 +1184,20 @@ class ShopReplayTests(unittest.TestCase):
         self.assertEqual([a[1] for a in actions], ['PRICE'])
 
     def test_network_recovery_retains_both_confirmation_latches(self):
-        frames = ([shop_frame(5, price=250)] * 2 + [popup_frame(5, 5)] * 4 + [final_frame()] * 5
-                  + [dict(kind='network')] + [final_frame()] * 4 + [shop_frame(0, active=False)] * 4)
-        with ControlledClock() as clock:
-            task = replay_task(frames, clock)
-            task.handle_network_error = Mock(return_value=True)
-            task._recover_shop = Mock()
-            self.assertTrue(task._execute_shop([(MOLAGORA_ITEM, 5)]))
-            task._recover_shop.assert_called_once_with()
-            self.assertEqual([a[1] for a in task.device.actions],
-                             ['PRICE', 'BUY_CONFIRM_MULTI', 'SHOP_PURCHASE_FINAL_CONFIRM'])
+        for interruption in ('network', 'title'):
+            frames = ([shop_frame(5, price=250)] * 2 + [popup_frame(5, 5)] * 4 + [final_frame()] * 5
+                      + [{'kind': interruption}] + [final_frame()] * 4 + [shop_frame(0, active=False)] * 4)
+            with self.subTest(interruption=interruption), ControlledClock() as clock, \
+                    patch('tasks.knights.shop.recover_session') as recover:
+                task = replay_task(frames, clock)
+                task.handle_network_error = Mock(side_effect=SessionInterrupted('server connection lost'))
+                task._recover_shop = Mock()
+                self.assertTrue(task._execute_shop([(MOLAGORA_ITEM, 5)]))
+                recover.assert_called_once_with(task.config, task.device)
+                task._recover_shop.assert_called_once_with()
+                self.assertEqual([a[1] for a in task.device.actions],
+                                 ['PRICE', 'BUY_CONFIRM_MULTI', 'SHOP_PURCHASE_FINAL_CONFIRM'])
+                self.assertEqual(task.config.KnightsShopRuntime_Purchases[MOLAGORA_ITEM.option]['purchased'], 5)
 
     def test_max_is_confirmed_by_fresh_quantity_before_payment(self):
         frames = [shop_frame()] * 2 + [popup_frame()] * 3 + [popup_frame(10)] * 3 + [shop_frame(0, active=False)] * 4
@@ -1210,6 +1215,15 @@ class ShopReplayTests(unittest.TestCase):
         frames = [shop_frame()] * 2 + [popup_frame()] * 110
         actions = self.run_frames(frames, failure=True)
         self.assertEqual([a[1] for a in actions], ['PRICE', 'BUY_CONFIRM_MULTI'])
+
+        frames = [shop_frame()] * 2 + [popup_frame()] * 4 + [{'kind': 'title'}]
+        with ControlledClock() as clock, patch('tasks.knights.shop.recover_session',
+                                               side_effect=SessionRecoveryFailed('login failed')):
+            task = replay_task(frames, clock)
+            with self.assertRaisesRegex(RequestHumanTakeover, 'could not verify payment'):
+                task._execute_shop([(BLOOM, 1)])
+            self.assertEqual([a[1] for a in task.device.actions], ['PRICE', 'BUY_CONFIRM_MULTI'])
+            self.assertEqual(getattr(task.config, 'KnightsShopRuntime_Purchases', {}), {})
 
     def test_unchanged_shop_after_payment_is_not_success(self):
         frames = [shop_frame()] * 2 + [popup_frame()] * 4 + [shop_frame()] * 110
@@ -1279,11 +1293,11 @@ class ShopReplayTests(unittest.TestCase):
 
     def test_network_overlay_blocks_payment_even_while_handler_is_on_cooldown(self):
         frames = [shop_frame()] * 2 + [popup_frame()] * 4 + [dict(kind='network')] * 3 + [shop_frame(9)] * 4
-        with ControlledClock() as clock:
+        with ControlledClock() as clock, patch('tasks.knights.shop.recover_session'):
             task = replay_task(frames, clock)
             # A retry on cooldown returns False although the overlay still
             # blocks the page. Then login completes and the shop is revisited.
-            task.handle_network_error = Mock(side_effect=[False, False, True])
+            task.handle_network_error = Mock(side_effect=[False, False, SessionInterrupted('server connection lost')])
             task._recover_shop = Mock()
             self.assertTrue(task._execute_shop([(BLOOM, 1)]))
             task._recover_shop.assert_called_once_with()
@@ -1298,9 +1312,9 @@ class ShopReplayTests(unittest.TestCase):
         frames = ([shop_frame()] * 2 + [popup_frame()] * 4 + [dict(kind='network')]
                   + [shop_frame(view=2, present=False)] * 4
                   + [shop_frame(9, view=3, left=False)] * 4)
-        with ControlledClock() as clock:
+        with ControlledClock() as clock, patch('tasks.knights.shop.recover_session'):
             task = replay_task(frames, clock)
-            task.handle_network_error = Mock(return_value=True)
+            task.handle_network_error = Mock(side_effect=SessionInterrupted('server connection lost'))
             task._recover_shop = Mock()
             self.assertTrue(task._execute_shop([(BLOOM, 1)]))
             self.assertEqual([a[1] for a in task.device.actions], ['PRICE', 'BUY_CONFIRM_MULTI', 'swipe'])
