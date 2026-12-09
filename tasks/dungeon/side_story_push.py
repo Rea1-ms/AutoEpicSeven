@@ -116,6 +116,8 @@ class SideStoryPushMixin:
             else:
                 self.device.screenshot()
 
+            if self._handle_dungeon_network_error(interval=self.ACTION_INTERVAL):
+                continue
             self._raise_if_package_full()
             if self.appear(COMBAT_RESULT_FAILED):
                 raise RequestHumanTakeover('Story: battle failed; adjust the team before continuing')
@@ -262,7 +264,5 @@ class SideStoryPushMixin:
                 continue
             if self.is_in_main(interval=0) or self._map_ready() or self._is_episode_selector():
                 return 'wrong_start_page'
-            if self._handle_dungeon_network_error(interval=self.ACTION_INTERVAL):
-                continue
             if not entered and timeout.reached():
                 return 'navigation_timeout'

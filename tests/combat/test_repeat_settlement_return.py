@@ -134,6 +134,13 @@ class SettlementReturnTests(unittest.TestCase):
         ])
         self.assertEqual(result, "running")
 
+        watch, result = run_watch([
+            frame(0, OVER), frame(.1, CLOSE), frame(.3, network=True),
+            frame(.4), frame(.7), frame(.9),
+        ])
+        self.assertEqual(result, "finished")
+        self.assertEqual(watch.actions, [(0, OVER), (.1, CLOSE)])
+
     def test_existing_stale_session_can_be_reported_lost_from_shop(self):
         watch, result = run_watch([frame(0), frame(.5), frame(1.1)])
         self.assertEqual(result, "lost")

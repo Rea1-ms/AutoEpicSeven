@@ -23,7 +23,7 @@ if __name__ == "__main__":
 from module.base.button import ClickButton
 from module.base.timer import Timer
 from module.config import server
-from module.exception import RequestHumanTakeover
+from module.exception import RequestHumanTakeover, SessionInterrupted
 from module.execution_progress import report_task_progress
 from module.logger import logger
 from tasks.automaton_tower.assets.assets_automaton_tower import (
@@ -155,6 +155,9 @@ class AutomatonTower(AutomatonTowerEntry):
         select_attempts = 0
         purchase_requested = False
         while not deadline.reached():
+            if self.handle_ui_recovery():
+                self.device.screenshot()
+                continue
             if self._is_stamina_dialog():
                 if not purchase_requested and self.match_template_color(STAMINA_CANCEL, threshold=30):
                     selection = refill_selection(self.device.image)
@@ -571,7 +574,7 @@ class AutomatonTower(AutomatonTowerEntry):
             elif state == "conquer" and not notice_seen and conquer_retry.reached_and_reset():
                 self.device.click(TOWER_CONQUER)
             self.device.screenshot()
-            state = self._settlement_state()
+            state = None if self.handle_ui_recovery() else self._settlement_state()
 
     def _next_floor(self) -> str:
         """Advance from a clear result and report the positively observed outcome.
@@ -647,6 +650,9 @@ class AutomatonTower(AutomatonTowerEntry):
         deadline = Timer(self.STAMINA_CANCEL_TIMEOUT_SECONDS).start()
         cancel_retry = Timer(3)
         while not deadline.reached():
+            if self.handle_ui_recovery():
+                self.device.screenshot()
+                continue
             if self._is_stamina_dialog():
                 if cancel_retry.reached() and self.match_template_color(STAMINA_CANCEL, threshold=30):
                     self.device.click(STAMINA_CANCEL)
@@ -711,7 +717,7 @@ class AutomatonTower(AutomatonTowerEntry):
             self.device.screenshot()
         self.current_floor = None
         success = False
-        human_takeover = False
+        skip_return = False
         stamina_stop = False
         try:
             entered = self._enter_tower()
@@ -735,13 +741,13 @@ class AutomatonTower(AutomatonTowerEntry):
                         break
             elif self._is_stamina_dialog():
                 stamina_stop = True
-        except RequestHumanTakeover:
-            # Preserve the failing offer for manual inspection. Navigating BACK
-            # here would hide the very card that needs a screenshot or a rule.
-            human_takeover = True
+        except (RequestHumanTakeover, SessionInterrupted):
+            # Leave the offer visible for manual inspection, or leave the
+            # disconnected screen to the login flow without pressing BACK.
+            skip_return = True
             raise
         finally:
-            if not human_takeover:
+            if not skip_return:
                 if stamina_stop:
                     self._cancel_stamina_dialog()
                 elif not self.is_in_main(interval=0) and not self._return_to_main():

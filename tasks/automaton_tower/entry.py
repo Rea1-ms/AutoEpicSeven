@@ -133,6 +133,8 @@ class AutomatonTowerEntry(UI):
                 skip_first_screenshot = False
             else:
                 self.device.screenshot()
+                if self.handle_ui_recovery():
+                    continue
                 if self.ui_page_appear(page_combat_season) or self.ui_page_appear(page_main):
                     logger.info("Automaton Tower: left tower, resume shared navigation")
                     return True

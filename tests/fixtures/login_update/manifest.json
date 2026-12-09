@@ -622,6 +622,7 @@
       "scene": "login_start_default_world_tree",
       "capture_type": "emulator_screenshot",
       "used_by": [
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_tower_waits_interrupt_immediately_on_title",
         "tests.core.test_login_update.LoginStartTests.test_both_backgrounds_are_ready_without_clicking",
         "tests.core.test_login_update.LoginStartTests.test_hidden_and_dimmed_text_does_not_fall_back_to_transparent_icon",
         "tests.core.test_login_update.LoginStartTests.test_full_start_phrase_and_normalized_model_language_are_required",

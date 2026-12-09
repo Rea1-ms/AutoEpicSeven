@@ -10956,7 +10956,7 @@
           "has_automatic_assertion": true,
           "fixtures": [],
           "status": "已纳入",
-          "reason": "复用第四部导航：切章与切部数、滚动区域、网络重试和禁止确认购买"
+          "reason": "主线和支线推图遇到断网弹窗时按间隔重试，返回原页可继续，退回标题则退出。"
         },
         {
           "id": "tests.combat.test_episode.EpisodePushTests.test_captured_supporter_recognition_rejects_unrelated_pages",
@@ -12735,7 +12735,7 @@
           "has_automatic_assertion": true,
           "fixtures": [],
           "status": "已纳入",
-          "reason": "历史模拟回放或资产输入；不宣称实机动作链路",
+          "reason": "退出结算时网络弹窗持续可见就保留战斗，恢复后确认离开结算页才结束。",
           "input_kind": "mock_or_rule",
           "original_source": "test/test_repeat_settlement_return.py"
         },
@@ -28858,6 +28858,31 @@
       "status": "正式",
       "reason": "月塔两服截图、入场弹窗、独立工具调度与战斗回归；国服新增用例待执行",
       "cases": [
+        {
+          "id": "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_interrupted_floor_skips_return_navigation",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "2026-11-15_14-43-11-056885"
+          ],
+          "status": "已纳入",
+          "reason": "月塔楼层断线后退出，本次不操作旧页面返回按钮。"
+        },
+        {
+          "id": "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_tower_waits_interrupt_immediately_on_title",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "2026-11-15_14-43-11-056885",
+            "Scrcpy-20261119-002339-641",
+            "Scrcpy-20261118-214446-585",
+            "login-start-default-20261105"
+          ],
+          "status": "已纳入",
+          "reason": "用真实月塔与登录标题截图验证楼层等待在退回标题的首帧退出。"
+        },
         {
           "id": "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_real_screenshots_cover_activity_states",
           "category": "截图识别",

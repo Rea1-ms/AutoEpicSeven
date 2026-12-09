@@ -259,6 +259,9 @@ class Episode(SideStoryPushMixin, StorySkipMixin, EpisodeNavigateMixin, CombatEn
             else:
                 self.device.screenshot()
 
+            if self._handle_dungeon_network_error(interval=self.ACTION_INTERVAL):
+                timeout.reset()
+                continue
             self._raise_if_package_full()
             if self.appear(COMBAT_RESULT_FAILED):
                 raise RequestHumanTakeover('Episode: battle failed; adjust the team before continuing')
@@ -531,9 +534,6 @@ class Episode(SideStoryPushMixin, StorySkipMixin, EpisodeNavigateMixin, CombatEn
                 # The public page route returns to a map which this loop owns.
                 self.ui_goto(page_episode, skip_first_screenshot=True)
                 skip_first_screenshot = True
-                timeout.reset()
-                continue
-            if self._handle_dungeon_network_error(interval=self.ACTION_INTERVAL):
                 timeout.reset()
                 continue
             if not entered and timeout.reached():

@@ -1,6 +1,7 @@
 """Episode observations with real pixels or explicitly synthetic states."""
 
 from tasks.dungeon.episode_push import Episode
+from tasks.login.assets.assets_login import LOGIN_CONFIRM
 from tests.support.interaction import InteractionReplay
 from tests.support.offline import ROOT, fixture_image
 
@@ -29,10 +30,16 @@ class EpisodeReplay(InteractionReplay):
         self.task._side_story_cost = self.story_cost
         self.task._auto_combat_luminance = self.auto_combat_luminance
         self.task.is_in_main = lambda **kw: self.frame.get('main', False)
+        self.task.is_in_login_confirm = self.login_confirm
         self.task.match_template_color = self.color
         self.task.match_color = self.fixed_color
         self.task.match_template_luma = self.luma
         self.task.ui_goto = self.route
+
+    def login_confirm(self, **kwargs):
+        if self.frame.get('fixture'):
+            return Episode.is_in_login_confirm(self.task, **kwargs)
+        return self.appear(LOGIN_CONFIRM, **kwargs)
 
     def screenshot(self):
         super().screenshot()

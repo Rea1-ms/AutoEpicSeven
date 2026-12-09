@@ -9,7 +9,7 @@ from unittest.mock import patch
 import yaml
 
 from module.config import server
-from module.exception import RequestHumanTakeover
+from module.exception import RequestHumanTakeover, SessionInterrupted
 
 server.set_lang("global_cn")
 
@@ -92,6 +92,49 @@ class AutomatonTowerCaptureTests(unittest.TestCase):
                 task.config.task_delay.assert_not_called()
                 self.assertEqual(replay.index, len(frames) - 1)
                 self.assertEqual(replay.actions, [])
+
+    def test_interrupted_floor_skips_return_navigation(self):
+        with ControlledClock() as clock:
+            replay = TowerReplay([capture(TOWER)], clock)
+            task = replay.task
+            task.config.config_name = "offline"
+            with (
+                patch("tasks.automaton_tower.automaton_tower.ProfileStore") as store,
+                patch.object(task, "_enter_floor", side_effect=SessionInterrupted("disconnected")),
+                patch.object(task, "_return_to_main") as leave,
+            ):
+                store.return_value.active.return_value = None
+                store.return_value.debug_enabled.return_value = False
+                with self.assertRaises(SessionInterrupted):
+                    task.run()
+            leave.assert_not_called()
+            self.assertEqual(replay.actions, [])
+
+    def test_tower_waits_interrupt_immediately_on_title(self):
+        from tasks.automaton_tower.profile_store import StaminaSettings
+        from tasks.automaton_tower.stamina import REFILL_BUY, FloorStamina
+
+        title = "login-start-default-20261105"
+        login_manifest = ROOT / "tests/fixtures/login_update/manifest.json"
+        for start, method, arguments in (
+            (TOWER, "leave_tower", ()),
+            (LAST_FLOOR_CLEAR, "_finish_tower", ("conquer",)),
+            ("Scrcpy-20261118-214446-585", "_cancel_stamina_dialog", ()),
+            ("Scrcpy-20261118-214446-585", "_refill_stamina", (FloorStamina(25, 6),)),
+        ):
+            with self.subTest(wait=method), ControlledClock() as clock:
+                # Splice a verified title frame after an established tower
+                # screen. The network overlay itself may already be gone.
+                replay = TowerReplay([capture(start), capture(title)], clock)
+                replay.images[title] = fixture_image(login_manifest, title)
+                replay.task.stamina_settings = StaminaSettings(True, 115)
+                del replay.task.handle_ui_recovery
+                with self.assertRaisesRegex(SessionInterrupted, "login startup state"):
+                    getattr(replay.task, method)(*arguments)
+                self.assertEqual(replay.index, 1)
+                self.assertTrue(all(frame == 0 for frame, _ in replay.actions))
+                if method == "_refill_stamina":
+                    self.assertEqual(replay.actions, [(0, REFILL_BUY.name)])
 
     def test_resume_screenshots_identify_pending_device(self):
         from tasks.base.assets.assets_base_main_page import WHITE_STAR

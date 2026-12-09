@@ -11,6 +11,7 @@
       "source_sha256": "091822ed7b0c5d2f4a28560df2f5f0b22a33bf3a6df92e13eb640f3b9909f52e",
       "privacy_redaction": [],
       "used_by": [
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_tower_waits_interrupt_immediately_on_title",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_final_floor_settlement_confirms_conquest",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_run_resumes_or_preserves_final_settlement"
       ]
@@ -71,6 +72,7 @@
       "source_sha256": "84cfd3f370283facede54f286d62df7aca93fac168cdb7b8f46100c05f6efc09",
       "privacy_redaction": [],
       "used_by": [
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_tower_waits_interrupt_immediately_on_title",
         "tests.automaton_tower.test_stamina.TowerStaminaTests.test_reselects_leaf_then_buys_once_and_restarts_on_verified_balance",
         "tests.automaton_tower.test_stamina.TowerStaminaTests.test_opt_out_and_leaf_reserve_stop_without_spending",
         "tests.automaton_tower.test_stamina.TowerStaminaTests.test_unreadable_balance_or_ambiguous_glow_never_authorizes_purchase",
@@ -385,6 +387,8 @@
       "source_sha256": "7576af745f1eb87278d37807ece29b6ffeb86090de0bc0bfe531be6c73db26a5",
       "privacy_redaction": [],
       "used_by": [
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_tower_waits_interrupt_immediately_on_title",
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_interrupted_floor_skips_return_navigation",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_run_captures_missing_first_frame_and_reuses_existing_frame",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_resume_screenshots_identify_pending_device",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_resume_from_combat_selects_device_before_starting_floor",
