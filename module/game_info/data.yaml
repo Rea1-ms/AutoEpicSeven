@@ -17,6 +17,104 @@ defaults:
 cn_delay_days: {}
 
 events:
+  - id: year_end_buffs_cn_2026_12_24
+    kind: year_end_buffs_cn
+    name: 年末全增益（国服）
+    source: '国服官方停机更新公告 https://www.taptap.cn/moment/879779924695582320；第三次强化效果为2026年12月24日03:00至12月29日02:59（北京时间），按不含结束时刻记录。'
+    cn_start: '2026-12-24T03:00:00+08:00'
+    cn_end: '2026-12-29T03:00:00+08:00'
+
+  - id: year_end_buffs_cn_2026_12_18
+    kind: year_end_buffs_cn
+    name: 年末全增益（国服）
+    source: '国服官方停机更新公告 https://www.taptap.cn/moment/879779924695582320；第二次强化效果为2026年12月18日03:00至12月22日02:59（北京时间），按不含结束时刻记录。'
+    cn_start: '2026-12-18T03:00:00+08:00'
+    cn_end: '2026-12-22T03:00:00+08:00'
+
+  - id: year_end_buffs_2026_12_24_global
+    kind: year_end_buffs_global
+    name: 年末全增益（全球服）
+    source: '国际服官方活动公告 https://page.onstove.com/epicseven/global/view/14670033；全球服第三次为12月24日10:00至12月29日09:59 UTC（北京时间18:00至12月29日17:59）。新星服不参加该组活动。'
+    oversea_start: '2026-12-24T18:00:00+08:00'
+    oversea_end: '2026-12-29T18:00:00+08:00'
+
+  - id: year_end_buffs_2026_12_24_europe
+    kind: year_end_buffs_europe
+    name: 年末全增益（欧洲服）
+    source: '国际服官方活动公告 https://page.onstove.com/epicseven/global/view/14670033；欧洲服第三次为12月24日03:00至12月29日02:59 UTC（北京时间11:00至12月29日10:59）。新星服不参加该组活动。'
+    oversea_start: '2026-12-24T11:00:00+08:00'
+    oversea_end: '2026-12-29T11:00:00+08:00'
+
+  - id: year_end_buffs_2026_12_24_kr_asia_jp
+    kind: year_end_buffs_kr_asia_jp
+    name: 年末全增益（韩服、亚洲服、日服）
+    source: '国际服官方活动公告 https://page.onstove.com/epicseven/global/view/14670033；韩服、亚洲服、日服第三次为12月23日18:00至12月28日17:59 UTC（北京时间12月24日02:00至12月29日01:59）。新星服不参加该组活动。'
+    oversea_start: '2026-12-24T02:00:00+08:00'
+    oversea_end: '2026-12-29T02:00:00+08:00'
+
+  - id: free_covenant_summon_2026_12_24_global
+    kind: free_covenant_summon_global
+    name: 圣诞免费誓约召唤（全球服、Foundry）
+    source: '国际服官方活动公告 https://page.onstove.com/epicseven/global/view/14670033；全球服与Foundry为12月24日10:00至12月31日09:59 UTC（北京时间12月24日18:00至2027年1月1日17:59），活动期间首次登录后连续7天每日11次免费召唤。'
+    oversea_start: '2026-12-24T18:00:00+08:00'
+    oversea_end: '2027-01-01T18:00:00+08:00'
+
+  - id: free_covenant_summon_2026_12_24_europe
+    kind: free_covenant_summon_europe
+    name: 圣诞免费誓约召唤（欧洲服）
+    source: '国际服官方活动公告 https://page.onstove.com/epicseven/global/view/14670033；欧洲服为12月24日03:00至12月31日02:59 UTC（北京时间12月24日11:00至12月31日10:59），活动期间首次登录后连续7天每日11次免费召唤。'
+    oversea_start: '2026-12-24T11:00:00+08:00'
+    oversea_end: '2026-12-31T11:00:00+08:00'
+
+  - id: free_covenant_summon_2026_12_24_kr_asia_jp
+    kind: free_covenant_summon_kr_asia_jp
+    name: 圣诞免费誓约召唤（韩服、亚洲服、日服）
+    source: '国际服官方活动公告 https://page.onstove.com/epicseven/global/view/14670033；韩服、亚洲服、日服为12月23日18:00至12月30日17:59 UTC（北京时间12月24日02:00至12月31日01:59），活动期间首次登录后连续7天每日11次免费召唤。'
+    oversea_start: '2026-12-24T02:00:00+08:00'
+    oversea_end: '2026-12-31T02:00:00+08:00'
+
+  - id: nil_winter_2026_12_17
+    kind: nil_winter
+    name: 与倪尔一起温暖过冬
+    source: '国际服官方活动公告 https://page.onstove.com/epicseven/global/view/14670033 与国服官方停机更新公告 https://www.taptap.cn/moment/879779924695582320；两服均为2026年12月17日11:00至12月31日10:59（北京时间），活动道具随活动结束清除。'
+    start: '2026-12-17T11:00:00+08:00'
+    end: '2026-12-31T11:00:00+08:00'
+
+  - id: nil_summon_2026_12_17
+    kind: nil_summon
+    name: 倪尔与无梦之眠召唤几率UP
+    source: '国际服官方版本公告 https://page.onstove.com/epicseven/global/view/14670002 与国服官方停机更新公告 https://www.taptap.cn/moment/879779924695582320；两服均为2026年12月17日11:00至2027年1月7日10:59（北京时间）。'
+    start: '2026-12-17T11:00:00+08:00'
+    end: '2027-01-07T11:00:00+08:00'
+
+  - id: nil_preview_2026_12_17
+    kind: nil_preview
+    name: 倪尔体验英雄与预览视频
+    source: '国际服官方版本公告 https://page.onstove.com/epicseven/global/view/14670002 与国服官方停机更新公告 https://www.taptap.cn/moment/879779924695582320；两服均为2026年12月17日11:00至2027年1月7日10:59（北京时间），每项预览活动奖励生命之叶1个。'
+    start: '2026-12-17T11:00:00+08:00'
+    end: '2027-01-07T11:00:00+08:00'
+
+  - id: year_end_buffs_2026_12_18_global
+    kind: year_end_buffs_global
+    name: 年末全增益（全球服）
+    source: '国际服官方活动公告 https://page.onstove.com/epicseven/global/view/14670033；全球服第二次为12月18日10:00至12月22日09:59 UTC（北京时间18:00至12月22日17:59）。新星服不参加该组活动。'
+    oversea_start: '2026-12-18T18:00:00+08:00'
+    oversea_end: '2026-12-22T18:00:00+08:00'
+
+  - id: year_end_buffs_2026_12_18_europe
+    kind: year_end_buffs_europe
+    name: 年末全增益（欧洲服）
+    source: '国际服官方活动公告 https://page.onstove.com/epicseven/global/view/14670033；欧洲服第二次为12月18日03:00至12月22日02:59 UTC（北京时间11:00至12月22日10:59）。新星服不参加该组活动。'
+    oversea_start: '2026-12-18T11:00:00+08:00'
+    oversea_end: '2026-12-22T11:00:00+08:00'
+
+  - id: year_end_buffs_2026_12_18_kr_asia_jp
+    kind: year_end_buffs_kr_asia_jp
+    name: 年末全增益（韩服、亚洲服、日服）
+    source: '国际服官方活动公告 https://page.onstove.com/epicseven/global/view/14670033；韩服、亚洲服、日服第二次为12月17日18:00至12月21日17:59 UTC（北京时间12月18日02:00至12月22日01:59）。新星服不参加该组活动。'
+    oversea_start: '2026-12-18T02:00:00+08:00'
+    oversea_end: '2026-12-22T02:00:00+08:00'
+
   - id: year_end_buffs_2026_12_04_kr_asia_jp
     kind: year_end_buffs_kr_asia_jp
     name: 年末全增益（韩服、亚洲服、日服）
