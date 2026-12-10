@@ -333,7 +333,8 @@ class CatalogTests(unittest.TestCase):
         for kind, family in (('arena_pass', 'CN'), ('shadow_commission', 'CN'),
                              ('shadow_commission', 'OVERSEA')):
             self.assertIsNone(info.current(kind, family, at))
-        future = render_timeline(info, datetime.fromisoformat('2027-01-01T00:00:00+08:00'))
+        latest_end = max(period.end for period in info.periods)
+        future = render_timeline(info, latest_end)
         self.assertIn('当前没有已填写且尚未结束的时段', future)
         self.assertNotIn('```mermaid', future)
 
