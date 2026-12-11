@@ -21,7 +21,7 @@ from tasks.base.resource_bar import (
     ResourceBarValue,
     get_resource_bar_segment_area,
 )
-from tasks.base.resource_scheduling import ResourceCoordinator
+from tasks.base.resource_scheduling import RESOURCE_STATE_PATH, ResourceCoordinator
 from tests.support.resources import ResourceConfig, resource_values
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -154,18 +154,50 @@ class PartialResourceBarTests(unittest.TestCase):
                 self.assertEqual(result, latest)
 
     def test_pending_refresh_retries_missing_fields_within_frame_budget(self):
-        self.reader.config = ResourceConfig()
-        self.reader.config.stored = SimpleNamespace()
-        sync = ResourceCoordinator(self.reader.config)
-        sync.request("Store")
-        self.reader.is_in_main = Mock(return_value=True)
-        self.reader.inspect_resource_bar_status = Mock(side_effect=[
-            SimpleNamespace(final=resource_values(stamina=(8, 360), skystone=2122)),
-            SimpleNamespace(final=resource_values(arena_flag=(0, 5))),
-        ])
-        self.assertTrue(self.reader.sync_pending_resources())
-        self.assertFalse(sync.pending)
-        self.assertEqual(self.reader.device.screenshot.call_count, 2)
+        texts = {"arena_flag": "0/5", "stamina": "357/360", "skystone": "237"}
+
+        def make_ocr(*args, name, **kwargs):
+            key = name.rsplit(".", 1)[1]
+            return SimpleNamespace(ocr_single_line=Mock(return_value=texts[key]))
+
+        for flag_returns in (False, True):
+            with self.subTest(flag_returns=flag_returns):
+                config = ResourceConfig()
+                config.stored = SimpleNamespace(ArenaFlag=Mock(), Stamina=Mock(), Skystone=SimpleNamespace())
+                self.reader.config = config
+                self.reader.is_in_main = Mock(return_value=True)
+                self.reader.device.screenshot.reset_mock()
+                sync = ResourceCoordinator(config)
+                sync.observe(resource_values(arena_flag=(3, 5), stamina=(357, 360), skystone=237), "Main")
+                sync.request("Mail")
+
+                icons = icon_set()
+                icons["arena_flag"].match_template.side_effect = (False, flag_returns, False)
+                with (
+                    patch("tasks.base.resource_bar.RESOURCE_BAR_ICONS", icons),
+                    patch("tasks.base.resource_bar.OcrResourceBar", side_effect=make_ocr) as ocr,
+                    patch.object(config, "cross_set", wraps=config.cross_set) as save,
+                ):
+                    self.assertEqual(self.reader.sync_pending_resources(), flag_returns)
+
+                read_keys = [call.kwargs["name"].rsplit(".", 1)[1] for call in ocr.call_args_list]
+                expected = ["stamina", "skystone", "arena_flag"] if flag_returns else ["stamina", "skystone"]
+                self.assertEqual(read_keys, expected)
+                state_saves = [call for call in save.call_args_list if call.args[0] == RESOURCE_STATE_PATH]
+                self.assertEqual(len(state_saves), 2 if flag_returns else 1)
+                config.stored.Stamina.set.assert_called_once_with(357, 360)
+                self.assertEqual(config.stored.Skystone.value, 237)
+                self.assertEqual(sync.pending, set() if flag_returns else {"arena_flag"})
+                self.assertEqual(sync.observation("stamina")["revision"], 2)
+                self.assertEqual(sync.observation("skystone")["revision"], 2)
+                self.assertEqual(self.reader.device.screenshot.call_count, 2 if flag_returns else 3)
+                if flag_returns:
+                    config.stored.ArenaFlag.set.assert_called_once_with(0, 5)
+                else:
+                    config.stored.ArenaFlag.set.assert_not_called()
+                    observations = config.cross_get(RESOURCE_STATE_PATH)["servers"][sync.server]["observations"]
+                    self.assertEqual(observations["arena_flag"]["value"], 3)
+                    self.assertIsNone(sync.observation("arena_flag"))
 
 
 class ResourceDashboardWriteTests(unittest.TestCase):

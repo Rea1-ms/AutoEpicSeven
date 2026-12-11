@@ -215,7 +215,7 @@
           "has_automatic_assertion": true,
           "fixtures": [],
           "status": "已纳入",
-          "reason": "有待刷新字段时，在允许的截图次数内重试缺失字段。"
+          "reason": "首页只补读待更新字段；同值的有效首读合并保存，始终缺失的旗帜保留旧值和待刷新状态。"
         },
         {
           "id": "tests.core.test_resource_bar_partial.ResourceDashboardWriteTests.test_repeat_integer_updates_stamina_without_erasing_observed_cap",
