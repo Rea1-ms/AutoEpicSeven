@@ -35,6 +35,8 @@ from tasks.login.assets.assets_login_update import (
     CLIENT_DOWNLOADING,
     CLIENT_INSTALL_CONFIRM,
     CLIENT_UPDATE_CONFIRM,
+    GOOGLE_PLAY_PASS_DISMISS,
+    GOOGLE_PLAY_PASS_PROMPT,
     GOOGLE_PLAY_PLAY,
     GOOGLE_PLAY_UPDATE,
     PACKAGE_INSTALL_COMPLETE,
@@ -55,6 +57,13 @@ CN_CAPTURES = ('220435-623', '220437-897', '220443-735', '220447-999', '220451-4
                '221739-381', '221833-219', '221842-942', '222010-024', '222013-948', '222031-002')
 START_CAPTURES = ('login-start-default-20261105', 'login-start-event-20261105')
 NETWORK_ERROR_10001_CAPTURE = 'login-network-error-10001-20261129'
+PLAY_SHEET_CAPTURES = (
+    'google-play-sheet-update-20261210',
+    'google-play-sheet-pending-20261210',
+    'google-play-pass-offer-20261210',
+    'google-play-sheet-installing-20261210',
+    'google-play-sheet-play-20261210',
+)
 
 
 class UpdateCaptureTests(unittest.TestCase):
@@ -86,6 +95,14 @@ class UpdateCaptureTests(unittest.TestCase):
                 image = fixture_image(MANIFEST, f'20261029-{name}')
                 self.assertEqual(GOOGLE_PLAY_UPDATE.match_template(image), name == '194642-189')
                 self.assertEqual(GOOGLE_PLAY_PLAY.match_template(image), name == '194703-928')
+        update, _, offer, _, play = PLAY_SHEET_CAPTURES
+        for name in PLAY_SHEET_CAPTURES:
+            with self.subTest(frame=name):
+                image = fixture_image(MANIFEST, name)
+                self.assertEqual(GOOGLE_PLAY_UPDATE.match_template(image), name == update)
+                self.assertEqual(GOOGLE_PLAY_PLAY.match_template(image), name == play)
+                self.assertEqual(GOOGLE_PLAY_PASS_PROMPT.match_template(image), name == offer)
+                self.assertEqual(GOOGLE_PLAY_PASS_DISMISS.match_template(image), name == offer)
 
     def test_patch_checking_and_downloading_are_read_only_distinct_states(self):
         for name in CAPTURES:
@@ -93,6 +110,12 @@ class UpdateCaptureTests(unittest.TestCase):
                 image = fixture_image(MANIFEST, f'20261029-{name}')
                 self.assertEqual(PATCH_CHECKING.match_template(image), name in ('194712-614', '194725-016'))
                 self.assertEqual(PATCH_DOWNLOADING.match_template(image), name in ('194911-593', '194922-656'))
+        checking, downloading = 'patch-download-size-scan-20261210', 'patch-resource-download-20261210'
+        for name in (checking, downloading):
+            with self.subTest(frame=name):
+                image = fixture_image(MANIFEST, name)
+                self.assertEqual(PATCH_CHECKING.match_template(image), name == checking)
+                self.assertEqual(PATCH_DOWNLOADING.match_template(image), name == downloading)
 
 
 class UpdateReplayTests(unittest.TestCase):
@@ -114,6 +137,23 @@ class UpdateReplayTests(unittest.TestCase):
             (1, 'GOOGLE_PLAY_UPDATE', (138, 465, 209, 487)),
         ])
         self.assertEqual(replay.sleeps, [])
+        self.assertEqual(replay.lifecycle, [])
+
+    def test_new_store_sheet_dismisses_offer_and_waits_for_play(self):
+        update, pending, offer, installing, play = PLAY_SHEET_CAPTURES
+        replay = LoginUpdateReplay(UpdateHandler, [scene(fixture=name) for name in (
+            'game-client-update-notice-20261210', update, pending, offer, offer, installing, play
+        )], self.clock)
+        self.assertTrue(replay.task.handle_game_update())
+        self.assertEqual(replay.actions, [
+            (0, 'TOUCH_TO_CLOSE'), (1, 'GOOGLE_PLAY_UPDATE'), (3, 'GOOGLE_PLAY_PASS_DISMISS'),
+        ])
+        self.assertEqual(replay.click_areas, [
+            (0, 'TOUCH_TO_CLOSE', (627, 554, 650, 569)),
+            (1, 'GOOGLE_PLAY_UPDATE', (808, 416, 890, 443)),
+            (3, 'GOOGLE_PLAY_PASS_DISMISS', (488, 432, 578, 456)),
+        ])
+        self.assertEqual(replay.index, 6)
         self.assertEqual(replay.lifecycle, [])
 
     def test_cn_statue_ad_clicks_only_visible_button(self):

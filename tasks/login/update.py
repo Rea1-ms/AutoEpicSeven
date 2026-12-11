@@ -55,6 +55,8 @@ from tasks.login.assets.assets_login_update import (
     CLIENT_DOWNLOADING,
     CLIENT_INSTALL_CONFIRM,
     CLIENT_UPDATE_CONFIRM,
+    GOOGLE_PLAY_PASS_DISMISS,
+    GOOGLE_PLAY_PASS_PROMPT,
     GOOGLE_PLAY_PLAY,
     GOOGLE_PLAY_UPDATE,
     PACKAGE_INSTALL_COMPLETE,
@@ -230,6 +232,13 @@ class UpdateHandler(PopupHandler):
                 logger.error('Google Play update timeout after 5 minutes')
                 self.device.app_stop()
                 raise GameUpdateFailed('Google Play update timeout')
+
+            if self.appear(GOOGLE_PLAY_PASS_PROMPT):
+                # The offer covers the store page. Only the observed
+                # dismissal is actionable while the offer is on screen.
+                if self.appear_then_click(GOOGLE_PLAY_PASS_DISMISS, interval=3):
+                    logger.info('Dismissed Google Play Pass offer')
+                continue
 
             # A sent click is not proof that downloading started. Retry only
             # while the current frame still positively offers Update. Pending,

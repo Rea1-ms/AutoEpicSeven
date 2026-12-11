@@ -718,6 +718,163 @@
       ],
       "source": "user-provided MuMu-20261208-213756-336.png",
       "privacy_redaction": []
+    },
+    "game-client-update-notice-20261210": {
+      "path": "tests/fixtures/login_update/global_cn/game-client-update-notice-20261210.png",
+      "sha256": "8875800c61c982f971254ec1c51162c98e4f100fa2221a33f899e21aa6d3cbb9",
+      "server": "global_cn",
+      "scene": "version_upgrade_notice",
+      "capture_type": "emulator_screenshot",
+      "used_by": [
+        "tests.core.test_login_update.UpdateReplayTests.test_new_store_sheet_dismisses_offer_and_waits_for_play"
+      ],
+      "source": "user-provided Scrcpy-20261210-220505-315.png",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ]
+    },
+    "google-play-sheet-update-20261210": {
+      "path": "tests/fixtures/login_update/global_cn/google-play-sheet-update-20261210.png",
+      "sha256": "bd754dfae459dfb5b10ce42bebe1d87e85b2693a8ca409256e65f7909e5c5b9e",
+      "server": "global_cn",
+      "scene": "google_play_sheet_update_available",
+      "capture_type": "emulator_screenshot",
+      "used_by": [
+        "tests.core.test_login_update.UpdateCaptureTests.test_google_play_buttons_have_positive_and_negative_captures",
+        "tests.core.test_login_update.UpdateReplayTests.test_new_store_sheet_dismisses_offer_and_waits_for_play"
+      ],
+      "source": "user-provided Scrcpy-20261210-220510-869.png",
+      "privacy_redaction": [
+        [
+          1188,
+          53,
+          1254,
+          121
+        ]
+      ]
+    },
+    "google-play-sheet-pending-20261210": {
+      "path": "tests/fixtures/login_update/global_cn/google-play-sheet-pending-20261210.png",
+      "sha256": "e909a5f47c3833f8e014f3ab65e3e649e47a4b1d77b7683ef70c99d5b51b7366",
+      "server": "global_cn",
+      "scene": "google_play_sheet_pending",
+      "capture_type": "emulator_screenshot",
+      "used_by": [
+        "tests.core.test_login_update.UpdateCaptureTests.test_google_play_buttons_have_positive_and_negative_captures",
+        "tests.core.test_login_update.UpdateReplayTests.test_new_store_sheet_dismisses_offer_and_waits_for_play"
+      ],
+      "source": "user-provided Scrcpy-20261210-220514-447.png",
+      "privacy_redaction": [
+        [
+          1188,
+          53,
+          1254,
+          121
+        ]
+      ]
+    },
+    "google-play-pass-offer-20261210": {
+      "path": "tests/fixtures/login_update/global_cn/google-play-pass-offer-20261210.png",
+      "sha256": "cf78f6d5fbb76363bfff1b573745de702ad5ed5c6083ea45e9a100f236a357f2",
+      "server": "global_cn",
+      "scene": "google_play_pass_offer",
+      "capture_type": "emulator_screenshot",
+      "used_by": [
+        "tests.core.test_login_update.UpdateCaptureTests.test_google_play_buttons_have_positive_and_negative_captures",
+        "tests.core.test_login_update.UpdateReplayTests.test_new_store_sheet_dismisses_offer_and_waits_for_play"
+      ],
+      "source": "user-provided Scrcpy-20261210-220518-538.png",
+      "privacy_redaction": [
+        [
+          1188,
+          53,
+          1254,
+          121
+        ]
+      ]
+    },
+    "google-play-sheet-installing-20261210": {
+      "path": "tests/fixtures/login_update/global_cn/google-play-sheet-installing-20261210.png",
+      "sha256": "f34e268d696e11b1acd6a801e284913321b12694b718672477394fd2cf271bdf",
+      "server": "global_cn",
+      "scene": "google_play_sheet_installing",
+      "capture_type": "emulator_screenshot",
+      "used_by": [
+        "tests.core.test_login_update.UpdateCaptureTests.test_google_play_buttons_have_positive_and_negative_captures",
+        "tests.core.test_login_update.UpdateReplayTests.test_new_store_sheet_dismisses_offer_and_waits_for_play"
+      ],
+      "source": "user-provided Scrcpy-20261210-220522-050.png",
+      "privacy_redaction": [
+        [
+          1188,
+          53,
+          1254,
+          121
+        ]
+      ]
+    },
+    "google-play-sheet-play-20261210": {
+      "path": "tests/fixtures/login_update/global_cn/google-play-sheet-play-20261210.png",
+      "sha256": "8f9574af80b329b4eb4d6f329ace6174b24db6026dcfcfdf14d75977793c6c2c",
+      "server": "global_cn",
+      "scene": "google_play_sheet_play",
+      "capture_type": "emulator_screenshot",
+      "used_by": [
+        "tests.core.test_login_update.UpdateCaptureTests.test_google_play_buttons_have_positive_and_negative_captures",
+        "tests.core.test_login_update.UpdateReplayTests.test_new_store_sheet_dismisses_offer_and_waits_for_play"
+      ],
+      "source": "user-provided Scrcpy-20261210-220524-957.png",
+      "privacy_redaction": [
+        [
+          1188,
+          53,
+          1254,
+          121
+        ]
+      ]
+    },
+    "patch-download-size-scan-20261210": {
+      "path": "tests/fixtures/login_update/global_cn/patch-download-size-scan-20261210.png",
+      "sha256": "74025aa3520ea5bcc14a6ef82de715827f875c3d15866591408c0f9a38ed5a77",
+      "server": "global_cn",
+      "scene": "patch_download_size_scan",
+      "capture_type": "emulator_screenshot",
+      "used_by": [
+        "tests.core.test_login_update.UpdateCaptureTests.test_patch_checking_and_downloading_are_read_only_distinct_states"
+      ],
+      "source": "user-provided Scrcpy-20261210-220540-034.png",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ]
+    },
+    "patch-resource-download-20261210": {
+      "path": "tests/fixtures/login_update/global_cn/patch-resource-download-20261210.png",
+      "sha256": "84772f24018347306173eca8e27edf9549891d3f58ffe3c5ac94ec3d1c63285e",
+      "server": "global_cn",
+      "scene": "patch_resource_download",
+      "capture_type": "emulator_screenshot",
+      "used_by": [
+        "tests.core.test_login_update.UpdateCaptureTests.test_patch_checking_and_downloading_are_read_only_distinct_states"
+      ],
+      "source": "user-provided Scrcpy-20261210-221019-285.png",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ]
     }
   }
 }
