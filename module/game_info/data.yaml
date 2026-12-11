@@ -20,37 +20,65 @@ events:
   - id: psyche_revelation_2026_12_10
     kind: psyche_revelation
     name: 赛姬的启示
-    source: '国际服官方冬季活动公告 https://page.onstove.com/epicseven/global/view/14670033；12月10日维护后开始，官方维护完成公告 https://store.steampowered.com/news/app/5019180/view/698783859690438730 确认为北京时间15:30；活动至2027年1月7日10:59。赛姬专页及登录表情同期开启，见 https://page.onstove.com/epicseven/global/view/14670002。国服 https://www.taptap.cn/moment/879779924695582320 公告维护完成后开放、同日截止，实际开服时刻待核实。'
+    source: '国际服 https://page.onstove.com/epicseven/global/view/14670033 与国服 https://www.taptap.cn/moment/879779924695582320 公告12月10日维护完成后开放，至2027年1月7日10:59。国际服维护完成时刻见 https://store.steampowered.com/news/app/5019180/view/698783859690438730，亚洲服简中22:30任务页实测剩27天12小时29分。国服22:38首次确认专页，22:40:41任务页实测剩27天12小时19分，后者用于任务资料起点。赛姬专页及登录表情同期开启。'
     oversea_start: '2026-12-10T15:30:00+08:00'
     oversea_end: '2027-01-07T11:00:00+08:00'
+    cn_start: '2026-12-10T22:40:41+08:00'
+    cn_end: '2027-01-07T11:00:00+08:00'
 
   - id: psyche_mystic_summon_2026_12_10
     kind: psyche_mystic_summon
     name: 赛姬与月兔多米妮尔神秘召唤
-    source: '国际服官方版本公告 https://page.onstove.com/epicseven/global/view/14670002；12月10日维护后开始，见维护完成公告 https://store.steampowered.com/news/app/5019180/view/698783859690438730。至2027年1月7日10:59，赛姬前30次召唤七折。国服 https://www.taptap.cn/moment/879779924695582320 公告维护完成后开放、同日截止，实际开服时刻待核实。'
+    source: '国际服 https://page.onstove.com/epicseven/global/view/14670002 与国服 https://www.taptap.cn/moment/879779924695582320 公布维护完成后开放，至2027年1月7日10:59，赛姬前30次召唤七折。国际服维护完成时刻见 https://store.steampowered.com/news/app/5019180/view/698783859690438730。国服12月10日22:41:58实机确认赛姬、月兔多米妮尔和七折入口，界面写明截止时间，采样时刻作为资料起点。'
     oversea_start: '2026-12-10T15:30:00+08:00'
     oversea_end: '2027-01-07T11:00:00+08:00'
+    cn_start: '2026-12-10T22:41:58+08:00'
+    cn_end: '2027-01-07T11:00:00+08:00'
 
   - id: golden_destiny_2026_12_10
     kind: golden_destiny
     name: 黄金宿命（赛姬专属击杀特效）
-    source: '国际服官方冬季活动公告 https://page.onstove.com/epicseven/global/view/14668945；12月10日维护后开始，见维护完成公告 https://store.steampowered.com/news/app/5019180/view/698783859690438730。至2027年1月7日10:59。国服名为黄金命运，官方 https://www.taptap.cn/moment/879779924695582320 公告维护完成后开放、同日截止，实际开服时刻待核实。'
+    source: '国际服官方冬季活动公告 https://page.onstove.com/epicseven/global/view/14668945，12月10日维护后开始，见 https://store.steampowered.com/news/app/5019180/view/698783859690438730。国服公告 https://www.taptap.cn/moment/879779924695582320 称黄金命运，维护完成后开放。国服12月10日22:20:57实机确认已开放，剩27天12小时39分。两服均至2027年1月7日10:59，国服资料起点为首次确认时刻。'
     oversea_start: '2026-12-10T15:30:00+08:00'
     oversea_end: '2027-01-07T11:00:00+08:00'
+    cn_start: '2026-12-10T22:20:57+08:00'
+    cn_end: '2027-01-07T11:00:00+08:00'
 
   - id: artena_idle_forge_2026_12_10
     kind: artena_idle_forge
     name: 铁匠阿蒂娜养成记
-    source: '国际服官方活动公告 https://page.onstove.com/epicseven/global/view/14670029；12月10日维护后开放，见 https://store.steampowered.com/news/app/5019180/view/698783859690438730，至2027年2月11日10:59。首次登录起可玩6周并有1周缓冲；全服活动结束前7天仅开放兑换及特别交货。每日交货按各服重置，韩服、亚洲服、日服02:00，欧洲服11:00，全球服、原石铸界18:00（北京时间）。国服 https://www.taptap.cn/moment/879779924695582320 公告维护完成后开放、同日截止，实际开服时刻待核实。'
+    source: '国际服公告 https://page.onstove.com/epicseven/global/view/14670029 与国服公告 https://www.taptap.cn/moment/879779924695582320 均为维护完成后开放，至2027年2月11日10:59。国际服完成时刻见 https://store.steampowered.com/news/app/5019180/view/698783859690438730。国服12月10日22:24:49实机进入活动剧情，是资料首次确认时刻。国服活动时间页显示进入大厅激活42天游玩期和7天收尾期，收尾仅开放兑换和特别交付。国际服全服活动结束前7天也进入收尾期，交货按各服重置，韩亚日02:00、欧洲11:00、全球及原石铸界18:00。'
     oversea_start: '2026-12-10T15:30:00+08:00'
     oversea_end: '2027-02-11T11:00:00+08:00'
+    cn_start: '2026-12-10T22:24:49+08:00'
+    cn_end: '2027-02-11T11:00:00+08:00'
+
+  - id: web_store_welcome_2026_12_10
+    kind: web_store_welcome
+    name: 网页商店欢迎活动
+    source: '国际服活动公告 https://page.onstove.com/epicseven/global/view/14670033，12月10日维护后至2027年1月7日10:59。维护完成时间见 https://store.steampowered.com/news/app/5019180/view/698783859690438730。亚洲服简中12月10日22:31实机核对游戏内任务页，剩27天12小时28分。访问商店和使用起源石购买分别为一次性任务。'
+    oversea_start: '2026-12-10T15:30:00+08:00'
+    oversea_end: '2027-01-07T11:00:00+08:00'
 
   - id: seasonal_battle_content_2026_12_10
     kind: seasonal_battle_content
     name: 赛季战斗副本（战术档案、月塔、考验殿堂）
-    source: '国际服官方版本公告 https://page.onstove.com/epicseven/global/view/14670002；12月10日维护后开启，见 https://store.steampowered.com/news/app/5019180/view/698783859690438730，至12月31日10:59。国服 https://www.taptap.cn/moment/879779924695582320 公告维护完成后开放、同日截止，实际开服时刻待核实。'
+    source: '国际服 https://page.onstove.com/epicseven/global/view/14670002 与国服 https://www.taptap.cn/moment/879779924695582320 均为12月10日维护后至12月31日10:59。国际服维护完成时刻见 https://store.steampowered.com/news/app/5019180/view/698783859690438730。两服赛季页实机显示同一批副本，国服12月10日22:46:45首次确认开放。国服本次账号的战术档案入口仍显示锁定。'
     oversea_start: '2026-12-10T15:30:00+08:00'
     oversea_end: '2026-12-31T11:00:00+08:00'
+    cn_start: '2026-12-10T22:46:45+08:00'
+    cn_end: '2026-12-31T11:00:00+08:00'
+
+  - id: shadow_commission_2026_12_10
+    kind: shadow_commission
+    name: 暗影情报商人委托
+    source: '国服 https://www.taptap.cn/moment/879779924695582320 和国际服 https://page.onstove.com/epicseven/global/view/14670002 公布当期委托副本12月10日维护后至12月31日10:59。国际服维护完成时刻见 https://store.steampowered.com/news/app/5019180/view/698783859690438730。12月10日两服实机出现全新委托、对应副本及委托奖励页，奖励页均显示剩20天，滑到列表底部的最后一档为30级。起止按当期赛季公告，国服起点为22:46:45首次确认新委托。'
+    oversea_start: '2026-12-10T15:30:00+08:00'
+    oversea_end: '2026-12-31T11:00:00+08:00'
+    cn_start: '2026-12-10T22:46:45+08:00'
+    cn_end: '2026-12-31T11:00:00+08:00'
+    values:
+      max_level: 30
 
   - id: call_of_chaos_grace_2026_12_10
     kind: call_of_chaos_grace
@@ -86,6 +114,13 @@ events:
     source: '国际服官方活动公告 https://page.onstove.com/epicseven/global/view/14670033；全球服为12月10日维护后至12月15日17:59（北京时间）。维护完成时刻见 https://store.steampowered.com/news/app/5019180/view/698783859690438730。'
     oversea_start: '2026-12-10T15:30:00+08:00'
     oversea_end: '2026-12-15T18:00:00+08:00'
+
+  - id: year_end_buffs_cn_2026_12_10
+    kind: year_end_buffs_cn
+    name: 年末全增益（国服）
+    source: '国服官方公告 https://www.taptap.cn/moment/879779924695582320，首轮从维护完成后至12月15日02:59。12月10日22:16:12实机打开增益页，活动增益剩4天4小时43分46秒。资料起点使用首次确认已开放时刻。'
+    cn_start: '2026-12-10T22:16:12+08:00'
+    cn_end: '2026-12-15T03:00:00+08:00'
 
   - id: year_end_buffs_cn_2026_12_24
     kind: year_end_buffs_cn
@@ -236,8 +271,8 @@ events:
 
   - id: royal_maid_2026_11_26
     kind: royal_maid
-    name: 王宫女仆的日常（领取页实测）
-    source: '国际服 https://page.onstove.com/epicseven/global/view/14638262 公布11月26日11:00开始。该时段保留国际服简中实机11月26日15:34采到的领取页倒计时（剩20天19小时25分，按12月17日11:00计算）。官方后来分服更正，确切任务起止另见分服记录；现有任务按大区和语言识别，无法应用子服截止时刻。用户确认消耗体力、参加竞技场可获得每日点数，每天最多400点，随每日刷新清零。领满当日奖励共得120点活动点数，可在活动期间累计并在活动商店兑换。实机确认点击一次可领当前达标奖励，自动领取仅适用于国际服简中。'
+    name: 王宫女仆的日常（脚本领取窗口）
+    source: '国际服 https://page.onstove.com/epicseven/global/view/14638262 公布11月26日11:00开始。11月26日15:34国际服简中旧倒计时指向12月17日11:00，官方随后分服更正。12月10日亚洲服简中实机确认领取页改为12月17日02:00。各子服准确时间见任务时段，现有脚本按国际服简中使用最晚的欧洲服端点。每日点数最多400，随重置清零。领满当日奖励共得120活动货币，可在活动商店兑换。此前实机确认点击一次可领当前达标奖励。'
     oversea_start: '2026-11-26T11:00:00+08:00'
     oversea_end: '2026-12-17T11:00:00+08:00'
     values:
@@ -251,7 +286,7 @@ events:
   - id: royal_maid_missions_2026_11_26_kr_asia_jp
     kind: royal_maid_missions_kr_asia_jp
     name: 王宫女仆任务（韩服、亚洲服、日服）
-    source: '国际服官方12月7日更正 https://page.onstove.com/epicseven/global/view/14638262；任务末秒为12月16日17:59:59 UTC（北京时间12月17日01:59:59），每日北京时间02:00重置。'
+    source: '国际服官方12月7日更正 https://page.onstove.com/epicseven/global/view/14638262，任务于北京时间12月17日02:00重置结束。12月10日22:33亚洲服简中领取页剩6天3小时26分，与更正一致。'
     oversea_start: '2026-11-26T11:00:00+08:00'
     oversea_end: '2026-12-17T02:00:00+08:00'
 
@@ -272,9 +307,16 @@ events:
   - id: royal_maid_exchange_2026_11_26
     kind: royal_maid_exchange
     name: 王宫女仆交易所
-    source: '国际服 https://page.onstove.com/epicseven/global/view/14638262 与国服 https://www.taptap.cn/moment/872195958945877703 公布交易所为11月26日11:00至12月17日10:59。国服活动任务于12月17日各服务器重置结束，国服领取页准确端点待核实。'
+    source: '国际服 https://page.onstove.com/epicseven/global/view/14638262 与国服 https://www.taptap.cn/moment/872195958945877703 公布交易所为11月26日11:00至12月17日10:59。12月10日22:35亚洲服简中交易所显示剩6天12小时24分，与公告一致。两服任务截止时间见各自任务时段。'
     start: '2026-11-26T11:00:00+08:00'
     end: '2026-12-17T11:00:00+08:00'
+
+  - id: royal_maid_missions_2026_11_26_cn
+    kind: royal_maid_missions_cn
+    name: 王宫女仆任务（国服）
+    source: '国服官方公告 https://www.taptap.cn/moment/872195958945877703，任务11月26日11:00开始，12月17日各服务器重置结束。12月10日22:35国服领取页显示剩6天4小时24分，按分钟精度确认12月17日03:00截止。'
+    cn_start: '2026-11-26T11:00:00+08:00'
+    cn_end: '2026-12-17T03:00:00+08:00'
 
   - id: carrot_reward_2026_11_12
     kind: carrot_reward
