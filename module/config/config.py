@@ -24,6 +24,10 @@ class TaskEnd(Exception):
     pass
 
 
+class TaskDeferred(TaskEnd):
+    """The task was rescheduled without completing or failing."""
+
+
 class Function:
     def __init__(self, data):
         self.enable = deep_get(data, keys="Scheduler.Enable", default=False)

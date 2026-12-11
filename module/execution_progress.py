@@ -86,10 +86,11 @@ class ExecutionProgress:
             # Failed or cancelled dispatches are not normal completions. Clear
             # this batch at a real idle boundary and notify only once.
             finished = bool(self._tasks) and self._tasks <= self._completed
-            self.waiting()
             self._tasks.clear()
             self._completed.clear()
             self._previous_completed_count = 0
+            self.standalone = False
+            self.waiting()
             return finished
         # Recovery tasks and newly due tasks may join while a batch is running.
         # Keep the successful set across retries; attempts are not work units.

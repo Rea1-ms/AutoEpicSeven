@@ -23169,6 +23169,15 @@
           "reason": "任务调度计数、进程状态与通知隔离；不连接设备或发送真实通知"
         },
         {
+          "id": "tests.core.test_execution_progress.SchedulerProgressIntegrationTests.test_maintenance_deferral_waits_without_incrementing_success_or_failure",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "维护延期不计为成功或失败，且等待状态不保留到期队列计数"
+        },
+        {
           "id": "tests.core.test_execution_progress.SchedulerProgressIntegrationTests.test_task_details_are_scoped_to_the_current_command",
           "category": "规则",
           "requires_device": false,

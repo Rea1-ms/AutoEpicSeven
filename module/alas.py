@@ -6,7 +6,7 @@ import inflection
 from cached_property import cached_property
 
 from module.base.decorator import del_cached_property
-from module.config.config import AzurLaneConfig, TaskEnd
+from module.config.config import AzurLaneConfig, TaskDeferred, TaskEnd
 from module.config.deep import deep_get, deep_set
 from module.exception import *
 from module.execution_progress import (
@@ -85,6 +85,7 @@ class AzurLaneAutoScript:
         standalone = progress is not None and not getattr(self, '_scheduler_active', False)
         task = inflection.camelize(command)
         success = False
+        deferred = False
         if standalone:
             # A direct command is one work unit; scheduler helper actions during
             # idle handling must not start independent batches or notifications.
@@ -103,6 +104,8 @@ class AzurLaneAutoScript:
                 try:
                     result = run_with_session_recovery(self, command, run_from_entry, retry_from_entry=retry_from_entry)
                 except SessionRecoveryFailed as error:
+                    if isinstance(error.__cause__, TaskDeferred):
+                        raise error.__cause__ from None
                     logger.warning(f'{task}: {error}')
                     result = False
             # Legacy actions return None, and a purchase count of zero is valid.
@@ -115,6 +118,10 @@ class AzurLaneAutoScript:
                 if next_run is None or next_run <= datetime.now():
                     self.config.task_delay(success=False, task=task)
             return success
+        except TaskDeferred as error:
+            logger.info(f'{task}: {error}')
+            deferred = True
+            return False if standalone else None
         except TaskEnd:
             success = True
             return True
@@ -192,8 +199,11 @@ class AzurLaneAutoScript:
             exit(1)
         finally:
             if standalone:
-                progress.finish_task(task, success)
-                progress.stop(standalone_state(success))
+                if deferred:
+                    progress.update_pending([])
+                else:
+                    progress.finish_task(task, success)
+                    progress.stop(standalone_state(success))
 
     def save_error_log(self):
         """
@@ -378,9 +388,14 @@ class AzurLaneAutoScript:
                 logger.hr(task, level=0)
                 self.execution_progress.start_task(task)
                 success = self.run(inflection.underscore(task))
+                self.is_first_task = False
+                if success is None:
+                    # Maintenance already postponed eligible tasks. Refresh
+                    # their queue without charging this dispatch as a failure.
+                    del_cached_property(self, 'config')
+                    continue
                 self.execution_progress.finish_task(task, success)
                 logger.info(f'Scheduler: End task `{task}`')
-                self.is_first_task = False
 
                 # Check failures
                 failed = deep_get(self.failure_record, keys=task, default=0)

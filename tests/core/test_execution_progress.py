@@ -9,7 +9,7 @@ from unittest.mock import Mock, call, patch
 
 from aes import AutoEpicSeven
 from module.alas import AzurLaneAutoScript
-from module.config.config import TaskEnd
+from module.config.config import TaskDeferred, TaskEnd
 from module.exception import (
     GameNotRunningError,
     HandledError,
@@ -86,7 +86,7 @@ class ExecutionProgressTests(unittest.TestCase):
         self.progress.start_task('Mail')
         self.progress.finish_task('Mail', True)
         self.assertFalse(self.progress.update_pending([]))
-        self.assert_progress('waiting', 1, 2)
+        self.assert_progress('waiting', 0, None)
         self.progress.update_pending(['Arena'])
         self.assert_progress('running', 0, 1)
         self.assertEqual(self.progress.completed, 0)
@@ -120,7 +120,7 @@ class ExecutionProgressTests(unittest.TestCase):
                 progress.finish_task('Mail', False)
                 self.assert_progress('running', 1, 2, 'Mail')
                 self.assertFalse(progress.update_pending([]))
-                self.assert_progress('waiting', 1, 2)
+                self.assert_progress('waiting', 0, None)
 
 
 class SchedulerProgressIntegrationTests(unittest.TestCase):
@@ -178,6 +178,44 @@ class SchedulerProgressIntegrationTests(unittest.TestCase):
                 self.assertEqual(
                     [args[1] for args, _ in self.events.publish_progress.call_args_list],
                     ['running', 'running', 'completed'],
+                )
+        self.notify.assert_not_called()
+
+    def test_maintenance_deferral_waits_without_incrementing_success_or_failure(self):
+        for recovery in (False, True):
+            with self.subTest(recovery=recovery), patch('tasks.login.login.Login') as login:
+                self.events.reset_mock()
+                runner = self.runner()
+                runner.device.app_is_running = Mock(return_value=True)
+                deferred = TaskDeferred('maintenance')
+                runner.mail = Mock(
+                    side_effect=SessionInterrupted('title') if recovery else deferred
+                )
+                login.return_value.handle_app_login.side_effect = deferred
+                due = datetime.now() - timedelta(minutes=5)
+                future = datetime.now() + timedelta(minutes=30)
+                mail = SimpleNamespace(command='Mail', next_run=due)
+                gacha = SimpleNamespace(command='Gacha', next_run=due)
+                next_mail = SimpleNamespace(command='Mail', next_run=future)
+                queue = iter(((mail, [mail, gacha]), (next_mail, [])))
+
+                def get_next():
+                    task, runner.config.pending_task = next(queue)
+                    return task
+
+                runner.config.get_next.side_effect = get_next
+                runner.wait_until = Mock(side_effect=KeyboardInterrupt())
+                with self.assertRaises(KeyboardInterrupt):
+                    runner.loop()
+                self.assertEqual(runner.failure_record, {})
+                runner.config.task_delay.assert_not_called()
+                runner.checker.check_now.assert_not_called()
+                runner.wait_until.assert_called_once_with(future)
+                self.assertEqual(
+                    [(args[1], data['completed'], data['total']) for args, data
+                     in self.events.publish_progress.call_args_list],
+                    [('waiting', 0, None), ('running', 0, 2), ('running', 0, 2),
+                     ('waiting', 0, None), ('stopped', 0, None)],
                 )
         self.notify.assert_not_called()
 
@@ -469,7 +507,7 @@ class SchedulerProgressIntegrationTests(unittest.TestCase):
         self.assertTrue(all(kwargs['total'] in (None, 1) for _, kwargs in calls))
         self.assertIn(call('offline-test', 'running', completed=0, total=1, task='Mail'), calls)
         self.assertIn(call('offline-test', 'running', completed=1, total=1, task='Mail'), calls)
-        self.assertIn(call('offline-test', 'waiting', completed=1, total=1, task=''), calls)
+        self.assertIn(call('offline-test', 'waiting', completed=0, total=None, task=''), calls)
         self.events.publish_progress.assert_called_with(
             'offline-test', 'stopped', completed=0, total=None, task='',
         )

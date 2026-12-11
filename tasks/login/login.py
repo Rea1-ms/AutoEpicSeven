@@ -41,7 +41,7 @@ from datetime import datetime, timedelta
 
 import module.config.server as server_
 from module.base.timer import Timer
-from module.config.config import TaskEnd
+from module.config.config import TaskDeferred
 from module.config.deep import deep_get
 from module.exception import GameNotRunningError, RequestHumanTakeover
 from module.logger import logger
@@ -235,7 +235,7 @@ class Login(UI):
 
         Raises:
             GameNotRunningError: 游戏未运行或启动失败
-            TaskEnd: 服务器维护中或网络弹窗反复出现
+            TaskDeferred: 服务器维护中或网络弹窗反复出现
         """
         logger.hr('App login')
 
@@ -470,7 +470,7 @@ class Login(UI):
                     maintenance_minutes = max(maintenance_minutes, 30)
                     self._delay_tasks_during_maintenance(maintenance_minutes)
                     self.device.app_stop()
-                    raise TaskEnd(
+                    raise TaskDeferred(
                         f'Too many network popups, waiting {maintenance_minutes} minutes'
                     )
 
@@ -504,7 +504,7 @@ class Login(UI):
             4. 退出游戏并抛出异常
 
         Raises:
-            TaskEnd: 维护中，结束当前任务
+            TaskDeferred: 维护中，推迟当前任务
         """
         # 尝试关闭公告弹窗（不知道会不会出现1个以上弹窗的情况）
         if self.appear_then_click(ANNOUNCEMENT_CLOSE, interval=2):
@@ -519,7 +519,7 @@ class Login(UI):
 
         self.device.app_stop()
 
-        raise TaskEnd(f'Server under maintenance, waiting {maintenance_minutes} minutes')
+        raise TaskDeferred(f'Server under maintenance, waiting {maintenance_minutes} minutes')
 
     def _ocr_maintenance_minutes(self) -> int:
         """
