@@ -15,16 +15,27 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: 在 Windows 构建机打包
-        id: build
+      - name: 创建本次 Windows 构建目录
+        id: prepare
         shell: sh
         run: |
           set -eu
           # windows-build 是带 SSH 客户端的 Linux 执行器，Windows 主机使用同名 SSH 别名。
           job="C:/Build/AutoEpicSeven/$(node -p 'require("node:crypto").randomUUID()')"
+          # 只有新建成功后才登记清理路径；不能接管已存在的目录。
+          ssh -T windows-build pwsh.exe -NoProfile -NonInteractive -Command New-Item -ItemType Directory -Path "$job" -ErrorAction Stop
+          printf 'directory=%s\n' "$job" >> "$GITHUB_OUTPUT"
+
+      - name: 在 Windows 构建机打包
+        shell: sh
+        env:
+          BUILD_DIR: ${{ steps.prepare.outputs.directory }}
+        run: |
+          set -eu
+          job=$BUILD_DIR
           archive="$(mktemp)"
+          trap 'rm -f -- "$archive"' EXIT
           git archive --format=tar.gz --output="$archive" HEAD
-          ssh -T windows-build pwsh.exe -NoProfile -NonInteractive -Command New-Item -ItemType Directory -Path "$job" -Force -ErrorAction Stop
           scp "$archive" "windows-build:$job/source.tar.gz"
           ssh -T windows-build tar.exe -xzf "$job/source.tar.gz" -C "$job"
 
@@ -34,14 +45,13 @@ jobs:
           ssh -T windows-build pnpm --dir "$job/webapp" run test:preload
           ssh -T windows-build pnpm --dir "$job/webapp" run compile
           ssh -T windows-build pwsh.exe -NoProfile -NonInteractive -File "$job/deploy/package_windows.ps1" -OutputDirectory "$job/artifacts"
-          printf 'directory=%s\n' "$job" >> "$GITHUB_OUTPUT"
 
       - name: 上传到 GitHub 发行草稿
         if: startsWith(forgejo.ref, 'refs/tags/v')
         shell: sh
         env:
           RELEASE_REF: ${{ forgejo.ref }}
-          BUILD_DIR: ${{ steps.build.outputs.directory }}
+          BUILD_DIR: ${{ steps.prepare.outputs.directory }}
           GH_TOKEN: ${{ secrets.AUTOEPICSEVEN_GITHUB_RELEASE_TOKEN }}
         run: |
           set -eu
@@ -49,3 +59,24 @@ jobs:
           case "$tag" in *[!a-zA-Z0-9._-]*) echo '版本标签含不支持的字符' >&2; exit 1 ;; esac
           commit=$(git rev-parse 'HEAD^{commit}')
           printf '%s\n' "${GH_TOKEN:-}" | ssh -T windows-build pwsh.exe -NoProfile -NonInteractive -File "$BUILD_DIR/deploy/upload_github_draft.ps1" -Tag "$tag" -Commit "$commit"
+
+      - name: 清理本次 Windows 构建目录
+        if: ${{ always() && steps.prepare.outputs.directory != '' }}
+        shell: sh
+        env:
+          BUILD_DIR: ${{ steps.prepare.outputs.directory }}
+        run: |
+          set -eu
+          root='C:/Build/AutoEpicSeven'
+          id=${BUILD_DIR#"$root/"}
+          case "$id" in ''|*[!0-9a-f-]*) echo '拒绝清理：目录含不支持的字符' >&2; exit 1 ;; esac
+          if ! printf '%s\n' "$id" | grep -Eq '^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$' || [ "$BUILD_DIR" != "$root/$id" ]; then
+            echo '拒绝清理：不是本次构建的 UUID 目录' >&2
+            exit 1
+          fi
+          cleanup="if (Test-Path -LiteralPath '$BUILD_DIR' -ErrorAction Stop) {"
+          cleanup="$cleanup if (!(Test-Path -LiteralPath '$BUILD_DIR' -PathType Container -ErrorAction Stop) -or"
+          cleanup="$cleanup (((Get-Item -LiteralPath '$BUILD_DIR' -Force -ErrorAction Stop).Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0)) {"
+          cleanup="$cleanup throw 'Refusing to remove a non-directory or redirected build directory'; }"
+          cleanup="$cleanup Remove-Item -LiteralPath '$BUILD_DIR' -Recurse -Force -ErrorAction Stop; }"
+          ssh -T windows-build pwsh.exe -NoProfile -NonInteractive -Command "$cleanup"
