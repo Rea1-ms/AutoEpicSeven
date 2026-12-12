@@ -1,20 +1,20 @@
 """Small contract checks for preflight and deterministic replay."""
 
-import hashlib
-import json
 import contextlib
+import hashlib
 import io
+import json
 import subprocess
 import sys
 import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from dev_tools.testing import run_offline_tests as runner
 from dev_tools.testing import build_fixture_contact_sheets as contact_sheets
+from dev_tools.testing import check_screenshot_annotations as annotations
+from dev_tools.testing import run_offline_tests as runner
+from tests.support import history_fixtures, offline
 from tests.support.exploration import ReplayDevice, artifact_path
-from tests.support import offline
-from tests.support import history_fixtures
 
 
 class RunnerContractTests(unittest.TestCase):
@@ -78,7 +78,7 @@ with patch.object(datetime_module, 'datetime', SchedulerDatetime):
         for offset in (0, 8):
             with self.subTest(local_offset_hours=offset):
                 result = subprocess.run([sys.executable, '-X', 'utf8', '-B', '-c', code, str(offset)],
-                                        cwd=runner.ROOT, capture_output=True, text=True,
+                                        check=False, cwd=runner.ROOT, capture_output=True, text=True,
                                         encoding='utf-8', timeout=60)
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
@@ -116,7 +116,7 @@ assert 'winreg' not in sys.modules, 'Registry stub leaked beyond test imports'
 print('COLLECTED_TEST_IDS=' + json.dumps([case.id() for case in cases]))
 '''
         result = subprocess.run([sys.executable, '-X', 'utf8', '-B', '-c', code],
-                                cwd=runner.ROOT, capture_output=True, text=True,
+                                check=False, cwd=runner.ROOT, capture_output=True, text=True,
                                 encoding='utf-8', timeout=60)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         line = next(line for line in result.stdout.splitlines() if line.startswith('COLLECTED_TEST_IDS='))
@@ -144,9 +144,9 @@ print('COLLECTED_TEST_IDS=' + json.dumps([case.id() for case in cases]))
                 raw['aliases']['unregistered.png'] = 'missing'
             return json.dumps(raw)
 
-        with patch.object(type(runner.FIXTURE_MANIFEST), 'read_text', autospec=True, side_effect=replacement):
-            with self.assertRaisesRegex(ValueError, 'Invalid fixture alias'):
-                runner.fixture_manifest(verify=False)
+        with (patch.object(type(runner.FIXTURE_MANIFEST), 'read_text', autospec=True, side_effect=replacement),
+              self.assertRaisesRegex(ValueError, 'Invalid fixture alias')):
+            runner.fixture_manifest(verify=False)
 
     def test_historical_capture_origin_must_match_declared_source(self):
         original = type(history_fixtures.MANIFEST).read_text
@@ -168,14 +168,14 @@ print('COLLECTED_TEST_IDS=' + json.dumps([case.id() for case in cases]))
         filename = 'legacy-urgent-tasks-superior-detail.png'
         original_file = type(runner.FIXTURE_MANIFEST).is_file
         original_hash = runner.sha256
-        with patch.object(type(runner.FIXTURE_MANIFEST), 'is_file', autospec=True,
-                          side_effect=lambda path: False if path.name == filename else original_file(path)):
-            with self.assertRaisesRegex(FileNotFoundError, filename):
-                runner.fixture_manifest(verify=True)
-        with patch.object(runner, 'sha256', side_effect=lambda path:
-                          'changed' if path.name == filename else original_hash(path)):
-            with self.assertRaisesRegex(ValueError, 'checksum differs.*'+filename):
-                runner.fixture_manifest(verify=True)
+        with (patch.object(type(runner.FIXTURE_MANIFEST), 'is_file', autospec=True,
+                           side_effect=lambda path: False if path.name == filename else original_file(path)),
+              self.assertRaisesRegex(FileNotFoundError, filename)):
+            runner.fixture_manifest(verify=True)
+        with (patch.object(runner, 'sha256', side_effect=lambda path:
+                           'changed' if path.name == filename else original_hash(path)),
+              self.assertRaisesRegex(ValueError, 'checksum differs.*' + filename)):
+            runner.fixture_manifest(verify=True)
 
     def test_listing_uses_fixture_server_metadata(self):
         case_id = 'tests.sanctuary.test_monthly_deposit.DepositScreenshotTests.test_shared_assets_dispatch_for_cn'
@@ -219,9 +219,9 @@ print('COLLECTED_TEST_IDS=' + json.dumps([case.id() for case in cases]))
                 return json.dumps({'version': 1, 'fixtures': {key: item}})
             return original(path, *args, **kwargs)
 
-        with patch.object(type(runner.FIXTURE_MANIFEST), 'read_text', autospec=True, side_effect=replacement):
-            with self.assertRaisesRegex(ValueError, 'Duplicate fixture ID'):
-                runner.fixture_manifest(verify=False)
+        with (patch.object(type(runner.FIXTURE_MANIFEST), 'read_text', autospec=True, side_effect=replacement),
+              self.assertRaisesRegex(ValueError, 'Duplicate fixture ID')):
+            runner.fixture_manifest(verify=False)
 
     def test_sanctuary_missing_fixture_is_not_skipped(self):
         original = type(runner.FIXTURE_MANIFEST).is_file
@@ -231,9 +231,9 @@ print('COLLECTED_TEST_IDS=' + json.dumps([case.id() for case in cases]))
                 return False
             return original(path)
 
-        with patch.object(type(runner.FIXTURE_MANIFEST), 'is_file', autospec=True, side_effect=is_file):
-            with self.assertRaisesRegex(FileNotFoundError, 'sanctuary-full-s-20260921'):
-                runner.fixture_manifest(verify=True)
+        with (patch.object(type(runner.FIXTURE_MANIFEST), 'is_file', autospec=True, side_effect=is_file),
+              self.assertRaisesRegex(FileNotFoundError, 'sanctuary-full-s-20260921')):
+            runner.fixture_manifest(verify=True)
 
     def test_sanctuary_changed_fixture_is_rejected(self):
         original = runner.sha256
@@ -241,9 +241,9 @@ print('COLLECTED_TEST_IDS=' + json.dumps([case.id() for case in cases]))
         def checksum(path):
             return 'changed' if path.name == 'sanctuary-full-s-20260921.png' else original(path)
 
-        with patch.object(runner, 'sha256', side_effect=checksum):
-            with self.assertRaisesRegex(ValueError, 'checksum differs.*sanctuary-full-s-20260921'):
-                runner.fixture_manifest(verify=True)
+        with (patch.object(runner, 'sha256', side_effect=checksum),
+              self.assertRaisesRegex(ValueError, 'checksum differs.*sanctuary-full-s-20260921')):
+            runner.fixture_manifest(verify=True)
 
     def test_fixture_cannot_reference_another_business_directory(self):
         original = type(runner.FIXTURE_MANIFEST).read_text
@@ -255,9 +255,9 @@ print('COLLECTED_TEST_IDS=' + json.dumps([case.id() for case in cases]))
                 raw['fixtures'][key]['path'] = 'tests/fixtures/dimensional_exploration/' + key + '.png'
             return json.dumps(raw)
 
-        with patch.object(type(runner.FIXTURE_MANIFEST), 'read_text', autospec=True, side_effect=replacement):
-            with self.assertRaisesRegex(ValueError, 'Invalid fixture path'):
-                runner.fixture_manifest(verify=False)
+        with (patch.object(type(runner.FIXTURE_MANIFEST), 'read_text', autospec=True, side_effect=replacement),
+              self.assertRaisesRegex(ValueError, 'Invalid fixture path')):
+            runner.fixture_manifest(verify=False)
 
     def test_unknown_case_returns_preparation_status(self):
         args = SimpleNamespace(list=True, suite="dimensional_exploration", case="not.registered")
@@ -267,14 +267,14 @@ print('COLLECTED_TEST_IDS=' + json.dumps([case.id() for case in cases]))
         missing = {"version": 1, "fixtures": {"20260101-000000-001": {
             "path": "tests/fixtures/dimensional_exploration/MuMu-20260101-000000-001.png",
             "sha256": "0" * 64}}}
-        with patch.object(type(runner.FIXTURE_MANIFEST), "read_text", return_value=json.dumps(missing)):
-            with self.assertRaises(FileNotFoundError):
-                runner.fixture_manifest(verify=True)
+        with (patch.object(type(runner.FIXTURE_MANIFEST), "read_text", return_value=json.dumps(missing)),
+              self.assertRaises(FileNotFoundError)):
+            runner.fixture_manifest(verify=True)
 
     def test_changed_fixture_is_not_silently_accepted(self):
-        with patch.object(runner, "sha256", return_value="0" * 64):
-            with self.assertRaisesRegex(ValueError, "checksum differs"):
-                runner.fixture_manifest(verify=True)
+        with (patch.object(runner, "sha256", return_value="0" * 64),
+              self.assertRaisesRegex(ValueError, "checksum differs")):
+            runner.fixture_manifest(verify=True)
 
     def test_replay_only_advances_on_explicit_frame_request(self):
         replay = ReplayDevice(["20260925-231015-103", "20260925-231015-103"], ["BUY"])
@@ -311,6 +311,99 @@ class FixtureMaintenanceTests(unittest.TestCase):
         path = self.fixtures / "manifest.json"
         path.write_text(json.dumps({"version": 1, "fixtures": fixtures}), encoding="utf-8")
 
+    def save_annotation(self, item, **changes):
+        row = {
+            "id": "fixture_0001", "name": "sample_test_frame_01.png",
+            "image": item["path"], "sha256": item["sha256"],
+            "description_zh": "测试画面", "visible_facts": ["测试文字"],
+            "uncertain": [], "confidence": "高", "review_status": "reviewed",
+            **changes,
+        }
+        (self.fixtures / "annotations.json").write_text(json.dumps([row]), encoding="utf-8")
+
+    def test_annotations_report_all_uncovered_replay_paths(self):
+        item = self.register(self.suffix)
+        self.save_annotation(item)
+        more = {key: self.register(key) for key in ("first", "second")}
+        self.save_manifest({self.suffix: item, **more})
+        with self.assertRaises(ValueError) as exc:
+            annotations.check(self.fixtures.parent)
+        self.assertCountEqual(str(exc.exception).splitlines(),
+                              [f"missing replay annotation: {row['path']}" for row in more.values()])
+
+    def test_annotations_require_review_and_matching_hashes(self):
+        item = self.register(self.suffix)
+        self.save_manifest({self.suffix: item})
+        for status in ("uncertain", "needs_revision"):
+            self.save_annotation(item, review_status=status, review_note="待复核")
+            with self.subTest(status=status), self.assertRaisesRegex(ValueError, f"not reviewed.*{self.suffix}"):
+                annotations.check(self.fixtures.parent)
+        self.save_annotation(item)
+        catalog = self.fixtures / "annotations.json"
+        rows = json.loads(catalog.read_text(encoding="utf-8"))
+        rows[0].pop("review_status")
+        catalog.write_text(json.dumps(rows), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, f"{self.suffix}.*missing review status"):
+            annotations.check(self.fixtures.parent)
+        self.save_annotation(item)
+        self.save_manifest({self.suffix: {"path": item["path"]}})
+        with self.assertRaisesRegex(ValueError, f"missing manifest hash.*{self.suffix}"):
+            annotations.check(self.fixtures.parent)
+        self.save_manifest({self.suffix: {**item, "sha256": "0" * 64}})
+        with self.assertRaisesRegex(ValueError, f"manifest hash mismatch.*{self.suffix}"):
+            annotations.check(self.fixtures.parent)
+        self.save_manifest({self.suffix: item})
+        (self.root / item["path"]).write_bytes(b"replaced")
+        with self.assertRaisesRegex(ValueError, f"{self.suffix}.*image hash mismatch"):
+            annotations.check(self.fixtures.parent)
+
+    def test_annotations_check_explicit_replay_aliases(self):
+        item = self.register(self.suffix)
+        alias = self.register("copy")
+        self.save_manifest({self.suffix: item, "copy": alias})
+        self.save_annotation(item, source_aliases=["retired/source.png", alias["path"]])
+        self.assertEqual(annotations.check(self.fixtures.parent), {"reviewed": 1})
+        self.save_annotation(item, source_aliases=[alias["path"], alias["path"]])
+        with self.assertRaisesRegex(ValueError, "multiple annotations.*copy.png"):
+            annotations.check(self.fixtures.parent)
+        self.save_annotation(item, source_aliases=[alias["path"]])
+        (self.root / alias["path"]).write_bytes(b"other frame")
+        with self.assertRaisesRegex(ValueError, "alias missing or content differs.*copy.png"):
+            annotations.check(self.fixtures.parent)
+
+    def test_annotations_cover_relative_samples_and_reject_path_escape(self):
+        self.fixtures = self.fixtures.parent / "equipment_reroll"
+        item = self.register("initial", category="")
+        self.save_annotation(item)
+        manifest = self.fixtures / "manifest.json"
+        sample = {"id": "MuMu-initial", "path": "MuMu-initial.png", "sha256": item["sha256"]}
+        manifest.write_text(json.dumps({"version": 1, "samples": [sample]}), encoding="utf-8")
+        self.assertEqual(annotations.check(self.fixtures.parent), {"reviewed": 1})
+        sample["path"] = "missing.png"
+        manifest.write_text(json.dumps({"version": 1, "samples": [sample]}), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "missing replay annotation.*missing.png"):
+            annotations.check(self.fixtures.parent)
+        sample["path"] = "../elsewhere.png"
+        manifest.write_text(json.dumps({"version": 1, "samples": [sample]}), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "invalid replay path.*elsewhere.png"):
+            annotations.check(self.fixtures.parent)
+        manifest.write_text('{"version": 1, "unknown": []}', encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "expected either fixtures or samples"):
+            annotations.check(self.fixtures.parent)
+
+    def test_annotations_check_images_outside_manifests(self):
+        item = self.register(self.suffix)
+        self.save_annotation(item)
+        self.save_manifest({self.suffix: item})
+        self.register("unlisted")
+        reference = self.fixtures.parent / "reference" / "images"
+        reference.mkdir(parents=True)
+        (reference / "untracked.png").write_bytes(b"reference")
+        with self.assertRaises(ValueError) as exc:
+            annotations.check(self.fixtures.parent)
+        self.assertIn("unlisted.png", str(exc.exception))
+        self.assertIn("untracked.png", str(exc.exception))
+
     def test_contact_sheets_follow_manifest_and_allow_any_count(self):
         other = "20260101-000000-002"
         items = {self.suffix: self.register(self.suffix), other: self.register(other, "entry")}
@@ -326,9 +419,9 @@ class FixtureMaintenanceTests(unittest.TestCase):
         missing = {"path": f"tests/fixtures/dimensional_exploration/shop/MuMu-{self.suffix}.png"}
         self.save_manifest({self.suffix: missing})
         with (patch.object(contact_sheets, "ROOT", self.root),
-              patch.object(contact_sheets, "SOURCE", self.fixtures)):
-            with self.assertRaises(FileNotFoundError):
-                contact_sheets.fixture_groups()
+              patch.object(contact_sheets, "SOURCE", self.fixtures),
+              self.assertRaises(FileNotFoundError)):
+            contact_sheets.fixture_groups()
 
 
 if __name__ == "__main__":

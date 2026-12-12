@@ -3904,6 +3904,51 @@
           "reason": "一次性迁移脚本及专属测试已归档到忽略缓存，不属于日常离线测试；原测试源码保留在归档备份中"
         },
         {
+          "id": "tests.test_offline_runner.FixtureMaintenanceTests.test_annotations_report_all_uncovered_replay_paths",
+          "category": "资源基础",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "同一批漏标图逐一报出，同内容的其他路径不能自动代替标注"
+        },
+        {
+          "id": "tests.test_offline_runner.FixtureMaintenanceTests.test_annotations_require_review_and_matching_hashes",
+          "category": "资源基础",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "核对复核状态、回放清单、标注和原图内容"
+        },
+        {
+          "id": "tests.test_offline_runner.FixtureMaintenanceTests.test_annotations_check_explicit_replay_aliases",
+          "category": "资源基础",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "核对同业务历史路径与共用标注的内容，拒绝不一致或重复归属"
+        },
+        {
+          "id": "tests.test_offline_runner.FixtureMaintenanceTests.test_annotations_cover_relative_samples_and_reject_path_escape",
+          "category": "资源基础",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "核对装备洗练相对路径清单，拒绝跨目录和不明格式"
+        },
+        {
+          "id": "tests.test_offline_runner.FixtureMaintenanceTests.test_annotations_check_images_outside_manifests",
+          "category": "资源基础",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "检查回放清单外的参考图和新增截图是否漏标"
+        },
+        {
           "id": "tests.test_offline_runner.FixtureMaintenanceTests.test_contact_sheets_follow_manifest_and_allow_any_count",
           "category": "资源基础",
           "requires_device": false,
