@@ -85,7 +85,6 @@ $requiredPackageFiles = @(
     "gui.py",
     "release-manifest.json",
     "toolkit\python.exe",
-    "toolkit\WebApp\Alasio.exe",
     "toolkit\WebApp\resources\app.asar"
 )
 foreach ($relativePath in $requiredPackageFiles) {
@@ -120,11 +119,16 @@ foreach ($commitField in @("project_commit", "alasio_commit")) {
     }
 }
 
+$exeField = $manifest.PSObject.Properties['webapp_executable']
+$desktopExe = if ($null -eq $exeField) { 'Alasio.exe' } else { [string]$exeField.Value }
+if ($desktopExe -cnotin @('AES.exe', 'Alasio.exe')) { throw 'Unexpected desktop executable in the release manifest.' }
+$otherExe = if ($desktopExe -eq 'AES.exe') { 'Alasio.exe' } else { 'AES.exe' }
+$desktopRelative = "toolkit\WebApp\$desktopExe"
 $manifestFiles = [ordered]@{
     python_executable_sha256 = "toolkit\python.exe"
     uv_executable_sha256 = "toolkit\uv.exe"
     uv_lock_sha256 = "uv.lock"
-    webapp_executable_sha256 = "toolkit\WebApp\Alasio.exe"
+    webapp_executable_sha256 = $desktopRelative
     webapp_asar_sha256 = "toolkit\WebApp\resources\app.asar"
 }
 $frontendRelative = "toolkit\Lib\site-packages\frontend\build"
@@ -199,13 +203,30 @@ foreach ($relativePath in $protectedRelativePaths) {
     $protectedState[$relativePath] = Get-ProtectedFileState $installFile
 }
 
+# Keep any existing shortcut to the other executable name working. Fresh
+# releases contain only their canonical name, and no old files are removed.
+$alias = Get-Item -LiteralPath (Join-Path $installRoot "toolkit\WebApp\$otherExe") -ErrorAction SilentlyContinue
+if ($alias) {
+    if ($alias.PSIsContainer) { throw "Expected a file for the existing desktop executable: $($alias.FullName)" }
+    $toolkitDir = $alias.Directory.Parent
+    if (($alias.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
+        ($alias.Directory.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
+        ($toolkitDir.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+        throw "The existing desktop executable must be an ordinary file inside the install: $($alias.FullName)"
+    }
+}
+
 Write-Host "Updating program files in $installRoot"
 $excludedFiles = @($protectedRelativePaths | ForEach-Object { Join-Path $packageRoot $_ })
+$excludedFiles += Join-Path $packageRoot "toolkit\WebApp\$otherExe"
 & robocopy.exe $packageRoot $installRoot /E /COPY:DAT /DCOPY:DAT /R:2 /W:1 /XJ `
     /XF @excludedFiles /NFL /NDL /NJH /NJS /NP
 $robocopyExitCode = $LASTEXITCODE
 if ($robocopyExitCode -ge 8) {
     throw "Release update failed; robocopy exit code: $robocopyExitCode"
+}
+if ($alias) {
+    Copy-Item -LiteralPath (Join-Path $packageRoot $desktopRelative) -Destination $alias.FullName -Force
 }
 
 foreach ($relativePath in $protectedRelativePaths) {

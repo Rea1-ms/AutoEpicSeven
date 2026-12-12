@@ -11,7 +11,10 @@ param(
 
     [string]$OutputRoot,
 
-    [string]$ReleaseName
+    [string]$ReleaseName,
+
+    [ValidatePattern('^[0-9a-fA-F]{40}$')]
+    [string]$SourceCommit
 )
 
 Set-StrictMode -Version Latest
@@ -70,7 +73,8 @@ if (-not (Test-Path -LiteralPath $webAppSource -PathType Container)) {
     throw "WebApp source is not a directory: $webAppSource"
 }
 
-$webAppExecutable = Join-Path $webAppSource "Alasio.exe"
+$webAppExecutableName = if (Test-Path -LiteralPath (Join-Path $webAppSource 'AES.exe') -PathType Leaf) { 'AES.exe' } else { 'Alasio.exe' }
+$webAppExecutable = Join-Path $webAppSource $webAppExecutableName
 $webAppAsar = Join-Path $webAppSource "resources\app.asar"
 foreach ($requiredWebAppFile in @($webAppExecutable, $webAppAsar)) {
     if (-not (Test-Path -LiteralPath $requiredWebAppFile -PathType Leaf)) {
@@ -148,16 +152,19 @@ if ($LASTEXITCODE -ne 0) {
 }
 $pythonVersion = "$($pythonInfo.major).$($pythonInfo.minor).$($pythonInfo.patch)"
 
-& git -C $projectRoot diff --quiet
-if ($LASTEXITCODE -ne 0) {
-    throw "Tracked working tree changes must be committed before assembling a release."
-}
-& git -C $projectRoot diff --cached --quiet
-if ($LASTEXITCODE -ne 0) {
-    throw "Staged changes must be committed before assembling a release."
+if (-not $SourceCommit) {
+    & git -C $projectRoot diff --quiet
+    if ($LASTEXITCODE -ne 0) {
+        throw "Tracked working tree changes must be committed before assembling a release."
+    }
+    & git -C $projectRoot diff --cached --quiet
+    if ($LASTEXITCODE -ne 0) {
+        throw "Staged changes must be committed before assembling a release."
+    }
+    $SourceCommit = 'HEAD'
 }
 
-$projectCommit = (& git -C $projectRoot rev-parse HEAD | Out-String).Trim()
+$projectCommit = (& git -C $projectRoot rev-parse --verify "$SourceCommit^{commit}" | Out-String).Trim()
 if ($LASTEXITCODE -ne 0 -or -not $projectCommit) {
     throw "Unable to read the AutoEpicSeven commit."
 }
@@ -193,7 +200,7 @@ $archiveOptions = @()
 if ((git -C $projectRoot config --bool --default=false core.sparseCheckout) -eq 'true') {
     $archiveOptions += '--worktree-attributes'
 }
-& git -C $projectRoot archive @archiveOptions --format=zip "--output=$sourceArchivePath" HEAD -- @sourcePaths
+& git -C $projectRoot archive @archiveOptions --format=zip "--output=$sourceArchivePath" $projectCommit -- @sourcePaths
 if ($LASTEXITCODE -ne 0) {
     throw "git archive failed. Partial outputs were kept in: $OutputRoot"
 }
@@ -222,7 +229,7 @@ if (-not (Test-Path -LiteralPath $releaseUv -PathType Leaf)) {
 }
 
 Write-Host "Exporting dependencies from uv.lock"
-& $releaseUv --quiet export --project $projectRoot --frozen --no-dev --no-emit-project --format requirements.txt --output-file $requirementsPath
+& $releaseUv --quiet export --project $releasePath --frozen --no-dev --no-emit-project --format requirements.txt --output-file $requirementsPath
 if ($LASTEXITCODE -ne 0) {
     throw "uv export failed. uv.lock was not changed."
 }
@@ -259,7 +266,7 @@ $requiredReleaseFiles = @(
     "toolkit\Lib\site-packages\alasio\deploy_data\frontend\index.html",
     "toolkit\Lib\site-packages\alasio\deploy_data\frontend-manifest.pack",
     "toolkit\Lib\site-packages\alasio\deploy_data\webapp\app.asar",
-    "toolkit\WebApp\Alasio.exe",
+    "toolkit\WebApp\$webAppExecutableName",
     "toolkit\WebApp\resources\app.asar"
 )
 foreach ($relativePath in $requiredReleaseFiles) {
@@ -297,7 +304,8 @@ $manifest = [ordered]@{
     uv_lock_sha256 = (Get-FileHash -LiteralPath (Join-Path $releasePath "uv.lock") -Algorithm SHA256).Hash.ToLowerInvariant()
     frontend_tree_sha256 = Get-DirectoryTreeHash $frontendDestination
     frontend_manifest_sha256 = (Get-FileHash -LiteralPath (Join-Path $deployData "frontend-manifest.pack") -Algorithm SHA256).Hash.ToLowerInvariant()
-    webapp_executable_sha256 = (Get-FileHash -LiteralPath (Join-Path $webAppDestination "Alasio.exe") -Algorithm SHA256).Hash.ToLowerInvariant()
+    webapp_executable = $webAppExecutableName
+    webapp_executable_sha256 = (Get-FileHash -LiteralPath (Join-Path $webAppDestination $webAppExecutableName) -Algorithm SHA256).Hash.ToLowerInvariant()
     webapp_asar_sha256 = (Get-FileHash -LiteralPath (Join-Path $webAppDestination "resources\app.asar") -Algorithm SHA256).Hash.ToLowerInvariant()
 }
 $manifest |
