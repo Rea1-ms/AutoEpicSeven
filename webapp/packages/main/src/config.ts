@@ -1,5 +1,5 @@
 import {isMacintosh} from '@common/utils/env';
-import getAlasABSPath from '@common/utils/getAlasABSPath';
+import getAlasABSPath, {portableRoot} from '@common/utils/getAlasABSPath';
 import {ALAS_INSTR_FILE} from '@common/constant/config';
 import {validateConfigFile} from '@common/utils/validate';
 import {join} from 'path';
@@ -10,6 +10,9 @@ const fs = require('fs');
 const path = require('path');
 
 function getAlasPath() {
+  // A portable build owns its configuration even when launched from a checkout.
+  const distribution = portableRoot();
+  if (distribution) return distribution;
   let file;
   const currentFilePath = process.cwd();
   const pathLookup = [

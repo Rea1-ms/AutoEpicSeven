@@ -1,7 +1,9 @@
 import configparser
 import os
+import subprocess
+from pathlib import Path
 
-from deploy.Windows.config import DeployConfig
+from deploy.Windows.config import DeployConfig, ExecutionError
 from deploy.Windows.logger import Progress, logger
 from deploy.Windows.utils import cached_property
 from deploy.git_over_cdn.client import GitOverCdnClient
@@ -37,6 +39,28 @@ class GitOverCdnClientWindows(GitOverCdnClient):
 
 
 class GitManager(DeployConfig):
+    @property
+    def is_portable(self):
+        return (Path(self.root_filepath) / 'toolkit/portable.json').is_file()
+
+    def portable_update(self, check_only=False, manual=False):
+        from deploy.Windows.portable import PortableUpdate
+
+        try:
+            package = PortableUpdate(self)
+            if check_only:
+                package.initialize()
+                target = package.target()
+                current = package.head()
+                if target == current:
+                    return False
+                package.run('merge-base', '--is-ancestor', current, target)
+                return True
+            package.update(manual=manual)
+        except (OSError, ValueError, subprocess.SubprocessError, ExecutionError) as exc:
+            raise ExecutionError(f'Portable update failed: {exc}') from exc
+        return True
+
     @staticmethod
     def remove(file):
         try:
@@ -148,6 +172,9 @@ class GitManager(DeployConfig):
 
     def git_install(self):
         logger.hr('Update Alas', 0)
+
+        if self.is_portable:
+            return self.portable_update()
 
         if not self.AutoUpdate:
             logger.info('AutoUpdate is disabled, skip')

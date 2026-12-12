@@ -27,6 +27,8 @@ class Updater(DeployConfig, GitManager, PipManager):
     @property
     def delay(self):
         self.read()
+        if self.is_portable and not self.AutoUpdate:
+            return 0
         return int(self.CheckUpdateInterval) * 60
 
     @property
@@ -71,8 +73,15 @@ class Updater(DeployConfig, GitManager, PipManager):
         else:
             return logs
 
-    def _check_update(self) -> bool:
+    def _check_update(self):
         self.state = "checking"
+
+        if self.is_portable:
+            try:
+                return self.portable_update(check_only=True)
+            except ExecutionError as exc:
+                logger.warning(str(exc))
+                return "failed"
 
         if State.deploy_config.GitOverCdn:
             status = self.goc_client.get_status()
@@ -200,6 +209,8 @@ class Updater(DeployConfig, GitManager, PipManager):
     def update(self):
         logger.hr("Run update")
         try:
+            if self.is_portable:
+                return self.portable_update(manual=True)
             self.git_install()
             self.pip_install()
         except ExecutionError:
@@ -210,6 +221,7 @@ class Updater(DeployConfig, GitManager, PipManager):
         if self.state not in ("failed", 0, 1):
             return
         self._start_update()
+        return self.state != "failed"
 
     def _start_update(self):
         self.state = "start"

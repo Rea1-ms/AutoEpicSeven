@@ -1,6 +1,13 @@
 import {app} from 'electron';
 import {isMacintosh} from './env';
 import fs from 'fs';
+import {dirname, join, resolve, sep} from 'node:path';
+
+export function portableRoot(executable = process.execPath) {
+  const root = resolve(dirname(executable), '..');
+  return fs.existsSync(join(root, 'toolkit', 'portable.json')) ? root + sep : undefined;
+}
+
 /**
  * Get the absolute path of the project root directory
  * @param files
@@ -10,6 +17,8 @@ const getAlasABSPath = (
   files: string[] = ['**/config/deploy.yaml', '**/config/deploy.template.yaml'],
   rootName: string | string[] = ['AzurLaneAutoScript', 'Alas', 'StarRailCopilot', 'SRC'],
 ) => {
+  const portable = portableRoot();
+  if (portable) return portable;
   const path = require('path');
   const sep = path.sep;
   const fg = require('fast-glob');

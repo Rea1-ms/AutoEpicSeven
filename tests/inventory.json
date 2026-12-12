@@ -5414,6 +5414,33 @@
           "reason": "上游通用更新；合成数据与模拟设备，不访问实际账号或网络"
         },
         {
+          "id": "tests.upstream.test_deploy.PortableUpdateTests.test_disabled_does_not_fetch",
+          "category": "规则测试",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "便携包更新开关、更新失败识别与随包工具隔离"
+        },
+        {
+          "id": "tests.upstream.test_deploy.PortableUpdateTests.test_rejected_or_incomplete_update_is_not_success",
+          "category": "规则测试",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "便携包更新开关、更新失败识别与随包工具隔离"
+        },
+        {
+          "id": "tests.upstream.test_deploy.PortableUpdateTests.test_missing_git_does_not_use_system_git",
+          "category": "规则测试",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "便携包更新开关、更新失败识别与随包工具隔离"
+        },
+        {
           "id": "tests.upstream.test_deploy.DownloadTests.test_single_address_and_cached_commit",
           "category": "规则测试",
           "requires_device": false,

@@ -8,6 +8,8 @@ T = TypeVar("T")
 
 DEPLOY_CONFIG = './config/deploy.yaml'
 DEPLOY_TEMPLATE = './deploy/Windows/template.yaml'
+if os.path.isfile(os.path.join(os.path.dirname(__file__), '../../toolkit/portable.json')):
+    DEPLOY_TEMPLATE = './toolkit/deploy.template.yaml'
 
 
 class cached_property(Generic[T]):

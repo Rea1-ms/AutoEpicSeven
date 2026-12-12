@@ -1,6 +1,7 @@
 param(
     [Parameter(Mandatory)][string]$OutputDirectory,
-    [string]$DesktopDirectory
+    [string]$DesktopDirectory,
+    [string]$UpdateBranch
 )
 
 $ErrorActionPreference = 'Stop'
@@ -13,5 +14,6 @@ $python = & uv python find --system --managed-python $pythonVersion
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 $packageArgs = @((Join-Path $PSScriptRoot 'package_windows.py'), $OutputDirectory)
 if ($DesktopDirectory) { $packageArgs += '--desktop-directory', $DesktopDirectory }
+if ($UpdateBranch) { $packageArgs += '--update-branch', $UpdateBranch }
 & $python -I -B @packageArgs
 exit $LASTEXITCODE

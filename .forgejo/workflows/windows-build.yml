@@ -30,15 +30,27 @@ jobs:
         shell: sh
         env:
           BUILD_DIR: ${{ steps.prepare.outputs.directory }}
+          BUILD_REF: ${{ forgejo.ref }}
         run: |
           set -eu
           job=$BUILD_DIR
           archive="$(mktemp)"
           trap 'rm -f -- "$archive"' EXIT
+          case "$BUILD_REF" in
+            refs/heads/*) branch=${BUILD_REF#refs/heads/} ;;
+            refs/tags/v*) branch=master ;;
+            *) exit 1 ;;
+          esac
+          git check-ref-format --branch "$branch" > /dev/null
+          # 只带当前提交和目录对象。首次启动从随包文件生成内容对象。
+          git rev-list --objects --no-object-names --filter=blob:none -1 HEAD > "$RUNNER_TEMP/trees"
+          git pack-objects --stdout < "$RUNNER_TEMP/trees" > "$RUNNER_TEMP/portable.pack"
+          printf '%s\n%s\n' "$(git rev-parse HEAD)" "$branch" > "$RUNNER_TEMP/portable.ref"
           # 只排除仓库根目录的离线测试，保留 webapp 下的桌面端测试。
-          git archive --format=tar.gz --output="$archive" HEAD -- . ':(top,exclude)tests'
+          git archive --format=tar.gz --output="$archive" --add-file="$RUNNER_TEMP/portable.pack" \
+            --add-file="$RUNNER_TEMP/portable.ref" HEAD -- . ':(top,exclude)tests'
           scp "$archive" "windows-build:$job/source.tar.gz"
-          ssh -T windows-build tar.exe -xzf "$job/source.tar.gz" -C "$job"
+          ssh -T windows-build tar.exe --options hdrcharset=UTF-8 -xzf "$job/source.tar.gz" -C "$job"
 
           ssh -T windows-build pnpm --dir "$job/webapp" install --frozen-lockfile
           ssh -T windows-build pnpm --dir "$job/webapp" run test:runtime

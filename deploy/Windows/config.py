@@ -169,6 +169,8 @@ class DeployConfig(ConfigModel):
 
     @cached_property
     def git(self) -> str:
+        if os.path.isfile(self.filepath('./toolkit/portable.json')):
+            return self.filepath('./toolkit/Git/cmd/git.exe')
         exe = self.filepath(self.GitExecutable)
         if os.path.exists(exe):
             return exe

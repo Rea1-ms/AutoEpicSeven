@@ -5,14 +5,65 @@ import importlib
 import json
 import mimetypes
 import unittest
+from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock, PropertyMock, call, patch
 
 import requests
 
 from deploy.git_over_cdn.client import GitOverCdnClient
+from deploy.Windows.config import ExecutionError
 from deploy.Windows.git import GitConfigParser, GitManager
+from deploy.Windows.portable import PortableUpdate
 from module.webui.patch import patch_mimetype
+
+
+class PortableUpdateTests(unittest.TestCase):
+    def package(self):
+        package = object.__new__(PortableUpdate)
+        package.config = SimpleNamespace(AutoUpdate=True)
+        package.initialize = Mock()
+        package.head = Mock(return_value='1' * 40)
+        package.target = Mock(return_value='2' * 40)
+        package.run = Mock(return_value=b'')
+        package.install_dependencies = Mock()
+        return package
+
+    def test_disabled_does_not_fetch(self):
+        package = self.package()
+        package.config.AutoUpdate = False
+        package.update()
+        package.initialize.assert_called_once_with()
+        package.target.assert_not_called()
+
+    def test_rejected_or_incomplete_update_is_not_success(self):
+        package = self.package()
+        package.run.side_effect = ExecutionError('not a descendant')
+        with self.assertRaises(ExecutionError):
+            package.update()
+        package.install_dependencies.assert_not_called()
+        package.run.side_effect = None
+        package.root = Path('portable-test')
+        package.run.return_value = b'module/local.py\0'
+        with patch('deploy.Windows.portable.os.path.lexists', return_value=True), \
+                self.assertRaisesRegex(ExecutionError, 'Local file blocks update'):
+            package.update()
+        package.install_dependencies.assert_not_called()
+        package.run.return_value = b''
+        with self.assertRaisesRegex(ExecutionError, 'requested commit'):
+            package.update()
+        package.run.assert_called_with('merge', '--ff-only', '--no-stat', '--no-overwrite-ignore', '--no-edit', '2' * 40)
+
+    def test_missing_git_does_not_use_system_git(self):
+        package = self.package()
+        package.config.GitProxy = None
+        package.root = Path('portable-test').absolute()
+        package.git = package.root / 'toolkit/Git/cmd/git.exe'
+        with patch('deploy.Windows.portable.subprocess.run', side_effect=FileNotFoundError) as process, \
+                self.assertRaises(FileNotFoundError):
+            PortableUpdate.run(package, 'status')
+        self.assertEqual(process.call_count, 1)
+        self.assertEqual(process.call_args.args[0][0], str(package.git))
 
 
 class AdbReplacementTests(unittest.TestCase):

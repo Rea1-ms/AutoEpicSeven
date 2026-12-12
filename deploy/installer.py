@@ -13,6 +13,13 @@ from deploy.Windows.pip import PipManager
 
 class Installer(GitManager, PipManager, AdbManager, AppManager, AlasManager):
     def install(self):
+        if self.is_portable:
+            try:
+                self.git_install()
+            except ExecutionError as exc:
+                logger.warning(f'{exc}. Starting the installed version.')
+            return
+
         from deploy.Windows.atomic import atomic_failure_cleanup
         atomic_failure_cleanup('./config')
         try:

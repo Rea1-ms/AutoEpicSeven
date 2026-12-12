@@ -1,6 +1,8 @@
 """Assemble an unpacked Electron build and a relocatable Windows Python runtime."""
 
 import argparse
+import hashlib
+import json
 import os
 import re
 import shutil
@@ -8,28 +10,33 @@ import struct
 import subprocess
 import sys
 import tempfile
+import urllib.request
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DESKTOP = ROOT / "webapp/dist/win-unpacked"
+GIT_ARCHIVE = "PortableGit-2.56.1.2-64-bit.7z.exe"
+GIT_URL = f"https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/{GIT_ARCHIVE}"
+GIT_SHA256 = "61c3b2828a05e801c8b0f70abfd6df3d8af8c25dfd117d96aadb28f6f326f391"
 DIRECTORIES = ("assets", "bin", "module", "tasks", "deploy/Windows", "deploy/git_over_cdn")
 FILES = (
+    ".gitattributes", ".gitmodules",
     "LICENSE", "aes.py", "src.py", "gui.py", "installer.py", "deploy/installer.py",
     "deploy/set.py", "community/aio.py", "config/template.json", "data/redeem_codes.json",
     "requirements.txt", "uv.lock", "pyproject.toml",
 )
 
 
-def copy_backend(target):
+def copy_backend(target, branch):
     # A local checkout may contain account configuration, captured images, and credentials.
     # In CI the source tree is itself a git archive transferred to the Windows builder.
     if (ROOT / ".git").exists():
         paths = subprocess.check_output(["git", "ls-files", "-z", "--", *DIRECTORIES], cwd=ROOT)
-        # Include new runtime modules when locally testing a change before its first commit.
+        # Include runtime modules when testing a change before its first commit.
         paths += subprocess.check_output(
             ["git", "ls-files", "-z", "--others", "--exclude-standard", "--",
-             ":(glob)module/**/*.py", ":(glob)tasks/**/*.py"], cwd=ROOT)
+             ":(glob)module/**/*.py", ":(glob)tasks/**/*.py", "deploy/Windows/portable.py"], cwd=ROOT)
         sources = [ROOT / name.decode() for name in paths.split(b"\0") if name]
     else:
         sources = [p for folder in DIRECTORIES for p in (ROOT / folder).rglob("*")
@@ -46,8 +53,11 @@ def copy_backend(target):
     # The legacy deploy reader uses a line-oriented YAML parser. Preserve the template layout.
     template = (ROOT / "config/deploy.template-cn.yaml").read_text(encoding="utf-8")
     options = {
-        "AutoUpdate": "false", "InstallDependencies": "false", "AppAsarUpdate": "false",
-        "EnableReload": "false", "CheckUpdateInterval": "0", "AutoRestartTime": "null",
+        "Repository": "cn" if branch == "master" else "global", "Branch": branch,
+        "GitExecutable": "./toolkit/Git/cmd/git.exe", "AutoUpdate": "true",
+        "InstallDependencies": "true", "AppAsarUpdate": "false",
+        "ReplaceAdb": "false", "AutoConnect": "false",
+        "EnableReload": "true", "CheckUpdateInterval": "5", "AutoRestartTime": "null",
         "WebuiHost": "127.0.0.1",
     }
     for key, value in options.items():
@@ -56,20 +66,19 @@ def copy_backend(target):
             raise ValueError(f"Expected one {key} setting in the deployment template, found {count}")
     # Both the desktop and Python entry points initialize missing settings from a template.
     # Shipping the live config would overwrite user settings on the next extraction.
-    for filename in ("config/deploy.template.yaml", "deploy/Windows/template.yaml"):
-        (target / filename).write_text(template, encoding="utf-8")
+    (target / "toolkit/deploy.template.yaml").write_text(template, encoding="utf-8")
 
 
 def install_python(runtime, work):
     # The uv-managed standalone interpreter can be moved. A venv instead refers to
     # its build machine's interpreter; its Scripts/python.exe cannot be shipped alone.
     base = Path(sys.base_prefix)
-    runtime.mkdir()
     for file in ["python.exe", "pythonw.exe", "LICENSE.txt", *(p.name for p in base.glob("*.dll"))]:
         shutil.copyfile(base / file, runtime / file)
     for folder in ("Lib", "DLLs", "tcl"):
+        # uv owns the build interpreter. The copied interpreter is managed by this package.
         shutil.copytree(base / folder, runtime / folder,
-                        ignore=shutil.ignore_patterns("site-packages", "__pycache__", "*.pyc"))
+                        ignore=shutil.ignore_patterns("site-packages", "__pycache__", "*.pyc", "EXTERNALLY-MANAGED"))
     requirements = work / "runtime-requirements.txt"
     subprocess.run(["uv", "export", "--locked", "--no-dev", "--no-emit-project", "--no-header",
                     "--no-annotate", "--output-file", str(requirements)], cwd=ROOT,
@@ -77,6 +86,53 @@ def install_python(runtime, work):
     subprocess.run(["uv", "pip", "install", "--python", str(runtime / "python.exe"),
                     "--target", str(runtime / "Lib/site-packages"), "--link-mode", "copy",
                     "--require-hashes", "--requirements", str(requirements)], cwd=ROOT, check=True)
+    subprocess.run([str(runtime / "python.exe"), "-I", "-B", "-m", "ensurepip"], cwd=runtime, check=True)
+    shutil.copyfile(Path(shutil.which("uv")).resolve(), runtime / "uv.exe")
+
+
+def install_git(runtime):
+    default = Path(os.environ.get("LOCALAPPDATA", ROOT / "build")) / "AutoEpicSeven/build-cache"
+    cache = Path(os.environ.get("AES_BUILD_CACHE", default))
+    cache.mkdir(parents=True, exist_ok=True)
+    archive = cache / GIT_ARCHIVE
+    if not archive.exists():
+        with urllib.request.urlopen(GIT_URL, timeout=120) as response:
+            payload = response.read()
+        if hashlib.sha256(payload).hexdigest() != GIT_SHA256:
+            raise ValueError("PortableGit download checksum mismatch")
+        archive.write_bytes(payload)
+    if hashlib.sha256(archive.read_bytes()).hexdigest() != GIT_SHA256:
+        raise ValueError(f"PortableGit cache checksum mismatch: {archive}")
+    # Use the extractor already pinned by electron-builder.
+    extractor = ROOT / "webapp/node_modules/7zip-bin/win/x64/7za.exe"
+    subprocess.run([str(extractor), "x", "-bd", "-bb0", f"-o{runtime / 'Git'}", str(archive)], check=True)
+    git = runtime / "Git/cmd/git.exe"
+    version = subprocess.check_output([str(git), "--version"], text=True).strip()
+    if version != "git version 2.56.1.windows.2":
+        raise ValueError(f"Unexpected PortableGit version: {version}")
+
+
+def seed_update(runtime, branch):
+    seed = runtime / "portable.pack"
+    if (ROOT / ".git").exists():
+        def git(*args):
+            return subprocess.check_output(["git", *args], cwd=ROOT)
+
+        commit = git("rev-parse", "HEAD").decode().strip()
+        branch = branch or git("branch", "--show-current").decode().strip()
+        objects = git("rev-list", "--objects", "--no-object-names", "--filter=blob:none", "-1", commit)
+        with seed.open("xb") as output:
+            subprocess.run(["git", "pack-objects", "--stdout"], input=objects, stdout=output, cwd=ROOT, check=True)
+    else:
+        commit, ref = (ROOT / "portable.ref").read_text(encoding="utf-8").splitlines()
+        branch = branch or ref
+        shutil.copyfile(ROOT / "portable.pack", seed)
+    if not re.fullmatch("[0-9a-f]{40}", commit) or not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_./-]*", branch):
+        raise ValueError("Invalid build commit or update branch. Specify -UpdateBranch for a detached checkout.")
+    subprocess.run([str(runtime / "Git/cmd/git.exe"), "check-ref-format", "--branch", branch], check=True)
+    metadata = {"commit": commit, "branch": branch, "directories": DIRECTORIES, "files": FILES}
+    (runtime / "portable.json").write_text(json.dumps(metadata), encoding="utf-8")
+    return branch
 
 
 def verify_backend(bundle):
@@ -87,17 +143,37 @@ import sys
 from pathlib import Path
 assert Path(sys.prefix).samefile('toolkit'), sys.prefix
 import av, cv2, pponnxcr
+from deploy.Windows.portable import PortableUpdate
+from deploy.Windows.config import DeployConfig
+portable = PortableUpdate(DeployConfig())
+portable.initialize()
+assert portable.head() == portable.metadata["commit"]
+assert portable.git.samefile(portable.config.git)
+assert portable.config.AutoUpdate and portable.config.EnableReload
+assert not portable.config.ReplaceAdb and not portable.config.AutoConnect
+assert portable.run("ls-files", "-t", "--", "gui.py", offline=True).startswith(b"H ")
+if portable.run("diff", "--name-only", "HEAD", "--", offline=True):
+    if sys.argv[1] == "release":
+        raise RuntimeError("The shipped backend differs from the build commit")
+    print("Local preview contains edits. Automatic updates will preserve them and stop before merge.")
+from importlib.util import find_spec
+assert Path(find_spec("pip").origin).resolve().is_relative_to(Path("toolkit").resolve())
+assert not Path("tests").exists()
 from starlette.testclient import TestClient
 from module.device.device import Device
 from module.webui.app import app
+from unittest.mock import patch
 models = Path(pponnxcr.__file__).parent / 'model'
 assert any(models.rglob('*.onnx')), models
-with TestClient(app()) as client:
+# Exercise normal startup without fetching the live branch during packaging.
+with patch.object(PortableUpdate, "target", PortableUpdate.head), TestClient(app()) as client:
     response = client.get('/')
     assert response.status_code == 200 and 'pywebio' in response.text.lower()
 """
-    subprocess.run([str(bundle / "toolkit/python.exe"), "-E", "-s", "-B", "-c", probe],
-                   cwd=bundle, check=True, timeout=90)
+    kind = "preview" if (ROOT / ".git").exists() else "release"
+    subprocess.run([str(bundle / "toolkit/python.exe"), "-E", "-s", "-B", "-c", probe, kind],
+                   cwd=bundle, check=True, timeout=300)
+    subprocess.run([str(bundle / "toolkit/uv.exe"), "--version"], cwd=bundle, check=True, timeout=20)
     adb = bundle / "toolkit/Lib/site-packages/adbutils/binaries/adb.exe"
     subprocess.run([str(adb), "version"], cwd=bundle, check=True, timeout=20)
 
@@ -124,7 +200,7 @@ for (const name of ['python-shell', 'tree-kill', 'fs-extra', 'mustache', 'yaml',
                    env={**os.environ, "ELECTRON_RUN_AS_NODE": "1"})
 
 
-def package(output, shell=DEFAULT_DESKTOP):
+def package(output, shell=DEFAULT_DESKTOP, branch=None):
     if sys.platform != "win32" or sys.version_info[:3] != (3, 10, 19) or struct.calcsize("P") != 8:
         raise RuntimeError("Use deploy/package_windows.ps1 with the pinned Windows x64 interpreter")
     # electron-builder names its binary after the product, and also ships helper executables.
@@ -141,13 +217,17 @@ def package(output, shell=DEFAULT_DESKTOP):
     work = Path(tempfile.mkdtemp(prefix="build-", dir=output))
     bundle = work / "AutoEpicSeven"
     bundle.mkdir()
-    copy_backend(bundle)
+    runtime = bundle / "toolkit"
+    runtime.mkdir()
+    install_git(runtime)
+    branch = seed_update(runtime, branch)
+    copy_backend(bundle, branch)
     shutil.copytree(shell, bundle / "desktop")
-    install_python(bundle / "toolkit", work)
+    install_python(runtime, work)
     (bundle / "AutoEpicSeven.cmd").write_text(
         '@echo off\nsetlocal\ncd /d "%~dp0" || exit /b 1\n'
         'set "PYTHONHOME="\nset "PYTHONPATH="\nset "PYTHONNOUSERSITE=1"\n'
-        f'start "" "desktop\\{executables[0].name}" --relaunch\n',
+        f'start "" "desktop\\{executables[0].name}"\n',
         encoding="ascii",
     )
     # Smoke checks may create logs or migrate config. Archive the pristine distribution
@@ -167,5 +247,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output_directory", type=Path)
     parser.add_argument("--desktop-directory", type=Path, default=DEFAULT_DESKTOP)
+    parser.add_argument("--update-branch")
     arguments = parser.parse_args()
-    package(arguments.output_directory.resolve(), arguments.desktop_directory.resolve())
+    package(arguments.output_directory.resolve(), arguments.desktop_directory.resolve(), arguments.update_branch)
