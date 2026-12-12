@@ -1,9 +1,19 @@
-"""Process-wide state shared by resource cleanup and main-page navigation.
+from collections.abc import Callable
 
-Completion means navigation has accepted the configured assets language,
-not that the in-game text was recognized. Keep it across consecutive tasks.
-A full resource release (including set_lang) starts a new check without
-importing task pages before their server-specific routes are needed.
-"""
 
-completed = False
+class LanguageCheck:
+    """Remember the configured assets language accepted in one resource session."""
+
+    def __init__(self):
+        self._accepted: str | None = None
+
+    def run_if_needed(self, lang: str, check: Callable[[], str | None]) -> bool:
+        """Return whether the check ran, so navigation can rescan after moving."""
+        if self._accepted == lang:
+            return False
+
+        # Only a matching result is reusable. A reset during navigation replaces
+        # this instance, so even a late result for the same language stays here.
+        if check() == lang:
+            self._accepted = lang
+        return True
