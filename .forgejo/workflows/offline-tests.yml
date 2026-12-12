@@ -22,9 +22,6 @@ name: 游戏离线回归
     paths: *test_paths
   workflow_dispatch:
 
-permissions:
-  contents: read
-
 # 构建机复用专用检出目录，上一轮结束后才能切换提交。
 concurrency:
   group: autoepicseven-offline
@@ -57,20 +54,36 @@ jobs:
             exit 1
           fi
           run=$(node -p 'require("node:crypto").randomUUID()')
-          ssh -T windows-build git init -q "$TEST_ROOT"
+          echo "初始化离线测试目录，目标提交 $commit"
+          ssh -nT windows-build git init -q "$TEST_ROOT"
 
-          # 只传本次快照中构建机缺少的对象。保留真实提交和索引，供报告与源码检查使用。
+          # 远端命令不从 SSH 标准输入读取对象列表或二进制包。
+          echo "读取构建机已有对象清单"
           git rev-list --objects --no-object-names -1 "$commit" > "$RUNNER_TEMP/objects"
-          ssh -T windows-build git -C "$TEST_ROOT" cat-file --batch-check \
-            < "$RUNNER_TEMP/objects" > "$RUNNER_TEMP/known"
-          awk '$2 ~ /^missing/ {print $1}' "$RUNNER_TEMP/known" > "$RUNNER_TEMP/missing"
+          ssh -nT windows-build git -C "$TEST_ROOT" cat-file --batch-all-objects --batch-check --unordered > "$RUNNER_TEMP/known"
+          # 首次同步时已有清单为空，按文件名区分两份输入。
+          awk 'FILENAME == ARGV[1] {known[$1] = 1; next} !($1 in known) {print $1}' \
+            "$RUNNER_TEMP/known" "$RUNNER_TEMP/objects" > "$RUNNER_TEMP/missing"
+          echo "本次快照 $(wc -l < "$RUNNER_TEMP/objects") 个对象，需补传 $(wc -l < "$RUNNER_TEMP/missing") 个"
           if [ -s "$RUNNER_TEMP/missing" ]; then
-            git pack-objects --stdout --window=0 < "$RUNNER_TEMP/missing" |
-              ssh -T windows-build git -C "$TEST_ROOT" index-pack --stdin
+            echo "打包缺少的对象"
+            git pack-objects --window=0 "$RUNNER_TEMP/pack" < "$RUNNER_TEMP/missing" > "$RUNNER_TEMP/packs"
+            while read -r hash; do
+              pack="pack-$hash.pack"
+              echo "传输 $pack，$(wc -c < "$RUNNER_TEMP/$pack") 字节"
+              scp "$RUNNER_TEMP/$pack" "windows-build:$TEST_ROOT/.git/objects/pack/$pack" < /dev/null
+              echo "校验对象包并生成索引"
+              actual=$(ssh -nT windows-build git -C "$TEST_ROOT" index-pack ".git/objects/pack/$pack")
+              if [ "$(printf '%s' "$actual" | tr -d '\r')" != "$hash" ]; then
+                echo "构建机对象包校验值不符：$pack" >&2
+                exit 1
+              fi
+            done < "$RUNNER_TEMP/packs"
           fi
           # 传输不含父提交，按浅检出登记边界。
-          ssh -T windows-build pwsh.exe -NoProfile -NonInteractive -Command Add-Content -LiteralPath "$TEST_ROOT/.git/shallow" -Encoding ascii -Value "$commit"
-          ssh -T windows-build git -C "$TEST_ROOT" checkout -q --detach "$commit"
+          echo "登记浅检出边界并切换到 $commit"
+          ssh -nT windows-build pwsh.exe -NoProfile -NonInteractive -Command Add-Content -LiteralPath "$TEST_ROOT/.git/shallow" -Encoding ascii -Value "$commit"
+          ssh -nT windows-build git -C "$TEST_ROOT" checkout -q --detach "$commit"
           printf 'run=%s\n' "$run" >> "$FORGEJO_OUTPUT"
 
       - name: 检查标注、失败处理和完整离线测试集
@@ -79,7 +92,7 @@ jobs:
           TEST_RUN: ${{ steps.sync.outputs.run }}
         run: |
           set -eu
-          ssh -T windows-build pwsh.exe -NoProfile -NonInteractive -File "$TEST_ROOT/dev_tools/testing/run_forgejo.ps1" -Commit "$FORGEJO_SHA" -RunId "$TEST_RUN"
+          ssh -nT windows-build pwsh.exe -NoProfile -NonInteractive -File "$TEST_ROOT/dev_tools/testing/run_forgejo.ps1" -Commit "$FORGEJO_SHA" -RunId "$TEST_RUN"
 
       - name: 取回本次报告和失败附件
         if: always() && steps.sync.outputs.run != ''
