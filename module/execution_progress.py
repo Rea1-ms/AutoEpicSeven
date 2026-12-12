@@ -61,6 +61,7 @@ class ExecutionProgress:
         self.standalone = False
         self.details = {}
         self._details_published = False
+        self.idle_tasks = {}
 
     @property
     def completed(self):
@@ -72,11 +73,22 @@ class ExecutionProgress:
 
     def _publish(self, state):
         detail = {'standalone': self.standalone, 'metrics': self.details}
+        if self.idle_tasks and state in ('waiting', 'running') and not self.standalone:
+            detail['idle_tasks'] = self.idle_tasks
         self._details_published = self.events.publish_progress(
             self.config_name, state, completed=self.completed,
             total=self.total or None, task=self.task,
-            **({'task_detail': detail} if self.standalone or self.details else {}),
+            **({'task_detail': detail} if self.standalone or self.details or 'idle_tasks' in detail else {}),
         )
+
+    def update_idle(self, command, state, **observations):
+        """An idle helper has no slot in the current due batch."""
+        if command not in self.idle_tasks:
+            return
+        item = {**self.idle_tasks[command], **observations, 'state': state}
+        if item != self.idle_tasks[command] or not self._details_published:
+            self.idle_tasks = {**self.idle_tasks, command: item}
+            self._publish('waiting')
 
     def update_pending(self, commands, skip_restart=False):
         pending = set(commands)
@@ -135,6 +147,7 @@ class ExecutionProgress:
         self._publish('waiting')
 
     def stop(self, state='stopped'):
+        self.idle_tasks = {}
         if not self.standalone:
             self.task = ''
             self.details = {}

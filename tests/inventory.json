@@ -23510,6 +23510,15 @@
           "reason": "空闲任务的进入、让出、重排和调度隔离"
         },
         {
+          "id": "tests.core.test_execution_progress.SchedulerProgressIntegrationTests.test_idle_status_does_not_count_as_batch_work",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "挂机状态与普通任务计数分离，关闭后清理"
+        },
+        {
           "id": "tests.core.test_execution_progress.SchedulerProgressIntegrationTests.test_idle_deadline_and_subsecond_config_edits",
           "category": "规则",
           "requires_device": false,

@@ -12,6 +12,17 @@ class ForgeSchedule:
     login_seconds: float = 0
     hit_rate: float | None = None
     box_value: float | None = None
+    storage: tuple[int, int] | None = None
+    full_at: datetime | None = None
+
+    def describe(self, mode):
+        smart = mode == "smart"
+        return {
+            "mode": mode,
+            "storage": self.storage,
+            "check_at": self.ready_at.timestamp() if smart and self.ready_at not in (datetime.min, datetime.max) else None,
+            "full_at": self.full_at.timestamp() if smart and self.full_at else None,
+        }
 
     def _check_rate(self, hit_rate):
         # A changed hammer invalidates the old time per item. Different
@@ -51,6 +62,8 @@ class ForgeSchedule:
     def depart(self, now, storage, *, close_game=False, hit_rate=None, box_value=None):
         self._check_rate(hit_rate)
         self.box_value = box_value
+        self.storage = storage
+        self.full_at = None
         # First visit is a short calibration. An unreadable counter must
         # neither cause an immediate relaunch nor imply an empty box.
         self.previous = None
@@ -62,7 +75,10 @@ class ForgeSchedule:
                 delay = (capacity - count) * (self.seconds_per_item or 2.5)
                 if self.seconds_per_item is None:
                     delay = min(delay, 150)
-                elif close_game:
+                else:
+                    # A calibration visit or early login is not a prediction of capacity.
+                    self.full_at = now + timedelta(seconds=delay)
+                if close_game and self.seconds_per_item is not None:
                     # Production continues during login. A single unusually
                     # slow connection should not trigger repeated relaunches.
                     delay -= min(90, self.login_seconds)

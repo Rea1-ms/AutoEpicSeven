@@ -233,6 +233,46 @@ class SchedulerProgressIntegrationTests(unittest.TestCase):
         c.task_delay.assert_not_called()
         c.task_call.assert_not_called()
 
+    def test_idle_status_does_not_count_as_batch_work(self):
+        runner = self.idle_runner()
+        job = IdleTask("SpecialActivity", "sample_idle", lambda c: c.opt_in,
+                       describe=lambda _: {"mode": "smart", "check_at": 200, "full_at": 250})
+        runner.idle_tasks = (job,)
+        progress = runner.execution_progress
+        progress.idle_tasks = runner._idle_status(busy=False)
+        progress.waiting()
+
+        def snapshot():
+            return self.events.publish_progress.call_args.kwargs["task_detail"]["idle_tasks"][job.command]
+
+        self.assertEqual(snapshot()["state"], "waiting")
+        self.assertEqual(snapshot()["check_at"], 200)
+        self.assertEqual(snapshot()["full_at"], 250)
+
+        def active():
+            self.assertEqual(snapshot()["state"], "starting")
+            self.assertIsNone(snapshot()["check_at"])
+            started = snapshot()["started_at"]
+            self.assertGreater(started, 0)
+            runner.idle_window.report("running", storage=(20, 35))
+            self.assertEqual(snapshot()["started_at"], started)
+            self.assertEqual(snapshot()["storage"], (20, 35))
+            self.assertEqual(self.events.publish_progress.call_args.args[1], "waiting")
+            runner.idle_window.report("yielding")
+            self.assertEqual(snapshot()["state"], "yielding")
+
+        runner.sample_idle = active
+        self.assertTrue(runner.run_idle_task())
+        self.assertEqual((progress.completed, progress.total), (0, 0))
+        progress.idle_tasks = runner._idle_status(busy=True)
+        progress.update_pending(["Mail"])
+        self.assertEqual(snapshot()["state"], "paused")
+        self.assertEqual((progress.completed, progress.total), (0, 1))
+        runner.config.opt_in = False
+        self.assertEqual(runner._idle_status(busy=False), {})
+        progress.stop()
+        self.assertNotIn("task_detail", self.events.publish_progress.call_args.kwargs)
+
     def test_idle_deadline_and_subsecond_config_edits(self):
         runner = self.idle_runner()
         deadline = datetime.now() + timedelta(seconds=6)
@@ -246,13 +286,31 @@ class SchedulerProgressIntegrationTests(unittest.TestCase):
         wake = datetime.now() + timedelta(minutes=3)
         runner.idle_tasks = (IdleTask("SpecialActivity", "deferred", lambda c: True, ready_at=lambda _: wake),)
         self.assertFalse(runner.run_idle_task())
-        self.assertEqual(runner._idle_wake_at, wake)
+        from module.idle import IdleRun, scheduled_queue
+
+        regular = runner.config.waiting_task[0]
+        check = IdleRun("SpecialActivity", "deferred", wake)
+        self.assertEqual(runner._scheduled_checks, [check])
+        self.assertEqual(scheduled_queue([regular], runner._scheduled_checks), [check, regular])
+        self.assertEqual(scheduled_queue([regular], [IdleRun("Mail", "helper", regular.next_run)]), [regular])
         with patch('module.alas.datetime', wraps=datetime) as clock:
             clock.now.return_value = wake + timedelta(seconds=1)
-            self.assertFalse(runner.wait_until(wake + timedelta(hours=1)))
-            self.assertTrue(runner.wait_until(wake - timedelta(seconds=5)))
+            self.assertFalse(runner._wait_for_task(check))
+            self.assertTrue(runner._wait_for_task(SimpleNamespace(next_run=wake - timedelta(seconds=5))))
         runner.config.task_call.assert_not_called()
         runner.config.task_delay.assert_not_called()
+        # A check wakes the scheduler, but work that becomes due in the
+        # meantime still wins. Never execute the daily batch for a check.
+        c = runner.config
+        due = SimpleNamespace(command="Gacha", next_run=datetime.now() - timedelta(seconds=2))
+        c.get_next.side_effect = [regular, due]
+        runner.deferred = Mock()
+        runner.wait_until = Mock(return_value=True)
+        self.assertEqual(runner.get_next_task(), "Gacha")
+        runner.wait_until.assert_called_once_with(wake, idle=True)
+        runner.deferred.assert_not_called()
+        c.task_call.assert_not_called()
+        c.task_delay.assert_not_called()
         watcher = ConfigWatcher()
         with patch("module.config.watcher.os.stat", side_effect=[
                 SimpleNamespace(st_mtime=10.1), SimpleNamespace(st_mtime=10.9)]):

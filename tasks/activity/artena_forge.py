@@ -165,9 +165,15 @@ class ArtenaForge(UI):
         elif personal > 0:
             limit = min(remaining, personal)
             if schedule is not None:
-                schedule.arrive(datetime.now(), self._storage(), **self._production())
+                schedule.storage = self._storage()
+                if mode == "smart":
+                    schedule.arrive(datetime.now(), schedule.storage, **self._production())
+                if idle and idle.report:
+                    idle.report("forging", storage=schedule.storage)
             self.forge(limit if idle else min(seconds, limit), idle=idle, mode=mode)
-            if schedule is not None:
+            if schedule is not None and mode != "smart":
+                schedule.storage = self._storage()
+            if schedule is not None and mode == "smart":
                 closes = self.config.Optimization_WhenTaskQueueEmpty in {"close_game", "close_emulator"}
                 schedule.depart(datetime.now(), self._storage(), close_game=closes, **self._production())
                 logger.info(f"Artena: next storage check at {schedule.ready_at:%H:%M:%S}")
@@ -410,6 +416,7 @@ class ArtenaForge(UI):
         next_offer = None
         settling = Timer(0.4)
         last_progress = None
+        sample = Timer(15).start() if idle and idle.report else None
         while True:
             if skip_first_screenshot:
                 skip_first_screenshot = False
@@ -422,6 +429,8 @@ class ArtenaForge(UI):
                 # Reserve navigation time. Once interrupted we only close
                 # panels, confirm outstanding clicks or finish a timed round.
                 leaving = budget.reached() or idle.should_yield(reserve=5)
+                if leaving and idle.report:
+                    idle.report("yielding")
             if opening_panel is not None and opening_panel.reached():
                 opening_panel = None
             if storage_visible:
@@ -435,6 +444,11 @@ class ArtenaForge(UI):
                     daily_checked = False
                     check_upgrades = True
                     stalled.reset()
+                    if sample:
+                        sample.clear()
+                if sample and not leaving and sample.reached():
+                    idle.report("forging", storage=self._storage())
+                    sample.reset()
                 if leaving and opening_panel is None and not pending_sale and daily_pending is None:
                     return True
             if stalled.reached():

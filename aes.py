@@ -19,7 +19,7 @@ def _artena_idle_enabled(config):
 class AutoEpicSeven(AzurLaneAutoScript):
     _forge_key = None
 
-    def _forge_ready_at(self):
+    def _forge_mode(self):
         from tasks.activity.artena_schedule import ForgeSchedule
 
         mode = self.config.cross_get("SpecialActivity.SpecialActivity.ArtenaMode", default="smart")
@@ -27,6 +27,14 @@ class AutoEpicSeven(AzurLaneAutoScript):
         if self._forge_key != key:
             self._forge_key = key
             self._forge_schedule = ForgeSchedule()
+        return mode
+
+    def _forge_status(self):
+        mode = self._forge_mode()
+        return self._forge_schedule.describe(mode)
+
+    def _forge_ready_at(self):
+        mode = self._forge_mode()
         if mode == "accelerated":
             return datetime.min
         # Inspect only an existing lobby frame. Normal mode never launches
@@ -40,7 +48,7 @@ class AutoEpicSeven(AzurLaneAutoScript):
         return self._forge_schedule.ready_at if mode == "smart" else None
 
     idle_tasks = (IdleTask("SpecialActivity", "idle_artena_forge", _artena_idle_enabled,
-                           ready_at=_forge_ready_at),)
+                           ready_at=_forge_ready_at, describe=_forge_status),)
 
     def idle_artena_forge(self):
         from tasks.activity.artena_forge import ArtenaForge, lobby_storage_full
@@ -60,7 +68,7 @@ class AutoEpicSeven(AzurLaneAutoScript):
         if self.idle_window.should_yield(reserve=5):
             return True
         return ArtenaForge(self.config, device=self.device, task="SpecialActivity").run(
-            idle=self.idle_window, mode=mode, schedule=self._forge_schedule if mode == "smart" else None,
+            idle=self.idle_window, mode=mode, schedule=self._forge_schedule,
         )
 
     def restart(self):
