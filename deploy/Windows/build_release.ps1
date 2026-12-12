@@ -180,13 +180,20 @@ New-Item -ItemType Directory -Path $OutputRoot -Force | Out-Null
 Write-Host "Exporting tracked AutoEpicSeven files from $shortCommit"
 $sourcePaths = @(
     ".",
+    ":(top,exclude)tests",
     ":(exclude,icase,glob)**/.env",
     ":(exclude,icase,glob)**/.env.*",
     ":(exclude,icase)config/deploy.yaml",
     ":(exclude,icase,glob)config/*.db",
     ":(exclude,icase,glob)config/*.db-*"
 )
-& git -C $projectRoot archive --format=zip "--output=$sourceArchivePath" HEAD -- @sourcePaths
+# The build worker has no offline test blobs. Read attributes from its
+# sparse checkout so archive does not build an index for the omitted files.
+$archiveOptions = @()
+if ((git -C $projectRoot config --bool --default=false core.sparseCheckout) -eq 'true') {
+    $archiveOptions += '--worktree-attributes'
+}
+& git -C $projectRoot archive @archiveOptions --format=zip "--output=$sourceArchivePath" HEAD -- @sourcePaths
 if ($LASTEXITCODE -ne 0) {
     throw "git archive failed. Partial outputs were kept in: $OutputRoot"
 }

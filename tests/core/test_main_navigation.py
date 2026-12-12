@@ -106,6 +106,30 @@ class NavigationTests(unittest.TestCase):
         server.set_lang('cn')
         Page.clear_connection()
 
+    def test_language_check_is_shared_until_full_release_or_language_change(self):
+        from module.base.resource import release_resources
+
+        server.set_lang('cn')
+        first = Route([frame(0)])
+        second = Route([frame(0)])
+        with patch.object(first, 'ui_goto') as go, patch.object(second, 'ui_goto') as repeat:
+            self.assertFalse(first.handle_lang_check(page_sanctuary))
+            self.assertTrue(first.acquire_lang_checked())
+            go.assert_called_once_with(page_main)
+            self.assertFalse(second.acquire_lang_checked())
+
+            release_resources(next_task='Arena')
+            self.assertFalse(second.acquire_lang_checked())
+            repeat.assert_not_called()
+
+            release_resources()
+            self.assertTrue(second.handle_lang_check(page_main))
+            self.assertFalse(first.handle_lang_check(page_main))
+            server.set_lang('global_cn')
+            self.assertTrue(second.acquire_lang_checked())
+            repeat.assert_called_once_with(page_main)
+            self.assertEqual(server.lang, 'global_cn')
+
     def test_both_servers_both_layouts_go_through_actual_ui_goto(self):
         for lang in ('cn', 'global_cn'):
             server.set_lang(lang)
@@ -196,9 +220,12 @@ class NavigationTests(unittest.TestCase):
 
     def test_server_import_and_graph_routes_in_fresh_processes(self):
         code = """
+import sys
 import module.config.server as server
 server.server = {package!r}
 server.set_lang({lang!r})
+assert 'tasks.base.main_page' not in sys.modules, 'Selecting a language imported the main page'
+assert 'tasks.base.page' not in sys.modules, 'Selecting a language registered the page graph'
 from tasks.base.ui import UI
 from tasks.base.page import Page, page_main, page_secret_shop, page_common_activity, page_menu
 for destination in (page_secret_shop, page_common_activity):
@@ -212,5 +239,8 @@ for destination in (page_secret_shop, page_common_activity):
 """
         for package, lang in (('CN-Official', 'cn'), ('OVERSEA-Play', 'global_cn'), ('OVERSEA-Play', 'global_en')):
             with self.subTest(package=package, lang=lang):
-                result = subprocess.run([sys.executable, '-B', '-X', 'utf8', '-c', code.format(package=package, lang=lang)], cwd=WORKTREE, capture_output=True, text=True, encoding='utf-8')
+                result = subprocess.run(
+                    [sys.executable, '-B', '-X', 'utf8', '-c', code.format(package=package, lang=lang)],
+                    cwd=WORKTREE, capture_output=True, text=True, encoding='utf-8', timeout=30, check=False,
+                )
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)

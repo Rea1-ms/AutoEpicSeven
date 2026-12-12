@@ -716,8 +716,8 @@ def debug_step(config, device):
     arena = Arena(config=config, device=device)
     result = arena.arena_goto(skip_first_screenshot=True)
     if result == "entered":
-        logger.info("Entered the regular arena")
+        logger.info("Entered the regular Arena")
     elif result == "settling_npc":
-        logger.info("Entered the NPC arena during settlement")
+        logger.info("Entered the NPC Arena during settlement")
     else:
         raise SystemExit(f"未能进入竞技场：{result}")

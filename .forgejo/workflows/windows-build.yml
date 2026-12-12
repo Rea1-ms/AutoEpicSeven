@@ -26,17 +26,22 @@ jobs:
           job="C:/Build/AutoEpicSeven/$(node -p 'require("node:crypto").randomUUID()')"
           snapshot="$(mktemp -d)"
 
-          # 组装脚本会读取游戏提交。只传该提交的 Git 对象和浅克隆边界。
+          # 保留提交和完整目录树，稀疏检出只省略根目录 tests 的文件内容。
+          # 打包脚本仍能核对提交、检查工作区，其他目录下的测试照常保留。
           git init --quiet --bare "$snapshot"
-          git -C "$snapshot" fetch --quiet --depth=1 --no-tags "$PWD" "$EXPECTED_COMMIT"
-          test "$(git -C "$snapshot" rev-parse FETCH_HEAD)" = "$EXPECTED_COMMIT"
-          set -- objects
-          if [ -f "$snapshot/shallow" ]; then set -- "$@" shallow; fi
-          tar -czf "$snapshot/game.tar.gz" -C "$snapshot" "$@"
+          git rev-list -1 --objects --no-object-names --filter=blob:none "$EXPECTED_COMMIT" > "$snapshot/files"
+          git rev-list --objects --no-object-names "$EXPECTED_COMMIT^{tree}" -- . ':(top,exclude)tests' >> "$snapshot/files"
+          sort -u "$snapshot/files" > "$snapshot/pack-list"
+          git pack-objects --quiet "$snapshot/objects/pack/pack" < "$snapshot/pack-list"
+          printf '%s\n' "$EXPECTED_COMMIT" > "$snapshot/shallow"
+          tar -czf "$snapshot/game.tar.gz" -C "$snapshot" objects shallow
+          git ls-tree -d --name-only "$EXPECTED_COMMIT" > "$snapshot/dirs"
+          grep -vx tests "$snapshot/dirs" > "$snapshot/include"
 
           ssh -T windows-build git init --quiet "$job/game"
           scp "$snapshot/game.tar.gz" "windows-build:$job/game.tar.gz"
           ssh -T windows-build tar.exe -xzf "$job/game.tar.gz" -C "$job/game/.git"
+          ssh -T windows-build git -C "$job/game" sparse-checkout set --cone --sparse-index --stdin < "$snapshot/include"
           ssh -T windows-build git -C "$job/game" checkout --quiet --detach "$EXPECTED_COMMIT"
           ssh -T windows-build pwsh.exe -NoProfile -NonInteractive -File "$job/game/deploy/Windows/package_forgejo.ps1" -BuildRoot "$job" -ExpectedCommit "$EXPECTED_COMMIT"
 
