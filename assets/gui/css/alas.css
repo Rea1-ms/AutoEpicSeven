@@ -513,6 +513,67 @@ pre.rich-traceback-code {
     margin: .125rem .625rem .125rem .375rem;
 }
 
+/* Keep the indicator inline and the readout out of the scheduler grid. */
+.aes-idle-dot {
+    display: inline-grid;
+    place-items: center;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    vertical-align: middle;
+    cursor: help;
+}
+.aes-idle-dot::before {
+    content: "";
+    width: .4375rem;
+    height: .4375rem;
+    border-radius: 50%;
+    background: currentColor;
+}
+.aes-idle-dot:focus-visible {
+    outline: 1px solid currentColor;
+    outline-offset: -2px;
+}
+.aes-idle-dot[hidden], .aes-idle[hidden], .aes-idle:not([data-open]) {
+    display: none !important;
+}
+.aes-idle[data-open] {
+    position: fixed;
+    inset: auto;
+    z-index: 1050;
+    margin: 0;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: .375rem .75rem;
+    width: min(17rem, 100vw - 1rem);
+    padding: .625rem .875rem;
+    border-radius: .25rem;
+    font-size: .8125rem;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+}
+.aes-idle > span:empty {
+    display: none;
+}
+.aes-idle-name, .aes-idle-countdown {
+    font-weight: 600;
+}
+.aes-idle-state, .aes-idle-countdown {
+    text-align: end;
+}
+.aes-idle-check {
+    opacity: .82;
+}
+.aes-idle-details {
+    grid-column: 1 / -1;
+    grid-row: 2;
+}
+
 #pywebio-scope-daemon-overview {
     display: grid;
     height: 100%;

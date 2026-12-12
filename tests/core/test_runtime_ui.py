@@ -117,6 +117,51 @@ class RuntimeUITests(unittest.TestCase):
         self.assertEqual(spec["color"], "warning")
         self.assertNotIn("已排队", spec["content"])
 
+    def test_idle_panel_is_scoped_to_the_owner_and_config(self):
+        from module.webui.runtime_ui import put_idle_helpers
+
+        now = datetime.now().replace(microsecond=0)
+        daily = SimpleNamespace(command="SpecialActivity", next_run=now + timedelta(hours=6))
+        mail = SimpleNamespace(command="Mail", next_run=now + timedelta(minutes=15))
+        jobs = [mail, daily]
+        check = now + timedelta(minutes=2)
+        item = {"owner": daily.command, "state": "waiting", "mode": "smart", "check_at": check.timestamp()}
+        detail = {"idle_tasks": {"idle_artena_forge": item}}
+        progress = {"config_name": "one", "state": "waiting", "task_detail": detail}
+        self.ui._update_schedule(progress)
+        queue, active = self.ui.overview_tasks("one", jobs, [])
+        self.assertEqual([(job.command, job.next_run) for job in queue], [(daily.command, check), ("Mail", mail.next_run)])
+        self.assertEqual(active, [])
+        self.assertEqual(self.ui.overview_tasks("other", jobs, []), (jobs, []))
+        self.assertEqual(daily.next_run, now + timedelta(hours=6))
+        item["check_at"] = (daily.next_run + timedelta(minutes=1)).timestamp()
+        self.ui._update_schedule(progress)
+        self.assertEqual(self.ui.overview_tasks("one", jobs, []), (jobs, []))
+        item["state"] = "forging"
+        self.ui._update_schedule(progress)
+        self.assertEqual(self.ui.overview_tasks("one", jobs, []), ([mail], [daily]))
+        item["started_at"] = now.timestamp()
+        self.ui._update_schedule(progress)
+        queue, running = self.ui.overview_tasks("one", jobs, [])
+        self.assertEqual(queue, [mail])
+        self.assertEqual([(job.command, job.next_run) for job in running], [(daily.command, now)])
+        self.assertEqual(self.ui.overview_tasks("other", jobs, []), (jobs, []))
+        item["state"] = "yielding"
+        self.ui._update_schedule(progress)
+        self.assertEqual(self.ui.overview_tasks("one", jobs, []), (queue, running))
+        progress["state"] = "stopped"
+        self.ui._update_schedule(progress)
+        self.assertEqual(self.ui.overview_tasks("one", jobs, []), (jobs, []))
+        with patch("module.webui.runtime_ui.put_html") as mount:
+            put_idle_helpers("one", "Mail")
+            mount.assert_not_called()
+            put_idle_helpers('one"two', "SpecialActivity")
+            mount.assert_called_once()
+            panel = mount.call_args.args[0]
+            self.assertIn('data-config="one&quot;two"', panel)
+            self.assertIn('data-aes-idle="idle_artena_forge"', panel)
+            self.assertIn('data-label="铁匠铺"', panel)
+
     def test_missing_progress_clears_previous_runtime_display(self):
         self.events.get_progress.return_value = None
         self.ui.poll()

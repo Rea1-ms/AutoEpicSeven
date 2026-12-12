@@ -1,5 +1,7 @@
 """Session-wide progress and opt-in operating-system notifications."""
 
+from datetime import datetime
+from html import escape
 from pathlib import Path
 from uuid import uuid4
 
@@ -7,6 +9,7 @@ from pywebio.exceptions import SessionClosedException, SessionNotFoundException
 from pywebio.output import put_button, put_html, put_scope
 from pywebio.session import defer_call, eval_js, run_js
 
+from module.idle import IdleRun, scheduled_queue
 from module.logger import logger
 from module.runtime_events import runtime_events
 from module.webui import lang
@@ -16,6 +19,25 @@ from module.webui.utils import toast
 
 def runtime_text(zh, en):
     return zh if lang.LANG.startswith("zh") else en
+
+
+def idle_label(key):
+    return {"idle_artena_forge": runtime_text("铁匠铺", "Forge")}.get(key, key)
+
+
+def put_idle_helpers(config_name, owner, regular_at=None):
+    """Attach the hidden readout to its task without adding a grid row."""
+    from aes import AutoEpicSeven
+
+    for job in AutoEpicSeven.idle_tasks:
+        if job.owner != owner or not job.describe:
+            continue
+        label = idle_label(job.command)
+        regular = f' data-regular="{regular_at.timestamp()}"' if regular_at else ''
+        put_html(
+            f'<div class="aes-idle" role="tooltip" popover="manual" data-aes-idle="{escape(job.command)}" '
+            f'data-config="{escape(config_name)}" data-label="{escape(label)}"{regular} hidden></div>'
+        )
 
 
 def put_system_notification_settings(gui, task):
@@ -37,6 +59,36 @@ class RuntimeUI:
         self.closed = False
         self.failed = False
         self.registered = False
+        self.idle_schedule = ('', (), {})
+
+    def _update_schedule(self, progress):
+        checks, active = [], {}
+        if progress["state"] in ("waiting", "running"):
+            for key, item in progress.get("task_detail", {}).get("idle_tasks", {}).items():
+                if item["state"] in ("starting", "running", "forging", "yielding"):
+                    # Keep the same timestamp when the helper starts forging or yields.
+                    owner = item["owner"]
+                    started = item.get("started_at")
+                    active[owner] = IdleRun(owner, key, datetime.fromtimestamp(started)) if started else None
+                elif item.get("check_at") is not None:
+                    checks.append(IdleRun(item["owner"], key, datetime.fromtimestamp(item["check_at"])))
+        schedule = (progress["config_name"], tuple(checks), active)
+        if schedule != self.idle_schedule:
+            self.idle_schedule = schedule
+            if getattr(self.gui, "page", None) == "Overview":
+                self.gui.alas_update_overview_task()
+
+    def overview_tasks(self, config_name, waiting, running):
+        """Share the scheduler's ordering without changing the saved daily time."""
+        name, checks, active = self.idle_schedule
+        if name != config_name or not (checks or active):
+            return waiting, running
+        owners = {task.command for task in waiting}
+        queue = scheduled_queue(waiting, [job for job in checks if job.command in owners])
+        if active and not running:
+            running = [active[task.command] or task for task in queue if task.command in active]
+            queue = [task for task in queue if task.command not in active]
+        return queue, running
 
     def start(self):
         source = Path(__file__).with_name("assets") / "js" / "runtime.js"
@@ -101,6 +153,7 @@ class RuntimeUI:
                             "completed": 0, "total": None, "task": ""}
             else:
                 progress = dict(progress)
+            self._update_schedule(progress)
             task = progress.get("task", "")
             progress["task_label"] = lang.dic_lang.get(lang.LANG, {}).get(
                 f"Task.{task}.name", task,

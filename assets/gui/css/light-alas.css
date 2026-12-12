@@ -1,3 +1,13 @@
+.aes-idle-dot, .aes-idle-state {
+    color: #5955a6;
+}
+
+.aes-idle {
+    color: #32313b;
+    background-color: #ffffff;
+    border: 1px solid #c8c6e0;
+}
+
 .btn-menu:hover,
 .btn-menu-active {
     border-color: #4e4c97;

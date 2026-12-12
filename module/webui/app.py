@@ -72,7 +72,11 @@ from module.webui.redeem_codes import (
     put_redeem_code_list,
 )
 from module.webui.remote_access import RemoteAccess
-from module.webui.runtime_ui import RuntimeUI, put_system_notification_settings
+from module.webui.runtime_ui import (
+    RuntimeUI,
+    put_idle_helpers,
+    put_system_notification_settings,
+)
 from module.webui.setting import State
 from module.webui.task_extension import (
     get_task_start,
@@ -680,13 +684,19 @@ class AlasGUI(Frame):
             running = []
             pending = []
         waiting = self.alas_config.waiting_task
+        regular = {task.command: task.next_run for task in waiting}
+        if alive:
+            waiting, running = self.runtime_ui.overview_tasks(self.alas_name, waiting, running)
 
         def put_task(func: Function):
+            when = func.next_run
+            if isinstance(when, datetime):
+                when = when.replace(microsecond=0)
             with use_scope(f"overview-task_{func.command}"):
                 put_column(
                     [
                         put_text(t(f"Task.{func.command}.name")).style("--arg-title--"),
-                        put_text(str(func.next_run)).style("--arg-help--"),
+                        put_text(str(when)).style("--arg-help--"),
                     ],
                     size="auto auto",
                 )
@@ -695,10 +705,16 @@ class AlasGUI(Frame):
                     onclick=lambda: self.alas_set_group(func.command),
                     color="off",
                 )
+                if alive:
+                    put_idle_helpers(self.alas_name, func.command, regular.get(func.command))
 
         if self.scope_expired_then_add("pending_task", [
             alive,
-            self.alas_config.pending_task
+            self.alas_config.pending_task,
+            self.alas_config.waiting_task,
+            waiting,
+            running,
+            self.runtime_ui.idle_schedule,
         ]):
             clear("running_tasks")
             clear("pending_tasks")

@@ -23642,6 +23642,15 @@
           "reason": "任务调度计数、进程状态与通知隔离；不连接设备或发送真实通知"
         },
         {
+          "id": "tests.core.test_runtime_ui.RuntimeUITests.test_idle_panel_is_scoped_to_the_owner_and_config",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "仅在所属任务和当前配置下挂载空闲任务展示"
+        },
+        {
           "id": "tests.core.test_runtime_ui.RuntimeUITests.test_missing_progress_clears_previous_runtime_display",
           "category": "规则",
           "requires_device": false,
