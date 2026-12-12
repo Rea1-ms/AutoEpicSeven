@@ -102,6 +102,7 @@ ACTIVITY_MODULES = (
     "tests.activity.test_detective_search",
     "tests.activity.test_carrot_reward",
     "tests.activity.test_royal_maid",
+    "tests.activity.test_artena_forge",
     "tests.activity.test_epic_path",
     "tests.activity.test_activity_navigation",
     "tests.activity.test_alencia_handbook",

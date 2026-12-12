@@ -3,6 +3,275 @@
   "source_root": "ignored test/ in main checkout",
   "files": [
     {
+      "source": "tests/activity/test_artena_forge.py",
+      "business": "阿蒂娜的铁匠之路",
+      "status": "新增",
+      "reason": "两服简中活动回放与分服检查",
+      "cases": [
+        {
+          "id": "tests.activity.test_artena_forge.ArtenaTests.test_forge_sale_and_quest",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "artena-start",
+            "artena-level",
+            "artena-full",
+            "artena-box",
+            "artena-ready",
+            "artena-claimed",
+            "artena-late-sale",
+            "artena-refill"
+          ],
+          "status": "已纳入",
+          "reason": "国服铁匠活动实图、状态变化与操作边界"
+        },
+        {
+          "id": "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_price_and_reorder",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "artena-blank",
+            "artena-fading",
+            "artena-offers",
+            "artena-locked",
+            "artena-poor",
+            "artena-after",
+            "artena-speed",
+            "artena-lower",
+            "artena-empty",
+            "artena-before-panel",
+            "artena-late-notice",
+            "artena-tier-two",
+            "artena-arrow-low",
+            "artena-middle-lock",
+            "artena-middle-sorted",
+            "artena-recovery-1",
+            "artena-recovery-2",
+            "artena-start"
+          ],
+          "status": "已纳入",
+          "reason": "国服铁匠活动实图、状态变化与操作边界"
+        },
+        {
+          "id": "tests.activity.test_artena_forge.ArtenaTests.test_story_and_time",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "artena-story",
+            "artena-confirm",
+            "artena-start",
+            "artena-home",
+            "artena-sliding"
+          ],
+          "status": "已纳入",
+          "reason": "国服铁匠活动实图、状态变化与操作边界"
+        },
+        {
+          "id": "tests.activity.test_artena_forge.ArtenaTests.test_fever_only_when_ready",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "artena-fever",
+            "artena-after",
+            "artena-poor"
+          ],
+          "status": "已纳入",
+          "reason": "国服铁匠活动实图、状态变化与操作边界"
+        },
+        {
+          "id": "tests.activity.test_artena_forge.ArtenaTests.test_server_routes_and_deadline",
+          "category": "资源基础",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "两服铁匠活动实图、状态变化与操作边界"
+        },
+        {
+          "id": "tests.activity.test_artena_forge.ArtenaTests.test_challenge_result_and_failure",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "artena-unlocked",
+            "artena-requirements",
+            "artena-timed",
+            "artena-failed",
+            "artena-success",
+            "artena-after",
+            "artena-poor"
+          ],
+          "status": "已纳入",
+          "reason": "国服铁匠活动实图、状态变化与操作边界"
+        },
+        {
+          "id": "tests.activity.test_artena_forge.ArtenaTests.test_daily_receipt_and_reorder",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "artena-notice",
+            "artena-daily",
+            "artena-received",
+            "artena-reordered",
+            "artena-after",
+            "artena-partial",
+            "artena-poor",
+            "artena-daily-loading",
+            "artena-daily-pair",
+            "artena-daily-opening",
+            "artena-daily-three",
+            "artena-daily-three-claimed",
+            "artena-daily-three-sorted",
+            "artena-fourth",
+            "artena-fourth-received"
+          ],
+          "status": "已纳入",
+          "reason": "国服铁匠活动实图、状态变化与操作边界"
+        },
+        {
+          "id": "tests.activity.test_artena_forge.ArtenaTests.test_idle_yields_on_panels_and_confirmed_sales",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "artena-full",
+            "artena-box",
+            "artena-after",
+            "artena-ready",
+            "artena-offers",
+            "artena-locked",
+            "artena-daily",
+            "artena-received",
+            "artena-reordered",
+            "artena-requirements",
+            "artena-unlocked",
+            "artena-poor"
+          ],
+          "status": "已纳入",
+          "reason": "国服铁匠活动实图、状态变化与操作边界"
+        },
+        {
+          "id": "tests.activity.test_artena_forge.ArtenaTests.test_idle_enrollment_and_daily_dispatch",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "artena-after"
+          ],
+          "status": "已纳入",
+          "reason": "两服铁匠活动实图、状态变化与操作边界"
+        },
+        {
+          "id": "tests.activity.test_artena_forge.ArtenaTests.test_overseas_workshop",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "artena-intl-home",
+            "artena-intl-start",
+            "artena-intl-level",
+            "artena-intl-full",
+            "artena-intl-box",
+            "artena-intl-ready",
+            "artena-intl-claimed",
+            "artena-intl-clock"
+          ],
+          "status": "已纳入",
+          "reason": "国际服简中铁匠活动实图、状态变化与操作边界"
+        },
+        {
+          "id": "tests.activity.test_artena_forge.ArtenaTests.test_overseas_challenge",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "artena-intl-poor",
+            "artena-intl-unlocked",
+            "artena-intl-requirements",
+            "artena-intl-countdown",
+            "artena-intl-timed",
+            "artena-intl-success",
+            "artena-intl-after"
+          ],
+          "status": "已纳入",
+          "reason": "国际服简中铁匠活动实图、状态变化与操作边界"
+        },
+        {
+          "id": "tests.activity.test_artena_forge.ArtenaTests.test_overseas_upgrades_and_orders",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "artena-intl-power",
+            "artena-intl-arrow",
+            "artena-intl-speed",
+            "artena-intl-locked",
+            "artena-intl-partial",
+            "artena-intl-daily",
+            "artena-intl-cheaper",
+            "artena-intl-moving",
+            "artena-intl-sorted",
+            "artena-intl-spent",
+            "artena-intl-after",
+            "artena-intl-snack",
+            "artena-intl-snack-locked",
+            "artena-intl-poor"
+          ],
+          "status": "已纳入",
+          "reason": "国际服简中铁匠活动实图、状态变化与操作边界"
+        },
+        {
+          "id": "tests.activity.test_artena_forge.ArtenaTests.test_overseas_sale_and_daily_receipt",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "artena-intl-full100",
+            "artena-intl-box-opening",
+            "artena-intl-sell100",
+            "artena-intl-reset",
+            "artena-intl-lv27",
+            "artena-intl-notice",
+            "artena-intl-five",
+            "artena-intl-toast",
+            "artena-intl-complete",
+            "artena-intl-resume"
+          ],
+          "status": "已纳入",
+          "reason": "国际服简中铁匠活动实图、状态变化与操作边界"
+        },
+        {
+          "id": "tests.activity.test_artena_forge.ArtenaTests.test_passive_forging",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "artena-badge",
+            "artena-no-badge",
+            "artena-passive",
+            "artena-level",
+            "artena-start",
+            "artena-poor",
+            "artena-intl-badge",
+            "artena-intl-no-badge",
+            "artena-intl-passive",
+            "artena-intl-level",
+            "artena-intl-start",
+            "artena-intl-poor",
+            "artena-before-panel",
+            "artena-intl-after"
+          ],
+          "status": "已纳入",
+          "reason": "两服满仓标记、自动锻造、回访时间及升级提示"
+        }
+      ]
+    },
+    {
       "source": "tests/activity/test_royal_maid.py",
       "business": "王宫女仆活动奖励",
       "status": "已迁移",
@@ -23221,6 +23490,33 @@
           "fixtures": [],
           "status": "已纳入",
           "reason": "系统通知关闭时任务结束不发送本地或远程通知；不连接设备或发送真实通知"
+        },
+        {
+          "id": "tests.core.test_execution_progress.SchedulerProgressIntegrationTests.test_idle_rechecks_queue_after_interrupt_and_resumes",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "空闲任务的进入、让出、重排和调度隔离"
+        },
+        {
+          "id": "tests.core.test_execution_progress.SchedulerProgressIntegrationTests.test_idle_respects_disabled_owner_due_work_combat_and_failure",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "空闲任务的进入、让出、重排和调度隔离"
+        },
+        {
+          "id": "tests.core.test_execution_progress.SchedulerProgressIntegrationTests.test_idle_deadline_and_subsecond_config_edits",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "空闲任务的进入、让出、重排和调度隔离"
         }
       ]
     },
@@ -23411,6 +23707,16 @@
         },
         {
           "id": "tests.core.test_runtime_ui.ActivityVisibilityUITests.test_saved_server_and_language_changes_refresh_visibility_without_resetting_flags",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "真实界面渲染与保存入口使用模拟浏览器，验证分服显隐和旧值保留，不读取账号配置",
+          "input_kind": "mock_or_rule"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.ActivityVisibilityUITests.test_artena_window_uses_saved_server",
           "category": "流程回放",
           "requires_device": false,
           "has_automatic_assertion": true,

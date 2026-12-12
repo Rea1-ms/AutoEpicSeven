@@ -10,6 +10,7 @@ from unittest.mock import Mock, call, patch
 from aes import AutoEpicSeven
 from module.alas import AzurLaneAutoScript
 from module.config.config import TaskDeferred, TaskEnd
+from module.config.watcher import ConfigWatcher
 from module.exception import (
     GameNotRunningError,
     HandledError,
@@ -22,6 +23,7 @@ from module.execution_progress import (
     report_task_progress,
     run_tool_with_progress,
 )
+from module.idle import IdleTask
 from module.runtime_events import RuntimeEvents
 from module.session import (
     recover_session,
@@ -162,6 +164,100 @@ class SchedulerProgressIntegrationTests(unittest.TestCase):
         runner.save_error_log = Mock()
         runner.error_postprocess = Mock()
         return runner
+
+    def idle_runner(self):
+        runner = self.runner()
+        runner._scheduler_active = True
+        self.stack.enter_context(patch('module.alas.AzurLaneConfig.is_hoarding_task', False))
+        runner.idle_tasks = (IdleTask("SpecialActivity", "sample_idle", lambda c: c.opt_in),)
+        c = runner.config
+        c.is_task_enabled = Mock(return_value=True)
+        c.opt_in = True
+        c.start_watching = Mock()
+        c.load = Mock()
+        c.get_next_task = Mock()
+        c.should_reload = Mock(return_value=False)
+        c.waiting_task = [SimpleNamespace(command='Mail', next_run=datetime.now() + timedelta(hours=1))]
+        return runner
+
+    def test_idle_rechecks_queue_after_interrupt_and_resumes(self):
+        runner = self.idle_runner()
+        c = runner.config
+        future = c.waiting_task[0]
+        new_job = SimpleNamespace(command='Gacha', next_run=datetime.now() - timedelta(seconds=1))
+
+        def work():
+            self.assertEqual(c.task.command, 'SpecialActivity')
+            self.assertEqual(runner.idle_window.deadline, future.next_run)
+            self.assertFalse(runner.idle_window.should_yield())
+            c.should_reload.return_value = True
+            self.assertTrue(runner.idle_window.should_yield())
+            c.pending_task = [new_job]
+
+        runner.sample_idle = Mock(side_effect=work)
+        for run in (1, 2):
+            c.pending_task = []
+            c.should_reload.return_value = False
+            c.get_next.side_effect = [future, new_job]
+            self.assertEqual(runner.get_next_task(), 'Gacha')
+            self.assertIsNone(runner.idle_window)
+            self.assertEqual(runner.sample_idle.call_count, run)
+        c.task_delay.assert_not_called()
+        c.task_call.assert_not_called()
+        self.notify.assert_not_called()
+
+    def test_idle_respects_disabled_owner_due_work_combat_and_failure(self):
+        runner = self.idle_runner()
+        c = runner.config
+        runner.sample_idle = Mock(return_value=False)
+        c.is_task_enabled.return_value = False
+        self.assertFalse(runner.run_idle_task())
+        c.is_task_enabled.return_value = True
+        c.opt_in = False
+        self.assertFalse(runner.run_idle_task())
+        c.opt_in = True
+        c.pending_task = [SimpleNamespace(command="Mail")]
+        self.assertTrue(runner.run_idle_task())
+        c.pending_task = []
+        runner.wait_until = Mock(side_effect=KeyboardInterrupt)
+        c.get_next.return_value = c.waiting_task[0]
+        with (patch("tasks.dungeon.runtime.background_repeat_combat_requires_game_client", return_value=True),
+              self.assertRaises(KeyboardInterrupt)):
+            runner.get_next_task()
+        runner.sample_idle.assert_not_called()
+        runner.wait_until = Mock()
+        self.assertTrue(runner.run_idle_task())
+        self.assertTrue(runner.run_idle_task())
+        runner.wait_until.assert_called_once_with(runner._idle_retry_at, idle=True)
+        runner.sample_idle.assert_called_once()
+        c.task_delay.assert_not_called()
+        c.task_call.assert_not_called()
+
+    def test_idle_deadline_and_subsecond_config_edits(self):
+        runner = self.idle_runner()
+        deadline = datetime.now() + timedelta(seconds=6)
+        runner.config.waiting_task[0].next_run = deadline
+        runner.wait_until = Mock()
+        self.assertTrue(runner.run_idle_task())
+        runner.wait_until.assert_called_once_with(deadline, idle=True)
+        # Time spent in the configured wait policy must end at the earlier
+        # idle wake, without returning the scheduled job before its deadline.
+        runner = self.idle_runner()
+        wake = datetime.now() + timedelta(minutes=3)
+        runner.idle_tasks = (IdleTask("SpecialActivity", "deferred", lambda c: True, ready_at=lambda _: wake),)
+        self.assertFalse(runner.run_idle_task())
+        self.assertEqual(runner._idle_wake_at, wake)
+        with patch('module.alas.datetime', wraps=datetime) as clock:
+            clock.now.return_value = wake + timedelta(seconds=1)
+            self.assertFalse(runner.wait_until(wake + timedelta(hours=1)))
+            self.assertTrue(runner.wait_until(wake - timedelta(seconds=5)))
+        runner.config.task_call.assert_not_called()
+        runner.config.task_delay.assert_not_called()
+        watcher = ConfigWatcher()
+        with patch("module.config.watcher.os.stat", side_effect=[
+                SimpleNamespace(st_mtime=10.1), SimpleNamespace(st_mtime=10.9)]):
+            watcher.start_watching()
+            self.assertTrue(watcher.should_reload())
 
     def test_standalone_success_and_taskend_publish_completed(self):
         for ending in (None, TaskEnd()):

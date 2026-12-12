@@ -17,8 +17,7 @@ class ConfigWatcher:
         Last modify time of the file
         """
         timestamp = os.stat(filepath_config(self.config_name)).st_mtime
-        mtime = datetime.fromtimestamp(timestamp).replace(microsecond=0)
-        return mtime
+        return datetime.fromtimestamp(timestamp)
 
     def should_reload(self) -> bool:
         """
@@ -26,7 +25,7 @@ class ConfigWatcher:
             bool: Whether the file has been modified and configs should reload
         """
         mtime = self.get_mtime()
-        if mtime > self.start_mtime:
+        if mtime != self.start_mtime:
             logger.info(f'Config "{self.config_name}" changed at {mtime}')
             return True
         else:

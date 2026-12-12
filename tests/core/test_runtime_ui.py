@@ -519,6 +519,30 @@ class ActivityVisibilityUITests(unittest.TestCase):
         self.gui.pin_set_hidden_arg.assert_not_called()
         self.gui.pin_remove_hidden_arg.assert_not_called()
 
+    def test_artena_window_uses_saved_server(self):
+        self.config['SpecialActivity']['SpecialActivity']['RunArtenaForge'] = False
+        for package, stamp, visible in (
+            ('CN-Official', '2026-12-10T22:24:48+08:00', False),
+            ('CN-Official', '2026-12-10T22:24:49+08:00', True),
+            ('OVERSEA-Play', '2026-12-12T00:00:00+08:00', True),
+            ('auto', '2026-12-12T00:00:00+08:00', False),
+            ('CN-Official', '2027-02-04T11:00:00+08:00', False),
+        ):
+            with self.subTest(package=package, stamp=stamp):
+                self.activity_clock.now.return_value = datetime.fromisoformat(stamp)
+                self.config['Alas']['Emulator']['PackageName'] = package
+                options = self.render_options('SpecialActivity')
+                kwargs, output = options['SpecialActivity_SpecialActivity_RunArtenaForge']
+                self.assertEqual(output.style.called, not visible)
+                self.assertFalse(kwargs['value'])
+                idle = 'SpecialActivity_SpecialActivity_ArtenaMode'
+                self.assertTrue(options[idle][1].style.called)
+                self.config['SpecialActivity']['SpecialActivity']['RunArtenaForge'] = True
+                enabled = self.render_options('SpecialActivity')
+                self.assertEqual(enabled[idle][1].style.called, not visible)
+                self.assertEqual(enabled[idle][0]['value'], 'smart')
+                self.config['SpecialActivity']['SpecialActivity']['RunArtenaForge'] = False
+
     def test_archived_special_purchase_stays_hidden_and_preserves_saved_choice(self):
         self.config['SpecialActivity']['SpecialActivity']['GetAlenciaDailyReward'] = False
         before = deepcopy(self.config['SpecialActivity'])

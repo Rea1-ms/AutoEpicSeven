@@ -423,6 +423,10 @@ LimitedActivity:
 
 SpecialActivity:
   GetAlenciaDailyReward: true
+  RunArtenaForge: false
+  ArtenaMode:
+    value: smart
+    option: [ normal, smart, accelerated ]
   # 花费天空石的购买项默认关闭，避免升级后自动改变用户消费。
   BuyHucheMysticMedals:
     value: false

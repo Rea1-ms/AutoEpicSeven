@@ -12,10 +12,11 @@ from module.game_info.timeline import render_timeline as render_game_timeline
 EVENT_TIMEZONE = INFO_TIMEZONE
 CALENDAR_PATH = INFO_PATH
 DEFAULT_FREE_GACHA_20_ID = "free_gacha_20_2026_08_27"
-SUPPORTED_MODES = ("legacy", "support_reward", "completion_record", "epic_path", "alencia_handbook", "royal_maid")
+SUPPORTED_MODES = ("legacy", "support_reward", "completion_record", "epic_path", "alencia_handbook", "royal_maid",
+                   "artena_idle_forge")
 ACTIVITY_TASK_MODES = {
     "LimitedActivity": ("support_reward", "completion_record", "epic_path", "royal_maid"),
-    "SpecialActivity": ("legacy", "alencia_handbook"),
+    "SpecialActivity": ("legacy", "alencia_handbook", "artena_idle_forge"),
 }
 ACTIVITY_OPTIONS = {
     "LimitedActivity": {
@@ -26,6 +27,7 @@ ACTIVITY_OPTIONS = {
     },
     "SpecialActivity": {
         "alencia_handbook": "SpecialActivity_GetAlenciaDailyReward",
+        "artena_idle_forge": "SpecialActivity_RunArtenaForge",
     },
 }
 
@@ -43,7 +45,10 @@ class ActivityWindow:
 
     @classmethod
     def from_period(cls, period):
-        return cls(period.event_id, period.name, period.kind, period.server_family, period.start, period.end,
+        # The last week is exchange/custom orders only. An earlier
+        # account-specific deadline is checked inside the forge.
+        end = period.end - timedelta(days=7) if period.kind == "artena_idle_forge" else period.end
+        return cls(period.event_id, period.name, period.kind, period.server_family, period.start, end,
                    period.values.get("refresh_hours", 0), period.values.get("refresh_hour"))
 
     def contains(self, now: datetime) -> bool:

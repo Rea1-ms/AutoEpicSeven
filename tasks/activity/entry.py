@@ -64,6 +64,9 @@ class SpecialActivityEntry:
                 common_done = True
                 last_activity = activity
                 continue
+            elif event.mode == "artena_idle_forge":
+                # All modes yield to due tasks, even when the lobby shows a full box.
+                continue
             elif event.mode == "alencia_handbook":
                 from tasks.activity.alencia_handbook import AlenciaHandbook
 

@@ -1154,6 +1154,17 @@
       "name": "Recoger recompensas diarias del manual",
       "help": "Solo chino simplificado del servidor global. Entra desde el inicio y recoge solo las misiones de 200/400 de energía. Un toque recoge ambas si están listas. Revisa tras los combates hasta recibir las dos."
     },
+    "RunArtenaForge": {
+      "name": "Forja de Artena",
+      "help": "China y Global en chino simplificado. Vende el equipo del evento al llenarse el almacén, mejora con plata, hace desafíos y recoge misiones y entregas diarias. Las entregas especiales y el canje de puntos son manuales."
+    },
+    "ArtenaMode": {
+      "name": "Modo de forja",
+      "help": "Normal espera el aviso de almacén lleno en la sala. Inteligente forja hasta desbloquear la forja automática y calcula cuándo volver. Respeta la opción de cerrar el juego. Acelerado sigue forjando entre tareas.",
+      "normal": "Normal",
+      "smart": "Inteligente",
+      "accelerated": "Acelerado"
+    },
     "BuyHucheMysticMedals": {
       "name": "Comprar medallas místicas en la tienda ambulante",
       "help": "Solo servidor internacional en chino simplificado. Compra únicamente medallas místicas. Ambas ofertas dan 50 medallas por 160 piedras celestiales. La oferta rotativa con el icono de reloj admite 2 compras y puede no aparecer. La oferta marcada como especial desaparece tras 4 compras. Una vez revisada toda la lista y confirmada su ausencia, solo se revisa la oferta rotativa durante el resto del evento. Revisa a las 11:00 y 23:00, hora de Pekín (UTC+8). Desactivado por defecto; al activarlo se gastan piedras celestiales."

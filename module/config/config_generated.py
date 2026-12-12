@@ -207,6 +207,8 @@ class GeneratedConfig:
 
     # Group `SpecialActivity`
     SpecialActivity_GetAlenciaDailyReward = True
+    SpecialActivity_RunArtenaForge = False
+    SpecialActivity_ArtenaMode = 'smart'  # normal, smart, accelerated
     SpecialActivity_BuyHucheMysticMedals = False
 
     # Group `Episode`

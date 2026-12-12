@@ -222,11 +222,16 @@ class HandbookReplayTests(unittest.TestCase):
             task="SpecialActivity",
         ) if e.mode == "alencia_handbook")
         self.assertTrue(scheduling.is_activity_checked_in_window(r.task.config, event))
-        self.assertFalse(scheduling.should_schedule_after_battle(
-            r.task.config,
-            task="SpecialActivity",
-        ))
-        scheduling.delay_next_activity_check(r.task.config, task="SpecialActivity")
+        # Both scheduling queries must see the same active period as the
+        # handbook fixture, even when the real calendar has moved on.
+        with patch.object(scheduling, "aware_time", return_value=NOW), \
+                patch.object(calendar, "datetime", wraps=datetime) as clock:
+            clock.now.return_value = NOW
+            self.assertFalse(scheduling.should_schedule_after_battle(
+                r.task.config,
+                task="SpecialActivity",
+            ))
+            scheduling.delay_next_activity_check(r.task.config, task="SpecialActivity")
         r.task.config.task_delay.assert_called_with(
             target=event.end.astimezone().replace(tzinfo=None),
             task="SpecialActivity",

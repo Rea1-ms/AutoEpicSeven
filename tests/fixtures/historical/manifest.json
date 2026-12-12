@@ -1,6 +1,2452 @@
 {
   "version": 1,
   "fixtures": {
+    "artena-start": {
+      "path": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-start.png",
+      "sha256": "a664bc95b3b20b8747f2511c8ffc206749154f57530ae35ecc50346eba179ee1",
+      "source_sha256": "d6de14664b4216ef05526bc15d6de8bef152986c56003996537041bce3a044b9",
+      "server": "cn",
+      "scene": "start",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 CN emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_forge_sale_and_quest",
+        "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_price_and_reorder",
+        "tests.activity.test_artena_forge.ArtenaTests.test_story_and_time",
+        "tests.activity.test_artena_forge.ArtenaTests.test_passive_forging"
+      ]
+    },
+    "artena-level": {
+      "path": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-level.png",
+      "sha256": "5392729db73b7420cc0e7a01280ff5c9ac6d13082cfc07effc96097591de6802",
+      "source_sha256": "be4145b4980025f7da2fc7c90d4e4c83c9197152ced21953a015611f452762c5",
+      "server": "cn",
+      "scene": "level",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 CN emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_forge_sale_and_quest",
+        "tests.activity.test_artena_forge.ArtenaTests.test_passive_forging"
+      ]
+    },
+    "artena-full": {
+      "path": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-full.png",
+      "sha256": "eabc0742a63cb9e4ba875fe1661848123345ca4c359e63033043739ccfc485f3",
+      "source_sha256": "b38937542d65cdeffc3d515a509efa7a4697c1ab82ae32bdf697f3c04ce0c081",
+      "server": "cn",
+      "scene": "full",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 CN emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_forge_sale_and_quest",
+        "tests.activity.test_artena_forge.ArtenaTests.test_idle_yields_on_panels_and_confirmed_sales"
+      ]
+    },
+    "artena-box": {
+      "path": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-box.png",
+      "sha256": "5124d2ddb3e7f776919fe72e6c4b23726c35ca34639ff297514c361475cfffa7",
+      "source_sha256": "19a166d346c42eac36e29ff3bf1d2d382caac87be6bf55b8d55bf5104fcd7b0b",
+      "server": "cn",
+      "scene": "box",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 CN emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_forge_sale_and_quest",
+        "tests.activity.test_artena_forge.ArtenaTests.test_idle_yields_on_panels_and_confirmed_sales"
+      ]
+    },
+    "artena-ready": {
+      "path": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-ready.png",
+      "sha256": "b41cea13725575dfde607bf323eaddb0267118d0a83134766d06887f40a0c3e1",
+      "source_sha256": "abc7b3425d94311738d68557fc30e83fbc199dd83f284a1e9e4d41f15d272452",
+      "server": "cn",
+      "scene": "ready",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 CN emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_forge_sale_and_quest",
+        "tests.activity.test_artena_forge.ArtenaTests.test_idle_yields_on_panels_and_confirmed_sales"
+      ]
+    },
+    "artena-claimed": {
+      "path": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-claimed.png",
+      "sha256": "dca1bd9722ec191b3bcce11494fcebb051df6318ad8880092a4315a138976473",
+      "source_sha256": "5c85d17b640ff67c33550e2155dba5505fce931000b8273c48abbef089346b0d",
+      "server": "cn",
+      "scene": "claimed",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 CN emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_forge_sale_and_quest"
+      ]
+    },
+    "artena-blank": {
+      "path": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-blank.png",
+      "sha256": "2ec1a0433f1e3c79aa34105a1317c241d60c4b3295f2a3571197e7c7ad2f336f",
+      "source_sha256": "dbf181318f6a0be366fbc39b4c7a0f9df636e05ad3da09ba25c4696c8754198a",
+      "server": "cn",
+      "scene": "blank",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 CN emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_price_and_reorder"
+      ]
+    },
+    "artena-fading": {
+      "path": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-fading.png",
+      "sha256": "0d9488ed3a995cc0a2e9540877655457abc4a150dbe503b6b40e7d11979abe15",
+      "source_sha256": "f62153cfa09e15073846dca59be859c64fd83f1eb8585fa3e640ac0f3a8ca253",
+      "server": "cn",
+      "scene": "fading",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 CN emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_price_and_reorder"
+      ]
+    },
+    "artena-offers": {
+      "path": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-offers.png",
+      "sha256": "bba701a00d1e3e7c424d2e5d40f317360311fbb944d478424c58462e232ff609",
+      "source_sha256": "77050cc6b87a288cbdb2828359cefc0aad2b03fdae5d36c3e613aeb68dd96fa3",
+      "server": "cn",
+      "scene": "offers",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 CN emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_price_and_reorder",
+        "tests.activity.test_artena_forge.ArtenaTests.test_idle_yields_on_panels_and_confirmed_sales"
+      ]
+    },
+    "artena-locked": {
+      "path": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-locked.png",
+      "sha256": "e100cec5708d29ec832efba338f2a4e5de9126b229cc073d59bea73bc32791fc",
+      "source_sha256": "acf0b383831242045a32d95453c9d791b78520a4e0e74d5dbea0039d4fdca8d6",
+      "server": "cn",
+      "scene": "locked",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 CN emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_price_and_reorder",
+        "tests.activity.test_artena_forge.ArtenaTests.test_idle_yields_on_panels_and_confirmed_sales"
+      ]
+    },
+    "artena-poor": {
+      "path": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-poor.png",
+      "sha256": "29bcc03238c898d8eaf409e2818d3f9a9517a892f8e96d100c148a1f54e5686e",
+      "source_sha256": "21f821c2924831c0043d48e5cb77d584d299d5bfdf8e41ff850df6eeeef5a988",
+      "server": "cn",
+      "scene": "poor",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 CN emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_price_and_reorder",
+        "tests.activity.test_artena_forge.ArtenaTests.test_fever_only_when_ready",
+        "tests.activity.test_artena_forge.ArtenaTests.test_challenge_result_and_failure",
+        "tests.activity.test_artena_forge.ArtenaTests.test_daily_receipt_and_reorder",
+        "tests.activity.test_artena_forge.ArtenaTests.test_idle_yields_on_panels_and_confirmed_sales",
+        "tests.activity.test_artena_forge.ArtenaTests.test_passive_forging"
+      ]
+    },
+    "artena-after": {
+      "path": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-after.png",
+      "sha256": "fad5cf406c5fe9c7b593a6efb902c490deafcc73f16a4583ff1acdc4b229505c",
+      "source_sha256": "d9706b6f182a3ecb1361f63b7be62a81a96cbd7eaf52fd8559ebc643172d402c",
+      "server": "cn",
+      "scene": "after",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 CN emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_price_and_reorder",
+        "tests.activity.test_artena_forge.ArtenaTests.test_fever_only_when_ready",
+        "tests.activity.test_artena_forge.ArtenaTests.test_challenge_result_and_failure",
+        "tests.activity.test_artena_forge.ArtenaTests.test_daily_receipt_and_reorder",
+        "tests.activity.test_artena_forge.ArtenaTests.test_idle_yields_on_panels_and_confirmed_sales",
+        "tests.activity.test_artena_forge.ArtenaTests.test_idle_enrollment_and_daily_dispatch"
+      ]
+    },
+    "artena-speed": {
+      "path": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-speed.png",
+      "sha256": "bd3e79d9e5eae6648aeefd7a66619e6643cdb92e043956658120f81a8f26d1f8",
+      "source_sha256": "3d3c8dd4a136e94827527be255d14056b8aefcee615f510cfc231a1d45289132",
+      "server": "cn",
+      "scene": "speed",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 CN emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_price_and_reorder"
+      ]
+    },
+    "artena-lower": {
+      "path": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-lower.png",
+      "sha256": "d996c3520cca4526ebdca40cefd466b3fd0d41b5593fe5d7b0b2fbc54f359f0d",
+      "source_sha256": "cd4620b6b5d637a35d6fd047a2aeb3c696256169f429b6ce1e10e71f881ec2b5",
+      "server": "cn",
+      "scene": "lower",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 CN emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_price_and_reorder"
+      ]
+    },
+    "artena-empty": {
+      "path": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-empty.png",
+      "sha256": "f99c448ea4785e7d14f516fe5a9e9fc001699b9313d3954e71050dddb8923b83",
+      "source_sha256": "1e6dc83c003c909fb46470d1b47aa03397f2e8f7da92f5b71d4aa15622d1df10",
+      "server": "cn",
+      "scene": "empty",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 CN emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_price_and_reorder"
+      ]
+    },
+    "artena-story": {
+      "path": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-story.png",
+      "sha256": "c94d061fa28d2303af15455b68e5942769a0fad2edd592fbd7ccd1af2f2c3822",
+      "source_sha256": "d62e30e383a6a47bc3c235604839c4c94e3514ab7346863dd16ba715b76e0ee0",
+      "server": "cn",
+      "scene": "story",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-10 CN emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_story_and_time"
+      ]
+    },
+    "artena-confirm": {
+      "path": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-confirm.png",
+      "sha256": "abcbacd179dabf4dff0865353d17c50a159f0cff51c23e97de0b6bec3e76748b",
+      "source_sha256": "f68d3bce2414eeeb75aa9b69c933a1d3517b185660ac156ddb5d2edcdfe88c7b",
+      "server": "cn",
+      "scene": "confirm",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-10 CN emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_story_and_time"
+      ]
+    },
+    "artena-home": {
+      "path": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-home.png",
+      "sha256": "8cf5923f504cfc196a87e8ad61f07a03cc91c88a21a6fc83f609b0ffc73aae26",
+      "source_sha256": "ecf3a6f8c90cd333b0f532d222bfc191fbef8aa05bfd083e5583989e4138291b",
+      "server": "cn",
+      "scene": "home",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 CN emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ],
+        [
+          0,
+          0,
+          350,
+          146
+        ],
+        [
+          650,
+          0,
+          985,
+          72
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_story_and_time"
+      ]
+    },
+    "artena-fever": {
+      "path": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-fever.png",
+      "sha256": "d0ebc4639f5f43398c5cd17dd55a6b8866cef85f13da56005ff1bca39afee0cd",
+      "source_sha256": "80e91b1e032f566ea6a729f593509a839af67f4fe472c7fba88ea83e266915db",
+      "server": "cn",
+      "scene": "fever",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 CN emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_fever_only_when_ready"
+      ]
+    },
+    "artena-sliding": {
+      "path": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-sliding.png",
+      "sha256": "d566f1b6f5ca2e679a01ce8e00470aab49c8f00ee4929bf78b70661725d02cb6",
+      "source_sha256": "f6199a3b175517ea0d2c80b40818dc03bd31bbfbcf5814c08b199310f4cf9f6a",
+      "server": "cn",
+      "scene": "sliding",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 CN emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_story_and_time"
+      ]
+    },
+    "artena-unlocked": {
+      "path": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-unlocked.png",
+      "sha256": "3dab732d6fc01ac64177f9e206f79502da3a787dfc4ab79a62a53123b9979c74",
+      "source_sha256": "e11b9c79a8b193d8dbe770d8e35a5ec7db0500b70a66fc9ca9fc2b8784be8d8b",
+      "server": "cn",
+      "scene": "unlocked",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 CN emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_challenge_result_and_failure",
+        "tests.activity.test_artena_forge.ArtenaTests.test_idle_yields_on_panels_and_confirmed_sales"
+      ]
+    },
+    "artena-requirements": {
+      "path": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-requirements.png",
+      "sha256": "60cfac99fe6cdafa4b78d4c312bf0e26abd69da1b2fb570d02d72516b7eba90b",
+      "source_sha256": "8e6a1bf2f3322b7e5c9f8c7c8c77327e1a9300bf4d57798f09d403fa70470354",
+      "server": "cn",
+      "scene": "requirements",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 CN emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_challenge_result_and_failure",
+        "tests.activity.test_artena_forge.ArtenaTests.test_idle_yields_on_panels_and_confirmed_sales"
+      ]
+    },
+    "artena-timed": {
+      "path": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-timed.png",
+      "sha256": "704026420d8c15813a33980d6eb9fc5049c6f1328ef9de50c462975229e5c2ff",
+      "source_sha256": "5d338f43c728731b29d51e0e7a5e7225a5a470a629eb5fa2277008bd3ec9909e",
+      "server": "cn",
+      "scene": "timed",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 CN emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_challenge_result_and_failure"
+      ]
+    },
+    "artena-failed": {
+      "path": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-failed.png",
+      "sha256": "1c3e83c95cac1410bb478255bd5f9c8fbb33cb3cd7faaf3a9c584dd14e158aa3",
+      "source_sha256": "c8a228590fcd01825621691ea5b607fc281dcf798cf59fe8f79e4188318c28f9",
+      "server": "cn",
+      "scene": "failed",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 CN emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_challenge_result_and_failure"
+      ]
+    },
+    "artena-success": {
+      "path": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-success.png",
+      "sha256": "d811b74947ce99eaddd800f3f011c924871a658924a0f61d0b2ab996fa4ebb54",
+      "source_sha256": "e52dc54d84ae26e2443915a267b886d97876e477ccf2627295f7f4d2eaaa5fe6",
+      "server": "cn",
+      "scene": "success",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 CN emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_challenge_result_and_failure"
+      ]
+    },
+    "artena-notice": {
+      "path": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-notice.png",
+      "sha256": "e11490b93981fad6f7956e41f4f871a4bd84814f68c8a46a7a2eb111256a5f59",
+      "source_sha256": "a8642846144ba4ae73651f42da97414ee9e531f4ac4aaf373c0ba41da7cc1178",
+      "server": "cn",
+      "scene": "notice",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 CN emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_daily_receipt_and_reorder"
+      ]
+    },
+    "artena-daily": {
+      "path": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-daily.png",
+      "sha256": "43ff177dbc508c71be8c778a567b6f02b4684915b6dfe3e07f2ae3f2e1326b91",
+      "source_sha256": "9dc0620ad6f684a8b8aba40f80a1131d891642647488dc6f6451cb6df40331b4",
+      "server": "cn",
+      "scene": "daily",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 CN emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_daily_receipt_and_reorder",
+        "tests.activity.test_artena_forge.ArtenaTests.test_idle_yields_on_panels_and_confirmed_sales"
+      ]
+    },
+    "artena-received": {
+      "path": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-received.png",
+      "sha256": "1d11e4ea7ee71c7b8da8fa7f2534b6290e96256d9c6c00f9b9d37ec373b5ae6d",
+      "source_sha256": "e848218bb95720ecaeec8b6ae1b9d9769438a7fba4ca383859ce5856cc1b0b52",
+      "server": "cn",
+      "scene": "received",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 CN emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_daily_receipt_and_reorder",
+        "tests.activity.test_artena_forge.ArtenaTests.test_idle_yields_on_panels_and_confirmed_sales"
+      ]
+    },
+    "artena-reordered": {
+      "path": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-reordered.png",
+      "sha256": "69c4a101df085656eedcc904b63db84317bb44a54378b628cef59307304eb7f2",
+      "source_sha256": "a34c8af7f7f62496582d456702380c386d1625ccc81747e890b7d03ec4a92ecb",
+      "server": "cn",
+      "scene": "reordered",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 CN emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_daily_receipt_and_reorder",
+        "tests.activity.test_artena_forge.ArtenaTests.test_idle_yields_on_panels_and_confirmed_sales"
+      ]
+    },
+    "artena-partial": {
+      "path": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-partial.png",
+      "sha256": "fe302f22cf0175d9f77ab677c629cd07cc7f296b868ac925b8a152d108f04d4c",
+      "source_sha256": "727b55c9e014d3d5b73d8531ea30a25b0d9e73497665d2d9c4619a131f59c0de",
+      "server": "cn",
+      "scene": "partial",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 CN emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_daily_receipt_and_reorder"
+      ]
+    },
+    "artena-daily-loading": {
+      "path": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-daily-loading.png",
+      "sha256": "2e1b68d2cb1de0eea4b342a8c39ea772e85d454dad1d4df3739c892f28aa52a3",
+      "source_sha256": "1e6cac2493df1c6c9291cecb925f36abd26a2bd85f6bc5c3c0542ddb85a31e4c",
+      "server": "cn",
+      "scene": "daily-loading",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 CN emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_daily_receipt_and_reorder"
+      ]
+    },
+    "artena-daily-pair": {
+      "path": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-daily-pair.png",
+      "sha256": "a3367ed2cd5daacdeb83142232f51c37d27da9b92296e9d55c50d6b340ecf2f2",
+      "source_sha256": "28f4a85b7d3601fb57aaeb820a4d1e2d130b7cec5a275cb4f2827a87efc132b1",
+      "server": "cn",
+      "scene": "daily-pair",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 CN emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_daily_receipt_and_reorder"
+      ]
+    },
+    "artena-daily-opening": {
+      "path": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-daily-opening.png",
+      "sha256": "608358cdb81e5ede578db17d94bc233e5ac4773a3c8a778d55a861c0cfa87b83",
+      "source_sha256": "24e546fb85aca2d9f389818162887b4bea77348a7cf161afb37ea9a720f9577c",
+      "server": "cn",
+      "scene": "daily-opening",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 CN emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_daily_receipt_and_reorder"
+      ]
+    },
+    "artena-daily-three": {
+      "path": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-daily-three.png",
+      "sha256": "80ffc07c031c77bef9422650766af274170d6a3b4601793f70a2a16aa3725f7a",
+      "source_sha256": "1322ae17b9a79b0495857328e912299530614dd50a70a8addd93aab1c37d43b8",
+      "server": "cn",
+      "scene": "daily-three",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 CN emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_daily_receipt_and_reorder"
+      ]
+    },
+    "artena-daily-three-claimed": {
+      "path": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-daily-three-claimed.png",
+      "sha256": "0f5ae289c0c8c5f9999a9755a3c789c0f6de6a77a09243caf1656a0232af80b0",
+      "source_sha256": "eed27fe76e0049c2231a4507da6c4e309db6ef31052cd4202b5f75d9dd44a495",
+      "server": "cn",
+      "scene": "daily-three-claimed",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 CN emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_daily_receipt_and_reorder"
+      ]
+    },
+    "artena-daily-three-sorted": {
+      "path": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-daily-three-sorted.png",
+      "sha256": "875d6d9e08e73f221171d594b3caffd68ae749c5f8c19dd806cc087d8327293a",
+      "source_sha256": "d73adc84e72d12ef4755ab493347f1cfb4f369d021788e46c4521e658600aaac",
+      "server": "cn",
+      "scene": "daily-three-sorted",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 CN emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_daily_receipt_and_reorder"
+      ]
+    },
+    "artena-before-panel": {
+      "path": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-before-panel.png",
+      "sha256": "4e39dbda5a5e2e5c659daaaa9eca49f77ec58eed309757a2290d52dd0a08514d",
+      "source_sha256": "fe081ad067d7f724048e91fcacd78baef1734465742eab4d9c6e8ce1e6ddc922",
+      "server": "cn",
+      "scene": "before-panel",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 CN emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_price_and_reorder",
+        "tests.activity.test_artena_forge.ArtenaTests.test_passive_forging"
+      ]
+    },
+    "artena-late-notice": {
+      "path": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-late-notice.png",
+      "sha256": "49633dbb2ef97c9c3639489516f1baaff289c2c25ca3a4f1c7c9aa1857aaa971",
+      "source_sha256": "bf4887ec01d80cbb5ef63a227fcf5b2a1812f63ab9a3772787e4ba7392e23464",
+      "server": "cn",
+      "scene": "late-notice",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 CN emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_price_and_reorder"
+      ]
+    },
+    "artena-fourth": {
+      "path": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-fourth.png",
+      "sha256": "eb11b5867f1cb1b24f1097ef00ee7d661fd08406717bfba0445ae65aaeddc056",
+      "source_sha256": "34060ecc67e6833949cab1f7e7a86e2b5cb945d02915bd8e3d7a06f327e03c75",
+      "server": "cn",
+      "scene": "fourth",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 CN emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_daily_receipt_and_reorder"
+      ]
+    },
+    "artena-fourth-received": {
+      "path": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-fourth-received.png",
+      "sha256": "657565b846e807865bd65dce2a214dd152f8d586fc67a8720ea285821bf8e583",
+      "source_sha256": "7050977f60e37da0298e58270c40c755188efee4f03f2d77151d79d7f0eb2f7b",
+      "server": "cn",
+      "scene": "fourth-received",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 CN emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_daily_receipt_and_reorder"
+      ]
+    },
+    "artena-late-sale": {
+      "path": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-late-sale.png",
+      "sha256": "cb105191e072fcdc276d11881b83b0e21d429cef5e2c700245446e991297d031",
+      "source_sha256": "ceca31e3597ced8c91e25ab10f02f20bab459d79f21bd3781cf51baa3b519c13",
+      "server": "cn",
+      "scene": "late-sale",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 CN emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_forge_sale_and_quest"
+      ]
+    },
+    "artena-tier-two": {
+      "path": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-tier-two.png",
+      "sha256": "e295d956325cd694bcee27d5644ae0c5da5a98aac22d411466da330e0681c12e",
+      "source_sha256": "29eb254c8d3e91235ca4da43bcc7bd460d1c61a98c8e5f8fd520664afc46310a",
+      "server": "cn",
+      "scene": "tier-two",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 CN emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_price_and_reorder"
+      ]
+    },
+    "artena-arrow-low": {
+      "path": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-arrow-low.png",
+      "sha256": "086a0c21d7707ef2408ca85c30ca053a5e30f633d96a417816c2582e2430f53f",
+      "source_sha256": "a0608a19380d853c4e1af22ab9e4b05070039ba3ddeeebde9c124c0412892626",
+      "server": "cn",
+      "scene": "arrow-low",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 CN emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_price_and_reorder"
+      ]
+    },
+    "artena-intl-home": {
+      "path": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-home.png",
+      "sha256": "0bc39b2e4c4c2a83adbcbb891688f498857cae624ba305779c23e06795b57368",
+      "source_sha256": "76e90b095ef4ea5f1b75ef9f2be2ec325035b5d3146606d643c5c29d0194525b",
+      "server": "global_cn",
+      "scene": "intl-home",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-10 global_cn emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ],
+        [
+          0,
+          0,
+          350,
+          160
+        ],
+        [
+          645,
+          0,
+          1150,
+          100
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_overseas_workshop"
+      ]
+    },
+    "artena-intl-start": {
+      "path": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-start.png",
+      "sha256": "e4e84ef177f6b99680b86b4c37990741ce03e8f28cd5567e1bb6f294f78e15ca",
+      "source_sha256": "079afc1aa35c6ef1d89d07f1e23260ec0c6a10e0bbb3a1539ed7e2d54b7f6b8e",
+      "server": "global_cn",
+      "scene": "intl-start",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-11 global_cn user capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ],
+        [
+          0,
+          0,
+          103,
+          42
+        ],
+        [
+          1180,
+          0,
+          1279,
+          42
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_overseas_workshop",
+        "tests.activity.test_artena_forge.ArtenaTests.test_passive_forging"
+      ]
+    },
+    "artena-intl-level": {
+      "path": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-level.png",
+      "sha256": "6b602f12ffdba9147d445173b228a590dbc8c67e7e53f76e9ffc5ba135f39641",
+      "source_sha256": "bc8f95f0ca00d409ba9042fcbdc5e2a283cc98c6fc01d196c1a1ab828456f0af",
+      "server": "global_cn",
+      "scene": "intl-level",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-11 global_cn user capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ],
+        [
+          0,
+          0,
+          103,
+          42
+        ],
+        [
+          1180,
+          0,
+          1279,
+          42
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_overseas_workshop",
+        "tests.activity.test_artena_forge.ArtenaTests.test_passive_forging"
+      ]
+    },
+    "artena-intl-full": {
+      "path": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-full.png",
+      "sha256": "1b03c128a51b83241aed47ddcf8243b848cb8ac77406516dac9a19eacba17f1a",
+      "source_sha256": "83726874401163c59dcaabc9bdcf620ea8c1dbdf7480e326fbe7c156577905e8",
+      "server": "global_cn",
+      "scene": "intl-full",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-11 global_cn user capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ],
+        [
+          0,
+          0,
+          103,
+          42
+        ],
+        [
+          1180,
+          0,
+          1279,
+          42
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_overseas_workshop"
+      ]
+    },
+    "artena-intl-poor": {
+      "path": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-poor.png",
+      "sha256": "b83fdb6e675a74d2ec91b9efcbf95e4b819b13df6085717d3a0b61abae21bdd4",
+      "source_sha256": "4e51eee270ad455b199a0a73090394f391b9c93e08944db156dcdaea2c6fb101",
+      "server": "global_cn",
+      "scene": "intl-poor",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-11 global_cn user capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ],
+        [
+          0,
+          0,
+          103,
+          42
+        ],
+        [
+          1180,
+          0,
+          1279,
+          42
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_overseas_challenge",
+        "tests.activity.test_artena_forge.ArtenaTests.test_overseas_upgrades_and_orders",
+        "tests.activity.test_artena_forge.ArtenaTests.test_passive_forging"
+      ]
+    },
+    "artena-intl-box": {
+      "path": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-box.png",
+      "sha256": "47907e82dabfb142e32c3f6791553c18e982d0a6027400af228aca25d8f079f5",
+      "source_sha256": "5f211541a5e1ed885bfd31baf28f13aba3a2e9f7ba7af6bb48463382fd69fffc",
+      "server": "global_cn",
+      "scene": "intl-box",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-11 global_cn user capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ],
+        [
+          0,
+          0,
+          103,
+          42
+        ],
+        [
+          1180,
+          0,
+          1279,
+          42
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_overseas_workshop"
+      ]
+    },
+    "artena-intl-ready": {
+      "path": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-ready.png",
+      "sha256": "d48b401723f9b8b759a619469274a4b6c0feeb163f40ed4be0b045525ba17d13",
+      "source_sha256": "9592f66cb048af697febb03edab98c31b5590ec593a2193f2c291fc051591556",
+      "server": "global_cn",
+      "scene": "intl-ready",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-11 global_cn user capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ],
+        [
+          0,
+          0,
+          103,
+          42
+        ],
+        [
+          1180,
+          0,
+          1279,
+          42
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_overseas_workshop"
+      ]
+    },
+    "artena-intl-power": {
+      "path": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-power.png",
+      "sha256": "605effbd87a152ba5c4c7033c0a9f4a5368a27a440f1b3ac9c812377edb8fff0",
+      "source_sha256": "d7bdaa59adeb6b25ecd7b93053c07f94e9591a42c1085cb04245a6cbf05995a1",
+      "server": "global_cn",
+      "scene": "intl-power",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-11 global_cn user capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ],
+        [
+          0,
+          0,
+          103,
+          42
+        ],
+        [
+          1180,
+          0,
+          1279,
+          42
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_overseas_upgrades_and_orders"
+      ]
+    },
+    "artena-intl-claimed": {
+      "path": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-claimed.png",
+      "sha256": "4ca13e4f774c23aedbfffbc298d919f34a2af57fb7217c5291b536c82b201360",
+      "source_sha256": "570d8db17884a842af078a6d473cac78c4f9332a9f277b8852ab6009db565279",
+      "server": "global_cn",
+      "scene": "intl-claimed",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-11 global_cn user capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ],
+        [
+          0,
+          0,
+          103,
+          42
+        ],
+        [
+          1180,
+          0,
+          1279,
+          42
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_overseas_workshop"
+      ]
+    },
+    "artena-intl-clock": {
+      "path": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-clock.png",
+      "sha256": "5b1b4121fd256201725670d88c7672c04da29440adf9b7f4269e87ed7bbff436",
+      "source_sha256": "d6163e9e32d6a6708c0dc54a191faf9c8be738a737c76efbc4d71580c7bd7a0f",
+      "server": "global_cn",
+      "scene": "intl-clock",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 global_cn user capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ],
+        [
+          0,
+          0,
+          103,
+          42
+        ],
+        [
+          1180,
+          0,
+          1279,
+          42
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_overseas_workshop"
+      ]
+    },
+    "artena-intl-arrow": {
+      "path": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-arrow.png",
+      "sha256": "d3d86acb48bce292e346a842907f0ed1cfdb31e7d1f122e6fdfc01eef0cbdfb8",
+      "source_sha256": "139e98a76a303019d4a439de22f5566b375d532fa40113c6112cee9e50e00a34",
+      "server": "global_cn",
+      "scene": "intl-arrow",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 global_cn user capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ],
+        [
+          0,
+          0,
+          103,
+          42
+        ],
+        [
+          1180,
+          0,
+          1279,
+          42
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_overseas_upgrades_and_orders"
+      ]
+    },
+    "artena-intl-speed": {
+      "path": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-speed.png",
+      "sha256": "c5831d45d605e419a4bfffa2cd0f2778bb653457e20b647d84a9f4cb4d616ca3",
+      "source_sha256": "53d780c77c6f143b901f3e6e8ef3751bfe30b17631d2a14c93f0441363d56b80",
+      "server": "global_cn",
+      "scene": "intl-speed",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 global_cn user capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ],
+        [
+          0,
+          0,
+          103,
+          42
+        ],
+        [
+          1180,
+          0,
+          1279,
+          42
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_overseas_upgrades_and_orders"
+      ]
+    },
+    "artena-intl-locked": {
+      "path": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-locked.png",
+      "sha256": "bf86343f182c0485ab0f8c095649a734882c24507a3db27cc74d4de104744ac5",
+      "source_sha256": "4285d34810efffbcffe56c83cba6683a6bdb53f271d9f3648ddc30b55e1568c0",
+      "server": "global_cn",
+      "scene": "intl-locked",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 global_cn user capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ],
+        [
+          0,
+          0,
+          103,
+          42
+        ],
+        [
+          1180,
+          0,
+          1279,
+          42
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_overseas_upgrades_and_orders"
+      ]
+    },
+    "artena-intl-partial": {
+      "path": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-partial.png",
+      "sha256": "ef384af8e090cadbf3795d67787684c6dfc8e75b7eb8fac97630262dbba7dac7",
+      "source_sha256": "189c811fb5234cd2326bd59a71d5a72f123c75186265831d60feaa5b73209134",
+      "server": "global_cn",
+      "scene": "intl-partial",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 global_cn user capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ],
+        [
+          0,
+          0,
+          103,
+          42
+        ],
+        [
+          1180,
+          0,
+          1279,
+          42
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_overseas_upgrades_and_orders"
+      ]
+    },
+    "artena-intl-daily": {
+      "path": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-daily.png",
+      "sha256": "0a641fe40e9bd89342e987bdea9496d8b0425a5b1fca0a8da0e3d520910f94da",
+      "source_sha256": "ae63665002656852a21ba3e9804f604eb25f279a5b2540b346c7e9bfe7577fec",
+      "server": "global_cn",
+      "scene": "intl-daily",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 global_cn user capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ],
+        [
+          0,
+          0,
+          103,
+          42
+        ],
+        [
+          1180,
+          0,
+          1279,
+          42
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_overseas_upgrades_and_orders"
+      ]
+    },
+    "artena-intl-unlocked": {
+      "path": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-unlocked.png",
+      "sha256": "c988a88a492638043060d2fc57e18fb0b3f8098546af2f79c25fc8db8ee48317",
+      "source_sha256": "552e2e2db76055618da88a1b27d04c82e84eadd15d793b47820c9ece8c6f3421",
+      "server": "global_cn",
+      "scene": "intl-unlocked",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 global_cn user capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ],
+        [
+          0,
+          0,
+          103,
+          42
+        ],
+        [
+          1180,
+          0,
+          1279,
+          42
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_overseas_challenge"
+      ]
+    },
+    "artena-intl-requirements": {
+      "path": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-requirements.png",
+      "sha256": "45f63e73cef158e8bc12a964432a3272f1582bf0bee5a97ea70b4d27b72f4d56",
+      "source_sha256": "d297d27647793e7ddcf3c744ae7559fe86bb520d1d858ac777193b10d1b6c38a",
+      "server": "global_cn",
+      "scene": "intl-requirements",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 global_cn user capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ],
+        [
+          0,
+          0,
+          103,
+          42
+        ],
+        [
+          1180,
+          0,
+          1279,
+          42
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_overseas_challenge"
+      ]
+    },
+    "artena-intl-countdown": {
+      "path": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-countdown.png",
+      "sha256": "abd2201a2c7e0b6a71b49468ffa1728b7ab5b98b6582623ae109c90bb7390316",
+      "source_sha256": "d46da7dbd5b8a898fa0fa00452fe8610648f4461fd892843cae1d534616e1b54",
+      "server": "global_cn",
+      "scene": "intl-countdown",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 global_cn user capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ],
+        [
+          0,
+          0,
+          103,
+          42
+        ],
+        [
+          1180,
+          0,
+          1279,
+          42
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_overseas_challenge"
+      ]
+    },
+    "artena-intl-timed": {
+      "path": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-timed.png",
+      "sha256": "baa7dd9dff30af9343a0b50ed8bbd86e91f24343c8deb97f7fc4f01c90e3fcfe",
+      "source_sha256": "9e691365a7e1b903251de620d4735a1c3bc67413d7be82d66c810964bb52b6cc",
+      "server": "global_cn",
+      "scene": "intl-timed",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 global_cn user capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ],
+        [
+          0,
+          0,
+          103,
+          42
+        ],
+        [
+          1180,
+          0,
+          1279,
+          42
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_overseas_challenge"
+      ]
+    },
+    "artena-intl-success": {
+      "path": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-success.png",
+      "sha256": "8fd7126813ec618f8afa4ebb444324a8c15599f87f7eb39cdb3106ed370fccdd",
+      "source_sha256": "221cec2cbe4a4d4d692dc735e1a2242fea1e837682c185bd246cedc622cf4126",
+      "server": "global_cn",
+      "scene": "intl-success",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 global_cn user capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ],
+        [
+          0,
+          0,
+          103,
+          42
+        ],
+        [
+          1180,
+          0,
+          1279,
+          42
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_overseas_challenge"
+      ]
+    },
+    "artena-intl-after": {
+      "path": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-after.png",
+      "sha256": "7ac4ed975d1ed2d61bc097555d658a4630ee95fb85d9bd355e3e75233bf6d403",
+      "source_sha256": "b6ad9f8ee8bf837149c2b37a511e78798550be4c233bdb46f14df7162447a34d",
+      "server": "global_cn",
+      "scene": "intl-after",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 global_cn user capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ],
+        [
+          0,
+          0,
+          103,
+          42
+        ],
+        [
+          1180,
+          0,
+          1279,
+          42
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_overseas_challenge",
+        "tests.activity.test_artena_forge.ArtenaTests.test_overseas_upgrades_and_orders",
+        "tests.activity.test_artena_forge.ArtenaTests.test_passive_forging"
+      ]
+    },
+    "artena-intl-cheaper": {
+      "path": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-cheaper.png",
+      "sha256": "c239678939c12cdabb16d57a7691bd887943dcb01c2ff1139300deaafd4fd1c3",
+      "source_sha256": "6de2de88f3f683348f3efccdaaee6ce2e227f2d2fb626eb6e758b74dfa1314e8",
+      "server": "global_cn",
+      "scene": "intl-cheaper",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 global_cn user capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ],
+        [
+          0,
+          0,
+          103,
+          42
+        ],
+        [
+          1180,
+          0,
+          1279,
+          42
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_overseas_upgrades_and_orders"
+      ]
+    },
+    "artena-intl-moving": {
+      "path": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-moving.png",
+      "sha256": "70fb95b067ba864eb451367c1522295a00c9488d3a81549a783ead9ea26a8427",
+      "source_sha256": "5d55348725bb6a5677a716e068774e6300bb3b2851e0da2e52a2ea98416c3500",
+      "server": "global_cn",
+      "scene": "intl-moving",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 global_cn user capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ],
+        [
+          0,
+          0,
+          103,
+          42
+        ],
+        [
+          1180,
+          0,
+          1279,
+          42
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_overseas_upgrades_and_orders"
+      ]
+    },
+    "artena-intl-sorted": {
+      "path": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-sorted.png",
+      "sha256": "d0c6d6363c3f519375e81131ab07c6542266904dbabebc8eaa9f8bad084fcc83",
+      "source_sha256": "f3a0e9e5232e6d5824e3b2a3bfe88cd150cd27608ba1d98f63d2ad1522f74872",
+      "server": "global_cn",
+      "scene": "intl-sorted",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 global_cn user capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ],
+        [
+          0,
+          0,
+          103,
+          42
+        ],
+        [
+          1180,
+          0,
+          1279,
+          42
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_overseas_upgrades_and_orders"
+      ]
+    },
+    "artena-intl-spent": {
+      "path": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-spent.png",
+      "sha256": "8e1f27a2a2b2f6c561d0e9cad865428d4da1229c65ba2e4e99fcdf55f3096a11",
+      "source_sha256": "d95969d39c0b8838e6a375053bad91e8636943a750737e5dfb5e585c389de056",
+      "server": "global_cn",
+      "scene": "intl-spent",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 global_cn user capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ],
+        [
+          0,
+          0,
+          103,
+          42
+        ],
+        [
+          1180,
+          0,
+          1279,
+          42
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_overseas_upgrades_and_orders"
+      ]
+    },
+    "artena-intl-full100": {
+      "path": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-full100.png",
+      "sha256": "6ff4f9b6a827458035ef83fcc2ab672fb7ca3b71ae03163b6662cafbf5582609",
+      "source_sha256": "35fe77ef422686c00aff68956e518058ded38018e0f84721e04c30161f97bc06",
+      "server": "global_cn",
+      "scene": "intl-full100",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 global_cn emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ],
+        [
+          0,
+          0,
+          103,
+          42
+        ],
+        [
+          1180,
+          0,
+          1279,
+          42
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_overseas_sale_and_daily_receipt"
+      ]
+    },
+    "artena-intl-box-opening": {
+      "path": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-box-opening.png",
+      "sha256": "f6bb649b1ad682510f3b5db816cd39ab1827e34c205d616791075e5820f6b72b",
+      "source_sha256": "305e82cc85ad1495477985b5276a71e1b2df9f9a2f7cf658fc65610dd3889ac6",
+      "server": "global_cn",
+      "scene": "intl-box-opening",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 global_cn emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ],
+        [
+          0,
+          0,
+          103,
+          42
+        ],
+        [
+          1180,
+          0,
+          1279,
+          42
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_overseas_sale_and_daily_receipt"
+      ]
+    },
+    "artena-intl-sell100": {
+      "path": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-sell100.png",
+      "sha256": "71364659130bc3739259fd42ab1acd0f6a596e11fd462d62c953e813e8f8ad07",
+      "source_sha256": "77bdd1391e95a1b188c0e389ce8324ac3ba19285cfbae1afe99429400a45e898",
+      "server": "global_cn",
+      "scene": "intl-sell100",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 global_cn emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ],
+        [
+          0,
+          0,
+          103,
+          42
+        ],
+        [
+          1180,
+          0,
+          1279,
+          42
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_overseas_sale_and_daily_receipt"
+      ]
+    },
+    "artena-intl-reset": {
+      "path": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-reset.png",
+      "sha256": "635895149f000998eb9d9943a0ea6377b4e3e1604f051909875a5e396a367b9d",
+      "source_sha256": "4a1e7ff124673b025503f27f33b0b06989434a526e02d30601519dc838af0078",
+      "server": "global_cn",
+      "scene": "intl-reset",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 global_cn emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ],
+        [
+          0,
+          0,
+          103,
+          42
+        ],
+        [
+          1180,
+          0,
+          1279,
+          42
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_overseas_sale_and_daily_receipt"
+      ]
+    },
+    "artena-intl-lv27": {
+      "path": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-lv27.png",
+      "sha256": "bb74a948a9c28bd893e3745b146b17d0f3acdbca20eec2aefe412c4230bb63ea",
+      "source_sha256": "965964ed97e62d33561d179a6a89c86924370bb7cf2bffa2a20a7e7e315fd475",
+      "server": "global_cn",
+      "scene": "intl-lv27",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 global_cn emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ],
+        [
+          0,
+          0,
+          103,
+          42
+        ],
+        [
+          1180,
+          0,
+          1279,
+          42
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_overseas_sale_and_daily_receipt"
+      ]
+    },
+    "artena-intl-notice": {
+      "path": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-notice.png",
+      "sha256": "e1bf51394d608c9a2b72cae1e5894a1f88bb1296016cca8a64e2a5392ea5bebb",
+      "source_sha256": "945006471cd286166eb53b8093d854bc6c2201044ca5afbc2589a58e2e1addb1",
+      "server": "global_cn",
+      "scene": "intl-notice",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 global_cn emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ],
+        [
+          0,
+          0,
+          103,
+          42
+        ],
+        [
+          1180,
+          0,
+          1279,
+          42
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_overseas_sale_and_daily_receipt"
+      ]
+    },
+    "artena-intl-five": {
+      "path": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-five.png",
+      "sha256": "7d72af21d6f18a176984a33e9beed0e5e00347cb71d7f4c54f0ad6bfa2dfd60b",
+      "source_sha256": "77162630da1f91cbdbc9435e993bb8b5694e06b010f0074f28aea9ed248a2488",
+      "server": "global_cn",
+      "scene": "intl-five",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 global_cn emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ],
+        [
+          0,
+          0,
+          103,
+          42
+        ],
+        [
+          1180,
+          0,
+          1279,
+          42
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_overseas_sale_and_daily_receipt"
+      ]
+    },
+    "artena-intl-toast": {
+      "path": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-toast.png",
+      "sha256": "8b1db3331f434153637cb14cbd4999f782edd10e8a6046985b48af7e2f1cd619",
+      "source_sha256": "4e7374c98c4c1efea8580c24987415aac5f94d195f0f7ccc63cc4fcf19ac62ea",
+      "server": "global_cn",
+      "scene": "intl-toast",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 global_cn emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ],
+        [
+          0,
+          0,
+          103,
+          42
+        ],
+        [
+          1180,
+          0,
+          1279,
+          42
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_overseas_sale_and_daily_receipt"
+      ]
+    },
+    "artena-intl-complete": {
+      "path": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-complete.png",
+      "sha256": "6833156e7d974dea30ef5d30310203e33d99164656b84744b920a77d1aabf84d",
+      "source_sha256": "67cb6e57c4101ee81d709c8e36b2ea4bc2d3051e6dedef9256eea6de26686a22",
+      "server": "global_cn",
+      "scene": "intl-complete",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 global_cn emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ],
+        [
+          0,
+          0,
+          103,
+          42
+        ],
+        [
+          1180,
+          0,
+          1279,
+          42
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_overseas_sale_and_daily_receipt"
+      ]
+    },
+    "artena-intl-resume": {
+      "path": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-resume.png",
+      "sha256": "cb1b6f4619db84e786c432f0a411a25a0d11075daa93693e3db5f9c8b3d2702b",
+      "source_sha256": "4f77ce82f5c98e25ab5c23de4628c9bf9f72d72097074c4b3683e025b4285da3",
+      "server": "global_cn",
+      "scene": "intl-resume",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 global_cn emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ],
+        [
+          0,
+          0,
+          103,
+          42
+        ],
+        [
+          1180,
+          0,
+          1279,
+          42
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_overseas_sale_and_daily_receipt"
+      ]
+    },
+    "artena-intl-snack": {
+      "path": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-snack.png",
+      "sha256": "f75dd93a028558b959fe021f692556c1273e02d7e6c68a0623d3f91fbe036151",
+      "source_sha256": "0d9a02ba838c81af770c64bc3abf7d2a00fca1014712d18dda5596c8a3f52d68",
+      "server": "global_cn",
+      "scene": "intl-snack",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 global_cn emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ],
+        [
+          0,
+          0,
+          103,
+          42
+        ],
+        [
+          1180,
+          0,
+          1279,
+          42
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_overseas_upgrades_and_orders"
+      ]
+    },
+    "artena-intl-snack-locked": {
+      "path": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-snack-locked.png",
+      "sha256": "006d224c484b3107ca7523722246955b4c21edd663d21a2f2bc1ec030b3926b5",
+      "source_sha256": "a37892433b6d4e6c3f5a253eda9a16876e33a069898dd422ca19a61986c9a9d7",
+      "server": "global_cn",
+      "scene": "intl-snack-locked",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 global_cn emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ],
+        [
+          0,
+          0,
+          103,
+          42
+        ],
+        [
+          1180,
+          0,
+          1279,
+          42
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_overseas_upgrades_and_orders"
+      ]
+    },
+    "artena-middle-lock": {
+      "path": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-middle-lock.png",
+      "sha256": "2d14a96c4a0dd41fdd499962bf71758068510e1b88901e0439634773eff29d8d",
+      "source_sha256": "b25c452db9274459a8a055492aecb49d444203256a9aa1ecf87d00b6d8e1798e",
+      "server": "cn",
+      "scene": "middle-lock",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 CN emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_price_and_reorder"
+      ]
+    },
+    "artena-middle-sorted": {
+      "path": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-middle-sorted.png",
+      "sha256": "be7b913d9a5458ce94e8c037af84434e054c890e7aa236215d52cd94b47078b7",
+      "source_sha256": "66476ba0d8e60cab7408cb410905400acd12b0c690dacea016a1238150890962",
+      "server": "cn",
+      "scene": "middle-sorted",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 CN emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_price_and_reorder"
+      ]
+    },
+    "artena-refill": {
+      "path": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-refill.png",
+      "sha256": "a152780484f42db4c9b7849e19e09a76450ae7f52f82d63f8f115a9292208c05",
+      "source_sha256": "3af731737d88d565806bea529860bdfefa0442730d551cad588541a279b9c9b3",
+      "server": "cn",
+      "scene": "refill",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 CN emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_forge_sale_and_quest"
+      ]
+    },
+    "artena-recovery-1": {
+      "path": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-recovery-1.png",
+      "sha256": "6168659db353d5a1f039424315791e7923dc755334b2ba3f99cd32e3aced7209",
+      "source_sha256": "6d07845faec1786ede79e323a7263869f19c6125ae0fea796691a0c588001518",
+      "server": "cn",
+      "scene": "recovery-1",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 CN emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_price_and_reorder"
+      ]
+    },
+    "artena-recovery-2": {
+      "path": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-recovery-2.png",
+      "sha256": "88e27f1bf01a2920dce3cba9c1ec43b5f012c49256c4b42769ce8d5d5eddeda4",
+      "source_sha256": "7a6bc525c039a7aa3eb116bf36f9064417063e0c8d9af9f40139ed2c7cd4e47d",
+      "server": "cn",
+      "scene": "recovery-2",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 CN emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_price_and_reorder"
+      ]
+    },
+    "artena-badge": {
+      "path": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-badge.png",
+      "sha256": "51360c4093814d314cbc595e9c9f61a874421921af75161bfb7f5d1ed6d25fb4",
+      "source_sha256": "948a5781e8577681dad677afdf4f2773e039d61ea316d30e71850065ca3ce6e7",
+      "server": "cn",
+      "scene": "badge",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 cn emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ],
+        [
+          0,
+          0,
+          350,
+          160
+        ],
+        [
+          645,
+          0,
+          1150,
+          100
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_passive_forging"
+      ]
+    },
+    "artena-no-badge": {
+      "path": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-no-badge.png",
+      "sha256": "94f6d6c9896d2969dd20489c40730e1946b05c9d26ca09c91e779fc4e1aa8cc5",
+      "source_sha256": "6798a750d45a8030af5092588be5ca4282cc7c3153c1a3fbdca24f93118fe8a9",
+      "server": "cn",
+      "scene": "no-badge",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 cn emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ],
+        [
+          0,
+          0,
+          350,
+          160
+        ],
+        [
+          645,
+          0,
+          1150,
+          100
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_passive_forging"
+      ]
+    },
+    "artena-passive": {
+      "path": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-passive.png",
+      "sha256": "946e5b5d4142e0f7b8c5044641a1c7571b3616a5abf38c0358e2757dd832d5c7",
+      "source_sha256": "e04c12c66953122df24c97509bae9445036a7128d1695b0488ba750473f35d2a",
+      "server": "cn",
+      "scene": "passive",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 cn emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_passive_forging"
+      ]
+    },
+    "artena-intl-badge": {
+      "path": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-badge.png",
+      "sha256": "b1a022ba63373ff65d07b4bba743fe55cce86e991275e46666454bbcf93b67e1",
+      "source_sha256": "12a6c5a16923558a96fdf9600cf19dc60e13da58717ad581f8b25aed9daf3232",
+      "server": "global_cn",
+      "scene": "intl-badge",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 global_cn emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ],
+        [
+          0,
+          0,
+          350,
+          160
+        ],
+        [
+          645,
+          0,
+          1150,
+          100
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_passive_forging"
+      ]
+    },
+    "artena-intl-no-badge": {
+      "path": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-no-badge.png",
+      "sha256": "3058c19910efdf9d064b1e9214294c033bab3c0375536f80660069616f8a4310",
+      "source_sha256": "63468dd6205397b798859801575c513ff9458ddd3bd38e88d531297c3f1288ea",
+      "server": "global_cn",
+      "scene": "intl-no-badge",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 global_cn emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ],
+        [
+          0,
+          0,
+          350,
+          160
+        ],
+        [
+          645,
+          0,
+          1150,
+          100
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_passive_forging"
+      ]
+    },
+    "artena-intl-passive": {
+      "path": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-passive.png",
+      "sha256": "3b648117b6c3d8c0b215c4a69986bf0446debedbc36d8bc3e66c6f4d7d3cc833",
+      "source_sha256": "a288bd58f8511a8888e286e526933721f9f33a119161e1b4c33f13b7b88a037a",
+      "server": "global_cn",
+      "scene": "intl-passive",
+      "event_id": "artena_idle_forge_2026_12_10",
+      "source": "2026-12-12 global_cn emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_passive_forging"
+      ]
+    },
     "royal-maid-claim-ready": {
       "path": "tests/fixtures/historical/global_cn/royal_maid_2026_11_26/royal-maid-claim-ready.png",
       "sha256": "0ebcd8f0a73efe015846ad97fdd95a6dde82acd49bb13f00b93d8ae8bba0315c",

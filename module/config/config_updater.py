@@ -547,6 +547,10 @@ class ConfigUpdater:
         Returns:
             dict:
         """
+        forge = 'SpecialActivity.SpecialActivity.'
+        if deep_get(old, forge + 'ArtenaIdle') is True and deep_get(old, forge + 'ArtenaMode') is None:
+            deep_set(new, keys=forge + 'ArtenaMode', value='accelerated')
+
         for row in self.redirection:
             if len(row) == 2:
                 source, target = row
@@ -635,6 +639,10 @@ class ConfigUpdater:
             for mode, option in options.items():
                 if mode not in active:
                     yield f'{task}.{option.replace("_", ".", 1)}'
+
+            if task == 'SpecialActivity' and ('artena_idle_forge' not in active or not deep_get(
+                    data, 'SpecialActivity.SpecialActivity.RunArtenaForge', default=False)):
+                yield 'SpecialActivity.SpecialActivity.ArtenaMode'
 
         # Knights
         if deep_get(data, 'Knights.KnightsTeamBattle.Reminder', default=False) is False:
