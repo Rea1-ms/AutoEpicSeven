@@ -1,9 +1,4 @@
-"""Count normally returned dispatches in the scheduler's current due batch.
-
-The scheduler's success flag only confirms that a task returned without a
-framework error. Task entry points may consume business-level results, so this
-count is not proof that a game objective or reward was successfully achieved.
-"""
+"""Count successful task dispatches in the scheduler's current due batch."""
 
 import sys
 from contextlib import contextmanager
@@ -66,6 +61,7 @@ class ExecutionProgress:
         self.standalone = False
         self.details = {}
         self._details_published = False
+        self.idle_tasks = {}
 
     @property
     def completed(self):
@@ -77,11 +73,22 @@ class ExecutionProgress:
 
     def _publish(self, state):
         detail = {'standalone': self.standalone, 'metrics': self.details}
+        if self.idle_tasks and state in ('waiting', 'running') and not self.standalone:
+            detail['idle_tasks'] = self.idle_tasks
         self._details_published = self.events.publish_progress(
             self.config_name, state, completed=self.completed,
             total=self.total or None, task=self.task,
-            **({'task_detail': detail} if self.standalone or self.details else {}),
+            **({'task_detail': detail} if self.standalone or self.details or 'idle_tasks' in detail else {}),
         )
+
+    def update_idle(self, command, state, **observations):
+        """An idle helper has no slot in the current due batch."""
+        if command not in self.idle_tasks:
+            return
+        item = {**self.idle_tasks[command], **observations, 'state': state}
+        if item != self.idle_tasks[command] or not self._details_published:
+            self.idle_tasks = {**self.idle_tasks, command: item}
+            self._publish('waiting')
 
     def update_pending(self, commands, skip_restart=False):
         pending = set(commands)
@@ -91,10 +98,11 @@ class ExecutionProgress:
             # Failed or cancelled dispatches are not normal completions. Clear
             # this batch at a real idle boundary and notify only once.
             finished = bool(self._tasks) and self._tasks <= self._completed
-            self.waiting()
             self._tasks.clear()
             self._completed.clear()
             self._previous_completed_count = 0
+            self.standalone = False
+            self.waiting()
             return finished
         # Recovery tasks and newly due tasks may join while a batch is running.
         # Keep the successful set across retries; attempts are not work units.
@@ -141,6 +149,7 @@ class ExecutionProgress:
         self._publish('waiting')
 
     def stop(self, state='stopped'):
+        self.idle_tasks = {}
         if not self.standalone:
             self.task = ''
             self.details = {}

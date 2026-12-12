@@ -43,10 +43,11 @@ from pywebio.session import (
 import module.webui.lang as lang
 from module.config.config import AzurLaneConfig, Function
 from module.config.config_manual import ManualConfig
-from module.config.deep import deep_get, deep_iter, deep_set
+from module.config.deep import deep_get, deep_iter
 from module.config.utils import (
     alas_instance,
     alas_template,
+    config_file_lock,
     dict_to_kv,
     filepath_args,
     filepath_config,
@@ -70,7 +71,11 @@ from module.webui.redeem_codes import (
     put_redeem_code_list,
 )
 from module.webui.remote_access import RemoteAccess
-from module.webui.runtime_ui import RuntimeUI, put_system_notification_settings
+from module.webui.runtime_ui import (
+    RuntimeUI,
+    put_idle_helpers,
+    put_system_notification_settings,
+)
 from module.webui.setting import State
 from module.webui.task_extension import (
     get_task_start,
@@ -132,6 +137,7 @@ class AlasGUI(Frame):
         self.alas_mod = "alas"
         self.alas_config = AzurLaneConfig("template")
         self.alas_config_hidden = set()
+        self.alas_select_options = {}
         self._log: RichLog | None = None
         self.initial()
         # rendered state cache
@@ -330,6 +336,7 @@ class AlasGUI(Frame):
     def set_group(self, group, arg_dict, config, task):
         group_name = group[0]
         select_options = self.alas_config.get_select_options(config)
+        self.alas_select_options = select_options
 
         output_list: list[tuple[str, Output]] = []
         for arg, arg_dict in deep_iter(arg_dict, depth=1):
@@ -555,33 +562,37 @@ class AlasGUI(Frame):
             log.request_batch(request.get("generation"), request.get("cursor"))
 
     def _init_alas_config_watcher(self) -> None:
+        if not self.alas_name:
+            return
+        owner = self.alas_config
+
         def put_queue(path, value):
-            self.modified_config_queue.put({"name": path, "value": value})
+            self.modified_config_queue.put((owner, path, value))
 
         for path in get_alas_config_listen_path(self.ALAS_ARGS):
             pin_on_change(
-                name="_".join(path), onchange=partial(put_queue, ".".join(path))
+                name="_".join(path), onchange=partial(put_queue, ".".join(path)), clear=True
             )
         logger.info("Init config watcher done.")
 
     def _alas_thread_update_config(self) -> None:
-        modified = {}
         while self.alive:
             try:
-                d = self.modified_config_queue.get(timeout=10)
-                config_name = self.alas_name
-                config_updater = self.alas_config
+                owner, path, value = self.modified_config_queue.get(timeout=10)
             except queue.Empty:
                 continue
-            modified[d["name"]] = d["value"]
+            changes = {path: value}
             while True:
                 try:
-                    d = self.modified_config_queue.get(timeout=1)
-                    modified[d["name"]] = d["value"]
+                    next_owner, path, value = self.modified_config_queue.get(timeout=1)
                 except queue.Empty:
-                    self._save_config(modified, config_name, config_updater)
-                    modified.clear()
+                    self._save_config(changes, owner.config_name, owner)
                     break
+                if next_owner is not owner:
+                    self._save_config(changes, owner.config_name, owner)
+                    owner = next_owner
+                    changes = {}
+                changes[path] = value
 
     def _save_config(
             self,
@@ -590,62 +601,55 @@ class AlasGUI(Frame):
             config_updater: AzurLaneConfig = State.config_updater,
     ) -> None:
         try:
-            valid = []
+            changes = {}
+            pin_values = {}
             invalid = []
-            config = config_updater.read_file(config_name)
-            previous_options = config_updater.get_select_options(config)
-            for k, v in modified.copy().items():
-                valuetype = deep_get(self.ALAS_ARGS, k + ".valuetype")
+            for k, v in modified.items():
+                valuetype = deep_get(config_updater.args, k + ".valuetype")
                 v = parse_pin_value(v, valuetype)
-                validate = deep_get(self.ALAS_ARGS, k + ".validate")
+                validate = deep_get(config_updater.args, k + ".validate")
                 if not len(str(v)):
-                    default = deep_get(self.ALAS_ARGS, k + ".value")
-                    modified[k] = default
-                    deep_set(config, k, default)
-                    valid.append(k)
-                    pin["_".join(k.split("."))] = default
-
+                    default = deep_get(config_updater.args, k + ".value")
+                    changes[k] = default
+                    pin_values[k] = default
                 elif not validate or re_fullmatch(validate, v):
-                    deep_set(config, k, v)
-                    modified[k] = v
-                    valid.append(k)
-
+                    changes[k] = v
                     for set_key, set_value in config_updater.save_callback(k, v):
-                        modified[set_key] = set_value
-                        deep_set(config, set_key, set_value)
-                        valid.append(set_key)
-                        pin["_".join(set_key.split("."))] = to_pin_value(set_value)
+                        changes[set_key] = set_value
+                        pin_values[set_key] = to_pin_value(set_value)
                 else:
-                    modified.pop(k)
                     invalid.append(k)
-                    logger.warning(f"Invalid value {v} for key {k}, skip saving.")
-            self.pin_remove_invalid_mark(valid)
+                    logger.warning(f"Invalid value for key {k}, skip saving.")
+
+            if changes:
+                config = config_updater.update_fields(config_name, changes)
+                logger.info(f"Save config {filepath_config(config_name)}, {dict_to_kv(changes)}")
+
+            if self.alas_name != config_name or self.alas_config is not config_updater:
+                return
+            self.pin_remove_invalid_mark(list(changes))
             self.pin_set_invalid_mark(invalid)
+            if not changes:
+                return
+            for path, value in pin_values.items():
+                pin[path.replace(".", "_")] = value
             new_hidden_args = config_updater.get_hidden_args(config)
             for k in new_hidden_args - self.alas_config_hidden:
                 self.pin_set_hidden_arg(k, type_=deep_get(self.ALAS_ARGS, f"{k}.type"))
             for k in self.alas_config_hidden - new_hidden_args:
                 self.pin_remove_hidden_arg(k, type_=deep_get(self.ALAS_ARGS, f"{k}.type"))
             self.alas_config_hidden = new_hidden_args
-            self._update_select_options(config, config_updater, previous_options, modified)
-
-            if modified:
-                logger.info(
-                    f"Save config {filepath_config(config_name)}, {dict_to_kv(modified)}"
-                )
-                config_updater._persist(config_name, modified)
-                toast(
-                    t("Gui.Toast.ConfigSaved"),
-                    duration=1,
-                    color="success",
-                )
+            self._update_select_options(config, config_updater, changes)
+            toast(t("Gui.Toast.ConfigSaved"), duration=1, color="success")
         except Exception as e:
             logger.exception(e)
             toast("Config save failed, see logs", duration=3, position="right", color="error")
 
-    def _update_select_options(self, config, config_updater, previous_options, modified):
+    def _update_select_options(self, config, config_updater, modified):
         """Refresh dependent candidates after the normal configuration save debounce."""
-        for path, options in config_updater.get_select_options(config).items():
+        previous_options = self.alas_select_options
+        self.alas_select_options = config_updater.get_select_options(config)
+        for path, options in self.alas_select_options.items():
             if options == previous_options.get(path) and path not in modified:
                 continue
             _, group, argument = path.split(".")
@@ -678,13 +682,19 @@ class AlasGUI(Frame):
             running = []
             pending = []
         waiting = self.alas_config.waiting_task
+        regular = {task.command: task.next_run for task in waiting}
+        if alive:
+            waiting, running = self.runtime_ui.overview_tasks(self.alas_name, waiting, running)
 
         def put_task(func: Function):
+            when = func.next_run
+            if isinstance(when, datetime):
+                when = when.replace(microsecond=0)
             with use_scope(f"overview-task_{func.command}"):
                 put_column(
                     [
                         put_text(t(f"Task.{func.command}.name")).style("--arg-title--"),
-                        put_text(str(func.next_run)).style("--arg-help--"),
+                        put_text(str(when)).style("--arg-help--"),
                     ],
                     size="auto auto",
                 )
@@ -693,10 +703,16 @@ class AlasGUI(Frame):
                     onclick=lambda: self.alas_set_group(func.command),
                     color="off",
                 )
+                if alive:
+                    put_idle_helpers(self.alas_name, func.command, regular.get(func.command))
 
         if self.scope_expired_then_add("pending_task", [
             alive,
-            self.alas_config.pending_task
+            self.alas_config.pending_task,
+            self.alas_config.waiting_task,
+            waiting,
+            running,
+            self.runtime_ui.idle_schedule,
         ]):
             clear("running_tasks")
             clear("pending_tasks")
@@ -1208,11 +1224,34 @@ class AlasGUI(Frame):
         self.initial()
         self.alas_set_menu()
 
+    @staticmethod
+    def _create_instance(name: str, origin: str) -> Optional[str]:
+        if not name.strip() or set(name) & set(".\\/:*?\"'<>|"):
+            return "Gui.AddAlas.InvalidChar"
+        if name.casefold().startswith("template"):
+            return "Gui.AddAlas.InvalidPrefixTemplate"
+
+        mod = get_config_mod(origin)
+        with config_file_lock(name, mod):
+            # Check inside the destination lock so two browser sessions cannot
+            # both pass the check before either one publishes its copy.
+            if (any(existing.casefold() == name.casefold() for existing in alas_instance(include_default=False))
+                    or Path(filepath_config(name, mod)).exists()):
+                return "Gui.AddAlas.FileExist"
+            # This legacy dialog enumerates JSON files and locks the JSON path.
+            # Native database profiles are created by the Alasio backend.
+            from module.config.config_updater import ConfigUpdater
+
+            updater = ConfigUpdater()
+            data = updater.read_file(origin)
+            updater.write_file(name, data, mod)
+        return None
+
     def ui_add_alas(self) -> None:
         with popup(t("Gui.AddAlas.PopupTitle")) as s:
 
             def get_unused_name():
-                all_name = alas_instance()
+                all_name = {name.casefold() for name in alas_instance()}
                 for i in range(2, 100):
                     if f"aes{i}" not in all_name:
                         return f"aes{i}"
@@ -1223,22 +1262,13 @@ class AlasGUI(Frame):
                 name = pin["AddAlas_name"]
                 origin = pin["AddAlas_copyfrom"]
 
-                if name in alas_instance():
-                    err = "Gui.AddAlas.FileExist"
-                elif set(name) & set(".\\/:*?\"'<>|"):
-                    err = "Gui.AddAlas.InvalidChar"
-                elif name.lower().startswith("template"):
-                    err = "Gui.AddAlas.InvalidPrefixTemplate"
-                else:
-                    err = ""
+                err = self._create_instance(name, origin)
                 if err:
                     clear(s)
                     put(name, origin)
                     put_error(t(err), scope=s)
                     return
 
-                r = load_config(origin).read_file(origin)
-                State.config_updater.write_file(name, r, get_config_mod(origin))
                 self.set_aside()
                 self.active_button("aside", self.alas_name)
                 close_popup()
@@ -1365,9 +1395,6 @@ class AlasGUI(Frame):
 
         aside = get_localstorage("aside")
         self.show()
-
-        # init config watcher
-        self._init_alas_config_watcher()
 
         # save config
         _thread_save_config = threading.Thread(target=self._alas_thread_update_config)

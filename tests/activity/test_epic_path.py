@@ -19,6 +19,11 @@ from tasks.activity.assets.assets_activity_epic_path import (
     EPIC_PATH_TASK_RECEIVED,
 )
 from tasks.activity.epic_path import EpicPath
+from tasks.activity.scheduling import (
+    is_activity_checked_today,
+    is_activity_completed,
+    should_schedule_after_battle,
+)
 from tests.support.activity_replay import (
     DAILY,
     EPIC_DAILY_AFTER,
@@ -34,6 +39,7 @@ from tests.support.activity_replay import (
 
 MANIFEST = ROOT / "tests/fixtures/historical/manifest.json"
 NEUTRAL_EPIC_REWARD = "20261102-225549-949"
+EPIC_REWARD_ONLY = "epic-path-reward-only-20261211"
 
 
 class EpicPathRecognitionTests(unittest.TestCase):
@@ -60,6 +66,38 @@ class EpicPathRecognitionTests(unittest.TestCase):
 
 
 class EpicPathReplayTests(ActivityReplayCase):
+    def test_epic_reward_only_phase_exits_without_click_or_daily_receipt(self):
+        r = self.replay(EpicPath, [capture(EPIC_REWARD_ONLY, seconds=2.2)] * 48)
+        event = SimpleNamespace(mode="epic_path", event_id=r.task.activity_id)
+        with patch("tasks.activity.scheduling.active_activities", return_value=[event]):
+            self.assertTrue(should_schedule_after_battle(r.task.config))
+            self.assertTrue(r.task.run_claim(navigate=False))
+            self.assertFalse(should_schedule_after_battle(r.task.config))
+        self.assertFalse(is_activity_completed(r.task.config, "epic_path_next"))
+        self.assertEqual(r.actions, [])
+        self.assertEqual(r.index, 0)
+        self.assertTrue(is_activity_completed(r.task.config, r.task.activity_id))
+        self.assertTrue(is_activity_checked_today(r.task.config, r.task.activity_id))
+        self.assertEqual(len(r.task.config.values), 1)
+        record = next(iter(r.task.config.values.values()))
+        self.assertEqual(record["reason"], "daily_tasks_closed")
+
+    def test_epic_dim_entry_with_unconfirmed_phase_never_clicks_or_records(self):
+        pending = capture(EPIC_HOME_READY, dim=0.6, dim_area=(375, 626, 463, 694), seconds=2.2)
+        for countdown in ("剩余7天0小时0分", "剩余6天", ""):
+            with self.subTest(countdown=countdown):
+                r = self.replay(EpicPath, [pending] * 48)
+                with patch("tasks.activity.epic_path.Ocr.ocr_single_line", return_value=countdown) as ocr:
+                    self.assertFalse(r.task.run_claim(navigate=False))
+                self.assertGreater(ocr.call_count, 0)
+                self.assertEqual(r.actions, [])
+                self.assertFalse(r.task.config.values)
+
+        r = self.replay(EpicPath, [pending, capture(EPIC_HOME_READY), capture(DAILY), capture(HOME_AFTER)])
+        with patch("tasks.activity.epic_path.Ocr.ocr_single_line", return_value=""):
+            self.assertTrue(r.task.run_claim(navigate=False))
+        self.assertEqual(r.actions, [(1, "EPIC_PATH_TASK_ENTRY"), (2, "EPIC_PATH_TASK_CLOSE")])
+
     def test_epic_real_unfinished_daily_closes_without_clicking_go(self):
         r = self.replay(EpicPath, [capture(HOME), capture(DAILY), capture(HOME_AFTER)])
         self.assertTrue(r.task.run_claim(navigate=False))

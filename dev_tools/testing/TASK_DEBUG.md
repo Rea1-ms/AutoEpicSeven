@@ -1,0 +1,45 @@
+# 单文件调试
+
+从仓库根目录运行任务文件，传入网页中已有的实例名。程序连接该实例的设备，截取首帧，再直接调用表中对应的业务步骤。页面跳转会实际点击并可能处理途中弹窗，不启动日常调度。请先打开游戏。
+
+每个文件都可用 `--help`（查看帮助）先看用途，不连接设备。常驻和限时活动共用活动页入口。社区签到及社区登录没有游戏画面，继续用原有入口。
+
+要调试同一任务的其他步骤，可以改文件末尾的 `debug_step`（单步调试函数），直接调用要排查的业务方法。网页和日常调度仍从原有任务入口启动。
+
+例如，从当前画面进入月塔：
+
+```powershell
+.\.venv\Scripts\python.exe tasks/automaton_tower/automaton_tower.py "实例名"
+```
+
+| 任务文件 | 执行内容 |
+| --- | --- |
+| `tasks/arena/npc_combat.py` | 进入当前可用的竞技场，可能按配置领取周奖励，不发起挑战。 |
+| `tasks/mail/mail.py` | 进入邮箱，停在收件箱，不领取邮件。 |
+| `tasks/knights/knights.py` | 进入骑士团主页，不执行签到、捐赠或战斗。 |
+| `tasks/pets/pets.py` | 进入宠物之家，不领养。 |
+| `tasks/gacha/gacha.py` | 进入召唤页，不召唤。 |
+| `tasks/sanctuary/sanctuary.py` | 进入圣域，不收取或派遣。 |
+| `tasks/automaton_tower/automaton_tower.py` | 进入月塔并停在恢复的塔内画面，不开战。 |
+| `tasks/dimensional_exploration/dimensional_exploration.py` | 在国际服简中次元探查画面读取当前探索状态，不点击或开新局。 |
+| `tasks/sanctuary/buy_penguins.py` | 在中文客户端的企鹅商店读取余额与单价，不购买。 |
+| `tasks/secret_shop/secret_shop.py` | 在秘密商店货架读取金币和天空石，不购买或刷新。 |
+| `tasks/item/data_update.py` | 进入装备背包并读取已用格数和容量，不更新统计。 |
+| `tasks/dungeon/dungeon.py` | 进入战斗选择页，不选关或开战。 |
+| `tasks/dungeon/episode_push.py` | 进入主线冒险页，不推进关卡。 |
+| `tasks/mission_reward/mission_reward.py` | 进入每日任务奖励页，不领取奖励。 |
+| `tasks/activity/artena_forge.py` | 从国服或国际服简中大厅进入铁匠铺，锻造约 5 分钟，出售活动装备、消耗活动银币升级、挑战并领奖。 |
+| `tasks/activity/common_activity.py` | 打开常驻活动页，不执行活动领奖。 |
+| `tasks/store/current.py` | 进入普通商店的免费商品页，不购买或领取。 |
+| `tasks/redeem_code/redeem_code.py` | 打开国服兑换码表单，不填写或提交兑换码。 |
+| `tasks/equipment_reroll/equipment_reroll.py` | 在装备洗练页读取当前点数，不刷新、锁定或替换。 |
+| `tasks/login/login.py` | 在维护页读取剩余分钟，可能关闭遮挡的公告；识别超时沿用登录流程的 60 分钟估值，不改排期。 |
+| `tasks/pets/pets_gift.py` | 打开宠物礼物所在的菜单，不领取礼物。 |
+
+## 空闲挂机的调试
+
+单独运行铁匠脚本会主动锻造 5 分钟。调度测试用独立配置，先验证报错重启不会写入账号配置或发出通知。开启特别活动和阿蒂娜的铁匠之路。普通模式检查大厅有无满仓标记，智能挂机记录关闭游戏前后库存、冷启动耗时和下次复查时间，加速挂机检查持续锻造。检查下一项任务自然到点和临时提前两种情况，确认返回大厅、重排队列，再次空闲后恢复。核对普通任务的执行时间和完成计数没有被挂机改写。
+
+新增挂机玩法时，在 aes.py（游戏入口）的空闲任务列表登记所属任务、执行入口和启用条件。注册顺序只在多个挂机玩法同时可用时生效。调度器提供下一任务截止时间、停机和配置变动信号，玩法每轮检查是否要让出，按当前画面结束已开始的操作。普通任务优先级、等待和错误重试由调度器统一处理。
+
+需要定时复查的玩法用 ready_at（下次复查时间）登记排期，用 describe（状态摘要）提供同一时间及最近读数。复查和常规排期共用所属任务的一行，显示较早的时间。复查到点后重新检查普通队列，只在空闲时进入玩法。测试时核对同一时刻普通任务优先、复查不改写常规排期、切换配置后旧倒计时消失。

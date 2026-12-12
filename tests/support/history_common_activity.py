@@ -62,8 +62,8 @@ class Batch(CommonActivityBatch):
                 return mode != failed
 
             pending[mode] = (self._activity_text(keyword), selected, SimpleNamespace(run_claim=claim))
-        with patch('tasks.activity.common_activity.Ocr') as ocr, patch('tasks.activity.common_activity.Timer') as timer:
-            ocr.return_value.detect_and_ocr.side_effect = lambda image: image['rows']
+        with patch('tasks.activity.common_activity.ActivityListOcr') as ocr, patch('tasks.activity.common_activity.Timer') as timer:
+            ocr.return_value.read.side_effect = lambda image, *, consecutive: image['rows']
             timer.return_value.start.return_value.reached.side_effect = lambda: self.device.image.get('timeout', False)
             result = self._run_pending(pending)
         self.ocr = ocr

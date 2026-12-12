@@ -26,6 +26,7 @@ def capture(fixture_id):
 
 
 class Config:
+    Emulator_PackageName = 'com.stove.epic7.google'
     Emulator_GameLanguage = 'cn'
     SecretShop_OnlyFree = True
     SecretShop_MaxRefresh = 1
@@ -130,6 +131,9 @@ class ShopReplay(SecretShop):
 
     def _shop_is_ready(self):
         return self.device.image.page == 'shop'
+
+    def _is_login_startup_state(self):
+        return self.device.image.page == 'title'
 
     def _is_shop_stable(self):
         if not self._shop_is_ready() or not self.device.image.stable:

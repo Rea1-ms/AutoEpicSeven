@@ -152,8 +152,16 @@ class ResourceCoordinationTests(unittest.TestCase):
         self.assertEqual(self.next_run(), original)
 
     def test_task_begin_prevents_self_rescheduling(self):
+        with patch.object(self.config, "cross_set", wraps=self.config.cross_set) as write:
+            self.sync.begin("Arena")
+            self.sync.begin("Arena")
+            write.assert_called_once()  # Initialize the server bucket.
         original = self.wait()
-        self.sync.begin("Arena")
+        with patch.object(self.config, "cross_set", wraps=self.config.cross_set) as write:
+            self.sync.begin("Arena")
+            self.sync.begin("Arena")
+            write.assert_called_once()
+            self.assertNotIn("Arena", write.call_args.args[1]["servers"][self.sync.server]["waits"])
         self.sync.observe(resource_values(arena_flag=(5, 5)), "Arena")
         self.assertEqual(self.next_run(), original)
 
@@ -206,7 +214,12 @@ class ResourceCoordinationTests(unittest.TestCase):
     def test_local_estimate_invalidates_evidence_without_faking_a_read_time(self):
         self.sync.observe(resource_values(stamina=(336, 336)), "Main")
         at = self.sync.observation("stamina")["at"]
-        self.sync.invalidate("stamina")
+        with patch.object(self.config, "cross_set", wraps=self.config.cross_set) as write:
+            self.sync.invalidate("leif")
+            write.assert_not_called()
+            self.sync.invalidate("stamina", "leif", "stamina")
+            self.sync.invalidate("stamina")
+            write.assert_called_once()
         self.assertIsNone(self.sync.observation("stamina"))
         stored = self.config.cross_get(RESOURCE_STATE_PATH)["servers"][self.sync.server]["observations"]["stamina"]
         self.assertEqual(stored["at"], at)

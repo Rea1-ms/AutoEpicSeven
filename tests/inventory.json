@@ -3,6 +3,275 @@
   "source_root": "ignored test/ in main checkout",
   "files": [
     {
+      "source": "tests/activity/test_artena_forge.py",
+      "business": "阿蒂娜的铁匠之路",
+      "status": "新增",
+      "reason": "两服简中活动回放与分服检查",
+      "cases": [
+        {
+          "id": "tests.activity.test_artena_forge.ArtenaTests.test_forge_sale_and_quest",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "artena-start",
+            "artena-level",
+            "artena-full",
+            "artena-box",
+            "artena-ready",
+            "artena-claimed",
+            "artena-late-sale",
+            "artena-refill"
+          ],
+          "status": "已纳入",
+          "reason": "国服铁匠活动实图、状态变化与操作边界"
+        },
+        {
+          "id": "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_price_and_reorder",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "artena-blank",
+            "artena-fading",
+            "artena-offers",
+            "artena-locked",
+            "artena-poor",
+            "artena-after",
+            "artena-speed",
+            "artena-lower",
+            "artena-empty",
+            "artena-before-panel",
+            "artena-late-notice",
+            "artena-tier-two",
+            "artena-arrow-low",
+            "artena-middle-lock",
+            "artena-middle-sorted",
+            "artena-recovery-1",
+            "artena-recovery-2",
+            "artena-start"
+          ],
+          "status": "已纳入",
+          "reason": "国服铁匠活动实图、状态变化与操作边界"
+        },
+        {
+          "id": "tests.activity.test_artena_forge.ArtenaTests.test_story_and_time",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "artena-story",
+            "artena-confirm",
+            "artena-start",
+            "artena-home",
+            "artena-sliding"
+          ],
+          "status": "已纳入",
+          "reason": "国服铁匠活动实图、状态变化与操作边界"
+        },
+        {
+          "id": "tests.activity.test_artena_forge.ArtenaTests.test_fever_only_when_ready",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "artena-fever",
+            "artena-after",
+            "artena-poor"
+          ],
+          "status": "已纳入",
+          "reason": "国服铁匠活动实图、状态变化与操作边界"
+        },
+        {
+          "id": "tests.activity.test_artena_forge.ArtenaTests.test_server_routes_and_deadline",
+          "category": "资源基础",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "两服铁匠活动实图、状态变化与操作边界"
+        },
+        {
+          "id": "tests.activity.test_artena_forge.ArtenaTests.test_challenge_result_and_failure",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "artena-unlocked",
+            "artena-requirements",
+            "artena-timed",
+            "artena-failed",
+            "artena-success",
+            "artena-after",
+            "artena-poor"
+          ],
+          "status": "已纳入",
+          "reason": "国服铁匠活动实图、状态变化与操作边界"
+        },
+        {
+          "id": "tests.activity.test_artena_forge.ArtenaTests.test_daily_receipt_and_reorder",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "artena-notice",
+            "artena-daily",
+            "artena-received",
+            "artena-reordered",
+            "artena-after",
+            "artena-partial",
+            "artena-poor",
+            "artena-daily-loading",
+            "artena-daily-pair",
+            "artena-daily-opening",
+            "artena-daily-three",
+            "artena-daily-three-claimed",
+            "artena-daily-three-sorted",
+            "artena-fourth",
+            "artena-fourth-received"
+          ],
+          "status": "已纳入",
+          "reason": "国服铁匠活动实图、状态变化与操作边界"
+        },
+        {
+          "id": "tests.activity.test_artena_forge.ArtenaTests.test_idle_yields_on_panels_and_confirmed_sales",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "artena-full",
+            "artena-box",
+            "artena-after",
+            "artena-ready",
+            "artena-offers",
+            "artena-locked",
+            "artena-daily",
+            "artena-received",
+            "artena-reordered",
+            "artena-requirements",
+            "artena-unlocked",
+            "artena-poor"
+          ],
+          "status": "已纳入",
+          "reason": "国服铁匠活动实图、状态变化与操作边界"
+        },
+        {
+          "id": "tests.activity.test_artena_forge.ArtenaTests.test_idle_enrollment_and_daily_dispatch",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "artena-after"
+          ],
+          "status": "已纳入",
+          "reason": "两服铁匠活动实图、状态变化与操作边界"
+        },
+        {
+          "id": "tests.activity.test_artena_forge.ArtenaTests.test_overseas_workshop",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "artena-intl-home",
+            "artena-intl-start",
+            "artena-intl-level",
+            "artena-intl-full",
+            "artena-intl-box",
+            "artena-intl-ready",
+            "artena-intl-claimed",
+            "artena-intl-clock"
+          ],
+          "status": "已纳入",
+          "reason": "国际服简中铁匠活动实图、状态变化与操作边界"
+        },
+        {
+          "id": "tests.activity.test_artena_forge.ArtenaTests.test_overseas_challenge",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "artena-intl-poor",
+            "artena-intl-unlocked",
+            "artena-intl-requirements",
+            "artena-intl-countdown",
+            "artena-intl-timed",
+            "artena-intl-success",
+            "artena-intl-after"
+          ],
+          "status": "已纳入",
+          "reason": "国际服简中铁匠活动实图、状态变化与操作边界"
+        },
+        {
+          "id": "tests.activity.test_artena_forge.ArtenaTests.test_overseas_upgrades_and_orders",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "artena-intl-power",
+            "artena-intl-arrow",
+            "artena-intl-speed",
+            "artena-intl-locked",
+            "artena-intl-partial",
+            "artena-intl-daily",
+            "artena-intl-cheaper",
+            "artena-intl-moving",
+            "artena-intl-sorted",
+            "artena-intl-spent",
+            "artena-intl-after",
+            "artena-intl-snack",
+            "artena-intl-snack-locked",
+            "artena-intl-poor"
+          ],
+          "status": "已纳入",
+          "reason": "国际服简中铁匠活动实图、状态变化与操作边界"
+        },
+        {
+          "id": "tests.activity.test_artena_forge.ArtenaTests.test_overseas_sale_and_daily_receipt",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "artena-intl-full100",
+            "artena-intl-box-opening",
+            "artena-intl-sell100",
+            "artena-intl-reset",
+            "artena-intl-lv27",
+            "artena-intl-notice",
+            "artena-intl-five",
+            "artena-intl-toast",
+            "artena-intl-complete",
+            "artena-intl-resume"
+          ],
+          "status": "已纳入",
+          "reason": "国际服简中铁匠活动实图、状态变化与操作边界"
+        },
+        {
+          "id": "tests.activity.test_artena_forge.ArtenaTests.test_passive_forging",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "artena-badge",
+            "artena-no-badge",
+            "artena-passive",
+            "artena-level",
+            "artena-start",
+            "artena-poor",
+            "artena-intl-badge",
+            "artena-intl-no-badge",
+            "artena-intl-passive",
+            "artena-intl-level",
+            "artena-intl-start",
+            "artena-intl-poor",
+            "artena-before-panel",
+            "artena-intl-after"
+          ],
+          "status": "已纳入",
+          "reason": "两服满仓标记、自动锻造、回访时间及升级提示"
+        }
+      ]
+    },
+    {
       "source": "tests/activity/test_royal_maid.py",
       "business": "王宫女仆活动奖励",
       "status": "已迁移",
@@ -105,389 +374,389 @@
     },
     {
       "source": "tests/core/test_resource_bar_partial.py",
-      "business": "��Դ��������ȡ",
-      "status": "����",
-      "reason": "��Դ��������������ʧ�ܻع�",
+      "business": "资源栏部分提取",
+      "status": "新增",
+      "reason": "验证各字段的识别边界，以及部分读数的重试和保存。",
       "cases": [
         {
           "id": "tests.core.test_resource_bar_partial.PartialResourceBarTests.test_missing_flag_preserves_independently_anchored_stamina_and_skystone",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "旗帜图标缺失时，仍读取边界完整的行动力和天空石。"
         },
         {
           "id": "tests.core.test_resource_bar_partial.PartialResourceBarTests.test_missing_middle_icon_never_uses_default_or_later_boundary",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "中间图标缺失时，只读取边界完整的天空石。"
         },
         {
           "id": "tests.core.test_resource_bar_partial.PartialResourceBarTests.test_missing_last_icon_retains_only_fields_with_complete_boundaries",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "末尾图标缺失时，保留边界完整的旗帜读数。"
         },
         {
           "id": "tests.core.test_resource_bar_partial.PartialResourceBarTests.test_invalid_counter_does_not_discard_other_valid_fields",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "旗帜计数无效时，保留有效的行动力和天空石。"
         },
         {
           "id": "tests.core.test_resource_bar_partial.PartialResourceBarTests.test_zero_and_overflow_values_remain_valid",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "零余额和超过上限的行动力都是有效读数。"
         },
         {
           "id": "tests.core.test_resource_bar_partial.PartialResourceBarTests.test_missing_icons_never_read_from_stale_offsets",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "图标全部缺失时，跳过读取，避免沿用旧位置。"
         },
         {
           "id": "tests.core.test_resource_bar_partial.PartialResourceBarTests.test_wrong_order_or_overlap_rejects_even_a_partial_frame",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "图标顺序异常或重叠时，跳过当前画面的读数。"
         },
         {
           "id": "tests.core.test_resource_bar_partial.PartialResourceBarTests.test_explicit_partial_offsets_require_both_boundaries",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "部分图标位置已知时，必须同时具备字段的两侧边界。"
         },
         {
           "id": "tests.core.test_resource_bar_partial.PartialResourceBarTests.test_invalid_extra_boundary_does_not_discard_other_fields",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "旗帜边界无效时，继续读取行动力和天空石。"
         },
         {
           "id": "tests.core.test_resource_bar_partial.PartialResourceBarTests.test_retry_recovers_complete_frame_without_merging_old_values",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "重试取得完整画面后，只使用该画面的读数。"
         },
         {
           "id": "tests.core.test_resource_bar_partial.PartialResourceBarTests.test_timeout_returns_only_the_latest_partial_frame",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "超时只返回最后一帧的结果，包括最后一帧没有读数的情况。"
         },
         {
           "id": "tests.core.test_resource_bar_partial.PartialResourceBarTests.test_pending_refresh_retries_missing_fields_within_frame_budget",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "首页只补读待更新字段；同值的有效首读合并保存，始终缺失的旗帜保留旧值和待刷新状态。"
         },
         {
           "id": "tests.core.test_resource_bar_partial.ResourceDashboardWriteTests.test_repeat_integer_updates_stamina_without_erasing_observed_cap",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "重复战斗菜单只显示当前行动力时，面板沿用已知容量，观测记录只保存本次读数。"
         },
         {
           "id": "tests.core.test_resource_bar_partial.ResourceDashboardWriteTests.test_integer_snapshot_maps_standard_currency_and_keeps_unknown_resource_separate",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "天空石更新对应面板，生命之叶单独记录，原有行动力保持不变。"
         },
         {
           "id": "tests.core.test_resource_bar_partial.CapturedPartialResourceBarTests.test_real_main_without_flag_reads_stamina_and_skystone",
-          "category": "��ͼʶ��",
+          "category": "截图识别",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [
             "tests/fixtures/arena/global_cn/MuMu-20261019-201526-416.png"
           ],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "使用缺少旗帜图标的主页截图，核对行动力和天空石的实际数值。"
         },
         {
           "id": "tests.core.test_resource_bar_partial.CapturedPartialResourceBarTests.test_real_main_missing_right_anchor_does_not_guess_stamina_boundary",
-          "category": "��ͼʶ��",
+          "category": "截图识别",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [
             "tests/fixtures/arena/global_cn/MuMu-20261019-201526-416.png"
           ],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "在同一张主页截图中遮住右侧图标，验证无法确定边界时跳过行动力。"
         }
       ]
     },
     {
       "source": "tests/core/test_resource_refresh.py",
-      "business": "��Դˢ����ս������",
-      "status": "����",
-      "reason": "��Դ��������������ʧ�ܻع�",
+      "business": "资源刷新与战斗调度",
+      "status": "新增",
+      "reason": "验证行动力读数、容量和刷新状态如何影响战斗排程。",
       "cases": [
         {
           "id": "tests.core.test_resource_refresh.ResourceRefreshTests.test_eight_stamina_replaces_old_415_and_waits_for_80",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "菜单新读数 8 替换旧值 415，战斗推迟到行动力恢复至 80。"
         },
         {
           "id": "tests.core.test_resource_refresh.ResourceRefreshTests.test_no_observation_never_uses_old_dashboard_to_schedule_one_minute",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "没有有效观测时请求刷新，战斗按 30 分钟后重试。"
         },
         {
           "id": "tests.core.test_resource_refresh.ResourceRefreshTests.test_consumed_expired_future_and_pending_amounts_cannot_authorize_a_run",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "已消耗、过期、时间超前或待刷新的读数都需要重新确认。"
         },
         {
           "id": "tests.core.test_resource_refresh.ResourceRefreshTests.test_unknown_capacity_does_not_borrow_unpartitioned_dashboard_cap",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "容量未知且行动力不足时，请求刷新，避免使用未区分区服的面板容量。"
         },
         {
           "id": "tests.core.test_resource_refresh.ResourceRefreshTests.test_sufficient_integer_amount_does_not_require_unknown_capacity",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "当前行动力已满足需求时，即使容量未知也可在一分钟后安排战斗。"
         },
         {
           "id": "tests.core.test_resource_refresh.ResourceRefreshTests.test_zero_is_fresh_evidence_and_waits_for_full_batch",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "把零行动力视为有效读数，按完整一批所需行动力计算等待时间。"
         },
         {
           "id": "tests.core.test_resource_refresh.ResourceRefreshTests.test_capacity_below_batch_does_not_block_sufficient_overflow",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "行动力超过容量且足够开战时，允许安排战斗。"
         },
         {
           "id": "tests.core.test_resource_refresh.ResourceRefreshTests.test_new_partial_main_stamina_takes_precedence_over_menu",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "主页最新的行动力读数优先于菜单旧读数。"
         },
         {
           "id": "tests.core.test_resource_refresh.ResourceRefreshTests.test_skystone_only_success_does_not_count_as_stamina_refresh",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "只认出天空石时保存其余额，行动力仍需刷新。"
         },
         {
           "id": "tests.core.test_resource_refresh.ResourceRefreshTests.test_recovery_keeps_original_observation_time_and_partial_tick",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "从原始观测时刻计算恢复时间，保留已过去的不足一个恢复周期的时间。"
         },
         {
           "id": "tests.core.test_resource_refresh.ResourceRefreshTests.test_capacity_survives_integer_reads_without_faking_their_total",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "多次读取当前量时保留已知容量，只有新容量读数能更新它。"
         },
         {
           "id": "tests.core.test_resource_refresh.ResourceRefreshTests.test_capacity_is_not_shared_between_servers_or_languages",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "切换区服或语言后，旧配置的行动力容量不会沿用。"
         },
         {
           "id": "tests.core.test_resource_refresh.ResourceRefreshTests.test_legacy_observation_total_migrates_to_separate_capacity",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "旧观测缺少独立容量字段时，从原总量恢复容量。"
         },
         {
           "id": "tests.core.test_resource_refresh.ResourceRefreshTests.test_unknown_retry_keeps_refresh_failure_cooldown",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "行动力仍未知时，维持刷新失败后的重试时间。"
         },
         {
           "id": "tests.core.test_resource_refresh.ResourceRefreshTests.test_integer_observation_shortens_known_resource_wait",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "等待中的战斗按更新后的行动力读数缩短等待时间。"
         },
         {
           "id": "tests.core.test_resource_refresh.ResourceRefreshTests.test_partial_shop_snapshot_without_required_currency_remains_unknown",
-          "category": "����",
+          "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "友谊商店和胡奇商店只读到其他币种时，目标余额仍为未知。"
         }
       ]
     },
     {
       "source": "tests/combat/test_resource_lifecycle.py",
-      "business": "ս����Դ��Ч��",
-      "status": "����",
-      "reason": "��Դ��������������ʧ�ܻع�",
+      "business": "战斗资源有效期",
+      "status": "新增",
+      "reason": "验证开战前资源读数何时失效，以及未开战时如何保留。",
       "cases": [
         {
           "id": "tests.combat.test_resource_lifecycle.ResourceLifecycleTests.test_fast_start_invalidates_before_dispatch_and_preserves_retry_interval",
-          "category": "���̻ط�",
+          "category": "流程回放",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "速刷开始点击发出前让旧读数失效，并维持原有点击重试间隔。"
         },
         {
           "id": "tests.combat.test_resource_lifecycle.ResourceLifecycleTests.test_normal_start_invalidates_before_dispatch_and_preserves_retry_interval",
-          "category": "���̻ط�",
+          "category": "流程回放",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "普通战斗开始点击发出前让旧读数失效，并维持原有点击重试间隔。"
         },
         {
           "id": "tests.combat.test_resource_lifecycle.ResourceLifecycleTests.test_repeat_start_invalidates_before_dispatch_and_preserves_retry_interval",
-          "category": "���̻ط�",
+          "category": "流程回放",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "连续战斗开始点击发出前让旧读数失效，并维持原有点击重试间隔。"
         },
         {
           "id": "tests.combat.test_resource_lifecycle.ResourceLifecycleTests.test_resumed_repeat_confirmation_invalidates_before_dispatch",
-          "category": "���̻ط�",
+          "category": "流程回放",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "恢复连续战斗时，在发送确认点击前让旧读数失效。"
         },
         {
           "id": "tests.combat.test_resource_lifecycle.ResourceLifecycleTests.test_repeat_unknown_and_missing_start_do_not_invalidate_observations",
-          "category": "���̻ط�",
+          "category": "流程回放",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "未识别画面或缺少连续战斗开始按钮时，保留行动力和生命之叶读数。"
         },
         {
           "id": "tests.combat.test_resource_lifecycle.ResourceLifecycleTests.test_fast_missing_start_does_not_invalidate_observations",
-          "category": "���̻ط�",
+          "category": "流程回放",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "速刷缺少开始按钮时，保留已有行动力读数。"
         },
         {
           "id": "tests.combat.test_resource_lifecycle.ResourceLifecycleTests.test_eight_stamina_run_keeps_fresh_snapshot_without_starting_combat",
-          "category": "���̻ط�",
+          "category": "流程回放",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "实读行动力为 8 且未开战时，面板和调度都保留本次读数。"
         },
         {
           "id": "tests.combat.test_resource_lifecycle.ResourceLifecycleTests.test_server_panel_snapshot_updates_dashboard_without_closing",
-          "category": "���̻ط�",
+          "category": "流程回放",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
-          "status": "������",
-          "reason": "ȱʧ�ֶζ������¡��¹۲���ȼ�����ǰʧЧ����ֹ��ֵ������������"
+          "status": "已纳入",
+          "reason": "读取后台重复战斗面板后更新行动力和生命之叶，面板保持打开。"
         }
       ]
     },
@@ -497,6 +766,60 @@
       "status": "新增",
       "reason": "免费商品领奖状态确认与局部超时",
       "cases": [
+        {
+          "id": "tests.store.test_purchase.PurchaseReplayTests.test_disconnect_only_replays_store_before_any_claim_or_payment",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "断线前未付款可重入，已付款或已领取则等下次刷新。"
+        },
+        {
+          "id": "tests.store.test_purchase.PurchaseReplayTests.test_submitted_purchase_cannot_retry_after_dialog_disappears",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "确认过的付款框消失后不会再次提交购买"
+        },
+        {
+          "id": "tests.store.test_purchase.PurchaseReplayTests.test_interrupted_purchase_cannot_confirm_a_replacement_dialog",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "购买中断后遇到替换的付款框时拒绝确认"
+        },
+        {
+          "id": "tests.store.test_purchase.PurchaseReplayTests.test_single_requested_unit_checks_multi_dialog_quantity",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "多件付款框改为一件后，确认读数正确再付款"
+        },
+        {
+          "id": "tests.store.test_purchase.PurchaseReplayTests.test_unreadable_paid_quantity_exits_on_local_deadline",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "付费购买框连续读不到数量时到达本次购买限时即退出"
+        },
+        {
+          "id": "tests.store.test_purchase.PurchaseReplayTests.test_foreign_payment_is_cancelled_before_selecting_new_item",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "选择目标商品前取消遗留付款框，禁止确认上一笔购买"
+        },
         {
           "id": "tests.store.test_purchase.PurchaseReplayTests.test_closed_reward_waits_for_store_after_loading",
           "category": "流程回放",
@@ -3581,6 +3904,51 @@
           "reason": "一次性迁移脚本及专属测试已归档到忽略缓存，不属于日常离线测试；原测试源码保留在归档备份中"
         },
         {
+          "id": "tests.test_offline_runner.FixtureMaintenanceTests.test_annotations_report_all_uncovered_replay_paths",
+          "category": "资源基础",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "同一批漏标图逐一报出，同内容的其他路径不能自动代替标注"
+        },
+        {
+          "id": "tests.test_offline_runner.FixtureMaintenanceTests.test_annotations_require_review_and_matching_hashes",
+          "category": "资源基础",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "核对复核状态、回放清单、标注和原图内容"
+        },
+        {
+          "id": "tests.test_offline_runner.FixtureMaintenanceTests.test_annotations_check_explicit_replay_aliases",
+          "category": "资源基础",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "核对同业务历史路径与共用标注的内容，拒绝不一致或重复归属"
+        },
+        {
+          "id": "tests.test_offline_runner.FixtureMaintenanceTests.test_annotations_cover_relative_samples_and_reject_path_escape",
+          "category": "资源基础",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "核对装备洗练相对路径清单，拒绝跨目录和不明格式"
+        },
+        {
+          "id": "tests.test_offline_runner.FixtureMaintenanceTests.test_annotations_check_images_outside_manifests",
+          "category": "资源基础",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "检查回放清单外的参考图和新增截图是否漏标"
+        },
+        {
           "id": "tests.test_offline_runner.FixtureMaintenanceTests.test_contact_sheets_follow_manifest_and_allow_any_count",
           "category": "资源基础",
           "requires_device": false,
@@ -5107,6 +5475,24 @@
       "status": "已纳入",
       "reason": "当前工作树新增正式回归",
       "cases": [
+        {
+          "id": "tests.upstream.test_device.PackageSelectionTests.test_auto_selection_still_resolves_a_unique_installed_client",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "配置为自动选择时仍可使用唯一已安装的客户端"
+        },
+        {
+          "id": "tests.upstream.test_device.PackageSelectionTests.test_missing_selected_client_does_not_switch_region_on_start",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "缺少指定客户端时保留所选区服，启动重试不切换到另一个区服"
+        },
         {
           "id": "tests.upstream.test_device.EmulatorTests.test_mumu_screenshot_preserves_rgb_channels_and_flips_rows",
           "category": "规则测试",
@@ -9078,6 +9464,24 @@
       "migration_batch": "20261002-1",
       "cases": [
         {
+          "id": "tests.core.test_page_route.LegacyRuleTests.test_page_scan_prioritizes_network_popup_over_visible_page",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "先处理挡住已知页面的网络弹窗，再识别当前页；会话断开则直接退出。"
+        },
+        {
+          "id": "tests.core.test_page_route.LegacyRuleTests.test_title_during_main_confirmation_interrupts_before_resource_sync",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "首页确认期间退回标题时，立即退出且不写入资源。"
+        },
+        {
           "id": "tests.core.test_page_route.LegacyRuleTests.test_mission_reward_popup_returns_to_menu_chain",
           "original_id": "test.test_page_route.test_mission_reward_popup_returns_to_menu_chain",
           "category": "规则测试",
@@ -9467,6 +9871,7 @@
           "has_automatic_assertion": true,
           "fixtures": [],
           "status": "已纳入",
+          "reason": "按区服展示已生效且截止时间明确的兑换码",
           "input_kind": "mock_or_rule"
         },
         {
@@ -9476,6 +9881,7 @@
           "has_automatic_assertion": true,
           "fixtures": [],
           "status": "已纳入",
+          "reason": "重新读取兑换码资料后采用更正的截止时间",
           "input_kind": "mock_or_rule"
         },
         {
@@ -10873,7 +11279,7 @@
           "has_automatic_assertion": true,
           "fixtures": [],
           "status": "已纳入",
-          "reason": "复用第四部导航：切章与切部数、滚动区域、网络重试和禁止确认购买"
+          "reason": "主线和支线推图遇到断网弹窗时按间隔重试，返回原页可继续，退回标题则退出。"
         },
         {
           "id": "tests.combat.test_episode.EpisodePushTests.test_captured_supporter_recognition_rejects_unrelated_pages",
@@ -12652,7 +13058,7 @@
           "has_automatic_assertion": true,
           "fixtures": [],
           "status": "已纳入",
-          "reason": "历史模拟回放或资产输入；不宣称实机动作链路",
+          "reason": "退出结算时网络弹窗持续可见就保留战斗，恢复后确认离开结算页才结束。",
           "input_kind": "mock_or_rule",
           "original_source": "test/test_repeat_settlement_return.py"
         },
@@ -14410,7 +14816,9 @@
           "category": "截图识别",
           "requires_device": false,
           "has_automatic_assertion": true,
-          "fixtures": ["huche-20261119-rotating-sold-out"],
+          "fixtures": [
+            "huche-20261119-rotating-sold-out"
+          ],
           "status": "已纳入",
           "capture_server": "global_cn",
           "reason": "实图验证移到常驻商品后方的轮换奖牌确实售罄，只有零库存不确认",
@@ -14421,7 +14829,10 @@
           "category": "截图识别",
           "requires_device": false,
           "has_automatic_assertion": true,
-          "fixtures": ["huche-20261119-regular", "huche-20261119-partial"],
+          "fixtures": [
+            "huche-20261119-regular",
+            "huche-20261119-partial"
+          ],
           "status": "已纳入",
           "capture_server": "global_cn",
           "reason": "使用实图验证同一商品列表前后位移、静止和常驻候选",
@@ -16940,6 +17351,33 @@
       "migration_batch": "20261002-3",
       "cases": [
         {
+          "id": "tests.captured.test_asset_crop.AssetCropTest.test_filtered_extract_after_archiving_last_source",
+          "category": "资源基础",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "暂存模块最后一张源图后，定向生成会移除包装内已经失效的按钮定义"
+        },
+        {
+          "id": "tests.captured.test_asset_crop.AssetArchiveTest.test_apply_rejects_changed_source_before_moving_any_files",
+          "category": "资源基础",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "源图变化时整批在移动前失败，保留所有原文件"
+        },
+        {
+          "id": "tests.captured.test_asset_crop.AssetArchiveTest.test_apply_uses_saved_preview_when_new_files_match",
+          "category": "资源基础",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "按已预览的清单暂存，后来新增的匹配文件保持原位"
+        },
+        {
           "id": "tests.captured.test_asset_crop.AssetCropTest.test_filename_suffix_order",
           "original_id": "test.test_asset_crop.AssetCropTest.test_filename_suffix_order",
           "category": "规则测试",
@@ -18782,6 +19220,33 @@
       "reason": "2026-10-02 新增",
       "cases": [
         {
+          "id": "tests.secret_shop.test_payment.PaymentReplayTests.test_unreadable_refresh_countdown_retains_budget_between_retries",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "倒计时不可读时重试仍沿用付费刷新额度"
+        },
+        {
+          "id": "tests.secret_shop.test_payment.PaymentReplayTests.test_unresolved_refresh_reserves_only_one_budget_slot",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "扣费结果未定时只预留一次刷新额度，重复观察不重复计数"
+        },
+        {
+          "id": "tests.secret_shop.test_payment.PaymentReplayTests.test_refresh_count_budget_survives_restart_and_expires",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "重启后保留当前周期已用的付费刷新次数，自然刷新后开启下一周期"
+        },
+        {
           "id": "tests.secret_shop.test_payment.PaymentReplayTests.test_disappearing_confirmation_without_debit_never_counts_purchase",
           "category": "流程回放",
           "requires_device": false,
@@ -19115,13 +19580,22 @@
           "reason": "秘密商店购买、刷新与不确定付款回归；网络异常为模拟输入"
         },
         {
-          "id": "tests.secret_shop.test_payment.PaymentReplayTests.test_disconnect_during_purchase_reaches_restart_immediately",
+          "id": "tests.secret_shop.test_payment.PaymentReplayTests.test_interrupted_purchase_reconciles_after_login_without_resubmitting",
           "category": "流程回放",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
           "status": "已纳入",
-          "reason": "秘密商店购买、刷新与不确定付款回归；网络异常为模拟输入"
+          "reason": "付款后断线或退回标题，重登后核对实际扣款，确认只付一次。"
+        },
+        {
+          "id": "tests.secret_shop.test_payment.PaymentReplayTests.test_uncertain_purchase_blocks_new_task_until_exact_debit",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "跨次执行保留未决付款，直到余额证实精确扣款才允许继续。"
         },
         {
           "id": "tests.secret_shop.test_payment.PaymentReplayTests.test_purchase_goal_scans_the_current_round_before_exiting_without_refresh",
@@ -19958,6 +20432,15 @@
           "reason": "重复观察与假点击回归；使用受控时间和模拟画面，点击不改变输入"
         },
         {
+          "id": "tests.core.test_missed_clicks.SharedRecoveryTests.test_lost_session_unwinds_claim_summon_and_purchase_waits",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "在圣域、召唤和普通商店等待期间分别模拟断线与退回标题，确认当帧退出旧循环。"
+        },
+        {
           "id": "tests.core.test_missed_clicks.SharedRecoveryTests.test_popup_click_does_not_advance_input_or_bypass_interval",
           "category": "流程回放",
           "requires_device": false,
@@ -20141,6 +20624,15 @@
           "fixtures": [],
           "status": "已纳入",
           "reason": "企鹅购买截图与模拟回放；操作不推进画面，来源服务器待确认"
+        },
+        {
+          "id": "tests.sanctuary.test_buy_penguins.PenguinReplayTests.test_title_after_payment_interrupts_the_unconfirmed_purchase",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "购买企鹅已确认付款时退回标题，立即退出且不重复付款或增加完成批次。"
         },
         {
           "id": "tests.sanctuary.test_buy_penguins.PenguinReplayTests.test_full_batch_closes_overlays_and_counts_exact_debit_once",
@@ -21362,6 +21854,18 @@
       "reason": "装备刷新分支合并",
       "cases": [
         {
+          "id": "tests.equipment_reroll.test_replay.ReplayTests.test_restart_recognizes_only_confirmed_tool_speed_lock_on_same_craft",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "equipment-reroll-initial",
+            "equipment-reroll-two_locks"
+          ],
+          "status": "已纳入",
+          "reason": "跨运行接续同一件装备上经工具确认的速度锁，拒绝无关装备或无法确认的锁"
+        },
+        {
           "id": "tests.equipment_reroll.test_replay.ReplayTests.test_apply_retries_are_bounded_and_never_refresh",
           "category": "流程回放",
           "requires_device": false,
@@ -21722,6 +22226,24 @@
           "reason": ""
         },
         {
+          "id": "tests.core.test_task_entries.SharedEntryTests.test_manual_files_run_only_the_requested_step",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "用模拟配置及设备逐个启动单文件入口，核对各任务仅执行指定步骤。"
+        },
+        {
+          "id": "tests.core.test_task_entries.SharedEntryTests.test_manual_shop_debug_rejects_wrong_screen_and_unreadable_values",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "商店调试遇到错误页面或无法读取的余额时停止，不发起交易。"
+        },
+        {
           "id": "tests.core.test_task_entries.SharedEntryTests.test_fixed_task_entries_preserve_constructor_arguments",
           "category": "资源基础检查",
           "requires_device": false,
@@ -21811,6 +22333,33 @@
           ],
           "status": "已纳入",
           "reason": "竞技场状态、入口与结算回归；真实截图和模拟观察分别登记"
+        },
+        {
+          "id": "tests.arena.test_npc_combat.NpcCombatReplayTests.test_disconnect_after_start_stops_unconfirmed_batch",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "开战请求发出后遇到断线，本批停止且不重复开战。"
+        },
+        {
+          "id": "tests.arena.test_npc_combat.NpcCombatReplayTests.test_disconnect_after_result_preserves_completed_rounds_and_live_balance",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "结算后断线保留完成局数，并核对重登后的实际余额。"
+        },
+        {
+          "id": "tests.arena.test_npc_combat.NpcCombatReplayTests.test_disconnect_before_start_resumes_from_verified_arena",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "开战前断线后，确认已返回竞技场才继续。"
         },
         {
           "id": "tests.arena.test_npc_combat.NpcCombatReplayTests.test_start_retry_keeps_result_handling_when_challenge_appears_next",
@@ -22084,6 +22633,15 @@
       "status": "新增",
       "reason": "快速战斗挑战按钮残留回归与旧手动检查整理",
       "cases": [
+        {
+          "id": "tests.arena.test_rules.ArenaRuleTests.test_estimated_flag_balance_and_invalidation_share_one_save",
+          "category": "规则测试",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "用临时配置验证扣旗只写一次，重读可见新余额和失效标记，零余额不重复保存"
+        },
         {
           "id": "tests.arena.test_rules.ArenaRuleTests.test_settlement_window_includes_start_and_excludes_end",
           "category": "规则测试",
@@ -22730,6 +23288,15 @@
           "reason": "系统通知独立开关、多渠道失败隔离与旧配置兼容；不连接设备或发送真实通知"
         },
         {
+          "id": "tests.core.test_runtime_events.NotificationConfigMigrationTests.test_save_log_redacts_notification_settings_without_changing_saved_value",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "配置保存日志隐藏通知凭据，同时保留普通字段及实际保存值"
+        },
+        {
           "id": "tests.core.test_runtime_events.NotificationConfigMigrationTests.test_legacy_local_opt_in_is_migrated_without_changing_remote_settings",
           "category": "规则",
           "requires_device": false,
@@ -22782,6 +23349,78 @@
       "status": "新增",
       "reason": "本机事件传递、重复调度及通知渠道回归",
       "cases": [
+        {
+          "id": "tests.core.test_execution_progress.SchedulerProgressIntegrationTests.test_session_loss_restarts_safe_command_from_a_fresh_screenshot",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "安全任务在重登并获取新画面后从入口重建。"
+        },
+        {
+          "id": "tests.core.test_execution_progress.SchedulerProgressIntegrationTests.test_session_loss_requires_permission_to_replay_an_unconfirmed_action",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "已发出的动作只有在任务确认可重试时才允许重入。"
+        },
+        {
+          "id": "tests.core.test_execution_progress.SchedulerProgressIntegrationTests.test_session_recovery_failure_keeps_maintenance_schedule_and_never_queues_another_restart",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "登录恢复失败保留已有维护延期，不重复安排重启。"
+        },
+        {
+          "id": "tests.core.test_execution_progress.SchedulerProgressIntegrationTests.test_nested_payment_and_reentered_command_share_one_login_attempt",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "任务重入与嵌套付款共用一次登录恢复机会。"
+        },
+        {
+          "id": "tests.core.test_execution_progress.SchedulerProgressIntegrationTests.test_registered_game_tools_recover_without_replaying_a_manual_batch",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "手动批量工具恢复登录后结束本次运行，避免再次执行操作。"
+        },
+        {
+          "id": "tests.core.test_execution_progress.SchedulerProgressIntegrationTests.test_three_explicit_failures_reach_the_scheduler_takeover_limit",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "调度器累计三次明确失败后请求人工处理"
+        },
+        {
+          "id": "tests.core.test_execution_progress.SchedulerProgressIntegrationTests.test_pet_failure_delays_an_overdue_retry_and_preserves_a_future_target",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "宠物领养失败后延迟到期任务，并保留已经安排的将来重试时间"
+        },
+        {
+          "id": "tests.core.test_execution_progress.SchedulerProgressIntegrationTests.test_standalone_commands_preserve_false_and_zero",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "单任务入口区分明确失败和合法的零次数结果"
+        },
         {
           "id": "tests.core.test_execution_progress.ExecutionProgressTests.test_failed_attempts_and_duplicate_success_do_not_inflate_completion",
           "category": "规则",
@@ -22846,6 +23485,15 @@
           "reason": "任务调度计数、进程状态与通知隔离；不连接设备或发送真实通知"
         },
         {
+          "id": "tests.core.test_execution_progress.SchedulerProgressIntegrationTests.test_maintenance_deferral_waits_without_incrementing_success_or_failure",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "维护延期不计为成功或失败，且等待状态不保留到期队列计数"
+        },
+        {
           "id": "tests.core.test_execution_progress.SchedulerProgressIntegrationTests.test_task_details_are_scoped_to_the_current_command",
           "category": "规则",
           "requires_device": false,
@@ -22889,6 +23537,42 @@
           "fixtures": [],
           "status": "已纳入",
           "reason": "系统通知关闭时任务结束不发送本地或远程通知；不连接设备或发送真实通知"
+        },
+        {
+          "id": "tests.core.test_execution_progress.SchedulerProgressIntegrationTests.test_idle_rechecks_queue_after_interrupt_and_resumes",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "空闲任务的进入、让出、重排和调度隔离"
+        },
+        {
+          "id": "tests.core.test_execution_progress.SchedulerProgressIntegrationTests.test_idle_respects_disabled_owner_due_work_combat_and_failure",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "空闲任务的进入、让出、重排和调度隔离"
+        },
+        {
+          "id": "tests.core.test_execution_progress.SchedulerProgressIntegrationTests.test_idle_status_does_not_count_as_batch_work",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "挂机状态与普通任务计数分离，关闭后清理"
+        },
+        {
+          "id": "tests.core.test_execution_progress.SchedulerProgressIntegrationTests.test_idle_deadline_and_subsecond_config_edits",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "空闲任务的进入、让出、重排和调度隔离"
         }
       ]
     },
@@ -22898,6 +23582,24 @@
       "status": "新增",
       "reason": "本机事件传递、重复调度及通知渠道回归",
       "cases": [
+        {
+          "id": "tests.core.test_runtime_ui.MaterialSelectUITests.test_pending_edits_keep_the_profile_that_registered_the_pin",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "切换配置后延迟回调仍写回原实例，两个实例的保存与界面反馈各自独立"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.ConfigCreationUITests.test_case_variants_share_one_creation",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "仅大小写不同的名称并发创建实例时只有一方成功，原配置得以保留"
+        },
         {
           "id": "tests.core.test_runtime_ui.ActivityCalendarUITests.test_shows_each_server_and_moves_events_to_history_at_exact_end",
           "category": "流程回放",
@@ -22987,6 +23689,15 @@
           "reason": "任务调度计数、进程状态与通知隔离；不连接设备或发送真实通知"
         },
         {
+          "id": "tests.core.test_runtime_ui.RuntimeUITests.test_idle_panel_is_scoped_to_the_owner_and_config",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "仅在所属任务和当前配置下挂载空闲任务展示"
+        },
+        {
           "id": "tests.core.test_runtime_ui.RuntimeUITests.test_missing_progress_clears_previous_runtime_display",
           "category": "规则",
           "requires_device": false,
@@ -23061,6 +23772,16 @@
         },
         {
           "id": "tests.core.test_runtime_ui.ActivityVisibilityUITests.test_saved_server_and_language_changes_refresh_visibility_without_resetting_flags",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "真实界面渲染与保存入口使用模拟浏览器，验证分服显隐和旧值保留，不读取账号配置",
+          "input_kind": "mock_or_rule"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.ActivityVisibilityUITests.test_artena_window_uses_saved_server",
           "category": "流程回放",
           "requires_device": false,
           "has_automatic_assertion": true,
@@ -23426,6 +24147,33 @@
       "status": "新增",
       "reason": "统一使用原调度优先级表，保留每日分批与实际进度回查",
       "cases": [
+        {
+          "id": "tests.core.test_daily_scheduling.ConfigPersistenceTests.test_concurrent_writers_read_after_previous_commit",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "并行写入者按顺序读取前一次已保存的配置，避免相互覆盖"
+        },
+        {
+          "id": "tests.core.test_daily_scheduling.ConfigPersistenceTests.test_failed_scheduler_write_can_be_retried",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "调度配置写入失败后保留待保存字段并允许重试"
+        },
+        {
+          "id": "tests.core.test_daily_scheduling.ConfigPersistenceTests.test_stale_scheduler_and_web_keep_each_others_fields",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "在网页和调度器分别更新配置时保留各自修改过的字段"
+        },
         {
           "id": "tests.core.test_daily_scheduling.DailySchedulingTest.test_supported_servers_use_the_same_daily_executor",
           "category": "规则测试",
@@ -24336,6 +25084,15 @@
       "reason": "每日优先固定额度分批",
       "cases": [
         {
+          "id": "tests.arena.test_daily_batch.ArenaDailyBatchTests.test_disconnect_after_reserved_start_holds_round_on_next_run",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "每日批次预留开战局数后断线，下次执行保留该局避免重复开战。"
+        },
+        {
           "id": "tests.arena.test_daily_batch.ArenaDailyBatchTests.test_real_round_loop_reserves_once_for_retries_and_repeated_result",
           "category": "流程回放",
           "requires_device": false,
@@ -24990,7 +25747,12 @@
             "20261029-194725-016",
             "20261029-194905-434",
             "20261029-194911-593",
-            "20261029-194922-656"
+            "20261029-194922-656",
+            "google-play-sheet-update-20261210",
+            "google-play-sheet-pending-20261210",
+            "google-play-pass-offer-20261210",
+            "google-play-sheet-installing-20261210",
+            "google-play-sheet-play-20261210"
           ],
           "status": "已纳入",
           "reason": "验证当前截图、动作间隔、禁止动作及正面终态；最终主页和超时序列明确模拟"
@@ -25013,7 +25775,9 @@
             "20261029-194725-016",
             "20261029-194905-434",
             "20261029-194911-593",
-            "20261029-194922-656"
+            "20261029-194922-656",
+            "patch-download-size-scan-20261210",
+            "patch-resource-download-20261210"
           ],
           "status": "已纳入",
           "reason": "验证当前截图、动作间隔、禁止动作及正面终态；最终主页和超时序列明确模拟"
@@ -25032,6 +25796,22 @@
           ],
           "status": "已纳入",
           "reason": "验证当前截图、动作间隔、禁止动作及正面终态；最终主页和超时序列明确模拟"
+        },
+        {
+          "id": "tests.core.test_login_update.UpdateReplayTests.test_new_store_sheet_dismisses_offer_and_waits_for_play",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "game-client-update-notice-20261210",
+            "google-play-sheet-update-20261210",
+            "google-play-sheet-pending-20261210",
+            "google-play-pass-offer-20261210",
+            "google-play-sheet-installing-20261210",
+            "google-play-sheet-play-20261210"
+          ],
+          "status": "已纳入",
+          "reason": "使用真实截图验证新版商店更新按钮、关闭订阅推广、等待安装及完成信号"
         },
         {
           "id": "tests.core.test_login_update.UpdateReplayTests.test_notice_and_update_retry_only_after_their_own_intervals",
@@ -25563,6 +26343,17 @@
           "reason": "真实标题图与更新反例；遮暗、隐藏文字、弹窗锚点叠加、重复帧、主页和国服协议状态明确模拟；保留生产计时与点击保护"
         },
         {
+          "id": "tests.core.test_login_update.LoginStartFlowTests.test_recovery_disconnect_owns_close_and_restarts_stalled_client",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "login-disconnect-tower-20261212"
+          ],
+          "status": "已纳入",
+          "reason": "实机断线弹窗同时有通用关闭图标。保留通用弹窗识别与点击保护，三次重试后仍停留才重启。"
+        },
+        {
           "id": "tests.core.test_login_update.LoginStartFlowTests.test_network_popup_retries_without_start_clicks_underneath",
           "category": "流程回放",
           "requires_device": false,
@@ -25614,6 +26405,41 @@
           ],
           "status": "已纳入",
           "reason": "真实标题图与更新反例；遮暗、隐藏文字、弹窗锚点叠加、重复帧、主页和国服协议状态明确模拟；保留生产计时与点击保护"
+        },
+        {
+          "id": "tests.core.test_login_update.LoginStartFlowTests.test_native_network_error_10001_restarts_then_enters",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "login-network-error-10001-20261129",
+            "login-start-default-20261105"
+          ],
+          "status": "已纳入",
+          "reason": "真实弹窗和标题截图，覆盖首次出现及公告关闭后出现，模拟重启过渡和主界面"
+        },
+        {
+          "id": "tests.core.test_login_update.LoginStartFlowTests.test_native_network_error_10001_repeats_raise_after_one_restart",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "login-network-error-10001-20261129",
+            "login-start-default-20261105"
+          ],
+          "status": "已纳入",
+          "reason": "真实弹窗重复及已有登录错误后出现弹窗，共用一次重启额度，再次失败抛出异常"
+        },
+        {
+          "id": "tests.core.test_login_update.LoginStartFlowTests.test_native_network_error_10001_requires_code_and_confirm",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "login-network-error-10001-20261129"
+          ],
+          "status": "已纳入",
+          "reason": "从真实弹窗分别模拟邻近错误码及缺少确认按钮，两种情况都不重启"
         },
         {
           "id": "tests.core.test_login_update.LoginStartFlowTests.test_unknown_login_screen_keeps_bounded_timeout",
@@ -25691,6 +26517,19 @@
           ],
           "status": "已纳入",
           "reason": "竞技场实图不调用启动识字；下一帧标题立即恢复；背景替换为明确模拟，完整文字与遮挡判断保持不变"
+        },
+        {
+          "id": "tests.core.test_login_update.UpdateReplayTests.test_cn_statue_ad_clicks_only_visible_button",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "20261207-131737-571",
+            "20261207-131744-875",
+            "20261208-213756-336"
+          ],
+          "status": "已纳入",
+          "reason": "验证两种广告文案的点击位置，倒计时动画中不点击"
         }
       ]
     },
@@ -25700,6 +26539,17 @@
       "status": "已迁移",
       "reason": "按具体活动与共用职责整理既有识别、回放和调度用例",
       "cases": [
+        {
+          "id": "tests.activity.test_activity_navigation.ActivityNavigationRecognitionTests.test_sidebar_ocr_rechecks_changed_pixels_and_discontinuous_frames",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "20261029-203759-503"
+          ],
+          "status": "已纳入",
+          "reason": "用侧栏截图验证相同裁区复用文字和位置，像素变化或导航中断时重新识别"
+        },
         {
           "id": "tests.activity.test_activity_navigation.ActivityNavigationRecognitionTests.test_activity_title_identifies_epic_path_without_clock",
           "category": "截图识别",
@@ -26109,6 +26959,30 @@
           ],
           "status": "已纳入",
           "reason": "明确模拟每日页签未选中，真实关闭控件保持可用；只重试导航，确认每日页后立即领奖，不读取赛季列表。"
+        },
+        {
+          "id": "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_reward_only_phase_exits_without_click_or_daily_receipt",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "epic-path-reward-only-20261211"
+          ],
+          "status": "已纳入",
+          "reason": "缓冲期实图复现重复入口请求；修复后无点击并保存任务窗口已关闭的终态。"
+        },
+        {
+          "id": "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_dim_entry_with_unconfirmed_phase_never_clicks_or_records",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "20261029-203917-664",
+            "20261029-205440-353",
+            "20261029-213319-743"
+          ],
+          "status": "已纳入",
+          "reason": "模拟七天边界、读数残缺和入口恢复；证据不足时不点击或记录，入口恢复后立即打开任务页。"
         }
       ]
     },
@@ -28450,6 +29324,45 @@
       "reason": "月塔两服截图、入场弹窗、独立工具调度与战斗回归；国服新增用例待执行",
       "cases": [
         {
+          "id": "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_relogin_reopens_tower_and_resolves_pending_reward_before_battle",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "login-start-default-20261105",
+            "2026-11-15_14-43-21-857733",
+            "2026-11-15_14-43-24-984899",
+            "2026-11-15_14-43-29-271926"
+          ],
+          "status": "已纳入",
+          "reason": "重登后先处理待确认装置，从游戏恢复的备战页开战，再次断线时停止恢复。"
+        },
+        {
+          "id": "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_interrupted_floor_skips_return_navigation",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "2026-11-15_14-43-11-056885"
+          ],
+          "status": "已纳入",
+          "reason": "月塔楼层断线后退出，本次不操作旧页面返回按钮。"
+        },
+        {
+          "id": "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_tower_waits_interrupt_immediately_on_title",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "2026-11-15_14-43-11-056885",
+            "Scrcpy-20261119-002339-641",
+            "Scrcpy-20261118-214446-585",
+            "login-start-default-20261105"
+          ],
+          "status": "已纳入",
+          "reason": "用真实月塔与登录标题截图验证楼层等待在退回标题的首帧退出。"
+        },
+        {
           "id": "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_real_screenshots_cover_activity_states",
           "category": "截图识别",
           "requires_device": false,
@@ -28623,6 +29536,19 @@
           ],
           "status": "已纳入",
           "reason": "选择与确认漏点分别限频重试，新动作本帧执行，未知帧不点击。"
+        },
+        {
+          "id": "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_resume_selected_device_and_advance_from_clear",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "2026-11-15_00-21-36-380571",
+            "2026-11-15_00-21-39-738751",
+            "2026-11-15_14-43-29-271926"
+          ],
+          "status": "已纳入",
+          "reason": "从已选卡界面恢复后确认结算，再进入下一层准备页。"
         },
         {
           "id": "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_resume_keeps_existing_selection",
@@ -28918,6 +29844,87 @@
           ],
           "status": "已纳入",
           "reason": "国服月塔与两服赛季弹窗回归，按用户要求暂未执行"
+        },
+        {
+          "id": "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_global_highest_stage_enters_five_and_rejects_other_confirmation",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "tower-global-stage-select-20261211",
+            "tower-global-stage-five-20261211",
+            "2026-11-15_14-43-24-984899",
+            "2026-11-15_14-43-29-271926"
+          ],
+          "status": "已纳入",
+          "reason": "国际服实图确认最高第5档，确认页档位与固定档冲突时禁止入场。"
+        },
+        {
+          "id": "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_stamina_dialog_cancels_only",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "tower-cn-floor-23-no-stamina-20261212",
+            "20261115-222014-084"
+          ],
+          "status": "已纳入",
+          "reason": "国服体力不足遮挡下一层时仅点取消，确认返回备战页。"
+        },
+        {
+          "id": "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_leaf_refill_verifies_balance_before_resuming",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "tower-cn-leaf-selected-20261212",
+            "tower-cn-leaf-refilled-20261212",
+            "20261115-222900-237"
+          ],
+          "status": "已纳入",
+          "reason": "第 24 层从零体力兑换一片生命之叶，余额到账后才开战。起始余额取实机日志，末尾复用旧胜利图。"
+        },
+        {
+          "id": "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_final_floor_settlement_confirms_conquest",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "tower-cn-floor25-clear-20261212",
+            "tower-cn-conquest-notice-20261212",
+            "tower-cn-conquered-20261212"
+          ],
+          "status": "已纳入",
+          "reason": "国服末层实机回放，确认征服、关闭提示并验证已领取奖励的入口。"
+        },
+        {
+          "id": "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_active_landing_resumes_without_selecting_difficulty",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "tower-cn-active-landing-20261212",
+            "20261115-222909-462",
+            "20261115-222903-191"
+          ],
+          "status": "已纳入",
+          "reason": "从国服已开始的塔入口继续当前第 2 档，直接入场和选择队伍。"
+        },
+        {
+          "id": "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_fixed_two_waits_for_selection_and_stops_if_locked",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "20261115-221946-748",
+            "20261115-221950-315",
+            "20261115-221954-929",
+            "tower-cn-stage-two-20261211",
+            "20261115-222011-239",
+            "20261115-222014-084"
+          ],
+          "status": "已纳入",
+          "reason": "国服固定2档，正面确认切档后才入场。4档锁定时暂停，最高模式只选已解锁档。"
         }
       ]
     },
@@ -28982,6 +29989,19 @@
           ],
           "status": "已纳入",
           "reason": "读取左右选中实图，验证边缘冲突、边缘缺失和读数失败保护。"
+        },
+        {
+          "id": "tests.automaton_tower.test_stamina.TowerStaminaTests.test_disconnect_after_leaf_request_logs_in_without_reentering_tower",
+          "category": "状态回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "login-start-default-20261105",
+            "Scrcpy-20261118-214443-322",
+            "Scrcpy-20261118-214446-585"
+          ],
+          "status": "已纳入",
+          "reason": "补充行动力请求未确认时仍重登，月塔停止本轮以免重复购买。"
         },
         {
           "id": "tests.automaton_tower.test_stamina.TowerStaminaTests.test_dropped_purchase_never_retries_or_switches_to_skystone",
@@ -29153,6 +30173,33 @@
           "fixtures": [],
           "status": "已纳入",
           "reason": "月塔调试开关、原图采集、重试去重与失败隔离"
+        },
+        {
+          "id": "tests.automaton_tower.test_device_profiles.TowerProfileTests.test_playstyle_ranking_applies_after_priorities_and_respects_deny_list",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "同一组三张按三种打法选不同装置，优先顺序、禁选和队伍完整性参与决策。"
+        },
+        {
+          "id": "tests.automaton_tower.test_device_profiles.TowerProfileTests.test_positioned_members_can_have_known_traits_without_proving_absent_names",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "姓名未知时仍使用已确认的站位和属性，同时保留专属英雄是否在队的未知状态。"
+        },
+        {
+          "id": "tests.automaton_tower.test_device_profiles.TowerProfileTests.test_mandatory_offer_has_neutral_pick_only_after_excluding_every_beneficiary",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "四人完整且所有允许的卡都不适用时领取首张，保持禁选与缺项暂停规则。"
         }
       ]
     },
@@ -29174,6 +30221,63 @@
           "reason": "识别第14层结算的三个共用装置及左卡满级标记。"
         },
         {
+          "id": "tests.automaton_tower.test_device_selection.TowerDeviceRecognitionTests.test_global_wrapped_names_keep_the_profession_prefix_first",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "tower-global-floor-thirteen-20261211"
+          ],
+          "status": "已纳入",
+          "reason": "两张长卡分行识别时，同一行的职业前缀保持在名称前面。"
+        },
+        {
+          "id": "tests.automaton_tower.test_device_selection.TowerDeviceRecognitionTests.test_global_ice_names_preserve_the_element",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "tower-global-floor-seven-20261211",
+            "tower-global-floor-twelve-20261211"
+          ],
+          "status": "已纳入",
+          "reason": "分别核对完整卡名和属性前缀识别，保留火焰、自然等相邻候选。"
+        },
+        {
+          "id": "tests.automaton_tower.test_device_selection.TowerDeviceRecognitionTests.test_global_provoke_name_recovers_from_ocr_dropping_a_character",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "tower-global-floor-six-20261211"
+          ],
+          "status": "已纳入",
+          "reason": "文字识别漏掉挑衅的衅时，用本卡完整名称的图像匹配核对第六层三张装置。"
+        },
+        {
+          "id": "tests.automaton_tower.test_device_selection.TowerDeviceRecognitionTests.test_resume_offers_match_level_and_team",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "tower-cn-floor-11-20261212",
+            "tower-global-floor-20-20261212"
+          ],
+          "status": "已纳入",
+          "reason": "国服前排反击满级与国际服战士长名识别，按队伍核对恢复后的选择。"
+        },
+        {
+          "id": "tests.automaton_tower.test_device_selection.TowerDeviceRecognitionTests.test_cn_dimmed_two_line_name_reads_the_last_character",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "tower-cn-floor-two-selected-20261211"
+          ],
+          "status": "已纳入",
+          "reason": "国服已选一张卡时，完整读出另一张变暗长卡名的第二行末字。"
+        },
+        {
           "id": "tests.automaton_tower.test_device_selection.TowerDeviceRecognitionTests.test_real_offers_read_multiline_attribute_and_profession_names",
           "category": "截图识别",
           "requires_device": false,
@@ -29185,7 +30289,8 @@
             "2026-11-15_18-10-02-444204",
             "2026-11-15_18-11-36-127159",
             "2026-11-15_18-18-38-564782",
-            "2026-11-15_18-18-48-486917"
+            "2026-11-15_18-18-48-486917",
+            "tower-global-floor-seventeen-20261211"
           ],
           "status": "已纳入",
           "reason": "月塔独立方案、完整候选与选中确认回归"

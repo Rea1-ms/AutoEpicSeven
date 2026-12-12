@@ -1,3 +1,4 @@
+// @vitest-environment happy-dom
 import {createHash} from 'crypto';
 import {expect, test} from 'vitest';
 import {sha256sum, versions} from '../src';

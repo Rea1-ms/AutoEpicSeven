@@ -189,12 +189,17 @@ class GachaResult(a.GroupBase):
     OcrResult: bool = False
 
 
+LITERAL_SpecialActivity_ArtenaMode = t.Literal['normal', 'smart', 'accelerated']
+
+
 class SpecialActivity(a.GroupBase):
     GetDailyReward: bool = True
     GetTaskReward: bool = True
     GetFreeGacha: bool = True
     GetEnergyDrink: bool = True
     GetAlenciaDailyReward: bool = True
+    RunArtenaForge: bool = False
+    ArtenaMode: LITERAL_SpecialActivity_ArtenaMode = 'smart'
     BuyHucheMysticMedals: bool = False
 
 

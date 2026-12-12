@@ -329,6 +329,8 @@
     },
     "SpecialActivity": {
       "GetAlenciaDailyReward": true,
+      "RunArtenaForge": false,
+      "ArtenaMode": "smart",
       "BuyHucheMysticMedals": false
     },
     "ActivityRuntime": {

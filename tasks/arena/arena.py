@@ -1,3 +1,5 @@
+from module.config.config import TaskEnd
+from module.exception import SessionInterrupted, SessionRecoveryFailed
 from module.logger import logger
 from tasks.activity.scheduling import schedule_activity_after_battle
 from tasks.arena.burnout import ArenaBurnoutMixin
@@ -56,40 +58,22 @@ class Arena(
         if status in {"entered", "settling_npc"}:
             self._update_arena_dashboard_snapshot(skip_first_screenshot=True)
             if getattr(self.task_config.Arena, "NPCCombat", False):
-                success = self._run_npc_combat(skip_first_screenshot=True)
-
-                if success and status == "entered":
+                self._arena_entry_status = status
+                try:
+                    success = self._run_npc_combat(skip_first_screenshot=True)
+                except (SessionInterrupted, SessionRecoveryFailed) as error:
+                    # Login ends maintenance handling after it has scheduled
+                    # every affected task, including rewards and activities.
+                    if not isinstance(error.__cause__, TaskEnd):
+                        self._schedule_after_npc(False)
+                    raise
+                # Record combat progress and the next run before reward popups
+                # can interrupt the session after the last consuming action.
+                self._schedule_after_npc(success)
+                if success and self._arena_entry_status == "entered":
                     self._claim_weekly_battle_rewards(skip_first_screenshot=True)
                     self._claim_battle_pass_rewards(skip_first_screenshot=True)
-
-                battle_completed = self._should_schedule_mission_reward_after_npc(
-                    getattr(self, "_arena_npc_completed_rounds", 0)
-                )
-                if battle_completed:
-                    budget = getattr(self, "_arena_daily_budget", None)
-                    if budget is not None and budget.needs_daily:
-                        budget.request_review()
-                    if should_schedule_mission_reward(self.task_config):
-                        self.task_config.task_call("MissionReward", force_call=False)
-                    schedule_activity_after_battle(self.config, arena=True)
-                budget = getattr(self, "_arena_daily_budget", None)
-                if budget is not None and budget.active:
-                    reason = getattr(self, "_arena_daily_stop_reason", None)
-                    if reason == "review":
-                        self.task_config.task_call("MissionReward", force_call=False)
-                    if budget.pending is not None:
-                        logger.warning("Arena: unresolved daily round; do not repeat consumption")
-                    if budget.needs_daily or budget.has_remaining or budget.pending is not None:
-                        ResourceCoordinator(self.task_config).request("Arena", keys=("arena_flag",))
-                        self.task_config.task_delay(minute=budget.retry_minutes)
-                        flags = self._stored_arena_flag_status()
-                        if (reason == "wait" and flags is not None and flags[0] == 0
-                                and budget.pending is None and success):
-                            ResourceCoordinator(self.task_config).wait("Arena", "arena_flag", 1)
-                        return success
-                if not success:
-                    self.task_config.task_delay(success=False)
-                    return False
+                return success
 
             ResourceCoordinator(self.task_config).request("Arena", keys=("arena_flag",))
             self._arena_delay_after_run()
@@ -97,3 +81,36 @@ class Arena(
 
         self.task_config.task_delay(success=False)
         return False
+
+    def _schedule_after_npc(self, success: bool) -> None:
+        budget = getattr(self, "_arena_daily_budget", None)
+        reason = getattr(self, "_arena_npc_stop_reason", None)
+        if self._should_schedule_mission_reward_after_npc(
+            getattr(self, "_arena_npc_completed_rounds", 0)
+        ):
+            if budget is not None and budget.needs_daily:
+                budget.request_review()
+            if should_schedule_mission_reward(self.task_config):
+                self.task_config.task_call("MissionReward", force_call=False)
+            schedule_activity_after_battle(self.config, arena=True)
+        if budget is not None and budget.active:
+            if reason == "review":
+                self.task_config.task_call("MissionReward", force_call=False)
+            if budget.pending is not None:
+                logger.warning("Arena: unresolved daily round; do not repeat consumption")
+            if budget.needs_daily or budget.has_remaining or budget.pending is not None:
+                ResourceCoordinator(self.task_config).request("Arena", keys=("arena_flag",))
+                self.task_config.task_delay(minute=budget.retry_minutes)
+                flags = self._stored_arena_flag_status()
+                if (reason == "wait" and flags is not None and flags[0] == 0
+                        and budget.pending is None and success):
+                    ResourceCoordinator(self.task_config).wait("Arena", "arena_flag", 1)
+                return
+        if not success:
+            if reason == "interrupted":
+                self.task_config.task_delay(server_update=True)
+            else:
+                self.task_config.task_delay(success=False)
+            return
+        ResourceCoordinator(self.task_config).request("Arena", keys=("arena_flag",))
+        self._arena_delay_after_run()

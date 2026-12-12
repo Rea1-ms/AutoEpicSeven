@@ -5,6 +5,7 @@ name: Offline regression tests
     branches: [master, dev, porting-to-alasio]
     paths:
       - '.github/workflows/offline-tests.yml'
+      - 'aes.py'
       - 'assets/**'
       - 'dev_tools/assets/**'
       - 'dev_tools/capture/**'
@@ -19,6 +20,7 @@ name: Offline regression tests
   pull_request:
     paths:
       - '.github/workflows/offline-tests.yml'
+      - 'aes.py'
       - 'assets/**'
       - 'dev_tools/assets/**'
       - 'dev_tools/capture/**'
@@ -50,6 +52,8 @@ jobs:
         uses: astral-sh/setup-uv@v6
       - name: Install locked migration test environment
         run: uv sync --frozen --no-dev --group test
+      - name: Check screenshot annotations
+        run: uv run --frozen --no-dev --group test python -B -m dev_tools.testing.check_screenshot_annotations
       - name: Verify controlled failure and device isolation
         run: uv run --frozen --no-dev --group test python -B -m dev_tools.testing.check_offline_negative
       - name: Run offline suite with coverage

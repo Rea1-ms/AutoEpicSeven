@@ -1,6 +1,7 @@
 """Public game information and task counters displayed by the Alasio overview."""
 
 import json
+from datetime import datetime
 from functools import lru_cache
 from pathlib import Path
 
@@ -56,8 +57,17 @@ def _calendar(root, now, labels):
         parts = [f'{period.start:%Y-%m-%d %H:%M} – {period.end:%Y-%m-%d %H:%M} UTC+8']
         if history:
             parts.append(labels[period.server_family])
+        elif period.grace_start and now >= period.grace_start:
+            parts.append(labels['Grace'])
         else:
             parts.append(labels['Upcoming' if now < period.start else 'Ongoing'])
+        if period.grace_start:
+            key = {
+                'artena_idle_forge': 'GraceForge',
+                'epic_path': 'GracePath',
+                'completion_record': 'GraceAttendance',
+            }.get(period.kind, 'Grace')
+            parts.append(f'{period.grace_start:%Y-%m-%d %H:%M} · {labels[key]}')
         if period.inferred:
             parts.append(labels['Estimated'])
         return {
@@ -184,6 +194,33 @@ def sections(root, lang, *, config_name=None):
     ]}
 
 
+def _forge_progress(detail, lang, metrics):
+    """Expose only registered idle observations, never raw task data or an extra scheduler slot."""
+    jobs = detail.get('idle_tasks')
+    job = jobs.get('idle_artena_forge') if isinstance(jobs, dict) else None
+    if not isinstance(job, dict) or job.get('owner') != 'SpecialActivity':
+        return ''
+    mode = job.get('mode')
+    if mode not in ('normal', 'smart', 'accelerated'):
+        return ''
+    texts = _translations(lang)['SpecialActivity']
+    label = [texts['RunArtenaForge']['name'], texts['ArtenaMode'][mode]]
+    index = _LANGUAGES.index(lang)
+    storage = job.get('storage')
+    if (isinstance(storage, (list, tuple)) and len(storage) == 2
+            and all(type(value) is int for value in storage) and storage[1] > 0 and 0 <= storage[0] <= storage[1]):
+        metrics.append({'label': ('仓库', 'Storage', '倉庫', '倉庫')[index],
+                        'current': storage[0], 'total': storage[1]})
+    for key, names in (
+        ('check_at', ('下次检查', 'Next check', '次回確認', '下次檢查')),
+        ('full_at', ('预计满仓', 'Estimated full', '満杯予測', '預計滿倉')),
+    ):
+        stamp = job.get(key)
+        if type(stamp) in (float, int) and 0 < stamp < 32503680000:
+            label.append(f'{names[index]} {datetime.fromtimestamp(stamp):%H:%M:%S}')
+    return ' · '.join(label)
+
+
 def progress(root, config_name, lang):
     event = RuntimeEvents(Path(root) / 'log' / 'runtime-events.sqlite3').get_progress(config_name)
     if event is None or event['state'] not in PROGRESS_STATES:
@@ -207,8 +244,11 @@ def progress(root, config_name, lang):
         if total is not None and (type(total) is not int or total <= 0):
             continue
         metrics.append({'label': _METRIC_LABELS[key][_LANGUAGES.index(lang)], 'current': current, 'total': total})
+    label = names[task]['name'] if task else ''
+    if event['state'] == 'waiting' and not task and not detail.get('standalone'):
+        label = _forge_progress(detail, lang, metrics)
     return {
-        'task': task, 'label': names[task]['name'] if task else '', 'state': event['state'],
+        'task': task, 'label': label, 'state': event['state'],
         'completed': event['completed'], 'total': event['total'],
         'standalone': bool(task) and detail.get('standalone') is True, 'metrics': metrics,
     }

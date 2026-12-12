@@ -48,6 +48,8 @@ exceptiongroup==1.3.1
     #   hypercorn
     #   taskgroup
     #   trio
+filelock==3.29.0
+    # via autoepicseven
 flatbuffers==25.12.19
     # via onnxruntime
 h11==0.16.0

@@ -175,9 +175,8 @@ class CarrotRewardTests(ActivityReplayCase):
         pending = {EVENT_ID: ("一起收集胡萝卜", CARROT_REWARD_CHECK, worker)}
         searches = tuple(button.search for button in CARROT_REWARD_CHECK.iter_buttons())
         with patch.object(r.task, "FULL_PAGE_MARKERS", CarrotReward.FULL_PAGE_MARKERS), patch(
-            "tasks.activity.common_activity.Ocr"
-        ) as ocr:
-            ocr.return_value.detect_and_ocr.side_effect = AssertionError("Selected page must skip sidebar OCR")
+            "module.ocr.ocr.Ocr.detect_and_ocr", side_effect=AssertionError("Selected page must skip sidebar OCR")
+        ):
             self.assertTrue(r.task._run_pending(pending))
         self.assertFalse(pending)
         self.assertEqual(r.actions, [(0, "CARROT_CLAIM_200"), (1, "TOUCH_TO_CLOSE")])

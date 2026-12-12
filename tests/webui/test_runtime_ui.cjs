@@ -7,6 +7,8 @@ function fakeWindow({permission = 'default', secure = true, electron = false, en
     const elements = [];
     class Element {
         constructor() { this.children = []; this.attributes = {}; this.style = {}; this.listeners = {}; this.textContent = ''; elements.push(this); }
+        get firstChild() { return this.children[0]; }
+        closest() { return this.row; }
         setAttribute(key, value) { this.attributes[key] = value; }
         appendChild(child) { this.children.push(child); }
         querySelector(selector) { return this.children.find(child => Object.hasOwn(child.attributes, selector.slice(1, -1))) || null; }
@@ -24,13 +26,15 @@ function fakeWindow({permission = 'default', secure = true, electron = false, en
     Notification.requestPermission = async () => { win.requestCount++; Notification.permission = win.permissionResult; return win.permissionResult; };
     const win = {
         document: {title: 'AES', createElement: () => new Element(),
-            querySelectorAll: () => [controls], getElementById: id => elements.find(el => el.id === id) || null},
+            querySelectorAll: selector => selector === '[data-aes-idle]' ? elements.filter(el => el.dataset?.aesIdle) : [controls],
+            getElementById: id => elements.find(el => el.id === id) || null},
         navigator: {userAgent: electron ? 'Chrome Electron/30.0' : 'Chrome'},
         isSecureContext: secure, Notification: unsupported ? undefined : Notification,
         localStorage: {getItem: key => storage.get(key), setItem: (key, value) => storage.set(key, value)},
         addEventListener: (name, fn) => { listeners[name] = fn; },
         removeEventListener: (name, fn) => { if (listeners[name] === fn) delete listeners[name]; },
-        setInterval: fn => { win.tick = fn; return 1; }, clearInterval: () => {},
+        setInterval: (fn, ms) => { if (ms === 1000) win.idleTick = fn; else win.tick = fn; return ms; },
+        clearInterval: () => {},
         WebIO: {_state: {CurrentSession: {on_session_close: fn => { win.disconnect = fn; }}}},
         requestCount: 0, permissionResult: 'granted',
     };
@@ -230,4 +234,105 @@ test('notification delivery errors disable the receiver and are visible to the u
     assert.equal(runtime.clientKind(), null);
     assert.match(controls.querySelector('[data-aes-notification-status]').textContent, /发送失败/);
     runtime.stop();
+});
+
+test('idle details stay outside the layout and open on row hover or keyboard focus', () => {
+    const {win, runtime, listeners} = fakeWindow();
+    const panel = win.document.createElement('div');
+    const title = win.document.createElement('p');
+    const row = win.document.createElement('div');
+    panel.dataset = {aesIdle: 'forge', label: '铁匠铺', config: 'aes'};
+    panel.row = row;
+    panel.isConnected = row.isConnected = true;
+    panel.offsetWidth = 270;
+    panel.offsetHeight = 95;
+    win.innerWidth = 790;
+    win.innerHeight = 480;
+    row.getBoundingClientRect = () => ({left: 20, right: 260, top: 410, bottom: 458, height: 48});
+    row.matches = () => false;
+    row.querySelector = () => title;
+    const progress = {...running, task_detail: {idle_tasks: {forge: {mode: 'smart', state: 'waiting'}}}};
+    runtime.update(progress, []);
+    win.idleTick();
+    assert.equal(title.children.length, 1);
+    const dot = title.firstChild;
+    assert.equal(dot.attributes['aria-describedby'], panel.id);
+    assert.equal(panel.dataset.open, undefined);
+    row.listeners.pointerenter({pointerType: 'mouse'});
+    assert.equal(panel.dataset.open, '');
+    assert.equal(panel.style.left, '268px');
+    assert.equal(panel.style.top, '377px');
+    win.innerWidth = 360;
+    listeners.resize();
+    assert.equal(panel.style.top, '307px');
+    row.listeners.pointerleave();
+    assert.equal(panel.dataset.open, undefined);
+    dot.listeners.focus();
+    assert.equal(panel.dataset.open, '');
+    listeners.keydown({key: 'Escape'});
+    assert.equal(panel.dataset.open, undefined);
+    dot.listeners.click();
+    assert.equal(panel.dataset.open, '');
+    runtime.update(running, []);
+    assert.equal(panel.dataset.open, undefined);
+    assert.equal(dot.hidden, true);
+    runtime.stop();
+});
+
+test('idle rows show the last confirmed inventory and an independent countdown in both clients', () => {
+    for (const electron of [false, true]) {
+        const {win, runtime, ready, sent} = fakeWindow({electron});
+        if (electron) ready();
+        const panel = win.document.createElement('div');
+        panel.dataset = {aesIdle: 'idle_artena_forge', label: '铁匠铺', config: 'aes'};
+        const future = Date.now() / 1000 + 90;
+        const snapshot = {mode: 'smart', state: 'waiting', check_at: future, storage: [59, 245]};
+        const show = (item, overrides = {}) => runtime.update({
+            ...running, state: 'waiting', task: '', completed: 0, total: null, ...overrides,
+            task_detail: {idle_tasks: {idle_artena_forge: item}},
+        }, []);
+        show(snapshot);
+        const [name, state, check, timer, details] = panel.children;
+        assert.equal(panel.hidden, false);
+        assert.equal(name.textContent, '铁匠铺 · 智能挂机');
+        assert.equal(state.textContent, '等待中');
+        assert.match(check.textContent, /^复查 /);
+        assert.equal(timer.textContent, '01:30');
+        assert.equal(details.textContent, '上次库存 59/245');
+        panel.dataset.regular = String(future + 3600);
+        show(snapshot);
+        assert.match(check.textContent, /^常规 /);
+        assert.equal(timer.textContent, '复查 01:30');
+        delete panel.dataset.regular;
+        const fullAt = future + 30;
+        show({...snapshot, full_at: fullAt}, running);
+        assert.ok(details.textContent.includes('预计满仓 ' + new Date(fullAt * 1000).toTimeString().slice(0, 8)));
+        assert.notEqual(details.textContent.slice(-8), check.textContent.slice(-8));
+        assert.equal(win.document.title, '[40%] AES');
+        if (electron) assert.deepEqual([sent.at(-1).message.progress.completed, sent.at(-1).message.progress.total], [2, 5]);
+        show({...snapshot, check_at: 1});
+        assert.equal(timer.textContent, '已到点');
+        assert.equal(state.textContent, '等待空闲');
+        show({...snapshot, state: 'paused'}, running);
+        assert.equal(state.textContent, '让出调度');
+        show({mode: 'accelerated', state: 'forging'});
+        assert.equal(win.document.getElementById('aes-runtime-progress').textContent, '锻造中');
+        assert.equal(state.textContent, '锻造中');
+        assert.equal(timer.textContent + check.textContent + details.textContent, '');
+        show({mode: 'normal', state: 'waiting'});
+        assert.equal(state.textContent, '等满仓提示');
+        show(snapshot, {config_name: 'another'});
+        assert.equal(panel.hidden, true);
+        show(snapshot, {state: 'stopped'});
+        assert.equal(panel.hidden, true);
+        show(snapshot);
+        const replacement = win.document.createElement('div');
+        replacement.dataset = panel.dataset;
+        win.idleTick();
+        assert.equal(replacement.children[0].textContent, name.textContent);
+        runtime.update(running, []);
+        assert.equal(panel.hidden, true);
+        assert.equal(replacement.hidden, true);
+        runtime.stop();
+    }
 });

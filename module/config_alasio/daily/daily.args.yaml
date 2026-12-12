@@ -359,6 +359,13 @@ SpecialActivity:
       hide: true
       advanced: true
     GetAlenciaDailyReward: true
+    RunArtenaForge: false
+    ArtenaMode:
+      value: smart
+      option:
+        - normal
+        - smart
+        - accelerated
     BuyHucheMysticMedals: false
 
 ActivityRuntime:

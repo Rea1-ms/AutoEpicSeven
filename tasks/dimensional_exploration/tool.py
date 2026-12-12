@@ -1,4 +1,5 @@
 from module.config.config import AzurLaneConfig
+from module.session import run_with_session_recovery
 
 
 def run_tool(config_name: str) -> bool:
@@ -14,4 +15,5 @@ def run_tool(config_name: str) -> bool:
     # are registered for this profile, not the default CN server.
     from tasks.dimensional_exploration.dimensional_exploration import DimensionalExploration
 
-    return DimensionalExploration(config=config, device=device).run()
+    task = DimensionalExploration(config=config, device=device)
+    return run_with_session_recovery(task, "DimensionalExploration", task.run)

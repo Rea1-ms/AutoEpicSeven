@@ -21,7 +21,7 @@ export function installRuntimeIpc(mainWindow: BrowserWindow, rendererUrl: string
     {
       platform: process.platform,
       isPackaged: app.isPackaged,
-      appDataPath: app.getPath('appData'),
+      getAppDataPath: () => app.getPath('appData'),
       executablePath: process.execPath,
       appId: DESKTOP_APP_ID,
     },

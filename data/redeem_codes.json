@@ -71,6 +71,70 @@
       "published_at": "2026-11-19T17:30:38+08:00",
       "expires_at": "2026-12-31T23:59:00+08:00",
       "rewards": "行动力×500、金币×500,000、上级强化石选择箱×5"
+    },
+    {
+      "code": "FINALGAME2026",
+      "server": "CN",
+      "source": "https://www.taptap.cn/moment/880134737203561454",
+      "published_at": "2026-12-10T17:01:13+08:00",
+      "expires_at": "2026-12-31T23:59:00+08:00",
+      "rewards": "免费誓约召唤+10次×1"
+    },
+    {
+      "code": "1205BZZFINAL",
+      "server": "CN",
+      "source": "https://www.taptap.cn/moment/880134737203561454",
+      "published_at": "2026-12-10T17:01:13+08:00",
+      "expires_at": "2026-12-31T23:59:00+08:00",
+      "rewards": "魔罗戈拉×2、传说神器强化石×2、传说强化石选择箱×2"
+    },
+    {
+      "code": "2026ECLGJDS",
+      "server": "CN",
+      "source": "https://www.taptap.cn/moment/880134737203561454",
+      "published_at": "2026-12-10T17:01:13+08:00",
+      "expires_at": "2026-12-31T23:59:00+08:00",
+      "rewards": "行动力×2026、金币×1,000,000"
+    },
+    {
+      "code": "2026ECLLAST",
+      "server": "CN",
+      "source": "https://www.taptap.cn/moment/880134737203561454",
+      "published_at": "2026-12-10T17:01:13+08:00",
+      "expires_at": "2026-12-31T23:59:00+08:00",
+      "rewards": "上级强化石选择箱×30"
+    },
+    {
+      "code": "5KWGOLD",
+      "server": "CN",
+      "source": "https://www.taptap.cn/moment/880134737203561454",
+      "published_at": "2026-12-10T17:01:13+08:00",
+      "expires_at": "2026-12-31T23:59:00+08:00",
+      "rewards": "未知的石板×1、金币×5000万、生命之叶×25"
+    },
+    {
+      "code": "START2026ECL",
+      "server": "CN",
+      "source": "https://www.taptap.cn/moment/869682976244369728",
+      "published_at": "2026-11-11T20:49:39+08:00",
+      "expires_at": "2026-12-31T23:59:00+08:00",
+      "rewards": "行动力×500、金币×500,000、上级强化石选择箱×5"
+    },
+    {
+      "code": "LJTEMO",
+      "server": "CN",
+      "source": "https://www.taptap.cn/moment/869682976244369728",
+      "published_at": "2026-11-11T20:49:39+08:00",
+      "expires_at": "2026-12-31T23:59:00+08:00",
+      "rewards": "黎洁特表情×1"
+    },
+    {
+      "code": "2026JJSDAY2",
+      "server": "CN",
+      "source": "https://www.taptap.cn/moment/869682976244369728",
+      "published_at": "2026-11-11T20:49:39+08:00",
+      "expires_at": "2026-12-31T23:59:00+08:00",
+      "rewards": "行动力×500、金币×500,000、上级强化石选择箱×5"
     }
   ]
 }

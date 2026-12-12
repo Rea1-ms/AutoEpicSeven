@@ -85,6 +85,8 @@ DYNAMIC_HIDE_TARGETS = STATIC_HIDE_TARGETS | frozenset({
         'GetMeirinReward', 'GetSupportReward', 'GetCompletionRecord', 'GetEpicPathDailyReward',
         'GetRoyalMaidReward')),
     'SpecialActivity.SpecialActivity.GetAlenciaDailyReward',
+    'SpecialActivity.SpecialActivity.RunArtenaForge',
+    'SpecialActivity.SpecialActivity.ArtenaMode',
 })
 
 DYNAMIC_HIDE_DEPENDENCIES = frozenset({
@@ -96,6 +98,7 @@ DYNAMIC_HIDE_DEPENDENCIES = frozenset({
         'OnlyFree', 'CompletionMode', 'BuyCovenantBookmark', 'BuyMysticMedal')),
     *(f'{task}.Combat.{arg}' for task in ('Combat', 'CombatFarm') for arg in _COMBAT_HIDE_DEPENDENCIES),
     'Combat.UrgentTasks.Enable',
+    'SpecialActivity.SpecialActivity.RunArtenaForge',
 })
 
 def normalize_execution_mode(value: Any) -> str:
@@ -135,6 +138,10 @@ def iter_hidden_args(data: dict[str, Any]) -> Iterator[str]:
         for mode, option in options.items():
             if mode not in active:
                 yield f'{task}.{option.replace("_", ".", 1)}'
+
+        if task == 'SpecialActivity' and ('artena_idle_forge' not in active or not deep_get(
+                data, 'SpecialActivity.SpecialActivity.RunArtenaForge', default=False)):
+            yield 'SpecialActivity.SpecialActivity.ArtenaMode'
 
     # Knights
     if deep_get(data, 'Knights.KnightsTeamBattle.Reminder', default=False) is False:

@@ -5,7 +5,7 @@ import type {PlatformPath} from 'node:path';
 export type NotificationIdentityOptions = {
   platform: string;
   isPackaged: boolean;
-  appDataPath: string;
+  getAppDataPath: () => string;
   executablePath: string;
   appId: string;
 };
@@ -66,7 +66,8 @@ export function createNotificationIdentity(
 
   function prepare() {
     const {path} = deps;
-    const {appDataPath, executablePath, appId} = options;
+    const {executablePath, appId} = options;
+    const appDataPath = options.getAppDataPath();
     if (
       !path.isAbsolute(appDataPath) ||
       !path.isAbsolute(executablePath) ||

@@ -167,7 +167,162 @@
         return Math.floor(100 * Math.min(current, total) / total);
     }
 
+    const idleModes = {
+        smart: text('智能挂机', 'Smart'),
+        accelerated: text('加速挂机', 'Accelerated'),
+        normal: text('普通', 'Normal'),
+    };
+    const idleStates = {
+        starting: text('准备中', 'Starting'),
+        running: text('运行中', 'Running'),
+        forging: text('锻造中', 'Forging'),
+        yielding: text('正在让出', 'Yielding'),
+        paused: text('让出调度', 'Paused'),
+        retry: text('等待重试', 'Retry pending'),
+        waiting: text('等待中', 'Waiting'),
+    };
+
+    function clock(seconds, now) {
+        const d = new Date(seconds * 1000);
+        const time = d.toTimeString().slice(0, 8);
+        return d.toDateString() === now.toDateString() ? time : `${d.getMonth() + 1}/${d.getDate()} ${time}`;
+    }
+
+    function countdown(seconds) {
+        const minutes = Math.floor(seconds / 60);
+        return String(minutes).padStart(2, '0') + ':' + String(seconds % 60).padStart(2, '0');
+    }
+
+    let openTip = null;
+    const indicators = new WeakMap();
+
+    function closeTip() {
+        if (!openTip) return;
+        const {panel} = openTip;
+        openTip = null;
+        delete panel.dataset.open;
+        if (panel.isConnected) panel.hidePopover?.();
+    }
+
+    function placeTip() {
+        if (!openTip) return;
+        const {panel, row} = openTip;
+        if (!panel.isConnected || !row.isConnected) return closeTip();
+        const rect = row.getBoundingClientRect();
+        const gap = 8;
+        const width = panel.offsetWidth;
+        const height = panel.offsetHeight;
+        let x = rect.right + gap;
+        let y = rect.top + (rect.height - height) / 2;
+        if (x + width + gap > win.innerWidth) {
+            x = Math.max(gap, Math.min(rect.left, win.innerWidth - width - gap));
+            y = rect.bottom + height + gap * 2 <= win.innerHeight ? rect.bottom + gap : rect.top - height - gap;
+        }
+        panel.style.left = Math.round(x) + 'px';
+        panel.style.top = Math.max(gap, Math.round(Math.min(y, win.innerHeight - height - gap))) + 'px';
+    }
+
+    function attachTip(panel) {
+        const row = panel.closest('[id^="pywebio-scope-overview-task_"]');
+        const title = row?.querySelector('p');
+        if (!title) return;
+        const dot = doc.createElement('button');
+        dot.type = 'button';
+        dot.className = 'aes-idle-dot';
+        dot.setAttribute('aria-label', panel.dataset.label + text('详情', ' details'));
+        panel.id = 'aes-tip-' + panel.dataset.aesIdle;
+        dot.setAttribute('aria-describedby', panel.id);
+        title.appendChild(dot);
+        indicators.set(panel, dot);
+        const show = () => {
+            if (closed || panel.hidden || openTip?.panel === panel) return;
+            closeTip();
+            openTip = {row, panel};
+            panel.dataset.open = '';
+            // Native popovers stay above the scrolling task list.
+            panel.showPopover?.();
+            placeTip();
+        };
+        const hide = () => { if (openTip?.panel === panel) closeTip(); };
+        row.addEventListener('pointerenter', event => {
+            if (event.pointerType !== 'touch') show();
+        });
+        row.addEventListener('pointerleave', hide);
+        dot.addEventListener('focus', show);
+        dot.addEventListener('click', show);
+        dot.addEventListener('blur', hide);
+        if (row.matches(':hover')) show();
+    }
+
+    function onTipKey(event) {
+        if (event.key === 'Escape') closeTip();
+    }
+
+    function onTipScroll(event) {
+        if (openTip && event.target.contains?.(openTip.row)) closeTip();
+    }
+
+    function renderIdle(progress) {
+        const now = new Date();
+        const tasks = progress?.task_detail?.idle_tasks;
+        doc.querySelectorAll('[data-aes-idle]').forEach(panel => {
+            const key = panel.dataset.aesIdle;
+            const item = tasks?.[key];
+            if (!item || progress.config_name !== panel.dataset.config
+                || !['running', 'waiting'].includes(progress.state)) {
+                if (openTip?.panel === panel) closeTip();
+                panel.hidden = true;
+                const dot = indicators.get(panel);
+                if (dot) dot.hidden = true;
+                return;
+            }
+            if (!panel.firstChild) {
+                for (const name of ['name', 'state', 'check', 'countdown', 'details']) {
+                    const field = doc.createElement('span');
+                    field.className = 'aes-idle-' + name;
+                    panel.appendChild(field);
+                }
+            }
+            const [name, state, check, remaining, details] = panel.children;
+            const set = (field, value) => {
+                if (field.textContent !== value) field.textContent = value;
+            };
+            const mode = idleModes[item.mode];
+            set(name, [panel.dataset.label, mode].filter(Boolean).join(' · '));
+            let status = idleStates[item.state] || idleStates.waiting;
+            if (item.state === 'waiting' && item.mode === 'normal') {
+                status = text('等满仓提示', 'Awaiting badge');
+            }
+            const due = Number.isFinite(item.check_at);
+            const seconds = due ? Math.ceil(item.check_at - now.getTime() / 1000) : 0;
+            if (due && seconds <= 0 && item.state === 'waiting') status = text('等待空闲', 'Queued');
+            set(state, status);
+            const action = item.state === 'retry' ? text('重试', 'Retry') : text('复查', 'Check');
+            const regular = Number(panel.dataset.regular);
+            const first = due && Number.isFinite(regular) && item.check_at < regular;
+            const regularTime = text('常规 ', 'Regular ') + (first ? clock(regular, now) : '');
+            set(check, first ? regularTime : due ? action + ' ' + clock(item.check_at, now) : '');
+            const timer = seconds > 0 ? countdown(seconds) : text('已到点', 'Due');
+            set(remaining, due ? (first ? action + ' ' : '') + timer : '');
+            const parts = [];
+            if (Array.isArray(item.storage)) {
+                parts.push(text('上次库存 ', 'Last stock ') + item.storage.join('/'));
+            }
+            if (Number.isFinite(item.full_at)) {
+                parts.push(text('预计满仓 ', 'Est. full ') + clock(item.full_at, now));
+            }
+            set(details, parts.join(' · '));
+            panel.dataset.state = item.state;
+            panel.hidden = false;
+            const dot = indicators.get(panel);
+            if (dot) dot.hidden = false;
+            else attachTip(panel);
+        });
+        placeTip();
+    }
+
     function renderProgress(progress) {
+        renderIdle(progress);
         const active = progress.state === 'running';
         const [current, total] = reportedCounts(progress);
         const known = Number.isFinite(total) && total > 0 && Number.isFinite(current) && current >= 0;
@@ -184,7 +339,10 @@
                 status.setAttribute('role', 'status');
                 parent.appendChild(status);
             }
-            const stateText = {waiting: text('等待调度', 'Waiting'), error: text('执行中断', 'Interrupted'),
+            const helper = Object.values(progress.task_detail?.idle_tasks || {})
+                .find(item => ['starting', 'running', 'forging', 'yielding'].includes(item.state));
+            const waiting = helper ? idleStates[helper.state] : text('等待调度', 'Waiting');
+            const stateText = {waiting, error: text('执行中断', 'Interrupted'),
                 stopped: progress.task_detail?.standalone ? text('已停止', 'Stopped') : '',
                 completed: text('本轮执行结束', 'Current run finished')}[progress.state] || '';
             const details = [];
@@ -249,17 +407,29 @@
         if (closed) return;
         clearProgress();
         closed = true;
+        closeTip();
+        win.removeEventListener('keydown', onTipKey);
+        win.removeEventListener('resize', placeTip);
+        win.removeEventListener('scroll', onTipScroll, true);
+        win.clearInterval(idleTimer);
         win.clearInterval(watchdog);
         win.removeEventListener('message', onHostMessage);
         win.removeEventListener('pagehide', stop);
         renderControls();
     }
 
+    win.addEventListener('keydown', onTipKey);
+    win.addEventListener('resize', placeTip);
+    win.addEventListener('scroll', onTipScroll, true);
     win.addEventListener('message', onHostMessage);
     win.addEventListener('pagehide', stop);
     if (win.WebIO && win.WebIO._state && win.WebIO._state.CurrentSession) {
         win.WebIO._state.CurrentSession.on_session_close(stop);
     }
+    // The current snapshot also serves a newly mounted overview after navigation.
+    const idleTimer = win.setInterval(() => {
+        if (currentProgress?.task_detail?.idle_tasks) renderIdle(currentProgress);
+    }, 1000);
     const watchdog = win.setInterval(() => {
         if (Date.now() - lastUpdate > 15000) clearProgress();
         renderControls();

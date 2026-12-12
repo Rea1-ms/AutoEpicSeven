@@ -53,6 +53,30 @@ CHECK_IN_CONFIRM = ButtonWrapper(
     ),
     global_en=None,
 )
+LOGIN_NETWORK_ERROR_10001 = ButtonWrapper(
+    name='LOGIN_NETWORK_ERROR_10001',
+    cn=None,
+    global_cn=Button(
+        file='./assets/global_cn/login/popup/LOGIN_NETWORK_ERROR_10001.png',
+        area=(279, 268, 364, 298),
+        search=(259, 248, 384, 318),
+        color=(103, 103, 103),
+        button=(279, 268, 364, 298),
+    ),
+    global_en=None,
+)
+LOGIN_NETWORK_ERROR_CONFIRM = ButtonWrapper(
+    name='LOGIN_NETWORK_ERROR_CONFIRM',
+    cn=None,
+    global_cn=Button(
+        file='./assets/global_cn/login/popup/LOGIN_NETWORK_ERROR_CONFIRM.png',
+        area=(916, 357, 998, 382),
+        search=(896, 337, 1018, 402),
+        color=(79, 95, 93),
+        button=(916, 357, 998, 382),
+    ),
+    global_en=None,
+)
 NEW_CHARACTER_CONFIRM = ButtonWrapper(
     name='NEW_CHARACTER_CONFIRM',
     cn=Button(

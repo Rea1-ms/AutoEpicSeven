@@ -1147,6 +1147,21 @@
         "dt": "checkbox",
         "value": true
       },
+      "RunArtenaForge": {
+        "task": "SpecialActivity",
+        "group": "SpecialActivity",
+        "arg": "RunArtenaForge",
+        "dt": "checkbox",
+        "value": false
+      },
+      "ArtenaMode": {
+        "task": "SpecialActivity",
+        "group": "SpecialActivity",
+        "arg": "ArtenaMode",
+        "dt": "select",
+        "value": "smart",
+        "option": ["normal", "smart", "accelerated"]
+      },
       "BuyHucheMysticMedals": {
         "task": "SpecialActivity",
         "group": "SpecialActivity",

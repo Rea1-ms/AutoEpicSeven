@@ -3,7 +3,6 @@
 import re
 from dataclasses import dataclass
 
-
 STAT_NAMES = {
     "AttackPercent": "攻击力%",
     "DefensePercent": "防御力%",
@@ -204,7 +203,7 @@ class RerollPolicy:
                 break
         return tuple(s.kind in selected for s in stats)
 
-    def validate_initial_locks(self, snapshot: Snapshot):
+    def validate_initial_locks(self, snapshot: Snapshot, *, resume_speed_lock=False):
         # The supplied equipment must respect the order the user entered,
         # even while the refresh strategy retains its special speed-first
         # rule. Never remove a user's incompatible lock and spend afterwards.
@@ -216,6 +215,8 @@ class RerollPolicy:
             allowed.add(target.kind)
             if len(allowed) == 2:
                 break
+        if resume_speed_lock and self.targets[0].kind == "Speed" and values.get("Speed") == 5:
+            allowed.add("Speed")
         invalid = [f"row {row + 1}: {stat.kind} {stat.value}"
                    for row, (stat, locked) in enumerate(zip(snapshot.current, snapshot.locked))
                    if locked and stat.kind not in allowed]

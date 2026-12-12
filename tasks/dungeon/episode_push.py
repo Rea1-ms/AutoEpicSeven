@@ -1,5 +1,17 @@
 """Manually started main/side-story progression, independent of material farming."""
 
+if __name__ == "__main__":
+    if not __package__:
+        import sys
+        from pathlib import Path as _Path
+
+        sys.path[0] = str(_Path(__file__).resolve().parents[2])
+    from dev_tools.testing.task_debug import run_step
+
+    run_step("tasks.dungeon.episode_push", "Episode",
+             "进入主线冒险页，不推进关卡。")
+    raise SystemExit(0)
+
 import re
 from dataclasses import dataclass
 
@@ -249,6 +261,9 @@ class Episode(SideStoryPushMixin, StorySkipMixin, EpisodeNavigateMixin, CombatEn
             else:
                 self.device.screenshot()
 
+            if self._handle_dungeon_network_error(interval=self.ACTION_INTERVAL):
+                timeout.reset()
+                continue
             self._raise_if_package_full()
             if self.appear(COMBAT_RESULT_FAILED):
                 raise RequestHumanTakeover('Episode: battle failed; adjust the team before continuing')
@@ -523,8 +538,10 @@ class Episode(SideStoryPushMixin, StorySkipMixin, EpisodeNavigateMixin, CombatEn
                 skip_first_screenshot = True
                 timeout.reset()
                 continue
-            if self._handle_dungeon_network_error(interval=self.ACTION_INTERVAL):
-                timeout.reset()
-                continue
             if not entered and timeout.reached():
                 return 'navigation_timeout'
+
+
+def debug_step(config, device):
+    task = Episode(config, device=device)
+    task.ui_goto(page_episode, skip_first_screenshot=True)

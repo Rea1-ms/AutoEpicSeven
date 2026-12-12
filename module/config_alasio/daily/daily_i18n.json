@@ -2045,6 +2045,62 @@
         "help": "僅國際服簡體中文。從主頁活動入口進入，只領取每日200、400行動力兩檔；兩檔同時可領時點擊一次。戰鬥後複查，兩檔都已領取後停止當天複查。"
       }
     },
+    "RunArtenaForge": {
+      "zh-CN": {
+        "name": "阿蒂娜的铁匠之路",
+        "help": "支持国服和国际服简中。自动出售满仓的活动装备、用银币升级、挑战并领取任务和每日交付奖励。特别交付和积分兑换由你决定。"
+      },
+      "en-US": {
+        "name": "Artena’s forge",
+        "help": "CN and Global in Simplified Chinese. Sells full event storage, upgrades with silver, challenges and claims quests and daily deliveries. Special deliveries and point exchanges stay manual."
+      },
+      "ja-JP": {
+        "name": "アルテナの鍛冶屋",
+        "help": "中国版とグローバル版の簡体字中国語に対応。満杯のイベント装備を売却し、銀貨で強化、挑戦、任務と毎日納品の報酬を受け取ります。特別納品とポイント交換は手動です。"
+      },
+      "zh-TW": {
+        "name": "阿蒂娜的鐵匠之路",
+        "help": "支援國服和國際服簡中。自動出售滿倉的活動裝備、用銀幣升級、挑戰並領取任務和每日交付獎勵。特別交付和積分兌換由你決定。"
+      }
+    },
+    "ArtenaMode": {
+      "zh-CN": {
+        "name": "锻造模式",
+        "help": "普通只处理大厅提示的满仓。智能在解锁自动锻造前主动制作，之后按产量估时复查，等待时沿用队列设置，可关闭游戏。加速在空闲时持续敲击。其他任务优先。",
+        "option_i18n": {
+          "normal": "普通",
+          "smart": "智能挂机",
+          "accelerated": "加速挂机"
+        }
+      },
+      "en-US": {
+        "name": "Forging mode",
+        "help": "Normal waits for a full storage badge in the lobby. Smart forges until auto-forging unlocks, then estimates the next visit and respects idle settings, including closing the game. Accelerated keeps hammering between tasks.",
+        "option_i18n": {
+          "normal": "Normal",
+          "smart": "Smart",
+          "accelerated": "Accelerated"
+        }
+      },
+      "ja-JP": {
+        "name": "鍛造モード",
+        "help": "通常はロビーの満杯表示を確認します。おまかせは自動鍛造の解放後、生産量から再確認の時刻を予測します。待機設定に従ってゲームを閉じることもできます。加速は空き時間に鍛造を続けます。",
+        "option_i18n": {
+          "normal": "通常",
+          "smart": "おまかせ",
+          "accelerated": "加速"
+        }
+      },
+      "zh-TW": {
+        "name": "鍛造模式",
+        "help": "普通只處理大廳提示的滿倉。智慧在解鎖自動鍛造前主動製作，之後依產量估時複查，等待時沿用佇列設定，可關閉遊戲。加速在空閒時持續敲擊。其他任務優先。",
+        "option_i18n": {
+          "normal": "普通",
+          "smart": "智慧掛機",
+          "accelerated": "加速掛機"
+        }
+      }
+    },
     "BuyHucheMysticMedals": {
       "zh-CN": {
         "name": "购买流浪商店神秘奖牌",

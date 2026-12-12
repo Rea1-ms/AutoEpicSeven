@@ -40,6 +40,20 @@ CALENDAR_STYLE = """<style>
     .aes-calendar-bar { position: absolute; height: 100%; min-width: 2px; border-radius: .3rem; }
     .aes-calendar-bar.ongoing { background: #397bc9; }
     .aes-calendar-bar.upcoming { background: rgba(71, 139, 219, .38); border: 1px solid #397bc9; }
+    .aes-calendar-bar.grace, .aes-grace-key {
+        background: rgba(143, 113, 202, .18);
+        border: 1px dashed #9270ce;
+        box-sizing: border-box;
+    }
+    .aes-calendar-bar.grace { border-radius: 0 .3rem .3rem 0; }
+    .aes-calendar-bar.before-grace { border-radius: .3rem 0 0 .3rem; }
+    .aes-grace-key {
+        display: inline-block;
+        width: 1.6rem;
+        height: .7rem;
+        margin-inline-end: .4rem;
+        vertical-align: middle;
+    }
     .aes-activity-calendar details { margin-top: .9rem; }
     .aes-activity-calendar li { margin: .35rem 0; }
     @media (max-width: 650px) {
@@ -61,6 +75,15 @@ def _date_range(period: GamePeriod) -> str:
     )
 
 
+def _bar(start: datetime, end: datetime, first: datetime, span: timedelta, style: str) -> str:
+    start = max(start, first)
+    if end <= start:
+        return ""
+    left, width = (start - first) / span, (end - start) / span
+    return (f'<span class="aes-calendar-bar {style}" '
+            f'style="left:{left:.3%};width:{width:.3%}"></span>')
+
+
 def _timeline(periods: list[GamePeriod], at: datetime) -> str:
     first = at.replace(hour=0, minute=0, second=0, microsecond=0)
     last = max(period.end for period in periods).replace(hour=0, minute=0, second=0, microsecond=0)
@@ -80,6 +103,9 @@ def _timeline(periods: list[GamePeriod], at: datetime) -> str:
         f'<span class="aes-calendar-axis aes-calendar-dates" aria-hidden="true">{"".join(ticks)}</span></div>'
     )
     html = [axis]
+    if any(p.grace_start for p in periods):
+        html.insert(0, f'<span class="aes-calendar-dates"><i class="aes-grace-key" aria-hidden="true"></i>'
+                       f'{_label("Grace")}</span>')
 
     for family in SERVER_FAMILIES:
         family_periods = sorted(
@@ -90,16 +116,26 @@ def _timeline(periods: list[GamePeriod], at: datetime) -> str:
             continue
         html.append(f"<h3>{_label(family)}</h3>")
         for period in family_periods:
-            start = max(first, period.start)
-            left = (start - first) / span
-            width = (period.end - start) / span
+            cutoff = period.grace_start
             status = "Upcoming" if period.start > at else "Ongoing"
+            style = status.lower() + (" before-grace" if cutoff else "")
+            bars = _bar(period.start, cutoff or period.end, first, span, style)
+            note = ""
+            if cutoff:
+                bars += _bar(cutoff, period.end, first, span, "grace")
+                if at >= cutoff:
+                    status = "Grace"
+                key = {
+                    "artena_idle_forge": "GraceForge",
+                    "epic_path": "GracePath",
+                    "completion_record": "GraceAttendance",
+                }.get(period.kind, "Grace")
+                note = (f'<span class="aes-calendar-dates"><time datetime="{cutoff.isoformat()}">'
+                        f'{cutoff:%m/%d %H:%M}</time> – {period.end:%m/%d %H:%M} · {_label(key)}</span>')
             html.append(
                 f'<div class="aes-calendar-row"><div>{escape(period.name)}'
-                f'<span class="aes-calendar-dates">{_date_range(period)} · {_label(status)}</span></div>'
-                f'<div class="aes-calendar-track" aria-hidden="true">'
-                f'<span class="aes-calendar-bar {status.lower()}" style="left:{left:.3%};width:{width:.3%}">'
-                '</span></div></div>'
+                f'<span class="aes-calendar-dates">{_date_range(period)} · {_label(status)}</span>{note}</div>'
+                f'<div class="aes-calendar-track" aria-hidden="true">{bars}</div></div>'
             )
     return "".join(html)
 

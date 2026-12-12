@@ -1,34 +1,35 @@
-# Contributing
+# 桌面端开发
 
-First and foremost, thank you! We appreciate that you want to contribute to vite-electron-builder, your time is
-valuable, and your contributions mean a lot to us.
+桌面窗口会按部署配置启动本地网页服务。先安装 Node.js 22.13 或更新版本（桌面构建和测试运行环境）、pnpm 10.32.1（包管理器）和 uv（后端依赖管理工具）。包管理器版本由 `webapp/package.json`（桌面项目配置）中的 `packageManager`（版本声明）锁定。
 
-## Issues
+## 本地启动
 
-Do not create issues about bumping dependencies unless a bug has been identified, and you can demonstrate that it
-effects this library.
+在仓库根目录执行第一条命令，准备 Python（解释器）和开发依赖。
 
-**Help us to help you**
+```powershell
+uv sync --locked
+```
 
-Remember that we’re here to help, but not to make guesses about what you need help with:
+确认 `config/deploy.yaml`（本机部署配置）的 `Deploy.Python.PythonExecutable`（解释器路径）指向 `.venv/Scripts/python.exe`（项目虚拟环境）。如果配置尚未生成，先复制同目录的 `deploy.template.yaml`（默认配置模板），命名为 `deploy.yaml`（本机配置），再修改这个字段。
 
-- Whatever bug or issue you're experiencing, assume that it will not be as obvious to the maintainers as it is to you.
-- Spell it out completely. Keep in mind that maintainers need to think about _all potential use cases_ of a library.
-  It's important that you explain how you're using a library so that maintainers can make that connection and solve the
-  issue.
+```powershell
+cd webapp
+pnpm install --frozen-lockfile
+pnpm run watch
+```
 
-_It can't be understated how frustrating and draining it can be to maintainers to have to ask clarifying questions on
-the most basic things, before it's even possible to start debugging. Please try to make the best use of everyone's time
-involved, including yourself, by providing this information up front._
+最后一条命令打开开发窗口。修改窗口界面会自动刷新，修改主进程会重启桌面应用。仓库根目录的 `gui.py`（网页服务入口）负责加载游戏脚本。
 
-## Repo Setup
+## 检查与构建
 
-The package manager used to install and link dependencies must be npm v7 or later.
+以下命令均在 `webapp`（桌面端目录）执行。
 
-1. Clone repo
-1. `npm run watch` start electron app in watch mode.
-1. `npm run compile` build app but for local debugging only.
-1. `npm run lint` lint your code.
-1. `npm run typecheck` Run typescript check.
-1. `npm run test` Run app test.
-1. `npm run format` Reformat all codebase to project code style.
+| 命令 | 用途 |
+| --- | --- |
+| `pnpm run lint` | 检查代码风格 |
+| `pnpm run typecheck` | 检查主进程、预加载和界面的类型 |
+| `pnpm run test:runtime` | 检查桌面进度与系统通知 |
+| `pnpm run test` | 运行各部分的单元测试和桌面窗口测试 |
+| `pnpm run compile` | 构建当前平台的桌面外壳，输出到 `dist/`（桌面构建目录） |
+
+`packages/main`（主进程）管理窗口和后端，`packages/preload`（预加载）向界面提供桌面能力，`packages/renderer`（界面）负责显示和交互。

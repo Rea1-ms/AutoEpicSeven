@@ -56,7 +56,7 @@ class BatchStateTests(unittest.TestCase):
     def test_selected_event_needs_no_sidebar_ocr_or_click(self):
         batch = Batch([frame(F)])
         self.assertTrue(batch.check((F,)))
-        batch.ocr.return_value.detect_and_ocr.assert_not_called()
+        batch.ocr.return_value.read.assert_not_called()
         self.assertEqual(batch.clicks + batch.swipes, [])
 
     def test_moving_target_waits_for_stable_text_coordinates(self):
@@ -103,12 +103,19 @@ class BatchStateTests(unittest.TestCase):
         batch = Batch([frame((F, G), timeout=True)])
         self.assertFalse(batch.check((F, G)))
         self.assertEqual(batch.claims + batch.clicks + batch.swipes, [])
+        rows = ((F, 200),)
+        batch = Batch([frame(rows=rows), frame((F, G), rows), frame(rows=rows),
+                       frame(rows=rows), frame(F), frame(G)])
+        self.assertTrue(batch.check((F, G)))
+        self.assertEqual(batch.clicks, [('INFINITY', 3)])
 
     def test_network_transition_invalidates_previous_click_coordinates(self):
         batch = Batch([frame(rows=((F, 200),)), frame(ready=False, network=True),
                        frame(rows=((F, 200),)), frame(rows=((F, 200),)), frame(F)])
         self.assertTrue(batch.check((F,)))
         self.assertEqual(batch.clicks, [('INFINITY', 3)])
+        self.assertEqual([call.kwargs['consecutive'] for call in batch.ocr.return_value.read.call_args_list],
+                         [False, False, True])
 
     def test_one_reverse_is_preserved_after_an_intermediate_claim(self):
         other = (('other1', 200), ('other2', 400))
@@ -135,6 +142,8 @@ class BatchStateTests(unittest.TestCase):
         batch = Batch([frame(rows=other)] * 6)
         self.assertFalse(batch.check((F,)))
         self.assertEqual([start[1] > end[1] for start, end in batch.swipes], [True, False])
+        self.assertEqual([call.kwargs['consecutive'] for call in batch.ocr.return_value.read.call_args_list],
+                         [False, True, False, True, False, True])
 
     def test_failed_claim_stops_without_touching_other_events(self):
         batch = Batch([frame(K, ((F, 200), (G, 400)))])
@@ -143,9 +152,13 @@ class BatchStateTests(unittest.TestCase):
         self.assertEqual(batch.clicks + batch.swipes, [])
 
     def test_empty_queue_koharu_is_checked_only_once_in_the_batch(self):
-        batch = Batch([frame(K), frame(K, ((F, 200),)), frame(K, ((F, 200),)), frame(F)])
+        rows = ((F, 200),)
+        batch = Batch([frame(rows=rows), frame(K), frame(K, rows), frame(K, rows), frame(F)])
         self.assertTrue(batch.check((F, K)))
         self.assertEqual(batch.claims, [K, F])
+        self.assertEqual(batch.clicks, [('INFINITY', 3)])
+        self.assertEqual([call.kwargs['consecutive'] for call in batch.ocr.return_value.read.call_args_list],
+                         [False, False, True])
 
 
 class ReusedSelectedTabTests(unittest.TestCase):

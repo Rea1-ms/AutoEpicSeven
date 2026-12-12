@@ -19,7 +19,7 @@ function getAlasPath() {
     '../../',
     // Running from AzurLaneAutoScript/webapp/dist/win-unpacked/alas.exe
     '../../../',
-    // Running from `yarn watch`
+    // Running from `pnpm run watch`
     './../',
   ];
   for (const i in pathLookup) {

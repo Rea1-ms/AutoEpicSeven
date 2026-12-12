@@ -1,4 +1,7 @@
+import numpy as np
+
 from module.base.timer import Timer
+from module.base.utils import crop
 from module.config import server
 from module.logger import logger
 from module.ocr.ocr import Ocr, OcrResultButton
@@ -10,6 +13,23 @@ from tasks.activity.assets.assets_activity_epic_path import EPIC_PATH_CHECK
 from tasks.activity.assets.assets_activity_royal_maid import ROYAL_MAID_CHECK
 from tasks.activity.assets.assets_activity_special_26_10_19 import SUPPORT_GATE_CHECK
 from tasks.base.page import page_common_activity
+
+
+class ActivityListOcr(Ocr):
+    _previous_area = None
+
+    def read(self, image, *, consecutive: bool):
+        area = self.button.area
+        sidebar = crop(image, area, copy=False)
+        if consecutive and self._previous_area == area and np.array_equal(sidebar, self._previous_pixels):
+            return self._previous_rows
+
+        rows = self.detect_and_ocr(image)
+        self._previous_area = area
+        # Screenshots may share a mutable buffer. Keep only the OCR input pixels.
+        self._previous_pixels = sidebar.copy()
+        self._previous_rows = rows
+        return rows
 
 
 class ActivityNavigationMixin:
@@ -70,7 +90,7 @@ class ActivityNavigationMixin:
         lang = self.config.Emulator_GameLanguage
         if not lang or lang == "auto":
             lang = "cn"
-        ocr = Ocr(COMMON_ACTIVITY_LIST, lang=lang, name="ActivityList")
+        ocr = ActivityListOcr(COMMON_ACTIVITY_LIST, lang=lang, name="ActivityList")
         keyword = self._activity_text(keyword)
         timeout = Timer(self.ACTIVITY_NAVIGATION_TIMEOUT_SECONDS, count=180).start()
         previous = None
@@ -95,7 +115,7 @@ class ActivityNavigationMixin:
                 return False
 
             if self.ui_page_appear(page_common_activity):
-                results = ocr.detect_and_ocr(self.device.image)
+                results = ocr.read(self.device.image, consecutive=previous is not None)
                 matches = [result for result in results
                            if keyword in self._activity_text(result.ocr_text)]
                 # Track just the target when visible; other sidebar labels can

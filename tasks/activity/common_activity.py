@@ -1,6 +1,18 @@
+if __name__ == "__main__":
+    if not __package__:
+        import sys
+        from pathlib import Path as _Path
+
+        sys.path[0] = str(_Path(__file__).resolve().parents[2])
+    from dev_tools.testing.task_debug import run_step
+
+    run_step("tasks.activity.common_activity", "SpecialActivity",
+             "打开常驻活动页，不执行活动领奖。")
+    raise SystemExit(0)
+
 from module.base.timer import Timer
 from module.logger import logger
-from module.ocr.ocr import Ocr, OcrResultButton
+from module.ocr.ocr import OcrResultButton
 from tasks.activity.assets.assets_activity_common import COMMON_ACTIVITY_LIST
 from tasks.activity.assets.assets_activity_completion_record import (
     COMPLETION_RECORD_CHECK,
@@ -10,7 +22,7 @@ from tasks.activity.assets.assets_activity_royal_maid import ROYAL_MAID_CHECK
 from tasks.activity.assets.assets_activity_special_26_10_19 import SUPPORT_GATE_CHECK
 from tasks.activity.completion_record import CompletionRecord
 from tasks.activity.epic_path import EpicPath
-from tasks.activity.navigation import ActivityNavigationMixin
+from tasks.activity.navigation import ActivityListOcr, ActivityNavigationMixin
 from tasks.activity.royal_maid import ROYAL_MAID_TITLE, RoyalMaid
 from tasks.activity.support_reward import SupportReward
 from tasks.base.page import page_common_activity
@@ -59,7 +71,7 @@ class CommonActivityBatch(ActivityNavigationMixin, UI):
         lang = self.config.Emulator_GameLanguage
         if not lang or lang == "auto":
             lang = "cn"
-        ocr = Ocr(COMMON_ACTIVITY_LIST, lang=lang, name="ActivityList")
+        ocr = ActivityListOcr(COMMON_ACTIVITY_LIST, lang=lang, name="ActivityList")
         timeout = Timer(self.ACTIVITY_NAVIGATION_TIMEOUT_SECONDS, count=180).start()
         previous = None
         before_scroll = None
@@ -98,7 +110,8 @@ class CommonActivityBatch(ActivityNavigationMixin, UI):
                     continue
 
                 if len(selected) <= 1:
-                    results = sorted(ocr.detect_and_ocr(self.device.image), key=lambda row: row.box[1])
+                    rows = ocr.read(self.device.image, consecutive=previous is not None)
+                    results = sorted(rows, key=lambda row: row.box[1])
                     matches = {
                         event_id: [row for row in results if keyword in self._activity_text(row.ocr_text)]
                         for event_id, (keyword, _, _) in pending.items()
@@ -145,6 +158,8 @@ class CommonActivityBatch(ActivityNavigationMixin, UI):
                             before_scroll = signature
                             previous = None
                             continue
+                else:
+                    previous = None
             else:
                 previous = None
 
@@ -153,3 +168,8 @@ class CommonActivityBatch(ActivityNavigationMixin, UI):
                 return False
             if self.handle_network_error():
                 previous = None
+
+
+def debug_step(config, device):
+    task = CommonActivityBatch(config, device=device)
+    task.ui_goto(page_common_activity, skip_first_screenshot=True)

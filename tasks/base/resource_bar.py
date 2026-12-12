@@ -322,6 +322,7 @@ class ResourceBarMixin(TaskConfigMixin):
         specs: dict[str, ResourceBarSpec] | None = None,
         segment_left_paddings: dict[str, int] | None = None,
         segment_right_limits: dict[str, int] | None = None,
+        ocr_fields: set[str] | None = None,
     ) -> dict[str, ResourceBarValue] | None:
         parsed: dict[str, ResourceBarValue] = {}
         raw_texts: list[str] = []
@@ -330,6 +331,8 @@ class ResourceBarMixin(TaskConfigMixin):
         if specs is None:
             specs = RESOURCE_BAR_SPECS
         for key in layout:
+            if ocr_fields is not None and key not in ocr_fields:
+                continue
             area = get_resource_bar_segment_area(
                 layout,
                 key,
@@ -387,6 +390,7 @@ class ResourceBarMixin(TaskConfigMixin):
         icon_similarity: float = 0.85,
         segment_left_paddings: dict[str, int] | None = None,
         segment_right_limits: dict[str, int] | None = None,
+        ocr_fields: set[str] | None = None,
     ) -> ResourceBarInspectResult:
         """
         Inspect a single already-captured frame of the resource bar.
@@ -396,6 +400,7 @@ class ResourceBarMixin(TaskConfigMixin):
         splitting produced spatially plausible but numerically wrong readings
         that then poisoned stored dashboard values. Each returned field has
         its own verified anchors and parsed text; missing fields stay absent.
+        Restricting OCR fields keeps the full icon layout for segment boundaries.
         The production caller retries incomplete frames within its timeout.
 
         The legacy `parsed_by_candidates`, `parsed_by_candidate_split`, and
@@ -417,6 +422,7 @@ class ResourceBarMixin(TaskConfigMixin):
             specs=specs,
             segment_left_paddings=segment_left_paddings,
             segment_right_limits=segment_right_limits,
+            ocr_fields=ocr_fields,
         )
 
         final = parsed_by_icon
@@ -531,8 +537,8 @@ class ResourceBarMixin(TaskConfigMixin):
             in: main
             out: unchanged
         """
-        coordinator = ResourceCoordinator(self.task_config)
-        if not coordinator.pending:
+        pending = ResourceCoordinator(self.task_config).pending
+        if not pending:
             return True
         for _ in range(3):
             self.device.screenshot()
@@ -540,9 +546,13 @@ class ResourceBarMixin(TaskConfigMixin):
                 return False
             inspected = self.inspect_resource_bar_status(
                 layout=RESOURCE_BAR_LAYOUT_MAIN, layout_name="Main", log_result=True,
+                ocr_fields=pending,
             )
             if inspected.final is not None:
+                # Commit each valid partial frame immediately. A missing field
+                # can exhaust the retry budget while the others are already fresh.
                 self.write_resource_bar_status(inspected.final, source="Main")
-                if not coordinator.pending:
+                pending = ResourceCoordinator(self.task_config).pending
+                if not pending:
                     return True
         return False

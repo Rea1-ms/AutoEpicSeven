@@ -1,5 +1,6 @@
 """Reviewed global-cn pixels; gaps and repeated screenshots are explicit."""
 import unittest
+from datetime import datetime, timedelta
 from unittest.mock import patch
 
 from module.config import server
@@ -221,6 +222,10 @@ class ScrollRecoveryTests(unittest.TestCase):
 class CapturedShopTests(unittest.TestCase):
     def setUp(self):
         server.set_lang('global_cn')
+        # Payment captures contain only the transaction frames, with no clock series.
+        clock = patch.object(SecretShop, '_next_auto_refresh', return_value=datetime.now() + timedelta(minutes=30))
+        clock.start()
+        self.addCleanup(clock.stop)
 
     def test_page_and_confirmation_states(self):
         for fixture_id, item in captures().items():

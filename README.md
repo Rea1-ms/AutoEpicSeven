@@ -24,7 +24,7 @@ EpicSeven auto script | 第七史诗脚本，基于第二代 Alas 框架，由 [
 
 ## 上游旧版界面的运行进度与系统通知
 
-以下说明适用于上游旧版界面。当前 Alasio（迁移框架）界面尚未接入运行进度与系统通知；相关离线回归验证的是旧界面与消息桥。
+以下说明适用于上游旧版界面。迁移版首页显示本轮进度。空闲时，已开启的锻造活动会显示仓库数量和预计复查时间。
 
 桌面版在 Windows（视窗系统）任务栏显示本轮任务进度，浏览器在标签标题显示。进度按已处理任务数统计，不代表剩余时间；等待下一轮或停止时清除。
 
@@ -36,7 +36,16 @@ EpicSeven auto script | 第七史诗脚本，基于第二代 Alas 框架，由 [
 
 ## 安装
 
-源码运行需要先安装 uv（依赖管理工具），在项目根目录执行 `uv sync --locked --no-dev`（按锁文件安装运行依赖），会自动准备 Python 3.10（解释器）和虚拟环境。
+迁移版的桌面构建与更新步骤见 deploy/Windows/BUILDING.md（构建说明）。
+
+先安装 uv（依赖管理工具），打开项目根目录，执行以下两行命令。第一行准备 Python 3.10（解释器）、虚拟环境和运行依赖，第二行启动本机网页服务。
+
+```shell
+uv sync --locked --no-dev
+uv run --no-sync gui.py
+```
+
+保持终端打开，按启动日志显示的地址访问网页。
 
 [设备支持文档](https://github.com/LmeSzinc/AzurLaneAutoScript/wiki/Emulator_cn)，支持 Windows / Mac / Linux 以及各种骚方式运行。
 

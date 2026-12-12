@@ -1500,6 +1500,19 @@
         "type": "checkbox",
         "value": true
       },
+      "RunArtenaForge": {
+        "type": "checkbox",
+        "value": false
+      },
+      "ArtenaMode": {
+        "type": "select",
+        "value": "smart",
+        "option": [
+          "normal",
+          "smart",
+          "accelerated"
+        ]
+      },
       "BuyHucheMysticMedals": {
         "type": "checkbox",
         "value": false,

@@ -178,11 +178,11 @@ class Scheduler:
             def wait_for_wakeup(self, interval):
                 preview.wait_for_wakeup(interval)
 
-            def wait_until(self, future):
+            def wait_until(self, future, *, idle=False):
                 self._request_config_repair()
                 backend.send_worker_state('scheduler-waiting')
                 try:
-                    return super().wait_until(future)
+                    return super().wait_until(future, idle=idle)
                 finally:
                     backend.send_worker_state('running')
 

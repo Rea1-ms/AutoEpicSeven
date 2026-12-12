@@ -750,6 +750,18 @@ class AesSqliteAdapter:
     def should_reload(self):
         return self._watcher.is_modified()
 
+    def update_fields(self, config_name, changes):
+        """Apply only the queued edits, then refresh dependent controls from the committed profile."""
+        if changes:
+            self._persist(config_name, changes)
+        return self.read_file(config_name)
+
+    @staticmethod
+    def get_select_options(data):
+        from module.config.config_updater import ConfigUpdater
+
+        return ConfigUpdater().get_select_options(data)
+
     # --- ConfigUpdater stubs ---
 
     def config_update(self, old, is_template=False):

@@ -5,7 +5,7 @@ from module.base.button import ButtonWrapper
 from module.base.decorator import run_once
 from module.base.timer import Timer
 from module.base.utils import crop, extract_white_letters
-from module.exception import GameNotRunningError, GamePageUnknownError
+from module.exception import GameNotRunningError, GamePageUnknownError, SessionInterrupted
 from module.logger import logger
 from module.ocr.language import resolve_ocr_lang
 from module.ocr.ocr import Ocr, OcrWhiteLetterOnComplexBackground
@@ -46,6 +46,8 @@ from tasks.login.assets.assets_login import (
 from tasks.login.assets.assets_login_maintenance import ANNOUNCEMENT_CLOSE
 from tasks.login.assets.assets_login_popup import (
     CHECK_IN_CONFIRM,
+    LOGIN_NETWORK_ERROR_10001,
+    LOGIN_NETWORK_ERROR_CONFIRM,
     NEW_CHARACTER_CONFIRM,
 )
 
@@ -159,19 +161,19 @@ class UI(ResourceBarMixin, MainPage):
                 prefer_lower = level.milestone_unlocked
         return match_route_entry(button, self.device.image, prefer_lower=prefer_lower)
 
-    def _ui_handoff_to_login(self, reason) -> bool:
-        if self.__class__.__name__ == 'Login':
-            return False
-
-        logger.warning(f'UI recovery handoff to login: {reason}')
-        self.device.click_record_clear()
-        self.device.stuck_record_clear()
-
-        from tasks.login.login import Login
-        Login(self.config, device=self.device).handle_app_login()
-        return True
+    def _is_login_network_error_10001(self) -> bool:
+        # The native dialog has a separate appearance from in-game network
+        # popups. Match the code itself tightly so adjacent codes do not restart.
+        return (
+            server_.lang == 'global_cn'
+            and self.appear(LOGIN_NETWORK_ERROR_10001, similarity=0.96)
+            and self.appear(LOGIN_NETWORK_ERROR_CONFIRM)
+        )
 
     def _is_login_startup_state(self) -> bool:
+        if self._is_login_network_error_10001():
+            return True
+
         # The CN first-launch agreement needs its own action before entering.
         if server_.is_cn_server(self.config.Emulator_PackageName) and self.appear(
             LOGIN_AGREEMENT_UNCHECKED, interval=0
@@ -185,26 +187,28 @@ class UI(ResourceBarMixin, MainPage):
             or self.appear(PATCH_PERCENT_SIGN, interval=0)
 
     def _handle_login_handoff(self) -> bool:
-        if self.__class__.__name__ == 'Login':
+        if self._owns_login_flow:
             return False
 
         if not self._is_login_startup_state():
             return False
 
         logger.warning('Login startup state appeared')
-        return self._ui_handoff_to_login('login startup state')
+        raise SessionInterrupted('login startup state')
 
     def handle_ui_recovery(self) -> bool:
         """
-        Global recovery entry used by ui_additional().
-
-        Keep the login task on its own dedicated loop, while other tasks may
-        hand off into Login when reconnect / startup states appear.
+        Retry transient errors in place. Losing the session unwinds the task.
         """
         # Let Login keep its own network-error loop so popup counting and
         # maintenance fallback remain effective there.
-        if self.__class__.__name__ != 'Login' and self.handle_network_error():
-            return True
+        if not self._owns_login_flow:
+            # A missed retry still covers the page during the button cooldown.
+            # Keep the interval chosen by the task that sent the click.
+            if not self.get_interval_timer(NETWORK_ERROR_ABNORMAL).reached() and self.appear(NETWORK_ERROR_ABNORMAL):
+                return True
+            if self.handle_network_error():
+                return True
 
         if self._handle_login_handoff():
             return True
@@ -286,7 +290,10 @@ class UI(ResourceBarMixin, MainPage):
             else:
                 self.device.screenshot()
 
-            # End
+            # A modal can leave a normal page marker visible behind it.
+            if self.handle_ui_recovery():
+                timeout.reset()
+                continue
             if timeout.reached():
                 break
 
@@ -781,6 +788,11 @@ class UI(ResourceBarMixin, MainPage):
             else:
                 self.device.screenshot()
 
+            # A fresh screenshot can lose the session during page confirmation.
+            if self.handle_ui_recovery():
+                confirm.reset()
+                timeout.reset()
+                continue
             if timeout.reached():
                 logger.warning(f'_ui_button_confirm({button}) timeout')
                 break

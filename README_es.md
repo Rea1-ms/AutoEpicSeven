@@ -23,6 +23,17 @@ Script de automatización para Epic Seven, basado en la segunda generación del 
 
 ## Instalación
 
+Consulta la [guía de compilación para Windows](deploy/Windows/BUILDING.md) para crear y actualizar la aplicación de escritorio con Alasio.
+
+Instala `uv` y ejecuta estos comandos desde la carpeta raíz del proyecto para instalar las dependencias e iniciar la interfaz web local.
+
+```shell
+uv sync --locked --no-dev
+uv run --no-sync gui.py
+```
+
+Mantén la terminal abierta y abre la dirección indicada en el registro de inicio.
+
 [Guía de dispositivos compatibles](https://github.com/LmeSzinc/AzurLaneAutoScript/wiki/Emulator_cn), compatible con Windows, Mac, Linux y diversas formas de ejecutar el script.
 
 > **¿Por qué usar un emulador?** Al ejecutar el script en el cliente de escritorio, la ventana del juego debe permanecer en primer plano. Probablemente no quieras perder el uso del ratón y el teclado mientras se ejecuta, por eso se recomienda usar un emulador.

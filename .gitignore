@@ -15,6 +15,7 @@ dev_tools/debug_tools
 /data/dimensional_exploration/
 /data/automaton_tower/
 /config/automaton_tower/
+/config/equipment_reroll/
 /campaign/test/
 /toolkit
 *.lock
@@ -34,7 +35,8 @@ vk_swiftshader_icd.json
 
 # AutoEpicSeven
 raw_assets/
-docs/
+/docs/*
+!/docs/testing/
 conversation-*
 .claude/
 dev_tools/goc
@@ -267,3 +269,4 @@ adb_port.ini
 !popup.exe
 *.zip
 .vscode/*
+/自我迭代验证初步设想.md

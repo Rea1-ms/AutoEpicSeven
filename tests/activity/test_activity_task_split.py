@@ -86,7 +86,8 @@ class MigrationTests(unittest.TestCase):
                     'GetDetectiveSearch': True, 'GetEpicPathDailyReward': True, 'GetCarrotReward': True,
                     'GetRoyalMaidReward': True})
                 self.assertEqual(result['SpecialActivity']['SpecialActivity'], {
-                    'BuyHucheMysticMedals': True, 'GetAlenciaDailyReward': True})
+                    'BuyHucheMysticMedals': True, 'GetAlenciaDailyReward': True, 'RunArtenaForge': False,
+                    'ArtenaMode': 'smart'})
                 self.assertEqual(result['SpecialActivity']['ActivityRuntime']['CheckedEvents'],
                                  old['SpecialActivity']['ActivityRuntime']['CheckedEvents'])
                 self.assertEqual(ConfigUpdater().config_update(result), result)

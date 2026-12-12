@@ -23,6 +23,17 @@ Epic Seven automation script, based on the second-generation Alas framework and 
 
 ## Installation
 
+See the [Windows build guide](deploy/Windows/BUILDING.md) for the Alasio desktop package and updates.
+
+Install `uv`, then run these commands from the project root to install the runtime dependencies and start the local web interface.
+
+```shell
+uv sync --locked --no-dev
+uv run --no-sync gui.py
+```
+
+Keep the terminal open and visit the address shown in the startup log.
+
 [Device support guide](https://github.com/LmeSzinc/AzurLaneAutoScript/wiki/Emulator_cn), supporting Windows, Mac, Linux, and various ways to run the script.
 
 > **Why use an emulator?** When running the script on the desktop client, the game window must remain in the foreground. You probably do not want to lose mouse and keyboard control while it runs, so use an emulator.
