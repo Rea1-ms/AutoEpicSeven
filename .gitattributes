@@ -16,3 +16,6 @@
 *.yaml text eol=lf
 *.json text eol=lf
 *.html text eol=lf
+# The installer checks these bytes against the checkbox asset manifest.
+deploy/Windows/installer/wizard/native/checkbox-assets.h text eol=lf
+deploy/Windows/installer/wizard/assets/checkbox/source/*.svg text eol=lf
