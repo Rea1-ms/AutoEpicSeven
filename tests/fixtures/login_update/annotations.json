@@ -656,5 +656,132 @@
     "uncertain": [],
     "confidence": "高",
     "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0839",
+    "name": "login_client_update_notice_store_redirect_retry_01.png",
+    "image": "tests/fixtures/login_update/global_cn/game-client-update-notice-20261210.png",
+    "sha256": "8875800c61c982f971254ec1c51162c98e4f100fa2221a33f899e21aa6d3cbb9",
+    "description_zh": "游戏标题画面弹出“应用程序更新通知”，提示点击跳转至商店。",
+    "visible_facts": [
+      "通知正文为“有新的应用程序更新，点击跳转至商店。”",
+      "下方分隔线下写着“点击重试”，文字下有向下箭头。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0840",
+    "name": "login_google_play_pass_one_month_trial_offer_01.png",
+    "image": "tests/fixtures/login_update/global_cn/google-play-pass-offer-20261210.png",
+    "sha256": "cf78f6d5fbb76363bfff1b573745de702ad5ed5c6083ea45e9a100f236a357f2",
+    "description_zh": "商店页面中央弹出一个月免费试用的订阅邀请。",
+    "visible_facts": [
+      "弹窗标题为“Try Google Play Pass free for 1 month”（免费试用谷歌游戏通行证一个月）。",
+      "正文末尾标有“HK$29.00/month”（每月29港元）。",
+      "底部左侧为“Not now”（暂不），右侧浅蓝色按钮为“Check it out”（查看详情）。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0841",
+    "name": "login_google_play_epic_seven_installing_dim_cancel_01.png",
+    "image": "tests/fixtures/login_update/global_cn/google-play-sheet-installing-20261210.png",
+    "sha256": "f34e268d696e11b1acd6a801e284913321b12694b718672477394fd2cf271bdf",
+    "description_zh": "谷歌商店的《第七史诗》面板显示正在安装，取消按钮呈暗灰色。",
+    "visible_facts": [
+      "“Epic Seven”（第七史诗）下方显示“Installing...”（正在安装）。",
+      "游戏图标外圈右上方有一小段蓝色圆弧，右侧“Cancel”（取消）按钮的文字和边框均为暗灰色。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0842",
+    "name": "login_google_play_epic_seven_pending_blue_cancel_01.png",
+    "image": "tests/fixtures/login_update/global_cn/google-play-sheet-pending-20261210.png",
+    "sha256": "e909a5f47c3833f8e014f3ab65e3e649e47a4b1d77b7683ef70c99d5b51b7366",
+    "description_zh": "谷歌商店的《第七史诗》面板显示正在等待，取消按钮文字为浅蓝色。",
+    "visible_facts": [
+      "“Epic Seven”（第七史诗）下方显示“Pending...”（等待中）。",
+      "游戏图标外圈由浅蓝色和深蓝色圆弧组成，右侧“Cancel”（取消）按钮为浅蓝色文字。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0843",
+    "name": "login_google_play_epic_seven_play_button_01.png",
+    "image": "tests/fixtures/login_update/global_cn/google-play-sheet-play-20261210.png",
+    "sha256": "8f9574af80b329b4eb4d6f329ace6174b24db6026dcfcfdf14d75977793c6c2c",
+    "description_zh": "谷歌商店的《第七史诗》面板并排显示卸载和开始游戏按钮。",
+    "visible_facts": [
+      "游戏名称“Epic Seven”（第七史诗）下方显示“Smilegate, Inc.”（公司名称）。",
+      "左侧描边按钮写着“Uninstall”（卸载），右侧浅蓝色按钮写着“Play”（开始游戏）。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0844",
+    "name": "login_google_play_epic_seven_update_button_01.png",
+    "image": "tests/fixtures/login_update/global_cn/google-play-sheet-update-20261210.png",
+    "sha256": "bd754dfae459dfb5b10ce42bebe1d87e85b2693a8ca409256e65f7909e5c5b9e",
+    "description_zh": "谷歌商店的《第七史诗》面板并排显示卸载和更新按钮。",
+    "visible_facts": [
+      "游戏名称“Epic Seven”（第七史诗）下方显示“Smilegate, Inc.”（公司名称）。",
+      "左侧描边按钮写着“Uninstall”（卸载），右侧浅蓝色按钮写着“Update”（更新）。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0845",
+    "name": "login_server_disconnected_black_background_retry_01.png",
+    "image": "tests/fixtures/login_update/global_cn/login-disconnect-tower-20261212.png",
+    "sha256": "e4e4ac729906241f6deab5bca2641e6c97e729fe9d8725165bd2e494f275bfc2",
+    "description_zh": "黑色背景中央的深蓝色提示框显示服务器连接中断，提示点击重试。",
+    "visible_facts": [
+      "提示框中央写着“与服务器的连接已中断。”",
+      "横线下方显示“点击重试”，下面有一个向下箭头。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0846",
+    "name": "login_patch_download_size_calculation_23_percent_01.png",
+    "image": "tests/fixtures/login_update/global_cn/patch-download-size-scan-20261210.png",
+    "sha256": "74025aa3520ea5bcc14a6ef82de715827f875c3d15866591408c0f9a38ed5a77",
+    "description_zh": "“更新补丁”窗口正在收集更新下载信息，下载大小计算进度为23%。",
+    "visible_facts": [
+      "标题下方显示“正在收集更新下载信息……”。",
+      "中部显示“正在计算下载大小 (23%)”，下一行的补丁大小显示为“计算中”。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0847",
+    "name": "login_resource_download_108_of_731_mb_14_percent_01.png",
+    "image": "tests/fixtures/login_update/global_cn/patch-resource-download-20261210.png",
+    "sha256": "84772f24018347306173eca8e27edf9549891d3f58ffe3c5ac94ec3d1c63285e",
+    "description_zh": "《第七史诗》标题画面底部显示正在下载资源，进度为14%。",
+    "visible_facts": [
+      "画面中央是游戏标志，背景中一名白发人物闭眼躺在草地上。",
+      "“正在下载资源”下方的进度条左端上方显示“108MB / 731MB”（已下载108兆字节，共731兆字节）和“3KB/s”（每秒3千字节），右端上方显示“14%”。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
   }
 ]

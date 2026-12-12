@@ -4286,5 +4286,1326 @@
     ],
     "confidence": "0.99",
     "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0747",
+    "name": "artena_cn_forge_level_2_hit_9_01.png",
+    "image": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-after.png",
+    "sha256": "fad5cf406c5fe9c7b593a6efb902c490deafcc73f16a4583ff1acdc4b229505c",
+    "description_zh": "“阿蒂娜的铁匠之路”2级主界面显示“打击”+9。",
+    "visible_facts": [
+      "任务2“完成3次升级”进度为2/3。",
+      "制作信息为11.25/秒，中央进度为0/200。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0748",
+    "name": "artena_cn_upgrade_hammer_50_percent_task_35_10_of_10_01.png",
+    "image": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-arrow-low.png",
+    "sha256": "086a0c21d7707ef2408ca85c30ca053a5e30f633d96a417816c2582e2430f53f",
+    "description_zh": "20级的“升级”面板首项为“铁锤强化”，右上角任务35进度为10/10。",
+    "visible_facts": [
+      "“铁锤强化”显示打击力提升50%，标价7,500银币。",
+      "“铁砧强化”标价1,200银币，右侧依次是“香辣零食”“一点突破”“轻盈脚步”。",
+      "五张完整卡片的价格右侧均有橙色向上箭头。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0749",
+    "name": "artena_cn_lobby_forge_entry_100_01.png",
+    "image": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-badge.png",
+    "sha256": "51360c4093814d314cbc595e9c9f61a874421921af75161bfb7f5d1ed6d25fb4",
+    "description_zh": "酒馆大厅右下方有“阿蒂娜的铁匠之路”入口。",
+    "visible_facts": [
+      "铁砧图标上方的红色气泡显示100/100。",
+      "入口左侧是“黄金命运”，右侧是角色横幅。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0750",
+    "name": "artena_cn_forge_level_14_auto_162_01.png",
+    "image": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-before-panel.png",
+    "sha256": "4e39dbda5a5e2e5c659daaaa9eca49f77ec58eed309757a2290d52dd0a08514d",
+    "description_zh": "14级铁匠铺右下方显示“自动锻造”+162。",
+    "visible_facts": [
+      "顶部等级下方显示21/28，任务18“完成10次升级”进度为5/10。",
+      "制作信息为597.39/秒，右侧三个圆形图标从上到下显示31、11、1。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0751",
+    "name": "artena_cn_upgrade_level_2_blank_01.png",
+    "image": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-blank.png",
+    "sha256": "2ec1a0433f1e3c79aa34105a1317c241d60c4b3295f2a3571197e7c7ad2f336f",
+    "description_zh": "2级铁匠铺的“升级”面板内容区为空白。",
+    "visible_facts": [
+      "面板标题下方没有显示升级卡片。",
+      "顶部等级下方显示1/3，右上角任务2进度为2/3。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0752",
+    "name": "artena_cn_storage_full_one_150_01.png",
+    "image": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-box.png",
+    "sha256": "5124d2ddb3e7f776919fe72e6c4b23726c35ca34639ff297514c361475cfffa7",
+    "description_zh": "“保管箱”显示1/1，箱内只有一件装备。",
+    "visible_facts": [
+      "左上方的树枝图标旁标有数量1和银币数150。",
+      "底部合计150银币，下方是“一键出售”按钮。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0753",
+    "name": "artena_cn_forge_level_2_hit_4_01.png",
+    "image": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-claimed.png",
+    "sha256": "dca1bd9722ec191b3bcce11494fcebb051df6318ad8880092a4315a138976473",
+    "description_zh": "“阿蒂娜的铁匠之路”2级主界面显示“打击”+4。",
+    "visible_facts": [
+      "任务2“完成3次升级”进度为0/3，右上角有250银币。",
+      "制作信息为5.00/秒，铁砧右侧的猫蜷在地上。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0754",
+    "name": "artena_cn_story_skip_confirmation_01.png",
+    "image": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-confirm.png",
+    "sha256": "abcbacd179dabf4dff0865353d17c50a159f0cff51c23e97de0b6bec3e76748b",
+    "description_zh": "铁匠铺剧情画面中央出现跳过故事的确认框。",
+    "visible_facts": [
+      "提示文字为“确定要跳过故事吗？”。",
+      "下方左侧为棕色“取消”按钮，右侧为蓝色“确认”按钮。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0755",
+    "name": "artena_cn_daily_delivery_faded_20_first_01.png",
+    "image": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-daily-loading.png",
+    "sha256": "2e1b68d2cb1de0eea4b342a8c39ea772e85d454dad1d4df3739c892f28aa52a3",
+    "description_zh": "“每日交付”面板整体泛白，首张卡片的物品图标左上角标有20。",
+    "visible_facts": [
+      "左上方显示14小时14分，前三张卡片依次显示2/2、5/10、2/5。",
+      "首张卡片带金色边框，右侧两张灰色卡片分别标有14级和17级解锁提示。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0756",
+    "name": "artena_cn_forge_level_11_flying_coins_progress_133_01.png",
+    "image": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-daily-opening.png",
+    "sha256": "608358cdb81e5ede578db17d94bc233e5ac4773a3c8a778d55a861c0cfa87b83",
+    "description_zh": "11级锻造画面中，发光的树枝图标悬在铁砧上方，右侧散布着银币。",
+    "visible_facts": [
+      "中央进度为133/200，右下角火焰显示100%，“打击”下方显示+73。",
+      "任务14“出售10件装备”进度为10/10，奖励为400银币。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0757",
+    "name": "artena_cn_daily_delivery_two_highlighted_01.png",
+    "image": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-daily-pair.png",
+    "sha256": "a3367ed2cd5daacdeb83142232f51c37d27da9b92296e9d55c50d6b340ecf2f2",
+    "description_zh": "“每日交付”前两张卡片有金色边框，第三张显示8/10。",
+    "visible_facts": [
+      "左上方显示14小时12分，前两张卡片分别显示5/5和2/2。",
+      "前两项交付奖励分别为数量1的宝箱和数量3的锤形图案道具，图标左上角都有橙点。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0758",
+    "name": "artena_cn_daily_delivery_accessory_charm_banner_01.png",
+    "image": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-daily-three-claimed.png",
+    "sha256": "0f5ae289c0c8c5f9999a9755a3c789c0f6de6a77a09243caf1656a0232af80b0",
+    "description_zh": "交付面板上方出现“下级饰品强化石”奖励提示。",
+    "visible_facts": [
+      "蓝色光效中的强化石图标下方显示数量3。",
+      "左侧三张卡片均盖有绿色“完成”印记，奖励图标上都有对勾。",
+      "右侧两张灰色卡片分别显示0/3和0/15。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0759",
+    "name": "artena_cn_daily_delivery_left_two_locked_right_three_complete_01.png",
+    "image": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-daily-three-sorted.png",
+    "sha256": "875d6d9e08e73f221171d594b3caffd68ae749c5f8c19dd806cc087d8327293a",
+    "description_zh": "“每日交付”左侧两项带锁，右侧三项标为“完成”。",
+    "visible_facts": [
+      "左上方显示14小时8分，前两项分别提示14级和17级解锁，进度为0/3和0/15。",
+      "右侧三项奖励图标均有对勾，数量依次为3、3、1。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0760",
+    "name": "artena_cn_daily_delivery_three_highlighted_01.png",
+    "image": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-daily-three.png",
+    "sha256": "80ffc07c031c77bef9422650766af274170d6a3b4601793f70a2a16aa3725f7a",
+    "description_zh": "“每日交付”前三张卡片均有金色边框和奖励提示橙点。",
+    "visible_facts": [
+      "左上方显示14小时8分，前三项依次显示10/10、5/5、2/2。",
+      "第四、第五张卡片带锁，分别显示0/3和0/15。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0761",
+    "name": "artena_cn_daily_delivery_hammer_12_of_12_01.png",
+    "image": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-daily.png",
+    "sha256": "43ff177dbc508c71be8c778a567b6f02b4684915b6dfe3e07f2ae3f2e1326b91",
+    "description_zh": "“每日交付”首张卡片显示锤子图标和12/12。",
+    "visible_facts": [
+      "左上方显示14小时25分，首张卡片带金色边框，奖励图标左上角有橙点。",
+      "第二至第四项依次显示4/10、0/5、0/2，第五项提示14级解锁。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0762",
+    "name": "artena_cn_storage_empty_four_slots_01.png",
+    "image": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-empty.png",
+    "sha256": "f99c448ea4785e7d14f516fe5a9e9fc001699b9313d3954e71050dddb8923b83",
+    "description_zh": "“保管箱”显示0/4，中央提示“无已制作的装备。”",
+    "visible_facts": [
+      "箱内没有装备卡片，中央文字上方有信息图标。",
+      "底部银币数为0，“一键出售”按钮呈半透明状。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0763",
+    "name": "artena_cn_upgrade_faded_jump_strike_350_01.png",
+    "image": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-fading.png",
+    "sha256": "0d9488ed3a995cc0a2e9540877655457abc4a150dbe503b6b40e7d11979abe15",
+    "description_zh": "4级铁匠铺的“升级”面板中，卡片颜色较淡，首项为“跳跃强击”。",
+    "visible_facts": [
+      "“跳跃强击”显示350%，标价200银币。",
+      "“锻造精通”图标右上角标有+2，“名匠慧眼”和“找准打点”均标有+1。",
+      "右上角任务4“出售10件装备”进度为4/10。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0764",
+    "name": "artena_cn_challenge_failed_retry_01.png",
+    "image": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-failed.png",
+    "sha256": "1c3e83c95cac1410bb478255bd5f9c8fbb33cb3cd7faaf3a9c584dd14e158aa3",
+    "description_zh": "“升级挑战失败”弹窗下方有返回和重新挑战两个选项。",
+    "visible_facts": [
+      "中央提示“可通过技能升级使阿蒂娜成长。”",
+      "左侧按钮为“返回”，右侧为“重新挑战”。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0765",
+    "name": "artena_cn_level_6_strike_37_fever_100_01.png",
+    "image": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-fever.png",
+    "sha256": "d0ebc4639f5f43398c5cd17dd55a6b8866cef85f13da56005ff1bca39afee0cd",
+    "description_zh": "6级铁匠铺的打击进度为199/200，火焰图标显示100%。",
+    "visible_facts": [
+      "铁砧上方的发光图标叠有数字37，右下角显示“打击”和“+37”。",
+      "任务6为“出售1件高级级别装备”，进度为0/1。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0766",
+    "name": "artena_cn_daily_delivery_locked_17_four_complete_01.png",
+    "image": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-fourth-received.png",
+    "sha256": "657565b846e807865bd65dce2a214dd152f8d586fc67a8720ea285821bf8e583",
+    "description_zh": "“每日交付”左侧首项锁定，右侧四项均显示“完成”。",
+    "visible_facts": [
+      "首项标注“Lv.17解锁”，进度为0/15，奖励为10枚金币。",
+      "四个绿色“完成”标记下方的奖励图标均有对勾。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0767",
+    "name": "artena_cn_daily_delivery_3_of_3_chest_dot_01.png",
+    "image": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-fourth.png",
+    "sha256": "eb11b5867f1cb1b24f1097ef00ee7d661fd08406717bfba0445ae65aaeddc056",
+    "description_zh": "“每日交付”首项进度为3/3，奖励宝箱左上角有橙点。",
+    "visible_facts": [
+      "首张卡片带金色边框，第二张卡片显示0/15。",
+      "上方浮条显示“打击量”598.68/秒和+1.29/秒。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0768",
+    "name": "artena_cn_level_2_storage_full_task_1_01.png",
+    "image": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-full.png",
+    "sha256": "eabc0742a63cb9e4ba875fe1661848123345ca4c359e63033043739ccfc485f3",
+    "description_zh": "2级铁匠铺的保管箱显示1/1，上方有红色“已满”提示。",
+    "visible_facts": [
+      "任务1为“出售1件装备”，进度为0/1。",
+      "中央进度为0/200，右下角显示“打击”和“+4”。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0769",
+    "name": "artena_cn_lobby_forge_entry_dark_haired_banner_01.png",
+    "image": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-home.png",
+    "sha256": "8cf5923f504cfc196a87e8ad61f07a03cc91c88a21a6fc83f609b0ffc73aae26",
+    "description_zh": "酒馆右下方的“阿蒂娜的铁匠之路”入口紧邻深色长发人物横幅。",
+    "visible_facts": [
+      "铁锤和铁砧图标位于“黄金命运”右侧，左上角没有橙色新标记。",
+      "圆桌右下方的绿帽小动物露出浅色脸部。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0770",
+    "name": "artena_cn_level_14_auto_forge_200_of_200_01.png",
+    "image": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-late-notice.png",
+    "sha256": "49633dbb2ef97c9c3639489516f1baaff289c2c25ca3a4f1c7c9aa1857aaa971",
+    "description_zh": "14级铁匠铺显示“自动锻造”，中央进度为200/200。",
+    "visible_facts": [
+      "等级下方显示22/28，任务18进度为5/10。",
+      "右侧三个圆形图标从上到下显示30、10、10，火焰图标显示30%。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0771",
+    "name": "artena_cn_level_17_auto_forge_0_of_650_01.png",
+    "image": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-late-sale.png",
+    "sha256": "cb105191e072fcdc276d11881b83b0e21d429cef5e2c700245446e991297d031",
+    "description_zh": "17级铁匠铺显示“自动锻造”，中央进度为0/650。",
+    "visible_facts": [
+      "顶部等级下方显示15/35，右上方任务23进度为0/2。",
+      "右下角“自动锻造”下方显示+432，旁边的火焰图标显示75%。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0772",
+    "name": "artena_cn_level_2_new_upgrades_four_icons_01.png",
+    "image": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-level.png",
+    "sha256": "5392729db73b7420cc0e7a01280ff5c9ac6d13082cfc07effc96097591de6802",
+    "description_zh": "“铁匠铺升级”画面显示等级2和四个全新升级图标。",
+    "visible_facts": [
+      "“全新升级”下方最左侧为锤子图标，最右侧为木箱图标。",
+      "屏幕底部显示“轻触后关闭”。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0773",
+    "name": "artena_cn_upgrade_mastery_plus_1_power_16_01.png",
+    "image": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-locked.png",
+    "sha256": "e100cec5708d29ec832efba338f2a4e5de9126b229cc073d59bea73bc32791fc",
+    "description_zh": "升级面板中“锻造精通”标有+1，打击力为16。",
+    "visible_facts": [
+      "首张卡片底部显示“Lv.3解锁”，右上角银币数为150。",
+      "面板上方的打击量浮条显示11.25/秒和+6.25/秒。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0774",
+    "name": "artena_cn_upgrade_level_3_jumping_strike_350_arrows_inside_price_bars_01.png",
+    "image": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-lower.png",
+    "sha256": "d996c3520cca4526ebdca40cefd466b3fd0d41b5593fe5d7b0b2fbc54f359f0d",
+    "description_zh": "3级升级面板前五项的橙色上箭头均位于价格栏内。",
+    "visible_facts": [
+      "“跳跃强击”显示350%，标价200，右侧橙色箭头的尖端低于价格栏上缘。",
+      "从“幸运一击”到“卓越恢复力”的四项标价均为100，箭头尖端也都低于价格栏上缘。",
+      "任务4为“出售10件装备”，进度为4/10。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0775",
+    "name": "artena_cn_upgrade_level_23_lightning_plus_4_stamina_1_01.png",
+    "image": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-middle-lock.png",
+    "sha256": "2d14a96c4a0dd41fdd499962bf71758068510e1b88901e0439634773eff29d8d",
+    "description_zh": "23级升级面板中“一点突破”标有+4，“体力锻炼”显示耐力消耗降低1%。",
+    "visible_facts": [
+      "“一点突破”位于“香辣零食”和“轻盈脚步”之间，底部显示“Lv.24解锁”。",
+      "等级下方显示9/52，上方打击量浮条显示10.70K/秒和+17.79/秒。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0776",
+    "name": "artena_cn_upgrade_level_23_stamina_plus_1_reduction_2_01.png",
+    "image": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-middle-sorted.png",
+    "sha256": "be7b913d9a5458ce94e8c037af84434e054c890e7aa236215d52cd94b47078b7",
+    "description_zh": "23级升级面板中“体力锻炼”标有+1，耐力消耗降低2%。",
+    "visible_facts": [
+      "“体力锻炼”位于“宽裕口袋”和“卓越恢复力”之间，标价110。",
+      "顶部等级下方显示16/52，右上角银币数为165,095。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0777",
+    "name": "artena_cn_lobby_forge_entry_new_blonde_banner_01.png",
+    "image": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-no-badge.png",
+    "sha256": "94f6d6c9896d2969dd20489c40730e1946b05c9d26ca09c91e779fc4e1aa8cc5",
+    "description_zh": "酒馆右下方的“阿蒂娜的铁匠之路”入口带有橙色新标记。",
+    "visible_facts": [
+      "铁砧图标左上角的橙色标记中有白色字母“N”。",
+      "入口右侧横幅左边露出深色头发，右边是浅金色长发人物。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0778",
+    "name": "artena_cn_level_9_strike_58_fever_20_01.png",
+    "image": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-notice.png",
+    "sha256": "e11490b93981fad6f7956e41f4f871a4bd84814f68c8a46a7a2eb111256a5f59",
+    "description_zh": "9级铁匠铺的打击进度为219/360，火焰图标显示20%。",
+    "visible_facts": [
+      "铁砧上方浮现数字58，右下角显示“打击”和“+58”。",
+      "任务11为“出售10件装备”，进度为0/10。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0779",
+    "name": "artena_cn_upgrade_mastery_power_9_cost_100_01.png",
+    "image": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-offers.png",
+    "sha256": "bba701a00d1e3e7c424d2e5d40f317360311fbb944d478424c58462e232ff609",
+    "description_zh": "升级面板中“锻造精通”的打击力为9，标价100。",
+    "visible_facts": [
+      "右上角银币数为250，任务2“完成3次升级”的进度为0/3。",
+      "前四张卡片底部均有橙色向上箭头，“自动锻造”底部显示“Lv.12解锁”。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0780",
+    "name": "artena_cn_daily_delivery_10_of_12_and_1_of_10_01.png",
+    "image": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-partial.png",
+    "sha256": "fe302f22cf0175d9f77ab677c629cd07cc7f296b868ac925b8a152d108f04d4c",
+    "description_zh": "“每日交付”前两项进度分别为10/12和1/10，右侧三项带锁。",
+    "visible_facts": [
+      "左上方橙色计时条显示“14小时29分”。",
+      "第三、第四项均标注“Lv.10解锁”，第五项标注“Lv.14解锁”。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0781",
+    "name": "artena_cn_forge_level_28_auto_hit_01.png",
+    "image": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-passive.png",
+    "sha256": "946e5b5d4142e0f7b8c5044641a1c7571b3616a5abf38c0358e2757dd832d5c7",
+    "description_zh": "28级锻造画面中，铁砧上方浮现打击数字11,433。",
+    "visible_facts": [
+      "任务47“出售10件装备”显示10/10。",
+      "中央进度为56,603/73,000，右下角“自动锻造”下方显示+5,550。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0782",
+    "name": "artena_cn_upgrade_level_2_auto_locked_01.png",
+    "image": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-poor.png",
+    "sha256": "29bcc03238c898d8eaf409e2818d3f9a9517a892f8e96d100c148a1f54e5686e",
+    "description_zh": "2级“升级”面板中，“自动锻造”带有绿色点赞标记和锁图标。",
+    "visible_facts": [
+      "“名匠慧眼”和“宽裕口袋”底部均以红字显示100。",
+      "“自动锻造”下方写着“Lv.12解锁”，右上角银币为50。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0783",
+    "name": "artena_cn_forge_level_2_task_1_complete_01.png",
+    "image": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-ready.png",
+    "sha256": "b41cea13725575dfde607bf323eaddb0267118d0a83134766d06887f40a0c3e1",
+    "description_zh": "2级锻造画面的任务1“出售1件装备”显示1/1。",
+    "visible_facts": [
+      "左侧“升级”带橙色角标，“委托”上有锁。",
+      "中央进度为0/200，右上角银币为150。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0784",
+    "name": "artena_cn_daily_delivery_charm_reward_01.png",
+    "image": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-received.png",
+    "sha256": "1d11e4ea7ee71c7b8da8fa7f2534b6290e96256d9c6c00f9b9d37ec373b5ae6d",
+    "description_zh": "交付列表上方出现“下级装备强化石”奖励提示，数量为3。",
+    "visible_facts": [
+      "首张卡片有绿色“完成”印章，奖励图标上有绿色对勾。",
+      "第二张卡片进度为4/10，左上角显示14小时24分。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0785",
+    "name": "artena_cn_upgrade_recovery_plus_6_01.png",
+    "image": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-recovery-1.png",
+    "sha256": "6168659db353d5a1f039424315791e7923dc755334b2ba3f99cd32e3aced7209",
+    "description_zh": "25级“升级”面板中，“卓越恢复力”标记为+6。",
+    "visible_facts": [
+      "首张卡片的“耐力恢复速度提升”为210，底部标价240。",
+      "右上角银币为23,035，任务43进度为2/2。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0786",
+    "name": "artena_cn_upgrade_recovery_plus_7_01.png",
+    "image": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-recovery-2.png",
+    "sha256": "88e27f1bf01a2920dce3cba9c1ec43b5f012c49256c4b42769ce8d5d5eddeda4",
+    "description_zh": "25级“升级”面板中，“卓越恢复力”标记为+7。",
+    "visible_facts": [
+      "首张卡片的“耐力恢复速度提升”为240，底部标价280。",
+      "右上角银币为22,795，任务43进度为2/2。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0787",
+    "name": "artena_cn_forge_level_24_coin_gain_01.png",
+    "image": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-refill.png",
+    "sha256": "a152780484f42db4c9b7849e19e09a76450ae7f52f82d63f8f115a9292208c05",
+    "description_zh": "24级锻造画面中，保管箱计数上方浮现银币图标和+1,500。",
+    "visible_facts": [
+      "任务41“出售10件装备”显示10/10。",
+      "保管箱计数为17/44，右下角“自动锻造”下方显示+3,300。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0788",
+    "name": "artena_cn_daily_delivery_first_4_of_10_01.png",
+    "image": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-reordered.png",
+    "sha256": "69c4a101df085656eedcc904b63db84317bb44a54378b628cef59307304eb7f2",
+    "description_zh": "“每日交付”标签处于选中状态，首张卡片进度为4/10。",
+    "visible_facts": [
+      "第二、三张卡片分别显示0/5、0/2。",
+      "右侧两张灰色卡片分别标有“Lv.14解锁”和“Lv.17解锁”。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0789",
+    "name": "artena_cn_challenge_level_10_conditions_met_01.png",
+    "image": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-requirements.png",
+    "sha256": "60cfac99fe6cdafa4b78d4c312bf0e26abd69da1b2fb570d02d72516b7eba90b",
+    "description_zh": "10级挑战面板的“升级挑战条件”显示4/4。",
+    "visible_facts": [
+      "“达成Lv.10”“触发狂热”“出售3件高级级别装备”右侧均有绿色对勾。",
+      "“等级上限提升”显示从10到20，底部“挑战”按钮下有四个绿色标记。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0790",
+    "name": "artena_cn_forge_item_7_clear_floor_01.png",
+    "image": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-sliding.png",
+    "sha256": "d566f1b6f5ca2e679a01ce8e00470aab49c8f00ee4929bf78b70661725d02cb6",
+    "description_zh": "铁砧上方的物品图标标有7，画面底部露出整排石阶。",
+    "visible_facts": [
+      "红发角色站在铁砧左侧，黑白猫坐在右侧。",
+      "右上角银币为2,140，金币为0，画面中未显示打击按钮。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0791",
+    "name": "artena_cn_upgrade_level_3_jump_strike_arrows_above_price_bars_01.png",
+    "image": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-speed.png",
+    "sha256": "bd3e79d9e5eae6648aeefd7a66619e6643cdb92e043956658120f81a8f26d1f8",
+    "description_zh": "3级“升级”面板中，“跳跃强击”的橙色箭头尖端高出价格栏上缘。",
+    "visible_facts": [
+      "“跳跃强击”标价200，右边的“幸运一击”标价100。",
+      "左起五张卡片的橙色箭头尖端均高出价格栏上缘，最左侧的“跳跃强击”显示350%。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0792",
+    "name": "artena_cn_forge_level_1_task_1_empty_01.png",
+    "image": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-start.png",
+    "sha256": "a664bc95b3b20b8747f2511c8ffc206749154f57530ae35ecc50346eba179ee1",
+    "description_zh": "1级锻造画面的任务1“出售1件装备”显示0/1。",
+    "visible_facts": [
+      "左侧“升级”和“委托”均带锁图标，右上角两种货币均为0。",
+      "中央进度为0/200，右下角“打击”按钮下方显示+4。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0793",
+    "name": "artena_cn_story_empty_forge_knocking_01.png",
+    "image": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-story.png",
+    "sha256": "c94d061fa28d2303af15455b68e5942769a0fad2edd592fbd7ccd1af2f2c3822",
+    "description_zh": "铁匠铺剧情画面中，炉前空无一人，底部字幕为“咚咚咚——”。",
+    "visible_facts": [
+      "画面中央是拱形熔炉，炉口上方嵌有红色宝石。",
+      "右上角显示“跳过”和向右箭头，字幕下方有向下三角。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0794",
+    "name": "artena_cn_challenge_success_cap_20_01.png",
+    "image": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-success.png",
+    "sha256": "d811b74947ce99eaddd800f3f011c924871a658924a0f61d0b2ab996fa4ebb54",
+    "description_zh": "“升级挑战成功”弹窗显示等级上限从10提升至20。",
+    "visible_facts": [
+      "“全新制作内容解锁”栏中有标着20的图标和银币数值5,000。",
+      "“成功额外奖励”栏显示金币100，底部按钮为“确认”。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0795",
+    "name": "artena_cn_upgrade_level_20_hammer_anvil_task_29_zero_of_2_01.png",
+    "image": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-tier-two.png",
+    "sha256": "e295d956325cd694bcee27d5644ae0c5da5a98aac22d411466da330e0681c12e",
+    "description_zh": "20级“升级”面板上方，任务29“出售2件高级级别装备”的进度为0/2。",
+    "visible_facts": [
+      "“铁锤强化”的打击力提升为50%，标价7,500。",
+      "“铁砧强化”列出五档几率，依次为71.8%、22%、4.8%、1.1%、0.3%，标价1,200。",
+      "顶部等级进度为14/45，左起两张卡片为“铁锤强化”和“铁砧强化”。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0796",
+    "name": "artena_cn_forge_timer_12_2_zero_progress_01.png",
+    "image": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-timed.png",
+    "sha256": "704026420d8c15813a33980d6eb9fc5049c6f1328ef9de50c462975229e5c2ff",
+    "description_zh": "锻造画面中，秒表图标下显示12.2，弧形刻度盘中央显示0/3,000。",
+    "visible_facts": [
+      "铁砧上方的物品图标标有10，右侧三个圆形按钮均有锁。",
+      "右下角“打击”按钮下方显示+65，右上角银币为2,280。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0797",
+    "name": "artena_cn_forge_level_10_strike_power_per_second_bonus_01.png",
+    "image": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-unlocked.png",
+    "sha256": "3dab732d6fc01ac64177f9e206f79502da3a787dfc4ab79a62a53123b9979c74",
+    "description_zh": "10级锻造画面上方显示“打击量”提示，橙色增量为+38.03/秒。",
+    "visible_facts": [
+      "提示条和左下角“制作信息”均显示226.80/秒。",
+      "中央进度为130/360，任务11“出售10件装备”显示0/10。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0798",
+    "name": "artena_global_forge_level_22_auto_hit_3003_01.png",
+    "image": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-after.png",
+    "sha256": "7ac4ed975d1ed2d61bc097555d658a4630ee95fb85d9bd355e3e75233bf6d403",
+    "description_zh": "22级铁匠铺的砧台上方亮起白光，浮现数字“3,003”。",
+    "visible_facts": [
+      "顶部等级进度为32/50，右上角任务50的进度为22/25。",
+      "中央打击进度为22,001/30,000，保管箱显示3/42。",
+      "右下角“自动锻造”下方显示“+1,950”。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0799",
+    "name": "artena_global_upgrade_mastery_arrow_auto_forge_locked_01.png",
+    "image": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-arrow.png",
+    "sha256": "d3d86acb48bce292e346a842907f0ed1cfdb31e7d1f122e6fdfc01eef0cbdfb8",
+    "description_zh": "2级升级面板中，“锻造精通”的价格旁有橙色上箭头，“自动锻造”仍上锁。",
+    "visible_facts": [
+      "“锻造精通”显示打击力9，价格为100。",
+      "“自动锻造”左上角有绿色点赞标记，底部写着“Lv.12解锁”。",
+      "面板上方的打击量为5.52/秒，旁边标有“+0.52/秒”。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0800",
+    "name": "artena_global_lobby_forge_entry_175_of_175_01.png",
+    "image": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-badge.png",
+    "sha256": "b1a022ba63373ff65d07b4bba743fe55cce86e991275e46666454bbcf93b67e1",
+    "description_zh": "大厅右下方的“阿蒂娜的铁匠之路”入口上方显示红色“175/175”气泡。",
+    "visible_facts": [
+      "白色锤砧图标位于“黄金命运”右侧、人物横幅左侧。",
+      "画面中央是带红色光环的深色球体，左侧菜单可见“活动”。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0801",
+    "name": "artena_global_storage_full_100_faded_sell_button_641300_01.png",
+    "image": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-box-opening.png",
+    "sha256": "f6bb649b1ad682510f3b5db816cd39ab1827e34c205d616791075e5820f6b72b",
+    "description_zh": "保管箱显示100/100，三列物品下方隐约可见“一键出售”和总额641,300。",
+    "visible_facts": [
+      "首行三个图标均标有14，数量从左到右为23、6、1。",
+      "首行对应的银币数为23,000、9,000、2,000。",
+      "底部“一键出售”按钮呈半透明状，下方写着“轻触后关闭”。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0802",
+    "name": "artena_global_storage_full_1_sell_100_01.png",
+    "image": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-box.png",
+    "sha256": "47907e82dabfb142e32c3f6791553c18e982d0a6027400af228aca25d8f079f5",
+    "description_zh": "保管箱显示1/1，只有左上角一件树枝状物品。",
+    "visible_facts": [
+      "物品图标左上角标有1，右侧显示“x1”和银币数100。",
+      "底部“一键出售”按钮上方显示银币总额100。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0803",
+    "name": "artena_global_upgrade_level_3_lucky_and_fierce_arrows_01.png",
+    "image": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-cheaper.png",
+    "sha256": "c239678939c12cdabb16d57a7691bd887943dcb01c2ff1139300deaafd4fd1c3",
+    "description_zh": "3级升级面板中，“幸运一击”和“猛烈一击”的价格旁均有橙色上箭头。",
+    "visible_facts": [
+      "“幸运一击”显示2连击发动几率10%，“猛烈一击”显示打击速度提升25，两项价格均为100。",
+      "“锻造精通”和“宽裕口袋”的图标右上角均标有“+1”。",
+      "右上角任务3写着“出售1件高级级别装备”，进度为0/1。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0804",
+    "name": "artena_global_forge_upgrade_task_zero_empty_storage_01.png",
+    "image": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-claimed.png",
+    "sha256": "4ca13e4f774c23aedbfffbc298d919f34a2af57fb7217c5291b536c82b201360",
+    "description_zh": "2级铁匠铺的保管箱显示0/1，“完成3次升级”的进度为0/3。",
+    "visible_facts": [
+      "右上角任务卡上叠着数枚银币图标。",
+      "左侧“升级”按钮旁有橙色上箭头，中央打击进度为0/200。",
+      "红发角色站在砧台左侧，手中的大锤朝下。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0805",
+    "name": "artena_global_forge_upgrade_task_two_storage_full_2_01.png",
+    "image": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-clock.png",
+    "sha256": "5b1b4121fd256201725670d88c7672c04da29440adf9b7f4269e87ed7bbff436",
+    "description_zh": "2级铁匠铺的保管箱显示“已满”和2/2，任务2的进度为2/3。",
+    "visible_facts": [
+      "右上角任务内容为“完成3次升级”，奖励图标下标有100。",
+      "保管箱下方显示银币数200，右下角“打击”下方显示“+4”。",
+      "红发角色坐在凳子上拿着纸，黑白猫在砧台右侧坐着。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0806",
+    "name": "artena_global_daily_delivery_five_complete_both_tabs_visible_01.png",
+    "image": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-complete.png",
+    "sha256": "6833156e7d974dea30ef5d30310203e33d99164656b84744b920a77d1aabf84d",
+    "description_zh": "顶部“每日交付”和“特别交付”页签清晰可见，每日交付的五张卡片均显示“完成”。",
+    "visible_facts": [
+      "顶部左侧“每日交付”为白底，右侧“特别交付”为浅米色底，两处文字均无遮挡。",
+      "左上角橙色计时条显示“11小时35分”。",
+      "五项奖励图标上均有绿勾，数量从左到右为3、3、1、3、1。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0807",
+    "name": "artena_global_forge_glowing_number_two_01.png",
+    "image": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-countdown.png",
+    "sha256": "abd2201a2c7e0b6a71b49468ffa1728b7ab5b98b6582623ae109c90bb7390316",
+    "description_zh": "铁匠铺背景变暗，画面正中央显示发光的大号数字“2”。",
+    "visible_facts": [
+      "数字“2”周围有橙黄色放射光和圆点纹，左侧可见红发角色，右侧可见黑白猫。",
+      "右上角银币图标旁显示38,070。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0808",
+    "name": "artena_global_daily_delivery_first_ready_second_locked_three_complete_01.png",
+    "image": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-daily.png",
+    "sha256": "0a641fe40e9bd89342e987bdea9496d8b0425a5b1fca0a8da0e3d520910f94da",
+    "description_zh": "每日交付首项显示3/3，第二项标有“Lv.17解锁”，右侧三项均显示“完成”。",
+    "visible_facts": [
+      "左上角计时条显示“1小时19分”。",
+      "首张卡片带橙色边框，宝箱奖励图标左上角有橙点。",
+      "第二张卡片的物品图标呈灰色，数量为0/15，奖励为标有10的金色硬币。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0809",
+    "name": "artena_global_daily_delivery_five_full_orange_dots_01.png",
+    "image": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-five.png",
+    "sha256": "7d72af21d6f18a176984a33e9beed0e5e00347cb71d7f4c54f0ad6bfa2dfd60b",
+    "description_zh": "每日交付中可见五张橙框卡片，数量均已达到要求，各奖励图标左上角都有橙点。",
+    "visible_facts": [
+      "左上角计时条显示“11小时35分”。",
+      "从左到右的数量依次为3/3、15/15、12/12、2/2、10/10。",
+      "第三项和第五项的交付奖励均为标有1的宝箱。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0810",
+    "name": "artena_global_forge_sell_task_storage_full_1_01.png",
+    "image": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-full.png",
+    "sha256": "1b03c128a51b83241aed47ddcf8243b848cb8ac77406516dac9a19eacba17f1a",
+    "description_zh": "2级铁匠铺的保管箱显示“已满”和1/1，任务1要求“出售1件装备”。",
+    "visible_facts": [
+      "右上角任务进度为0/1，保管箱下方的银币数为100。",
+      "砧台上方的树枝状图标标有1，中央打击进度为0/200。",
+      "红发角色坐在左侧，右侧黑白猫蜷成一团。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0811",
+    "name": "artena_global_forge_level_27_storage_full_100_01.png",
+    "image": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-full100.png",
+    "sha256": "6ff4f9b6a827458035ef83fcc2ab672fb7ca3b71ae03163b6662cafbf5582609",
+    "description_zh": "27级铁匠铺的保管箱显示“已满”和100/100，下方银币数为641,300。",
+    "visible_facts": [
+      "顶部等级进度为156/190，右上角任务60的进度为27/30。",
+      "砧台上方的图标标有14，中央打击进度为0/2,500。",
+      "右下角火焰图标显示92%，“自动锻造”下方显示“+5,550”。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0812",
+    "name": "artena_global_home_forge_new_badge_01.png",
+    "image": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-home.png",
+    "sha256": "0bc39b2e4c4c2a83adbcbb891688f498857cae624ba305779c23e06795b57368",
+    "description_zh": "大厅右下角的“阿蒂娜的铁匠之路”入口带橙色角标。",
+    "visible_facts": [
+      "锤砧图标左上角标有“N”，右侧横幅中是浅金发人物。",
+      "右侧“召唤”上方显示“EVENT”，“商店”上方显示“New”。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0813",
+    "name": "artena_global_level_up_2_four_icons_01.png",
+    "image": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-level.png",
+    "sha256": "6b602f12ffdba9147d445173b228a590dbc8c67e7e53f76e9ffc5ba135f39641",
+    "description_zh": "“铁匠铺升级”弹窗显示等级2和四个全新升级图标。",
+    "visible_facts": [
+      "顶部圆形徽章内显示“LEVEL”和数字2。",
+      "“全新升级”下方依次可见铁锤、红发人物、发光的红色方块和木箱图标。",
+      "底部提示“轻触后关闭”。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0814",
+    "name": "artena_global_upgrades_level_16_fairy_plus_4_01.png",
+    "image": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-locked.png",
+    "sha256": "bf86343f182c0485ab0f8c095649a734882c24507a3db27cc74d4de104744ac5",
+    "description_zh": "16级升级面板中，“小精灵助力”标有+4，效果为53%。",
+    "visible_facts": [
+      "顶部等级进度为23/32，右上角任务27“出售10件装备”进度为0/10。",
+      "“落雷强击”显示+4和760%，“跳跃强击”显示+5和390%。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0815",
+    "name": "artena_global_upgrades_level_27_fairy_plus_7_01.png",
+    "image": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-lv27.png",
+    "sha256": "bb74a948a9c28bd893e3745b146b17d0f3acdbca20eec2aefe412c4230bb63ea",
+    "description_zh": "27级升级面板中，“小精灵助力”标有+7，效果为56%。",
+    "visible_facts": [
+      "顶部等级进度为157/190，右上角任务进度为27/30。",
+      "“落雷强击”显示+8和840%，“跳跃强击”显示+9和430%。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0816",
+    "name": "artena_global_upgrades_level_3_strike_power_per_second_17_09_01.png",
+    "image": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-moving.png",
+    "sha256": "70fb95b067ba864eb451367c1522295a00c9488d3a81549a783ead9ea26a8427",
+    "description_zh": "3级升级面板上方显示打击量17.09/秒，旁边标有+3.41/秒。",
+    "visible_facts": [
+      "顶部等级进度为1/5，右上角任务4“出售10件装备”进度为0/10。",
+      "“跳跃强击”显示360%和“Lv.6解锁”，“锻造精通”显示打击力16和费用110。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0817",
+    "name": "artena_global_home_forge_unbadged_free_summon_01.png",
+    "image": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-no-badge.png",
+    "sha256": "3058c19910efdf9d064b1e9214294c033bab3c0375536f80660069616f8a4310",
+    "description_zh": "大厅右下角的“阿蒂娜的铁匠之路”入口没有角标，右侧“召唤”显示免费次数。",
+    "visible_facts": [
+      "锤砧图标位于“黄金命运”和深色头发人物横幅之间。",
+      "“召唤”上方的蓝色标签写着“免费1次！”。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0818",
+    "name": "artena_global_forge_level_27_hit_74428_01.png",
+    "image": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-notice.png",
+    "sha256": "e1bf51394d608c9a2b72cae1e5894a1f88bb1296016cca8a64e2a5392ea5bebb",
+    "description_zh": "27级铁匠铺的铁砧上方浮现带橙红色描边的黄色数字74,428。",
+    "visible_facts": [
+      "顶部等级进度为158/190，右上角任务进度为27/30。",
+      "铁砧下方显示0/2,500，右下角“自动锻造”按钮下方标有+5,550。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0819",
+    "name": "artena_global_daily_delivery_sword_1_of_3_three_complete_01.png",
+    "image": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-partial.png",
+    "sha256": "ef384af8e090cadbf3795d67787684c6dfc8e75b7eb8fac97630262dbba7dac7",
+    "description_zh": "“每日交付”页首项进度为1/3，右侧有三项标为“完成”。",
+    "visible_facts": [
+      "左上角橙色计时条显示“1小时20分”，首项剑形图标左上角标有14。",
+      "第二项显示“Lv.17解锁”和0/15，右侧三项的交付奖励图标上均有绿色对勾。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0820",
+    "name": "artena_global_forge_level_31_task_65_complete_01.png",
+    "image": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-passive.png",
+    "sha256": "3b648117b6c3d8c0b215c4a69986bf0446debedbc36d8bc3e66c6f4d7d3cc833",
+    "description_zh": "31级铁匠铺右上角的任务65“出售10件装备”显示10/10。",
+    "visible_facts": [
+      "顶部等级进度为180/510，金色铁砧上方的弯刀图标标有17。",
+      "铁砧下方显示0/6,800，右下角“自动锻造”按钮下方标有+7,800。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0821",
+    "name": "artena_global_upgrades_level_2_task_1_pending_red_costs_01.png",
+    "image": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-poor.png",
+    "sha256": "b83fdb6e675a74d2ec91b9efcbf95e4b819b13df6085717d3a0b61abae21bdd4",
+    "description_zh": "2级升级面板前四项费用均为红色的100，任务1进度为0/1。",
+    "visible_facts": [
+      "右上角任务内容为“出售1件装备”，进度为0/1。",
+      "从“锻造精通”到“宽裕口袋”的四个费用栏均无上箭头。",
+      "“自动锻造”下方显示“Lv.12解锁”。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0822",
+    "name": "artena_global_upgrades_level_2_task_1_complete_four_arrows_01.png",
+    "image": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-power.png",
+    "sha256": "605effbd87a152ba5c4c7033c0a9f4a5368a27a440f1b3ac9c812377edb8fff0",
+    "description_zh": "2级升级面板前四项费用旁均有橙色上箭头，任务1进度为1/1。",
+    "visible_facts": [
+      "右上角“出售1件装备”任务卡带金色边框，进度为1/1。",
+      "“锻造精通”“名匠慧眼”“找准打点”和“宽裕口袋”的费用均以黄色显示100。",
+      "“自动锻造”下方显示“Lv.12解锁”。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0823",
+    "name": "artena_global_forge_level_2_task_1_complete_manual_hit_01.png",
+    "image": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-ready.png",
+    "sha256": "d48b401723f9b8b759a619469274a4b6c0feeb163f40ed4be0b045525ba17d13",
+    "description_zh": "2级铁匠铺主画面中，任务1进度为1/1，右下角显示“打击”。",
+    "visible_facts": [
+      "顶部等级进度为0/3，右上角“出售1件装备”任务卡周围有金色光框。",
+      "铁砧上方的树枝图标标有1，下方显示0/200。",
+      "“打击”按钮下方标有+4，右侧三个圆形图标均带锁。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0824",
+    "name": "artena_global_challenge_level_20_cap_30_all_conditions_met_01.png",
+    "image": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-requirements.png",
+    "sha256": "45f63e73cef158e8bc12a964432a3272f1582bf0bee5a97ea70b4d27b72f4d56",
+    "description_zh": "20级挑战弹窗显示挑战条件为4/4，升级奖励栏的“等级上限提升”一项显示20指向30。",
+    "visible_facts": [
+      "顶端显示45/45，“成功额外奖励”下方的金币图标标有100。",
+      "“达成Lv.20”“触发狂热”“出售3件高级级别装备”右侧均有绿色对勾。",
+      "底部“挑战”按钮下沿可见四个绿色标记。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0825",
+    "name": "artena_global_forge_level_27_storage_empty_fever_92_01.png",
+    "image": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-reset.png",
+    "sha256": "635895149f000998eb9d9943a0ea6377b4e3e1604f051909875a5e396a367b9d",
+    "description_zh": "27级铁匠铺的保管箱为空，火焰图标显示92%。",
+    "visible_facts": [
+      "顶部等级为27，进度为156/190。",
+      "铁砧上方的剑图标标有14，下方弧形进度为0/2,500。",
+      "右下保管箱显示0/100，银币数为0。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0826",
+    "name": "artena_global_forge_level_27_storage_8_fever_100_01.png",
+    "image": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-resume.png",
+    "sha256": "cb1b6f4619db84e786c432f0a411a25a0d11075daa93693e3db5f9c8b3d2702b",
+    "description_zh": "27级铁匠铺的弧形进度已满，火焰图标显示100%。",
+    "visible_facts": [
+      "顶部等级为27，进度为165/190。",
+      "铁砧上方浮现数字11,433，下方显示36,500/36,500。",
+      "右下保管箱显示8/100，银币数为20,850。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0827",
+    "name": "artena_global_storage_clear_sell_all_label_total_641300_above_01.png",
+    "image": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-sell100.png",
+    "sha256": "71364659130bc3739259fd42ab1acd0f6a596e11fd462d62c953e813e8f8ad07",
+    "description_zh": "保管箱显示100/100，棕色按钮上的“一键出售”白字清晰可见。",
+    "visible_facts": [
+      "首行三组剑图标均标有14，数量依次为23、6、1。",
+      "首行三组银币数依次为23,000、9,000、2,000。",
+      "银币图标和总额641,300单独显示在按钮上方的灰色栏内，与按钮之间留有空隙。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0828",
+    "name": "artena_global_upgrade_spicy_snack_plus_6_locked_level_32_01.png",
+    "image": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-snack-locked.png",
+    "sha256": "006d224c484b3107ca7523722246955b4c21edd663d21a2f2bc1ec030b3926b5",
+    "description_zh": "升级面板中的“香辣零食”为+6，灰色锁定栏写着“Lv.32解锁”。",
+    "visible_facts": [
+      "“香辣零食”位于最左侧，“小精灵助力冷却时间减少”下方显示7.87%。",
+      "面板上方的打击量提示显示33.36K/秒和+132.89/秒。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0829",
+    "name": "artena_global_upgrade_spicy_snack_plus_5_cost_114000_01.png",
+    "image": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-snack.png",
+    "sha256": "f75dd93a028558b959fe021f692556c1273e02d7e6c68a0623d3f91fbe036151",
+    "description_zh": "升级面板中的“香辣零食”为+5，升级价格为114,000银币。",
+    "visible_facts": [
+      "最左侧“香辣零食”卡片显示“小精灵助力冷却时间减少”和6.75%。",
+      "价格右侧有橙色向上箭头，相邻的“小精灵助力”卡片底部写着“Lv.31解锁”。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0830",
+    "name": "artena_global_upgrade_level_3_pocket_plus_1_capacity_4_01.png",
+    "image": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-sorted.png",
+    "sha256": "d0c6d6363c3f519375e81131ab07c6542266904dbabebc8eaa9f8bad084fcc83",
+    "description_zh": "3级铁匠铺的升级面板中，“宽裕口袋”为+1，保管箱容量为4。",
+    "visible_facts": [
+      "顶部等级为3，进度为1/5。",
+      "第三张“宽裕口袋”卡片底部显示110银币和橙色向上箭头。",
+      "左侧“锻造精通”和“猛烈一击”的价格分别为110和100，均为黄色数字。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0831",
+    "name": "artena_global_upgrade_level_16_mighty_blow_plus_13_speed_350_01.png",
+    "image": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-speed.png",
+    "sha256": "c5831d45d605e419a4bfffa2cd0f2778bb653457e20b647d84a9f4cb4d616ca3",
+    "description_zh": "16级铁匠铺的升级面板最左侧为“猛烈一击”+13，打击速度提升值为350。",
+    "visible_facts": [
+      "顶部等级为16，进度为17/32。",
+      "“猛烈一击”底部显示2,000银币和橙色向上箭头。",
+      "第二张“轻盈脚步”为+2，显示“跳跃强击冷却时间减少”和3%。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0832",
+    "name": "artena_global_upgrade_level_3_pocket_plus_2_locked_level_4_01.png",
+    "image": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-spent.png",
+    "sha256": "8e1f27a2a2b2f6c561d0e9cad865428d4da1229c65ba2e4e99fcdf55f3096a11",
+    "description_zh": "3级铁匠铺的“宽裕口袋”为+2，保管箱容量为6，底部显示“Lv.4解锁”。",
+    "visible_facts": [
+      "顶部等级为3，进度为1/5。",
+      "第三张“宽裕口袋”卡片底部为带锁的灰色栏。",
+      "左侧“锻造精通”和“猛烈一击”的价格分别为110和100，均为红色数字。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0833",
+    "name": "artena_global_forge_level_1_strike_4_progress_164_01.png",
+    "image": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-start.png",
+    "sha256": "e4e84ef177f6b99680b86b4c37990741ce03e8f28cd5567e1bb6f294f78e15ca",
+    "description_zh": "1级铁匠铺的锻造进度为164/200，右下角显示“打击”和“+4”。",
+    "visible_facts": [
+      "任务1写着“出售1件装备”，进度为0/1。",
+      "左侧“升级”和“委托”按钮以及右侧三个圆形按钮均有锁形图标。",
+      "左下“制作信息”显示5.00/秒。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0834",
+    "name": "artena_global_challenge_success_level_cap_20_to_30_01.png",
+    "image": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-success.png",
+    "sha256": "8fd7126813ec618f8afa4ebb444324a8c15599f87f7eb39cdb3106ed370fccdd",
+    "description_zh": "“升级挑战成功”弹窗显示等级上限从20提升至30。",
+    "visible_facts": [
+      "“全新制作内容解锁”下方的图标标有30，旁边的银币数为50,000。",
+      "“成功额外奖励”下方的金色钱币图标标有100。",
+      "弹窗底部为“确认”按钮。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0835",
+    "name": "artena_global_timed_forge_timer_18_1_progress_28516_01.png",
+    "image": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-timed.png",
+    "sha256": "baa7dd9dff30af9343a0b50ed8bbd86e91f24343c8deb97f7fc4f01c90e3fcfe",
+    "description_zh": "锻造画面中，猫旁的计时标记显示18.1，弧形进度为28,516/72,000。",
+    "visible_facts": [
+      "下方弧形刻度从左侧的0排到右侧的15。",
+      "右侧三个圆形图标从上到下显示37、16、9。",
+      "右下角显示“自动锻造”和“+1,270”。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0836",
+    "name": "artena_global_delivery_five_completed_blue_glow_11h35m_01.png",
+    "image": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-toast.png",
+    "sha256": "8b1db3331f434153637cb14cbd4999f782edd10e8a6046985b48af7e2f1cd619",
+    "description_zh": "交付面板中可见的五张卡片均显示“完成”，面板顶部有蓝白色亮光。",
+    "visible_facts": [
+      "左上角循环箭头旁显示“11小时35分”。",
+      "五个“交付奖励”图标均带勾，数量从左到右为3、3、1、3、1。",
+      "底部写着“每日交付列表将在各服务器重置时间进行重置。”"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0837",
+    "name": "artena_global_forge_level_20_challenge_four_green_markers_01.png",
+    "image": "tests/fixtures/historical/global_cn/artena_idle_forge_2026_12_10/artena-intl-unlocked.png",
+    "sha256": "c988a88a492638043060d2fc57e18fb0b3f8098546af2f79c25fc8db8ee48317",
+    "description_zh": "20级铁匠铺的等级进度为45/45，“挑战”下方四个圆形标记均为绿色。",
+    "visible_facts": [
+      "任务43写着“出售2件高级级别装备”，进度为0/2。",
+      "铁砧下方的弧形进度为0/650。",
+      "右下保管箱显示6/38，火焰图标显示55%。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0838",
+    "name": "epic_path_reward_grid_four_right_rewards_complete_20_stones_01.png",
+    "image": "tests/fixtures/historical/global_cn/october_2026_10_29/epic-path-reward-only-20261211.png",
+    "sha256": "fe40d7f42588025b0331b2086bfc2d3ac5d0b57f2791c93eea0bc77774bfd587",
+    "description_zh": "“史诗之路”右侧红框内的四项奖励均显示“完成”，微光指引石数量为20。",
+    "visible_facts": [
+      "左侧“史诗之路”呈深蓝色选中状态，右上角显示“剩余 6天 17小时 10分”。",
+      "右侧红框内四个图标均有绿色对勾，下方均写着“完成”。",
+      "左下方“微光指引石”旁显示黄色数字20，奖励区左上角的装备下方标有同款石头图标和数字40。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
   }
 ]

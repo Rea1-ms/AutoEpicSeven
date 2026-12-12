@@ -1341,5 +1341,268 @@
     ],
     "confidence": "0.99",
     "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0729",
+    "name": "tower_cn_landing_stage_two_floor_six_01.png",
+    "image": "tests/fixtures/automaton_tower/cn/tower-cn-active-landing-20261212.png",
+    "sha256": "f518efe9411de3d9766e0b4c6fc72a339a09446aa883c2c07ec9a1160de2f859",
+    "description_zh": "欧多马顿塔入口显示第2阶段第6层。",
+    "visible_facts": [
+      "右侧“目前楼层完成奖励”为8个上级装备强化石。",
+      "左下显示“剩余19天”和“重置阶段3/3”，右下为“入场”。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0730",
+    "name": "tower_cn_landing_stage_two_conquered_01.png",
+    "image": "tests/fixtures/automaton_tower/cn/tower-cn-conquered-20261212.png",
+    "sha256": "422cb0baa44d4a9219306590861d47b2e9a0b544f63d23553fcb3cffd063017c",
+    "description_zh": "欧多马顿塔入口的第2阶段显示“征服”。",
+    "visible_facts": [
+      "右侧提示“已占领该层并领取了奖励。”",
+      "左下显示“剩余18天”，“重置阶段0/3”按钮呈暗色。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0731",
+    "name": "tower_cn_conquest_notice_over_floor_25_01.png",
+    "image": "tests/fixtures/automaton_tower/cn/tower-cn-conquest-notice-20261212.png",
+    "sha256": "30291335e7a21f3fef1026ff5eedb177f4918c68ce7007d1f44c97264c858d4b",
+    "description_zh": "第25层结算画面上方出现“征服欧多马顿塔”提示。",
+    "visible_facts": [
+      "正文写着“已击败了欧多马顿塔里的所有敌人”，并提到不祥的能量依然笼罩着整座塔。",
+      "下方显示“点击关闭”和向下箭头，背景右下角可见“征服”。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0732",
+    "name": "tower_cn_devices_provoke_spread_counter_max_01.png",
+    "image": "tests/fixtures/automaton_tower/cn/tower-cn-floor-11-20261212.png",
+    "sha256": "8e6fb147f544a22ab3c789719760f519c2788073ec3a9987fc708bf220dfb9cf",
+    "description_zh": "装置选择页并列显示两张一般装置和一张英雄装置。",
+    "visible_facts": [
+      "左侧为“挑衅装置”，中间为“单一攻击扩散装置”。",
+      "右侧“前排反击2级装置”顶部标有“Lv.Max/2”，说明中的100%更亮。",
+      "下方“决定装置”按钮较暗。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0733",
+    "name": "tower_cn_floor_23_energy_leaf_selected_01.png",
+    "image": "tests/fixtures/automaton_tower/cn/tower-cn-floor-23-no-stamina-20261212.png",
+    "sha256": "8db6fa16eb97e874350184297891ac4dd8977488b378efb950901d8f0c48214b",
+    "description_zh": "第23层背景上弹出“行动力不足”提示，左侧绿叶方案已选中。",
+    "visible_facts": [
+      "黄色边框内显示1片绿叶兑换80行动力。",
+      "右侧显示30颗蓝色晶石兑换60行动力，两侧下方均可见绿色持有量文字。",
+      "底部有“取消”和“购买”按钮。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0734",
+    "name": "tower_cn_devices_nature_critical_selected_01.png",
+    "image": "tests/fixtures/automaton_tower/cn/tower-cn-floor-two-selected-20261211.png",
+    "sha256": "60e6e82c353561271de8547632841cbe8bf5b3790882d199f5d724b6ec744f87",
+    "description_zh": "左侧“（自然）暴击叠加提升装置”已选中。",
+    "visible_facts": [
+      "左卡图标外有亮蓝色光圈，说明写着自然属性英雄回合开始时，暴击率、暴击伤害提升25%，最多可叠加5次。",
+      "中间的“（火焰）伤害量提升装置”和右侧的“（光明/黑暗）暴击叠加提升装置”均比左卡暗。",
+      "下方“决定装置”按钮呈亮绿色。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0735",
+    "name": "tower_cn_floor_25_clear_conquer_button_01.png",
+    "image": "tests/fixtures/automaton_tower/cn/tower-cn-floor25-clear-20261212.png",
+    "sha256": "e751c5e53749181c99db9b5c25ca5e3fa3afcbf9296dd54caa16e28fc504db31",
+    "description_zh": "第25层通关画面显示占领奖励和“征服”按钮。",
+    "visible_facts": [
+      "中央金色菱形标志上有“CLEAR”字样，下方写着“第25层”。",
+      "“占领奖励”下方的橙色晶体图标标有6，绿色“征服”按钮位于右下角。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0736",
+    "name": "tower_cn_floor_24_energy_purchase_success_01.png",
+    "image": "tests/fixtures/automaton_tower/cn/tower-cn-leaf-refilled-20261212.png",
+    "sha256": "07967a25ecf00bea2c04a2863e4b2a49ec5001e655d976b4889998bb3056deb8",
+    "description_zh": "第2阶段第24层准备战斗页面显示行动力购买成功。",
+    "visible_facts": [
+      "顶部行动力为80/348，下方浮层显示“入场券”“行动力”和数量80。",
+      "底部出现蓝色“购买成功!”提示，右下“战斗开始”按钮内显示30/80。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0737",
+    "name": "tower_cn_floor_24_energy_leaf_selected_masked_01.png",
+    "image": "tests/fixtures/automaton_tower/cn/tower-cn-leaf-selected-20261212.png",
+    "sha256": "6ae9d72a9160d3c5952853d1caa0efd5e6f3b0dc71374de28044c0c0c5e5326b",
+    "description_zh": "第24层背景上弹出“行动力不足”提示，左侧绿叶方案已选中。",
+    "visible_facts": [
+      "左侧黄色边框内显示1片绿叶兑换80行动力。",
+      "右侧显示30颗蓝色晶石兑换60行动力，图标下方有黑色遮挡。",
+      "底部左侧为“取消”，右侧为“购买”。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0738",
+    "name": "tower_cn_stage_two_start_confirmation_01.png",
+    "image": "tests/fixtures/automaton_tower/cn/tower-cn-stage-two-20261211.png",
+    "sha256": "97bc9269de6d1e6999bd03b6311f9a11213534a26633e9ecc0eca50bbe663978",
+    "description_zh": "“欧多马顿塔第2阶段”弹窗询问是否从所选阶段开始。",
+    "visible_facts": [
+      "正文说明可随时重置阶段，重置后将从1层开始进行。",
+      "下方左侧为棕色“取消”，右侧为蓝色“确认”，背景阶段列表中第2阶段有边框。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0739",
+    "name": "tower_global_devices_barrier_nature_warrior_01.png",
+    "image": "tests/fixtures/automaton_tower/global_cn/tower-global-floor-20-20261212.png",
+    "sha256": "cf6183d13112bc572f494d22604c881abeea7df40e38d58ef5454f6756a5a42b",
+    "description_zh": "装置选择页从左到右列出防护罩、自然属性英雄伤害量提升和战士首次攻击强化选项。",
+    "visible_facts": [
+      "左侧“防护罩装置”标为“共用”，说明提到3回合。",
+      "中间写着“自然属性英雄发动攻击时，伤害量提升50%”，右侧写着“战士英雄首次发动攻击时，伤害量提升150%”。",
+      "下方“决定装置”按钮较暗。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0740",
+    "name": "tower_global_devices_ice_penetration_nature_critical_damage_01.png",
+    "image": "tests/fixtures/automaton_tower/global_cn/tower-global-floor-seven-20261211.png",
+    "sha256": "75bb8a4075c6987ca8eb44ed69bdbb951622dac7bf6dccd33620ba1d2dbf7872",
+    "description_zh": "左侧为寒气穿透强化装置，中间和右侧均为自然属性高级装置。",
+    "visible_facts": [
+      "左侧稀有装置写着“寒气属性英雄发动攻击时，对目标造成35%的防御力穿透”。",
+      "中间的暴击叠加提升装置最多可叠加5次，右侧写着“自然属性英雄发动攻击时，伤害量提升50%”。",
+      "下方“决定装置”按钮较暗。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0741",
+    "name": "tower_global_devices_aether_accuracy_light_dark_nature_01.png",
+    "image": "tests/fixtures/automaton_tower/global_cn/tower-global-floor-seventeen-20261211.png",
+    "sha256": "6882d11ab330bd5108a3399ee64d5d7f62c5a1fb6355fbb17e6cb9a3840eea4e",
+    "description_zh": "装置选择页左侧为“（以太）命中、回避强化装置”。",
+    "visible_facts": [
+      "左卡标为“稀有装置”，说明写着以太属性英雄命中、回避提升25%。",
+      "中间写着光明/黑暗属性英雄发动攻击时伤害量提升35%，右侧写着自然属性英雄发动攻击时伤害量提升50%。",
+      "下方“决定装置”按钮较暗。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0742",
+    "name": "tower_global_devices_counter_level_one_provoke_attack_01.png",
+    "image": "tests/fixtures/automaton_tower/global_cn/tower-global-floor-six-20261211.png",
+    "sha256": "1c6931f2c94fdf1f5eb7ceec1afa965c098af1fbbe360dff5cd115e13493e578",
+    "description_zh": "三张共用装置依次为前排反击1级装置、挑衅装置和攻击强化装置。",
+    "visible_facts": [
+      "左卡顶部标有“Lv.1/2”，反击几率中的50%更亮。",
+      "中间为一般装置，右侧为高级装置，右卡说明提到1回合内攻击力提升且暴击伤害提升。",
+      "下方“决定装置”按钮较暗。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0743",
+    "name": "tower_global_devices_mage_extra_turn_warrior_mage_burn_01.png",
+    "image": "tests/fixtures/automaton_tower/global_cn/tower-global-floor-thirteen-20261211.png",
+    "sha256": "8f84621cd32363e5ec82e8d8b0787ee3059f4f354fc911f8c9518af25d909e8f",
+    "description_zh": "两张魔导士英雄装置之间是战士的稀有攻击强化装置。",
+    "visible_facts": [
+      "左卡写着魔导士英雄首次回合结束时获得额外回合。",
+      "中间卡片写着战士英雄的伤害量、暴击率提升40%。",
+      "右卡为“（魔导士）自动产生烧伤装置”，下方“决定装置”按钮较暗。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0744",
+    "name": "tower_global_devices_fire_ice_nature_critical_01.png",
+    "image": "tests/fixtures/automaton_tower/global_cn/tower-global-floor-twelve-20261211.png",
+    "sha256": "22641333949597c4b361ce2457e4f573c83b7dd80352bbe98f8029561ce749ca",
+    "description_zh": "三张暴击相关装置从左到右分别对应火焰、寒气和自然属性英雄。",
+    "visible_facts": [
+      "左右两张均为稀有暴击强化装置，暴击率、暴击伤害提升40%。",
+      "中间为高级暴击叠加提升装置，说明写着寒气属性英雄回合开始时，暴击率、暴击伤害提升25%，最多可叠加5次。",
+      "下方“决定装置”按钮较暗。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0745",
+    "name": "tower_global_stage_five_start_confirmation_01.png",
+    "image": "tests/fixtures/automaton_tower/global_cn/tower-global-stage-five-20261211.png",
+    "sha256": "8b893d5d8316cc858c8e02dbc82051f57c2d55295814cf2916956a78ca05404e",
+    "description_zh": "“欧多马顿塔第5阶段”弹窗询问是否从所选阶段开始。",
+    "visible_facts": [
+      "正文提示“重置阶段后，将从1层开始进行。”",
+      "下方依次为“取消”和“确认”，背景右侧第5阶段有黄色边框。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0746",
+    "name": "tower_global_stage_select_five_highlighted_01.png",
+    "image": "tests/fixtures/automaton_tower/global_cn/tower-global-stage-select-20261211.png",
+    "sha256": "740fd2e1be947f24e1ba705ab93060cb34a4b2501b384f184b8dee2178e3c253",
+    "description_zh": "欧多马顿塔的“选择阶段”页面高亮第5阶段。",
+    "visible_facts": [
+      "右侧第1至第5阶段均有绿色对勾和“征服”字样，第5阶段带黄色边框。",
+      "第5阶段建议战斗力为560,000，下方两排共10个怪物强化装置图标。",
+      "左下显示“剩余19天”，右下有绿色“入场”按钮。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
   }
 ]
