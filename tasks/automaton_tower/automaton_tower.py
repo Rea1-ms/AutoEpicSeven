@@ -99,6 +99,7 @@ class AutomatonTower(AutomatonTowerEntry):
     DEVICE_SELECT_POINT = (270, 320)
     stamina_settings = StaminaSettings()
     difficulty = "current"
+    _leaf_refill_pending = False
 
     def _unsupported(self) -> bool:
         if server.lang in ("cn", "global_cn"):
@@ -138,6 +139,12 @@ class AutomatonTower(AutomatonTowerEntry):
     def _is_stamina_dialog(self) -> bool:
         return self.match_template_color(STAMINA_DIALOG, threshold=30)
 
+    def _is_floor_clear(self) -> bool:
+        return self.appear(AUTOMATON_TOWER_CLEAR, interval=0) and (
+            self.appear(AUTOMATON_TOWER_NEXT_FLOOR, interval=0)
+            or self._settlement_state() == "conquer"
+        )
+
     def _tower_stamina(self) -> int | None:
         result = self.inspect_resource_bar_status(
             RESOURCE_BAR_LAYOUT_COMBAT, "AutomatonTower", log_result=False,
@@ -164,13 +171,12 @@ class AutomatonTower(AutomatonTowerEntry):
         deadline = Timer(self.REFILL_TIMEOUT_SECONDS).start()
         select_retry = Timer(1).clear()
         select_attempts = 0
-        purchase_requested = False
         while not deadline.reached():
             if self.handle_ui_recovery():
                 self.device.screenshot()
                 continue
             if self._is_stamina_dialog():
-                if not purchase_requested and self.match_template_color(STAMINA_CANCEL, threshold=30):
+                if not self._leaf_refill_pending and self.match_template_color(STAMINA_CANCEL, threshold=30):
                     selection = refill_selection(self.device.image)
                     if selection == "skystone" and select_attempts < 3 and select_retry.reached():
                         self.device.click(REFILL_SELECT_LEAF)
@@ -189,13 +195,13 @@ class AutomatonTower(AutomatonTowerEntry):
                             logger.info(
                                 f"Automaton Tower: request {LEAF_STAMINA} stamina for one leaf (owned={balance})"
                             )
+                            self._leaf_refill_pending = True
                             self.device.click(REFILL_BUY)
-                            purchase_requested = True
                             deadline.reset()
             elif self._is_prepare_page() and self.match_template_color(
                 AUTOMATON_TOWER_BATTLE_START, threshold=30,
             ):
-                if not purchase_requested:
+                if not self._leaf_refill_pending:
                     return False
                 after = self._floor_stamina(self._tower_stamina())
                 if (
@@ -204,6 +210,7 @@ class AutomatonTower(AutomatonTowerEntry):
                     and after.current >= after.cost
                 ):
                     logger.info(f"Automaton Tower: leaf refill verified, stamina={after.current}")
+                    self._leaf_refill_pending = False
                     return True
             self.device.screenshot()
 
@@ -231,12 +238,13 @@ class AutomatonTower(AutomatonTowerEntry):
 
         Pages:
             in: main or any page reachable by ``ui_goto``
-            out: tower landing, floor, preparation or a pending tower modal
+            out: tower landing, floor, preparation, clear or a pending tower modal
         """
         logger.hr("Enter Automaton Tower", level=1)
         if (
             self._is_stamina_dialog() or self._is_entry_overlay() or self._is_tower_page() or self._is_floor_page()
             or self._is_prepare_page() or self._is_device_dialog()
+            or self._is_floor_clear()
             or self._settlement_state() is not None
         ):
             return True
@@ -257,6 +265,7 @@ class AutomatonTower(AutomatonTowerEntry):
             if (
                 self._is_stamina_dialog() or self._is_entry_overlay() or self._is_tower_page() or self._is_floor_page()
                 or self._is_prepare_page() or self._is_device_dialog()
+                or self._is_floor_clear()
                 or self._settlement_state() is not None
             ):
                 return True
@@ -274,11 +283,11 @@ class AutomatonTower(AutomatonTowerEntry):
                 continue
 
     def _enter_floor(self, skip_first_screenshot=True) -> bool:
-        """Open the current floor and the existing team.
+        """Open the current floor or resume its confirmed result.
 
         Pages:
-            in: tower landing, floor list or a pending device choice
-            out: tower preparation page
+            in: tower landing, floor list, clear or a pending device choice
+            out: tower preparation or clear result
         """
         timeout = Timer(self.FLOOR_TIMEOUT_SECONDS, count=90).start()
         # A floor list can stay visible while the choose-team request is
@@ -326,8 +335,12 @@ class AutomatonTower(AutomatonTowerEntry):
                 if not self._select_first_device():
                     return False
                 floor_page_ocr = False
+                timeout.reset()
                 skip_first_screenshot = True
                 continue
+
+            if self._is_floor_clear():
+                return True
 
             floor_page = self._is_floor_page()
             tower_page = not floor_page and self._is_tower_page()
@@ -730,6 +743,20 @@ class AutomatonTower(AutomatonTowerEntry):
 
     def run(self) -> bool:
         """Run all unlocked tower floors in this manual session."""
+        self._leaf_refill_pending = False
+        try:
+            return self._run()
+        except SessionInterrupted as error:
+            if self._leaf_refill_pending:
+                logger.warning("Automaton Tower: leaf refill unconfirmed after disconnect")
+                error.retry_task = False
+            elif error.retry_task is None:
+                # Rebuild the run from the floor or reward the server restores.
+                # The current battle and pending clicks are discarded on login.
+                error.retry_task = True
+            raise
+
+    def _run(self) -> bool:
         if self._unsupported():
             return False
 

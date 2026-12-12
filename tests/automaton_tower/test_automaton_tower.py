@@ -9,7 +9,12 @@ from unittest.mock import patch
 import yaml
 
 from module.config import server
-from module.exception import RequestHumanTakeover, SessionInterrupted
+from module.exception import (
+    RequestHumanTakeover,
+    SessionInterrupted,
+    SessionRecoveryFailed,
+)
+from module.session import run_with_session_recovery
 
 server.set_lang("global_cn")
 
@@ -128,10 +133,43 @@ class AutomatonTowerCaptureTests(unittest.TestCase):
             ):
                 store.return_value.active.return_value = None
                 store.return_value.debug_enabled.return_value = False
-                with self.assertRaises(SessionInterrupted):
+                with self.assertRaises(SessionInterrupted) as interrupted:
                     task.run()
+            self.assertTrue(interrupted.exception.retry_task)
             leave.assert_not_called()
             self.assertEqual(replay.actions, [])
+
+    def test_relogin_reopens_tower_and_resolves_pending_reward_before_battle(self):
+        title = "login-start-default-20261105"
+        login_manifest = ROOT / "tests/fixtures/login_update/manifest.json"
+        with ControlledClock() as clock:
+            replay = TowerReplay([
+                capture(PREPARE), capture(title), capture(SELECTED, 8),
+                capture(FLOOR), capture(PREPARE), capture(title),
+            ], clock)
+            replay.images[title] = fixture_image(login_manifest, title)
+            task = replay.task
+            task.config.config_name = "offline"
+            del task.handle_ui_recovery
+            task.ui_additional = task.handle_ui_recovery
+            with (
+                patch("tasks.automaton_tower.automaton_tower.ProfileStore") as store,
+                patch("tasks.login.login.Login") as login,
+                patch.object(task, "_return_to_main") as leave,
+            ):
+                store.return_value.active.return_value = None
+                store.return_value.debug_enabled.return_value = False
+                login.return_value.handle_app_login.side_effect = replay.screenshot
+                with self.assertRaisesRegex(SessionRecoveryFailed, "already attempted"):
+                    run_with_session_recovery(task, "AutomatonTower", task.run)
+            login.return_value.handle_app_login.assert_called_once_with()
+            leave.assert_not_called()
+            self.assertEqual(replay.actions, [
+                (0, "AUTOMATON_TOWER_BATTLE_START"),
+                (2, "AUTOMATON_TOWER_DEVICE_CONFIRM"),
+                (3, "AUTOMATON_TOWER_CHOOSE_TEAM"),
+                (4, "AUTOMATON_TOWER_BATTLE_START"),
+            ])
 
     def test_tower_waits_interrupt_immediately_on_title(self):
         from tasks.automaton_tower.profile_store import StaminaSettings
@@ -242,6 +280,19 @@ class AutomatonTowerCaptureTests(unittest.TestCase):
             self.assertEqual(replay.index, 2)
             self.assertEqual(replay.actions, [
                 (0, "AUTOMATON_TOWER_DEVICE_CONFIRM"), (1, "AUTOMATON_TOWER_CHOOSE_TEAM"),
+            ])
+
+    def test_resume_selected_device_and_advance_from_clear(self):
+        with ControlledClock() as clock:
+            replay = TowerReplay([
+                capture(BATTLE_SELECTED), capture(CLEAR), capture(CLEAR), capture(PREPARE),
+            ], clock)
+            self.assertTrue(replay.task._enter_tower())
+            self.assertTrue(replay.task._enter_floor())
+            self.assertEqual(replay.task._run_battle(), "clear")
+            self.assertEqual(replay.task._next_floor(), "next")
+            self.assertEqual(replay.actions, [
+                (0, "AUTOMATON_TOWER_DEVICE_CONFIRM"), (2, "AUTOMATON_TOWER_NEXT_FLOOR"),
             ])
 
     def test_device_unknown_frames_do_not_confirm_completion(self):

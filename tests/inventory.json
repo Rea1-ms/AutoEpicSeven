@@ -28953,6 +28953,20 @@
       "reason": "月塔两服截图、入场弹窗、独立工具调度与战斗回归；国服新增用例待执行",
       "cases": [
         {
+          "id": "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_relogin_reopens_tower_and_resolves_pending_reward_before_battle",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "login-start-default-20261105",
+            "2026-11-15_14-43-21-857733",
+            "2026-11-15_14-43-24-984899",
+            "2026-11-15_14-43-29-271926"
+          ],
+          "status": "已纳入",
+          "reason": "重登后先处理待确认装置，从游戏恢复的备战页开战，再次断线时停止恢复。"
+        },
+        {
           "id": "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_interrupted_floor_skips_return_navigation",
           "category": "流程回放",
           "requires_device": false,
@@ -29151,6 +29165,19 @@
           ],
           "status": "已纳入",
           "reason": "选择与确认漏点分别限频重试，新动作本帧执行，未知帧不点击。"
+        },
+        {
+          "id": "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_resume_selected_device_and_advance_from_clear",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "2026-11-15_00-21-36-380571",
+            "2026-11-15_00-21-39-738751",
+            "2026-11-15_14-43-29-271926"
+          ],
+          "status": "已纳入",
+          "reason": "从已选卡界面恢复后确认结算，再进入下一层准备页。"
         },
         {
           "id": "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_resume_keeps_existing_selection",
@@ -29553,6 +29580,19 @@
           ],
           "status": "已纳入",
           "reason": "读取左右选中实图，验证边缘冲突、边缘缺失和读数失败保护。"
+        },
+        {
+          "id": "tests.automaton_tower.test_stamina.TowerStaminaTests.test_disconnect_after_leaf_request_logs_in_without_reentering_tower",
+          "category": "状态回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "login-start-default-20261105",
+            "Scrcpy-20261118-214443-322",
+            "Scrcpy-20261118-214446-585"
+          ],
+          "status": "已纳入",
+          "reason": "补充行动力请求未确认时仍重登，月塔停止本轮以免重复购买。"
         },
         {
           "id": "tests.automaton_tower.test_stamina.TowerStaminaTests.test_dropped_purchase_never_retries_or_switches_to_skystone",

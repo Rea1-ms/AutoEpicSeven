@@ -4,6 +4,7 @@ import unittest
 from unittest.mock import Mock, patch
 
 from module.config import server
+from module.session import run_with_session_recovery
 from tasks.automaton_tower.automaton_tower import (
     AUTOMATON_TOWER_BATTLE_START,
     STAMINA_CANCEL,
@@ -19,7 +20,7 @@ from tasks.automaton_tower.stamina import (
 )
 from tests.automaton_tower.test_device_profiles import workspace
 from tests.support.automaton_tower import CLEAR, MANIFEST, PREPARE, TowerReplay, capture
-from tests.support.offline import ControlledClock, fixture_image
+from tests.support.offline import ROOT, ControlledClock, fixture_image
 
 LOW = "Scrcpy-20261118-214443-322"
 LEAF = "Scrcpy-20261118-214446-585"
@@ -124,6 +125,25 @@ class TowerStaminaTests(unittest.TestCase):
             ], clock)
             replay.task.stamina_settings = StaminaSettings(True)
             self.assertEqual(replay.task._run_battle(), "stamina")
+            self.assertEqual(replay.actions, [(0, START), (1, BUY)])
+
+    def test_disconnect_after_leaf_request_logs_in_without_reentering_tower(self):
+        title = "login-start-default-20261105"
+        login_manifest = ROOT / "tests/fixtures/login_update/manifest.json"
+        with ControlledClock() as clock:
+            replay = TowerReplay([capture(LOW), capture(LEAF), capture(title)], clock)
+            replay.images[title] = fixture_image(login_manifest, title)
+            task = replay.task
+            task.config.config_name = "offline"
+            del task.handle_ui_recovery
+            store = ProfileStore(workspace())
+            store.set_stamina("offline", StaminaSettings(True))
+            with (
+                patch("tasks.automaton_tower.automaton_tower.ProfileStore", return_value=store),
+                patch("tasks.login.login.Login") as login,
+            ):
+                self.assertFalse(run_with_session_recovery(task, "AutomatonTower", task.run))
+            login.return_value.handle_app_login.assert_called_once_with()
             self.assertEqual(replay.actions, [(0, START), (1, BUY)])
 
     def test_stamina_stop_cancels_without_scheduling_retry(self):

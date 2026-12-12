@@ -80,6 +80,7 @@
       "source_sha256": "d351feb3ff76d923d9aa44902abce534be581b01155a623bc5e0bf9c8d48edac",
       "privacy_redaction": [],
       "used_by": [
+        "tests.automaton_tower.test_stamina.TowerStaminaTests.test_disconnect_after_leaf_request_logs_in_without_reentering_tower",
         "tests.automaton_tower.test_stamina.TowerStaminaTests.test_prepare_reads_balance_and_cost_separately",
         "tests.automaton_tower.test_stamina.TowerStaminaTests.test_reselects_leaf_then_buys_once_and_restarts_on_verified_balance",
         "tests.automaton_tower.test_stamina.TowerStaminaTests.test_opt_out_and_leaf_reserve_stop_without_spending",
@@ -98,6 +99,7 @@
       "source_sha256": "84cfd3f370283facede54f286d62df7aca93fac168cdb7b8f46100c05f6efc09",
       "privacy_redaction": [],
       "used_by": [
+        "tests.automaton_tower.test_stamina.TowerStaminaTests.test_disconnect_after_leaf_request_logs_in_without_reentering_tower",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_tower_waits_interrupt_immediately_on_title",
         "tests.automaton_tower.test_stamina.TowerStaminaTests.test_reselects_leaf_then_buys_once_and_restarts_on_verified_balance",
         "tests.automaton_tower.test_stamina.TowerStaminaTests.test_opt_out_and_leaf_reserve_stop_without_spending",
@@ -294,6 +296,7 @@
       "source_sha256": "f19ffc1810c26d5933602e4a1b2041ec39016b588f5fe1e698491969563a2bed",
       "privacy_redaction": [],
       "used_by": [
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_resume_selected_device_and_advance_from_clear",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_next_floor_handles_device_overlay_before_background_button",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_real_screenshots_cover_activity_states",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_device_confirmation_requires_bright_green_button",
@@ -311,6 +314,7 @@
       "source_sha256": "a0b668854f3c0359fd2f00419e1cf050c13e941613f380a07c9b2df8271a4fdf",
       "privacy_redaction": [],
       "used_by": [
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_resume_selected_device_and_advance_from_clear",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_next_floor_handles_device_overlay_before_background_button",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_real_screenshots_cover_activity_states",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_resume_from_combat_selects_device_before_starting_floor",
@@ -455,6 +459,7 @@
       "source_sha256": "91569b5273ebffcb622231432d3257f2b9e1b1ee61bd73237c0a7c7f44422337",
       "privacy_redaction": [],
       "used_by": [
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_relogin_reopens_tower_and_resolves_pending_reward_before_battle",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_resume_screenshots_identify_pending_device",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_resume_from_combat_selects_device_before_starting_floor",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_resume_retries_dropped_selection_and_confirmation",
@@ -475,6 +480,7 @@
       "source_sha256": "93313857903ad928c0afe4c371b85cc70976d81b55fa134fb5e6a9cf409ba245",
       "privacy_redaction": [],
       "used_by": [
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_relogin_reopens_tower_and_resolves_pending_reward_before_battle",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_resume_screenshots_identify_pending_device",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_resume_from_combat_selects_device_before_starting_floor",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_resume_retries_dropped_selection_and_confirmation",
@@ -502,6 +508,8 @@
       "source_sha256": "770b23e900b04b3121afd75a23abf4aa721d6a5927e6f656c0512f4e78544c18",
       "privacy_redaction": [],
       "used_by": [
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_relogin_reopens_tower_and_resolves_pending_reward_before_battle",
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_resume_selected_device_and_advance_from_clear",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_next_floor_handles_device_overlay_before_background_button",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_resume_screenshots_identify_pending_device",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_resume_from_combat_selects_device_before_starting_floor",
