@@ -3767,6 +3767,7 @@
         ]
       ],
       "used_by": [
+        "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_dim_entry_with_unconfirmed_phase_never_clicks_or_records",
         "tests.activity.test_activity_navigation.ActivityNavigationRecognitionTests.test_page_markers_are_mutually_exclusive_and_reject_overlays",
         "tests.activity.test_activity_navigation.ActivityNavigationRecognitionTests.test_title_rejects_both_dialog_overlays",
         "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_open_and_close_retries_use_separate_production_intervals",
@@ -3818,6 +3819,7 @@
         ]
       ],
       "used_by": [
+        "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_dim_entry_with_unconfirmed_phase_never_clicks_or_records",
         "tests.activity.test_activity_navigation.ActivityNavigationRecognitionTests.test_page_markers_are_mutually_exclusive_and_reject_overlays",
         "tests.activity.test_epic_path.EpicPathRecognitionTests.test_real_ocr_reads_four_daily_task_rows",
         "tests.activity.test_activity_navigation.ActivityNavigationRecognitionTests.test_title_rejects_both_dialog_overlays",
@@ -3855,7 +3857,8 @@
         "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_real_rewards_reorder_tasks_and_preserve_arena_recheck",
         "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_delayed_popup_and_receipt_never_replay_tab_or_claim",
         "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_missing_reward_on_dimmed_daily_times_out_without_tab_clicks",
-        "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_unselected_daily_tab_requires_a_bright_usable_dialog"
+        "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_unselected_daily_tab_requires_a_bright_usable_dialog",
+        "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_dim_entry_with_unconfirmed_phase_never_clicks_or_records"
       ],
       "event_id": "epic_path_2026_10_29"
     },
@@ -5500,6 +5503,27 @@
       "used_by": [
         "tests.activity.test_epic_path.EpicPathRecognitionTests.test_epic_reward_background_variant_is_a_popup_not_daily_navigation",
         "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_delayed_popup_and_receipt_never_replay_tab_or_claim"
+      ],
+      "event_id": "epic_path_2026_10_29"
+    },
+    "epic-path-reward-only-20261211": {
+      "path": "tests/fixtures/historical/global_cn/october_2026_10_29/epic-path-reward-only-20261211.png",
+      "sha256": "fe40d7f42588025b0331b2086bfc2d3ac5d0b57f2791c93eea0bc77774bfd587",
+      "server": "global_cn",
+      "scene": "epic-path-reward-only",
+      "source": "12月11日国际服中文实机在史诗之路活动页采集",
+      "source_sha256": "79992e94f117d94228ac38732ed937057646538289b03055f7046d725ae7cfc6",
+      "capture_type": "adb_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_reward_only_phase_exits_without_click_or_daily_receipt"
       ],
       "event_id": "epic_path_2026_10_29"
     },

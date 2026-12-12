@@ -79,15 +79,16 @@ def _completed_path(config, event_id: str) -> str:
 
 
 def is_activity_completed(config, event_id: str) -> bool:
-    """Return whether an event-wide completion was confirmed on this server."""
+    """Return whether the event's checks reached a confirmed terminal state."""
     value = config.cross_get(_completed_path(config, event_id), default=None)
     return value is not None and value is not False
 
 
-def mark_activity_completed(config, event_id: str) -> None:
+def mark_activity_completed(config, event_id: str, *, reason: str | None = None) -> None:
     completed_at = datetime.now().replace(microsecond=0)
-    config.cross_set(_completed_path(config, event_id), completed_at)
-    logger.info(f"SpecialActivity: {event_id} completed at {completed_at}")
+    record = {"time": completed_at, "reason": reason} if reason else completed_at
+    config.cross_set(_completed_path(config, event_id), record)
+    logger.info(f"SpecialActivity: {event_id} {reason or 'completed'} at {completed_at}")
 
 
 def is_activity_checked_today(config, event_id: str, *, task="LimitedActivity") -> bool:

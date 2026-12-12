@@ -14,7 +14,7 @@ from tasks.activity.assets.assets_activity_epic_path import (
     EPIC_PATH_TASK_RECEIVED,
 )
 from tasks.activity.navigation import ActivityNavigationMixin
-from tasks.activity.scheduling import mark_activity_checked
+from tasks.activity.scheduling import mark_activity_checked, mark_activity_completed
 from tasks.base.page import page_common_activity
 from tasks.base.ui import UI
 
@@ -23,6 +23,7 @@ class EpicPath(ActivityNavigationMixin, UI):
     """Collect the four daily tasks without opening the season or reward shop."""
 
     CLAIM_FLOW_TIMEOUT_SECONDS = 45
+    COUNTDOWN_AREA = (1060, 64, 1279, 91)
     DAILY_TASKS = frozenset((("arena", 3), ("arena", 5), ("stamina", 100), ("stamina", 200)))
     ROW_AREAS = ((193, 189, 1098, 290), (193, 308, 1098, 410),
                  (193, 427, 1098, 530), (193, 547, 1098, 650))
@@ -73,6 +74,16 @@ class EpicPath(ActivityNavigationMixin, UI):
             rows[identity] = (state, control_area)
         return rows if rows.keys() == self.DAILY_TASKS else None
 
+    def _daily_tasks_closed(self, lang):
+        countdown = Ocr(EPIC_PATH_CHECK, lang=lang, name="EpicPathCountdown").ocr_single_line(
+            self.image_crop(self.COUNTDOWN_AREA, copy=False), direct_ocr=True,
+        )
+        remaining = re.fullmatch(r"剩余(?:(\d{1,2})天)?(\d{1,2})小时(\d{1,2})分(?:钟)?", "".join(countdown.split()))
+        if remaining is None:
+            return False
+        days, hours, minutes = (int(value or 0) for value in remaining.groups())
+        return days < 7 and hours < 24 and minutes < 60
+
     def run_claim(self, skip_first_screenshot=True, *, navigate=True) -> bool:
         """Read and claim daily tasks, returning with the task dialog closed.
 
@@ -96,6 +107,7 @@ class EpicPath(ActivityNavigationMixin, UI):
             lang = "cn"
         ocr = Ocr(EPIC_PATH_TASK_LIST, lang=lang, name="EpicPathDailyTasks")
         timeout = Timer(self.CLAIM_FLOW_TIMEOUT_SECONDS).start()
+        countdown_retry = Timer(2)
         pending_task = None
         reward_seen = False
         result = None
@@ -155,9 +167,23 @@ class EpicPath(ActivityNavigationMixin, UI):
                                 continue
                 if result is not None and self.appear_then_click(EPIC_PATH_TASK_CLOSE, interval=2):
                     continue
-            if (result is None and self.match_template_color(EPIC_PATH_CHECK)
-                    and self.appear_then_click(EPIC_PATH_TASK_ENTRY, interval=2)):
-                continue
+            if (result is None and pending_task is None and self.match_template_color(EPIC_PATH_CHECK)
+                    and self.appear(EPIC_PATH_TASK_ENTRY)):
+                # The grace period keeps the same label visible on a dimmed
+                # button. A dimmed button alone could also be an overlay, so
+                # require this account's complete countdown before retiring
+                # this event's daily checks.
+                if self.match_color(EPIC_PATH_TASK_ENTRY, threshold=30):
+                    if self.interval_is_reached(EPIC_PATH_TASK_ENTRY, interval=2):
+                        self.device.click(EPIC_PATH_TASK_ENTRY)
+                        self.interval_reset(EPIC_PATH_TASK_ENTRY, interval=2)
+                        continue
+                elif countdown_retry.reached():
+                    countdown_retry.reset()
+                    if self._daily_tasks_closed(lang):
+                        mark_activity_completed(self.config, self.activity_id, reason="daily_tasks_closed")
+                        logger.info("LimitedActivity: epic daily tasks closed for the reward-only period")
+                        return True
             if (result is None and pending_task is None
                     and not self.match_template_color(EPIC_PATH_DAILY_TASK_CHECK)
                     and self.match_template_luma(EPIC_PATH_TASK_CLOSE)

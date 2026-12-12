@@ -26577,6 +26577,30 @@
           ],
           "status": "已纳入",
           "reason": "明确模拟每日页签未选中，真实关闭控件保持可用；只重试导航，确认每日页后立即领奖，不读取赛季列表。"
+        },
+        {
+          "id": "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_reward_only_phase_exits_without_click_or_daily_receipt",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "epic-path-reward-only-20261211"
+          ],
+          "status": "已纳入",
+          "reason": "缓冲期实图复现重复入口请求；修复后无点击并保存任务窗口已关闭的终态。"
+        },
+        {
+          "id": "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_dim_entry_with_unconfirmed_phase_never_clicks_or_records",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "20261029-203917-664",
+            "20261029-205440-353",
+            "20261029-213319-743"
+          ],
+          "status": "已纳入",
+          "reason": "模拟七天边界、读数残缺和入口恢复；证据不足时不点击或记录，入口恢复后立即打开任务页。"
         }
       ]
     },
