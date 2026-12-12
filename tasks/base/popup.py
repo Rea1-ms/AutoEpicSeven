@@ -349,6 +349,10 @@ class PopupHandler(ModuleBase):
         # Case 1: Server connection lost
         if self.appear(NETWORK_ERROR_DISCONNECT, interval=interval):
             logger.warning('Network disconnected, clicking retry')
+            # The retry arrow can be much higher than the default close area.
+            # Never reuse an offset left by an unrelated popup or a failed match.
+            if not self.appear(TOUCH_TO_CLOSE):
+                TOUCH_TO_CLOSE.clear_offset()
             self.device.click(TOUCH_TO_CLOSE)
             if not self._owns_login_flow:
                 raise SessionInterrupted('server connection lost')

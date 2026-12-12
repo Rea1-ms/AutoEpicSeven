@@ -25972,6 +25972,17 @@
           "reason": "真实标题图与更新反例；遮暗、隐藏文字、弹窗锚点叠加、重复帧、主页和国服协议状态明确模拟；保留生产计时与点击保护"
         },
         {
+          "id": "tests.core.test_login_update.LoginStartFlowTests.test_recovery_disconnect_owns_close_and_restarts_stalled_client",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "login-disconnect-tower-20261212"
+          ],
+          "status": "已纳入",
+          "reason": "实机断线弹窗同时有通用关闭图标。保留通用弹窗识别与点击保护，三次重试后仍停留才重启。"
+        },
+        {
           "id": "tests.core.test_login_update.LoginStartFlowTests.test_network_popup_retries_without_start_clicks_underneath",
           "category": "流程回放",
           "requires_device": false,

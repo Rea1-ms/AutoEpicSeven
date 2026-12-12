@@ -15,6 +15,7 @@ Epic Seven 登录模块
       终止条件: is_in_main() = True（主界面 + 无遮罩）
       - LOGGED_OUT → 掉登录了直接报错
       - LOGIN_ERROR / 网络错误 10001 → 重启一次，再出现则报错
+      - handle_network_error() → 网络错误弹窗
       - 维护公告(ANNOUNCEMENT_CLOSE) → UNDER_MAINTENANCE → 调度 → 退出
       - GAME_UPGRADE_AVAILABLE → 跳转 Google Play → 更新 → 重启
       - PATCH_APPLY → 等待热更新完成
@@ -23,7 +24,6 @@ Epic Seven 登录模块
       - LOGIN_CONFIRM → 点击进入
       - ui_additional() → 签到/新角色/buff/礼包等弹窗
       - handle_login_popup() → special activity popups
-      - handle_network_error() → 网络错误弹窗
 """
 if __name__ == "__main__":
     if not __package__:
@@ -46,6 +46,10 @@ from module.config.deep import deep_get
 from module.exception import GameNotRunningError, RequestHumanTakeover
 from module.logger import logger
 from module.ocr.ocr import Duration, OcrWhiteLetterOnComplexBackground
+from tasks.base.assets.assets_base_popup import (
+    NETWORK_ERROR_ABNORMAL,
+    NETWORK_ERROR_DISCONNECT,
+)
 from tasks.base.page import BACK
 from tasks.base.ui import UI
 from tasks.login.assets.assets_login import (
@@ -254,6 +258,7 @@ class Login(UI):
         main_confirm = Timer(1.5, count=4).start()  # 主界面稳定确认，防止突然闪现的正常一帧
         network_error_window = Timer(120, count=0).start()
         network_error_count = 0
+        disconnect_retries = 0
 
         # 状态
         start_success = False
@@ -315,8 +320,50 @@ class Login(UI):
             # Both login error screens share one restart allowance.
             network_login_error = self._is_login_network_error_10001()
             login_error = not network_login_error and self.appear(LOGIN_ERROR, interval=5)
+            # Retry arrows also match TOUCH_TO_CLOSE. Keep the whole dialog
+            # exclusive while the retry button cools down, otherwise generic
+            # clicks reset the flood counter and exhaust the device click guard.
+            stalled_disconnect = False
+            disconnected = self.appear(NETWORK_ERROR_DISCONNECT)
+            # Count only consecutive retries on a visible disconnect. A
+            # transient network error can use the same arrow, but is not
+            # evidence that this dialog survived any previous retry.
+            if not disconnected or network_login_error or login_error:
+                disconnect_retries = 0
+            if not (network_login_error or login_error) and (disconnected or self.appear(NETWORK_ERROR_ABNORMAL)):
+                main_confirm.reset()
+                if network_error_window.reached():
+                    network_error_window.reset()
+                    network_error_count = 0
+                    disconnect_retries = 0
+                # Give the third retry its full interval to take effect. A
+                # persistent lost session shares the login-error restart, but
+                # the network flood budget survives that process transition.
+                stalled_disconnect = (disconnected and not error_retried and disconnect_retries >= 3
+                                      and self.interval_is_reached(NETWORK_ERROR_DISCONNECT))
+                if not stalled_disconnect:
+                    if not self.handle_network_error():
+                        continue
+                    if disconnected:
+                        disconnect_retries += 1
+                    network_error_count += 1
+                    logger.warning(f'Network popup count in current window: {network_error_count}')
+
+                    if network_error_count >= 12:
+                        logger.warning('Too many network popups during login, fallback to maintenance delay')
+                        maintenance_minutes = self._ocr_maintenance_minutes()
+                        maintenance_minutes = max(maintenance_minutes, 30)
+                        self._delay_tasks_during_maintenance(maintenance_minutes)
+                        self.device.app_stop()
+                        raise TaskDeferred(
+                            f'Too many network popups, waiting {maintenance_minutes} minutes'
+                        )
+
+                    timeout.reset()
+                    continue
+
             popup_result = None
-            if not (network_login_error or login_error):
+            if not (network_login_error or login_error or stalled_disconnect):
                 popup_result = self._handle_login_domain_popup_flow(skip_first_screenshot=True)
                 network_login_error = popup_result == 'network_error_10001'
 
@@ -329,12 +376,18 @@ class Login(UI):
                 logger.warning(f'{reason}, restarting game')
                 error_retried = True
 
-            if network_login_error or login_error or popup_result == 'restart':
+            if stalled_disconnect:
+                logger.warning('Disconnect persisted after three retries, restarting game')
+                error_retried = True
+            if network_login_error or login_error or stalled_disconnect or popup_result == 'restart':
                 self.device.app_stop()
                 self.device.app_start()
                 start_success = False
                 login_success = False
-                network_error_count = 0
+                if not stalled_disconnect:
+                    network_error_count = 0
+                else:
+                    self.device.click_record_clear()
                 startup_timer.reset()
                 app_timer.reset()
                 timeout.reset()
@@ -450,30 +503,6 @@ class Login(UI):
             # popups
             if self.handle_login_popup():
                 network_error_count = 0
-                timeout.reset()
-                main_confirm.reset()
-                continue
-
-            # 网络错误弹窗
-            # Login itself handles disconnect in-place here. Global handoff is
-            # only used by non-login tasks to re-enter this state machine.
-            if self.handle_network_error():
-                if network_error_window.reached():
-                    network_error_window.reset()
-                    network_error_count = 0
-                network_error_count += 1
-                logger.warning(f'Network popup count in current window: {network_error_count}')
-
-                if network_error_count >= 12:
-                    logger.warning('Too many network popups during login, fallback to maintenance delay')
-                    maintenance_minutes = self._ocr_maintenance_minutes()
-                    maintenance_minutes = max(maintenance_minutes, 30)
-                    self._delay_tasks_during_maintenance(maintenance_minutes)
-                    self.device.app_stop()
-                    raise TaskDeferred(
-                        f'Too many network popups, waiting {maintenance_minutes} minutes'
-                    )
-
                 timeout.reset()
                 main_confirm.reset()
                 continue

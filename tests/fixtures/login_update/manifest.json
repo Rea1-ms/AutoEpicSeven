@@ -1,6 +1,19 @@
 {
   "version": 1,
   "fixtures": {
+    "login-disconnect-tower-20261212": {
+      "path": "tests/fixtures/login_update/global_cn/login-disconnect-tower-20261212.png",
+      "sha256": "e4e4ac729906241f6deab5bca2641e6c97e729fe9d8725165bd2e494f275bfc2",
+      "server": "global_cn",
+      "capture_type": "device_screenshot",
+      "scene": "disconnect_retry_over_black_screen",
+      "source": "2026-12-12 国际服月塔断线后重登实机截图",
+      "source_sha256": "e4e4ac729906241f6deab5bca2641e6c97e729fe9d8725165bd2e494f275bfc2",
+      "privacy_redaction": [],
+      "used_by": [
+        "tests.core.test_login_update.LoginStartFlowTests.test_recovery_disconnect_owns_close_and_restarts_stalled_client"
+      ]
+    },
     "20261029-194637-390": {
       "path": "tests/fixtures/login_update/global_cn/MuMu-20261029-194637-390.png",
       "sha256": "fa461d2649681d6f055047636add8f5d02e3f2e138610aa82c1079ef7d629e4a",

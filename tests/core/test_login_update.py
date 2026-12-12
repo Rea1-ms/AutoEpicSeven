@@ -726,6 +726,29 @@ class LoginStartFlowTests(unittest.TestCase):
         self.assertEqual(replay.actions, [(6, 'LOGIN_CONFIRM')])
         self.assertEqual(replay.frame['page'], 'main')
 
+    def test_recovery_disconnect_owns_close_and_restarts_stalled_client(self):
+        stalled = scene(fixture='login-disconnect-tower-20261212', seconds=2)
+        replay = self.login([stalled] * 10 + [scene(seconds=6)] + [scene(page='main')] * 6)
+        # InteractionReplay normally stubs this out, hiding the competing
+        # touch-to-close action on the same network error screenshot.
+        replay.task.ui_additional = lambda: UI.ui_additional(replay.task)
+        TOUCH_TO_CLOSE.clear_offset()
+        self.addCleanup(TOUCH_TO_CLOSE.clear_offset)
+        replay.task.handle_app_login()
+        for _, _, (left, top, right, bottom) in replay.click_areas:
+            self.assertTrue(620 <= left < right <= 660 and 460 <= top < bottom <= 495)
+        self.assertEqual(replay.clicks('TOUCH_TO_CLOSE'), [1, 4, 7])
+        self.assertEqual(replay.lifecycle, [(10, 'app_stop'), (10, 'app_start')])
+        self.assertEqual(replay.frame['page'], 'main')
+
+        # A new dialog after the previous one disappeared gets its own
+        # retry interval. The flood budget still covers the whole login.
+        retry = dict(stalled, seconds=6)
+        replay = self.login([retry] * 3 + [scene(), retry] + [scene(page='main')] * 6)
+        replay.task.handle_app_login()
+        self.assertEqual(replay.clicks('TOUCH_TO_CLOSE'), [1, 2, 3, 5])
+        self.assertEqual(replay.lifecycle, [])
+
     def test_network_popup_retries_without_start_clicks_underneath(self):
         frame = scene(fixture=START_CAPTURES[0], overlay=(NETWORK_ERROR_DISCONNECT, TOUCH_TO_CLOSE))
         replay = self.login([dict(frame, seconds=6)] + [frame] * 11
@@ -847,14 +870,14 @@ class LoginStartFlowTests(unittest.TestCase):
         self.reward_type.assert_not_called()
 
     def test_network_flood_delays_tasks_and_stops_after_twelve_retries(self):
-        replay = self.login([scene('NETWORK_ERROR_DISCONNECT', seconds=6)] * 12, guards=False)
+        replay = self.login([scene('NETWORK_ERROR_DISCONNECT', seconds=6)] * 13)
         replay.task._ocr_maintenance_minutes = Mock(return_value=10)
         replay.task._delay_tasks_during_maintenance = Mock()
         with self.assertRaisesRegex(TaskEnd, 'waiting 30 minutes'):
             replay.task._handle_app_login()
-        self.assertEqual(replay.clicks('TOUCH_TO_CLOSE'), list(range(1, 13)))
+        self.assertEqual(replay.clicks('TOUCH_TO_CLOSE'), [1, 2, 3, *range(5, 14)])
         self.assertEqual(len(replay.actions), 12)
-        self.assertEqual(replay.lifecycle, [(12, 'app_stop')])
+        self.assertEqual(replay.lifecycle, [(4, 'app_stop'), (4, 'app_start'), (13, 'app_stop')])
         replay.task._delay_tasks_during_maintenance.assert_called_once_with(30)
         self.reward_type.assert_not_called()
 
