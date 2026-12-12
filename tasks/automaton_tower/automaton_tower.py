@@ -42,11 +42,17 @@ from tasks.automaton_tower.assets.assets_automaton_tower import (
     OCR_FLOOR_LIST,
     OCR_FLOOR_PREPARE,
 )
+from tasks.automaton_tower.assets.assets_automaton_tower_entry import (
+    TOWER_CN_ACTIVE_ENTER,
+    TOWER_DIFFICULTY_ENTER,
+    TOWER_STAGE_CONFIRM,
+)
 from tasks.automaton_tower.assets.assets_automaton_tower_settlement import (
     TOWER_CONQUER,
     TOWER_CONQUERED,
     TOWER_CONQUEST_NOTICE,
 )
+from tasks.automaton_tower.difficulty import STAGE_ROWS, TowerDifficultyOcr
 from tasks.automaton_tower.entry import AutomatonTowerEntry, AutomatonTowerFloorOcr
 from tasks.automaton_tower.policy import ProfileError
 from tasks.automaton_tower.profile_store import ProfileStore, StaminaSettings
@@ -92,6 +98,7 @@ class AutomatonTower(AutomatonTowerEntry):
     STAMINA_CANCEL_TIMEOUT_SECONDS = 5
     DEVICE_SELECT_POINT = (270, 320)
     stamina_settings = StaminaSettings()
+    difficulty = "current"
 
     def _unsupported(self) -> bool:
         if server.lang in ("cn", "global_cn"):
@@ -110,7 +117,11 @@ class AutomatonTower(AutomatonTowerEntry):
         return (
             not self._is_entry_overlay()
             and self.appear(AUTOMATON_TOWER_CHECK, interval=0)
-            and self.appear(AUTOMATON_TOWER_LANDING_CHECK, interval=0)
+            and (
+                self._is_cn_active_landing()
+                or self.appear(AUTOMATON_TOWER_LANDING_CHECK, interval=0)
+                or self._is_difficulty_page()
+            )
         )
 
     def _is_floor_page(self) -> bool:
@@ -276,6 +287,8 @@ class AutomatonTower(AutomatonTowerEntry):
         # the next authoritative floor-list observation.
         floor_page_ocr = False
         stamina_logged = False
+        requested_stage = None
+        difficulty_ocr = TowerDifficultyOcr(self._ocr_lang()) if self.difficulty != "current" else None
         while 1:
             if skip_first_screenshot:
                 skip_first_screenshot = False
@@ -295,7 +308,14 @@ class AutomatonTower(AutomatonTowerEntry):
                 return False
 
             if self._is_entry_overlay():
-                self._handle_tower_entry()
+                if difficulty_ocr is not None and self.appear(TOWER_STAGE_CONFIRM):
+                    stage = difficulty_ocr.read_confirmation(self.device.image)
+                    expected = int(self.difficulty) if self.difficulty != "highest" else (requested_stage or 5)
+                    if stage is not None and stage != expected:
+                        raise RequestHumanTakeover(f"月塔确认页是第{stage}档，预期第{expected}档，已保留现场")
+                    if stage is None:
+                        continue
+                self._handle_tower_entry(allow_stage=True)
                 continue
 
             # Re-entering after leaving a clear result restores the unfinished
@@ -323,11 +343,30 @@ class AutomatonTower(AutomatonTowerEntry):
                 if self.appear_then_click(AUTOMATON_TOWER_CHOOSE_TEAM, interval=1):
                     continue
 
-            if tower_page and self.match_template_color(
-                AUTOMATON_TOWER_ENTER, interval=1, threshold=30
-            ):
-                self.device.click(AUTOMATON_TOWER_ENTER)
-                continue
+            if tower_page:
+                entry = TOWER_CN_ACTIVE_ENTER if self._is_cn_active_landing() else AUTOMATON_TOWER_ENTER
+                if self._is_difficulty_page():
+                    # A resumed run uses its locked stage. Only the fresh
+                    # selector can authorize changing a stage or committing it.
+                    if server.lang == "global_cn":
+                        entry = TOWER_DIFFICULTY_ENTER
+                    if difficulty_ocr is not None:
+                        reading = difficulty_ocr.read(self.device.image, self.difficulty)
+                        if reading is None:
+                            continue
+                        selected, target = reading
+                        if not target:
+                            raise RequestHumanTakeover("配置的月塔难度尚未解锁，已保留选档页")
+                        if selected != target:
+                            row = STAGE_ROWS[target - 1]
+                            if self.interval_is_reached(row, interval=2):
+                                self.device.click(row)
+                                self.interval_reset(row, interval=2)
+                            continue
+                        requested_stage = target
+                if self.match_template_color(entry, interval=1, threshold=30):
+                    self.device.click(entry)
+                    continue
 
             if self.ui_additional() or self.handle_popup_confirm(interval=1):
                 continue
@@ -670,6 +709,9 @@ class AutomatonTower(AutomatonTowerEntry):
             self.device.screenshot()
             if timeout.reached():
                 return False
+            if self.appear(TOWER_STAGE_CONFIRM):
+                logger.warning("Automaton Tower: preserve unconfirmed stage while leaving")
+                return False
             if self._is_stamina_dialog():
                 if self.match_template_color(STAMINA_CANCEL, interval=3, threshold=30):
                     self.device.click(STAMINA_CANCEL)
@@ -696,6 +738,7 @@ class AutomatonTower(AutomatonTowerEntry):
 
         try:
             store = ProfileStore()
+            self.difficulty = store.difficulty(self.config.config_name)
             self.stamina_settings = store.stamina(self.config.config_name)
             self.device_policy = store.active(self.config.config_name)
             self.device_debug = (

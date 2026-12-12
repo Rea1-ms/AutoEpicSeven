@@ -21,7 +21,11 @@ from pywebio.session import run_js
 from module.webui.pin import put_checkbox, put_input, put_select
 from module.webui.utils import toast
 from tasks.automaton_tower.policy import MAX_PROFILE_BYTES, ProfileError
-from tasks.automaton_tower.profile_store import ProfileStore, StaminaSettings
+from tasks.automaton_tower.profile_store import (
+    DIFFICULTIES,
+    ProfileStore,
+    StaminaSettings,
+)
 
 SCOPE = "automaton-tower-settings"
 SELECT = "automaton_tower_profile_choice"
@@ -30,6 +34,7 @@ DEBUG = "automaton_tower_debug_capture"
 REFILL = "automaton_tower_stamina_refill"
 RESERVE = "automaton_tower_stamina_reserve"
 RESERVE_SCOPE = "automaton-tower-stamina-reserve"
+DIFFICULTY = "automaton_tower_difficulty"
 LEGACY = "legacy"
 
 
@@ -85,6 +90,14 @@ def render_profile_controls(gui, *, selected=None):
             report_error(exc)
             return
         toast("调试设置已保存。", duration=1, color="success")
+
+    def save_difficulty(value):
+        try:
+            store.set_difficulty(account, value)
+        except (ProfileError, OSError) as exc:
+            report_error(exc)
+            return
+        toast("难度已保存。", duration=1, color="success")
 
     def save_stamina(**changes) -> StaminaSettings | None:
         try:
@@ -183,6 +196,24 @@ def render_profile_controls(gui, *, selected=None):
             put_buttons(["保存副本", "取消"], onclick=[save_copy, close_popup])
 
     with use_scope(SCOPE, clear=True):
+        difficulty = "current"
+        try:
+            difficulty = store.difficulty(account)
+        except (ProfileError, OSError) as exc:
+            put_warning(str(exc))
+        title = "新一期入场难度"
+        labels = ("沿用当前档", "最高已解锁档", *(f"第{stage}档" for stage in range(1, 6)))
+        _put_setting(
+            "select", DIFFICULTY, title,
+            put_select(
+                DIFFICULTY,
+                options=[{"label": label, "value": stage} for label, stage in zip(labels, DIFFICULTIES)],
+                value=difficulty, **{"aria-label": title},
+            ).style("--input--"),
+            "按账号保存，只在选择阶段页面切换难度。固定档未解锁时暂停。",
+        )
+        pin_on_change(DIFFICULTY, save_difficulty, clear=True, serial_mode=True)
+
         with use_scope("group_automaton_tower_profile"):
             put_text("装置方案")
             put_text("按账号保存，下次启动时使用，不改变游戏配队。")

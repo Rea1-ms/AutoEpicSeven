@@ -555,13 +555,20 @@ class TowerProfileUiTests(unittest.TestCase):
             self.assertNotIn("保存行动力设置", all_buttons)
             watcher_calls = outputs["pin_on_change"].call_args_list
             watchers = {name: callback for (name, callback), _ in watcher_calls}
-            self.assertEqual(set(watchers), {panel.DEBUG, panel.REFILL})
+            self.assertEqual(set(watchers), {panel.DEBUG, panel.REFILL, panel.DIFFICULTY})
             outputs["put_input"].assert_not_called()
             for call in watcher_calls:
                 self.assertEqual(call.kwargs, {"clear": True, "serial_mode": True})
 
             active = store.active_id("offline")
             gui.alas_name = "another"
+            self.assertEqual(store.difficulty("offline"), "current")
+            watchers[panel.DIFFICULTY]("2")
+            watchers[panel.DIFFICULTY]("invalid")
+            self.assertEqual(store.difficulty("offline"), "2")
+            self.assertEqual(store.difficulty("another"), "current")
+            store.set_difficulty("another", "highest")
+            self.assertEqual(store.difficulty("another"), "highest")
             watchers[panel.DEBUG](["enabled"])
             self.assertTrue(store.debug_enabled("offline"))
             self.assertFalse(store.debug_enabled("another"))

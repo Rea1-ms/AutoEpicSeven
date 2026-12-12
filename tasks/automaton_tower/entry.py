@@ -21,6 +21,8 @@ from tasks.automaton_tower.assets.assets_automaton_tower import (
     OCR_FLOOR_PREPARE,
 )
 from tasks.automaton_tower.assets.assets_automaton_tower_entry import (
+    TOWER_CN_ACTIVE_LANDING,
+    TOWER_DIFFICULTY_CHECK,
     TOWER_SEASON_INFO,
     TOWER_STAGE_CONFIRM,
 )
@@ -60,23 +62,27 @@ class AutomatonTowerEntry(UI):
     def _is_entry_overlay(self) -> bool:
         if server.lang not in ("cn", "global_cn"):
             return False
-        return self.appear(TOWER_SEASON_INFO, interval=0) or (
-            server.lang == "cn" and self.appear(TOWER_STAGE_CONFIRM, interval=0)
-        )
+        return self.appear(TOWER_SEASON_INFO, interval=0) or self.appear(TOWER_STAGE_CONFIRM, interval=0)
 
-    def _handle_tower_entry(self) -> bool:
+    def _handle_tower_entry(self, *, allow_stage=False) -> bool:
         if server.lang not in ("cn", "global_cn"):
             return False
         if self.appear_then_click(TOWER_SEASON_INFO, interval=2):
             logger.info("Automaton Tower: close season information")
             return True
-        # Only the supplied CN dialog proves this confirmation's identity.
-        # Its body explicitly starts the currently selected stage. Never use
-        # a generic confirmation or click a stage/reset control behind it.
-        if server.lang == "cn" and self.appear_then_click(TOWER_STAGE_CONFIRM, interval=2):
+        # Only the floor entry flow can authorize starting a new stage.
+        if allow_stage and self.appear_then_click(TOWER_STAGE_CONFIRM, interval=2):
             logger.info("Automaton Tower: confirm currently selected stage")
             return True
         return False
+
+    def _is_difficulty_page(self) -> bool:
+        marker = AUTOMATON_TOWER_LANDING_CHECK if server.lang == "cn" else TOWER_DIFFICULTY_CHECK
+        return (self.match_template_color(marker)
+                and self.appear(AUTOMATON_TOWER_CHECK))
+
+    def _is_cn_active_landing(self) -> bool:
+        return server.lang == "cn" and self.appear(TOWER_CN_ACTIVE_LANDING, interval=0)
 
     def _is_device_dialog(self) -> bool:
         # The level label changes between device rounds (for example Lv.1/2
@@ -104,7 +110,7 @@ class AutomatonTowerEntry(UI):
         if self.appear(AUTOMATON_TOWER_CHECK):
             if self.appear(AUTOMATON_TOWER_CHOOSE_TEAM):
                 return "floor list"
-            if self.appear(AUTOMATON_TOWER_LANDING_CHECK) or (
+            if self._is_cn_active_landing() or self._is_difficulty_page() or self.appear(AUTOMATON_TOWER_LANDING_CHECK) or (
                 server.lang == "global_cn" and self.match_template_color(TOWER_CONQUERED)
             ):
                 return "landing"

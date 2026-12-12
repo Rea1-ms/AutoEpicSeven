@@ -29446,6 +29446,49 @@
           ],
           "status": "已纳入",
           "reason": "国服月塔与两服赛季弹窗回归，按用户要求暂未执行"
+        },
+        {
+          "id": "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_global_highest_stage_enters_five_and_rejects_other_confirmation",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "tower-global-stage-select-20261211",
+            "tower-global-stage-five-20261211",
+            "2026-11-15_14-43-24-984899",
+            "2026-11-15_14-43-29-271926"
+          ],
+          "status": "已纳入",
+          "reason": "国际服实图确认最高第5档，确认页档位与固定档冲突时禁止入场。"
+        },
+        {
+          "id": "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_active_landing_resumes_without_selecting_difficulty",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "tower-cn-active-landing-20261212",
+            "20261115-222909-462",
+            "20261115-222903-191"
+          ],
+          "status": "已纳入",
+          "reason": "从国服已开始的塔入口继续当前第 2 档，直接入场和选择队伍。"
+        },
+        {
+          "id": "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_fixed_two_waits_for_selection_and_stops_if_locked",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "20261115-221946-748",
+            "20261115-221950-315",
+            "20261115-221954-929",
+            "tower-cn-stage-two-20261211",
+            "20261115-222011-239",
+            "20261115-222014-084"
+          ],
+          "status": "已纳入",
+          "reason": "国服固定2档，正面确认切档后才入场。4档锁定时暂停，最高模式只选已解锁档。"
         }
       ]
     },

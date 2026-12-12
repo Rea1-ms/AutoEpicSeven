@@ -64,11 +64,34 @@ MANIFEST = ROOT / "tests" / "fixtures" / "automaton_tower" / "manifest.json"
 LAST_FLOOR_CLEAR = "Scrcpy-20261119-002339-641"
 CONQUEST_NOTICE = "Scrcpy-20261119-002347-457"
 CONQUERED_LANDING = "Scrcpy-20261119-002351-615"
+GLOBAL_STAGE_SELECT = "tower-global-stage-select-20261211"
+GLOBAL_STAGE_FIVE = "tower-global-stage-five-20261211"
 
 
 class AutomatonTowerCaptureTests(unittest.TestCase):
     def setUp(self):
         server.set_lang("global_cn")
+
+    def test_global_highest_stage_enters_five_and_rejects_other_confirmation(self):
+        with ControlledClock() as clock:
+            replay = TowerReplay([
+                capture(GLOBAL_STAGE_SELECT), capture(GLOBAL_STAGE_FIVE), capture(FLOOR), capture(PREPARE),
+            ], clock)
+            replay.task.difficulty = "highest"
+            self.assertTrue(replay.task._enter_floor())
+            self.assertEqual(replay.actions, [
+                (0, "TOWER_DIFFICULTY_ENTER"), (1, "TOWER_STAGE_CONFIRM"),
+                (2, "AUTOMATON_TOWER_CHOOSE_TEAM"),
+            ])
+
+        with ControlledClock() as clock:
+            replay = TowerReplay([capture(GLOBAL_STAGE_FIVE)] * 2, clock)
+            replay.task.difficulty = "2"
+            with self.assertRaisesRegex(RequestHumanTakeover, "第5档.*第2档"):
+                replay.task._enter_floor()
+            self.assertFalse(replay.task._handle_tower_entry())
+            self.assertFalse(replay.task._return_to_main())
+            self.assertEqual(replay.actions, [])
 
     def test_run_captures_missing_first_frame_and_reuses_existing_frame(self):
         for preloaded in (False, True):
@@ -737,6 +760,45 @@ for suffix in ('221954-929', '221956-184'):
     case.assertFalse(AUTOMATON_TOWER_ENTER.match_template_color(image, threshold=30))
 """)
 
+    def test_cn_active_landing_resumes_without_selecting_difficulty(self):
+        self.run_cn("""
+with ControlledClock() as clock:
+    replay = TowerReplay([
+        capture('tower-cn-active-landing-20261212'), cn('222909-462'), cn('222903-191'),
+    ], clock)
+    replay.task.difficulty = '2'
+    replay.task._tower_stamina = lambda: None
+    case.assertTrue(replay.task._enter_tower())
+    case.assertEqual(replay.task._tower_exit_state(), 'landing')
+    case.assertFalse(replay.task._is_difficulty_page())
+    case.assertTrue(replay.task._enter_floor())
+    case.assertEqual(replay.actions, [(0, 'TOWER_CN_ACTIVE_ENTER'), (1, 'AUTOMATON_TOWER_CHOOSE_TEAM')])
+""")
+
+    def test_cn_fixed_two_waits_for_selection_and_stops_if_locked(self):
+        self.run_cn("""
+from tasks.automaton_tower.difficulty import TowerDifficultyOcr
+with ControlledClock() as clock:
+    replay = TowerReplay([
+        cn('221946-748'), cn('221946-748', 0.5), cn('221950-315', 0.5),
+        capture('tower-cn-stage-two-20261211'), cn('222011-239'), cn('222014-084'),
+    ], clock)
+    replay.task.difficulty = '2'
+    case.assertTrue(replay.task._enter_floor())
+    case.assertEqual(replay.actions, [
+        (0, 'TOWER_STAGE_2'), (2, 'AUTOMATON_TOWER_ENTER'),
+        (3, 'TOWER_STAGE_CONFIRM'), (4, 'AUTOMATON_TOWER_CHOOSE_TEAM'),
+    ])
+with ControlledClock() as clock:
+    replay = TowerReplay([cn('221954-929')], clock)
+    reader = TowerDifficultyOcr('cn')
+    case.assertEqual(reader.read(replay.image, 'highest'), (4, 3))
+    replay.task.difficulty = '4'
+    with case.assertRaisesRegex(RequestHumanTakeover, '尚未解锁'):
+        replay.task._enter_floor()
+    case.assertEqual(replay.actions, [])
+""")
+
     def test_cn_pending_modal_never_uses_generic_confirm_or_background_controls(self):
         self.run_cn("""
 from tasks.automaton_tower.entry import AutomatonTowerEntry
@@ -752,7 +814,7 @@ for suffix in ('221944-879', '222002-635'):
             with case.assertRaisesRegex(RequestHumanTakeover, 'stage confirmation'):
                 task.leave_tower()
             case.assertEqual(replay.actions, [])
-        case.assertTrue(task._handle_tower_entry())
+        case.assertTrue(task._handle_tower_entry(allow_stage=True))
         replay.screenshot()
         case.assertFalse(task._handle_tower_entry())
         # Bind production methods: TowerReplay stubs unrelated generic popups.
