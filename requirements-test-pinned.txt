@@ -4,7 +4,7 @@ adbutils==2.12.0
     # via
     #   autoepicseven
     #   uiautomator2
-alasio @ git+https://github.com/Rea1-ms/Alasio.git@0a9fa32d66b572f308e8a69a1ee7aa2d058a60db
+alasio @ git+https://github.com/Rea1-ms/Alasio.git@88569aa2fa0a3d54105b166ea7ab5131daabd335
     # via autoepicseven
 annotated-types==0.8.0
     # via pydantic

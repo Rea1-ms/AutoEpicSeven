@@ -28,7 +28,7 @@ wheels = [
 [[package]]
 name = "alasio"
 version = "2.0.7"
-source = { git = "https://github.com/Rea1-ms/Alasio.git?branch=aes#0a9fa32d66b572f308e8a69a1ee7aa2d058a60db" }
+source = { git = "https://github.com/Rea1-ms/Alasio.git?branch=aes#88569aa2fa0a3d54105b166ea7ab5131daabd335" }
 dependencies = [
     { name = "exceptiongroup" },
     { name = "httpx2" },
