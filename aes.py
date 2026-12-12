@@ -9,11 +9,14 @@ from module.logger import logger
 def _artena_idle_enabled(config):
     if not config.cross_get("SpecialActivity.SpecialActivity.RunArtenaForge", default=False):
         return False
+    from module.config.server import map_assets_lang
     from tasks.activity.calendar import active_activities
     from tasks.activity.scheduling import is_activity_completed
 
+    # The first queue pass runs before Device sets the process-wide asset language.
+    lang = map_assets_lang(config.Emulator_PackageName, config.Emulator_GameLanguage)
     return any(event.mode == "artena_idle_forge" and not is_activity_completed(config, event.event_id)
-               for event in active_activities(config, task="SpecialActivity"))
+               for event in active_activities(config, task="SpecialActivity", assets_lang=lang))
 
 
 class AutoEpicSeven(AzurLaneAutoScript):

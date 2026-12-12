@@ -326,14 +326,27 @@ class ArtenaTests(unittest.TestCase):
             values.clear()
             values.update({"SpecialActivity.SpecialActivity.RunArtenaForge": True,
                            "SpecialActivity.SpecialActivity.ArtenaMode": "accelerated"})
+            # A fresh worker defaults to CN before connecting to an overseas device.
             config.Emulator_PackageName = "OVERSEA-Play"
-            self.assertFalse(enabled(config))
-            server.set_lang("global_cn")
-            self.assertTrue(enabled(config))
-            server.set_lang("global_en")
-            self.assertFalse(enabled(config))
-            server.set_lang("cn")
-            config.Emulator_PackageName = "CN-Official"
+            config.Emulator_GameLanguage = "cn"
+            values["SpecialActivity.SpecialActivity.ArtenaMode"] = "smart"
+            config.Emulator_Serial = "offline"
+            config.is_task_enabled = lambda owner: owner == "SpecialActivity"
+            with patch.object(server, "lang", "cn"):
+                runner = object.__new__(AutoEpicSeven)
+                runner.config = config
+                status = runner._idle_status(busy=False)["idle_artena_forge"]
+                self.assertEqual((status["mode"], status["state"]), ("smart", "waiting"))
+                self.assertEqual(runner._forge_ready_at(), datetime.min)
+                self.assertNotIn("device", runner.__dict__)
+                self.assertEqual(server.lang, "cn")
+            with patch.object(server, "lang", "global_cn"):
+                self.assertTrue(enabled(config))
+                config.Emulator_GameLanguage = "en"
+                self.assertFalse(enabled(config))
+                config.Emulator_GameLanguage = "cn"
+                config.Emulator_PackageName = "CN-Official"
+                self.assertTrue(enabled(config))
             clock.now.return_value = datetime.fromisoformat("2027-02-04T11:00:00+08:00")
             self.assertFalse(enabled(config))
 
