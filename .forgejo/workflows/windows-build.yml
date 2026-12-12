@@ -35,7 +35,8 @@ jobs:
           job=$BUILD_DIR
           archive="$(mktemp)"
           trap 'rm -f -- "$archive"' EXIT
-          git archive --format=tar.gz --output="$archive" HEAD
+          # 只排除仓库根目录的离线测试，保留 webapp 下的桌面端测试。
+          git archive --format=tar.gz --output="$archive" HEAD -- . ':(top,exclude)tests'
           scp "$archive" "windows-build:$job/source.tar.gz"
           ssh -T windows-build tar.exe -xzf "$job/source.tar.gz" -C "$job"
 
