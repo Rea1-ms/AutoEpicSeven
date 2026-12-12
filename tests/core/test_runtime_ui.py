@@ -214,6 +214,24 @@ class ActivityCalendarUITests(unittest.TestCase):
         self.assertIn("结束活动", history)
         self.assertIn('datetime="2026-12-04T12:00:00+08:00"', history)
 
+        end = now + timedelta(days=10)
+        target = GamePeriod("forge", "artena_idle_forge", "铁匠铺", "CN", now, end, {"grace_days": 7}, "test")
+        cutoff = now + timedelta(days=3)
+        with patch.object(activity_calendar, "t", side_effect=lambda key: key.rsplit(".", 1)[-1]):
+            before = activity_calendar._timeline([target], now)
+            self.assertIn('class="aes-calendar-bar ongoing before-grace"', before)
+            self.assertIn('class="aes-calendar-bar grace"', before)
+            self.assertIn("GraceForge", before)
+            self.assertIn("Ongoing", before)
+            self.assertIn(f'datetime="{cutoff.isoformat()}"', before)
+            boundary = activity_calendar._timeline([target], cutoff)
+            self.assertIn(" · Grace</span>", boundary)
+            self.assertNotIn("Ongoing", boundary)
+            tail = activity_calendar._timeline([target], cutoff + timedelta(days=1))
+            self.assertNotIn("before-grace", tail)
+            self.assertIn('class="aes-calendar-bar grace" style="left:0.000%;', tail)
+            self.assertNotIn("width:-", tail)
+
     def test_unreadable_calendar_shows_warning(self):
         with (patch.object(activity_calendar, "load_info", side_effect=ValueError("Invalid event data")),
               patch.object(activity_calendar, "put_warning") as warning,

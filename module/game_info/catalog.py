@@ -37,6 +37,12 @@ class GamePeriod:
     source: str
     inferred: bool = False
 
+    @property
+    def grace_start(self) -> datetime | None:
+        """Server-wide cutoff. Individual accounts may stop playing earlier."""
+        days = self.values.get("grace_days")
+        return self.end - timedelta(days=days) if days else None
+
     def contains(self, now: datetime) -> bool:
         return self.start <= aware_time(now) < self.end
 
@@ -117,7 +123,7 @@ def _values(value):
         _identifier(key)
         if type(item) not in (str, int, bool):
             raise ValueError(f"Game-info values must be strings, integers or booleans: {key}")
-        if key in ("max_level", "cycle_days", "refresh_hours") and (type(item) is not int or item <= 0):
+        if key in ("max_level", "cycle_days", "refresh_hours", "grace_days") and (type(item) is not int or item <= 0):
             raise ValueError(f"{key} must be a positive integer")
     if "refresh_hour" in value and (type(value["refresh_hour"]) is not int or not 0 <= value["refresh_hour"] <= 23):
         raise ValueError("refresh_hour must be an integer between 0 and 23")
@@ -210,6 +216,8 @@ def parse_info(text: str) -> GameInfo:
             if window["start"] >= window["end"]:
                 raise ValueError(f"Period must end after it starts: {event_id}/{family}")
             values = {**common, **(cn_values if family == "CN" else {})}
+            if values.get("grace_days", 0) >= (window["end"] - window["start"]) / timedelta(days=1):
+                raise ValueError(f"grace_days must leave time to play: {event_id}/{family}")
             periods.append(GamePeriod(event_id, kind, name, family, window["start"], window["end"],
                                       MappingProxyType(values), source, inferred and family == "CN"))
     # A category describes one version of a feature per server. Ambiguous

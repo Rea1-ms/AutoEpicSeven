@@ -330,6 +330,17 @@ class CatalogTests(unittest.TestCase):
         self.assertIn('国际服暗影情报委托', current)
         self.assertIn('国服暗影情报委托', current)
         self.assertIn('当前期日期尚未确认', current)
+        for family, hour in (("OVERSEA", 2), ("CN", 3)):
+            for kind in ("epic_path", "completion_record"):
+                period = info.current(kind, family, datetime.fromisoformat("2026-12-12T12:00:00+08:00"))
+                self.assertEqual(period.grace_start.isoformat(), f"2026-12-11T{hour:02d}:00:00+08:00")
+                self.assertIn(f"{family}_{period.event_id}_grace, 2026-12-11 {hour:02d}:00", current)
+        self.assertIn("rect[id$=_grace]", current)
+        self.assertIn("stroke-dasharray", current)
+        self.assertNotIn("detective_search_2026_10_29_grace", current)
+        for days in (0, -1, True, 400):
+            with self.assertRaises(ValueError):
+                parse(document(values={"grace_days": days}))
         for kind, family in (('arena_pass', 'CN'), ('shadow_commission', 'CN'),
                              ('shadow_commission', 'OVERSEA')):
             self.assertIsNone(info.current(kind, family, at))

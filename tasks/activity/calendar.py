@@ -47,7 +47,7 @@ class ActivityWindow:
     def from_period(cls, period):
         # The last week is exchange/custom orders only. An earlier
         # account-specific deadline is checked inside the forge.
-        end = period.end - timedelta(days=7) if period.kind == "artena_idle_forge" else period.end
+        end = (period.grace_start or period.end) if period.kind == "artena_idle_forge" else period.end
         return cls(period.event_id, period.name, period.kind, period.server_family, period.start, end,
                    period.values.get("refresh_hours", 0), period.values.get("refresh_hour"))
 

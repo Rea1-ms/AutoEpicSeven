@@ -44,6 +44,10 @@ def _chart(periods) -> list[str]:
         "    dateFormat YYYY-MM-DD HH:mm",
         "    axisFormat %m/%d",
     ]
+    if any(p.grace_start for p in periods):
+        # Quoted attribute values break Mermaid's inline directive parser.
+        lines.insert(1, '%%{init: {"themeCSS": "rect[id$=_grace] {fill:#d7c9f0!important;'
+                        'stroke:#7955b5!important;stroke-dasharray:4 3!important}"}}%%')
     for family, label in (("OVERSEA", "国际服"), ("CN", "国服")):
         family_periods = [p for p in periods if p.server_family == family]
         if not family_periods:
@@ -53,8 +57,12 @@ def _chart(periods) -> list[str]:
             name = re.sub(r"[^\w ()/-]", " ", period.name)
             if period.inferred:
                 name += "（推算）"
+            cutoff = period.grace_start
             lines.append(f"    {name} :{family}_{period.event_id}, "
-                         f"{period.start:%Y-%m-%d %H:%M}, {period.end:%Y-%m-%d %H:%M}")
+                         f"{period.start:%Y-%m-%d %H:%M}, {cutoff or period.end:%Y-%m-%d %H:%M}")
+            if cutoff:
+                lines.append(f"    {name}（收尾期） :{family}_{period.event_id}_grace, "
+                             f"{cutoff:%Y-%m-%d %H:%M}, {period.end:%Y-%m-%d %H:%M}")
     lines.append("```")
     return lines
 
@@ -67,6 +75,10 @@ def _table(periods, at: datetime) -> list[str]:
         name = period.name.replace("|", "&#124;")
         basis = "按类别顺延推算" if period.inferred else "已填写；依据见资料来源"
         status = "已结束" if period.end <= at else "尚未开始" if period.start > at else "进行中"
+        if period.grace_start and at < period.end:
+            if at >= period.grace_start:
+                status = "收尾期"
+            basis = f"{period.grace_start:%Y-%m-%d %H:%M} 起进入收尾期"
         lines.append(f"| {name} | {family} | {period.start:%Y-%m-%d %H:%M} | "
                      f"{period.end:%Y-%m-%d %H:%M} | {status} | {basis} |")
     return lines
