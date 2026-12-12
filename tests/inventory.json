@@ -15973,6 +15973,15 @@
           "original_source": "test/test_main_navigation.py"
         },
         {
+          "id": "tests.core.test_main_navigation.NavigationTests.test_language_check_is_shared_until_full_release_or_language_change",
+          "category": "规则测试",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "语言检查完成后跨任务共用，完整释放资源或重新设定语言后再次检查"
+        },
+        {
           "id": "tests.core.test_main_navigation.NavigationTests.test_server_import_and_graph_routes_in_fresh_processes",
           "original_id": "test.test_main_navigation.NavigationTests.test_server_import_and_graph_routes_in_fresh_processes",
           "category": "资源基础检查",
@@ -15980,7 +15989,7 @@
           "has_automatic_assertion": true,
           "fixtures": [],
           "status": "已纳入",
-          "reason": "历史模拟回放或资产输入；不宣称实机动作链路",
+          "reason": "三种素材语言下，设置语言不加载主页，显式导入界面后导航路径可用",
           "input_kind": "mock_or_rule",
           "original_source": "test/test_main_navigation.py"
         }
