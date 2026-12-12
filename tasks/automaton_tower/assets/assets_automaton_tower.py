@@ -221,13 +221,22 @@ AUTOMATON_TOWER_PREPARE_CHECK = ButtonWrapper(
 )
 AUTOMATON_TOWER_SPEED_1X = ButtonWrapper(
     name='AUTOMATON_TOWER_SPEED_1X',
-    cn=Button(
-        file='./assets/cn/automaton_tower/AUTOMATON_TOWER_SPEED_1X.png',
-        area=(1046, 8, 1088, 54),
-        search=(1015, 0, 1115, 75),
-        color=(56, 54, 61),
-        button=(1035, 8, 1095, 60),
-    ),
+    cn=[
+        Button(
+            file='./assets/cn/automaton_tower/AUTOMATON_TOWER_SPEED_1X.png',
+            area=(1046, 8, 1088, 54),
+            search=(1015, 0, 1115, 75),
+            color=(56, 54, 61),
+            button=(1035, 8, 1095, 60),
+        ),
+        Button(
+            file='./assets/cn/automaton_tower/AUTOMATON_TOWER_SPEED_1X.2.png',
+            area=(1046, 8, 1088, 54),
+            search=(1015, 0, 1115, 75),
+            color=(88, 93, 111),
+            button=(1035, 8, 1095, 60),
+        ),
+    ],
     global_cn=Button(
         file='./assets/global_cn/automaton_tower/AUTOMATON_TOWER_SPEED_1X.png',
         area=(1046, 8, 1088, 54),
@@ -239,13 +248,22 @@ AUTOMATON_TOWER_SPEED_1X = ButtonWrapper(
 )
 AUTOMATON_TOWER_SPEED_2X = ButtonWrapper(
     name='AUTOMATON_TOWER_SPEED_2X',
-    cn=Button(
-        file='./assets/cn/automaton_tower/AUTOMATON_TOWER_SPEED_2X.png',
-        area=(1046, 8, 1088, 54),
-        search=(1015, 0, 1115, 75),
-        color=(77, 76, 85),
-        button=(1035, 8, 1095, 60),
-    ),
+    cn=[
+        Button(
+            file='./assets/cn/automaton_tower/AUTOMATON_TOWER_SPEED_2X.png',
+            area=(1046, 8, 1088, 54),
+            search=(1015, 0, 1115, 75),
+            color=(77, 76, 85),
+            button=(1035, 8, 1095, 60),
+        ),
+        Button(
+            file='./assets/cn/automaton_tower/AUTOMATON_TOWER_SPEED_2X.2.png',
+            area=(1046, 8, 1088, 54),
+            search=(1015, 0, 1115, 75),
+            color=(103, 106, 116),
+            button=(1035, 8, 1095, 60),
+        ),
+    ],
     global_cn=Button(
         file='./assets/global_cn/automaton_tower/AUTOMATON_TOWER_SPEED_2X.png',
         area=(1046, 8, 1088, 54),

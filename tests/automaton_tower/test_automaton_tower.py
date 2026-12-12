@@ -798,15 +798,19 @@ with ControlledClock() as clock:
         (7, 'AUTOMATON_TOWER_DEVICE_CONFIRM'), (9, 'AUTOMATON_TOWER_NEXT_FLOOR'),
     ])
 for suffix, speed, auto in (
-    ('222020-688', AUTOMATON_TOWER_SPEED_2X, None),
+    # Both two-speed captures show the blue skill controls below the
+    # portraits; the opening frame has no enemy selector yet.
+    ('222020-688', AUTOMATON_TOWER_SPEED_2X, True),
     ('222023-418', AUTOMATON_TOWER_SPEED_1X, True),
     ('222029-545', AUTOMATON_TOWER_SPEED_1X, False),
     ('222031-986', AUTOMATON_TOWER_SPEED_2X, False),
-    ('222033-491', AUTOMATON_TOWER_SPEED_2X, False),
+    ('222033-491', AUTOMATON_TOWER_SPEED_2X, True),
 ):
     with ControlledClock() as clock:
         replay = TowerReplay([cn(suffix)], clock)
         case.assertTrue(speed.match_template_color(replay.image, threshold=30))
+        other = AUTOMATON_TOWER_SPEED_1X if speed is AUTOMATON_TOWER_SPEED_2X else AUTOMATON_TOWER_SPEED_2X
+        case.assertFalse(other.match_template_color(replay.image, threshold=30), suffix)
         case.assertIs(detect_auto_combat_state(replay.task.appear), auto)
 """)
 
