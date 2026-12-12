@@ -2,6 +2,9 @@
 [CmdletBinding()]
 param(
     [string]$BuildRoot,
+    [string]$CacheRoot,
+    [switch]$NoCache,
+    [switch]$UseCommittedSource,
     [string]$PortablePythonPath = $env:AES_PORTABLE_PYTHON,
     [ValidatePattern('^[0-9a-fA-F]{40}$')]
     [string]$ExpectedCommit
@@ -12,15 +15,47 @@ $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
 if (-not $IsWindows) { throw 'Run this build on Windows x64.' }
 
+# GUI and SSH sessions may not yet have the WinGet links directory on PATH.
+$links = @(
+    (Join-Path $env:LOCALAPPDATA 'Microsoft/WinGet/Links')
+    (Join-Path $env:ProgramFiles 'WinGet/Links')
+) | Where-Object { Test-Path -LiteralPath $_ -PathType Container }
+if ($links) { $env:Path = (@($links) + $env:Path) -join [IO.Path]::PathSeparator }
+foreach ($tool in 'git', 'node', 'uv', 'tar.exe') {
+    if (-not (Get-Command $tool -CommandType Application -ErrorAction SilentlyContinue)) {
+        throw "Required tool $tool was not found on PATH for this PowerShell process."
+    }
+}
+$pnpm = Get-Command pnpm -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+if (-not $pnpm) { throw 'pnpm not found on PATH or in the WinGet links directories.' }
+$pnpmVersion = (& $pnpm.Source --version).Trim()
+if ($pnpmVersion -notmatch '^(\d+)\.') { throw "Unexpected pnpm version: $pnpmVersion" }
+$pnpmMajor = [int]$Matches[1]
+if ($pnpmMajor -lt 10) { throw "pnpm 10 or newer is required; found $pnpmVersion." }
+Write-Host "Using pnpm $pnpmVersion ($($pnpm.Source))"
+
 $game = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../..')).Path
+. "$PSScriptRoot/build_cache.ps1"
+. "$PSScriptRoot/build_brand.ps1"
+# Local builds share inputs. An explicitly supplied BuildRoot (including CI)
+# stays isolated unless the caller explicitly provides a shared cache.
+if (-not $CacheRoot -and -not $BuildRoot) { $CacheRoot = Join-Path $game 'build/cache' }
+if ($NoCache) { $CacheRoot = $null }
+if ($CacheRoot) { $CacheRoot = [IO.Path]::GetFullPath($CacheRoot) }
 $gameCommit = (git -C $game rev-parse HEAD).Trim()
 if ($ExpectedCommit -and $ExpectedCommit -ne $gameCommit) {
     throw "Checked out game commit $gameCommit, expected $ExpectedCommit."
 }
-if (git -C $game status --porcelain --untracked-files=no) {
+if ($UseCommittedSource -and $ExpectedCommit) {
+    throw 'UseCommittedSource is for local builds. CI requires a clean checkout.'
+}
+if (-not $UseCommittedSource -and (git --no-optional-locks -C $game status --porcelain --untracked-files=no)) {
     throw 'The release is built from a committed game checkout. Tracked files have local changes.'
 }
-$lock = Get-Content -Raw -LiteralPath (Join-Path $game 'uv.lock')
+if ($UseCommittedSource) {
+    Write-Host "Using the committed game snapshot $gameCommit; local game edits are excluded."
+}
+$lock = git -C $game show "${gameCommit}:uv.lock" | Out-String
 $pins = [regex]::Matches($lock, '(?m)^source = \{ git = "(https://github\.com/Rea1-ms/Alasio\.git)\?branch=aes#([a-f0-9]{40})" \}\r?$')
 if ($pins.Count -ne 1) { throw 'Expected one Alasio aes Git revision in uv.lock.' }
 $frameworkUrl = $pins[0].Groups[1].Value
@@ -39,7 +74,7 @@ foreach ($path in @($framework, $assembly, $artifacts)) {
 New-Item -ItemType Directory -Path $BuildRoot -Force | Out-Null
 
 if (-not $PortablePythonPath) {
-    $PortablePythonPath = & "$PSScriptRoot/get_portable_python.ps1" -Destination (Join-Path $BuildRoot 'runtime')
+    $PortablePythonPath = & "$PSScriptRoot/get_portable_python.ps1" -Destination (Join-Path $BuildRoot 'runtime') -CacheRoot $CacheRoot
 }
 $portablePython = Join-Path $PortablePythonPath 'python.exe'
 if (-not (Test-Path -LiteralPath $portablePython -PathType Leaf)) {
@@ -47,6 +82,7 @@ if (-not (Test-Path -LiteralPath $portablePython -PathType Leaf)) {
 }
 
 Write-Host "Building game $gameCommit with Alasio $frameworkCommit"
+Write-Host 'The frontend and desktop are built from the framework revision in the game lockfile.'
 git clone --no-checkout --single-branch --branch aes $frameworkUrl $framework
 git -C $framework checkout --detach $frameworkCommit
 
@@ -58,25 +94,71 @@ New-Item -ItemType Directory -Path $buildSource | Out-Null
 $sourceTar = Join-Path $BuildRoot 'alasio-source.tar'
 git -C $framework archive --format=tar "--output=$sourceTar" $frameworkCommit
 tar.exe -xf $sourceTar -C $buildSource
+$env:VITE_DESKTOP_NAME = 'AES'
+$env:VITE_DESKTOP_APP_ID = 'org.autoepicseven.desktop'
+if (-not (Test-Path -LiteralPath "$buildSource/webapp/shared/branding.ts" -PathType Leaf)) {
+    Write-Warning 'The locked framework predates configurable desktop names. Its shell still shows Alasio.'
+}
 
-# This pnpm version reads the framework's package.json allowlist for native
-# install scripts, including Electron. Both projects have their own lockfile.
+# Both projects have their own lockfile. pnpm 11+ moved native build
+# approvals out of package.json. Adapt only the archived build inputs.
+if ($CacheRoot) {
+    $recipeFiles = @($PSCommandPath, "$PSScriptRoot/build_cache.ps1", "$PSScriptRoot/build_brand.ps1",
+        "$game/webapp/buildResources/icon.png", "$game/webapp/buildResources/icon.ico")
+    $recipe = (Get-FileHash -LiteralPath $recipeFiles).Hash -join ':'
+    $key = Get-AesFrameworkCacheKey $frameworkCommit (node -p "process.version+'-'+process.platform+'-'+process.arch") $pnpmVersion $recipe
+}
 foreach ($part in @('frontend', 'webapp')) {
     Push-Location (Join-Path $buildSource $part)
     try {
-        npm.cmd exec --yes --package=pnpm@10.32.1 -- pnpm install --frozen-lockfile
-        npm.cmd exec --yes --package=pnpm@10.32.1 -- pnpm run build
+        $cacheDir = $null
+        $output = if ($part -eq 'frontend') { 'build' } else { 'release/win-unpacked' }
+        if ($CacheRoot) {
+            $cacheDir = Join-Path $CacheRoot "$part/$key"
+            $cached = Find-AesArchive $cacheDir
+            if ($cached) {
+                Write-Host "Reusing verified $part build: $cached"
+                tar.exe -xf $cached
+                continue
+            }
+        }
+        Set-AesBuildBrand $part $game
+        if ($pnpmMajor -ge 11 -and -not (Test-Path -LiteralPath 'pnpm-workspace.yaml')) {
+            $pkg = Get-Content -Raw -LiteralPath 'package.json' | ConvertFrom-Json -AsHashtable
+            if ($pkg['pnpm'] -and $pkg['pnpm']['onlyBuiltDependencies']) {
+                $policy = @('packages:', '  - "."', 'allowBuilds:')
+                foreach ($dep in $pkg['pnpm']['onlyBuiltDependencies']) {
+                    $policy += '  ' + (ConvertTo-Json -InputObject $dep -Compress) + ': true'
+                }
+                Set-Content -LiteralPath 'pnpm-workspace.yaml' -Value $policy -Encoding utf8NoBOM
+            }
+        }
+        & $pnpm.Source install --frozen-lockfile
+        & $pnpm.Source run build
         if ($part -eq 'webapp') {
-            npm.cmd exec --yes --package=pnpm@10.32.1 -- pnpm exec electron-builder --win --x64 --dir --publish never
+            & $pnpm.Source exec electron-builder --win --x64 --dir --publish never `
+                --config.productName=AES --config.executableName=AES --config.appId=org.autoepicseven.desktop
+        }
+        if ($cacheDir) {
+            $required = if ($part -eq 'frontend') { 'index.html', '_app' } else { 'AES.exe', 'resources/app.asar' }
+            foreach ($item in $required) {
+                if (-not (Test-Path -LiteralPath (Join-Path $output $item))) { throw "Incomplete ${part} build: $item" }
+            }
+            $pending = New-AesPendingArchive $cacheDir
+            tar.exe -cf $pending $output
+            $saved = Publish-AesArchive $pending
+            Write-Host "Cached $part build: $saved"
         }
     }
     finally { Pop-Location }
 }
 
 $name = 'AutoEpicSeven-' + $gameCommit.Substring(0, 8)
+$sourceOptions = @{}
+if ($UseCommittedSource) { $sourceOptions.SourceCommit = $gameCommit }
 & "$PSScriptRoot/build_release.ps1" -WebAppPath (Join-Path $buildSource 'webapp/release/win-unpacked') `
     -FrontendPath (Join-Path $buildSource 'frontend/build') -PortablePythonPath $PortablePythonPath `
-    -OutputRoot $assembly -ReleaseName $name
+    -OutputRoot $assembly -ReleaseName $name @sourceOptions
 $manifestFile = Join-Path $assembly "$name/release-manifest.json"
 $manifest = Get-Content -Raw -LiteralPath $manifestFile | ConvertFrom-Json
 if ($manifest.project_commit -ne $gameCommit -or $manifest.alasio_commit -ne $frameworkCommit) {
