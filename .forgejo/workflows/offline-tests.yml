@@ -1,0 +1,117 @@
+name: 游戏离线回归
+
+'on':
+  push:
+    branches: [master, dev, global-cn-update]
+    paths: &test_paths
+      - '.forgejo/workflows/offline-tests.yml'
+      - 'aes.py'
+      - 'assets/**'
+      - 'config/**'
+      - 'data/**'
+      - 'deploy/**'
+      - 'dev_tools/assets/**'
+      - 'dev_tools/capture/**'
+      - 'dev_tools/testing/**'
+      - 'module/**'
+      - 'tasks/**'
+      - 'tests/**'
+      - 'requirements-test-pinned.txt'
+      - '!**/*.md'
+  pull_request:
+    paths: *test_paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# 构建机复用专用检出目录，上一轮结束后才能切换提交。
+concurrency:
+  group: autoepicseven-offline
+  cancel-in-progress: false
+
+jobs:
+  offline:
+    # 只有本仓库的代码可以在连接打包机的执行器上运行。
+    if: >-
+      !forgejo.event.deleted &&
+      (forgejo.event_name != 'pull_request' || forgejo.event.pull_request.head.repo.full_name == forgejo.repository)
+    runs-on: windows-build
+    timeout-minutes: 120
+    env:
+      TEST_ROOT: C:/Build/AutoEpicSevenOffline
+    steps:
+      - name: 检出本次测试的提交
+        uses: https://data.forgejo.org/actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: 增量同步代码和回放样本
+        id: sync
+        shell: sh
+        run: |
+          set -eu
+          commit=$(git rev-parse 'HEAD^{commit}')
+          if [ "$commit" != "$FORGEJO_SHA" ]; then
+            echo "检出提交与触发提交不一致：$commit / $FORGEJO_SHA" >&2
+            exit 1
+          fi
+          run=$(node -p 'require("node:crypto").randomUUID()')
+          ssh -T windows-build git init -q "$TEST_ROOT"
+
+          # 只传本次快照中构建机缺少的对象。保留真实提交和索引，供报告与源码检查使用。
+          git rev-list --objects --no-object-names -1 "$commit" > "$RUNNER_TEMP/objects"
+          ssh -T windows-build git -C "$TEST_ROOT" cat-file --batch-check \
+            < "$RUNNER_TEMP/objects" > "$RUNNER_TEMP/known"
+          awk '$2 ~ /^missing/ {print $1}' "$RUNNER_TEMP/known" > "$RUNNER_TEMP/missing"
+          if [ -s "$RUNNER_TEMP/missing" ]; then
+            git pack-objects --stdout --window=0 < "$RUNNER_TEMP/missing" |
+              ssh -T windows-build git -C "$TEST_ROOT" index-pack --stdin
+          fi
+          # 传输不含父提交，按浅检出登记边界。
+          ssh -T windows-build pwsh.exe -NoProfile -NonInteractive -Command Add-Content -LiteralPath "$TEST_ROOT/.git/shallow" -Encoding ascii -Value "$commit"
+          ssh -T windows-build git -C "$TEST_ROOT" checkout -q --detach "$commit"
+          printf 'run=%s\n' "$run" >> "$FORGEJO_OUTPUT"
+
+      - name: 检查标注、失败处理和完整离线测试集
+        shell: sh
+        env:
+          TEST_RUN: ${{ steps.sync.outputs.run }}
+        run: |
+          set -eu
+          ssh -T windows-build pwsh.exe -NoProfile -NonInteractive -File "$TEST_ROOT/dev_tools/testing/run_forgejo.ps1" -Commit "$FORGEJO_SHA" -RunId "$TEST_RUN"
+
+      - name: 取回本次报告和失败附件
+        if: always() && steps.sync.outputs.run != ''
+        shell: sh
+        env:
+          TEST_RUN: ${{ steps.sync.outputs.run }}
+        run: |
+          set -eu
+          scp -r "windows-build:$TEST_ROOT/screenshots/$TEST_RUN" offline-results
+          node <<'JS'
+          const fs = require('node:fs')
+          const path = 'offline-results/all/result.json'
+          const summary = process.env.FORGEJO_STEP_SUMMARY || process.env.GITHUB_STEP_SUMMARY
+          let message = '未生成完整报告，请查看准备步骤、超时记录和测试日志。'
+          if (fs.existsSync(path)) {
+            const report = JSON.parse(fs.readFileSync(path, 'utf8'))
+            if (report.git_commit !== process.env.FORGEJO_SHA || report.suite !== 'all') throw Error('报告提交或测试集不匹配')
+            const {passed, failed, error, skipped} = report.counts
+            if (!(passed > 0 && failed === 0 && error === 0 && skipped === 0)) process.exitCode = 1
+            message = `通过 ${passed}，失败 ${failed}，错误 ${error}，跳过 ${skipped}。耗时 ${report.duration_seconds} 秒，样本 ${report.fixture_count} 份。`
+          } else {
+            process.exitCode = 1
+          }
+          console.log(message)
+          if (summary) fs.appendFileSync(summary, message + '\n')
+          JS
+
+      - name: 上传离线报告
+        if: always() && steps.sync.outputs.run != ''
+        uses: https://data.forgejo.org/actions/upload-artifact@v3
+        with:
+          name: offline-results
+          path: offline-results/
+          if-no-files-found: error
+          retention-days: 14
