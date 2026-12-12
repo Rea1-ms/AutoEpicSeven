@@ -5,7 +5,7 @@ import subprocess
 import sys
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import numpy as np
 
@@ -14,7 +14,9 @@ from module.config import server
 server.set_lang('cn')
 
 from module.base.button import ClickButton
+from module.base.resource import Resource, release_resources
 from module.exception import GamePageUnknownError
+from module.ocr.models import OCR_MODEL
 from tasks.base.account_level import AccountLevel, parse_account_level
 from tasks.base.assets.assets_base_main_page import OCR_ACCOUNT_LEVEL
 from tasks.base.assets.assets_base_page import MAIN_GOTO_COMMON_ACTIVITY, MAIN_GOTO_SECRET_SHOP
@@ -107,8 +109,6 @@ class NavigationTests(unittest.TestCase):
         Page.clear_connection()
 
     def test_language_check_is_shared_until_full_release_or_language_change(self):
-        from module.base.resource import release_resources
-
         server.set_lang('cn')
         first = Route([frame(0)])
         second = Route([frame(0)])
@@ -129,6 +129,77 @@ class NavigationTests(unittest.TestCase):
             self.assertTrue(second.acquire_lang_checked())
             repeat.assert_called_once_with(page_main)
             self.assertEqual(server.lang, 'global_cn')
+
+    def test_language_check_survives_only_partial_release_failures(self):
+        ui = Route([frame(0)])
+        for name in ('ocr', 'asset'):
+            for lang in (None, 'cn', 'global_en'):
+                with self.subTest(target=name, lang=lang):
+                    server.set_lang('cn')
+                    self.assertTrue(ui.handle_lang_check(page_main))
+                    asset = Mock()
+                    target = OCR_MODEL if name == 'ocr' else asset
+                    failure = RuntimeError('release failed')
+                    with (patch.object(Resource, 'instances', {'asset': asset}),
+                          patch.object(target, 'resource_release', side_effect=failure),
+                          self.assertRaises(RuntimeError) as raised):
+                        if lang is None:
+                            release_resources()
+                        else:
+                            server.set_lang(lang)
+                    self.assertIs(raised.exception, failure)
+                    self.assertEqual(server.lang, lang or 'cn')
+                    self.assertTrue(ui.handle_lang_check(page_main))
+                    self.assertFalse(ui.handle_lang_check(page_main))
+
+        # A task handoff keeps the same session even when an asset fails.
+        server.set_lang('cn')
+        self.assertTrue(ui.handle_lang_check(page_main))
+        asset = Mock()
+        asset.resource_release.side_effect = RuntimeError('asset failed')
+        with patch.object(Resource, 'instances', {'asset': asset}), self.assertRaisesRegex(RuntimeError, 'asset failed'):
+            release_resources(next_task='Arena')
+        self.assertFalse(ui.handle_lang_check(page_main))
+
+    def test_language_check_interrupted_or_invalid_result_is_retried(self):
+        ui = Route([frame(0)])
+        for hook, failure in (('ui_goto', GamePageUnknownError()), ('ui_goto', AttributeError()),
+                              ('check_lang_from_map_plane', RuntimeError())):
+            with self.subTest(hook=hook, error=type(failure)):
+                server.set_lang('global_cn')
+                with (patch.object(ui, 'ui_goto') as goto, patch.object(ui, 'check_lang_from_map_plane') as check,
+                      self.assertRaises(type(failure)) as raised):
+                    (goto if hook == 'ui_goto' else check).side_effect = failure
+                    ui.acquire_lang_checked()
+                self.assertIs(raised.exception, failure)
+                self.assertTrue(ui.handle_lang_check(page_main))
+        for result in (None, 'cn'):
+            with self.subTest(result=result):
+                server.set_lang('global_en')
+                with patch.object(ui, 'check_lang_from_map_plane', return_value=result):
+                    ui.handle_lang_check(page_main)
+                self.assertTrue(ui.handle_lang_check(page_main))
+
+    def test_language_check_cannot_confirm_a_new_session_during_navigation(self):
+        ui = Route([frame(0)])
+        ui.ui_current = page_main
+        for lang in (None, 'cn', 'global_en'):
+            with self.subTest(lang=lang):
+                server.set_lang('cn')
+
+                def reset(page, lang=lang):
+                    if lang is None:
+                        release_resources()
+                    else:
+                        server.set_lang(lang)
+
+                with (patch.object(ui, 'ui_goto', side_effect=reset) as goto,
+                      patch.object(ui, 'ui_get_current_page') as scan, patch.object(ui, 'ui_leave_special')):
+                    ui.ui_ensure(page_main)
+                    goto.assert_called_once_with(page_main)
+                    self.assertEqual(scan.call_count, 2)
+                self.assertTrue(ui.handle_lang_check(page_main))
+                self.assertFalse(ui.handle_lang_check(page_main))
 
     def test_both_servers_both_layouts_go_through_actual_ui_goto(self):
         for lang in ('cn', 'global_cn'):

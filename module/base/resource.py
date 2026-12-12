@@ -1,7 +1,8 @@
 import re
+from collections.abc import Callable
 
-from module.base import language_check
 from module.base.decorator import cached_property
+from module.base.language_check import LanguageCheck
 
 
 def get_assets_from_file(file):
@@ -32,6 +33,12 @@ class PreservedAssets:
 
 
 _preserved_assets = PreservedAssets()
+_language_check = LanguageCheck()
+
+
+def check_language_if_needed(lang: str, check: Callable[[], str | None]) -> bool:
+    """Run the check against the resource session that started navigation."""
+    return _language_check.run_if_needed(lang, check)
 
 
 class Resource:
@@ -64,9 +71,13 @@ class Resource:
 
 
 def release_resources(next_task=''):
-    # Release all OCR models
-    # det models take 400MB
+    global _language_check
     if not next_task:
+        # Consecutive tasks share the current check. End that session before
+        # any cleanup can fail, including when set_lang reselects the same lang.
+        _language_check = LanguageCheck()
+
+        # Release all OCR models. Detection models take 400MB.
         from module.ocr.models import OCR_MODEL
         OCR_MODEL.resource_release()
 
@@ -81,9 +92,6 @@ def release_resources(next_task=''):
         # if Resource.is_loaded(obj):
         #     logger.info(f'Release {obj}')
         obj.resource_release()
-
-    if not next_task:
-        language_check.completed = False
 
     # Useless in most cases, but just call it
     # gc.collect()

@@ -15982,6 +15982,33 @@
           "reason": "语言检查完成后跨任务共用，完整释放资源或重新设定语言后再次检查"
         },
         {
+          "id": "tests.core.test_main_navigation.NavigationTests.test_language_check_survives_only_partial_release_failures",
+          "category": "规则测试",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "完整释放和重设语言过程中出错仍需重新检查，仅局部释放保留确认结果"
+        },
+        {
+          "id": "tests.core.test_main_navigation.NavigationTests.test_language_check_interrupted_or_invalid_result_is_retried",
+          "category": "规则测试",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "导航或检查中断、未返回当前语言时仍需检查"
+        },
+        {
+          "id": "tests.core.test_main_navigation.NavigationTests.test_language_check_cannot_confirm_a_new_session_during_navigation",
+          "category": "规则测试",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "导航时完整释放或重新设置语言，旧检查不得确认新一轮状态"
+        },
+        {
           "id": "tests.core.test_main_navigation.NavigationTests.test_server_import_and_graph_routes_in_fresh_processes",
           "original_id": "test.test_main_navigation.NavigationTests.test_server_import_and_graph_routes_in_fresh_processes",
           "category": "资源基础检查",
