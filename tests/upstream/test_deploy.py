@@ -11,6 +11,7 @@ from unittest.mock import Mock, PropertyMock, call, patch
 
 import requests
 
+from deploy import publish_goc
 from deploy.git_over_cdn.client import GitOverCdnClient
 from deploy.Windows.config import ExecutionError
 from deploy.Windows.git import GitConfigParser, GitManager
@@ -28,6 +29,47 @@ class PortableUpdateTests(unittest.TestCase):
         package.run = Mock(return_value=b'')
         package.install_dependencies = Mock()
         return package
+
+    def test_source_and_portable_use_separate_pack_paths(self):
+        manager = object.__new__(GitManager)
+        manager.__dict__.update(root_filepath='C:/example', git='git')
+        with patch.object(GitManager, 'is_portable', new_callable=PropertyMock) as portable:
+            portable.return_value = False
+            source = manager.goc_client.url
+            portable.return_value = True
+            self.assertEqual(manager.goc_client.url, source + '/portable')
+            self.assertEqual(manager.goc_client.url + '/',
+                             f'https://{publish_goc.BUCKET}.oss-cn-hangzhou.aliyuncs.com/{publish_goc.PREFIX}')
+
+    def test_manifest_follows_verified_packs_only(self):
+        target = '2' * 40
+        previous = '1' * 40
+        paths = [Path('packs') / target / f'{previous}.zip']
+        latest = Path('packs/latest.json')
+        store = Mock()
+        store.latest.side_effect = [previous, target]
+        with patch.object(Path, 'read_bytes', return_value=json.dumps({'commit': target}).encode()), \
+                patch.object(publish_goc, 'public_head', return_value=target):
+            publish_goc.publish(Path('.'), store, previous, paths, latest)
+        self.assertEqual(store.method_calls, [
+            call.put(f'{target}/{previous}.zip', paths[0]), call.latest(),
+            call.put('latest.json', latest), call.latest(),
+        ])
+
+    def test_failed_or_stale_packs_cannot_switch_manifest(self):
+        target = '2' * 40
+        previous = '1' * 40
+        path = Path('packs') / target / f'{previous}.zip'
+        latest = Path('packs/latest.json')
+        for error, head, published in [(RuntimeError(), target, previous), (None, '3' * 40, previous),
+                                       (None, target, '4' * 40)]:
+            store = Mock()
+            store.put.side_effect = error
+            store.latest.return_value = published
+            with patch.object(Path, 'read_bytes', return_value=json.dumps({'commit': target}).encode()), \
+                    patch.object(publish_goc, 'public_head', return_value=head), self.assertRaises(RuntimeError):
+                publish_goc.publish(Path('.'), store, previous, [path], latest)
+            store.put.assert_called_once_with(f'{target}/{previous}.zip', path)
 
     def test_disabled_does_not_fetch(self):
         package = self.package()

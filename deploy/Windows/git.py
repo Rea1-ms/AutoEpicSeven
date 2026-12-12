@@ -160,8 +160,9 @@ class GitManager(DeployConfig):
 
     @property
     def goc_client(self):
+        url = 'https://autoepicseven-base.oss-cn-hangzhou.aliyuncs.com/pack/Rea1ms_AutoEpicSeven_master'
         client = GitOverCdnClient(
-            url='https://autoepicseven-base.oss-cn-hangzhou.aliyuncs.com/pack/Rea1ms_AutoEpicSeven_master',
+            url=f'{url}/portable' if self.is_portable else url,
             folder=self.root_filepath,
             source='origin',
             branch='master',

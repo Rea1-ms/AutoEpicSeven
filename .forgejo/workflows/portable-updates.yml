@@ -1,0 +1,112 @@
+name: 便携包增量更新
+
+'on':
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 试包仅保存附件，发布会切换阿里云版本清单
+        type: choice
+        options: [preview, publish]
+        default: preview
+        required: true
+
+concurrency:
+  group: autoepicseven-portable-oss
+  cancel-in-progress: false
+
+jobs:
+  packs:
+    if: ${{ forgejo.event_name == 'workflow_dispatch' || vars.AES_GOC_ENABLED == 'true' }}
+    runs-on: windows-build
+    timeout-minutes: 45
+    steps:
+      - name: 核对发布分支和运行方式
+        id: plan
+        shell: sh
+        env:
+          EVENT: ${{ forgejo.event_name }}
+          MODE: ${{ inputs.mode }}
+          REF: ${{ forgejo.ref }}
+          ENABLED: ${{ vars.AES_GOC_ENABLED }}
+        run: |
+          set -eu
+          if [ "$EVENT" = schedule ]; then MODE=publish; fi
+          case "$MODE" in
+            preview) ;;
+            publish)
+              if [ "$REF" != refs/heads/global-cn-update ] || [ "$ENABLED" != true ]; then
+                echo '请在自建默认分支启用增量发布后重试。' >&2
+                exit 1
+              fi ;;
+            *) exit 1 ;;
+          esac
+          # 定时检查没有变化时，省去检出、建目录和安装依赖。
+          if [ "$EVENT" = schedule ]; then
+            current=$(ssh -nT windows-build git ls-remote --exit-code https://github.com/Rea1-ms/AutoEpicSeven.git refs/heads/master)
+            target=${current%%[[:space:]]*}
+            published=$(node -e '
+              const url = "https://autoepicseven-base.oss-cn-hangzhou.aliyuncs.com/pack/Rea1ms_AutoEpicSeven_master/portable/latest.json";
+              fetch(url, {signal: AbortSignal.timeout(15000)}).then(async response => {
+                if (response.ok) console.log((await response.json()).commit);
+              }).catch(() => {});
+            ')
+            if [ -n "$target" ] && [ "$target" = "$published" ]; then
+              echo "公开主分支已发布 $target"
+              exit 0
+            fi
+          fi
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
+
+      - name: 只检出打包工具
+        if: steps.plan.outputs.mode != ''
+        uses: https://data.forgejo.org/actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /deploy/package_windows.py
+            /deploy/publish_goc.py
+
+      - name: 准备独立构建目录
+        if: steps.plan.outputs.mode != ''
+        id: prepare
+        shell: sh
+        run: |
+          set -eu
+          job="C:/Build/AutoEpicSevenGoc/$(node -p 'require("node:crypto").randomUUID()')"
+          ssh -nT windows-build pwsh.exe -NoProfile -NonInteractive -Command New-Item -ItemType Directory -Path "$job" -ErrorAction Stop
+          scp deploy/package_windows.py deploy/publish_goc.py "windows-build:$job/"
+          echo "job=$job" >> "$GITHUB_OUTPUT"
+
+      - name: 用公开主分支的历史提交试包
+        if: steps.plan.outputs.mode == 'preview'
+        shell: sh
+        env:
+          JOB: ${{ steps.prepare.outputs.job }}
+        run: |
+          set -eu
+          ssh -nT windows-build uv run --no-project --python 3.10.19 python -B "$JOB/publish_goc.py" --cache C:/Build/AutoEpicSevenGoc/master.git --output "$JOB/packs"
+          scp -r "windows-build:$JOB/packs" ./packs
+
+      - name: 保存试包结果
+        if: steps.plan.outputs.mode == 'preview'
+        uses: https://data.forgejo.org/actions/upload-artifact@v3
+        with:
+          name: portable-update-preview
+          path: packs/
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: 生成并校验所有增量包，最后切换版本清单
+        if: steps.plan.outputs.mode == 'publish'
+        shell: sh
+        env:
+          JOB: ${{ steps.prepare.outputs.job }}
+          OSS_ID: ${{ secrets.AES_GOC_OSS_ACCESS_KEY_ID }}
+          OSS_SECRET: ${{ secrets.AES_GOC_OSS_ACCESS_KEY_SECRET }}
+        run: |
+          set -eu
+          test -n "$OSS_ID" && test -n "$OSS_SECRET" || { echo '缺少增量发布专用密钥' >&2; exit 1; }
+          printf '%s\n%s\n' "$OSS_ID" "$OSS_SECRET" | ssh -T windows-build uv run --no-project --python 3.10.19 --with alibabacloud-oss-v2==1.4.2 python -B "$JOB/publish_goc.py" --cache C:/Build/AutoEpicSevenGoc/master.git --output "$JOB/packs" --publish

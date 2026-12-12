@@ -5414,6 +5414,33 @@
           "reason": "上游通用更新；合成数据与模拟设备，不访问实际账号或网络"
         },
         {
+          "id": "tests.upstream.test_deploy.PortableUpdateTests.test_source_and_portable_use_separate_pack_paths",
+          "category": "规则测试",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "便携包独立发布目录、校验顺序与过期任务保护"
+        },
+        {
+          "id": "tests.upstream.test_deploy.PortableUpdateTests.test_manifest_follows_verified_packs_only",
+          "category": "规则测试",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "便携包独立发布目录、校验顺序与过期任务保护"
+        },
+        {
+          "id": "tests.upstream.test_deploy.PortableUpdateTests.test_failed_or_stale_packs_cannot_switch_manifest",
+          "category": "规则测试",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "便携包独立发布目录、校验顺序与过期任务保护"
+        },
+        {
           "id": "tests.upstream.test_deploy.PortableUpdateTests.test_disabled_does_not_fetch",
           "category": "规则测试",
           "requires_device": false,
