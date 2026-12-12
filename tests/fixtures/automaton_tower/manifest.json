@@ -97,6 +97,52 @@
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_leaf_refill_verifies_balance_before_resuming"
       ]
     },
+    "tower-cn-floor25-clear-20261212": {
+      "path": "tests/fixtures/automaton_tower/cn/tower-cn-floor25-clear-20261212.png",
+      "sha256": "e751c5e53749181c99db9b5c25ca5e3fa3afcbf9296dd54caa16e28fc504db31",
+      "server": "cn",
+      "capture_type": "emulator_screenshot",
+      "scene": "floor25_clear",
+      "source": "2026-12-12 国服第 2 档实测",
+      "source_sha256": "264c8077fe813604f23763ae7f18d0aca8c9504750ce0d7272b3ad795b08df71",
+      "privacy_redaction": [],
+      "used_by": [
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_final_floor_settlement_confirms_conquest"
+      ]
+    },
+    "tower-cn-conquest-notice-20261212": {
+      "path": "tests/fixtures/automaton_tower/cn/tower-cn-conquest-notice-20261212.png",
+      "sha256": "30291335e7a21f3fef1026ff5eedb177f4918c68ce7007d1f44c97264c858d4b",
+      "server": "cn",
+      "capture_type": "emulator_screenshot",
+      "scene": "conquest_notice",
+      "source": "2026-12-12 国服第 2 档实测",
+      "source_sha256": "5f4abfed36f757873044d74f161b122e9c16a952a031ea9bef99c3b93a765d2e",
+      "privacy_redaction": [],
+      "used_by": [
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_final_floor_settlement_confirms_conquest"
+      ]
+    },
+    "tower-cn-conquered-20261212": {
+      "path": "tests/fixtures/automaton_tower/cn/tower-cn-conquered-20261212.png",
+      "sha256": "422cb0baa44d4a9219306590861d47b2e9a0b544f63d23553fcb3cffd063017c",
+      "server": "cn",
+      "capture_type": "emulator_screenshot",
+      "scene": "conquered",
+      "source": "2026-12-12 国服第 2 档实测",
+      "source_sha256": "14dc642eb58c1b78b0b53fa27f8b6a290c2bb8b5c1846f380393d6bb28139a89",
+      "privacy_redaction": [
+        [
+          445,
+          0,
+          1280,
+          64
+        ]
+      ],
+      "used_by": [
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_final_floor_settlement_confirms_conquest"
+      ]
+    },
     "tower-cn-floor-11-20261212": {
       "path": "tests/fixtures/automaton_tower/cn/tower-cn-floor-11-20261212.png",
       "sha256": "8e6fb147f544a22ab3c789719760f519c2788073ec3a9987fc708bf220dfb9cf",

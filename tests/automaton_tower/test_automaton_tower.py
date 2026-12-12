@@ -845,6 +845,21 @@ with ControlledClock() as clock:
     case.assertEqual(replay.actions, [])
 """)
 
+    def test_cn_final_floor_settlement_confirms_conquest(self):
+        self.run_cn("""
+with ControlledClock() as clock:
+    replay = TowerReplay([
+        capture('tower-cn-floor25-clear-20261212'), capture('tower-cn-floor25-clear-20261212', 0.1),
+        capture('tower-cn-conquest-notice-20261212', 0.1), capture('tower-cn-floor25-clear-20261212', 2.1),
+        capture('tower-cn-conquered-20261212', 0.1),
+    ], clock)
+    case.assertEqual(replay.task._run_battle(), 'clear')
+    case.assertEqual(replay.task._next_floor(), 'finished')
+    case.assertEqual(replay.actions, [(1, 'TOWER_CONQUER'), (2, 'TOWER_CONQUEST_NOTICE')])
+    case.assertEqual(replay.task._settlement_state(), 'complete')
+    case.assertEqual(replay.task._tower_exit_state(), 'landing')
+""")
+
     def test_cn_active_landing_resumes_without_selecting_difficulty(self):
         self.run_cn("""
 with ControlledClock() as clock:

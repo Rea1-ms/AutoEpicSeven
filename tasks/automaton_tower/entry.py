@@ -111,7 +111,7 @@ class AutomatonTowerEntry(UI):
             if self.appear(AUTOMATON_TOWER_CHOOSE_TEAM):
                 return "floor list"
             if self._is_cn_active_landing() or self._is_difficulty_page() or self.appear(AUTOMATON_TOWER_LANDING_CHECK) or (
-                server.lang == "global_cn" and self.match_template_color(TOWER_CONQUERED)
+                server.lang in ("cn", "global_cn") and self.match_template_color(TOWER_CONQUERED)
             ):
                 return "landing"
         return None

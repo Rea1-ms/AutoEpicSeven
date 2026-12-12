@@ -29514,6 +29514,19 @@
           "reason": "第 24 层从零体力兑换一片生命之叶，余额到账后才开战。起始余额取实机日志，末尾复用旧胜利图。"
         },
         {
+          "id": "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_final_floor_settlement_confirms_conquest",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "tower-cn-floor25-clear-20261212",
+            "tower-cn-conquest-notice-20261212",
+            "tower-cn-conquered-20261212"
+          ],
+          "status": "已纳入",
+          "reason": "国服末层实机回放，确认征服、关闭提示并验证已领取奖励的入口。"
+        },
+        {
           "id": "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_active_landing_resumes_without_selecting_difficulty",
           "category": "流程回放",
           "requires_device": false,

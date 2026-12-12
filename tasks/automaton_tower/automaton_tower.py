@@ -593,7 +593,7 @@ class AutomatonTower(AutomatonTowerEntry):
                 timeout.reset()
 
     def _settlement_state(self) -> str | None:
-        if server.lang != "global_cn":
+        if self._unsupported():
             return None
         if self.match_template_color(TOWER_CONQUEST_NOTICE, threshold=30):
             return "notice"
