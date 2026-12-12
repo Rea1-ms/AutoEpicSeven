@@ -1,28 +1,46 @@
-# Windows（视窗系统）便携版构建
+# Windows（视窗系统）安装版与便携版构建
 
 发行包包含游戏工程、完整的 64 位 CPython 3.10（便携运行时）以及 Alasio（自动化框架）的网页界面和桌面程序。
 
 ## 从 Forgejo（代码托管平台）构建
 
-将包含工作流的游戏提交推送到 Forgejo 仓库的 `porting-to-alasio`（迁移分支）会自动构建。手动构建时，在仓库的 Actions（工作流）页打开「Windows 便携版构建」，选择迁移分支并运行。
+将包含工作流的游戏提交推送到 Forgejo 仓库的 `porting-to-alasio`（迁移分支）会自动构建。手动构建时，在仓库的 Actions（工作流）页打开「Windows 安装版与便携版构建」，选择迁移分支并运行。
 
-构建成功后，在本次运行的工件区域下载 `AutoEpicSeven-Windows-x64`（64 位便携版）。从中取出并完整解压 `AutoEpicSeven-Windows-x64.zip`（发行压缩包），进入 `AutoEpicSeven-<游戏提交号>` 目录，双击 `toolkit\WebApp\Alasio.exe`（桌面启动程序）。构建到上传工件为止，正式发布版本另行创建。
+构建成功后，在本次运行的工件区域下载 `AutoEpicSeven-Windows-x64`（64 位便携版）。从中取出并完整解压 `AutoEpicSeven-Windows-x64.zip`（发行压缩包），进入 `AutoEpicSeven-<游戏提交号>` 目录，双击 `toolkit\WebApp\AES.exe`（桌面启动程序）。构建到上传工件为止，正式发布版本另行创建。
 
 工作流中的 `windows-build`（构建节点）通过同名 SSH（远程连接）别名，从 Linux（执行器系统）调用 Windows 构建机。每次运行在 `C:\Build\AutoEpicSeven\<运行标识>` 使用独立目录，并核对检出的游戏提交号与触发构建的提交号一致。上传成功后，这次构建的源码副本、依赖和展开目录仍保留在构建机上，确认工件可用后可手动清理。
 
-## 在本机打同一个包
+安装版在单独的 `AutoEpicSeven-Windows-x64-Installer` 工件中。首次安装只运行其中的 `AutoEpicSeven-版本号-x64-setup.exe`。安装时可以选择范围和目录；完成页可直接打开程序。以后从开始菜单打开 AutoEpicSeven 即可启动，单独检查更新使用开始菜单中的 AutoEpicSeven Update。卸载会保留当前账户的配置、数据库和日志。
 
-使用 64 位 Windows，在构建账户下准备 PowerShell 7.3 或以上（命令行）、Git（版本管理工具）、Node.js 24.15 或以上的 24.x 版本（前端运行环境）、npm（前端包管理器）、uv（依赖管理工具）和系统自带的 tar.exe（归档工具）。从已提交且受版本控制的文件没有改动的游戏仓库根目录运行：
+## 在本机打包
+
+使用 64 位 Windows，在构建账户下准备 PowerShell 7.3 或以上（命令行）、Git（版本管理工具）、Node.js 24.15 或以上的 24.x 版本（前端运行环境）、pnpm 10 或以上（前端包管理器）、uv（依赖管理工具）和系统自带的 tar.exe（归档工具）。从已提交且受版本控制的文件没有改动的游戏仓库根目录运行：
 
 ```powershell
 pwsh -File .\deploy\Windows\package_forgejo.ps1
 ```
 
+在 PyCharm（开发工具）里选「AES · 重打安装包（复用已组装工程）」，会选择最近包含 `AES.exe` 的组装工程，在 `build\local-setup-<时间>\artifacts` 生成安装包。旧工程需先完整构建。终端对应命令是 `pwsh -File .\.idea\aes-build.ps1 -Task installer`。手动指定工程时，使用 `package_installer.ps1 -ReleasePath <工程目录> -OutputRoot <新输出目录>`，保留同级的 `<工程目录名>-source.zip`。
+
+需要重新组装时，选「AES · 构建桌面便携版」或「AES · 构建安装版与便携版」。这两个入口使用当前游戏提交和其中的依赖锁，工作区有改动也能构建；未提交的游戏代码不会进入包内。终端可以使用 `package_forgejo.ps1 -UseCommittedSource`，再加 `-WithInstaller` 同时产出安装版。构建机仍要求干净的检出。
+
+安装版随包提供完整 64 位 Python 3.10 和已安装的锁定依赖。首次启动由随包 uv 离线同步和校验，不从网络取依赖；已有同一运行时载荷时直接复用。账号数据库、部署密码、日志和截图在当前用户应用数据目录的 `AutoEpicSeven\game\user` 下，与安装程序分开。安装版由外层启动器处理更新；便携版仍从原桌面入口启动。
+
+安装版和便携版的桌面界面使用 `%APPDATA%\AutoEpicSeven Desktop` 保存浏览器状态和缓存。旧的 `%APPDATA%\alasio` 也可能由原版框架使用，新版不迁移或删除该目录。账号配置、部署密码和运行日志继续从原位置读取。覆盖更新便携版时，现有指向 `Alasio.exe` 的快捷方式仍可用；新解压目录使用 `AES.exe`。
+
+**发布安装版更新**：先提高 `deploy/Windows/installer/package.json` 的版本号，再构建。将安装程序和同名 `.blockmap`（差分索引）放入同一个发布目录，最后上传 `aes-installed.yml`（版本清单）。保留旧版本的索引；下载服务需支持分段请求，旧安装包不可用或差分校验失败时会回退到完整下载。默认目录是 GitHub 仓库 Rea1-ms/AutoEpicSeven 的固定发布标签 `aes-windows`；其他下载服务在构建时通过 `AES_UPDATE_URL` 指定无凭据的 HTTPS 目录。工作流只上传工件，不发布，不会让客户端自动看到新版本。
+
+本地运行配置会查找 WinGet（系统包管理器）链接以及当前用户和系统的命令路径，并在日志中列出实际使用的工具。网页和桌面端分别按自己的锁文件安装。使用 pnpm 11 或以上时，旧框架声明的依赖构建许可只在本次打包副本内转换为新版格式。
+
 默认输出为 `build\forgejo\<运行标识>\artifacts\AutoEpicSeven-Windows-x64.zip`。完成后日志会显示文件路径和 SHA-256（压缩包校验值）。每次运行都会使用新目录。
+
+本地默认将便携运行时压缩包、网页和桌面端产物缓存在 `build\cache`。再次点击「构建桌面便携版」或运行同一条命令即可复用。只改游戏代码时，脚本仍检出锁定的框架提交，但跳过网页和桌面端的依赖安装与编译。框架提交、Node 或 pnpm 版本、构建脚本及相关前端环境变量变化时重新构建。每次读取缓存都会校验文件摘要；未写完或损坏的文件保留在原处，不参与组装。
+
+每次都在新目录解压运行时、安装游戏依赖并重新生成完整发行包。手动指定的 `-PortablePythonPath`（便携运行时目录）仍优先使用。传 `-NoCache` 可以跳过本次共享缓存的读写；传 `-CacheRoot D:\BuildCache\AES` 可以指定缓存目录。显式设置 `-BuildRoot`（输出目录）时默认不共享缓存，现有远程工作流保持隔离。缓存可在构建结束后手动清理。
 
 脚本从 `python-build-standalone`（独立运行时发行项目）下载固定版本的 64 位 CPython 3.10.20，校验归档的 SHA-256 后解压。已有完整的 64 位便携 CPython 3.10 时，可以把 `AES_PORTABLE_PYTHON`（运行时目录环境变量）设为包含 `python.exe` 的目录；远程构建时设在 Windows 构建账户上。
 
-游戏使用本次提交，框架使用该提交的 `uv.lock`（依赖锁文件）中记录的版本。脚本自动获取框架源码，以同一提交构建网页、桌面端和后端。需要打入新的框架功能时，先将框架提交推送到 `aes`（框架迁移分支），再用依赖管理工具更新游戏锁文件，随游戏提交一起构建。最终采用的两个提交号都能在包内的 `release-manifest.json`（发行清单）中查到。
+完整构建使用游戏提交的 `uv.lock`（依赖锁文件）自动构建网页和桌面端，并装入同一版本的框架后端。只有重打安装包的入口会直接复用旧网页。需要打入新的框架功能时，先将框架提交推送到 `aes`（框架迁移分支），再用依赖管理工具更新游戏锁文件，随游戏提交一起构建。最终采用的两个提交号都能在包内的 `release-manifest.json`（发行清单）中查到。构建时会装入游戏图标，支持品牌配置的框架版本将桌面名称显示为 AES。
 
 以下分步命令用于分别构建网页、桌面端或复用已经生成的文件。
 
@@ -100,7 +118,7 @@ pwsh -File .\deploy\Windows\update_release.ps1 `
 更新完成后只从桌面端入口启动：
 
 ```powershell
-.\toolkit\WebApp\Alasio.exe
+.\toolkit\WebApp\AES.exe
 ```
 
 不要直接运行 `toolkit/python.exe gui.py`。后者只启动后端，不会建立桌面端认证和窗口生命周期；

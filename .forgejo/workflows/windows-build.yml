@@ -1,4 +1,4 @@
-name: Windows 便携版构建
+name: Windows 安装版与便携版构建
 on:
   push:
     branches: [porting-to-alasio]
@@ -43,14 +43,23 @@ jobs:
           ssh -T windows-build tar.exe -xzf "$job/game.tar.gz" -C "$job/game/.git"
           ssh -T windows-build git -C "$job/game" sparse-checkout set --cone --sparse-index --stdin < "$snapshot/include"
           ssh -T windows-build git -C "$job/game" checkout --quiet --detach "$EXPECTED_COMMIT"
-          ssh -T windows-build pwsh.exe -NoProfile -NonInteractive -File "$job/game/deploy/Windows/package_forgejo.ps1" -BuildRoot "$job" -ExpectedCommit "$EXPECTED_COMMIT"
+          ssh -T windows-build pwsh.exe -NoProfile -NonInteractive -File "$job/game/deploy/Windows/package_forgejo.ps1" -WithInstaller -BuildRoot "$job" -ExpectedCommit "$EXPECTED_COMMIT"
 
           mkdir -p forgejo-artifacts
           scp "windows-build:$job/artifacts/AutoEpicSeven-Windows-x64.zip" forgejo-artifacts/
+          mkdir -p forgejo-installer
+          scp "windows-build:$job/artifacts/*-setup.exe" "windows-build:$job/artifacts/*-setup.exe.blockmap" "windows-build:$job/artifacts/aes-installed.yml" forgejo-installer/
 
       - name: 上传完整便携版
         uses: https://data.forgejo.org/forgejo/upload-artifact@v3
         with:
           name: AutoEpicSeven-Windows-x64
           path: forgejo-artifacts/AutoEpicSeven-Windows-x64.zip
+          if-no-files-found: error
+
+      - name: 上传安装版与差分更新文件
+        uses: https://data.forgejo.org/forgejo/upload-artifact@v3
+        with:
+          name: AutoEpicSeven-Windows-x64-Installer
+          path: forgejo-installer/
           if-no-files-found: error

@@ -4,6 +4,7 @@ param(
     [string]$BuildRoot,
     [string]$CacheRoot,
     [switch]$NoCache,
+    [switch]$WithInstaller,
     [switch]$UseCommittedSource,
     [string]$PortablePythonPath = $env:AES_PORTABLE_PYTHON,
     [ValidatePattern('^[0-9a-fA-F]{40}$')]
@@ -171,3 +172,12 @@ tar.exe --format zip -cf "$archive.partial" -C $assembly $name
 Move-Item -LiteralPath "$archive.partial" -Destination $archive
 Write-Host "Windows x64 package: $archive"
 Write-Host "SHA256: $((Get-FileHash -Algorithm SHA256 -LiteralPath $archive).Hash)"
+if ($WithInstaller) {
+    $setup = Join-Path $BuildRoot 'installer'
+    & "$PSScriptRoot/package_installer.ps1" -ReleasePath (Join-Path $assembly $name) -OutputRoot $setup
+    $files = @(Get-ChildItem "$setup/artifacts/AutoEpicSeven-*-x64-setup.exe")
+    if ($files.Count -ne 1) { throw 'Expected one verified installer' }
+    foreach ($file in @($files[0].FullName, ($files[0].FullName + '.blockmap'), "$setup/artifacts/aes-installed.yml")) {
+        Copy-Item -LiteralPath $file -Destination $artifacts
+    }
+}
