@@ -59,6 +59,78 @@ class TowerProfileTests(unittest.TestCase):
         )
         self.assertEqual(choose_device(same_rank, offers).candidate.slot, 0)
 
+    def test_playstyle_ranking_applies_after_priorities_and_respects_deny_list(self):
+        cards = self.offers("暴击率强化装置", "单一攻击2级强化装置", "（精灵师）行动强化装置")
+        for playstyle, slot in (("暴击爆发", 0), ("单体追击", 1), ("反击续航", 2)):
+            with self.subTest(playstyle=playstyle):
+                profile = parse_profile(profile_text(
+                    打法=playstyle, 名单外处理="按打法评分",
+                    队伍={"英雄": [{"姓名": "辅助", "职业": "精灵师"}]},
+                ))
+                choice = choose_device(profile, cards)
+                self.assertEqual(choice.candidate.slot, slot)
+                self.assertIn(playstyle, choice.reason)
+        with self.assertRaises(DecisionUnavailable):
+            choose_device(replace(profile, team=type(profile.team)()), cards)
+        disallowed = replace(profile, denied=frozenset((cards[2].device.id,)))
+        self.assertEqual(choose_device(disallowed, cards).candidate.slot, 0)
+        preferred = parse_profile(profile_text(
+            打法="单体追击", 名单外处理="按打法评分", 装置优先顺序=["暴击率强化装置"],
+        ))
+        self.assertEqual(choose_device(preferred, cards).candidate.slot, 0)
+        # A survival team with four ice members benefits from penetration
+        # on each attack. The earth card has no beneficiary in this lineup.
+        ice = parse_profile(profile_text(
+            打法="反击续航", 名单外处理="按打法评分",
+            队伍={"英雄": [{"姓名": str(i), "属性": "寒气"} for i in range(4)]},
+        ))
+        ice_cards = self.offers("（寒气）烧伤装置", "（自然）伤害量提升装置", "（寒气）穿透强化装置")
+        self.assertEqual(choose_device(ice, ice_cards).candidate.slot, 2)
+        self.assertEqual(choose_device(ice, self.offers(
+            "激爆1级装置", "属性相克强化装置", "烧伤装置",
+        )).candidate.slot, 2)
+
+        # Floor 23 offered two support devices and one for an absent warrior.
+        heroes = [{"姓名": str(i), "职业": job} for i, job in enumerate(("盗贼", "骑士", "精灵师", "盗贼"))]
+        fast = parse_profile(profile_text(打法="暴击爆发", 名单外处理="按打法评分", 队伍={"英雄": heroes}))
+        supports = self.offers(
+            "（战士）攻击强化装置", "（精灵师）弱化效果延长装置", "（精灵师）我军人员行动强化装置",
+        )
+        self.assertEqual(choose_device(fast, supports).candidate.slot, 2)
+        with self.assertRaisesRegex(ProfileError, "需要声明打法"):
+            parse_profile(profile_text(名单外处理="按打法评分"))
+
+    def test_mandatory_offer_has_neutral_pick_only_after_excluding_every_beneficiary(self):
+        offers = self.offers(
+            "（自然）暴击叠加提升装置", "（火焰）伤害量提升装置", "（光明/黑暗）暴击叠加提升装置"
+        )
+        info = {
+            "打法": "反击续航",
+            "名单外处理": "按打法评分",
+            "禁选装置": [offers[0].device.name],
+        }
+        heroes = [{"姓名": str(index), "属性": "寒气"} for index in range(4)]
+        with self.assertRaises(DecisionUnavailable):
+            choose_device(parse_profile(profile_text(**info, 队伍={"英雄": heroes[:3]})), offers)
+        choice = choose_device(parse_profile(profile_text(**info, 队伍={"英雄": heroes})), offers)
+        self.assertEqual(choice.candidate.slot, 1)
+        self.assertIn("均不适用", choice.reason)
+
+    def test_positioned_members_can_have_known_traits_without_proving_absent_names(self):
+        heroes = [
+            {"姓名": "已知英雄", "位置": "上方", "属性": "光明"},
+            {"位置": "前排", "属性": "寒气"},
+            {"位置": "后排", "属性": "光明"},
+            {"位置": "下方", "属性": "黑暗"},
+        ]
+        team = parse_profile(profile_text(队伍={"英雄": heroes})).team
+        self.assertTrue(team.applicable(self.catalog.require("（寒气）穿透强化装置")))
+        self.assertFalse(team.applicable(self.catalog.require("（自然）伤害量提升装置")))
+        self.assertIsNone(team.applicable(self.catalog.require("赛姬强化装置")))
+        self.assertIsNone(team.condition("队伍包含英雄", "赛姬"))
+        with self.assertRaisesRegex(ProfileError, "需要填写位置"):
+            parse_profile(profile_text(队伍={"英雄": [{"属性": "寒气"}]}))
+
     def test_conditions_use_declared_main_and_do_not_infer_other_members(self):
         offers = self.offers(
             "（战士）攻击强化装置", "（盗贼）基本技能连射装置", "暴击率强化装置"

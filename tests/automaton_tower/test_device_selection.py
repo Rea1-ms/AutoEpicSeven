@@ -17,7 +17,11 @@ from module.exception import RequestHumanTakeover
 from tasks.automaton_tower.device_debug import DeviceDebug
 from tasks.automaton_tower.device_record import DeviceRecord
 from tasks.automaton_tower.device_selection import DeviceReader
-from tasks.automaton_tower.policy import DecisionUnavailable, parse_profile
+from tasks.automaton_tower.policy import (
+    DecisionUnavailable,
+    choose_device,
+    parse_profile,
+)
 from tests.automaton_tower.test_device_profiles import profile_text, workspace
 from tests.support.automaton_tower import (
     FLOOR,
@@ -57,6 +61,9 @@ class TowerDeviceRecognitionTests(unittest.TestCase):
             LEVEL_TWO: ("critical_chance", "back_critical_damage", "single_attack"),
             ELEMENTS: ("light_dark_critical", "earth_critical", "fire_critical"),
             CLASSES: ("thief_basic_repeat", "warrior_attack", "soul_weaver_action"),
+            "tower-global-floor-seventeen-20261211": (
+                "aether_hit_evasion", "light_dark_damage", "earth_damage",
+            ),
             THIEF_SELECTED: (
                 "thief_basic_repeat",
                 "warrior_attack",
@@ -88,6 +95,64 @@ class TowerDeviceRecognitionTests(unittest.TestCase):
                 ("效果命中强化装置", None, None),
             ),
         )
+
+    def test_resume_offers_match_level_and_team(self):
+        self.addCleanup(server.set_lang, "global_cn")
+        server.set_lang("cn")
+        cards = DeviceReader("cn").read(fixture_image(MANIFEST, "tower-cn-floor-11-20261212"))
+        self.assertEqual([c.device.id for c in cards], ["provoke", "single_attack_splash", "front_hit_counter_2"])
+        self.assertEqual((cards[2].level, cards[2].max_level), (2, 2))
+        profile = parse_profile(profile_text(
+            打法="反击续航", 名单外处理="按打法评分", 队伍={"英雄": [{"位置": "前排", "职业": "精灵师"}]},
+        ))
+        self.assertEqual(choose_device(profile, cards).candidate.slot, 2)
+
+        server.set_lang("global_cn")
+        cards = DeviceReader("cn").read(fixture_image(MANIFEST, "tower-global-floor-20-20261212"))
+        self.assertEqual([c.device.id for c in cards], ["barrier", "earth_damage", "warrior_first_attack_damage"])
+        for profession, expected in (("盗贼", 0), ("战士", 2)):
+            heroes = [
+                {"位置": pos, "职业": job, "属性": "光明"}
+                for pos, job in zip(("前排", "后排", "上方", "下方"), ("精灵师", "骑士", "盗贼", profession))
+            ]
+            profile = parse_profile(profile_text(打法="暴击爆发", 名单外处理="按打法评分", 队伍={"英雄": heroes}))
+            self.assertEqual(choose_device(profile, cards).candidate.slot, expected)
+
+    def test_cn_dimmed_two_line_name_reads_the_last_character(self):
+        server.set_lang("cn")
+        image = fixture_image(MANIFEST, "tower-cn-floor-two-selected-20261211")
+        cards = DeviceReader("cn").read(image)
+        self.assertEqual(
+            tuple(card.device.id for card in cards),
+            ("earth_stacking_critical", "fire_damage", "light_dark_stacking_critical"),
+        )
+        self.assertEqual(DeviceReader.selected_slot(image), 0)
+
+    def test_global_provoke_name_recovers_from_ocr_dropping_a_character(self):
+        image = fixture_image(MANIFEST, "tower-global-floor-six-20261211")
+        cards = DeviceReader("cn").read(image)
+        self.assertEqual(
+            tuple(card.device.id for card in cards),
+            ("front_hit_counter_1", "provoke", "first_turn_attack_critical_damage"),
+        )
+
+    def test_global_wrapped_names_keep_the_profession_prefix_first(self):
+        image = fixture_image(MANIFEST, "tower-global-floor-thirteen-20261211")
+        cards = DeviceReader("cn").read(image)
+        self.assertEqual(
+            tuple(card.device.id for card in cards),
+            ("mage_first_turn_extra", "warrior_attack", "mage_auto_burn"),
+        )
+
+    def test_global_ice_names_preserve_the_element(self):
+        for fixture, expected in (
+            ("tower-global-floor-seven-20261211", ("ice_penetration", "earth_stacking_critical", "earth_damage")),
+            ("tower-global-floor-twelve-20261211", ("fire_critical", "ice_stacking_critical", "earth_critical")),
+        ):
+            with self.subTest(fixture=fixture):
+                image = fixture_image(MANIFEST, fixture)
+                cards = DeviceReader("cn").read(image)
+                self.assertEqual(tuple(card.device.id for card in cards), expected)
 
     def test_selected_slot_is_unique_and_not_inferred_from_green_confirm(self):
         for name, slot in (

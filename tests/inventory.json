@@ -29724,6 +29724,33 @@
           "fixtures": [],
           "status": "已纳入",
           "reason": "月塔调试开关、原图采集、重试去重与失败隔离"
+        },
+        {
+          "id": "tests.automaton_tower.test_device_profiles.TowerProfileTests.test_playstyle_ranking_applies_after_priorities_and_respects_deny_list",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "同一组三张按三种打法选不同装置，优先顺序、禁选和队伍完整性参与决策。"
+        },
+        {
+          "id": "tests.automaton_tower.test_device_profiles.TowerProfileTests.test_positioned_members_can_have_known_traits_without_proving_absent_names",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "姓名未知时仍使用已确认的站位和属性，同时保留专属英雄是否在队的未知状态。"
+        },
+        {
+          "id": "tests.automaton_tower.test_device_profiles.TowerProfileTests.test_mandatory_offer_has_neutral_pick_only_after_excluding_every_beneficiary",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "四人完整且所有允许的卡都不适用时领取首张，保持禁选与缺项暂停规则。"
         }
       ]
     },
@@ -29745,6 +29772,63 @@
           "reason": "识别第14层结算的三个共用装置及左卡满级标记。"
         },
         {
+          "id": "tests.automaton_tower.test_device_selection.TowerDeviceRecognitionTests.test_global_wrapped_names_keep_the_profession_prefix_first",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "tower-global-floor-thirteen-20261211"
+          ],
+          "status": "已纳入",
+          "reason": "两张长卡分行识别时，同一行的职业前缀保持在名称前面。"
+        },
+        {
+          "id": "tests.automaton_tower.test_device_selection.TowerDeviceRecognitionTests.test_global_ice_names_preserve_the_element",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "tower-global-floor-seven-20261211",
+            "tower-global-floor-twelve-20261211"
+          ],
+          "status": "已纳入",
+          "reason": "分别核对完整卡名和属性前缀识别，保留火焰、自然等相邻候选。"
+        },
+        {
+          "id": "tests.automaton_tower.test_device_selection.TowerDeviceRecognitionTests.test_global_provoke_name_recovers_from_ocr_dropping_a_character",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "tower-global-floor-six-20261211"
+          ],
+          "status": "已纳入",
+          "reason": "文字识别漏掉挑衅的衅时，用本卡完整名称的图像匹配核对第六层三张装置。"
+        },
+        {
+          "id": "tests.automaton_tower.test_device_selection.TowerDeviceRecognitionTests.test_resume_offers_match_level_and_team",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "tower-cn-floor-11-20261212",
+            "tower-global-floor-20-20261212"
+          ],
+          "status": "已纳入",
+          "reason": "国服前排反击满级与国际服战士长名识别，按队伍核对恢复后的选择。"
+        },
+        {
+          "id": "tests.automaton_tower.test_device_selection.TowerDeviceRecognitionTests.test_cn_dimmed_two_line_name_reads_the_last_character",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "tower-cn-floor-two-selected-20261211"
+          ],
+          "status": "已纳入",
+          "reason": "国服已选一张卡时，完整读出另一张变暗长卡名的第二行末字。"
+        },
+        {
           "id": "tests.automaton_tower.test_device_selection.TowerDeviceRecognitionTests.test_real_offers_read_multiline_attribute_and_profession_names",
           "category": "截图识别",
           "requires_device": false,
@@ -29756,7 +29840,8 @@
             "2026-11-15_18-10-02-444204",
             "2026-11-15_18-11-36-127159",
             "2026-11-15_18-18-38-564782",
-            "2026-11-15_18-18-48-486917"
+            "2026-11-15_18-18-48-486917",
+            "tower-global-floor-seventeen-20261211"
           ],
           "status": "已纳入",
           "reason": "月塔独立方案、完整候选与选中确认回归"

@@ -1,6 +1,32 @@
 {
   "version": 1,
   "fixtures": {
+    "tower-cn-floor-11-20261212": {
+      "path": "tests/fixtures/automaton_tower/cn/tower-cn-floor-11-20261212.png",
+      "sha256": "8e6fb147f544a22ab3c789719760f519c2788073ec3a9987fc708bf220dfb9cf",
+      "server": "cn",
+      "capture_type": "device_screenshot",
+      "scene": "tower_cn_floor_11_resume_offer",
+      "source": "2026-12-12 第11层待选装置实机截图",
+      "source_sha256": "8e6fb147f544a22ab3c789719760f519c2788073ec3a9987fc708bf220dfb9cf",
+      "privacy_redaction": [],
+      "used_by": [
+        "tests.automaton_tower.test_device_selection.TowerDeviceRecognitionTests.test_resume_offers_match_level_and_team"
+      ]
+    },
+    "tower-global-floor-20-20261212": {
+      "path": "tests/fixtures/automaton_tower/global_cn/tower-global-floor-20-20261212.png",
+      "sha256": "cf6183d13112bc572f494d22604c881abeea7df40e38d58ef5454f6756a5a42b",
+      "server": "global_cn",
+      "capture_type": "device_screenshot",
+      "scene": "tower_global_floor_20_resume_offer",
+      "source": "2026-12-12 第20层待选装置实机截图",
+      "source_sha256": "cf6183d13112bc572f494d22604c881abeea7df40e38d58ef5454f6756a5a42b",
+      "privacy_redaction": [],
+      "used_by": [
+        "tests.automaton_tower.test_device_selection.TowerDeviceRecognitionTests.test_resume_offers_match_level_and_team"
+      ]
+    },
     "Scrcpy-20261119-002339-641": {
       "path": "tests/fixtures/automaton_tower/global_cn/Scrcpy-20261119-002339-641.png",
       "sha256": "5cba8cdaa4ccd95aa125629406a3647ca33dbf8624b04f0d995ad357b60b6991",
@@ -1439,6 +1465,84 @@
       ],
       "used_by": [
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_global_highest_stage_enters_five_and_rejects_other_confirmation"
+      ]
+    },
+    "tower-global-floor-seventeen-20261211": {
+      "path": "tests/fixtures/automaton_tower/global_cn/tower-global-floor-seventeen-20261211.png",
+      "sha256": "6882d11ab330bd5108a3399ee64d5d7f62c5a1fb6355fbb17e6cb9a3840eea4e",
+      "server": "global_cn",
+      "capture_type": "device_screenshot",
+      "scene": "tower_floor_seventeen_offer_with_wrapped_element_names",
+      "source": "2026-12-11 国际服第 17 层选卡实机截图",
+      "source_sha256": "6882d11ab330bd5108a3399ee64d5d7f62c5a1fb6355fbb17e6cb9a3840eea4e",
+      "privacy_redaction": [],
+      "used_by": [
+        "tests.automaton_tower.test_device_selection.TowerDeviceRecognitionTests.test_real_offers_read_multiline_attribute_and_profession_names"
+      ]
+    },
+    "tower-global-floor-thirteen-20261211": {
+      "path": "tests/fixtures/automaton_tower/global_cn/tower-global-floor-thirteen-20261211.png",
+      "sha256": "8f84621cd32363e5ec82e8d8b0787ee3059f4f354fc911f8c9518af25d909e8f",
+      "server": "global_cn",
+      "capture_type": "device_screenshot",
+      "scene": "tower_floor_thirteen_offer_with_wrapped_mage_names",
+      "source": "2026-12-11 国际服第 13 层选卡实机截图",
+      "source_sha256": "8f84621cd32363e5ec82e8d8b0787ee3059f4f354fc911f8c9518af25d909e8f",
+      "privacy_redaction": [],
+      "used_by": [
+        "tests.automaton_tower.test_device_selection.TowerDeviceRecognitionTests.test_global_wrapped_names_keep_the_profession_prefix_first"
+      ]
+    },
+    "tower-global-floor-twelve-20261211": {
+      "path": "tests/fixtures/automaton_tower/global_cn/tower-global-floor-twelve-20261211.png",
+      "sha256": "22641333949597c4b361ce2457e4f573c83b7dd80352bbe98f8029561ce749ca",
+      "server": "global_cn",
+      "capture_type": "device_screenshot",
+      "scene": "tower_floor_twelve_offer_with_ice_stacking_critical",
+      "source": "2026-12-11 国际服第 12 层选卡实机截图",
+      "source_sha256": "22641333949597c4b361ce2457e4f573c83b7dd80352bbe98f8029561ce749ca",
+      "privacy_redaction": [],
+      "used_by": [
+        "tests.automaton_tower.test_device_selection.TowerDeviceRecognitionTests.test_global_ice_names_preserve_the_element"
+      ]
+    },
+    "tower-global-floor-seven-20261211": {
+      "path": "tests/fixtures/automaton_tower/global_cn/tower-global-floor-seven-20261211.png",
+      "sha256": "75bb8a4075c6987ca8eb44ed69bdbb951622dac7bf6dccd33620ba1d2dbf7872",
+      "server": "global_cn",
+      "capture_type": "device_screenshot",
+      "scene": "tower_floor_seven_offer_with_ice_penetration",
+      "source": "2026-12-11 国际服第 7 层选卡实机截图",
+      "source_sha256": "75bb8a4075c6987ca8eb44ed69bdbb951622dac7bf6dccd33620ba1d2dbf7872",
+      "privacy_redaction": [],
+      "used_by": [
+        "tests.automaton_tower.test_device_selection.TowerDeviceRecognitionTests.test_global_ice_names_preserve_the_element"
+      ]
+    },
+    "tower-global-floor-six-20261211": {
+      "path": "tests/fixtures/automaton_tower/global_cn/tower-global-floor-six-20261211.png",
+      "sha256": "1c6931f2c94fdf1f5eb7ceec1afa965c098af1fbbe360dff5cd115e13493e578",
+      "server": "global_cn",
+      "capture_type": "device_screenshot",
+      "scene": "tower_floor_six_offer_with_provoke",
+      "source": "2026-12-11 国际服第 6 层选卡实机截图",
+      "source_sha256": "1c6931f2c94fdf1f5eb7ceec1afa965c098af1fbbe360dff5cd115e13493e578",
+      "privacy_redaction": [],
+      "used_by": [
+        "tests.automaton_tower.test_device_selection.TowerDeviceRecognitionTests.test_global_provoke_name_recovers_from_ocr_dropping_a_character"
+      ]
+    },
+    "tower-cn-floor-two-selected-20261211": {
+      "path": "tests/fixtures/automaton_tower/cn/tower-cn-floor-two-selected-20261211.png",
+      "sha256": "60e6e82c353561271de8547632841cbe8bf5b3790882d199f5d724b6ec744f87",
+      "server": "cn",
+      "capture_type": "device_screenshot",
+      "scene": "tower_floor_two_selected_with_dimmed_wrapped_card_name",
+      "source": "2026-12-11 国服第 2 层选卡实机截图",
+      "source_sha256": "35328386d7bb89adb1cc4265985679d4e2f4a52db73d98a492bd08d25851b7f2",
+      "privacy_redaction": [],
+      "used_by": [
+        "tests.automaton_tower.test_device_selection.TowerDeviceRecognitionTests.test_cn_dimmed_two_line_name_reads_the_last_character"
       ]
     },
     "tower-cn-active-landing-20261212": {

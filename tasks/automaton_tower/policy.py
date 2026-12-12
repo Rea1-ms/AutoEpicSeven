@@ -11,10 +11,69 @@ from pathlib import Path
 import yaml
 
 PROFESSIONS = frozenset(("骑士", "战士", "盗贼", "射手", "魔导士", "精灵师"))
-ELEMENTS = frozenset(("火焰", "寒气", "自然", "光明", "黑暗"))
+ELEMENTS = frozenset(("火焰", "寒气", "自然", "光明", "黑暗", "以太"))
 POSITIONS = frozenset(("前排", "后排", "上方", "下方"))
 CONDITIONS = frozenset(("主输出职业", "主输出属性", "主输出位置", "队伍包含英雄"))
 MAX_PROFILE_BYTES = 131072
+
+# Relative priorities for verified effects. The numbers express preferences
+# across offered devices, without estimating damage or unknown level scaling.
+PLAYSTYLE_SCORES = {
+    "单体追击": {
+        "aether_damage": 4,
+        "ice_damage": 4,
+        "thief_single_splash": 5,
+        "basic_skill_trigger": 5, "single_attack": 5, "thief_basic_repeat": 5,
+        "multiple_target": 4, "first_turn_target": 3, "warrior_attack": 3,
+        "back_critical_damage": 2, "critical_chance": 2, "element_advantage": 2,
+        "single_attack_splash": 4, "first_attack_penetration_1": 3, "curse": 3,
+        "fire_damage": 4, "aether_penetration": 4, "thief_damage": 4,
+        "ranger_basic_repeat": 5, "mixed_professions_attack": 4, "bleed": 3,
+    },
+    "暴击爆发": {
+        "aether_damage": 5, "fire_burn": 2,
+        "ice_burn": 2,
+        "soul_weaver_ally_action": 3, "soul_weaver_extend_debuffs": 1, "barrier": 1,
+        "mage_attack": 4,
+        "aether_stacking_critical": 3, "ice_damage": 5,
+        "tenebria_extra_damage": 4,
+        "thief_single_splash": 5,
+        "warrior_first_attack_damage": 5,
+        "first_turn_target": 5, "back_critical_damage": 4, "critical_chance": 4,
+        "light_dark_critical": 4, "earth_critical": 4, "fire_critical": 4,
+        "warrior_attack": 4, "element_advantage": 3, "single_attack": 3,
+        "unknown_adventurer_flidica": 3, "single_attack_splash": 5,
+        "first_attack_penetration_1": 4, "curse": 5, "fire_damage": 5,
+        "aether_penetration": 4, "earth_stacking_critical": 3,
+        "light_dark_stacking_critical": 3, "ice_stacking_critical": 3, "thief_damage": 5,
+        "bunny_girl_mori_tactics": 5,
+        "ranger_basic_repeat": 3, "ranger_attack": 4, "ice_penetration": 4,
+        "earth_damage": 5, "knight_attack": 4, "basic_skill_trigger": 3,
+        "stacking_damage_1": 4, "light_dark_burn": 2, "mage_first_turn_extra": 5,
+        "rear_damage": 5, "mixed_elements_attack": 5, "off_turn_damage": 3,
+        "light_dark_damage": 5, "thief_attack": 5,
+        "mixed_professions_attack": 5, "first_turn_attack_critical_damage": 5, "burn": 1,
+    },
+    "反击续航": {
+        "fire_burn": 2,
+        "ice_burn": 2, "ice_penetration": 3,
+        # A counter lineup can apply burns on its own. Detonation needs
+        # burns or bleeds already on the target, which the roster can't prove.
+        "burn": 2, "element_advantage": 1, "single_attack_splash": 1,
+        "light_dark_hit_evasion": 3,
+        "ice_damage": 3,
+        "interrupt_2": 5,
+        "thief_single_splash": 2,
+        "front_hit_counter_2": 5,
+        "front_counter": 5, "soul_weaver_action": 5, "first_turn_target": 3,
+        "multiple_target": 3, "effectiveness": 2, "critical_chance": 2,
+        "barrier": 5, "curse": 3, "ranger_counter": 5, "interrupt_1": 3,
+        "knight_off_turn_damage": 3, "knight_second_turn_damage": 2,
+        "front_hit_counter_1": 4, "bleed": 2, "warrior_stacking_stats": 4,
+        "off_turn_damage": 4, "rear_damage": 2,
+        "soul_weaver_extend_debuffs": 4, "soul_weaver_ally_action": 5,
+    },
+}
 
 
 class ProfileError(ValueError):
@@ -81,7 +140,7 @@ class DeviceCatalog:
 
 @dataclass(frozen=True)
 class Hero:
-    name: str
+    name: str | None
     profession: str | None = None
     element: str | None = None
     position: str | None = None
@@ -129,7 +188,9 @@ class Team:
         if key == "队伍包含英雄":
             if any(hero.name == value for hero in self.heroes):
                 return True
-            return False if len(self.heroes) == 4 else None
+            if len(self.heroes) == 4 and all(hero.name is not None for hero in self.heroes):
+                return False
+            return None
         field_name = {
             "主输出职业": "profession",
             "主输出属性": "element",
@@ -152,6 +213,7 @@ class Profile:
     rules: tuple[Rule, ...]
     denied: frozenset[str] = field(default_factory=frozenset)
     fallback: str = "第一张适用装置"
+    playstyle: str | None = None
 
 
 @dataclass(frozen=True)
@@ -227,6 +289,7 @@ def parse_profile(
             "队伍",
             "装置优先顺序",
             "禁选装置",
+            "打法",
             "名单外处理",
             "识别失败处理",
         ),
@@ -246,15 +309,20 @@ def parse_profile(
     heroes = []
     for item in heroes_data:
         _mapping(item, ("姓名", "职业", "属性", "位置"), "英雄")
+        name_in_team = _text(item["姓名"], "英雄姓名") if "姓名" in item else None
+        position = _option(item.get("位置"), POSITIONS, "英雄位置")
+        if name_in_team is None and position is None:
+            raise ProfileError("未填写英雄姓名时需要填写位置")
         heroes.append(
             Hero(
-                _text(item.get("姓名"), "英雄姓名"),
+                name_in_team,
                 _option(item.get("职业"), PROFESSIONS, "英雄职业"),
                 _option(item.get("属性"), ELEMENTS, "英雄属性"),
-                _option(item.get("位置"), POSITIONS, "英雄位置"),
+                position,
             )
         )
-    if len({hero.name for hero in heroes}) != len(heroes):
+    observed_names = [hero.name for hero in heroes if hero.name is not None]
+    if len(set(observed_names)) != len(observed_names):
         raise ProfileError("队伍英雄不能重复")
     positions = [hero.position for hero in heroes if hero.position]
     if len(set(positions)) != len(positions):
@@ -286,7 +354,7 @@ def parse_profile(
             for hero in heroes
         ):
             raise ProfileError("主输出画像与已填写的四人队伍不一致")
-        main = Hero("", *traits)
+        main = Hero(None, *traits)
     catalog = catalog or DeviceCatalog()
 
     def device_ids(value, location):
@@ -330,12 +398,15 @@ def parse_profile(
     )
     fallback = _option(
         _text(data.get("名单外处理", "第一张适用装置"), "名单外处理"),
-        ("第一张适用装置", "暂停"),
+        ("第一张适用装置", "按打法评分", "暂停"),
         "名单外处理",
     )
+    playstyle = _option(data.get("打法"), PLAYSTYLE_SCORES, "打法")
+    if fallback == "按打法评分" and playstyle is None:
+        raise ProfileError("按打法评分需要声明打法")
     if data.get("识别失败处理", "暂停") != "暂停":
         raise ProfileError("识别失败处理目前只支持暂停")
-    return Profile(name, Team(tuple(heroes), main), tuple(rules), denied, fallback)
+    return Profile(name, Team(tuple(heroes), main), tuple(rules), denied, fallback, playstyle)
 
 
 def choose_device(profile: Profile, candidates: tuple[Candidate, ...]) -> Choice:
@@ -370,7 +441,23 @@ def choose_device(profile: Profile, candidates: tuple[Candidate, ...]) -> Choice
                 raise DecisionUnavailable(f"无法确认适用队伍：{candidate.device.name}")
             if applicable:
                 return Choice(candidate, f"profile priority {index}")
-    if profile.fallback == "第一张适用装置":
+    if profile.fallback == "按打法评分":
+        scores = PLAYSTYLE_SCORES[profile.playstyle]
+        # Evaluate only candidates that have not been denied. Unknown
+        # eligibility matters only if that card can outrank the best known one.
+        ranked = sorted(available, key=lambda card: (-scores.get(card.device.id, 0), card.slot))
+        for candidate in ranked:
+            applicable = profile.team.applicable(candidate.device)
+            if applicable is None:
+                raise DecisionUnavailable(f"评分选择缺少队伍信息：{candidate.device.name}")
+            if applicable:
+                score = scores.get(candidate.device.id, 0)
+                return Choice(candidate, f"{profile.playstyle}评分 {score}")
+        if available:
+            # This reward is mandatory. Every allowed card has been proven
+            # unusable by the current team, so take the first as a neutral pick.
+            return Choice(available[0], "本轮允许的装置均不适用当前队伍")
+    elif profile.fallback == "第一张适用装置":
         for candidate in available:
             applicable = profile.team.applicable(candidate.device)
             if applicable is None:

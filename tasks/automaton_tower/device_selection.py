@@ -5,6 +5,8 @@ from __future__ import annotations
 import re
 from collections import OrderedDict
 
+import cv2
+
 from module.base.button import ClickButton
 from module.base.timer import Timer
 from module.base.utils import area_offset, color_similar, get_color
@@ -17,8 +19,12 @@ from tasks.automaton_tower.assets.assets_automaton_tower import (
     AUTOMATON_TOWER_DEVICE_CONFIRM,
 )
 from tasks.automaton_tower.assets.assets_automaton_tower_device import (
+    DEVICE_ICE_NAME_PREFIX,
+    DEVICE_ICE_PENETRATION_NAME,
+    DEVICE_KNIGHT_SECOND_TURN_NAME,
     DEVICE_LEFT_SELECTED,
     DEVICE_MIDDLE_SELECTED,
+    DEVICE_PROVOKE_NAME,
     DEVICE_RIGHT_SELECTED,
     OCR_DEVICE_LEVEL_LEFT,
     OCR_DEVICE_LEVEL_MIDDLE,
@@ -41,6 +47,15 @@ from tasks.dungeon.assets.assets_dungeon_state import COMBAT_RESULT_CLEAR
 NAME_BUTTONS = (OCR_DEVICE_NAME_LEFT, OCR_DEVICE_NAME_MIDDLE, OCR_DEVICE_NAME_RIGHT)
 LEVEL_BUTTONS = (OCR_DEVICE_LEVEL_LEFT, OCR_DEVICE_LEVEL_MIDDLE, OCR_DEVICE_LEVEL_RIGHT)
 SELECT_BUTTONS = (DEVICE_LEFT_SELECTED, DEVICE_MIDDLE_SELECTED, DEVICE_RIGHT_SELECTED)
+PROVOKE_NAME = (DEVICE_PROVOKE_NAME, "挑衅装置")
+NAME_TEMPLATES = {
+    "cn": (PROVOKE_NAME,),
+    "global_cn": (
+        PROVOKE_NAME,
+        (DEVICE_ICE_PENETRATION_NAME, "（寒气）穿透强化装置"),
+        (DEVICE_KNIGHT_SECOND_TURN_NAME, "（骑士）后半场强化装置"),
+    ),
+}
 
 
 def selection_button(slot: int):
@@ -59,6 +74,26 @@ class DeviceReader:
         self.catalog = catalog or DeviceCatalog()
         self.cache = OrderedDict()
 
+    def _read_name(self, image, button):
+        results = Ocr(button, lang=self.lang).detect_and_ocr(image)
+        # The model already orders boxes by row and then left to right.
+        # A title and its prefix can sit a few pixels apart vertically.
+        text = "".join(result.ocr_text for result in results)
+        return text, bool(results) and all(result.score >= 0.85 for result in results)
+
+    def _read_ice_name(self, pixels, button):
+        # A whole-name OCR read can mistake 寒 for 塞. Verify the complete
+        # prefix visually, then OCR the remaining title without that glyph.
+        prefix = DEVICE_ICE_NAME_PREFIX.matched_button.image
+        height, width = pixels.shape[:2]
+        matches = cv2.matchTemplate(pixels[:, :width // 2], prefix, cv2.TM_CCOEFF_NORMED)
+        _, similarity, _, (left, _) = cv2.minMaxLoc(matches)
+        if similarity <= 0.93:
+            return None
+        suffix = ClickButton((left + prefix.shape[1], 0, width, height), name=button.name)
+        text, complete = self._read_name(pixels, suffix)
+        return self.catalog.resolve("（寒气）" + text) if complete else None
+
     def _name(self, image, button):
         x1, y1, x2, y2 = button.area
         pixels = image[y1:y2, x1:x2]
@@ -66,12 +101,33 @@ class DeviceReader:
         if key in self.cache:
             self.cache.move_to_end(key)
             return self.cache[key]
-        results = Ocr(button, lang=self.lang).detect_and_ocr(image)
-        results.sort(key=lambda result: (result.box[1], result.box[0]))
-        text = "".join(result.ocr_text for result in results)
-        if not results or any(result.score < 0.85 for result in results):
+        text, complete = self._read_name(image, button)
+        info = self.catalog.resolve(text) if complete else None
+        if info is None:
+            # These names contain glyphs the OCR model consistently misreads.
+            # Match the complete rendered name in this slot, including any
+            # element prefix, against a current frame before resolving it.
+            matches = [
+                name for asset, name in NAME_TEMPLATES.get(server.lang, ())
+                if asset.match_template(pixels, similarity=0.93, direct_match=True)
+            ]
+            if len(matches) == 1:
+                text, complete = matches[0], True
+                info = self.catalog.resolve(text)
+            if info is None and server.lang == "global_cn" and normalize_name(text).startswith(("(塞气)", "(寒气)")):
+                info = self._read_ice_name(pixels, button)
+                if info is not None:
+                    text, complete = info.name, True
+        if info is None:
+            # Selection dims the other cards. A one-character wrapped line can
+            # be lost at native resolution, so re-read the same current pixels.
+            enlarged = cv2.resize(pixels, None, fx=1.5, fy=1.5, interpolation=cv2.INTER_CUBIC)
+            height, width = enlarged.shape[:2]
+            crop = ClickButton((0, 0, width, height), name=button.name)
+            text, complete = self._read_name(enlarged, crop)
+            info = self.catalog.resolve(text) if complete else None
+        if not complete:
             raise DecisionUnavailable(f"装置名称未读全：{text}")
-        info = self.catalog.resolve(text)
         if info is None:
             raise DecisionUnavailable(f"资料库未登记或名称未读全：{text}")
         # Only exact, complete name pixels are cached. Selection can dim the
