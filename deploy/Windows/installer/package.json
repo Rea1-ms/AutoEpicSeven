@@ -1,0 +1,11 @@
+{
+  "name": "autoepicseven-installed",
+  "productName": "AutoEpicSeven",
+  "version": "0.0.6",
+  "private": true,
+  "description": "AutoEpicSeven desktop installation",
+  "author": "AutoEpicSeven contributors",
+  "main": "main.cjs",
+  "dependencies": { "electron-updater": "6.8.11" },
+  "devDependencies": { "electron": "45.2.1", "electron-builder": "26.18.0" }
+}

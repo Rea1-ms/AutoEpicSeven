@@ -1,0 +1,24 @@
+"""Installed edition: the outer installer owns updates; keep desktop IPC intact."""
+import os
+from pathlib import Path
+
+for name in ('ASAR', 'EXE', 'CWD', 'ARGV'):
+    os.environ.pop('ALASIO_APP_' + name, None)
+
+# Executed in the supervisor and in its multiprocessing spawn children.
+# Override the process policy, not deploy.yaml (which belongs to the user).
+from alasio.backport.patch import patch_startup
+
+patch_startup()
+from alasio.backend.app.restart.update_check import UpdateCheck
+
+
+def installed_schedule(self):
+    self.auto = False
+
+
+UpdateCheck.load_schedule = installed_schedule
+if __name__ == '__main__':
+    os.environ['ALASIO_BROWSER_TITLE'] = 'AES'
+    from alasio.backend.backend import BackendWithSupervisor
+    BackendWithSupervisor().multiprocessing_freeze_support().run_gui(root=str(Path(__file__).resolve().parent))

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'">
+  <title>AES</title>
+  <style>
+    :root { color-scheme: light dark; font: 15px 'Segoe UI', 'Microsoft YaHei UI', sans-serif; --accent: #7651bf; --track: #e4ddec; }
+    @media (prefers-color-scheme: dark) { :root { --accent: #b191ff; --track: #3a3448; } }
+    body { display: grid; min-height: 100vh; margin: 0; place-items: center; }
+    main { width: calc(100% - 64px); }
+    header { display: flex; gap: 14px; align-items: center; margin-bottom: 24px; }
+    h1 { margin: 0; font-size: 24px; }
+    #version { font-size: 12px; opacity: .72; }
+    img { width: 48px; height: 48px; }
+    .status { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+    #percent { font-variant-numeric: tabular-nums; }
+    #track { height: 6px; overflow: hidden; border-radius: 8px; background: var(--track); }
+    #bar { height: 100%; border-radius: inherit; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 180ms ease-out; }
+    @media (prefers-reduced-motion: reduce) { #bar { transition: none; } }
+  </style>
+  <script src="startup-renderer.js" defer></script>
+</head>
+<body>
+  <main>
+    <header><img src="icon.png" alt=""><div><h1>AutoEpicSeven</h1><span id="version"></span></div></header>
+    <div class="status"><span id="stage" role="status">正在检查本地安装…</span><span id="percent" aria-hidden="true">0%</span></div>
+    <div id="track" role="progressbar" aria-label="启动准备进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="bar"></div></div>
+  </main>
+</body>
+</html>
