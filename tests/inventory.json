@@ -29489,6 +29489,31 @@
           "reason": "国际服实图确认最高第5档，确认页档位与固定档冲突时禁止入场。"
         },
         {
+          "id": "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_stamina_dialog_cancels_only",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "tower-cn-floor-23-no-stamina-20261212",
+            "20261115-222014-084"
+          ],
+          "status": "已纳入",
+          "reason": "国服体力不足遮挡下一层时仅点取消，确认返回备战页。"
+        },
+        {
+          "id": "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_leaf_refill_verifies_balance_before_resuming",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "tower-cn-leaf-selected-20261212",
+            "tower-cn-leaf-refilled-20261212",
+            "20261115-222900-237"
+          ],
+          "status": "已纳入",
+          "reason": "第 24 层从零体力兑换一片生命之叶，余额到账后才开战。起始余额取实机日志，末尾复用旧胜利图。"
+        },
+        {
           "id": "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_active_landing_resumes_without_selecting_difficulty",
           "category": "流程回放",
           "requires_device": false,

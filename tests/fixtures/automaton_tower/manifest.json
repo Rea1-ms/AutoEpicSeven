@@ -1,6 +1,102 @@
 {
   "version": 1,
   "fixtures": {
+    "tower-cn-floor-23-no-stamina-20261212": {
+      "path": "tests/fixtures/automaton_tower/cn/tower-cn-floor-23-no-stamina-20261212.png",
+      "sha256": "8db6fa16eb97e874350184297891ac4dd8977488b378efb950901d8f0c48214b",
+      "server": "cn",
+      "capture_type": "emulator_screenshot",
+      "scene": "tower_cn_insufficient_stamina",
+      "source": "2026-12-12 国服第 23 层备战行动力不足",
+      "source_sha256": "93645134544c499da00a415b8aa38c7252d0f1812e5c99aa43a08f553706e620",
+      "privacy_redaction": [
+        [
+          0,
+          0,
+          1280,
+          115
+        ],
+        [
+          0,
+          602,
+          1280,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_stamina_dialog_cancels_only"
+      ]
+    },
+    "tower-cn-leaf-selected-20261212": {
+      "path": "tests/fixtures/automaton_tower/cn/tower-cn-leaf-selected-20261212.png",
+      "sha256": "6ae9d72a9160d3c5952853d1caa0efd5e6f3b0dc71374de28044c0c0c5e5326b",
+      "server": "cn",
+      "capture_type": "emulator_screenshot",
+      "scene": "leaf_selected",
+      "source": "2026-12-12 国服第 2 档实测",
+      "source_sha256": "2bc2f577032bf9bac2672703809f54bec7d57cd99970378d4eb221fa6f1026c7",
+      "privacy_redaction": [
+        [
+          0,
+          0,
+          1280,
+          115
+        ],
+        [
+          0,
+          602,
+          1280,
+          720
+        ],
+        [
+          712,
+          411,
+          856,
+          443
+        ]
+      ],
+      "used_by": [
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_leaf_refill_verifies_balance_before_resuming"
+      ]
+    },
+    "tower-cn-leaf-refilled-20261212": {
+      "path": "tests/fixtures/automaton_tower/cn/tower-cn-leaf-refilled-20261212.png",
+      "sha256": "07967a25ecf00bea2c04a2863e4b2a49ec5001e655d976b4889998bb3056deb8",
+      "server": "cn",
+      "capture_type": "emulator_screenshot",
+      "scene": "leaf_refilled",
+      "source": "2026-12-12 国服第 2 档实测",
+      "source_sha256": "7b806102f5d5521993605d9c0d41c029091d904cdfb1d99a5a269ec222342575",
+      "privacy_redaction": [
+        [
+          450,
+          0,
+          575,
+          52
+        ],
+        [
+          736,
+          15,
+          857,
+          51
+        ],
+        [
+          894,
+          14,
+          961,
+          53
+        ],
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_leaf_refill_verifies_balance_before_resuming"
+      ]
+    },
     "tower-cn-floor-11-20261212": {
       "path": "tests/fixtures/automaton_tower/cn/tower-cn-floor-11-20261212.png",
       "sha256": "8e6fb147f544a22ab3c789719760f519c2788073ec3a9987fc708bf220dfb9cf",
@@ -1184,6 +1280,7 @@
         ]
       ],
       "used_by": [
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_stamina_dialog_cancels_only",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_stage_entry_retries_confirm_and_preserves_current_difficulty",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_captures_reject_unrelated_popups_and_read_actual_floors",
         "tests.automaton_tower.test_stamina.TowerStaminaTests.test_prepare_reads_balance_and_cost_separately",
@@ -1352,6 +1449,7 @@
         ]
       ],
       "used_by": [
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_leaf_refill_verifies_balance_before_resuming",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_battle_recovers_speed_and_auto_then_selects_and_advances",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_profile_reads_complete_offer_and_requires_selected_target",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_debug_saves_full_offer_and_preconfirm_without_extra_ocr"

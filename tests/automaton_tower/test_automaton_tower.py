@@ -811,6 +811,40 @@ for suffix in ('221954-929', '221956-184'):
     case.assertFalse(AUTOMATON_TOWER_ENTER.match_template_color(image, threshold=30))
 """)
 
+    def test_cn_stamina_dialog_cancels_only(self):
+        self.run_cn("""
+with ControlledClock() as clock:
+    popup = 'tower-cn-floor-23-no-stamina-20261212'
+    replay = TowerReplay([capture(popup), capture(popup, 0.1), cn('222014-084', 0.1)], clock)
+    case.assertEqual(replay.task._next_floor(), 'stamina')
+    replay.task._cancel_stamina_dialog()
+    case.assertFalse(replay.task._is_stamina_dialog())
+    case.assertEqual(replay.actions, [(1, 'WORLD_BOSS_STAMINA_CANCEL')])
+    case.assertEqual(replay.index, 2)
+    left, top, right, bottom = replay.click_areas[0][2]
+    case.assertTrue(430 <= left < right <= 630 and 519 <= top < bottom <= 580)
+""")
+
+    def test_cn_leaf_refill_verifies_balance_before_resuming(self):
+        self.run_cn("""
+from tasks.automaton_tower.profile_store import StaminaSettings
+from tasks.automaton_tower.stamina import FloorStamina
+popup = 'tower-cn-leaf-selected-20261212'
+ready = 'tower-cn-leaf-refilled-20261212'
+with ControlledClock() as clock:
+    replay = TowerReplay([capture(popup), capture(popup, 0.2), capture(ready), cn('222900-237')], clock)
+    replay.task.stamina_settings = StaminaSettings(True, 914)
+    case.assertTrue(replay.task._refill_stamina(FloorStamina(30, 0)))
+    case.assertEqual(replay.task._floor_stamina(replay.task._tower_stamina()), FloorStamina(30, 80))
+    case.assertEqual(replay.task._run_battle(), 'clear')
+    case.assertEqual(replay.actions, [(0, 'TOWER_REFILL_BUY'), (2, 'AUTOMATON_TOWER_BATTLE_START')])
+with ControlledClock() as clock:
+    replay = TowerReplay([capture(popup)], clock)
+    replay.task.stamina_settings = StaminaSettings(True, 915)
+    case.assertFalse(replay.task._refill_stamina(FloorStamina(30, 0)))
+    case.assertEqual(replay.actions, [])
+""")
+
     def test_cn_active_landing_resumes_without_selecting_difficulty(self):
         self.run_cn("""
 with ControlledClock() as clock:

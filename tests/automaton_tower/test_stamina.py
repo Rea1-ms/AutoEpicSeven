@@ -183,7 +183,7 @@ class TowerStaminaTests(unittest.TestCase):
             replay.task.stamina_settings = StaminaSettings(True)
             self.assertEqual(replay.task._run_battle(), "stamina")
             try:
-                server.set_lang("cn")
+                server.set_lang("global_en")
                 self.assertFalse(replay.task._refill_stamina(FloorStamina(25, 6)))
             finally:
                 server.set_lang("global_cn")

@@ -260,7 +260,7 @@ def render_profile_controls(gui, *, selected=None):
 
         with use_scope("group_automaton_tower_stamina"):
             put_text("行动力设置")
-            put_text("仅支持国际服简中。按账号自动保存，下次启动生效。")
+            put_text("支持国服和国际服简中。按账号自动保存，下次启动生效。")
             put_html('<hr class="hr-group">')
             stamina = StaminaSettings()
             try:

@@ -161,7 +161,7 @@ class AutomatonTower(AutomatonTowerEntry):
 
     def _refill_stamina(self, before: FloorStamina | None) -> bool:
         settings = self.stamina_settings
-        if not settings.enabled or server.lang != "global_cn":
+        if not settings.enabled or self._unsupported():
             logger.info("Automaton Tower: insufficient stamina; leaf refill is disabled or unsupported")
             return False
         if before is None or not 0 < before.cost - before.current <= LEAF_STAMINA:
@@ -537,7 +537,7 @@ class AutomatonTower(AutomatonTowerEntry):
                     )
                     missing = stamina_before.cost - stamina_before.current
                     if missing > 0 and (
-                        not self.stamina_settings.enabled or server.lang != "global_cn"
+                        not self.stamina_settings.enabled or self._unsupported()
                         or missing > LEAF_STAMINA or refilled
                     ):
                         logger.info("Automaton Tower: insufficient stamina; no leaf refill available")
@@ -634,6 +634,7 @@ class AutomatonTower(AutomatonTowerEntry):
         Returns:
             ``"next"`` when a new preparation page is visible,
             ``"finished"`` when the tower confirms conquest,
+            ``"stamina"`` when the next preparation is blocked by a refill prompt,
             ``"failed"`` when the page never reaches either state.
         """
         timeout = Timer(self.FLOOR_TIMEOUT_SECONDS, count=90).start()
@@ -658,6 +659,11 @@ class AutomatonTower(AutomatonTowerEntry):
                     return "failed"
                 self._handle_tower_entry()
                 continue
+
+            # A refill prompt can cover the new floor before preparation is
+            # recognized. A next-floor click does not authorize a purchase.
+            if self._is_stamina_dialog():
+                return "stamina"
 
             # The reward modal can appear after battle reports clear. Its dimmed
             # background still matches NEXT_FLOOR, so only resume background
@@ -804,7 +810,8 @@ class AutomatonTower(AutomatonTowerEntry):
                     if result != "clear":
                         break
                     next_floor = self._next_floor()
-                    if next_floor == "failed":
+                    stamina_stop = next_floor == "stamina"
+                    if stamina_stop or next_floor == "failed":
                         break
                     if next_floor == "finished":
                         success = True

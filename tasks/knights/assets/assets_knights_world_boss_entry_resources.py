@@ -1,7 +1,7 @@
 from module.base.button import Button, ButtonWrapper
 
 # This file was auto-generated, do not modify it manually. To generate:
-# ``` python -m dev_tools.button_extract ```
+# ``` python -m dev_tools.assets.button_extract ```
 
 OCR_WORLD_BOSS_ATTEMPTS = ButtonWrapper(
     name='OCR_WORLD_BOSS_ATTEMPTS',
@@ -15,6 +15,13 @@ OCR_WORLD_BOSS_ATTEMPTS = ButtonWrapper(
 )
 WORLD_BOSS_NO_STAMINA = ButtonWrapper(
     name='WORLD_BOSS_NO_STAMINA',
+    cn=Button(
+        file='./assets/cn/knights/world_boss/entry_resources/WORLD_BOSS_NO_STAMINA.png',
+        area=(556, 141, 725, 178),
+        search=(536, 121, 745, 198),
+        color=(77, 82, 87),
+        button=(556, 141, 725, 178),
+    ),
     share=Button(
         file='./assets/share/knights/world_boss/entry_resources/WORLD_BOSS_NO_STAMINA.png',
         area=(556, 141, 725, 178),
@@ -25,6 +32,13 @@ WORLD_BOSS_NO_STAMINA = ButtonWrapper(
 )
 WORLD_BOSS_STAMINA_CANCEL = ButtonWrapper(
     name='WORLD_BOSS_STAMINA_CANCEL',
+    cn=Button(
+        file='./assets/cn/knights/world_boss/entry_resources/WORLD_BOSS_STAMINA_CANCEL.png',
+        area=(502, 533, 561, 566),
+        search=(482, 513, 581, 586),
+        color=(100, 87, 75),
+        button=(502, 533, 561, 566),
+    ),
     share=Button(
         file='./assets/share/knights/world_boss/entry_resources/WORLD_BOSS_STAMINA_CANCEL.png',
         area=(502, 533, 561, 566),
