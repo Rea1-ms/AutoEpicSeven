@@ -10,7 +10,7 @@ from module.config import server
 
 server.set_lang('global_cn')
 
-from module.exception import RequestHumanTakeover
+from module.exception import GameTooManyClickError, RequestHumanTakeover
 from module.ocr.ocr import Ocr
 from tasks.dungeon.assets.assets_dungeon_action import AUTO_COMBAT, COMBAT_START
 from tasks.dungeon.assets.assets_dungeon_episode_story import EPISODE_STORY_SKIP
@@ -51,6 +51,13 @@ def ordered(stamps):
 
 def story_list(title, *buttons, **values):
     return scene(*buttons, story_list=True, story_identity=('第2章', title), **values)
+
+
+def skip_pairs(count):
+    return [frame for _ in range(count) for frame in (
+        scene('EPISODE_STORY_SKIP', seconds=2.1),
+        scene('EPISODE_STORY_SKIP_CHECK', 'EPISODE_STORY_SKIP_CONFIRM', seconds=.1),
+    )]
 
 
 class StoryPushRecognitionTests(unittest.TestCase):
@@ -250,6 +257,78 @@ class StoryPushReplayTests(unittest.TestCase):
                                              (2, EPISODE_STORY_SKIP.name),
                                              (3, 'EPISODE_STORY_SKIP_CONFIRM')])
             self.assertEqual(replay.index, 4)
+
+    def test_kayron_tutorial_owns_retries_before_manual_battle(self):
+        # Both captures show target numbers. They must not authorize the
+        # covered auto button. The repeated tutorial and settlement are simulated.
+        frames = [scene(fixture='kayron_tutorial_skip_01', seconds=s) for s in (.1, 1, 1.1)]
+        frames += [scene(fixture='kayron_battle_manual_01', seconds=.1),
+                   scene('COMBAT_RESULT_CLEAR'), scene(map_ready=True, identity=('kayron', 1), selected=2)]
+        with ControlledClock() as clock:
+            replay = EpisodeReplay(frames, clock)
+            self.assertEqual(replay.task._push(limit=1), 'stage_limit')
+            self.assertEqual(replay.actions, [(0, 'SKIP_TUTORIAL'), (2, 'SKIP_TUTORIAL'),
+                                             (3, 'AUTO_COMBAT'), (4, 'COMBAT_RESULT_CLEAR')])
+            for _, _, (left, top, right, bottom) in replay.positions[:2]:
+                self.assertTrue(1230 <= left < right <= 1270 and 12 <= top < bottom <= 54)
+            self.assertEqual(replay.task.completed_stages, 1)
+        with ControlledClock() as clock:
+            replay = EpisodeReplay(frames[2:], clock)
+            # An obscured tutorial cannot be dismissed, but it still covers
+            # the auto button. Only the next, unobscured HUD may enable auto.
+            replay.image = (replay.image * .4).astype('uint8')
+            self.assertEqual(replay.task._push(limit=1), 'stage_limit')
+            self.assertEqual(replay.actions, [(1, 'AUTO_COMBAT'), (2, 'COMBAT_RESULT_CLEAR')])
+
+    def test_battle_separates_pre_and_post_story_clicks(self):
+        for mode in ('Main', 'Side'):
+            # Two pre-battle stories and four after battle, with one ignored
+            # skip. Keep the production guard and the unrelated start click.
+            frames = [scene('REPEAT_COMBAT_MENU', 'COMBAT_START', stamina=(8, 30)),
+                      *skip_pairs(2), scene('AUTO_COMBAT_SKILL_OPENED'), *skip_pairs(3),
+                      scene('EPISODE_STORY_SKIP', seconds=.6), *skip_pairs(1),
+                      scene('COMBAT_RESULT_CLEAR'),
+                      scene(map_ready=True) if mode == 'Main' else story_list('下一关', SIDE_STORY_WATCH.name)]
+            with self.subTest(mode=mode), ControlledClock() as clock:
+                replay = EpisodeReplay(frames, clock)
+                run = replay.task._push if mode == 'Main' else replay.task._push_side_story
+                self.assertEqual(run(limit=1), 'stage_limit')
+                self.assertEqual(replay.clicks('EPISODE_STORY_SKIP'), [1, 3, 6, 8, 10, 12, 13])
+                self.assertEqual(replay.clicks('EPISODE_STORY_SKIP_CONFIRM'), [2, 4, 7, 9, 11, 14])
+                self.assertEqual(replay.clicks('COMBAT_RESULT_CLEAR'), [15])
+                self.assertEqual(replay.clicks('COMBAT_START'), [0])
+                self.assertEqual(len(replay.actions), 15)
+                self.assertIn('COMBAT_START', replay.click_record)
+                self.assertEqual(replay.task.completed_stages, 1)
+
+    def test_confirmed_nodes_separate_story_clicks(self):
+        for mode in ('Main', 'Side'):
+            frames = []
+            for index in (2, 3):
+                frames += skip_pairs(3)
+                if mode == 'Main':
+                    frames += [scene('EPISODE_STORY_COMPLETE'), scene(map_ready=True, selected=index)]
+                else:
+                    frames.append(story_list(str(index), SIDE_STORY_READY.name))
+            with self.subTest(mode=mode), ControlledClock() as clock:
+                replay = EpisodeReplay(frames, clock)
+                run = replay.task._push if mode == 'Main' else replay.task._push_side_story
+                self.assertEqual(run(limit=2), 'stage_limit')
+                self.assertEqual(replay.task.completed_stages, 2)
+                self.assertEqual(len(replay.clicks('EPISODE_STORY_SKIP_CONFIRM')), 6)
+                self.assertEqual(replay.clicks('COMBAT_START'), [])
+                self.assertEqual(replay.index, len(frames) - 1)
+
+    def test_skip_confirmation_loop_without_progress_still_stops(self):
+        for mode in ('Main', 'Side'):
+            frames = [frame for _ in range(6) for frame in (*skip_pairs(1), scene())]
+            with self.subTest(mode=mode), ControlledClock() as clock:
+                replay = EpisodeReplay(frames, clock)
+                run = replay.task._push if mode == 'Main' else replay.task._push_side_story
+                with self.assertRaises(GameTooManyClickError):
+                    run(limit=1)
+                self.assertEqual(len(replay.clicks('EPISODE_STORY_SKIP_CONFIRM')), 5)
+                self.assertEqual(replay.task.completed_stages, 0)
 
     def test_skip_half_second_retry_keeps_confirmation_interval_in_both_loops(self):
         for mode in ('Main', 'Side'):

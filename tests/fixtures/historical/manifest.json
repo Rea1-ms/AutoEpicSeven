@@ -7967,6 +7967,115 @@
         "tests.combat.test_story_push.StoryCompletionTests.test_completion_rejects_obscured_page_and_missing_required_markers"
       ]
     },
+    "20261213-195240-945": {
+      "path": "tests/fixtures/historical/global_cn/story_push/20261213-195240-945.png",
+      "sha256": "bd595d1c7f43908793b0d5ffc9e9e0a57e767873045db86f1cfe3bb2fc7e481d",
+      "server": "global_cn",
+      "capture_type": "emulator_screenshot",
+      "scene": "Kayron extra episode, chapter 1, first stage selected with battle ready",
+      "source": "Scrcpy-20261213-195240-945.png",
+      "source_sha256": "bd595d1c7f43908793b0d5ffc9e9e0a57e767873045db86f1cfe3bb2fc7e481d",
+      "privacy_redaction": [],
+      "used_by": [
+        "tests.combat.test_episode.EpisodePushTests.test_captured_kayron_map_identifies_selected_and_locked_stages",
+        "tests.combat.test_episode.EpisodePushTests.test_kayron_main_story_retries_ready_and_stops_at_low_stamina",
+        "tests.combat.test_episode.EpisodePushTests.test_kayron_map_rejects_side_mode_and_numbered_chapter_entries"
+      ]
+    },
+    "kayron_tutorial_skip_01": {
+      "path": "tests/fixtures/historical/global_cn/story_push/kayron_tutorial_skip_01.png",
+      "sha256": "54dee7e3572b41825cc79a1fb382ee01738983d085b6547346db323df12fc629",
+      "server": "global_cn",
+      "capture_type": "emulator_screenshot",
+      "scene": "Kayron tutorial covering the auto battle control",
+      "source": "2026-12-13 0066-AUTO_COMBAT.png",
+      "source_sha256": "54dee7e3572b41825cc79a1fb382ee01738983d085b6547346db323df12fc629",
+      "privacy_redaction": [],
+      "used_by": [
+        "tests.combat.test_story_push.StoryPushReplayTests.test_kayron_tutorial_owns_retries_before_manual_battle"
+      ]
+    },
+    "kayron_battle_manual_01": {
+      "path": "tests/fixtures/historical/global_cn/story_push/kayron_battle_manual_01.png",
+      "sha256": "13a748451322826c59f7be6877eccf6e0cba75ae1e87423a85f380400a3308c2",
+      "server": "global_cn",
+      "capture_type": "emulator_screenshot",
+      "scene": "Kayron battle after tutorial with manual controls visible",
+      "source": "2026-12-13 0069-AUTO_COMBAT.png",
+      "source_sha256": "13a748451322826c59f7be6877eccf6e0cba75ae1e87423a85f380400a3308c2",
+      "privacy_redaction": [],
+      "used_by": [
+        "tests.combat.test_story_push.StoryPushReplayTests.test_kayron_tutorial_owns_retries_before_manual_battle"
+      ]
+    },
+    "kayron_story_complete_01": {
+      "path": "tests/fixtures/historical/global_cn/story_push/kayron_story_complete_01.png",
+      "sha256": "526d25a0ddf83a1bb32dfe49f8fbb13c074b56ecee507998598842bc0a0324bb",
+      "server": "global_cn",
+      "capture_type": "emulator_screenshot",
+      "scene": "Kayron chapter 1 completion overlay",
+      "source": "2026-12-13 Kayron run 3 final frame",
+      "source_sha256": "526d25a0ddf83a1bb32dfe49f8fbb13c074b56ecee507998598842bc0a0324bb",
+      "privacy_redaction": [],
+      "used_by": [
+        "tests.combat.test_episode.EpisodePushTests.test_kayron_return_after_clear_reaches_unobscured_next_stage"
+      ]
+    },
+    "kayron_stage_2_unlocked_01": {
+      "path": "tests/fixtures/historical/global_cn/story_push/kayron_stage_2_unlocked_01.png",
+      "sha256": "28e2d02068f0b17cd1d5e92b455a2f32ce6aa4d3fc8702db2d0ec54e533fd83b",
+      "server": "global_cn",
+      "capture_type": "emulator_screenshot",
+      "scene": "Kayron chapter 1 stage 2 after clearing the first battle",
+      "source": "2026-12-13 Kayron run 5 final frame",
+      "source_sha256": "28e2d02068f0b17cd1d5e92b455a2f32ce6aa4d3fc8702db2d0ec54e533fd83b",
+      "privacy_redaction": [],
+      "used_by": [
+        "tests.combat.test_episode.EpisodePushTests.test_kayron_return_after_clear_reaches_unobscured_next_stage",
+        "tests.combat.test_episode.EpisodePushTests.test_kayron_pending_star_reward_does_not_start_or_count_a_stage"
+      ]
+    },
+    "kayron_star_reward_pending_01": {
+      "path": "tests/fixtures/historical/global_cn/story_push/kayron_star_reward_pending_01.png",
+      "sha256": "7e478944672dce539eadd1960a028a1d308c1fae5c2fdfe8b06d3198f51f3896",
+      "server": "global_cn",
+      "capture_type": "emulator_screenshot",
+      "scene": "Kayron map with 3 of 12 stars and an orange dot on the first reward",
+      "source": "2026-12-13 Kayron run 4 frame-0001.png",
+      "source_sha256": "7e478944672dce539eadd1960a028a1d308c1fae5c2fdfe8b06d3198f51f3896",
+      "privacy_redaction": [],
+      "used_by": [
+        "tests.combat.test_episode.EpisodePushTests.test_kayron_return_after_clear_reaches_unobscured_next_stage",
+        "tests.combat.test_episode.EpisodePushTests.test_kayron_pending_star_reward_does_not_start_or_count_a_stage"
+      ]
+    },
+    "kayron_star_reward_popup_01": {
+      "path": "tests/fixtures/historical/global_cn/story_push/kayron_star_reward_popup_01.png",
+      "sha256": "7fba02cb508d574b347b1ea6215948a86ec2ff1c068a40bdfa4a4a7f55df600f",
+      "server": "global_cn",
+      "capture_type": "emulator_screenshot",
+      "scene": "Kayron star reward overlay with level 88 equipment",
+      "source": "2026-12-13 Kayron run 4 final.png",
+      "source_sha256": "7fba02cb508d574b347b1ea6215948a86ec2ff1c068a40bdfa4a4a7f55df600f",
+      "privacy_redaction": [],
+      "used_by": [
+        "tests.combat.test_episode.EpisodePushTests.test_kayron_return_after_clear_reaches_unobscured_next_stage",
+        "tests.combat.test_episode.EpisodePushTests.test_kayron_pending_star_reward_does_not_start_or_count_a_stage"
+      ]
+    },
+    "kayron_stage_3_failed_01": {
+      "path": "tests/fixtures/historical/global_cn/story_push/kayron_stage_3_failed_01.png",
+      "sha256": "9a44316e3458e1838c2f58e8b41ea36e407df0928a57835a5e84de0314935965",
+      "server": "global_cn",
+      "capture_type": "emulator_screenshot",
+      "scene": "Kayron chapter 1 stage 3 defeat with continue and retry options",
+      "source": "2026-12-13 Kayron run 8 frame-0210.png",
+      "source_sha256": "9a44316e3458e1838c2f58e8b41ea36e407df0928a57835a5e84de0314935965",
+      "privacy_redaction": [],
+      "used_by": [
+        "tests.combat.test_episode.EpisodePushTests.test_captured_kayron_defeat_preserves_only_prior_clear_and_never_retries"
+      ]
+    },
     "20261102-225549-949": {
       "path": "tests/fixtures/historical/global_cn/october_2026_10_29/MuMu-20261102-225549-949.png",
       "sha256": "c7b23dbe74ca84d0120bd6220e08320edc145bcba36b164a24e8793d782bd323",
