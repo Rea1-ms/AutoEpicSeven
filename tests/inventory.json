@@ -23671,6 +23671,267 @@
       "reason": "本机事件传递、重复调度及通知渠道回归",
       "cases": [
         {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_handoff_before_permission",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "子进程已检查配置，父进程放行前保存并改回仍禁止调度"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_handoff_send_failure",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "真实管道发送许可失败不算放行，不进入受控循环"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_handoff_peer",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "已放行后新增占用要提示冲突，解除后按原记录查询"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_handoff_intervention",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "已放行后人工启停要区分原进程就绪历史、退出及替换"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_handoff_binding",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "已放行后换绑返回冲突，同时保留原进程放行与就绪证据"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_handoff_exit",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "已放行未就绪期间超时及退出，不可误报成功或重复启动"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_handoff_save_with_query",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "许可发出后同设备保存并查询，核实原配置执行、进程身份、回执和另一服"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_handoff_save_without_query",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "同设备保存但中间不查，结果与查询组一致"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_handoff_revert_with_query",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "放行后改回并查询，核实调度执行与回执一致"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_handoff_revert_without_query",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "放行后改回不查询，核实原进程、当前状态和最终回执"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_pending_binding",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "启动中设备换绑后不执行调度，旧操作不能按新设备恢复"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_pending_manual_intent",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "启动中用户再次请求启动，即使原进程仍存活也撤销本次恢复资格"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_adjacent_hosts",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "模拟可用列表与生产选择一致，跨主机相邻端口拒绝停机、空闲误判及恢复"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_pending_save",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "受控恢复进程采用配置前人工保存，同设备不同内容拒绝执行及成功回执"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_pending_revert",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "启动中修改再改回不得取得原配置恢复权"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_pending_unchanged",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "恢复子进程实际采用原配置，进入调度后正常写入不影响首次成功确认"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_pending_peer",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "请求恢复后同设备新增占用，原进程不能进入调度"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_pending_replaced",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "恢复期间用户另启新进程，旧记录不能误停或认领新实例"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_lifecycle",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "实际应用工厂创建路由，执行启动和关闭回调确认监听、查询和释放，隔离调度与外部服务"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_guards",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "更新事件、配置锁、停止凭据过期和恢复超时均禁止重复启停"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_concurrent_restore",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "本机请求确认强停退出，并发恢复只启动一次，保留原模式和更新事件，另一服进程不变"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_disconnect",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "停止和恢复回包丢失后按原操作重查，重复请求不重跑"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_authorization",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "禁用及授权、来源、主机、输入、配置和设备校验，不回传私有字段"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_manual",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "用户停止以及手动重新启停后拒绝恢复"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_modified",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "保存、改回配置及更换绑定后拒绝旧请求"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_peers",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "其他实例、模拟器别名、自动或失效绑定影响占用确认，拒绝不安全的启停"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_stale",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "未运行、一次性任务、错误实例、竞争请求、后端重建均不能取得恢复资格"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_timeout",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "未确认退出保持等待，超时及意外退出拒绝恢复"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_spawn_failure",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "重启异常或子进程提前退出不重复启动"
+        },
+        {
           "id": "tests.core.test_runtime_ui.MaterialSelectUITests.test_pending_edits_keep_the_profile_that_registered_the_pin",
           "category": "规则",
           "requires_device": false,

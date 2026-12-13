@@ -1,4 +1,5 @@
 import argparse
+import os
 import queue
 import threading
 import time
@@ -1463,6 +1464,18 @@ def debug():
     AlasGUI().run()
 
 
+_control_server = None
+
+
+def start_local_control():
+    global _control_server
+    if not os.getenv("AES_CONTROL_PORT") or _control_server is not None:
+        return
+    from module.webui.control_server import start_control
+
+    _control_server = start_control()
+
+
 def startup():
     State.init()
     lang.reload()
@@ -1487,6 +1500,10 @@ def clearup():
     Notice: Ensure run it before uvicorn reload app,
     all process will NOT EXIT after close electron app.
     """
+    global _control_server
+    if _control_server is not None:
+        _control_server.stop()
+        _control_server = None
     logger.info("Start clearup")
     RemoteAccess.kill_ssh_process()
     # close_discord_rpc()
@@ -1560,6 +1577,7 @@ def app():
             lambda: ProcessManager.restart_processes(
                 instances=instances, ev=updater.event
             ),
+            start_local_control,
         ],
         on_shutdown=[clearup],
     )

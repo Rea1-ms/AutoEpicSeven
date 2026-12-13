@@ -1,8 +1,9 @@
 import argparse
 import os
 import queue
+import secrets
 import threading
-from multiprocessing import Process
+from multiprocessing import Process, RawValue
 from typing import Dict, List, Union
 
 import inflection
@@ -17,6 +18,9 @@ from module.webui.submodule.utils import get_available_func, get_tool_runner
 
 class ProcessManager:
     _processes: Dict[str, "ProcessManager"] = {}
+    # A device check spans all managers. Serialize it with the GUI, launcher and
+    # updater as well as other control requests, including manager creation.
+    lifecycle = threading.RLock()
 
     def __init__(self, config_name: str = "alas") -> None:
         self.config_name = config_name
@@ -26,13 +30,27 @@ class ProcessManager:
         self._log_lock = threading.Lock()
         self._log_end = 0
         self._process: Process = None
-        self._process_locks: Dict[str, threading.Lock] = {}
+        self.revision = None
+        self.mode = self.stop_event = self.binding = self.ready = None
+        self.stop_pending = False
         self.thd_log_queue_handler: threading.Thread = None
 
-    def start(self, func, ev: threading.Event = None) -> None:
-        if not self.alive:
+    def start(self, func, ev: threading.Event = None, *, restore=None) -> None:
+        with self.lifecycle:
+            # Even a no-op user action revokes a previous stop receipt.
+            self.revision = secrets.token_hex(16)
+            if self.alive:
+                return
             if func is None:
                 func = get_config_mod(self.config_name)
+            self.mode, self.stop_event = func, ev
+            self.stop_pending = False
+            self.binding = self.ready = None
+            if os.getenv("AES_CONTROL_PORT"):
+                from module.webui.control_profile import launch_binding
+
+                self.binding = launch_binding(self.config_name)
+                self.ready = RawValue("b", 0)
             self._process = Process(
                 target=ProcessManager.run_process,
                 args=(
@@ -40,6 +58,8 @@ class ProcessManager:
                     func,
                     self._renderable_queue,
                     ev,
+                    self.ready,
+                    restore,
                 ),
             )
             self._process.start()
@@ -56,29 +76,37 @@ class ProcessManager:
         )
         self.thd_log_queue_handler.start()
 
-    def stop(self) -> None:
-        try:
-            lock = self._process_locks[self.config_name]
-        except KeyError:
-            lock = threading.Lock()
-            self._process_locks[self.config_name] = lock
-
-        with lock:
+    def request_stop(self) -> bool:
+        with self.lifecycle:
+            self.revision = secrets.token_hex(16)
             if self.alive:
+                self.stop_pending = True
                 self._process.kill()
                 self._append_log(
                     f"[{self.config_name}] exited. Reason: Manual stop\n"
                 )
-            if self.thd_log_queue_handler is not None:
-                self.thd_log_queue_handler.join(timeout=1)
-                if self.thd_log_queue_handler.is_alive():
-                    logger.warning(
-                        "Log queue handler thread does not stop within 1 seconds"
-                    )
+                return True
+            return False
+
+    def stop(self) -> None:
+        with self.lifecycle:
+            self.request_stop()
+            handler = self.thd_log_queue_handler
+        if handler is not None:
+            handler.join(timeout=1)
+            if handler.is_alive():
+                logger.warning("Log queue handler thread does not stop within 1 seconds")
         logger.info(f"[{self.config_name}] exited")
 
     def _thread_log_queue_handler(self) -> None:
-        while self.alive:
+        while True:
+            # An immediate restore can occur while this thread is winding down.
+            # Publish retirement under the start lock so the new process always
+            # has a consumer, even if our final log call has not returned yet.
+            with self.lifecycle:
+                if not self.alive:
+                    self.thd_log_queue_handler = None
+                    break
             try:
                 log = self._renderable_queue.get(timeout=1)
             except queue.Empty:
@@ -133,13 +161,14 @@ class ProcessManager:
         """
         Create a new alas if not exists.
         """
-        if config_name not in cls._processes:
-            cls._processes[config_name] = ProcessManager(config_name)
-        return cls._processes[config_name]
+        with cls.lifecycle:
+            if config_name not in cls._processes:
+                cls._processes[config_name] = ProcessManager(config_name)
+            return cls._processes[config_name]
 
     @staticmethod
     def run_process(
-        config_name, func: str, q: queue.Queue, e: threading.Event = None
+        config_name, func: str, q: queue.Queue, e: threading.Event = None, ready=None, restore=None
     ) -> None:
         parser = argparse.ArgumentParser()
         parser.add_argument(
@@ -168,7 +197,15 @@ class ProcessManager:
 
                 if e is not None:
                     AzurLaneAutoScript.stop_event = e
-                AutoEpicSeven(config_name=config_name).loop()
+                scheduler = AutoEpicSeven(config_name=config_name)
+                if restore is not None:
+                    from module.webui.script_control import adopt_profile
+
+                    if not adopt_profile(scheduler, *restore):
+                        return
+                if ready is not None:
+                    ready.value = 1
+                scheduler.loop()
             elif (tool_runner := get_tool_runner(func)) is not None:
                 if func in DETAILED_TOOLS:
                     run_tool_with_progress(config_name, func, tool_runner)
@@ -186,11 +223,8 @@ class ProcessManager:
 
     @classmethod
     def running_instances(cls) -> List["ProcessManager"]:
-        l = []
-        for process in cls._processes.values():
-            if process.alive:
-                l.append(process)
-        return l
+        with cls.lifecycle:
+            return [process for process in cls._processes.values() if process.alive]
 
     @staticmethod
     def restart_processes(

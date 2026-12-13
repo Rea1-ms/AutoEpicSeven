@@ -45,6 +45,8 @@ uv run --no-sync gui.py --host 127.0.0.1
 
 保持终端打开，在浏览器访问 [本机网页](http://127.0.0.1:22669)。如果改过端口，使用启动日志中显示的端口。
 
+周检需要临时暂停某个配置时，可按 docs/local-control.md（本机脚本控制说明）启用独立接口。默认关闭，调用时不需要打开网页。
+
 [设备支持文档](https://github.com/LmeSzinc/AzurLaneAutoScript/wiki/Emulator_cn)，支持 Windows / Mac / Linux 以及各种骚方式运行。
 
 > **为什么使用模拟器？** 如果你用桌面端来运行脚本的话，游戏窗口必须保持在前台，我猜你也不想运行脚本的时候不能动鼠标键盘像个傻宝一样坐在那吧，所以用模拟器。
