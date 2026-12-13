@@ -62,15 +62,6 @@
         "zh-TW": "禮包碼兌換"
       }
     },
-    "card-CommunityAio-CommunityAio": {
-      "scheduler": true,
-      "i18n": {
-        "zh-CN": "社区 AIO 设置",
-        "en-US": "Community AIO Settings",
-        "ja-JP": "コミュニティ AIO 設定",
-        "zh-TW": "社群 AIO 設定"
-      }
-    },
     "card-DataUpdate-DataUpdate": {
       "scheduler": true,
       "i18n": {
@@ -206,14 +197,6 @@
         "en-US": "Tools",
         "ja-JP": "ツール",
         "zh-TW": "工具"
-      }
-    },
-    "card-CommunityAuth-CommunityAuth": {
-      "i18n": {
-        "zh-CN": "社区登录",
-        "en-US": "Community Login",
-        "ja-JP": "コミュニティログイン",
-        "zh-TW": "社群登入"
       }
     },
     "card-BuyPenguins-BuyPenguins": {

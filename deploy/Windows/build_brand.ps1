@@ -15,6 +15,13 @@ function Set-AesBuildBrand([string]$Part, [string]$GameRoot) {
     # userData. Both packaged archives must carry this product identity so
     # installing an updated app.asar also keeps the desktop profile separate.
     $manifest = Get-Content -Raw -LiteralPath 'package.json' | ConvertFrom-Json -AsHashtable
+    # Vite copies resources/tray into dist/main. Keep the upstream entry
+    # intact and dispatch community windows before starting the supervisor.
+    if ($manifest['main'] -ne 'dist/main/index.js') { throw 'Unexpected Alasio desktop entry.' }
+    foreach ($name in @('aes-entry.cjs', 'community.cjs')) {
+        Copy-Item -LiteralPath "$GameRoot/community/desktop/$name" -Destination "resources/tray/$name" -Force
+    }
+    $manifest['main'] = 'dist/main/aes-entry.cjs'
     $manifest['name'] = 'autoepicseven-desktop'
     $manifest['productName'] = 'AutoEpicSeven Desktop'
     $manifest['description'] = 'AutoEpicSeven desktop application'

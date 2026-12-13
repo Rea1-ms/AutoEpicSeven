@@ -1,0 +1,16 @@
+CommunityAuth:
+  groups:
+    CommunityAuth: null
+  displays:
+  - group: CommunityAuth
+
+CommunityAio:
+  groups:
+    Scheduler: SchedulerU00
+    CommunityAio: null
+  displays:
+  - info: CommunityAio
+    groups:
+    - task: CommunityAio
+      group: Scheduler
+    - CommunityAio

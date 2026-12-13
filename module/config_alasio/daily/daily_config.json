@@ -118,37 +118,6 @@
       }
     }
   },
-  "card-CommunityAio-CommunityAio": {
-    "_info": {"group": "CommunityAio", "arg": "_info", "card": "card-CommunityAio-CommunityAio"},
-    "Scheduler": {
-      "Enable": {
-        "task": "CommunityAio",
-        "group": "Scheduler",
-        "arg": "Enable",
-        "cls": "AesScheduler",
-        "dt": "enable",
-        "value": false,
-        "option": ["true", "false"]
-      },
-      "NextRun": {
-        "task": "CommunityAio",
-        "group": "Scheduler",
-        "arg": "NextRun",
-        "cls": "AesScheduler",
-        "dt": "datetime",
-        "value": "2020-01-01T00:00:00Z"
-      },
-      "ServerUpdate": {
-        "task": "CommunityAio",
-        "group": "Scheduler",
-        "arg": "ServerUpdate",
-        "cls": "AesScheduler",
-        "i18ngroup": "AesScheduler",
-        "dt": "input",
-        "value": "02:00"
-      }
-    }
-  },
   "card-DataUpdate-DataUpdate": {
     "_info": {"group": "DataUpdate", "arg": "_info", "card": "card-DataUpdate-DataUpdate"},
     "Scheduler": {

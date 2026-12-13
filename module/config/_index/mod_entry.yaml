@@ -35,15 +35,17 @@ Mod:
     Alas.Game.PackageName:
       auto:
       - RedeemCode
-      - CommunityAio
-      - CommunityAuth
       OVERSEA-Play:
       - RedeemCode
-      - CommunityAio
-      - CommunityAuth
   # Stored config rows that the mod migrates or keeps for rollback
   # Map each storage task to its group names; automatic repair leaves their bytes intact
   repair_preserve_rows:
+    CommunityAio:
+    - CommunityAio
+    - Scheduler
+    CommunityAuth:
+    - CommunityAuth
+    - Scheduler
     DataUpdate:
     - Dashboard
     LimitedActivity:
@@ -63,7 +65,7 @@ Scheduler:
   scheduler_priority: |-
     RestartDevice > RestartGame > Restart > MissionReward > Gacha > SanctuaryDaily > RedeemCode > Mail > Store > PetsGift
     > DataUpdate > Arena > Combat > SanctuaryMonthly > Knights
-    > SecretShop > Pets > CommunityAio
+    > SecretShop > Pets
     > LimitedActivity > SpecialActivity
   # Tasks unavailable for a selected config option
   # Map Task.Group.Arg to its string option values and the tasks each value excludes

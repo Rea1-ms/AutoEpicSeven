@@ -12,7 +12,10 @@ class ManualConfig:
     MANUAL_TOOL_TASKS = tuple(json.loads(
         (Path(__file__).resolve().parents[1] / 'manual_tasks.json').read_bytes()
     ))
-    MANUAL_ONLY_TOOLS = frozenset((*MANUAL_TOOL_TASKS, 'CommunityAuth'))
+    MANUAL_ONLY_TOOLS = frozenset(MANUAL_TOOL_TASKS)
+    # Old injected profiles can contain enabled tasks missing from the
+    # generated index. Those rows must never call a second community worker.
+    UNSCHEDULED_TASKS = MANUAL_ONLY_TOOLS | {'CommunityAio', 'CommunityAuth'}
 
     # Keep task order here for both normal runs and daily mission reviews.
     # Daily budgets decide how much a task does, never reorder the due queue.
@@ -20,7 +23,7 @@ class ManualConfig:
     SCHEDULER_PRIORITY = """
     RestartDevice > RestartGame > Restart > MissionReward > Gacha > SanctuaryDaily > RedeemCode > Mail > Store > PetsGift
     > DataUpdate > Arena > Combat > SanctuaryMonthly > Knights
-    > SecretShop > Pets > CommunityAio
+    > SecretShop > Pets
     > LimitedActivity > SpecialActivity
     """
 

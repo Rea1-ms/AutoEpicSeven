@@ -63,7 +63,7 @@ class TaskOperations(TaskRecordsMixin):
         self.for_task(task).Scheduler.NextRun = due
 
     def is_task_enabled(self, task):
-        if task in ManualConfig.MANUAL_ONLY_TOOLS:
+        if task in ManualConfig.UNSCHEDULED_TASKS:
             return False
         ref = self.mod.task_index_data().get(task)
         if ref is None or 'Scheduler' not in ref.group:
@@ -79,7 +79,7 @@ class TaskOperations(TaskRecordsMixin):
         return bool(get_config_current_value(task, 'Scheduler', model, 'Enable', row.value if row else None))
 
     def task_call(self, task, force_call=True):
-        if task in ManualConfig.MANUAL_ONLY_TOOLS:
+        if task in ManualConfig.UNSCHEDULED_TASKS:
             return False
         if self.cross_get(task, 'Scheduler', 'NextRun') is None:
             raise ScriptError(f'Task to call: `{task}` does not have a scheduler')

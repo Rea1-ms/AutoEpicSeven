@@ -46,10 +46,6 @@ class ConfigGenerated(AlasioConfigBase):
     # Scheduler: "aes.AesScheduler"
     RedeemCodeRuntime: "daily.RedeemCodeRuntime"
 
-    # ----- CommunityAio -----
-    # Scheduler: "aes.AesScheduler"
-    CommunityAio: "daily.CommunityAio"
-
     # ----- DataUpdate -----
     # Scheduler: "aes.AesScheduler"
     ResourceRuntime: "daily.ResourceRuntime"
@@ -120,10 +116,6 @@ class ConfigGenerated(AlasioConfigBase):
     # Scheduler: "aes.AesScheduler"
     # Combat: "daily.CombatFarmCombat"
     # CombatRuntime: "daily.CombatRuntime"
-
-    # ----- CommunityAuth -----
-    # Scheduler: "aes.ManualRequest"
-    CommunityAuth: "tool.CommunityAuth"
 
     # ----- BuyPenguins -----
     # Scheduler: "aes.ManualRequest"

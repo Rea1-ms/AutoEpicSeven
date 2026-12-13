@@ -1,0 +1,8 @@
+CommunityAuth:
+  args:
+    Profile: ''
+
+CommunityAio:
+  args:
+    Actions: false
+    Exchange: false

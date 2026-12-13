@@ -43,13 +43,6 @@ Mail:
       hide: true
       advanced: true
 
-CommunityAio:
-  args:
-    CredentialsFile:
-      value: ''
-      hide: true
-      advanced: true
-
 Knights:
   args:
     ClaimSigninRateReward: true

@@ -5,13 +5,6 @@ CombatFarm:
     CombatRuntime: null
   displays: []
 
-CommunityAuth:
-  groups:
-    Scheduler: ManualRequest
-    CommunityAuth: null
-  displays:
-  - group: CommunityAuth
-
 BuyPenguins:
   groups:
     Scheduler: ManualRequest

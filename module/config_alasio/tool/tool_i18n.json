@@ -39,48 +39,6 @@
       }
     }
   },
-  "CommunityAuth": {
-    "_info": {
-      "zh-CN": {
-        "name": "社区登录",
-        "help": "用于管理国服社区协议任务所需的本地凭证。点击 Start 会打开登录窗口并在日志中等待凭证写入。"
-      },
-      "en-US": {
-        "name": "Community Login",
-        "help": "Manage local credentials for the CN community protocol task. Start opens the login window and waits for credentials in the log."
-      },
-      "ja-JP": {
-        "name": "コミュニティログイン",
-        "help": "CN コミュニティプロトコルタスク用のローカル認証情報を管理します。Start でログイン画面を開き、ログで認証情報の書き込みを待機します。"
-      },
-      "zh-TW": {
-        "name": "社群登入",
-        "help": "用於管理國服社群協議任務所需的本機憑證。點擊 Start 會開啟登入視窗並在日誌中等待憑證寫入。"
-      }
-    },
-    "WaitTimeout": {
-      "zh-CN": {
-        "name": "等待登录完成最多秒数",
-        "help": "Start 后工具任务会在日志区轮询凭证文件，超过该时间仍未抓到有效凭证则结束。",
-        "option_i18n": {"60": "60", "180": "180", "300": "300", "600": "600"}
-      },
-      "en-US": {
-        "name": "Maximum login wait seconds",
-        "help": "After Start, the tool polls the credentials file in the log area and exits if no valid CK is captured in time.",
-        "option_i18n": {"60": "60", "180": "180", "300": "300", "600": "600"}
-      },
-      "ja-JP": {
-        "name": "ログイン完了待機秒数",
-        "help": "Start 後、ツールはログ領域で認証情報ファイルを監視し、有効な CK を取得できないまま時間切れになると終了します。",
-        "option_i18n": {"60": "60", "180": "180", "300": "300", "600": "600"}
-      },
-      "zh-TW": {
-        "name": "等待登入完成最多秒數",
-        "help": "Start 後工具任務會在日誌區輪詢憑證檔案，超過該時間仍未抓到有效 CK 則結束。",
-        "option_i18n": {"60": "60", "180": "180", "300": "300", "600": "600"}
-      }
-    }
-  },
   "BuyPenguins": {
     "_info": {
       "zh-CN": {

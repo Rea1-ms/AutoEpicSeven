@@ -20,16 +20,6 @@ RedeemCode:
       task: RedeemCode
       group: Scheduler
 
-CommunityAio:
-  groups:
-    Scheduler: AesScheduler
-    CommunityAio: null
-  displays:
-  - info: CommunityAio
-    groups:
-    - task: CommunityAio
-      group: Scheduler
-
 DataUpdate:
   groups:
     Scheduler: AesScheduler

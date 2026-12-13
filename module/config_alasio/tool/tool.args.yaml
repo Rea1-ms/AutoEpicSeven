@@ -2,20 +2,6 @@ CombatFarm: null
 
 AutomatonTower: null
 
-CommunityAuth:
-  args:
-    CredentialsFile:
-      value: ''
-      hide: true
-      advanced: true
-    WaitTimeout:
-      value: 300
-      option:
-      - 60
-      - 180
-      - 300
-      - 600
-
 BuyPenguins:
   args:
     BatchCount:

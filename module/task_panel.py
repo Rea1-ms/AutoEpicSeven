@@ -4,43 +4,20 @@ import contextlib
 import json
 import os
 import sys
-from datetime import datetime, timezone
 from pathlib import Path
-
-
-def community_panel(account, action, labels):
-    from module.config_alasio.community_panel import state
-
-    if action not in ('view', 'refresh'):
-        raise ValueError('Unknown action')
-    info = state(account)
-    if not info:
-        return {}
-    controls = [{'kind': 'text', 'text': labels[info['status']]}]
-    if info['expires_at'] is not None:
-        deadline = datetime.fromtimestamp(info['expires_at'], tz=timezone.utc)
-        controls.append({'kind': 'text', 'text': labels['expires'].format(deadline.isoformat())})
-    controls.extend([
-        {'kind': 'button', 'action': 'refresh', 'label': labels['refresh']},
-        {'kind': 'link', 'url': info['url'], 'label': labels['community_link']},
-    ])
-    return {'title': labels['community'], 'description': labels['community_help'], 'controls': controls}
 
 
 def dispatch(request):
     import yaml
 
     task = request['task']
-    if task not in ('AutomatonTower', 'CommunityAuth'):
+    if task != 'AutomatonTower':
         return {}
     translations = yaml.safe_load(Path(__file__).with_name('task_panel.i18n.yaml').read_bytes())
     labels = translations.get(request['language'], translations['en-US'])
     account = request['config_name']
     action = request['action']
     try:
-        if task == 'CommunityAuth':
-            return community_panel(account, action, labels)
-
         from module.config_alasio.tower_panel import tower_panel
         from tasks.automaton_tower.policy import ProfileError
         from tasks.automaton_tower.profile_store import ProfileStore

@@ -1,0 +1,20 @@
+{
+  "RestartDevice": {
+    "zh-CN": "RestartDevice",
+    "en-US": "RestartDevice",
+    "ja-JP": "RestartDevice",
+    "zh-TW": "RestartDevice"
+  },
+  "RestartGame": {
+    "zh-CN": "RestartGame",
+    "en-US": "RestartGame",
+    "ja-JP": "RestartGame",
+    "zh-TW": "RestartGame"
+  },
+  "CommunityAio": {
+    "zh-CN": "社区签到",
+    "en-US": "Community Check-in",
+    "ja-JP": "コミュニティチェックイン",
+    "zh-TW": "社群簽到"
+  }
+}

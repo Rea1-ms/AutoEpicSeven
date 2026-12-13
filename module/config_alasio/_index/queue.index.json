@@ -35,12 +35,6 @@
     "ja-JP": "ギフトコード交換",
     "zh-TW": "禮包碼兌換"
   },
-  "CommunityAio": {
-    "zh-CN": "社区 AIO",
-    "en-US": "Community AIO",
-    "ja-JP": "コミュニティ AIO",
-    "zh-TW": "社群 AIO"
-  },
   "DataUpdate": {
     "zh-CN": "仪表盘更新",
     "en-US": "Dashboard Upd",
@@ -124,12 +118,6 @@
     "en-US": "Repeat Farming",
     "ja-JP": "反復周回",
     "zh-TW": "反覆刷取"
-  },
-  "CommunityAuth": {
-    "zh-CN": "社区登录",
-    "en-US": "Community Login",
-    "ja-JP": "コミュニティログイン",
-    "zh-TW": "社群登入"
   },
   "BuyPenguins": {
     "zh-CN": "企鹅批量购买",

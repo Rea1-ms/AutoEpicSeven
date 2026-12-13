@@ -54,13 +54,6 @@
     },
     "config": {"task": ["RedeemCode"], "group": []}
   },
-  "CommunityAio": {
-    "group": {
-      "Scheduler": {"file": "aes/aes_model.py", "cls": "AesScheduler", "task": "CommunityAio"},
-      "CommunityAio": {"file": "daily/daily_model.py", "cls": "CommunityAio", "task": "CommunityAio"}
-    },
-    "config": {"task": ["CommunityAio"], "group": []}
-  },
   "DataUpdate": {
     "group": {
       "Scheduler": {"file": "aes/aes_model.py", "cls": "AesScheduler", "task": "DataUpdate"},
@@ -182,13 +175,6 @@
       "CombatRuntime": {"file": "daily/daily_model.py", "cls": "CombatRuntime", "task": "CombatFarm"}
     },
     "config": {"task": ["CombatFarm"], "group": []}
-  },
-  "CommunityAuth": {
-    "group": {
-      "Scheduler": {"file": "aes/aes_model.py", "cls": "ManualRequest", "task": "CommunityAuth"},
-      "CommunityAuth": {"file": "tool/tool_model.py", "cls": "CommunityAuth", "task": "CommunityAuth"}
-    },
-    "config": {"task": ["CommunityAuth"], "group": []}
   },
   "BuyPenguins": {
     "group": {

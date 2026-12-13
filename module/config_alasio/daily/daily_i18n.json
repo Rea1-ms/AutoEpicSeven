@@ -149,26 +149,6 @@
       }
     }
   },
-  "CommunityAio": {
-    "_info": {
-      "zh-CN": {
-        "name": "社区 AIO 设置",
-        "help": "配置 community/aio.py 运行参数。"
-      },
-      "en-US": {
-        "name": "Community AIO Settings",
-        "help": "Configure runtime options for community/aio.py."
-      },
-      "ja-JP": {
-        "name": "コミュニティ AIO 設定",
-        "help": "community/aio.py の実行オプションを設定します。"
-      },
-      "zh-TW": {
-        "name": "社群 AIO 設定",
-        "help": "設定 community/aio.py 執行參數。"
-      }
-    }
-  },
   "Knights": {
     "_info": {
       "zh-CN": {

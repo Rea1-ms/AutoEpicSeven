@@ -19,7 +19,7 @@
     ],
     "config": {
       "task": ["MissionReward", "Mail", "SanctuaryDaily", "Arena", "Store", "Gacha", "Pets", "LimitedActivity"],
-      "group": [["RedeemCode", "Scheduler"], ["CommunityAio", "Scheduler"], ["DataUpdate", "Scheduler"], ["Knights", "Knights"], ["Knights", "KnightsShopMonthly"], ["Knights", "KnightsShopWeekly"], ["Knights", "KnightsTeamBattle"], ["Knights", "Scheduler"], ["PetsGift", "Scheduler"], ["SecretShop", "Scheduler"], ["SecretShop", "SecretShop"], ["Combat", "Combat"], ["Combat", "Scheduler"], ["SpecialActivity", "Scheduler"], ["SpecialActivity", "SpecialActivity"]]
+      "group": [["RedeemCode", "Scheduler"], ["DataUpdate", "Scheduler"], ["Knights", "Knights"], ["Knights", "KnightsShopMonthly"], ["Knights", "KnightsShopWeekly"], ["Knights", "KnightsTeamBattle"], ["Knights", "Scheduler"], ["PetsGift", "Scheduler"], ["SecretShop", "Scheduler"], ["SecretShop", "SecretShop"], ["Combat", "Combat"], ["Combat", "Scheduler"], ["SpecialActivity", "Scheduler"], ["SpecialActivity", "SpecialActivity"]]
     }
   },
   "dashboard": {
@@ -65,7 +65,7 @@
     ],
     "config": {
       "task": ["BuyPenguins", "EquipmentReroll", "Episode", "AutomatonTower"],
-      "group": [["CommunityAuth", "CommunityAuth"], ["DimensionalExploration", "DimensionalExploration"], ["DimensionalExploration", "Scheduler"]]
+      "group": [["DimensionalExploration", "DimensionalExploration"], ["DimensionalExploration", "Scheduler"]]
     }
   }
 }

@@ -240,10 +240,6 @@ class AutoEpicSeven(AzurLaneAutoScript):
                 remaining = max((next_run - datetime.now()).total_seconds(), 0)
                 time.sleep(min(5, remaining or 0.1))
 
-    def community_aio(self):
-        from tasks.community_aio.community_aio import CommunityAio
-        return CommunityAio(config=self.config, device=self.device, task="CommunityAio").run()
-
     def benchmark(self):
         from module.daemon.benchmark import run_benchmark
         run_benchmark(config=self.config)

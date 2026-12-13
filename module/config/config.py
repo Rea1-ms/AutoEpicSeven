@@ -229,7 +229,7 @@ class AzurLaneConfig(AesSqliteAdapter, ManualConfig):
             # in memory. Only an initialized account owns a native DB snapshot.
             for name, data in self.data.items():
                 func = Function(data)
-                if func.enable and name not in self.MANUAL_ONLY_TOOLS:
+                if func.enable and name not in self.UNSCHEDULED_TASKS:
                     yield func
             return
 
@@ -255,7 +255,7 @@ class AzurLaneConfig(AesSqliteAdapter, ManualConfig):
         if AzurLaneConfig.is_hoarding_task:
             now -= self.hoarding
         for func in functions:
-            if func.command in self.MANUAL_ONLY_TOOLS:
+            if func.command in self.UNSCHEDULED_TASKS:
                 continue
             if func.command == "RedeemCode" and server_.is_oversea_server(self.Emulator_PackageName):
                 continue
@@ -508,7 +508,7 @@ class AzurLaneConfig(AesSqliteAdapter, ManualConfig):
         Returns:
             bool: If called.
         """
-        if task in self.MANUAL_ONLY_TOOLS:
+        if task in self.UNSCHEDULED_TASKS:
             logger.info(f"Task call: {task} (skipped because it is a manual tool)")
             return False
         if deep_get(self.data, keys=f"{task}.Scheduler.NextRun", default=None) is None:
@@ -572,7 +572,7 @@ class AzurLaneConfig(AesSqliteAdapter, ManualConfig):
             self.task_stop(message=message)
 
     def is_task_enabled(self, task):
-        return task not in self.MANUAL_ONLY_TOOLS and bool(
+        return task not in self.UNSCHEDULED_TASKS and bool(
             self.cross_get(keys=[task, 'Scheduler', 'Enable'], default=False)
         )
 

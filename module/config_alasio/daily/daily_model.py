@@ -29,10 +29,6 @@ class Mail(a.GroupBase):
     LastRemainingSince: a.T_DATETIME = a.DEFAULT_TIME
 
 
-class CommunityAio(a.GroupBase):
-    CredentialsFile: str = ''
-
-
 LITERAL_Knights_RequestItem = t.Literal['LowerLevelFairyFlower', 'BeginnerPenguin']
 
 

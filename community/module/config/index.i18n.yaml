@@ -1,0 +1,12 @@
+nav:
+  daily:
+    zh-CN: 国服社区
+    en-US: CN Community
+    ja-JP: 中国版コミュニティ
+    zh-TW: 國服社群
+queue:
+  CommunityAio:
+    zh-CN: 社区签到
+    en-US: Community Check-in
+    ja-JP: コミュニティチェックイン
+    zh-TW: 社群簽到

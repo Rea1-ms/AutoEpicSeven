@@ -1,17 +1,4 @@
 {
-  "card-CommunityAuth-CommunityAuth": {
-    "_info": {"group": "CommunityAuth", "arg": "_info", "card": "card-CommunityAuth-CommunityAuth"},
-    "CommunityAuth": {
-      "WaitTimeout": {
-        "task": "CommunityAuth",
-        "group": "CommunityAuth",
-        "arg": "WaitTimeout",
-        "dt": "select",
-        "value": 300,
-        "option": [60, 180, 300, 600]
-      }
-    }
-  },
   "card-BuyPenguins-BuyPenguins": {
     "_info": {"group": "BuyPenguins", "arg": "_info", "card": "card-BuyPenguins-BuyPenguins"},
     "Scheduler": {

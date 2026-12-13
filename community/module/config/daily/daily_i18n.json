@@ -1,0 +1,96 @@
+{
+  "CommunityAuth": {
+    "_info": {
+      "zh-CN": {
+        "name": "社区登录",
+        "help": "用桌面窗口登录国服社区，也可沿用本机授权。"
+      },
+      "en-US": {
+        "name": "Community login",
+        "help": "Sign in on the desktop or reuse existing local authorization."
+      },
+      "ja-JP": {
+        "name": "コミュニティログイン",
+        "help": "デスクトップでログインするか、既存のローカル認証を使えます。"
+      },
+      "zh-TW": {
+        "name": "社群登入",
+        "help": "用桌面視窗登入國服社群，也可沿用本機授權。"
+      }
+    },
+    "Profile": {
+      "zh-CN": {
+        "name": "本机授权名称",
+        "help": "桌面登录时留空。仅在复用本机授权时填写原游戏配置名，请勿填写密码或文件路径。"
+      },
+      "en-US": {
+        "name": "Local authorization name",
+        "help": "Leave blank for desktop sign-in. For local authorization, enter the old game profile name only, never a password or path."
+      },
+      "ja-JP": {
+        "name": "ローカル認証名",
+        "help": "デスクトップでは空欄にします。ローカル認証にはゲーム設定名のみ入力し、パスワードやパスは入力しないでください。"
+      },
+      "zh-TW": {
+        "name": "本機授權名稱",
+        "help": "桌面登入時留空。僅在沿用本機授權時填寫原遊戲設定名，請勿填寫密碼或檔案路徑。"
+      }
+    }
+  },
+  "CommunityAio": {
+    "_info": {
+      "zh-CN": {
+        "name": "社区签到",
+        "help": "启用后启动此配置。每天北京时间零点签到，首次到期时立即执行。无需启动模拟器。"
+      },
+      "en-US": {
+        "name": "Community check-in",
+        "help": "Enable this task and start the profile. Check in when due and then at midnight in China. No emulator required."
+      },
+      "ja-JP": {
+        "name": "コミュニティチェックイン",
+        "help": "有効にして設定を開始します。初回は予定時刻、以降は毎日中国時間の午前0時に実行します。エミュレーターは不要です。"
+      },
+      "zh-TW": {
+        "name": "社群簽到",
+        "help": "啟用後啟動此設定。每天北京時間零點簽到，首次到期時立即執行。無需啟動模擬器。"
+      }
+    },
+    "Actions": {
+      "zh-CN": {
+        "name": "完成社区互动",
+        "help": "仅限原有本机授权。签到后浏览、点赞和分享帖子。"
+      },
+      "en-US": {
+        "name": "Community activities",
+        "help": "Existing local authorization only. Browse, like and share posts after checking in."
+      },
+      "ja-JP": {
+        "name": "コミュニティ活動",
+        "help": "既存のローカル認証専用です。チェックイン後に投稿を閲覧、いいね、共有します。"
+      },
+      "zh-TW": {
+        "name": "完成社群互動",
+        "help": "僅限原有本機授權。簽到後瀏覽、按讚和分享貼文。"
+      }
+    },
+    "Exchange": {
+      "zh-CN": {
+        "name": "自动兑换积分商品",
+        "help": "仅限原有本机授权。签到后使用社区积分兑换所有符合条件的商品，会消耗积分。"
+      },
+      "en-US": {
+        "name": "Redeem rewards automatically",
+        "help": "Existing local authorization only. Spend community points on all eligible items after checking in."
+      },
+      "ja-JP": {
+        "name": "ポイントの自動交換",
+        "help": "既存のローカル認証専用です。チェックイン後、ポイントを消費して交換可能な商品をすべて交換します。"
+      },
+      "zh-TW": {
+        "name": "自動兌換積分商品",
+        "help": "僅限原有本機授權。簽到後使用社群積分兌換所有符合條件的商品，會消耗積分。"
+      }
+    }
+  }
+}

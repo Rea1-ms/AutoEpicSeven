@@ -1,0 +1,52 @@
+{
+  "card-CommunityAuth-CommunityAuth": {
+    "_info": {"group": "CommunityAuth", "arg": "_info", "card": "card-CommunityAuth-CommunityAuth"},
+    "CommunityAuth": {
+      "Profile": {
+        "task": "CommunityAuth",
+        "group": "CommunityAuth",
+        "arg": "Profile",
+        "dt": "input",
+        "value": ""
+      }
+    }
+  },
+  "card-CommunityAio-CommunityAio": {
+    "_info": {"group": "CommunityAio", "arg": "_info", "card": "card-CommunityAio-CommunityAio"},
+    "Scheduler": {
+      "Enable": {
+        "task": "CommunityAio",
+        "group": "Scheduler",
+        "arg": "Enable",
+        "cls": "SchedulerU00",
+        "dt": "enable",
+        "value": false,
+        "option": ["true", "false"]
+      },
+      "NextRun": {
+        "task": "CommunityAio",
+        "group": "Scheduler",
+        "arg": "NextRun",
+        "cls": "SchedulerU00",
+        "dt": "datetime",
+        "value": "2020-01-01T00:00:00Z"
+      }
+    },
+    "CommunityAio": {
+      "Actions": {
+        "task": "CommunityAio",
+        "group": "CommunityAio",
+        "arg": "Actions",
+        "dt": "checkbox",
+        "value": false
+      },
+      "Exchange": {
+        "task": "CommunityAio",
+        "group": "CommunityAio",
+        "arg": "Exchange",
+        "dt": "checkbox",
+        "value": false
+      }
+    }
+  }
+}

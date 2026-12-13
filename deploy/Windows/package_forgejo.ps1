@@ -105,6 +105,7 @@ if (-not (Test-Path -LiteralPath "$buildSource/webapp/shared/branding.ts" -PathT
 # approvals out of package.json. Adapt only the archived build inputs.
 if ($CacheRoot) {
     $recipeFiles = @($PSCommandPath, "$PSScriptRoot/build_cache.ps1", "$PSScriptRoot/build_brand.ps1",
+        "$game/community/desktop/aes-entry.cjs", "$game/community/desktop/community.cjs",
         "$game/webapp/buildResources/icon.png", "$game/webapp/buildResources/icon.ico")
     $recipe = (Get-FileHash -LiteralPath $recipeFiles).Hash -join ':'
     $key = Get-AesFrameworkCacheKey $frameworkCommit (node -p "process.version+'-'+process.platform+'-'+process.arch") $pnpmVersion $recipe
@@ -137,6 +138,11 @@ foreach ($part in @('frontend', 'webapp')) {
         & $pnpm.Source install --frozen-lockfile
         & $pnpm.Source run build
         if ($part -eq 'webapp') {
+            foreach ($asset in @('index.js', 'aes-entry.cjs', 'community.cjs')) {
+                if (-not (Test-Path -LiteralPath "dist/main/$asset" -PathType Leaf)) {
+                    throw "Missing desktop entry: $asset"
+                }
+            }
             & $pnpm.Source exec electron-builder --win --x64 --dir --publish never `
                 --config.productName=AES --config.executableName=AES --config.appId=org.autoepicseven.desktop
         }

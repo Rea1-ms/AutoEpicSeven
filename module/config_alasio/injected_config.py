@@ -195,7 +195,7 @@ class InjectedTaskConfig(TaskRecordsMixin):
         return getattr(self.legacy, 'pending_task', []), getattr(self.legacy, 'waiting_task', [])
 
     def is_task_enabled(self, task):
-        if task in ManualConfig.MANUAL_ONLY_TOOLS:
+        if task in ManualConfig.UNSCHEDULED_TASKS:
             return False
         enabled = getattr(self.legacy, 'is_task_enabled', None)
         if enabled is not None:
@@ -215,7 +215,7 @@ class InjectedTaskConfig(TaskRecordsMixin):
         return self.legacy.task_delay(**options)
 
     def task_call(self, task, force_call=_MISSING):
-        if task in ManualConfig.MANUAL_ONLY_TOOLS:
+        if task in ManualConfig.UNSCHEDULED_TASKS:
             return False
         if force_call is _MISSING:
             return self.legacy.task_call(task)

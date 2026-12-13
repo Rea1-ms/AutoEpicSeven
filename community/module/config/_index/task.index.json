@@ -1,0 +1,45 @@
+{
+  "Device": {
+    "group": {
+      "Emulator": {"file": "alasio/device_model.py", "cls": "Emulator", "task": "Device"},
+      "EmulatorInfo": {"file": "alasio/device_model.py", "cls": "EmulatorInfo", "task": "Device"},
+      "Error": {"file": "alasio/device_model.py", "cls": "Error", "task": "Device"},
+      "Optimization": {"file": "alasio/device_model.py", "cls": "Optimization", "task": "Device"}
+    },
+    "config": {"task": ["Device"], "group": []}
+  },
+  "RestartDevice": {
+    "group": {
+      "Scheduler": {"file": "alasio/alasio_model.py", "cls": "Scheduler", "task": "RestartDevice"}
+    },
+    "config": {"task": ["RestartDevice"], "group": []}
+  },
+  "RestartGame": {
+    "group": {
+      "Scheduler": {"file": "alasio/alasio_model.py", "cls": "Scheduler", "task": "RestartGame"}
+    },
+    "config": {"task": ["RestartGame"], "group": []}
+  },
+  "CommunityAuth": {
+    "group": {
+      "CommunityAuth": {"file": "daily/daily_model.py", "cls": "CommunityAuth", "task": "CommunityAuth"}
+    },
+    "config": {"task": ["CommunityAuth"], "group": []}
+  },
+  "CommunityAio": {
+    "group": {
+      "Scheduler": {"file": "alasio/alasio_model.py", "cls": "SchedulerU00", "task": "CommunityAio"},
+      "CommunityAio": {"file": "daily/daily_model.py", "cls": "CommunityAio", "task": "CommunityAio"}
+    },
+    "config": {"task": ["CommunityAio"], "group": []}
+  },
+  "_global_bind": {
+    "group": {
+      "Emulator": {"file": "alasio/device_model.py", "cls": "Emulator", "task": "Device"},
+      "EmulatorInfo": {"file": "alasio/device_model.py", "cls": "EmulatorInfo", "task": "Device"},
+      "Error": {"file": "alasio/device_model.py", "cls": "Error", "task": "Device"},
+      "Optimization": {"file": "alasio/device_model.py", "cls": "Optimization", "task": "Device"}
+    },
+    "config": {"task": ["Device"], "group": []}
+  }
+}

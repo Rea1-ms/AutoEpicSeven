@@ -1,0 +1,80 @@
+zh-CN:
+  community: 国服社区授权
+  community_help: 点「桌面登录」，在官方窗口完成登录。若窗口没有自动关闭，请手动关闭后刷新状态。桌面登录仅用于签到，互动和兑换仍需原有本机授权。
+  login: 桌面登录
+  use_local: 改用原有本机授权
+  no_desktop: 请从支持社区登录的桌面版启动。
+  desktop_opening: 请在运行脚本的电脑上完成官方登录，再刷新状态。
+  desktop_ready: 官网已确认登录，签到将使用此桌面账号。
+  desktop_unconfirmed: 尚未确认登录。可重新打开登录窗口，或在签到时由官网确认。
+  desktop_signed: 上次运行已从官网确认签到。
+  desktop_expired: 官网要求重新登录，请点「桌面登录」。
+  desktop_retry: 未能确认签到结果，稍后会自动重试。
+  community_link: 打开官方社区
+  missing: 未找到本地授权文件。
+  valid: 本地授权信息可用。
+  expired: 本地授权已过期。
+  expires: 到期时间（UTC） {0}
+  refresh: 刷新状态
+  invalid: 无法完成操作，请检查输入和本地文件。
+  unavailable: 无法读取
+en-US:
+  community: CN community authorization
+  community_help: Sign in on the official site in the desktop window. Close it if it stays open, then refresh. Desktop sign-in supports check-in only. Interactions and redemption require existing local authorization.
+  login: Desktop sign-in
+  use_local: Use existing local authorization
+  no_desktop: Start the desktop edition with community sign-in support.
+  desktop_opening: Complete sign-in on the computer running the scheduler, then refresh.
+  desktop_ready: The official site confirmed sign-in. Check-in will use this desktop account.
+  desktop_unconfirmed: Sign-in not confirmed. Reopen the window or let the site verify on the next check-in.
+  desktop_signed: The site confirmed the last check-in.
+  desktop_expired: The site requires you to sign in again.
+  desktop_retry: Check-in could not be confirmed. Will retry later.
+  community_link: Open official community
+  missing: No local authorization file found.
+  valid: Local authorization is available.
+  expired: Local authorization has expired.
+  expires: Expires (UTC) {0}
+  refresh: Refresh status
+  invalid: Could not complete this action. Check your input and local files.
+  unavailable: Unavailable
+ja-JP:
+  community: 中国サーバーのコミュニティ認証
+  community_help: デスクトップの公式サイトでログインしてください。ウィンドウが残る場合は閉じてから状態を更新してください。デスクトップ版はチェックインのみ対応し、交流や交換には既存のローカル認証が必要です。
+  login: デスクトップでログイン
+  use_local: 既存のローカル認証を使う
+  no_desktop: コミュニティ認証に対応したデスクトップ版から起動してください。
+  desktop_opening: 実行中のパソコンでログインし、状態を更新してください。
+  desktop_ready: 公式サイトでログインを確認しました。このアカウントでチェックインします。
+  desktop_unconfirmed: ログイン未確認です。再度ログインするか次のチェックイン時に確認してください。
+  desktop_signed: 前回のチェックインは公式サイトで確認済みです。
+  desktop_expired: 再度ログインしてください。
+  desktop_retry: 結果を確認できません。後で再試行します。
+  community_link: 公式コミュニティを開く
+  missing: ローカル認証ファイルがありません。
+  valid: ローカル認証情報は有効です。
+  expired: ローカル認証の期限が切れています。
+  expires: 有効期限（UTC） {0}
+  refresh: 状態を更新
+  invalid: 操作できませんでした。入力内容とローカルファイルを確認してください。
+  unavailable: 読み込み不可
+zh-TW:
+  community: 國服社群授權
+  community_help: 點「桌面登入」在官方視窗完成登入。若視窗沒有自動關閉，請手動關閉後重新整理狀態。桌面登入僅用於簽到，互動和兌換仍需原有本機授權。
+  login: 桌面登入
+  use_local: 改用原有本機授權
+  no_desktop: 請從支援社群登入的桌面版啟動。
+  desktop_opening: 請在執行腳本的電腦上完成官方登入，再重新整理狀態。
+  desktop_ready: 官網已確認登入，簽到將使用此桌面帳號。
+  desktop_unconfirmed: 尚未確認登入。可重新開啟登入視窗，或在簽到時由官網確認。
+  desktop_signed: 上次執行已從官網確認簽到。
+  desktop_expired: 官網要求重新登入，請點「桌面登入」。
+  desktop_retry: 無法確認簽到結果，稍後會自動重試。
+  community_link: 開啟官方社群
+  missing: 找不到本機授權檔案。
+  valid: 本機授權資訊可用。
+  expired: 本機授權已過期。
+  expires: 到期時間（UTC） {0}
+  refresh: 重新整理狀態
+  invalid: 無法完成操作，請檢查輸入與本機檔案。
+  unavailable: 無法讀取

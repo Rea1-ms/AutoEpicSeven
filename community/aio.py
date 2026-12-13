@@ -10,7 +10,7 @@ from dataclasses import dataclass
 from typing import Any, Callable
 
 import requests
-from module.base.utils import ensure_time
+from alasio.base.servertime import random_time
 
 BASE_URL = "https://sns.zlongame.com/pdapi"
 DEFAULT_HEADERS = {
@@ -52,7 +52,7 @@ class ApiResult:
 
 
 def default_sleep(second: int | float | tuple[float, float] | str) -> None:
-    time.sleep(ensure_time(second))
+    time.sleep(random_time(second))
 
 
 def decode_jwt_claims(token: str) -> dict[str, Any]:
@@ -586,6 +586,13 @@ class EpicSevenCommunityAIO:
                 "exchange_summary": None,
                 "skipped_reason": "role_not_bound",
             }
+        if not sign_ok:
+            # Failed check-ins can be retried. Do not spend points or repeat
+            # interactions on a failed request.
+            return {
+                "sign_ok": False, "sign_message": sign_result.message,
+                "action_summary": None, "exchange_summary": None, "skipped_reason": "sign_failed",
+            }
         self.delay()
 
         action_summary: dict[str, int] | None = None
@@ -676,8 +683,12 @@ def resolve_credentials_inputs(
     jsessionid: str | None = None,
     credentials_file: str | None = None,
     config_name: str = "",
+    use_environment: bool = True,
 ) -> tuple[str, str, str, str, str | None]:
-    credentials_path = credentials_file or os.getenv("E7_CREDENTIALS_FILE")
+    # A scheduled profile must not silently inherit the CLI account from the
+    # desktop process. In particular, do not fill missing fields across accounts.
+    environment = os.environ if use_environment else {}
+    credentials_path = credentials_file or environment.get("E7_CREDENTIALS_FILE")
     if not credentials_path:
         default_path = get_default_credentials_path(config_name)
         if os.path.exists(default_path):
@@ -690,10 +701,10 @@ def resolve_credentials_inputs(
         except ValueError as exc:
             raise ValueError(f"无法读取凭证文件 {credentials_path}: {exc}") from exc
 
-    auth_token = token or os.getenv("E7_TOKEN") or file_credentials.get("token")
-    pd_did = pd_did or os.getenv("E7_PD_DID") or file_credentials.get("pd_did")
-    pd_dvid = pd_dvid or os.getenv("E7_PD_DVID") or file_credentials.get("pd_dvid")
-    jsessionid = jsessionid or os.getenv("E7_JSESSIONID") or file_credentials.get("jsessionid")
+    auth_token = token or environment.get("E7_TOKEN") or file_credentials.get("token")
+    pd_did = pd_did or environment.get("E7_PD_DID") or file_credentials.get("pd_did")
+    pd_dvid = pd_dvid or environment.get("E7_PD_DVID") or file_credentials.get("pd_dvid")
+    jsessionid = jsessionid or environment.get("E7_JSESSIONID") or file_credentials.get("jsessionid")
     if not auth_token:
         raise ValueError(
             "必须提供 token，或设置环境变量 E7_TOKEN，或在凭证文件中提供 token 字段"
@@ -705,12 +716,26 @@ def resolve_credentials_inputs(
         )
 
     token_user_id = get_token_user_id(auth_token)
-    user_id = uid or os.getenv("E7_UID") or file_credentials.get("uid") or token_user_id
+    user_id = uid or environment.get("E7_UID") or file_credentials.get("uid") or token_user_id
     if not user_id:
         raise ValueError("无法从 token 解出真实用户 UID，请显式提供 uid")
     if token_user_id and str(user_id) != token_user_id:
         raise ValueError(f"uid 与 token 中的 UID 不一致，token UID 为 {token_user_id}")
     return str(user_id), str(auth_token), str(pd_did), str(pd_dvid), str(jsessionid) if jsessionid else None
+
+
+def profile_client(config_name: str, **options) -> EpicSevenCommunityAIO:
+    """Use only this profile's existing local authorization, including in the panel."""
+    path = get_default_credentials_path(config_name)
+    uid, token, did, dvid, session_id = resolve_credentials_inputs(
+        credentials_file=path, use_environment=False,
+    )
+    expiry = get_token_expiry(token)
+    if expiry is not None and expiry <= time.time():
+        raise ValueError("Community authorization expired")
+    return EpicSevenCommunityAIO(
+        uid, token, jsessionid=session_id, pd_did=did, pd_dvid=dvid, **options,
+    )
 
 
 def resolve_credentials(

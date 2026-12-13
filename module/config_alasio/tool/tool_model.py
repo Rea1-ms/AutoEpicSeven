@@ -8,14 +8,6 @@ import typing_extensions as e
 # This file was auto-generated, do not modify it manually. To generate:
 # ``` python -m module.config.gen ```
 
-LITERAL_CommunityAuth_WaitTimeout = t.Literal[60, 180, 300, 600]
-
-
-class CommunityAuth(a.GroupBase):
-    CredentialsFile: str = ''
-    WaitTimeout: LITERAL_CommunityAuth_WaitTimeout = 300
-
-
 class BuyPenguins(a.GroupBase):
     BatchCount: e.Annotated[int, m.Meta(ge=1)] = 1
 

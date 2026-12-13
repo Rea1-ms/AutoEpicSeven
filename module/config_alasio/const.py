@@ -73,7 +73,7 @@ def generation_entry():
         gui_language=['zh-CN', 'en-US', 'ja-JP', 'zh-TW'],
         gui_hide_tasks={
             'Alas.Game.PackageName': {
-                name: ['RedeemCode', 'CommunityAio', 'CommunityAuth']
+                name: ['RedeemCode']
                 for name in ('auto', *server.VALID_SERVER) if not server.is_cn_server(name)
             },
         },
@@ -86,6 +86,10 @@ def generation_entry():
         # The game reads these earlier schemas on first use. Background
         # repair can run before a worker opens the profile for migration.
         repair_preserve_rows={
+            # Community settings belong to the separate mod now. Keep old
+            # profiles intact without scheduling their former tasks.
+            'CommunityAio': ['CommunityAio', 'Scheduler'],
+            'CommunityAuth': ['CommunityAuth', 'Scheduler'],
             'DataUpdate': ['Dashboard'],
             'LimitedActivity': ['LimitedActivity'],
             'SpecialActivity': ['SpecialActivity'],

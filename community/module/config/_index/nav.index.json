@@ -1,0 +1,29 @@
+{
+  "daily": {
+    "_info": {
+      "i18n": {
+        "zh-CN": "国服社区",
+        "en-US": "CN Community",
+        "ja-JP": "中国版コミュニティ",
+        "zh-TW": "國服社群"
+      }
+    },
+    "card-CommunityAuth-CommunityAuth": {
+      "i18n": {
+        "zh-CN": "社区登录",
+        "en-US": "Community login",
+        "ja-JP": "コミュニティログイン",
+        "zh-TW": "社群登入"
+      }
+    },
+    "card-CommunityAio-CommunityAio": {
+      "scheduler": true,
+      "i18n": {
+        "zh-CN": "社区签到",
+        "en-US": "Community check-in",
+        "ja-JP": "コミュニティチェックイン",
+        "zh-TW": "社群簽到"
+      }
+    }
+  }
+}
