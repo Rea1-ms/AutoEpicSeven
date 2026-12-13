@@ -24,6 +24,7 @@ from module.execution_progress import report_task_progress
 from module.logger import logger
 from module.ocr.language import resolve_ocr_lang
 from module.ocr.ocr import Ocr
+from tasks.base.assets.assets_base_popup import SKIP_TUTORIAL
 from tasks.base.page import page_episode
 from tasks.base.ui import UI
 from tasks.dungeon.assets.assets_dungeon_action import (
@@ -46,6 +47,9 @@ from tasks.dungeon.assets.assets_dungeon_episode_battle import (
 )
 from tasks.dungeon.assets.assets_dungeon_episode_map import (
     EPISODE_EXPLORATION_CHECK,
+    EPISODE_KAYRON_MAP_CHECK,
+    EPISODE_KAYRON_STAR_REWARD_DOT,
+    EPISODE_KAYRON_THREE_STARS,
     EPISODE_MAP_ACTION,
     EPISODE_MAP_CHECK,
     EPISODE_STAGE_COMPLETE,
@@ -110,14 +114,38 @@ class Episode(SideStoryPushMixin, StorySkipMixin, EpisodeNavigateMixin, CombatEn
         logger.attr(asset.name, text)
         return text
 
+    def _has_kayron_title(self):
+        return server.lang == 'global_cn' and self.match_template_color(EPISODE_KAYRON_MAP_CHECK, threshold=25)
+
     def _map_ready(self):
-        return (
-            self.match_template_color(EPISODE_MAP_CHECK, threshold=25)
-            and EPISODE_MAP_ACTION.match_color(self.device.image, threshold=25)
+        if not EPISODE_MAP_ACTION.match_color(self.device.image, threshold=25):
+            return False
+        if not self._has_kayron_title():
+            return self.match_template_color(EPISODE_MAP_CHECK, threshold=25)
+        # The map lights up briefly between story and star rewards. Only the
+        # orange dot at 3/12 marks the pending reward; wait for the popup
+        # before counting the clear or acting on the newly selected stage.
+        return not (
+            self.match_template_color(EPISODE_KAYRON_STAR_REWARD_DOT, threshold=25)
+            and self.match_template_color(EPISODE_KAYRON_THREE_STARS, similarity=0.95, threshold=25)
         )
 
+    def ui_page_appear(self, page, interval=0):
+        # Returning from the lobby can land on a story map without the
+        # shared episode selector marker. Keep waiting through reward overlays.
+        if page == page_episode and server.lang == 'global_cn' and self._map_ready():
+            if interval:
+                if not self.interval_is_reached(page.check_button, interval=interval):
+                    return False
+                self.interval_reset(page.check_button, interval=interval)
+            return True
+        return super().ui_page_appear(page, interval=interval)
+
     def _map_identity(self):
-        episode = self._ocr_episode_number()
+        # Kayron uses the main map layout but has a name instead of a number.
+        # Match the full title on this frame so its chapter and stage keys never
+        # collide with numbered episodes or affect the shared farming reader.
+        episode = 'kayron' if self._has_kayron_title() else self._ocr_episode_number()
         chapter_text = self._ocr_episode_chapter_text()
         chapter = re.match(r'(?:第\s*)?(\d{1,2})(?:\s*章|[.．、\s])', chapter_text)
         selected = parse_stage_index(self._ocr_episode_current_stage_text())
@@ -350,6 +378,7 @@ class Episode(SideStoryPushMixin, StorySkipMixin, EpisodeNavigateMixin, CombatEn
                 if pending is not None and result_seen:
                     completed.add(pending)
                     self.completed_stages += 1
+                    self._finish_story_skips()
                     report_task_progress('Episode', stages=(self.completed_stages, None))
                     pending, entered, result_seen = None, False, False
                     timeout.reset()
@@ -480,8 +509,16 @@ class Episode(SideStoryPushMixin, StorySkipMixin, EpisodeNavigateMixin, CombatEn
                 if self.appear(CHOOSE_TEAM):
                     self._click(CHOOSE_TEAM)
                 continue
+            # The tutorial covers auto while the numbered enemies remain
+            # visible. Its close icon owns even dimmed and retry frames; never
+            # toggle the covered control or delay auto on the first clear HUD.
+            if server.lang == 'global_cn' and self.match_template_luma(SKIP_TUTORIAL):
+                if self.match_template_color(SKIP_TUTORIAL, threshold=25):
+                    self._click(SKIP_TUTORIAL)
+                continue
             auto = self._story_auto_state()
             if auto is not None:
+                self._finish_story_skips()
                 self._reset_story_intro()
                 entered = True
                 self.device.stuck_record_clear()
@@ -502,6 +539,11 @@ class Episode(SideStoryPushMixin, StorySkipMixin, EpisodeNavigateMixin, CombatEn
                     # With no configured target, wait for positive identity
                     # within the navigation deadline instead of guessing.
                     continue
+                if active_episode not in EPISODE_ENTRIES:
+                    # The selector only has verified routes for numbered
+                    # episodes. Never follow another episode's cards on return
+                    # from a named map, even if its panel is already selected.
+                    return 'chapter_unavailable'
                 if selected_episode != active_episode:
                     chapter_timeout.clear()
                     entry, _ = EPISODE_ENTRIES[active_episode]

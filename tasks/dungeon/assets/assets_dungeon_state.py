@@ -1,7 +1,7 @@
 from module.base.button import Button, ButtonWrapper
 
 # This file was auto-generated, do not modify it manually. To generate:
-# ``` python -m dev_tools.button_extract ```
+# ``` python -m dev_tools.assets.button_extract ```
 
 AUTO_COMBAT_EXIST = ButtonWrapper(
     name='AUTO_COMBAT_EXIST',
@@ -64,13 +64,22 @@ COMBAT_RESULT_CLEAR = ButtonWrapper(
 )
 COMBAT_RESULT_FAILED = ButtonWrapper(
     name='COMBAT_RESULT_FAILED',
-    share=Button(
-        file='./assets/share/dungeon/state/COMBAT_RESULT_FAILED.png',
-        area=(114, 387, 152, 424),
-        search=(94, 367, 172, 444),
-        color=(109, 144, 99),
-        button=(114, 387, 152, 424),
-    ),
+    share=[
+        Button(
+            file='./assets/share/dungeon/state/COMBAT_RESULT_FAILED.png',
+            area=(114, 387, 152, 424),
+            search=(94, 367, 172, 444),
+            color=(109, 144, 99),
+            button=(114, 387, 152, 424),
+        ),
+        Button(
+            file='./assets/share/dungeon/state/COMBAT_RESULT_FAILED.2.png',
+            area=(513, 278, 772, 314),
+            search=(493, 258, 792, 334),
+            color=(82, 69, 143),
+            button=(513, 278, 772, 314),
+        ),
+    ],
 )
 ENEMY_NUM_EXIST = ButtonWrapper(
     name='ENEMY_NUM_EXIST',

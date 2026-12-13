@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "source": "../../global_cn/story_push/kayron_star_reward_pending_01.png",
+  "suite": "episode_20261213",
+  "case": "kayron_star_reward_pending_01",
+  "items": [
+    {
+      "name": "EPISODE_KAYRON_STAR_REWARD_DOT",
+      "kind": "base",
+      "frame": 1,
+      "namespace": "global_cn",
+      "module": "dungeon/episode/map",
+      "box": [
+        119,
+        629,
+        131,
+        641
+      ]
+    },
+    {
+      "name": "EPISODE_KAYRON_THREE_STARS",
+      "kind": "base",
+      "frame": 1,
+      "namespace": "global_cn",
+      "module": "dungeon/episode/map",
+      "box": [
+        35,
+        611,
+        74,
+        627
+      ]
+    }
+  ]
+}

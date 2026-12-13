@@ -11,7 +11,10 @@ server.set_lang('global_cn')
 
 from module.base.button import ClickButton
 from module.exception import RequestHumanTakeover, SessionInterrupted
-from tasks.base.assets.assets_base_popup import NETWORK_ERROR_ABNORMAL, NETWORK_ERROR_DISCONNECT
+from tasks.base.assets.assets_base_popup import (
+    NETWORK_ERROR_ABNORMAL,
+    NETWORK_ERROR_DISCONNECT,
+)
 from tasks.dungeon.assets.assets_dungeon_action import (
     CHOOSE_TEAM,
     COMBAT_RESULT_CONFIRM,
@@ -582,6 +585,94 @@ class EpisodePushTests(unittest.TestCase):
                 self.assertEqual([s.index for s in rows if s.locked], indexes[1:])
                 self.assertFalse(replay.actions)
 
+    def test_captured_kayron_map_identifies_selected_and_locked_stages(self):
+        with ControlledClock() as clock:
+            replay = self.replay([scene(fixture='20261213-195240-945')], clock)
+            task = replay.task
+            self.assertTrue(task._map_ready())
+            self.assertEqual(task._map_identity(), (('kayron', 1), 1))
+            self.assertIsNone(task._ocr_episode_number())
+            self.assertEqual([(s.index, s.completed, s.locked) for s in task._read_stages()],
+                             [(1, False, False), (2, False, True), (3, False, True), (4, False, True)])
+            original = replay.image.copy()
+            replay.image[16:54, 231:290] = 0  # Keep the extra episode prefix but hide the name.
+            self.assertFalse(task._map_ready())
+            replay.image = original.copy()
+            replay.image[630:700, 990:1260] = 0
+            self.assertFalse(task._map_ready())
+            replay.image = (original * .4).astype('uint8')
+            self.assertFalse(task._map_ready())
+            self.assertEqual(replay.actions, [])
+
+    def test_kayron_main_story_retries_ready_and_stops_at_low_stamina(self):
+        # run() requests its own first screenshot. Only the map is captured,
+        # the following prepare page explicitly models insufficient stamina.
+        frames = [scene(), *(scene(fixture='20261213-195240-945', seconds=s) for s in (.5, 1, 1.1)),
+                  scene('REPEAT_COMBAT_MENU', 'COMBAT_START', stamina=(20, 17))]
+        with ControlledClock() as clock:
+            replay = self.replay(frames, clock)
+            self.assertFalse(replay.task.run())
+            self.assertEqual(replay.task.stop_reason, 'no_stamina')
+            self.assertEqual(replay.actions, [(1, 'READY_TO_FIGHT'), (3, 'READY_TO_FIGHT')])
+            for _, _, (left, top, right, bottom) in replay.positions:
+                self.assertTrue(990 <= left < right <= 1260 and 630 <= top < bottom <= 700)
+            self.assertEqual(replay.task.completed_stages, 0)
+
+    def test_kayron_map_rejects_side_mode_and_numbered_chapter_entries(self):
+        kayron = scene(fixture='20261213-195240-945')
+        with ControlledClock() as clock:
+            replay = self.replay([kayron], clock)
+            self.assertEqual(replay.task._push_side_story(), 'wrong_start_page')
+            self.assertEqual(replay.actions, [])
+        with ControlledClock() as clock:
+            entry = ClickButton((400, 290, 430, 315), name='CHAPTER_FIRST')
+            replay = self.replay([kayron, scene(selector=6, chapter_entries=[entry])], clock)
+            self.assertEqual(replay.task._push(), 'chapter_unavailable')
+            self.assertEqual(replay.actions, [(0, 'READY_TO_FIGHT')])
+            self.assertEqual(replay.task.completed_stages, 0)
+
+    def test_kayron_return_after_clear_reaches_unobscured_next_stage(self):
+        # Only the result and the lobby transition are synthetic. Resume the
+        # real page scan through both rewards and the briefly exposed map.
+        frames = [scene('COMBAT_RESULT_CLEAR'), scene(main=True),
+                  scene(fixture='kayron_story_complete_01'),
+                  scene(fixture='kayron_star_reward_pending_01'),
+                  scene(fixture='kayron_star_reward_popup_01', seconds=1.6),
+                  scene(fixture='kayron_stage_2_unlocked_01')]
+        with ControlledClock() as clock:
+            replay = self.replay(frames, clock)
+            task = replay.task
+
+            def return_to_episode(page, **kwargs):
+                replay.route(page)
+                self.assertFalse(task.ui_page_appear(page))
+                self.assertEqual(task.completed_stages, 0)
+                Episode.ui_goto(task, page, **kwargs)
+
+            del task.ui_page_appear, task.ui_additional
+            task.ui_goto = return_to_episode
+            self.assertEqual(task._push(limit=1), 'stage_limit')
+            self.assertEqual(replay.actions, [(0, 'COMBAT_RESULT_CLEAR'), (1, 'route:page_episode'),
+                                             (2, 'TOUCH_TO_CLOSE'), (4, 'TOUCH_TO_CLOSE')])
+            self.assertEqual(replay.index, len(frames) - 1)
+            self.assertEqual(task._map_identity(), (('kayron', 1), 2))
+            self.assertEqual(task.completed_stages, 1)
+
+    def test_kayron_pending_star_reward_does_not_start_or_count_a_stage(self):
+        pending = scene(fixture='kayron_star_reward_pending_01')
+        frames = [pending, pending, scene(fixture='kayron_star_reward_popup_01'),
+                  scene(fixture='kayron_stage_2_unlocked_01'), scene(seconds=50)]
+        with ControlledClock() as clock:
+            replay = self.replay(frames, clock)
+            self.assertEqual(replay.task._push(limit=1), 'navigation_timeout')
+            self.assertEqual(replay.actions, [(2, 'EPISODE_CHAPTER_REWARD'), (3, 'READY_TO_FIGHT')])
+            self.assertEqual(replay.task.completed_stages, 0)
+        with ControlledClock() as clock:
+            replay = self.replay([pending, dict(pending, seconds=50)], clock)
+            self.assertEqual(replay.task._push(), 'navigation_timeout')
+            self.assertEqual(replay.actions, [])
+            self.assertEqual(replay.task.completed_stages, 0)
+
     def test_captured_prepare_reads_actual_cost_and_available(self):
         for stamp, stamina in (('20261019-201925-028', (20, 360)),
                                ('20261019-222835-132', (20, 597)),
@@ -913,6 +1004,30 @@ class EpisodePushTests(unittest.TestCase):
             self.assertEqual(reads, [0, 1, 2, 5])
             self.assertEqual(replay.actions, [(0, COMBAT_START.name)])
             self.assertEqual(replay.task.completed_stages, 0)
+
+    def test_captured_kayron_defeat_preserves_only_prior_clear_and_never_retries(self):
+        # Only the defeat is captured. Model the preceding story clear and
+        # the next battle so a defeat cannot erase or inflate the count.
+        defeat = scene(fixture='kayron_stage_3_failed_01')
+        frames = [scene('EPISODE_STORY_COMPLETE'), frontier(3, identity=('kayron', 1)),
+                  scene('REPEAT_COMBAT_MENU', 'COMBAT_START', stamina=(8, 193)), defeat]
+        with ControlledClock() as clock:
+            replay = self.replay(frames, clock)
+            with self.assertRaisesRegex(RequestHumanTakeover, 'battle failed'):
+                replay.task._push(limit=3)
+            self.assertEqual(replay.index, 3)
+            self.assertEqual(replay.actions, [(0, 'EPISODE_STORY_COMPLETE'), (1, 'READY_TO_FIGHT'),
+                                             (2, 'COMBAT_START')])
+            self.assertEqual(replay.task.completed_stages, 1)
+        for mode in ('Main', 'Side'):
+            with self.subTest(mode=mode), ControlledClock() as clock:
+                replay = self.replay([defeat], clock)
+                run = replay.task._push if mode == 'Main' else replay.task._push_side_story
+                with self.assertRaisesRegex(RequestHumanTakeover, 'battle failed'):
+                    run()
+                self.assertEqual(replay.index, 0)
+                self.assertEqual(replay.actions, [])
+                self.assertEqual(replay.task.completed_stages, 0)
 
     def test_failed_battle_and_full_inventory_require_attention(self):
         for button in (COMBAT_RESULT_FAILED, PACKAGE_FULL):

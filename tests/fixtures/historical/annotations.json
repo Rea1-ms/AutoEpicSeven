@@ -5607,5 +5607,118 @@
     "uncertain": [],
     "confidence": "高",
     "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0848",
+    "name": "episode_kayron_chapter_1_stage_1_ready_01.png",
+    "image": "tests/fixtures/historical/global_cn/story_push/20261213-195240-945.png",
+    "sha256": "bd595d1c7f43908793b0d5ffc9e9e0a57e767873045db86f1cfe3bb2fc7e481d",
+    "description_zh": "凯隆外传第1章“深渊之中”选中了第1关“回荡的悲鸣”，右下角显示绿色的“准备战斗”按钮。",
+    "visible_facts": [
+      "左上角标题为“外传Episode：凯隆”。",
+      "第1关的双剑图标有蓝色光圈，第2至4关的图标旁都有锁。",
+      "左下角的星数进度为0/12，右侧入场奖励图标上有绿色对勾。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0849",
+    "name": "kayron_tutorial_skip_01.png",
+    "image": "tests/fixtures/historical/global_cn/story_push/kayron_tutorial_skip_01.png",
+    "sha256": "54dee7e3572b41825cc79a1fb382ee01738983d085b6547346db323df12fc629",
+    "description_zh": "第1波战斗中，右上角的“跳过教学”盖住了自动战斗图标。",
+    "visible_facts": [
+      "右上角黑色横条写着“跳过教学”，最右侧有金色叉号。",
+      "右侧三名敌人头顶有红色的1、2、3号标记，左下显示“石弩佣兵”。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0850",
+    "name": "kayron_battle_manual_01.png",
+    "image": "tests/fixtures/historical/global_cn/story_push/kayron_battle_manual_01.png",
+    "sha256": "13a748451322826c59f7be6877eccf6e0cba75ae1e87423a85f380400a3308c2",
+    "description_zh": "第1波战斗中，右上角的自动战斗图标完整可见，右下角显示两个红色技能图标。",
+    "visible_facts": [
+      "左上角显示1/2，右上角的双倍速和对话图标之间有两个环绕字母A的箭头。",
+      "右下角第一个红色技能图标发光，右侧三名敌人的编号为1、2、3。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0851",
+    "name": "kayron_story_complete_01.png",
+    "image": "tests/fixtures/historical/global_cn/story_push/kayron_story_complete_01.png",
+    "sha256": "526d25a0ddf83a1bb32dfe49f8fbb13c074b56ecee507998598842bc0a0324bb",
+    "description_zh": "凯隆外传第1章第1关“回荡的悲鸣”的“完成故事”弹窗显示奖励已发放。",
+    "visible_facts": [
+      "居中显示“故事完成奖励已正常发放。”和“深渊入口”。",
+      "左侧金币图标下写着500,000，弹窗底部为“点击关闭”。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0852",
+    "name": "kayron_stage_2_unlocked_01.png",
+    "image": "tests/fixtures/historical/global_cn/story_push/kayron_stage_2_unlocked_01.png",
+    "sha256": "28e2d02068f0b17cd1d5e92b455a2f32ce6aa4d3fc8702db2d0ec54e533fd83b",
+    "description_zh": "凯隆外传第1章第2关“异常观测点”已选中，右下角显示“观看故事”。",
+    "visible_facts": [
+      "左下角星数为3/12，3星奖励上有绿色对勾。",
+      "第2关左侧的卷轴图标有蓝色光圈，下方第3至5关均有锁。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0853",
+    "name": "kayron_star_reward_pending_01.png",
+    "image": "tests/fixtures/historical/global_cn/story_push/kayron_star_reward_pending_01.png",
+    "sha256": "7e478944672dce539eadd1960a028a1d308c1fae5c2fdfe8b06d3198f51f3896",
+    "description_zh": "凯隆外传第1章已显示第2关，左下角的3星奖励图标上有橙点。",
+    "visible_facts": [
+      "左下角星数为3/12，3星奖励图标左上角有橙点，图标上没有绿色对勾。",
+      "第2关“异常观测点”旁有蓝色光圈，右下角显示“观看故事”。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0854",
+    "name": "kayron_star_reward_popup_01.png",
+    "image": "tests/fixtures/historical/global_cn/story_push/kayron_star_reward_popup_01.png",
+    "sha256": "7fba02cb508d574b347b1ea6215948a86ec2ff1c068a40bdfa4a4a7f55df600f",
+    "description_zh": "凯隆外传地图上的“获得奖励”弹窗显示星星奖励已发放。",
+    "visible_facts": [
+      "弹窗写着“获得星星奖励已正常发放。”，中间的装备图标左上角有数字88。",
+      "弹窗下方写着“点击关闭”，背景左下角3星奖励图标上有绿色对勾。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0855",
+    "name": "kayron_stage_3_failed_01.png",
+    "image": "tests/fixtures/historical/global_cn/story_push/kayron_stage_3_failed_01.png",
+    "sha256": "9a44316e3458e1838c2f58e8b41ea36e407df0928a57835a5e84de0314935965",
+    "description_zh": "第3波战斗的战败画面显示离开、大厅、继续战斗和重新进行四个选项。",
+    "visible_facts": [
+      "左上角显示3/3，画面中央的紫色图案下写着“FAILED”（战败）。",
+      "右下角“继续战斗”旁有蓝色宝石和50，“重新进行”旁有体力图标和8/193。"
+    ],
+    "uncertain": [],
+    "confidence": "高",
+    "review_status": "reviewed"
   }
 ]

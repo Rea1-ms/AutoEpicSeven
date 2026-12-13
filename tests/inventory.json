@@ -11316,6 +11316,66 @@
           "reason": "主线连续推进；生产动作间隔、重复帧、剧情与奖励、资源不足及禁止动作"
         },
         {
+          "id": "tests.combat.test_episode.EpisodePushTests.test_captured_kayron_map_identifies_selected_and_locked_stages",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "20261213-195240-945"
+          ],
+          "status": "已纳入",
+          "reason": "凯隆外传按主线地图识别，区分当前关卡与锁定关卡，标题残缺、遮罩和不可用按钮均不放行"
+        },
+        {
+          "id": "tests.combat.test_episode.EpisodePushTests.test_kayron_main_story_retries_ready_and_stops_at_low_stamina",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "20261213-195240-945"
+          ],
+          "status": "已纳入",
+          "reason": "从主线入口打开凯隆外传，确认准备战斗的点击位置和重试间隔，模拟体力不足时停止"
+        },
+        {
+          "id": "tests.combat.test_episode.EpisodePushTests.test_kayron_map_rejects_side_mode_and_numbered_chapter_entries",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "20261213-195240-945"
+          ],
+          "status": "已纳入",
+          "reason": "凯隆外传不按支线列表推进，回到数字篇章选择页后不进入其他篇章"
+        },
+        {
+          "id": "tests.combat.test_episode.EpisodePushTests.test_kayron_return_after_clear_reaches_unobscured_next_stage",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "kayron_story_complete_01",
+            "kayron_star_reward_pending_01",
+            "kayron_star_reward_popup_01",
+            "kayron_stage_2_unlocked_01"
+          ],
+          "status": "已纳入",
+          "reason": "主线结算后经大厅返回凯隆外传，在故事和星星奖励关闭后确认第2关，仅计一次并按上限退出"
+        },
+        {
+          "id": "tests.combat.test_episode.EpisodePushTests.test_kayron_pending_star_reward_does_not_start_or_count_a_stage",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "kayron_star_reward_pending_01",
+            "kayron_star_reward_popup_01",
+            "kayron_stage_2_unlocked_01"
+          ],
+          "status": "已纳入",
+          "reason": "从凯隆外传星星奖励发放前的地图恢复，未发放前不选关，领取奖励本身不计通关数"
+        },
+        {
           "id": "tests.combat.test_episode.EpisodePushTests.test_captured_prepare_reads_actual_cost_and_available",
           "category": "截图识别",
           "requires_device": false,
@@ -11417,6 +11477,17 @@
           "fixtures": [],
           "status": "已纳入",
           "reason": "主线连续推进；生产动作间隔、重复帧、剧情与奖励、资源不足及禁止动作"
+        },
+        {
+          "id": "tests.combat.test_episode.EpisodePushTests.test_captured_kayron_defeat_preserves_only_prior_clear_and_never_retries",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "kayron_stage_3_failed_01"
+          ],
+          "status": "已纳入",
+          "reason": "凯隆外传战败实图触发人工处理，保留已完成的故事计数，不点续战或重试"
         },
         {
           "id": "tests.combat.test_episode.EpisodePushTests.test_failed_battle_and_full_inventory_require_attention",
@@ -28564,6 +28635,45 @@
           ],
           "status": "已纳入",
           "reason": "重复列表和未知帧复用文字，入场后返回重读；页面每帧检查且付费只请求一次"
+        },
+        {
+          "id": "tests.combat.test_story_push.StoryPushReplayTests.test_kayron_tutorial_owns_retries_before_manual_battle",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "kayron_tutorial_skip_01",
+            "kayron_battle_manual_01"
+          ],
+          "status": "已纳入",
+          "reason": "教学期间只重试跳过教学，教学消失后立即开启自动战斗"
+        },
+        {
+          "id": "tests.combat.test_story_push.StoryPushReplayTests.test_battle_separates_pre_and_post_story_clicks",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "战前两段、战后四段及一次跳过重试，保留其他点击记录"
+        },
+        {
+          "id": "tests.combat.test_story_push.StoryPushReplayTests.test_confirmed_nodes_separate_story_clicks",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "主支线已确认完成的两个节点各有三段剧情，按两个节点计数"
+        },
+        {
+          "id": "tests.combat.test_story_push.StoryPushReplayTests.test_skip_confirmation_loop_without_progress_still_stops",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "无进展时跳过与确认交替，保留重复点击保护"
         },
         {
           "id": "tests.combat.test_story_push.StoryPushReplayTests.test_skip_half_second_retry_keeps_confirmation_interval_in_both_loops",
