@@ -10,6 +10,8 @@ if __name__ == "__main__":
              "打开常驻活动页，不执行活动领奖。")
     raise SystemExit(0)
 
+from typing import ClassVar
+
 from module.base.timer import Timer
 from module.logger import logger
 from module.ocr.ocr import OcrResultButton
@@ -24,6 +26,7 @@ from tasks.activity.completion_record import CompletionRecord
 from tasks.activity.epic_path import EpicPath
 from tasks.activity.navigation import ActivityListOcr, ActivityNavigationMixin
 from tasks.activity.royal_maid import ROYAL_MAID_TITLE, RoyalMaid
+from tasks.activity.scheduling import defer_missing_maid
 from tasks.activity.support_reward import SupportReward
 from tasks.base.page import page_common_activity
 from tasks.base.ui import UI
@@ -32,7 +35,7 @@ from tasks.base.ui import UI
 class CommonActivityBatch(ActivityNavigationMixin, UI):
     """Handle visible pending events before moving the shared sidebar."""
 
-    ACTIVITIES = {
+    ACTIVITIES: ClassVar[dict] = {
         "support_reward": ("应援任务", SUPPORT_GATE_CHECK, SupportReward),
         "completion_record": ("完成记录", COMPLETION_RECORD_CHECK, CompletionRecord),
         "epic_path": ("史诗之路", EPIC_PATH_CHECK, EpicPath),
@@ -77,6 +80,13 @@ class CommonActivityBatch(ActivityNavigationMixin, UI):
         search_later = True
         scrolls = 0
         clicked_id = None
+        maid_id = next((key for key, (_, _, worker) in pending.items() if isinstance(worker, RoyalMaid)), None)
+        # Prove absence with a stable sweep to both boundaries. A timeout,
+        # a scroll budget or a fleeting sighting cannot retire a tab.
+        reliable_sweep = True
+        saw_exchange = False
+        saw_maid = False
+        list_wait = None
 
         while 1:
             if skip_first_screenshot:
@@ -103,8 +113,14 @@ class CommonActivityBatch(ActivityNavigationMixin, UI):
                     del pending[event_id]
                     if not pending:
                         return True
+                    if maid_id in pending:
+                        search_later = True
+                        scrolls = 0
+                        reliable_sweep = True
+                        saw_exchange = False
                     clicked_id = None
                     previous = before_scroll = None
+                    list_wait = None
                     timeout.reset()
                     continue
 
@@ -116,6 +132,8 @@ class CommonActivityBatch(ActivityNavigationMixin, UI):
                         for event_id, (keyword, _, _) in pending.items()
                     }
                     visible = [event_id for event_id, rows in matches.items() if rows]
+                    if maid_id in visible:
+                        saw_maid = True
                     candidates = [event_id for event_id in visible if len(matches[event_id]) == 1]
                     if clicked_id is not None:
                         candidates = [clicked_id] if len(matches[clicked_id]) == 1 else []
@@ -123,8 +141,25 @@ class CommonActivityBatch(ActivityNavigationMixin, UI):
                     observed = matches[target] if target is not None else results
                     signature = tuple((self._activity_text(row.ocr_text), tuple(row.box)) for row in observed)
                     stable = bool(signature) and self._activity_list_stable(previous, signature)
-                    has_previous = previous is not None
+                    searching = not visible and clicked_id is None
+                    can_scroll = searching and previous is not None
                     previous = signature
+                    labels = {text for text, _ in signature if text}
+                    if maid_id in pending and searching:
+                        # A partial first read says nothing about coverage. Re-read
+                        # it even on identical pixels and keep the last verified
+                        # pre-swipe view for overlap checks. Moving now would turn
+                        # a transient OCR miss into a gap for the entire sweep.
+                        if len(labels) < 2:
+                            previous = None
+                        can_scroll = stable and len(labels) >= 2
+                        if can_scroll:
+                            list_wait = None
+                        elif list_wait is None:
+                            list_wait = Timer(8, count=3).start()
+                        elif list_wait.reached():
+                            logger.warning("LimitedActivity: could not verify a stable sidebar before scrolling")
+                            return False
 
                     if target is not None and stable:
                         button = pending[target][1]
@@ -137,26 +172,36 @@ class CommonActivityBatch(ActivityNavigationMixin, UI):
                             clicked_id = target
                             previous = None
                             continue
-                    elif has_previous and not visible and clicked_id is None:
-                        if self.interval_is_reached(COMMON_ACTIVITY_LIST, interval=2):
-                            limit = self.ACTIVITY_SCROLL_DOWN_LIMIT if search_later else self.ACTIVITY_SCROLL_UP_LIMIT
-                            if scrolls >= limit or self._activity_scroll_unchanged(before_scroll, signature):
-                                if not search_later:
-                                    logger.warning(f"SpecialActivity: sidebar search exhausted, pending={list(pending)}")
-                                    return False
-                                search_later = False
-                                scrolls = 0
-                                logger.info("SpecialActivity: reverse shared sidebar search toward earlier entries")
-                            left, top, right, bottom = COMMON_ACTIVITY_LIST.area
-                            x = (left + right) // 2
-                            upper, lower = (x, top + 100), (x, bottom - 100)
-                            start, end = (lower, upper) if search_later else (upper, lower)
-                            self.device.swipe(start, end, duration=(0.3, 0.4))
-                            self.interval_reset(COMMON_ACTIVITY_LIST, interval=2)
-                            scrolls += 1
-                            before_scroll = signature
-                            previous = None
-                            continue
+                    elif can_scroll and self.interval_is_reached(COMMON_ACTIVITY_LIST, interval=2):
+                        limit = self.ACTIVITY_SCROLL_DOWN_LIMIT if search_later else self.ACTIVITY_SCROLL_UP_LIMIT
+                        if maid_id in pending:
+                            # A jump with no common row could skip the target.
+                            overlap = not before_scroll or any(text in labels for text, _ in before_scroll)
+                            reliable_sweep &= overlap
+                            saw_exchange |= any("招领处" in text for text in labels)
+                        if scrolls >= limit or self._activity_scroll_unchanged(before_scroll, signature):
+                            reliable_sweep &= self._activity_list_stable(before_scroll, signature)
+                            if not search_later:
+                                if (maid_id in pending and len(pending) == 1 and reliable_sweep
+                                        and saw_exchange and not saw_maid
+                                        and defer_missing_maid(self.config, maid_id)):
+                                    del pending[maid_id]
+                                    return True
+                                logger.warning(f"SpecialActivity: sidebar search exhausted, pending={list(pending)}")
+                                return False
+                            search_later = False
+                            scrolls = 0
+                            logger.info("SpecialActivity: reverse shared sidebar search toward earlier entries")
+                        left, top, right, bottom = COMMON_ACTIVITY_LIST.area
+                        x = (left + right) // 2
+                        upper, lower = (x, top + 100), (x, bottom - 100)
+                        start, end = (lower, upper) if search_later else (upper, lower)
+                        self.device.swipe(start, end, duration=(0.3, 0.4))
+                        self.interval_reset(COMMON_ACTIVITY_LIST, interval=2)
+                        scrolls += 1
+                        before_scroll = signature
+                        previous = None
+                        continue
                 else:
                     previous = None
             else:

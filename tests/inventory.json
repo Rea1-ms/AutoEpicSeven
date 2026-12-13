@@ -278,6 +278,142 @@
       "reason": "本工作树新增活动领取回归",
       "cases": [
         {
+          "id": "tests.activity.test_royal_maid.RoyalMaidTests.test_after_asia_reset_missing_sidebar_exits_without_claim_while_europe_remains_open",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "royal-maid-exchange-page",
+            "royal-maid-claim-ready"
+          ],
+          "status": "已纳入",
+          "reason": "无关联入口证据时不能推断活动结束"
+        },
+        {
+          "id": "tests.activity.test_royal_maid.RoyalMaidScheduleTests.test_three_scheduler_wakes_after_asia_reset",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "royal-maid-exchange-page"
+          ],
+          "status": "已纳入",
+          "reason": "分服截止后连续三次调度、回厅与战后唤醒"
+        },
+        {
+          "id": "tests.activity.test_royal_maid.RoyalMaidScheduleTests.test_empty_first_read_recovers_before_sweep",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "royal-maid-exchange-page"
+          ],
+          "status": "已纳入",
+          "reason": "首读为空后恢复，四种采样间隔均先确认列表再双向核对"
+        },
+        {
+          "id": "tests.activity.test_royal_maid.RoyalMaidScheduleTests.test_single_first_row_recovers_before_sweep",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "royal-maid-exchange-page"
+          ],
+          "status": "已纳入",
+          "reason": "首读仅首行后恢复，四种采样间隔均不重入或累计失败"
+        },
+        {
+          "id": "tests.activity.test_royal_maid.RoyalMaidScheduleTests.test_missing_overlap_keeps_failure_retry",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "royal-maid-exchange-page"
+          ],
+          "status": "已纳入",
+          "reason": "相邻页没有共同标签时保留异常和重试"
+        },
+        {
+          "id": "tests.activity.test_royal_maid.RoyalMaidScheduleTests.test_incomplete_cached_sidebar_is_read_again",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "royal-maid-exchange-page"
+          ],
+          "status": "已纳入",
+          "reason": "同画面首读不完整时重新识别，未读全前不滑动"
+        },
+        {
+          "id": "tests.activity.test_royal_maid.RoyalMaidScheduleTests.test_multi_page_sweep_survives_reload_and_does_not_affect_another_profile",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "royal-maid-exchange-page"
+          ],
+          "status": "已纳入",
+          "reason": "多页连续性、配置重载与其他账号隔离"
+        },
+        {
+          "id": "tests.activity.test_royal_maid.RoyalMaidScheduleTests.test_europe_final_second_collects_and_confirms_then_closes",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "royal-maid-claim-ready",
+            "royal-maid-claim-received"
+          ],
+          "status": "已纳入",
+          "reason": "欧洲截止前领取并核对回执，整点不再进入"
+        },
+        {
+          "id": "tests.activity.test_royal_maid.RoyalMaidScheduleTests.test_transient_ocr_loss_then_actual_maid_page",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "royal-maid-exchange-page",
+            "royal-maid-claim-received"
+          ],
+          "status": "已纳入",
+          "reason": "短时漏读后恢复页面"
+        },
+        {
+          "id": "tests.activity.test_royal_maid.RoyalMaidScheduleTests.test_before_first_closure_missing_page_still_reaches_takeover",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "royal-maid-exchange-page"
+          ],
+          "status": "已纳入",
+          "reason": "有效期内真实失败仍延迟和触发保护"
+        },
+        {
+          "id": "tests.activity.test_royal_maid.RoyalMaidScheduleTests.test_unreadable_or_unrelated_sidebar_cannot_defer",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "royal-maid-exchange-page"
+          ],
+          "status": "已纳入",
+          "reason": "空列表或无关联标签不能推断活动结束"
+        },
+        {
+          "id": "tests.activity.test_royal_maid.RoyalMaidScheduleTests.test_other_reward_still_processed_and_can_wake_after_missing_maid",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "20261029-204832-039",
+            "royal-maid-exchange-page"
+          ],
+          "status": "已纳入",
+          "reason": "共用入口继续处理签到和战后复查"
+        },
+        {
           "id": "tests.activity.test_royal_maid.RoyalMaidTests.test_claim_once_and_confirm_all_eleven_receipts",
           "category": "流程回放",
           "requires_device": false,

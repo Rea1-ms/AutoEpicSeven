@@ -2465,6 +2465,8 @@
         ]
       ],
       "used_by": [
+        "tests.activity.test_royal_maid.RoyalMaidTests.test_after_asia_reset_missing_sidebar_exits_without_claim_while_europe_remains_open",
+        "tests.activity.test_royal_maid.RoyalMaidScheduleTests.test_europe_final_second_collects_and_confirms_then_closes",
         "tests.activity.test_royal_maid.RoyalMaidTests.test_claim_once_and_confirm_all_eleven_receipts",
         "tests.activity.test_royal_maid.RoyalMaidTests.test_partial_rewards_skip_received_and_leave_unearned_slots_alone",
         "tests.activity.test_royal_maid.RoyalMaidTests.test_missing_earned_receipt_never_clicks_a_second_slot",
@@ -2489,6 +2491,8 @@
         ]
       ],
       "used_by": [
+        "tests.activity.test_royal_maid.RoyalMaidScheduleTests.test_europe_final_second_collects_and_confirms_then_closes",
+        "tests.activity.test_royal_maid.RoyalMaidScheduleTests.test_transient_ocr_loss_then_actual_maid_page",
         "tests.activity.test_royal_maid.RoyalMaidTests.test_claim_once_and_confirm_all_eleven_receipts",
         "tests.activity.test_royal_maid.RoyalMaidTests.test_already_received_finishes_without_clicking",
         "tests.activity.test_royal_maid.RoyalMaidTests.test_partial_rewards_skip_received_and_leave_unearned_slots_alone",
@@ -2537,6 +2541,17 @@
         ]
       ],
       "used_by": [
+        "tests.activity.test_royal_maid.RoyalMaidTests.test_after_asia_reset_missing_sidebar_exits_without_claim_while_europe_remains_open",
+        "tests.activity.test_royal_maid.RoyalMaidScheduleTests.test_three_scheduler_wakes_after_asia_reset",
+        "tests.activity.test_royal_maid.RoyalMaidScheduleTests.test_empty_first_read_recovers_before_sweep",
+        "tests.activity.test_royal_maid.RoyalMaidScheduleTests.test_single_first_row_recovers_before_sweep",
+        "tests.activity.test_royal_maid.RoyalMaidScheduleTests.test_missing_overlap_keeps_failure_retry",
+        "tests.activity.test_royal_maid.RoyalMaidScheduleTests.test_incomplete_cached_sidebar_is_read_again",
+        "tests.activity.test_royal_maid.RoyalMaidScheduleTests.test_multi_page_sweep_survives_reload_and_does_not_affect_another_profile",
+        "tests.activity.test_royal_maid.RoyalMaidScheduleTests.test_transient_ocr_loss_then_actual_maid_page",
+        "tests.activity.test_royal_maid.RoyalMaidScheduleTests.test_before_first_closure_missing_page_still_reaches_takeover",
+        "tests.activity.test_royal_maid.RoyalMaidScheduleTests.test_unreadable_or_unrelated_sidebar_cannot_defer",
+        "tests.activity.test_royal_maid.RoyalMaidScheduleTests.test_other_reward_still_processed_and_can_wake_after_missing_maid",
         "tests.activity.test_royal_maid.RoyalMaidTests.test_exchange_page_is_never_clicked"
       ]
     },
@@ -6240,6 +6255,7 @@
         ]
       ],
       "used_by": [
+        "tests.activity.test_royal_maid.RoyalMaidScheduleTests.test_other_reward_still_processed_and_can_wake_after_missing_maid",
         "tests.activity.test_activity_navigation.ActivityNavigationRecognitionTests.test_page_markers_are_mutually_exclusive_and_reject_overlays",
         "tests.activity.test_activity_navigation.ActivityNavigationRecognitionTests.test_title_rejects_both_dialog_overlays",
         "tests.activity.test_completion_record.CompletionRecordReplayTests.test_attendance_records_only_after_verified_page_without_any_click",
