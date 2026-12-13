@@ -24088,6 +24088,69 @@
           "reason": "重启异常或子进程提前退出不重复启动"
         },
         {
+          "id": "tests.core.test_runtime_ui.OverviewNavigationUITests.test_session_poll_waits_until_overview_controls_are_mounted",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "总览重建期间触发后台刷新，等控件创建完成后再更新任务列表"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.OverviewNavigationUITests.test_pending_browser_reply_does_not_block_navigation_or_revive_overview",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "浏览器未回复时允许切页，回复后仍发送运行状态，旧总览不重新生成任务列表"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.OverviewNavigationUITests.test_queued_scheduler_and_tool_clicks_cannot_control_another_profile",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "过滤旧总览和工具页的启停点击，新配置的调度按钮正常生效"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.OverviewNavigationUITests.test_profile_switch_during_start_validation_cancels_old_click",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "启动前查询可用配置时切换账号，过期点击不能启动任一账号"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.OverviewNavigationUITests.test_slow_poll_does_not_delay_new_page_buttons",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "慢查询仅延后原有任务，期间新建的页面按钮按注册时间刷新"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.OverviewNavigationUITests.test_retired_button_tasks_cannot_update_reopened_overview",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "重新打开总览时，已选中的旧调度和自动滚动按钮回调不能更新新页面"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.OverviewNavigationUITests.test_overview_refresh_after_navigation_does_not_recreate_task_lists",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "离开总览后到达的刷新不读取配置，也不在当前页面创建任务列表"
+        },
+        {
           "id": "tests.core.test_runtime_ui.MaterialSelectUITests.test_pending_edits_keep_the_profile_that_registered_the_pin",
           "category": "规则",
           "requires_device": false,

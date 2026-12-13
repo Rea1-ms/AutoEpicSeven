@@ -186,6 +186,200 @@ class RuntimeUITests(unittest.TestCase):
         self.gui.runtime_ui.send_test_notification.assert_called_once_with()
 
 
+class OverviewNavigationUITests(unittest.TestCase):
+    def setUp(self):
+        from module.webui.utils import WebIOTaskHandler
+
+        with (patch('module.webui.config.DeployConfig.read'),
+              patch('module.webui.patch.patch_executor'),
+              patch('module.webui.patch.patch_mimetype')):
+            from module.webui import app
+
+        self.app = app
+        self.gui = app.AlasGUI.__new__(app.AlasGUI)
+        self.handler = self.gui.task_handler = WebIOTaskHandler()
+        self.gui.page = 'Overview'
+        self.gui.scope = {}
+        self.gui.alive = True
+        self.gui.visible = True
+        self.gui.alas_name = 'first'
+        self.gui.alas = Mock(alive=False)
+        self.gui.alas_config = Mock(pending_task=[], waiting_task=[])
+        self.gui.ALAS_STORED = {}
+        self.gui.runtime_ui = RuntimeUI(self.gui)
+        self.gui.set_title = Mock()
+        self.gui.active_button = Mock()
+        self.gui.collapse_menu = Mock()
+
+    def test_session_poll_waits_until_overview_controls_are_mounted(self):
+        from concurrent.futures import ThreadPoolExecutor
+        from threading import Event
+
+        waiting = Event()
+        events = []
+        lock = self.handler.render_lock
+
+        class ObservedLock:
+            def __enter__(self):
+                # Signal actual contention, not just the start of a worker
+                # that might not run until after mounting has completed.
+                if not lock.acquire(blocking=False):
+                    waiting.set()
+                    lock.acquire()
+
+            def __exit__(self, *exc):
+                lock.release()
+
+        def poll():
+            self.gui.runtime_ui._update_schedule({'config_name': 'first', 'state': 'stopped'})
+
+        self.handler.render_lock = ObservedLock()
+        self.handler.add(poll, 2)
+        self.gui.alas_config.load.side_effect = lambda: events.append('refresh')
+        self.gui._start_log_updates = lambda log: events.append('mounted')
+        refresh = None
+
+        def clear_content(**kwargs):
+            # init_menu has cleared the previous page, but no child scope exists yet.
+            nonlocal refresh
+            refresh = pool.submit(self.handler._run_task, self.handler.get_task('poll'))
+            self.assertTrue(waiting.wait(3))
+
+        self.gui.init_menu = clear_content
+        with (patch('pywebio.output.set_scope'), patch('pywebio.output.send_msg'),
+              patch('pywebio.output.get_current_session') as session,
+              patch.multiple(self.app, clear=Mock(), put_scope=Mock(), put_text=Mock(), put_html=Mock(),
+                             RichLog=Mock(), t=str),
+              ThreadPoolExecutor(max_workers=1) as pool):
+            session.return_value.pop_scope.return_value = 'content'
+            self.gui.alas_overview()
+            refresh.result(timeout=3)
+        self.assertEqual(events, ['mounted', 'refresh'])
+        self.assertIn('pending_task', self.gui.scope)
+
+    def test_pending_browser_reply_does_not_block_navigation_or_revive_overview(self):
+        from concurrent.futures import ThreadPoolExecutor
+        from threading import Event
+
+        requested = Event()
+        reply = Event()
+
+        def wait_for_browser(_script):
+            requested.set()
+            reply.wait(5)
+
+        self.handler.add(self.gui.runtime_ui.poll, 2)
+        with (patch('module.webui.runtime_ui.eval_js', side_effect=wait_for_browser),
+              patch('module.webui.runtime_ui.run_js') as update,
+              patch('module.webui.runtime_ui.runtime_events') as runtime,
+              patch('module.webui.base.clear'),
+              patch.multiple(self.app, t=str, use_scope=nullcontext, put_activity_calendar=Mock()),
+              ThreadPoolExecutor(max_workers=2) as pool):
+            runtime.get_progress.return_value = None
+            poll = pool.submit(self.handler._run_task, self.handler.get_task('poll'))
+            try:
+                self.assertTrue(requested.wait(3))
+                pool.submit(self.gui.dev_activity_calendar).result(timeout=3)
+                self.assertEqual(self.gui.page, self.app.ACTIVITY_CALENDAR_PAGE)
+            finally:
+                reply.set()
+            poll.result(timeout=3)
+            update.assert_called_once()
+        self.gui.alas_config.load.assert_not_called()
+        self.assertNotIn('pending_task', self.gui.scope)
+
+    def scheduler_click(self, task=None):
+        with (patch.object(self.app, 't', str), patch('module.webui.widgets.clear'),
+              patch('module.webui.widgets.put_button') as button):
+            self.gui._scheduler_button(task).switch()
+        return button.call_args.kwargs['onclick']
+
+    def select_second_profile(self):
+        with self.handler.render_lock:
+            self.handler.remove_pending_task()
+            self.gui.alas_name = 'second'
+            self.gui.alas = Mock(alive=False)
+
+    def test_queued_scheduler_and_tool_clicks_cannot_control_another_profile(self):
+        first = self.gui.alas
+        clicks = [self.scheduler_click(), self.scheduler_click('Mail')]
+        first.alive = True
+        clicks.extend([self.scheduler_click(), self.scheduler_click('Mail')])
+        self.select_second_profile()
+        with patch.object(self.app, 'alas_instance', return_value=['first', 'second']):
+            for click in clicks:
+                click()
+            for manager in (first, self.gui.alas):
+                manager.start.assert_not_called()
+                manager.stop.assert_not_called()
+            self.scheduler_click()()
+            self.gui.alas.start.assert_called_once_with(None, self.app.updater.event)
+            self.gui.alas.alive = True
+            self.scheduler_click()()
+            self.gui.alas.stop.assert_called_once_with()
+
+    def test_profile_switch_during_start_validation_cancels_old_click(self):
+        from concurrent.futures import ThreadPoolExecutor
+
+        first = self.gui.alas
+
+        def check_profiles(**kwargs):
+            pool.submit(self.select_second_profile).result(timeout=3)
+            return ['first', 'second']
+
+        with (ThreadPoolExecutor(max_workers=1) as pool,
+              patch.object(self.app, 'alas_instance', side_effect=check_profiles)):
+            self.scheduler_click()()
+        self.assertEqual(self.gui.alas_name, 'second')
+        first.start.assert_not_called()
+        self.gui.alas.start.assert_not_called()
+
+    def test_retired_button_tasks_cannot_update_reopened_overview(self):
+        calls = []
+
+        def register_buttons(owner):
+            for name in ('scheduler_btn', 'log_scroll_btn'):
+                def update(name=name):
+                    calls.append((owner, name))
+                self.handler.add(update, 1, pending_delete=True)
+
+        register_buttons('old')
+        selected = self.handler.tasks[:]
+        self.handler.remove_pending_task()
+        register_buttons('new')
+        for task in selected + self.handler.tasks:
+            self.handler._run_task(task)
+        self.assertEqual(calls, [('new', 'scheduler_btn'), ('new', 'log_scroll_btn')])
+
+    def test_slow_poll_does_not_delay_new_page_buttons(self):
+        def refresh():
+            pass
+
+        def poll():
+            clock.time.return_value = 101
+            self.handler.remove_pending_task()
+            self.handler.add(refresh, 1, pending_delete=True)
+            clock.time.return_value = 102
+
+        with patch('module.webui.utils.time') as clock:
+            clock.time.return_value = 100
+            self.handler.add(poll, 2)
+            self.handler.add(refresh, 15)
+            self.handler.add(refresh, 1, pending_delete=True)
+            selected, persistent, retired = self.handler.tasks
+            self.handler._run_task(selected)
+
+        self.assertEqual(selected.next_run, 104)
+        self.assertEqual(persistent.next_run, 102)
+        self.assertNotIn(retired, self.handler.tasks)
+        self.assertEqual(self.handler.pending_remove_tasks[0].next_run, 101)
+
+    def test_overview_refresh_after_navigation_does_not_recreate_task_lists(self):
+        self.gui.page = 'Mail'
+        self.gui.alas_update_overview_task()
+        self.gui.alas_config.load.assert_not_called()
+
+
 class ActivityCalendarUITests(unittest.TestCase):
     def test_shows_each_server_and_moves_events_to_history_at_exact_end(self):
         now = datetime.fromisoformat("2026-12-04T12:00:00+08:00")
@@ -636,6 +830,8 @@ class ActivityVisibilityUITests(unittest.TestCase):
 
 class ConfigSelectionUITests(unittest.TestCase):
     def setUp(self):
+        from threading import RLock
+
         with (patch('module.webui.patch.patch_executor'),
               patch('module.webui.patch.patch_mimetype')):
             from module.webui import app
@@ -646,7 +842,7 @@ class ConfigSelectionUITests(unittest.TestCase):
         self.gui.show = Mock()
         self.gui.ui_alas = Mock()
         self.gui._init_alas_config_watcher = Mock()
-        self.gui.task_handler = Mock()
+        self.gui.task_handler = Mock(render_lock=RLock())
         self.gui.alas = Mock()
 
         self.files = {'aes.json', 'template.json'}
