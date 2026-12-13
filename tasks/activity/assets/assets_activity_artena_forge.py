@@ -766,6 +766,25 @@ ARTENA_SILVER = ButtonWrapper(
         button=(74, 613, 103, 642),
     ),
 )
+ARTENA_SILVER_BALANCE = ButtonWrapper(
+    name='ARTENA_SILVER_BALANCE',
+    share=[
+        Button(
+            file='./assets/share/activity/artena_forge/ARTENA_SILVER_BALANCE.png',
+            area=(1056, 23, 1078, 45),
+            search=(990, 14, 1170, 53),
+            color=(149, 160, 174),
+            button=(1056, 23, 1078, 45),
+        ),
+        Button(
+            file='./assets/share/activity/artena_forge/ARTENA_SILVER_BALANCE.2.png',
+            area=(1068, 23, 1090, 45),
+            search=(990, 14, 1170, 53),
+            color=(89, 100, 109),
+            button=(1068, 23, 1090, 45),
+        ),
+    ],
+)
 ARTENA_SKIP = ButtonWrapper(
     name='ARTENA_SKIP',
     cn=Button(

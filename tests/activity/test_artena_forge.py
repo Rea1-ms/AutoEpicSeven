@@ -10,6 +10,7 @@ from unittest.mock import patch
 from module.config import server
 from module.device.device import Device
 from module.idle import IdleWindow
+from module.ocr.ocr import Ocr
 from tasks.activity.artena_forge import ArtenaForge, lobby_storage_full
 from tasks.activity.artena_schedule import ForgeSchedule
 from tasks.activity.assets.assets_activity_artena_forge import (
@@ -29,6 +30,15 @@ class ForgeReplay(InteractionReplay):
     def screenshot(self):
         super().screenshot()
         self.image = fixture_image(MANIFEST, "artena-" + self.frame["name"])
+        # Model intermediate frames without editing any fixture. Keep the
+        # clipped sixth card intact when all five full buttons lock at once.
+        if slots := self.frame.get("lock_slots"):
+            button = fixture_image(MANIFEST, "artena-locked")[600:651, 60:236]
+            for slot in slots:
+                self.image[600:651, 60 + slot * 225:236 + slot * 225] = button
+        if self.frame.get("hide_arrows"):
+            for slot in range(5):
+                self.image[579:645, 194 + slot * 225:230 + slot * 225] = 0
 
 
 class ArtenaTests(unittest.TestCase):
@@ -79,20 +89,33 @@ class ArtenaTests(unittest.TestCase):
     def test_overseas_upgrades_and_orders(self):
         for name, expected in (("power", "ARTENA_POWER"), ("arrow", "ARTENA_POWER"), ("speed", "ARTENA_SPEED")):
             with self.subTest(name=name):
-                self.assertEqual(self.overseas(name).task._upgrade_choice()[1].name, expected)
-        self.assertEqual(self.overseas("locked").task._upgrade_choice(), (True, None))
+                self.assertEqual(self.overseas(name).task._upgrade_choice()[0].name, expected)
+        self.assertEqual(self.overseas("locked").task._upgrade_choice(), [])
+        r = self.overseas("speed", "speed", "moving", "poor", "poor", "after")
+        self.assertTrue(r.task.forge(2.4))
+        self.assertEqual(r.actions, [(0, "ARTENA_PASSION"), (0, "ARTENA_RECOVERY"), (0, "ARTENA_BAG"),
+                                     (0, "ARTENA_FOOTWORK"), (0, "ARTENA_SPEED"), (4, "ARTENA_CLOSE_UPGRADES")])
         snack = self.overseas("snack").task
-        self.assertEqual(snack._upgrade_choice()[1].name, "ARTENA_SNACK")
+        self.assertEqual(snack._upgrade_choice()[0].name, "ARTENA_SNACK")
         r = self.overseas("snack", "snack-locked", "snack-locked", "after")
         self.assertTrue(r.task.forge(1.4))
         self.assertEqual(r.actions, [(0, "ARTENA_SNACK"), (2, "ARTENA_CLOSE_UPGRADES")])
         with patch.object(ArtenaForge, "UPGRADES", ()):
-            self.assertEqual(snack._upgrade_choice()[1].name, "ARTENA_FIRST_UPGRADE")
-            self.assertEqual(self.overseas("spent").task._upgrade_choice(), (False, None))
-            self.assertEqual(self.overseas("moving").task._upgrade_choice(), (False, None))
-            self.assertEqual(self.overseas("locked").task._upgrade_choice(), (True, None))
-        self.assertEqual(self.overseas("moving").task._upgrade_choice(), (False, None))
-        self.assertEqual(self.overseas("cheaper").task._upgrade_choice()[1].name, "ARTENA_SPEED")
+            self.assertEqual(snack._upgrade_choice()[0].name, "ARTENA_FIRST_UPGRADE")
+            self.assertIsNone(self.overseas("spent").task._upgrade_choice())
+            self.assertIsNone(self.overseas("moving").task._upgrade_choice())
+            self.assertEqual(self.overseas("locked").task._upgrade_choice(), [])
+        self.assertIsNone(self.overseas("moving").task._upgrade_choice())
+        self.assertEqual(self.overseas("cheaper").task._upgrade_choice()[0].name, "ARTENA_SPEED")
+        # The redaction clips the wallet on this frame. Even with five
+        # bright arrows, only the first priority card is safe to request.
+        sorted_panel = self.overseas("sorted").task
+        self.assertIsNone(sorted_panel._silver_digits())
+        prices = {c.name: sorted_panel._price(c) for c in sorted_panel._upgrade_choice()}
+        # The two renderings of 100 have different edge pixels. A move
+        # between those slots must not look like a change from 100 to 110.
+        self.assertTrue(sorted_panel._same_price(prices["ARTENA_SPEED"], prices["ARTENA_RECOVERY"]))
+        self.assertFalse(sorted_panel._same_price(prices["ARTENA_SPEED"], prices["ARTENA_POWER"]))
         r = self.overseas("moving", "sorted", "spent", "poor", "poor", "after")
         self.assertTrue(r.task.forge(2.4))
         self.assertEqual(r.actions, [(1, "ARTENA_POWER"), (4, "ARTENA_CLOSE_UPGRADES")])
@@ -122,37 +145,186 @@ class ArtenaTests(unittest.TestCase):
         self.assertTrue(r.task.forge(0.9))
         self.assertEqual(r.actions, [(0, "ARTENA_STORAGE"), (1, "ARTENA_SELL"), (3, "ARTENA_QUEST_READY")])
 
+    def test_upgrade_batch_budget(self):
+        panel = self.replay("offers").task
+        choices = panel._upgrade_choice()
+        self.assertEqual([c.name for c in choices],
+                         ["ARTENA_POWER", "ARTENA_PRECISION", "ARTENA_CRITICAL", "ARTENA_BAG"])
+        # Each card costs 100 but the wallet contains just 250. Reserve
+        # by priority first, then reverse the physical order, not vice versa.
+        self.assertEqual([c.name for c in panel._upgrade_batch(choices)], ["ARTENA_PRECISION", "ARTENA_POWER"])
+        self.assertEqual([c.name for c in panel._upgrade_batch(choices, {"ARTENA_BAG"})], ["ARTENA_POWER"])
+        with patch("tasks.activity.artena_forge.Ocr") as ocr:
+            read = ocr.return_value.ocr_multi_lines
+            for wallet, prices, expected in (
+                ("0", ["100"] * 4, []),
+                ("200", ["100", "150", "100", "100"], ["ARTENA_CRITICAL", "ARTENA_POWER"]),
+                ("2.64M", ["1,300,000", "1,330,001", "1,330,000", "100"], ["ARTENA_CRITICAL", "ARTENA_POWER"]),
+                ("250", ["100", "?", "100", "100"], ["ARTENA_POWER"]),
+            ):
+                with self.subTest(wallet=wallet):
+                    read.return_value = [(text, 0.99) for text in [wallet, *prices]]
+                    self.assertEqual([c.name for c in panel._upgrade_batch(choices)], expected)
+            read.return_value = [("250", 0.4)] + [("100", 0.99)] * 4
+            self.assertEqual(panel._upgrade_batch(choices), choices[:1])
+            self.assertEqual(read.call_count, 5)
+            self.assertTrue(all(len(call.args[0]) == 5 for call in read.call_args_list))
+
+    def test_upgrade_continues_after_full_row(self):
+        # A real smart-idle entry and exit surround simulated intermediate
+        # frames. Each transient lasts longer than the usual settling check.
+        for transient in ({"lock_slots": range(5)}, {"hide_arrows": True}):
+            with self.subTest(transient=transient):
+                r = self.replay("before-panel", "tier-two", "tier-two", "tier-two",
+                                "middle-sorted", "middle-sorted", "recovery-2", "recovery-2",
+                                "poor", "poor", "before-panel")
+                for frame in r.frames[2:4]:
+                    frame.update(transient)
+                window = IdleWindow(datetime.max, lambda: False)
+                with patch.object(ArtenaForge, "_challenge_ready", return_value=False):
+                    self.assertTrue(r.task.forge(120, mode="smart", idle=window))
+                # Snack and footwork did not change price after sliding left.
+                # The second row must neither replay them nor close early.
+                self.assertEqual(r.actions, [
+                    (0, "ARTENA_UPGRADE"),
+                    (1, "ARTENA_FOOTWORK"), (1, "ARTENA_BREAKTHROUGH"), (1, "ARTENA_SNACK"),
+                    (1, "ARTENA_ANVIL"), (1, "ARTENA_HAMMER"),
+                    (5, "ARTENA_RECOVERY"), (5, "ARTENA_STAMINA"), (5, "ARTENA_BAG"),
+                    (7, "ARTENA_PASSION"), (7, "ARTENA_RECOVERY"),
+                    (9, "ARTENA_CLOSE_UPGRADES"),
+                ])
+                self.assertEqual(r.index, 10)
+
+    def test_upgrade_waits_for_partial_batch(self):
+        r = self.replay("recovery-1", "recovery-1", "recovery-1", "recovery-2", "recovery-2",
+                        "poor", "poor", "after")
+        # Only passion locks. Recovery still shows its previous 240 price
+        # for two frames before the next level is available for 280.
+        for frame in r.frames[1:5]:
+            frame["lock_slots"] = (1,)
+        self.assertTrue(r.task.forge(3.4))
+        self.assertEqual(r.actions, [(0, "ARTENA_PASSION"), (0, "ARTENA_RECOVERY"),
+                                     (4, "ARTENA_RECOVERY"), (6, "ARTENA_CLOSE_UPGRADES")])
+
+    def test_upgrade_partial_debit(self):
+        # Both offers were tapped. Only the second card has locked, and the
+        # first still has its original price. Mock the wallet separately
+        # from the pixels so that the delay never implies a missed payment.
+        for balance, attempts in (("22,935", 2), ("22,695", 1), ("23,035", 1)):
+            with self.subTest(balance=balance):
+                r = self.replay(*(["recovery-1"] * 8), "poor", "poor", "after")
+                for frame in r.frames[1:8]:
+                    frame["lock_slots"] = (1,)
+
+                def read(fields, r=r, balance=balance):
+                    numbers = ["23,035" if r.index == 0 else balance, "240", "100"]
+                    return [(value, 0.99) for value in numbers[:len(fields)]]
+
+                with patch("tasks.activity.artena_forge.Ocr") as ocr:
+                    ocr.return_value.ocr_multi_lines.side_effect = read
+                    self.assertTrue(r.task.forge(4.9))
+                self.assertEqual(r.clicks("ARTENA_PASSION"), [0])
+                self.assertEqual(len(r.clicks("ARTENA_RECOVERY")), attempts)
+                self.assertEqual(r.clicks("ARTENA_RECOVERY")[0], 0)
+                if attempts == 2:
+                    self.assertGreaterEqual(r.clicks("ARTENA_RECOVERY")[1], 4)
+                self.assertEqual(r.clicks("ARTENA_CLOSE_UPGRADES"), [9])
+
+        # The reported wallet and five prices are text observations only.
+        # Use existing cards for the five identities, not as a live receipt.
+        panel = self.replay("tier-two").task
+        choices = panel._upgrade_choice()
+        names = [c.name for c in choices]
+        with patch("tasks.activity.artena_forge.Ocr") as ocr:
+            def quote(wallet, *costs):
+                ocr.return_value.ocr_multi_lines.return_value = [(text, 0.99) for text in [wallet, *costs]]
+                return panel._upgrade_quote(choices[:len(costs)])
+
+            initial = quote("706.71M", "17.30M", "12.00M", "14.95M", "9.90M", "13.85M")
+            self.assertEqual(len(panel._upgrade_batch(choices, quote=initial)), 5)
+            for wallet, expected in (("692.86M", True), ("638.71M", False), ("706.71M", False)):
+                current = quote(wallet, "17.30M", "12.00M", "14.95M", "9.90M")
+                self.assertEqual(initial.missed(current, names, names[:4]), expected)
+            for start, end, costs in (
+                ("1,000", "900", ("100", "100")),
+                ("1,000", "700", ("100", "200", "300")),
+                ("706.71M", "705.71M", ("1.02M", "1.00M")),
+            ):
+                before = quote(start, *costs)
+                after = quote(end, *costs[:-1])
+                self.assertFalse(before.missed(after, names[:len(costs)], names[:len(costs) - 1]))
+
+    def test_upgrade_conflicting_balance(self):
+        r = self.replay("tier-two", "speed", "speed", "speed", "speed", "speed", "poor", "poor", "after")
+        original = Ocr.ocr_multi_lines
+        observed = []
+
+        def read(ocr, fields):
+            amounts = original(ocr, fields)
+            observed.append(r.index)
+            if r.index == 2:
+                # The first observation of row two contradicts its bright
+                # arrows. Never pay based on zero or treat it as final.
+                amounts[0] = ("0", 0.99)
+            return amounts
+
+        with patch.object(Ocr, "ocr_multi_lines", read):
+            self.assertTrue(r.task.forge(3.9))
+        self.assertEqual(observed[:2], [0, 2])
+        self.assertEqual(len(r.actions), 10)
+        self.assertEqual(r.clicks("ARTENA_CLOSE_UPGRADES"), [7])
+        second = r.actions[5:9]
+        self.assertIn(second[0][0], (3, 4, 5))
+        self.assertEqual(second, [(second[0][0], name) for name in
+                                  ("ARTENA_STAMINA", "ARTENA_SPEED", "ARTENA_DOUBLE", "ARTENA_JUMP_UP")])
+
+        # A completely stale row must have a bounded exit without a
+        # second payment, even if the ordinary click interval has elapsed.
+        r = self.replay("tier-two", "tier-two", "tier-two", "after")
+        r.frames[1]["seconds"] = 2.5
+        r.frames[2]["seconds"] = 4
+        self.assertTrue(r.task.forge(6.9))
+        self.assertEqual([frame for frame, _ in r.actions], [0] * 5 + [2])
+        self.assertEqual(r.clicks("ARTENA_CLOSE_UPGRADES"), [2])
+
     def test_upgrade_price_and_reorder(self):
         r = self.replay("blank", "fading", "offers", "offers", "locked", "speed", "speed",
                         "poor", "poor", "offers", "after")
-        self.assertTrue(r.task.forge(4.9))
-        self.assertEqual(r.actions, [(2, "ARTENA_POWER"), (6, "ARTENA_SPEED"),
+        with patch.object(r.task, "_silver_digits", wraps=r.task._silver_digits) as wallet:
+            self.assertTrue(r.task.forge(4.9))
+        self.assertEqual(wallet.call_count, 2)
+        self.assertEqual(r.actions, [(2, "ARTENA_PRECISION"), (2, "ARTENA_POWER"),
+                                     (6, "ARTENA_STAMINA"), (6, "ARTENA_SPEED"), (6, "ARTENA_DOUBLE"), (6, "ARTENA_JUMP_UP"),
                                      (8, "ARTENA_CLOSE_UPGRADES")])
-        self.assertEqual(self.replay("middle-lock").task._upgrade_choice(), (False, None))
+        self.assertIsNone(self.replay("middle-lock").task._upgrade_choice())
         r = self.replay("middle-lock", "middle-sorted", "poor", "poor", "after")
-        self.assertTrue(r.task.forge(1.9))
-        self.assertEqual(r.actions, [(1, "ARTENA_BAG"), (3, "ARTENA_CLOSE_UPGRADES")])
+        with patch.object(r, "click", wraps=r.click) as clicks:
+            self.assertTrue(r.task.forge(1.9))
+        self.assertEqual(r.actions, [(1, "ARTENA_RECOVERY"), (1, "ARTENA_STAMINA"), (1, "ARTENA_BAG"),
+                                     (1, "ARTENA_FOOTWORK"), (1, "ARTENA_SNACK"), (3, "ARTENA_CLOSE_UPGRADES")])
+        self.assertEqual([call.args[0].button[0] for call in clicks.call_args_list[:-1]], [1017, 792, 567, 342, 117])
         r = self.replay("recovery-1", "start")
         self.assertGreater(r.task._read_window(), 0)
         self.assertEqual(r.actions, [(0, "ARTENA_CLOSE_UPGRADES")])
         # Ten successful earlier taps: a stale frame must not be clicked
-        # again, but a settled price increase permits the next purchase.
+        # again. Only recovery changes price, so passion stays pending
+        # even after its original click interval has elapsed.
         r = self.replay("recovery-1", "recovery-1", "recovery-1", "recovery-2", "recovery-2", "recovery-2",
                         "poor", "poor", "after")
         r.click_record.extend(["ARTENA_RECOVERY"] * 10)
         self.assertTrue(r.task.forge(3.9))
-        self.assertEqual(r.actions, [(0, "ARTENA_RECOVERY"), (5, "ARTENA_RECOVERY"),
+        self.assertEqual(r.actions, [(0, "ARTENA_PASSION"), (0, "ARTENA_RECOVERY"), (4, "ARTENA_RECOVERY"),
                                      (7, "ARTENA_CLOSE_UPGRADES")])
         for name in ("speed", "lower"):
             panel = self.replay(name)
-            visible, choice = panel.task._upgrade_choice()
-            self.assertTrue(visible)
+            choice = panel.task._upgrade_choice()[0]
             self.assertEqual(choice.name, "ARTENA_SPEED")
             self.assertTrue(550 < choice.button[0] < 600)
-        self.assertEqual(self.replay("arrow-low").task._upgrade_choice()[1].name, "ARTENA_HAMMER")
+        self.assertEqual(self.replay("arrow-low").task._upgrade_choice()[0].name, "ARTENA_HAMMER")
         r = self.replay("tier-two", "arrow-low", "poor", "poor", "after")
         self.assertTrue(r.task.forge(1.9))
-        self.assertEqual(r.actions, [(0, "ARTENA_HAMMER"), (3, "ARTENA_CLOSE_UPGRADES")])
+        self.assertEqual(r.actions, [(0, "ARTENA_FOOTWORK"), (0, "ARTENA_BREAKTHROUGH"), (0, "ARTENA_SNACK"),
+                                     (0, "ARTENA_ANVIL"), (0, "ARTENA_HAMMER"), (3, "ARTENA_CLOSE_UPGRADES")])
         r = self.replay("before-panel", "late-notice", "poor", "after")
         self.assertTrue(r.task.forge(1.4))
         self.assertEqual(r.actions, [(0, "ARTENA_UPGRADE"), (2, "ARTENA_CLOSE_UPGRADES")])
@@ -220,7 +392,7 @@ class ArtenaTests(unittest.TestCase):
             (("full", "box", "after"), 1, [(0, "ARTENA_STORAGE"), (1, "ARTENA_DISMISS")]),
             (("full", "box", "box", "ready"), 2, [(0, "ARTENA_STORAGE"), (1, "ARTENA_SELL")]),
             (("offers", "offers", "locked", "poor", "after"), 1,
-             [(0, "ARTENA_POWER"), (3, "ARTENA_CLOSE_UPGRADES")]),
+             [(0, "ARTENA_PRECISION"), (0, "ARTENA_POWER"), (3, "ARTENA_CLOSE_UPGRADES")]),
             (("daily", "daily", "received", "reordered", "after"), 1,
              [(0, "ARTENA_CLAIM"), (2, "ARTENA_DISMISS")]),
             (("requirements", "after"), 0, [(0, "ARTENA_DISMISS")]),
@@ -232,6 +404,13 @@ class ArtenaTests(unittest.TestCase):
                 self.assertTrue(r.task.forge(3600, idle=window))
                 self.assertEqual(r.actions, expected)
                 self.assertEqual(r.index, len(frames) - 1)
+
+        # A job can become due during a burst. Only requests actually
+        # issued before the interruption may be waiting for a receipt.
+        r = self.replay("offers", "offers", "poor", "after")
+        window = IdleWindow(datetime.max, lambda: bool(r.actions))
+        self.assertTrue(r.task.forge(3600, idle=window))
+        self.assertEqual(r.actions, [(0, "ARTENA_PRECISION"), (2, "ARTENA_CLOSE_UPGRADES")])
 
     def test_passive_forging(self):
         from aes import AutoEpicSeven

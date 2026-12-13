@@ -194,6 +194,7 @@
         ]
       ],
       "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_batch_budget",
         "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_price_and_reorder",
         "tests.activity.test_artena_forge.ArtenaTests.test_idle_yields_on_panels_and_confirmed_sales"
       ]
@@ -216,6 +217,9 @@
         ]
       ],
       "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_partial_debit",
+        "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_continues_after_full_row",
+        "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_waits_for_partial_batch",
         "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_price_and_reorder",
         "tests.activity.test_artena_forge.ArtenaTests.test_idle_yields_on_panels_and_confirmed_sales"
       ]
@@ -238,6 +242,10 @@
         ]
       ],
       "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_conflicting_balance",
+        "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_partial_debit",
+        "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_continues_after_full_row",
+        "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_waits_for_partial_batch",
         "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_price_and_reorder",
         "tests.activity.test_artena_forge.ArtenaTests.test_fever_only_when_ready",
         "tests.activity.test_artena_forge.ArtenaTests.test_challenge_result_and_failure",
@@ -264,6 +272,9 @@
         ]
       ],
       "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_conflicting_balance",
+        "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_partial_debit",
+        "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_waits_for_partial_batch",
         "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_price_and_reorder",
         "tests.activity.test_artena_forge.ArtenaTests.test_fever_only_when_ready",
         "tests.activity.test_artena_forge.ArtenaTests.test_challenge_result_and_failure",
@@ -290,6 +301,7 @@
         ]
       ],
       "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_conflicting_balance",
         "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_price_and_reorder"
       ]
     },
@@ -811,6 +823,7 @@
         ]
       ],
       "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_continues_after_full_row",
         "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_price_and_reorder",
         "tests.activity.test_artena_forge.ArtenaTests.test_passive_forging"
       ]
@@ -917,6 +930,9 @@
         ]
       ],
       "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_conflicting_balance",
+        "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_partial_debit",
+        "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_continues_after_full_row",
         "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_price_and_reorder"
       ]
     },
@@ -2207,6 +2223,7 @@
         ]
       ],
       "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_continues_after_full_row",
         "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_price_and_reorder"
       ]
     },
@@ -2249,6 +2266,8 @@
         ]
       ],
       "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_partial_debit",
+        "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_waits_for_partial_batch",
         "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_price_and_reorder"
       ]
     },
@@ -2270,6 +2289,8 @@
         ]
       ],
       "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_continues_after_full_row",
+        "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_waits_for_partial_batch",
         "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_price_and_reorder"
       ]
     },

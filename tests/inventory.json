@@ -27,6 +27,77 @@
           "reason": "国服铁匠活动实图、状态变化与操作边界"
         },
         {
+          "id": "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_batch_budget",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "artena-offers"
+          ],
+          "status": "已纳入",
+          "reason": "铁匠铺按银币余额和技能优先级选择本批升级项，验证整批识别与反向点击顺序"
+        },
+        {
+          "id": "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_continues_after_full_row",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "artena-before-panel",
+            "artena-tier-two",
+            "artena-locked",
+            "artena-middle-sorted",
+            "artena-recovery-2",
+            "artena-poor"
+          ],
+          "status": "已纳入",
+          "reason": "国服智能挂机，模拟首排上锁和箭头消失，重新排稳后连升三批"
+        },
+        {
+          "id": "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_waits_for_partial_batch",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "artena-recovery-1",
+            "artena-locked",
+            "artena-recovery-2",
+            "artena-poor",
+            "artena-after"
+          ],
+          "status": "已纳入",
+          "reason": "部分卡片先上锁，剩余项价格稍后才更新，不能提前关闭或重复点击"
+        },
+        {
+          "id": "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_partial_debit",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "artena-recovery-1",
+            "artena-locked",
+            "artena-poor",
+            "artena-after",
+            "artena-tier-two"
+          ],
+          "status": "已纳入",
+          "reason": "整批部分扣费、全部扣费、价格相同和缩写余额，拒绝重复付款"
+        },
+        {
+          "id": "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_conflicting_balance",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "artena-tier-two",
+            "artena-speed",
+            "artena-poor",
+            "artena-after"
+          ],
+          "status": "已纳入",
+          "reason": "第二批银币读数短暂与按钮矛盾时不误付或退出，整批无回执时有界结束"
+        },
+        {
           "id": "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_price_and_reorder",
           "category": "流程回放",
           "requires_device": false,
