@@ -1,9 +1,9 @@
-# ruff: noqa: E402
+"""Cycle facts remain separate from explicit server season windows."""
+
 from module.config import server as _test_server
 
 _test_server.set_lang("global_cn")
 
-"""Cycle facts remain separate from explicit server season windows."""
 import unittest
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -11,7 +11,7 @@ from pathlib import Path
 WORKTREE = Path(__file__).resolve().parents[2]
 WORKTREE_ROOT = WORKTREE
 from module.game_info.catalog import load_info
-from tests.support.game_info import document, parse, NOW
+from tests.support.game_info import NOW, document, parse
 
 
 class CycleFactsTests(unittest.TestCase):
@@ -55,6 +55,21 @@ class CycleFactsTests(unittest.TestCase):
 
 
 class CurrentSeasonTests(unittest.TestCase):
+    def test_december_timeline_distinguishes_asia_and_includes_last_minute_of_dirge(self):
+        from module.game_info.timeline import render_timeline
+
+        info = load_info()
+        last = datetime.fromisoformat('2026-12-17T10:59:00+08:00')
+        end = last + timedelta(minutes=1)
+        for at in (last, end - timedelta(seconds=1)):
+            self.assertIsNotNone(info.current('dirge_of_the_end_rewind', 'OVERSEA', at))
+            main = render_timeline(info, at).split('<details>')[0]
+            self.assertIn('终焉的挽歌支援活动', main)
+            self.assertIn('竞技场通行证 2027-1赛季（亚洲服）', main)
+            self.assertIn('亚洲服已单列，其他子服待核', main)
+        self.assertIsNone(info.current('dirge_of_the_end_rewind', 'OVERSEA', end))
+        self.assertNotIn('终焉的挽歌支援活动', render_timeline(info, end).split('<details>')[0])
+
     def test_arena_seasons_and_endpoints_are_separate_by_server(self):
         info = load_info()
         at = datetime.fromisoformat('2026-09-19T17:00:00+08:00')
@@ -74,11 +89,36 @@ class CurrentSeasonTests(unittest.TestCase):
     def test_arena_end_agrees_with_existing_sunday_settlement_window(self):
         from tasks.arena.entry import is_arena_settling_period
         info = load_info()
+        # The weekly settlement guard opens at 20:00. A pass may expire
+        # later within that window, even on the same date as another server.
         for period in info.periods:
-            if period.kind == 'arena_pass':
+            if period.kind in ('arena_pass', 'arena_pass_asia'):
                 self.assertEqual(period.end.weekday(), 6)
+                settlement = period.end.replace(hour=20, minute=0, second=0, microsecond=0)
+                self.assertFalse(is_arena_settling_period(settlement - timedelta(seconds=1)))
+                self.assertTrue(is_arena_settling_period(settlement))
                 self.assertTrue(is_arena_settling_period(period.end))
-                self.assertFalse(is_arena_settling_period(period.end - timedelta(seconds=1)))
+                if period.event_id in ('arena_pass_cn_2026_season_3', 'arena_pass_oversea_2026_season_4'):
+                    self.assertEqual(period.end, settlement)
+
+    def test_arena_2027_1_pass_ends_by_server_after_settlement_starts(self):
+        info = load_info()
+        settlement = datetime.fromisoformat('2027-02-28T20:00:00+08:00')
+        for family, kind, start_hour, end_hour in (
+            ('CN', 'arena_pass', '03', '22'),
+            ('OVERSEA', 'arena_pass_asia', '02', '21'),
+        ):
+            with self.subTest(family=family):
+                period = info.current(kind, family, settlement)
+                self.assertIsNotNone(period)
+                self.assertEqual(period.start.isoformat(), f'2026-12-07T{start_hour}:00:00+08:00')
+                self.assertEqual(period.end.isoformat(), f'2027-02-28T{end_hour}:00:00+08:00')
+                self.assertEqual(info.level_cap(kind, family, settlement), 38)
+                self.assertEqual(info.next_change(kind, family, settlement), period.end)
+                self.assertEqual(info.current(kind, family, period.end - timedelta(seconds=1)), period)
+                self.assertIsNone(info.current(kind, family, period.end))
+        # The Asia observation cannot set the weekly recheck for every region.
+        self.assertIsNone(info.current('arena_pass', 'OVERSEA', datetime.fromisoformat('2026-12-13T03:32:00+08:00')))
 
     def test_shadow_servers_share_the_same_21_day_period(self):
         info = load_info()
@@ -108,6 +148,7 @@ class CurrentSeasonTests(unittest.TestCase):
         from tasks.activity.calendar import load_calendar
         kinds = {period.mode for period in load_calendar()}
         self.assertNotIn('arena_pass', kinds)
+        self.assertNotIn('arena_pass_asia', kinds)
         self.assertNotIn('shadow_commission', kinds)
         timeline = render_timeline(load_info())
         self.assertIn('第三赛季', timeline)

@@ -10258,6 +10258,16 @@
           "original_source": "test/test_game_info_seasons.py"
         },
         {
+          "id": "tests.game_info.test_game_info_seasons.CurrentSeasonTests.test_december_timeline_distinguishes_asia_and_includes_last_minute_of_dirge",
+          "category": "规则测试",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "亚洲服通行证单列，国际服支援活动保留最后一分钟并在截止时移除",
+          "input_kind": "mock_or_rule"
+        },
+        {
           "id": "tests.game_info.test_game_info_seasons.CurrentSeasonTests.test_arena_seasons_and_endpoints_are_separate_by_server",
           "original_id": "test.test_game_info_seasons.CurrentSeasonTests.test_arena_seasons_and_endpoints_are_separate_by_server",
           "category": "规则测试",
@@ -10280,6 +10290,16 @@
           "reason": "原断言迁移；模拟输入或既有资产，不代表实机截图验证",
           "input_kind": "mock_or_rule",
           "original_source": "test/test_game_info_seasons.py"
+        },
+        {
+          "id": "tests.game_info.test_game_info_seasons.CurrentSeasonTests.test_arena_2027_1_pass_ends_by_server_after_settlement_starts",
+          "category": "规则测试",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "结算开始后按国服和亚洲服各自的赛季时段核对通行证上限、截止和复查时间",
+          "input_kind": "mock_or_rule"
         },
         {
           "id": "tests.game_info.test_game_info_seasons.CurrentSeasonTests.test_shadow_servers_share_the_same_21_day_period",

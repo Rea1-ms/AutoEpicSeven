@@ -26,7 +26,10 @@ def render_timeline(info: GameInfo, at: datetime | None = None) -> str:
     for family, label in (("OVERSEA", "国际服"), ("CN", "国服")):
         for kind, name in (("arena_pass", "竞技场通行证"), ("shadow_commission", "暗影情报委托")):
             if kind in info.defaults and info.current(kind, family, at) is None:
-                unknown.append(f"{label}{name}")
+                if family == "OVERSEA" and kind == "arena_pass" and info.current("arena_pass_asia", family, at):
+                    unknown.append("国际服竞技场通行证（亚洲服已单列，其他子服待核）")
+                else:
+                    unknown.append(f"{label}{name}")
     if unknown:
         lines.extend(["", f"{'、'.join(unknown)}：当前期日期尚未确认，未自动续期；任务沿用默认规则。"])
     if expired:
