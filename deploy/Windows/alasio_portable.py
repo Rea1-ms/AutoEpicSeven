@@ -1,7 +1,9 @@
 """Validate a fresh portable tree, then optionally migrate a stopped installation."""
 
+import ctypes
 import hashlib
 import json
+import os
 import re
 import shutil
 import stat
@@ -61,6 +63,38 @@ def inventory():
     return ''.join(sorted(entries)).encode()
 
 
+def file_state(path):
+    ordinary(path)
+    info = path.stat()
+    security = b''
+    if os.name == 'nt':
+        # Compare owner, group and DACL. Never relax a custom policy to
+        # make a migration succeed on a differently protected volume.
+        read = ctypes.WinDLL('advapi32', use_last_error=True).GetFileSecurityW
+        read.argtypes = [ctypes.c_wchar_p, ctypes.c_ulong, ctypes.c_void_p,
+                         ctypes.c_ulong, ctypes.POINTER(ctypes.c_ulong)]
+        read.restype = ctypes.c_int
+        size = ctypes.c_ulong()
+        read(str(path), 7, None, 0, ctypes.byref(size))
+        if not size.value:
+            raise ctypes.WinError(ctypes.get_last_error())
+        buffer = ctypes.create_string_buffer(size.value)
+        if not read(str(path), 7, buffer, len(buffer), ctypes.byref(size)):
+            raise ctypes.WinError(ctypes.get_last_error())
+        security = buffer.raw
+    return digest(path), getattr(info, 'st_file_attributes', info.st_mode), security
+
+
+def user_files(folder):
+    result = {}
+    for file in folder.rglob('*'):
+        ordinary(file)
+        relative = file.relative_to(folder)
+        if not file.is_dir() and str(relative).lower() not in TEMPLATES:
+            result[relative] = file_state(file)
+    return result
+
+
 def migrate(source):
     source = source.resolve(strict=True)
     if source == ROOT or ROOT in source.parents or source in ROOT.parents or version(source) > version(ROOT):
@@ -73,20 +107,18 @@ def migrate(source):
     stage.mkdir()
     for name in TEMPLATES:
         shutil.copy2(folder / name, stage / name)
-    seen = {}
-    for file in (source / 'config').rglob('*'):
+    original = source / 'config'
+    seen = user_files(original)
+    if not seen:
+        raise ValueError('No user data to migrate')
+    for relative in seen:
+        file = original / relative
         ordinary(file)
-        relative = file.relative_to(source / 'config')
-        if file.is_dir() or str(relative).lower() in TEMPLATES:
-            continue
         target = stage / relative
         target.parent.mkdir(exist_ok=True, parents=True)
-        seen[file] = digest(file)
         shutil.copy2(file, target)
-        if digest(target) != seen[file]:
-            raise ValueError('Configuration copy failed')
-    if not seen or any(digest(file) != before for file, before in seen.items()):
-        raise ValueError('Missing or changing data. Close both applications first.')
+    if user_files(stage) != seen or user_files(original) != seen or user_files(folder):
+        raise ValueError('Data or permissions changed. Close both applications and check the new directory.')
     folder.rename(previous)
     try:
         stage.rename(folder)
