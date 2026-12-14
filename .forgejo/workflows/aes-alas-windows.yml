@@ -1,0 +1,60 @@
+name: AES 原版完整便携包
+'on':
+  push:
+    branches: ['release/alas']
+    tags: ['AES-alas-v*']
+  workflow_dispatch:
+
+concurrency:
+  group: aes-alas-windows
+  cancel-in-progress: false
+
+jobs:
+  desktop:
+    if: ${{ !forgejo.event.deleted && (forgejo.ref == 'refs/heads/release/alas' || startsWith(forgejo.ref, 'refs/tags/AES-alas-v')) }}
+    runs-on: windows-build
+    timeout-minutes: 60
+    steps:
+      - uses: https://data.forgejo.org/actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: 核对原版提交、更新分支和版本
+        id: plan
+        shell: sh
+        env:
+          BUILD_REF: ${{ forgejo.ref }}
+        run: |
+          set -eu
+          commit=$(git rev-parse 'HEAD^{commit}')
+          test "$commit" = "$FORGEJO_SHA"
+          python3 deploy/export_alas.py "$BUILD_REF" "$commit" --output "$RUNNER_TEMP/alas-export"
+          job="C:/Build/AES-alas/$(node -p 'require("node:crypto").randomUUID()')"
+          printf 'directory=%s\ncommit=%s\n' "$job" "$commit" >> "$GITHUB_OUTPUT"
+
+      - name: 运行桌面回归并组装完整包
+        shell: sh
+        env:
+          BUILD_DIR: ${{ steps.plan.outputs.directory }}
+          COMMIT: ${{ steps.plan.outputs.commit }}
+          BUILD_REF: ${{ forgejo.ref }}
+        run: |
+          set -eu
+          ssh -T windows-build pwsh.exe -NoProfile -NonInteractive -Command New-Item -ItemType Directory -Path "$BUILD_DIR" -ErrorAction Stop
+          scp "$RUNNER_TEMP/alas-export/source.tar.gz" "windows-build:$BUILD_DIR/source.tar.gz"
+          ssh -T windows-build tar.exe --options hdrcharset=UTF-8 -xzf "$BUILD_DIR/source.tar.gz" -C "$BUILD_DIR"
+          ssh -T windows-build pwsh.exe -NoProfile -NonInteractive -File "$BUILD_DIR/deploy/build_alas.ps1" -Ref "$BUILD_REF" -Commit "$COMMIT"
+
+      - name: 仅同名标签可上传原版草稿
+        if: startsWith(forgejo.ref, 'refs/tags/AES-alas-v')
+        shell: sh
+        env:
+          BUILD_DIR: ${{ steps.plan.outputs.directory }}
+          COMMIT: ${{ steps.plan.outputs.commit }}
+          BUILD_REF: ${{ forgejo.ref }}
+          GH_TOKEN: ${{ secrets.AUTOEPICSEVEN_GITHUB_RELEASE_TOKEN }}
+        run: |
+          set -eu
+          tag=${BUILD_REF#refs/tags/}
+          printf '%s\n' "${GH_TOKEN:-}" | ssh -T windows-build pwsh.exe -NoProfile -NonInteractive -File "$BUILD_DIR/deploy/upload_alas.ps1" -Tag "$tag" -Commit "$COMMIT"

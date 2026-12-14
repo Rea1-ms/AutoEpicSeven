@@ -215,7 +215,7 @@ def package(output, shell=DEFAULT_DESKTOP, branch=None):
     if archive.exists():
         raise FileExistsError(archive)
     work = Path(tempfile.mkdtemp(prefix="build-", dir=output))
-    bundle = work / "AutoEpicSeven"
+    bundle = work / ("AES-alas" if branch == "release/alas" else "AutoEpicSeven")
     bundle.mkdir()
     runtime = bundle / "toolkit"
     runtime.mkdir()

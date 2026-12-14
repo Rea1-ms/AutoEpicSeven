@@ -12,6 +12,10 @@ module.exports = async function () {
 
   return {
     appId: 'com.electron.aes',
+    ...(process.env.AES_ALAS_RELEASE === '1' && {
+      appId: 'com.autoepicseven.alas',
+      productName: 'AES-alas',
+    }),
     directories: {
       output: 'dist',
       buildResources: 'buildResources',
@@ -19,6 +23,7 @@ module.exports = async function () {
     files: ['packages/**/dist/**'],
     extraMetadata: {
       version: getVersion(),
+      ...(process.env.AES_ALAS_RELEASE === '1' && {productName: 'AES-alas'}),
     },
 
     // Specify linux target just for disabling snap compilation

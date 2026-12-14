@@ -4,19 +4,49 @@
 
 ## 下载与启动
 
-在[项目发行页](https://github.com/Rea1-ms/AutoEpicSeven/releases)下载 `AutoEpicSeven-Windows-x64.zip`（64 位视窗系统便携包）。用日常使用的账号解压到新的可写目录，双击 `AutoEpicSeven.cmd`（桌面启动器）。包里带有解释器、运行依赖、版本管理和安卓调试工具。
+在[原版发行页](https://github.com/Rea1-ms/AutoEpicSeven/releases/tag/AES-alas-v0.0.1)下载 [AES-alas-v0.0.1-Windows-x64.zip（64 位视窗系统完整便携包）](https://github.com/Rea1-ms/AutoEpicSeven/releases/download/AES-alas-v0.0.1/AES-alas-v0.0.1-Windows-x64.zip)。解压到新的可写短路径，双击 `AutoEpicSeven.cmd`（桌面启动器）。包里带有桌面程序、解释器、运行依赖、识别模型、版本管理和安卓调试工具。离线可以打开界面。游戏需要自己准备安卓模拟器并联网登录。
+
+| 游戏区服 | 支持的游戏语言 |
+| --- | --- |
+| 国服 | 简体中文 |
+| 国际服 | 简体中文、英文 |
+
+各任务适配范围不同，按当前区服和语言设置任务。旧版换包时，请先退出程序、备份配置，再把自己的原版账号配置复制到新目录的 `config`（配置目录）。保留新包的部署设置，两版分目录使用。
 
 ## 自动更新
 
 首次启动用包内文件建立本地版本库。每次启动检查更新，网络不可用时继续运行已安装的版本。默认每 5 分钟检查一次，也可以在更新页手动更新。只有目标提交在当前版本之后，且本地受管理的文件没有改动，才会切换版本。更新保留账号和部署配置，不会替换模拟器的调试工具。
 
-版本标签打出的包跟随 `master`（主分支），优先使用国内增量包。分支构建跟随公开仓库的同名分支。发布更新时，要把构建提交和后续提交都同步到公开分支。只推送到自建平台，已安装的便携包收不到更新。
+原版发行包跟随公开仓库的 `release/alas`（原版更新分支）。发布更新时，构建提交和后续提交都要同步到这个公开分支。仅推送到自建平台，已安装的便携包收不到更新。
 
 自动更新覆盖后端、资源和锁定的运行依赖。更换桌面程序或随包工具时，请下载新便携包。
 
 在 `config/deploy.yaml`（本机部署配置）将 `AutoUpdate`（自动更新）改成 `false`（关闭）可停用自动检查与启动更新。不要把便携包覆盖到开发仓库或旧调试包上。
 
-## 便携包增量更新
+## 原版发行构建
+
+`.forgejo/workflows/aes-alas-windows.yml`（原版构建工作流）只处理原版更新分支和 `AES-alas-v0.0.1`（原版首发标签）这类与桌面版本完全一致的标签。自建执行器需有 Python 3.10（解释器）或更新版本、版本管理工具、脚本运行环境和远程连接工具。每次构建使用独立目录和缓存，先运行桌面测试，再组装压缩包、自检并记录提交和校验值。发行说明放在 `deploy/release-notes`（发行说明目录），文件名要与标签大小写一致。
+
+分支构建只做验证。发布时先让公开仓库同名标签和原版更新分支指向同一提交，再在自建平台运行同一标签。脚本只创建草稿、补齐缺少的附件或空白正文。已有附件内容不同会停止，已有正文和已公开版本保持原样。核对下载、校验值和安装结果后再公开。原版发布时设为默认最新版。
+
+本地在干净的原版提交上用 PowerShell 7（命令行）复现。每次换一个新目录，执行前先确认构建机空闲。
+
+```powershell
+$commit = git rev-parse HEAD
+$ref = 'refs/tags/AES-alas-v0.0.1'
+$job = Join-Path $PWD "build/alas-$([guid]::NewGuid())"
+python deploy/export_alas.py $ref $commit --output $job
+if ($LASTEXITCODE) { throw '导出失败' }
+tar.exe --options hdrcharset=UTF-8 -xzf "$job/source.tar.gz" -C $job
+if ($LASTEXITCODE) { throw '解压失败' }
+pwsh.exe -NoProfile -File "$job/deploy/build_alas.ps1" -Ref $ref -Commit $commit
+```
+
+`artifacts`（产物目录）中的压缩包是发行附件，同目录的构建清单仅供校验。构建目录含缓存和自检副本，核验结束后可手动清理。
+
+## 旧主分支便携包增量更新
+
+以下增量流程仅用于主分支的旧构建。原版发行包从独立更新分支获取更新。
 
 在 Forgejo（自建平台）单独运行“便携包增量更新”。默认选择 `preview`（试包），按 GitHub（公开仓库）主分支最近 5 个旧版本生成附件，保留 7 天。试包可用历史提交验证大小，不会上传到阿里云，也不需要先发桌面版。
 
@@ -34,7 +64,7 @@
 
 构建机在 `C:/Build/AutoEpicSevenGoc`（增量构建目录）保留版本库缓存和每次试包、发布的产物。原有 `dev_tools/goc`（本机旧工具）继续由本地保管，工作流使用 `deploy/publish_goc.py`（增量打包和发布脚本）。
 
-## 自动构建
+## 旧分支构建
 
 `.forgejo/workflows/windows-build.yml`（桌面工作流）支持手动运行。推送到 `master`、`dev`、`global-cn-update`（主分支和开发分支）时只测试和打包。要准备发行，在两个平台推送指向同一提交的版本标签，先推 GitHub（发布平台），再推 Forgejo（自建平台）。标签以小写 v 开头，可使用英文字母、数字、点、下划线和短横线。标签构建成功后，压缩包会上传到发行草稿，由维护者确认后公开。
 
@@ -44,7 +74,7 @@
 
 Windows（构建机）需要 PowerShell 7（命令行）、pnpm 10.32.1（包管理器）、uv（后端依赖管理工具）和 tar（归档工具）。项目固定使用 Node.js 24.23.0（桌面构建环境），由包管理器准备。首次构建下载并校验 [PortableGit 2.56.1.2（便携版版本管理工具）](https://github.com/git-for-windows/git/releases/tag/v2.56.1.windows.2)，后续构建可复用缓存。
 
-## 本地复现
+## 开发预览
 
 在 64 位视窗系统的仓库根目录执行。使用 Git（版本管理工具）检出的源码，最后一个参数指定新的产物目录。桌面测试使用独立配置。
 

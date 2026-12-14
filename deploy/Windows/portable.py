@@ -79,6 +79,8 @@ class PortableUpdate:
         marker.write_text('ready')
 
     def target(self):
+        if self.metadata['branch'] == 'release/alas' and self.branch != self.metadata['branch']:
+            raise ExecutionError('This ALAS distribution only accepts updates from release/alas')
         self.run('check-ref-format', '--branch', self.branch)
         logger.info(f'Checking branch {self.branch} for updates')
         self.run('config', 'remote.origin.url', self.config.Repository)
