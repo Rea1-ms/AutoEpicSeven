@@ -1,4 +1,4 @@
-"""Installed edition: the outer installer owns updates; keep desktop IPC intact."""
+"""Packaged editions manage updates outside the framework; keep desktop IPC intact."""
 import os
 from pathlib import Path
 
@@ -26,6 +26,14 @@ def installed_schedule(self):
 
 UpdateCheck.load_schedule = installed_schedule
 if __name__ == '__main__':
+    root = Path(__file__).resolve().parent
+    if (root / 'AES-alasio.sha256').is_file():
+        # Persist the same loopback host and channel used by Electron on
+        # first launch. Never replace an existing deployment or password.
+        config = root / 'config'
+        if not (config / 'deploy.yaml').exists():
+            with (config / 'deploy.yaml').open('xb') as target:
+                target.write((config / 'deploy.template.yaml').read_bytes())
     os.environ['ALASIO_BROWSER_TITLE'] = 'AES'
     from alasio.backend.backend import BackendWithSupervisor
     BackendWithSupervisor().multiprocessing_freeze_support().run_gui(root=str(Path(__file__).resolve().parent))

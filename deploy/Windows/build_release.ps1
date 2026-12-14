@@ -1,5 +1,7 @@
 [CmdletBinding()]
 param(
+    [ValidatePattern('^AES-alasio-v\d+\.\d+\.\d+$')]
+    [string]$AlasioTag,
     [Parameter(Mandatory = $true)]
     [string]$WebAppPath,
 
@@ -194,6 +196,18 @@ $sourcePaths = @(
     ":(exclude,icase,glob)config/*.db",
     ":(exclude,icase,glob)config/*.db-*"
 )
+if ($AlasioTag) {
+    # Only runtime files belong in the public portable edition. The old
+    # updater and installer have their own channels and deployment files.
+    $sourcePaths = @(
+        'LICENSE', 'aes.py', 'game_plugins.py', 'assets', 'bin',
+        'module', 'tasks', 'community', 'data/redeem_codes.json',
+        'config/deploy.template.yaml', 'config/deploy.template-cn.yaml', 'config/template.json',
+        'pyproject.toml', 'uv.lock', 'deploy/Windows/template.yaml',
+        ':(top,glob)deploy/Windows/*.py', ':(exclude)deploy/Windows/installer_test.py',
+        'deploy/Windows/installer/installed_gui.py', ':(exclude,glob)**/*.md'
+    )
+}
 # The build worker has no offline test blobs. Read attributes from its
 # sparse checkout so archive does not build an index for the omitted files.
 $archiveOptions = @()
@@ -206,6 +220,16 @@ if ($LASTEXITCODE -ne 0) {
 }
 Expand-Archive -LiteralPath $sourceArchivePath -DestinationPath $releasePath
 
+if ($AlasioTag) {
+    # The pinned framework also has an updater. Use the committed launcher
+    # policy that disables it, including in spawned backend workers.
+    Copy-Item -LiteralPath "$releasePath/deploy/Windows/installer/installed_gui.py" -Destination "$releasePath/gui.py"
+    foreach ($template in 'config/deploy.template.yaml','config/deploy.template-cn.yaml','deploy/Windows/template.yaml') {
+        $file = Join-Path $releasePath $template
+        $content = (Get-Content -LiteralPath $file -Raw) -replace '(?m)^( +Branch:).*$', '$1 porting-to-alasio' -replace '(?m)^( +WebuiHost:).*$', '$1 127.0.0.1' -replace '(?m)^( +WebuiPort:).*$', '$1 22679' -replace '(?m)^( +(?:AutoUpdate|InstallDependencies|ReplaceAdb|AutoConnect|InstallUiautomator2|AppAsarUpdate):).*$', '$1 false'
+        Set-Content -LiteralPath $file -Value $content -NoNewline -Encoding utf8NoBOM
+    }
+}
 $privateFile = Get-ChildItem -LiteralPath (Join-Path $releasePath "config") -Force -File |
     Where-Object { $_.Name -eq "deploy.yaml" -or $_.Name -match '\.db(?:-.*)?$' } |
     Select-Object -First 1
@@ -318,10 +342,18 @@ $manifest = [ordered]@{
     webapp_executable_sha256 = (Get-FileHash -LiteralPath (Join-Path $webAppDestination $webAppExecutableName) -Algorithm SHA256).Hash.ToLowerInvariant()
     webapp_asar_sha256 = (Get-FileHash -LiteralPath (Join-Path $webAppDestination "resources\app.asar") -Algorithm SHA256).Hash.ToLowerInvariant()
 }
+if ($AlasioTag) {
+    $manifest.channel = 'AES-alasio'
+    $manifest.tag = $AlasioTag
+}
 $manifest |
     ConvertTo-Json |
     Set-Content -LiteralPath (Join-Path $releasePath "release-manifest.json") -Encoding utf8
 
+if ($AlasioTag) {
+    & $releasePython -I -B (Join-Path $releasePath 'deploy/Windows/alasio_portable.py') seal $AlasioTag
+    if ($LASTEXITCODE) { throw 'Portable release verification failed.' }
+}
 Write-Host "Release assembled: $releasePath"
 Write-Host "Source archive kept: $sourceArchivePath"
 Write-Host "Locked requirements kept: $requirementsPath"

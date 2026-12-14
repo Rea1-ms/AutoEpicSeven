@@ -1,6 +1,8 @@
 #requires -Version 7.3
 [CmdletBinding()]
 param(
+    [ValidatePattern('^AES-alasio-v\d+\.\d+\.\d+$')]
+    [string]$AlasioTag,
     [string]$BuildRoot,
     [string]$CacheRoot,
     [switch]$NoCache,
@@ -15,6 +17,9 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
 if (-not $IsWindows) { throw 'Run this build on Windows x64.' }
+if ($AlasioTag -and ($WithInstaller -or $UseCommittedSource -or -not $ExpectedCommit -or -not $BuildRoot)) {
+    throw 'Use ci-alasio-release.ps1 with a clean checkout and an isolated output directory.'
+}
 
 # GUI and SSH sessions may not yet have the WinGet links directory on PATH.
 $links = @(
@@ -160,8 +165,9 @@ foreach ($part in @('frontend', 'webapp')) {
     finally { Pop-Location }
 }
 
-$name = 'AutoEpicSeven-' + $gameCommit.Substring(0, 8)
+$name = if ($AlasioTag) { "$AlasioTag-x64" } else { 'AutoEpicSeven-' + $gameCommit.Substring(0, 8) }
 $sourceOptions = @{}
+if ($AlasioTag) { $sourceOptions.AlasioTag = $AlasioTag }
 if ($UseCommittedSource) { $sourceOptions.SourceCommit = $gameCommit }
 & "$PSScriptRoot/build_release.ps1" -WebAppPath (Join-Path $buildSource 'webapp/release/win-unpacked') `
     -FrontendPath (Join-Path $buildSource 'frontend/build') -PortablePythonPath $PortablePythonPath `
@@ -173,7 +179,7 @@ if ($manifest.project_commit -ne $gameCommit -or $manifest.alasio_commit -ne $fr
 }
 
 New-Item -ItemType Directory -Path $artifacts | Out-Null
-$archive = Join-Path $artifacts 'AutoEpicSeven-Windows-x64.zip'
+$archive = Join-Path $artifacts $(if ($AlasioTag) { "$name.zip" } else { 'AutoEpicSeven-Windows-x64.zip' })
 tar.exe --format zip -cf "$archive.partial" -C $assembly $name
 Move-Item -LiteralPath "$archive.partial" -Destination $archive
 Write-Host "Windows x64 package: $archive"

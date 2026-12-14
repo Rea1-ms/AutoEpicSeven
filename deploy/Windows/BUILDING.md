@@ -2,13 +2,32 @@
 
 发行包包含游戏工程、完整的 64 位 CPython 3.10（便携运行时）以及 Alasio（自动化框架）的网页界面和桌面程序。
 
-## 从 Forgejo（代码托管平台）构建
+## AES-alasio（迁移版公开体验）
 
-将包含工作流的游戏提交推送到 Forgejo 仓库的 `porting-to-alasio`（迁移分支）会自动构建。手动构建时，在仓库的 Actions（工作流）页打开「Windows 安装版与便携版构建」，选择迁移分支并运行。
+适用于 Windows x64（64 位系统）。支持国服与国际服简体中文，社区签到仅限国服。完整便携包包含游戏程序、素材、识别模型、网页及桌面端。原版、安装器试验包和本版分开存放。首发不使用轻量包、自动更新或安装器差分文件。
+
+发布标签使用 AES-alasio-v0.0.1（迁移版首发），版本取自 pyproject.toml（项目声明）。在干净检出目录用下列命令预演，确认构建机空闲且获准后再将 Check（检查）改为 Build（构建）。每次使用新的构建目录。
+
+```powershell
+pwsh -File deploy/Windows/ci-alasio-release.ps1 -Commit (git rev-parse HEAD) -Tag AES-alasio-v0.0.1 -BuildRoot D:/Build/AES-alasio/001 -Mode Check
+```
+
+构建目录下按标签保存组装目录和发行附件。核对同名压缩包和校验文件，先完成独立复核，再发布。远端自动流程要求 Forgejo（代码托管平台）的迁移分支与标签指向同一提交。只有迁移版标签触发，构建机需能读取框架、运行打包工具和使用已有发布授权。上传前公开仓库必须已有对应标签。Upload（上传）模式核对标签和本地摘要，新建预发布草稿，逐件比对远端摘要后发布，保留仓库的默认最新版。已有同名发布或草稿时停止。
+
+首次打开前，可在新解压的程序根目录执行第一条命令验证。第二条命令用于迁移旧版同系列配置，两个目录必须分开，先退出桌面程序并备份。启动过的新目录不能作为目标。失败时可继续从原目录启动。停用时关闭程序并将完整目录移到备份位置，配置和日志随目录保留。
+
+```powershell
+.\toolkit\python.exe -I -B deploy/Windows/alasio_portable.py verify
+.\toolkit\python.exe -I -B deploy/Windows/alasio_portable.py migrate D:/AES-alasio-old
+```
+
+## 内部安装器与便携版试包
+
+手动构建时，在仓库的 Actions（工作流）页打开「Windows 安装版与便携版构建」，选择迁移分支。下列内部试包与公开体验版分开，不能作为正式附件上传。
 
 构建成功后，在本次运行的工件区域下载 `AutoEpicSeven-Windows-x64`（64 位便携版）。从中取出并完整解压 `AutoEpicSeven-Windows-x64.zip`（发行压缩包），进入 `AutoEpicSeven-<游戏提交号>` 目录，双击 `toolkit\WebApp\AES.exe`（桌面启动程序）。构建到上传工件为止，正式发布版本另行创建。
 
-工作流中的 `windows-build`（构建节点）通过同名 SSH（远程连接）别名，从 Linux（执行器系统）调用 Windows 构建机。每次运行在 `C:\Build\AutoEpicSeven\<运行标识>` 使用独立目录，并核对检出的游戏提交号与触发构建的提交号一致。上传成功后，这次构建的源码副本、依赖和展开目录仍保留在构建机上，确认工件可用后可手动清理。
+工作流中的 `windows-build`（构建节点）通过同名 SSH（远程连接）别名，从 Linux（执行器系统）调用 Windows 构建机。每次运行在 `C:\Build\AES-alasio-preview\<运行标识>` 使用独立目录，并核对检出的游戏提交号与触发构建的提交号一致。上传成功后，这次构建的源码副本、依赖和展开目录仍保留在构建机上，确认工件可用后可手动清理。
 
 安装版在单独的 `AutoEpicSeven-Windows-x64-Installer` 工件中。首次安装只运行其中的 `AutoEpicSeven-版本号-x64-setup.exe`。安装时可以选择范围和目录；完成页可直接打开程序。以后从开始菜单打开 AutoEpicSeven 即可启动，单独检查更新使用开始菜单中的 AutoEpicSeven Update。卸载会保留当前账户的配置、数据库和日志。
 

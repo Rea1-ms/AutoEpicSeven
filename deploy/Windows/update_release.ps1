@@ -81,6 +81,11 @@ if (
     throw "InstallPath and PackagePath must be separate, non-nested directories."
 }
 
+foreach ($root in @($packageRoot, $installRoot)) {
+    if (Test-Path -LiteralPath (Join-Path $root 'AES-alasio.sha256')) {
+        throw 'This portable edition uses side-by-side migration. See the AES-alasio release notes.'
+    }
+}
 $requiredPackageFiles = @(
     "gui.py",
     "release-manifest.json",

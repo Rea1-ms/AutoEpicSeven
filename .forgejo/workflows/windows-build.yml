@@ -1,12 +1,10 @@
 name: Windows 安装版与便携版构建
 on:
-  push:
-    branches: [porting-to-alasio]
   workflow_dispatch:
 
 jobs:
   package:
-    if: ${{ !forgejo.event.deleted }}
+    if: ${{ forgejo.event_name == 'workflow_dispatch' && forgejo.ref == 'refs/heads/porting-to-alasio' }}
     runs-on: windows-build
     steps:
       - name: 检出触发构建的游戏提交
@@ -23,7 +21,7 @@ jobs:
         run: |
           set -eu
           test "$(git rev-parse HEAD)" = "$EXPECTED_COMMIT"
-          job="C:/Build/AutoEpicSeven/$(node -p 'require("node:crypto").randomUUID()')"
+          job="C:/Build/AES-alasio-preview/$(node -p 'require("node:crypto").randomUUID()')"
           snapshot="$(mktemp -d)"
 
           # 保留提交和完整目录树，稀疏检出只省略根目录 tests 的文件内容。
