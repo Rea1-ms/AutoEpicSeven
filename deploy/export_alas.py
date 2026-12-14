@@ -26,8 +26,29 @@ def plan(ref, commit):
     return tag
 
 
-def export(ref, commit, output):
+def verify_source(ref, commit, event_sha):
+    # A push can report the annotated tag object or its peeled commit. Check
+    # both against the actual ref before exporting anything on the runner.
+    if not re.fullmatch("[0-9a-f]{40}", event_sha):
+        raise ValueError("Invalid event object")
+    raw = git("rev-parse", "--verify", ref).decode().strip()
+    peeled = git("rev-parse", "--verify", f"{ref}^{{commit}}").decode().strip()
+    if event_sha not in (raw, peeled) or peeled != commit:
+        raise ValueError("Event ref or tag target differs from checkout")
+    branch = f"refs/heads/{BRANCH}"
+    public = git("ls-remote", "https://github.com/Rea1-ms/AutoEpicSeven.git",
+                 branch, ref, f"{ref}^{{}}").decode().splitlines()
+    refs = {key: oid for oid, key in (line.split() for line in public)}
+    if refs.get(branch) != commit or ref not in refs or refs.get(f"{ref}^{{}}", refs[ref]) != commit:
+        raise ValueError("Public update branch or release tag differs from checkout")
+
+
+def export(ref, commit, output, event_sha=None, local_preview=False):
     tag = plan(ref, commit)
+    if event_sha is not None:
+        verify_source(ref, commit, event_sha)
+    elif output is not None and not local_preview:
+        raise ValueError("Specify --event-sha or --local-preview")
     print(f"{ref} {commit} -> {tag}-Windows-x64.zip ({BRANCH})")
     if output is None:
         return
@@ -50,5 +71,8 @@ if __name__ == "__main__":
     parser.add_argument("ref")
     parser.add_argument("commit")
     parser.add_argument("--output", type=Path, help="Omit to validate only")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--event-sha", help="Check local trigger and public update source before CI export")
+    mode.add_argument("--local-preview", action="store_true", help="Local offline snapshot, no publication")
     args = parser.parse_args()
-    export(args.ref, args.commit, args.output)
+    export(args.ref, args.commit, args.output, args.event_sha, args.local_preview)

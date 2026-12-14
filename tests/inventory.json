@@ -5666,6 +5666,15 @@
           "reason": "便携包更新开关、更新失败识别与随包工具隔离"
         },
         {
+          "id": "tests.upstream.test_deploy.PortableUpdateTests.test_changed_runtime_never_installs_or_merges",
+          "category": "规则测试",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "便携包更新开关、更新失败识别与随包工具隔离"
+        },
+        {
           "id": "tests.upstream.test_deploy.PortableUpdateTests.test_missing_git_does_not_use_system_git",
           "category": "规则测试",
           "requires_device": false,

@@ -8,8 +8,11 @@ import {isMacintosh} from '@common/utils';
 export const createApp = async () => {
   logger.info('-----createApp-----');
   logger.info('-----createMainWindow-----');
-  const mainWindow = await createMainWindow();
-  const coreService = new CoreService({mainWindow});
+  const coreService = new CoreService({mainWindow: null});
+  const mainWindow = await createMainWindow(window => {
+    coreService.mainWindow = window;
+    addIpcMainListener(window, coreService);
+  });
 
   // Hide menu
   const {Menu} = require('electron');
@@ -34,7 +37,7 @@ export const createApp = async () => {
     {
       label: 'Exit',
       click: function () {
-        coreService.curService?.kill(() => {
+        coreService.kill(() => {
           logger.info('kill coreService');
         });
         app.quit();
@@ -42,7 +45,7 @@ export const createApp = async () => {
       },
     },
   ]);
-  tray.setToolTip('SRC');
+  tray.setToolTip('AES-alas');
   tray.setContextMenu(contextMenu);
   tray.on('click', () => {
     if (mainWindow?.isVisible()) {
@@ -59,7 +62,6 @@ export const createApp = async () => {
     tray.popUpContextMenu(contextMenu);
   });
 
-  await addIpcMainListener(mainWindow, coreService);
   return {
     mainWindow,
     coreService,

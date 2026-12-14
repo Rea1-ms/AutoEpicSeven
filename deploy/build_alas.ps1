@@ -16,7 +16,8 @@ $notes = Join-Path $PSScriptRoot "release-notes/$tag.md"
 if ((Get-ChildItem "$PSScriptRoot/release-notes" -File -Name) -cnotcontains "$tag.md") { throw '缺少同名发行说明。' }
 $body = Get-Content -LiteralPath $notes -Raw -Encoding utf8
 $url = "https://github.com/Rea1-ms/AutoEpicSeven/releases/download/$tag/$asset"
-if (!$body.Contains($url)) { throw '发行说明没有本版附件链接。' }
+$links = [regex]::Matches($body, 'https://[^\s)]+/releases/download/[^\s)]+')
+if ($links.Count -ne 1 -or $links[0].Value -cne $url) { throw '发行说明没有本版附件链接。' }
 Write-Output "$Ref $Commit -> $asset"
 if ($ValidateOnly) { return }
 if (!$IsWindows -or $PSVersionTable.PSVersion.Major -lt 7) { throw 'Requires Windows PowerShell Core 7+' }
@@ -34,7 +35,6 @@ $env:electron_config_cache = "$cache/electron"
 $env:npm_config_store_dir = "$cache/pnpm"
 $env:npm_config_cache_dir = "$cache/pnpm-cache"
 $env:CI = 'true'
-$env:AES_ALAS_RELEASE = '1'
 $env:PYTHONUTF8 = '1'
 $env:OPENBLAS_NUM_THREADS = '1'
 $env:OMP_NUM_THREADS = '1'

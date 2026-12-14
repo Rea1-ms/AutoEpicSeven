@@ -5,7 +5,7 @@ import {ThemeObj} from '@common/constant/theme';
 import logger from '/@/logger';
 import {installRuntimeIpc} from './runtimeIpc';
 
-export const createMainWindow = async () => {
+export const createMainWindow = async (beforeLoad?: (window: BrowserWindow) => void) => {
   nativeTheme.themeSource = ThemeObj['light'];
   const browserWindow = new BrowserWindow({
     width: 1280,
@@ -92,6 +92,7 @@ export const createMainWindow = async () => {
       ? import.meta.env.VITE_DEV_SERVER_URL
       : new URL('../renderer/dist/index.html', 'file://' + __dirname).toString();
   installRuntimeIpc(browserWindow, pageUrl);
+  beforeLoad?.(browserWindow);
   await browserWindow.loadURL(pageUrl);
 
   return browserWindow;

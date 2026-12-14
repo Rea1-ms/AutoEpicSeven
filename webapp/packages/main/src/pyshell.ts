@@ -24,6 +24,7 @@ export class PyShell extends PythonShell {
   }
 
   kill(callback: (...args: any[]) => void): this {
+    if (this.terminated || !this.childProcess?.pid || this.childProcess.exitCode !== null) return this;
     treeKill(this.childProcess.pid, 'SIGTERM', callback);
     return this;
   }

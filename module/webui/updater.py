@@ -278,7 +278,10 @@ class Updater(DeployConfig, GitManager, PipManager):
             self.state = "failed"
             logger.warning("Update failed")
             self.event.clear()
-            ProcessManager.restart_processes(instances, self.event)
+            # A failed sparse checkout may have changed only part of the tree.
+            # Keep portable tasks stopped until a verified restart.
+            if not self.is_portable:
+                ProcessManager.restart_processes(instances, self.event)
             return False
 
     @staticmethod

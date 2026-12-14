@@ -3,11 +3,14 @@
 import json
 import os
 import subprocess
-import tempfile
 from pathlib import Path
 
 from deploy.Windows.config import ExecutionError
 from deploy.Windows.logger import logger
+
+
+class FetchUnavailable(ExecutionError):
+    """The remote was unreachable before any local code or runtime changes."""
 
 
 class PortableUpdate:
@@ -46,8 +49,11 @@ class PortableUpdate:
         if self.repo.exists():
             if not marker.is_file() or self.repo.resolve() != self.repo:
                 raise ExecutionError('Refusing to update an unrelated checkout')
-            if marker.read_text().strip() == 'ready':
+            state = marker.read_text().strip()
+            if state == 'ready':
                 return
+            if state != 'initializing':
+                raise ExecutionError('Portable update interrupted. Extract a fresh complete package.')
         else:
             self.repo.mkdir()
             marker.write_text('initializing')
@@ -100,32 +106,33 @@ class PortableUpdate:
                     return target
                 except ExecutionError:
                     logger.warning('Unusable CDN pack, fetching the branch instead')
-        self.run('fetch', '--no-tags', '--no-recurse-submodules', '--filter=blob:none',
-                 'origin', f'refs/heads/{self.branch}:{self.remote_ref}', timeout=45)
+        try:
+            self.run('fetch', '--no-tags', '--no-recurse-submodules', '--filter=blob:none',
+                     'origin', f'refs/heads/{self.branch}:{self.remote_ref}', timeout=45)
+        except (ExecutionError, subprocess.TimeoutExpired) as exc:
+            raise FetchUnavailable(str(exc)) from exc
         return self.run('rev-parse', '--verify', self.remote_ref).decode().strip()
 
-    def install_dependencies(self, target):
-        # The portable runtime is built from uv.lock, not the legacy requirements.txt.
-        if not self.config.InstallDependencies:
-            return
-        if self.run('rev-parse', 'HEAD:uv.lock') == self.run('rev-parse', f'{target}:uv.lock'):
-            return
-        project = Path(tempfile.mkdtemp(dir=self.repo, prefix='dependencies-'))
-        for name in ('pyproject.toml', 'uv.lock'):
-            (project / name).write_bytes(self.run('show', f'{target}:{name}'))
-        uv = str(self.tools / 'uv.exe')
-        requirements = subprocess.check_output(
-            [uv, 'export', '--frozen', '--offline', '--no-dev', '--no-emit-project', '--no-header', '--no-annotate'],
-            cwd=project, timeout=60)
-        subprocess.run([uv, 'pip', 'install', '--python', str(self.tools / 'python.exe'),
-                        '--require-hashes', '--link-mode', 'copy', '-r', '-'],
-                       cwd=project, input=requirements, check=True, timeout=600)
+    def require_matching_runtime(self, target):
+        # A failed wheel installation or checkout must never leave the old
+        # scripts using a partially replaced runtime, even across a restart.
+        if self.run('rev-parse', 'HEAD:uv.lock') != self.run('rev-parse', f'{target}:uv.lock'):
+            raise ExecutionError('Runtime changed. Extract a new complete package into a separate directory.')
+
+    def mark_update(self, state):
+        (self.repo / 'aes-portable').write_text(state, encoding='ascii')
 
     def update(self, manual=False):
         self.initialize()
         if not manual and not self.config.AutoUpdate:
             return
-        target = self.target()
+        try:
+            target = self.target()
+        except FetchUnavailable as exc:
+            if manual:
+                raise
+            logger.warning(f'{exc}. Starting the installed version offline.')
+            return
         current = self.head()
         if current == target:
             logger.info(f'Up to date: {current[:12]}')
@@ -141,9 +148,11 @@ class PortableUpdate:
         for name in added.decode('utf-8').split('\0'):
             if name and os.path.lexists(self.root / name):
                 raise ExecutionError(f'Local file blocks update: {name}')
-        self.install_dependencies(target)
+        self.require_matching_runtime(target)
+        self.mark_update('merging')
         # Diffstat can fetch excluded replay blobs even after HEAD has moved.
         self.run('merge', '--ff-only', '--no-stat', '--no-overwrite-ignore', '--no-edit', target)
         if self.head() != target:
             raise ExecutionError('Update did not reach the requested commit')
+        self.mark_update('ready')
         logger.info(f'Updated {current[:12]} -> {target[:12]}')

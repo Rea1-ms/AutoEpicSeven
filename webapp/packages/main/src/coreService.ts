@@ -1,6 +1,6 @@
 import type {PyShell} from '/@/pyshell';
 import {createAlas, createInstaller} from '/@/serviceLogic';
-import {ALAS_LOG} from '@common/constant/eventNames';
+import {ALAS_LOG, ALAS_READY} from '@common/constant/eventNames';
 import {BrowserWindow} from 'electron';
 import logger from '/@/logger';
 
@@ -37,6 +37,26 @@ export class CoreService {
     this.appABSPath = appABSPath;
     this.theme = theme;
     this.mainWindow = mainWindow;
+  }
+
+  private listening = false;
+
+  start() {
+    // Renderer reloads may repeat the handshake while installation is still in flight.
+    if (this.stepIndex === 0) void this.run();
+    else if (this.listening) this.backendReady();
+  }
+
+  backendReady() {
+    this.listening = true;
+    if (this.mainWindow && !this.mainWindow.isDestroyed()) {
+      this.mainWindow.webContents.send(ALAS_READY);
+    }
+  }
+
+  backendStopped(message: string) {
+    this.listening = false;
+    this.sendLaunchLog(message);
   }
 
   async run(...rags: any[]) {
@@ -80,7 +100,8 @@ export class CoreService {
   }
 
   kill(callback?: () => void) {
-    this.curService?.kill(callback || this.cb);
+    const service = this.curService;
+    if (service?.childProcess?.pid && !service.terminated) service.kill(callback || this.cb);
   }
 
   cb() {

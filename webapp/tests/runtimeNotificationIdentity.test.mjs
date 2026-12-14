@@ -4,7 +4,8 @@ import {mock, test} from 'node:test';
 import {createNotificationIdentity} from '../packages/main/src/runtimeNotificationIdentity.ts';
 
 const win = path.win32;
-const applicationId = 'com.electron.aes';
+import {DESKTOP_APP_ID as applicationId} from '../packages/common/runtime.ts';
+assert.equal(applicationId, 'com.autoepicseven.alas');
 const executablePath = 'D:\\Apps\\AutoEpicSeven\\aes.exe';
 const appDataPath = 'C:\\Users\\Tester\\AppData\\Roaming';
 

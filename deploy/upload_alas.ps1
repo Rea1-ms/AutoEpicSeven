@@ -31,34 +31,53 @@ function Invoke-GitHubCli {
     & gh @args
     if ($LASTEXITCODE -ne 0) { throw "GitHub 操作失败，退出码 $LASTEXITCODE。" }
 }
-$object = (Invoke-GitHubCli api --hostname github.com "repos/$repo/git/ref/tags/$Tag" --jq '.object') | ConvertFrom-Json
-while ($object.type -eq 'tag') {
-    $object = (Invoke-GitHubCli api --hostname github.com "repos/$repo/git/tags/$($object.sha)" --jq '.object') | ConvertFrom-Json
-}
-if ($object.type -ne 'commit' -or $object.sha -cne $Commit) { throw '两端的版本标签指向不同提交。' }
-$branch = Invoke-GitHubCli api --hostname github.com "repos/$repo/git/ref/heads/release/alas" --jq '.object.sha'
-if ($branch -cne $Commit) { throw '原版更新分支与本次发布不一致。' }
-$query = ".[] | select(.tag_name == `"$Tag`") | {id,draft,body}"
-$rows = @(Invoke-GitHubCli api --hostname github.com --paginate "repos/$repo/releases?per_page=100" --jq $query)
-if ($rows.Count -eq 0) {
-    Invoke-GitHubCli release create $Tag $file.FullName --repo $target --title $Tag --verify-tag --draft --notes-file $notes
-    return
-}
-if ($rows.Count -ne 1) { throw '发现重复发行记录。' }
-$release = $rows[0] | ConvertFrom-Json
-if (!$release.draft) { Write-Output '已公开，保留原样。'; return }
-$assets = @(Invoke-GitHubCli api --hostname github.com --paginate "repos/$repo/releases/$($release.id)/assets?per_page=100" --jq '.[] | {name,state,digest}')
-if ($assets.Count -eq 0) {
-    Invoke-GitHubCli release upload $Tag $file.FullName --repo $target
-} else {
-    $asset = $assets[0] | ConvertFrom-Json
-    if ($assets.Count -ne 1 -or $asset.name -cne $name -or $asset.state -ne 'uploaded' -or $asset.digest -cne "sha256:$hash") {
-        throw '已有附件与本版不一致，保留原样。'
+function Assert-ReleaseSource {
+    $object = (Invoke-GitHubCli api --hostname github.com "repos/$repo/git/ref/tags/$Tag" --jq '.object') | ConvertFrom-Json
+    while ($object.type -ceq 'tag') {
+        $object = (Invoke-GitHubCli api --hostname github.com "repos/$repo/git/tags/$($object.sha)" --jq '.object') | ConvertFrom-Json
     }
+    if ($object.type -cne 'commit' -or $object.sha -cne $Commit) { throw '标签目标不符。' }
+    $branch = Invoke-GitHubCli api --hostname github.com "repos/$repo/git/ref/heads/release/alas" --jq '.object.sha'
+    if ($branch -cne $Commit) { throw '原版更新分支不符。' }
 }
-if (![string]::IsNullOrWhiteSpace($release.body)) { return }
-$current = (Invoke-GitHubCli api --hostname github.com "repos/$repo/releases/$($release.id)" --jq '{tag_name,draft,body}') | ConvertFrom-Json
-if ($current.tag_name -cne $Tag) { throw '草稿标签已变更。' }
-if ($current.draft -and [string]::IsNullOrWhiteSpace($current.body)) {
-    Invoke-GitHubCli release edit $Tag --repo $target --notes-file $notes
+
+function Get-VerifiedRelease {
+    Assert-ReleaseSource
+    $query = ".[] | select(.tag_name == `"$Tag`") | {id}"
+    $rows = @(Invoke-GitHubCli api --hostname github.com --paginate "repos/$repo/releases?per_page=100" --jq $query)
+    if (!$rows.Count) { return }
+    if ($rows.Count -ne 1) { throw '发现重复发行记录。' }
+    $id = ($rows[0] | ConvertFrom-Json).id
+    $api = "repos/$repo/releases/$id"
+    $assets = @(Invoke-GitHubCli api --hostname github.com --paginate "$api/assets?per_page=100" --jq '.[] | {name,state,digest,size}')
+    if ($assets.Count -gt 1) { throw '附件数量不符。' }
+    if ($assets.Count) {
+        $asset = $assets[0] | ConvertFrom-Json
+        if ($asset.name -cne $name -or $asset.state -cne 'uploaded' -or $asset.digest -cne "sha256:$hash" -or
+            $asset.size -ne $file.Length) { throw '附件内容冲突，保留原样。' }
+    }
+    $release = (Invoke-GitHubCli api --hostname github.com $api --jq '{id,tag_name,name,target_commitish,draft,prerelease,body}') | ConvertFrom-Json
+    if ($release.id -ne $id -or $release.tag_name -cne $Tag -or $release.name -cne $Tag -or
+        $release.target_commitish -cne $Commit -or $release.prerelease -or
+        !$expected.Equals(([string]$release.body).Replace("`r`n","`n").TrimEnd("`n"))) {
+        throw '发行目标、标题、正文或链接冲突，保留原样。'
+    }
+    return [pscustomobject]@{Id=$id; Draft=$release.draft; Complete=($assets.Count -eq 1)}
 }
+
+$expected = [IO.File]::ReadAllText($notes).Replace("`r`n","`n").TrimEnd("`n")
+$release = Get-VerifiedRelease
+if (!$release) {
+    Invoke-GitHubCli release create $Tag --repo $target --title $Tag --target $Commit --verify-tag --draft --notes-file $notes
+    $release = Get-VerifiedRelease
+    if (!$release) { throw '未找到刚创建的草稿。' }
+}
+if ($release.Complete) { Write-Output '同版正文与附件一致，未修改。'; return }
+if ($release.Draft -ne $true) { throw '已公开，禁止补传。' }
+$before = Get-VerifiedRelease
+if (!$before -or $before.Id -ne $release.Id -or $before.Draft -ne $true) { throw '草稿状态已变化。' }
+if ($before.Complete) { return }
+if ($hash -cne (Get-FileHash -LiteralPath $file.FullName).Hash.ToLowerInvariant()) { throw '本地附件已变化。' }
+Invoke-GitHubCli release upload $Tag $file.FullName --repo $target
+$after = Get-VerifiedRelease
+if (!$after -or $after.Id -ne $release.Id -or !$after.Draft -or !$after.Complete) { throw '上传后未通过复核。' }

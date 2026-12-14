@@ -28,8 +28,7 @@ jobs:
         run: |
           set -eu
           commit=$(git rev-parse 'HEAD^{commit}')
-          test "$commit" = "$FORGEJO_SHA"
-          python3 deploy/export_alas.py "$BUILD_REF" "$commit" --output "$RUNNER_TEMP/alas-export"
+          python3 deploy/export_alas.py "$BUILD_REF" "$commit" --event-sha "$FORGEJO_SHA" --output "$RUNNER_TEMP/alas-export"
           job="C:/Build/AES-alas/$(node -p 'require("node:crypto").randomUUID()')"
           printf 'directory=%s\ncommit=%s\n' "$job" "$commit" >> "$GITHUB_OUTPUT"
 

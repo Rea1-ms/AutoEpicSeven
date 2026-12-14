@@ -55,7 +55,7 @@ def copy_backend(target, branch):
     options = {
         "Repository": "cn" if branch == "master" else "global", "Branch": branch,
         "GitExecutable": "./toolkit/Git/cmd/git.exe", "AutoUpdate": "true",
-        "InstallDependencies": "true", "AppAsarUpdate": "false",
+        "InstallDependencies": "false", "AppAsarUpdate": "false",
         "ReplaceAdb": "false", "AutoConnect": "false",
         "EnableReload": "true", "CheckUpdateInterval": "5", "AutoRestartTime": "null",
         "WebuiHost": "127.0.0.1",
