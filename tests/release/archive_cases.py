@@ -13,7 +13,9 @@ def fixture(path, commit, payload=b'safe'):
     with ZipFile(path, 'x') as archive:
         for name in ('AutoEpicSeven.cmd', 'desktop/AES-alas.exe', 'toolkit/python.exe',
                      'toolkit/Git/cmd/git.exe', 'toolkit/portable.pack', 'deploy/Windows/desktop_service.py'):
-            archive.writestr('AES-alas/' + name, payload)
+            # This member is now pinned even for an otherwise synthetic fixture.
+            data = (Path(sys.base_prefix) / 'python.exe').read_bytes() if name == 'toolkit/python.exe' else payload
+            archive.writestr('AES-alas/' + name, data)
         archive.writestr('AES-alas/toolkit/portable.json', json.dumps({'commit': commit, 'branch': 'release/alas'}))
 
 
@@ -39,6 +41,7 @@ def main(root):
                  'toolkit/Lib/__pycache__/a', 'toolkit/Lib/other.pyc'):
         assert excluded(name)
         cases.append(('AES-alas/' + name, b'x', ''))
+    assert len(cases) == 42
     for i, (name, data, meta) in enumerate(cases):
         path = root / f'{i}.zip'
         with ZipFile(path, 'x') as z:
@@ -57,16 +60,25 @@ def main(root):
                 stream.write(profile.encode())
         try:
             validate(path)
-        except ValueError:
+        except ValueError as exc:
+            print('REJECT', i, name, str(exc))
             continue
         raise AssertionError(i)
     print('PASS rejected', len(cases))
     good = root / 'good.zip'
     fixture(good, '1' * 40)
-    validate(good, commit='1' * 40)
+    validate(good)
+    try:
+        validate(good, commit='1' * 40)
+    except ValueError as exc:
+        assert str(exc) == 'Incomplete portable dependencies'
+        print('PASS reject missing runtime')
+    else:
+        raise AssertionError('missing runtime accepted')
     try:
         validate(good, commit='2' * 40)
-    except ValueError:
+    except ValueError as exc:
+        assert str(exc) == 'Portable update seed does not match release'
         print('PASS reject changed seed')
     else:
         raise AssertionError('wrong seed accepted')

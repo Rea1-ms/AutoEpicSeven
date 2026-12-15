@@ -9,7 +9,20 @@ $sha=git rev-parse HEAD
 Write-Output "HEAD $sha"
 $zip="$label-Windows-x64.zip"
 $note="$root/deploy/release-notes/$label.md"
-Copy-Item -LiteralPath deploy/build_alas.ps1,deploy/upload_alas.ps1,deploy/alas_archive.py -Destination "$root/deploy"
+Copy-Item -LiteralPath deploy/build_alas.ps1,deploy/upload_alas.ps1,deploy/alas_paths.json -Destination "$root/deploy"
+Copy-Item -LiteralPath deploy/alas_archive.py -Destination "$root/deploy/real_guard.py"
+# The draft API mock has no runtime. Stub only the final presence check in the
+# isolated mock, after running the real byte, metadata and seed checks.
+$mockGuard = @'
+import pathlib, sys
+from unittest.mock import patch
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import real_guard
+with patch.object(real_guard, 'check_runtime', return_value=None) as check:
+    real_guard.validate(sys.argv[1], commit=sys.argv[2])
+    check.assert_called_once()
+'@
+$mockGuard | Out-File "$root/deploy/alas_archive.py" -NoClobber -Encoding utf8
 Copy-Item -LiteralPath "deploy/release-notes/$label.md" -Destination $note
 Copy-Item -LiteralPath webapp/package.json -Destination "$root/webapp"
 $text=[IO.File]::ReadAllText($note).Replace("`r`n","`n").TrimEnd("`n")

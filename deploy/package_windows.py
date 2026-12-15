@@ -2,6 +2,7 @@
 
 import argparse
 import hashlib
+import io
 import json
 import os
 import re
@@ -69,35 +70,76 @@ def copy_backend(target, branch):
     (target / "toolkit/deploy.template.yaml").write_text(template, encoding="utf-8")
 
 
-def install_python(runtime, work):
+def bootstrap(base, wheels):
+    from alas_archive import BUNDLED
+    from alas_stage import identity
+    source = base / "Lib/ensurepip/_bundled"
+    identity(source, directory=True)
+    if {p.name for p in source.iterdir()} != BUNDLED.keys():
+        raise ValueError("Unexpected interpreter bootstrap input")
+    for filename, expected in BUNDLED.items():
+        path = source / filename
+        identity(path)
+        raw = path.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != expected:
+            raise ValueError("Changed interpreter bootstrap input")
+        with ZipFile(io.BytesIO(raw)) as archive:
+            for name in archive.namelist():
+                dest = wheels / name
+                if dest.exists() or not dest.resolve().is_relative_to(wheels.resolve()):
+                    raise ValueError("Unsafe bootstrap member")
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                with dest.open("xb") as output:
+                    output.write(archive.read(name))
+
+
+def install_python(runtime, work, alas=False):
     # The uv-managed standalone interpreter can be moved. A venv instead refers to
     # its build machine's interpreter; its Scripts/python.exe cannot be shipped alone.
     base = Path(sys.base_prefix)
     for file in ["python.exe", "pythonw.exe", "LICENSE.txt", *(p.name for p in base.glob("*.dll"))]:
         shutil.copyfile(base / file, runtime / file)
+    ignore = shutil.ignore_patterns("site-packages", "__pycache__", "*.pyc", "EXTERNALLY-MANAGED")
+
+    def ignore_build_inputs(folder, names):
+        ignored = ignore(folder, names)
+        if alas and Path(folder) == base / "Lib/ensurepip/_bundled":
+            from alas_archive import BUNDLED
+            ignored.update(BUNDLED)
+        return ignored
+
     for folder in ("Lib", "DLLs", "tcl"):
         # uv owns the build interpreter. The copied interpreter is managed by this package.
-        shutil.copytree(base / folder, runtime / folder,
-                        ignore=shutil.ignore_patterns("site-packages", "__pycache__", "*.pyc", "EXTERNALLY-MANAGED"))
+        shutil.copytree(base / folder, runtime / folder, ignore=ignore_build_inputs)
     requirements = work / "runtime-requirements.txt"
     subprocess.run(["uv", "export", "--locked", "--no-dev", "--no-emit-project", "--no-header",
                     "--no-annotate", "--output-file", str(requirements)], cwd=ROOT,
                    check=True, stdout=subprocess.DEVNULL)
     # Stage wheels outside the final tree. Generated launchers and bytecode
     # contain absolute paths even when their member names look portable.
-    wheels = work / "wheel-stage"
-    subprocess.run(["uv", "pip", "install", "--python", str(runtime / "python.exe"),
-                    "--target", str(wheels), "--link-mode", "copy",
-                    "--require-hashes", "--requirements", str(requirements)], cwd=ROOT, check=True)
+    def install(target):
+        subprocess.run(["uv", "pip", "install", "--python", str(runtime / "python.exe"),
+                        "--target", str(target), "--link-mode", "copy",
+                        "--require-hashes", "--requirements", str(requirements)], cwd=ROOT, check=True)
+
     # Bootstrap pip from the interpreter's bundled wheel without generating
     # site-specific console scripts. The supported entry is python -m pip.
-    for name in ("pip", "setuptools"):
-        if not (wheels / name).exists():
-            wheel, = (runtime / "Lib/ensurepip/_bundled").glob(f"{name}-*.whl")
-            with ZipFile(wheel) as archive:
-                archive.extractall(wheels)
+    if alas:
+        from alas_stage import install_into, inventory
+        wheels, stamp = install_into(work, install)
+        inventory(wheels, stamp)
+        bootstrap(base, wheels)
+    else:
+        wheels = work / "wheel-stage"
+        install(wheels)
+        for name in ("pip", "setuptools"):
+            if not (wheels / name).exists():
+                wheel, = (runtime / "Lib/ensurepip/_bundled").glob(f"{name}-*.whl")
+                with ZipFile(wheel) as archive:
+                    archive.extractall(wheels)
     from alas_archive import excluded
-    for file in wheels.rglob("*"):
+    files = inventory(wheels, stamp).values() if alas else wheels.rglob("*")
+    for file in files:
         if file.is_file():
             relative = Path("Lib/site-packages") / file.relative_to(wheels)
             if not excluded("toolkit/" + relative.as_posix()):
@@ -225,6 +267,10 @@ def package(output, shell=DEFAULT_DESKTOP, branch=None):
     from alas_archive import excluded, validate
     if sys.platform != "win32" or sys.version_info[:3] != (3, 10, 19) or struct.calcsize("P") != 8:
         raise RuntimeError("Use deploy/package_windows.ps1 with the pinned Windows x64 interpreter")
+    if branch == "release/alas":
+        from alas_archive import check_sources
+        check_sources(os.environ.get("UV_FIND_LINKS"), os.environ.get("AES_ALAS_ORIGINALS"),
+                      os.environ.get("AES_BUILD_CACHE"), (ROOT / "uv.lock").read_text(encoding="utf-8"))
     # electron-builder names its binary after the product, and also ships helper executables.
     executables = [p for p in shell.glob("*.exe") if p.name.lower() not in
                    {"chrome_crashpad_handler.exe", "elevate.exe"}]
@@ -245,7 +291,7 @@ def package(output, shell=DEFAULT_DESKTOP, branch=None):
     branch = seed_update(runtime, branch)
     copy_backend(bundle, branch)
     shutil.copytree(shell, bundle / "desktop")
-    install_python(runtime, work)
+    install_python(runtime, work, branch == "release/alas")
     (bundle / "AutoEpicSeven.cmd").write_text(
         '@echo off\nsetlocal\ncd /d "%~dp0" || exit /b 1\n'
         'set "PYTHONHOME="\nset "PYTHONPATH="\nset "PYTHONNOUSERSITE=1"\n'
@@ -255,9 +301,12 @@ def package(output, shell=DEFAULT_DESKTOP, branch=None):
     # Smoke checks may create logs or migrate config. Archive the pristine distribution
     # first and publish it only after its backend and bundled adb pass.
     candidate = work / archive.name
+    if branch == "release/alas":
+        from alas_archive import check_inputs
+        check_inputs(bundle)
     with ZipFile(candidate, "x", compression=ZIP_DEFLATED, compresslevel=3) as zip_file:
         for path in sorted(bundle.rglob("*")):
-            if path.is_file() and not excluded(path.relative_to(bundle).as_posix()):
+            if path.is_file() and not excluded(path.relative_to(bundle).as_posix(), branch == "release/alas"):
                 zip_file.write(path, path.relative_to(work))
     if branch == "release/alas":
         commit = json.loads((runtime / "portable.json").read_bytes())["commit"]

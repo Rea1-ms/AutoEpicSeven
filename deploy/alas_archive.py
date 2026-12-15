@@ -7,12 +7,30 @@ import re
 import stat
 import struct
 from pathlib import Path, PurePosixPath
+from urllib.parse import unquote
 from zipfile import ZipFile
 
 
-def excluded(relative):
+BUNDLED = {
+    'pip-23.0.1-py3-none-any.whl': '236bcb61156d76c4b8a05821b988c7b8c35bf0da28a4b614e8d6ab5212c25c6f',
+    'setuptools-79.0.1-py3-none-any.whl': 'e147c0549f27767ba362f9da434eab9c5dc0045d5304feb602a0af001089fc51',
+}
+TRACE_DOCS = {
+    'toolkit/git/ucrt64/share/doc/git-doc/technical/api-trace2.' + extension
+    for extension in ('adoc', 'html')
+}
+EMPTY_MARKER = 'AES-alas/toolkit/Lib/site-packages/scipy-1.10.1-cp310-cp310-win_amd64.whl'
+SITE = 'AES-alas/toolkit/Lib/site-packages/'
+LAUNCHERS = {SITE + 'pip/_vendor/distlib/' + stem + suffix + '.exe'
+             for stem in ('t', 'w') for suffix in ('32', '64', '64-arm')}
+LAUNCHER_KEYS = {name.casefold() for name in LAUNCHERS}
+
+
+def excluded(relative, alas=True):
     name = relative.replace('\\', '/').casefold()
     parts = PurePosixPath(name).parts
+    if alas and (name in TRACE_DOCS or any(name == 'toolkit/lib/ensurepip/_bundled/' + key for key in BUNDLED)):
+        return True
     if '__pycache__' in parts or name.endswith(('.pyc', '.pyo')):
         return True
     # Console wrappers refer to staging interpreters. Keep python -m pip,
@@ -33,6 +51,8 @@ def reject_name(name):
                 or item.startswith('.env.') for item in parts) or
             normal.endswith(('.db', '.sqlite', '.sqlite3', '.log', '.key', '.pfx', '.p12')) or
             normal.startswith('aes-alas/config/') and normal != 'aes-alas/config/template.json' or
+            normal.startswith('aes-alas/toolkit/lib/site-packages/') and '.lock' in parts or
+            normal.endswith('.whl') and name != EMPTY_MARKER or
             excluded(name.split('/', 1)[1])):
         raise ValueError('Disallowed archive entry')
 
@@ -105,13 +125,135 @@ PROFILE = re.compile(rb'(?:[a-z]:/+|//[^/\x00\r\n]{1,80}/+)(?:users|documents an
                      rb'|/(?:home|users)/[^/\x00\r\n]{1,100}/(?:\.|orca/|workspaces/|appdata/)'
                      rb'|/artifacts/build-[a-z0-9_-]+/aes-alas/|[a-z]:/+build/+aes-alas/+')
 CHUNK = 1024 * 1024
+BUILD_PATH = re.compile(
+    rb'[a-z]:/+(?:[^/\r\n]{1,100}/+){0,12}(?:aes\d+[a-z]\d+|\.cache-alas|wheel-stage|'
+    rb'build-[a-z0-9_-]+|aes-alas-v001-release|autoepicseven-global-cn-update)(?:/|$)'
+    rb'|/(?:artifacts/build-[a-z0-9_-]+|\.cache-alas|wheel-stage)/'
+)
+REFERENCE = '90417a546227011b7b4f92fa672281f1f5b2bc2a9912256c0e90b66684fec639'
+
+
+def reviewed_paths():
+    # This file belongs to the reviewed checkout, never to the incoming ZIP.
+    data = json.loads(Path(__file__).with_name('alas_paths.json').read_bytes())
+    encoded = json.dumps(data, sort_keys=True, separators=(',', ':')).encode()
+    if hashlib.sha256(encoded).hexdigest() != REFERENCE:
+        raise ValueError('Unknown distribution reference')
+    for row in data['entries'].values():
+        if not data['origins'].get(row['archive']):
+            raise ValueError('Unbound upstream distribution')
+    return data
 
 
 def normalized(data):
-    return data.lower().replace(b'\\', b'/').replace(b'%5c', b'/').replace(b'%2f', b'/')
+    return (data.lower().replace(b'\\', b'/').replace(b'%5c', b'/')
+            .replace(b'%2f', b'/').replace(b'%3a', b':').replace(b'%20', b' '))
+
+
+def profile_marks(data):
+    """Map normalized matches to byte intervals without guessing the encoding."""
+    raw = data.lower().replace(b'\\', b'/')
+    buf = normalized(raw.replace(b'\0', b''))
+    if not PROFILE.search(buf):
+        return []
+    marks = []
+    # Binary strings can be unaligned. Preserve the exact original span,
+    # including internal NULs, even across scanner block boundaries.
+    cursor = previous = 0
+
+    def advance(count):
+        nonlocal cursor
+        for _ in range(count):
+            while raw[cursor] == 0:
+                cursor += 1
+            if raw[cursor] == 37:
+                probe = cursor + 1
+                for _ in range(2):
+                    while probe < len(raw) and raw[probe] == 0:
+                        probe += 1
+                    probe += 1
+                if raw[cursor:probe].replace(b'\0', b'') in (b'%5c', b'%2f', b'%3a', b'%20'):
+                    cursor = probe - 1
+            cursor += 1
+
+    for match in PROFILE.finditer(buf):
+        advance(match.start() - previous)
+        while raw[cursor] == 0:
+            cursor += 1
+        start = cursor
+        advance(len(match[0]))
+        previous = match.end()
+        marks.append([start, cursor - start, hashlib.sha256(data[start:cursor]).hexdigest()])
+    return marks
+
+
+def compare_member(data, row):
+    if hashlib.sha256(data).hexdigest() != row['sha256'] or profile_marks(data) != row['hits']:
+        raise ValueError('Changed upstream member or path positions')
+
+
+def check_sources(wheels, originals, portable, lock):
+    """Require the original inputs, not a provenance file supplied by the build."""
+    for digest, url in reviewed_paths()['origins'].items():
+        filename = unquote(url.rsplit('/', 1)[1])
+        if filename.endswith('.7z.exe'):
+            root = portable
+        elif filename.endswith('.tar.gz') or filename.startswith('uv-'):
+            root = originals
+        else:
+            root = wheels
+            if not any(url in line and 'sha256:' + digest in line for line in lock.splitlines()):
+                raise ValueError('Distribution not in runtime lock')
+        if not root or not Path(root).is_absolute():
+            raise ValueError('Missing original distribution root')
+        path = Path(root) / filename
+        if path.resolve() != path or not stat.S_ISREG(path.lstat().st_mode):
+            raise ValueError('Invalid distribution source')
+        h = hashlib.sha256()
+        with path.open('rb') as file:
+            for block in iter(lambda: file.read(CHUNK), b''):
+                h.update(block)
+        if h.hexdigest() != digest:
+            raise ValueError('Wrong source distribution')
+
+
+def check_inputs(bundle):
+    """Before writing a ZIP, bind selected bytes to the pinned original references."""
+    for name, row in reviewed_paths()['entries'].items():
+        path = bundle / name.removeprefix('AES-alas/')
+        info = path.lstat()
+        if (not stat.S_ISREG(info.st_mode) or info.st_size > 40 * 1024 * 1024 or
+                getattr(info, 'st_file_attributes', 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT or
+                not path.resolve().is_relative_to(bundle.resolve())):
+            raise ValueError('Unsafe reference member')
+        compare_member(path.read_bytes(), row)
+    for name in LAUNCHERS:
+        template = bundle / name.removeprefix('AES-alas/')
+        if not template.is_file():
+            raise ValueError('Missing installation template')
+        check_launcher(name, template.read_bytes())
+
+
+def check_launcher(name, data):
+    # No template with a verified neutral debug directory is available yet.
+    # Refuse substitutions too, even if a modified copy no longer matches PROFILE.
+    if name.casefold() in LAUNCHER_KEYS:
+        if profile_marks(data):
+            raise ValueError('Installation template contains a profile path')
+        raise ValueError('Unverified installation template')
+
+
+def check_runtime(exact, reviewed):
+    required = set(reviewed) | LAUNCHERS | {
+        SITE + 'pip/__main__.py', SITE + 'pip-23.0.1.dist-info/LICENSE.txt',
+        SITE + 'setuptools-79.0.1.dist-info/licenses/LICENSE',
+    }
+    if not required <= exact:
+        raise ValueError('Incomplete portable dependencies')
 
 
 def validate(path, roots=(), commit=None):
+    reviewed = reviewed_paths()['entries']
     markers = set()
     for root in (*roots, Path.home(), Path(path).resolve().parent):
         root = Path(root).resolve()
@@ -119,17 +261,19 @@ def validate(path, roots=(), commit=None):
             for encoding in ('utf-8', 'utf-16le', 'utf-16be'):
                 markers.add(normalized(str(root).encode(encoding)).replace(b'\0', b''))
 
-    def inspect(data):
+    def inspect(data, pinned=False):
         buf = normalized(data.replace(b'\0', b''))
         flat = buf.replace(b'//', b'/')
-        if any(marker in flat for marker in markers):
+        if any(marker in flat for marker in markers) or BUILD_PATH.search(flat):
             raise ValueError('Embedded workstation path')
         # NUL removal covers UTF-16 LE/BE, including unaligned binary strings.
         patterns = (b'users/', b'/home/', b'build', b'documents and settings')
-        if any(part in buf for part in patterns) and PROFILE.search(buf):
+        if not pinned and any(part in buf for part in patterns) and PROFILE.search(buf):
             raise ValueError('Embedded user or staging directory')
 
     names = set()
+    bound_digests = {row['sha256'] for row in reviewed.values()}
+    exact = set()
     with ZipFile(path) as archive, Path(path).open('rb') as raw:
         # Our writer does not emit comments, extra fields, data descriptors,
         # directory records, prepended or trailing data. Reject them on intake.
@@ -139,11 +283,21 @@ def validate(path, roots=(), commit=None):
         for entry in archive.infolist():
             name = entry.filename
             reject_name(name)
+            if name == EMPTY_MARKER and entry.file_size:
+                raise ValueError('Unexpected nested wheel')
+            if name.casefold() in LAUNCHER_KEYS:
+                with archive.open(entry) as launcher:
+                    check_launcher(name, launcher.read(CHUNK))
+            row = reviewed.get(name)
+            if row and entry.file_size > 40 * 1024 * 1024:
+                raise ValueError('Invalid reference member size')
+            content = bytearray() if row else None
             if (entry.header_offset != offset or name.casefold() in names or entry.orig_filename != name or
                     entry.extra or entry.comment or entry.flag_bits & ~0x800 or
                     stat.S_ISLNK(entry.external_attr >> 16)):
                 raise ValueError('Ambiguous ZIP metadata')
             names.add(name.casefold())
+            exact.add(name)
             raw.seek(offset)
             header = raw.read(30)
             nlen, extra = struct.unpack_from('<HH', header, 26)
@@ -159,9 +313,17 @@ def validate(path, roots=(), commit=None):
                 while chunk := source.read(CHUNK):
                     digest.update(chunk)
                     data = tail + chunk
-                    inspect(data)
+                    inspect(data, row is not None)
+                    if row:
+                        content.extend(chunk)
                     suspect |= bool(SECRET.search(data))
                     tail = data[-8192:]
+            if row:
+                compare_member(bytes(content), row)
+            elif digest.hexdigest() in bound_digests:
+                raise ValueError('Moved upstream member')
+            if digest.hexdigest() in BUNDLED.values():
+                raise ValueError('Embedded bootstrap archive')
             if suspect and VENDOR.get(name) != digest.hexdigest():
                 raise ValueError('Unreviewed credential pattern')
         if offset != archive.start_dir:
@@ -182,6 +344,7 @@ def validate(path, roots=(), commit=None):
             seed = json.loads(archive.read('AES-alas/toolkit/portable.json'))
             if seed['commit'] != commit or seed['branch'] != 'release/alas':
                 raise ValueError('Portable update seed does not match release')
+            check_runtime(exact, reviewed)
     print(f'Validated {len(names)} ALAS entries and their contents')
 
 
