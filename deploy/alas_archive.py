@@ -51,6 +51,9 @@ def excluded(relative, alas=True):
 
 def reject_name(name):
     normal = name.casefold()
+    if (normal == SITE[:-1].casefold() or
+            normal.startswith(SITE.casefold()) and not name.startswith(SITE)):
+        raise ValueError('Noncanonical installation root')
     parts = normal.split('/')
     if (not name.startswith('AES-alas/') or '\\' in name or ':' in name or
             any(not item or item in ('.', '..') or item.endswith((' ', '.')) for item in parts) or
@@ -140,7 +143,6 @@ BUILD_PATH = re.compile(
 # The producer can be on a different volume. Do not infer its root from
 # untrusted ZIP metadata, the upload checkout, or the reviewer's home.
 JOB_ROOT = re.compile(rb'[a-z]:/+build/+aes-alas(?:/+|$)')
-DRIVE = re.compile(rb'[a-z]:/(?!/)[^/\x00\r\n:*?"<>|]{1,255}/')
 REFERENCE = '90417a546227011b7b4f92fa672281f1f5b2bc2a9912256c0e90b66684fec639'
 
 
@@ -263,29 +265,143 @@ def check_runtime(exact, reviewed):
         raise ValueError('Incomplete portable dependencies')
 
 
-def validate(path, roots=(), commit=None):
-    reviewed = reviewed_paths()['entries']
-    markers = set()
-    for root in (*roots, Path.home(), Path(path).resolve().parent):
-        root = Path(root).resolve()
-        if root != root.parent:
-            for encoding in ('utf-8', 'utf-16le', 'utf-16be'):
-                markers.add(normalized(str(root).encode(encoding)).replace(b'\0', b''))
+DRIVE_REFERENCE = 'c581f0e9e65ba24524ea40a06a14039c1ad36554caaf0d6f1da0b72d136f6348'
+SCHEME = re.compile(rb'(?<![a-z0-9_])(?:https?|ftp|wss?)\Z')
+URL_START = re.compile(rb'(?<![a-z0-9_])(?:https?|ftp|wss?)://')
+# Two fixed source directory labels in the upstream PortableGit compiler.
+# This check is additional to the name, origin, whole-file and marks checks.
+GIT_BUILD_LABELS = {
+    'AES-alas/toolkit/Git/ucrt64/' + path: digest
+    for paths, digest in (
+        (('bin/curl.exe', 'bin/libcurl-4.dll', 'libexec/git-core/libcurl-4.dll'),
+         '4a1319c7be2bc37ee9f33e842171eab2bb8b158ad14153bc84f0242f8f8a1049'),
+        (('bin/libcurl-openssl-4.dll', 'libexec/git-core/libcurl-openssl-4.dll'),
+         '37677f622a51e15a1e51f0f1eb2357d9ca02bf575f66ec096e7606fddd6fbeab'),
+    ) for path in paths
+}
 
-    def inspect(data, pinned=False):
+
+def drive_references(origins):
+    # Exact file, upstream archive, count and ordered context digest. Never
+    # derive these from the submitted bundle or a manifest supplied with it.
+    data = json.loads(Path(__file__).with_name('alas_drive.json').read_bytes())
+    if alas_inventory.digest(data) != DRIVE_REFERENCE:
+        raise ValueError('Unknown drive reference')
+    sources = {row['sha256'] for row in alas_inventory.inputs()['flat'].values()}
+    sources.update(origins)
+    # The same Electron distribution occurs twice in the independently
+    # locked frontend store. The generated executable is not an original.
+    sources.add('bcca3b79159a78ce03773bbb7751aa321b0eea32d22d7597f4cdd21d5e4ab7e7')
+    if any(row[1] not in sources for row in data.values()):
+        raise ValueError('Unbound drive reference')
+    return data
+
+
+def drive_marks(buf, base):
+    # Do not infer a word boundary from the preceding byte. A drive can follow
+    # arbitrary binary data. Skip only the scheme itself, never the URL body.
+    if b':/' not in buf:
+        return
+    for match in re.finditer(b':/', buf):
+        i = match.start() - 1
+        if i < 0 or not 97 <= buf[i] <= 122:
+            continue
+        prefix = buf[max(0, i - 22):i + 1]
+        rest = buf[i + 2:i + 140]
+        if rest.startswith(b'//') and SCHEME.search(prefix):
+            continue
+        yield [base, i, hashlib.sha256(prefix + rest).hexdigest()]
+
+
+class ContentCheck:
+    """One reader for loose release inputs and both archive validation paths."""
+
+    def __init__(self, roots=()):
+        references = reviewed_paths()
+        self.reviewed = references['entries']
+        self.drives = drive_references(references['origins'])
+        self.bound = {r['sha256'] for r in self.reviewed.values()} | {r[0] for r in self.drives.values()}
+        self.markers = set()
+        for root in (*roots, Path.home()):
+            root = Path(root).resolve()
+            if root != root.parent:
+                self.markers.add(normalized(str(root).encode()))
+
+    def inspect(self, data, pinned=False, base=0, label=None):
         buf = normalized(data.replace(b'\0', b''))
-        flat = buf.replace(b'//', b'/')
-        if (any(marker in flat for marker in markers) or BUILD_PATH.search(flat)
-                or JOB_ROOT.search(buf) or not pinned and b':/' in buf and DRIVE.search(
-                    re.sub(rb'(?:https?|ftp|wss?)://', b'://', buf).replace(b'//', b'/'))):
+        flat = URL_START.sub(b'://', buf).replace(b'//', b'/') if b'://' in buf else buf.replace(b'//', b'/')
+        if any(marker in flat for marker in self.markers) or b':/' in buf and JOB_ROOT.search(buf):
             raise ValueError('Embedded workstation path')
-        # NUL removal covers UTF-16 LE/BE, including unaligned binary strings.
+        if any(part in flat for part in (b':/', b'/artifacts/', b'/.cache-alas/', b'/wheel-stage/')):
+            for match in BUILD_PATH.finditer(flat):
+                if not label or hashlib.sha256(match[0]).hexdigest() != label:
+                    raise ValueError('Embedded workstation path')
+        if pinned:
+            return []
+        marks = list(drive_marks(buf, base))
         patterns = (b'users/', b'/home/', b'build', b'documents and settings')
-        if not pinned and any(part in buf for part in patterns) and PROFILE.search(buf):
-            raise ValueError('Embedded user or staging directory')
+        if any(part in buf for part in patterns) and PROFILE.search(buf):
+            raise ValueError('Embedded workstation path' if marks else 'Embedded user or staging directory')
+        return marks
 
+    def metadata(self, data):
+        if self.inspect(data):
+            raise ValueError('Embedded workstation path')
+
+    def member(self, name, source):
+        reject_name(name)
+        row = self.reviewed.get(name)
+        expected = self.drives.get(name)
+        digest = hashlib.sha256()
+        content = bytearray()
+        marks = []
+        size = 0
+        tail = b''
+        zip_header = wheel_record = suspect = False
+        while chunk := source.read(CHUNK):
+            if not size and name.casefold() in LAUNCHER_KEYS:
+                check_launcher(name, chunk)
+            digest.update(chunk)
+            data = tail + chunk
+            zip_header |= b'PK\x03\x04' in data
+            wheel_record |= b'.dist-info/WHEEL' in data or b'.dist-info/RECORD' in data
+            label = GIT_BUILD_LABELS.get(name) if expected else None
+            marks.extend(self.inspect(data, row is not None, size - len(tail), label))
+            size += len(chunk)
+            if row:
+                if size > 40 * CHUNK:
+                    raise ValueError('Invalid reference member size')
+                content.extend(chunk)
+            suspect |= bool(SECRET.search(data))
+            tail = data[-8192:]
+        if not size:
+            check_launcher(name, b'')
+        value = digest.hexdigest()
+        if name == EMPTY_MARKER and size:
+            raise ValueError('Unexpected nested wheel')
+        if value in BUNDLED.values():
+            raise ValueError('Embedded bootstrap archive')
+        if zip_header and wheel_record and not row:
+            raise ValueError('Disguised embedded distribution')
+        if row:
+            compare_member(bytes(content), row)
+        elif expected:
+            if (value != expected[0] or len(marks) != expected[2] or
+                    alas_inventory.digest(marks) != expected[3]):
+                raise ValueError('Changed drive reference or positions')
+        elif value in self.bound:
+            raise ValueError('Moved upstream member')
+        elif marks:
+            raise ValueError('Embedded workstation path')
+        if suspect and VENDOR.get(name) != value:
+            raise ValueError('Unreviewed credential pattern')
+        return [size, value]
+
+
+def validate(path, roots=(), commit=None):
+    check = ContentCheck((*roots, Path(path).resolve().parent))
+    reviewed = check.reviewed
     names = set()
-    bound_digests = {row['sha256'] for row in reviewed.values()}
     exact = set()
     installed = {}
     with ZipFile(path) as archive, Path(path).open('rb') as raw:
@@ -297,15 +413,6 @@ def validate(path, roots=(), commit=None):
         for entry in archive.infolist():
             name = entry.filename
             reject_name(name)
-            if name == EMPTY_MARKER and entry.file_size:
-                raise ValueError('Unexpected nested wheel')
-            if name.casefold() in LAUNCHER_KEYS:
-                with archive.open(entry) as launcher:
-                    check_launcher(name, launcher.read(CHUNK))
-            row = reviewed.get(name)
-            if row and entry.file_size > 40 * 1024 * 1024:
-                raise ValueError('Invalid reference member size')
-            content = bytearray() if row else None
             if (entry.header_offset != offset or name.casefold() in names or entry.orig_filename != name or
                     entry.extra or entry.comment or entry.flag_bits & ~0x800 or
                     stat.S_ISLNK(entry.external_attr >> 16)):
@@ -318,48 +425,21 @@ def validate(path, roots=(), commit=None):
             if (extra or struct.unpack_from('<HH', header, 6) != (entry.flag_bits, entry.compress_type)
                     or struct.unpack_from('<III', header, 14) != (entry.CRC, entry.compress_size, entry.file_size)):
                 raise ValueError('Unexpected local ZIP metadata')
-            inspect(raw.read(nlen))
+            check.metadata(raw.read(nlen))
             offset = raw.tell() + entry.compress_size
-            digest = hashlib.sha256()
-            suspect = False
-            zip_header = wheel_record = False
-            path_error = None
-            tail = b''
             with archive.open(entry) as source:
-                while chunk := source.read(CHUNK):
-                    digest.update(chunk)
-                    data = tail + chunk
-                    zip_header |= b'PK\x03\x04' in data
-                    wheel_record |= b'.dist-info/WHEEL' in data or b'.dist-info/RECORD' in data
-                    try:
-                        inspect(data, row is not None)
-                    except ValueError as exc:
-                        path_error = str(exc)
-                    if row:
-                        content.extend(chunk)
-                    suspect |= bool(SECRET.search(data))
-                    tail = data[-8192:]
-            if digest.hexdigest() in BUNDLED.values():
-                raise ValueError('Embedded bootstrap archive')
-            if zip_header and wheel_record and not row:
-                raise ValueError('Disguised embedded distribution')
-            if path_error:
-                raise ValueError(path_error)
+                pair = check.member(name, source)
+            if pair[0] != entry.file_size:
+                raise ValueError('Wrong member size')
             if name.startswith(SITE):
-                installed[name[len(SITE):]] = [entry.file_size, digest.hexdigest()]
-            if row:
-                compare_member(bytes(content), row)
-            elif digest.hexdigest() in bound_digests:
-                raise ValueError('Moved upstream member')
-            if suspect and VENDOR.get(name) != digest.hexdigest():
-                raise ValueError('Unreviewed credential pattern')
+                installed[name[len(SITE):]] = pair
         if offset != archive.start_dir:
             raise ValueError('Unexpected archive layout')
         raw.seek(offset)
         directory = raw.read()
         # Names are independently inspected above. Scan metadata for local
         # paths too, even when it is not part of a member's content.
-        inspect(directory)
+        check.metadata(directory)
         if (len(directory) != 22 + sum(46 + len(x.filename.encode('utf-8')) for x in archive.infolist())
                 or directory[-22:-18] != b'PK\x05\x06'):
             raise ValueError('Unexpected central directory')

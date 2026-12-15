@@ -11,6 +11,7 @@ $zip="$label-Windows-x64.zip"
 $note="$root/deploy/release-notes/$label.md"
 Copy-Item -LiteralPath deploy/build_alas.ps1,deploy/upload_alas.ps1,deploy/alas_paths.json,deploy/alas_inventory.py -Destination "$root/deploy"
 Copy-Item -LiteralPath deploy/alas_archive.py -Destination "$root/deploy/real_guard.py"
+Copy-Item -LiteralPath deploy/alas_drive.json,deploy/alas_inputs.json -Destination "$root/deploy"
 # The draft API mock has no runtime. Stub only the final presence check in the
 # isolated mock, after running the real byte, metadata and seed checks.
 $mockGuard = @'

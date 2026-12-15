@@ -32,20 +32,14 @@ if (!$OfflineKit -or !$BootstrapPython -or ![IO.Path]::IsPathFullyQualified($Boo
     (Get-FileHash -LiteralPath $BootstrapPython).Hash -ne '816d29594f5101751de7d9a68a7818e6bcc0826213f956ae9824c16cede04a49') {
     throw '请指定原版只读离线输入和固定的准备解释器。'
 }
-# This script runs in a dedicated pwsh -File process. No inherited selectors,
-# approvals, credentials, Node preload or user configuration reach the job.
-$keep = 'SystemRoot','WINDIR','COMSPEC','PATHEXT','PROCESSOR_ARCHITECTURE','OS','COMPUTERNAME',
-        'ProgramFiles','ProgramFiles(x86)','ProgramW6432','SystemDrive'
-foreach ($key in [Environment]::GetEnvironmentVariables().Keys) {
-    if ($key -notin $keep) { [Environment]::SetEnvironmentVariable($key,$null,'Process') }
-}
+. "$PSScriptRoot/alas_child.ps1"
+Assert-AlasBootstrap $BootstrapPython
+$jobEnv = New-AlasEnvironment
 $cache = Join-Path $root '.cache-alas'
-$env:PATH = "$PSHOME;$env:SystemRoot\System32;$env:SystemRoot"
-$plan = & $BootstrapPython -I -B -S "$PSScriptRoot/prepare_alas.py" $OfflineKit
-if ($LASTEXITCODE -or !$plan) { throw '原版离线输入校验失败。' }
+$plan = Invoke-AlasProcess $BootstrapPython @('-I','-B','-S',"$PSScriptRoot/prepare_alas.py",$OfflineKit) $jobEnv $root -Capture
+if (!$plan) { throw '原版离线输入校验失败。' }
 function Set-AlasInputs([string]$Plan) {
     $settings = $Plan | ConvertFrom-Json -AsHashtable
-    foreach ($key in $settings.Keys) { [Environment]::SetEnvironmentVariable($key,$settings[$key],'Process') }
     foreach ($item in @{UV_FIND_LINKS='flat';AES_ALAS_ORIGINALS='originals';AES_BUILD_CACHE='portable';
                          UV_BUILD_CONSTRAINT='build-constraint.txt';UV_CACHE_DIR='uv'}.GetEnumerator()) {
         $expected = Join-Path $cache $item.Value
@@ -53,27 +47,24 @@ function Set-AlasInputs([string]$Plan) {
             throw '原版独立依赖交接路径不符。'
         }
     }
+    foreach ($key in $settings.Keys) { $jobEnv.Add($key, [string]$settings[$key]) }
 }
 Set-AlasInputs $plan
-$env:PATH = "$cache\pnpm\nodejs\24.23.0;$cache\bin;$env:PATH"
-$env:NUMBER_OF_PROCESSORS = '1'
-$env:POWERSHELL_UPDATECHECK = 'Off'
-$env:POWERSHELL_TELEMETRY_OPTOUT = '1'
-$env:ELECTRON_CACHE = "$cache/electron"
-$env:ELECTRON_BUILDER_CACHE = "$cache/builder"
-$env:electron_config_cache = "$cache/electron"
-$env:npm_config_store_dir = "$cache/pnpm"
-$env:npm_config_cache_dir = "$cache/pnpm-cache"
-$env:CI = 'true'
-$env:PYTHONUTF8 = '1'
-$env:OPENBLAS_NUM_THREADS = '1'
-$env:OMP_NUM_THREADS = '1'
-$env:OPENCV_FOR_THREADS_NUM = '1'
-$env:VITEST_MIN_THREADS = '1'
-$env:VITEST_MAX_THREADS = '1'
+$jobEnv.PATH = "$cache\pnpm\nodejs\24.23.0;$cache\bin;$($jobEnv.PATH)"
+$jobEnv.ELECTRON_CACHE = "$cache/electron"
+$jobEnv.ELECTRON_BUILDER_CACHE = "$cache/builder"
+$jobEnv.electron_config_cache = "$cache/electron"
+$jobEnv.npm_config_store_dir = "$cache/pnpm"
+$jobEnv.npm_config_cache_dir = "$cache/pnpm-cache"
+$jobEnv.CI = 'true'
+$jobEnv.PYTHONUTF8 = '1'
+$jobEnv.OPENBLAS_NUM_THREADS = '1'
+$jobEnv.OMP_NUM_THREADS = '1'
+$jobEnv.OPENCV_FOR_THREADS_NUM = '1'
+$jobEnv.VITEST_MIN_THREADS = '1'
+$jobEnv.VITEST_MAX_THREADS = '1'
 function Invoke-DesktopCommand {
-    & "$cache/bin/pnpm.exe" @args
-    if ($LASTEXITCODE) { throw "桌面步骤失败 $args ($LASTEXITCODE)" }
+    Invoke-AlasProcess "$cache/bin/pnpm.exe" $args $jobEnv "$root/webapp"
 }
 Push-Location "$root/webapp"
 try {
@@ -87,8 +78,8 @@ try {
 } finally {
     Pop-Location
 }
-& pwsh.exe -NoProfile -NonInteractive -File "$PSScriptRoot/package_windows.ps1" -OutputDirectory "$root/artifacts" -UpdateBranch release/alas
-if ($LASTEXITCODE) { throw "便携包自检失败 ($LASTEXITCODE)" }
+Invoke-AlasProcess "$PSHOME/pwsh.exe" @('-NoProfile','-NonInteractive','-File',"$PSScriptRoot/package_windows.ps1",
+    '-OutputDirectory',"$root/artifacts",'-UpdateBranch','release/alas') $jobEnv $root
 $path = "$root/artifacts/$asset"
 Move-Item -LiteralPath "$root/artifacts/AutoEpicSeven-Windows-x64.zip" -Destination $path -ErrorAction Stop
 [ordered]@{

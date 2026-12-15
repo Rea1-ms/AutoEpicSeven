@@ -1,6 +1,8 @@
 """Small synthetic samples only. Pass a fresh evidence directory."""
 
+import hashlib
 import json
+import os
 import sys
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo
@@ -15,6 +17,10 @@ def fixture(path, commit, payload=b'safe'):
                      'toolkit/Git/cmd/git.exe', 'toolkit/portable.pack', 'deploy/Windows/desktop_service.py'):
             # This member is now pinned even for an otherwise synthetic fixture.
             data = (Path(sys.base_prefix) / 'python.exe').read_bytes() if name == 'toolkit/python.exe' else payload
+            if name == 'toolkit/Git/cmd/git.exe':
+                data = Path(os.environ['ALAS_TEST_GIT_MEMBER']).read_bytes()
+                if hashlib.sha256(data).hexdigest() != 'eb67dcd0f977339831558d5cbd0e8896c3b3b78eef50f707df403830e2c6e696':
+                    raise ValueError('Missing verified PortableGit test bytes')
             archive.writestr('AES-alas/' + name, data)
         archive.writestr('AES-alas/toolkit/portable.json', json.dumps({'commit': commit, 'branch': 'release/alas'}))
 

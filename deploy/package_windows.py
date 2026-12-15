@@ -158,8 +158,16 @@ def install_git(runtime, offline=False):
         raise ValueError(f"PortableGit cache checksum mismatch: {archive}")
     # Use the extractor already pinned by electron-builder.
     extractor = ROOT / "webapp/node_modules/7zip-bin/win/x64/7za.exe"
+    if offline and (not extractor.resolve().is_relative_to((ROOT / 'webapp/node_modules').resolve())
+                    or hashlib.sha256(extractor.read_bytes()).hexdigest() !=
+                    '8117e40ee7f824f63373a4f5625bb62749f69159d0c449b3ce2f35aad3b83549'):
+        raise ValueError("Unexpected PortableGit extractor")
     subprocess.run([str(extractor), "x", "-bd", "-bb0", f"-o{runtime / 'Git'}", str(archive)], check=True)
     git = runtime / "Git/cmd/git.exe"
+    if offline and (not git.resolve().is_relative_to(runtime.resolve()) or
+                    hashlib.sha256(git.read_bytes()).hexdigest() !=
+                    'eb67dcd0f977339831558d5cbd0e8896c3b3b78eef50f707df403830e2c6e696'):
+        raise ValueError("Unexpected PortableGit executable")
     version = subprocess.check_output([str(git), "--version"], text=True).strip()
     if version != "git version 2.56.1.windows.2":
         raise ValueError(f"Unexpected PortableGit version: {version}")
