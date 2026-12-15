@@ -1,6 +1,6 @@
 # Windows portable releases use a case-sensitive, complete file inventory.
 # Check the ZIP as data. Do not execute a verifier supplied by the archive.
-function Test-AlasioWindowsHeader($Item, $Limits) {
+function Test-AlasioWindowsHeader($Item, $Limits, [string]$RelativePath) {
     # Same bounds as portable_runtime.valid_windows_header. ZIP streams are
     # forward-only, so bound the DOS stub before reading to the PE header.
     if ($Item.Length -lt $Limits.minimum_size) { return $false }
@@ -21,10 +21,11 @@ function Test-AlasioWindowsHeader($Item, $Limits) {
         $sections = [BitConverter]::ToUInt16($buffer, $i + 6)
         $optional = [BitConverter]::ToUInt16($buffer, $i + 20)
         $magic = [BitConverter]::ToUInt16($buffer, $i + 24)
+        $allowX86 = $RelativePath -cin $Limits.allow_x86
         return ($sections -ge 1 -and $sections -le 96 -and
             ($offset + 24 + $optional + $sections * 40) -le $Item.Length -and
             (($machine -eq 0x8664 -and $magic -eq 0x20b -and $optional -ge 112) -or
-             ($machine -eq 0x14c -and $magic -eq 0x10b -and $optional -ge 96)))
+             ($allowX86 -and $machine -eq 0x14c -and $magic -eq 0x10b -and $optional -ge 96)))
     } finally { $stream.Dispose() }
 }
 
@@ -68,7 +69,7 @@ function Assert-AlasioArchive([IO.Compression.ZipArchive]$Archive, [string]$Tag,
         @($required | Where-Object { !$fields.Contains($_) })) {
         $item = $Archive.GetEntry($prefix + $name)
         if (!$item -or $item.Length -lt $policy.minimum_size) { throw "Missing or truncated component $name" }
-        if ($name -match '\.(exe|dll)$' -and !(Test-AlasioWindowsHeader $item $policy.windows_binary)) {
+        if ($name -match '\.(exe|dll)$' -and !(Test-AlasioWindowsHeader $item $policy.windows_binary $name.Substring(8))) {
             throw 'Invalid Windows binary'
         }
     }
@@ -88,6 +89,7 @@ function Assert-AlasioArchive([IO.Compression.ZipArchive]$Archive, [string]$Tag,
     foreach ($entry in $Archive.Entries) {
         $name = $entry.FullName.Substring($prefix.Length)
         if ($name -match '(?:^|/)(?:\.{1,2}|[^/]*[. ])(?:/|$)|//|[\x00-\x1f]|^(?:tests|experiments|screenshots|logs?|\.git)/' -or
+            $name -match '^deploy/Windows/(?:build_release_assets|portable_runtime)\.py$' -or
             ($name.StartsWith('toolkit/', [StringComparison]::OrdinalIgnoreCase) -and $excluded.IsMatch($name.Substring(8))) -or
             $name -match '(?:^|/)crops/|\.(?:db(?:-.*)?|sqlite3?|pfx|key|log)$|^config/(?!$|deploy\.template(?:-cn)?\.yaml$|template\.json$)' -or
             ($entry.ExternalAttributes -band 0xf0000000L) -eq 0xa0000000L) { throw 'Unsafe archive member' }

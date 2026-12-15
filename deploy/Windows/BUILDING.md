@@ -131,7 +131,11 @@ pwsh -File .\deploy\Windows\build_release.ps1 `
 
 `FrontendPath` 指向 Alasio 已构建的 `frontend/build`。组装时，网页复制到
 `toolkit/Lib/site-packages/alasio/deploy_data/frontend`，框架会生成同级资源清单
-`frontend-manifest.pack`。脚本用随包后端读取首页和一个脚本，核对响应内容。
+`frontend-manifest.pack`。迁移版先用锁定依赖目录中的编码器生成清单，再筛选便携运行库。
+开发工具和组装脚本不随迁移版分发。筛选后的解释器另起进程，核对框架提交、清单版本、
+校验值、文件集合、逐项内容和首页实际引用的脚本响应。两个阶段都限制在各自的便携目录，
+无需设置开发环境路径。缺少编码器时检查锁定依赖的安装结果，不要把开发目录补进成品。
+组装和上传对必需程序按用途核对架构，只有安卓桥接程序可以使用 32 位版本。
 桌面端和框架更新器使用同一份 `app.asar`。
 
 `WebAppPath` 和 `FrontendPath` 必须来自同一个 Alasio 仓库。组装脚本拒绝未提交的已跟踪改动，

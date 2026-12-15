@@ -203,6 +203,7 @@ if ($AlasioTag) {
         'pyproject.toml', 'uv.lock', 'deploy/Windows/template.yaml',
         ':(top,glob)deploy/Windows/*.py', ':(exclude)deploy/Windows/installer_test.py',
         'deploy/Windows/installer/installed_gui.py', ':(exclude)deploy/Windows/portable_runtime.py',
+        ':(exclude)deploy/Windows/build_release_assets.py',
         ':(exclude,glob)**/*.md', ':(exclude,glob)**/crops/**'
     )
 }
@@ -267,21 +268,26 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 if ($AlasioTag) {
+    # The manifest encoder is build-only. Install into the locked dependency
+    # tree before selecting runtime files, then verify in a fresh interpreter.
+    $assetTool = Join-Path $PSScriptRoot 'build_release_assets.py'
+    & $releasePython -I -B -S $assetTool $frontendSource $alasioCommit install
+    if ($LASTEXITCODE) { throw 'Frontend manifest installation failed' }
     $targetRuntime = Join-Path $releasePath 'toolkit'
-    & $releasePython -I -B "$PSScriptRoot/portable_runtime.py" $toolkitPath $targetRuntime
+    & $releasePython -I -B -S "$PSScriptRoot/portable_runtime.py" $toolkitPath $targetRuntime
     if ($LASTEXITCODE) { throw 'Portable dependency selection failed' }
     $toolkitPath = $targetRuntime
     $releasePython = Join-Path $toolkitPath 'python.exe'
     $releaseUv = Join-Path $toolkitPath 'uv.exe'
+    & $releasePython -I -B -S $assetTool $frontendSource $alasioCommit verify
+    if ($LASTEXITCODE) { throw 'Filtered runtime frontend verification failed' }
+} else {
+    & $releasePython -I -B (Join-Path $releasePath "deploy\Windows\build_release_assets.py") $frontendSource $alasioCommit
+    if ($LASTEXITCODE) { throw 'The portable Alasio backend could not serve the supplied frontend.' }
 }
 
 $deployData = Join-Path $toolkitPath "Lib\site-packages\alasio\deploy_data"
 $frontendDestination = Join-Path $deployData "frontend"
-Write-Host "Installing and verifying the Alasio frontend"
-& $releasePython -I -B (Join-Path $releasePath "deploy\Windows\build_release_assets.py") $frontendSource $alasioCommit
-if ($LASTEXITCODE -ne 0) {
-    throw "The portable Alasio backend could not serve the supplied frontend."
-}
 
 $webAppDestination = Join-Path $toolkitPath "WebApp"
 Write-Host "Copying the Alasio desktop build"

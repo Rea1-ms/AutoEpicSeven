@@ -3,6 +3,7 @@
   "windows_binary": {
     "minimum_size": 4096,
     "max_pe_offset": 1048576,
+    "allow_x86": ["Lib/site-packages/adbutils/binaries/adb.exe"],
     "required": [
       "python.exe",
       "python310.dll",

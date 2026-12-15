@@ -25,7 +25,7 @@ def copy_runtime(source: Path, destination: Path):
     shutil.copytree(source, destination, ignore=exclude)
 
 
-def valid_windows_header(item: Path, size: int) -> bool:
+def valid_windows_header(item: Path, size: int, relative: str) -> bool:
     """Mirror Test-AlasioWindowsHeader without loading any bundled code."""
     limits = POLICY['windows_binary']
     if size < limits['minimum_size']:
@@ -46,7 +46,7 @@ def valid_windows_header(item: Path, size: int) -> bool:
     # optional header and enough space for the declared section table.
     return (1 <= sections <= 96 and offset + 24 + optional + sections * 40 <= size
             and ((machine == 0x8664 and magic == 0x20b and optional >= 112)
-                 or (machine == 0x14c and magic == 0x10b and optional >= 96)))
+                 or (relative in limits['allow_x86'] and machine == 0x14c and magic == 0x10b and optional >= 96)))
 
 
 def validate_runtime(root: Path):
@@ -54,7 +54,7 @@ def validate_runtime(root: Path):
         item = root / name
         if not item.is_file() or item.stat().st_size < POLICY['minimum_size']:
             raise ValueError(f'Missing or truncated runtime file: {name}')
-        if item.suffix.lower() in {'.exe', '.dll'} and not valid_windows_header(item, item.stat().st_size):
+        if item.suffix.lower() in {'.exe', '.dll'} and not valid_windows_header(item, item.stat().st_size, name):
             raise ValueError(f'Invalid Windows binary: {name}')
     for item in root.rglob('*'):
         name = item.relative_to(root).as_posix()
