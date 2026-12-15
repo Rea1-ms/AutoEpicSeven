@@ -81,15 +81,41 @@ $record = [IO.File]::ReadAllBytes($review.FullName)
 if ([Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($record)) -ne $ApprovalSha256) {
     throw 'Wrong review record'
 }
-$approved = [Text.Encoding]::UTF8.GetString($record) | ConvertFrom-Json
-if (!$approved -or $approved -isnot [pscustomobject] -or @($approved.PSObject.Properties | Where-Object { $_.Value -isnot [string] }).Count) {
-    throw 'Expected a single review record with string fields'
+# Enumerate before converting to a map. ConvertFrom-Json can collapse duplicate
+# names or unwrap an array. Neither is acceptable for a release authorization.
+$scope = @{
+    repository = $repo
+    branch = 'porting-to-alasio'
+    commit = $Commit
+    tag = $Tag
+    decision = 'approved'
+    asset = $asset
+    checksum = "$asset.sha256"
+    notes_sha256 = (Get-FileHash -LiteralPath $notes).Hash.ToLowerInvariant()
 }
-if ($approved.repository -cne $repo -or $approved.commit -cne $Commit -or $approved.tag -cne $Tag -or
-    $approved.branch -cne 'porting-to-alasio' -or $approved.asset -cne $asset -or
-    $approved.checksum -cne "$asset.sha256" -or $approved.decision -cne 'approved' -or
-    $approved.notes_sha256 -cne (Get-FileHash -LiteralPath $notes).Hash.ToLowerInvariant()) {
-    throw 'Unapproved publication'
+$fields = @($scope.Keys) + @('asset_sha256','checksum_sha256')
+$approved = [Collections.Generic.Dictionary[string,string]]::new([StringComparer]::Ordinal)
+$document = $null
+try {
+    $text = [Text.UTF8Encoding]::new($false,$true).GetString($record)
+    $document = [Text.Json.JsonDocument]::Parse($text, [Text.Json.JsonDocumentOptions]::new())
+    foreach ($pair in $document.RootElement.EnumerateObject()) {
+        if ([Array]::IndexOf($fields, $pair.Name) -lt 0 -or
+            $pair.Value.ValueKind -ne [Text.Json.JsonValueKind]::String -or
+            !$approved.TryAdd($pair.Name, $pair.Value.GetString())) { throw 'Unexpected member' }
+    }
+    if ($approved.Count -ne $fields.Count) { throw 'Incomplete record' }
+    foreach ($key in $fields) {
+        $pattern = if ($key.EndsWith('_sha256')) { '\A[0-9a-f]{64}\z' } else { '\A[A-Za-z0-9._/-]+\z' }
+        if ($approved[$key] -cnotmatch $pattern) { throw 'Invalid field' }
+    }
+} catch {
+    throw 'Invalid review record'
+} finally {
+    if ($null -ne $document) { $document.Dispose() }
+}
+foreach ($key in $scope.Keys) {
+    if (![StringComparer]::Ordinal.Equals($approved[$key], $scope[$key])) { throw 'Unapproved publication' }
 }
 $files = @($zip, "$zip.sha256")
 $entries = @(Get-ChildItem -LiteralPath "$job/artifacts" -Force)

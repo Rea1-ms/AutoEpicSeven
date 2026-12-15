@@ -1,0 +1,33 @@
+{
+  "exclude": [
+    "^Scripts(?:/|$)",
+    "(?:^|/)(?:__pycache__|test|tests|idle_test)(?:/|$)",
+    "\\.(?:pyc|pyo|pdb)$",
+    "^Lib/site-packages/Crypto/SelfTest(?:/|$)",
+    "^Lib/site-packages/(?:trio(?:/_core)?|sniffio)/_tests(?:/|$)",
+    "^tcl/(?:tk|tix)[^/]+/demos(?:/|$)",
+    "^Lib/site-packages/sympy/parsing/autolev/test-examples(?:/|$)",
+    "^Lib/site-packages/sympy/(?:[^/]+/)*benchmarks(?:/|$)",
+    "^Lib/site-packages/onnxruntime/datasets/[^/]+\\.onnx$"
+  ],
+  "required": [
+    "Lib/site-packages/pponnxcr/model/chinese_cht_PP-OCRv3_rec_infer.onnx",
+    "Lib/site-packages/pponnxcr/model/ch_PP-OCRv3_det_infer.onnx",
+    "Lib/site-packages/pponnxcr/model/ch_PP-OCRv3_rec_infer.onnx",
+    "Lib/site-packages/pponnxcr/model/ch_ppocr_mobile_v2.0_cls_infer.onnx",
+    "Lib/site-packages/pponnxcr/model/en_PP-OCRv3_det_infer.onnx",
+    "Lib/site-packages/pponnxcr/model/en_PP-OCRv3_rec_infer.onnx",
+    "Lib/site-packages/pponnxcr/model/japan_PP-OCRv3_rec_infer.onnx",
+    "Lib/site-packages/pponnxcr/model/Multilingual_PP-OCRv3_det_infer.onnx",
+    "Lib/site-packages/certifi/cacert.pem",
+    "Lib/site-packages/pip/_vendor/certifi/cacert.pem",
+    "Lib/venv/scripts/common/activate",
+    "Lib/venv/scripts/common/Activate.ps1",
+    "Lib/venv/scripts/nt/activate.bat",
+    "Lib/venv/scripts/nt/deactivate.bat",
+    "Lib/venv/scripts/nt/python.exe",
+    "Lib/venv/scripts/nt/pythonw.exe",
+    "Lib/venv/scripts/posix/activate.csh",
+    "Lib/venv/scripts/posix/activate.fish"
+  ]
+}

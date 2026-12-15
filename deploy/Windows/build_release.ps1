@@ -325,7 +325,7 @@ $previousPythonPath = $env:PYTHONPATH
 $env:PYTHONPATH = ""
 Push-Location $releasePath
 try {
-    & $releasePython -c "import adbutils, alasio, gui, uiautomator2; from alasio.backend.backend import BackendWithSupervisor; print('Runtime imports passed')"
+    & $releasePython -B -c "import adbutils, alasio, gui, uiautomator2; from alasio.backend.backend import BackendWithSupervisor; print('Runtime imports passed')"
     if ($LASTEXITCODE -ne 0) {
         throw "Release Python import validation failed."
     }
@@ -333,6 +333,13 @@ try {
 finally {
     Pop-Location
     $env:PYTHONPATH = $previousPythonPath
+}
+
+if ($AlasioTag) {
+    # Recheck after also adding the desktop and frontend. Upload reads the
+    # same trusted policy from the checkout, never from the candidate ZIP.
+    & $releasePython -I -B "$PSScriptRoot/portable_runtime.py" --validate $toolkitPath
+    if ($LASTEXITCODE) { throw 'Unexpected or missing portable runtime content.' }
 }
 
 $manifest = [ordered]@{

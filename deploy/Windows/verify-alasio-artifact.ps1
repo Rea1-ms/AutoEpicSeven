@@ -1,6 +1,9 @@
 # Windows portable releases use a case-sensitive, complete file inventory.
 # Check the ZIP as data. Do not execute a verifier supplied by the archive.
 function Assert-AlasioArchive([IO.Compression.ZipArchive]$Archive, [string]$Tag, $Manifest) {
+    $policy = Get-Content -LiteralPath "$PSScriptRoot/alasio-runtime-policy.json" -Raw -Encoding utf8 | ConvertFrom-Json
+    $excluded = [regex]::new(($policy.exclude -join '|'), 'IgnoreCase,CultureInvariant')
+    $required = @($policy.required | ForEach-Object { "toolkit/$_" })
     $prefix = "$Tag-x64/"
     $indexName = 'AES-alasio.sha256'
     $index = $Archive.GetEntry($prefix + $indexName)
@@ -34,7 +37,7 @@ function Assert-AlasioArchive([IO.Compression.ZipArchive]$Archive, [string]$Tag,
         'module/config/_index/mod_entry.yaml','module/config_alasio/_index/mod_entry.py',
         'config/deploy.template.yaml','config/deploy.template-cn.yaml','config/template.json',
         'deploy/Windows/alasio_portable.py','toolkit/python310.dll','toolkit/Lib/site-packages/adbutils/binaries/adb.exe',
-        ($frontend + 'index.html')) + @($fields.Keys)) {
+        ($frontend + 'index.html')) + @($fields.Keys) + $required) {
         $item = $Archive.GetEntry($prefix + $name)
         if (!$item -or $item.Length -lt 16) { throw "Missing or truncated component $name" }
         if ($name -match '\.(exe|dll)$') {
@@ -62,7 +65,8 @@ function Assert-AlasioArchive([IO.Compression.ZipArchive]$Archive, [string]$Tag,
     foreach ($entry in $Archive.Entries) {
         $name = $entry.FullName.Substring($prefix.Length)
         if ($name -match '(?:^|/)(?:\.{1,2}|[^/]*[. ])(?:/|$)|//|[\x00-\x1f]|^(?:tests|experiments|screenshots|logs?|\.git)/' -or
-            $name -match '^toolkit/(?:Scripts/|.*?/(?:test|tests|idle_test|__pycache__)/)|(?:^|/)crops/|\.(?:db(?:-.*)?|sqlite3?|pfx|key|log)$|^config/(?!$|deploy\.template(?:-cn)?\.yaml$|template\.json$)' -or
+            ($name.StartsWith('toolkit/', [StringComparison]::OrdinalIgnoreCase) -and $excluded.IsMatch($name.Substring(8))) -or
+            $name -match '(?:^|/)crops/|\.(?:db(?:-.*)?|sqlite3?|pfx|key|log)$|^config/(?!$|deploy\.template(?:-cn)?\.yaml$|template\.json$)' -or
             ($entry.ExternalAttributes -band 0xf0000000L) -eq 0xa0000000L) { throw 'Unsafe archive member' }
         if ($name.StartsWith('/')) { throw 'Invalid archive member root' }
         if ($name.EndsWith('/')) {
