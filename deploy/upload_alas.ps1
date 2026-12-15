@@ -43,6 +43,7 @@ if ($UploadApproved -and $env:AES_ALAS_APPROVED_RELEASE -cne $binding) { throw '
 $python = & uv python find --system --managed-python cpython-3.10.19-windows-x86_64-none
 if ($LASTEXITCODE -or !$python) { throw '缺少指定的安全检查解释器。' }
 & $python -I -B "$PSScriptRoot/alas_archive.py" $file.FullName $Commit
+Write-Host "ALAS archive check exit=$LASTEXITCODE"
 if ($LASTEXITCODE) { throw '压缩包安全校验不符。' }
 if ($ValidateOnly) { return }
 function Assert-Original {

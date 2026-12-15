@@ -72,17 +72,9 @@ def copy_backend(target, branch):
 
 def bootstrap(base, wheels):
     from alas_archive import BUNDLED
-    from alas_stage import identity
+    from alas_stage import bundled_inputs
     source = base / "Lib/ensurepip/_bundled"
-    identity(source, directory=True)
-    if {p.name for p in source.iterdir()} != BUNDLED.keys():
-        raise ValueError("Unexpected interpreter bootstrap input")
-    for filename, expected in BUNDLED.items():
-        path = source / filename
-        identity(path)
-        raw = path.read_bytes()
-        if hashlib.sha256(raw).hexdigest() != expected:
-            raise ValueError("Changed interpreter bootstrap input")
+    for raw in bundled_inputs(source, BUNDLED):
         with ZipFile(io.BytesIO(raw)) as archive:
             for name in archive.namelist():
                 dest = wheels / name
@@ -127,7 +119,7 @@ def install_python(runtime, work, alas=False):
     if alas:
         from alas_stage import install_into, inventory
         wheels, stamp = install_into(work, install)
-        inventory(wheels, stamp)
+        inventory(wheels, stamp, bootstrap=False)
         bootstrap(base, wheels)
     else:
         wheels = work / "wheel-stage"
@@ -138,7 +130,7 @@ def install_python(runtime, work, alas=False):
                 with ZipFile(wheel) as archive:
                     archive.extractall(wheels)
     from alas_archive import excluded
-    files = inventory(wheels, stamp).values() if alas else wheels.rglob("*")
+    files = inventory(wheels, stamp, bootstrap=True).values() if alas else wheels.rglob("*")
     for file in files:
         if file.is_file():
             relative = Path("Lib/site-packages") / file.relative_to(wheels)
@@ -149,12 +141,14 @@ def install_python(runtime, work, alas=False):
     shutil.copyfile(Path(shutil.which("uv")).resolve(), runtime / "uv.exe")
 
 
-def install_git(runtime):
+def install_git(runtime, offline=False):
     default = Path(os.environ.get("LOCALAPPDATA", ROOT / "build")) / "AutoEpicSeven/build-cache"
     cache = Path(os.environ.get("AES_BUILD_CACHE", default))
     cache.mkdir(parents=True, exist_ok=True)
     archive = cache / GIT_ARCHIVE
     if not archive.exists():
+        if offline:
+            raise FileNotFoundError("Missing pinned PortableGit input")
         with urllib.request.urlopen(GIT_URL, timeout=120) as response:
             payload = response.read()
         if hashlib.sha256(payload).hexdigest() != GIT_SHA256:
@@ -287,7 +281,7 @@ def package(output, shell=DEFAULT_DESKTOP, branch=None):
     bundle.mkdir()
     runtime = bundle / "toolkit"
     runtime.mkdir()
-    install_git(runtime)
+    install_git(runtime, offline=branch == "release/alas")
     branch = seed_update(runtime, branch)
     copy_backend(bundle, branch)
     shutil.copytree(shell, bundle / "desktop")

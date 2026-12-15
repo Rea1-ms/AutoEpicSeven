@@ -43,7 +43,7 @@ jobs:
           ssh -T windows-build pwsh.exe -NoProfile -NonInteractive -Command New-Item -ItemType Directory -Path "$BUILD_DIR" -ErrorAction Stop
           scp "$RUNNER_TEMP/alas-export/source.tar.gz" "windows-build:$BUILD_DIR/source.tar.gz"
           ssh -T windows-build tar.exe --options hdrcharset=UTF-8 -xzf "$BUILD_DIR/source.tar.gz" -C "$BUILD_DIR"
-          ssh -T windows-build pwsh.exe -NoProfile -NonInteractive -File "$BUILD_DIR/deploy/build_alas.ps1" -Ref "$BUILD_REF" -Commit "$COMMIT"
+          ssh -T windows-build pwsh.exe -NoProfile -NonInteractive -File "$BUILD_DIR/deploy/build_alas.ps1" -Ref "$BUILD_REF" -Commit "$COMMIT" -OfflineKit C:/Inputs/AES-alas/v0.0.1/kit -BootstrapPython C:/Inputs/AES-alas/v0.0.1/bootstrap/python.exe
 
       - name: 保留原件供独立验收
         shell: sh

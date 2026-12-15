@@ -10,6 +10,13 @@ from pathlib import Path, PurePosixPath
 from urllib.parse import unquote
 from zipfile import ZipFile
 
+if __package__:
+    from . import alas_inventory
+else:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import alas_inventory
+
 
 BUNDLED = {
     'pip-23.0.1-py3-none-any.whl': '236bcb61156d76c4b8a05821b988c7b8c35bf0da28a4b614e8d6ab5212c25c6f',
@@ -130,6 +137,10 @@ BUILD_PATH = re.compile(
     rb'build-[a-z0-9_-]+|aes-alas-v001-release|autoepicseven-global-cn-update)(?:/|$)'
     rb'|/(?:artifacts/build-[a-z0-9_-]+|\.cache-alas|wheel-stage)/'
 )
+# The producer can be on a different volume. Do not infer its root from
+# untrusted ZIP metadata, the upload checkout, or the reviewer's home.
+JOB_ROOT = re.compile(rb'[a-z]:/+build/+aes-alas(?:/+|$)')
+DRIVE = re.compile(rb'[a-z]:/(?!/)[^/\x00\r\n:*?"<>|]{1,255}/')
 REFERENCE = '90417a546227011b7b4f92fa672281f1f5b2bc2a9912256c0e90b66684fec639'
 
 
@@ -264,7 +275,9 @@ def validate(path, roots=(), commit=None):
     def inspect(data, pinned=False):
         buf = normalized(data.replace(b'\0', b''))
         flat = buf.replace(b'//', b'/')
-        if any(marker in flat for marker in markers) or BUILD_PATH.search(flat):
+        if (any(marker in flat for marker in markers) or BUILD_PATH.search(flat)
+                or JOB_ROOT.search(buf) or not pinned and b':/' in buf and DRIVE.search(
+                    re.sub(rb'(?:https?|ftp|wss?)://', b'://', buf).replace(b'//', b'/'))):
             raise ValueError('Embedded workstation path')
         # NUL removal covers UTF-16 LE/BE, including unaligned binary strings.
         patterns = (b'users/', b'/home/', b'build', b'documents and settings')
@@ -274,6 +287,7 @@ def validate(path, roots=(), commit=None):
     names = set()
     bound_digests = {row['sha256'] for row in reviewed.values()}
     exact = set()
+    installed = {}
     with ZipFile(path) as archive, Path(path).open('rb') as raw:
         # Our writer does not emit comments, extra fields, data descriptors,
         # directory records, prepended or trailing data. Reject them on intake.
@@ -308,22 +322,35 @@ def validate(path, roots=(), commit=None):
             offset = raw.tell() + entry.compress_size
             digest = hashlib.sha256()
             suspect = False
+            zip_header = wheel_record = False
+            path_error = None
             tail = b''
             with archive.open(entry) as source:
                 while chunk := source.read(CHUNK):
                     digest.update(chunk)
                     data = tail + chunk
-                    inspect(data, row is not None)
+                    zip_header |= b'PK\x03\x04' in data
+                    wheel_record |= b'.dist-info/WHEEL' in data or b'.dist-info/RECORD' in data
+                    try:
+                        inspect(data, row is not None)
+                    except ValueError as exc:
+                        path_error = str(exc)
                     if row:
                         content.extend(chunk)
                     suspect |= bool(SECRET.search(data))
                     tail = data[-8192:]
+            if digest.hexdigest() in BUNDLED.values():
+                raise ValueError('Embedded bootstrap archive')
+            if zip_header and wheel_record and not row:
+                raise ValueError('Disguised embedded distribution')
+            if path_error:
+                raise ValueError(path_error)
+            if name.startswith(SITE):
+                installed[name[len(SITE):]] = [entry.file_size, digest.hexdigest()]
             if row:
                 compare_member(bytes(content), row)
             elif digest.hexdigest() in bound_digests:
                 raise ValueError('Moved upstream member')
-            if digest.hexdigest() in BUNDLED.values():
-                raise ValueError('Embedded bootstrap archive')
             if suspect and VENDOR.get(name) != digest.hexdigest():
                 raise ValueError('Unreviewed credential pattern')
         if offset != archive.start_dir:
@@ -345,6 +372,7 @@ def validate(path, roots=(), commit=None):
             if seed['commit'] != commit or seed['branch'] != 'release/alas':
                 raise ValueError('Portable update seed does not match release')
             check_runtime(exact, reviewed)
+            alas_inventory.verify(installed, lambda key: archive.read(SITE + key), excluded, archived=True)
     print(f'Validated {len(names)} ALAS entries and their contents')
 
 

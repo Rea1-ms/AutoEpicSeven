@@ -131,6 +131,12 @@ def main(folder, wheels, originals, portable):
     altered = guard.reviewed_paths()
     altered['origins'][row['archive']] = 'unknown'
     with patch.object(Path, 'read_bytes', return_value=json.dumps(altered).encode()):
+        reject('altered origin', guard.reviewed_paths)
+    # Reach the membership check after a valid table digest, too.
+    del altered['origins'][row['archive']]
+    encoded = json.dumps(altered, sort_keys=True, separators=(',', ':')).encode()
+    with patch.object(Path, 'read_bytes', return_value=encoded), \
+            patch.object(guard, 'REFERENCE', hashlib.sha256(encoded).hexdigest()):
         reject('unbound origin', guard.reviewed_paths)
     for i, text in enumerate(('Q:/AES99X9/src/file', r'Q:\build\wheel-stage\file',
                               'Q%3A%2FAES99X9%2Fsrc%2Ffile', 'Q:/src/artifacts/build-sample/name',

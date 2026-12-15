@@ -37,15 +37,22 @@
 
 本地在干净的原版提交上用 PowerShell 7（命令行）复现。每次换一个新目录，执行前先确认构建机空闲。
 
+原版的构建机和本地都要先独立备齐只读输入，目录与构建根分开。使用 deploy/alas_inputs.json（原件及分发对照表）和 deploy/alas_paths.json（固定上游路径对照表），不能从成品生成对照。缺件或摘要不同即停止。旧安装启动模板仍被拒绝，当前不能据此发布。
+
+- flat（平铺目录）只放 79 份运行轮包、两份锁内源码和唯一构建工具 setuptools 79.0.1（构建工具轮包）。originals（原始分发目录）只放 20251209 批次 3.10.19 精简解释器及 0.13.12 的视窗 64 位依赖工具轮包。portable（便携工具目录）只放 2.56.1.2 的原始自解压版本工具。14 份路径校验原件中 11 份已在平铺目录，其余就是上述三件。
+- bin/pnpm.exe（前端依赖工具 10.32.1）及 pnpm/nodejs/24.23.0/node.exe（脚本运行时）单独核摘要。另备 pnpm（锁定依赖存储，运行时单列）、electron（桌面运行时 22.3.4）、builder（打包辅助工具 2.6.0）。各组以相对目录名和文件摘要组成按键排序的紧凑对象，使用统一编码和转义后核整组摘要。只用已审清单对应的原始输入，不能混入使用后的可写缓存。准备解释器另置于可信的独立目录，使用同批完整标准库。
+- 正式入口复制到新目录，核空解析缓存、显式来源和工具约束。源码沿用默认隔离，运行安装继续强制散列及复制。离线选项不证明全机断网或后端已强制校验。正式运行仍需独立核对工具和实际来源、动态要求、生成轮包和安装结果。
+
 ```powershell
 $commit = git rev-parse HEAD
 $ref = 'refs/tags/AES-alas-v0.0.1'
-$job = Join-Path $PWD "build/alas-$([guid]::NewGuid())"
+$job = "C:/Build/AES-alas/$([guid]::NewGuid())"
+$inputs = 'C:/Inputs/AES-alas/v0.0.1'
 python deploy/export_alas.py $ref $commit --local-preview --output $job
 if ($LASTEXITCODE) { throw '导出失败' }
 tar.exe --options hdrcharset=UTF-8 -xzf "$job/source.tar.gz" -C $job
 if ($LASTEXITCODE) { throw '解压失败' }
-pwsh.exe -NoProfile -File "$job/deploy/build_alas.ps1" -Ref $ref -Commit $commit
+pwsh.exe -NoProfile -NonInteractive -File "$job/deploy/build_alas.ps1" -Ref $ref -Commit $commit -OfflineKit "$inputs/kit" -BootstrapPython "$inputs/bootstrap/python.exe"
 ```
 
 `artifacts`（产物目录）中的压缩包是发行附件，同目录的构建清单仅供校验。构建目录含缓存和自检副本，核验结束后可手动清理。

@@ -9,7 +9,7 @@ $sha=git rev-parse HEAD
 Write-Output "HEAD $sha"
 $zip="$label-Windows-x64.zip"
 $note="$root/deploy/release-notes/$label.md"
-Copy-Item -LiteralPath deploy/build_alas.ps1,deploy/upload_alas.ps1,deploy/alas_paths.json -Destination "$root/deploy"
+Copy-Item -LiteralPath deploy/build_alas.ps1,deploy/upload_alas.ps1,deploy/alas_paths.json,deploy/alas_inventory.py -Destination "$root/deploy"
 Copy-Item -LiteralPath deploy/alas_archive.py -Destination "$root/deploy/real_guard.py"
 # The draft API mock has no runtime. Stub only the final presence check in the
 # isolated mock, after running the real byte, metadata and seed checks.
@@ -18,9 +18,11 @@ import pathlib, sys
 from unittest.mock import patch
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import real_guard
-with patch.object(real_guard, 'check_runtime', return_value=None) as check:
+with patch.object(real_guard, 'check_runtime', return_value=None) as check, \
+        patch.object(real_guard.alas_inventory, 'verify', return_value=None) as inventory:
     real_guard.validate(sys.argv[1], commit=sys.argv[2])
     check.assert_called_once()
+    inventory.assert_called_once()
 '@
 $mockGuard | Out-File "$root/deploy/alas_archive.py" -NoClobber -Encoding utf8
 Copy-Item -LiteralPath "deploy/release-notes/$label.md" -Destination $note
@@ -34,6 +36,7 @@ function Set-Fixture([string]$sample) {
         Move-Item -LiteralPath "$root/artifacts/$zip" -Destination "$root/previous-$mode.zip"
     }
     & $python -B tests/release/archive_cases.py "$root/artifacts/$zip" $sha $sample
+    Write-Host "Synthetic fixture exit=$LASTEXITCODE"
     if ($LASTEXITCODE) { throw 'sample creation failed' }
     $script:hash=(Get-FileHash "$root/artifacts/$zip").Hash.ToLowerInvariant()
     $script:size=(Get-Item "$root/artifacts/$zip").Length
@@ -125,5 +128,6 @@ foreach($mode in 'create','published','existing','missing','blank','manual','for
     }
     if($actual -cne [string]$expect){throw "$mode expected $expect got $actual"}
     if($mode -in 'unsafeArchive','noApproval','otherBuild','otherNotes','otherBranch','changedBytes','unapprovedSwitch','tamperedManifest' -and $global:lists){throw 'local validation was bypassed'}
-    Write-Output "$mode PASS [$actual] reads=$global:reads"
+    Write-Output "$mode PASS [$actual] reads=$global:reads mock=$($global:mockCalls -join ',')"
 }
+exit 0

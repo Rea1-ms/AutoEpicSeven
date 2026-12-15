@@ -28,6 +28,21 @@ def lock_stamp(root):
     return stamp
 
 
+def bundled_inputs(source, expected):
+    identity(source, directory=True)
+    if {p.name for p in source.iterdir()} != set(expected) | {'__init__.py'}:
+        raise ValueError('Unexpected interpreter bootstrap input')
+    if identity(source / '__init__.py')[-1]:
+        raise ValueError('Modified bootstrap initializer')
+    for filename, digest in expected.items():
+        item = source / filename
+        identity(item)
+        data = item.read_bytes()
+        if hashlib.sha256(data).hexdigest() != digest:
+            raise ValueError('Changed interpreter bootstrap input')
+        yield data
+
+
 def install_into(work, install):
     # Only this invocation may create the directory and its installer lock.
     root = work / 'wheel-stage'
@@ -52,7 +67,7 @@ def check_record(path, digest, size):
             raise ValueError('Installed file differs from RECORD')
 
 
-def inventory(root, stamp):
+def inventory(root, stamp, *, bootstrap=None):
     if (root.name != 'wheel-stage' or identity(root, directory=True)[:2] != stamp[0] or
             lock_stamp(root) != stamp[1]):
         raise ValueError('Unexpected installer residue')
@@ -94,4 +109,13 @@ def inventory(root, stamp):
             raise ValueError('Missing RECORD self entry')
     if not records or claimed != files.keys() or lock_stamp(root) != stamp[1]:
         raise ValueError('Incomplete installation records')
+    if bootstrap is not None:
+        if __package__:
+            from . import alas_inventory, alas_archive
+        else:
+            import alas_inventory, alas_archive
+        actual = {name: (path.stat().st_size, hashlib.sha256(path.read_bytes()).hexdigest())
+                  for name, path in files.items()}
+        alas_inventory.verify(actual, lambda key: files[key].read_bytes(), alas_archive.excluded,
+                              archived=False, bootstrap=bootstrap)
     return files
