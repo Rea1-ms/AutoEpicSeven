@@ -15,7 +15,7 @@ param(
 
     [string]$ReleaseName,
 
-    [ValidatePattern('^[0-9a-fA-F]{40}$')]
+    [ValidatePattern('\A[0-9a-fA-F]{40}\z')]
     [string]$SourceCommit
 )
 
@@ -154,7 +154,7 @@ if ($LASTEXITCODE -ne 0) {
 }
 $pythonVersion = "$($pythonInfo.major).$($pythonInfo.minor).$($pythonInfo.patch)"
 
-if (-not $SourceCommit) {
+if ($AlasioTag -or -not $SourceCommit) {
     & git -C $projectRoot diff --quiet
     if ($LASTEXITCODE -ne 0) {
         throw "Tracked working tree changes must be committed before assembling a release."
@@ -163,13 +163,10 @@ if (-not $SourceCommit) {
     if ($LASTEXITCODE -ne 0) {
         throw "Staged changes must be committed before assembling a release."
     }
-    $SourceCommit = 'HEAD'
 }
 
-$projectCommit = (& git -C $projectRoot rev-parse --verify "$SourceCommit^{commit}" | Out-String).Trim()
-if ($LASTEXITCODE -ne 0 -or -not $projectCommit) {
-    throw "Unable to read the AutoEpicSeven commit."
-}
+. "$PSScriptRoot/resolve-game-commit.ps1"
+$projectCommit = Resolve-AesGameCommit -Repository $projectRoot -Expected $SourceCommit
 $shortCommit = $projectCommit.Substring(0, 8)
 if (-not $ReleaseName) {
     $ReleaseName = "AutoEpicSeven-$shortCommit"

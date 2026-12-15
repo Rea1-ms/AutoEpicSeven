@@ -9,7 +9,7 @@ param(
     [switch]$WithInstaller,
     [switch]$UseCommittedSource,
     [string]$PortablePythonPath = $env:AES_PORTABLE_PYTHON,
-    [ValidatePattern('^[0-9a-fA-F]{40}$')]
+    [ValidatePattern('\A[0-9a-fA-F]{40}\z')]
     [string]$ExpectedCommit
 )
 
@@ -48,10 +48,8 @@ $game = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../..')).Path
 if (-not $CacheRoot -and -not $BuildRoot) { $CacheRoot = Join-Path $game 'build/cache' }
 if ($NoCache) { $CacheRoot = $null }
 if ($CacheRoot) { $CacheRoot = [IO.Path]::GetFullPath($CacheRoot) }
-$gameCommit = (git -C $game rev-parse HEAD).Trim()
-if ($ExpectedCommit -and $ExpectedCommit -ne $gameCommit) {
-    throw "Checked out game commit $gameCommit, expected $ExpectedCommit."
-}
+. "$PSScriptRoot/resolve-game-commit.ps1"
+$gameCommit = Resolve-AesGameCommit -Repository $game -Expected $ExpectedCommit
 if ($UseCommittedSource -and $ExpectedCommit) {
     throw 'UseCommittedSource is for local builds. CI requires a clean checkout.'
 }
@@ -168,7 +166,7 @@ foreach ($part in @('frontend', 'webapp')) {
 $name = if ($AlasioTag) { "$AlasioTag-x64" } else { 'AutoEpicSeven-' + $gameCommit.Substring(0, 8) }
 $sourceOptions = @{}
 if ($AlasioTag) { $sourceOptions.AlasioTag = $AlasioTag }
-if ($UseCommittedSource) { $sourceOptions.SourceCommit = $gameCommit }
+if ($UseCommittedSource -or $ExpectedCommit) { $sourceOptions.SourceCommit = $gameCommit }
 & "$PSScriptRoot/build_release.ps1" -WebAppPath (Join-Path $buildSource 'webapp/release/win-unpacked') `
     -FrontendPath (Join-Path $buildSource 'frontend/build') -PortablePythonPath $PortablePythonPath `
     -OutputRoot $assembly -ReleaseName $name @sourceOptions
