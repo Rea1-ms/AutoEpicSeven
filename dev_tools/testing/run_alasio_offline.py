@@ -37,9 +37,9 @@ def run_bounded(command, destination, timeout=TIMEOUT):
                     f'Offline suite exceeded {timeout} seconds\n', encoding='utf-8', newline='\n',
                 )
                 print(f'离线测试超时：{timeout} 秒；报告：{destination}', file=sys.stderr)
-                return 124
+                return 1
             finally:
-                if not kernel.TerminateJobObject(job, 124):
+                if not kernel.TerminateJobObject(job, 1):
                     raise ctypes.WinError(ctypes.get_last_error())
     finally:
         kernel.CloseHandle(job)
@@ -69,6 +69,7 @@ def main():
     if sys.argv[1:2] == ['--worker']:
         if sys.stdin.buffer.readline() != b'GO\n':
             return 2
+        os.environ['AES_ALASIO_OFFLINE_WORKER'] = '1'
         limit_inference()
         sys.path.insert(0, str(ROOT))
         from dev_tools.testing.run_offline_tests import main as run_suite
@@ -85,5 +86,8 @@ def main():
     return run_bounded(command, destination)
 
 
-if __name__ == '__main__':
+if __name__ == '__mp_main__' and os.environ.get('AES_ALASIO_OFFLINE_WORKER') == '1':
+    # Spawned workers inherit the resource policy, never the suite invocation.
+    limit_inference()
+elif __name__ == '__main__':
     raise SystemExit(main())
