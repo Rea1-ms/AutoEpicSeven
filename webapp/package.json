@@ -10,7 +10,7 @@
     "build:main": "cd ./packages/main && vite build",
     "build:preload": "cd ./packages/preload && vite build",
     "build:renderer": "cd ./packages/renderer && vite build",
-    "compile": "cross-env MODE=production pnpm run build && electron-builder build --config .electron-builder.config.js --dir",
+    "compile": "cross-env MODE=production pnpm run build && electron-builder build --config .electron-builder.config.js --dir --publish never",
     "test": "pnpm run test:main && pnpm run test:preload && pnpm run test:renderer && pnpm run test:e2e",
     "test:runtime": "node --experimental-strip-types --test tests/runtimeBridge.test.mjs tests/runtimeNotificationIdentity.test.mjs",
     "test:e2e": "pnpm run build && vitest run",

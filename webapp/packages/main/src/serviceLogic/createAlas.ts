@@ -5,7 +5,7 @@ import type {CallbackFun} from '/@/coreService';
 export const createAlas: CallbackFun = async ctx => {
   let alas: PyShell;
   try {
-    alas = new PyShell(webuiPath, webuiArgs);
+    alas = new PyShell(webuiPath, webuiArgs, process.platform === 'win32');
   } catch (error) {
     ctx.onError(error);
     ctx.backendStopped('无法启动本机服务，请检查运行环境。');
@@ -20,7 +20,7 @@ export const createAlas: CallbackFun = async ctx => {
   }
   alas.on('error', error => fail(String(error)));
   alas.on('pythonError', error => fail(String(error)));
-  alas.end(() => fail('本机服务已退出，请检查日志后重新启动。'));
+  alas.finished(() => fail('本机服务已退出，请检查日志后重新启动。'));
   alas.on('message', message => {
     if (state === 'waiting') ctx.sendLaunchLog(message);
   });

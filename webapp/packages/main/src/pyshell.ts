@@ -5,16 +5,35 @@ const {PythonShell} = require('python-shell');
 const treeKill = require('tree-kill');
 
 export class PyShell extends PythonShell {
-  constructor(script: string, args: Array<string> = []) {
+  private readonly supervised: boolean;
+  private readonly closed: Promise<void>;
+
+  constructor(script: string, args: Array<string> = [], supervised = false) {
     const options = {
       mode: 'text',
-      args: args,
+      args: supervised ? [script, ...args] : args,
+      pythonOptions: supervised ? ['-I', '-B', '-X', 'utf8'] : [],
       pythonPath: pythonPath,
       cwd: alasPath,
       scriptPath: alasPath,
     };
     logger.info(`${pythonPath} ${script} ${args}`);
-    super(script, options);
+    super(supervised ? 'deploy/Windows/desktop_service.py' : script, options);
+    this.supervised = supervised;
+    this.closed = new Promise<void>(resolve => this.childProcess.once('close', () => resolve()));
+    this.childProcess.stdin?.on('error', (error: Error) => logger.error(error.message));
+  }
+
+  // PythonShell.end() closes stdin immediately. Keep the supervisor's
+  // lifetime pipe open until the desktop has actually requested shutdown.
+  finished(callback: (error: Error | null, code: number | null, signal: string | null) => void) {
+    this.once('close', () => callback(null, this.exitCode, this.exitSignal));
+  }
+
+  async stop() {
+    if (this.supervised) this.childProcess.stdin?.end();
+    else this.kill(() => {});
+    await this.closed;
   }
 
   on(event: string, listener: (...args: any[]) => void): this {

@@ -1023,6 +1023,10 @@ class AlasGUI(Frame):
                     "--loading-border--"
                 )
                 put_text(t("Gui.Update.UpdateChecking"), scope="updater_state")
+            elif state == "replace package":
+                put_text("运行依赖已变更，当前任务不受影响。请将新版完整包解压到新目录并备份原配置。",
+                         scope="updater_state")
+                put_button(t("Gui.Button.RetryUpdate"), onclick=updater.check_update, scope="updater_btn")
             elif state == "failed":
                 put_loading("grow", "danger", "updater_loading").style(
                     "--loading-grow--"

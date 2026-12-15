@@ -45,15 +45,10 @@ jobs:
           ssh -T windows-build tar.exe --options hdrcharset=UTF-8 -xzf "$BUILD_DIR/source.tar.gz" -C "$BUILD_DIR"
           ssh -T windows-build pwsh.exe -NoProfile -NonInteractive -File "$BUILD_DIR/deploy/build_alas.ps1" -Ref "$BUILD_REF" -Commit "$COMMIT"
 
-      - name: 仅同名标签可上传原版草稿
-        if: startsWith(forgejo.ref, 'refs/tags/AES-alas-v')
+      - name: 保留原件供独立验收
         shell: sh
         env:
           BUILD_DIR: ${{ steps.plan.outputs.directory }}
-          COMMIT: ${{ steps.plan.outputs.commit }}
-          BUILD_REF: ${{ forgejo.ref }}
-          GH_TOKEN: ${{ secrets.AUTOEPICSEVEN_GITHUB_RELEASE_TOKEN }}
         run: |
           set -eu
-          tag=${BUILD_REF#refs/tags/}
-          printf '%s\n' "${GH_TOKEN:-}" | ssh -T windows-build pwsh.exe -NoProfile -NonInteractive -File "$BUILD_DIR/deploy/upload_alas.ps1" -Tag "$tag" -Commit "$COMMIT"
+          printf '本次仅构建。验收目录 %s/artifacts\n' "$BUILD_DIR"

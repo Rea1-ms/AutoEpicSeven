@@ -13,6 +13,10 @@ class FetchUnavailable(ExecutionError):
     """The remote was unreachable before any local code or runtime changes."""
 
 
+class RuntimeChanged(ExecutionError):
+    """An in-place update cannot supply the new dependencies."""
+
+
 class PortableUpdate:
     def __init__(self, config):
         self.config = config
@@ -117,12 +121,12 @@ class PortableUpdate:
         # A failed wheel installation or checkout must never leave the old
         # scripts using a partially replaced runtime, even across a restart.
         if self.run('rev-parse', 'HEAD:uv.lock') != self.run('rev-parse', f'{target}:uv.lock'):
-            raise ExecutionError('Runtime changed. Extract a new complete package into a separate directory.')
+            raise RuntimeChanged('Runtime changed. 请将新版完整包解压到新目录，保留原配置备份。')
 
     def mark_update(self, state):
         (self.repo / 'aes-portable').write_text(state, encoding='ascii')
 
-    def update(self, manual=False):
+    def prepare(self, manual=False):
         self.initialize()
         if not manual and not self.config.AutoUpdate:
             return
@@ -137,9 +141,14 @@ class PortableUpdate:
         if current == target:
             logger.info(f'Up to date: {current[:12]}')
             return
+        self.check_target(current, target)
+        return current, target
+
+    def check_target(self, current, target):
         # Never downgrade a test build, overwrite edited files, or treat a newly
         # downloaded tracking ref as proof that the installed version changed.
         self.run('merge-base', '--is-ancestor', current, target)
+        self.require_matching_runtime(target)
         self.run('diff', '--quiet', 'HEAD', '--')
         # A sparse merge can replace an untracked file when a path first
         # enters the index. Check additions explicitly, including rename targets.
@@ -148,7 +157,19 @@ class PortableUpdate:
         for name in added.decode('utf-8').split('\0'):
             if name and os.path.lexists(self.root / name):
                 raise ExecutionError(f'Local file blocks update: {name}')
-        self.require_matching_runtime(target)
+
+    def update(self, manual=False, prepared=None):
+        plan = prepared or self.prepare(manual)
+        if not plan:
+            return
+        current, target = plan
+        if prepared:
+            # A task may take minutes to stop. Never fetch a different target
+            # after admission and never overwrite edits made during the wait.
+            self.initialize()
+            if self.head() != current:
+                raise ExecutionError('Installed version changed during update')
+            self.check_target(current, target)
         self.mark_update('merging')
         # Diffstat can fetch excluded replay blobs even after HEAD has moved.
         self.run('merge', '--ff-only', '--no-stat', '--no-overwrite-ignore', '--no-edit', target)

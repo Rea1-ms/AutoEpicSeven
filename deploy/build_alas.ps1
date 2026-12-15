@@ -68,5 +68,6 @@ Move-Item -LiteralPath "$root/artifacts/AutoEpicSeven-Windows-x64.zip" -Destinat
     asset = $asset
     bytes = (Get-Item $path).Length
     sha256 = (Get-FileHash $path).Hash.ToLowerInvariant()
-    notes = (Get-FileHash $notes).Hash.ToLowerInvariant()
+    notes = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData(
+        [Text.Encoding]::UTF8.GetBytes($body.Replace("`r`n","`n").TrimEnd("`n")))).ToLowerInvariant()
 } | ConvertTo-Json | Tee-Object -FilePath "$root/artifacts/alas-manifest.json"

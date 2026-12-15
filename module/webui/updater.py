@@ -8,6 +8,7 @@ from typing import Generator, List, Tuple
 import requests
 from deploy.Windows.config import ExecutionError
 from deploy.Windows.git import GitManager
+from deploy.Windows.portable import RuntimeChanged
 from deploy.Windows.pip import PipManager
 from deploy.Windows.utils import DEPLOY_CONFIG
 from module.base.retry import retry
@@ -79,6 +80,9 @@ class Updater(DeployConfig, GitManager, PipManager):
         if self.is_portable:
             try:
                 return self.portable_update(check_only=True)
+            except RuntimeChanged as exc:
+                logger.warning(str(exc))
+                return "replace package"
             except ExecutionError as exc:
                 logger.warning(str(exc))
                 return "failed"
@@ -195,7 +199,7 @@ class Updater(DeployConfig, GitManager, PipManager):
         return 1
 
     def check_update(self):
-        if self.state in (0, "failed", "finish"):
+        if self.state in (0, "failed", "finish", "replace package"):
             self.state = self._check_update()
 
     @retry(ExecutionError, tries=3, delay=5, logger=None)
@@ -206,11 +210,11 @@ class Updater(DeployConfig, GitManager, PipManager):
     def pip_install(self):
         return super().pip_install()
 
-    def update(self):
+    def update(self, prepared=None):
         logger.hr("Run update")
         try:
             if self.is_portable:
-                return self.portable_update(manual=True)
+                return self.portable_update(manual=True, prepared=prepared)
             self.git_install()
             self.pip_install()
         except ExecutionError:
@@ -221,9 +225,25 @@ class Updater(DeployConfig, GitManager, PipManager):
         if self.state not in ("failed", 0, 1):
             return
         self._start_update()
-        return self.state != "failed"
+        return self.state not in ("failed", "replace package")
 
     def _start_update(self):
+        plan = None
+        if self.is_portable:
+            self.state = "checking"
+            try:
+                plan = self.portable_update(prepare=True)
+            except RuntimeChanged as exc:
+                logger.warning(str(exc))
+                self.state = "replace package"
+                return
+            except ExecutionError as exc:
+                logger.warning(str(exc))
+                self.state = "failed"
+                return
+            if not plan:
+                self.state = 0
+                return
         self.state = "start"
         instances = ProcessManager.running_instances()
         names = []
@@ -231,9 +251,9 @@ class Updater(DeployConfig, GitManager, PipManager):
             names.append(alas.config_name + "\n")
 
         logger.info("Waiting all running alas finish.")
-        self._wait_update(instances, names)
+        self._wait_update(instances, names, plan)
 
-    def _wait_update(self, instances: List[ProcessManager], names):
+    def _wait_update(self, instances: List[ProcessManager], names, plan=None):
         if self.state == "cancel":
             self.state = 1
         self.state = "wait"
@@ -257,13 +277,13 @@ class Updater(DeployConfig, GitManager, PipManager):
                 for alas in _instances:
                     alas.stop()
                 break
-        self._run_update(instances, names)
+        self._run_update(instances, names, plan)
 
-    def _run_update(self, instances, names):
+    def _run_update(self, instances, names, plan=None):
         self.state = "run update"
         logger.info("All alas stopped, start updating")
 
-        if self.update():
+        if self.update(plan):
             if State.restart_event is not None:
                 self.state = "reload"
                 with open("./config/reloadalas", mode="w") as f:
@@ -312,7 +332,7 @@ class Updater(DeployConfig, GitManager, PipManager):
             if State.restart_event is None:
                 yield
                 continue
-            if not self.run_update():
+            if not self.run_update() and self.state != "replace package":
                 self.state = "failed"
             th._task.delay = get_next_time(self.schedule_time)
             yield

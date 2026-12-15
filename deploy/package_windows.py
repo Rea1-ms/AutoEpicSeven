@@ -83,10 +83,27 @@ def install_python(runtime, work):
     subprocess.run(["uv", "export", "--locked", "--no-dev", "--no-emit-project", "--no-header",
                     "--no-annotate", "--output-file", str(requirements)], cwd=ROOT,
                    check=True, stdout=subprocess.DEVNULL)
+    # Stage wheels outside the final tree. Generated launchers and bytecode
+    # contain absolute paths even when their member names look portable.
+    wheels = work / "wheel-stage"
     subprocess.run(["uv", "pip", "install", "--python", str(runtime / "python.exe"),
-                    "--target", str(runtime / "Lib/site-packages"), "--link-mode", "copy",
+                    "--target", str(wheels), "--link-mode", "copy",
                     "--require-hashes", "--requirements", str(requirements)], cwd=ROOT, check=True)
-    subprocess.run([str(runtime / "python.exe"), "-I", "-B", "-m", "ensurepip"], cwd=runtime, check=True)
+    # Bootstrap pip from the interpreter's bundled wheel without generating
+    # site-specific console scripts. The supported entry is python -m pip.
+    for name in ("pip", "setuptools"):
+        if not (wheels / name).exists():
+            wheel, = (runtime / "Lib/ensurepip/_bundled").glob(f"{name}-*.whl")
+            with ZipFile(wheel) as archive:
+                archive.extractall(wheels)
+    from alas_archive import excluded
+    for file in wheels.rglob("*"):
+        if file.is_file():
+            relative = Path("Lib/site-packages") / file.relative_to(wheels)
+            if not excluded("toolkit/" + relative.as_posix()):
+                destination = runtime / relative
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(file, destination)
     shutil.copyfile(Path(shutil.which("uv")).resolve(), runtime / "uv.exe")
 
 
@@ -174,6 +191,8 @@ with patch.object(PortableUpdate, "target", PortableUpdate.head), TestClient(app
     subprocess.run([str(bundle / "toolkit/python.exe"), "-E", "-s", "-B", "-c", probe, kind],
                    cwd=bundle, check=True, timeout=300)
     subprocess.run([str(bundle / "toolkit/uv.exe"), "--version"], cwd=bundle, check=True, timeout=20)
+    subprocess.run([str(bundle / "toolkit/python.exe"), "-I", "-B", "-m", "pip", "--version"],
+                   cwd=bundle, check=True, timeout=30)
     adb = bundle / "toolkit/Lib/site-packages/adbutils/binaries/adb.exe"
     subprocess.run([str(adb), "version"], cwd=bundle, check=True, timeout=20)
 
@@ -201,6 +220,9 @@ for (const name of ['python-shell', 'tree-kill', 'fs-extra', 'mustache', 'yaml',
 
 
 def package(output, shell=DEFAULT_DESKTOP, branch=None):
+    # The official entry runs with -I, so the script directory is not on sys.path.
+    sys.path.insert(0, str(ROOT / "deploy"))
+    from alas_archive import excluded, validate
     if sys.platform != "win32" or sys.version_info[:3] != (3, 10, 19) or struct.calcsize("P") != 8:
         raise RuntimeError("Use deploy/package_windows.ps1 with the pinned Windows x64 interpreter")
     # electron-builder names its binary after the product, and also ships helper executables.
@@ -235,8 +257,11 @@ def package(output, shell=DEFAULT_DESKTOP, branch=None):
     candidate = work / archive.name
     with ZipFile(candidate, "x", compression=ZIP_DEFLATED, compresslevel=3) as zip_file:
         for path in sorted(bundle.rglob("*")):
-            if path.is_file():
+            if path.is_file() and not excluded(path.relative_to(bundle).as_posix()):
                 zip_file.write(path, path.relative_to(work))
+    if branch == "release/alas":
+        commit = json.loads((runtime / "portable.json").read_bytes())["commit"]
+        validate(candidate, (ROOT, work, sys.base_prefix), commit)
     verify_desktop(bundle / "desktop" / executables[0].name)
     verify_backend(bundle)
     candidate.rename(archive)

@@ -1,6 +1,6 @@
 import type {CoreService} from '/@/coreService';
 import type {BrowserWindow} from 'electron';
-import {app, ipcMain, nativeTheme} from 'electron';
+import {ipcMain, nativeTheme} from 'electron';
 import {
   E7_CLEAR_CREDENTIALS,
   E7_CLOSE_LOGIN,
@@ -32,10 +32,10 @@ export const addIpcMainListener = (mainWindow: BrowserWindow, coreService: CoreS
   ipcMain.on('window-maximize', function () {
     mainWindow?.isMaximized() ? mainWindow?.restore() : mainWindow?.maximize();
   });
-  ipcMain.on('window-close', function () {
-    coreService?.kill();
-    mainWindow?.close();
-    app.exit(0);
+  ipcMain.on('window-close', event => {
+    if (event.sender === mainWindow.webContents && event.senderFrame === mainWindow.webContents.mainFrame) {
+      mainWindow.close();
+    }
   });
 
   ipcMain.on(WINDOW_READY, (event, ready) => {
