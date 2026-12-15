@@ -63,9 +63,8 @@ def inventory():
     return ''.join(sorted(entries)).encode()
 
 
-def file_state(path):
+def security_descriptor(path):
     ordinary(path)
-    info = path.stat()
     security = b''
     if os.name == 'nt':
         # Compare owner, group and DACL. Never relax a custom policy to
@@ -82,7 +81,20 @@ def file_state(path):
         if not read(str(path), 7, buffer, len(buffer), ctypes.byref(size)):
             raise ctypes.WinError(ctypes.get_last_error())
         security = buffer.raw
-    return digest(path), getattr(info, 'st_file_attributes', info.st_mode), security
+    else:
+        raise OSError('Migration requires Windows file security checks')
+    return security
+
+
+def file_state(path):
+    security = security_descriptor(path)
+    info = path.stat()
+    return digest(path), info.st_file_attributes, security
+
+
+def require_protection(original, target):
+    if security_descriptor(original) != security_descriptor(target):
+        raise PermissionError('Different permissions. Keep the original installation and choose a matching location.')
 
 
 def user_files(folder):
@@ -104,19 +116,40 @@ def migrate(source):
     folder = ROOT / 'config'
     stage = ROOT / f'pending-{uuid.uuid4().hex}'
     previous = ROOT / f'templates-{uuid.uuid4().hex}'
-    stage.mkdir()
-    for name in TEMPLATES:
-        shutil.copy2(folder / name, stage / name)
     original = source / 'config'
     seen = user_files(original)
     if not seen:
         raise ValueError('No user data to migrate')
+    require_protection(original, folder)
+    stage.mkdir()
+    require_protection(original, stage)
+    # Check every directory and empty file before the first user byte.
+    # A custom DACL on even the last sidecar must abort the whole copy.
+    # A same-parent rename preserves the preflighted directory and ACLs.
+    for directory in sorted(original.rglob('*')):
+        ordinary(directory)
+        if directory.is_dir():
+            destination = stage / directory.relative_to(original)
+            destination.mkdir()
+            require_protection(directory, destination)
     for relative in seen:
-        file = original / relative
-        ordinary(file)
         target = stage / relative
-        target.parent.mkdir(exist_ok=True, parents=True)
-        shutil.copy2(file, target)
+        target.touch(exist_ok=False)
+        require_protection(original / relative, target)
+    for name in TEMPLATES:
+        shutil.copy2(folder / name, stage / name)
+    for relative, state in seen.items():
+        file = original / relative
+        target = stage / relative
+        require_protection(file.parent, target.parent)
+        require_protection(file, target)
+        if security_descriptor(target) != state[2] or target.stat().st_nlink != 1:
+            raise PermissionError('Destination changed during migration')
+        with file.open('rb') as incoming, target.open('r+b') as outgoing:
+            if not os.path.samestat(os.fstat(outgoing.fileno()), target.stat()) or target.stat().st_size:
+                raise PermissionError('Expected an empty staging file')
+            shutil.copyfileobj(incoming, outgoing)
+        shutil.copystat(file, target)
     if user_files(stage) != seen or user_files(original) != seen or user_files(folder):
         raise ValueError('Data or permissions changed. Close both applications and check the new directory.')
     folder.rename(previous)

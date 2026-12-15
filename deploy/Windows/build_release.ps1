@@ -205,7 +205,8 @@ if ($AlasioTag) {
         'config/deploy.template.yaml', 'config/deploy.template-cn.yaml', 'config/template.json',
         'pyproject.toml', 'uv.lock', 'deploy/Windows/template.yaml',
         ':(top,glob)deploy/Windows/*.py', ':(exclude)deploy/Windows/installer_test.py',
-        'deploy/Windows/installer/installed_gui.py', ':(exclude,glob)**/*.md'
+        'deploy/Windows/installer/installed_gui.py', ':(exclude)deploy/Windows/portable_runtime.py',
+        ':(exclude,glob)**/*.md', ':(exclude,glob)**/crops/**'
     )
 }
 # The build worker has no offline test blobs. Read attributes from its
@@ -238,6 +239,10 @@ if ($privateFile) {
 }
 
 $toolkitPath = Join-Path $releasePath "toolkit"
+if ($AlasioTag) {
+    $toolkitPath = Join-Path $OutputRoot "$ReleaseName-dependencies"
+    if (Test-Path -LiteralPath $toolkitPath) { throw 'Use a fresh dependency directory' }
+}
 Write-Host "Copying portable CPython $pythonVersion"
 Copy-Item -LiteralPath $portablePythonSource -Destination $toolkitPath -Recurse
 
@@ -264,10 +269,19 @@ if ($LASTEXITCODE -ne 0) {
     throw "uv pip sync failed. Partial outputs were kept in: $OutputRoot"
 }
 
+if ($AlasioTag) {
+    $targetRuntime = Join-Path $releasePath 'toolkit'
+    & $releasePython -I -B "$PSScriptRoot/portable_runtime.py" $toolkitPath $targetRuntime
+    if ($LASTEXITCODE) { throw 'Portable dependency selection failed' }
+    $toolkitPath = $targetRuntime
+    $releasePython = Join-Path $toolkitPath 'python.exe'
+    $releaseUv = Join-Path $toolkitPath 'uv.exe'
+}
+
 $deployData = Join-Path $toolkitPath "Lib\site-packages\alasio\deploy_data"
 $frontendDestination = Join-Path $deployData "frontend"
 Write-Host "Installing and verifying the Alasio frontend"
-& $releasePython -I (Join-Path $releasePath "deploy\Windows\build_release_assets.py") $frontendSource $alasioCommit
+& $releasePython -I -B (Join-Path $releasePath "deploy\Windows\build_release_assets.py") $frontendSource $alasioCommit
 if ($LASTEXITCODE -ne 0) {
     throw "The portable Alasio backend could not serve the supplied frontend."
 }

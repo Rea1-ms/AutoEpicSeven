@@ -16,7 +16,6 @@ jobs:
           persist-credentials: false
 
       - name: 在 Windows 构建机组装便携版
-        id: build
         shell: sh
         env:
           EVENT_SHA: ${{ forgejo.sha }}
@@ -52,23 +51,9 @@ jobs:
           ssh -T windows-build pwsh.exe -NoProfile -NonInteractive -File "$script" -Mode Build -BuildRoot "$job" -Commit "$EXPECTED_COMMIT" -Tag "$tag"
           mkdir -p alasio-artifacts
           scp "windows-build:$job/$tag/artifacts/$tag-x64.zip" "windows-build:$job/$tag/artifacts/$tag-x64.zip.sha256" alasio-artifacts/
-          digest=$(node -e 'process.stdout.write(require("node:fs").readFileSync(process.argv[1],"utf8").slice(0,64))' "alasio-artifacts/$tag-x64.zip.sha256")
-          printf 'job=%s\ncommit=%s\ndigest=%s\n' "$job" "$EXPECTED_COMMIT" "$digest" >> "$FORGEJO_OUTPUT"
-
       - name: 保存完整便携版及校验值
         uses: https://data.forgejo.org/forgejo/upload-artifact@v3
         with:
           name: AES-alasio-portable
           path: alasio-artifacts/
           if-no-files-found: error
-
-      - name: 核对公开仓库标签，以预发布形式上传
-        shell: sh
-        env:
-          JOB: ${{ steps.build.outputs.job }}
-          COMMIT: ${{ steps.build.outputs.commit }}
-          DIGEST: ${{ steps.build.outputs.digest }}
-        run: |
-          set -eu
-          tag="${FORGEJO_REF#refs/tags/}"
-          ssh -T windows-build pwsh.exe -NoProfile -NonInteractive -File "$JOB/game/deploy/Windows/ci-alasio-release.ps1" -Mode Upload -BuildRoot "$JOB" -Tag "$tag" -Commit "$COMMIT" -ExpectedSha256 "$DIGEST"
