@@ -3,6 +3,7 @@
 import json
 import re
 import shutil
+import struct
 import sys
 from pathlib import Path
 
@@ -24,11 +25,37 @@ def copy_runtime(source: Path, destination: Path):
     shutil.copytree(source, destination, ignore=exclude)
 
 
+def valid_windows_header(item: Path, size: int) -> bool:
+    """Mirror Test-AlasioWindowsHeader without loading any bundled code."""
+    limits = POLICY['windows_binary']
+    if size < limits['minimum_size']:
+        return False
+    with item.open('rb') as stream:
+        dos = stream.read(64)
+        if len(dos) != 64 or dos[:2] != b'MZ':
+            return False
+        offset = struct.unpack_from('<I', dos, 60)[0]
+        if not 64 <= offset <= min(limits['max_pe_offset'], size - 26):
+            return False
+        stream.seek(offset)
+        pe = stream.read(26)
+    if len(pe) != 26 or pe[:4] != b'PE\x00\x00':
+        return False
+    machine, sections, optional, magic = struct.unpack_from('<HH12xH2xH', pe, 4)
+    # The Android bridge may be x86 even on an x64 host. Require a matching
+    # optional header and enough space for the declared section table.
+    return (1 <= sections <= 96 and offset + 24 + optional + sections * 40 <= size
+            and ((machine == 0x8664 and magic == 0x20b and optional >= 112)
+                 or (machine == 0x14c and magic == 0x10b and optional >= 96)))
+
+
 def validate_runtime(root: Path):
-    for name in POLICY['required']:
+    for name in POLICY['required'] + POLICY['windows_binary']['required']:
         item = root / name
-        if not item.is_file() or item.stat().st_size < 16:
+        if not item.is_file() or item.stat().st_size < POLICY['minimum_size']:
             raise ValueError(f'Missing or truncated runtime file: {name}')
+        if item.suffix.lower() in {'.exe', '.dll'} and not valid_windows_header(item, item.stat().st_size):
+            raise ValueError(f'Invalid Windows binary: {name}')
     for item in root.rglob('*'):
         name = item.relative_to(root).as_posix()
         if EXCLUDED.search(name):

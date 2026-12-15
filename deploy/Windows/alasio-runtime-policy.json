@@ -1,14 +1,41 @@
 {
+  "minimum_size": 16,
+  "windows_binary": {
+    "minimum_size": 4096,
+    "max_pe_offset": 1048576,
+    "required": [
+      "python.exe",
+      "python310.dll",
+      "uv.exe",
+      "Lib/site-packages/adbutils/binaries/adb.exe",
+      "WebApp/AES.exe"
+    ]
+  },
   "exclude": [
     "^Scripts(?:/|$)",
     "(?:^|/)(?:__pycache__|test|tests|idle_test)(?:/|$)",
     "\\.(?:pyc|pyo|pdb)$",
     "^Lib/site-packages/Crypto/SelfTest(?:/|$)",
     "^Lib/site-packages/(?:trio(?:/_core)?|sniffio)/_tests(?:/|$)",
-    "^tcl/(?:tk|tix)[^/]+/demos(?:/|$)",
+    "^tcl/(?:tk|tix)[^/]+/demos/(?!(?:license|notice|copyright)(?:\\.[^/]+)?$).+$",
     "^Lib/site-packages/sympy/parsing/autolev/test-examples(?:/|$)",
     "^Lib/site-packages/sympy/(?:[^/]+/)*benchmarks(?:/|$)",
-    "^Lib/site-packages/onnxruntime/datasets/[^/]+\\.onnx$"
+    "^Lib/turtledemo(?:/|$)",
+    "^(?:DLLs|libs)/_(?:ctypes_test|test(?:buffer|capi|console|importmultiple|internalcapi|multiphase))\\.(?:pyd|lib)$",
+    "^Lib/site-packages/(?:humanfriendly|coloredlogs)/tests\\.py$",
+    "^Lib/site-packages/(?:numpy|scipy|shapely|sympy)/conftest\\.py$",
+    "^Lib/site-packages/annotated_types/test_cases\\.py$",
+    "^Lib/site-packages/multidict/_testcapi(?:\\.[^/]+)?\\.pyd$",
+    "^Lib/site-packages/numpy/(?:random/_examples(?:/|$)|_pyinstaller/(?:test_pyinstaller|pyinstaller-smoke)\\.py$|ma/bench\\.py$)",
+    "^Lib/site-packages/numpy/core/_(?:operand_flag|rational|struct_ufunc)_tests(?:\\.[^/]+)?\\.pyd$",
+    "^Lib/site-packages/scipy/.+\\.dll\\.a$",
+    "^Lib/site-packages/scipy/(?:_lib/_test_(?:ccallback|deprecation_call|deprecation_def)|special/_test_internal|ndimage/_(?:ctest|cytest)|io/_test_fortran|integrate/_test_(?:multivariate|odeint_banded))(?:\\.[^/]+)?\\.(?:pyd|pyi)$",
+    "^Lib/site-packages/alasio/(?:deploy_dev|git/mock)(?:/|$)",
+    "^Lib/site-packages/onnxruntime/datasets/[^/]+\\.onnx$",
+    "^Lib/site-packages/onnxruntime/transformers/(?:benchmark|bert_perf_test|compare_bert_results)\\.py$",
+    "^Lib/site-packages/onnxruntime/transformers/models/[^/]+/benchmark(?:_(?:all|e2e|gpt2|longformer|sam2|controlnet))?\\.py$",
+    "^Lib/site-packages/onnxruntime/transformers/models/stable_diffusion/(?:demo_txt2img(?:_xl)?|demo_utils)\\.py$",
+    "^Lib/site-packages/onnxruntime/transformers/models/longformer/generate_test_data\\.py$"
   ],
   "required": [
     "Lib/site-packages/pponnxcr/model/chinese_cht_PP-OCRv3_rec_infer.onnx",

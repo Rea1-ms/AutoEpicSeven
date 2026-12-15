@@ -1,9 +1,37 @@
 # Windows portable releases use a case-sensitive, complete file inventory.
 # Check the ZIP as data. Do not execute a verifier supplied by the archive.
+function Test-AlasioWindowsHeader($Item, $Limits) {
+    # Same bounds as portable_runtime.valid_windows_header. ZIP streams are
+    # forward-only, so bound the DOS stub before reading to the PE header.
+    if ($Item.Length -lt $Limits.minimum_size) { return $false }
+    $stream = $Item.Open()
+    try {
+        $dos = [byte[]]::new(64)
+        $stream.ReadExactly($dos, 0, 64)
+        if ($dos[0] -ne 77 -or $dos[1] -ne 90) { return $false }
+        $offset = [BitConverter]::ToUInt32($dos, 60)
+        if ($offset -lt 64 -or $offset -gt $Limits.max_pe_offset -or $offset -gt ($Item.Length - 26)) {
+            return $false
+        }
+        $buffer = [byte[]]::new($offset - 64 + 26)
+        $stream.ReadExactly($buffer, 0, $buffer.Length)
+        $i = $offset - 64
+        if ([BitConverter]::ToUInt32($buffer, $i) -ne 0x4550) { return $false }
+        $machine = [BitConverter]::ToUInt16($buffer, $i + 4)
+        $sections = [BitConverter]::ToUInt16($buffer, $i + 6)
+        $optional = [BitConverter]::ToUInt16($buffer, $i + 20)
+        $magic = [BitConverter]::ToUInt16($buffer, $i + 24)
+        return ($sections -ge 1 -and $sections -le 96 -and
+            ($offset + 24 + $optional + $sections * 40) -le $Item.Length -and
+            (($machine -eq 0x8664 -and $magic -eq 0x20b -and $optional -ge 112) -or
+             ($machine -eq 0x14c -and $magic -eq 0x10b -and $optional -ge 96)))
+    } finally { $stream.Dispose() }
+}
+
 function Assert-AlasioArchive([IO.Compression.ZipArchive]$Archive, [string]$Tag, $Manifest) {
     $policy = Get-Content -LiteralPath "$PSScriptRoot/alasio-runtime-policy.json" -Raw -Encoding utf8 | ConvertFrom-Json
     $excluded = [regex]::new(($policy.exclude -join '|'), 'IgnoreCase,CultureInvariant')
-    $required = @($policy.required | ForEach-Object { "toolkit/$_" })
+    $required = @(($policy.required + $policy.windows_binary.required) | ForEach-Object { "toolkit/$_" })
     $prefix = "$Tag-x64/"
     $indexName = 'AES-alasio.sha256'
     $index = $Archive.GetEntry($prefix + $indexName)
@@ -36,17 +64,12 @@ function Assert-AlasioArchive([IO.Compression.ZipArchive]$Archive, [string]$Tag,
     foreach ($name in @('gui.py','game_plugins.py','community/module/main.py','module/main.py',
         'module/config/_index/mod_entry.yaml','module/config_alasio/_index/mod_entry.py',
         'config/deploy.template.yaml','config/deploy.template-cn.yaml','config/template.json',
-        'deploy/Windows/alasio_portable.py','toolkit/python310.dll','toolkit/Lib/site-packages/adbutils/binaries/adb.exe',
-        ($frontend + 'index.html')) + @($fields.Keys) + $required) {
+        'deploy/Windows/alasio_portable.py',($frontend + 'index.html')) + @($fields.Keys) +
+        @($required | Where-Object { !$fields.Contains($_) })) {
         $item = $Archive.GetEntry($prefix + $name)
-        if (!$item -or $item.Length -lt 16) { throw "Missing or truncated component $name" }
-        if ($name -match '\.(exe|dll)$') {
-            $stream = $item.Open()
-            try {
-                if ($item.Length -lt 4096 -or $stream.ReadByte() -ne 77 -or $stream.ReadByte() -ne 90) {
-                    throw 'Invalid Windows binary'
-                }
-            } finally { $stream.Dispose() }
+        if (!$item -or $item.Length -lt $policy.minimum_size) { throw "Missing or truncated component $name" }
+        if ($name -match '\.(exe|dll)$' -and !(Test-AlasioWindowsHeader $item $policy.windows_binary)) {
+            throw 'Invalid Windows binary'
         }
     }
     foreach ($pattern in @('assets/cn/*.png','assets/global_cn/*.png','assets/share/*.png','tasks/*.py',
