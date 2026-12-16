@@ -2,6 +2,7 @@
 
 import contextlib
 import io
+import json
 import runpy
 import subprocess
 import sys
@@ -402,3 +403,141 @@ with patch.object(sys, "argv", ["tasks/base/ui.py", "offline", "page_huche_shop"
                 runpy.run_path(str(script), run_name="__main__")
             self.assertNotEqual(result.exception.code, 0)
             device.assert_not_called()
+
+    def test_ui_standalone_rejects_empty_and_unknown_package_without_device(self):
+        root = Path(__file__).resolve().parents[2]
+        runner_code = """
+import json
+import runpy
+import sys
+from types import SimpleNamespace
+from unittest.mock import patch
+
+package = json.loads(sys.argv[1])
+extra_arg = sys.argv[2]
+cfg = SimpleNamespace(Emulator_PackageName=package, Emulator_GameLanguage="cn")
+with patch.object(sys, "argv", ["tasks/base/ui.py", "offline", extra_arg]), \\
+        patch("module.config.utils.alas_instance", return_value=["offline"]), \\
+        patch("module.config.config.AzurLaneConfig", return_value=cfg), \\
+        patch("module.device.device.Device", side_effect=AssertionError("Device must not be created")):
+    runpy.run_path("tasks/base/ui.py", run_name="__main__")
+"""
+        for package in ("", None, "com.unknown.pkg"):
+            for extra_arg in ("--list", "page_main"):
+                with self.subTest(package=package, extra_arg=extra_arg):
+                    res = subprocess.run(
+                        [sys.executable, "-B", "-X", "utf8", "-c", runner_code, json.dumps(package), extra_arg],
+                        cwd=root,
+                        capture_output=True,
+                        text=True,
+                        encoding="utf-8",
+                        timeout=45,
+                        check=False,
+                    )
+                    self.assertNotEqual(res.returncode, 0, res.stdout + res.stderr)
+                    self.assertNotIn("Device must not be created", res.stderr)
+                    self.assertNotIn("AssertionError", res.stderr)
+                    self.assertNotIn("auto", res.stderr.lower())
+                    if package == "com.unknown.pkg":
+                        self.assertIn("com.unknown.pkg", res.stderr)
+                    else:
+                        self.assertIn(repr(package), res.stderr)
+                        self.assertIn("为空", res.stderr)
+
+    def test_ui_standalone_auto_package_navigation_probes_before_screenshot_or_click(self):
+        root = Path(__file__).resolve().parents[2]
+        runner_code = """
+import runpy
+import sys
+from types import SimpleNamespace
+from unittest.mock import Mock, patch
+
+detected_package, game_lang, target_page, expect_valid = (
+    sys.argv[1],
+    sys.argv[2],
+    sys.argv[3],
+    sys.argv[4] == "valid",
+)
+cfg = SimpleNamespace(Emulator_PackageName="auto", Emulator_GameLanguage=game_lang)
+dev = Mock()
+events = []
+dev.screenshot.side_effect = lambda: events.append("screenshot")
+dev.click.side_effect = lambda *args, **kwargs: events.append("click")
+
+
+def fake_device(config):
+    import module.config.server as server_
+
+    events.append("device")
+    assert config is cfg
+    server_.server = detected_package
+    server_.set_lang(server_.map_assets_lang(detected_package, game_lang))
+    return dev
+
+
+ui_instance = Mock()
+ui_instance.ui_ensure.side_effect = lambda page: events.append(f"ui_ensure:{page.name}")
+ui_calls = []
+
+
+def fake_ui(config, device=None):
+    ui_calls.append((config, device))
+    return ui_instance
+
+
+with patch.object(sys, "argv", ["tasks/base/ui.py", "offline", target_page]), \\
+        patch("module.config.utils.alas_instance", return_value=["offline"]), \\
+        patch("module.config.config.AzurLaneConfig", return_value=cfg), \\
+        patch("module.device.device.Device", side_effect=fake_device) as device_cls:
+    exit_code = None
+    try:
+        if expect_valid:
+            # Import tasks.base.ui after Device detects server, then patch UI class on it.
+            orig_import = __import__
+
+            def patched_import(name, globals=None, locals=None, fromlist=(), level=0):
+                mod = orig_import(name, globals, locals, fromlist, level)
+                if name == "tasks.base.ui" and hasattr(mod, "UI"):
+                    mod.UI = fake_ui
+                return mod
+
+            with patch("builtins.__import__", side_effect=patched_import):
+                runpy.run_path("tasks/base/ui.py", run_name="__main__")
+        else:
+            runpy.run_path("tasks/base/ui.py", run_name="__main__")
+    except SystemExit as exc:
+        exit_code = exc.code
+
+device_cls.assert_called_once_with(config=cfg)
+if expect_valid:
+    assert exit_code == 0, f"expected rc=0, got {exit_code}"
+    assert events == ["device", "screenshot", f"ui_ensure:{target_page}"], events
+    assert ui_calls == [(cfg, dev)], ui_calls
+else:
+    assert exit_code not in (0, None), f"expected non-zero exit, got {exit_code}"
+    assert events == ["device"], events
+    dev.screenshot.assert_not_called()
+    dev.click.assert_not_called()
+    assert ui_calls == [], ui_calls
+"""
+        for detected_package, game_lang, target_page, mode in (
+            ("CN-Official", "cn", "page_not_exist", "invalid"),
+            ("CN-Official", "cn", "page_huche_shop", "invalid"),
+            ("CN-Official", "cn", "page_arena", "valid"),
+            ("OVERSEA-Play", "cn", "page_huche_shop", "valid"),
+        ):
+            with self.subTest(detected_package=detected_package, target_page=target_page, mode=mode):
+                res = subprocess.run(
+                    [sys.executable, "-B", "-X", "utf8", "-c", runner_code,
+                     detected_package, game_lang, target_page, mode],
+                    cwd=root,
+                    capture_output=True,
+                    text=True,
+                    encoding="utf-8",
+                    timeout=45,
+                    check=False,
+                )
+                self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+                if mode == "invalid":
+                    self.assertIn(target_page, res.stderr)
+                    self.assertIn("--list", res.stderr)

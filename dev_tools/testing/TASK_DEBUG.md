@@ -46,7 +46,7 @@
 | `python tasks/base/ui.py "<实例名>" --current` | 连接设备截首帧，调用 `UI(config, device).ui_get_current_page(skip_first_screenshot=True)` 打印当前页面名；已识别页面只读无点击。 |
 | `python tasks/base/ui.py "<实例名>" <page_name>` | 校验 `<page_name>`（如 `page_main`、`page_arena`、`page_store`）属于当前区服后，调用 `UI(config, device).ui_ensure(target_page)` 到达目标页，自动处理途中常规弹窗。 |
 | `python tasks/login/login.py "<实例名>"`（或 `--action maintenance`） | 默认行为：在维护页读取剩余分钟，可能关闭遮挡公告，不改排期。 |
-| `python tasks/login/login.py "<实例名>" --action login` | 对当前已运行游戏调用 `Login(config, device).handle_app_login(wait_startup=False)`，完成登录确认、公告与每日签到日历弹窗处理并进入大厅，不重启游戏、不写排期。 |
+| `python tasks/login/login.py "<实例名>" --action login` | 对当前已运行游戏调用 `Login(config, device).handle_app_login(wait_startup=False)`，完成登录确认、公告与每日签到日历弹窗处理并进入大厅；常规流程不主动重启、不启动日常调度（遇维护或登录异常仍沿用内置保护）。 |
 | `python tasks/login/login.py "<实例名>" --action start` | 调用 `Login(config, device).app_start()` 启动或拉起游戏并完成登录进大厅。 |
 
 按原作者风格在脚本中直接实例化 `Login` / `UI` / 任务类调用业务方法（先用 `Device(config)` 确定区服，再导入页面与任务模块）：

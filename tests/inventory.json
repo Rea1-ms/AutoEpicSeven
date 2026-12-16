@@ -22664,6 +22664,24 @@
           "fixtures": [],
           "status": "已纳入",
           "reason": "校验登录入口 --help、maintenance、--action login（wait_startup=False）及 --action start 动作分发。"
+        },
+        {
+          "id": "tests.core.test_task_entries.SharedEntryTests.test_ui_standalone_rejects_empty_and_unknown_package_without_device",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "校验空值或未知包名在 --list 与页面跳转模式下均直接报实际包名并退出，不创建设备且不误报 auto。"
+        },
+        {
+          "id": "tests.core.test_task_entries.SharedEntryTests.test_ui_standalone_auto_package_navigation_probes_before_screenshot_or_click",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "校验 auto 包名先探测区服再校验页面，非法页不截图不点击，合法页通过后再截图并执行 ui_ensure。"
         }
       ]
     },

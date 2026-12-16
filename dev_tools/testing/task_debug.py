@@ -18,9 +18,12 @@ def load_config(parser, name, task_name):
 def init_server(config):
     import module.config.server as server_
 
-    package = getattr(config, "Emulator_PackageName", "")
-    normalized = server_.normalize_server(package)
-    if not normalized:
+    package = getattr(config, "Emulator_PackageName", None)
+    if not isinstance(package, str) or not package.strip():
+        return False
+    try:
+        normalized = server_.to_server(package)
+    except ValueError:
         return False
     server_.server = normalized
     server_.set_lang(
@@ -30,6 +33,12 @@ def init_server(config):
         )
     )
     return True
+
+
+def _reject_invalid_package(parser, package):
+    if not isinstance(package, str) or not package.strip():
+        parser.error(f"该实例未配置有效区服（Emulator.PackageName={package!r} 为空），请先在网页配置中选定区服")
+    parser.error(f"该实例区服配置无效（Emulator.PackageName={package!r}），请先在网页配置中选定有效区服")
 
 
 def open_device(config, *, screenshot=True):
@@ -90,9 +99,12 @@ def run_ui(argv=None):
         parser.error("请指定目标页面名称，或使用 --list / --current")
 
     config = load_config(parser, args.config, "Alas")
+    package = getattr(config, "Emulator_PackageName", None)
     if args.list:
         if not init_server(config):
-            parser.error("该实例未指定区服（Emulator.PackageName=auto），无法在不连接设备时列出区服页面")
+            if package == "auto":
+                parser.error("该实例未指定区服（Emulator.PackageName=auto），无法在不连接设备时列出区服页面")
+            _reject_invalid_package(parser, package)
         from tasks.base.page import Page
 
         for page_name in Page.all_pages:
@@ -109,6 +121,8 @@ def run_ui(argv=None):
 
     device = None
     if not init_server(config):
+        if package != "auto":
+            _reject_invalid_package(parser, package)
         device = open_device(config, screenshot=False)
     from tasks.base.page import Page
 
