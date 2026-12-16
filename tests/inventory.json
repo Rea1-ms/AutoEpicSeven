@@ -22637,6 +22637,33 @@
           "fixtures": [],
           "status": "新增",
           "reason": ""
+        },
+        {
+          "id": "tests.core.test_task_entries.SharedEntryTests.test_ui_standalone_help_and_list_respect_server_without_device",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "校验通用导航入口 --help 与 --list 不创建设备，且按实例区服区分国服与国际服已注册页面。"
+        },
+        {
+          "id": "tests.core.test_task_entries.SharedEntryTests.test_ui_standalone_current_and_navigation_validation",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "校验通用导航入口 --current、合法页面跳转 ui_ensure 及非法/跨区服页面拒绝退出且不触发点击。"
+        },
+        {
+          "id": "tests.core.test_task_entries.SharedEntryTests.test_login_standalone_actions_and_help",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "校验登录入口 --help、maintenance、--action login（wait_startup=False）及 --action start 动作分发。"
         }
       ]
     },

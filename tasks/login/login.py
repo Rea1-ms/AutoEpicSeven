@@ -33,8 +33,25 @@ if __name__ == "__main__":
         sys.path[0] = str(_Path(__file__).resolve().parents[2])
     from dev_tools.testing.task_debug import run_step
 
-    run_step("tasks.login.login", "Restart",
-             "在维护页读取剩余分钟，可能关闭遮挡的公告；识别超时沿用登录流程的 60 分钟估值，不改排期。")
+    def _add_login_args(parser):
+        parser.add_argument(
+            "--action",
+            choices=("maintenance", "login", "start"),
+            default="maintenance",
+            help=(
+                "执行动作：maintenance 维护页读倒计时（默认，不改排期）；"
+                "login 对已运行游戏清弹窗进大厅（不重启、不写排期）；"
+                "start 拉起游戏并登录进大厅。"
+            ),
+        )
+
+    run_step(
+        "tasks.login.login",
+        "Restart",
+        "登录调试入口：默认在维护页读取剩余分钟；支持 --action login（清弹窗进大厅）与 --action start（拉起游戏进大厅），均不启动日常调度。",
+        configure_parser=_add_login_args,
+        screenshot=lambda args: args.action == "maintenance",
+    )
     raise SystemExit(0)
 
 from datetime import datetime, timedelta
@@ -646,8 +663,15 @@ class Login(UI):
         self.handle_app_login(wait_startup=True)
 
 
-def debug_step(config, device):
+def debug_step(config, device, args=None):
+    action = "maintenance" if args is None else args.action
     task = Login(config, device=device)
+    if action == "login":
+        task.handle_app_login(wait_startup=False)
+        return
+    if action == "start":
+        task.app_start()
+        return
     if not task.appear(UNDER_MAINTENANCE, interval=0):
         raise SystemExit("请先打开维护页")
     print("维护剩余分钟（含超时估值）", task._ocr_maintenance_minutes())

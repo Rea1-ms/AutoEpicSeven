@@ -1,12 +1,15 @@
 """Shared task-entry construction and OCR language dispatch."""
 
+import contextlib
+import io
 import runpy
+import subprocess
 import sys
 import unittest
 from importlib import import_module
 from pathlib import Path
 from types import SimpleNamespace
-from unittest.mock import Mock, patch
+from unittest.mock import Mock, call, patch
 
 from module.config import server as _test_server
 
@@ -129,3 +132,273 @@ class SharedEntryTests(unittest.TestCase):
                         import_module(module).debug_step(SimpleNamespace(Emulator_GameLanguage="cn"), Mock())
                     self.assertEqual([call[0] for call in task.method_calls],
                                      ["_shop_is_ready", read] if ready else ["_shop_is_ready"])
+
+    def test_ui_standalone_help_and_list_respect_server_without_device(self):
+        root = Path(__file__).resolve().parents[2]
+        script = root / "tasks/base/ui.py"
+        help_res = subprocess.run(
+            [sys.executable, "-B", "-X", "utf8", str(script), "--help"],
+            cwd=root,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            timeout=30,
+            check=False,
+        )
+        self.assertEqual(help_res.returncode, 0, help_res.stdout + help_res.stderr)
+        self.assertIn("--list", help_res.stdout)
+        self.assertIn("--current", help_res.stdout)
+
+        runner_code = """
+import runpy
+import sys
+from types import SimpleNamespace
+from unittest.mock import patch
+
+package, game_lang, extra_arg = sys.argv[1], sys.argv[2], sys.argv[3]
+cfg = SimpleNamespace(Emulator_PackageName=package, Emulator_GameLanguage=game_lang)
+with patch.object(sys, "argv", ["tasks/base/ui.py", "offline", extra_arg]), \\
+        patch("module.config.utils.alas_instance", return_value=["offline"]), \\
+        patch("module.config.config.AzurLaneConfig", return_value=cfg), \\
+        patch("module.device.device.Device", side_effect=AssertionError("Device must not be created")):
+    runpy.run_path("tasks/base/ui.py", run_name="__main__")
+"""
+        for package, game_lang, expected_present, expected_absent in (
+            (
+                "CN-Official",
+                "cn",
+                {"page_main", "page_arena", "page_store", "page_artena_forge", "page_episode_selector"},
+                {"page_huche_shop", "page_alencia_hub", "page_urgent_tasks", "page_knights_shop"},
+            ),
+            (
+                "OVERSEA-Play",
+                "cn",
+                {
+                    "page_main",
+                    "page_arena",
+                    "page_store",
+                    "page_artena_forge",
+                    "page_episode_selector",
+                    "page_huche_shop",
+                    "page_alencia_hub",
+                    "page_urgent_tasks",
+                    "page_knights_shop",
+                },
+                set(),
+            ),
+            (
+                "OVERSEA-Play",
+                "en",
+                {"page_main", "page_arena", "page_store"},
+                {"page_artena_forge", "page_episode_selector", "page_huche_shop", "page_knights_shop"},
+            ),
+        ):
+            with self.subTest(package=package, game_lang=game_lang):
+                res = subprocess.run(
+                    [sys.executable, "-B", "-X", "utf8", "-c", runner_code, package, game_lang, "--list"],
+                    cwd=root,
+                    capture_output=True,
+                    text=True,
+                    encoding="utf-8",
+                    timeout=45,
+                    check=False,
+                )
+                self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+                listed = {line.strip() for line in res.stdout.splitlines() if line.strip()}
+                self.assertTrue(expected_present.issubset(listed), expected_present - listed)
+                self.assertTrue(expected_absent.isdisjoint(listed), expected_absent & listed)
+
+        auto_res = subprocess.run(
+            [sys.executable, "-B", "-X", "utf8", "-c", runner_code, "auto", "cn", "--list"],
+            cwd=root,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            timeout=45,
+            check=False,
+        )
+        self.assertNotEqual(auto_res.returncode, 0)
+        self.assertIn("auto", auto_res.stderr)
+
+    def test_ui_standalone_current_and_navigation_validation(self):
+        root = Path(__file__).resolve().parents[2]
+        script = root / "tasks/base/ui.py"
+        from tasks.base.page import Page
+
+        before_server = _test_server.server
+        before_lang = _test_server.lang
+        self.addCleanup(setattr, _test_server, "server", before_server)
+        self.addCleanup(_test_server.set_lang, before_lang)
+
+        # --current: connects device, screenshots once, prints current page name without clicking
+        stdout = io.StringIO()
+        with patch.object(sys, "argv", [str(script), "offline", "--current"]), \
+                patch.object(sys, "path", sys.path.copy()), \
+                patch("module.config.utils.alas_instance", return_value=["offline"]), \
+                patch("module.config.config.AzurLaneConfig") as config, \
+                patch("module.device.device.Device") as device, \
+                patch("tasks.base.ui.UI") as ui_cls, \
+                contextlib.redirect_stdout(stdout):
+            cfg = config.return_value
+            cfg.Emulator_PackageName = "OVERSEA-Play"
+            cfg.Emulator_GameLanguage = "cn"
+            ui_cls.return_value.ui_get_current_page.return_value = SimpleNamespace(name="page_store")
+            with self.assertRaises(SystemExit) as result:
+                runpy.run_path(str(script), run_name="__main__")
+        self.assertEqual(result.exception.code, 0)
+        config.assert_called_once_with("offline", task="Alas")
+        device.assert_called_once_with(config=cfg)
+        device.return_value.screenshot.assert_called_once_with()
+        device.return_value.click.assert_not_called()
+        ui_cls.assert_called_once_with(cfg, device=device.return_value)
+        ui_cls.return_value.ui_get_current_page.assert_called_once_with(skip_first_screenshot=True)
+        ui_cls.return_value.ui_ensure.assert_not_called()
+        self.assertEqual(stdout.getvalue().strip(), "page_store")
+
+        # Valid <page_name>: connects device, screenshots, calls ui_ensure with registered Page
+        with patch.object(sys, "argv", [str(script), "offline", "page_arena"]), \
+                patch.object(sys, "path", sys.path.copy()), \
+                patch("module.config.utils.alas_instance", return_value=["offline"]), \
+                patch("module.config.config.AzurLaneConfig") as config, \
+                patch("module.device.device.Device") as device, \
+                patch("tasks.base.ui.UI") as ui_cls:
+            cfg = config.return_value
+            cfg.Emulator_PackageName = "OVERSEA-Play"
+            cfg.Emulator_GameLanguage = "cn"
+            with self.assertRaises(SystemExit) as result:
+                runpy.run_path(str(script), run_name="__main__")
+        self.assertEqual(result.exception.code, 0)
+        config.assert_called_once_with("offline", task="Alas")
+        device.assert_called_once_with(config=cfg)
+        device.return_value.screenshot.assert_called_once_with()
+        ui_cls.assert_called_once_with(cfg, device=device.return_value)
+        ui_cls.return_value.ui_ensure.assert_called_once_with(Page.all_pages["page_arena"])
+
+        # Invalid <page_name>: exits non-zero, hints --list, never connects Device or clicks
+        stderr = io.StringIO()
+        with patch.object(sys, "argv", [str(script), "offline", "page_not_exist"]), \
+                patch.object(sys, "path", sys.path.copy()), \
+                patch("module.config.utils.alas_instance", return_value=["offline"]), \
+                patch("module.config.config.AzurLaneConfig") as config, \
+                patch("module.device.device.Device") as device, \
+                patch("tasks.base.ui.UI") as ui_cls, \
+                contextlib.redirect_stderr(stderr):
+            cfg = config.return_value
+            cfg.Emulator_PackageName = "OVERSEA-Play"
+            cfg.Emulator_GameLanguage = "cn"
+            with self.assertRaises(SystemExit) as result:
+                runpy.run_path(str(script), run_name="__main__")
+        self.assertNotEqual(result.exception.code, 0)
+        self.assertIn("page_not_exist", stderr.getvalue())
+        self.assertIn("--list", stderr.getvalue())
+        device.assert_not_called()
+        ui_cls.assert_not_called()
+
+        # Cross-server invalid page: global_cn-only page rejected on CN-Official without Device
+        cross_code = """
+import runpy
+import sys
+from types import SimpleNamespace
+from unittest.mock import patch
+
+cfg = SimpleNamespace(Emulator_PackageName="CN-Official", Emulator_GameLanguage="cn")
+with patch.object(sys, "argv", ["tasks/base/ui.py", "offline", "page_huche_shop"]), \\
+        patch("module.config.utils.alas_instance", return_value=["offline"]), \\
+        patch("module.config.config.AzurLaneConfig", return_value=cfg), \\
+        patch("module.device.device.Device", side_effect=AssertionError("Device must not be created")):
+    runpy.run_path("tasks/base/ui.py", run_name="__main__")
+"""
+        cross_res = subprocess.run(
+            [sys.executable, "-B", "-X", "utf8", "-c", cross_code],
+            cwd=root,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            timeout=45,
+            check=False,
+        )
+        self.assertNotEqual(cross_res.returncode, 0)
+        self.assertIn("page_huche_shop", cross_res.stderr)
+        self.assertIn("--list", cross_res.stderr)
+
+        # Missing or conflicting mode arguments exit non-zero without touching Device
+        for bad_argv in (
+            [str(script), "offline"],
+            [str(script), "offline", "--list", "page_main"],
+            [str(script), "offline", "--current", "page_main"],
+        ):
+            with self.subTest(bad_argv=bad_argv), \
+                    patch.object(sys, "argv", bad_argv), \
+                    patch.object(sys, "path", sys.path.copy()), \
+                    patch("module.device.device.Device") as device, \
+                    contextlib.redirect_stderr(io.StringIO()):
+                with self.assertRaises(SystemExit) as result:
+                    runpy.run_path(str(script), run_name="__main__")
+                self.assertNotEqual(result.exception.code, 0)
+                device.assert_not_called()
+
+    def test_login_standalone_actions_and_help(self):
+        root = Path(__file__).resolve().parents[2]
+        script = root / "tasks/login/login.py"
+        help_res = subprocess.run(
+            [sys.executable, "-B", "-X", "utf8", str(script), "--help"],
+            cwd=root,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            timeout=30,
+            check=False,
+        )
+        self.assertEqual(help_res.returncode, 0, help_res.stdout + help_res.stderr)
+        for token in ("--action", "maintenance", "login", "start"):
+            self.assertIn(token, help_res.stdout)
+
+        import_module("tasks.login.login")
+        for argv, expect_screenshot, expected_calls in (
+            (
+                [str(script), "offline", "--action", "maintenance"],
+                True,
+                [call.appear(import_module("tasks.login.login").UNDER_MAINTENANCE, interval=0),
+                 call._ocr_maintenance_minutes()],
+            ),
+            (
+                [str(script), "offline", "--action", "login"],
+                False,
+                [call.handle_app_login(wait_startup=False)],
+            ),
+            (
+                [str(script), "offline", "--action", "start"],
+                False,
+                [call.app_start()],
+            ),
+        ):
+            with self.subTest(argv=argv), \
+                    patch.object(sys, "argv", argv), \
+                    patch.object(sys, "path", sys.path.copy()), \
+                    patch("builtins.print"), \
+                    patch("module.config.utils.alas_instance", return_value=["offline"]), \
+                    patch("module.config.config.AzurLaneConfig") as config, \
+                    patch("module.device.device.Device") as device, \
+                    patch("tasks.login.login.Login") as login_cls:
+                cfg = config.return_value
+                with self.assertRaises(SystemExit) as result:
+                    runpy.run_path(str(script), run_name="__main__")
+                self.assertEqual(result.exception.code, 0)
+                config.assert_called_once_with("offline", task="Restart")
+                device.assert_called_once_with(config=cfg)
+                if expect_screenshot:
+                    device.return_value.screenshot.assert_called_once_with()
+                else:
+                    device.return_value.screenshot.assert_not_called()
+                login_cls.assert_called_once_with(cfg, device=device.return_value)
+                self.assertEqual(login_cls.return_value.method_calls, expected_calls)
+                cfg.task_delay.assert_not_called()
+
+        with patch.object(sys, "argv", [str(script), "offline", "--action", "invalid"]), \
+                patch.object(sys, "path", sys.path.copy()), \
+                patch("module.device.device.Device") as device, \
+                contextlib.redirect_stderr(io.StringIO()):
+            with self.assertRaises(SystemExit) as result:
+                runpy.run_path(str(script), run_name="__main__")
+            self.assertNotEqual(result.exception.code, 0)
+            device.assert_not_called()

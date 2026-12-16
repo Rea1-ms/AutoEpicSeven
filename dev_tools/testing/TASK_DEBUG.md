@@ -33,8 +33,27 @@
 | `tasks/store/current.py` | 进入普通商店的免费商品页，不购买或领取。 |
 | `tasks/redeem_code/redeem_code.py` | 打开国服兑换码表单，不填写或提交兑换码。 |
 | `tasks/equipment_reroll/equipment_reroll.py` | 在装备洗练页读取当前点数，不刷新、锁定或替换。 |
-| `tasks/login/login.py` | 在维护页读取剩余分钟，可能关闭遮挡的公告；识别超时沿用登录流程的 60 分钟估值，不改排期。 |
+| `tasks/login/login.py` | 默认（`--action maintenance`）在维护页读取剩余分钟，可能关闭遮挡公告，超时沿用 60 分钟估值且不改排期；另支持 `--action login`（清弹窗进大厅）与 `--action start`（拉起游戏进大厅）。 |
 | `tasks/pets/pets_gift.py` | 打开宠物礼物所在的菜单，不领取礼物。 |
+
+## 登录与通用界面导航
+
+需要处理登录确认、公告/签到弹窗，或直接查看/切换任意页面时，可使用下面两个入口（均不启动日常调度）：
+
+| 命令 | 执行内容 |
+| --- | --- |
+| `python tasks/base/ui.py "<实例名>" --list` | 按该实例区服列出所有已注册 `Page` 名称；不连接设备、不截图、不点击。 |
+| `python tasks/base/ui.py "<实例名>" --current` | 连接设备截首帧，调用 `UI(config, device).ui_get_current_page(skip_first_screenshot=True)` 打印当前页面名；已识别页面只读无点击。 |
+| `python tasks/base/ui.py "<实例名>" <page_name>` | 校验 `<page_name>`（如 `page_main`、`page_arena`、`page_store`）属于当前区服后，调用 `UI(config, device).ui_ensure(target_page)` 到达目标页，自动处理途中常规弹窗。 |
+| `python tasks/login/login.py "<实例名>"`（或 `--action maintenance`） | 默认行为：在维护页读取剩余分钟，可能关闭遮挡公告，不改排期。 |
+| `python tasks/login/login.py "<实例名>" --action login` | 对当前已运行游戏调用 `Login(config, device).handle_app_login(wait_startup=False)`，完成登录确认、公告与每日签到日历弹窗处理并进入大厅，不重启游戏、不写排期。 |
+| `python tasks/login/login.py "<实例名>" --action start` | 调用 `Login(config, device).app_start()` 启动或拉起游戏并完成登录进大厅。 |
+
+按原作者风格在脚本中直接实例化 `Login` / `UI` / 任务类调用业务方法（先用 `Device(config)` 确定区服，再导入页面与任务模块）：
+
+```python
+from module.config.config import AzurLaneConfig; from module.device.device import Device; cfg = AzurLaneConfig("实例名"); dev = Device(cfg); from tasks.base.page import page_main; from tasks.base.ui import UI; from tasks.login.login import Login; Login(cfg, dev).handle_app_login(wait_startup=False); UI(cfg, dev).ui_ensure(page_main)
+```
 
 ## 空闲挂机的调试
 

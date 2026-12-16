@@ -1,3 +1,14 @@
+if __name__ == "__main__":
+    if not __package__:
+        import sys
+        from pathlib import Path as _Path
+
+        sys.path[0] = str(_Path(__file__).resolve().parents[2])
+    from dev_tools.testing.task_debug import run_ui
+
+    run_ui()
+    raise SystemExit(0)
+
 import cv2
 
 import module.config.server as server_
