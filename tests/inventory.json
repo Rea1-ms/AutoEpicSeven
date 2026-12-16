@@ -22691,6 +22691,51 @@
           "fixtures": [],
           "status": "已纳入",
           "reason": "合成画面验证画幅、施放信号、规则和待复核草稿"
+        },
+        {
+          "id": "tests.core.test_tactical_video_parse.VideoTests.test_tiny_layout_and_chroma",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "合成视频验证极小画幅、重复施放及解析失败边界"
+        },
+        {
+          "id": "tests.core.test_tactical_video_parse.VideoTests.test_duplicate_cast_collapses",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "合成视频验证极小画幅、重复施放及解析失败边界"
+        },
+        {
+          "id": "tests.core.test_tactical_video_parse.VideoTests.test_cli_bad_input_and_ranges",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "合成视频验证极小画幅、重复施放及解析失败边界"
+        },
+        {
+          "id": "tests.core.test_tactical_video_parse.VideoTests.test_cli_missing_dependencies",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "合成视频验证极小画幅、重复施放及解析失败边界"
+        },
+        {
+          "id": "tests.core.test_tactical_video_parse.VideoTests.test_failed_export_preserves_folders",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "合成视频验证极小画幅、重复施放及解析失败边界"
         }
       ]
     },

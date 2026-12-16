@@ -10,7 +10,11 @@
 python -B -m dev_tools.tactical_video_parse ".video/第一章.mp4" --output .cache/dev_tools/tactical_video_parse/demo --stage global_cn/asia/tactical_archive/3/1 --activity-date 2026-12 --activity "战术档案·赛姬期" --published 2026-12-10 --author "落叶残华qwq" --url https://www.bilibili.com/video/BV1MzCJz8EVH/ --review
 ```
 
-长视频每关运行一次，另加 `--start 73 --end 145`（取原片第 73 秒至第 145 秒之前），每次指定空目录。省略区间时从头读到片尾。参数与测试入口如下。
+长视频每关运行一次，另加 `--start 73 --end 145`（取原片第 73 秒至第 145 秒之前），每次指定空目录。省略区间时从头读到片尾。开始和结束秒数须为有限非负数，结束时间须晚于开始时间。时间戳需能转换成有符号 64 位微秒数。
+
+帮助命令不加载视频和文字识别依赖。输入无效、缺少依赖或解码失败时，命令会打印原因并以非零状态退出。解析完成后才将结果暂存到同一文件系统，全部写完再移入输出目录。已有非空目录不会被覆盖。
+
+参数与测试入口如下。
 
 ```powershell
 python -B -m dev_tools.tactical_video_parse --help
@@ -40,7 +44,9 @@ python -B -m dev_tools.testing.run_offline_tests --suite tactical_video_parse
 | all_enemies（敌全体）、all_units（双方全体） | aoe_any_enemy（任选敌方） | any_enemy（存活敌方） |
 | all_allies（我方全体） | aoe_any_ally（任选友方） | any_ally（存活友方） |
 
-`observed_tap_target`（画面触点）仅在单体站位明确时填写。群体策略不复刻作者的具体点击，可能影响夹攻或追击。亚澜三技能、莱娅二技能只允许己方单体。当前规则中双方全体的海上幽灵佛里蒂丝三技能按敌方点选。
+`observed_tap_target`（画面触点）仅在单体站位明确时填写。群体策略不复刻作者的具体点击，可能影响夹攻或追击。[莱娅二技能“甜蜜助阵”](https://shouyou.3dmgame.com/gl/493117.html)面向全队，减冷却的部分排除施放者。草稿给出任选友方的策略，不声称观察到具体点位。[亚澜三技能](https://epic7x.com/character/aram/)和[不法之徒克罗泽三技能](https://wiki.biligame.com/epic7/不法之徒克罗泽)需要明确的己方单体，不能用敌方站位代替。当前规则中双方全体的海上幽灵佛里蒂丝三技能按敌方点选。
+
+范围按本次施放的主目标记录。赛姬、塔玛林尔的变身由自身触发，附带的群体驱散或净化不另算一次施放。单体技能附带的溅射、夹攻或自身增益也不会改变所选目标。
 
 ## 2026-12 战术档案·赛姬期
 

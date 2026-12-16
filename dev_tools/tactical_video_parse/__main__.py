@@ -2,13 +2,9 @@
 
 import argparse
 import json
-import math
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
-import cv2
-import numpy as np
-
-from .pipeline import parse
 from .rules import DEFAULT, load_rules
 
 
@@ -72,16 +68,19 @@ def report(plan):
 
 
 class Review:
-    def __init__(self, out):
-        self.out = out
+    def __init__(self):
+        self.images = {}
         self.items = []
 
     def __call__(self, step, *samples):
+        import cv2
+        import numpy as np
+
         name = f"{step['step_index']:03}.jpg"
         ok, encoded = cv2.imencode(".jpg", np.vstack([s.image for s in samples]))
         if not ok:
             raise ValueError("Failed to encode review")
-        encoded.tofile(str(self.out / name))
+        self.images[name] = encoded.tobytes()
         self.items.append(
             {"image": name, "times": [s.time for s in samples], "step": step}
         )
@@ -98,46 +97,90 @@ def main(argv=None):
     parser.add_argument("--end", type=float)
     parser.add_argument("--review", action="store_true", help="导出待复核三联图与清单")
     args = parser.parse_args(argv)
-    if (
-        not args.video.is_file()
-        or not math.isfinite(args.start)
-        or args.start < 0
-        or (
-            args.end is not None
-            and (not math.isfinite(args.end) or args.end <= args.start)
-        )
-    ):
-        parser.error("请指定本地文件及有效秒数区间")
-    out = args.output
-    if out.exists() and any(out.iterdir()):
-        parser.error("请选择新的输出目录，避免混入旧结果")
-    out.mkdir(exist_ok=True, parents=True)
-    review = None
-    if args.review:
-        (out / "review").mkdir()
-        review = Review(out / "review")
+    try:
+        run(args)
+    except ImportError as exc:
+        parser.error(f"解析依赖缺失或无法加载，请检查项目虚拟环境（{exc.name or exc}）")
+    except (
+        ValueError,
+        TypeError,
+        OSError,
+        OverflowError,
+        RuntimeError,
+        KeyError,
+    ) as exc:
+        parser.error(f"视频解析失败：{exc}")
+
+
+def run(args):
+    # Keep --help usable even without the optional video and OCR libraries.
+    from .media import validate_range
+
+    validate_range(args.start, args.end)
+    if not args.video.is_file() or not args.video.stat().st_size:
+        raise ValueError("请指定非空的本地视频文件")
+    out = args.output.resolve()
+    if out.exists() and (not out.is_dir() or any(out.iterdir())):
+        raise ValueError("请选择空的输出目录，避免混入旧结果")
+    rules = load_rules(args.catalog)
+    import cv2
+
+    from .pipeline import parse
+
     cv2.setNumThreads(1)
+    review = Review() if args.review else None
     src = {
         k: getattr(args, k)
         for k in ("activity_date", "activity", "author", "url", "published")
     }
-    plan = parse(
-        args.video,
-        args.stage,
-        args.start,
-        args.end,
-        src,
-        load_rules(args.catalog),
-        review,
-    )
-    save(out / "plan.json", plan)
-    (out / "report.md").write_text(report(plan), encoding="utf-8")
-    if review:
-        save(
-            review.out / "manifest.json",
-            {"stage": plan["stage"], "source": plan["source"], "items": review.items},
-        )
+    try:
+        plan = parse(args.video, args.stage, args.start, args.end, src, rules, review)
+    except cv2.error as exc:
+        raise ValueError("视频画面处理失败") from exc
+    publish(out, plan, review)
     print(args.stage, plan["source"]["content"], plan["stats"], flush=True)
+
+
+def publish(out, plan, review):
+    # Stage next to the first missing directory, then publish the whole subtree.
+    root = out
+    while not root.parent.exists():
+        if root == root.parent:
+            raise ValueError("找不到输出路径所在的磁盘")
+        root = root.parent
+    with TemporaryDirectory(dir=root.parent) as temp:
+        staged = Path(temp) / "result"
+        destination = staged / out.relative_to(root)
+        destination.mkdir(parents=True)
+        save(destination / "plan.json", plan)
+        (destination / "report.md").write_text(report(plan), encoding="utf-8")
+        if review:
+            directory = destination / "review"
+            directory.mkdir()
+            for name, image in review.images.items():
+                (directory / name).write_bytes(image)
+            save(
+                directory / "manifest.json",
+                {
+                    "stage": plan["stage"],
+                    "source": plan["source"],
+                    "items": review.items,
+                },
+            )
+        if not out.exists():
+            staged.rename(root)
+            return
+        # Preserve an existing empty output folder even on a failed write.
+        if out != root or any(out.iterdir()):
+            raise ValueError("输出目录已被占用")
+        moved = []
+        try:
+            for path in staged.iterdir():
+                moved.append(path.rename(out / path.name))
+        except OSError:
+            for path in moved:
+                path.rename(staged / path.name)
+            raise
 
 
 if __name__ == "__main__":

@@ -1,8 +1,11 @@
 """Synthetic clips only. No live automation or OCR model is needed."""
 
+import io
 import json
+import sys
 import tempfile
 import unittest
+from contextlib import redirect_stderr
 from pathlib import Path
 from unittest.mock import patch
 
@@ -11,7 +14,7 @@ import cv2
 import numpy as np
 
 from dev_tools.tactical_video_parse.__main__ import main
-from dev_tools.tactical_video_parse.media import Layout, detect_layout, frames
+from dev_tools.tactical_video_parse.media import Layout, _image, detect_layout, frames
 from dev_tools.tactical_video_parse.pipeline import extract
 from dev_tools.tactical_video_parse.rules import identify, load_rules, resolve
 from dev_tools.tactical_video_parse.signals import Sample, burn, hud, is_banner, tap
@@ -32,6 +35,40 @@ def clip(width=682, controlled=True):
 
 def read(region):
     return {23: "亚澜", 15: "亚澜", 16: "迅速打捞"}.get(region.shape[0], ""), 1.0
+
+
+def write_video(path):
+    with av.open(str(path), "w") as dest:
+        stream = dest.add_stream("ffv1", rate=10)
+        stream.width = 384
+        stream.height = 240
+        stream.pix_fmt = "yuv420p"
+        image = np.full((240, 384, 3), 100, np.uint8)
+        image[:12] = image[-12:] = 0
+        for _ in range(10):
+            dest.mux(stream.encode(av.VideoFrame.from_ndarray(image, format="bgr24")))
+        dest.mux(stream.encode())
+
+
+def arguments(path, out):
+    return [
+        str(path),
+        "--stage",
+        "3/1",
+        "--activity",
+        "战术档案",
+        "--activity-date",
+        "2026-12",
+        "--author",
+        "作者",
+        "--url",
+        "https://example.org/source",
+        "--published",
+        "2026-12-11",
+        "--output",
+        str(out),
+        "--review",
+    ]
 
 
 class VideoTests(unittest.TestCase):
@@ -105,12 +142,105 @@ class VideoTests(unittest.TestCase):
                     row["target"],
                     "any_ally" if r.target_scope == "all_allies" else "any_enemy",
                 )
-        for actor, skill in [("aram", 3), ("laia", 2)]:
+        for title in ("甜蜜助阵", "甜蜜旋律"):
+            _, rule = identify(self.rules, "莱娅", "莱娅", title)
+            self.assertEqual(
+                (rule.actor, rule.skill, rule.target_scope), ("laia", 2, "all_allies")
+            )
+            row = resolve(rule, "enemy_front")
+            self.assertEqual(
+                (row["target_resolution"], row["target"]), ("aoe_any_ally", "any_ally")
+            )
+            self.assertIsNone(row["observed_tap_target"])
+        for actor, skill in [("aram", 3), ("troublemaker_crozet", 3)]:
             rule = next(r for r in self.rules if r.actor == actor and r.skill == skill)
+            self.assertEqual(rule.target_scope, "single_ally")
             self.assertEqual(resolve(rule, "enemy_front")["target"], "unknown")
             self.assertEqual(
                 resolve(rule, "ally_front")["observed_tap_target"], "ally_front"
             )
+
+    def test_tiny_layout_and_chroma(self):
+        image = np.zeros((10, 20), np.uint8)
+        image[3:7, :] = 180
+        self.assertEqual(detect_layout([image]), Layout(0, 3, 20, 7))
+        for w, h in [(1, 1), (1, 7), (7, 1), (20, 10)]:
+            layout = detect_layout([np.zeros((h, w), np.uint8)])
+            self.assertTrue(0 <= layout.left < layout.right <= w)
+            self.assertTrue(0 <= layout.top < layout.bottom <= h)
+            frame = av.VideoFrame(w, h, "yuv420p")
+            for plane in frame.planes:
+                plane.update(bytes([128]) * plane.buffer_size)
+            self.assertEqual(_image(frame, layout).shape[0], 384)
+
+    def test_duplicate_cast_collapses(self):
+        pictures = [p for _, p in clip()]
+        stats = {}
+        samples = enumerate(pictures[:16] + pictures)
+        steps = extract(((i / 10, p) for i, p in samples), self.rules, read, stats)
+        self.assertEqual((stats["windows"], stats["duplicates"], len(steps)), (2, 1, 1))
+        self.assertEqual(steps[0]["video_ts_sec"], 0.8)
+
+    def assert_clean_error(self, path, *extra, message):
+        out = path.parent / "unused" / "draft"
+        stderr = io.StringIO()
+        with redirect_stderr(stderr), self.assertRaises(SystemExit) as failure:
+            main(arguments(path, out) + list(extra))
+        self.assertEqual(failure.exception.code, 2)
+        self.assertIn(message, stderr.getvalue())
+        self.assertNotIn("Traceback", stderr.getvalue())
+        self.assertFalse(out.parent.exists())
+
+    def test_cli_bad_input_and_ranges(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "invalid.mp4"
+            path.touch()
+            self.assert_clean_error(path, message="非空")
+            path.write_bytes(b"invalid video")
+            self.assert_clean_error(path, message="解码")
+            for start, end in [
+                ("1e308", "2"),
+                ("nan", "1"),
+                ("inf", "2"),
+                ("0", "inf"),
+                ("0", "nan"),
+                ("0", "1e308"),
+                ("2", "2"),
+                ("3", "2"),
+                ("-1", "2"),
+            ]:
+                with self.subTest(start=start, end=end):
+                    self.assert_clean_error(
+                        path, "--start", start, "--end", end, message="秒数"
+                    )
+            self.assert_clean_error(path, "--start", "1e308", message="秒数")
+
+    def test_cli_missing_dependencies(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "input.mkv"
+            write_video(path)
+            for module in ("av", "pponnxcr"):
+                with (
+                    self.subTest(module=module),
+                    patch.dict(sys.modules, {module: None}),
+                ):
+                    self.assert_clean_error(path, message=module)
+
+    def test_failed_export_preserves_folders(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "input.mkv"
+            write_video(path)
+            with (
+                patch(
+                    "dev_tools.tactical_video_parse.pipeline.reader", return_value=read
+                ),
+                patch(
+                    "dev_tools.tactical_video_parse.__main__.save",
+                    side_effect=OSError("disk full"),
+                ),
+            ):
+                self.assert_clean_error(path, message="disk full")
+            self.assertEqual(list(path.parent.iterdir()), [path])
 
     def test_short_gold_title_and_tail(self):
         panel = np.zeros((384, 844, 3), np.uint8)
@@ -125,18 +255,7 @@ class VideoTests(unittest.TestCase):
     def test_decode_presentation_range(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "timed.mkv"
-            with av.open(str(path), "w") as dest:
-                stream = dest.add_stream("ffv1", rate=10)
-                stream.width = 384
-                stream.height = 240
-                stream.pix_fmt = "yuv420p"
-                image = np.full((240, 384, 3), 100, np.uint8)
-                image[:12] = image[-12:] = 0
-                for _ in range(10):
-                    dest.mux(
-                        stream.encode(av.VideoFrame.from_ndarray(image, format="bgr24"))
-                    )
-                dest.mux(stream.encode())
+            write_video(path)
             meta = {}
             data = list(frames(path, 0.2, 0.6, meta))
             self.assertEqual([t for t, _ in data], [0.2, 0.3, 0.4, 0.5])
@@ -185,7 +304,7 @@ class VideoTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             video = root / "fixture.mp4"
-            video.touch()
+            write_video(video)
             for actor, title, expected in [
                 ("亚澜", "迅速打捞", 1),
                 ("赛姬", "末日之时", 0),
@@ -205,26 +324,7 @@ class VideoTests(unittest.TestCase):
                         side_effect=sample,
                     ),
                 ):
-                    main(
-                        [
-                            str(video),
-                            "--stage",
-                            "3/1",
-                            "--activity",
-                            "战术档案",
-                            "--activity-date",
-                            "2026-12",
-                            "--author",
-                            "作者",
-                            "--url",
-                            "https://example.org/source",
-                            "--published",
-                            "2026-12-11",
-                            "--output",
-                            str(out),
-                            "--review",
-                        ]
-                    )
+                    main(arguments(video, out))
                 plan = json.loads((out / "plan.json").read_text("utf8"))
                 self.assertFalse(plan["reviewed"] or plan["executable"])
                 self.assertEqual(plan["source"]["path"], str(video.resolve()))

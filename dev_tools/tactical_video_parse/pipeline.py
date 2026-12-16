@@ -1,6 +1,8 @@
 """Extract candidate steps without loading any live automation modules."""
 
 import math
+from contextlib import closing
+from itertools import chain
 
 import cv2
 
@@ -112,7 +114,12 @@ def extract(samples, rules, read, stats, review=None):
 def parse(path, stage, start, end, source, rules, review=None):
     stats = {}
     data = dict(source, path=str(path.resolve()), start=start, end=end)
-    steps = extract(frames(path, start, end, data), rules, reader(), stats, review)
+    # Decode a real frame before loading the OCR models.
+    with closing(frames(path, start, end, data)) as samples:
+        first = next(samples, None)
+        if first is None:
+            raise ValueError("指定区间没有视频帧")
+        steps = extract(chain((first,), samples), rules, reader(), stats, review)
     return {
         "schema_version": 1,
         "stage": stage,
