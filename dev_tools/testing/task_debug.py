@@ -4,12 +4,15 @@ import argparse
 from importlib import import_module
 
 
-def load_config(parser, name, task_name):
+def _require_instance(parser, name):
     from module.config.utils import alas_instance
 
     if name not in alas_instance(include_default=False):
         parser.error("找不到该配置实例，请使用网页中的实例名称")
 
+
+def load_config(parser, name, task_name):
+    _require_instance(parser, name)
     from module.config.config import AzurLaneConfig
 
     return AzurLaneConfig(name, task=task_name)
@@ -79,18 +82,18 @@ def run_ui(argv=None):
     parser.add_argument(
         "page",
         nargs="?",
-        help="目标页面名称（如 page_main、page_arena、page_store）",
+        help="目标页面名称（如 page_main）。Emulator.PackageName=auto 时先连接设备探测区服，再校验页面名",
     )
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument(
         "--list",
         action="store_true",
-        help="按该实例区服列出所有已注册 Page 名称（不连接设备、不截图、不点击）",
+        help="按指定区服离线列出页面，无需打开游戏或连接设备，不截图、不点击。自动探测模式不可用",
     )
     mode.add_argument(
         "--current",
         action="store_true",
-        help="连接设备截首帧并打印当前页面名（已识别页面只读无点击）",
+        help="连接设备截图并打印当前页面名。已识别的常规页面只读，画面未识别或出现网络异常弹窗时，可能点击关闭弹窗或重试",
     )
     args = parser.parse_args(argv)
     if args.page and (args.list or args.current):
@@ -98,15 +101,29 @@ def run_ui(argv=None):
     if not args.page and not args.list and not args.current:
         parser.error("请指定目标页面名称，或使用 --list / --current")
 
-    config = load_config(parser, args.config, "Alas")
-    package = getattr(config, "Emulator_PackageName", None)
+    _require_instance(parser, args.config)
+    from module.config.deep import deep_get
+    from module.config.server import VALID_SERVER
+    from module.config.utils import filepath_config, read_file
+
+    # The config updater replaces invalid select values with the default "auto".
+    package = deep_get(read_file(filepath_config(args.config)), "Alas.Emulator.PackageName")
+    if package == "auto":
+        if args.list:
+            parser.error("该实例未指定区服（Emulator.PackageName=auto），无法在不连接设备时列出区服页面")
+    elif not isinstance(package, str) or package not in VALID_SERVER:
+        _reject_invalid_package(parser, package)
+
+    from module.config.config import AzurLaneConfig
+
+    config = AzurLaneConfig(args.config, task="Alas")
+    if config.Emulator_PackageName != package:
+        parser.error(f"加载前后区服配置不一致（原始 Emulator.PackageName={package!r}），请检查实例配置")
     server_ready = init_server(config)
     if not server_ready and package != "auto":
         _reject_invalid_package(parser, package)
 
     if args.list:
-        if not server_ready:
-            parser.error("该实例未指定区服（Emulator.PackageName=auto），无法在不连接设备时列出区服页面")
         from tasks.base.page import Page
 
         for page_name in Page.all_pages:

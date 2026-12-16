@@ -22672,16 +22672,16 @@
           "has_automatic_assertion": true,
           "fixtures": [],
           "status": "已纳入",
-          "reason": "校验空值、纯空白或未知包名在 --list、--current 与页面跳转模式下均直接报实际包名并退出，不创建设备且不误报 auto。"
+          "reason": "三种导航模式均在配置更新前拒绝非法原值，退出码为 2，不写配置、不创建设备。有效区服和自动探测值经真实配置加载后保持不变。"
         },
         {
-          "id": "tests.core.test_task_entries.SharedEntryTests.test_ui_standalone_auto_package_navigation_probes_before_screenshot_or_click",
+          "id": "tests.core.test_task_entries.SharedEntryTests.test_ui_standalone_auto_package_navigation_validates_before_entry_capture_or_click",
           "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
           "fixtures": [],
           "status": "已纳入",
-          "reason": "校验 auto 包名先探测区服再校验页面，非法页不截图不点击，合法页通过后再截图并执行 ui_ensure。"
+          "reason": "自动探测区服后再校验页面名。非法页在入口层无显式预截图与点击（Device 初始化自动测速除外），合法页通过后再由入口截图并跳转。"
         }
       ]
     },

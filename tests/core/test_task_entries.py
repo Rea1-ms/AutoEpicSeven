@@ -2,7 +2,6 @@
 
 import contextlib
 import io
-import json
 import runpy
 import subprocess
 import sys
@@ -158,8 +157,10 @@ from unittest.mock import patch
 
 package, game_lang, extra_arg = sys.argv[1], sys.argv[2], sys.argv[3]
 cfg = SimpleNamespace(Emulator_PackageName=package, Emulator_GameLanguage=game_lang)
+raw = {"Alas": {"Emulator": {"PackageName": package}}}
 with patch.object(sys, "argv", ["tasks/base/ui.py", "offline", extra_arg]), \\
         patch("module.config.utils.alas_instance", return_value=["offline"]), \\
+        patch("module.config.utils.read_file", return_value=raw), \\
         patch("module.config.config.AzurLaneConfig", return_value=cfg), \\
         patch("module.device.device.Device", side_effect=AssertionError("Device must not be created")):
     runpy.run_path("tasks/base/ui.py", run_name="__main__")
@@ -218,8 +219,8 @@ with patch.object(sys, "argv", ["tasks/base/ui.py", "offline", extra_arg]), \\
             timeout=45,
             check=False,
         )
-        self.assertNotEqual(auto_res.returncode, 0)
-        self.assertIn("auto", auto_res.stderr)
+        self.assertEqual(auto_res.returncode, 2)
+        self.assertIn("Emulator.PackageName=auto", auto_res.stderr)
 
     def test_ui_standalone_current_and_navigation_validation(self):
         root = Path(__file__).resolve().parents[2]
@@ -231,11 +232,13 @@ with patch.object(sys, "argv", ["tasks/base/ui.py", "offline", extra_arg]), \\
         self.addCleanup(setattr, _test_server, "server", before_server)
         self.addCleanup(_test_server.set_lang, before_lang)
 
-        # --current: connects device, screenshots once, prints current page name without clicking
+        raw = {"Alas": {"Emulator": {"PackageName": "OVERSEA-Play"}}}
+        # The entry itself does not click when the page is recognized normally.
         stdout = io.StringIO()
         with patch.object(sys, "argv", [str(script), "offline", "--current"]), \
                 patch.object(sys, "path", sys.path.copy()), \
                 patch("module.config.utils.alas_instance", return_value=["offline"]), \
+                patch("module.config.utils.read_file", return_value=raw), \
                 patch("module.config.config.AzurLaneConfig") as config, \
                 patch("module.device.device.Device") as device, \
                 patch("tasks.base.ui.UI") as ui_cls, \
@@ -260,6 +263,7 @@ with patch.object(sys, "argv", ["tasks/base/ui.py", "offline", extra_arg]), \\
         with patch.object(sys, "argv", [str(script), "offline", "page_arena"]), \
                 patch.object(sys, "path", sys.path.copy()), \
                 patch("module.config.utils.alas_instance", return_value=["offline"]), \
+                patch("module.config.utils.read_file", return_value=raw), \
                 patch("module.config.config.AzurLaneConfig") as config, \
                 patch("module.device.device.Device") as device, \
                 patch("tasks.base.ui.UI") as ui_cls:
@@ -280,6 +284,7 @@ with patch.object(sys, "argv", ["tasks/base/ui.py", "offline", extra_arg]), \\
         with patch.object(sys, "argv", [str(script), "offline", "page_not_exist"]), \
                 patch.object(sys, "path", sys.path.copy()), \
                 patch("module.config.utils.alas_instance", return_value=["offline"]), \
+                patch("module.config.utils.read_file", return_value=raw), \
                 patch("module.config.config.AzurLaneConfig") as config, \
                 patch("module.device.device.Device") as device, \
                 patch("tasks.base.ui.UI") as ui_cls, \
@@ -303,8 +308,10 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 cfg = SimpleNamespace(Emulator_PackageName="CN-Official", Emulator_GameLanguage="cn")
+raw = {"Alas": {"Emulator": {"PackageName": cfg.Emulator_PackageName}}}
 with patch.object(sys, "argv", ["tasks/base/ui.py", "offline", "page_huche_shop"]), \\
         patch("module.config.utils.alas_instance", return_value=["offline"]), \\
+        patch("module.config.utils.read_file", return_value=raw), \\
         patch("module.config.config.AzurLaneConfig", return_value=cfg), \\
         patch("module.device.device.Device", side_effect=AssertionError("Device must not be created")):
     runpy.run_path("tasks/base/ui.py", run_name="__main__")
@@ -405,46 +412,84 @@ with patch.object(sys, "argv", ["tasks/base/ui.py", "offline", "page_huche_shop"
             device.assert_not_called()
 
     def test_ui_standalone_rejects_empty_and_unknown_package_without_device(self):
-        root = Path(__file__).resolve().parents[2]
-        runner_code = """
-import json
-import runpy
-import sys
-from types import SimpleNamespace
-from unittest.mock import patch
+        from dev_tools.testing.task_debug import run_ui
+        from module.config import config_updater, utils
+        from module.config.config import AzurLaneConfig
 
-package = json.loads(sys.argv[1])
-extra_arg = sys.argv[2]
-cfg = SimpleNamespace(Emulator_PackageName=package, Emulator_GameLanguage="cn")
-with patch.object(sys, "argv", ["tasks/base/ui.py", "offline", extra_arg]), \\
-        patch("module.config.utils.alas_instance", return_value=["offline"]), \\
-        patch("module.config.config.AzurLaneConfig", return_value=cfg), \\
-        patch("module.device.device.Device", side_effect=AssertionError("Device must not be created")):
-    runpy.run_path("tasks/base/ui.py", run_name="__main__")
-"""
-        for package in ("", "   ", None, "com.unknown.pkg"):
-            for extra_arg in ("--list", "--current", "page_main"):
-                with self.subTest(package=package, extra_arg=extra_arg):
-                    res = subprocess.run(
-                        [sys.executable, "-B", "-X", "utf8", "-c", runner_code, json.dumps(package), extra_arg],
-                        cwd=root,
-                        capture_output=True,
-                        text=True,
-                        encoding="utf-8",
-                        timeout=45,
-                        check=False,
-                    )
-                    self.assertNotEqual(res.returncode, 0, res.stdout + res.stderr)
-                    self.assertNotIn("Device must not be created", res.stderr)
-                    self.assertNotIn("AssertionError", res.stderr)
-                    self.assertNotIn("auto", res.stderr.lower())
-                    if package == "com.unknown.pkg":
-                        self.assertIn("com.unknown.pkg", res.stderr)
+        self.addCleanup(setattr, _test_server, "server", _test_server.server)
+        self.addCleanup(_test_server.set_lang, _test_server.lang)
+        path = utils.filepath_config("offline")
+        original_read = utils.read_file
+
+        def read_config(file):
+            if file == path:
+                return {"Alas": {"Emulator": {"PackageName": package}}}
+            self.assertEqual(file, utils.filepath_args())
+            return original_read(file)
+
+        class DeviceRequested(Exception):
+            pass
+
+        with (
+            patch.object(utils, "alas_instance", return_value=["offline"]),
+            patch.object(utils, "read_file", side_effect=read_config) as raw_read,
+            patch.object(config_updater, "read_file", side_effect=read_config) as updater_read,
+            patch.object(utils, "write_file") as raw_write,
+            # The offline runner guards account I/O on the subclass. Use the real
+            # updater with the in-memory profile above and intercept every save.
+            patch.object(AzurLaneConfig, "read_file", config_updater.ConfigUpdater.read_file),
+            patch.object(AzurLaneConfig, "write_file") as updater_write,
+            patch("module.device.device.Device", side_effect=DeviceRequested) as device,
+        ):
+            with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as missing:
+                run_ui(["unknown", "--list"])
+            self.assertEqual(missing.exception.code, 2)
+            raw_read.assert_not_called()
+
+            for package in ("", "   ", None, 12, [], {}, "Auto", " auto ", "bogus",
+                            "com.unknown.pkg", "oversea-play", "com.stove.epic7.google"):
+                for mode in ("--list", "--current", "page_main"):
+                    stderr = io.StringIO()
+                    with self.subTest(package=package, mode=mode), contextlib.redirect_stderr(stderr):
+                        with self.assertRaises(SystemExit) as result:
+                            run_ui(["offline", mode])
+                        self.assertEqual(result.exception.code, 2)
+                        self.assertIn(f"Emulator.PackageName={package!r}", stderr.getvalue())
+                        self.assertNotIn("Emulator.PackageName=auto", stderr.getvalue())
+                        updater_read.assert_not_called()
+                        raw_write.assert_not_called()
+                        updater_write.assert_not_called()
+                        device.assert_not_called()
+
+            # Keep the real updater and stop at the device boundary.
+            for package in ("CN-Official", "OVERSEA-Play", "auto"):
+                with self.subTest(package=package, mode="--list"), contextlib.redirect_stdout(io.StringIO()) as out:
+                    device.reset_mock()
+                    updater_read.reset_mock()
+                    if package == "auto":
+                        with contextlib.redirect_stderr(io.StringIO()) as err, self.assertRaises(SystemExit) as result:
+                            run_ui(["offline", "--list"])
+                        self.assertEqual(result.exception.code, 2)
+                        self.assertIn("Emulator.PackageName=auto", err.getvalue())
+                        updater_read.assert_not_called()
                     else:
-                        self.assertIn(repr(package), res.stderr)
-                        self.assertIn("为空", res.stderr)
+                        run_ui(["offline", "--list"])
+                        updater_read.assert_any_call(path)
+                        self.assertEqual(_test_server.server, package)
+                        self.assertIn("page_main", out.getvalue().splitlines())
+                    device.assert_not_called()
+                for mode in ("--current", "page_main"):
+                    with self.subTest(package=package, mode=mode):
+                        device.reset_mock()
+                        with self.assertRaises(DeviceRequested):
+                            run_ui(["offline", mode])
+                        device.assert_called_once()
+                        config = device.call_args.kwargs["config"]
+                        self.assertIsInstance(config, AzurLaneConfig)
+                        self.assertEqual(config.Emulator_PackageName, package)
 
-    def test_ui_standalone_auto_package_navigation_probes_before_screenshot_or_click(self):
+    def test_ui_standalone_auto_package_navigation_validates_before_entry_capture_or_click(self):
+        # The mock excludes screenshots taken by Device.__init__ during automatic speed tests.
         root = Path(__file__).resolve().parents[2]
         runner_code = """
 import runpy
@@ -485,8 +530,10 @@ def fake_ui(config, device=None):
     return ui_instance
 
 
+raw = {"Alas": {"Emulator": {"PackageName": cfg.Emulator_PackageName}}}
 with patch.object(sys, "argv", ["tasks/base/ui.py", "offline", target_page]), \\
         patch("module.config.utils.alas_instance", return_value=["offline"]), \\
+        patch("module.config.utils.read_file", return_value=raw), \\
         patch("module.config.config.AzurLaneConfig", return_value=cfg), \\
         patch("module.device.device.Device", side_effect=fake_device) as device_cls:
     exit_code = None
@@ -515,7 +562,7 @@ if expect_valid:
     assert ui_calls == [(cfg, dev)], ui_calls
 else:
     assert exit_code not in (0, None), f"expected non-zero exit, got {exit_code}"
-    assert events == ["device"], events
+    assert events == ["device"], f"unexpected entry capture or click after device initialization: {events}"
     dev.screenshot.assert_not_called()
     dev.click.assert_not_called()
     assert ui_calls == [], ui_calls

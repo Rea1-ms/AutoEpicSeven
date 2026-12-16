@@ -1,6 +1,8 @@
 # 单文件调试
 
-从仓库根目录运行任务文件，传入网页中已有的实例名。程序连接该实例的设备，截取首帧，再直接调用表中对应的业务步骤。页面跳转会实际点击并可能处理途中弹窗，不启动日常调度。请先打开游戏。
+从仓库根目录运行任务文件，传入网页中已有的实例名。通常需要先打开游戏，程序会连接设备、截取首帧，再执行表中对应的步骤。页面跳转会实际点击并可能处理途中弹窗，不启动日常调度。
+
+`tasks/base/ui.py` 的 `--list`（离线列出页面）无需打开游戏或连接设备，也不截图。`tasks/login/login.py` 的 `--action start`（启动并登录）会主动拉起游戏。它和 `--action login`（登录已运行的游戏）都跳过入口预截图，设备初始化时的自动测速仍可能截图。
 
 每个文件都可用 `--help`（查看帮助）先看用途，不连接设备。常驻和限时活动共用活动页入口。社区签到及社区登录没有游戏画面，继续用原有入口。
 
@@ -43,8 +45,8 @@
 | 命令 | 执行内容 |
 | --- | --- |
 | `python tasks/base/ui.py "<实例名>" --list` | 按该实例区服列出所有已注册 `Page` 名称；不连接设备、不截图、不点击。 |
-| `python tasks/base/ui.py "<实例名>" --current` | 连接设备截首帧，调用 `UI(config, device).ui_get_current_page(skip_first_screenshot=True)` 打印当前页面名；已识别页面只读无点击。 |
-| `python tasks/base/ui.py "<实例名>" <page_name>` | 校验 `<page_name>`（如 `page_main`、`page_arena`、`page_store`）属于当前区服后，调用 `UI(config, device).ui_ensure(target_page)` 到达目标页，自动处理途中常规弹窗。 |
+| `python tasks/base/ui.py "<实例名>" --current` | 连接设备截图并打印当前页面名。已识别的常规页面只读，不点击。画面未识别或出现网络异常弹窗时，可能点击关闭弹窗或重试。 |
+| `python tasks/base/ui.py "<实例名>" <page_name>` | 校验页面名后跳转到目标页，自动处理途中常规弹窗。设置为 `Emulator.PackageName=auto`（自动选择区服）时，先连接设备探测区服，再校验页面名，此时无法离线列出页面。 |
 | `python tasks/login/login.py "<实例名>"`（或 `--action maintenance`） | 默认行为：在维护页读取剩余分钟，可能关闭遮挡公告，不改排期。 |
 | `python tasks/login/login.py "<实例名>" --action login` | 对当前已运行游戏调用 `Login(config, device).handle_app_login(wait_startup=False)`，完成登录确认、公告与每日签到日历弹窗处理并进入大厅；常规流程不主动重启、不启动日常调度（遇维护或登录异常仍沿用内置保护）。 |
 | `python tasks/login/login.py "<实例名>" --action start` | 调用 `Login(config, device).app_start()` 启动或拉起游戏并完成登录进大厅。 |
