@@ -312,14 +312,15 @@ def package(output, shell=DEFAULT_DESKTOP, branch=None):
     if branch == "release/alas":
         from alas_archive import check_inputs, write_notices
         write_notices(ROOT, bundle)
-        check_inputs(bundle)
+        roots = (ROOT, work, output, sys.base_prefix, os.environ.get("AES_ALAS_WORK_ROOT", ROOT))
+        check_inputs(bundle, roots)
     with ZipFile(candidate, "x", compression=ZIP_DEFLATED, compresslevel=3) as zip_file:
         for path in sorted(bundle.rglob("*")):
             if path.is_file() and not excluded(path.relative_to(bundle).as_posix(), branch == "release/alas"):
                 zip_file.write(path, path.relative_to(work))
     if branch == "release/alas":
         commit = json.loads((runtime / "portable.json").read_bytes())["commit"]
-        validate(candidate, (ROOT, work, sys.base_prefix), commit)
+        validate(candidate, roots, commit)
     verify_desktop(bundle / "desktop" / executables[0].name)
     verify_backend(bundle)
     candidate.rename(archive)

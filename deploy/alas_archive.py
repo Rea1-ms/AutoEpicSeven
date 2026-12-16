@@ -285,11 +285,15 @@ def write_notices(root, bundle):
             stream.write(data)
 
 
-def check_inputs(bundle):
-    """Before writing a ZIP, bind selected bytes to the pinned original references."""
-    check = ContentCheck((bundle.parent, bundle.parent.parent))
-    for name in sorted(check.reviewed.keys() | check.drives.keys() | check.examples.keys() | LAUNCHERS.keys() | NOTICES.keys()):
-        path = bundle / name.removeprefix('AES-alas/')
+def check_inputs(bundle, roots=()):
+    """Check every selected member before writing, including the required originals."""
+    check = ContentCheck((*roots, bundle.parent, bundle.parent.parent))
+    required = check.reviewed.keys() | check.drives.keys() | check.examples.keys() | LAUNCHERS.keys() | NOTICES.keys()
+    for path in sorted(bundle.rglob('*')):
+        relative = path.relative_to(bundle).as_posix()
+        if not path.is_file() or excluded(relative):
+            continue
+        name = 'AES-alas/' + relative
         info = path.lstat()
         if (not stat.S_ISREG(info.st_mode) or
                 getattr(info, 'st_file_attributes', 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT or
@@ -298,6 +302,9 @@ def check_inputs(bundle):
         check.metadata(name.encode())
         with path.open('rb') as source:
             check.member(name, source)
+        required.discard(name)
+    if required:
+        raise ValueError('Missing required release member')
 
 
 def check_launcher(name, data):
@@ -362,6 +369,46 @@ def drive_marks(buf, base):
         yield [base, i, hashlib.sha256(prefix + rest).hexdigest()]
 
 
+def user_profile():
+    """The isolated build sets HOME and USERPROFILE to a temporary directory."""
+    if os.name != 'nt':
+        import pwd
+        return Path(pwd.getpwuid(os.getuid()).pw_dir)
+    import ctypes
+    from ctypes import wintypes
+    lookup = ctypes.WinDLL('shell32').SHGetFolderPathW
+    lookup.argtypes = (wintypes.HWND, ctypes.c_int, wintypes.HANDLE, wintypes.DWORD, wintypes.LPWSTR)
+    lookup.restype = ctypes.c_long
+    profile = ctypes.create_unicode_buffer(260)
+    # CSIDL_PROFILE, current token. Never log account details.
+    if lookup(None, 0x28, None, 0, profile) != 0 or not Path(profile.value).is_absolute():
+        raise ValueError('Cannot determine user profile')
+    return Path(profile.value)
+
+
+def path_markers(roots):
+    profile = user_profile()
+    accounts = {profile.name}
+    if os.name == 'nt':
+        accounts.add(os.getlogin())
+    # Match directory components even without a volume or in a relative ZIP name.
+    paths = {f'{folder}/{account}' for account in accounts if account
+             for folder in ('users', 'home', 'documents and settings')}
+    for root in (*roots, profile, Path.home(), Path(__file__).resolve().parents[1]):
+        path = Path(root).absolute()
+        for candidate in (path, path.resolve()):
+            if candidate != candidate.parent:
+                paths.add(candidate.as_posix())
+    markers = set()
+    for path in paths:
+        # Match the same encodings used by inspect(), including wide non-ASCII names.
+        for spelling in {path, path.lower(), path.upper()}:
+            for encoding in ('utf-8', 'utf-16le', 'utf-16be'):
+                marker = normalized(spelling.encode(encoding).replace(b'\0', b''))
+                markers.add(re.sub(rb'/{2,}', b'/', marker))
+    return markers
+
+
 class ContentCheck:
     """One reader for loose release inputs and both archive validation paths."""
 
@@ -372,25 +419,13 @@ class ContentCheck:
         self.bound = {r['sha256'] for r in self.reviewed.values()} | {r[0] for r in self.drives.values()}
         self.examples = example_references()
         self.bound.update(self.examples.values())
-        self.markers = set()
-        if os.name == 'nt':
-            # HOME is synthetic inside the build. Read the process identity.
-            self.login = normalized(os.getlogin().encode())
-        else:
-            self.login = None
-        for root in (*roots, Path.home()):
-            root = Path(root).resolve()
-            if root != root.parent:
-                self.markers.add(normalized(str(root).encode()))
+        self.markers = path_markers(roots)
 
-    def inspect(self, data, pinned=False, base=0, label=None, public_client=False):
+    def inspect(self, data, pinned=False, base=0, label=None):
         buf = normalized(data.replace(b'\0', b''))
         flat = URL_START.sub(b'://', buf).replace(b'//', b'/') if b'://' in buf else buf.replace(b'//', b'/')
-        # The frozen updater contains a public storage namespace. It is not
-        # a local account. Only its exact, pre-reviewed file may use it.
-        if self.login and self.login in flat and not public_client:
-            raise ValueError('Embedded workstation path')
-        if any(marker in flat for marker in self.markers) or b':/' in buf and JOB_ROOT.search(buf):
+        paths = re.sub(rb'/{2,}', b'/', flat) if b'//' in flat else flat
+        if any(marker in paths for marker in self.markers) or b':/' in buf and JOB_ROOT.search(buf):
             raise ValueError('Embedded workstation path')
         if any(part in flat for part in (b':/', b'/artifacts/', b'/.cache-alas/', b'/wheel-stage/')):
             for match in BUILD_PATH.finditer(flat):
@@ -430,7 +465,7 @@ class ContentCheck:
             zip_header |= b'PK\x03\x04' in data
             wheel_record |= b'.dist-info/WHEEL' in data or b'.dist-info/RECORD' in data
             label = GIT_BUILD_LABELS.get(name) if expected else None
-            marks.extend(self.inspect(data, row is not None or template, size - len(tail), label, public_client))
+            marks.extend(self.inspect(data, row is not None or template, size - len(tail), label))
             size += len(chunk)
             if row:
                 if size > 40 * CHUNK:

@@ -5,6 +5,7 @@ param(
     [Parameter(Mandatory)][string]$Commit,
     [string]$OfflineKit,
     [string]$BootstrapPython,
+    [string]$WorkRoot,
     [switch]$ValidateOnly
 )
 $ErrorActionPreference = 'Stop'
@@ -35,6 +36,12 @@ if (!$OfflineKit -or !$BootstrapPython -or ![IO.Path]::IsPathFullyQualified($Boo
 . "$PSScriptRoot/alas_child.ps1"
 Assert-AlasBootstrap $BootstrapPython
 $jobEnv = New-AlasEnvironment
+if ($WorkRoot) {
+    if (![IO.Path]::IsPathFullyQualified($WorkRoot) -or !(Test-Path -LiteralPath $WorkRoot -PathType Container)) {
+        throw '构建工作根目录无效。'
+    }
+    $jobEnv.AES_ALAS_WORK_ROOT = [IO.Path]::GetFullPath($WorkRoot)
+}
 $cache = Join-Path $root '.cache-alas'
 $plan = Invoke-AlasProcess $BootstrapPython @('-I','-B','-S',"$PSScriptRoot/prepare_alas.py",$OfflineKit) $jobEnv $root -Capture
 if (!$plan) { throw '原版离线输入校验失败。' }
