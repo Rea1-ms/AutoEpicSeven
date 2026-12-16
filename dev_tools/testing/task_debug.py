@@ -100,11 +100,13 @@ def run_ui(argv=None):
 
     config = load_config(parser, args.config, "Alas")
     package = getattr(config, "Emulator_PackageName", None)
+    server_ready = init_server(config)
+    if not server_ready and package != "auto":
+        _reject_invalid_package(parser, package)
+
     if args.list:
-        if not init_server(config):
-            if package == "auto":
-                parser.error("该实例未指定区服（Emulator.PackageName=auto），无法在不连接设备时列出区服页面")
-            _reject_invalid_package(parser, package)
+        if not server_ready:
+            parser.error("该实例未指定区服（Emulator.PackageName=auto），无法在不连接设备时列出区服页面")
         from tasks.base.page import Page
 
         for page_name in Page.all_pages:
@@ -120,9 +122,7 @@ def run_ui(argv=None):
         return
 
     device = None
-    if not init_server(config):
-        if package != "auto":
-            _reject_invalid_package(parser, package)
+    if not server_ready:
         device = open_device(config, screenshot=False)
     from tasks.base.page import Page
 

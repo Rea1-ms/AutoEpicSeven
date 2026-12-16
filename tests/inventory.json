@@ -22672,7 +22672,7 @@
           "has_automatic_assertion": true,
           "fixtures": [],
           "status": "已纳入",
-          "reason": "校验空值或未知包名在 --list 与页面跳转模式下均直接报实际包名并退出，不创建设备且不误报 auto。"
+          "reason": "校验空值、纯空白或未知包名在 --list、--current 与页面跳转模式下均直接报实际包名并退出，不创建设备且不误报 auto。"
         },
         {
           "id": "tests.core.test_task_entries.SharedEntryTests.test_ui_standalone_auto_package_navigation_probes_before_screenshot_or_click",

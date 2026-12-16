@@ -422,8 +422,8 @@ with patch.object(sys, "argv", ["tasks/base/ui.py", "offline", extra_arg]), \\
         patch("module.device.device.Device", side_effect=AssertionError("Device must not be created")):
     runpy.run_path("tasks/base/ui.py", run_name="__main__")
 """
-        for package in ("", None, "com.unknown.pkg"):
-            for extra_arg in ("--list", "page_main"):
+        for package in ("", "   ", None, "com.unknown.pkg"):
+            for extra_arg in ("--list", "--current", "page_main"):
                 with self.subTest(package=package, extra_arg=extra_arg):
                     res = subprocess.run(
                         [sys.executable, "-B", "-X", "utf8", "-c", runner_code, json.dumps(package), extra_arg],
