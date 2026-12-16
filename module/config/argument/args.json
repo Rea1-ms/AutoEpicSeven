@@ -812,6 +812,25 @@
         "type": "checkbox",
         "value": true
       },
+      "OpponentType": {
+        "type": "select",
+        "value": "NPC",
+        "option": [
+          "NPC",
+          "Real"
+        ]
+      },
+      "RealOpponentMinWinChance": {
+        "type": "select",
+        "value": 70,
+        "option": [
+          50,
+          60,
+          70,
+          80,
+          90
+        ]
+      },
       "NPCCombatFastBattle": {
         "type": "checkbox",
         "value": true
@@ -1024,6 +1043,171 @@
         "type": "input",
         "value": "02:00",
         "display": "hide"
+      }
+    }
+  },
+  "JourneyCheckIn": {
+    "Scheduler": {
+      "Enable": {
+        "type": "checkbox",
+        "value": false,
+        "option": [
+          true,
+          false
+        ]
+      },
+      "NextRun": {
+        "type": "datetime",
+        "value": "2020-01-01 00:00:00",
+        "validate": "datetime"
+      },
+      "Command": {
+        "type": "input",
+        "value": "JourneyCheckIn",
+        "display": "hide"
+      },
+      "ServerUpdate": {
+        "type": "input",
+        "value": "02:00",
+        "display": "hide"
+      }
+    },
+    "JourneyCheckIn": {
+      "ClaimDailyReward": {
+        "type": "checkbox",
+        "value": true
+      }
+    }
+  },
+  "EpicRoadDaily": {
+    "Scheduler": {
+      "Enable": {
+        "type": "checkbox",
+        "value": false,
+        "option": [
+          true,
+          false
+        ]
+      },
+      "NextRun": {
+        "type": "datetime",
+        "value": "2020-01-01 00:00:00",
+        "validate": "datetime"
+      },
+      "Command": {
+        "type": "input",
+        "value": "EpicRoadDaily",
+        "display": "hide"
+      },
+      "ServerUpdate": {
+        "type": "input",
+        "value": "02:00",
+        "display": "hide"
+      }
+    },
+    "EpicRoadDaily": {
+      "ClaimDailyRewards": {
+        "type": "checkbox",
+        "value": true
+      }
+    }
+  },
+  "GoldenDestiny": {
+    "Scheduler": {
+      "Enable": {
+        "type": "checkbox",
+        "value": false,
+        "option": [
+          true,
+          false
+        ]
+      },
+      "NextRun": {
+        "type": "datetime",
+        "value": "2020-01-01 00:00:00",
+        "validate": "datetime"
+      },
+      "Command": {
+        "type": "input",
+        "value": "GoldenDestiny",
+        "display": "hide"
+      },
+      "ServerUpdate": {
+        "type": "input",
+        "value": "02:00",
+        "display": "hide"
+      }
+    },
+    "GoldenDestiny": {
+      "ClaimFreeSummon": {
+        "type": "checkbox",
+        "value": true
+      }
+    }
+  },
+  "ShadowCompany": {
+    "Scheduler": {
+      "Enable": {
+        "type": "checkbox",
+        "value": false,
+        "option": [
+          true,
+          false
+        ]
+      },
+      "NextRun": {
+        "type": "datetime",
+        "value": "2020-01-01 00:00:00",
+        "validate": "datetime"
+      },
+      "Command": {
+        "type": "input",
+        "value": "ShadowCompany",
+        "display": "hide"
+      },
+      "ServerUpdate": {
+        "type": "input",
+        "value": "02:00",
+        "display": "hide"
+      }
+    },
+    "ShadowCompany": {
+      "ClaimRequestRewards": {
+        "type": "checkbox",
+        "value": true
+      }
+    }
+  },
+  "ArteraIdleForge": {
+    "Scheduler": {
+      "Enable": {
+        "type": "checkbox",
+        "value": false,
+        "option": [
+          true,
+          false
+        ]
+      },
+      "NextRun": {
+        "type": "datetime",
+        "value": "2020-01-01 00:00:00",
+        "validate": "datetime"
+      },
+      "Command": {
+        "type": "input",
+        "value": "ArteraIdleForge",
+        "display": "hide"
+      },
+      "ServerUpdate": {
+        "type": "input",
+        "value": "02:00",
+        "display": "hide"
+      }
+    },
+    "ArteraIdleForge": {
+      "StrikeCount": {
+        "type": "input",
+        "value": 30
       }
     }
   },
@@ -1394,6 +1578,36 @@
         "type": "input",
         "value": "02:00",
         "display": "hide"
+      }
+    },
+    "Pets": {
+      "AutoReleaseLowGrade": {
+        "type": "checkbox",
+        "value": false
+      },
+      "ReleaseGradeS": {
+        "type": "checkbox",
+        "value": false
+      },
+      "ReleaseGradeA": {
+        "type": "checkbox",
+        "value": false
+      },
+      "ReleaseGradeB": {
+        "type": "checkbox",
+        "value": false
+      },
+      "ReleaseGradeC": {
+        "type": "checkbox",
+        "value": true
+      },
+      "ReleaseGradeD": {
+        "type": "checkbox",
+        "value": true
+      },
+      "IncludeSpecialPets": {
+        "type": "checkbox",
+        "value": false
       }
     }
   },

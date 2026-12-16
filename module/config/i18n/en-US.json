@@ -66,6 +66,26 @@
       "name": "Reputation",
       "help": "Claim the Reputation achievement rewards from the menu, tab by tab, with Receive All."
     },
+    "JourneyCheckIn": {
+      "name": "Record of the Journey",
+      "help": "Claims the highlighted free daily check-in reward in the Event hub. Never buys missed days or presses Catch-Up Check-In."
+    },
+    "EpicRoadDaily": {
+      "name": "Epic Road: daily missions",
+      "help": "Claims completed Arena and Energy daily missions in the Epic Road event. Never presses Go and never claims season missions."
+    },
+    "GoldenDestiny": {
+      "name": "Golden Destiny: free summon",
+      "help": "Claims the daily free summon on the Golden Destiny event board. Paid summons are never pressed."
+    },
+    "ShadowCompany": {
+      "name": "Shadow Company: rank rewards",
+      "help": "Claims unlocked Request Rewards in Shadow Company. Does not complete requests or play Strategic Archive."
+    },
+    "ArteraIdleForge": {
+      "name": "Artera's Idle Forge: strikes",
+      "help": "Presses the free Strike button a configured number of times in Artera's Idle Forge. Does not sell inventory, buy upgrades, or claim missions."
+    },
     "SecretShop": {
       "name": "Secret Shop",
       "help": ""
@@ -612,11 +632,11 @@
     },
     "ClaimWeeklyRewards": {
       "name": "Claim Weekly Rewards",
-      "help": "Automatically claim weekly rewards when the popup appears during arena entry."
+      "help": "Automatically claim the selected weekly ranking reward when its popup appears during Arena entry. If disabled, Arena stops at that popup without claiming."
     },
     "WeeklyReward": {
       "name": "Weekly Ranking Reward",
-      "help": "Choose Skystone or Mystic Medals when entering Arena. Defaults to Skystone.",
+      "help": "Which reward to take in the Weekly Rank Reward Selection popup on Arena entry. Defaults to Skystones.",
       "Skystone": "Skystone",
       "MysticMedals": "Mystic Medals"
     },
@@ -629,8 +649,23 @@
       "help": "Automatically read the battle pass level and claim rewards."
     },
     "NPCCombat": {
-      "name": "Farm NPC",
-      "help": "Enable automatic NPC battles in arena."
+      "name": "Automatic Arena Battles",
+      "help": "Enable automatic Arena battles. Choose NPC Challenge bots or real player opponents below."
+    },
+    "OpponentType": {
+      "name": "Opponent Type",
+      "help": "NPC: fight the bots in NPC Challenge. Real: fight players from the Opponents tab and estimate the chance of winning from the visible hero levels before every battle.",
+      "NPC": "NPC Challenge (bots)",
+      "Real": "Real opponents (players)"
+    },
+    "RealOpponentMinWinChance": {
+      "name": "Minimum Estimated Win Chance",
+      "help": "Fight a real opponent only when the best estimate is at least this value. The estimate compares the sum of visible enemy hero levels (1–60) with a full four-hero level-60 team; it is a heuristic, not a guarantee.",
+      "50": "50%",
+      "60": "60%",
+      "70": "70%",
+      "80": "80%",
+      "90": "90%"
     },
     "NPCCombatFastBattle": {
       "name": "Use Fast Battle",
@@ -746,6 +781,40 @@
     "BuyInheritanceGreaterAccessoryCharm": {
       "name": "Buy 2 Greater Accessory Charms (Inheritance)",
       "help": "Buy the weekly-limited pack of 2 Greater Accessory Charms in the Inheritance store."
+    }
+  },
+  "Pets": {
+    "_info": {
+      "name": "Pets settings",
+      "help": "Controls free pet adoption and automatic release of low-grade level-1 pets when the pack is full."
+    },
+    "AutoReleaseLowGrade": {
+      "name": "Auto-release low-grade pets when full",
+      "help": "When Pet House is full, use Release → Auto Select before adoption. Only level-1 pets of the selected grades are released; the game confirms the irreversible release."
+    },
+    "ReleaseGradeS": {
+      "name": "Release grade S pets",
+      "help": "Include grade S in Auto Select. Off by default for higher grades; special pets stay excluded unless separately allowed."
+    },
+    "ReleaseGradeA": {
+      "name": "Release grade A pets",
+      "help": "Include grade A in Auto Select. Off by default for higher grades; special pets stay excluded unless separately allowed."
+    },
+    "ReleaseGradeB": {
+      "name": "Release grade B pets",
+      "help": "Include grade B in Auto Select. Off by default for higher grades; special pets stay excluded unless separately allowed."
+    },
+    "ReleaseGradeC": {
+      "name": "Release grade C pets",
+      "help": "Include grade C in Auto Select. Off by default for higher grades; special pets stay excluded unless separately allowed."
+    },
+    "ReleaseGradeD": {
+      "name": "Release grade D pets",
+      "help": "Include grade D in Auto Select. Off by default for higher grades; special pets stay excluded unless separately allowed."
+    },
+    "IncludeSpecialPets": {
+      "name": "Include Special pets",
+      "help": "Enable only if you accept releasing special level-1 pets too. When off, the game option “Do not include Special Pets” is kept enabled."
     }
   },
   "PetsGift": {
@@ -1107,6 +1176,56 @@
       "help": "Recognizes summon result names and records them in the log. Accuracy is currently low; results are for reference only."
     }
   },
+  "JourneyCheckIn": {
+    "_info": {
+      "name": "Record of the Journey settings",
+      "help": ""
+    },
+    "ClaimDailyReward": {
+      "name": "Claim free daily reward",
+      "help": "Click the highlighted daily cell. Paid Catch-Up Check-In is never used."
+    }
+  },
+  "EpicRoadDaily": {
+    "_info": {
+      "name": "Epic Road daily settings",
+      "help": ""
+    },
+    "ClaimDailyRewards": {
+      "name": "Claim completed daily missions",
+      "help": "Only claim rows whose counter is complete. Arena and Energy progress comes from other tasks."
+    }
+  },
+  "GoldenDestiny": {
+    "_info": {
+      "name": "Golden Destiny settings",
+      "help": ""
+    },
+    "ClaimFreeSummon": {
+      "name": "Claim free daily summon",
+      "help": "Press the free summon button only when its label says Free. Numeric-priced summons are never pressed."
+    }
+  },
+  "ShadowCompany": {
+    "_info": {
+      "name": "Shadow Company settings",
+      "help": ""
+    },
+    "ClaimRequestRewards": {
+      "name": "Claim available rank rewards",
+      "help": "Checks visible Request Rewards rank columns and claims unlocked ones. Locked or already claimed columns are left untouched; Strategic Archive progress is not automated."
+    }
+  },
+  "ArteraIdleForge": {
+    "_info": {
+      "name": "Artera's Idle Forge settings",
+      "help": ""
+    },
+    "StrikeCount": {
+      "name": "Number of Strike presses",
+      "help": "How many times to press the free Strike button per run (0–200, default 30). This only advances crafting; it never sells equipment or buys upgrades."
+    }
+  },
   "LimitedActivity": {
     "_info": {
       "name": "Limited-time events",
@@ -1466,6 +1585,46 @@
       "CommunityAioTodo": "Community AIO is available only in CN config (cn).",
       "KnightsTeamBattleTodo": "Guild War OCR TODO",
       "KnightsNoStaminaTodo": "World Boss no-stamina handling TODO"
+    },
+    "AutomatonTower": {
+      "ProfileTitle": "Device profiles",
+      "ProfileHelp": "Saved per account and applied on the next start; does not change the in-game team.",
+      "ProfileLegacy": "Original first-card strategy",
+      "ProfileBuiltinPrefix": "Built-in example: ",
+      "ProfileUserPrefix": "User profile: ",
+      "ProfileInvalidPrefix": "Invalid format: ",
+      "ProfileUnreadable": "Current profile cannot be read",
+      "ProfileSelectTitle": "Select profile",
+      "ProfileSelectHelp": "Pick a profile, then press “Use selected profile”. If it is not enabled, the original first-card strategy is used.",
+      "ProfileActivate": "Use selected profile",
+      "ProfileImport": "Import profile",
+      "ProfileExport": "Export selected",
+      "ProfileEditCopy": "Copy and edit",
+      "ProfileSaved": "Saved. It will be used the next time Automaton Tower starts.",
+      "ImportFileLabel": "Import Automaton Tower device profile",
+      "ExportPopupTitle": "Export device profile",
+      "ExportFilename": "automaton_tower_profile.yaml",
+      "ProfileDownload": "Download profile",
+      "EditPopupTitle": "Save as a new profile after editing",
+      "EditHelp": "Enter the actual team and priorities. Saving creates a copy and keeps the original profile.",
+      "SaveAndUse": "Save and use",
+      "Cancel": "Cancel",
+      "ExportNeedsProfile": "Select a device profile first.",
+      "ActionFailed": "Could not complete the action. Details were written to the log.",
+      "InvalidProfileWarning": "Could not read profile “{name}”. Check its format.",
+      "SettingsReadFailed": "Could not read the saved settings. Defaults are being used.",
+      "StaminaTitle": "Stamina settings",
+      "StaminaHelp": "Supported only on the overseas Simplified Chinese client. Saved per account and applied on the next start.",
+      "StaminaSaved": "Stamina settings saved.",
+      "RefillTitle": "Use Leifs when stamina is insufficient",
+      "RefillHelp": "Each Leif restores 80 stamina. Skystones are never used.",
+      "ReserveTitle": "Minimum Leifs to keep",
+      "ReserveHelp": "Accepts non-negative integers only. Empty or invalid input keeps the previous value.",
+      "DebugTitle": "Debug settings",
+      "DebugHelp": "The catalog contains {count} devices. When a profile is enabled, an unknown device is captured and the run stops.",
+      "DebugSaved": "Debug settings saved.",
+      "DebugToggleTitle": "Capture device debug screenshots",
+      "DebugToggleHelp": "Saved automatically and applied on the next start. Records each round's three choices, the screen before confirmation and the selection; screenshot paths are written to the startup log."
     }
   }
 }

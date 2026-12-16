@@ -101,6 +101,12 @@ class DataUpdate(ArenaEntryMixin, ArenaDashboardMixin, UI):
         if not self.config.is_task_enabled("Arena"):
             logger.info("DataUpdate: arena task disabled, skip arena snapshot")
             return False
+        if not getattr(self.config, "Arena_ClaimWeeklyRewards", True):
+            logger.info(
+                "DataUpdate: weekly arena reward claiming is disabled; "
+                "skip arena snapshot so no reward is taken"
+            )
+            return False
 
         logger.hr("DataUpdate Arena", level=2)
         status = self.arena_goto(skip_first_screenshot=skip_first_screenshot)

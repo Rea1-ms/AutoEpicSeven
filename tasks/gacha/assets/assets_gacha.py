@@ -129,13 +129,29 @@ GACHA_STANDARD_TAB = ButtonWrapper(
         color=(35, 139, 170),
         button=(58, 430, 161, 458),
     ),
-    global_en=Button(
-        file='./assets/global_en/gacha/GACHA_STANDARD_TAB.png',
-        area=(60, 447, 157, 487),
-        search=(40, 427, 177, 507),
-        color=(33, 139, 173),
-        button=(60, 447, 157, 487),
-    ),
+    global_en=[
+        Button(
+            file='./assets/global_en/gacha/GACHA_STANDARD_TAB.png',
+            area=(60, 447, 157, 487),
+            search=(40, 427, 177, 507),
+            color=(33, 139, 173),
+            button=(60, 447, 157, 487),
+        ),
+        Button(
+            file='./assets/global_en/gacha/GACHA_STANDARD_TAB.2.png',
+            area=(64, 462, 184, 518),
+            search=(44, 442, 204, 538),
+            color=(31, 167, 206),
+            button=(64, 462, 184, 518),
+        ),
+        Button(
+            file='./assets/global_en/gacha/GACHA_STANDARD_TAB.3.png',
+            area=(63, 527, 184, 571),
+            search=(43, 507, 204, 591),
+            color=(28, 139, 174),
+            button=(63, 527, 184, 571),
+        ),
+    ],
 )
 GOLDEN_INHERITANCE_FULL = ButtonWrapper(
     name='GOLDEN_INHERITANCE_FULL',
@@ -231,7 +247,13 @@ SUMMON_ONE_FREE = ButtonWrapper(
         color=(108, 95, 45),
         button=(809, 650, 849, 671),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/gacha/SUMMON_ONE_FREE.png',
+        area=(802, 657, 862, 685),
+        search=(782, 637, 882, 705),
+        color=(78, 89, 84),
+        button=(802, 657, 862, 685),
+    ),
 )
 SUMMON_RESULT_BACK = ButtonWrapper(
     name='SUMMON_RESULT_BACK',
@@ -249,7 +271,13 @@ SUMMON_RESULT_BACK = ButtonWrapper(
         color=(154, 146, 141),
         button=(143, 648, 185, 670),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/gacha/SUMMON_RESULT_BACK.png',
+        area=(131, 646, 184, 675),
+        search=(111, 626, 204, 695),
+        color=(108, 97, 88),
+        button=(131, 646, 184, 675),
+    ),
 )
 SUMMON_SKIP = ButtonWrapper(
     name='SUMMON_SKIP',

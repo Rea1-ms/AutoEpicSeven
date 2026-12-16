@@ -106,6 +106,8 @@ class GeneratedConfig:
     Arena_ClaimWeeklyBattleRewards = True
     Arena_ClaimBattlePassRewards = True
     Arena_NPCCombat = True
+    Arena_OpponentType = 'NPC'  # NPC, Real
+    Arena_RealOpponentMinWinChance = 70  # 50, 60, 70, 80, 90
     Arena_NPCCombatFastBattle = True
     Arena_BurnoutMode = 'Daily'  # Daily, Burnout
     Arena_NPCCombatCount = 5
@@ -127,6 +129,15 @@ class GeneratedConfig:
     StoreWeekly_BuyInheritanceGreaterArtifactCharm = False
     StoreWeekly_BuyInheritanceLesserAccessoryCharm = 0  # 0, 1, 2, 3
     StoreWeekly_BuyInheritanceGreaterAccessoryCharm = False
+
+    # Group `Pets`
+    Pets_AutoReleaseLowGrade = False
+    Pets_ReleaseGradeS = False
+    Pets_ReleaseGradeA = False
+    Pets_ReleaseGradeB = False
+    Pets_ReleaseGradeC = True
+    Pets_ReleaseGradeD = True
+    Pets_IncludeSpecialPets = False
 
     # Group `PetsGift`
     PetsGift_LastClaimAt = datetime.datetime(2020, 1, 1, 0, 0)
@@ -194,6 +205,21 @@ class GeneratedConfig:
     # Group `GachaResult`
     GachaResult_SaveScreenshot = True
     GachaResult_OcrResult = False
+
+    # Group `JourneyCheckIn`
+    JourneyCheckIn_ClaimDailyReward = True
+
+    # Group `EpicRoadDaily`
+    EpicRoadDaily_ClaimDailyRewards = True
+
+    # Group `GoldenDestiny`
+    GoldenDestiny_ClaimFreeSummon = True
+
+    # Group `ShadowCompany`
+    ShadowCompany_ClaimRequestRewards = True
+
+    # Group `ArteraIdleForge`
+    ArteraIdleForge_StrikeCount = 30
 
     # Group `LimitedActivity`
     LimitedActivity_GetFreeGacha = True

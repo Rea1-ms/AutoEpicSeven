@@ -52,7 +52,10 @@ CATALYST = next(item for item in ITEMS if item.option.endswith('_CatalystChest')
 def captured_task(fixture):
     task = KnightsShop.__new__(KnightsShop)
     task.config = SimpleNamespace(Emulator_GameLanguage='auto')
-    task.device = SimpleNamespace(image=fixture_image(MANIFEST, fixture))
+    task.device = SimpleNamespace(
+        image=fixture_image(MANIFEST, fixture),
+        stuck_record_add=lambda *args, **kwargs: None,
+    )
     task.appear = lambda asset, **kwargs: asset.match_template(task.device.image)
     return task
 

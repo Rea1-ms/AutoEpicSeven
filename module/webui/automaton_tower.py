@@ -18,6 +18,8 @@ from pywebio.output import (
 from pywebio.pin import pin, pin_on_change, put_textarea
 from pywebio.session import run_js
 
+from module.logger import logger
+from module.webui.lang import t
 from module.webui.pin import put_checkbox, put_input, put_select
 from module.webui.utils import toast
 from tasks.automaton_tower.policy import MAX_PROFILE_BYTES, ProfileError
@@ -70,7 +72,12 @@ def render_profile_controls(gui):
     account = gui.alas_name
 
     def report_error(exc):
-        toast(str(exc), color="error", duration=6)
+        logger.warning(f"Automaton Tower panel: {exc}")
+        toast(t("Gui.AutomatonTower.ActionFailed"), color="error", duration=6)
+
+    def show_read_error(exc):
+        logger.warning(f"Automaton Tower panel read failed: {exc}")
+        put_warning(t("Gui.AutomatonTower.SettingsReadFailed"))
 
     def selected_id():
         value = pin[SELECT]
@@ -82,7 +89,7 @@ def render_profile_controls(gui):
         except (ProfileError, OSError) as exc:
             report_error(exc)
             return
-        toast("调试设置已保存。", duration=1, color="success")
+        toast(t("Gui.AutomatonTower.DebugSaved"), duration=1, color="success")
 
     def save_stamina(**changes) -> StaminaSettings | None:
         try:
@@ -92,7 +99,7 @@ def render_profile_controls(gui):
             report_error(exc)
             return None
         if "enabled" in changes:
-            toast("行动力设置已保存。", duration=1, color="success")
+            toast(t("Gui.AutomatonTower.StaminaSaved"), duration=1, color="success")
         return settings
 
     def save_refill(value):
@@ -108,14 +115,14 @@ def render_profile_controls(gui):
         clear(RESERVE_SCOPE)
         if not settings.enabled:
             return
-        title = "至少保留的叶子数量"
+        title = t("Gui.AutomatonTower.ReserveTitle")
         _put_setting(
             "input", RESERVE, title,
             put_input(
                 RESERVE, type="number", value=settings.reserve_leaves,
                 min=0, step=1, **{"aria-label": title},
             ).style("--input--"),
-            "仅接受非负整数；留空或无效时保留上次设置。",
+            t("Gui.AutomatonTower.ReserveHelp"),
             scope=RESERVE_SCOPE,
         )
         pin_on_change(RESERVE, save_reserve, clear=True, serial_mode=True)
@@ -126,12 +133,12 @@ def render_profile_controls(gui):
         except (ProfileError, OSError) as exc:
             report_error(exc)
             return
-        toast("已保存，下次启动月塔时使用。")
+        toast(t("Gui.AutomatonTower.ProfileSaved"))
         render_profile_controls(gui)
 
     def import_file():
         upload = file_upload(
-            "导入月塔装置方案",
+            t("Gui.AutomatonTower.ImportFileLabel"),
             accept=".yaml,.yml",
             max_size=MAX_PROFILE_BYTES,
             required=False,
@@ -147,16 +154,25 @@ def render_profile_controls(gui):
         render_profile_controls(gui)
 
     def export_file():
+        profile_id = selected_id()
+        if profile_id is None:
+            toast(
+                t("Gui.AutomatonTower.ExportNeedsProfile"),
+                color="error",
+                duration=4,
+            )
+            return
         try:
-            profile_id = selected_id()
-            if profile_id is None:
-                raise ProfileError("请先选择一个装置方案")
             content = store.export(profile_id)
         except (ProfileError, OSError) as exc:
             report_error(exc)
             return
-        with popup("导出装置方案"):
-            put_file("月塔装置方案.yaml", content, label="下载方案")
+        with popup(t("Gui.AutomatonTower.ExportPopupTitle")):
+            put_file(
+                t("Gui.AutomatonTower.ExportFilename"),
+                content,
+                label=t("Gui.AutomatonTower.ProfileDownload"),
+            )
 
     def edit_copy():
         try:
@@ -177,15 +193,18 @@ def render_profile_controls(gui):
             close_popup()
             render_profile_controls(gui)
 
-        with popup("编辑后另存为新方案", size="large"):
-            put_text("填写实际队伍和优先顺序；保存会新增副本，保留原方案。")
+        with popup(t("Gui.AutomatonTower.EditPopupTitle"), size="large"):
+            put_text(t("Gui.AutomatonTower.EditHelp"))
             put_textarea(EDITOR, value=content, rows=20)
-            put_buttons(["保存并使用", "取消"], onclick=[save_copy, close_popup])
+            put_buttons(
+                [t("Gui.AutomatonTower.SaveAndUse"), t("Gui.AutomatonTower.Cancel")],
+                onclick=[save_copy, close_popup],
+            )
 
     with use_scope(SCOPE, clear=True):
         with use_scope("group_automaton_tower_profile"):
-            put_text("装置方案")
-            put_text("按账号保存，下次启动时使用，不改变游戏配队。")
+            put_text(t("Gui.AutomatonTower.ProfileTitle"))
+            put_text(t("Gui.AutomatonTower.ProfileHelp"))
             put_html('<hr class="hr-group">')
             profiles = store.list_profiles()
             active = None
@@ -194,65 +213,83 @@ def render_profile_controls(gui):
                 if active is not None:
                     store.load(active)
             except (ProfileError, OSError) as exc:
-                put_warning(str(exc))
-            options = [{"label": "原第一张策略", "value": LEGACY}]
+                show_read_error(exc)
+            options = [{"label": t("Gui.AutomatonTower.ProfileLegacy"), "value": LEGACY}]
             for profile in profiles:
-                label = ("内置示例：" if profile.builtin else "用户方案：") + profile.name
+                prefix = (
+                    t("Gui.AutomatonTower.ProfileBuiltinPrefix")
+                    if profile.builtin
+                    else t("Gui.AutomatonTower.ProfileUserPrefix")
+                )
+                label = prefix + profile.name
                 if profile.error:
-                    put_warning(profile.error)
-                    label = "格式错误：" + profile.name
+                    logger.warning(
+                        f"Automaton Tower profile {profile.name}: {profile.error}"
+                    )
+                    put_warning(
+                        t("Gui.AutomatonTower.InvalidProfileWarning", name=profile.name)
+                    )
+                    label = t("Gui.AutomatonTower.ProfileInvalidPrefix") + profile.name
                 if not profile.builtin:
                     label += " · " + profile.id.split(":", 1)[1][:6]
                 options.append({"label": label, "value": profile.id})
             if active is not None and active not in {option["value"] for option in options}:
-                options.append({"label": "当前方案无法读取", "value": active})
+                options.append(
+                    {"label": t("Gui.AutomatonTower.ProfileUnreadable"), "value": active}
+                )
+            select_title = t("Gui.AutomatonTower.ProfileSelectTitle")
             _put_setting(
-                "select", SELECT, "选择方案",
+                "select", SELECT, select_title,
                 put_select(
-                    SELECT, options=options, value=active or LEGACY, **{"aria-label": "选择方案"},
+                    SELECT,
+                    options=options,
+                    value=active or LEGACY,
+                    **{"aria-label": select_title},
                 ).style("--input--"),
-                "选好后点「使用所选方案」；未启用时选第一张。",
+                t("Gui.AutomatonTower.ProfileSelectHelp"),
             )
             put_buttons(
                 [
-                    {"label": "使用所选方案", "value": "activate", "color": "on"},
-                    {"label": "导入方案", "value": "import", "color": "off"},
-                    {"label": "导出所选", "value": "export", "color": "off"},
-                    {"label": "复制并编辑", "value": "edit", "color": "off"},
+                    {"label": t("Gui.AutomatonTower.ProfileActivate"), "value": "activate", "color": "on"},
+                    {"label": t("Gui.AutomatonTower.ProfileImport"), "value": "import", "color": "off"},
+                    {"label": t("Gui.AutomatonTower.ProfileExport"), "value": "export", "color": "off"},
+                    {"label": t("Gui.AutomatonTower.ProfileEditCopy"), "value": "edit", "color": "off"},
                 ],
                 onclick=[activate, import_file, export_file, edit_copy], small=True,
             ).style("margin-top: .375rem")
 
         with use_scope("group_automaton_tower_stamina"):
-            put_text("行动力设置")
-            put_text("仅支持国际服简中。按账号自动保存，下次启动生效。")
+            put_text(t("Gui.AutomatonTower.StaminaTitle"))
+            put_text(t("Gui.AutomatonTower.StaminaHelp"))
             put_html('<hr class="hr-group">')
             stamina = StaminaSettings()
             try:
                 stamina = store.stamina(account)
             except (ProfileError, OSError) as exc:
-                put_warning(str(exc))
+                show_read_error(exc)
             _put_toggle(
-                REFILL, "行动力不足时用叶子补充", stamina.enabled,
-                "每片补充 80 点，不会使用钻石。",
+                REFILL,
+                t("Gui.AutomatonTower.RefillTitle"),
+                stamina.enabled,
+                t("Gui.AutomatonTower.RefillHelp"),
             )
             put_scope(RESERVE_SCOPE)
             render_reserve(stamina)
             pin_on_change(REFILL, save_refill, clear=True, serial_mode=True)
 
         with use_scope("group_automaton_tower_debug"):
-            put_text("调试设置")
-            put_text(
-                f"资料库收录 {len(store.catalog.by_id)} 种装置。启用方案后，遇到未登记的装置会保存截图并停止。"
-            )
+            put_text(t("Gui.AutomatonTower.DebugTitle"))
+            put_text(t("Gui.AutomatonTower.DebugHelp", count=len(store.catalog.by_id)))
             put_html('<hr class="hr-group">')
             enabled = False
             try:
                 enabled = store.debug_enabled(account)
             except (ProfileError, OSError) as exc:
-                put_warning(str(exc))
+                show_read_error(exc)
             _put_toggle(
-                DEBUG, "记录装置调试截图", enabled,
-                "自动保存，下次启动生效。记录每轮三选一、确认前画面和选择结果；截图路径见启动日志。",
+                DEBUG,
+                t("Gui.AutomatonTower.DebugToggleTitle"),
+                enabled,
+                t("Gui.AutomatonTower.DebugToggleHelp"),
             )
             pin_on_change(DEBUG, save_debug, clear=True, serial_mode=True)

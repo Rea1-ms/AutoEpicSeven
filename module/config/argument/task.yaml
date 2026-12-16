@@ -56,6 +56,21 @@ Daily:
       - PetsGift
     Reputation:
       - Scheduler
+    JourneyCheckIn:
+      - Scheduler
+      - JourneyCheckIn
+    EpicRoadDaily:
+      - Scheduler
+      - EpicRoadDaily
+    GoldenDestiny:
+      - Scheduler
+      - GoldenDestiny
+    ShadowCompany:
+      - Scheduler
+      - ShadowCompany
+    ArteraIdleForge:
+      - Scheduler
+      - ArteraIdleForge
     SecretShop:
       - Scheduler
       - SecretShop
@@ -71,6 +86,7 @@ Daily:
       - GachaResult
     Pets:
       - Scheduler
+      - Pets
     LimitedActivity:
       - Scheduler
       - LimitedActivity

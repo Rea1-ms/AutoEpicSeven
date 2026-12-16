@@ -641,13 +641,29 @@ class ConfigUpdater:
         if deep_get(data, 'Arena.Arena.NPCCombat', default=False) is False:
             yield 'Arena.Arena.NPCCombatFastBattle'
             yield 'Arena.Arena.NPCCombatCount'
+            yield 'Arena.Arena.OpponentType'
+            yield 'Arena.Arena.RealOpponentMinWinChance'
             # Burnout mode reruns arena when flags refill; without NPC combat
             # nothing consumes flags, so the option is meaningless.
             yield 'Arena.Arena.BurnoutMode'
-        elif normalize_execution_mode(
-            deep_get(data, 'Arena.Arena.BurnoutMode', default=EXECUTION_MODE_DAILY)
-        ) == EXECUTION_MODE_BURNOUT:
-            yield 'Arena.Arena.NPCCombatCount'
+        else:
+            if deep_get(data, 'Arena.Arena.OpponentType', default='NPC') != 'Real':
+                yield 'Arena.Arena.RealOpponentMinWinChance'
+            if normalize_execution_mode(
+                deep_get(data, 'Arena.Arena.BurnoutMode', default=EXECUTION_MODE_DAILY)
+            ) == EXECUTION_MODE_BURNOUT:
+                yield 'Arena.Arena.NPCCombatCount'
+        # Pets
+        if deep_get(data, 'Pets.Pets.AutoReleaseLowGrade', default=False) is False:
+            for key in (
+                'ReleaseGradeS',
+                'ReleaseGradeA',
+                'ReleaseGradeB',
+                'ReleaseGradeC',
+                'ReleaseGradeD',
+                'IncludeSpecialPets',
+            ):
+                yield f'Pets.Pets.{key}'
         # SecretShop
         if deep_get(data, 'SecretShop.SecretShop.OnlyFree', default=True) is True:
             yield 'SecretShop.SecretShop.CompletionMode'

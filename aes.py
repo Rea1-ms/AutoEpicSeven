@@ -77,6 +77,26 @@ class AutoEpicSeven(AzurLaneAutoScript):
         from tasks.reputation.reputation import Reputation
         Reputation(config=self.config, device=self.device, task="Reputation").run()
 
+    def journey_check_in(self):
+        from tasks.journey_checkin.journey_checkin import JourneyCheckIn
+        JourneyCheckIn(config=self.config, device=self.device, task="JourneyCheckIn").run()
+
+    def epic_road_daily(self):
+        from tasks.epic_road_daily.epic_road_daily import EpicRoadDaily
+        EpicRoadDaily(config=self.config, device=self.device, task="EpicRoadDaily").run()
+
+    def golden_destiny(self):
+        from tasks.golden_destiny.golden_destiny import GoldenDestiny
+        GoldenDestiny(config=self.config, device=self.device, task="GoldenDestiny").run()
+
+    def shadow_company(self):
+        from tasks.shadow_company.shadow_company import ShadowCompany
+        ShadowCompany(config=self.config, device=self.device, task="ShadowCompany").run()
+
+    def artera_idle_forge(self):
+        from tasks.artera_idle_forge.artera_idle_forge import ArteraIdleForge
+        ArteraIdleForge(config=self.config, device=self.device, task="ArteraIdleForge").run()
+
     def pets_gift(self):
         from tasks.pets.pets_gift import PetsGift
         PetsGift(config=self.config, device=self.device, task="PetsGift").run()

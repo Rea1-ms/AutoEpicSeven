@@ -109,3 +109,43 @@ Text:
   CommunityAioTodo:
   KnightsTeamBattleTodo:
   KnightsNoStaminaTodo:
+
+AutomatonTower:
+  ProfileTitle:
+  ProfileHelp:
+  ProfileLegacy:
+  ProfileBuiltinPrefix:
+  ProfileUserPrefix:
+  ProfileInvalidPrefix:
+  ProfileUnreadable:
+  ProfileSelectTitle:
+  ProfileSelectHelp:
+  ProfileActivate:
+  ProfileImport:
+  ProfileExport:
+  ProfileEditCopy:
+  ProfileSaved:
+  ImportFileLabel:
+  ExportPopupTitle:
+  ExportFilename:
+  ProfileDownload:
+  EditPopupTitle:
+  EditHelp:
+  SaveAndUse:
+  Cancel:
+  ExportNeedsProfile:
+  ActionFailed:
+  InvalidProfileWarning:
+  SettingsReadFailed:
+  StaminaTitle:
+  StaminaHelp:
+  StaminaSaved:
+  RefillTitle:
+  RefillHelp:
+  ReserveTitle:
+  ReserveHelp:
+  DebugTitle:
+  DebugHelp:
+  DebugSaved:
+  DebugToggleTitle:
+  DebugToggleHelp:

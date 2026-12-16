@@ -233,6 +233,12 @@ Arena:
   ClaimWeeklyBattleRewards: true
   ClaimBattlePassRewards: true
   NPCCombat: true
+  OpponentType:
+    value: NPC
+    option: [ NPC, Real ]
+  RealOpponentMinWinChance:
+    value: 70
+    option: [ 50, 60, 70, 80, 90 ]
   NPCCombatFastBattle: true
   BurnoutMode:
     value: Daily
@@ -270,6 +276,17 @@ StoreWeekly:
     value: 0
     option: [ 0, 1, 2, 3 ]
   BuyInheritanceGreaterAccessoryCharm: false
+
+Pets:
+  # English release flow: free level-1 pets of selected grades can be
+  # released through Auto Select when the pack is full.
+  AutoReleaseLowGrade: false
+  ReleaseGradeS: false
+  ReleaseGradeA: false
+  ReleaseGradeB: false
+  ReleaseGradeC: true
+  ReleaseGradeD: true
+  IncludeSpecialPets: false
 
 PetsGift:
   LastClaimAt:
@@ -404,6 +421,26 @@ Gacha:
 GachaResult:
   SaveScreenshot: true
   OcrResult: false
+
+JourneyCheckIn:
+  # English Record of the Journey: claim the highlighted free day only.
+  ClaimDailyReward: true
+
+EpicRoadDaily:
+  # English Epic Road: claim completed Arena/Energy daily missions only.
+  ClaimDailyRewards: true
+
+GoldenDestiny:
+  # English Golden Destiny: use the daily free summon only.
+  ClaimFreeSummon: true
+
+ShadowCompany:
+  # English Shadow Company: claim unlocked rank rewards on Request Rewards.
+  ClaimRequestRewards: true
+
+ArteraIdleForge:
+  # English Artera's Idle Forge: press the free Strike button N times.
+  StrikeCount: 30
 
 LimitedActivity:
   # 按资料中的活动时间领取奖励；20抽的实际抽取由 Gacha（召唤任务）执行。

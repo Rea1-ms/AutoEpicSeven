@@ -45,6 +45,11 @@ def _t(s, lang=None):
     """
     if not lang:
         lang = LANG
+    # Unit tests and tooling can call UI renderers before the WebUI startup
+    # calls reload().  Load the dictionaries lazily instead of returning raw
+    # translation key names in that case.
+    if lang not in dic_lang:
+        reload()
     try:
         return dic_lang[lang][s]
     except KeyError:

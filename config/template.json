@@ -166,6 +166,8 @@
       "ClaimWeeklyBattleRewards": true,
       "ClaimBattlePassRewards": true,
       "NPCCombat": true,
+      "OpponentType": "NPC",
+      "RealOpponentMinWinChance": 70,
       "NPCCombatFastBattle": true,
       "BurnoutMode": "Daily",
       "NPCCombatCount": 5
@@ -214,6 +216,61 @@
       "NextRun": "2020-01-01 00:00:00",
       "Command": "Reputation",
       "ServerUpdate": "02:00"
+    }
+  },
+  "JourneyCheckIn": {
+    "Scheduler": {
+      "Enable": false,
+      "NextRun": "2020-01-01 00:00:00",
+      "Command": "JourneyCheckIn",
+      "ServerUpdate": "02:00"
+    },
+    "JourneyCheckIn": {
+      "ClaimDailyReward": true
+    }
+  },
+  "EpicRoadDaily": {
+    "Scheduler": {
+      "Enable": false,
+      "NextRun": "2020-01-01 00:00:00",
+      "Command": "EpicRoadDaily",
+      "ServerUpdate": "02:00"
+    },
+    "EpicRoadDaily": {
+      "ClaimDailyRewards": true
+    }
+  },
+  "GoldenDestiny": {
+    "Scheduler": {
+      "Enable": false,
+      "NextRun": "2020-01-01 00:00:00",
+      "Command": "GoldenDestiny",
+      "ServerUpdate": "02:00"
+    },
+    "GoldenDestiny": {
+      "ClaimFreeSummon": true
+    }
+  },
+  "ShadowCompany": {
+    "Scheduler": {
+      "Enable": false,
+      "NextRun": "2020-01-01 00:00:00",
+      "Command": "ShadowCompany",
+      "ServerUpdate": "02:00"
+    },
+    "ShadowCompany": {
+      "ClaimRequestRewards": true
+    }
+  },
+  "ArteraIdleForge": {
+    "Scheduler": {
+      "Enable": false,
+      "NextRun": "2020-01-01 00:00:00",
+      "Command": "ArteraIdleForge",
+      "ServerUpdate": "02:00"
+    },
+    "ArteraIdleForge": {
+      "StrikeCount": 30
     }
   },
   "SecretShop": {
@@ -297,6 +354,15 @@
       "NextRun": "2020-01-01 00:00:00",
       "Command": "Pets",
       "ServerUpdate": "02:00"
+    },
+    "Pets": {
+      "AutoReleaseLowGrade": false,
+      "ReleaseGradeS": false,
+      "ReleaseGradeA": false,
+      "ReleaseGradeB": false,
+      "ReleaseGradeC": true,
+      "ReleaseGradeD": true,
+      "IncludeSpecialPets": false
     }
   },
   "LimitedActivity": {

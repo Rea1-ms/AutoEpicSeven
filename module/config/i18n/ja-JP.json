@@ -66,6 +66,26 @@
       "name": "名声",
       "help": "メニューの名声ページで各タブの「全て受け取る」を押し、実績報酬を受け取ります。"
     },
+    "JourneyCheckIn": {
+      "name": "旅の記録 デイリーチェックイン",
+      "help": "イベントハブで当日の無料デイリー報酬を受け取ります。有料の追いつきチェックインは使いません。"
+    },
+    "EpicRoadDaily": {
+      "name": "Epic Road：デイリーミッション",
+      "help": "Epic Road の完了したアリーナ／エネルギー任務の報酬を受け取ります。Go は押さず、シーズン任務も扱いません。"
+    },
+    "GoldenDestiny": {
+      "name": "Golden Destiny: 無料召喚",
+      "help": "Golden Destiny イベントボードの毎日の無料召喚を受け取ります。有料召喚は押しません。"
+    },
+    "ShadowCompany": {
+      "name": "Shadow Company: ランク報酬",
+      "help": "Shadow Company の解放済み Request Rewards を受け取ります。依頼の攻略や Strategic Archive は行いません。"
+    },
+    "ArteraIdleForge": {
+      "name": "Artera's Idle Forge: ストライク",
+      "help": "Artera's Idle Forge で無料の Strike を設定回数押します。装備の売却、アップグレード購入、ミッション受け取りは行いません。"
+    },
     "SecretShop": {
       "name": "シークレットショップ",
       "help": "秘密商店を開いて自動更新を行い、設定した商品を購入します。"
@@ -612,11 +632,11 @@
     },
     "ClaimWeeklyRewards": {
       "name": "週次報酬を受け取る",
-      "help": "アリーナ入場時に週次報酬ポップアップが出た場合、自動で受け取ります。"
+      "help": "アリーナ入場時に週間ランキング報酬の選択画面が出たら、選択した報酬を自動で受け取ります。無効時は報酬を取らず停止します。"
     },
     "WeeklyReward": {
       "name": "週間ランキング報酬",
-      "help": "アリーナ入場時に天空石または神秘メダルを選択します。初期設定は天空石です。",
+      "help": "アリーナ入場時の Weekly Rank Reward Selection 画面で受け取る報酬です。既定はスカイストーンです。",
       "Skystone": "天空石",
       "MysticMedals": "神秘メダル"
     },
@@ -629,8 +649,23 @@
       "help": "通行証レベルを自動取得し、報酬を受け取ります。"
     },
     "NPCCombat": {
-      "name": "NPC周回",
-      "help": "有効にするとアリーナでNPC戦を自動実行します。"
+      "name": "アリーナ自動戦闘",
+      "help": "アリーナの自動戦闘を有効にします。下で対戦相手の種類（NPC チャレンジのボット／実際のプレイヤー）を選びます。"
+    },
+    "OpponentType": {
+      "name": "対戦相手の種類",
+      "help": "NPC：NPC チャレンジのボットと戦います。Real：Opponents タブの実プレイヤーと戦い、毎回の戦闘前に表示される英雄レベルから勝率を推定します。",
+      "NPC": "NPC チャレンジ（ボット）",
+      "Real": "実際の対戦相手（プレイヤー）"
+    },
+    "RealOpponentMinWinChance": {
+      "name": "最低推定勝率",
+      "help": "最高の推定勝率がこの値以上の場合のみ実プレイヤーに挑戦します。推定は表示される敵英雄のレベル合計（1–60）と4人全員レベル60の編成を比べる目安で、勝利を保証しません。",
+      "50": "50%",
+      "60": "60%",
+      "70": "70%",
+      "80": "80%",
+      "90": "90%"
     },
     "NPCCombatFastBattle": {
       "name": "高速戦闘を使用",
@@ -746,6 +781,40 @@
     "BuyInheritanceGreaterAccessoryCharm": {
       "name": "上級アクセサリー強化石2個セットを購入",
       "help": "継承石ショップで週制限の上級アクセサリー強化石2個セットを購入します。"
+    }
+  },
+  "Pets": {
+    "_info": {
+      "name": "ペット設定",
+      "help": "毎日の無料ペット受け取りと、満杯時の低グレード Lv.1 ペットの自動放流を設定します。"
+    },
+    "AutoReleaseLowGrade": {
+      "name": "満杯時に低グレードペットを自動放流",
+      "help": "Pet House が満杯のとき、受け取り前に Release → Auto Select で空きを作ります。選択したグレードの Lv.1 ペットのみ放流します。元に戻せない放流はゲームが確認します。"
+    },
+    "ReleaseGradeS": {
+      "name": "グレード S のペットを放流",
+      "help": "Auto Select にグレード S を含めます。上位グレードは既定でオフ、特別なペットは別途許可しない限り除外されます。"
+    },
+    "ReleaseGradeA": {
+      "name": "グレード A のペットを放流",
+      "help": "Auto Select にグレード A を含めます。上位グレードは既定でオフ、特別なペットは別途許可しない限り除外されます。"
+    },
+    "ReleaseGradeB": {
+      "name": "グレード B のペットを放流",
+      "help": "Auto Select にグレード B を含めます。上位グレードは既定でオフ、特別なペットは別途許可しない限り除外されます。"
+    },
+    "ReleaseGradeC": {
+      "name": "グレード C のペットを放流",
+      "help": "Auto Select にグレード C を含めます。上位グレードは既定でオフ、特別なペットは別途許可しない限り除外されます。"
+    },
+    "ReleaseGradeD": {
+      "name": "グレード D のペットを放流",
+      "help": "Auto Select にグレード D を含めます。上位グレードは既定でオフ、特別なペットは別途許可しない限り除外されます。"
+    },
+    "IncludeSpecialPets": {
+      "name": "特別なペットを含める",
+      "help": "特別な Lv.1 ペットも放流してよい場合のみ有効にします。オフのときはゲームの「Do not include Special Pets」をチェックしたままにします。"
     }
   },
   "PetsGift": {
@@ -1107,6 +1176,56 @@
       "help": "召喚結果の名前を認識し、ログに記録します。現在は精度が低いため、結果は参考程度にご利用ください。"
     }
   },
+  "JourneyCheckIn": {
+    "_info": {
+      "name": "旅の記録の設定",
+      "help": ""
+    },
+    "ClaimDailyReward": {
+      "name": "無料のデイリー報酬を受け取る",
+      "help": "当日ハイライトされたマスを押します。有料の追いつきチェックインは使いません。"
+    }
+  },
+  "EpicRoadDaily": {
+    "_info": {
+      "name": "Epic Road デイリー任務の設定",
+      "help": ""
+    },
+    "ClaimDailyRewards": {
+      "name": "完了したデイリー任務を受け取る",
+      "help": "カウンターが完了した行だけを受け取ります。アリーナとエネルギーの進行は他のタスクが行います。"
+    }
+  },
+  "GoldenDestiny": {
+    "_info": {
+      "name": "Golden Destiny 設定",
+      "help": ""
+    },
+    "ClaimFreeSummon": {
+      "name": "毎日の無料召喚を受け取る",
+      "help": "ボタンに Free と表示されている場合のみ無料召喚を押します。数字の価格が表示された召喚は押しません。"
+    }
+  },
+  "ShadowCompany": {
+    "_info": {
+      "name": "Shadow Company 設定",
+      "help": ""
+    },
+    "ClaimRequestRewards": {
+      "name": "利用可能なランク報酬を受け取る",
+      "help": "表示中の Request Rewards ランク列を確認し、解放済み報酬のみ受け取ります。ロック済み・受取済みは触れず、Strategic Archive は自動化しません。"
+    }
+  },
+  "ArteraIdleForge": {
+    "_info": {
+      "name": "Artera's Idle Forge 設定",
+      "help": ""
+    },
+    "StrikeCount": {
+      "name": "Strike を押す回数",
+      "help": "1 回の実行で無料 Strike ボタンを押す回数（0–200、既定 30）。鍛造を進めるだけで、装備売却やアップグレード購入はしません。"
+    }
+  },
   "LimitedActivity": {
     "_info": {
       "name": "期間限定イベント",
@@ -1466,6 +1585,46 @@
       "CommunityAioTodo": "コミュニティ AIO は CN 設定（cn）のみ対応です。",
       "KnightsTeamBattleTodo": "ギルド戦 OCR は今後実装予定です",
       "KnightsNoStaminaTodo": "ワールドボスの体力不足処理は今後実装予定です"
+    },
+    "AutomatonTower": {
+      "ProfileTitle": "デバイスプロファイル",
+      "ProfileHelp": "アカウントごとに保存され、次回起動時に適用されます。ゲーム内の編成は変更しません。",
+      "ProfileLegacy": "元の第1カード戦略",
+      "ProfileBuiltinPrefix": "内蔵サンプル: ",
+      "ProfileUserPrefix": "ユーザープロファイル: ",
+      "ProfileInvalidPrefix": "形式エラー: ",
+      "ProfileUnreadable": "現在のプロファイルを読み込めません",
+      "ProfileSelectTitle": "プロファイルを選択",
+      "ProfileSelectHelp": "プロファイルを選び「選択したものを使用」を押します。有効でない場合は元の第1カード戦略を使います。",
+      "ProfileActivate": "選択したものを使用",
+      "ProfileImport": "プロファイルをインポート",
+      "ProfileExport": "選択したものをエクスポート",
+      "ProfileEditCopy": "コピーして編集",
+      "ProfileSaved": "保存しました。次回のオートマトンタワー起動時に使用されます。",
+      "ImportFileLabel": "オートマトンタワーのデバイスプロファイルをインポート",
+      "ExportPopupTitle": "デバイスプロファイルをエクスポート",
+      "ExportFilename": "automaton_tower_profile.yaml",
+      "ProfileDownload": "プロファイルをダウンロード",
+      "EditPopupTitle": "編集後に新しいプロファイルとして保存",
+      "EditHelp": "実際の編成と優先順位を入力します。保存するとコピーが作られ、元のプロファイルは残ります。",
+      "SaveAndUse": "保存して使用",
+      "Cancel": "キャンセル",
+      "ExportNeedsProfile": "先にデバイスプロファイルを選択してください。",
+      "ActionFailed": "操作を完了できませんでした。詳細はログに記録されました。",
+      "InvalidProfileWarning": "プロファイル「{name}」を読み込めません。形式を確認してください。",
+      "SettingsReadFailed": "保存済みの設定を読み込めません。既定値を使用します。",
+      "StaminaTitle": "スタミナ設定",
+      "StaminaHelp": "海外簡体字中国語クライアントでのみ対応しています。アカウントごとに保存され、次回起動時に適用されます。",
+      "StaminaSaved": "スタミナ設定を保存しました。",
+      "RefillTitle": "スタミナ不足時にリーフを使用",
+      "RefillHelp": "リーフ1枚でスタミナを80回復します。スカイストーンは使用しません。",
+      "ReserveTitle": "残しておくリーフの最小数",
+      "ReserveHelp": "0以上の整数のみ受け付けます。空欄や無効な値では前回の設定を保持します。",
+      "DebugTitle": "デバッグ設定",
+      "DebugHelp": "カタログには {count} 種類のデバイスがあります。プロファイル有効時、未登録のデバイスではスクリーンショットを保存して停止します。",
+      "DebugSaved": "デバッグ設定を保存しました。",
+      "DebugToggleTitle": "デバイスのデバッグスクリーンショットを保存",
+      "DebugToggleHelp": "自動保存され、次回起動時に適用されます。各ラウンドの3択、確認前の画面、選択結果を記録し、保存先は起動ログに表示されます。"
     }
   }
 }

@@ -18,6 +18,7 @@ class ManualConfig:
     # Manual-only tools use their own entry points; scheduled tools remain here.
     SCHEDULER_PRIORITY = """
     Restart > MissionReward > Gacha > SanctuaryDaily > Mail > Store > PetsGift > Reputation
+    > JourneyCheckIn > EpicRoadDaily > GoldenDestiny > ShadowCompany > ArteraIdleForge
     > DataUpdate > Arena > Combat > SanctuaryMonthly > Knights
     > SecretShop > Pets > CommunityAio
     > LimitedActivity > SpecialActivity

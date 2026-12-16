@@ -1,7 +1,7 @@
 from module.base.button import Button, ButtonWrapper
 
 # This file was auto-generated, do not modify it manually. To generate:
-# ``` python -m dev_tools.button_extract ```
+# ``` python -m dev_tools.assets.button_extract ```
 
 WEEKLY_REWARDS_CLAIM = ButtonWrapper(
     name='WEEKLY_REWARDS_CLAIM',
@@ -19,7 +19,13 @@ WEEKLY_REWARDS_CLAIM = ButtonWrapper(
         color=(137, 148, 163),
         button=(571, 522, 709, 542),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/arena/weekly_rewards/WEEKLY_REWARDS_CLAIM.png',
+        area=(600, 518, 680, 548),
+        search=(580, 498, 700, 568),
+        color=(78, 97, 121),
+        button=(600, 518, 680, 548),
+    ),
 )
 WEEKLY_REWARDS_MYSTIC = ButtonWrapper(
     name='WEEKLY_REWARDS_MYSTIC',

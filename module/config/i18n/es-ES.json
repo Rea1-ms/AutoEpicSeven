@@ -66,6 +66,26 @@
       "name": "Reputación",
       "help": "Reclama las recompensas de logros de Reputación del menú, pestaña por pestaña, con Recibir todo."
     },
+    "JourneyCheckIn": {
+      "name": "Registro del viaje: check-in diario",
+      "help": "Reclama la recompensa diaria gratuita resaltada en el centro de eventos. No compra días perdidos ni pulsa Catch-Up Check-In."
+    },
+    "EpicRoadDaily": {
+      "name": "Epic Road: misiones diarias",
+      "help": "Reclama las misiones diarias completadas de Arena y Energía en Epic Road. No pulsa Go ni reclama misiones de temporada."
+    },
+    "GoldenDestiny": {
+      "name": "Golden Destiny: invocación gratuita",
+      "help": "Reclama la invocación gratuita diaria del tablero del evento Golden Destiny. Nunca pulsa invocaciones de pago."
+    },
+    "ShadowCompany": {
+      "name": "Shadow Company: recompensas de rango",
+      "help": "Reclama las Request Rewards desbloqueadas de Shadow Company. No completa solicitudes ni juega Strategic Archive."
+    },
+    "ArteraIdleForge": {
+      "name": "Artera's Idle Forge: golpes",
+      "help": "Pulsa el botón gratuito Strike un número configurado de veces en Artera's Idle Forge. No vende inventario, no compra mejoras ni reclama misiones."
+    },
     "SecretShop": {
       "name": "Tienda Secreta",
       "help": ""
@@ -612,11 +632,11 @@
     },
     "ClaimWeeklyRewards": {
       "name": "Reclamar recompensas semanales",
-      "help": "Reclama automáticamente las recompensas semanales cuando aparece el popup al entrar en arena."
+      "help": "Reclama automáticamente la recompensa semanal seleccionada cuando aparece su ventana al entrar en Arena. Si está desactivado, Arena se detiene en esa ventana sin reclamar."
     },
     "WeeklyReward": {
       "name": "Recompensa de clasificación semanal",
-      "help": "Elige Piedras del cielo o Medallas místicas al entrar en la Arena. Por defecto: Piedras del cielo.",
+      "help": "Recompensa que se toma en la ventana Weekly Rank Reward Selection al entrar en Arena. Por defecto, piedras del cielo.",
       "Skystone": "Piedras del cielo",
       "MysticMedals": "Medallas místicas"
     },
@@ -629,8 +649,23 @@
       "help": "Obtiene automáticamente el nivel del pase y reclama recompensas."
     },
     "NPCCombat": {
-      "name": "Farmear NPC",
-      "help": "Activa combates automáticos contra NPC en la Arena."
+      "name": "Batallas automáticas de Arena",
+      "help": "Activa las batallas automáticas de Arena. Elige abajo el tipo de rival: bots de NPC Challenge o jugadores reales."
+    },
+    "OpponentType": {
+      "name": "Tipo de rival",
+      "help": "NPC: lucha contra los bots de NPC Challenge. Real: lucha contra jugadores de la pestaña Opponents y estima la probabilidad de victoria según los niveles visibles de sus héroes antes de cada batalla.",
+      "NPC": "NPC Challenge (bots)",
+      "Real": "Rivales reales (jugadores)"
+    },
+    "RealOpponentMinWinChance": {
+      "name": "Probabilidad mínima estimada de victoria",
+      "help": "Solo se lucha contra un rival real si la mejor estimación alcanza este valor. La estimación compara la suma de niveles visibles (1–60) con un equipo completo de nivel 60; es una heurística, no una garantía.",
+      "50": "50%",
+      "60": "60%",
+      "70": "70%",
+      "80": "80%",
+      "90": "90%"
     },
     "NPCCombatFastBattle": {
       "name": "Usar combate rápido",
@@ -746,6 +781,40 @@
     "BuyInheritanceGreaterAccessoryCharm": {
       "name": "Comprar 2 piedras superiores de accesorio (Herencia)",
       "help": "Compra el lote semanal de 2 piedras superiores de mejora de accesorio en la tienda de Herencia."
+    }
+  },
+  "Pets": {
+    "_info": {
+      "name": "Ajustes de mascotas",
+      "help": "Controla la adopción gratuita y la liberación automática de mascotas de nivel 1 de grado bajo cuando el corral está lleno."
+    },
+    "AutoReleaseLowGrade": {
+      "name": "Liberar mascotas de grado bajo al llenarse",
+      "help": "Si Pet House está lleno, usa Release → Auto Select antes de adoptar. Solo se liberan mascotas de nivel 1 de los grados elegidos; el juego pide confirmar la liberación irreversible."
+    },
+    "ReleaseGradeS": {
+      "name": "Liberar mascotas de grado S",
+      "help": "Incluye el grado S en Auto Select. Los grados altos están desactivados por defecto; las mascotas especiales quedan excluidas salvo permiso aparte."
+    },
+    "ReleaseGradeA": {
+      "name": "Liberar mascotas de grado A",
+      "help": "Incluye el grado A en Auto Select. Los grados altos están desactivados por defecto; las mascotas especiales quedan excluidas salvo permiso aparte."
+    },
+    "ReleaseGradeB": {
+      "name": "Liberar mascotas de grado B",
+      "help": "Incluye el grado B en Auto Select. Los grados altos están desactivados por defecto; las mascotas especiales quedan excluidas salvo permiso aparte."
+    },
+    "ReleaseGradeC": {
+      "name": "Liberar mascotas de grado C",
+      "help": "Incluye el grado C en Auto Select. Los grados altos están desactivados por defecto; las mascotas especiales quedan excluidas salvo permiso aparte."
+    },
+    "ReleaseGradeD": {
+      "name": "Liberar mascotas de grado D",
+      "help": "Incluye el grado D en Auto Select. Los grados altos están desactivados por defecto; las mascotas especiales quedan excluidas salvo permiso aparte."
+    },
+    "IncludeSpecialPets": {
+      "name": "Incluir mascotas especiales",
+      "help": "Actívalo solo si aceptas liberar también mascotas especiales de nivel 1. Desactivado mantiene marcada la opción “Do not include Special Pets” del juego."
     }
   },
   "PetsGift": {
@@ -1107,6 +1176,56 @@
       "help": "Reconoce los nombres de los resultados de invocación y los registra. La precisión actual es baja; los resultados son solo de referencia."
     }
   },
+  "JourneyCheckIn": {
+    "_info": {
+      "name": "Ajustes de Registro del viaje",
+      "help": ""
+    },
+    "ClaimDailyReward": {
+      "name": "Reclamar la recompensa diaria gratuita",
+      "help": "Pulsa la casilla diaria resaltada. Nunca se usa el Catch-Up Check-In de pago."
+    }
+  },
+  "EpicRoadDaily": {
+    "_info": {
+      "name": "Ajustes diarios de Epic Road",
+      "help": ""
+    },
+    "ClaimDailyRewards": {
+      "name": "Reclamar misiones diarias completadas",
+      "help": "Solo reclama filas cuyo contador esté completo. El progreso de Arena y Energía lo aportan otras tareas."
+    }
+  },
+  "GoldenDestiny": {
+    "_info": {
+      "name": "Ajustes de Golden Destiny",
+      "help": ""
+    },
+    "ClaimFreeSummon": {
+      "name": "Reclamar invocación gratuita diaria",
+      "help": "Pulsa la invocación gratuita solo si el botón dice Free. Nunca pulsa invocaciones con precio numérico."
+    }
+  },
+  "ShadowCompany": {
+    "_info": {
+      "name": "Ajustes de Shadow Company",
+      "help": ""
+    },
+    "ClaimRequestRewards": {
+      "name": "Reclamar recompensas de rango disponibles",
+      "help": "Comprueba las columnas visibles de Request Rewards y reclama las desbloqueadas. Las bloqueadas o ya reclamadas no se tocan; no automatiza Strategic Archive."
+    }
+  },
+  "ArteraIdleForge": {
+    "_info": {
+      "name": "Ajustes de Artera's Idle Forge",
+      "help": ""
+    },
+    "StrikeCount": {
+      "name": "Número de pulsaciones de Strike",
+      "help": "Cuántas veces pulsar el botón gratuito Strike por ejecución (0–200, por defecto 30). Solo avanza la forja; no vende equipo ni compra mejoras."
+    }
+  },
   "LimitedActivity": {
     "_info": {
       "name": "Eventos temporales",
@@ -1466,6 +1585,46 @@
       "CommunityAioTodo": "Comunidad AIO solo está disponible en la configuración CN (cn).",
       "KnightsTeamBattleTodo": "OCR de Guerra de gremio pendiente",
       "KnightsNoStaminaTodo": "Manejo sin energía en Jefe Mundial pendiente"
+    },
+    "AutomatonTower": {
+      "ProfileTitle": "Perfiles de dispositivos",
+      "ProfileHelp": "Se guardan por cuenta y se aplican en el próximo inicio; no cambian el equipo del juego.",
+      "ProfileLegacy": "Estrategia original de primera carta",
+      "ProfileBuiltinPrefix": "Ejemplo integrado: ",
+      "ProfileUserPrefix": "Perfil de usuario: ",
+      "ProfileInvalidPrefix": "Formato incorrecto: ",
+      "ProfileUnreadable": "No se puede leer el perfil actual",
+      "ProfileSelectTitle": "Seleccionar perfil",
+      "ProfileSelectHelp": "Elige un perfil y pulsa «Usar perfil seleccionado». Si no está habilitado se usa la estrategia original de primera carta.",
+      "ProfileActivate": "Usar perfil seleccionado",
+      "ProfileImport": "Importar perfil",
+      "ProfileExport": "Exportar seleccionado",
+      "ProfileEditCopy": "Copiar y editar",
+      "ProfileSaved": "Guardado. Se usará la próxima vez que inicie Torre Autómata.",
+      "ImportFileLabel": "Importar perfil de dispositivos de Torre Autómata",
+      "ExportPopupTitle": "Exportar perfil de dispositivos",
+      "ExportFilename": "automaton_tower_profile.yaml",
+      "ProfileDownload": "Descargar perfil",
+      "EditPopupTitle": "Guardar como nuevo perfil tras editar",
+      "EditHelp": "Escribe el equipo y las prioridades reales. Al guardar se crea una copia y se conserva el perfil original.",
+      "SaveAndUse": "Guardar y usar",
+      "Cancel": "Cancelar",
+      "ExportNeedsProfile": "Selecciona primero un perfil de dispositivos.",
+      "ActionFailed": "No se pudo completar la acción. Los detalles se escribieron en el registro.",
+      "InvalidProfileWarning": "No se pudo leer el perfil «{name}». Comprueba su formato.",
+      "SettingsReadFailed": "No se pudo leer la configuración guardada. Se usarán los valores predeterminados.",
+      "StaminaTitle": "Ajustes de energía",
+      "StaminaHelp": "Solo compatible con el cliente chino simplificado internacional. Se guarda por cuenta y se aplica en el próximo inicio.",
+      "StaminaSaved": "Ajustes de energía guardados.",
+      "RefillTitle": "Usar hojas (Leif) si falta energía",
+      "RefillHelp": "Cada Leif restaura 80 de energía. Nunca se usan piedras del cielo.",
+      "ReserveTitle": "Mínimo de Leif que conservar",
+      "ReserveHelp": "Solo acepta enteros no negativos. Un valor vacío o no válido conserva el ajuste anterior.",
+      "DebugTitle": "Ajustes de depuración",
+      "DebugHelp": "El catálogo contiene {count} dispositivos. Con un perfil habilitado, un dispositivo desconocido guarda una captura y detiene la ejecución.",
+      "DebugSaved": "Ajustes de depuración guardados.",
+      "DebugToggleTitle": "Guardar capturas de depuración de dispositivos",
+      "DebugToggleHelp": "Se guarda automáticamente y se aplica en el próximo inicio. Registra las tres opciones de cada ronda, la pantalla previa a confirmar y la elección; las rutas se escriben en el registro de inicio."
     }
   }
 }

@@ -21,6 +21,9 @@ class ArenaWeeklyRewardsMixin:
         if not self.appear(WEEKLY_REWARDS_SKYSTONE):
             return False
 
+        if not getattr(self.config, "Arena_ClaimWeeklyRewards", True):
+            return False
+
         reward = getattr(self.config, "Arena_WeeklyReward", "Skystone")
         button, selected = {
             "Skystone": (WEEKLY_REWARDS_SKYSTONE, WEEKLY_REWARDS_SKYSTONE_SELECTED),

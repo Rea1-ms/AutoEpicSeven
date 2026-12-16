@@ -66,6 +66,26 @@
       "name": "声望",
       "help": "在菜单的声望页逐个标签点击“全部领取”，领取成就奖励。"
     },
+    "JourneyCheckIn": {
+      "name": "旅途记录每日签到",
+      "help": "在活动页领取当日高亮的免费签到奖励，不购买补签次数，不点击补签。"
+    },
+    "EpicRoadDaily": {
+      "name": "史诗之路每日任务",
+      "help": "领取史诗之路中已完成的竞技场和消耗行动力每日任务奖励，不点击前往，也不领取赛季任务。"
+    },
+    "GoldenDestiny": {
+      "name": "Golden Destiny 免费召唤",
+      "help": "在 Golden Destiny 活动棋盘领取每日免费召唤，不点击付费召唤。"
+    },
+    "ShadowCompany": {
+      "name": "Shadow Company 等级奖励",
+      "help": "领取 Shadow Company 中已解锁的 Request Rewards；不完成请求，也不执行 Strategic Archive。"
+    },
+    "ArteraIdleForge": {
+      "name": "Artera's Idle Forge 锻造打击",
+      "help": "在 Artera's Idle Forge 按设定次数点击免费 Strike；不处理背包出售、升级或任务。"
+    },
     "SecretShop": {
       "name": "秘密商店",
       "help": ""
@@ -612,11 +632,11 @@
     },
     "ClaimWeeklyRewards": {
       "name": "领取每周奖励",
-      "help": "在进入竞技场时遇到每周奖励弹窗时自动领取。"
+      "help": "进入竞技场出现周排名奖励选择弹窗时，自动领取所选奖励。关闭后，遇到该弹窗会停止且不领取。"
     },
     "WeeklyReward": {
       "name": "每周排名奖励",
-      "help": "进入竞技场时，选择领取天空石或神秘奖牌，默认天空石。",
+      "help": "进入竞技场时在 Weekly Rank Reward Selection 弹窗中选择的奖励，默认天空石。",
       "Skystone": "天空石",
       "MysticMedals": "神秘奖牌"
     },
@@ -629,8 +649,23 @@
       "help": "自动获取通行证等级并领取奖励。"
     },
     "NPCCombat": {
-      "name": "刷 NPC",
-      "help": "启用后在竞技场自动挑战 NPC。"
+      "name": "竞技场自动战斗",
+      "help": "启用竞技场自动战斗。在下方选择对手类型：NPC 挑战（机器人）或真实玩家。"
+    },
+    "OpponentType": {
+      "name": "对手类型",
+      "help": "NPC：挑战 NPC 挑战页的机器人。Real：挑战 Opponents 页的真实玩家，每场战斗前按可见英雄等级评估胜率。",
+      "NPC": "NPC 挑战（机器人）",
+      "Real": "真实玩家"
+    },
+    "RealOpponentMinWinChance": {
+      "name": "最低预计胜率",
+      "help": "仅当最佳预计胜率不低于此值时挑战真实玩家。预计胜率按敌方可见英雄等级之和（1–60）与四名 60 级满队比较；这是经验估算，不是胜利保证。",
+      "50": "50%",
+      "60": "60%",
+      "70": "70%",
+      "80": "80%",
+      "90": "90%"
     },
     "NPCCombatFastBattle": {
       "name": "启用快速战斗",
@@ -746,6 +781,40 @@
     "BuyInheritanceGreaterAccessoryCharm": {
       "name": "购买 2 个上级饰品强化石",
       "help": "在传承石商店购买每周限购的“2 个上级饰品强化石”。"
+    }
+  },
+  "Pets": {
+    "_info": {
+      "name": "宠物设置",
+      "help": "控制每日免费领养，以及宠物栏满时自动放生低星 1 级宠物。"
+    },
+    "AutoReleaseLowGrade": {
+      "name": "满栏时自动放生低星宠物",
+      "help": "当宠物之家已满时，先通过 Release → Auto Select 腾出空间再领养。只会放生所选星级且等级为 1 的宠物；游戏会二次确认不可恢复的放生。"
+    },
+    "ReleaseGradeS": {
+      "name": "放生 S 级宠物",
+      "help": "在 Auto Select 中包含 S 级；高等级默认关闭；特殊宠物默认排除，除非单独允许。"
+    },
+    "ReleaseGradeA": {
+      "name": "放生 A 级宠物",
+      "help": "在 Auto Select 中包含 A 级；高等级默认关闭；特殊宠物默认排除，除非单独允许。"
+    },
+    "ReleaseGradeB": {
+      "name": "放生 B 级宠物",
+      "help": "在 Auto Select 中包含 B 级；高等级默认关闭；特殊宠物默认排除，除非单独允许。"
+    },
+    "ReleaseGradeC": {
+      "name": "放生 C 级宠物",
+      "help": "在 Auto Select 中包含 C 级；高等级默认关闭；特殊宠物默认排除，除非单独允许。"
+    },
+    "ReleaseGradeD": {
+      "name": "放生 D 级宠物",
+      "help": "在 Auto Select 中包含 D 级；高等级默认关闭；特殊宠物默认排除，除非单独允许。"
+    },
+    "IncludeSpecialPets": {
+      "name": "包含特殊宠物",
+      "help": "仅在愿意放生特殊 1 级宠物时开启；关闭时保持游戏 Do not include Special Pets 勾选。"
     }
   },
   "PetsGift": {
@@ -1107,6 +1176,56 @@
       "help": "识别并在日志中记录召唤结果名称。当前准确率较低，结果仅供参考。"
     }
   },
+  "JourneyCheckIn": {
+    "_info": {
+      "name": "旅途记录设置",
+      "help": ""
+    },
+    "ClaimDailyReward": {
+      "name": "领取每日免费奖励",
+      "help": "点击当日高亮格子；不使用付费补签。"
+    }
+  },
+  "EpicRoadDaily": {
+    "_info": {
+      "name": "史诗之路每日任务设置",
+      "help": ""
+    },
+    "ClaimDailyRewards": {
+      "name": "领取已完成每日任务",
+      "help": "只领取计数已完成且按钮可识别的任务；竞技场和行动力进度由其他任务提供。"
+    }
+  },
+  "GoldenDestiny": {
+    "_info": {
+      "name": "Golden Destiny 设置",
+      "help": ""
+    },
+    "ClaimFreeSummon": {
+      "name": "领取每日免费召唤",
+      "help": "仅当按钮显示 Free 时点击免费召唤；带数字价格的召唤永远不会点击。"
+    }
+  },
+  "ShadowCompany": {
+    "_info": {
+      "name": "Shadow Company 设置",
+      "help": ""
+    },
+    "ClaimRequestRewards": {
+      "name": "领取可用的等级奖励",
+      "help": "检查可见的 Request Rewards 等级列并领取已解锁奖励；锁定或已领取的列不处理，不自动推进 Strategic Archive。"
+    }
+  },
+  "ArteraIdleForge": {
+    "_info": {
+      "name": "Artera's Idle Forge 设置",
+      "help": ""
+    },
+    "StrikeCount": {
+      "name": "Strike 点击次数",
+      "help": "每次运行时点击免费 Strike 按钮的次数（0–200，默认 30）。只推进锻造，不出售装备也不购买升级。"
+    }
+  },
   "LimitedActivity": {
     "_info": {
       "name": "限时活动",
@@ -1466,6 +1585,46 @@
       "CommunityAioTodo": "社区 AIO 仅支持国服配置（cn）。",
       "KnightsTeamBattleTodo": "团战 OCR 功能待实现",
       "KnightsNoStaminaTodo": "世界 Boss 体力不足处理待实现"
+    },
+    "AutomatonTower": {
+      "ProfileTitle": "装置方案",
+      "ProfileHelp": "按账号保存，下次启动时使用，不改变游戏配队。",
+      "ProfileLegacy": "原第一张策略",
+      "ProfileBuiltinPrefix": "内置示例：",
+      "ProfileUserPrefix": "用户方案：",
+      "ProfileInvalidPrefix": "格式错误：",
+      "ProfileUnreadable": "当前方案无法读取",
+      "ProfileSelectTitle": "选择方案",
+      "ProfileSelectHelp": "选好后点「使用所选方案」；未启用时选第一张。",
+      "ProfileActivate": "使用所选方案",
+      "ProfileImport": "导入方案",
+      "ProfileExport": "导出所选",
+      "ProfileEditCopy": "复制并编辑",
+      "ProfileSaved": "已保存，下次启动月塔时使用。",
+      "ImportFileLabel": "导入月塔装置方案",
+      "ExportPopupTitle": "导出装置方案",
+      "ExportFilename": "月塔装置方案.yaml",
+      "ProfileDownload": "下载方案",
+      "EditPopupTitle": "编辑后另存为新方案",
+      "EditHelp": "填写实际队伍和优先顺序；保存会新增副本，保留原方案。",
+      "SaveAndUse": "保存并使用",
+      "Cancel": "取消",
+      "ExportNeedsProfile": "请先选择一个装置方案",
+      "ActionFailed": "操作未完成，详情已写入日志。",
+      "InvalidProfileWarning": "无法读取方案「{name}」，请检查格式。",
+      "SettingsReadFailed": "无法读取已保存的设置，将使用默认值。",
+      "StaminaTitle": "行动力设置",
+      "StaminaHelp": "仅支持国际服简中。按账号自动保存，下次启动生效。",
+      "StaminaSaved": "行动力设置已保存。",
+      "RefillTitle": "行动力不足时用叶子补充",
+      "RefillHelp": "每片补充 80 点，不会使用钻石。",
+      "ReserveTitle": "至少保留的叶子数量",
+      "ReserveHelp": "仅接受非负整数；留空或无效时保留上次设置。",
+      "DebugTitle": "调试设置",
+      "DebugHelp": "资料库收录 {count} 种装置。启用方案后，遇到未登记的装置会保存截图并停止。",
+      "DebugSaved": "调试设置已保存。",
+      "DebugToggleTitle": "记录装置调试截图",
+      "DebugToggleHelp": "自动保存，下次启动生效。记录每轮三选一、确认前画面和选择结果；截图路径见启动日志。"
     }
   }
 }

@@ -47,10 +47,15 @@ class KnightsSupportMixin(KnightsDonateMixin):
         return (button.area[1] + button.area[3]) / 2
 
     def _prepare_support_search_area(self) -> None:
+        # Use the padded search rectangle, not `.area`: on the English Aid
+        # screen later rows can be shifted one pixel (1073 vs 1074), and the
+        # tight area excludes those otherwise identical Support buttons.
+        action_search = ACTION_SEARCH.search
+        item_search = ITEM_SEARCH.search
         for item in [LOWER_LEVEL_FAIRY_FLOWER, BEGGINER_PENGUIN]:
-            item.load_search(ITEM_SEARCH.area)
-        SUPPORT_ACTION.load_search(ACTION_SEARCH.area)
-        SUPPORT_COMPLETE.load_search(ACTION_SEARCH.area)
+            item.load_search(item_search)
+        SUPPORT_ACTION.load_search(action_search)
+        SUPPORT_COMPLETE.load_search(action_search)
 
     def _build_donate_plans(self) -> list[SupportPlan]:
         return [

@@ -84,6 +84,18 @@ OCR_PACK_FULL = ButtonWrapper(
         button=(1187, 82, 1261, 102),
     ),
 )
+OCR_PETS_SELECTED = ButtonWrapper(
+    name='OCR_PETS_SELECTED',
+    cn=None,
+    global_cn=None,
+    global_en=Button(
+        file='./assets/global_en/pets/OCR_PETS_SELECTED.png',
+        area=(720, 588, 950, 621),
+        search=(700, 568, 970, 641),
+        color=(21, 27, 12),
+        button=(720, 588, 950, 621),
+    ),
+)
 PETS_PACK_FULL = ButtonWrapper(
     name='PETS_PACK_FULL',
     cn=Button(
@@ -101,4 +113,76 @@ PETS_PACK_FULL = ButtonWrapper(
         button=(562, 651, 599, 671),
     ),
     global_en=None,
+)
+PETS_RELEASE_AUTO_SELECT = ButtonWrapper(
+    name='PETS_RELEASE_AUTO_SELECT',
+    cn=None,
+    global_cn=None,
+    global_en=Button(
+        file='./assets/global_en/pets/PETS_RELEASE_AUTO_SELECT.png',
+        area=(521, 625, 690, 691),
+        search=(501, 605, 710, 711),
+        color=(42, 65, 92),
+        button=(521, 625, 690, 691),
+    ),
+)
+PETS_RELEASE_CHECK = ButtonWrapper(
+    name='PETS_RELEASE_CHECK',
+    cn=None,
+    global_cn=None,
+    global_en=Button(
+        file='./assets/global_en/pets/PETS_RELEASE_CHECK.png',
+        area=(30, 10, 170, 53),
+        search=(10, 0, 190, 73),
+        color=(64, 71, 63),
+        button=(30, 10, 170, 53),
+    ),
+)
+PETS_RELEASE_CONFIRM = ButtonWrapper(
+    name='PETS_RELEASE_CONFIRM',
+    cn=None,
+    global_cn=None,
+    global_en=Button(
+        file='./assets/global_en/pets/PETS_RELEASE_CONFIRM.png',
+        area=(650, 430, 850, 492),
+        search=(630, 410, 870, 512),
+        color=(42, 71, 103),
+        button=(650, 430, 850, 492),
+    ),
+)
+PETS_RELEASE_ENTRY = ButtonWrapper(
+    name='PETS_RELEASE_ENTRY',
+    cn=None,
+    global_cn=None,
+    global_en=Button(
+        file='./assets/global_en/pets/PETS_RELEASE_ENTRY.png',
+        area=(1024, 643, 1260, 694),
+        search=(1004, 623, 1280, 714),
+        color=(13, 12, 11),
+        button=(1024, 643, 1260, 694),
+    ),
+)
+PETS_RELEASE_REWARD = ButtonWrapper(
+    name='PETS_RELEASE_REWARD',
+    cn=None,
+    global_cn=None,
+    global_en=Button(
+        file='./assets/global_en/pets/PETS_RELEASE_REWARD.png',
+        area=(500, 140, 780, 195),
+        search=(480, 120, 800, 215),
+        color=(53, 58, 63),
+        button=(500, 140, 780, 195),
+    ),
+)
+PETS_RELEASE_SETTINGS = ButtonWrapper(
+    name='PETS_RELEASE_SETTINGS',
+    cn=None,
+    global_cn=None,
+    global_en=Button(
+        file='./assets/global_en/pets/PETS_RELEASE_SETTINGS.png',
+        area=(515, 400, 956, 438),
+        search=(495, 380, 976, 458),
+        color=(32, 32, 32),
+        button=(515, 400, 956, 438),
+    ),
 )

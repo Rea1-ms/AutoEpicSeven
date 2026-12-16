@@ -32,12 +32,20 @@ EXPLORATION_MODULES = (
     "tests.dimensional_exploration.test_dimensional_exploration_oct01",
 )
 RUNNER_MODULES = ("tests.test_offline_runner",)
+EVENT_DAILY_MODULES = (
+    "tests.global_en.test_event_daily",
+    "tests.global_en.test_arena_weekly",
+    "tests.global_en.test_automaton_tower_i18n",
+    "tests.global_en.test_new_menu_activities",
+    "tests.global_en.test_pets_release",
+)
 ARENA_MODULES = (
     "tests.arena.test_daily_batch",
     "tests.arena.test_npc_combat",
     "tests.arena.test_entry",
     "tests.arena.test_rules",
     "tests.arena.test_captures",
+    "tests.arena.test_real_opponents",
 )
 AUTOMATON_TOWER_MODULES = (
     "tests.automaton_tower.test_automaton_tower",
@@ -50,6 +58,7 @@ KNIGHTS_MODULES = (
     "tests.knights.test_shop",
     "tests.knights.test_weekly_task",
     "tests.knights.test_donate",
+    "tests.global_en.test_knights_english",
 )
 SANCTUARY_MODULES = (
     "tests.sanctuary.test_buy_penguins",
@@ -183,7 +192,8 @@ SUITES = {
            + CORE_MODULES + ACTIVITY_MODULES + COMBAT_MODULES + STORE_MODULES
            + HISTORICAL_REPLAY_MODULES + HISTORICAL_CAPTURE_MODULES + HISTORICAL_MANUAL_MODULES
            + SECRET_SHOP_MODULES + INTERACTION_MODULES + EQUIPMENT_REROLL_MODULES + ARENA_MODULES
-           + AUTOMATON_TOWER_MODULES + RUNTIME_MODULES,
+           + AUTOMATON_TOWER_MODULES + RUNTIME_MODULES + EVENT_DAILY_MODULES,
+    "event_daily": EVENT_DAILY_MODULES,
     "arena": ARENA_MODULES,
     "automaton_tower": AUTOMATON_TOWER_MODULES,
     "equipment_reroll": EQUIPMENT_REROLL_MODULES,

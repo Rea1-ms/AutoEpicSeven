@@ -1,6 +1,9 @@
 from module.base.timer import Timer
+from module.base.button import ClickButton
+import module.config.server as server
 from module.logger import logger
 from module.ocr.ocr import DigitCounter
+from module.ocr.language import resolve_ocr_lang
 from tasks.arena.assets.assets_arena import (
     AUTO_BATTLE_RESULT_CONFIRM,
     AUTO_FIGHT,
@@ -16,6 +19,17 @@ from tasks.arena.assets.assets_arena import (
     OCR_FAST_BATTLE_TIMES,
     OPPONENT,
 )
+from tasks.arena.assets.assets_arena_real_opponents import (
+    REAL_OPPONENT_CHECK,
+    REAL_OPPONENT_TAB,
+)
+from tasks.arena.real_opponents import (
+    choose_best_opponent,
+    read_arena_rating,
+    read_real_opponents,
+    read_team_cp,
+)
+from tasks.arena.stats import load_records, record_real_battle, summarize_records
 
 
 class OcrFastBattleTimes(DigitCounter):
@@ -52,6 +66,66 @@ class ArenaNpcCombatMixin:
     ARENA_NPC_STAGE_PENDING = "challenge_pending"
     ARENA_NPC_STAGE_PREPARE = "battle_prepare"
     ARENA_NPC_STAGE_BATTLE = "battle_running"
+
+    REAL_OPPONENT_ROWS = (
+        ClickButton((392, 183, 540, 270), name="ARENA_REAL_OPPONENT_1"),
+        ClickButton((392, 303, 540, 408), name="ARENA_REAL_OPPONENT_2"),
+        ClickButton((392, 432, 540, 535), name="ARENA_REAL_OPPONENT_3"),
+    )
+
+    def _real_opponents_enabled(self) -> bool:
+        return self._real_opponents_requested() and server.lang == "global_en"
+
+    def _real_opponents_requested(self) -> bool:
+        return (
+            str(getattr(self.config, "Arena_OpponentType", "NPC")).strip().lower()
+            == "real"
+        )
+
+    def _real_opponent_min_win_chance(self) -> int:
+        raw = getattr(self.config, "Arena_RealOpponentMinWinChance", 70)
+        try:
+            value = int(raw)
+        except (TypeError, ValueError):
+            value = 70
+        return max(0, min(100, value))
+
+    def _persist_real_battle_stats(
+        self,
+        opponent,
+        own_team_cp: int | None,
+        rating_before: int | None,
+        rating_after: int | None,
+    ) -> None:
+        config_name = getattr(self.config, "config_name", "default")
+        try:
+            record = record_real_battle(
+                config_name=config_name,
+                opponent=opponent,
+                min_win_chance=self._real_opponent_min_win_chance(),
+                own_team_cp=own_team_cp,
+                rating_before=rating_before,
+                rating_after=rating_after,
+            )
+            summary = summarize_records(load_records(config_name))
+        except Exception as exc:
+            logger.warning(f"Arena Real stats: could not save result: {exc}")
+            return
+        logger.info(
+            f"Arena Real stats: outcome={record['outcome']} | "
+            f"predicted={record['win_chance_estimate']}% | "
+            f"levels={record['levels']} | own_cp={own_team_cp} | "
+            f"rating={rating_before}->{rating_after} ({record['rating_delta']})"
+        )
+        if summary["complete_outcomes"]:
+            logger.info(
+                f"Arena Real stats totals: known={summary['complete_outcomes']} "
+                f"({summary['wins']}W/{summary['losses']}L), "
+                f"observed={summary['observed_win_rate']}%, "
+                f"mean_predicted={summary['mean_predicted_win_chance']}%, "
+                f"brier={summary['brier_score']}, "
+                f"unknown={summary['unknown']}"
+            )
 
     def _is_challenge_ready(self, interval=0) -> bool:
         self.device.stuck_record_add(CHALLENGE)
@@ -191,6 +265,19 @@ class ArenaNpcCombatMixin:
         battle_result_seen = False
         stage_log_timer = Timer(1.5, count=0).start()
         last_stage = None
+        real_mode = self._real_opponents_enabled()
+        if self._real_opponents_requested() and not real_mode:
+            logger.warning(
+                "Arena Real: currently supports the English client only; "
+                f"falling back to NPC mode for language={server.lang}"
+            )
+        real_choice = None
+        real_row_clicked = False
+        select_settle_timer = Timer(0.8, count=2).clear()
+        real_rating_before = None
+        real_team_cp = None
+        real_team_cp_checked = False
+        real_stats_recorded = False
 
         while 1:
             if skip_first_screenshot:
@@ -207,6 +294,18 @@ class ArenaNpcCombatMixin:
                 stage == self.ARENA_NPC_STAGE_BATTLE
                 and self._is_arena_combat_home_ready()
             ):
+                if real_mode and real_choice is not None and not real_stats_recorded:
+                    real_stats_recorded = True
+                    rating_after = read_arena_rating(
+                        self.device.image, lang=resolve_ocr_lang(self.config)
+                    )
+                    logger.attr("ArenaRatingAfter", rating_after)
+                    self._persist_real_battle_stats(
+                        real_choice,
+                        own_team_cp=real_team_cp,
+                        rating_before=real_rating_before,
+                        rating_after=rating_after,
+                    )
                 return "completed"
 
             if self.handle_network_error():
@@ -222,6 +321,31 @@ class ArenaNpcCombatMixin:
                 if self._is_battle_prepare_page():
                     stage = self.ARENA_NPC_STAGE_PREPARE
                     timeout.reset()
+                    continue
+
+                if real_mode:
+                    if self.appear(REAL_OPPONENT_CHECK):
+                        seek_non_npc_timer.clear()
+                        real_choice = None
+                        real_row_clicked = False
+                        select_settle_timer.clear()
+                        real_rating_before = None
+                        real_team_cp = None
+                        real_team_cp_checked = False
+                        real_stats_recorded = False
+                        stage = self.ARENA_NPC_STAGE_SELECT
+                        timeout.reset()
+                        continue
+                    if entry_click_timer.reached() and self.appear_then_click(
+                        REAL_OPPONENT_TAB, interval=0
+                    ):
+                        logger.info("Arena Real: open real opponents tab")
+                        entry_click_timer.reset()
+                        timeout.reset()
+                        continue
+                    if self.ui_additional():
+                        timeout.reset()
+                        continue
                     continue
 
                 if self.appear(NPC_OPPONENT):
@@ -267,6 +391,102 @@ class ArenaNpcCombatMixin:
                     select_lost_timer.clear()
                     stage = self.ARENA_NPC_STAGE_PREPARE
                     timeout.reset()
+                    continue
+
+                if real_mode:
+                    if not self.appear(REAL_OPPONENT_CHECK):
+                        if not select_lost_timer.started():
+                            select_lost_timer.start()
+                        elif select_lost_timer.reached():
+                            select_lost_timer.clear()
+                            real_choice = None
+                            real_row_clicked = False
+                            real_rating_before = None
+                            real_team_cp = None
+                            real_team_cp_checked = False
+                            real_stats_recorded = False
+                            stage = self.ARENA_NPC_STAGE_SEEK
+                        continue
+                    select_lost_timer.clear()
+
+                    if real_choice is None:
+                        opponents = read_real_opponents(
+                            self.device.image, lang=resolve_ocr_lang(self.config)
+                        )
+                        if not opponents:
+                            logger.warning(
+                                "Arena Real: could not read all three opponents safely; "
+                                "skip combat without clicking a row"
+                            )
+                            return "no_safe_opponent"
+                        for opponent in opponents:
+                            logger.info(
+                                f"Arena Real: opponent #{opponent.index + 1} "
+                                f"{opponent.name}: levels={list(opponent.levels)}, "
+                                f"points={opponent.points}, "
+                                f"estimated win={opponent.win_chance}%"
+                            )
+                        minimum = self._real_opponent_min_win_chance()
+                        best = choose_best_opponent(opponents, minimum)
+                        if best is None:
+                            best_chance = max(item.win_chance for item in opponents)
+                            logger.info(
+                                f"Arena Real: best estimated win chance {best_chance}% "
+                                f"is below configured minimum {minimum}%; skip combat"
+                            )
+                            return "no_safe_opponent"
+                        real_choice = best
+                        logger.info(
+                            f"Arena Real: chose opponent #{best.index + 1} {best.name}: "
+                            f"levels={list(best.levels)}, estimated win={best.win_chance}% "
+                            f"(minimum {minimum}%)"
+                        )
+
+                    if not real_row_clicked:
+                        if opponent_click_timer.reached():
+                            self.device.click(self.REAL_OPPONENT_ROWS[real_choice.index])
+                            logger.info(
+                                f"Arena Real: select opponent row #{real_choice.index + 1}"
+                            )
+                            real_row_clicked = True
+                            opponent_click_timer.reset()
+                            select_settle_timer.reset()
+                            timeout.reset()
+                        continue
+
+                    if not select_settle_timer.reached():
+                        continue
+                    if self._is_challenge_ready(interval=1):
+                        if real_rating_before is None:
+                            real_rating_before = read_arena_rating(
+                                self.device.image, lang=resolve_ocr_lang(self.config)
+                            )
+                            logger.attr("ArenaRatingBefore", real_rating_before)
+                        self.device.click(CHALLENGE)
+                        logger.info("Arena Real: challenge")
+                        stage = self.ARENA_NPC_STAGE_PENDING
+                        gray_retry = 0
+                        challenge_pending_timer.reset()
+                        timeout.reset()
+                        continue
+                    if self._is_challenge_exhausted() and opponent_click_timer.reached():
+                        gray_retry += 1
+                        logger.info(
+                            f"Arena Real: challenge gray, reselect row ({gray_retry})"
+                        )
+                        if gray_retry >= self.ARENA_NPC_GRAY_RETRY_LIMIT:
+                            logger.info(
+                                "Arena Real: challenge unavailable after retries"
+                            )
+                            return "exhausted"
+                        self.device.click(self.REAL_OPPONENT_ROWS[real_choice.index])
+                        select_settle_timer.reset()
+                        opponent_click_timer.reset()
+                        timeout.reset()
+                        continue
+                    if self.ui_additional():
+                        timeout.reset()
+                        continue
                     continue
 
                 # CHALLENGE is only valid on NPC list page.
@@ -324,11 +544,24 @@ class ArenaNpcCombatMixin:
                         challenge_pending_timer.reset()
                         timeout.reset()
                         continue
-                    if self.appear(NPC_OPPONENT):
-                        stage = self.ARENA_NPC_STAGE_SELECT
+                    if real_mode:
+                        if self.appear(REAL_OPPONENT_CHECK):
+                            stage = self.ARENA_NPC_STAGE_SELECT
+                        else:
+                            # The prepare screen can appear later than the
+                            # pending timeout. Keep the chosen opponent and
+                            # stats context until SEEK proves we are back on
+                            # the list or PREPARE consumes the round.
+                            stage = self.ARENA_NPC_STAGE_SEEK
+                        logger.info(
+                            "Arena Real: challenge pending timeout, retry list"
+                        )
                     else:
-                        stage = self.ARENA_NPC_STAGE_SEEK
-                    logger.info("Arena NPC: challenge pending timeout, retry lane")
+                        if self.appear(NPC_OPPONENT):
+                            stage = self.ARENA_NPC_STAGE_SELECT
+                        else:
+                            stage = self.ARENA_NPC_STAGE_SEEK
+                        logger.info("Arena NPC: challenge pending timeout, retry lane")
                     timeout.reset()
                     continue
 
@@ -340,6 +573,20 @@ class ArenaNpcCombatMixin:
 
             if stage == self.ARENA_NPC_STAGE_PREPARE:
                 if not self._is_battle_prepare_page():
+                    if real_mode:
+                        real_choice = None
+                        real_row_clicked = False
+                        select_settle_timer.clear()
+                        real_rating_before = None
+                        real_team_cp = None
+                        real_team_cp_checked = False
+                        real_stats_recorded = False
+                        stage = (
+                            self.ARENA_NPC_STAGE_SELECT
+                            if self.appear(REAL_OPPONENT_CHECK)
+                            else self.ARENA_NPC_STAGE_SEEK
+                        )
+                        continue
                     if self.appear(NPC_OPPONENT):
                         stage = self.ARENA_NPC_STAGE_SELECT
                         continue
@@ -363,6 +610,13 @@ class ArenaNpcCombatMixin:
                     # Keep the verified snapshot through toggle/start retries;
                     # later rounds use the existing confirmed-battle deduction.
                     check_flags = False
+
+                if real_mode and not real_team_cp_checked:
+                    real_team_cp_checked = True
+                    real_team_cp = read_team_cp(
+                        self.device.image, lang=resolve_ocr_lang(self.config)
+                    )
+                    logger.attr("ArenaTeamCP", real_team_cp)
 
                 if fast_battle_effective and self.appear(FAST_BATTLE_LOCKED):
                     logger.info(
@@ -556,7 +810,9 @@ class ArenaNpcCombatMixin:
         # Server-managed repeat sessions keep their runtime record active while
         # arena fast battle remains available. Honor the user's setting here;
         # each round checks the actual lock and remaining uses on the prepare page.
-        use_fast_battle = getattr(self.config, "Arena_NPCCombatFastBattle", True)
+        use_fast_battle = getattr(
+            self.config, "Arena_NPCCombatFastBattle", True
+        ) and not self._real_opponents_enabled()
         # Manual play can invalidate either a positive or zero cached balance.
         # A task starts with a live reading; an unreadable counter cannot make
         # the old estimate current again. The first prepare page checks once
@@ -643,6 +899,12 @@ class ArenaNpcCombatMixin:
             if status == "exhausted":
                 logger.info(
                     f"Arena NPC stop early: exhausted ({completed}/{target_count})"
+                )
+                return True
+            if status == "no_safe_opponent":
+                logger.info(
+                    "Arena stop early: no real opponent above the win-chance "
+                    f"threshold ({completed}/{target_count})"
                 )
                 return True
 

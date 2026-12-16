@@ -51,6 +51,14 @@ class Arena(
         if status is None:
             status = self.arena_goto(skip_first_screenshot=True)
 
+        if status == "weekly_rewards_disabled":
+            logger.warning(
+                "Arena: weekly reward selection is blocking entry, but "
+                "ClaimWeeklyRewards is disabled; leave the reward untouched"
+            )
+            self.config.task_delay(server_update=True)
+            return True
+
         if status in {"entered", "settling_npc"}:
             self._update_arena_dashboard_snapshot(skip_first_screenshot=True)
             if getattr(self.config, "Arena_NPCCombat", False):

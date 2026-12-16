@@ -6,7 +6,7 @@ from module.base.utils import area_offset
 from module.exception import RequestHumanTakeover
 from module.logger import logger
 from module.ocr.ocr import DigitCounter
-from tasks.base.assets.assets_base_popup import POPUP_CONFIRM
+from tasks.base.assets.assets_base_popup import POPUP_CONFIRM, TOUCH_TO_CLOSE
 from tasks.base.page import KNIGHTS_CREST_SIMILARITY, page_knights
 from tasks.knights.assets.assets_knights_gvg import (
     KNIGHTS_CREST,
@@ -156,6 +156,15 @@ class KnightsTeamBattleMixin(KnightsTeamBattleStatusMixin):
                     "Please complete it manually, restart AES, "
                     "or disable GVG-related tasks."
                 )
+
+            # Entering Guild War on the global client first shows an English
+            # "You will be redirected to the Guild War Defense Team page."
+            # popup with the shared Tap to close graphic. Without dismissing
+            # it the old flow waited out the full 120-second timeout.
+            if self.appear(TOUCH_TO_CLOSE, interval=0.5):
+                self.device.click(TOUCH_TO_CLOSE)
+                timeout.reset()
+                continue
 
             if self._is_team_battle_member_insufficient():
                 logger.info("Team battle: not enough people, skip for now")
