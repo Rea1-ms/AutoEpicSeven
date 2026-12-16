@@ -32039,6 +32039,15 @@
           "fixtures": [],
           "status": "已纳入",
           "reason": "Английские шаблоны World Boss: выбор команды, Auto Assign, результаты, награды"
+        },
+        {
+          "id": "tests.global_en.test_knights_world_shop.EnglishWorldBossTests.test_supporter_helper_visits_five_elements_and_auto_assigns",
+          "category": "配置",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "_configure_world_boss_supporters проходит 5 вкладок, нажимает Auto Assign и возвращает BACK"
         }
       ]
     }

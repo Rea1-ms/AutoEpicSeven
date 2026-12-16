@@ -3,6 +3,7 @@
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import patch
 
 import cv2
 
@@ -10,6 +11,7 @@ from module.config import server
 
 import tasks.base.page  # noqa: F401,E402
 
+from tasks.base.assets.assets_base_page import BACK  # noqa: E402
 from tasks.knights.assets.assets_knights_main_page import WORLD_BOSS_CHECK  # noqa: E402
 from tasks.knights.assets.assets_knights_shop_actions import (  # noqa: E402
     SHOP_PURCHASE_CANCEL,
@@ -91,6 +93,51 @@ class EnglishWorldBossTests(unittest.TestCase):
             list(KnightsWorldBossMixin.WORLD_BOSS_SUPPORTER_TAB_X),
             sorted(KnightsWorldBossMixin.WORLD_BOSS_SUPPORTER_TAB_X),
         )
+
+    def test_supporter_helper_visits_five_elements_and_auto_assigns(self):
+        from tasks.knights import world_boss as world_boss_module
+        from tasks.knights.world_boss import KnightsWorldBossMixin
+
+        class Device:
+            def __init__(self):
+                self.clicks = []
+
+            def click(self, button):
+                self.clicks.append(button)
+
+            def click_record_remove(self, button):
+                pass
+
+            def screenshot(self):
+                pass
+
+        class InstantTimer:
+            def __init__(self, *args, **kwargs):
+                pass
+
+            def start(self):
+                return self
+
+            def reached(self):
+                return True
+
+        task = object.__new__(KnightsWorldBossMixin)
+        task.device = Device()
+        task.appear = lambda asset, **kwargs: True
+        with patch.object(world_boss_module, "Timer", InstantTimer):
+            self.assertTrue(task._configure_world_boss_supporters())
+
+        tab_clicks = [
+            button for button in task.device.clicks
+            if button.name.startswith("WorldBossSupporterTab")
+        ]
+        self.assertEqual(
+            [button.name for button in tab_clicks],
+            [f"WorldBossSupporterTab{index}" for index in range(5)],
+        )
+        self.assertEqual(task.device.clicks.count(SUPPORTERS_AUTO_ASSIGN), 5)
+        self.assertEqual(task.device.clicks.count(BACK), 1)
+        self.assertEqual(len(task.device.clicks), 11)
 
     def test_english_weekly_go_buttons_map_to_three_rows(self):
         from tasks.knights.weekly_task import KnightsWeeklyTaskMixin

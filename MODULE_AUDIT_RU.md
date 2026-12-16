@@ -474,7 +474,8 @@ Mission), Weekly Reward Chest, Guild War Defense Team, World Boss.
   `Team Formation`, `Auto Config`, результатов, наград и подтверждений;
   поддерживается popup неназначенных саппортов и автоматическое назначение
   во всех пяти вкладках Enhanced Elements. Полный английский бой и возврат
-  на home проверены живым запуском. После исчерпания попыток задача
+  на home проверены живым запуском; 22:04 helper напрямую прошёл все пять
+  вкладок через Auto Assign и вернулся на World Boss home. После исчерпания попыток задача
   останавливается с `exhausted`, не пытаясь тратить сверх лимита.
 - **Member Shop (global_en):** включены английские шаблоны заголовка,
   диалогов, `BUY_MIN/MAX/CONFIRM_MULTI` и иконок 14 поддерживаемых товаров.
@@ -498,7 +499,8 @@ Mission), Weekly Reward Chest, Guild War Defense Team, World Boss.
   (`Failed to join the war`: не хватает защитников/пустой Stronghold) —
   боевой автоматизации нет; Ancient Inheritance открывает `Not available
   at this time` — событие неактивно, шаблонов и живой проверки нет.
-- **Тесты:** `tests/global_en/test_knights_world_shop.py` (+9), обновлён
-  `tests/knights/test_shop.py`; `knights` 185/185, `runner` 26/26,
+- **Тесты:** `tests/global_en/test_knights_world_shop.py` (+10), обновлён
+  `tests/knights/test_shop.py`; `knights` 186/186, `runner` 26/26,
   `core` 284/284, `test_i18n_ru` 4/4; полный `--suite all` —
-  **2515/2515 OK** (839.9 с).
+  **2515/2515 OK** (839.9 с; запуск был до добавления последнего
+  helper-теста, после него `knights` — 186/186).
