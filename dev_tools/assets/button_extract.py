@@ -315,6 +315,31 @@ def iter_assets(modules: t.Optional[t.Iterable[str]] = None):
     return data
 
 
+def wrapper_path(module):
+    owner = module.split('/', maxsplit=1)[0]
+    return os.path.join(AzurLaneConfig.ASSETS_MODULE, owner, 'assets', f'assets_{module.replace("/", "_")}.py')
+
+
+def is_archived_module(module):
+    """Only clear an existing generated wrapper for this exact, now-empty source module."""
+    wrapper = Path(wrapper_path(module))
+    if not wrapper.is_file() or wrapper.is_symlink():
+        return False
+    for server in ASSET_SERVER:
+        folder = Path(AzurLaneConfig.ASSETS_FOLDER) / server / module
+        if any(source.suffix.lower() == '.png' for source in folder.glob('*') if source.is_file()):
+            return False
+    content = wrapper.read_text(encoding='utf-8')
+    if '# This file was auto-generated, do not modify it manually. To generate:' not in content.splitlines():
+        return False
+    # Nested directories and underscores can flatten to the same wrapper name.
+    # The recorded source paths distinguish them, including on later empty reruns.
+    sources = re.findall(r"""^\s*file=['"]([^'"]+)['"],$""", content, re.MULTILINE)
+    if sources:
+        return {AssetsImage(source).module for source in sources} == {module}
+    return f'# Empty asset module: {module}' in content.splitlines()
+
+
 def generate_code(modules: t.Optional[t.Iterable[str]] = None):
     """Generate all wrappers, or only wrappers for explicitly selected modules.
 
@@ -324,11 +349,18 @@ def generate_code(modules: t.Optional[t.Iterable[str]] = None):
     The unfiltered path retains the existing full-regeneration behavior.
     """
     module_list = None if modules is None else sorted(set(modules))
+    if module_list is not None:
+        if any(not re.fullmatch(r'\w+(?:/\w+)*', name, re.ASCII) for name in module_list):
+            raise ValueError('Expected exact, repository-relative asset module names')
+        if len({os.path.normcase(wrapper_path(name)) for name in module_list}) != len(module_list):
+            raise ValueError('Selected asset modules map to the same wrapper')
     all_assets = iter_assets(modules=module_list)
     if module_list is not None:
         missing = sorted(set(module_list) - set(all_assets))
-        if missing:
-            raise ValueError(f'No valid assets found for modules: {missing}')
+        unknown = [module for module in missing if not is_archived_module(module)]
+        if unknown:
+            raise ValueError(f'No valid assets found for modules: {unknown}')
+        all_assets.update((module, {}) for module in missing)
 
     if module_list is None:
         for module, module_data in all_assets.items():
@@ -345,14 +377,14 @@ def generate_code(modules: t.Optional[t.Iterable[str]] = None):
 
     generated = []
     for module, module_data in all_assets.items():
-        path = os.path.join(AzurLaneConfig.ASSETS_MODULE, module.split('/', maxsplit=1)[0])
-        output = os.path.join(path, 'assets')
-        os.makedirs(output, exist_ok=True)
+        output_file = wrapper_path(module)
+        os.makedirs(os.path.dirname(output_file), exist_ok=True)
         gen = CodeGenerator()
-        gen.Import("""
-        from module.base.button import Button, ButtonWrapper
-        """)
+        if module_data:
+            gen.Import('from module.base.button import Button, ButtonWrapper')
         gen.CommentAutoGenerage('dev_tools.assets.button_extract')
+        if not module_data:
+            gen.Comment(f'Empty asset module: {module}')
         for assets, assets_data in module_data.items():
             has_share = SHARE_SERVER in assets_data
             with gen.Object(key=assets, object_class='ButtonWrapper'):
@@ -386,7 +418,6 @@ def generate_code(modules: t.Optional[t.Iterable[str]] = None):
                                 gen.ObjectAttr(key='posi', value=frame.posi)
                     else:
                         gen.ObjectAttr(key=server, value=None)
-        output_file = os.path.join(output, f'assets_{module.replace("/", "_")}.py')
         gen.write(output_file)
         generated.append(output_file.replace('\\', '/'))
     return generated

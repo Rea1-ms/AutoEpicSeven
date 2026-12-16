@@ -7,7 +7,7 @@ import json
 import subprocess
 import sys
 import unittest
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from datetime import datetime, timedelta
 from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
@@ -47,7 +47,7 @@ class ActivityConfigReloadTests(unittest.TestCase):
         def read_config(*args, **kwargs):
             return ConfigUpdater().config_update(json.loads(saved[0]))
 
-        def write_config(name, data):
+        def write_config(name, data, mod_name='alas'):
             saved[0] = json.dumps(data, default=str)
 
         # Replace only account I/O. Real delay/update/load/override/binding and
@@ -55,6 +55,7 @@ class ActivityConfigReloadTests(unittest.TestCase):
         # alone cannot catch a future target being reset during config reload.
         with patch.object(config, "read_file", side_effect=read_config), \
                 patch.object(config, "write_file", side_effect=write_config), \
+                patch('module.config.config.config_file_lock', return_value=nullcontext()), \
                 patch.object(AzurLaneConfig, "is_hoarding_task", False):
             config.load()
             config.bind("SpecialActivity")
@@ -162,23 +163,23 @@ class LimitedActivitySchedulingTests(unittest.TestCase):
         server.set_lang("global_cn")
         from tests.support.meirin_reward import Config
         self.config = Config()
-        self.config.LimitedActivity_GetDetectiveSearch = True
         self.config.LimitedActivity_GetEpicPathDailyReward = True
-        self.now = datetime.fromisoformat("2026-10-29T21:00:00+08:00")
+        self.config.LimitedActivity_GetRoyalMaidReward = True
+        self.now = datetime.fromisoformat("2026-11-26T16:00:00+08:00")
 
     def test_new_events_are_international_only_and_have_end_boundaries(self):
         events = calendar.active_activities(self.config, self.now, task="LimitedActivity")
-        self.assertEqual({e.mode for e in events}, {"support_reward", "completion_record", "detective_search", "epic_path"})
+        self.assertEqual({e.mode for e in events}, {"support_reward", "completion_record", "epic_path", "royal_maid"})
         for event in events:
             self.assertFalse(event.contains(event.end))
         self.config.Emulator_PackageName = "com.zlongame.cn.epicseven"
         server.set_lang("cn")
-        self.assertFalse(any(e.mode in ("completion_record", "detective_search", "epic_path")
+        self.assertFalse(any(e.mode in ("completion_record", "epic_path", "royal_maid")
                              for e in calendar.active_activities(self.config, self.now)))
 
     def test_battle_and_arena_wake_each_unfinished_event_and_stop_after_receipt(self):
         events = calendar.active_activities(self.config, self.now, task="LimitedActivity")
-        for mode, option in (("detective_search", "GetDetectiveSearch"), ("epic_path", "GetEpicPathDailyReward")):
+        for mode, option in (("epic_path", "GetEpicPathDailyReward"), ("royal_maid", "GetRoyalMaidReward")):
             event = next(e for e in events if e.mode == mode)
             with patch.object(scheduling, "active_activities", side_effect=lambda config, *, task, event=event: (event,) if task == "LimitedActivity" else ()):
                 for arena in (False, True):
@@ -188,10 +189,10 @@ class LimitedActivitySchedulingTests(unittest.TestCase):
                 self.config.values[f"LimitedActivity.LimitedActivity.{option}"] = False
                 self.assertFalse(scheduling.should_schedule_after_battle(self.config))
                 self.config.values[f"LimitedActivity.LimitedActivity.{option}"] = True
-                self.config.values[scheduling._checked_path(self.config, event.event_id)] = datetime(2026, 10, 29, 21)
-                with patch.object(scheduling, "get_server_last_update", return_value=datetime(2026, 10, 29, 2)):
+                self.config.values[scheduling._checked_path(self.config, event.event_id)] = datetime(2026, 11, 26, 16)
+                with patch.object(scheduling, "get_server_last_update", return_value=datetime(2026, 11, 26, 2)):
                     self.assertFalse(scheduling.should_schedule_after_battle(self.config))
-                with patch.object(scheduling, "get_server_last_update", return_value=datetime(2026, 10, 30, 2)):
+                with patch.object(scheduling, "get_server_last_update", return_value=datetime(2026, 11, 27, 2)):
                     self.assertTrue(scheduling.should_schedule_after_battle(self.config))
 
     def test_attendance_does_not_wake_after_battle_and_flags_are_registered(self):
@@ -226,6 +227,8 @@ if {lang!r} == 'global_cn':
     assert modal.links[page.page_common_activity].name == 'EPIC_PATH_TASK_CLOSE'
     ui = object.__new__(UI)
     ui.device = SimpleNamespace(image=object(), screenshot=Mock(side_effect=AssertionError('real device call')))
+    ui.interval_timer = {{}}
+    ui._is_login_startup_state = lambda: False
     ui.is_in_main = lambda interval=0: False
     ui.appear = lambda button, **kwargs: button is modal.check_button
     assert ui.ui_get_current_page() is modal

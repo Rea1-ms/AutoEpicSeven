@@ -229,9 +229,12 @@ class GeneratedConfig:
     LimitedActivity_GetDetectiveSearch = True
     LimitedActivity_GetEpicPathDailyReward = True
     LimitedActivity_GetCarrotReward = True
+    LimitedActivity_GetRoyalMaidReward = True
 
     # Group `SpecialActivity`
     SpecialActivity_GetAlenciaDailyReward = True
+    SpecialActivity_RunArtenaForge = False
+    SpecialActivity_ArtenaMode = 'smart'  # normal, smart, accelerated
     SpecialActivity_BuyHucheMysticMedals = False
 
     # Group `Episode`
@@ -261,6 +264,9 @@ class GeneratedConfig:
     # Group `ActivityRuntime`
     ActivityRuntime_CheckedEvents = {}
     ActivityRuntime_FreeGacha20CheckedAt = datetime.datetime(2020, 1, 1, 0, 0)
+
+    # Group `RedeemCodeRuntime`
+    RedeemCodeRuntime_Results = {}
 
     # Group `ResourceRuntime`
     ResourceRuntime_State = {}

@@ -455,9 +455,14 @@ LimitedActivity:
   GetDetectiveSearch: true
   GetEpicPathDailyReward: true
   GetCarrotReward: true
+  GetRoyalMaidReward: true
 
 SpecialActivity:
   GetAlenciaDailyReward: true
+  RunArtenaForge: false
+  ArtenaMode:
+    value: smart
+    option: [ normal, smart, accelerated ]
   # 花费天空石的购买项默认关闭，避免升级后自动改变用户消费。
   BuyHucheMysticMedals:
     value: false
@@ -533,6 +538,13 @@ ActivityRuntime:
     keepvalue: true
     display: hide
     value: 2020-01-01 00:00:00
+
+RedeemCodeRuntime:
+  Results:
+    keepvalue: true
+    display: hide
+    type: dict
+    value: {}
 
 ResourceRuntime:
   State:

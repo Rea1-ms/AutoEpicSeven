@@ -16,6 +16,7 @@ dev_tools/debug_tools
 /data/automaton_tower/
 /config/automaton_tower/
 /config/arena_stats/
+/config/equipment_reroll/
 /campaign/test/
 /toolkit
 *.lock
@@ -39,6 +40,8 @@ docs/
 !/docs/
 /docs/*
 !/docs/dependencies.md
+!/docs/local-control.md
+!/docs/testing/
 conversation-*
 .claude/
 dev_tools/goc
@@ -271,3 +274,4 @@ adb_port.ini
 !popup.exe
 *.zip
 .vscode/*
+/自我迭代验证初步设想.md

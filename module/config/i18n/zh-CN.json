@@ -34,6 +34,10 @@
       "name": "临期邮件",
       "help": "按显示剩余时间升序检查邮箱，领取显示剩余 1 小时或 1 天的邮件。由于游戏显示按整小时/整天取整，实际约等于 2 小时或 2 天内过期。"
     },
+    "RedeemCode": {
+      "name": "礼包码兑换",
+      "help": "每天检查官方公告库，兑换当前配置尚未处理的有效国服礼包码。"
+    },
     "CommunityAio": {
       "name": "社区 AIO",
       "help": "运行社区协议脚本（签到、任务、兑换），使用本地凭证。"
@@ -1258,6 +1262,10 @@
     "GetCarrotReward": {
       "name": "领取胡萝卜每日奖励",
       "help": "仅国际服中文：领取「一起收集胡萝卜」已达成的200、400、600、800档奖励。战斗或竞技场后复查，四档全领后停止当天复查；不主动积点，不领取蛋糕页全服奖励。"
+    },
+    "GetRoyalMaidReward": {
+      "name": "领取王宫女仆活动奖励",
+      "help": "仅国际服中文。一次领取全部已达标的积分奖励，战斗或竞技场后复查。"
     }
   },
   "SpecialActivity": {
@@ -1268,6 +1276,17 @@
     "GetAlenciaDailyReward": {
       "name": "领取事件手册每日奖励",
       "help": "仅国际服中文。从主页「秘密💗狡兔屋」进入，只领取每日200、400行动力两档；两档同时可领时点击一次。战斗后复查，两档都已领取后停止当天复查。"
+    },
+    "RunArtenaForge": {
+      "name": "阿蒂娜的铁匠之路",
+      "help": "支持国服和国际服简中。自动出售满仓的活动装备、用银币升级、挑战并领取任务和每日交付奖励。特别交付和积分兑换由你决定。"
+    },
+    "ArtenaMode": {
+      "name": "锻造模式",
+      "help": "普通只处理大厅提示的满仓。智能在解锁自动锻造前主动制作，之后按产量估时复查，等待时沿用队列设置，可关闭游戏。加速在空闲时持续敲击。其他任务优先。",
+      "normal": "普通",
+      "smart": "智能挂机",
+      "accelerated": "加速挂机"
     },
     "BuyHucheMysticMedals": {
       "name": "购买流浪商店神秘奖牌",
@@ -1389,6 +1408,16 @@
       "help": "兼容旧版本保存的每日检查记录。"
     }
   },
+  "RedeemCodeRuntime": {
+    "_info": {
+      "name": "礼包码兑换记录",
+      "help": "按当前配置保存每个礼包码的处理结果。"
+    },
+    "Results": {
+      "name": "兑换结果",
+      "help": "以游戏内提示为准。"
+    }
+  },
   "ResourceRuntime": {
     "_info": {
       "name": "资源运行状态",
@@ -1487,6 +1516,29 @@
       "Setting": "设置",
       "AddAlas": "新增"
     },
+    "ActivityCalendar": {
+      "CN": "国服",
+      "OVERSEA": "国际服",
+      "Ongoing": "进行中",
+      "Upcoming": "即将开始",
+      "Grace": "收尾期",
+      "GraceForge": "兑换与特别交付",
+      "GracePath": "领奖与购买微光指引石",
+      "GraceAttendance": "仅可补签",
+      "Estimated": "推算",
+      "History": "已结束活动与赛季",
+      "Empty": "暂无进行中或即将开始的活动。",
+      "Unavailable": "暂时无法读取活动资料。"
+    },
+    "RedeemCodes": {
+      "Redeem": "前往国际服官方兑换页",
+      "Empty": "暂无已确认有效的兑换码。",
+      "Unavailable": "暂时无法读取兑换码资料。",
+      "Server": "区服",
+      "Expires": "截止时间（北京时间）",
+      "CN": "国服",
+      "OVERSEA": "国际服"
+    },
     "Button": {
       "Start": "启动",
       "Stop": "停止",
@@ -1520,7 +1572,9 @@
       "Translate": "翻译",
       "Update": "更新器",
       "Remote": "远程控制",
-      "Utils": "工具"
+      "Utils": "工具",
+      "RedeemCodes": "兑换码",
+      "ActivityCalendar": "活动日历"
     },
     "Overview": {
       "Scheduler": "调度器",
@@ -1595,7 +1649,7 @@
       "ProfileInvalidPrefix": "格式错误：",
       "ProfileUnreadable": "当前方案无法读取",
       "ProfileSelectTitle": "选择方案",
-      "ProfileSelectHelp": "选好后点「使用所选方案」；未启用时选第一张。",
+      "ProfileSelectHelp": "当前使用：{current}。点击「使用所选方案」后，下次启动月塔时生效。",
       "ProfileActivate": "使用所选方案",
       "ProfileImport": "导入方案",
       "ProfileExport": "导出所选",
@@ -1607,14 +1661,20 @@
       "ProfileDownload": "下载方案",
       "EditPopupTitle": "编辑后另存为新方案",
       "EditHelp": "填写实际队伍和优先顺序；保存会新增副本，保留原方案。",
-      "SaveAndUse": "保存并使用",
+      "SaveCopy": "保存副本",
+      "DifficultyTitle": "新一期入场难度",
+      "DifficultyHelp": "按账号保存，只在选择阶段页面切换难度。固定档未解锁时暂停。",
+      "DifficultySaved": "难度已保存。",
+      "DifficultyCurrent": "沿用当前档",
+      "DifficultyHighest": "最高已解锁档",
+      "DifficultyStage": "第{stage}档",
       "Cancel": "取消",
       "ExportNeedsProfile": "请先选择一个装置方案",
       "ActionFailed": "操作未完成，详情已写入日志。",
       "InvalidProfileWarning": "无法读取方案「{name}」，请检查格式。",
       "SettingsReadFailed": "无法读取已保存的设置，将使用默认值。",
       "StaminaTitle": "行动力设置",
-      "StaminaHelp": "仅支持国际服简中。按账号自动保存，下次启动生效。",
+      "StaminaHelp": "支持国服和国际服简中。按账号自动保存，下次启动生效。",
       "StaminaSaved": "行动力设置已保存。",
       "RefillTitle": "行动力不足时用叶子补充",
       "RefillHelp": "每片补充 80 点，不会使用钻石。",

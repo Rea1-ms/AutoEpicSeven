@@ -23,7 +23,11 @@ from module.webui.lang import t
 from module.webui.pin import put_checkbox, put_input, put_select
 from module.webui.utils import toast
 from tasks.automaton_tower.policy import MAX_PROFILE_BYTES, ProfileError
-from tasks.automaton_tower.profile_store import ProfileStore, StaminaSettings
+from tasks.automaton_tower.profile_store import (
+    DIFFICULTIES,
+    ProfileStore,
+    StaminaSettings,
+)
 
 SCOPE = "automaton-tower-settings"
 SELECT = "automaton_tower_profile_choice"
@@ -32,6 +36,7 @@ DEBUG = "automaton_tower_debug_capture"
 REFILL = "automaton_tower_stamina_refill"
 RESERVE = "automaton_tower_stamina_reserve"
 RESERVE_SCOPE = "automaton-tower-stamina-reserve"
+DIFFICULTY = "automaton_tower_difficulty"
 LEGACY = "legacy"
 
 
@@ -67,7 +72,7 @@ def _put_toggle(name, title, enabled, help_text):
            name=name, title=title)
 
 
-def render_profile_controls(gui):
+def render_profile_controls(gui, *, selected=None):
     store = ProfileStore()
     account = gui.alas_name
 
@@ -81,6 +86,8 @@ def render_profile_controls(gui):
 
     def selected_id():
         value = pin[SELECT]
+        if not value:
+            raise ProfileError(t("Gui.AutomatonTower.ExportNeedsProfile"))
         return None if value == LEGACY else value
 
     def save_debug(value):
@@ -90,6 +97,14 @@ def render_profile_controls(gui):
             report_error(exc)
             return
         toast(t("Gui.AutomatonTower.DebugSaved"), duration=1, color="success")
+
+    def save_difficulty(value):
+        try:
+            store.set_difficulty(account, value)
+        except (ProfileError, OSError) as exc:
+            report_error(exc)
+            return
+        toast(t("Gui.AutomatonTower.DifficultySaved"), duration=1, color="success")
 
     def save_stamina(**changes) -> StaminaSettings | None:
         try:
@@ -147,11 +162,10 @@ def render_profile_controls(gui):
             return
         try:
             profile_id = store.import_profile(upload["content"])
-            store.activate(account, profile_id)
         except (ProfileError, OSError) as exc:
             report_error(exc)
             return
-        render_profile_controls(gui)
+        render_profile_controls(gui, selected=profile_id)
 
     def export_file():
         profile_id = selected_id()
@@ -186,35 +200,61 @@ def render_profile_controls(gui):
         def save_copy():
             try:
                 profile_id = store.import_profile(pin[EDITOR])
-                store.activate(account, profile_id)
             except (ProfileError, OSError) as exc:
                 report_error(exc)
                 return
             close_popup()
-            render_profile_controls(gui)
+            render_profile_controls(gui, selected=profile_id)
 
         with popup(t("Gui.AutomatonTower.EditPopupTitle"), size="large"):
             put_text(t("Gui.AutomatonTower.EditHelp"))
             put_textarea(EDITOR, value=content, rows=20)
             put_buttons(
-                [t("Gui.AutomatonTower.SaveAndUse"), t("Gui.AutomatonTower.Cancel")],
+                [t("Gui.AutomatonTower.SaveCopy"), t("Gui.AutomatonTower.Cancel")],
                 onclick=[save_copy, close_popup],
             )
 
     with use_scope(SCOPE, clear=True):
+        difficulty = "current"
+        try:
+            difficulty = store.difficulty(account)
+        except (ProfileError, OSError) as exc:
+            show_read_error(exc)
+        title = t("Gui.AutomatonTower.DifficultyTitle")
+        labels = (
+            t("Gui.AutomatonTower.DifficultyCurrent"),
+            t("Gui.AutomatonTower.DifficultyHighest"),
+            *(
+                t("Gui.AutomatonTower.DifficultyStage", stage=stage)
+                for stage in range(1, 6)
+            ),
+        )
+        _put_setting(
+            "select", DIFFICULTY, title,
+            put_select(
+                DIFFICULTY,
+                options=[{"label": label, "value": stage} for label, stage in zip(labels, DIFFICULTIES)],
+                value=difficulty, **{"aria-label": title},
+            ).style("--input--"),
+            t("Gui.AutomatonTower.DifficultyHelp"),
+        )
+        pin_on_change(DIFFICULTY, save_difficulty, clear=True, serial_mode=True)
+
         with use_scope("group_automaton_tower_profile"):
             put_text(t("Gui.AutomatonTower.ProfileTitle"))
             put_text(t("Gui.AutomatonTower.ProfileHelp"))
             put_html('<hr class="hr-group">')
             profiles = store.list_profiles()
             active = None
+            active_read_error = False
             try:
                 active = store.active_id(account)
                 if active is not None:
                     store.load(active)
             except (ProfileError, OSError) as exc:
                 show_read_error(exc)
-            options = [{"label": t("Gui.AutomatonTower.ProfileLegacy"), "value": LEGACY}]
+                active_read_error = True
+            labels = {LEGACY: t("Gui.AutomatonTower.ProfileLegacy")}
             for profile in profiles:
                 prefix = (
                     t("Gui.AutomatonTower.ProfileBuiltinPrefix")
@@ -232,21 +272,29 @@ def render_profile_controls(gui):
                     label = t("Gui.AutomatonTower.ProfileInvalidPrefix") + profile.name
                 if not profile.builtin:
                     label += " · " + profile.id.split(":", 1)[1][:6]
-                options.append({"label": label, "value": profile.id})
-            if active is not None and active not in {option["value"] for option in options}:
-                options.append(
-                    {"label": t("Gui.AutomatonTower.ProfileUnreadable"), "value": active}
-                )
+                labels[profile.id] = label
+            active_value = active or LEGACY
+            labels.setdefault(
+                active_value, t("Gui.AutomatonTower.ProfileUnreadable")
+            )
+            current_label = (
+                t("Gui.AutomatonTower.ProfileUnreadable")
+                if active_read_error
+                else labels[active_value]
+            )
             select_title = t("Gui.AutomatonTower.ProfileSelectTitle")
             _put_setting(
                 "select", SELECT, select_title,
                 put_select(
                     SELECT,
-                    options=options,
-                    value=active or LEGACY,
+                    options=[
+                        {"label": label, "value": key}
+                        for key, label in labels.items()
+                    ],
+                    value=selected if selected in labels else active_value,
                     **{"aria-label": select_title},
                 ).style("--input--"),
-                t("Gui.AutomatonTower.ProfileSelectHelp"),
+                t("Gui.AutomatonTower.ProfileSelectHelp", current=current_label),
             )
             put_buttons(
                 [

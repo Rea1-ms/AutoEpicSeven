@@ -1,7 +1,8 @@
 from module.config.config import AzurLaneConfig
+from module.session import run_with_session_recovery
 
 
-def run_tool(config_name: str) -> None:
+def run_tool(config_name: str) -> bool:
     """Run one manual batch without entering the main scheduler."""
     config = AzurLaneConfig(config_name, task="DimensionalExploration")
 
@@ -14,4 +15,5 @@ def run_tool(config_name: str) -> None:
     # are registered for this profile, not the default CN server.
     from tasks.dimensional_exploration.dimensional_exploration import DimensionalExploration
 
-    DimensionalExploration(config=config, device=device).run()
+    task = DimensionalExploration(config=config, device=device)
+    return run_with_session_recovery(task, "DimensionalExploration", task.run)

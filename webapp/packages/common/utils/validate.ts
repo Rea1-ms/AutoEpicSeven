@@ -26,9 +26,11 @@ export function validateConfigFile(dirPath: string) {
    * TODO 创建配置文件
    */
   fsExtra.ensureFileSync(targetPath);
-  const resultTpl = fsExtra.existsSync(join(dirPath, ALAS_CONFIG_TEMPLATE_YAML));
-  if (resultTpl) {
-    fsExtra.copyFileSync(join(dirPath, ALAS_CONFIG_TEMPLATE_YAML), join(dirPath, ALAS_CONFIG_YAML));
+  const template = fsExtra.existsSync(join(dirPath, '..', 'toolkit', 'portable.json'))
+    ? join(dirPath, '..', 'toolkit', ALAS_CONFIG_TEMPLATE_YAML)
+    : join(dirPath, ALAS_CONFIG_TEMPLATE_YAML);
+  if (fsExtra.existsSync(template)) {
+    fsExtra.copyFileSync(template, targetPath);
     return true;
   }
   const tpl = fsExtra.readFileSync('./deploy.yaml.tpl', {encoding: 'utf-8'});

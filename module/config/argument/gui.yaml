@@ -9,6 +9,29 @@ Aside:
   Setting:
   AddAlas:
 
+ActivityCalendar:
+  CN:
+  OVERSEA:
+  Ongoing:
+  Upcoming:
+  Grace:
+  GraceForge:
+  GracePath:
+  GraceAttendance:
+  Estimated:
+  History:
+  Empty:
+  Unavailable:
+
+RedeemCodes:
+  Redeem:
+  Empty:
+  Unavailable:
+  Server:
+  Expires:
+  CN:
+  OVERSEA:
+
 Button:
   Start:
   Stop:
@@ -43,6 +66,8 @@ MenuDevelop:
   Update:
   Remote:
   Utils:
+  RedeemCodes:
+  ActivityCalendar:
 
 Overview:
   Scheduler:
@@ -131,7 +156,13 @@ AutomatonTower:
   ProfileDownload:
   EditPopupTitle:
   EditHelp:
-  SaveAndUse:
+  SaveCopy:
+  DifficultyTitle:
+  DifficultyHelp:
+  DifficultySaved:
+  DifficultyCurrent:
+  DifficultyHighest:
+  DifficultyStage:
   Cancel:
   ExportNeedsProfile:
   ActionFailed:

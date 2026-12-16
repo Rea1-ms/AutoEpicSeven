@@ -5,14 +5,107 @@ import importlib
 import json
 import mimetypes
 import unittest
+from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock, PropertyMock, call, patch
 
 import requests
 
+from deploy import publish_goc
 from deploy.git_over_cdn.client import GitOverCdnClient
+from deploy.Windows.config import ExecutionError
 from deploy.Windows.git import GitConfigParser, GitManager
+from deploy.Windows.portable import PortableUpdate
 from module.webui.patch import patch_mimetype
+
+
+class PortableUpdateTests(unittest.TestCase):
+    def package(self):
+        package = object.__new__(PortableUpdate)
+        package.config = SimpleNamespace(AutoUpdate=True)
+        package.initialize = Mock()
+        package.head = Mock(return_value='1' * 40)
+        package.target = Mock(return_value='2' * 40)
+        package.run = Mock(return_value=b'')
+        package.install_dependencies = Mock()
+        return package
+
+    def test_source_and_portable_use_separate_pack_paths(self):
+        manager = object.__new__(GitManager)
+        manager.__dict__.update(root_filepath='C:/example', git='git')
+        with patch.object(GitManager, 'is_portable', new_callable=PropertyMock) as portable:
+            portable.return_value = False
+            source = manager.goc_client.url
+            portable.return_value = True
+            self.assertEqual(manager.goc_client.url, source + '/portable')
+            self.assertEqual(manager.goc_client.url + '/',
+                             f'https://{publish_goc.BUCKET}.oss-cn-hangzhou.aliyuncs.com/{publish_goc.PREFIX}')
+
+    def test_manifest_follows_verified_packs_only(self):
+        target = '2' * 40
+        previous = '1' * 40
+        paths = [Path('packs') / target / f'{previous}.zip']
+        latest = Path('packs/latest.json')
+        store = Mock()
+        store.latest.side_effect = [previous, target]
+        with patch.object(Path, 'read_bytes', return_value=json.dumps({'commit': target}).encode()), \
+                patch.object(publish_goc, 'public_head', return_value=target):
+            publish_goc.publish(Path('.'), store, previous, paths, latest)
+        self.assertEqual(store.method_calls, [
+            call.put(f'{target}/{previous}.zip', paths[0]), call.latest(),
+            call.put('latest.json', latest), call.latest(),
+        ])
+
+    def test_failed_or_stale_packs_cannot_switch_manifest(self):
+        target = '2' * 40
+        previous = '1' * 40
+        path = Path('packs') / target / f'{previous}.zip'
+        latest = Path('packs/latest.json')
+        for error, head, published in [(RuntimeError(), target, previous), (None, '3' * 40, previous),
+                                       (None, target, '4' * 40)]:
+            store = Mock()
+            store.put.side_effect = error
+            store.latest.return_value = published
+            with patch.object(Path, 'read_bytes', return_value=json.dumps({'commit': target}).encode()), \
+                    patch.object(publish_goc, 'public_head', return_value=head), self.assertRaises(RuntimeError):
+                publish_goc.publish(Path('.'), store, previous, [path], latest)
+            store.put.assert_called_once_with(f'{target}/{previous}.zip', path)
+
+    def test_disabled_does_not_fetch(self):
+        package = self.package()
+        package.config.AutoUpdate = False
+        package.update()
+        package.initialize.assert_called_once_with()
+        package.target.assert_not_called()
+
+    def test_rejected_or_incomplete_update_is_not_success(self):
+        package = self.package()
+        package.run.side_effect = ExecutionError('not a descendant')
+        with self.assertRaises(ExecutionError):
+            package.update()
+        package.install_dependencies.assert_not_called()
+        package.run.side_effect = None
+        package.root = Path('portable-test')
+        package.run.return_value = b'module/local.py\0'
+        with patch('deploy.Windows.portable.os.path.lexists', return_value=True), \
+                self.assertRaisesRegex(ExecutionError, 'Local file blocks update'):
+            package.update()
+        package.install_dependencies.assert_not_called()
+        package.run.return_value = b''
+        with self.assertRaisesRegex(ExecutionError, 'requested commit'):
+            package.update()
+        package.run.assert_called_with('merge', '--ff-only', '--no-stat', '--no-overwrite-ignore', '--no-edit', '2' * 40)
+
+    def test_missing_git_does_not_use_system_git(self):
+        package = self.package()
+        package.config.GitProxy = None
+        package.root = Path('portable-test').absolute()
+        package.git = package.root / 'toolkit/Git/cmd/git.exe'
+        with patch('deploy.Windows.portable.subprocess.run', side_effect=FileNotFoundError) as process, \
+                self.assertRaises(FileNotFoundError):
+            PortableUpdate.run(package, 'status')
+        self.assertEqual(process.call_count, 1)
+        self.assertEqual(process.call_args.args[0][0], str(package.git))
 
 
 class AdbReplacementTests(unittest.TestCase):

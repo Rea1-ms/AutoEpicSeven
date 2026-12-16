@@ -1,18 +1,24 @@
-import sys
 import threading
 import time
 from datetime import datetime, timedelta
+from functools import partial
 
 import inflection
 from cached_property import cached_property
 
 from module.base.decorator import del_cached_property
-from module.config.config import AzurLaneConfig, TaskEnd
+from module.config.config import AzurLaneConfig, TaskDeferred, TaskEnd, name_to_function
 from module.config.deep import deep_get, deep_set
 from module.exception import *
-from module.execution_progress import ExecutionProgress
+from module.execution_progress import (
+    ExecutionProgress,
+    capture_task_progress,
+    standalone_state,
+)
+from module.idle import IdleRun, IdleWindow, scheduled_queue
 from module.logger import logger, save_error_log
 from module.notify import handle_notify
+from module.session import run_with_session_recovery
 
 
 class AzurLaneAutoScript:
@@ -79,18 +85,45 @@ class AzurLaneAutoScript:
     def run(self, command):
         progress = getattr(self, 'execution_progress', None)
         standalone = progress is not None and not getattr(self, '_scheduler_active', False)
+        task = inflection.camelize(command)
         success = False
+        deferred = False
         if standalone:
             # A direct command is one work unit; scheduler helper actions during
             # idle handling must not start independent batches or notifications.
             self.execution_progress = progress = ExecutionProgress(self.config_name)
-            progress.start_task(inflection.camelize(command))
-        try:
+            progress.start_task(task, standalone=True)
+
+        def run_from_entry():
             self.device.screenshot()
             self.device.screenshot_tracking.clear()
-            self.__getattribute__(command)()
-            success = True
-            return True
+            return getattr(self, command)()
+
+        # Only entries that can decide what remains from the current screen.
+        retry_from_entry = command in {'goto_main', 'data_update', 'sanctuary_daily', 'mission_reward', 'gacha'}
+        try:
+            with capture_task_progress(progress, task):
+                try:
+                    result = run_with_session_recovery(self, command, run_from_entry, retry_from_entry=retry_from_entry)
+                except SessionRecoveryFailed as error:
+                    if isinstance(error.__cause__, TaskDeferred):
+                        raise error.__cause__ from None
+                    logger.warning(f'{task}: {error}')
+                    result = False
+            # Legacy actions return None, and a purchase count of zero is valid.
+            # Only an explicit False reports a failed attempt.
+            success = result is not False
+            if not success and self._scheduler_active and command != 'goto_main' and self.idle_window is None:
+                # Keep any retry time selected by the task. A failed task that is
+                # still due must yield to other work before its next attempt.
+                next_run = self.config.cross_get(f'{task}.Scheduler.NextRun')
+                if next_run is None or next_run <= datetime.now():
+                    self.config.task_delay(success=False, task=task)
+            return success
+        except TaskDeferred as error:
+            logger.info(f'{task}: {error}')
+            deferred = True
+            return False if standalone else None
         except TaskEnd:
             success = True
             return True
@@ -168,13 +201,11 @@ class AzurLaneAutoScript:
             exit(1)
         finally:
             if standalone:
-                progress.finish_task(inflection.camelize(command), success)
-                error = sys.exc_info()[1]
-                stopped = isinstance(error, KeyboardInterrupt) or (
-                    isinstance(error, SystemExit) and error.code in (None, 0)
-                )
-                state = 'stopped' if stopped else ('completed' if success else 'error')
-                progress.stop(state)
+                if deferred:
+                    progress.update_pending([])
+                else:
+                    progress.finish_task(task, success)
+                    progress.stop(standalone_state(success))
 
     def save_error_log(self):
         """
@@ -189,18 +220,20 @@ class AzurLaneAutoScript:
         """
         pass
 
-    def wait_until(self, future):
+    def wait_until(self, future, *, idle=False):
         """
         Wait until a specific time.
 
         Args:
             future (datetime):
+            idle (bool): Preserve the idle queue snapshot and wake at the actual deadline.
 
         Returns:
-            bool: True if wait finished, False if config changed.
+            bool: False requests a fresh queue on config changes.
         """
-        future = future + timedelta(seconds=1)
-        self.config.start_watching()
+        if not idle:
+            future += timedelta(seconds=1)
+            self.config.start_watching()
         while 1:
             if datetime.now() > future:
                 return True
@@ -210,10 +243,105 @@ class AzurLaneAutoScript:
                     logger.info(f"[{self.config_name}] exited. Reason: Update")
                     exit(0)
 
-            time.sleep(5)
+            if idle:
+                time.sleep(max(0, min(1, (future - datetime.now()).total_seconds())))
+            else:
+                time.sleep(5)
 
             if self.config.should_reload():
                 return False
+
+    idle_tasks = ()
+    idle_window = None
+    _idle_retry_at = None
+    _scheduled_checks = ()
+
+    def _wait_for_task(self, task):
+        if isinstance(task, IdleRun):
+            # Re-read priorities and switches before entering the owner. Never
+            # run the regular activity batch or force Restart for a check.
+            self.config.start_watching()
+            self.wait_until(task.next_run, idle=True)
+            return False
+        return self.wait_until(task.next_run)
+
+    def _idle_status(self, busy):
+        """Describe enabled helpers without opening a device or changing the queue."""
+        items = {}
+        for job in self.idle_tasks:
+            if not job.describe or not self.config.is_task_enabled(job.owner) or not job.enabled(self.config):
+                continue
+            item = dict(job.describe(self), owner=job.owner, state='paused' if busy else 'waiting')
+            if not busy and self._idle_retry_at and self._idle_retry_at > datetime.now():
+                item.update(state='retry', check_at=self._idle_retry_at.timestamp())
+            items[job.command] = item
+        return items
+
+    def run_idle_task(self):
+        """Return True to re-read the queue, False for the configured wait action."""
+        self._scheduled_checks = []
+        if not self.idle_tasks:
+            return False
+        config = self.config
+        for candidate in self.idle_tasks:
+            if not config.is_task_enabled(candidate.owner) or not candidate.enabled(config):
+                continue
+            when = candidate.ready_at(self) if candidate.ready_at else datetime.min
+            if when is None:
+                continue
+            if when <= datetime.now():
+                break
+            if when != datetime.max:
+                self._scheduled_checks.append(IdleRun(candidate.owner, candidate.command, when))
+        else:
+            return False
+
+        # An edit between get_next() and starting the helper must not
+        # disappear into the watcher's baseline.
+        config.start_watching()
+        config.load()
+        AzurLaneConfig.is_hoarding_task = False
+        config.get_next_task()
+        if (config.pending_task or not config.waiting_task or not config.is_task_enabled(candidate.owner)
+                or not candidate.enabled(config)):
+            return True
+        deadline = config.waiting_task[0].next_run
+        report = partial(self.execution_progress.update_idle, candidate.command) if candidate.describe else None
+        window = IdleWindow(deadline, config.should_reload, self.stop_event, report)
+        if window.should_yield():
+            if self.stop_event is not None and self.stop_event.is_set():
+                raise SystemExit(0)
+            return True
+        # Don't close the client just before a scheduled job. A failed
+        # helper may retry after its cooldown without delaying due work.
+        if self._idle_retry_at and self._idle_retry_at > datetime.now():
+            self.wait_until(min(deadline, self._idle_retry_at), idle=True)
+            return True
+        if (deadline - datetime.now()).total_seconds() <= candidate.minimum_seconds:
+            if report:
+                report('paused')
+            self.wait_until(deadline, idle=True)
+            return True
+
+        logger.info(f'Idle: {candidate.command} until {deadline}')
+        config.task = name_to_function(candidate.owner)
+        config.bind(config.task)
+        self.device.config = config
+        self.device.stuck_record_clear()
+        self.device.click_record_clear()
+        self.idle_window = window
+        try:
+            if report:
+                report('starting', started_at=time.time(), check_at=None, full_at=None)
+            if not self.run(candidate.command):
+                # A failed helper must not move the owner's next run or
+                # repeatedly reopen an unreadable event page.
+                self._idle_retry_at = datetime.now() + timedelta(minutes=1)
+        finally:
+            self.idle_window = None
+        if self.stop_event is not None and self.stop_event.is_set():
+            raise SystemExit(0)
+        return True
 
     def get_next_task(self):
         """
@@ -222,6 +350,7 @@ class AzurLaneAutoScript:
         """
         while 1:
             task = self.config.get_next()
+            self.execution_progress.idle_tasks = self._idle_status(busy=bool(self.config.pending_task))
             self.execution_progress.update_pending(
                 [pending.command for pending in self.config.pending_task],
                 skip_restart=self.is_first_task,
@@ -234,7 +363,6 @@ class AzurLaneAutoScript:
                 release_resources(next_task=task.command)
 
             if task.next_run > datetime.now():
-                logger.info(f'Wait until {task.next_run} for task `{task.command}`')
                 self.is_first_task = False
                 method = self.config.Optimization_WhenTaskQueueEmpty
                 from tasks.dungeon.runtime import (
@@ -244,6 +372,16 @@ class AzurLaneAutoScript:
                 combat_requires_game = background_repeat_combat_requires_game_client(
                     self.config
                 )
+                self._scheduled_checks = []
+                if combat_requires_game and self.execution_progress.idle_tasks:
+                    self.execution_progress.idle_tasks = self._idle_status(busy=True)
+                    self.execution_progress.waiting()
+                if not combat_requires_game and self.run_idle_task():
+                    del_cached_property(self, 'config')
+                    continue
+                task = scheduled_queue([task], self._scheduled_checks)[0]
+                label = f'{task.command}.{task.helper}' if isinstance(task, IdleRun) else task.command
+                logger.info(f'Wait until {task.next_run} for task `{label}`')
                 if combat_requires_game and method in {'close_game', 'close_emulator'}:
                     logger.info(
                         'Combat client-managed background session active, '
@@ -255,7 +393,7 @@ class AzurLaneAutoScript:
                     self.run('stop')
                     release_resources()
                     self.device.release_during_wait()
-                    if not self.wait_until(task.next_run):
+                    if not self._wait_for_task(task):
                         del_cached_property(self, 'config')
                         continue
                     if task.command != 'Restart':
@@ -265,16 +403,20 @@ class AzurLaneAutoScript:
                 elif method == 'goto_main':
                     logger.info('Goto main page during wait')
                     self.run('goto_main')
+                    # Returning to the lobby can expose a new full-storage badge.
+                    if not combat_requires_game and self.run_idle_task():
+                        del_cached_property(self, 'config')
+                        continue
                     release_resources()
                     self.device.release_during_wait()
-                    if not self.wait_until(task.next_run):
+                    if not self._wait_for_task(task):
                         del_cached_property(self, 'config')
                         continue
                 elif method == 'stay_there':
                     logger.info('Stay there during wait')
                     release_resources()
                     self.device.release_during_wait()
-                    if not self.wait_until(task.next_run):
+                    if not self._wait_for_task(task):
                         del_cached_property(self, 'config')
                         continue
                 elif method == 'close_emulator':
@@ -288,7 +430,7 @@ class AzurLaneAutoScript:
                         logger.info('Emulator stopped successfully')
                     except Exception as e:
                         logger.warning(f'Failed to stop emulator: {e}')
-                    if not self.wait_until(task.next_run):
+                    if not self._wait_for_task(task):
                         del_cached_property(self, 'config')
                         del_cached_property(self, 'device')
                         continue
@@ -306,7 +448,7 @@ class AzurLaneAutoScript:
                     logger.warning(f'Invalid Optimization_WhenTaskQueueEmpty: {method}, fallback to stay_there')
                     release_resources()
                     self.device.release_during_wait()
-                    if not self.wait_until(task.next_run):
+                    if not self._wait_for_task(task):
                         del_cached_property(self, 'config')
                         continue
             break
@@ -359,9 +501,14 @@ class AzurLaneAutoScript:
                 logger.hr(task, level=0)
                 self.execution_progress.start_task(task)
                 success = self.run(inflection.underscore(task))
+                self.is_first_task = False
+                if success is None:
+                    # Maintenance already postponed eligible tasks. Refresh
+                    # their queue without charging this dispatch as a failure.
+                    del_cached_property(self, 'config')
+                    continue
                 self.execution_progress.finish_task(task, success)
                 logger.info(f'Scheduler: End task `{task}`')
-                self.is_first_task = False
 
                 # Check failures
                 failed = deep_get(self.failure_record, keys=task, default=0)

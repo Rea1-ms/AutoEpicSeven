@@ -1,9 +1,10 @@
-"""Arena settlement time boundaries independent of the host's local timezone."""
+"""Arena configuration, flag consumption and settlement rules."""
 
 import json
 import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from unittest.mock import patch
 
 import yaml
 
@@ -17,6 +18,48 @@ from tasks.arena.entry import is_arena_settling_period
 
 
 class ArenaRuleTests(unittest.TestCase):
+    def test_estimated_flag_balance_and_invalidation_share_one_save(self):
+        from module.config.config import AzurLaneConfig
+        from tasks.arena.dashboard import ArenaDashboardMixin
+        from tasks.base.resource_scheduling import ResourceCoordinator
+        from tests.support.offline import retained_directory
+        from tests.support.resources import resource_values
+
+        with retained_directory('arena-flag-save') as directory:
+            profile = str(Path(directory) / 'profile')
+            files = ConfigUpdater()
+
+            def read(name, *, mod_name):
+                self.assertEqual((name, mod_name), (profile, 'alas'))
+                return files.read_file(profile)
+
+            def write(name, data, *, mod_name):
+                self.assertEqual((name, mod_name), (profile, 'alas'))
+                files.write_file(profile, data)
+
+            with (patch.object(AzurLaneConfig, 'read_file', side_effect=read),
+                  patch.object(AzurLaneConfig, 'write_file', side_effect=write) as save):
+                dashboard = ArenaDashboardMixin()
+                dashboard.config = AzurLaneConfig(profile, task='Arena')
+                dashboard.config.Emulator_PackageName = 'OVERSEA-Play'
+                coordinator = ResourceCoordinator(dashboard.config)
+                with dashboard.config.multi_set():
+                    dashboard.config.stored.ArenaFlag.set(1, 5)
+                    coordinator.observe(resource_values(arena_flag=(1, 5), stamina=(41, 100)), 'Arena')
+                previous = coordinator.observation('arena_flag')
+                save.reset_mock()
+
+                self.assertTrue(dashboard._consume_stored_arena_flags(1))
+                self.assertFalse(dashboard._consume_stored_arena_flags(1))
+                self.assertEqual(save.call_count, 1)
+
+            saved = files.read_file(profile)['DataUpdate']
+            flag = saved['Dashboard']['ArenaFlag']
+            self.assertEqual((flag['value'], flag['total']), (0, 5))
+            observations = saved['ResourceRuntime']['State']['servers'][coordinator.server]['observations']
+            self.assertEqual(observations['arena_flag'], {**previous, 'valid': False})
+            self.assertTrue(observations['stamina']['valid'])
+
     def test_weekly_reward_dropdown_defaults_to_skystone(self):
         root = Path(__file__).resolve().parents[2]
         arguments = yaml.safe_load((root / 'module/config/argument/argument.yaml').read_text(encoding='utf-8'))

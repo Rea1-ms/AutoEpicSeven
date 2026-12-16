@@ -207,7 +207,8 @@ class SmartCustodyTests(unittest.TestCase):
             with self.subTest(observation=observation):
                 self.assertFalse(deposit_tiers_increased(before, after))
 
-    def test_custody_settle_accepts_two_stable_deposit_increase_frames(self):
+    @patch("tasks.sanctuary.monthly.report_task_progress")
+    def test_custody_settle_accepts_two_stable_deposit_increase_frames(self, progress):
         before = ('B', None, None, None, None)
         for tier in ('S', 'A', 'B'):
             with self.subTest(tier=tier):
@@ -215,14 +216,18 @@ class SmartCustodyTests(unittest.TestCase):
                 result, task = self.settle([{'deposit_tiers': after}] * 2, deposit_before=before)
                 self.assertTrue(result)
                 self.assertEqual(task.frames_read, 2)
+                progress.assert_called_once_with("SanctuaryMonthly", deposits=(2, 5))
+                progress.reset_mock()
 
-    def test_custody_settle_rejects_a_single_flickering_increase(self):
+    @patch("tasks.sanctuary.monthly.report_task_progress")
+    def test_custody_settle_rejects_a_single_flickering_increase(self, progress):
         before = ('B', None, None, None, None)
         after = ('B', 'S', None, None, None)
         frames = [{'deposit_tiers': after}] + [{'deposit_tiers': before}] * 15
         result, task = self.settle(frames, deposit_before=before)
         self.assertFalse(result)
         self.assertEqual(task.frames_read, 16)
+        progress.assert_not_called()
 
     def test_custody_settle_restarts_stability_when_added_tier_changes(self):
         before = ('B', None, None, None, None)

@@ -245,7 +245,7 @@ class SummonResultRecorder:
         logger.attr("TenPullResultNames", names)
         return names
 
-    def _read_next_free_summon_count(self, image) -> int | None:
+    def _read_remaining_free_summons(self, image) -> int | None:
         raw_text = Ocr(
             OCR_REMAINING_GACHA_TIMES,
             lang=self._ocr_lang(),
@@ -257,10 +257,8 @@ class SummonResultRecorder:
         if matched:
             remaining, total = (int(value) for value in matched.groups())
             if total > 0 and 0 < remaining <= total:
-                next_count = 10 if remaining >= 10 else 1
                 logger.attr("RemainingGachaTimes", f"{remaining}/{total}")
-                logger.attr("NextSummonCount", next_count)
-                return next_count
+                return remaining
 
         logger.warning("Unable to read remaining free summons from result page")
         return None

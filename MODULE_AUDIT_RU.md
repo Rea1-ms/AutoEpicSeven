@@ -405,3 +405,65 @@ Mission), Weekly Reward Chest, Guild War Defense Team, World Boss.
   В Member Shop английские шаблоны товаров и покупок отсутствуют; в профиле
   все лимиты закупок равны 0, поэтому магазин задача пропускает. Ancient
   Inheritance и выполнение `Go`-заданий Weekly Mission не автоматизированы.
+
+### Синхронизация с upstream (Rea1-ms/AutoEpicSeven), 2026-12-16
+
+Проверены ветки оригинального репозитория после обновления (`git fetch upstream
+--prune`):
+
+- `upstream/dev` — 115 новых коммитов относительно нашей базы (до 13.12,
+  `460ab56d`). **Влит** в `global-en-5`. Изменений много: новые активности
+  Artena's forge / Royal Maid, задача `RedeemCode`, календарь событий и
+  коды в WebUI, прогресс задач и desktop-обвязка, доработки Automaton Tower,
+  восстановление сессий/переподключений в Arena/Dungeon/Tower/SecretShop/
+  Sanctuary/Guild Shop, исправления логина, магазинов и конфигурации, плюс
+  большое количество тестов и фикстур. Многие новые активности пока только для
+  CN/global_cn, поэтому по умолчанию они не включаются.
+- `upstream/release/alas` — новая ветка, ответвление от `dev` (+13 коммитов):
+  в основном сборка/проверка переносимого ALAS-релиза и уведомления о
+  перераспространении, плюс CN-исправление сюжета Kayron. Целиком не вливал:
+  это release-обвязка, а не общая игровая функциональность.
+- `upstream/porting-to-alasio` — +73 коммита сверх `dev`, отдельная миграция
+  на новый Alasio frontend/Windows installer. Не вливал: это заменило бы
+  наш работающий PyWebIO WebUI и потребовало отдельной миграции.
+- `upstream/brawl` — 12 коммитов от старой базы, отдельный режим Brawl с
+  ассетами только `global_cn`. Не вливал.
+- `upstream/master` не менялся с 22.11.2026; `upstream/global-cn-update`
+  остался на октябрьской базе.
+
+Что сделано при слиянии:
+
+- Перед merge зафиксирован checkpoint нашей работы (`7e46f728`), создана
+  резервная ветка `backup/pre-upstream-dev-20261216`.
+- Разрешены 7 конфликтов: `.gitignore`, `config_manual.py` (приоритет
+  `RedeemCode` + наши Reputation/JourneyCheckIn/EpicRoadDaily/GoldenDestiny/
+  ShadowCompany/ArteraIdleForge), `module/webui/automaton_tower.py`,
+  `tasks/arena/npc_combat.py`, `tasks/base/ui.py`,
+  `tasks/dimensional_exploration/dimensional_exploration.py`,
+  `tasks/dungeon/episode_push.py`. Сохранены английские/русские доработки:
+  `_match_login_start_text` теперь принимает `Tap to Start`; Dimensional
+  Exploration остаётся доступен для `global_en`; Episode сохраняет и
+  video-skip, и новый обработчик сетевых ошибок; Arena получила объединённые
+  импорты; Automaton Tower — новый per-account difficulty с сохранёнными
+  переводами.
+- После merge восстановлена русская локализация: 36 новых ключей upstream
+  (`RedeemCode`, `RunArtenaForge`, `ActivityCalendar`, `RedeemCodes` и пр.)
+  и 4 записи `ru-RU` в архивах старых активностей. Для Automaton Tower
+  добавлены переводы новых ключей сложности; `SaveAndUse` заменён на
+  `SaveCopy`, обновлены `ProfileSelectHelp` и `StaminaHelp`.
+- Приведены в соответствие тесты, рассчитывавшие на старый поток Pets
+  (`tests/core/test_execution_progress.py`: мок теперь возвращает счётчик
+  `(1, 30)` для ветки без автоосвобождения) и на отсутствие английских
+  ассетов (`tests/upstream/test_device.py`: для `global_en` ожидается
+  `./assets/global_en/`). Обновлён `tests/knights/test_shop.py` (фиктивный
+  `stuck_record_add`).
+- В `.venv` установлен отсутствовавший dev-dependency `setuptools==79.0.1`
+  (нужен `adbutils` → `pkg_resources` в runtime-тестах); в исходники не
+  входит.
+- `config_updater` отработал; `Pets` настройки и все наши задачи в
+  сгенерированном конфиге на месте. `en_dev.json` не изменялся merge-ем
+  (Knights/Pets настройки профиля сохранены).
+- Полный офлайн-прогон: **2506/2506 OK** (834.6 с), включая все наши
+  английские тесты, Knights, event_daily, Automaton Tower, runtime и
+  i18n. До этого отдельно: runner 26/26, core 284/284, knights 176/176,
+  event_daily 36/36, automaton_tower 90/90, runtime 117/117, ru-i18n 4/4.

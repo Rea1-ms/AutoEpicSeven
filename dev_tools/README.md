@@ -2,6 +2,8 @@
 
 这里按用途保存可复用的开发工具。新增脚本先找对应分类，临时采样、验证记录和一次性处理脚本放在忽略目录，不放到这一层。
 
+手动排查某个任务时，见[单文件调试](testing/TASK_DEBUG.md)。表中列出了起始画面和每个入口会做的操作。
+
 | 目录 | 用途 |
 | --- | --- |
 | `capture/`（设备截图） | 快捷截图、预览和设备操控。 |
@@ -22,6 +24,7 @@
 | 暂存闲置素材 | `python -B -m dev_tools.assets.asset_archive --help`（默认预览，核对依赖后再移动） |
 | 列出正式离线用例 | `python -B -m dev_tools.testing.run_offline_tests --list`（不连接设备） |
 | 执行受控失败检查 | `python -B -m dev_tools.testing.check_offline_negative`（验证断言失败、报告和设备隔离） |
+| 自建平台离线回归 | `testing/run_forgejo.ps1`（构建机专用）。由独立工作流调用，本机仍使用上面的离线测试入口。 |
 
 截图由设备连接直接读取并保存到电脑，不依赖模拟器共享目录。快捷截图保存在 `screenshots/dev_screenshots/`（开发截图目录），切图工具的手动采样位置按其实际预检输出核对。素材原图需要完整的 1280×720 游戏画面。
 

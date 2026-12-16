@@ -1,5 +1,6 @@
 """Reviewed global-cn pixels; gaps and repeated screenshots are explicit."""
 import unittest
+from datetime import datetime, timedelta
 from unittest.mock import patch
 
 from module.config import server
@@ -73,7 +74,7 @@ FIXTURE_CASES = {
         '20261002-151247-016', '20261002-151257-334', '20261002-151308-133',
         '20261002-151259-623', '20261002-201411-848', '20261002-221022-016',
     ],
-    'test_captured_visual_refresh_does_not_call_ocr': [
+    'test_captured_visual_refresh_reads_only_pre_payment_stones': [
         '20261002-151257-334', '20261002-151259-623', '20261002-151302-626', '20261002-151308-133',
     ],
     'test_currency_image_cache_ignores_background_and_detects_last_digit_change': [
@@ -221,6 +222,10 @@ class ScrollRecoveryTests(unittest.TestCase):
 class CapturedShopTests(unittest.TestCase):
     def setUp(self):
         server.set_lang('global_cn')
+        # Payment captures contain only the transaction frames, with no clock series.
+        clock = patch.object(SecretShop, '_next_auto_refresh', return_value=datetime.now() + timedelta(minutes=30))
+        clock.start()
+        self.addCleanup(clock.stop)
 
     def test_page_and_confirmation_states(self):
         for fixture_id, item in captures().items():
@@ -423,7 +428,7 @@ class CapturedShopTests(unittest.TestCase):
         changed = pixel_task('20261002-151314-999')._currency_image('skystone')
         self.assertFalse(same_currency_image(before, changed))
 
-    def test_captured_visual_refresh_does_not_call_ocr(self):
+    def test_captured_visual_refresh_reads_only_pre_payment_stones(self):
         frames = ['20261002-151257-334'] * 3 + ['20261002-151259-623'] * 3
         frames += ['20261002-151302-626'] * 2 + ['20261002-151308-133'] * 10
         with ControlledClock() as clock:
@@ -440,9 +445,10 @@ class CapturedShopTests(unittest.TestCase):
 
             with patch('tasks.secret_shop.secret_shop.UI.ui_goto'), \
                     patch.object(device, 'swipe', side_effect=swipe), \
-                    patch.object(shop, '_read_shop_currency', side_effect=AssertionError('Visual path must not OCR')):
+                    patch.object(shop, '_read_shop_currency', wraps=shop._read_shop_currency) as read:
                 with self.assertRaises(CaptureBoundary):
                     shop.run(skip_first_screenshot=True)
+                read.assert_called_once_with('skystone')
         self.assertEqual(shop.refresh_count, 1)
         self.assertEqual([name for _, name in device.actions], ['swipe', 'REFRESH', 'REFRESH_CONFIRM'])
 

@@ -10,6 +10,7 @@ from types import SimpleNamespace
 from unittest.mock import Mock
 
 from module.config import server
+from module.exception import SessionInterrupted
 from tests.support.interaction import InteractionReplay, scene
 from tests.support.offline import ControlledClock, fixture_image
 
@@ -315,6 +316,14 @@ class GiftReplayTests(unittest.TestCase):
         self.assertEqual(r.task._purchase_item(gift_plan(1)).quantity, 1)
         r.task.handle_network_error.assert_called_once_with()
         self.assertEqual(r.index, 6)
+        self.assert_payments(r, 1)
+
+        r = self.replay([shelf(), popup(), scene('NETWORK_ERROR_DISCONNECT')])
+        r.task._run_store = lambda: r.task._purchase_item(gift_plan(2))
+        with self.assertRaises(SessionInterrupted) as caught:
+            r.task.run()
+        self.assertIs(caught.exception.retry_task, False)
+        r.task.config.task_delay.assert_called_once_with(server_update=True)
         self.assert_payments(r, 1)
 
     def test_dimmed_store_does_not_finish_or_click_the_background(self):

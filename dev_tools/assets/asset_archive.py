@@ -75,7 +75,11 @@ def verify_archive(plan, *, root=None):
 
 def write_archive(plan, *, root=None):
     root = (root or ROOT).resolve()
+    if plan['version'] != 1 or plan['status'] != 'preview':
+        raise ValueError('Expected an archive preview')
     manifest = checked_path(root, plan['manifest'], ARCHIVE)
+    if manifest.parent != root / ARCHIVE or manifest.suffix != '.json':
+        raise ValueError('Expected an archive manifest in the archive directory')
     moves = []
     sources, targets = set(), set()
     # Validate the entire batch before the first move. A stale preview or
@@ -84,6 +88,10 @@ def write_archive(plan, *, root=None):
     for record in plan['files']:
         source = checked_path(root, record['original_path'], 'assets')
         target = checked_path(root, record['archived_path'], ARCHIVE)
+        if source.suffix.lower() != '.png' or source != root / record['original_path']:
+            raise ValueError(f'Expected an asset PNG file: {record["original_path"]}')
+        if target != root / ARCHIVE / source.relative_to(root / 'assets'):
+            raise ValueError(f'Archive destination does not match source: {target}')
         if source in sources or target in targets:
             raise ValueError('Duplicate source or archive destination')
         sources.add(source)
@@ -128,9 +136,11 @@ def write_archive(plan, *, root=None):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest='command', required=True)
-    move = commands.add_parser('move', help='preview selected assets; --write moves them')
+    move = commands.add_parser('move', help='preview selected assets')
     move.add_argument('patterns', nargs='+', help='repository-relative PNG paths or glob patterns')
-    move.add_argument('--write', action='store_true')
+    move.add_argument('--save-plan', action='store_true', help='save the preview for a later apply')
+    apply = commands.add_parser('apply', help='move exactly the assets in a saved preview')
+    apply.add_argument('preview', help='repository-relative preview file path')
     verify = commands.add_parser('verify', help='check archived files against a saved manifest')
     verify.add_argument('manifest', help='repository-relative archive manifest path')
     args = parser.parse_args(argv)
@@ -138,10 +148,18 @@ def main(argv=None):
         if args.command == 'verify':
             manifest = checked_path(ROOT, args.manifest, ARCHIVE)
             result = verify_archive(json.loads(manifest.read_text(encoding='utf-8')))
+        elif args.command == 'apply':
+            preview = checked_path(ROOT, args.preview, ARCHIVE)
+            result = write_archive(json.loads(preview.read_text(encoding='utf-8-sig')))
         else:
             result = create_archive_plan(args.patterns)
-            if args.write:
-                result = write_archive(result)
+            if args.save_plan:
+                preview = checked_path(ROOT, result['manifest'], ARCHIVE).with_suffix('.preview.json')
+                result['preview'] = preview.relative_to(ROOT).as_posix()
+                preview.parent.mkdir(parents=True, exist_ok=True)
+                with preview.open('x', encoding='utf-8', newline='\n') as stream:
+                    json.dump(result, stream, ensure_ascii=False, indent=2)
+                    stream.write('\n')
     except (OSError, ValueError, KeyError, TypeError) as exc:
         print(f'error: {exc}', file=sys.stderr)
         return 2

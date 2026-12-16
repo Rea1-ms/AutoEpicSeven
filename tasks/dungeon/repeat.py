@@ -828,10 +828,6 @@ class CombatRepeatMixin:
                 timeout.reset()
                 continue
 
-            if self._handle_dungeon_network_error(interval=1):
-                timeout.reset()
-                continue
-
             if self.handle_ui_recovery():
                 timeout.reset()
                 continue
@@ -950,7 +946,11 @@ class CombatRepeatMixin:
                 return "running"
 
             if self._handle_dungeon_network_error(interval=1):
-                return "running"
+                # Keep the active session and original deadline. The first
+                # clear frame can show settlement, the battle, or the title.
+                finish_confirm.clear()
+                missing_check_confirm.clear()
+                continue
 
             # The same window title is used while running and after finishing.
             # Handle the positive Interrupt marker before any settlement click;

@@ -34,6 +34,10 @@
       "name": "Correo por vencer",
       "help": "Ordena el buzón por el tiempo restante mostrado y recoge los correos que muestran 1 hora o 1 día restantes. Como el juego redondea la visualización a horas o días enteros, esto equivale aproximadamente a 2 horas o 2 días reales antes del vencimiento."
     },
+    "RedeemCode": {
+      "name": "Canjear códigos de regalo",
+      "help": "Comprueba a diario los códigos activos de la versión china y canjea los que este perfil aún no ha procesado."
+    },
     "CommunityAio": {
       "name": "Comunidad AIO",
       "help": "Ejecuta el script de la API de comunidad (check-in, tareas e intercambio) con credenciales locales."
@@ -1258,6 +1262,10 @@
     "GetCarrotReward": {
       "name": "Recoger recompensas diarias de zanahorias",
       "help": "Solo chino global: recoge los niveles alcanzados de 200/400/600/800. Revisa tras combate o arena hasta recibir los cuatro niveles. No acumula puntos ni recoge las recompensas globales de la tarta."
+    },
+    "GetRoyalMaidReward": {
+      "name": "Recoger recompensas del evento de la doncella real",
+      "help": "Solo en chino global. Recoge de una vez las recompensas de puntos obtenidas y vuelve a comprobar tras el combate o la arena."
     }
   },
   "SpecialActivity": {
@@ -1268,6 +1276,17 @@
     "GetAlenciaDailyReward": {
       "name": "Recoger recompensas diarias del manual",
       "help": "Solo chino simplificado del servidor global. Entra desde el inicio y recoge solo las misiones de 200/400 de energía. Un toque recoge ambas si están listas. Revisa tras los combates hasta recibir las dos."
+    },
+    "RunArtenaForge": {
+      "name": "Forja de Artena",
+      "help": "China y Global en chino simplificado. Vende el equipo del evento al llenarse el almacén, mejora con plata, hace desafíos y recoge misiones y entregas diarias. Las entregas especiales y el canje de puntos son manuales."
+    },
+    "ArtenaMode": {
+      "name": "Modo de forja",
+      "help": "Normal espera el aviso de almacén lleno en la sala. Inteligente forja hasta desbloquear la forja automática y calcula cuándo volver. Respeta la opción de cerrar el juego. Acelerado sigue forjando entre tareas.",
+      "normal": "Normal",
+      "smart": "Inteligente",
+      "accelerated": "Acelerado"
     },
     "BuyHucheMysticMedals": {
       "name": "Comprar medallas místicas en la tienda ambulante",
@@ -1389,6 +1408,16 @@
       "help": "Conserva los registros diarios guardados por versiones anteriores."
     }
   },
+  "RedeemCodeRuntime": {
+    "_info": {
+      "name": "Historial de códigos de regalo",
+      "help": "Guarda el resultado de cada código en este perfil."
+    },
+    "Results": {
+      "name": "Resultados del canje",
+      "help": "Resultados confirmados por el juego."
+    }
+  },
   "ResourceRuntime": {
     "_info": {
       "name": "Estado de recursos",
@@ -1487,6 +1516,29 @@
       "Setting": "Ajustes",
       "AddAlas": "Añadir"
     },
+    "ActivityCalendar": {
+      "CN": "China",
+      "OVERSEA": "Internacional",
+      "Ongoing": "En curso",
+      "Upcoming": "Próximo",
+      "Grace": "Período de gracia",
+      "GraceForge": "Canjes y pedidos especiales",
+      "GracePath": "Recompensas y compra de moneda",
+      "GraceAttendance": "Solo recuperar asistencias",
+      "Estimated": "Estimado",
+      "History": "Eventos y temporadas anteriores",
+      "Empty": "No hay eventos en curso ni previstos.",
+      "Unavailable": "No se pudo cargar el calendario de eventos."
+    },
+    "RedeemCodes": {
+      "Redeem": "Abrir la página oficial de canje global",
+      "Empty": "No hay códigos activos confirmados.",
+      "Unavailable": "No se pudieron cargar los códigos.",
+      "Server": "Servidor",
+      "Expires": "Caduca (UTC+8)",
+      "CN": "China",
+      "OVERSEA": "Global"
+    },
     "Button": {
       "Start": "Iniciar",
       "Stop": "Detener",
@@ -1520,7 +1572,9 @@
       "Translate": "Traducir",
       "Update": "Actualizador",
       "Remote": "Acceso remoto",
-      "Utils": "Utilidades"
+      "Utils": "Utilidades",
+      "RedeemCodes": "Códigos",
+      "ActivityCalendar": "Calendario de eventos"
     },
     "Overview": {
       "Scheduler": "Planificador",
@@ -1595,7 +1649,7 @@
       "ProfileInvalidPrefix": "Formato incorrecto: ",
       "ProfileUnreadable": "No se puede leer el perfil actual",
       "ProfileSelectTitle": "Seleccionar perfil",
-      "ProfileSelectHelp": "Elige un perfil y pulsa «Usar perfil seleccionado». Si no está habilitado se usa la estrategia original de primera carta.",
+      "ProfileSelectHelp": "En uso ahora: {current}. Pulsa «Usar perfil seleccionado» para aplicarlo la próxima vez que se inicie Automaton Tower.",
       "ProfileActivate": "Usar perfil seleccionado",
       "ProfileImport": "Importar perfil",
       "ProfileExport": "Exportar seleccionado",
@@ -1607,14 +1661,20 @@
       "ProfileDownload": "Descargar perfil",
       "EditPopupTitle": "Guardar como nuevo perfil tras editar",
       "EditHelp": "Escribe el equipo y las prioridades reales. Al guardar se crea una copia y se conserva el perfil original.",
-      "SaveAndUse": "Guardar y usar",
+      "SaveCopy": "Guardar copia",
+      "DifficultyTitle": "Dificultad de entrada de la próxima temporada",
+      "DifficultyHelp": "Se guarda por cuenta. Cambia la dificultad solo en la pantalla de selección de etapa. Si el nivel fijo no está desbloqueado, la ejecución se detiene.",
+      "DifficultySaved": "Dificultad guardada.",
+      "DifficultyCurrent": "Mantener nivel actual",
+      "DifficultyHighest": "Nivel desbloqueado más alto",
+      "DifficultyStage": "Nivel {stage}",
       "Cancel": "Cancelar",
       "ExportNeedsProfile": "Selecciona primero un perfil de dispositivos.",
       "ActionFailed": "No se pudo completar la acción. Los detalles se escribieron en el registro.",
       "InvalidProfileWarning": "No se pudo leer el perfil «{name}». Comprueba su formato.",
       "SettingsReadFailed": "No se pudo leer la configuración guardada. Se usarán los valores predeterminados.",
       "StaminaTitle": "Ajustes de energía",
-      "StaminaHelp": "Solo compatible con el cliente chino simplificado internacional. Se guarda por cuenta y se aplica en el próximo inicio.",
+      "StaminaHelp": "Compatible con los clientes en chino simplificado de los servidores CN y Global. Se guarda por cuenta y se aplica en el próximo inicio.",
       "StaminaSaved": "Ajustes de energía guardados.",
       "RefillTitle": "Usar hojas (Leif) si falta energía",
       "RefillHelp": "Cada Leif restaura 80 de energía. Nunca se usan piedras del cielo.",

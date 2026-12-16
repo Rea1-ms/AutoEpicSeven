@@ -1,7 +1,15 @@
 from module.logger import logger
-from tasks.activity.calendar import ACTIVITY_OPTIONS, ACTIVITY_TASK_MODES, active_activities
+from tasks.activity.calendar import (
+    ACTIVITY_OPTIONS,
+    ACTIVITY_TASK_MODES,
+    active_activities,
+)
 from tasks.activity.common_activity import CommonActivityBatch
-from tasks.activity.scheduling import delay_next_activity_check, is_activity_checked_in_window
+from tasks.activity.scheduling import (
+    delay_next_activity_check,
+    is_activity_checked_in_window,
+    is_page_deferred,
+)
 from tasks.base.page import page_main
 
 
@@ -37,6 +45,8 @@ class SpecialActivityEntry:
         runnable = []
         for event in activities:
             logger.info(f"{self.SCHEDULER_TASK}: {event.event_id}, ends at {event.end}")
+            if is_page_deferred(self.config, event):
+                continue
             if event.mode != "legacy" and is_activity_checked_in_window(self.config, event):
                 logger.info(f"{self.SCHEDULER_TASK}: reward already checked this period")
                 continue
@@ -50,7 +60,6 @@ class SpecialActivityEntry:
         last_activity = None
         common_done = False
         for event in runnable:
-            option = self.COMMON_ACTIVITY_OPTIONS.get(event.mode)
             if event.mode in CommonActivityBatch.ACTIVITIES:
                 if common_done:
                     continue
@@ -65,6 +74,9 @@ class SpecialActivityEntry:
                 common_done = True
                 last_activity = activity
                 continue
+            elif event.mode == "artena_idle_forge":
+                # All modes yield to due tasks, even when the lobby shows a full box.
+                continue
             elif event.mode == "alencia_handbook":
                 from tasks.activity.alencia_handbook import AlenciaHandbook
 
@@ -77,37 +89,24 @@ class SpecialActivityEntry:
                     return False
                 last_activity = activity
                 continue
-            elif event.mode == "huche_shop":
-                from tasks.activity.huche_shop import HucheShop
-
-                activity = HucheShop(
-                    config=self.config,
-                    device=self.device,
-                    task=self.task,
-                    activity_id=event.event_id,
-                )
             else:
-                from tasks.activity.legacy.summer_2026_06_25.special_activity import SpecialActivity
+                from tasks.activity.legacy.summer_2026_06_25.special_activity import (
+                    SpecialActivity,
+                )
 
                 activity = SpecialActivity(
                     config=self.config,
                     device=self.device,
                     task=self.task,
                 )
-            # Every tab uses the same device and its latest screenshot, even
-            # when the entry was constructed without a device. A skipped tab
-            # must not create a client or take ownership of final navigation.
             self.device = activity.device
             if not activity.run():
                 return False
-            # Modern flows leave a verified page for the next activity. The
-            # legacy flow owns its separate page and already returns to main.
-            # Keep failure handling in the failing flow; never overwrite its
-            # retry schedule or hide its unresolved popup by continuing.
-            last_activity = activity if option is not None else None
+            # The historical summer flow returns to main itself.
+            last_activity = None
 
         if last_activity is not None:
-            logger.info(f"{self.SCHEDULER_TASK}: all activity rewards checked, return to main")
+            logger.info(f"{self.SCHEDULER_TASK}: activity batch finished, return to main")
             last_activity.ui_goto(page_main, skip_first_screenshot=True)
         delay_next_activity_check(self.config, task=self.SCHEDULER_TASK)
         return True
@@ -127,7 +126,9 @@ class SpecialActivityEntry:
         if not self.config.SpecialActivity_GetDailyReward:
             return True
 
-        from tasks.activity.legacy.summer_2026_06_25.special_activity import SpecialActivity
+        from tasks.activity.legacy.summer_2026_06_25.special_activity import (
+            SpecialActivity,
+        )
 
         activity = SpecialActivity(
             config=self.config,

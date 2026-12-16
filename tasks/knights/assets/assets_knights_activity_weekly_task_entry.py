@@ -1,7 +1,7 @@
 from module.base.button import Button, ButtonWrapper
 
 # This file was auto-generated, do not modify it manually. To generate:
-# ``` python -m dev_tools.button_extract ```
+# ``` python -m dev_tools.assets.button_extract ```
 
 WEEKLY_TASK_CHECK = ButtonWrapper(
     name='WEEKLY_TASK_CHECK',
@@ -9,14 +9,14 @@ WEEKLY_TASK_CHECK = ButtonWrapper(
         Button(
             file='./assets/share/knights/activity/weekly_task/entry/WEEKLY_TASK_CHECK.png',
             area=(348, 192, 374, 216),
-            search=(328, 172, 394, 236),
+            search=(320, 172, 410, 236),
             color=(136, 142, 158),
             button=(348, 192, 374, 216),
         ),
         Button(
             file='./assets/share/knights/activity/weekly_task/entry/WEEKLY_TASK_CHECK.2.png',
             area=(340, 192, 366, 216),
-            search=(320, 172, 386, 236),
+            search=(320, 172, 410, 236),
             color=(135, 142, 157),
             button=(340, 192, 366, 216),
         ),

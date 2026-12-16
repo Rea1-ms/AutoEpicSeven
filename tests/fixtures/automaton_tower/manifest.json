@@ -1,6 +1,174 @@
 {
   "version": 1,
   "fixtures": {
+    "tower-cn-floor-23-no-stamina-20261212": {
+      "path": "tests/fixtures/automaton_tower/cn/tower-cn-floor-23-no-stamina-20261212.png",
+      "sha256": "8db6fa16eb97e874350184297891ac4dd8977488b378efb950901d8f0c48214b",
+      "server": "cn",
+      "capture_type": "emulator_screenshot",
+      "scene": "tower_cn_insufficient_stamina",
+      "source": "2026-12-12 国服第 23 层备战行动力不足",
+      "source_sha256": "93645134544c499da00a415b8aa38c7252d0f1812e5c99aa43a08f553706e620",
+      "privacy_redaction": [
+        [
+          0,
+          0,
+          1280,
+          115
+        ],
+        [
+          0,
+          602,
+          1280,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_stamina_dialog_cancels_only"
+      ]
+    },
+    "tower-cn-leaf-selected-20261212": {
+      "path": "tests/fixtures/automaton_tower/cn/tower-cn-leaf-selected-20261212.png",
+      "sha256": "6ae9d72a9160d3c5952853d1caa0efd5e6f3b0dc71374de28044c0c0c5e5326b",
+      "server": "cn",
+      "capture_type": "emulator_screenshot",
+      "scene": "leaf_selected",
+      "source": "2026-12-12 国服第 2 档实测",
+      "source_sha256": "2bc2f577032bf9bac2672703809f54bec7d57cd99970378d4eb221fa6f1026c7",
+      "privacy_redaction": [
+        [
+          0,
+          0,
+          1280,
+          115
+        ],
+        [
+          0,
+          602,
+          1280,
+          720
+        ],
+        [
+          712,
+          411,
+          856,
+          443
+        ]
+      ],
+      "used_by": [
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_leaf_refill_verifies_balance_before_resuming"
+      ]
+    },
+    "tower-cn-leaf-refilled-20261212": {
+      "path": "tests/fixtures/automaton_tower/cn/tower-cn-leaf-refilled-20261212.png",
+      "sha256": "07967a25ecf00bea2c04a2863e4b2a49ec5001e655d976b4889998bb3056deb8",
+      "server": "cn",
+      "capture_type": "emulator_screenshot",
+      "scene": "leaf_refilled",
+      "source": "2026-12-12 国服第 2 档实测",
+      "source_sha256": "7b806102f5d5521993605d9c0d41c029091d904cdfb1d99a5a269ec222342575",
+      "privacy_redaction": [
+        [
+          450,
+          0,
+          575,
+          52
+        ],
+        [
+          736,
+          15,
+          857,
+          51
+        ],
+        [
+          894,
+          14,
+          961,
+          53
+        ],
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_leaf_refill_verifies_balance_before_resuming"
+      ]
+    },
+    "tower-cn-floor25-clear-20261212": {
+      "path": "tests/fixtures/automaton_tower/cn/tower-cn-floor25-clear-20261212.png",
+      "sha256": "e751c5e53749181c99db9b5c25ca5e3fa3afcbf9296dd54caa16e28fc504db31",
+      "server": "cn",
+      "capture_type": "emulator_screenshot",
+      "scene": "floor25_clear",
+      "source": "2026-12-12 国服第 2 档实测",
+      "source_sha256": "264c8077fe813604f23763ae7f18d0aca8c9504750ce0d7272b3ad795b08df71",
+      "privacy_redaction": [],
+      "used_by": [
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_final_floor_settlement_confirms_conquest"
+      ]
+    },
+    "tower-cn-conquest-notice-20261212": {
+      "path": "tests/fixtures/automaton_tower/cn/tower-cn-conquest-notice-20261212.png",
+      "sha256": "30291335e7a21f3fef1026ff5eedb177f4918c68ce7007d1f44c97264c858d4b",
+      "server": "cn",
+      "capture_type": "emulator_screenshot",
+      "scene": "conquest_notice",
+      "source": "2026-12-12 国服第 2 档实测",
+      "source_sha256": "5f4abfed36f757873044d74f161b122e9c16a952a031ea9bef99c3b93a765d2e",
+      "privacy_redaction": [],
+      "used_by": [
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_final_floor_settlement_confirms_conquest"
+      ]
+    },
+    "tower-cn-conquered-20261212": {
+      "path": "tests/fixtures/automaton_tower/cn/tower-cn-conquered-20261212.png",
+      "sha256": "422cb0baa44d4a9219306590861d47b2e9a0b544f63d23553fcb3cffd063017c",
+      "server": "cn",
+      "capture_type": "emulator_screenshot",
+      "scene": "conquered",
+      "source": "2026-12-12 国服第 2 档实测",
+      "source_sha256": "14dc642eb58c1b78b0b53fa27f8b6a290c2bb8b5c1846f380393d6bb28139a89",
+      "privacy_redaction": [
+        [
+          445,
+          0,
+          1280,
+          64
+        ]
+      ],
+      "used_by": [
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_final_floor_settlement_confirms_conquest"
+      ]
+    },
+    "tower-cn-floor-11-20261212": {
+      "path": "tests/fixtures/automaton_tower/cn/tower-cn-floor-11-20261212.png",
+      "sha256": "8e6fb147f544a22ab3c789719760f519c2788073ec3a9987fc708bf220dfb9cf",
+      "server": "cn",
+      "capture_type": "device_screenshot",
+      "scene": "tower_cn_floor_11_resume_offer",
+      "source": "2026-12-12 第11层待选装置实机截图",
+      "source_sha256": "8e6fb147f544a22ab3c789719760f519c2788073ec3a9987fc708bf220dfb9cf",
+      "privacy_redaction": [],
+      "used_by": [
+        "tests.automaton_tower.test_device_selection.TowerDeviceRecognitionTests.test_resume_offers_match_level_and_team"
+      ]
+    },
+    "tower-global-floor-20-20261212": {
+      "path": "tests/fixtures/automaton_tower/global_cn/tower-global-floor-20-20261212.png",
+      "sha256": "cf6183d13112bc572f494d22604c881abeea7df40e38d58ef5454f6756a5a42b",
+      "server": "global_cn",
+      "capture_type": "device_screenshot",
+      "scene": "tower_global_floor_20_resume_offer",
+      "source": "2026-12-12 第20层待选装置实机截图",
+      "source_sha256": "cf6183d13112bc572f494d22604c881abeea7df40e38d58ef5454f6756a5a42b",
+      "privacy_redaction": [],
+      "used_by": [
+        "tests.automaton_tower.test_device_selection.TowerDeviceRecognitionTests.test_resume_offers_match_level_and_team"
+      ]
+    },
     "Scrcpy-20261119-002339-641": {
       "path": "tests/fixtures/automaton_tower/global_cn/Scrcpy-20261119-002339-641.png",
       "sha256": "5cba8cdaa4ccd95aa125629406a3647ca33dbf8624b04f0d995ad357b60b6991",
@@ -11,6 +179,7 @@
       "source_sha256": "091822ed7b0c5d2f4a28560df2f5f0b22a33bf3a6df92e13eb640f3b9909f52e",
       "privacy_redaction": [],
       "used_by": [
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_tower_waits_interrupt_immediately_on_title",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_final_floor_settlement_confirms_conquest",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_run_resumes_or_preserves_final_settlement"
       ]
@@ -53,6 +222,7 @@
       "source_sha256": "d351feb3ff76d923d9aa44902abce534be581b01155a623bc5e0bf9c8d48edac",
       "privacy_redaction": [],
       "used_by": [
+        "tests.automaton_tower.test_stamina.TowerStaminaTests.test_disconnect_after_leaf_request_logs_in_without_reentering_tower",
         "tests.automaton_tower.test_stamina.TowerStaminaTests.test_prepare_reads_balance_and_cost_separately",
         "tests.automaton_tower.test_stamina.TowerStaminaTests.test_reselects_leaf_then_buys_once_and_restarts_on_verified_balance",
         "tests.automaton_tower.test_stamina.TowerStaminaTests.test_opt_out_and_leaf_reserve_stop_without_spending",
@@ -71,6 +241,8 @@
       "source_sha256": "84cfd3f370283facede54f286d62df7aca93fac168cdb7b8f46100c05f6efc09",
       "privacy_redaction": [],
       "used_by": [
+        "tests.automaton_tower.test_stamina.TowerStaminaTests.test_disconnect_after_leaf_request_logs_in_without_reentering_tower",
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_tower_waits_interrupt_immediately_on_title",
         "tests.automaton_tower.test_stamina.TowerStaminaTests.test_reselects_leaf_then_buys_once_and_restarts_on_verified_balance",
         "tests.automaton_tower.test_stamina.TowerStaminaTests.test_opt_out_and_leaf_reserve_stop_without_spending",
         "tests.automaton_tower.test_stamina.TowerStaminaTests.test_unreadable_balance_or_ambiguous_glow_never_authorizes_purchase",
@@ -266,6 +438,7 @@
       "source_sha256": "f19ffc1810c26d5933602e4a1b2041ec39016b588f5fe1e698491969563a2bed",
       "privacy_redaction": [],
       "used_by": [
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_resume_selected_device_and_advance_from_clear",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_next_floor_handles_device_overlay_before_background_button",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_real_screenshots_cover_activity_states",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_device_confirmation_requires_bright_green_button",
@@ -283,6 +456,7 @@
       "source_sha256": "a0b668854f3c0359fd2f00419e1cf050c13e941613f380a07c9b2df8271a4fdf",
       "privacy_redaction": [],
       "used_by": [
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_resume_selected_device_and_advance_from_clear",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_next_floor_handles_device_overlay_before_background_button",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_real_screenshots_cover_activity_states",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_resume_from_combat_selects_device_before_starting_floor",
@@ -340,7 +514,8 @@
         }
       ],
       "used_by": [
-        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_resume_screenshots_identify_pending_device"
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_resume_screenshots_identify_pending_device",
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_combat_recovers_tower_after_inventory_back"
       ]
     },
     "2026-11-15_14-43-02-635705": {
@@ -368,7 +543,10 @@
       "privacy_redaction": [],
       "used_by": [
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_resume_screenshots_identify_pending_device",
-        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_resume_from_combat_selects_device_before_starting_floor"
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_resume_from_combat_selects_device_before_starting_floor",
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_combat_recovers_tower_after_inventory_back",
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_tower_exit_preserves_unidentified_frame_and_device_selection",
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_season_popup_blocks_navigation_until_close_is_observed"
       ]
     },
     "2026-11-15_14-43-11-056885": {
@@ -381,12 +559,15 @@
       "source_sha256": "7576af745f1eb87278d37807ece29b6ffeb86090de0bc0bfe531be6c73db26a5",
       "privacy_redaction": [],
       "used_by": [
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_tower_waits_interrupt_immediately_on_title",
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_interrupted_floor_skips_return_navigation",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_run_captures_missing_first_frame_and_reuses_existing_frame",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_resume_screenshots_identify_pending_device",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_resume_from_combat_selects_device_before_starting_floor",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_resume_retries_dropped_selection_and_confirmation",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_season_popup_blocks_navigation_until_close_is_observed",
-        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_season_popup_has_positive_identity_and_real_negative_scenes"
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_season_popup_has_positive_identity_and_real_negative_scenes",
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_combat_recovers_tower_after_inventory_back"
       ]
     },
     "2026-11-15_14-43-15-991275": {
@@ -406,7 +587,8 @@
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_device_retries_do_not_extend_deadline",
         "tests.automaton_tower.test_device_selection.TowerLegacyDebugTests.test_legacy_capture_does_not_require_ocr_and_deduplicates_retries",
         "tests.automaton_tower.test_device_selection.TowerLegacyDebugTests.test_debug_write_failure_keeps_legacy_actions_and_disables_only_capture",
-        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_season_popup_has_positive_identity_and_real_negative_scenes"
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_season_popup_has_positive_identity_and_real_negative_scenes",
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_tower_exit_preserves_unidentified_frame_and_device_selection"
       ]
     },
     "2026-11-15_14-43-21-857733": {
@@ -419,6 +601,7 @@
       "source_sha256": "91569b5273ebffcb622231432d3257f2b9e1b1ee61bd73237c0a7c7f44422337",
       "privacy_redaction": [],
       "used_by": [
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_relogin_reopens_tower_and_resolves_pending_reward_before_battle",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_resume_screenshots_identify_pending_device",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_resume_from_combat_selects_device_before_starting_floor",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_resume_retries_dropped_selection_and_confirmation",
@@ -439,6 +622,7 @@
       "source_sha256": "93313857903ad928c0afe4c371b85cc70976d81b55fa134fb5e6a9cf409ba245",
       "privacy_redaction": [],
       "used_by": [
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_relogin_reopens_tower_and_resolves_pending_reward_before_battle",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_resume_screenshots_identify_pending_device",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_resume_from_combat_selects_device_before_starting_floor",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_resume_retries_dropped_selection_and_confirmation",
@@ -451,7 +635,9 @@
         "tests.automaton_tower.test_device_selection.TowerDeviceReplayTests.test_debug_profile_records_choice_and_preconfirm_frame",
         "tests.automaton_tower.test_device_selection.TowerLegacyDebugTests.test_legacy_capture_does_not_require_ocr_and_deduplicates_retries",
         "tests.automaton_tower.test_device_selection.TowerLegacyDebugTests.test_debug_write_failure_keeps_legacy_actions_and_disables_only_capture",
-        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_season_popup_has_positive_identity_and_real_negative_scenes"
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_season_popup_has_positive_identity_and_real_negative_scenes",
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_combat_recovers_tower_after_inventory_back",
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_global_highest_stage_enters_five_and_rejects_other_confirmation"
       ]
     },
     "2026-11-15_14-43-29-271926": {
@@ -464,6 +650,8 @@
       "source_sha256": "770b23e900b04b3121afd75a23abf4aa721d6a5927e6f656c0512f4e78544c18",
       "privacy_redaction": [],
       "used_by": [
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_relogin_reopens_tower_and_resolves_pending_reward_before_battle",
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_resume_selected_device_and_advance_from_clear",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_next_floor_handles_device_overlay_before_background_button",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_resume_screenshots_identify_pending_device",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_resume_from_combat_selects_device_before_starting_floor",
@@ -475,7 +663,10 @@
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_battle_replay_survives_long_hud_then_resolves_pending_device",
         "tests.automaton_tower.test_device_selection.TowerDeviceReplayTests.test_can_select_middle_or_right_from_another_existing_selection",
         "tests.automaton_tower.test_stamina.TowerStaminaTests.test_prepare_reads_balance_and_cost_separately",
-        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_season_popup_has_positive_identity_and_real_negative_scenes"
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_season_popup_has_positive_identity_and_real_negative_scenes",
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_combat_recovers_tower_after_inventory_back",
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_tower_exit_preserves_unidentified_frame_and_device_selection",
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_global_highest_stage_enters_five_and_rejects_other_confirmation"
       ]
     },
     "2026-11-15_14-43-32-175894": {
@@ -907,7 +1098,8 @@
       ],
       "used_by": [
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_navigation_closes_season_modal_before_arrival",
-        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_stage_entry_retries_confirm_and_preserves_current_difficulty"
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_stage_entry_retries_confirm_and_preserves_current_difficulty",
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_fixed_two_waits_for_selection_and_stops_if_locked"
       ]
     },
     "20261115-221950-315": {
@@ -927,7 +1119,8 @@
         ]
       ],
       "used_by": [
-        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_stage_entry_retries_confirm_and_preserves_current_difficulty"
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_stage_entry_retries_confirm_and_preserves_current_difficulty",
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_fixed_two_waits_for_selection_and_stops_if_locked"
       ]
     },
     "20261115-221952-911": {
@@ -967,7 +1160,8 @@
         ]
       ],
       "used_by": [
-        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_stage_entry_retries_confirm_and_preserves_current_difficulty"
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_stage_entry_retries_confirm_and_preserves_current_difficulty",
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_fixed_two_waits_for_selection_and_stops_if_locked"
       ]
     },
     "20261115-221956-184": {
@@ -1028,7 +1222,8 @@
       ],
       "used_by": [
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_stage_entry_retries_confirm_and_preserves_current_difficulty",
-        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_pending_modal_never_uses_generic_confirm_or_background_controls"
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_pending_modal_never_uses_generic_confirm_or_background_controls",
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_navigation_closes_season_modal_before_arrival"
       ]
     },
     "20261115-222005-252": {
@@ -1109,7 +1304,9 @@
         ]
       ],
       "used_by": [
-        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_captures_reject_unrelated_popups_and_read_actual_floors"
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_captures_reject_unrelated_popups_and_read_actual_floors",
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_navigation_closes_season_modal_before_arrival",
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_fixed_two_waits_for_selection_and_stops_if_locked"
       ]
     },
     "20261115-222014-084": {
@@ -1129,10 +1326,13 @@
         ]
       ],
       "used_by": [
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_stamina_dialog_cancels_only",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_stage_entry_retries_confirm_and_preserves_current_difficulty",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_captures_reject_unrelated_popups_and_read_actual_floors",
         "tests.automaton_tower.test_stamina.TowerStaminaTests.test_prepare_reads_balance_and_cost_separately",
-        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_battle_recovers_speed_and_auto_then_selects_and_advances"
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_battle_recovers_speed_and_auto_then_selects_and_advances",
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_navigation_closes_season_modal_before_arrival",
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_fixed_two_waits_for_selection_and_stops_if_locked"
       ]
     },
     "20261115-222020-688": {
@@ -1295,6 +1495,7 @@
         ]
       ],
       "used_by": [
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_leaf_refill_verifies_balance_before_resuming",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_battle_recovers_speed_and_auto_then_selects_and_advances",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_profile_reads_complete_offer_and_requires_selected_target",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_debug_saves_full_offer_and_preconfirm_without_extra_ocr"
@@ -1317,6 +1518,7 @@
         ]
       ],
       "used_by": [
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_active_landing_resumes_without_selecting_difficulty",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_captures_reject_unrelated_popups_and_read_actual_floors",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_battle_recovers_speed_and_auto_then_selects_and_advances",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_navigation_closes_season_modal_before_arrival"
@@ -1339,6 +1541,7 @@
         ]
       ],
       "used_by": [
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_active_landing_resumes_without_selecting_difficulty",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_captures_reject_unrelated_popups_and_read_actual_floors",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_navigation_closes_season_modal_before_arrival"
       ]
@@ -1362,6 +1565,175 @@
       "used_by": [
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_season_popup_blocks_navigation_until_close_is_observed",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_season_popup_has_positive_identity_and_real_negative_scenes"
+      ]
+    },
+    "tower-global-stage-select-20261211": {
+      "path": "tests/fixtures/automaton_tower/global_cn/tower-global-stage-select-20261211.png",
+      "sha256": "740fd2e1be947f24e1ba705ab93060cb34a4b2501b384f184b8dee2178e3c253",
+      "server": "global_cn",
+      "capture_type": "device_screenshot",
+      "scene": "tower_stage_selector",
+      "source": "2026-12-11 本期选档实机截图",
+      "source_sha256": "a8f850e00f184b05a7b3f6e3774880644f44353b4f5702f77a4f56e1120e8786",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ],
+        [
+          418,
+          0,
+          977,
+          57
+        ]
+      ],
+      "used_by": [
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_global_highest_stage_enters_five_and_rejects_other_confirmation"
+      ]
+    },
+    "tower-global-stage-five-20261211": {
+      "path": "tests/fixtures/automaton_tower/global_cn/tower-global-stage-five-20261211.png",
+      "sha256": "8b893d5d8316cc858c8e02dbc82051f57c2d55295814cf2916956a78ca05404e",
+      "server": "global_cn",
+      "capture_type": "device_screenshot",
+      "scene": "tower_first_entry_five",
+      "source": "2026-12-11 本期选档实机截图",
+      "source_sha256": "7c8befb3167e689570380e8e04ba196d0956aa74e442873796a4fca30c45ebf8",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ],
+        [
+          418,
+          0,
+          977,
+          57
+        ]
+      ],
+      "used_by": [
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_global_highest_stage_enters_five_and_rejects_other_confirmation"
+      ]
+    },
+    "tower-global-floor-seventeen-20261211": {
+      "path": "tests/fixtures/automaton_tower/global_cn/tower-global-floor-seventeen-20261211.png",
+      "sha256": "6882d11ab330bd5108a3399ee64d5d7f62c5a1fb6355fbb17e6cb9a3840eea4e",
+      "server": "global_cn",
+      "capture_type": "device_screenshot",
+      "scene": "tower_floor_seventeen_offer_with_wrapped_element_names",
+      "source": "2026-12-11 国际服第 17 层选卡实机截图",
+      "source_sha256": "6882d11ab330bd5108a3399ee64d5d7f62c5a1fb6355fbb17e6cb9a3840eea4e",
+      "privacy_redaction": [],
+      "used_by": [
+        "tests.automaton_tower.test_device_selection.TowerDeviceRecognitionTests.test_real_offers_read_multiline_attribute_and_profession_names"
+      ]
+    },
+    "tower-global-floor-thirteen-20261211": {
+      "path": "tests/fixtures/automaton_tower/global_cn/tower-global-floor-thirteen-20261211.png",
+      "sha256": "8f84621cd32363e5ec82e8d8b0787ee3059f4f354fc911f8c9518af25d909e8f",
+      "server": "global_cn",
+      "capture_type": "device_screenshot",
+      "scene": "tower_floor_thirteen_offer_with_wrapped_mage_names",
+      "source": "2026-12-11 国际服第 13 层选卡实机截图",
+      "source_sha256": "8f84621cd32363e5ec82e8d8b0787ee3059f4f354fc911f8c9518af25d909e8f",
+      "privacy_redaction": [],
+      "used_by": [
+        "tests.automaton_tower.test_device_selection.TowerDeviceRecognitionTests.test_global_wrapped_names_keep_the_profession_prefix_first"
+      ]
+    },
+    "tower-global-floor-twelve-20261211": {
+      "path": "tests/fixtures/automaton_tower/global_cn/tower-global-floor-twelve-20261211.png",
+      "sha256": "22641333949597c4b361ce2457e4f573c83b7dd80352bbe98f8029561ce749ca",
+      "server": "global_cn",
+      "capture_type": "device_screenshot",
+      "scene": "tower_floor_twelve_offer_with_ice_stacking_critical",
+      "source": "2026-12-11 国际服第 12 层选卡实机截图",
+      "source_sha256": "22641333949597c4b361ce2457e4f573c83b7dd80352bbe98f8029561ce749ca",
+      "privacy_redaction": [],
+      "used_by": [
+        "tests.automaton_tower.test_device_selection.TowerDeviceRecognitionTests.test_global_ice_names_preserve_the_element"
+      ]
+    },
+    "tower-global-floor-seven-20261211": {
+      "path": "tests/fixtures/automaton_tower/global_cn/tower-global-floor-seven-20261211.png",
+      "sha256": "75bb8a4075c6987ca8eb44ed69bdbb951622dac7bf6dccd33620ba1d2dbf7872",
+      "server": "global_cn",
+      "capture_type": "device_screenshot",
+      "scene": "tower_floor_seven_offer_with_ice_penetration",
+      "source": "2026-12-11 国际服第 7 层选卡实机截图",
+      "source_sha256": "75bb8a4075c6987ca8eb44ed69bdbb951622dac7bf6dccd33620ba1d2dbf7872",
+      "privacy_redaction": [],
+      "used_by": [
+        "tests.automaton_tower.test_device_selection.TowerDeviceRecognitionTests.test_global_ice_names_preserve_the_element"
+      ]
+    },
+    "tower-global-floor-six-20261211": {
+      "path": "tests/fixtures/automaton_tower/global_cn/tower-global-floor-six-20261211.png",
+      "sha256": "1c6931f2c94fdf1f5eb7ceec1afa965c098af1fbbe360dff5cd115e13493e578",
+      "server": "global_cn",
+      "capture_type": "device_screenshot",
+      "scene": "tower_floor_six_offer_with_provoke",
+      "source": "2026-12-11 国际服第 6 层选卡实机截图",
+      "source_sha256": "1c6931f2c94fdf1f5eb7ceec1afa965c098af1fbbe360dff5cd115e13493e578",
+      "privacy_redaction": [],
+      "used_by": [
+        "tests.automaton_tower.test_device_selection.TowerDeviceRecognitionTests.test_global_provoke_name_recovers_from_ocr_dropping_a_character"
+      ]
+    },
+    "tower-cn-floor-two-selected-20261211": {
+      "path": "tests/fixtures/automaton_tower/cn/tower-cn-floor-two-selected-20261211.png",
+      "sha256": "60e6e82c353561271de8547632841cbe8bf5b3790882d199f5d724b6ec744f87",
+      "server": "cn",
+      "capture_type": "device_screenshot",
+      "scene": "tower_floor_two_selected_with_dimmed_wrapped_card_name",
+      "source": "2026-12-11 国服第 2 层选卡实机截图",
+      "source_sha256": "35328386d7bb89adb1cc4265985679d4e2f4a52db73d98a492bd08d25851b7f2",
+      "privacy_redaction": [],
+      "used_by": [
+        "tests.automaton_tower.test_device_selection.TowerDeviceRecognitionTests.test_cn_dimmed_two_line_name_reads_the_last_character"
+      ]
+    },
+    "tower-cn-active-landing-20261212": {
+      "path": "tests/fixtures/automaton_tower/cn/tower-cn-active-landing-20261212.png",
+      "sha256": "f518efe9411de3d9766e0b4c6fc72a339a09446aa883c2c07ec9a1160de2f859",
+      "server": "cn",
+      "capture_type": "emulator_screenshot",
+      "scene": "tower_cn_active_landing_floor_six",
+      "source": "2026-12-12 国服第 2 档实机恢复入口",
+      "source_sha256": "cad38c783ae9a21ac463d5bb233da99d28c49e59b5e20eef6bb9f553260950d2",
+      "privacy_redaction": [[411, 0, 1010, 66]],
+      "used_by": [
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_active_landing_resumes_without_selecting_difficulty"
+      ]
+    },
+    "tower-cn-stage-two-20261211": {
+      "path": "tests/fixtures/automaton_tower/cn/tower-cn-stage-two-20261211.png",
+      "sha256": "97bc9269de6d1e6999bd03b6311f9a11213534a26633e9ecc0eca50bbe663978",
+      "server": "cn",
+      "capture_type": "device_screenshot",
+      "scene": "tower_first_entry_two",
+      "source": "2026-12-11 本期选档实机截图",
+      "source_sha256": "dfd84e47791ea9457301b6ac5ef4b19410d4298d8348843f965652bd404cb0e1",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ],
+        [
+          418,
+          0,
+          977,
+          57
+        ]
+      ],
+      "used_by": [
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_fixed_two_waits_for_selection_and_stops_if_locked"
       ]
     }
   }

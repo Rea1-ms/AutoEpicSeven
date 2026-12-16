@@ -7,6 +7,7 @@ dependencies = [
     "adbutils==1.2.9",
     "aiofiles>=25.1.0",
     "av>=16.1.0",
+    "filelock>=3.12.0",
     "inflection==0.5.1",
     "jellyfish==0.11.2",
     "lz4==4.3.2",

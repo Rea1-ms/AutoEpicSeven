@@ -28,7 +28,11 @@ export default defineComponent({
       const origin = runtimeWebuiOrigin(webuiUrl.value);
       if (!mounted || !origin) return;
       webuiFrame.value?.contentWindow?.postMessage(
-        {source: 'aes-runtime-host', type: 'ready', notificationSupported},
+        {
+          source: 'aes-runtime-host', type: 'ready', notificationSupported,
+          // The desktop keeps Chromium's page visibility active in the background for notifications.
+          windowFocused: document.hasFocus(),
+        },
         origin,
       );
     }
@@ -77,6 +81,8 @@ export default defineComponent({
       mounted = true;
       window.addEventListener('message', onRuntimeMessage);
       window.addEventListener('beforeunload', clearProgress);
+      window.addEventListener('focus', sendHandshake);
+      window.addEventListener('blur', sendHandshake);
       // WebUI initialization may finish after iframe load, so the handshake must be repeatable.
       handshakeTimer = setInterval(sendHandshake, 1000);
     });
@@ -85,6 +91,8 @@ export default defineComponent({
       clearInterval(handshakeTimer);
       window.removeEventListener('message', onRuntimeMessage);
       window.removeEventListener('beforeunload', clearProgress);
+      window.removeEventListener('focus', sendHandshake);
+      window.removeEventListener('blur', sendHandshake);
       clearProgress();
     });
     return {webuiUrl, webuiFrame, onFrameLoad, clearProgress};

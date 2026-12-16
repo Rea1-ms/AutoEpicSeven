@@ -1,9 +1,10 @@
 from datetime import datetime
 
 from module.config.utils import get_server_last_update
-from module.game_info.catalog import aware_time
+from module.game_info.catalog import aware_time, load_info
 from module.logger import logger
 from tasks.activity.calendar import (
+    ACTIVITY_OPTIONS,
     ACTIVITY_TASK_MODES,
     DEFAULT_FREE_GACHA_20_ID,
     active_activities,
@@ -13,19 +14,50 @@ from tasks.activity.calendar import (
 FREE_GACHA_20_CHECKED_AT = "SpecialActivity.ActivityRuntime.FreeGacha20CheckedAt"
 
 
+def _missing_page_path(event):
+    # Kept across task rebinds; never a daily receipt or a Completed marker.
+    return f"SpecialActivity.ActivityRuntime.CheckedEvents.{event.event_id}.MissingUntil.{event.server_family}"
+
+
+def is_page_deferred(config, event) -> bool:
+    return (event.mode == "royal_maid"
+            and config.cross_get(_missing_page_path(event), default=None) == int(event.end.timestamp()))
+
+
+def defer_missing_maid(config, event_id) -> bool:
+    """Only a verified missing tab during staggered regional closures is optional."""
+    now = aware_time()
+    event = next((e for e in active_activities(config, now, task="LimitedActivity")
+                  if e.mode == "royal_maid" and e.event_id == event_id), None)
+    if event is None:
+        return False
+    # Use this campaign's mission dates, not the exchange or a guessed subserver.
+    if not any(p.kind.startswith("royal_maid_missions_") and p.server_family == event.server_family
+               and p.start == event.start and p.end <= now < event.end for p in load_info().periods):
+        return False
+    config.cross_set(_missing_page_path(event), int(event.end.timestamp()))
+    logger.info(f"LimitedActivity: {event_id} absent after regional closure, defer until {event.end}")
+    return True
+
+
 def delay_next_activity_check(config, *, task="SpecialActivity") -> None:
     starts_at = next_activity_start(config, task=task)
     targets = [starts_at] if starts_at is not None else []
     has_uncompleted_active = False
     now = aware_time()
-    for event in active_activities(config, now, task=task):
+    events = active_activities(config, now, task=task)
+    deferred = {event.event_id for event in events if is_page_deferred(config, event)}
+    for event in events:
+        if event.event_id in deferred:
+            targets.append(event.end)
+            continue
+        if deferred and not getattr(config, ACTIVITY_OPTIONS[task][event.mode]):
+            continue
         if is_activity_completed(config, event.event_id):
             # A completed handbook must not fall back to the daily server
             # update. Keep one wake-up at the event boundary so the calendar
             # can retire this event without repeated daily checks.
             targets.append(event.end)
-            continue
-        if event.mode == "huche_shop" and not config.SpecialActivity_BuyHucheMysticMedals:
             continue
         has_uncompleted_active = True
         refresh = event.next_refresh(now)
@@ -81,15 +113,16 @@ def _completed_path(config, event_id: str) -> str:
 
 
 def is_activity_completed(config, event_id: str) -> bool:
-    """Return whether an event-wide completion was confirmed on this server."""
+    """Return whether the event's checks reached a confirmed terminal state."""
     value = config.cross_get(_completed_path(config, event_id), default=None)
     return value is not None and value is not False
 
 
-def mark_activity_completed(config, event_id: str) -> None:
+def mark_activity_completed(config, event_id: str, *, reason: str | None = None) -> None:
     completed_at = datetime.now().replace(microsecond=0)
-    config.cross_set(_completed_path(config, event_id), completed_at)
-    logger.info(f"SpecialActivity: {event_id} completed at {completed_at}")
+    record = {"time": completed_at, "reason": reason} if reason else completed_at
+    config.cross_set(_completed_path(config, event_id), record)
+    logger.info(f"SpecialActivity: {event_id} {reason or 'completed'} at {completed_at}")
 
 
 def is_activity_checked_today(config, event_id: str, *, task="LimitedActivity") -> bool:
@@ -142,7 +175,9 @@ def should_schedule_after_battle(config, *, task="LimitedActivity", arena=False)
         return False
 
     for event in active_activities(config, task=task):
-        if event.mode in ("detective_search", "epic_path", "alencia_handbook", "carrot_reward"):
+        if is_page_deferred(config, event):
+            continue
+        if event.mode in ("epic_path", "alencia_handbook", "royal_maid"):
             # An empty reward queue is not daily completion. The claim flow
             # only writes this event/server record after ALL_TASK_DONE, so
             # later battles can request another check without waking retired
@@ -151,10 +186,9 @@ def should_schedule_after_battle(config, *, task="LimitedActivity", arena=False)
             # owning task's saved switch instead of a generated default left
             # on the currently bound config object.
             option = {
-                "detective_search": "GetDetectiveSearch",
                 "epic_path": "GetEpicPathDailyReward",
                 "alencia_handbook": "GetAlenciaDailyReward",
-                "carrot_reward": "GetCarrotReward",
+                "royal_maid": "GetRoyalMaidReward",
             }[event.mode]
             enabled = config.cross_get(
                 f"{task}.{task}.{option}",

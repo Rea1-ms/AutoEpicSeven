@@ -4,6 +4,7 @@ import json
 import subprocess
 import sys
 import unittest
+from contextlib import nullcontext
 from datetime import datetime, timedelta
 from pathlib import Path
 from types import SimpleNamespace
@@ -18,7 +19,7 @@ from tests.support.offline import ControlledClock, fixture_image, record_action,
 server.set_lang('global_cn')
 
 from module.base.button import ClickButton  # noqa: E402
-from module.exception import RequestHumanTakeover  # noqa: E402
+from module.exception import RequestHumanTakeover, SessionInterrupted, SessionRecoveryFailed  # noqa: E402
 from tasks.knights.shop import (  # noqa: E402
     ITEMS, KnightsShop, PurchaseAttempt, ShopCard, BUY_CONFIRM_MULTI, BALANCE_ICONS,
     BUY_CONFIRM_SINGLE, enabled_purchases, parse_amount, parse_stock, shop_period,
@@ -46,6 +47,7 @@ CURRENT_BALANCE_CAPTURE = '20261007-133412-362'
 CURRENT_MYSTIC_CAPTURE = '20261007-134422-578'
 STALLED_MYSTIC_CAPTURE = '20261012-125244-428'
 SINGLE_STOCK_CAPTURE = '20261102-225245-730'
+MOLAGORA_BALANCE_CAPTURE = 'Scrcpy-20261201-115431-120'
 CATALYST = next(item for item in ITEMS if item.option.endswith('_CatalystChest'))
 
 
@@ -163,6 +165,23 @@ class CapturedShopTests(unittest.TestCase):
         for currency, expected in (('armband', 275), ('crest', 335), ('proof', 69417)):
             item = next(item for item in ITEMS if item.currency == currency)
             self.assertEqual(task._balance(item), expected)
+
+    def test_molagora_balance_requires_one_crest_icon(self):
+        task = captured_task(MOLAGORA_BALANCE_CAPTURE)
+        for currency, expected in (('armband', 105), ('crest', 475), ('proof', 89287)):
+            item = next(item for item in ITEMS if item.currency == currency)
+            self.assertEqual(task._balance(item), expected, currency)
+
+        for damage in ('missing', 'duplicate'):
+            with self.subTest(damage=damage):
+                task = captured_task(MOLAGORA_BALANCE_CAPTURE)
+                image = task.device.image
+                if damage == 'missing':
+                    image[81:103, 1055:1078] = 0
+                else:
+                    image[81:103, 900:923] = image[81:103, 1055:1078]
+                task._text = Mock(side_effect=AssertionError('ambiguous header reached balance OCR'))
+                self.assertIsNone(task._balance(MOLAGORA_ITEM))
 
     def test_current_armband_variant_reads_balances_and_rejects_missing_or_duplicate_icons(self):
         task = captured_task(STALLED_MYSTIC_CAPTURE)
@@ -492,6 +511,7 @@ class ShopRuleTests(unittest.TestCase):
             profiles[name] = json.dumps(data, default=lambda value: value.isoformat())
         now = datetime(2026, 10, 3, 12)
         with patch.object(AzurLaneConfig, 'read_file', read), patch.object(AzurLaneConfig, 'write_file', write), \
+                patch('module.config.config.config_file_lock', return_value=nullcontext()), \
                 patch('tasks.knights.shop.server_time_offset', return_value=timedelta()):
             task = history_task()
             task.config = AzurLaneConfig('offline-a', task='Knights')
@@ -662,6 +682,7 @@ def replay_task(frames, clock):
     task._title_strip = lambda: np.full((2, 2, 3), device.frame['view'] * 50, dtype=np.int16)
     task._balance = lambda item: device.frame['balance']
     task._network_visible = lambda: device.frame['kind'] == 'network'
+    task._is_login_startup_state = lambda: device.frame['kind'] == 'title'
     task._recover_shop = lambda: record_action('recover_shop')
     def cards(item):
         frame = device.frame
@@ -731,10 +752,10 @@ class ShopReplayTests(unittest.TestCase):
         unrendered['content_ready'] = False
         frames = ([shop_frame()] * 2 + [popup_frame()] * 4 + [dict(kind='network')]
                   + [unrendered] * 5 + [shop_frame(9)] * 4)
-        with ControlledClock() as clock:
+        with ControlledClock() as clock, patch('tasks.knights.shop.recover_session'):
             task = replay_task(frames, clock)
             task._shop_content_ready = lambda: task.device.frame.get('content_ready', True)
-            task.handle_network_error = Mock(return_value=True)
+            task.handle_network_error = Mock(side_effect=SessionInterrupted('server connection lost'))
             task._recover_shop = Mock()
             self.assertTrue(task._execute_shop([(BLOOM, 1)]))
             self.assertEqual([a[1] for a in task.device.actions], ['PRICE', 'BUY_CONFIRM_MULTI'])
@@ -887,7 +908,7 @@ class ShopReplayTests(unittest.TestCase):
             task.handle_network_error = Mock(return_value=True)
             task._recover_shop = Mock()
             self.assertTrue(task._execute_shop([(BLOOM, 4)]))
-            task._recover_shop.assert_called_once()
+            task._recover_shop.assert_not_called()
             self.assertEqual([a[1] for a in task.device.actions], ['PRICE', 'multi_click', 'BUY_CONFIRM_MULTI'])
             self.assertGreater(task.device.actions[-1][0], 5)
 
@@ -1082,10 +1103,26 @@ class ShopReplayTests(unittest.TestCase):
         frames = ([shop_frame(5, price=250)] * 2 + [popup_frame(1, 5)] * 3
                   + [popup_frame(5, 5)] * 3 + [final_frame()] * 6
                   + [shop_frame(5, price=250)] * 3 + [shop_frame(0, active=False)] * 4)
-        actions = self.run_frames(frames, target=5, item=MOLAGORA_ITEM)
-        self.assertEqual([a[1] for a in actions],
-                         ['PRICE', 'BUY_MAX', 'BUY_CONFIRM_MULTI', 'SHOP_PURCHASE_FINAL_CONFIRM'])
-        self.assertEqual(actions[-1][2], (810, 519, 854, 543))
+        with ControlledClock() as clock:
+            task = replay_task(frames, clock)
+            # The reported card and balance come from the same frame. The sold-out
+            # card is a separate historical capture. Dialogs and timing are simulated.
+            shop_images = {5: fixture_image(MANIFEST, MOLAGORA_BALANCE_CAPTURE),
+                           0: fixture_image(MANIFEST, REORDERED_CAPTURES[2])}
+
+            def cards(item):
+                task.device.image = shop_images[task.device.frame['remaining']]
+                return KnightsShop._cards(task, item)
+
+            task._cards = cards
+            del task._balance
+            self.assertTrue(task._execute_shop([(MOLAGORA_ITEM, 5)]))
+            actions = task.device.actions
+            self.assertEqual([a[1] for a in actions],
+                             ['MOLAGORA_result0', 'BUY_MAX', 'BUY_CONFIRM_MULTI', 'SHOP_PURCHASE_FINAL_CONFIRM'])
+            self.assertEqual(actions[0][2], (678, 601, 837, 630))
+            self.assertEqual(actions[-1][2], (810, 519, 854, 543))
+            self.assertEqual(task.config.KnightsShopRuntime_Purchases[MOLAGORA_ITEM.option]['purchased'], 5)
 
     def test_final_confirmation_replay_uses_captured_pixels_and_real_validation(self):
         frames = ([shop_frame(5, price=250)] * 2 + [popup_frame(1, 5)] * 3
@@ -1150,16 +1187,20 @@ class ShopReplayTests(unittest.TestCase):
         self.assertEqual([a[1] for a in actions], ['PRICE'])
 
     def test_network_recovery_retains_both_confirmation_latches(self):
-        frames = ([shop_frame(5, price=250)] * 2 + [popup_frame(5, 5)] * 4 + [final_frame()] * 5
-                  + [dict(kind='network')] + [final_frame()] * 4 + [shop_frame(0, active=False)] * 4)
-        with ControlledClock() as clock:
-            task = replay_task(frames, clock)
-            task.handle_network_error = Mock(return_value=True)
-            task._recover_shop = Mock()
-            self.assertTrue(task._execute_shop([(MOLAGORA_ITEM, 5)]))
-            task._recover_shop.assert_called_once_with()
-            self.assertEqual([a[1] for a in task.device.actions],
-                             ['PRICE', 'BUY_CONFIRM_MULTI', 'SHOP_PURCHASE_FINAL_CONFIRM'])
+        for interruption in ('network', 'title'):
+            frames = ([shop_frame(5, price=250)] * 2 + [popup_frame(5, 5)] * 4 + [final_frame()] * 5
+                      + [{'kind': interruption}] + [final_frame()] * 4 + [shop_frame(0, active=False)] * 4)
+            with self.subTest(interruption=interruption), ControlledClock() as clock, \
+                    patch('tasks.knights.shop.recover_session') as recover:
+                task = replay_task(frames, clock)
+                task.handle_network_error = Mock(side_effect=SessionInterrupted('server connection lost'))
+                task._recover_shop = Mock()
+                self.assertTrue(task._execute_shop([(MOLAGORA_ITEM, 5)]))
+                recover.assert_called_once_with(task.config, task.device)
+                task._recover_shop.assert_called_once_with()
+                self.assertEqual([a[1] for a in task.device.actions],
+                                 ['PRICE', 'BUY_CONFIRM_MULTI', 'SHOP_PURCHASE_FINAL_CONFIRM'])
+                self.assertEqual(task.config.KnightsShopRuntime_Purchases[MOLAGORA_ITEM.option]['purchased'], 5)
 
     def test_max_is_confirmed_by_fresh_quantity_before_payment(self):
         frames = [shop_frame()] * 2 + [popup_frame()] * 3 + [popup_frame(10)] * 3 + [shop_frame(0, active=False)] * 4
@@ -1177,6 +1218,15 @@ class ShopReplayTests(unittest.TestCase):
         frames = [shop_frame()] * 2 + [popup_frame()] * 110
         actions = self.run_frames(frames, failure=True)
         self.assertEqual([a[1] for a in actions], ['PRICE', 'BUY_CONFIRM_MULTI'])
+
+        frames = [shop_frame()] * 2 + [popup_frame()] * 4 + [{'kind': 'title'}]
+        with ControlledClock() as clock, patch('tasks.knights.shop.recover_session',
+                                               side_effect=SessionRecoveryFailed('login failed')):
+            task = replay_task(frames, clock)
+            with self.assertRaisesRegex(RequestHumanTakeover, 'could not verify payment'):
+                task._execute_shop([(BLOOM, 1)])
+            self.assertEqual([a[1] for a in task.device.actions], ['PRICE', 'BUY_CONFIRM_MULTI'])
+            self.assertEqual(getattr(task.config, 'KnightsShopRuntime_Purchases', {}), {})
 
     def test_unchanged_shop_after_payment_is_not_success(self):
         frames = [shop_frame()] * 2 + [popup_frame()] * 4 + [shop_frame()] * 110
@@ -1246,11 +1296,11 @@ class ShopReplayTests(unittest.TestCase):
 
     def test_network_overlay_blocks_payment_even_while_handler_is_on_cooldown(self):
         frames = [shop_frame()] * 2 + [popup_frame()] * 4 + [dict(kind='network')] * 3 + [shop_frame(9)] * 4
-        with ControlledClock() as clock:
+        with ControlledClock() as clock, patch('tasks.knights.shop.recover_session'):
             task = replay_task(frames, clock)
             # A retry on cooldown returns False although the overlay still
             # blocks the page. Then login completes and the shop is revisited.
-            task.handle_network_error = Mock(side_effect=[False, False, True])
+            task.handle_network_error = Mock(side_effect=[False, False, SessionInterrupted('server connection lost')])
             task._recover_shop = Mock()
             self.assertTrue(task._execute_shop([(BLOOM, 1)]))
             task._recover_shop.assert_called_once_with()
@@ -1265,9 +1315,9 @@ class ShopReplayTests(unittest.TestCase):
         frames = ([shop_frame()] * 2 + [popup_frame()] * 4 + [dict(kind='network')]
                   + [shop_frame(view=2, present=False)] * 4
                   + [shop_frame(9, view=3, left=False)] * 4)
-        with ControlledClock() as clock:
+        with ControlledClock() as clock, patch('tasks.knights.shop.recover_session'):
             task = replay_task(frames, clock)
-            task.handle_network_error = Mock(return_value=True)
+            task.handle_network_error = Mock(side_effect=SessionInterrupted('server connection lost'))
             task._recover_shop = Mock()
             self.assertTrue(task._execute_shop([(BLOOM, 1)]))
             self.assertEqual([a[1] for a in task.device.actions], ['PRICE', 'BUY_CONFIRM_MULTI', 'swipe'])

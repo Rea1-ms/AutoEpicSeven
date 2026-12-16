@@ -1,7 +1,9 @@
 """Local progress and system notifications without accounts or external delivery."""
 
+import sqlite3
 import unittest
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
 from datetime import datetime, timezone
 from pathlib import Path
 from threading import Barrier
@@ -14,6 +16,7 @@ from onepush.providers.custom import Custom
 from requests import Response
 
 from module.config.config_updater import ConfigUpdater
+from module.config.utils import dict_to_kv
 from module.notify.config import has_system_provider
 from module.notify.notify import handle_notify, is_system_provider
 from module.runtime_events import RuntimeEvents
@@ -53,6 +56,29 @@ class RuntimeEventsTests(unittest.TestCase):
         )
         self.assertEqual(reader.get_progress('offline-b')['state'], 'waiting')
         self.assertIsNone(reader.get_progress('offline-missing'))
+
+    def test_task_details_upgrade_the_existing_progress_table(self):
+        with closing(sqlite3.connect(self.path)) as connection, connection:
+            connection.execute('''
+                CREATE TABLE progress (
+                    config_name TEXT PRIMARY KEY, state TEXT NOT NULL, completed INTEGER NOT NULL,
+                    total INTEGER, task TEXT NOT NULL, updated_at REAL NOT NULL,
+                    pid INTEGER NOT NULL, process_created REAL NOT NULL
+                )
+            ''')
+            connection.execute('INSERT INTO progress VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+                               ('old-config', 'completed', 1, 1, '', 0, 0, 0))
+        reader = self.reader()
+        self.assertEqual(reader.get_progress('old-config')['completed'], 1)
+        self.assertNotIn('task_detail', reader.get_progress('old-config'))
+
+        detail = {'standalone': True, 'metrics': {'points': [60, 200]}}
+        self.assertTrue(self.events.publish_progress('new-config', 'running', task='EquipmentReroll', task_detail=detail))
+        self.assertEqual(reader.get_progress('new-config')['task_detail'], detail)
+        with patch.object(reader, '_process_alive', return_value=False):
+            self.assertNotIn('task_detail', reader.get_progress('new-config'))
+        self.events.publish_progress('new-config', 'running', task='Mail')
+        self.assertNotIn('task_detail', reader.get_progress('new-config'))
 
     def test_desktop_priority_and_concurrent_consumption_deliver_exactly_once(self):
         self.assertTrue(self.events.register_client('desktop-old', 'electron'))
@@ -314,6 +340,14 @@ class NotificationRoutingTests(unittest.TestCase):
 
 
 class NotificationConfigMigrationTests(unittest.TestCase):
+    def test_save_log_redacts_notification_settings_without_changing_saved_value(self):
+        config = 'provider: custom\nheaders:\n  Authorization: EXAMPLE-TEST-VALUE'
+        for key in ('Alas.Error.OnePushConfig', 'Error_OnePushConfig'):
+            with self.subTest(key=key):
+                changes = {key: config, 'Alas.Error.SystemNotification': True}
+                self.assertEqual(dict_to_kv(changes), f"{key}='<redacted>', Alas.Error.SystemNotification=True")
+                self.assertEqual(changes[key], config)
+
     def test_legacy_local_opt_in_is_migrated_without_changing_remote_settings(self):
         updater = ConfigUpdater()
         for provider, expected in (('system', True), ('系统', True), ('telegram', False)):

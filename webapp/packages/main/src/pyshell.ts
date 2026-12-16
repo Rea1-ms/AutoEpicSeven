@@ -10,6 +10,7 @@ export class PyShell extends PythonShell {
       mode: 'text',
       args: args,
       pythonPath: pythonPath,
+      cwd: alasPath,
       scriptPath: alasPath,
     };
     logger.info(`${pythonPath} ${script} ${args}`);

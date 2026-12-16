@@ -1,297 +1,62 @@
-# Vite Electron Builder Boilerplate
+# 第七史诗桌面版
 
-This is a template for secure electron applications. Written following the latest safety requirements, recommendations
-and best practices.
+桌面窗口会在本机启动第七史诗网页服务，并提供任务栏进度和系统通知。使用源码调试窗口、运行测试，见同目录的 `contributing.md`（桌面开发说明）。
 
-Under the hood is [Vite] — A next-generation blazing fast bundler, and [electron-builder] for packaging.
+## 下载与启动
 
-## Get started
+在[项目发行页](https://github.com/Rea1-ms/AutoEpicSeven/releases)下载 `AutoEpicSeven-Windows-x64.zip`（64 位视窗系统便携包）。用日常使用的账号解压到新的可写目录，双击 `AutoEpicSeven.cmd`（桌面启动器）。包里带有解释器、运行依赖、版本管理和安卓调试工具。
 
-Follow these steps to get started with the template:
+## 自动更新
 
-1. Click the **[Use this template](https://github.com/cawa-93/vite-electron-builder/generate)** button (you must be
-   logged in) or just clone this repo.
-2. If you want to use another package manager you may need to edit [`.github/workflows`](/.github/workflows) — [it
-   uses `npm` by default](https://github.com/search?q=npm+repo%3Acawa-93%2Fvite-electron-builder+path%3A.github%2Fworkflows&type=Code&ref=advsearch&l=&l=).
-3. If you like this template, don't forget to give a github star or send support! ⭐♥
+首次启动用包内文件建立本地版本库。每次启动检查更新，网络不可用时继续运行已安装的版本。默认每 5 分钟检查一次，也可以在更新页手动更新。只有目标提交在当前版本之后，且本地受管理的文件没有改动，才会切换版本。更新保留账号和部署配置，不会替换模拟器的调试工具。
 
-That's all you need. 😉
+版本标签打出的包跟随 `master`（主分支），优先使用国内增量包。分支构建跟随公开仓库的同名分支。发布更新时，要把构建提交和后续提交都同步到公开分支。只推送到自建平台，已安装的便携包收不到更新。
 
-> **Note**:
-> This template uses npm v7 feature — [**Installing Peer Dependencies
-Automatically**](https://github.com/npm/rfcs/blob/latest/implemented/0025-install-peer-deps.md). If you are using a
-different package manager, you may need to install some peerDependencies manually.
+自动更新覆盖后端、资源和锁定的运行依赖。更换桌面程序或随包工具时，请下载新便携包。
 
-## Features
+在 `config/deploy.yaml`（本机部署配置）将 `AutoUpdate`（自动更新）改成 `false`（关闭）可停用自动检查与启动更新。不要把便携包覆盖到开发仓库或旧调试包上。
 
-### Electron [![Electron version](https://img.shields.io/github/package-json/dependency-version/cawa-93/vite-electron-builder/dev/electron?label=%20)][electron]
+## 便携包增量更新
 
-- This template uses the latest electron version with all the latest security patches.
-- The architecture of the application is built according to the
-  security [guides](https://www.electronjs.org/docs/tutorial/security) and best practices.
-- The latest version of the [electron-builder] is used to package the application.
+在 Forgejo（自建平台）单独运行“便携包增量更新”。默认选择 `preview`（试包），按 GitHub（公开仓库）主分支最近 5 个旧版本生成附件，保留 7 天。试包可用历史提交验证大小，不会上传到阿里云，也不需要先发桌面版。
 
-### Vite [![Vite version](https://img.shields.io/github/package-json/dependency-version/cawa-93/vite-electron-builder/dev/vite?label=%20)][vite]
+正式发布前先把工作流合入自建平台的 `global-cn-update`（当前默认分支）。构建机沿用桌面构建的环境，另需安装支持按需获取文件的 Git（版本管理工具）。在仓库的操作设置中配置两项密钥和一个变量。
 
-- [Vite] is used to bundle all source codes. It's an extremely fast bundler, that has a vast array of amazing features.
-  You can learn more about how it is arranged in [this](https://www.youtube.com/watch?v=xXrhg26VCSc) video.
-- Vite [supports](https://vitejs.dev/guide/env-and-mode.html) reading `.env` files. You can also specify the types of
-  your environment variables in [`types/env.d.ts`](types/env.d.ts).
-- Automatic hot-reloads for the `Main` and `Renderer` processes.
+| 名称 | 用途 |
+| --- | --- |
+| `AES_GOC_OSS_ACCESS_KEY_ID`（访问标识） | 阿里云专用账号的访问标识。 |
+| `AES_GOC_OSS_ACCESS_KEY_SECRET`（访问密钥） | 对应的访问密钥。 |
+| `AES_GOC_ENABLED`（自动发布开关） | 设为 `true`（开启）后，每小时第 17 分钟检查一次，也可以手动选择 `publish`（发布）。 |
 
-Vite provides many useful features, such as: `TypeScript`, `TSX/JSX`, `CSS/JSON Importing`, `CSS Modules`
-, `Web Assembly` and much more.
+阿里云 OSS（对象存储）使用杭州的 `autoepicseven-base`（存储空间）。发布账号只需对 `pack/Rea1ms_AutoEpicSeven_master/portable/*`（便携包目录）读写对象。客户端需能公开读取该目录。原来供源码用户使用的更新地址保持不变。
 
-> [See all Vite features](https://vitejs.dev/guide/features.html).
+公开仓库的 `master`（主分支）包含便携包更新代码后才开始发布。主分支有新提交就更新，不等桌面发行页发布。首次只有一个可用版本时只登记版本号。后续为最近 5 个兼容版本和上次发布的版本生成增量包，校验完所有文件再更新 `latest.json`（版本清单）。未覆盖的版本会从公开仓库更新。
 
-### TypeScript [![TypeScript version](https://img.shields.io/github/package-json/dependency-version/cawa-93/vite-electron-builder/dev/typescript?label=%20)][typescript] (optional)
+构建机在 `C:/Build/AutoEpicSevenGoc`（增量构建目录）保留版本库缓存和每次试包、发布的产物。原有 `dev_tools/goc`（本机旧工具）继续由本地保管，工作流使用 `deploy/publish_goc.py`（增量打包和发布脚本）。
 
-- The latest version of TypeScript is used for all the source code.
-- **Vite** supports TypeScript out of the box. However, it does not support type checking.
-- Code formatting rules follow the latest TypeScript recommendations and best practices thanks
-  to [@typescript-eslint/eslint-plugin](https://www.npmjs.com/package/@typescript-eslint/eslint-plugin).
+## 自动构建
 
-> [Guide to disable typescript and remove dependencies](https://github.com/cawa-93/vite-electron-builder/discussions/339) 
+`.forgejo/workflows/windows-build.yml`（桌面工作流）支持手动运行。推送到 `master`、`dev`、`global-cn-update`（主分支和开发分支）时只测试和打包。要准备发行，在两个平台推送指向同一提交的版本标签，先推 GitHub（发布平台），再推 Forgejo（自建平台）。标签以小写 v 开头，可使用英文字母、数字、点、下划线和短横线。标签构建成功后，压缩包会上传到发行草稿，由维护者确认后公开。
 
-### Vue [![Vue version](https://img.shields.io/github/package-json/dependency-version/cawa-93/vite-electron-builder/dev/vue?label=%20&)][vue] (optional)
+上传使用构建机上的 gh（发布平台命令行工具）。可以沿用构建账户的登录，也可以在自建仓库设置 `AUTOEPICSEVEN_GITHUB_RELEASE_TOKEN`（发行密钥），授权目标仓库的内容读写权限。重新运行会补传缺少的附件；同名附件内容不同会报错，已公开版本保持原样。
 
-- By default, web pages are built using [Vue]. However, you can easily change that. Or not use additional frameworks at
-  all.
-- Code formatting rules follow the latest Vue recommendations and best practices thanks to [eslint-plugin-vue].
+自建执行器沿用蔚蓝档案项目的 `windows-build`（构建标签和远程主机别名）。Linux（执行器系统）需安装 Git（版本管理工具）、Node.js（脚本运行环境）和 OpenSSH（含远程连接和文件传输命令），并能通过该别名访问构建机。
 
-> [Find more forks 🔱 for others frameworks or setups](https://github.com/cawa-93/vite-electron-builder/discussions/categories/forks)
+Windows（构建机）需要 PowerShell 7（命令行）、pnpm 10.32.1（包管理器）、uv（后端依赖管理工具）和 tar（归档工具）。项目固定使用 Node.js 24.23.0（桌面构建环境），由包管理器准备。首次构建下载并校验 [PortableGit 2.56.1.2（便携版版本管理工具）](https://github.com/git-for-windows/git/releases/tag/v2.56.1.windows.2)，后续构建可复用缓存。
 
-### Continuous Integration
+## 本地复现
 
-- The configured workflow will check the types for each push and PR.
-- The configured workflow will check the code style for each push and PR.
-- **Automatic tests**
-  used [Vitest ![Vitest version](https://img.shields.io/github/package-json/dependency-version/cawa-93/vite-electron-builder/dev/vitest?label=%20&color=yellow)][vitest]
-  -- A blazing fast test framework powered by Vite.
-  - Unit tests are placed within each package and are ran separately.
-  - End-to-end tests are placed in the root [`tests`](tests) directory and use [playwright].
+在 64 位视窗系统的仓库根目录执行。使用 Git（版本管理工具）检出的源码，最后一个参数指定新的产物目录。桌面测试使用独立配置。
 
-![Workflow graph](https://user-images.githubusercontent.com/1662812/213429323-ef4bcc87-c273-4f2f-b77f-c04cf6dbc36d.png)
-
-
-### Publishing
-
-- Each time you push changes to the `main` branch, the [`release`](.github/workflows/release.yml) workflow starts, which creates a new draft release. For each next commit will be created and replaced artifacts. That way you will always have draft with latest artifacts, and the release can be published once it is ready. 
-  - Code signing supported. See [`release` workflow](.github/workflows/release.yml).
-  - **Auto-update is supported**. After the release is published, all client applications will download the new version
-  and install updates silently.
-  
-> **Note**:
-> This template **configured only for GitHub public repository**, but electron-builder also supports other update distribution servers. Find more in [electron-builder docs](https://www.electron.build/configuration/publish).
-
-## How it works
-
-The template requires a minimum amount [dependencies](package.json). Only **Vite** is used for building, nothing more.
-
-### Project Structure
-
-The structure of this template is very similar to a monorepo. The entire source code of the project is divided into three modules (packages) that are each bundled independently:
-
-- [`packages/renderer`](packages/renderer). Responsible for the contents of the application window. In fact, it is a
-  regular web application. In developer mode, you can even open it in a browser. The development and build process is
-  the same as for classic web applications. Access to low-level API electrons or Node.js is done through the _preload_
-  layer.
-- [`packages/preload`](packages/preload). Contain Electron [**preload scripts**](https://www.electronjs.org/docs/latest/tutorial/tutorial-preload). Acts as an intermediate bridge between the _renderer_ process and the API
-  exposed by electron and Node.js. Runs in an _isolated browser context_, but has direct access to the full Node.js
-  functionality.
-- [`packages/main`](packages/main)
-  Contain Electron [**main script**](https://www.electronjs.org/docs/tutorial/quick-start#create-the-main-script-file). This is
-  the main process that powers the application. It manages creating and handling the spawned BrowserWindow, setting and
-  enforcing secure permissions and request handlers. You can also configure it to do much more as per your need, such
-  as: logging, reporting statistics and health status among others.
-
-Schematically, the structure of the application and the method of communication between packages can be depicted as follows:
-```mermaid
-flowchart TB;
-
-packages/preload <-. IPC Messages .-> packages/main
-
-    subgraph packages/main["packages/main (Shared beatween all windows)"]
-    M[index.ts] --> EM[Electron Main Process Modules]
-    M --> N2[Node.js API]
-    end
-
-subgraph Window["Browser Window"]
-    subgraph packages/preload["packages/preload (Works in isolated context)"]
-    P[index.ts] --> N[Node.js API]
-    P --> ED[External dependencies]
-    P --> ER[Electron Renderer Process Modules]
-    end
-
-
-    subgraph packages/renderer
-    R[index.html] --> W[Web API]
-    R --> BD[Bundled dependencies]
-    R --> F[Web Frameforks]
-    end
-    end
-
-packages/renderer -- Call Exposed API --> P
-```
-### Build web resources
-
-The `main` and `preload` packages are built in [library mode](https://vitejs.dev/guide/build.html#library-mode) as it is
-simple javascript.
-The `renderer` package builds as a regular web app.
-
-### Compile App
-
-The next step is to package a ready to distribute Electron app for macOS, Windows and Linux with "auto update" support
-out of the box.
-
-To do this, use [electron-builder]:
-
-- Using the npm script `compile`: This script is configured to compile the application as quickly as possible. It is not
-  ready for distribution, it is compiled only for the current platform and is used for debugging.
-- Using GitHub Actions: The application is compiled for any platform and ready-to-distribute files are automatically
-  added as a draft to the GitHub releases page.
-
-### Working with dependencies
-
-Because the `renderer` works and builds like a _regular web application_, you can only use dependencies that support the
-browser or compile to a browser-friendly format.
-
-This means that in the `renderer` you are free to use any frontend dependencies such as Vue, React, lodash, axios and so
-on. However, you _CANNOT_ use any native Node.js APIs, such as, `systeminformation`. These APIs are _only_ available in
-a Node.js runtime environment and will cause your application to crash if used in the `renderer` layer. Instead, if you
-need access to Node.js runtime APIs in your frontend, export a function form the `preload` package.
-
-All dependencies that require Node.js api can be used in
-the [`preload` script](https://www.electronjs.org/docs/latest/tutorial/process-model#preload-scripts).
-
-#### Expose in main world
-Here is an example. Let's say you need to read some data from the file system or database in the renderer.
-
-In the preload context, create a function that reads and returns data. To make the function announced in the preload
-available in the render, you usually need to call
-the [`electron.contextBridge.exposeInMainWorld`](https://www.electronjs.org/ru/docs/latest/api/context-bridge). However,
-this template uses the [unplugin-auto-expose](https://github.com/cawa-93/unplugin-auto-expose) plugin, so you just need
-to export the method from the preload. The `exposeInMainWorld` will be called automatically.
-
-```ts
-// preload/index.ts
-import { readFile } from 'node:fs/promises';
-
-// Encapsulate types if you use typescript
-interface UserData {
-  prop: string
-}
-
-// Encapsulate all node.js api
-// Everything you exported from preload/index.ts may be called in renderer
-export function getUserData(): Promise<UserData> {
-  return readFile('/path/to/file/in/user/filesystem.json', {encoding:'utf8'}).then(JSON.parse);
-}
+```powershell
+cd webapp
+pnpm install --frozen-lockfile
+pnpm run test:runtime
+pnpm run test:main
+pnpm run test:preload
+pnpm run compile
+cd ..
+./deploy/package_windows.ps1 -OutputDirectory ./build/windows-local
 ```
 
-Now you can import and call the method in renderer
-
-```ts
-// renderer/anywere/component.ts
-import { getUserData } from '#preload'
-const userData = await getUserData()
-```
-
-> Find more in [Context Isolation tutorial](https://www.electronjs.org/docs/tutorial/context-isolation#security-considerations).
-
-### Working with Electron API
-
-Although the preload has access to all of Node.js's API, it **still runs in the BrowserWindow context**, so a limited
-electron modules are available in it. Check the [electron docs](https://www.electronjs.org/ru/docs/latest/api/clipboard)
-for full list of available methods.
-
-All other electron methods can be invoked in the `main`.
-
-As a result, the architecture of interaction between all modules is as follows:
-
-```mermaid
-sequenceDiagram
-renderer->>+preload: Read data from file system
-preload->>-renderer: Data
-renderer->>preload: Maximize window
-activate preload
-preload-->>main: Invoke IPC command
-activate main
-main-->>preload: IPC response
-deactivate main
-preload->>renderer: Window maximized
-deactivate preload
-```
-
-> Find more in [Inter-Process Communication tutorial](https://www.electronjs.org/docs/latest/tutorial/ipc).
-
-### Modes and Environment Variables
-
-All environment variables are set as part of the `import.meta`, so you can access them vie the following
-way: `import.meta.env`.
-
-> **Note**:
-> If you are using TypeScript and want to get code completion you must add all the environment variables to
-the [`ImportMetaEnv` in `types/env.d.ts`](types/env.d.ts).
-
-The mode option is used to specify the value of `import.meta.env.MODE` and the corresponding environment variables files
-that need to be loaded.
-
-By default, there are two modes:
-
-- `production` is used by default
-- `development` is used by `npm run watch` script
-
-When running the build script, the environment variables are loaded from the following files in your project root:
-
-```
-.env                # loaded in all cases
-.env.local          # loaded in all cases, ignored by git
-.env.[mode]         # only loaded in specified env mode
-.env.[mode].local   # only loaded in specified env mode, ignored by git
-```
-
-> **Warning**: 
-> To prevent accidentally leaking env variables to the client, only variables prefixed with `VITE_` are exposed to your
-Vite-processed code.
-
-For example let's take the following `.env` file:
-
-```
-DB_PASSWORD=foobar
-VITE_SOME_KEY=123
-```
-
-Only `VITE_SOME_KEY` will be exposed as `import.meta.env.VITE_SOME_KEY` to your client source code, but `DB_PASSWORD`
-will not.
-
-You can change that prefix or add another. See [`envPrefix`](https://vitejs.dev/config/shared-options.html#envprefix)
-
-## Contribution
-
-See [Contributing Guide](contributing.md).
-
-
-[vite]: https://github.com/vitejs/vite/
-
-[electron]: https://github.com/electron/electron
-
-[electron-builder]: https://github.com/electron-userland/electron-builder
-
-[vue]: https://github.com/vuejs/vue-next
-
-[vue-router]: https://github.com/vuejs/vue-router-next/
-
-[typescript]: https://github.com/microsoft/TypeScript/
-
-[playwright]: https://playwright.dev
-
-[vitest]: https://vitest.dev
-
-[vue-tsc]: https://github.com/johnsoncodehk/vue-tsc
-
-[eslint-plugin-vue]: https://github.com/vuejs/eslint-plugin-vue
-
-[cawa-93-github]: https://github.com/cawa-93/
-
-[cawa-93-sponsor]: https://www.patreon.com/Kozack/
+最后一步按当前提交和分支组装。可追加 `-UpdateBranch dev`（跟随开发分支）。本机预览若包含未提交的后端修改，更新时会保留修改并停止合并。

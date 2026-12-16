@@ -1,4 +1,3 @@
-# ruff: noqa: E402
 """Weekly-task page recognition and return navigation on registered captures."""
 
 import unittest
@@ -11,11 +10,12 @@ server.set_lang('global_cn')
 
 from tasks.base.assets.assets_base_popup import AD_BUFF_X_CLOSE
 from tasks.base.page import Page, page_knights, page_knights_weekly_task
-from tasks.knights.assets.assets_knights_activity_weekly_task_entry import WEEKLY_TASK_CHECK
+from tasks.knights.assets.assets_knights_activity_weekly_task_entry import (
+    WEEKLY_TASK_CHECK,
+)
 from tasks.knights.assets.assets_knights_main_page import KNIGHTS_CHECK
 from tests.support.history_main_navigation import CapturedRoute, frame, image_from_asset
 from tests.support.offline import fixture_image
-
 
 MANIFEST = Path(__file__).resolve().parents[1] / 'fixtures/knights/manifest.json'
 CAPTURES = ('20261011-120648-865249', '20261011-120834-058')
@@ -50,6 +50,13 @@ class KnightsWeeklyPageTests(unittest.TestCase):
         task.device.image = frame(0)['image']
         self.assertFalse(task.ui_page_appear(page_knights_weekly_task))
 
+    def test_weekly_identity_recognizes_zero_points(self):
+        image = fixture_image(MANIFEST, '20261123-021229-063930')
+        task = CapturedRoute([frame(0, image)])
+
+        self.assertTrue(task.ui_page_appear(page_knights_weekly_task))
+        self.assertEqual(WEEKLY_TASK_CHECK.button, (364, 192, 390, 216))
+
     def test_weekly_return_retries_visible_close_until_home_arrives(self):
         current = fixture_image(MANIFEST, CAPTURES[0])
         # Only the weekly page is captured. The final guild-home anchor is a
@@ -77,5 +84,5 @@ class KnightsWeeklyPageTests(unittest.TestCase):
         self.assertTrue(WEEKLY_TASK_CHECK.matched_button.file.endswith('.2.png'))
         # A cached match must not turn an absent point icon into a known page.
         # Mask both templates' search regions after first observing frame two.
-        task.device.image[172:236, 320:394] = 0
+        task.device.image[172:236, 320:410] = 0
         self.assertFalse(task.ui_page_appear(page_knights_weekly_task))

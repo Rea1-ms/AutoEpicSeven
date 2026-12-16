@@ -114,8 +114,6 @@ class CombatPrepare:
         While opening/configuring this overlay, avoid ui_additional() so the
         common X-close handler does not close our own menu.
         """
-        if self._handle_dungeon_network_error(interval=1):
-            return True
         if self.handle_ui_recovery():
             return True
         if self.handle_popup_confirm(interval=1):

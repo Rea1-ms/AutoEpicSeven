@@ -3,7 +3,7 @@
 import unittest
 from datetime import datetime
 from types import SimpleNamespace
-from unittest.mock import patch
+from unittest.mock import call, patch
 
 from module.config import server as server_
 
@@ -119,11 +119,35 @@ class SanctuaryMonthlyCapacityTest(unittest.TestCase):
         self.assertEqual(flow.run(), Sanctuary.MONTHLY_STATUS_EXHAUSTED)
         self.assertEqual(flow.actions, [])
 
-    def test_balance_below_cost_exhausts_in_both_modes(self):
+    @patch('tasks.sanctuary.monthly.report_task_progress')
+    def test_balance_below_cost_exhausts_in_both_modes(self, progress):
         for mode in ('Smart', 'SS'):
-            flow = MonthlyReplay([{'counter': (9, 1, 10, 'full')}] * 3, mode)
-            self.assertEqual(flow.run(), Sanctuary.MONTHLY_STATUS_EXHAUSTED)
-            self.assertEqual(flow.actions, [])
+            with self.subTest(mode=mode):
+                flow = MonthlyReplay([{'counter': (9, 1, 10, 'full')}] * 3, mode)
+                self.assertEqual(flow.run(), Sanctuary.MONTHLY_STATUS_EXHAUSTED)
+                self.assertEqual(flow.actions, [])
+                progress.assert_called_once_with('SanctuaryMonthly', purifies_remaining=(0, None))
+                progress.reset_mock()
+
+    @patch('tasks.sanctuary.monthly.report_task_progress')
+    def test_deposit_and_purifies_remaining_update_together(self, progress):
+        before = {'deposit_tiers': ('B', None, None, None, None)}
+        stored = {'deposit_tiers': ('B', 'S', None, None, None), 'custody': False}
+        reduced = {**stored, 'counter': (390, -380, 10, 'full')}
+        flow = MonthlyReplay([before] * 3 + [
+            {'cancel': True, 'popup': True}, before, before, stored, stored,
+            reduced, reduced, reduced, {'claimed': True},
+        ])
+
+        self.assertEqual(flow.run(), Sanctuary.MONTHLY_STATUS_CLAIMED)
+        self.assertEqual([(index, name) for index, name, _ in flow.actions], [
+            (3, 'PURIFY'), (4, 'POPUP_CANCEL'), (6, 'CUSTODY'), (11, 'PURIFY'),
+        ])
+        self.assertEqual(progress.call_args_list, [
+            call('SanctuaryMonthly', purifies_remaining=(40, None)),
+            call('SanctuaryMonthly', deposits=(2, 5), purifies_remaining=(40, None)),
+            call('SanctuaryMonthly', deposits=(2, 5), purifies_remaining=(39, None)),
+        ])
 
     def test_unknown_slot_never_becomes_full_or_schedules_next_week(self):
         from module.exception import ScriptError

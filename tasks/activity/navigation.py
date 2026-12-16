@@ -1,25 +1,42 @@
+import numpy as np
+
 from module.base.timer import Timer
+from module.base.utils import crop
 from module.config import server
 from module.logger import logger
 from module.ocr.ocr import Ocr, OcrResultButton
-from tasks.activity.assets.assets_activity_carrot_reward import CARROT_REWARD_CHECK
 from tasks.activity.assets.assets_activity_common import COMMON_ACTIVITY_LIST
 from tasks.activity.assets.assets_activity_completion_record import (
     COMPLETION_RECORD_CHECK,
 )
-from tasks.activity.assets.assets_activity_detective_search import (
-    DETECTIVE_SEARCH_CHECK,
-)
 from tasks.activity.assets.assets_activity_epic_path import EPIC_PATH_CHECK
-from tasks.activity.assets.assets_activity_special_26_8_27 import FREE_20_GACHA_SELECTED
+from tasks.activity.assets.assets_activity_royal_maid import ROYAL_MAID_CHECK
 from tasks.activity.assets.assets_activity_special_26_10_19 import SUPPORT_GATE_CHECK
 from tasks.base.page import page_common_activity
+
+
+class ActivityListOcr(Ocr):
+    _previous_area = None
+
+    def read(self, image, *, consecutive: bool):
+        area = self.button.area
+        sidebar = crop(image, area, copy=False)
+        if consecutive and self._previous_area == area and np.array_equal(sidebar, self._previous_pixels):
+            return self._previous_rows
+
+        rows = self.detect_and_ocr(image)
+        self._previous_area = area
+        # Screenshots may share a mutable buffer. Keep only the OCR input pixels.
+        self._previous_pixels = sidebar.copy()
+        self._previous_rows = rows
+        return rows
 
 
 class ActivityNavigationMixin:
     ACTIVITY_NAVIGATION_TIMEOUT_SECONDS = 60
     ACTIVITY_SCROLL_UP_LIMIT = 4
     ACTIVITY_SCROLL_DOWN_LIMIT = 8
+    FULL_PAGE_MARKERS = (SUPPORT_GATE_CHECK, COMPLETION_RECORD_CHECK, EPIC_PATH_CHECK, ROYAL_MAID_CHECK)
 
     @staticmethod
     def _activity_text(text: str) -> str:
@@ -35,21 +52,13 @@ class ActivityNavigationMixin:
         )
 
     def _activity_selected(self, selected_button) -> bool:
-        # Overseas free summons and support tasks use fixed page content, even
-        # when their sidebar tabs are offscreen. Keep those page search bounds;
-        # other events and CN still confirm the selected sidebar tab.
+        # Global CN flows with fixed page markers keep their search bounds
+        # even when the sidebar tab is offscreen. CN uses the sidebar tab.
         # Restore every frame's bounds and offsets: wrappers are shared objects.
         buttons = tuple(selected_button.iter_buttons())
         searches = tuple(button.search for button in buttons)
         try:
-            if not (
-                server.lang == "global_cn"
-                and selected_button in (
-                    FREE_20_GACHA_SELECTED, SUPPORT_GATE_CHECK,
-                    COMPLETION_RECORD_CHECK, DETECTIVE_SEARCH_CHECK, EPIC_PATH_CHECK,
-                    CARROT_REWARD_CHECK,
-                )
-            ):
+            if server.lang != "global_cn" or selected_button not in self.FULL_PAGE_MARKERS:
                 selected_button.load_search(COMMON_ACTIVITY_LIST.area)
             return self.match_template_color(selected_button)
         finally:
@@ -81,7 +90,7 @@ class ActivityNavigationMixin:
         lang = self.config.Emulator_GameLanguage
         if not lang or lang == "auto":
             lang = "cn"
-        ocr = Ocr(COMMON_ACTIVITY_LIST, lang=lang, name="ActivityList")
+        ocr = ActivityListOcr(COMMON_ACTIVITY_LIST, lang=lang, name="ActivityList")
         keyword = self._activity_text(keyword)
         timeout = Timer(self.ACTIVITY_NAVIGATION_TIMEOUT_SECONDS, count=180).start()
         previous = None
@@ -106,7 +115,7 @@ class ActivityNavigationMixin:
                 return False
 
             if self.ui_page_appear(page_common_activity):
-                results = ocr.detect_and_ocr(self.device.image)
+                results = ocr.read(self.device.image, consecutive=previous is not None)
                 matches = [result for result in results
                            if keyword in self._activity_text(result.ocr_text)]
                 # Track just the target when visible; other sidebar labels can

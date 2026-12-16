@@ -8,7 +8,7 @@ from module.base.timer import timer
 from module.config.deep import deep_default, deep_get, deep_iter, deep_set
 from module.config.server import VALID_SERVER
 from module.config.utils import *
-from module.config.utils import parse_value
+from module.config.utils import config_file_lock, parse_value
 from module.notify.config import has_system_provider
 
 CONFIG_IMPORT = '''
@@ -547,6 +547,10 @@ class ConfigUpdater:
         Returns:
             dict:
         """
+        forge = 'SpecialActivity.SpecialActivity.'
+        if deep_get(old, forge + 'ArtenaIdle') is True and deep_get(old, forge + 'ArtenaMode') is None:
+            deep_set(new, keys=forge + 'ArtenaMode', value='accelerated')
+
         for row in self.redirection:
             if len(row) == 2:
                 source, target = row
@@ -616,6 +620,12 @@ class ConfigUpdater:
         import module.config.server as server
         from tasks.activity.calendar import ACTIVITY_OPTIONS, active_activities
 
+        # Keep retired choices in the config schema for existing profiles.
+        yield 'LimitedActivity.LimitedActivity.GetFreeGacha'
+        yield 'LimitedActivity.LimitedActivity.GetDetectiveSearch'
+        yield 'LimitedActivity.LimitedActivity.GetCarrotReward'
+        yield 'SpecialActivity.SpecialActivity.BuyHucheMysticMedals'
+
         # Use the selected profile, never the worker's process-wide language:
         # one GUI process may render CN and overseas profiles concurrently.
         # Unknown/auto packages stay unresolved here; only the worker may detect
@@ -629,6 +639,10 @@ class ConfigUpdater:
             for mode, option in options.items():
                 if mode not in active:
                     yield f'{task}.{option.replace("_", ".", 1)}'
+
+            if task == 'SpecialActivity' and ('artena_idle_forge' not in active or not deep_get(
+                    data, 'SpecialActivity.SpecialActivity.RunArtenaForge', default=False)):
+                yield 'SpecialActivity.SpecialActivity.ArtenaMode'
 
         # Knights
         if deep_get(data, 'Knights.KnightsTeamBattle.Reminder', default=False) is False:
@@ -773,7 +787,7 @@ class ConfigUpdater:
         available.sort(key=lambda material: not material.startswith('CATALYST_'))
         return {'Combat.Combat.Episode4Material': available}
 
-    def read_file(self, config_name, is_template=False):
+    def read_file(self, config_name, is_template=False, *, mod_name='alas'):
         """
         Read and update config file.
 
@@ -784,7 +798,7 @@ class ConfigUpdater:
         Returns:
             dict:
         """
-        old = read_file(filepath_config(config_name))
+        old = read_file(filepath_config(config_name, mod_name))
         new = self.config_update(old, is_template=is_template)
         # The updated config did not write into file, although it doesn't matters.
         # Commented for performance issue
@@ -803,6 +817,16 @@ class ConfigUpdater:
         """
         write_file(filepath_config(config_name, mod_name), data)
 
+    def update_fields(self, config_name, changes, mod_name='alas'):
+        """Merge edited fields into the latest configuration under the writer lock."""
+        with config_file_lock(config_name, mod_name):
+            data = self.read_file(config_name, mod_name=mod_name)
+            for path, value in changes.items():
+                deep_set(data, path, value)
+            if changes:
+                self.write_file(config_name, data, mod_name=mod_name)
+            return data
+
     @timer
     def update_file(self, config_name, is_template=False):
         """
@@ -815,9 +839,10 @@ class ConfigUpdater:
         Returns:
             dict:
         """
-        data = self.read_file(config_name, is_template=is_template)
-        self.write_file(config_name, data)
-        return data
+        with config_file_lock(config_name):
+            data = self.read_file(config_name, is_template=is_template)
+            self.write_file(config_name, data)
+            return data
 
 
 if __name__ == '__main__':

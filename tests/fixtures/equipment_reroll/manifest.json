@@ -16,7 +16,8 @@
         "tests.equipment_reroll.test_recognition.RecognitionTests.test_gold_filter_respects_phase_order_and_complete_replacement_reading",
         "tests.equipment_reroll.test_recognition.RecognitionTests.test_gold_markers_match_all_real_comparison_rows",
         "tests.equipment_reroll.test_recognition.RecognitionTests.test_speed_source_template_matches_real_names_and_rejects_other_labels",
-        "tests.equipment_reroll.test_recognition.RecognitionTests.test_price_templates_match_real_prices_and_reject_delayed_or_unknown_prices"
+        "tests.equipment_reroll.test_recognition.RecognitionTests.test_price_templates_match_real_prices_and_reject_delayed_or_unknown_prices",
+        "tests.equipment_reroll.test_replay.ReplayTests.test_restart_recognizes_only_confirmed_tool_speed_lock_on_same_craft"
       ]
     },
     {
@@ -61,7 +62,8 @@
         "tests.equipment_reroll.test_recognition.RecognitionTests.test_manifest_covers_the_selected_samples",
         "tests.equipment_reroll.test_recognition.RecognitionTests.test_gold_filter_respects_phase_order_and_complete_replacement_reading",
         "tests.equipment_reroll.test_recognition.RecognitionTests.test_gold_markers_match_all_real_comparison_rows",
-        "tests.equipment_reroll.test_recognition.RecognitionTests.test_price_templates_match_real_prices_and_reject_delayed_or_unknown_prices"
+        "tests.equipment_reroll.test_recognition.RecognitionTests.test_price_templates_match_real_prices_and_reject_delayed_or_unknown_prices",
+        "tests.equipment_reroll.test_replay.ReplayTests.test_restart_recognizes_only_confirmed_tool_speed_lock_on_same_craft"
       ]
     },
     {

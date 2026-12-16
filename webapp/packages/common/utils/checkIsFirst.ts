@@ -7,7 +7,8 @@ export function checkIsFirst(): boolean {
   return fs.existsSync(
     join(
       absPath,
-      `/config/${import.meta.env.DEV ? ALAS_CONFIG_TEST_TEMPLATE_YAML : ALAS_CONFIG_TEMPLATE_YAML}`,
+      fs.existsSync(join(absPath, 'toolkit', 'portable.json')) ? 'toolkit' : 'config',
+      import.meta.env.DEV ? ALAS_CONFIG_TEST_TEMPLATE_YAML : ALAS_CONFIG_TEMPLATE_YAML,
     ),
   );
 }

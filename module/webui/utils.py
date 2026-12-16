@@ -150,8 +150,8 @@ class TaskHandler:
         logger.info(f"Add task {task}")
         with self._lock:
             self.tasks.append(task)
-        if pending_delete:
-            self.pending_remove_tasks.append(task)
+            if pending_delete:
+                self.pending_remove_tasks.append(task)
 
     def _remove_task(self, task: Task) -> None:
         if task in self.tasks:
@@ -170,11 +170,11 @@ class TaskHandler:
             nowait: if True, remove it right now,
                     otherwise remove when call `self.remove_pending_task`
         """
-        if nowait:
-            with self._lock:
+        with self._lock:
+            if nowait:
                 self._remove_task(task)
-        else:
-            self.pending_remove_tasks.append(task)
+            else:
+                self.pending_remove_tasks.append(task)
 
     def remove_pending_task(self) -> None:
         """
@@ -195,6 +195,28 @@ class TaskHandler:
                     return task
             return None
 
+    def _run_task(self, task: Task) -> None:
+        # A session poll can be waiting for the browser while navigation
+        # replaces all page tasks. Only the tasks already scheduled at the
+        # start of the poll should have their deadlines shifted by its cost.
+        with self._lock:
+            existing = set(self.tasks)
+        start_time = time.time()
+        try:
+            self._task = task
+            task.send(self)
+        except Exception as e:
+            logger.exception(e)
+            self.remove_task(task, nowait=True)
+        finally:
+            self._task = None
+        elapsed = time.time() - start_time
+        task.next_run += task.delay
+        with self._lock:
+            for scheduled in self.tasks:
+                if scheduled in existing:
+                    scheduled.next_run += elapsed
+
     def loop(self) -> None:
         """
         Start task loop.
@@ -202,31 +224,15 @@ class TaskHandler:
         """
         self._alive = True
         while self._alive:
-            if self.tasks:
-                with self._lock:
-                    self.tasks.sort(key=operator.attrgetter("next_run"))
-                    task = self.tasks[0]
-                if task.next_run < time.time():
-                    start_time = time.time()
-                    try:
-                        self._task = task
-                        # logger.debug(f'Start task {task.g.__name__}')
-                        task.send(self)
-                        # logger.debug(f'End task {task.g.__name__}')
-                    except Exception as e:
-                        logger.exception(e)
-                        self.remove_task(task, nowait=True)
-                    finally:
-                        self._task = None
-                    end_time = time.time()
-                    task.next_run += task.delay
-                    with self._lock:
-                        for task in self.tasks:
-                            task.next_run += end_time - start_time
-                else:
-                    time.sleep(0.05)
-            else:
+            with self._lock:
+                self.tasks.sort(key=operator.attrgetter("next_run"))
+                task = self.tasks[0] if self.tasks else None
+            if task is None:
                 time.sleep(0.5)
+            elif task.next_run < time.time():
+                self._run_task(task)
+            else:
+                time.sleep(0.05)
         logger.info("End of task handler loop")
 
     def _get_thread(self) -> threading.Thread:
@@ -255,6 +261,37 @@ class TaskHandler:
 
 
 class WebIOTaskHandler(TaskHandler):
+    def __init__(self):
+        super().__init__()
+        # Navigation can nest (profile -> overview). Only the actual page
+        # updates need to be serialized with navigation.
+        self.render_lock = threading.RLock()
+        self.page_token = object()
+
+    def remove_pending_task(self) -> None:
+        # PyWebIO may already have queued clicks from the departing page.
+        # A fresh token also distinguishes two visits to the same profile.
+        self.page_token = object()
+        super().remove_pending_task()
+
+    def _run_task(self, task: Task) -> None:
+        with self._lock:
+            if task not in self.tasks:
+                return
+            page_task = task in self.pending_remove_tasks
+        if not page_task:
+            # Session polls can wait indefinitely for a browser reply. Their
+            # page writers take render_lock separately once the data is ready.
+            super()._run_task(task)
+            return
+        with self.render_lock:
+            # A page switch can retire a button or log task after the loop
+            # selected it. Even a new page with the same scope names belongs
+            # to a different set of callbacks. Start timing after taking the
+            # lock so the wait does not delay newly registered buttons.
+            if task in self.tasks:
+                super()._run_task(task)
+
     def _get_thread(self) -> threading.Thread:
         thread = super()._get_thread()
         register_thread(thread)

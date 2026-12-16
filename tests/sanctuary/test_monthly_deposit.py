@@ -129,12 +129,15 @@ class DepositWorkflowTests(unittest.TestCase):
         flow.task.device.screenshot = next_frame
         return flow
 
-    def test_full_box_stops_both_modes_without_clicks(self):
+    @patch('tasks.sanctuary.monthly.report_task_progress')
+    def test_full_box_stops_both_modes_without_clicks(self, progress):
         for mode in ("Smart", "SS"):
             with self.subTest(mode=mode):
                 flow = self.flow([{"full": True}], mode)
                 self.assertEqual(flow.run(), Sanctuary.MONTHLY_STATUS_FULL)
                 self.assertEqual(flow.actions, [])
+                progress.assert_called_once_with('SanctuaryMonthly', deposits=(5, 5), purifies_remaining=(40, None))
+                progress.reset_mock()
 
     def test_claimed_precedes_full_box(self):
         for mode in ("Smart", "SS"):
@@ -143,12 +146,16 @@ class DepositWorkflowTests(unittest.TestCase):
                 self.assertEqual(flow.run(), Sanctuary.MONTHLY_STATUS_CLAIMED)
                 self.assertEqual(flow.actions, [])
 
-    def test_full_box_does_not_require_counter_ocr(self):
+    @patch('tasks.sanctuary.monthly.report_task_progress')
+    def test_full_box_does_not_require_counter_ocr(self, progress):
         for mode in ("Smart", "SS"):
             with self.subTest(mode=mode):
-                flow = self.flow([{"full": True, "counter": (0, 0, 0, None)}], mode)
-                flow.task._ocr_purify_times = Mock(side_effect=AssertionError("Counter must not be read"))
+                flow = self.flow([{"full": True}], mode)
+                flow.task._ocr_purify_times = Mock(side_effect=OSError("Counter unavailable"))
                 self.assertEqual(flow.run(), Sanctuary.MONTHLY_STATUS_FULL)
+                self.assertEqual(flow.actions, [])
+                progress.assert_called_once_with('SanctuaryMonthly', deposits=(5, 5))
+                progress.reset_mock()
 
     def test_box_becomes_full_after_confirmed_custody(self):
         # Only the stable added reward confirms the transaction. A transient

@@ -10,8 +10,8 @@ from module.config import server
 server.set_lang('global_cn')
 
 from module.base.button import ClickButton
-from module.exception import RequestHumanTakeover
-from tasks.base.assets.assets_base_popup import NETWORK_ERROR_DISCONNECT
+from module.exception import RequestHumanTakeover, SessionInterrupted
+from tasks.base.assets.assets_base_popup import NETWORK_ERROR_ABNORMAL, NETWORK_ERROR_DISCONNECT
 from tasks.dungeon.assets.assets_dungeon_action import (
     CHOOSE_TEAM,
     COMBAT_RESULT_CONFIRM,
@@ -1354,6 +1354,19 @@ class EpisodePushTests(unittest.TestCase):
             self.assertEqual(replay.task._push(limit=1), 'stage_limit')
             self.assertEqual(replay.clicks('TOUCH_TO_CLOSE'), [0, 2])
             self.assertEqual(replay.clicks('POPUP_CONFIRM'), [])
+
+        for mode in ('Main', 'Side'):
+            for popup in (NETWORK_ERROR_DISCONNECT, NETWORK_ERROR_ABNORMAL):
+                with self.subTest(mode=mode, popup=popup.name), ControlledClock() as clock:
+                    covered = scene(popup.name, COMBAT_RESULT_CONFIRM.name, seconds=.3)
+                    replay = self.replay([covered] * 3 + [scene('LOGIN_CONFIRM')], clock)
+                    with self.assertRaisesRegex(SessionInterrupted, 'login startup state'):
+                        if mode == 'Main':
+                            replay.task._push(limit=1)
+                        else:
+                            replay.task._push_side_story(limit=1)
+                    self.assertEqual(replay.actions, [(0, 'TOUCH_TO_CLOSE')])
+                    self.assertEqual(replay.task.completed_stages, 0)
 
     def test_unsupported_language_exits_without_device_access(self):
         task = Episode.__new__(Episode)
