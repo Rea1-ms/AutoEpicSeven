@@ -20,7 +20,6 @@ from unittest.mock import patch
 
 from PIL import Image
 
-
 ROOT = Path(__file__).resolve().parents[2]
 EXPLORATION_MODULES = (
     "tests.dimensional_exploration.test_dimensional_exploration",
@@ -72,6 +71,7 @@ RUNTIME_MODULES = (
     "tests.core.test_runtime_ui",
 )
 CORE_MODULES = (
+    "tests.core.test_tactical_video_parse",
     "tests.core.test_daily_planning",
     "tests.core.test_data_update",
     "tests.core.test_resource_bar_partial",
@@ -191,6 +191,7 @@ SUITES = {
     "upstream": UPSTREAM_MODULES,
     "runtime": RUNTIME_MODULES,
     "core": CORE_MODULES,
+    "tactical_video_parse": ("tests.core.test_tactical_video_parse",),
     "login_update": ("tests.core.test_login_update",),
     "activity": ACTIVITY_MODULES,
     "completion_record": ("tests.activity.test_completion_record",),
@@ -298,7 +299,7 @@ def fixture_manifest(verify):
             raise ValueError("Fixture manifest is empty or has an unsupported version")
         aliases = raw.get("aliases", {})
         if not isinstance(aliases, dict):
-            raise ValueError("Invalid fixture aliases")
+            raise ValueError("Invalid fixture aliases")  # noqa: TRY004 - preserve fixture validation errors
         for alias, target in aliases.items():
             relative_alias = Path(alias)
             if (relative_alias.is_absolute() or '..' in relative_alias.parts
@@ -484,9 +485,10 @@ def run(args):
     # failing here makes a mistaken real-device path visible before any click.
     import uiautomator2
     from adbutils import AdbClient
+
+    from module.config.config import AzurLaneConfig
     from module.device.connection import Connection
     from module.device.device import Device
-    from module.config.config import AzurLaneConfig
 
     def reject_device(*_args, **_kwargs):
         raise AssertionError("Offline suite attempted to create a real device（真实设备）")

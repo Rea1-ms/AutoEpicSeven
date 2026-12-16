@@ -22597,6 +22597,104 @@
       ]
     },
     {
+      "source": "tests/core/test_tactical_video_parse.py",
+      "business": "战术档案离线视频解析",
+      "status": "新增",
+      "reason": "多比例视频识别与草稿输出",
+      "cases": [
+        {
+          "id": "tests.core.test_tactical_video_parse.VideoTests.test_letterbox_and_pillars",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "合成画面验证画幅、施放信号、规则和待复核草稿"
+        },
+        {
+          "id": "tests.core.test_tactical_video_parse.VideoTests.test_blurred_borders_and_anchors",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "合成画面验证画幅、施放信号、规则和待复核草稿"
+        },
+        {
+          "id": "tests.core.test_tactical_video_parse.VideoTests.test_aliases_forms_and_conflict",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "合成画面验证画幅、施放信号、规则和待复核草稿"
+        },
+        {
+          "id": "tests.core.test_tactical_video_parse.VideoTests.test_rules_never_guess_a_single",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "合成画面验证画幅、施放信号、规则和待复核草稿"
+        },
+        {
+          "id": "tests.core.test_tactical_video_parse.VideoTests.test_control_and_banner_pair",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "合成画面验证画幅、施放信号、规则和待复核草稿"
+        },
+        {
+          "id": "tests.core.test_tactical_video_parse.VideoTests.test_burn_needs_evidence",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "合成画面验证画幅、施放信号、规则和待复核草稿"
+        },
+        {
+          "id": "tests.core.test_tactical_video_parse.VideoTests.test_position_evidence_and_tie",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "合成画面验证画幅、施放信号、规则和待复核草稿"
+        },
+        {
+          "id": "tests.core.test_tactical_video_parse.VideoTests.test_cli_and_review_manifest",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "合成画面验证画幅、施放信号、规则和待复核草稿"
+        },
+        {
+          "id": "tests.core.test_tactical_video_parse.VideoTests.test_short_gold_title_and_tail",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "合成画面验证画幅、施放信号、规则和待复核草稿"
+        },
+        {
+          "id": "tests.core.test_tactical_video_parse.VideoTests.test_decode_presentation_range",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "合成画面验证画幅、施放信号、规则和待复核草稿"
+        }
+      ]
+    },
+    {
       "source": "tests/core/test_task_entries.py",
       "business": "core",
       "status": "已纳入",

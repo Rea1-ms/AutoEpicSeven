@@ -22,6 +22,7 @@
 | 从已有原图制作素材 | `python -B -m dev_tools.assets.asset_crop make --help`（查看无界面切图参数） |
 | 生成指定模块的包装 | `python -B -m dev_tools.assets.button_extract --module <完整模块路径>`（先填写实际模块，不运行无参数全量生成） |
 | 暂存闲置素材 | `python -B -m dev_tools.assets.asset_archive --help`（默认预览，核对依赖后再移动） |
+| [战术档案视频解析](tactical_video_parse/README.md) | `python -B -m dev_tools.tactical_video_parse --help`（按关卡导出离线草稿与复核图） |
 | 列出正式离线用例 | `python -B -m dev_tools.testing.run_offline_tests --list`（不连接设备） |
 | 执行受控失败检查 | `python -B -m dev_tools.testing.check_offline_negative`（验证断言失败、报告和设备隔离） |
 | 自建平台离线回归 | `testing/run_forgejo.ps1`（构建机专用）。由独立工作流调用，本机仍使用上面的离线测试入口。 |
