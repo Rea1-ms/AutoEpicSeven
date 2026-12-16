@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import os
 import re
 import stat
 import struct
@@ -28,8 +29,15 @@ TRACE_DOCS = {
 }
 EMPTY_MARKER = 'AES-alas/toolkit/Lib/site-packages/scipy-1.10.1-cp310-cp310-win_amd64.whl'
 SITE = 'AES-alas/toolkit/Lib/site-packages/'
-LAUNCHERS = {SITE + 'pip/_vendor/distlib/' + stem + suffix + '.exe'
-             for stem in ('t', 'w') for suffix in ('32', '64', '64-arm')}
+# pip 23.0.1, vendored distlib 0.3.6 from the pinned ensurepip wheel.
+LAUNCHERS = {SITE + 'pip/_vendor/distlib/' + key + '.exe': digest for key, digest in {
+    't32': '6b4195e640a85ac32eb6f9628822a622057df1e459df7c17a12f97aeabc9415b',
+    't64': '81a618f21cb87db9076134e70388b6e9cb7c2106739011b6a51772d22cae06b7',
+    't64-arm': 'ebc4c06b7d95e74e315419ee7e88e1d0f71e9e9477538c00a93a9ff8c66a6cfc',
+    'w32': '47872cc77f8e18cf642f868f23340a468e537e64521d9a3a416c8b84384d064b',
+    'w64': '7a319ffaba23a017d7b1e18ba726ba6c54c53d6446db55f92af53c279894f8ad',
+    'w64-arm': 'c5dc9884a8f458371550e09bd396e5418bf375820a31b9899f6499bf391c7b2e',
+}.items()}
 LAUNCHER_KEYS = {name.casefold() for name in LAUNCHERS}
 
 
@@ -158,6 +166,28 @@ def reviewed_paths():
     return data
 
 
+def example_references():
+    # Frozen source examples and assets plus the independently reproduced
+    # renderer archive. Never infer approval from the release under test.
+    data = json.loads(Path(__file__).with_name('alas_examples.json').read_bytes())
+    if alas_inventory.digest(data) != 'fa1b6eb528e16bc769d1d09a330955942696d3d7d64f0fd55a3d99705b35877e':
+        raise ValueError('Unknown source examples')
+    return data
+
+
+def has_secret(data):
+    if SECRET.search(data):
+        return True
+    # Preserve string boundaries. Stripping arbitrary binary NULs produces
+    # false positives by joining unrelated tokens.
+    if b'\0' in data:
+        for match in SECRET.finditer(data.replace(b'\0', b'')):
+            token = match[0].decode('ascii')
+            if any(token.encode(enc) in data for enc in ('utf-16le', 'utf-16be')):
+                return True
+    return False
+
+
 def normalized(data):
     return (data.lower().replace(b'\\', b'/').replace(b'%5c', b'/')
             .replace(b'%2f', b'/').replace(b'%3a', b':').replace(b'%20', b' '))
@@ -232,32 +262,26 @@ def check_sources(wheels, originals, portable, lock):
 
 def check_inputs(bundle):
     """Before writing a ZIP, bind selected bytes to the pinned original references."""
-    for name, row in reviewed_paths()['entries'].items():
+    check = ContentCheck((bundle.parent, bundle.parent.parent))
+    for name in sorted(check.reviewed.keys() | check.drives.keys() | check.examples.keys() | LAUNCHERS.keys()):
         path = bundle / name.removeprefix('AES-alas/')
         info = path.lstat()
-        if (not stat.S_ISREG(info.st_mode) or info.st_size > 40 * 1024 * 1024 or
+        if (not stat.S_ISREG(info.st_mode) or
                 getattr(info, 'st_file_attributes', 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT or
                 not path.resolve().is_relative_to(bundle.resolve())):
             raise ValueError('Unsafe reference member')
-        compare_member(path.read_bytes(), row)
-    for name in LAUNCHERS:
-        template = bundle / name.removeprefix('AES-alas/')
-        if not template.is_file():
-            raise ValueError('Missing installation template')
-        check_launcher(name, template.read_bytes())
+        check.metadata(name.encode())
+        with path.open('rb') as source:
+            check.member(name, source)
 
 
 def check_launcher(name, data):
-    # No template with a verified neutral debug directory is available yet.
-    # Refuse substitutions too, even if a modified copy no longer matches PROFILE.
-    if name.casefold() in LAUNCHER_KEYS:
-        if profile_marks(data):
-            raise ValueError('Installation template contains a profile path')
+    if hashlib.sha256(data).hexdigest() != LAUNCHERS.get(name):
         raise ValueError('Unverified installation template')
 
 
 def check_runtime(exact, reviewed):
-    required = set(reviewed) | LAUNCHERS | {
+    required = set(reviewed) | example_references().keys() | LAUNCHERS.keys() | drive_references(reviewed_paths()['origins']).keys() | {
         SITE + 'pip/__main__.py', SITE + 'pip-23.0.1.dist-info/LICENSE.txt',
         SITE + 'setuptools-79.0.1.dist-info/licenses/LICENSE',
     }
@@ -321,15 +345,26 @@ class ContentCheck:
         self.reviewed = references['entries']
         self.drives = drive_references(references['origins'])
         self.bound = {r['sha256'] for r in self.reviewed.values()} | {r[0] for r in self.drives.values()}
+        self.examples = example_references()
+        self.bound.update(self.examples.values())
         self.markers = set()
+        if os.name == 'nt':
+            # HOME is synthetic inside the build. Read the process identity.
+            self.login = normalized(os.getlogin().encode())
+        else:
+            self.login = None
         for root in (*roots, Path.home()):
             root = Path(root).resolve()
             if root != root.parent:
                 self.markers.add(normalized(str(root).encode()))
 
-    def inspect(self, data, pinned=False, base=0, label=None):
+    def inspect(self, data, pinned=False, base=0, label=None, public_client=False):
         buf = normalized(data.replace(b'\0', b''))
         flat = URL_START.sub(b'://', buf).replace(b'//', b'/') if b'://' in buf else buf.replace(b'//', b'/')
+        # The frozen updater contains a public storage namespace. It is not
+        # a local account. Only its exact, pre-reviewed file may use it.
+        if self.login and self.login in flat and not public_client:
+            raise ValueError('Embedded workstation path')
         if any(marker in flat for marker in self.markers) or b':/' in buf and JOB_ROOT.search(buf):
             raise ValueError('Embedded workstation path')
         if any(part in flat for part in (b':/', b'/artifacts/', b'/.cache-alas/', b'/wheel-stage/')):
@@ -345,6 +380,8 @@ class ContentCheck:
         return marks
 
     def metadata(self, data):
+        if has_secret(data):
+            raise ValueError('Credential in archive metadata')
         if self.inspect(data):
             raise ValueError('Embedded workstation path')
 
@@ -352,6 +389,10 @@ class ContentCheck:
         reject_name(name)
         row = self.reviewed.get(name)
         expected = self.drives.get(name)
+        public_client = name == 'AES-alas/deploy/Windows/git.py'
+        template = name.casefold() in LAUNCHER_KEYS
+        vendor_binary = (name.startswith(('AES-alas/toolkit/', 'AES-alas/desktop/'))
+                         and name.endswith(('.exe', '.dll', '.pyd', '.pak', '.bin', '.onnx', '.dat', '.so')))
         digest = hashlib.sha256()
         content = bytearray()
         marks = []
@@ -359,24 +400,27 @@ class ContentCheck:
         tail = b''
         zip_header = wheel_record = suspect = False
         while chunk := source.read(CHUNK):
-            if not size and name.casefold() in LAUNCHER_KEYS:
-                check_launcher(name, chunk)
             digest.update(chunk)
             data = tail + chunk
             zip_header |= b'PK\x03\x04' in data
             wheel_record |= b'.dist-info/WHEEL' in data or b'.dist-info/RECORD' in data
             label = GIT_BUILD_LABELS.get(name) if expected else None
-            marks.extend(self.inspect(data, row is not None, size - len(tail), label))
+            marks.extend(self.inspect(data, row is not None or template, size - len(tail), label, public_client))
             size += len(chunk)
             if row:
                 if size > 40 * CHUNK:
                     raise ValueError('Invalid reference member size')
                 content.extend(chunk)
-            suspect |= bool(SECRET.search(data))
+            suspect |= has_secret(data)
             tail = data[-8192:]
-        if not size:
-            check_launcher(name, b'')
         value = digest.hexdigest()
+        if public_client and value != '473824a092b52b89a4ebf471258981446975809dc2ff6001d5c58c180a743ee1':
+            raise ValueError('Changed public update client')
+        if template:
+            if value != LAUNCHERS.get(name):
+                raise ValueError('Unverified installation template')
+        elif value in LAUNCHERS.values():
+            raise ValueError('Moved installation template')
         if name == EMPTY_MARKER and size:
             raise ValueError('Unexpected nested wheel')
         if value in BUNDLED.values():
@@ -389,9 +433,12 @@ class ContentCheck:
             if (value != expected[0] or len(marks) != expected[2] or
                     alas_inventory.digest(marks) != expected[3]):
                 raise ValueError('Changed drive reference or positions')
+        elif name in self.examples:
+            if self.examples[name] != value:
+                raise ValueError('Changed source example')
         elif value in self.bound:
             raise ValueError('Moved upstream member')
-        elif marks:
+        elif marks and not vendor_binary:
             raise ValueError('Embedded workstation path')
         if suspect and VENDOR.get(name) != value:
             raise ValueError('Unreviewed credential pattern')

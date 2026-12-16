@@ -76,6 +76,12 @@ def bootstrap(base, wheels):
     source = base / "Lib/ensurepip/_bundled"
     for raw in bundled_inputs(source, BUNDLED):
         with ZipFile(io.BytesIO(raw)) as archive:
+            if 'pip/_vendor/vendor.txt' in archive.namelist():
+                from alas_archive import LAUNCHERS, SITE, check_launcher
+                if b'distlib==0.3.6' not in archive.read('pip/_vendor/vendor.txt').splitlines():
+                    raise ValueError('Unexpected pip vendor version')
+                for path in LAUNCHERS:
+                    check_launcher(path, archive.read(path.removeprefix(SITE)))
             for name in archive.namelist():
                 dest = wheels / name
                 if dest.exists() or not dest.resolve().is_relative_to(wheels.resolve()):

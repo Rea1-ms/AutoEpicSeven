@@ -91,12 +91,14 @@ def main(folder, wheels, originals, portable):
     lock = (ROOT / 'uv.lock').read_text(encoding='utf-8')
     guard.check_sources(wheels, originals, portable, lock)
     print('PASS original distributions')
-    required = set(guard.reviewed_paths()['entries']) | guard.LAUNCHERS | {
+    drives = guard.drive_references(guard.reviewed_paths()['origins'])
+    required = set(guard.reviewed_paths()['entries']) | drives.keys() | guard.example_references().keys() | guard.LAUNCHERS.keys() | {
         guard.SITE + 'pip/__main__.py', guard.SITE + 'pip-23.0.1.dist-info/LICENSE.txt',
         guard.SITE + 'setuptools-79.0.1.dist-info/licenses/LICENSE',
     }
     guard.check_runtime(required, guard.reviewed_paths()['entries'])
-    for missing in sorted(guard.LAUNCHERS | {guard.SITE + 'pip-23.0.1.dist-info/LICENSE.txt'}):
+    for missing in sorted(guard.LAUNCHERS.keys() | {guard.SITE + 'pip-23.0.1.dist-info/LICENSE.txt',
+                                                  'AES-alas/desktop/icudtl.dat'}):
         reject('missing-' + missing, lambda: guard.check_runtime(required - {missing},
                                                                 guard.reviewed_paths()['entries']))
     reject('no source', lambda: guard.check_sources(wheels, None, portable, lock))
@@ -168,8 +170,23 @@ def main(folder, wheels, originals, portable):
                     for path in sorted(guard.LAUNCHERS):
                         assert not guard.excluded(path.removeprefix('AES-alas/'))
                         content = z.read(path.removeprefix(guard.SITE))
-                        reject('before-' + path, lambda: guard.check_launcher(path, content))
-                        check(path.split('/')[-1], path, content)
+                        guard.check_launcher(path, content)
+                        print('ORIGINAL', path, hashlib.sha256(content).hexdigest())
+                        label = path.split('/')[-1]
+                        check(label, path, content, True)
+                        reject('changed-' + label, lambda: guard.check_launcher(path, content + b'x'))
+                        check('changed-' + label, path, content + b'x')
+                        check('moved-' + label, path + '.exe', content)
+    check('vendor-drive', 'AES-alas/toolkit/sample.dll', b'X:/example', True)
+    check('code-home', 'AES-alas/module/demo.py', b'X:/Users/tester/key.py')
+    check('generated-drive', 'AES-alas/config/template.json', b'Q:/file')
+    check('example-changed', 'AES-alas/module/logger/logger.py', b'changed')
+    check('vendor-home', 'AES-alas/toolkit/sample.dll', b'C:/Users/sample/file')
+    check('secret-name', 'AES-alas/' + 'gh' + 'p_' + 'z' * 36, b'')
+    check('secret-wide', 'AES-alas/input.txt', ('gh' + 'p_' + 'z' * 36).encode('utf-16le'))
+    if os.name == 'nt':
+        with patch.object(os, 'getlogin', return_value='samplelogin77'):
+            check('login', 'AES-alas/toolkit/sample.dll', b'SAMPLELOGIN77')
     print('PASS final')
 
 
