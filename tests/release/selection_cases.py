@@ -96,8 +96,9 @@ def main(folder, wheels, originals, portable):
         guard.SITE + 'pip/__main__.py', guard.SITE + 'pip-23.0.1.dist-info/LICENSE.txt',
         guard.SITE + 'setuptools-79.0.1.dist-info/licenses/LICENSE',
     }
+    required.update(guard.NOTICES)
     guard.check_runtime(required, guard.reviewed_paths()['entries'])
-    for missing in sorted(guard.LAUNCHERS.keys() | {guard.SITE + 'pip-23.0.1.dist-info/LICENSE.txt',
+    for missing in sorted(guard.NOTICES.keys() | guard.LAUNCHERS.keys() | {guard.SITE + 'pip-23.0.1.dist-info/LICENSE.txt',
                                                   'AES-alas/desktop/icudtl.dat'}):
         reject('missing-' + missing, lambda: guard.check_runtime(required - {missing},
                                                                 guard.reviewed_paths()['entries']))
@@ -118,6 +119,21 @@ def main(folder, wheels, originals, portable):
             print('PASS', label)
         else:
             reject(label, lambda: guard.validate(path))
+
+    bundle = folder / 'AES-alas'
+    (bundle / 'toolkit').mkdir(parents=True)
+    guard.write_notices(ROOT, bundle)
+    for name, (source, expected) in guard.NOTICES.items():
+        payload = (folder / name).read_bytes()
+        assert payload == (ROOT / source).read_bytes().replace(b'\r\n', b'\n')
+        assert hashlib.sha256(payload).hexdigest() == expected
+        label = Path(name).name
+        check('notice-' + label, name, payload, True)
+        check('truncated-' + label, name, payload[:-1])
+        check('moved-' + label, 'AES-alas/' + label, payload)
+    with patch.object(Path, 'read_bytes', return_value=b'incomplete'):
+        (folder / 'altered/toolkit').mkdir(parents=True)
+        reject('changed-source', lambda: guard.write_notices(ROOT, folder / 'altered'))
 
     name = guard.SITE + 'click/utils.py'
     row = guard.reviewed_paths()['entries'][name]

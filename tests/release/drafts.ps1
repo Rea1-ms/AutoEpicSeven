@@ -11,7 +11,7 @@ $zip="$label-Windows-x64.zip"
 $note="$root/deploy/release-notes/$label.md"
 Copy-Item -LiteralPath deploy/build_alas.ps1,deploy/upload_alas.ps1,deploy/alas_paths.json,deploy/alas_inventory.py -Destination "$root/deploy"
 Copy-Item -LiteralPath deploy/alas_archive.py -Destination "$root/deploy/real_guard.py"
-Copy-Item -LiteralPath deploy/alas_drive.json,deploy/alas_inputs.json -Destination "$root/deploy"
+Copy-Item -LiteralPath deploy/alas_drive.json,deploy/alas_inputs.json,deploy/alas_examples.json -Destination "$root/deploy"
 # The draft API mock has no runtime. Stub only the final presence check in the
 # isolated mock, after running the real byte, metadata and seed checks.
 $mockGuard = @'
@@ -47,6 +47,7 @@ function Set-Fixture([string]$sample) {
 Set-Fixture 'sample'
 $approved="$label|release/alas|$sha|$zip|$size|$hash|$bodyHash"
 function gh {
+    $global:mockRequests++
     $global:LASTEXITCODE=0
     if ($args -contains 'POST') {
         if ($args -notcontains "https://uploads.github.com/repos/Rea1-ms/AutoEpicSeven/releases/42/assets?name=$zip" -or $args -notcontains '--input') {throw 'unsafe upload'}
@@ -90,7 +91,7 @@ function gh {
 if ((Get-Command gh).CommandType -ne 'Function') {throw 'mock missing'}
 foreach($mode in 'create','published','existing','missing','blank','manual','foreign','raced','conflict','otherAsset','tagMismatch','sourceMismatch','targetMismatch','wrongTag','annotated','annotatedWrong','publishedMissing','postMismatch','changedAfterCreation','appeared','noApproval','otherBuild','otherNotes','otherBranch','changedBytes','unapprovedSwitch','tamperedManifest','unsafeArchive') {
     $global:mockCalls=[Collections.Generic.List[string]]::new()
-    $global:lists=$global:reads=0
+    $global:lists=$global:reads=$global:mockRequests=0
     $env:AES_ALAS_APPROVED_RELEASE=switch ($mode) {
         'noApproval' { $null }
         'otherBuild' { $approved.Replace($hash,('0'*64)) }
@@ -120,15 +121,29 @@ foreach($mode in 'create','published','existing','missing','blank','manual','for
         if($mode -in 'create','missing'){$null=& "$root/deploy/upload_alas.ps1" -Tag $arg -Commit $sha -UploadApproved:($mode -ne "unapprovedSwitch")}
         $actual=$global:mockCalls -join ','
     } catch {
-        if ($_.Exception.Message -notmatch '冲突|不符|只接受原版标签|禁止补传|核准|未通过复核') {throw}
-        if ($mode -eq 'unsafeArchive' -and $_.Exception.Message -notmatch '压缩包安全校验') {throw}
+        $reason = switch ($mode) {
+            {$_ -in 'blank','manual','foreign','raced','targetMismatch','changedAfterCreation'} {'发行目标、标题、正文或链接冲突，保留原样。'}
+            {$_ -in 'conflict','otherAsset','postMismatch'} {'附件内容冲突，保留原样。'}
+            {$_ -in 'tagMismatch','annotatedWrong'} {'标签目标不符。'}
+            'wrongTag' {'只接受原版标签及完整提交。'}
+            'sourceMismatch' {'原版更新分支不符。'}
+            'publishedMissing' {'已公开，禁止补传。'}
+            'appeared' {'创建前草稿状态冲突。'}
+            {$_ -in 'noApproval','otherBuild','otherNotes','otherBranch','changedBytes'} {'缺少独立核准或原件不符。'}
+            'unapprovedSwitch' {'缺少独立核准。'}
+            'tamperedManifest' {'构建清单与文件不符。'}
+            'unsafeArchive' {'压缩包安全校验不符。'}
+            default {throw}
+        }
+        if ($_.Exception.Message -cne $reason) {throw}
+        Write-Output "$mode REJECT $reason"
         if($mode -eq 'postMismatch' -and ($global:mockCalls -join ',') -eq 'upload'){$actual='post-check'}
         elseif($mode -eq 'changedAfterCreation' -and ($global:mockCalls -join ',') -eq 'create'){$actual='post-create'}
         elseif($global:mockCalls.Count){throw 'unexpected write'}
         else{$actual='blocked'}
     }
     if($actual -cne [string]$expect){throw "$mode expected $expect got $actual"}
-    if($mode -in 'unsafeArchive','noApproval','otherBuild','otherNotes','otherBranch','changedBytes','unapprovedSwitch','tamperedManifest' -and $global:lists){throw 'local validation was bypassed'}
-    Write-Output "$mode PASS [$actual] reads=$global:reads mock=$($global:mockCalls -join ',')"
+    if($mode -in 'wrongTag','unsafeArchive','noApproval','otherBuild','otherNotes','otherBranch','changedBytes','unapprovedSwitch','tamperedManifest' -and $global:mockRequests){throw 'local validation was bypassed'}
+    Write-Output "$mode PASS [$actual] reads=$global:reads requests=$global:mockRequests mock=$($global:mockCalls -join ',')"
 }
 exit 0

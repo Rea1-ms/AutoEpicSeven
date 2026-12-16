@@ -310,7 +310,8 @@ def package(output, shell=DEFAULT_DESKTOP, branch=None):
     # first and publish it only after its backend and bundled adb pass.
     candidate = work / archive.name
     if branch == "release/alas":
-        from alas_archive import check_inputs
+        from alas_archive import check_inputs, write_notices
+        write_notices(ROOT, bundle)
         check_inputs(bundle)
     with ZipFile(candidate, "x", compression=ZIP_DEFLATED, compresslevel=3) as zip_file:
         for path in sorted(bundle.rglob("*")):

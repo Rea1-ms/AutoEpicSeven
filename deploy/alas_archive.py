@@ -260,10 +260,35 @@ def check_sources(wheels, originals, portable, lock):
             raise ValueError('Wrong source distribution')
 
 
+NOTICE_ROOT = 'AES-alas/toolkit/notices/'
+NOTICES = {
+    NOTICE_ROOT + 'webapp-LICENSE.txt':
+        ('webapp/LICENSE', 'ac76bfd52440815cb3e8ec5ea00f1f9b82c9b404219814f2f05c3fe44a9446c5'),
+    NOTICE_ROOT + 'distlib-launcher.txt':
+        ('deploy/alas_notices/distlib-launcher.txt', 'c93bfb92300329876463990117fc1649b3295bd0bc00b081e82716ba9b0dd7e6'),
+    NOTICE_ROOT + 'distlib-LICENSE.txt':
+        ('deploy/alas_notices/distlib-LICENSE.txt', '808e10c8a6ab8deb149ff9b3fb19f447a808094606d712a9ca57fead3552599d'),
+    NOTICE_ROOT + 'README.txt':
+        ('deploy/alas_notices/README.txt', 'a0b7d799bcb57f9b6e7776c8b7af52b37f5bf1c6c62985180b9e897b1144a3e0'),
+}
+
+
+def write_notices(root, bundle):
+    # These belong to the installed runtime, outside the sparse script update.
+    folder = bundle / 'toolkit/notices'
+    folder.mkdir()
+    for name, (source, expected) in NOTICES.items():
+        data = (root / source).read_bytes().replace(b'\r\n', b'\n')
+        if hashlib.sha256(data).hexdigest() != expected:
+            raise ValueError('Changed distribution notice source')
+        with (folder / Path(name).name).open('xb') as stream:
+            stream.write(data)
+
+
 def check_inputs(bundle):
     """Before writing a ZIP, bind selected bytes to the pinned original references."""
     check = ContentCheck((bundle.parent, bundle.parent.parent))
-    for name in sorted(check.reviewed.keys() | check.drives.keys() | check.examples.keys() | LAUNCHERS.keys()):
+    for name in sorted(check.reviewed.keys() | check.drives.keys() | check.examples.keys() | LAUNCHERS.keys() | NOTICES.keys()):
         path = bundle / name.removeprefix('AES-alas/')
         info = path.lstat()
         if (not stat.S_ISREG(info.st_mode) or
@@ -281,7 +306,7 @@ def check_launcher(name, data):
 
 
 def check_runtime(exact, reviewed):
-    required = set(reviewed) | example_references().keys() | LAUNCHERS.keys() | drive_references(reviewed_paths()['origins']).keys() | {
+    required = set(reviewed) | NOTICES.keys() | example_references().keys() | LAUNCHERS.keys() | drive_references(reviewed_paths()['origins']).keys() | {
         SITE + 'pip/__main__.py', SITE + 'pip-23.0.1.dist-info/LICENSE.txt',
         SITE + 'setuptools-79.0.1.dist-info/licenses/LICENSE',
     }
@@ -414,6 +439,11 @@ class ContentCheck:
             suspect |= has_secret(data)
             tail = data[-8192:]
         value = digest.hexdigest()
+        if name.casefold().startswith(NOTICE_ROOT.casefold()):
+            if name not in NOTICES or value != NOTICES[name][1]:
+                raise ValueError('Unexpected or changed distribution notice')
+        elif value in {expected for _, expected in NOTICES.values()}:
+            raise ValueError('Misplaced distribution notice')
         if public_client and value != '473824a092b52b89a4ebf471258981446975809dc2ff6001d5c58c180a743ee1':
             raise ValueError('Changed public update client')
         if template:

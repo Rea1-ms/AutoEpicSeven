@@ -7,7 +7,7 @@
 截图标注与业务样本放在同一目录。新增截图、处理待修订项及本地校验见《截图标注维护》（docs/testing/screenshot-annotations.md）。
 
 - 本机与 Forgejo（自建平台）使用同一离线测试入口、样本和判断标准。游戏离线回归和桌面打包分别运行，打包前仍执行桌面端测试。
-- 原版发行检查另用 tests/release/archive_cases.py（归档与更新种子）、selection_cases.py（原件、暂存与内置轮包）和 drafts.ps1（草稿接口模拟）。三组不计入游戏全集，输入和复核边界见 testing_records/2026-12-15.md（归档返修记录）。
+- 原版发行检查另用 tests/release/archive_cases.py（归档与更新种子）、selection_cases.py（原件、暂存、内置轮包与声明原文）和 drafts.ps1（草稿接口模拟，核拒绝首因和调用次数）。三组不计入游戏全集，输入和复核边界见 testing_records/2026-12-15.md（归档返修记录）。
 - tests/release/offline_inputs.py（离线来源、分发和异机路径）单独传入不存在的新目录。与前三组一起核验原版发行脚本，另记正式只读检查的内外层退出。出处与未验范围见 testing_records/2026-12-16.md（离线输入记录）。
 - tests/release/path_cases.py（双端路径、安装目录和实际轮包）传新目录、平铺原件目录。原归档组、路径组和草稿组均用 ALAS_TEST_GIT_MEMBER（只读版本工具样本）指定原分发中的命令程序，只读字节。tests/release/environment.ps1（子进程环境检查）传解释器绝对路径。见 testing_records/2026-12-16.md（交接补验）。
 - 自动测试只读取仓库中的脱敏样本，使用模拟设备记录动作；不连接模拟器，不读取真实账号配置。实机调试单独手动执行。
