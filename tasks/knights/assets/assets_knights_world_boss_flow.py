@@ -19,7 +19,13 @@ AUTO_CONFIG = ButtonWrapper(
         color=(149, 158, 172),
         button=(124, 644, 205, 664),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/knights/world_boss/flow/AUTO_CONFIG.png',
+        area=(98, 637, 228, 676),
+        search=(78, 617, 248, 696),
+        color=(64, 83, 109),
+        button=(98, 637, 228, 676),
+    ),
 )
 BATTLE_RESULT_CONFIRM = ButtonWrapper(
     name='BATTLE_RESULT_CONFIRM',
@@ -37,7 +43,13 @@ BATTLE_RESULT_CONFIRM = ButtonWrapper(
         color=(122, 140, 125),
         button=(1133, 649, 1174, 669),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/knights/world_boss/flow/BATTLE_RESULT_CONFIRM.png',
+        area=(1111, 643, 1199, 679),
+        search=(1091, 623, 1219, 699),
+        color=(64, 92, 66),
+        button=(1111, 643, 1199, 679),
+    ),
 )
 BATTLE_START = ButtonWrapper(
     name='BATTLE_START',
@@ -65,7 +77,13 @@ CHOOSE_TEAM = ButtonWrapper(
         color=(125, 143, 127),
         button=(1207, 656, 1228, 676),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/knights/world_boss/flow/CHOOSE_TEAM.png',
+        area=(1123, 649, 1253, 687),
+        search=(1103, 629, 1273, 707),
+        color=(68, 98, 69),
+        button=(1123, 649, 1253, 687),
+    ),
 )
 EMPTY_TEAM = ButtonWrapper(
     name='EMPTY_TEAM',
@@ -93,7 +111,13 @@ FORM_A_TEAM = ButtonWrapper(
         color=(136, 151, 138),
         button=(1025, 646, 1066, 667),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/knights/world_boss/flow/FORM_A_TEAM.png',
+        area=(1004, 640, 1172, 678),
+        search=(984, 620, 1192, 698),
+        color=(66, 95, 68),
+        button=(1004, 640, 1172, 678),
+    ),
 )
 OPEN_ALL_BOX = ButtonWrapper(
     name='OPEN_ALL_BOX',
@@ -111,7 +135,13 @@ OPEN_ALL_BOX = ButtonWrapper(
         color=(152, 144, 137),
         button=(598, 617, 680, 637),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/knights/world_boss/flow/OPEN_ALL_BOX.png',
+        area=(593, 609, 689, 649),
+        search=(573, 589, 709, 669),
+        color=(95, 81, 66),
+        button=(593, 609, 689, 649),
+    ),
 )
 OPEN_ALL_BOX_CONFIRM = ButtonWrapper(
     name='OPEN_ALL_BOX_CONFIRM',
@@ -129,7 +159,13 @@ OPEN_ALL_BOX_CONFIRM = ButtonWrapper(
         color=(145, 136, 129),
         button=(618, 617, 660, 637),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/knights/world_boss/flow/OPEN_ALL_BOX_CONFIRM.png',
+        area=(593, 610, 689, 650),
+        search=(573, 590, 709, 670),
+        color=(94, 80, 64),
+        button=(593, 610, 689, 650),
+    ),
 )
 RANK = ButtonWrapper(
     name='RANK',
@@ -159,5 +195,25 @@ WORLD_BOSS_TOUCH_TO_CLOSE = ButtonWrapper(
         search=(626, 534, 653, 571),
         color=(40, 32, 21),
         button=(628, 534, 650, 549),
+    ),
+)
+SUPPORTERS_MANAGEMENT_CHECK = ButtonWrapper(
+    name='SUPPORTERS_MANAGEMENT_CHECK',
+    global_en=Button(
+        file='./assets/global_en/knights/world_boss/flow/SUPPORTERS_MANAGEMENT_CHECK.png',
+        area=(60, 15, 352, 57),
+        search=(40, 0, 372, 77),
+        color=(73, 75, 79),
+        button=(60, 15, 352, 57),
+    ),
+)
+SUPPORTERS_AUTO_ASSIGN = ButtonWrapper(
+    name='SUPPORTERS_AUTO_ASSIGN',
+    global_en=Button(
+        file='./assets/global_en/knights/world_boss/flow/SUPPORTERS_AUTO_ASSIGN.png',
+        area=(93, 638, 223, 679),
+        search=(73, 618, 243, 699),
+        color=(91, 77, 64),
+        button=(93, 638, 223, 679),
     ),
 )

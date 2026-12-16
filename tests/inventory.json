@@ -31952,6 +31952,95 @@
           "reason": "Маркер английской страницы World Boss отличается от Guild Home"
         }
       ]
+    },
+    {
+      "source": "tests/global_en/test_knights_world_shop.py",
+      "business": "Английские World Boss, Member Shop и Weekly Mission Go",
+      "status": "已纳入",
+      "reason": "Реальные английские скриншоты: шаблоны World Boss и Supporters Management, иконки товаров Member Shop, диалоги покупки и кнопки Go.",
+      "cases": [
+        {
+          "id": "tests.global_en.test_knights_world_shop.EnglishMemberShopTests.test_icon_templates_decode_all_supported_english_cards",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "14 предметов английского Member Shop декодируются по иконкам (наличие, лимит, цена, валюта)"
+        },
+        {
+          "id": "tests.global_en.test_knights_world_shop.EnglishMemberShopTests.test_icons_survive_scrolling_where_english_titles_are_marquee",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "После сдвига магазина иконки по-прежнему матчатся, когда английские названия бегут строкой"
+        },
+        {
+          "id": "tests.global_en.test_knights_world_shop.EnglishMemberShopTests.test_parse_stock_tolerates_ocr_bracket_artifacts_only",
+          "category": "OCR识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "Сток принимает скобочные артефакты OCR, но отвергает буквы и неверные лимиты"
+        },
+        {
+          "id": "tests.global_en.test_knights_world_shop.EnglishMemberShopTests.test_purchase_dialogs_use_english_templates",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "Английские шаблоны одиночного и количественного диалога покупки, Min/Max/Cancel"
+        },
+        {
+          "id": "tests.global_en.test_knights_world_shop.EnglishMemberShopTests.test_shop_page_template",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "Английский заголовок Member Shop"
+        },
+        {
+          "id": "tests.global_en.test_knights_world_shop.EnglishWorldBossTests.test_english_weekly_go_buttons_map_to_three_rows",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "Три кнопки Go еженедельных заданий и их привязка к строкам"
+        },
+        {
+          "id": "tests.global_en.test_knights_world_shop.EnglishWorldBossTests.test_supporters_management_templates_match_english_screen",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "Экран Supporters Management и кнопка Auto Assign"
+        },
+        {
+          "id": "tests.global_en.test_knights_world_shop.EnglishWorldBossTests.test_supporters_tabs_cover_five_elements",
+          "category": "配置",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "Пять вкладок стихий для назначения саппортов"
+        },
+        {
+          "id": "tests.global_en.test_knights_world_shop.EnglishWorldBossTests.test_world_boss_flow_markers_match_english_screens",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "Английские шаблоны World Boss: выбор команды, Auto Assign, результаты, награды"
+        }
+      ]
     }
   ]
 }

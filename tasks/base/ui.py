@@ -744,7 +744,7 @@ class UI(ResourceBarMixin, MainPage):
         # not close it before ui_goto can follow a sibling-tab edge. Check color
         # as well as the title, so a dimmed panel behind a real modal does not
         # suppress that modal's normal recovery handlers.
-        if server_.lang == 'global_cn' and ACTIVITY_PANEL_CHECK.match_template_color(
+        if server_.lang in ('global_cn', 'global_en') and ACTIVITY_PANEL_CHECK.match_template_color(
             self.device.image, threshold=25
         ):
             return False

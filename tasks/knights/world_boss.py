@@ -2,8 +2,10 @@ import re
 
 from module.base.button import ClickButton
 from module.base.timer import Timer
+from module.config import server
 from module.logger import logger
 from module.ocr.ocr import Ocr
+from tasks.base.assets.assets_base_popup import TOUCH_TO_CLOSE
 from tasks.base.assets.assets_base_page import BACK
 from tasks.base.page import page_knights
 from tasks.base.resource_scheduling import ResourceCoordinator
@@ -28,6 +30,8 @@ from tasks.knights.assets.assets_knights_world_boss_flow import (
     OPEN_ALL_BOX_CONFIRM,
     RANK,
     SKIP,
+    SUPPORTERS_AUTO_ASSIGN,
+    SUPPORTERS_MANAGEMENT_CHECK,
     WORLD_BOSS_TOUCH_TO_CLOSE,
 )
 from tasks.knights.assets.assets_knights_world_boss_weekly_rewards import (
@@ -70,6 +74,7 @@ class KnightsWorldBossMixin(WorldBossResourcesMixin):
     WORLD_BOSS_STAGE_ENTRY = "entry"
     WORLD_BOSS_STAGE_SELECT = "select_team"
     WORLD_BOSS_STAGE_SETUP = "setup_team"
+    WORLD_BOSS_SUPPORTER_TAB_X = (70, 148, 223, 291, 365)
 
     def _get_world_boss_ocr_lang(self) -> str:
         lang = getattr(self.config, "Emulator_GameLanguage", None)
@@ -163,6 +168,41 @@ class KnightsWorldBossMixin(WorldBossResourcesMixin):
             return True
         return False
 
+    def _configure_world_boss_supporters(self) -> bool:
+        """Auto-assign supporters for all five Enhanced Elements.
+
+        The English client opens Supporters Management directly when no
+        supporters were configured. Every element has an independent five-slot
+        set, so Auto Assign has to be pressed on each tab before leaving.
+        """
+        logger.info("World boss: auto-assign supporters for each element")
+        for index, x in enumerate(self.WORLD_BOSS_SUPPORTER_TAB_X):
+            tab = ClickButton(
+                (x - 24, 168, x + 24, 222),
+                name=f"WorldBossSupporterTab{index}",
+            )
+            self.device.click(tab)
+            settle = Timer(1.2, count=12).start()
+            while not settle.reached():
+                self.device.screenshot()
+            self.device.screenshot()
+            if not self.appear(SUPPORTERS_MANAGEMENT_CHECK):
+                logger.warning("World boss: supporter tab did not open management")
+                return False
+            if not self.appear(SUPPORTERS_AUTO_ASSIGN):
+                logger.warning("World boss: Auto Assign button not found")
+                return False
+            self.device.click_record_remove(SUPPORTERS_AUTO_ASSIGN)
+            self.device.click(SUPPORTERS_AUTO_ASSIGN)
+            settle = Timer(1.6, count=16).start()
+            while not settle.reached():
+                self.device.screenshot()
+        self.device.click(BACK)
+        settle = Timer(1.4, count=14).start()
+        while not settle.reached():
+            self.device.screenshot()
+        return True
+
     def _enter_world_boss(self, skip_first_screenshot=True) -> str:
         logger.info("Knights: enter world boss")
         timeout = Timer(self.WORLD_BOSS_ENTRY_TIMEOUT_SECONDS, count=60).start()
@@ -181,6 +221,20 @@ class KnightsWorldBossMixin(WorldBossResourcesMixin):
 
             if self._is_world_boss_home(interval=1) or self.appear(RANK, interval=1) or self.appear(FORM_A_TEAM, interval=1):
                 return "entered"
+
+            if server.lang == "global_en":
+                # The global client explains that World Boss needs supporters
+                # and offers only the shared Tap to close label. Dismissing it
+                # opens Supporters Management; assign every element and come
+                # back to the normal World Boss home before starting a round.
+                if self.appear_then_click(TOUCH_TO_CLOSE, interval=0.8):
+                    timeout.reset()
+                    continue
+                if self.appear(SUPPORTERS_MANAGEMENT_CHECK, interval=0.8):
+                    if not self._configure_world_boss_supporters():
+                        return "failed"
+                    timeout.reset()
+                    continue
 
             if self._handle_world_boss_touch_to_close(interval=0.6):
                 timeout.reset()

@@ -13,7 +13,13 @@ ACCESSORY_RESET_STONE = ButtonWrapper(
         color=(88, 103, 126),
         button=(323, 601, 482, 630),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/knights/shop/items/ACCESSORY_RESET_STONE.png',
+        area=(315, 410, 477, 433),
+        search=(295, 390, 497, 453),
+        color=(89, 104, 127),
+        button=(317, 597, 487, 635),
+    ),
 )
 CATALYST_CHEST = ButtonWrapper(
     name='CATALYST_CHEST',
@@ -25,7 +31,13 @@ CATALYST_CHEST = ButtonWrapper(
         color=(57, 73, 98),
         button=(599, 344, 758, 373),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/knights/shop/items/CATALYST_CHEST.png',
+        area=(591, 153, 753, 176),
+        search=(571, 133, 773, 196),
+        color=(65, 80, 104),
+        button=(593, 340, 763, 378),
+    ),
 )
 CONVERSION_GEM_CHEST = ButtonWrapper(
     name='CONVERSION_GEM_CHEST',
@@ -37,7 +49,13 @@ CONVERSION_GEM_CHEST = ButtonWrapper(
         color=(86, 99, 120),
         button=(763, 344, 922, 373),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/knights/shop/items/CONVERSION_GEM_CHEST.png',
+        area=(756, 153, 918, 176),
+        search=(736, 133, 938, 196),
+        color=(77, 92, 115),
+        button=(758, 340, 928, 378),
+    ),
 )
 EPIC_CATALYST_CHEST = ButtonWrapper(
     name='EPIC_CATALYST_CHEST',
@@ -49,7 +67,13 @@ EPIC_CATALYST_CHEST = ButtonWrapper(
         color=(92, 107, 129),
         button=(379, 601, 538, 630),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/knights/shop/items/EPIC_CATALYST_CHEST.png',
+        area=(400, 410, 562, 433),
+        search=(380, 390, 582, 453),
+        color=(84, 100, 124),
+        button=(402, 597, 572, 635),
+    ),
 )
 EPIC_SPIRIT_BLOOM = ButtonWrapper(
     name='EPIC_SPIRIT_BLOOM',
@@ -61,7 +85,13 @@ EPIC_SPIRIT_BLOOM = ButtonWrapper(
         color=(84, 100, 122),
         button=(385, 601, 544, 630),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/knights/shop/items/EPIC_SPIRIT_BLOOM.png',
+        area=(970, 410, 1132, 433),
+        search=(950, 390, 1152, 453),
+        color=(82, 98, 122),
+        button=(972, 597, 1142, 635),
+    ),
 )
 EQUIPMENT_RESET_STONE = ButtonWrapper(
     name='EQUIPMENT_RESET_STONE',
@@ -73,7 +103,13 @@ EQUIPMENT_RESET_STONE = ButtonWrapper(
         color=(82, 94, 115),
         button=(323, 344, 482, 373),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/knights/shop/items/EQUIPMENT_RESET_STONE.png',
+        area=(315, 153, 477, 176),
+        search=(295, 133, 497, 196),
+        color=(83, 95, 116),
+        button=(317, 340, 487, 378),
+    ),
 )
 FIRE_CONNECTION = ButtonWrapper(
     name='FIRE_CONNECTION',
@@ -85,7 +121,13 @@ FIRE_CONNECTION = ButtonWrapper(
         color=(68, 83, 106),
         button=(1045, 344, 1204, 373),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/knights/shop/items/FIRE_CONNECTION.png',
+        area=(598, 153, 760, 176),
+        search=(578, 133, 780, 196),
+        color=(79, 93, 115),
+        button=(600, 340, 770, 378),
+    ),
 )
 GOLD_TRANSMIT_STONE = ButtonWrapper(
     name='GOLD_TRANSMIT_STONE',
@@ -97,7 +139,13 @@ GOLD_TRANSMIT_STONE = ButtonWrapper(
         color=(60, 76, 100),
         button=(605, 344, 764, 373),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/knights/shop/items/GOLD_TRANSMIT_STONE.png',
+        area=(706, 153, 868, 176),
+        search=(686, 133, 888, 196),
+        color=(79, 93, 116),
+        button=(708, 340, 878, 378),
+    ),
 )
 ICE_CONNECTION = ButtonWrapper(
     name='ICE_CONNECTION',
@@ -109,7 +157,13 @@ ICE_CONNECTION = ButtonWrapper(
         color=(77, 93, 118),
         button=(1045, 601, 1204, 630),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/knights/shop/items/ICE_CONNECTION.png',
+        area=(598, 410, 760, 433),
+        search=(578, 390, 780, 453),
+        color=(88, 104, 127),
+        button=(600, 597, 770, 635),
+    ),
 )
 LEVEL_85_MANASTONE_CHEST = ButtonWrapper(
     name='LEVEL_85_MANASTONE_CHEST',
@@ -169,7 +223,13 @@ MOLAGORA = ButtonWrapper(
         color=(70, 87, 113),
         button=(605, 601, 764, 630),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/knights/shop/items/MOLAGORA.png',
+        area=(706, 410, 868, 433),
+        search=(686, 390, 888, 453),
+        color=(71, 88, 115),
+        button=(708, 597, 878, 635),
+    ),
 )
 MYSTIC_MEDALS = ButtonWrapper(
     name='MYSTIC_MEDALS',
@@ -181,7 +241,13 @@ MYSTIC_MEDALS = ButtonWrapper(
         color=(71, 85, 109),
         button=(825, 344, 984, 373),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/knights/shop/items/MYSTIC_MEDALS.png',
+        area=(926, 153, 1088, 176),
+        search=(906, 133, 1108, 196),
+        color=(75, 89, 112),
+        button=(928, 340, 1098, 378),
+    ),
 )
 NATURE_CONNECTION = ButtonWrapper(
     name='NATURE_CONNECTION',
@@ -193,7 +259,13 @@ NATURE_CONNECTION = ButtonWrapper(
         color=(84, 99, 122),
         button=(825, 601, 984, 630),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/knights/shop/items/NATURE_CONNECTION.png',
+        area=(926, 410, 1088, 433),
+        search=(906, 390, 1108, 453),
+        color=(94, 108, 130),
+        button=(928, 597, 1098, 635),
+    ),
 )
 RARE_CATALYST_CHEST = ButtonWrapper(
     name='RARE_CATALYST_CHEST',
@@ -205,7 +277,13 @@ RARE_CATALYST_CHEST = ButtonWrapper(
         color=(86, 98, 118),
         button=(379, 344, 538, 373),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/knights/shop/items/RARE_CATALYST_CHEST.png',
+        area=(371, 153, 533, 176),
+        search=(351, 133, 553, 196),
+        color=(83, 95, 116),
+        button=(373, 340, 543, 378),
+    ),
 )
 REFORGE_MATERIAL_CHEST = ButtonWrapper(
     name='REFORGE_MATERIAL_CHEST',
@@ -217,7 +295,13 @@ REFORGE_MATERIAL_CHEST = ButtonWrapper(
         color=(96, 109, 131),
         button=(819, 601, 978, 630),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/knights/shop/items/REFORGE_MATERIAL_CHEST.png',
+        area=(840, 410, 1002, 433),
+        search=(820, 390, 1022, 453),
+        color=(90, 104, 127),
+        button=(842, 597, 1012, 635),
+    ),
 )
 REFORGING_STONE_CHEST = ButtonWrapper(
     name='REFORGING_STONE_CHEST',

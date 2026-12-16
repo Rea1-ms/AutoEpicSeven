@@ -467,3 +467,38 @@ Mission), Weekly Reward Chest, Guild War Defense Team, World Boss.
   английские тесты, Knights, event_daily, Automaton Tower, runtime и
   i18n. До этого отдельно: runner 26/26, core 284/284, knights 176/176,
   event_daily 36/36, automaton_tower 90/90, runtime 117/117, ru-i18n 4/4.
+
+## Английские гильдейские задачи (дополнение 2026-12-16)
+
+- **World Boss (global_en):** добавлены английские шаблоны выбора команды,
+  `Team Formation`, `Auto Config`, результатов, наград и подтверждений;
+  поддерживается popup неназначенных саппортов и автоматическое назначение
+  во всех пяти вкладках Enhanced Elements. Полный английский бой и возврат
+  на home проверены живым запуском. После исчерпания попыток задача
+  останавливается с `exhausted`, не пытаясь тратить сверх лимита.
+- **Member Shop (global_en):** включены английские шаблоны заголовка,
+  диалогов, `BUY_MIN/MAX/CONFIRM_MULTI` и иконок 14 поддерживаемых товаров.
+  Так как английские названия — анимированная бегущая строка, карточки
+  ищутся по статичной иконке, а не по тексту; для English используется
+  стабильная полоса иконок и отдельная область OCR количества. Учтены
+  скобки OCR стока, порог иконки валюты в нижнем ряду и количество,
+  ограниченное балансом. Живой запуск купил Epic Spirit Bloom, MolaGora и
+  Catalyst Chest, сохранив период/покупки в `KnightsShopRuntime_Purchases`.
+  Лимиты: weekly Mystic 1 / Rare 4 / Epic 1 / Catalyst 2; monthly
+  EquipmentReset 1 / AccessoryReset 1 / ConversionGem 1 / GoldTransmit 1 /
+  SpiritBloom 1 / Molagora 5 / Fire, Nature, Ice 1 / ReforgeMaterial 1.
+  Mana Stone 85/88 и ReforgingStone не поддержаны (0) — их английские
+  подписи обрезаны и неразличимы.
+- **Weekly Mission Go (global_en):** добавлена кнопка `WEEKLY_TASK_GO` и
+  English-only обход трёх строк: Check-In → Guild home, Aid → Aid,
+  Collect Weapons → Hunt; после первых двух helper возвращается в Weekly
+  Mission, после Hunt — двумя BACK в лобби. Прогресс целей зависит от
+  обычных действий (вход в гильдию, Support, Combat/Hunt).
+- **Ограничения по игровому состоянию:** Guild War сейчас не пускает в бой
+  (`Failed to join the war`: не хватает защитников/пустой Stronghold) —
+  боевой автоматизации нет; Ancient Inheritance открывает `Not available
+  at this time` — событие неактивно, шаблонов и живой проверки нет.
+- **Тесты:** `tests/global_en/test_knights_world_shop.py` (+9), обновлён
+  `tests/knights/test_shop.py`; `knights` 185/185, `runner` 26/26,
+  `core` 284/284, `test_i18n_ru` 4/4; полный `--suite all` —
+  **2515/2515 OK** (839.9 с).

@@ -611,9 +611,10 @@ page_knights_weekly_task = Page(WEEKLY_TASK_CHECK)
 page_knights_weekly_task.link(AD_BUFF_X_CLOSE, destination=page_knights)
 page_knights_support.link(WEEKLY_TASK_ENTRY, destination=page_knights_weekly_task)
 
-# Guild shop captures currently cover the overseas Chinese member-shop layout.
-# Keep unsupported clients out of page scans rather than importing empty assets.
-if server_.is_oversea_server() and server_.lang == 'global_cn':
+# Guild shop has English member-shop captures alongside the overseas Chinese
+# layout. Keep unsupported clients out of page scans rather than importing
+# empty assets.
+if server_.lang in ('global_cn', 'global_en'):
     from tasks.knights.assets.assets_knights_shop_entries import SHOP_CHECK, SHOP_ENTRY
     from tasks.knights.assets.assets_knights_activity_entries import SUPPORT_TAB_ENTRY
 

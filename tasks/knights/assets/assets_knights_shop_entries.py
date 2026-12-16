@@ -13,7 +13,13 @@ SHOP_CHECK = ButtonWrapper(
         color=(112, 119, 135),
         button=(316, 77, 429, 107),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/knights/shop/entries/SHOP_CHECK.png',
+        area=(312, 72, 488, 111),
+        search=(292, 52, 508, 131),
+        color=(73, 82, 103),
+        button=(312, 72, 488, 111),
+    ),
 )
 SHOP_ENTRY = ButtonWrapper(
     name='SHOP_ENTRY',

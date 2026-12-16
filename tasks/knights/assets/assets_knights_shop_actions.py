@@ -13,7 +13,13 @@ SHOP_PURCHASE_CANCEL = ButtonWrapper(
         color=(127, 117, 108),
         button=(446, 578, 491, 602),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/knights/shop/actions/SHOP_PURCHASE_CANCEL.png',
+        area=(436, 576, 504, 604),
+        search=(416, 556, 524, 624),
+        color=(105, 93, 82),
+        button=(436, 576, 504, 604),
+    ),
 )
 SHOP_PURCHASE_FINAL_CANCEL = ButtonWrapper(
     name='SHOP_PURCHASE_FINAL_CANCEL',

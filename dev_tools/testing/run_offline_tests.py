@@ -59,6 +59,7 @@ KNIGHTS_MODULES = (
     "tests.knights.test_weekly_task",
     "tests.knights.test_donate",
     "tests.global_en.test_knights_english",
+    "tests.global_en.test_knights_world_shop",
 )
 SANCTUARY_MODULES = (
     "tests.sanctuary.test_buy_penguins",

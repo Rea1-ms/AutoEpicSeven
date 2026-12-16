@@ -1536,9 +1536,9 @@ server.server, lang = sys.argv[1:]
 server.set_lang(lang)
 from tasks.knights.knights import Knights
 from tasks.base import page
-supported = lang == 'global_cn'
+supported = lang in ('global_cn', 'global_en')
 assert hasattr(page, 'page_knights_shop') == supported
-if supported:
+if lang == 'global_cn':
     shop = page.page_knights_shop
     assert shop in page.page_knights_support.links
     assert shop in page.page_knights_weekly_task.links
@@ -1564,7 +1564,7 @@ if supported:
             fid = '20261002-160820-406' if source == page.page_knights_support else '20261002-160823-507'
             image = fixture_image(Path('tests/fixtures/knights/manifest.json'), fid)
             states = [source, source, target]
-            task.device = SimpleNamespace(image=image, index=0, click=Mock())
+            task.device = SimpleNamespace(image=image, index=0, click=Mock(), stuck_record_add=Mock())
             def screenshot():
                 task.device.index += 1
                 assert task.device.index < len(states), 'navigation failed to arrive'
@@ -1572,6 +1572,7 @@ if supported:
             task.device.screenshot = screenshot
             task.ui_page_appear = lambda current: current == states[task.device.index]
             task.ui_page_confirm = Mock(return_value=False)
+            task.ui_additional = Mock(return_value=False)
             task.interval_clear = Mock()
             task.handle_ui_recovery = Mock(return_value=False)
             task.handle_ad_buff_x_close = Mock(side_effect=AssertionError('closed activity panel as ad'))

@@ -3,6 +3,18 @@ from module.base.button import Button, ButtonWrapper
 # This file was auto-generated, do not modify it manually. To generate:
 # ``` python -m dev_tools.assets.button_extract ```
 
+
+WEEKLY_TASK_GO = ButtonWrapper(
+    name='WEEKLY_TASK_GO',
+    global_en=Button(
+        file='./assets/global_en/knights/activity/weekly_task/entry/WEEKLY_TASK_GO.png',
+        area=(1089, 296, 1129, 331),
+        search=(1000, 270, 1210, 620),
+        color=(94, 81, 67),
+        button=(1089, 296, 1129, 331),
+    ),
+)
+
 WEEKLY_TASK_CHECK = ButtonWrapper(
     name='WEEKLY_TASK_CHECK',
     share=[

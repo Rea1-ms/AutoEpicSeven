@@ -1,8 +1,14 @@
 from module.base.button import ClickButton
 from module.base.timer import Timer
+from module.config import server
 from module.logger import logger
+from tasks.base.assets.assets_base_page import BACK
 from tasks.base.page import page_knights_weekly_task
 from tasks.knights.assets.assets_knights_activity_weekly_task import RECEIVE
+from tasks.knights.assets.assets_knights_activity_weekly_task_entry import (
+    WEEKLY_TASK_CHECK,
+    WEEKLY_TASK_GO,
+)
 from tasks.knights.assets.assets_knights_activity_weekly_task_weekly_points import (
     WEEKLY_POINTS_1,
     WEEKLY_POINTS_2,
@@ -22,6 +28,7 @@ class KnightsWeeklyTaskMixin:
     WEEKLY_POINTS_CLICK_INTERVAL_SECONDS = 1
     WEEKLY_POINTS_LUMA_SIMILARITY = 0.8
     WEEKLY_POINTS_COLOR_THRESHOLD = 30
+    WEEKLY_GO_ROW_CENTERS = (313, 443, 574)
     WEEKLY_POINTS_BUTTONS = (
         WEEKLY_POINTS_1,
         WEEKLY_POINTS_2,
@@ -152,4 +159,81 @@ class KnightsWeeklyTaskMixin:
 
             if no_points_confirm.reached():
                 logger.info("Knights weekly task points phase done")
-                return True
+                return self._visit_weekly_mission_goals()
+
+    def _weekly_go_buttons(self) -> list:
+        buttons = WEEKLY_TASK_GO.match_multi_template(
+            self.device.image, similarity=0.85
+        )
+        buttons.sort(key=self._button_top)
+        return buttons
+
+    def _weekly_go_row(self, button) -> int:
+        center = (button.area[1] + button.area[3]) // 2
+        return min(
+            range(len(self.WEEKLY_GO_ROW_CENTERS)),
+            key=lambda index: abs(center - self.WEEKLY_GO_ROW_CENTERS[index]),
+        )
+
+    def _wait_weekly_go_destination(self):
+        settle = Timer(1.5, count=15).start()
+        while not settle.reached():
+            self.device.screenshot()
+        timeout = Timer(6, count=24).start()
+        while 1:
+            self.device.screenshot()
+            if self.appear(WEEKLY_TASK_CHECK):
+                return
+            if self.handle_touch_to_close(interval=0.5):
+                timeout.reset()
+                continue
+            if self.handle_network_error():
+                timeout.reset()
+                continue
+            if timeout.reached():
+                return
+
+    def _visit_weekly_mission_goals(self) -> bool:
+        """Open each incomplete weekly objective using the English Go button.
+
+        Guild Check-In is credited on entering the guild; Aid is already
+        handled by the support flow; Collect Weapons opens Hunt, whose progress
+        comes from the normal Combat task.
+        """
+        if server.lang != "global_en":
+            return True
+        visited = set()
+        for _ in range(len(self.WEEKLY_GO_ROW_CENTERS)):
+            self.device.screenshot()
+            if not self.appear(WEEKLY_TASK_CHECK):
+                if not self._enter_weekly_task(skip_first_screenshot=True):
+                    return False
+                continue
+            buttons = [
+                button for button in self._weekly_go_buttons()
+                if self._weekly_go_row(button) not in visited
+            ]
+            if not buttons:
+                break
+            button = buttons[0]
+            row = self._weekly_go_row(button)
+            visited.add(row)
+            logger.info(f"Knights weekly task: open objective row {row + 1}")
+            self.device.click(button)
+            self._wait_weekly_go_destination()
+            if (
+                row == len(self.WEEKLY_GO_ROW_CENTERS) - 1
+                and not self.appear(WEEKLY_TASK_CHECK)
+            ):
+                # Collect Weapons opens the Hunt stage list, which is outside
+                # the guild page graph. One Back reaches the combat hub and a
+                # second returns to the lobby; the scheduler then returns to
+                # Guild home through the normal route.
+                for _ in range(2):
+                    self.device.click(BACK)
+                    settle = Timer(1.2, count=12).start()
+                    while not settle.reached():
+                        self.device.screenshot()
+                break
+            self._enter_weekly_task(skip_first_screenshot=True)
+        return True

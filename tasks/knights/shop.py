@@ -41,6 +41,7 @@ from tasks.knights.assets.assets_knights_shop_items import (
     RARE_CATALYST_CHEST, REFORGE_MATERIAL_CHEST, REFORGING_STONE_CHEST,
     SHOP_ITEM_SEARCH,
 )
+from tasks.knights.assets.assets_knights_shop_items_en import SHOP_EN_ICONS
 from tasks.store.assets.assets_store_actions import (
     BUY_CONFIRM_MULTI, BUY_CONFIRM_SINGLE, BUY_MAX, BUY_MIN,
     BUY_TIMES_MINUS, BUY_TIMES_PLUS, OCR_BUY_TIMES,
@@ -112,7 +113,11 @@ def shop_period(item, now, daily_trigger, offset):
 
 
 def parse_stock(text):
-    matched = re.fullmatch(r'(\d{1,2})/(\d{1,2})', re.sub(r'\s', '', text).replace('／', '/'))
+    # The English badge is narrower and OCR sometimes includes the rounded
+    # border as parentheses. Strip only surrounding brackets, never letters or
+    # digits, then keep the same strict stock validation.
+    cleaned = re.sub(r'\s', '', text).replace('／', '/').strip('()（）[]【】')
+    matched = re.fullmatch(r'(\d{1,2})/(\d{1,2})', cleaned)
     if matched:
         remaining, limit = map(int, matched.groups())
         if 0 <= remaining <= limit <= 12 and limit > 0:
@@ -237,7 +242,31 @@ class KnightsShopMixin:
         return self.appear(SHOP_CHECK) and SHOP_SELECTED.match_color(self.device.image, threshold=25)
 
     def _shop_item_matches(self, asset):
-        return self._shop_matches(asset, SHOP_ITEM_SEARCH.area)
+        if server.lang == 'global_en':
+            # English item names are long enough to render as a marquee, so a
+            # text crop changes between frames. Match the static item artwork
+            # instead and map its coordinates back to the title-row anchor.
+            asset = SHOP_EN_ICONS.get(asset.name, asset)
+        matches = self._shop_matches(asset, SHOP_ITEM_SEARCH.area)
+        if server.lang == 'global_en' and len(matches) > 1:
+            # One icon can produce two adjacent peaks a pixel or two apart.
+            unique = []
+            for match in matches:
+                if not any(
+                    abs(match.area[0] - other.area[0]) <= 8
+                    and abs(match.area[1] - other.area[1]) <= 8
+                    for other in unique
+                ):
+                    unique.append(match)
+            return unique
+        return matches
+
+    @staticmethod
+    def _card_position(match):
+        x, y, _, _ = match.area
+        if server.lang == 'global_en':
+            y = 153 if y < 350 else 410
+        return x, y
 
     def _shop_matches(self, asset, search):
         """Use a shared search area without changing template defaults."""
@@ -260,7 +289,7 @@ class KnightsShopMixin:
                 continue
             seen.add(item.asset)
             for match in self._shop_item_matches(item.asset):
-                x, y, _, _ = match.area
+                x, y = self._card_position(match)
                 if x - 18 >= 289 and x + 180 <= 1225 and min(abs(y - 153), abs(y - 410)) <= 3:
                     return True
         return False
@@ -270,7 +299,7 @@ class KnightsShopMixin:
             return []
         cards = []
         for match in self._shop_item_matches(item.asset):
-            x, y, _, _ = match.area
+            x, y = self._card_position(match)
             # A title can match while its card is clipped by the scroll viewport.
             # Stock and price must belong to the same fully visible card; in
             # particular the two reforging boxes share a title, but not a limit
@@ -308,7 +337,10 @@ class KnightsShopMixin:
                 # These shop-owned currency assets are used only with a fresh
                 # per-card search. Shared store assets are never mutated here.
                 icon.load_search(price_area)
-                hits = icon.match_multi_template(self.device.image, similarity=0.8)
+                # The English price icon sits on a slightly brighter green
+                # button at the lower row; same icon, just a lower correlation.
+                similarity = 0.75 if server.lang == "global_en" else 0.8
+                hits = icon.match_multi_template(self.device.image, similarity=similarity)
                 if len(hits) == 1:
                     area = hits[0].area
                     price = parse_amount(self._text((area[2] + 1, price_area[1], price_area[2] - 10, price_area[3]), 'GuildShopPrice'))
@@ -356,11 +388,18 @@ class KnightsShopMixin:
             # trying to recognize item names or the surrounding Chinese UI.
             current, _, total = ocr_purchase_counter(
                 self.device.image, self.config,
-                PurchaseCounterPreset('GuildShopQuantity', OCR_BUY_TIMES.area),
+                PurchaseCounterPreset(
+                    'GuildShopQuantity',
+                    (600, 405, 680, 461) if server.lang == 'global_en' else OCR_BUY_TIMES.area,
+                ),
             )
         else:
             current, total = 1, 1
-        if not 1 <= current <= total or total != attempt.before:
+        if not 1 <= current <= total or (
+            total > attempt.before
+            if server.lang == 'global_en'
+            else total != attempt.before
+        ):
             return None
         return current, total
 
@@ -411,6 +450,15 @@ class KnightsShopMixin:
 
     def _title_strip(self):
         image = self.device.image
+        if server.lang == 'global_en':
+            # English item names are animated marquees, so the title band is
+            # never stable across frames. The static icon bands still change
+            # whenever the shop scrolls and are a better freshness probe.
+            return np.concatenate(
+                (crop(image, (289, 212, 1224, 320)),
+                 crop(image, (289, 470, 1224, 578))),
+                axis=0,
+            )
         return np.concatenate((crop(image, (289, 148, 1224, 178)), crop(image, (289, 405, 1224, 435))), axis=0)
 
     @staticmethod
@@ -778,8 +826,8 @@ class KnightsShopMixin:
         purchases = self._pending_shop_purchases()
         if not purchases:
             return True
-        if not server.is_oversea_server(self.config.Emulator_PackageName) or server.lang != 'global_cn':
-            logger.info('Knights shop: supported captures are overseas Chinese only')
+        if not server.is_oversea_server(self.config.Emulator_PackageName) or server.lang not in ('global_cn', 'global_en'):
+            logger.info('Knights shop: supported captures are overseas Chinese and English only')
             return True
         from tasks.base.page import page_knights_shop
 
