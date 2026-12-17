@@ -328,8 +328,7 @@ if server_.lang == "global_cn":
     page_main.link(MAIN_GOTO_HUCHE_SHOP, destination=page_huche_shop, match_before_click=True)
 
 # The lobby icon can move when other campaigns expire.
-if ((server_.is_cn_server() and server_.lang == 'cn')
-        or (server_.is_oversea_server() and server_.lang in ('global_cn', 'global_en'))):
+if server_.lang in ('cn', 'global_cn', 'global_en'):
     from tasks.activity.assets.assets_activity_artena_forge import (
         ARTENA_CHECK,
         MAIN_GOTO_ARTENA,

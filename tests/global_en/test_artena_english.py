@@ -16,6 +16,7 @@ from tasks.activity.artena_forge import ArtenaForge
 from tasks.activity.assets.assets_activity_artena_forge import (
     ARTENA_CHECK,
     ARTENA_INFO,
+    ARTENA_UPGRADES,
     MAIN_GOTO_ARTENA,
 )
 
@@ -40,6 +41,17 @@ class EnglishArtenaTests(unittest.TestCase):
         home = load("artena_forge_home")
         self.assertTrue(ARTENA_CHECK.match_template_color(home))
         self.assertTrue(ARTENA_INFO.match_template_color(home))
+
+    def test_english_upgrade_panel_choices(self):
+        image = load("artena_forge_upgrade_panel")
+        self.assertTrue(ARTENA_UPGRADES.match_template_color(image))
+        task = object.__new__(ArtenaForge)
+        task.config = SimpleNamespace(Emulator_GameLanguage="en")
+        task.device = SimpleNamespace(image=image)
+        self.assertEqual(
+            [choice.name for choice in task._upgrade_choice()],
+            ["ARTENA_POWER", "ARTENA_SPEED", "ARTENA_DOUBLE", "ARTENA_BAG"],
+        )
 
     def test_english_activity_window_is_limited_to_adapted_modes(self):
         config = SimpleNamespace(Emulator_PackageName="OVERSEA-Play")

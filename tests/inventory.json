@@ -32083,6 +32083,15 @@
           "fixtures": [],
           "status": "已纳入",
           "reason": "Английский таймер 43d 6h 13m left разбирается в секунды"
+        },
+        {
+          "id": "tests.global_en.test_artena_english.EnglishArtenaTests.test_english_upgrade_panel_choices",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "Английская панель Upgrade: 4 доступные карточки и соответствие названий"
         }
       ]
     }
