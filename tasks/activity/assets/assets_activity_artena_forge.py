@@ -288,7 +288,13 @@ ARTENA_DAILY = ButtonWrapper(
         color=(230, 226, 219),
         button=(468, 106, 552, 130),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/activity/artena_forge/ARTENA_DAILY.png',
+        area=(446, 104, 572, 135),
+        search=(426, 84, 592, 155),
+        color=(234, 232, 226),
+        button=(446, 104, 572, 135),
+    ),
 )
 ARTENA_DAILY_CHECK = ButtonWrapper(
     name='ARTENA_DAILY_CHECK',
@@ -306,7 +312,13 @@ ARTENA_DAILY_CHECK = ButtonWrapper(
         color=(220, 218, 215),
         button=(452, 578, 829, 605),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/activity/artena_forge/ARTENA_DAILY_CHECK.png',
+        area=(404, 572, 881, 612),
+        search=(384, 552, 901, 632),
+        color=(231, 229, 227),
+        button=(404, 572, 881, 612),
+    ),
 )
 ARTENA_DELIVERY = ButtonWrapper(
     name='ARTENA_DELIVERY',
@@ -324,7 +336,13 @@ ARTENA_DELIVERY = ButtonWrapper(
         color=(218, 217, 213),
         button=(208, 403, 282, 427),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/activity/artena_forge/ARTENA_DELIVERY.png',
+        area=(178, 401, 311, 432),
+        search=(158, 381, 331, 452),
+        color=(222, 221, 217),
+        button=(178, 401, 311, 432),
+    ),
 )
 ARTENA_DISMISS = ButtonWrapper(
     name='ARTENA_DISMISS',
@@ -626,6 +644,13 @@ ARTENA_NOTICE = ButtonWrapper(
         color=(157, 71, 24),
         button=(31, 528, 45, 542),
     ),
+    global_en=Button(
+        file='./assets/global_en/activity/artena_forge/ARTENA_NOTICE.png',
+        area=(24, 522, 55, 553),
+        search=(4, 502, 75, 573),
+        color=(118, 75, 54),
+        button=(24, 522, 55, 553),
+    ),
 )
 ARTENA_ORDERS = ButtonWrapper(
     name='ARTENA_ORDERS',
@@ -713,7 +738,13 @@ ARTENA_QUEST = ButtonWrapper(
         color=(229, 222, 209),
         button=(1055, 77, 1087, 94),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/activity/artena_forge/ARTENA_QUEST.png',
+        area=(1053, 75, 1107, 97),
+        search=(1033, 55, 1127, 117),
+        color=(233, 225, 211),
+        button=(1053, 75, 1107, 97),
+    ),
 )
 ARTENA_QUEST_READY = ButtonWrapper(
     name='ARTENA_QUEST_READY',

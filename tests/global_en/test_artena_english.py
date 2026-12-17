@@ -16,10 +16,17 @@ from tasks.activity.artena_forge import ArtenaForge
 from tasks.activity.assets.assets_activity_artena_forge import (
     ARTENA_BOX,
     ARTENA_CHECK,
+    ARTENA_DAILY,
+    ARTENA_DAILY_CHECK,
+    ARTENA_DELIVERY,
     ARTENA_DISMISS,
     ARTENA_FULL,
     ARTENA_INFO,
     ARTENA_LEVEL_UP,
+    ARTENA_NOTICE,
+    ARTENA_ORDERS,
+    ARTENA_QUEST,
+    ARTENA_QUEST_READY,
     ARTENA_SELL,
     ARTENA_UPGRADES,
     MAIN_GOTO_ARTENA,
@@ -76,6 +83,14 @@ class EnglishArtenaTests(unittest.TestCase):
         image = load("artena_forge_level_up")
         self.assertTrue(ARTENA_LEVEL_UP.match_template_color(image))
         self.assertTrue(ARTENA_DISMISS.match_template_color(image))
+
+    def test_english_daily_delivery_and_ready_quest_templates(self):
+        daily = load("artena_forge_daily")
+        for asset in (ARTENA_DAILY, ARTENA_DAILY_CHECK, ARTENA_DELIVERY):
+            self.assertTrue(asset.match_template_color(daily), asset.name)
+        state = load("artena_forge_level5_home")
+        for asset in (ARTENA_NOTICE, ARTENA_ORDERS, ARTENA_QUEST, ARTENA_QUEST_READY):
+            self.assertTrue(asset.match_template_color(state), asset.name)
 
     def test_english_activity_window_is_limited_to_adapted_modes(self):
         config = SimpleNamespace(Emulator_PackageName="OVERSEA-Play")

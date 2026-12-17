@@ -32119,6 +32119,15 @@
           "fixtures": [],
           "status": "已纳入",
           "reason": "Английская скорость 12.43/s и стоимость ящика 200"
+        },
+        {
+          "id": "tests.global_en.test_artena_english.EnglishArtenaTests.test_english_daily_delivery_and_ready_quest_templates",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "Английские вкладки Daily Delivery и шаблоны Request/Notice/QuestReady на Level 5"
         }
       ]
     }
