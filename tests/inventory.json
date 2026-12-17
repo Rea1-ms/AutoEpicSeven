@@ -32110,6 +32110,15 @@
           "fixtures": [],
           "status": "已纳入",
           "reason": "Английский экран Forge Level Up: LEVEL_UP и DISMISS"
+        },
+        {
+          "id": "tests.global_en.test_artena_english.EnglishArtenaTests.test_english_production_rate_and_box_value",
+          "category": "OCR识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "Английская скорость 12.43/s и стоимость ящика 200"
         }
       ]
     }

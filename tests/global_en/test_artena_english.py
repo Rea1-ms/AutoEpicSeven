@@ -64,6 +64,14 @@ class EnglishArtenaTests(unittest.TestCase):
         for asset in (ARTENA_BOX, ARTENA_SELL, ARTENA_DISMISS):
             self.assertTrue(asset.match_template_color(image), asset.name)
 
+    def test_english_production_rate_and_box_value(self):
+        task = object.__new__(ArtenaForge)
+        task.config = SimpleNamespace(Emulator_GameLanguage="en")
+        task.device = SimpleNamespace(image=load("artena_forge_home"))
+        self.assertEqual(
+            task._production(), {"hit_rate": 12.43, "box_value": 200.0}
+        )
+
     def test_english_forge_level_up_templates(self):
         image = load("artena_forge_level_up")
         self.assertTrue(ARTENA_LEVEL_UP.match_template_color(image))

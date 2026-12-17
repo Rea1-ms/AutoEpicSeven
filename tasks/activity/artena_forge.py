@@ -300,7 +300,8 @@ class ArtenaForge(UI):
         value = Ocr(ARTENA_STORAGE, lang="cn", name="ArtenaBoxValue").ocr_single_line(
             image[651:681, 842:962], direct_ocr=True,
         )
-        return {"hit_rate": self._number(rate, suffix="/秒"), "box_value": self._number(value)}
+        suffix = "/S" if server.lang == "global_en" else "/秒"
+        return {"hit_rate": self._number(rate, suffix=suffix), "box_value": self._number(value)}
 
     @staticmethod
     def _number(text, suffix=""):
