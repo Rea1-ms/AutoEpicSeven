@@ -32101,6 +32101,15 @@
           "fixtures": [],
           "status": "已纳入",
           "reason": "Английский экран Storage: BOX, SELL, DISMISS"
+        },
+        {
+          "id": "tests.global_en.test_artena_english.EnglishArtenaTests.test_english_forge_level_up_templates",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "Английский экран Forge Level Up: LEVEL_UP и DISMISS"
         }
       ]
     }

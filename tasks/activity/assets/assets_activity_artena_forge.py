@@ -571,7 +571,13 @@ ARTENA_LEVEL_UP = ButtonWrapper(
         color=(139, 123, 117),
         button=(572, 140, 707, 170),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/activity/artena_forge/ARTENA_LEVEL_UP.png',
+        area=(551, 143, 729, 175),
+        search=(531, 123, 749, 195),
+        color=(125, 108, 101),
+        button=(551, 143, 729, 175),
+    ),
 )
 ARTENA_LIGHTNING = ButtonWrapper(
     name='ARTENA_LIGHTNING',
