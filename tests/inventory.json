@@ -32092,6 +32092,15 @@
           "fixtures": [],
           "status": "已纳入",
           "reason": "Английская панель Upgrade: 4 доступные карточки и соответствие названий"
+        },
+        {
+          "id": "tests.global_en.test_artena_english.EnglishArtenaTests.test_english_storage_box_templates",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "Английский экран Storage: BOX, SELL, DISMISS"
         }
       ]
     }

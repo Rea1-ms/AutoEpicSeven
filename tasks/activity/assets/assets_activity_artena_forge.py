@@ -137,7 +137,13 @@ ARTENA_BOX = ButtonWrapper(
         color=(198, 180, 167),
         button=(602, 87, 676, 115),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/activity/artena_forge/ARTENA_BOX.png',
+        area=(593, 85, 686, 123),
+        search=(573, 65, 706, 143),
+        color=(220, 208, 196),
+        button=(593, 85, 686, 123),
+    ),
 )
 ARTENA_BOX_EMPTY = ButtonWrapper(
     name='ARTENA_BOX_EMPTY',
@@ -336,7 +342,13 @@ ARTENA_DISMISS = ButtonWrapper(
         color=(54, 53, 53),
         button=(587, 682, 692, 706),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/activity/artena_forge/ARTENA_DISMISS.png',
+        area=(577, 680, 699, 711),
+        search=(557, 660, 719, 720),
+        color=(38, 37, 37),
+        button=(577, 680, 699, 711),
+    ),
 )
 ARTENA_DOT = ButtonWrapper(
     name='ARTENA_DOT',
@@ -797,7 +809,13 @@ ARTENA_SELL = ButtonWrapper(
         color=(136, 123, 110),
         button=(588, 606, 692, 638),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/activity/artena_forge/ARTENA_SELL.png',
+        area=(594, 606, 688, 641),
+        search=(574, 586, 708, 661),
+        color=(124, 109, 95),
+        button=(594, 606, 688, 641),
+    ),
 )
 ARTENA_SILVER = ButtonWrapper(
     name='ARTENA_SILVER',

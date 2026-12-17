@@ -14,9 +14,12 @@ from module.config import server
 from tasks.activity import calendar
 from tasks.activity.artena_forge import ArtenaForge
 from tasks.activity.assets.assets_activity_artena_forge import (
+    ARTENA_BOX,
     ARTENA_CHECK,
+    ARTENA_DISMISS,
     ARTENA_FULL,
     ARTENA_INFO,
+    ARTENA_SELL,
     ARTENA_UPGRADES,
     MAIN_GOTO_ARTENA,
 )
@@ -54,6 +57,11 @@ class EnglishArtenaTests(unittest.TestCase):
             [choice.name for choice in task._upgrade_choice()],
             ["ARTENA_POWER", "ARTENA_SPEED", "ARTENA_DOUBLE", "ARTENA_BAG"],
         )
+
+    def test_english_storage_box_templates(self):
+        image = load("artena_forge_box")
+        for asset in (ARTENA_BOX, ARTENA_SELL, ARTENA_DISMISS):
+            self.assertTrue(asset.match_template_color(image), asset.name)
 
     def test_english_activity_window_is_limited_to_adapted_modes(self):
         config = SimpleNamespace(Emulator_PackageName="OVERSEA-Play")
