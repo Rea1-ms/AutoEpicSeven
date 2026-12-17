@@ -449,6 +449,13 @@ ARTENA_FULL = ButtonWrapper(
         color=(147, 44, 44),
         button=(891, 573, 973, 598),
     ),
+    global_en=Button(
+        file='./assets/global_en/activity/artena_forge/ARTENA_FULL.png',
+        area=(889, 570, 978, 607),
+        search=(869, 550, 998, 627),
+        color=(131, 33, 32),
+        button=(889, 570, 978, 607),
+    ),
 )
 ARTENA_HAMMER = ButtonWrapper(
     name='ARTENA_HAMMER',

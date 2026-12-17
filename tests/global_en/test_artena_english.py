@@ -15,6 +15,7 @@ from tasks.activity import calendar
 from tasks.activity.artena_forge import ArtenaForge
 from tasks.activity.assets.assets_activity_artena_forge import (
     ARTENA_CHECK,
+    ARTENA_FULL,
     ARTENA_INFO,
     ARTENA_UPGRADES,
     MAIN_GOTO_ARTENA,
@@ -41,6 +42,7 @@ class EnglishArtenaTests(unittest.TestCase):
         home = load("artena_forge_home")
         self.assertTrue(ARTENA_CHECK.match_template_color(home))
         self.assertTrue(ARTENA_INFO.match_template_color(home))
+        self.assertTrue(ARTENA_FULL.match_template_color(home))
 
     def test_english_upgrade_panel_choices(self):
         image = load("artena_forge_upgrade_panel")
