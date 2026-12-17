@@ -32050,6 +32050,41 @@
           "reason": "_configure_world_boss_supporters проходит 5 вкладок, нажимает Auto Assign и возвращает BACK"
         }
       ]
+    },
+    {
+      "source": "tests/global_en/test_artena_english.py",
+      "business": "Адаптация новых активностей для global_en: Artena Forge",
+      "status": "已纳入",
+      "reason": "Первые английские шаблоны, календарное окно и разбор таймера Artena Forge.",
+      "cases": [
+        {
+          "id": "tests.global_en.test_artena_english.EnglishArtenaTests.test_english_lobby_and_forge_templates",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "Английские шаблоны входа Artena Forge и его заголовка/иконки Crafting Info"
+        },
+        {
+          "id": "tests.global_en.test_artena_english.EnglishArtenaTests.test_english_activity_window_is_limited_to_adapted_modes",
+          "category": "调度",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "Для global_en календарь открывает только адаптированные режимы (пока Artena Forge)"
+        },
+        {
+          "id": "tests.global_en.test_artena_english.EnglishArtenaTests.test_english_countdown_parser",
+          "category": "OCR识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "Английский таймер 43d 6h 13m left разбирается в секунды"
+        }
+      ]
     }
   ]
 }

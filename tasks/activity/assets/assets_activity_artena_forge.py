@@ -216,7 +216,13 @@ ARTENA_CHECK = ButtonWrapper(
             button=(105, 18, 269, 47),
         ),
     ],
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/activity/artena_forge/ARTENA_CHECK.png',
+        area=(64, 20, 284, 51),
+        search=(44, 0, 304, 72),
+        color=(99, 101, 106),
+        button=(64, 20, 284, 51),
+    ),
 )
 ARTENA_COMPLETE = ButtonWrapper(
     name='ARTENA_COMPLETE',
@@ -466,7 +472,13 @@ ARTENA_INFO = ButtonWrapper(
         color=(209, 204, 192),
         button=(312, 620, 383, 643),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/activity/artena_forge/ARTENA_INFO.png',
+        area=(312, 621, 416, 644),
+        search=(292, 601, 436, 664),
+        color=(215, 209, 198),
+        button=(312, 621, 416, 644),
+    ),
 )
 ARTENA_INTRO = ButtonWrapper(
     name='ARTENA_INTRO',
@@ -982,5 +994,11 @@ MAIN_GOTO_ARTENA = ButtonWrapper(
         color=(96, 95, 97),
         button=(968, 626, 1002, 654),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/activity/artena_forge/MAIN_GOTO_ARTENA.png',
+        area=(682, 663, 759, 704),
+        search=(662, 643, 779, 720),
+        color=(90, 65, 52),
+        button=(680, 614, 765, 712),
+    ),
 )

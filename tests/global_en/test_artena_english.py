@@ -1,0 +1,71 @@
+"""Initial English adapter coverage for Artena's Idle Forge."""
+
+import unittest
+from datetime import datetime
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
+
+import cv2
+import numpy as np
+
+from module.config import server
+
+from tasks.activity import calendar
+from tasks.activity.artena_forge import ArtenaForge
+from tasks.activity.assets.assets_activity_artena_forge import (
+    ARTENA_CHECK,
+    ARTENA_INFO,
+    MAIN_GOTO_ARTENA,
+)
+
+ROOT = Path(__file__).resolve().parents[2]
+FIXTURES = ROOT / "tests" / "fixtures" / "global_en"
+
+
+def load(name):
+    image = cv2.imread(str(FIXTURES / f"{name}.png"))
+    assert image is not None, name
+    return cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
+
+
+class EnglishArtenaTests(unittest.TestCase):
+    def setUp(self):
+        self.addCleanup(server.set_lang, server.lang)
+        server.set_lang("global_en")
+
+    def test_english_lobby_and_forge_templates(self):
+        lobby = load("artena_forge_lobby")
+        self.assertTrue(MAIN_GOTO_ARTENA.match_template_color(lobby))
+        home = load("artena_forge_home")
+        self.assertTrue(ARTENA_CHECK.match_template_color(home))
+        self.assertTrue(ARTENA_INFO.match_template_color(home))
+
+    def test_english_activity_window_is_limited_to_adapted_modes(self):
+        config = SimpleNamespace(Emulator_PackageName="OVERSEA-Play")
+        at = datetime.fromisoformat("2026-12-10T20:00:00+08:00")
+        special = calendar.active_activities(
+            config, at, task="SpecialActivity", assets_lang="global_en"
+        )
+        self.assertEqual([event.mode for event in special], ["artena_idle_forge"])
+        self.assertEqual(
+            calendar.active_activities(
+                config, at, task="LimitedActivity", assets_lang="global_en"
+            ),
+            (),
+        )
+
+    def test_english_countdown_parser(self):
+        task = object.__new__(ArtenaForge)
+        task.config = SimpleNamespace(Emulator_GameLanguage="en")
+        task.device = SimpleNamespace(image=np.zeros((720, 1280, 3), dtype=np.uint8))
+        with patch("tasks.activity.artena_forge.Ocr") as ocr:
+            ocr.return_value.ocr_single_line.return_value = "43d 6h 13m left"
+            self.assertEqual(task._play_time(), 3132780)
+        with patch("tasks.activity.artena_forge.Ocr") as ocr:
+            ocr.return_value.ocr_single_line.return_value = "O 43d h 20m left"
+            self.assertIsNone(task._play_time())
+
+
+if __name__ == "__main__":
+    unittest.main()

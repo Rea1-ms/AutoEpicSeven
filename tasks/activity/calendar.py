@@ -14,6 +14,9 @@ CALENDAR_PATH = INFO_PATH
 DEFAULT_FREE_GACHA_20_ID = "free_gacha_20_2026_08_27"
 SUPPORTED_MODES = ("legacy", "support_reward", "completion_record", "epic_path", "alencia_handbook", "royal_maid",
                    "artena_idle_forge")
+# English assets currently cover Artena's Idle Forge only. Keep the remaining
+# activity modes gated until their English UI is captured and verified.
+GLOBAL_EN_ACTIVITY_MODES = ("artena_idle_forge",)
 ACTIVITY_TASK_MODES = {
     "LimitedActivity": ("support_reward", "completion_record", "epic_path", "royal_maid"),
     "SpecialActivity": ("legacy", "alencia_handbook", "artena_idle_forge"),
@@ -87,11 +90,12 @@ def _server_windows(config, *, assets_lang: str | None = None) -> tuple[Activity
     supported = (
         family == server.SERVER_FAMILY_CN and assets_lang == "cn"
     ) or (
-        family == server.SERVER_FAMILY_OVERSEA and assets_lang == "global_cn"
+        family == server.SERVER_FAMILY_OVERSEA
+        and assets_lang in ("global_cn", "global_en")
     )
     if not supported:
         return ()
-    return tuple(
+    windows = tuple(
         window for window in load_calendar()
         if window.server_family == family
         and (window.mode not in ("support_reward",
@@ -99,6 +103,11 @@ def _server_windows(config, *, assets_lang: str | None = None) -> tuple[Activity
                                 "royal_maid")
              or family == server.SERVER_FAMILY_OVERSEA)
     )
+    if assets_lang == "global_en":
+        windows = tuple(
+            window for window in windows if window.mode in GLOBAL_EN_ACTIVITY_MODES
+        )
+    return windows
 
 
 def active_activities(config, now: datetime | None = None, *, task=None,

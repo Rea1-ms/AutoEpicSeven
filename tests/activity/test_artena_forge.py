@@ -522,7 +522,9 @@ class ArtenaTests(unittest.TestCase):
             with patch.object(server, "lang", "global_cn"):
                 self.assertTrue(enabled(config))
                 config.Emulator_GameLanguage = "en"
-                self.assertFalse(enabled(config))
+                # The English client now exposes the forge shortcut and its
+                # calendar window, so idle enrollment follows that language.
+                self.assertTrue(enabled(config))
                 config.Emulator_GameLanguage = "cn"
                 config.Emulator_PackageName = "CN-Official"
                 self.assertTrue(enabled(config))
@@ -537,8 +539,8 @@ server.server = {package!r}
 server.set_lang({lang!r})
 from tasks.base import page
 names = [p.name for p in page.Page.iter_pages()]
-assert ("page_artena_forge" in names) == (server.lang in ("cn", "global_cn"))
-if server.lang in ("cn", "global_cn"):
+assert ("page_artena_forge" in names) == (server.lang in ("cn", "global_cn", "global_en"))
+if server.lang in ("cn", "global_cn", "global_en"):
     for a,b in ((page.page_artena_forge,page.page_main),(page.page_main,page.page_artena_forge)):
         page.Page.init_connection(b)
         assert a.parent is b

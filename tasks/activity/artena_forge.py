@@ -250,9 +250,17 @@ class ArtenaForge(UI):
         )
         # At the top of an hour the game omits the minute field. OCR
         # sometimes supplies a trailing stop after the minute glyph.
-        match = re.fullmatch(
-            r"剩余(?:(\d{1,2})天)?(\d{1,2})小时(?:(\d{1,2})分(?:钟)?)?[。.]?", "".join(text.split()),
-        )
+        normalized = "".join(text.split()).lower()
+        if server.lang == "global_en":
+            match = re.fullmatch(
+                r"(\d{1,2})d(\d{1,2})h(?:(\d{1,2})m)?(?:left|ieft)",
+                normalized,
+            )
+        else:
+            match = re.fullmatch(
+                r"剩余(?:(\d{1,2})天)?(\d{1,2})小时(?:(\d{1,2})分(?:钟)?)?[。.]?",
+                normalized,
+            )
         if not match:
             return None
         days, hours, minutes = (int(value or 0) for value in match.groups())
