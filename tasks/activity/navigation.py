@@ -3,6 +3,7 @@ import numpy as np
 from module.base.timer import Timer
 from module.base.utils import crop
 from module.config import server
+from module.game_info.catalog import aware_time
 from module.logger import logger
 from module.ocr.ocr import Ocr, OcrResultButton
 from tasks.activity.assets.assets_activity_common import COMMON_ACTIVITY_LIST
@@ -12,6 +13,7 @@ from tasks.activity.assets.assets_activity_completion_record import (
 from tasks.activity.assets.assets_activity_epic_path import EPIC_PATH_CHECK
 from tasks.activity.assets.assets_activity_royal_maid import ROYAL_MAID_CHECK
 from tasks.activity.assets.assets_activity_special_26_10_19 import SUPPORT_GATE_CHECK
+from tasks.activity.calendar import ActivityWindow
 from tasks.base.page import page_common_activity
 
 
@@ -33,10 +35,16 @@ class ActivityListOcr(Ocr):
 
 
 class ActivityNavigationMixin:
+    activity_window: ActivityWindow | None = None
     ACTIVITY_NAVIGATION_TIMEOUT_SECONDS = 60
     ACTIVITY_SCROLL_UP_LIMIT = 4
     ACTIVITY_SCROLL_DOWN_LIMIT = 8
     FULL_PAGE_MARKERS = (SUPPORT_GATE_CHECK, COMPLETION_RECORD_CHECK, EPIC_PATH_CHECK, ROYAL_MAID_CHECK)
+
+    def _activity_in_window(self) -> bool:
+        # Calendar batches bind the exact server and period at admission.
+        # A later edition of the same mode cannot extend that window.
+        return self.activity_window is None or self.activity_window.contains(aware_time())
 
     @staticmethod
     def _activity_text(text: str) -> str:
@@ -107,6 +115,8 @@ class ActivityNavigationMixin:
             # OCR identifies the clickable text, not the selected page. Its
             # confirmation template must match before the caller can claim.
             # A click alone never proves navigation and must remain retryable.
+            if not self._activity_in_window():
+                return False
             if self._activity_selected(selected_button):
                 logger.info(f"SpecialActivity: selected event {selected_button.name}")
                 return True
@@ -116,6 +126,10 @@ class ActivityNavigationMixin:
 
             if self.ui_page_appear(page_common_activity):
                 results = ocr.read(self.device.image, consecutive=previous is not None)
+                # A missing row can trigger a swipe on this very frame.
+                # The window checked before OCR may already have closed.
+                if not self._activity_in_window():
+                    return False
                 matches = [result for result in results
                            if keyword in self._activity_text(result.ocr_text)]
                 # Track just the target when visible; other sidebar labels can
@@ -132,6 +146,8 @@ class ActivityNavigationMixin:
                 previous = signature
                 if stable and len(matches) == 1:
                     if self.interval_is_reached(selected_button, interval=2):
+                        if not self._activity_in_window():
+                            return False
                         self.device.click(OcrResultButton(matches[0], matched_keyword=None))
                         self.interval_reset(selected_button, interval=2)
                         previous = None

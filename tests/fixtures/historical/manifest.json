@@ -19,6 +19,8 @@
         ]
       ],
       "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_panel_and_price_targets",
+        "tests.activity.test_artena_forge.ArtenaTests.test_server_routes_and_deadline",
         "tests.activity.test_artena_forge.ArtenaTests.test_forge_sale_and_quest",
         "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_price_and_reorder",
         "tests.activity.test_artena_forge.ArtenaTests.test_story_and_time",
@@ -194,6 +196,7 @@
         ]
       ],
       "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_panel_and_price_targets",
         "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_batch_budget",
         "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_price_and_reorder",
         "tests.activity.test_artena_forge.ArtenaTests.test_idle_yields_on_panels_and_confirmed_sales"
@@ -242,6 +245,7 @@
         ]
       ],
       "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_panel_and_price_targets",
         "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_conflicting_balance",
         "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_partial_debit",
         "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_continues_after_full_row",
@@ -610,6 +614,7 @@
         ]
       ],
       "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_shifted_delivery_targets",
         "tests.activity.test_artena_forge.ArtenaTests.test_daily_receipt_and_reorder",
         "tests.activity.test_artena_forge.ArtenaTests.test_idle_yields_on_panels_and_confirmed_sales"
       ]
@@ -867,6 +872,7 @@
         ]
       ],
       "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_shifted_delivery_targets",
         "tests.activity.test_artena_forge.ArtenaTests.test_daily_receipt_and_reorder"
       ]
     },
@@ -1020,6 +1026,8 @@
         ]
       ],
       "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_panel_and_price_targets",
+        "tests.activity.test_artena_forge.ArtenaTests.test_server_routes_and_deadline",
         "tests.activity.test_artena_forge.ArtenaTests.test_overseas_workshop",
         "tests.activity.test_artena_forge.ArtenaTests.test_passive_forging"
       ]
@@ -1121,6 +1129,7 @@
         ]
       ],
       "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_panel_and_price_targets",
         "tests.activity.test_artena_forge.ArtenaTests.test_overseas_challenge",
         "tests.activity.test_artena_forge.ArtenaTests.test_overseas_upgrades_and_orders",
         "tests.activity.test_artena_forge.ArtenaTests.test_passive_forging"
@@ -1354,6 +1363,7 @@
         ]
       ],
       "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_panel_and_price_targets",
         "tests.activity.test_artena_forge.ArtenaTests.test_overseas_upgrades_and_orders"
       ]
     },
@@ -2016,6 +2026,7 @@
         ]
       ],
       "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_shifted_delivery_targets",
         "tests.activity.test_artena_forge.ArtenaTests.test_overseas_sale_and_daily_receipt"
       ]
     },
@@ -2202,6 +2213,7 @@
         ]
       ],
       "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_panel_and_price_targets",
         "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_price_and_reorder"
       ]
     },
@@ -2324,6 +2336,9 @@
         ]
       ],
       "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_lobby_requires_complete_equal_counts_before_wake",
+        "tests.activity.test_artena_forge.ArtenaTests.test_lobby_badge_follows_entry",
+        "tests.activity.test_artena_forge.ArtenaTests.test_server_routes_and_deadline",
         "tests.activity.test_artena_forge.ArtenaTests.test_passive_forging"
       ]
     },
@@ -2357,6 +2372,8 @@
         ]
       ],
       "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_lobby_badge_follows_entry",
+        "tests.activity.test_artena_forge.ArtenaTests.test_server_routes_and_deadline",
         "tests.activity.test_artena_forge.ArtenaTests.test_passive_forging"
       ]
     },
@@ -2411,6 +2428,9 @@
         ]
       ],
       "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_lobby_requires_complete_equal_counts_before_wake",
+        "tests.activity.test_artena_forge.ArtenaTests.test_lobby_badge_follows_entry",
+        "tests.activity.test_artena_forge.ArtenaTests.test_server_routes_and_deadline",
         "tests.activity.test_artena_forge.ArtenaTests.test_passive_forging"
       ]
     },
@@ -2444,6 +2464,8 @@
         ]
       ],
       "used_by": [
+        "tests.activity.test_artena_forge.ArtenaTests.test_lobby_badge_follows_entry",
+        "tests.activity.test_artena_forge.ArtenaTests.test_server_routes_and_deadline",
         "tests.activity.test_artena_forge.ArtenaTests.test_passive_forging"
       ]
     },
@@ -2486,6 +2508,7 @@
         ]
       ],
       "used_by": [
+        "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_expiry_during_scroll_search",
         "tests.activity.test_royal_maid.RoyalMaidTests.test_after_asia_reset_missing_sidebar_exits_without_claim_while_europe_remains_open",
         "tests.activity.test_royal_maid.RoyalMaidScheduleTests.test_europe_final_second_collects_and_confirms_then_closes",
         "tests.activity.test_royal_maid.RoyalMaidTests.test_claim_once_and_confirm_all_eleven_receipts",
@@ -2562,6 +2585,7 @@
         ]
       ],
       "used_by": [
+        "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_expiry_during_scroll_search",
         "tests.activity.test_royal_maid.RoyalMaidTests.test_after_asia_reset_missing_sidebar_exits_without_claim_while_europe_remains_open",
         "tests.activity.test_royal_maid.RoyalMaidScheduleTests.test_three_scheduler_wakes_after_asia_reset",
         "tests.activity.test_royal_maid.RoyalMaidScheduleTests.test_empty_first_read_recovers_before_sweep",
@@ -6157,6 +6181,9 @@
         ]
       ],
       "used_by": [
+        "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_expiry_during_scroll_search",
+        "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_expiry_between_requests",
+        "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_expiry_during_sidebar",
         "tests.activity.test_activity_navigation.ActivityNavigationRecognitionTests.test_page_markers_are_mutually_exclusive_and_reject_overlays",
         "tests.activity.test_detective_search.DetectiveSearchRecognitionTests.test_real_ocr_reads_detective_points",
         "tests.activity.test_activity_navigation.ActivityNavigationRecognitionTests.test_title_rejects_both_dialog_overlays",
@@ -6276,6 +6303,8 @@
         ]
       ],
       "used_by": [
+        "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_expiry_during_scroll_search",
+        "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_expiry_during_sidebar",
         "tests.activity.test_royal_maid.RoyalMaidScheduleTests.test_other_reward_still_processed_and_can_wake_after_missing_maid",
         "tests.activity.test_activity_navigation.ActivityNavigationRecognitionTests.test_page_markers_are_mutually_exclusive_and_reject_overlays",
         "tests.activity.test_activity_navigation.ActivityNavigationRecognitionTests.test_title_rejects_both_dialog_overlays",
@@ -6302,6 +6331,8 @@
         ]
       ],
       "used_by": [
+        "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_expiry_between_requests",
+        "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_control_boundaries",
         "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_dim_entry_with_unconfirmed_phase_never_clicks_or_records",
         "tests.activity.test_activity_navigation.ActivityNavigationRecognitionTests.test_page_markers_are_mutually_exclusive_and_reject_overlays",
         "tests.activity.test_epic_path.EpicPathRecognitionTests.test_real_ocr_reads_four_daily_task_rows",
@@ -6334,6 +6365,8 @@
         ]
       ],
       "used_by": [
+        "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_expiry_between_requests",
+        "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_shifted_rows_and_countdown",
         "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_real_claim_and_popup_retry_with_production_intervals",
         "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_real_control_markers_reject_other_rows_and_overlays",
         "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_real_receipts_before_reward_keep_pending_task",
@@ -6362,6 +6395,8 @@
         ]
       ],
       "used_by": [
+        "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_expiry_between_requests",
+        "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_shifted_rows_and_countdown",
         "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_real_claim_and_popup_retry_with_production_intervals",
         "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_real_control_markers_reject_other_rows_and_overlays",
         "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_real_receipts_before_reward_keep_pending_task",
@@ -6391,6 +6426,8 @@
         ]
       ],
       "used_by": [
+        "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_expiry_between_requests",
+        "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_shifted_rows_and_countdown",
         "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_real_claim_and_popup_retry_with_production_intervals",
         "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_real_control_markers_reject_other_rows_and_overlays",
         "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_real_receipts_before_reward_keep_pending_task",
@@ -6417,6 +6454,9 @@
         ]
       ],
       "used_by": [
+        "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_expiry_between_requests",
+        "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_control_boundaries",
+        "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_shifted_rows_and_countdown",
         "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_open_and_close_retries_use_separate_production_intervals",
         "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_parser_rejects_partial_duplicate_and_wrong_task_set",
         "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_real_claim_and_popup_retry_with_production_intervals",
@@ -6447,6 +6487,8 @@
         ]
       ],
       "used_by": [
+        "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_expiry_between_requests",
+        "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_shifted_rows_and_countdown",
         "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_real_claim_and_popup_retry_with_production_intervals",
         "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_real_control_markers_reject_other_rows_and_overlays",
         "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_real_receipts_before_reward_keep_pending_task",
@@ -8115,6 +8157,8 @@
         ]
       ],
       "used_by": [
+        "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_expiry_during_sidebar",
+        "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_shifted_rows_and_countdown",
         "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_reward_only_phase_exits_without_click_or_daily_receipt"
       ],
       "event_id": "epic_path_2026_10_29"

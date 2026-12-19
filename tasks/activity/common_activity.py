@@ -52,10 +52,9 @@ class CommonActivityBatch(ActivityNavigationMixin, UI):
         pending = {}
         for event in activities:
             keyword, selected, worker = self.ACTIVITIES[event.mode]
-            pending[event.event_id] = (
-                self._activity_text(keyword), selected,
-                worker(self.config, device=self.device, activity_id=event.event_id),
-            )
+            handler = worker(self.config, device=self.device, activity_id=event.event_id)
+            handler.activity_window = event
+            pending[event.event_id] = (self._activity_text(keyword), selected, handler)
         if not pending:
             return True
 
@@ -94,6 +93,15 @@ class CommonActivityBatch(ActivityNavigationMixin, UI):
             else:
                 self.device.screenshot()
 
+            # Admission precedes login and the sidebar's stability check.
+            # Expiry retires only this period, without writing a receipt.
+            # Release a pending tap as well, or it blocks every remaining tab.
+            for event_id, (_, _, handler) in tuple(pending.items()):
+                if not handler._activity_in_window():
+                    logger.info(f"LimitedActivity: window closed for {event_id}")
+                    del pending[event_id]
+                    if clicked_id == event_id:
+                        clicked_id = previous = None
             if not pending:
                 return True
             if self.ui_page_appear(page_common_activity):
@@ -105,7 +113,8 @@ class CommonActivityBatch(ActivityNavigationMixin, UI):
                     # These short child loops own their reward popups and return
                     # to a verified event page. They must not navigate the shared
                     # sidebar: the parent retains the sweep direction and budget.
-                    if not pending[event_id][2].run_claim(navigate=False):
+                    handler = pending[event_id][2]
+                    if handler._activity_in_window() and not handler.run_claim(navigate=False):
                         return False
                     # Local completion is separate from the daily record. Meirin
                     # with no available reward must leave this batch once, while
@@ -126,6 +135,12 @@ class CommonActivityBatch(ActivityNavigationMixin, UI):
 
                 if len(selected) <= 1:
                     rows = ocr.read(self.device.image, consecutive=previous is not None)
+                    # Recognition can cross a deadline even with no matching
+                    # row. Retire expired tabs above before counting this
+                    # observation or scrolling for the remaining activities.
+                    if any(not handler._activity_in_window() for _, _, handler in pending.values()):
+                        skip_first_screenshot = True
+                        continue
                     results = sorted(rows, key=lambda row: row.box[1])
                     matches = {
                         event_id: [row for row in results if keyword in self._activity_text(row.ocr_text)]
@@ -163,6 +178,11 @@ class CommonActivityBatch(ActivityNavigationMixin, UI):
 
                     if target is not None and stable:
                         button = pending[target][1]
+                        if not pending[target][2]._activity_in_window():
+                            # Sidebar OCR itself may have crossed the cutoff.
+                            # Retire the stale destination on this same frame.
+                            skip_first_screenshot = True
+                            continue
                         if self.interval_is_reached(button, interval=2):
                             self.device.click(OcrResultButton(matches[target][0], matched_keyword=None))
                             self.interval_reset(button, interval=2)

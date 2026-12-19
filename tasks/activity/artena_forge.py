@@ -22,11 +22,18 @@ import numpy as np
 
 from module.base.button import ClickButton
 from module.base.timer import Timer
-from module.base.utils import area_offset
+from module.base.utils import (
+    area_center,
+    area_in_area,
+    area_offset,
+    crop,
+    image_size,
+)
 from module.config import server
 from module.exception import GameStuckError
 from module.game_info.catalog import aware_time
 from module.logger import logger
+from module.ocr.language import resolve_ocr_lang
 from module.ocr.ocr import Ocr
 from tasks.activity.assets.assets_activity_artena_forge import (
     ARTENA_AFFORDABLE,
@@ -36,7 +43,9 @@ from tasks.activity.assets.assets_activity_artena_forge import (
     ARTENA_BEGIN,
     ARTENA_BOX,
     ARTENA_BOX_EMPTY,
+    ARTENA_BOX_FIRST_ITEM,
     ARTENA_BREAKTHROUGH,
+    ARTENA_CARD,
     ARTENA_CHALLENGE,
     ARTENA_CHECK,
     ARTENA_COMPLETE,
@@ -44,6 +53,7 @@ from tasks.activity.assets.assets_activity_artena_forge import (
     ARTENA_DAILY,
     ARTENA_DAILY_CHECK,
     ARTENA_DELIVERY,
+    ARTENA_DELIVERY_BORDER,
     ARTENA_DISMISS,
     ARTENA_DOT,
     ARTENA_DOUBLE,
@@ -54,6 +64,7 @@ from tasks.activity.assets.assets_activity_artena_forge import (
     ARTENA_FOOTWORK,
     ARTENA_FULL,
     ARTENA_HAMMER,
+    ARTENA_HIT_COUNT,
     ARTENA_INFO,
     ARTENA_INTRO,
     ARTENA_JUMP,
@@ -67,6 +78,7 @@ from tasks.activity.assets.assets_activity_artena_forge import (
     ARTENA_PASSION,
     ARTENA_POWER,
     ARTENA_PRECISION,
+    ARTENA_PRICE_DIGITS,
     ARTENA_QUEST,
     ARTENA_QUEST_READY,
     ARTENA_RECOVERY,
@@ -88,22 +100,46 @@ from tasks.activity.assets.assets_activity_artena_forge import (
     ARTENA_SUCCESS_CONFIRM,
     ARTENA_UPGRADE,
     ARTENA_UPGRADES,
+    ARTENA_WORKSHOP_WALL,
     ARTENA_ZERO,
+    MAIN_ARTENA_CAPACITY,
+    MAIN_ARTENA_FULL,
     MAIN_GOTO_ARTENA,
+    OCR_ARTENA_AUTOMATIC,
+    OCR_ARTENA_BOX_VALUE,
+    OCR_ARTENA_COUNTDOWN,
+    OCR_ARTENA_PRICE,
+    OCR_ARTENA_RATE,
+    OCR_ARTENA_SILVER,
+    OCR_ARTENA_STORAGE,
 )
 from tasks.activity.calendar import active_activities
 from tasks.base.ui import UI
 
 
-def lobby_storage_full(image):
+def lobby_storage_full(image, config=None):
     """Both Simplified Chinese clients show a red count above the anvil only at capacity."""
-    if not MAIN_GOTO_ARTENA.match_template_color(image):
+    if image is None:
         return False
-    left, top, right, bottom = MAIN_GOTO_ARTENA.button
-    x, y = (left + right) // 2, (top + bottom) // 2
-    badge = image[y - 52:y - 24, x - 44:x + 43]
-    red = (badge[:, :, 0] > 110) & (badge[:, :, 1] < 45) & (badge[:, :, 2] < 45)
-    return red.sum() >= 1200 and (badge.min(axis=2) > 185).sum() >= 12
+    screen = (0, 0, *image_size(image))
+    if not area_in_area(MAIN_GOTO_ARTENA.search, screen, threshold=0) or not MAIN_GOTO_ARTENA.match_template_color(image):
+        return False
+    # The separator follows the anvil but only locates the count. Preserve
+    # both sides in a single read: a clipped badge can retain the separator
+    # and several white strokes long after the stock has disappeared.
+    badge = copy(MAIN_ARTENA_FULL.matched_button)
+    badge.load_search(area_offset(badge.search, MAIN_GOTO_ARTENA.button_offset))
+    if not area_in_area(badge.search, screen, threshold=0) or not badge.match_template_color(image):
+        return False
+    digits = area_offset(MAIN_ARTENA_CAPACITY.area, badge._button_offset)
+    if not area_in_area(digits, screen, threshold=0):
+        return False
+    count = Ocr(MAIN_ARTENA_CAPACITY, lang=resolve_ocr_lang(config), name="ArtenaLobbyStorage").ocr_single_line(
+        crop(image, digits, copy=False), direct_ocr=True,
+    )
+    # As in _storage, allow up to four digits. A full box requires a
+    # positive capacity and the identical quantity, without leading zeroes.
+    return re.fullmatch(r"([1-9][0-9]{0,3})/\1", "".join(count.split())) is not None
 
 
 @dataclass(frozen=True)
@@ -135,7 +171,6 @@ class _UpgradeQuote:
 
 class ArtenaForge(UI):
     _UNREAD_QUOTE = object()
-    CLOSE_UPGRADES = ClickButton((240, 100, 360, 160), name="ARTENA_CLOSE_UPGRADES")
     UPGRADES = (
         ARTENA_AUTO, ARTENA_POWER, ARTENA_HAMMER, ARTENA_SPEED, ARTENA_FIRE_UP, ARTENA_LIGHTNING_UP,
         ARTENA_JUMP_UP, ARTENA_DOUBLE, ARTENA_PRECISION, ARTENA_CRITICAL, ARTENA_BAG, ARTENA_ANVIL,
@@ -231,7 +266,10 @@ class ArtenaForge(UI):
             elif ARTENA_CHECK.match_template_color(image) and ARTENA_UPGRADES.match_template_color(image):
                 # A previous session can leave the upgrade panel covering
                 # the workshop controls. Restore the normal view first.
-                self._tap(self.CLOSE_UPGRADES)
+                if timeout.reached():
+                    return None
+                self._close_upgrades()
+                continue
             elif ARTENA_CHECK.match_template_color(image) and ARTENA_INFO.match_template_color(image):
                 remaining = self._play_time()
                 if remaining is not None:
@@ -240,14 +278,22 @@ class ArtenaForge(UI):
                 return None
             self.handle_ui_recovery()
 
+    def _close_upgrades(self):
+        # The drawer has no X. Both clients dismiss it on the exposed wall,
+        # clear of the timer, challenge and quest. Check both on every retry:
+        # a wall without a header is also present on the normal workshop.
+        if not ARTENA_UPGRADES.match_template_color(self.device.image):
+            return
+        wall = copy(ARTENA_WORKSHOP_WALL.matched_button)
+        wall.load_search(area_offset(wall.area, ARTENA_UPGRADES.button_offset))
+        if wall.match_template_color(self.device.image, threshold=10):
+            self._tap(ClickButton(area_offset(ARTENA_UPGRADES.area, ARTENA_UPGRADES.button_offset),
+                                  button=ARTENA_UPGRADES.button, name="ARTENA_CLOSE_UPGRADES"))
+
     def _play_time(self):
         """Conservatively omit the unshown seconds and seven reward-only days."""
-        lang = self.config.Emulator_GameLanguage
-        if not lang or lang == "auto":
-            lang = "cn"
-        text = Ocr(ARTENA_CHECK, lang=lang, name="ArtenaCountdown").ocr_single_line(
-            self.device.image[73:107, 49:285], direct_ocr=True,
-        )
+        lang = resolve_ocr_lang(self.config)
+        text = Ocr(OCR_ARTENA_COUNTDOWN, lang=lang, name="ArtenaCountdown").ocr_single_line(self.device.image)
         # At the top of an hour the game omits the minute field. OCR
         # sometimes supplies a trailing stop after the minute glyph.
         match = re.fullmatch(
@@ -275,9 +321,7 @@ class ArtenaForge(UI):
 
     def _storage(self):
         image = self.device.image
-        lang = self.config.Emulator_GameLanguage
-        count = Ocr(ARTENA_STORAGE, lang="cn" if not lang or lang == "auto" else lang,
-                    name="ArtenaStorage").ocr_single_line(image[609:642, 863:972], direct_ocr=True)
+        count = Ocr(OCR_ARTENA_STORAGE, lang=resolve_ocr_lang(self.config), name="ArtenaStorage").ocr_single_line(image)
         match = re.fullmatch(r"(\d{1,4})/(\d{1,4})", "".join(count.split()))
         if match and 0 <= int(match[1]) <= int(match[2]) and int(match[2]) > 0:
             return int(match[1]), int(match[2])
@@ -286,12 +330,9 @@ class ArtenaForge(UI):
     def _production(self):
         """Read these only on arrival and departure, never while hammering."""
         image = self.device.image
-        rate = Ocr(ARTENA_INFO, lang="cn", name="ArtenaHitRate").ocr_single_line(
-            image[658:688, 312:460], direct_ocr=True,
-        )
-        value = Ocr(ARTENA_STORAGE, lang="cn", name="ArtenaBoxValue").ocr_single_line(
-            image[651:681, 842:962], direct_ocr=True,
-        )
+        lang = resolve_ocr_lang(self.config)
+        rate = Ocr(OCR_ARTENA_RATE, lang=lang, name="ArtenaHitRate").ocr_single_line(image)
+        value = Ocr(OCR_ARTENA_BOX_VALUE, lang=lang, name="ArtenaBoxValue").ocr_single_line(image)
         return {"hit_rate": self._number(rate, suffix="/秒"), "box_value": self._number(value)}
 
     @staticmethod
@@ -308,37 +349,41 @@ class ArtenaForge(UI):
     def _automatic(self):
         # Level 12 makes the upgrade available. Only the caption proves
         # it was purchased. Both clients use the same hammer before and after.
-        text = Ocr(ARTENA_STRIKE, lang="cn", name="ArtenaAuto").ocr_single_line(
-            self.device.image[662:698, 1120:1240], direct_ocr=True,
-        )
+        lang = resolve_ocr_lang(self.config)
+        text = Ocr(OCR_ARTENA_AUTOMATIC, lang=lang, name="ArtenaAuto").ocr_single_line(self.device.image)
         return "自动锻造" in "".join(text.split())
 
-    def _upgrade_choice(self):
+    def _upgrade_choice(self, offset=(0, 0)):
         """Return eligible cards in skill priority order, or None while the row is moving."""
-        image = self.device.image
         # During fade-in the titles can match by shape well before their
         # prices are rendered. Require dark strokes from a complete title.
-        if not self.image_color_count((73, 373, 229, 396), (60, 48, 39), threshold=38, count=24):
+        if not self.image_color_count(area_offset(ARTENA_CARD.area, offset), (60, 48, 39), threshold=38, count=24):
             return None
         # After a purchase any slot can lock before the cards to its
         # right slide left. Never click across a gap, even when the first
         # card still has a valid price. The upgrade flash can hide a lock.
         gap = False
-        available = set()
-        for x in range(149, 1280, 225):
+        available = {}
+        # Five complete cards, pitch measured between successive silver
+        # icons on both clients. The grid limits searches, never taps.
+        for slot in range(6):
+            origin = (offset[0] + slot * 225, offset[1])
             # The sixth card exposes only the currency/lock. It must
             # never be clicked, but its coin proves that the five newly
             # locked cards have not yet moved out of the way.
-            if self._card_marker(ARTENA_LOCK, x):
+            if self._card_marker(ARTENA_LOCK, origin):
                 gap = True
                 continue
-            if gap or not self._card_marker(ARTENA_SILVER, x):
+            coin = self._card_marker(ARTENA_SILVER, origin)
+            if gap or coin is None:
                 return None
-            if x > 1100:
+            if slot == 5:
                 break
-            if self._can_upgrade(x):
-                available.add(x)
-            elif not self.image_color_count((x - 37, 618, x + 42, 640), (245, 87, 33), count=12):
+            price = area_offset(ARTENA_PRICE_DIGITS.area, coin._button_offset)
+            if (self._card_marker(ARTENA_AFFORDABLE, coin._button_offset)
+                    and self.image_color_count(price, (255, 221, 93), count=12)):
+                available[slot] = coin
+            elif not self.image_color_count(price, (245, 87, 33), count=12):
                 # A covered/pulsing arrow is not a red price. Wait for
                 # positive evidence before discarding a pending request.
                 return None
@@ -347,38 +392,49 @@ class ArtenaForge(UI):
         # A red price only rules out this card. Later cards can cost less.
         choices = []
         for title in self.UPGRADES:
-            # The carousel compacts immediately when a card becomes locked.
-            # Search a local copy so offsets never leak into the next frame.
-            label = copy(title.matched_button)
-            label.load_search((66, 369, 1145, 399))
-            if not label.match_template_color(image):
-                continue
-            center = sum(label.button[::2]) // 2
-            # Use the button grid, not the width of each localized title.
-            # A slot is consumed only once even if two labels match it.
-            x = min(available, key=lambda slot: abs(slot - center))
-            if abs(x - center) <= 6:
-                choices.append(ClickButton((x - 32, 619, x + 32, 637), name=title.name))
-                available.remove(x)
-                if not available:
+            for slot, coin in available.items():
+                aligned = self._matches_title(title, coin._button_offset)
+                if aligned is None:
+                    # A known label sliding across the price cannot be
+                    # treated as an unknown skill in the first slot.
+                    return None
+                if aligned:
+                    choices.append(ClickButton(area_offset(OCR_ARTENA_PRICE.area, coin._button_offset),
+                                               button=coin.button, name=title.name))
+                    del available[slot]
                     break
+            if not available:
+                break
         # New skills can appear before we have a localized title. Only the
         # aligned first slot with silver, gold digits and a lit arrow qualifies.
-        if not choices and 149 in available:
-            choices.append(ClickButton((117, 619, 181, 637), name="ARTENA_FIRST_UPGRADE"))
+        if not choices and 0 in available:
+            coin = available[0]
+            choices.append(ClickButton(area_offset(OCR_ARTENA_PRICE.area, coin._button_offset),
+                                       button=coin.button, name="ARTENA_FIRST_UPGRADE"))
         return choices or None
 
-    def _can_upgrade(self, x):
-        return (self._card_marker(ARTENA_AFFORDABLE, x)
-                and self.image_color_count((x - 46, 616, x + 42, 642), (255, 221, 93), count=12))
+    def _matches_title(self, title, offset) -> bool | None:
+        """False for a different skill, None for a moving label."""
+        label = copy(title.matched_button)
+        # Cache only the static template, never the result or slot offset.
+        label.image_luma = title.matched_button.image_luma
+        label.load_search(area_offset(ARTENA_CARD.area, offset))
+        if not label.match_template_color(self.device.image):
+            return False
+        center = area_center(area_offset(label.area, label._button_offset))
+        if abs(center[0] - area_center(label.search)[0]) > 6:
+            return None
+        return True
 
     def _silver_digits(self):
         """Isolate the silver amount. The adjacent gold counter shifts both icons."""
         image = self.device.image
         if not ARTENA_SILVER_BALANCE.match_template_color(image):
             return None
-        left = ARTENA_SILVER_BALANCE.button[2] + 4
-        strip = image[24:45, left:1220]
+        coin = area_offset(ARTENA_SILVER_BALANCE.area, ARTENA_SILVER_BALANCE.button_offset)
+        left = coin[2] + 4
+        _, top, limit, bottom = OCR_ARTENA_SILVER.area
+        strip = self.image_crop((left, coin[1] + 1, limit, coin[3]), copy=False)
         # White strokes form one group, separated from the next coin by
         # a wider gap than the spaces around a comma or decimal point.
         white = (strip.min(axis=2) > 125) & (np.ptp(strip, axis=2) < 32)
@@ -391,7 +447,7 @@ class ArtenaForge(UI):
         # valid digits. Require space beyond the last stroke.
         if right > strip.shape[1] or not strip[:16, :right].any(axis=(0, 2)).all():
             return None
-        return image[19:49, left:left + right]
+        return self.image_crop((left, top, left + right, bottom), copy=False)
 
     def _upgrade_quote(self, choices):
         balance = self._silver_digits()
@@ -400,12 +456,8 @@ class ArtenaForge(UI):
         # Lit arrows prove individual affordability only. Read all costs
         # and the wallet in one pass, never between taps or on stale frames.
         fields = [balance]
-        for choice in choices:
-            x = sum(choice.button[::2]) // 2
-            fields.append(self.device.image[615:642, x - 37:x + 50])
-        lang = self.config.Emulator_GameLanguage
-        ocr = Ocr(ARTENA_SILVER_BALANCE, lang="cn" if not lang or lang == "auto" else lang,
-                  name="ArtenaUpgradeSilver")
+        fields.extend(self.image_crop(choice, copy=False) for choice in choices)
+        ocr = Ocr(ARTENA_SILVER_BALANCE, lang=resolve_ocr_lang(self.config), name="ArtenaUpgradeSilver")
         readings = ocr.ocr_multi_lines(fields)
         if len(readings) != len(fields):
             return None
@@ -445,50 +497,56 @@ class ArtenaForge(UI):
                 remaining -= cost
         # Locking a slot pulls only the cards to its right forward. Those
         # slots must already have been tapped before we touch this one.
-        return sorted(selected, key=lambda button: button.button[0], reverse=True)
+        return sorted(selected, key=lambda choice: choice.area[0], reverse=True)
 
     def _partial_upgrade_row(self, slots, choices):
         """Every original skill must still occupy its slot, including the locked ones."""
         pending = {c.name for c in choices}
-        if any(slots.get(c.name) != sum(c.button[::2]) // 2 for c in choices):
+        if any(slots.get(c.name) != c.area for c in choices):
             return False
         titles = {t.name: t for t in self.UPGRADES}
-        for name, x in slots.items():
+        for name, area in slots.items():
             if name in pending:
                 continue
-            if name not in titles or not self._card_marker(ARTENA_LOCK, x):
-                return False
-            label = copy(titles[name].matched_button)
-            label.load_search((x - 82, 369, x + 82, 399))
-            if not label.match_template_color(self.device.image):
+            offset = (area[0] - OCR_ARTENA_PRICE.area[0], area[1] - OCR_ARTENA_PRICE.area[1])
+            lock = self._card_marker(ARTENA_LOCK, offset)
+            if name not in titles or lock is None or not self._matches_title(titles[name], lock._button_offset):
                 return False
         return True
 
-    def _card_marker(self, template, x):
+    def _card_marker(self, template, offset):
+        # Each successful match owns its offset. Later slots and failed
+        # searches mutate their own copies, never a previously priced card.
         for frame in template.buttons:
             marker = copy(frame)
-            left, top, right, bottom = area_offset(marker.area, (x - 149, 0))
-            marker.load_search((left - 6, top - 12, right + 6, bottom + 12))
+            marker.image_luma = frame.image_luma
+            marker.load_search(area_offset(marker.search, offset))
             if marker.match_template_color(self.device.image):
-                return True
-        return False
+                if template is ARTENA_AFFORDABLE:
+                    dx, dy = marker._button_offset - offset
+                    if abs(dx) > 6 or abs(dy) > 12:
+                        continue
+                return marker
+        return None
 
     def _delivery_ready(self):
         # Each fully visible card needs its own delivery caption, red dot
         # and illuminated border. Ignore the clipped fifth card.
         image = self.device.image
         for dx in range(0, 4 * 211, 211):
-            border = (148 + dx, 250, 151 + dx, 365)
+            caption = copy(ARTENA_DELIVERY.matched_button)
+            caption.load_search(area_offset(caption.search, (dx, 0)))
+            if not caption.match_template_color(image):
+                continue
+            border = area_offset(ARTENA_DELIVERY_BORDER.area, caption._button_offset)
             if not any(self.image_color_count(border, color, threshold=27, count=44)
                        for color in ((255, 213, 139), (255, 220, 171))):
                 continue
-            for template in (ARTENA_DELIVERY, ARTENA_DOT):
-                marker = copy(template.matched_button)
-                marker.load_search(area_offset(marker.search, (dx, 0)))
-                if not marker.match_template_color(image):
-                    break
-            else:
-                return ClickButton((226 + dx, 464, 262 + dx, 495), name="ARTENA_CLAIM")
+            dot = copy(ARTENA_DOT.matched_button)
+            dot.load_search(area_offset(dot.search, caption._button_offset))
+            if dot.match_template_color(image):
+                return ClickButton(area_offset(caption.area, caption._button_offset),
+                                   button=caption.button, name="ARTENA_CLAIM")
         return None
 
     def _completed_deliveries(self):
@@ -498,8 +556,8 @@ class ArtenaForge(UI):
         for dx in range(0, 5 * 211, 211):
             marker = copy(ARTENA_COMPLETE.matched_button)
             # The overseas sample has the stamp in column three.
-            center = sum(marker.area[::2]) // 2
-            marker.load_search(area_offset(marker.search, (244 + dx - center, 0)))
+            shift = int(area_center(ARTENA_DELIVERY.area)[0] - area_center(marker.area)[0])
+            marker.load_search(area_offset(marker.search, (shift + dx, 0)))
             if marker.match_template_color(self.device.image):
                 count += 1
         return count
@@ -507,19 +565,23 @@ class ArtenaForge(UI):
     def _challenge_ready(self):
         # The same button pulses between dark and gold. Only four green
         # stars indicate a complete set, not a match to the button outline.
-        return all(self.image_color_count((x - 8, 145, x + 8, 161), (121, 155, 47), threshold=65, count=8)
-                   for x in (604, 628, 652, 676))
+        stars = self.image_crop(ARTENA_CHALLENGE, copy=False)
+        return all(self.image_color_count(star, (121, 155, 47), threshold=65, count=8)
+                   for star in np.array_split(stars, 4, axis=1))
 
     def _strike(self, image, last_progress):
-        progress = (image[550:580, 565:716, 0] > 220).tobytes()
+        progress = (crop(image, ARTENA_HIT_COUNT.area, copy=False)[:, :, 0] > 220).tobytes()
         if progress != last_progress and last_progress is not None:
             self.device.click_record_remove(ARTENA_STRIKE)
         self._tap(ARTENA_STRIKE, interval=0.36)
         return progress
 
     def _price(self, choice):
-        x = sum(choice.button[::2]) // 2
-        return self.device.image[618:640, x - 37:x + 48, 1].copy()
+        # OCR needs padding. Comparing that padding would also count
+        # flickering pixels at the edge of the animated upgrade arrow.
+        offset = (choice.area[0] - OCR_ARTENA_PRICE.area[0], choice.area[1] - OCR_ARTENA_PRICE.area[1])
+        digits = area_offset(ARTENA_PRICE_DIGITS.area, offset)
+        return self.image_crop(digits, copy=False)[:, :, 1].copy()
 
     @staticmethod
     def _same_price(old, new):
@@ -615,7 +677,8 @@ class ArtenaForge(UI):
                 # The old list briefly reappears after a dismissal. Its
                 # reward dots are no longer actionable.
                 if closing_orders or (leaving and daily_pending is None):
-                    self._tap(ARTENA_DISMISS)
+                    if ARTENA_DISMISS.match_template_color(image):
+                        self._tap(ARTENA_DISMISS)
                     continue
                 # The claimed card moves to the end. Never carry its old
                 # position over to the next reward or tap a moving card.
@@ -630,13 +693,15 @@ class ArtenaForge(UI):
                     daily_pending = None
                     daily_checked = True
                 if leaving:
-                    self._tap(ARTENA_DISMISS)
+                    if ARTENA_DISMISS.match_template_color(image):
+                        self._tap(ARTENA_DISMISS)
                     continue
                 if not ARTENA_DAILY.match_template_color(image):
                     continue
                 # Card outlines and captions match during the fade-in,
                 # before the red dots become visible.
-                if not self.image_color_count((207, 402, 284, 428), (107, 96, 88), threshold=35, count=30):
+                if not self.image_color_count(area_offset(ARTENA_DELIVERY.area, ARTENA_DAILY.button_offset),
+                                              (107, 96, 88), threshold=35, count=30):
                     continue
                 target = self._delivery_ready()
                 if target:
@@ -670,7 +735,8 @@ class ArtenaForge(UI):
             if ARTENA_REQUIREMENTS.match_template_color(image) and ARTENA_BEGIN.match_template_color(image):
                 opening_panel = None
                 if leaving:
-                    self._tap(ARTENA_DISMISS)
+                    if ARTENA_DISMISS.match_template_color(image):
+                        self._tap(ARTENA_DISMISS)
                     continue
                 if self._tap(ARTENA_BEGIN):
                     challenge_attempted = True
@@ -702,8 +768,11 @@ class ArtenaForge(UI):
                 # A populated first slot rules out an empty box during fade-in.
                 empty = (ARTENA_BOX_EMPTY.match_template_color(image) if server.lang == "cn" else
                          opening_panel is None and ARTENA_DISMISS.match_template_color(image)
-                         and self.image_color_count((286, 179, 353, 245), (248, 248, 246), threshold=20, count=4000))
+                         and self.image_color_count(area_offset(ARTENA_BOX_FIRST_ITEM.area, ARTENA_BOX.button_offset),
+                                                    (248, 248, 246), threshold=20, count=4000))
                 if leaving or empty:
+                    if not ARTENA_DISMISS.match_template_color(image):
+                        continue
                     from_full = False
                     opening_panel = None
                     self._tap(ARTENA_DISMISS)
@@ -716,17 +785,19 @@ class ArtenaForge(UI):
                 # The old carousel stays visible as it fades out. A click
                 # on a stale offer could land on storage underneath it.
                 if closing:
-                    self._tap(self.CLOSE_UPGRADES)
+                    self._close_upgrades()
                     continue
                 # Never repeat a payment on timeout. A lost tap or an
                 # unreadable transition must not force a full game restart.
                 timed_out = panel_timeout.start().reached()
-                choices = [] if timed_out or (leaving and not payment) else self._upgrade_choice()
+                choices = [] if timed_out or (leaving and not payment) else self._upgrade_choice(
+                    ARTENA_UPGRADES.button_offset,
+                )
                 if choices is None:
                     next_offer = None
                     continue
                 prices = {choice.name: self._price(choice) for choice in choices}
-                current = [(c.name, c.button[0], (prices[c.name] > 180).tobytes()) for c in choices]
+                current = [(c.name, c.area, (prices[c.name] > 180).tobytes()) for c in choices]
                 unchanged = {}
                 if payment and not timed_out:
                     # Moving a card or lighting up an unrelated offer does
@@ -769,7 +840,8 @@ class ArtenaForge(UI):
                         # Limit OCR retries on an identical row without
                         # making a transient bad reading permanent. A new
                         # wallet or price bypasses this cache immediately.
-                        check = (current, (image[24:45, 990:1220].min(axis=2) > 180).tobytes())
+                        wallet = self.image_crop(OCR_ARTENA_SILVER, copy=False)
+                        check = (current, (wallet.min(axis=2) > 180).tobytes())
                         if check == checked_row and not quote_refresh.reached():
                             continue
                         changed = check != checked_row
@@ -801,7 +873,7 @@ class ArtenaForge(UI):
                         if budget.reached():
                             break
                         if self._tap(choice):
-                            sent[choice.name] = sum(choice.button[::2]) // 2
+                            sent[choice.name] = choice.area
                     if sent:
                         # Mixing outstanding payments from two bursts would
                         # make attribution by wallet delta ambiguous. A retry
@@ -829,7 +901,7 @@ class ArtenaForge(UI):
                     # The close button may itself still be on cooldown.
                     # Once committed to closing, never buy the fading row.
                     closing = True
-                    self._tap(self.CLOSE_UPGRADES)
+                    self._close_upgrades()
                 continue
             if workshop and not pending_sale and daily_pending is None:
                 if leaving or opening_panel is not None:

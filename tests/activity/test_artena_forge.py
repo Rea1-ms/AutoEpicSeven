@@ -5,8 +5,13 @@ import sys
 import unittest
 from datetime import datetime, timedelta
 from types import SimpleNamespace
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
+import cv2
+import numpy as np
+from PIL import Image
+
+from module.base.utils import area_in_area, area_offset
 from module.config import server
 from module.device.device import Device
 from module.idle import IdleWindow
@@ -16,8 +21,11 @@ from tasks.activity.artena_schedule import ForgeSchedule
 from tasks.activity.assets.assets_activity_artena_forge import (
     ARTENA_CHECK,
     ARTENA_FEVER,
+    ARTENA_SILVER,
+    ARTENA_UPGRADES,
     MAIN_GOTO_ARTENA,
 )
+from tasks.base.route_entry import match_route_entry
 from tests.support.interaction import InteractionReplay, scene
 from tests.support.offline import ROOT, ControlledClock, fixture_image
 
@@ -60,6 +68,201 @@ class ArtenaTests(unittest.TestCase):
         replay = self.replay(*("intl-" + name for name in names))
         replay.task.config.Emulator_PackageName = "OVERSEA-Play"
         return replay
+
+    def test_lobby_requires_complete_equal_counts_before_wake(self):
+        from aes import AutoEpicSeven
+
+        for replay, other in ((self.replay, "artena-intl-badge"), (self.overseas, "artena-badge")):
+            runner = object.__new__(AutoEpicSeven)
+            runner.device = replay("badge")
+            runner.config = runner.device.task.config
+            runner.config.Emulator_Serial = "replay"
+            job = next(item for item in runner.idle_tasks if item.command == "idle_artena_forge")
+            full = runner.device.image
+            # Preserve the actual anvil, red background and separator. The
+            # other capture supplies real, differently valued digit shapes.
+            alternate = fixture_image(MANIFEST, other)
+            missing = full.copy()
+            missing[594:612, 950:980] = full[603, 953]
+            dot = full.copy()
+            dot[594:612, 988:1019] = full[603, 1016]
+            dot[602, 1000] = 255
+            partial = full.copy()
+            partial[594:612, 1004:1019] = full[603, 1016]
+            clipped = full.copy()
+            clipped[594:612, 950:965] = full[603, 953]
+            different = full.copy()
+            different[594:612, 988:1019] = alternate[594:612, 988:1019]
+            # Synthetic 170/170 on both layouts uses the final zero of
+            # 100/100 and the first two digits of 175/175 on each side.
+            zero, digits = (full, alternate) if replay == self.replay else (alternate, full)
+            mixed = full.copy()
+            for left in (956, 988):
+                mixed[594:612, left:left + 16] = digits[594:612, left:left + 16]
+                mixed[594:612, left + 16:left + 24] = zero[594:612, left + 16:left + 24]
+            for mode, unchanged in (("normal", None), ("smart", datetime.max)):
+                runner.config.cross_get = lambda *a, mode=mode, **kw: mode
+                job.describe(runner)
+                runner._forge_schedule.ready_at = datetime.max
+                for label, image, wake in (
+                    ("full", full, True), ("missing stock", missing, False), ("one dot", dot, False),
+                    ("partial capacity", partial, False), ("partial stock", clipped, False),
+                    ("different", different, False), ("mixed", mixed, True),
+                    ("shifted", np.roll(full, (5, -173), axis=(0, 1)), True),
+                    ("stale", np.roll(missing, (5, -173), axis=(0, 1)), False),
+                ):
+                    with self.subTest(lang=server.lang, mode=mode, case=label):
+                        runner.device.image = image
+                        self.assertEqual(job.ready_at(runner), datetime.min if wake else unchanged)
+                        self.assertFalse(runner.device.actions)
+                        self.assertEqual(runner._forge_schedule.ready_at, datetime.max)
+
+    def _price_targets(self, frame, count):
+        # Read the two source images independently of generated offsets,
+        # upgrade selection and the mutable Button held by the click request.
+        folder = ROOT / "assets/share/activity/artena_forge"
+        with Image.open(folder / "ARTENA_SILVER.BUTTON.png") as attribute:
+            price = attribute.convert("RGB").getbbox()
+        with Image.open(folder / "ARTENA_SILVER.png") as source:
+            source = source.convert("RGB")
+            x, y, _, _ = source.getbbox()
+            coin = np.asarray(source.crop(source.getbbox()))
+        targets = []
+        for slot in range(count):
+            left = slot * 225
+            scores = cv2.matchTemplate(frame[600:655, left:left + 225], coin, cv2.TM_CCOEFF_NORMED)
+            _, score, _, (dx, dy) = cv2.minMaxLoc(scores)
+            self.assertGreaterEqual(score, 0.85)
+            targets.append(area_offset(price, (left + dx - x, 600 + dy - y)))
+        return targets
+
+    def test_lobby_badge_follows_entry(self):
+        for replay in (self.replay, self.overseas):
+            full = replay("badge").image
+            plain = replay("no-badge").image
+            with self.subTest(lang=server.lang):
+                self.assertTrue(lobby_storage_full(full))
+                with patch.object(Ocr, "ocr_single_line", side_effect=AssertionError("No badge to read")):
+                    self.assertFalse(lobby_storage_full(plain))
+                no_capacity = full.copy()
+                no_capacity[595:612, 988:1019] = (147, 13, 15)
+                self.assertFalse(lobby_storage_full(no_capacity))
+                moved = np.roll(full, (5, -173), axis=(0, 1))
+                self.assertTrue(lobby_storage_full(moved))
+                entry = match_route_entry(MAIN_GOTO_ARTENA, moved)
+                self.assertTrue(area_in_area(entry.button, (790, 625, 837, 668), threshold=0))
+                # A neighbouring notification (including another complete
+                # badge) cannot authorize the current anvil or a missing one.
+                moved[659:, 765:860] = 0
+                with patch.object(Ocr, "ocr_single_line", side_effect=AssertionError("Missing entrance")):
+                    self.assertFalse(lobby_storage_full(moved))
+                self.assertIsNone(match_route_entry(MAIN_GOTO_ARTENA, moved))
+                moved[655:] = plain[655:]
+                self.assertFalse(lobby_storage_full(moved))
+                for color in ((147, 13, 15), (132, 39, 32)):
+                    noisy = plain.copy()
+                    noisy[588:616, 940:1028] = color
+                    self.assertFalse(lobby_storage_full(noisy))
+                    noisy[598:604, 997:1004] = 255
+                    self.assertFalse(lobby_storage_full(noisy))
+                self.assertFalse(lobby_storage_full(full[:300]))
+                # Changing only the tap target cannot affect badge detection.
+                with patch.object(MAIN_GOTO_ARTENA.matched_button, "_button", (0, 0, 5, 5)):
+                    self.assertTrue(lobby_storage_full(full))
+
+    def test_panel_and_price_targets(self):
+        self.assertIsNone(self.replay("middle-lock").task._upgrade_choice())
+        for replay, name in ((self.replay, "offers"), (self.overseas, "speed")):
+            r = replay(name, "poor", "poor", "start")
+            with self.subTest(lang=server.lang):
+                original = r.image.copy()
+                choices = sorted(r.task._upgrade_choice(), key=lambda c: c.button[0])
+                self.assertEqual(len(choices), 4 if name == "offers" else 5)
+                # Move each card independently; keep the header fixed.
+                offsets = ((4, 2), (-3, 1), (2, -2), (-4, -1), (1, 3))
+                for slot, (dx, dy) in enumerate(offsets):
+                    left = 45 + slot * 225
+                    card = original[357:677, left:left + 205]
+                    r.image[357:677, left:left + 205] = np.roll(card, (dy, dx), axis=(0, 1))
+                moved = sorted(r.task._upgrade_choice(), key=lambda c: c.button[0])
+                self.assertEqual([c.name for c in moved], [c.name for c in choices])
+                with patch.object(ArtenaForge, "UPGRADES", ()):
+                    first, = r.task._upgrade_choice()
+                    self.assertEqual((first.name, first.button), ("ARTENA_FIRST_UPGRADE", moved[0].button))
+                with patch.object(r, "click", wraps=r.click) as clicks:
+                    self.assertTrue(r.task.forge(1.4))
+                # The CN wallet permits only two of four. Every selected
+                # skill must retain its own match up to the device call.
+                paid = moved[:2] if name == "offers" else moved
+                actual = [(call.args[0].name, call.args[0].button) for call in clicks.call_args_list[:-1]]
+                self.assertEqual(actual, [(c.name, c.button) for c in reversed(paid)])
+                self.assertEqual([c.button for c in choices], self._price_targets(original, len(choices)))
+                self.assertEqual([button for _, button in actual], [
+                    area_offset(target, offset) for target, offset in
+                    zip(self._price_targets(original, len(paid)), offsets)
+                ][::-1])
+                self.assertEqual(r.actions[-1], (2, "ARTENA_CLOSE_UPGRADES"))
+                r.image = original
+                self.assertEqual([c.button for c in choices],
+                                 sorted(c.button for c in r.task._upgrade_choice()))
+                for i, (before, after) in enumerate(zip(choices, moved)):
+                    self.assertEqual(after.button, area_offset(before.button, offsets[i]))
+                    self.assertEqual(after.area, area_offset(before.area, offsets[i]))
+                    # The price strip lies between the coin and the animated arrow.
+                    self.assertTrue(area_in_area(before.button, area_offset((105, 612, 196, 646), (i * 225, 0)), 0))
+                    self.assertNotEqual(before.area, before.button)
+                target = ARTENA_SILVER.matched_button
+                with patch.object(target, "_button", (135, 621, 172, 634)):
+                    adjusted = min(r.task._upgrade_choice(), key=lambda c: c.button[0])
+                    self.assertEqual(adjusted.button, (135, 621, 172, 634))
+                    self.assertEqual(adjusted.area, choices[0].area)
+
+                r = replay("poor", "poor", "start")
+                r.image = np.roll(r.image, (4, 6), axis=(0, 1))
+                with patch.object(r, "click", wraps=r.click) as clicks:
+                    self.assertGreater(r.task._read_window(), 0)
+                self.assertEqual(r.actions, [(0, "ARTENA_CLOSE_UPGRADES")])
+                close = clicks.call_args.args[0]
+                self.assertEqual(close.area, area_offset(ARTENA_UPGRADES.area, (6, 4)))
+                self.assertTrue(area_in_area(close.button, (190, 113, 440, 180), 0))
+                self.assertNotEqual(close.area, close.button)
+                r = replay("poor", "start")
+                r.image //= 2
+                self.assertGreater(r.task._read_window(), 0)
+                self.assertEqual(r.actions, [])
+                r = replay("poor", "start")
+                r.image[110:160, 253:344] = 0
+                self.assertGreater(r.task._read_window(), 0)
+                r.task._close_upgrades()
+                self.assertEqual(r.actions, [])
+                r = replay(name)
+                # Moving only a coin beyond the slot's calibrated search
+                # cannot borrow the last successful coin or a neighbour.
+                r.image[606:649, 65:110] = np.roll(r.image[606:649, 65:110], 10, axis=1)
+                self.assertIsNone(r.task._upgrade_choice())
+                r = replay(name)
+                r.image[365:406] = np.roll(r.image[365:406], 10, axis=1)
+                self.assertIsNone(r.task._upgrade_choice())
+                r = replay(name)
+                r.image[367:403, 60:233] = 255
+                self.assertIsNone(r.task._upgrade_choice())
+
+    def test_shifted_delivery_targets(self):
+        for replay, name, slot in ((self.replay, "daily", 0), (self.replay, "fourth", 0),
+                                   (self.overseas, "five", 0), (self.overseas, "five", 3)):
+            r = replay(name)
+            with self.subTest(name=name, slot=slot):
+                # The fourth CN delivery has moved to slot one. For a
+                # separate last-slot case hide only the preceding dots.
+                for i in range(slot):
+                    left = 205 + 211 * i
+                    r.image[437:459, left:left + 18] = 0
+                before = r.task._delivery_ready()
+                self.assertTrue(area_in_area(before.button, area_offset((211, 458, 277, 510), (slot * 211, 0)), 0))
+                r.image = np.roll(r.image, (4, -5), axis=(0, 1))
+                after = r.task._delivery_ready()
+                self.assertEqual(after.button, area_offset(before.button, (-5, 4)))
+                self.assertNotEqual(after.area, after.button)
 
     def test_overseas_workshop(self):
         self.assertTrue(MAIN_GOTO_ARTENA.match_template_color(self.overseas("home").image))
@@ -302,7 +505,11 @@ class ArtenaTests(unittest.TestCase):
             self.assertTrue(r.task.forge(1.9))
         self.assertEqual(r.actions, [(1, "ARTENA_RECOVERY"), (1, "ARTENA_STAMINA"), (1, "ARTENA_BAG"),
                                      (1, "ARTENA_FOOTWORK"), (1, "ARTENA_SNACK"), (3, "ARTENA_CLOSE_UPGRADES")])
-        self.assertEqual([call.args[0].button[0] for call in clicks.call_args_list[:-1]], [1017, 792, 567, 342, 117])
+        sorted_frame = fixture_image(MANIFEST, "artena-middle-sorted")
+        self.assertEqual([call.args[0].button for call in clicks.call_args_list[:-1]],
+                         self._price_targets(sorted_frame, 5)[::-1])
+        for slot, call in zip(reversed(range(5)), clicks.call_args_list[:-1]):
+            self.assertTrue(area_in_area(call.args[0].button, area_offset((105, 612, 196, 646), (slot * 225, 0)), 0))
         r = self.replay("recovery-1", "start")
         self.assertGreater(r.task._read_window(), 0)
         self.assertEqual(r.actions, [(0, "ARTENA_CLOSE_UPGRADES")])
@@ -458,16 +665,50 @@ class ArtenaTests(unittest.TestCase):
             runner.config.Emulator_Serial = "replay"
             runner.config.cross_get = lambda *a, **kw: "normal"
             self.assertTrue(lobby_storage_full(runner.device.image))
-            self.assertEqual(runner._forge_ready_at(), datetime.min)
+            job = next(item for item in runner.idle_tasks if item.command == "idle_artena_forge")
+            self.assertEqual(job.ready_at(runner), datetime.min)
             runner.device = replay("no-badge")
-            self.assertIsNone(runner._forge_ready_at())
+            self.assertIsNone(job.ready_at(runner))
             runner.config.cross_get = lambda *a, **kw: "smart"
-            self.assertEqual(runner._forge_ready_at(), datetime.min)
+            self.assertEqual(job.ready_at(runner), datetime.min)
             runner._forge_schedule.ready_at = datetime.max
-            self.assertEqual(runner._forge_ready_at(), datetime.max)
-            self.assertIsNone(runner._forge_status()["check_at"])
+            self.assertEqual(job.ready_at(runner), datetime.max)
+            self.assertIsNone(job.describe(runner)["check_at"])
             runner.device = replay("badge")
-            self.assertEqual(runner._forge_ready_at(), datetime.min)
+            self.assertEqual(job.ready_at(runner), datetime.min)
+            runner.idle_window = IdleWindow(datetime.max, lambda: False)
+            runner.start = Mock()
+            runner.device.app_is_running = Mock(return_value=False)
+            runner.config.SpecialActivity_ArtenaMode = "normal"
+            runner.config.cross_get = lambda *a, runner=runner, **kw: runner.config.SpecialActivity_ArtenaMode
+            with patch.object(ArtenaForge, "run", return_value=True) as play:
+                self.assertTrue(runner.idle_artena_forge())
+                runner.start.assert_not_called()
+                play.assert_not_called()
+                runner.config.SpecialActivity_ArtenaMode = "smart"
+                self.assertEqual(job.ready_at(runner), datetime.min)
+                started = datetime(2026, 12, 12, 12)
+                with patch("tasks.activity.artena_schedule.datetime", wraps=datetime) as time:
+                    time.now.side_effect = (started, started + timedelta(seconds=23))
+                    self.assertTrue(runner.idle_artena_forge())
+                runner.start.assert_called_once()
+                schedule = play.call_args.kwargs["schedule"]
+                self.assertEqual(schedule.login_seconds, 23)
+                self.assertEqual(play.call_args.kwargs["mode"], "smart")
+                runner.config.config_name = "second"
+                self.assertEqual(job.describe(runner)["mode"], "smart")
+                self.assertIsNot(runner._forge_schedule, schedule)
+                self.assertEqual(runner._forge_schedule.login_seconds, 0)
+                runner.config.SpecialActivity_ArtenaMode = "accelerated"
+                runner.device.app_is_running.return_value = True
+                runner.idle_window = IdleWindow(datetime.now() + timedelta(seconds=3), lambda: False)
+                self.assertEqual(job.ready_at(runner), datetime.min)
+                self.assertTrue(runner.idle_artena_forge())
+                play.assert_called_once()
+                runner.idle_window = IdleWindow(datetime.max, lambda: False)
+                self.assertTrue(runner.idle_artena_forge())
+                self.assertEqual(play.call_args.kwargs["mode"], "accelerated")
+                self.assertEqual(play.call_count, 2)
             self.assertFalse(replay("start").task._automatic())
             r = replay("level", "passive")
             self.assertTrue(r.task._story())
@@ -491,7 +732,8 @@ class ArtenaTests(unittest.TestCase):
         config.SpecialActivity_ArtenaMode = "smart"
         values = {}
         config.cross_get = lambda keys, default=None: values.get(keys, default)
-        enabled = next(job.enabled for job in AutoEpicSeven.idle_tasks if job.command == "idle_artena_forge")
+        job = next(job for job in AutoEpicSeven.idle_tasks if job.command == "idle_artena_forge")
+        enabled = job.enabled
         with patch("tasks.activity.calendar.datetime", wraps=datetime) as clock:
             clock.now.return_value = now
             self.assertFalse(enabled(config))
@@ -516,7 +758,7 @@ class ArtenaTests(unittest.TestCase):
                 runner.config = config
                 status = runner._idle_status(busy=False)["idle_artena_forge"]
                 self.assertEqual((status["mode"], status["state"]), ("smart", "waiting"))
-                self.assertEqual(runner._forge_ready_at(), datetime.min)
+                self.assertEqual(job.ready_at(runner), datetime.min)
                 self.assertNotIn("device", runner.__dict__)
                 self.assertEqual(server.lang, "cn")
             with patch.object(server, "lang", "global_cn"):
@@ -526,23 +768,55 @@ class ArtenaTests(unittest.TestCase):
                 config.Emulator_GameLanguage = "cn"
                 config.Emulator_PackageName = "CN-Official"
                 self.assertTrue(enabled(config))
+                self.assertEqual(job.ready_at(runner), datetime.min)
+                for package in ("auto", "", "unresolved"):
+                    with patch.object(config, "Emulator_PackageName", package):
+                        self.assertFalse(enabled(config))
+                for language in ("auto", "", None):
+                    with patch.object(config, "Emulator_GameLanguage", language):
+                        self.assertTrue(enabled(config))
+                for language in ("en", "jp", "global_cn"):
+                    with patch.object(config, "Emulator_GameLanguage", language):
+                        self.assertFalse(enabled(config))
+            config.Emulator_PackageName = "OVERSEA-Play"
             clock.now.return_value = datetime.fromisoformat("2027-02-04T11:00:00+08:00")
             self.assertFalse(enabled(config))
 
     def test_server_routes_and_deadline(self):
-        for package, lang in (("CN-Official", "cn"), ("OVERSEA-Play", "global_cn"), ("OVERSEA-Play", "global_en")):
+        for package, lang, supported in (("CN-Official", "cn", True), ("OVERSEA-Play", "global_cn", True),
+                                         ("OVERSEA-Play", "global_en", False), ("CN-Official", "global_cn", False),
+                                         ("OVERSEA-Play", "cn", False), ("auto", "cn", False)):
             code = f"""
 from module.config import server
 server.server = {package!r}
 server.set_lang({lang!r})
 from tasks.base import page
 names = [p.name for p in page.Page.iter_pages()]
-assert ("page_artena_forge" in names) == (server.lang in ("cn", "global_cn"))
-if server.lang in ("cn", "global_cn"):
+assert ("page_artena_forge" in names) == {supported!r}
+if {supported!r}:
     for a,b in ((page.page_artena_forge,page.page_main),(page.page_main,page.page_artena_forge)):
         page.Page.init_connection(b)
         assert a.parent is b
     assert page.page_artena_forge in page.page_main.links_need_match
+    from tests.support.history_main_navigation import Route, frame
+    from tests.support.offline import ROOT, fixture_image
+    from module.base.utils import area_in_area
+    import numpy as np
+    manifest = ROOT / "tests/fixtures/historical/manifest.json"
+    prefix = "artena-" if server.lang == "cn" else "artena-intl-"
+    for badge in ("badge", "no-badge"):
+        original = fixture_image(manifest, prefix + badge)
+        missing = original.copy()
+        missing[650:710, 930:1030] = 0
+        moved = np.roll(original, (5, -173), axis=(0, 1))
+        arrival = fixture_image(manifest, prefix + "start")
+        assert page.ARTENA_CHECK.match_template_color(arrival)
+        route = Route([frame(0, missing), frame(1, moved), frame(2, arrival, pages=[page.page_artena_forge])])
+        route.run_route(page.page_artena_forge)
+        (at, button, target), = route.clicks
+        assert at == 1 and button.name == "MAIN_GOTO_ARTENA"
+        assert area_in_area(target, (790, 625, 837, 668), threshold=0)
+        assert route.index == 2
 """
             result = subprocess.run([sys.executable, "-B", "-c", code], cwd=ROOT,
                                     capture_output=True, timeout=45, check=False)

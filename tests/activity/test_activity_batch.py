@@ -6,6 +6,7 @@ _test_server.set_lang("global_cn")
 """Offline activity batch lifecycle: one device, one final return to main."""
 import unittest
 from contextlib import ExitStack
+from datetime import datetime
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -208,6 +209,7 @@ class BatchTests(unittest.TestCase):
 
 class CapturedBatchTests(ActivityReplayCase):
     def test_shared_batch_processes_three_real_selected_pages_and_keeps_dialogs_closed(self):
+        self.set_activity_time(datetime.fromisoformat("2026-10-29T20:54:40+08:00"))
         r = self.replay(CommonActivityBatch, [capture(AVAILABLE), capture(POPUP), capture(RECEIVED),
                         capture(HOME), capture(DAILY), capture(HOME_AFTER), capture(ATTENDANCE)])
         pending = {}
@@ -219,7 +221,7 @@ class CapturedBatchTests(ActivityReplayCase):
             keyword, marker, worker_type = activities[mode]
             worker = object.__new__(worker_type)
             worker.device, worker.config, worker.interval_timer = r, r.task.config, {}
-            worker.activity_id = mode
+            worker.activity_id = "epic_path_2026_10_29" if mode == "epic_path" else mode
             pending[mode] = (keyword, marker, worker)
         with patch.object(r.task, "FULL_PAGE_MARKERS", (*r.task.FULL_PAGE_MARKERS, *DetectiveSearch.FULL_PAGE_MARKERS)):
             self.assertTrue(r.task._run_pending(pending))

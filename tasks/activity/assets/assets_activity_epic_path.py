@@ -1,7 +1,7 @@
 from module.base.button import Button, ButtonWrapper
 
 # This file was auto-generated, do not modify it manually. To generate:
-# ``` python -m dev_tools.button_extract ```
+# ``` python -m dev_tools.assets.button_extract ```
 
 EPIC_PATH_CHECK = ButtonWrapper(
     name='EPIC_PATH_CHECK',
@@ -106,5 +106,52 @@ EPIC_PATH_TASK_RECEIVED = ButtonWrapper(
         color=(141, 106, 114),
         button=(975, 463, 1011, 491),
     ),
+    global_en=None,
+)
+OCR_EPIC_PATH_COUNTDOWN = ButtonWrapper(
+    name='OCR_EPIC_PATH_COUNTDOWN',
+    cn=None,
+    global_cn=Button(
+        file='./assets/global_cn/activity/epic_path/OCR_EPIC_PATH_COUNTDOWN.png',
+        area=(1060, 64, 1279, 91),
+        search=(1040, 44, 1280, 111),
+        color=(106, 116, 128),
+        button=(1060, 64, 1279, 91),
+    ),
+    global_en=None,
+)
+OCR_EPIC_PATH_TASK = ButtonWrapper(
+    name='OCR_EPIC_PATH_TASK',
+    cn=None,
+    global_cn=[
+        Button(
+            file='./assets/global_cn/activity/epic_path/OCR_EPIC_PATH_TASK.png',
+            area=(193, 189, 810, 290),
+            search=(173, 169, 830, 310),
+            color=(223, 192, 195),
+            button=(926, 216, 1058, 261),
+        ),
+        Button(
+            file='./assets/global_cn/activity/epic_path/OCR_EPIC_PATH_TASK.2.png',
+            area=(193, 308, 810, 410),
+            search=(173, 288, 830, 430),
+            color=(223, 191, 194),
+            button=(926, 336, 1058, 381),
+        ),
+        Button(
+            file='./assets/global_cn/activity/epic_path/OCR_EPIC_PATH_TASK.3.png',
+            area=(193, 427, 810, 530),
+            search=(173, 407, 830, 550),
+            color=(226, 194, 197),
+            button=(926, 456, 1058, 501),
+        ),
+        Button(
+            file='./assets/global_cn/activity/epic_path/OCR_EPIC_PATH_TASK.4.png',
+            area=(193, 547, 810, 650),
+            search=(173, 527, 830, 670),
+            color=(226, 194, 197),
+            button=(926, 576, 1058, 621),
+        ),
+    ],
     global_en=None,
 )

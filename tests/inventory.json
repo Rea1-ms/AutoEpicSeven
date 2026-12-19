@@ -9,6 +9,62 @@
       "reason": "两服简中活动回放与分服检查",
       "cases": [
         {
+          "id": "tests.activity.test_artena_forge.ArtenaTests.test_lobby_requires_complete_equal_counts_before_wake",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "artena-badge",
+            "artena-intl-badge"
+          ],
+          "status": "已纳入",
+          "reason": "两服数量与容量不全或不相等不得提早唤醒，核对普通和智能模式"
+        },
+        {
+          "id": "tests.activity.test_artena_forge.ArtenaTests.test_shifted_delivery_targets",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "artena-daily",
+            "artena-intl-five",
+            "artena-fourth"
+          ],
+          "status": "已纳入",
+          "reason": "两服交付卡片的标记与实际点击区"
+        },
+        {
+          "id": "tests.activity.test_artena_forge.ArtenaTests.test_panel_and_price_targets",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "artena-offers",
+            "artena-intl-speed",
+            "artena-start",
+            "artena-intl-start",
+            "artena-poor",
+            "artena-intl-poor",
+            "artena-middle-lock"
+          ],
+          "status": "已纳入",
+          "reason": "两服面板遮挡、关闭、同帧分栏点击与首栏回退"
+        },
+        {
+          "id": "tests.activity.test_artena_forge.ArtenaTests.test_lobby_badge_follows_entry",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "artena-badge",
+            "artena-intl-badge",
+            "artena-no-badge",
+            "artena-intl-no-badge"
+          ],
+          "status": "已纳入",
+          "reason": "两服入口与计数独立定位、换帧及相邻干扰"
+        },
+        {
           "id": "tests.activity.test_artena_forge.ArtenaTests.test_forge_sale_and_quest",
           "category": "流程回放",
           "requires_device": false,
@@ -158,7 +214,14 @@
           "category": "资源基础",
           "requires_device": false,
           "has_automatic_assertion": true,
-          "fixtures": [],
+          "fixtures": [
+            "artena-badge",
+            "artena-intl-badge",
+            "artena-no-badge",
+            "artena-intl-no-badge",
+            "artena-start",
+            "artena-intl-start"
+          ],
           "status": "已纳入",
           "reason": "两服铁匠活动实图、状态变化与操作边界"
         },
@@ -27655,6 +27718,87 @@
       "status": "已迁移",
       "reason": "按具体活动与共用职责整理既有识别、回放和调度用例",
       "cases": [
+        {
+          "id": "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_expiry_between_requests",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "20261029-203901-709",
+            "20261029-213319-743",
+            "20261029-205440-353",
+            "20261029-213321-139",
+            "20261029-213322-958",
+            "20261029-213324-130",
+            "20261029-213328-666"
+          ],
+          "status": "已纳入",
+          "reason": "国际简中入场、领取与已有回执跨越本期截止不得误点或误记完成"
+        },
+        {
+          "id": "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_expiry_during_scroll_search",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "royal-maid-claim-ready",
+            "royal-maid-exchange-page",
+            "20261029-203901-709",
+            "20261029-204832-039"
+          ],
+          "status": "已纳入",
+          "reason": "史诗之路两路侧栏无目标时识字跨截止，禁止过期滑动并保留同批有效签到"
+        },
+        {
+          "id": "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_expiry_during_sidebar",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "20261029-203901-709",
+            "epic-path-reward-only-20261211",
+            "20261029-204832-039"
+          ],
+          "status": "已纳入",
+          "reason": "国际简中史诗之路入选后侧栏跨截止及同批有效签到"
+        },
+        {
+          "id": "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_calendar_scope",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "国际服简中截止前后与未适配组合"
+        },
+        {
+          "id": "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_control_boundaries",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "20261029-205440-353",
+            "20261029-213324-130"
+          ],
+          "status": "已纳入",
+          "reason": "四行按钮位置、邻行回执、文字置信度与矛盾状态"
+        },
+        {
+          "id": "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_shifted_rows_and_countdown",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "20261029-213319-743",
+            "20261029-213321-139",
+            "20261029-213322-958",
+            "20261029-213324-130",
+            "20261029-213328-666",
+            "epic-path-reward-only-20261211"
+          ],
+          "status": "已纳入",
+          "reason": "国际服简中倒计时、任务重排与点击位置"
+        },
         {
           "id": "tests.activity.test_epic_path.EpicPathRecognitionTests.test_real_ocr_reads_four_daily_task_rows",
           "category": "截图识别",
