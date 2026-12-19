@@ -198,6 +198,7 @@
       "scene": "critical_damage",
       "used_by": [
         "tests.equipment_reroll.test_recognition.RecognitionTests.test_critical_damage_screenshot_reads_full_result_and_priority",
+        "tests.core.test_rapidocr.RapidOcrTests.test_same_weights_and_recovery",
         "tests.equipment_reroll.test_recognition.RecognitionTests.test_manifest_covers_the_selected_samples",
         "tests.equipment_reroll.test_recognition.RecognitionTests.test_gold_markers_match_all_real_comparison_rows",
         "tests.equipment_reroll.test_recognition.RecognitionTests.test_no_gold_skips_candidate_ocr_and_keeps_budget_confirmation",

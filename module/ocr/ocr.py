@@ -560,6 +560,7 @@ class OcrWhiteLetterOnComplexBackground(Ocr):
         try:
             result = super().detect_and_ocr(*args, **kwargs)
         finally:
-            self.model.text_detector.box_thresh = backup
+            # Restore the original detector, not the temporary function.
+            text_detector.box_thresh = backup
             self.model.text_detector = text_detector
         return result

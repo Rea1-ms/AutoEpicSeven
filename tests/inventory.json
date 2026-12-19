@@ -3,6 +3,43 @@
   "source_root": "ignored test/ in main checkout",
   "files": [
     {
+      "source": "tests/core/test_rapidocr.py",
+      "business": "可选文字识别",
+      "status": "新增",
+      "reason": "原版默认及显式启用的独立本地模型",
+      "cases": [
+        {
+          "id": "tests.core.test_rapidocr.RapidOcrTests.test_default_and_missing_dependency",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "原版默认、显式选择缺包报错及拒绝未知后端"
+        },
+        {
+          "id": "tests.core.test_rapidocr.RapidOcrTests.test_restore_original_detector_after_enlarging_boxes",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "放大最小框时正常及异常路径均恢复原检测器和阈值"
+        },
+        {
+          "id": "tests.core.test_rapidocr.RapidOcrTests.test_same_weights_and_recovery",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "tests/fixtures/equipment_reroll/critical_damage.png"
+          ],
+          "status": "已纳入",
+          "reason": "装备速度固定框及面板，缺件报错、实装时对照同权重与故障恢复"
+        }
+      ]
+    },
+    {
       "source": "tests/activity/test_artena_forge.py",
       "business": "阿蒂娜的铁匠之路",
       "status": "新增",

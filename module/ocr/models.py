@@ -43,6 +43,18 @@ class TextSystem(TextSystem_):
 
 
 class OcrModel:
+    def __init__(self, *, backend='pponnxcr'):
+        if backend not in ('pponnxcr', 'rapidocr'):
+            raise ValueError(f'Unknown OCR backend: {backend}')
+        self._backend = backend
+
+    def _create(self, model):
+        if self._backend == 'rapidocr':
+            from module.ocr.rapid_adapter import RapidTextSystem
+
+            return RapidTextSystem(model)
+        return TextSystem(model)
+
     def get_by_model(self, model: str) -> TextSystem:
         try:
             return self.__getattribute__(model)
@@ -64,19 +76,19 @@ class OcrModel:
 
     @cached_property
     def zhs(self):
-        return TextSystem('zhs')
+        return self._create('zhs')
 
     @cached_property
     def en(self):
-        return TextSystem('en')
+        return self._create('en')
 
     @cached_property
     def ja(self):
-        return TextSystem('ja')
+        return self._create('ja')
 
     @cached_property
     def zht(self):
-        return TextSystem('zht')
+        return self._create('zht')
 
 
 OCR_MODEL = OcrModel()
