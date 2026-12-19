@@ -61,7 +61,9 @@ class Batch(CommonActivityBatch):
                 self.claims.append(mode)
                 return mode != failed
 
-            pending[mode] = (self._activity_text(keyword), selected, SimpleNamespace(run_claim=claim))
+            # These historical frames replay the original active period.
+            worker = SimpleNamespace(run_claim=claim, _activity_in_window=lambda: True)
+            pending[mode] = (self._activity_text(keyword), selected, worker)
         with patch('tasks.activity.common_activity.ActivityListOcr') as ocr, patch('tasks.activity.common_activity.Timer') as timer:
             ocr.return_value.read.side_effect = lambda image, *, consecutive: image['rows']
             timer.return_value.start.return_value.reached.side_effect = lambda: self.device.image.get('timeout', False)

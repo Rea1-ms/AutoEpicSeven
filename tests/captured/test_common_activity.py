@@ -58,7 +58,10 @@ class RealScreenshotBatchTests(unittest.TestCase):
                 batch.config = SimpleNamespace(Emulator_GameLanguage='auto')
                 batch.interval_timer = {}
                 batch.device = SimpleNamespace(image=load_image(str(path)), stuck_record_add=lambda button: None)
-                workers = {mode: SimpleNamespace(run_claim=Mock(return_value=False)) for mode in MODES}
+                workers = {
+                    mode: SimpleNamespace(run_claim=Mock(return_value=False), _activity_in_window=lambda: True)
+                    for mode in MODES
+                }
                 pending = {mode: (keyword, button, workers[mode])
                            for mode, (keyword, button, _) in batch.ACTIVITIES.items()}
                 with patch('module.ocr.ocr.Ocr.detect_and_ocr') as ocr, patch(
