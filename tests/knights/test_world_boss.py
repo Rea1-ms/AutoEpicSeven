@@ -18,6 +18,7 @@ from tasks.knights.assets.assets_knights_world_boss_entry_resources import (
     WORLD_BOSS_STAMINA_CANCEL,
 )
 from tasks.knights.knights import Knights
+from tasks.knights.world_boss import OCR_WEEKLY_CONTRIBUTION, OcrWeeklyContribution
 from tasks.knights.world_boss_resources import (
     record_world_boss_attempts,
     world_boss_stamina_reserve,
@@ -45,6 +46,74 @@ class WorldBossCaptureTests(unittest.TestCase):
         self.task = object.__new__(Knights)
         self.task.config = enabled_config()
         self.task.device = SimpleNamespace(image=None)
+
+    def test_weekly_contribution_reads_only_the_named_field(self):
+        ocr = OcrWeeklyContribution(OCR_WEEKLY_CONTRIBUTION, lang=self.task._get_world_boss_ocr_lang())
+        self.assertEqual(ocr.button.area, (1068, 111, 1247, 143))
+        # fixture_0488 shows 53,290,952 above two checked tiers. The popup
+        # (fixture_0489) has no contribution field, but shows 277,002,736 gold.
+        with patch.object(ocr.model, 'detect_and_ocr', side_effect=AssertionError('unexpected detection')), \
+                patch.object(ocr.model, 'ocr_single_line', wraps=ocr.model.ocr_single_line) as read:
+            self.task.device.image = fixture_image(MANIFEST, ATTEMPTS)
+            self.assertEqual(self.task._ocr_weekly_contribution_points(ocr), 53290952)
+            read.assert_called_once()
+            self.assertTrue((read.call_args.args[0] == self.task.device.image[111:143, 1087:1230]).all())
+            self.task.device.image = fixture_image(MANIFEST, NO_STAMINA)
+            self.assertIsNone(self.task._ocr_weekly_contribution_points(ocr))
+            read.assert_called_once()
+
+    def test_weekly_contribution_width_and_outside_numbers(self):
+        image = fixture_image(MANIFEST, ATTEMPTS)
+        self.task.device.image = image.copy()
+        frame = self.task.device.image
+        ocr = OcrWeeklyContribution(OCR_WEEKLY_CONTRIBUTION, lang='cn')
+        # Repeat the real number immediately above, below and to the left.
+        frame[79:111, 1068:1247] = frame[143:175, 1068:1247] = image[111:143, 1068:1247]
+        frame[111:143, 918:1068] = image[111:143, 1084:1234]
+        with patch.object(ocr.model, 'detect_and_ocr', side_effect=AssertionError('unexpected detection')):
+            for start, end, expected in [(1159, 1175, 0), (1183, 1231, 952), (1103, 1175, 3290)]:
+                with self.subTest(expected=expected):
+                    frame[111:143, 1068:1247] = 0
+                    left = 1159 - (end - start) // 2
+                    frame[111:143, left:left + end - start] = image[111:143, start:end]
+                    self.assertEqual(self.task._ocr_weekly_contribution_points(ocr), expected)
+            # Prefix the original 53,290,952 with a 9, preserving the centre.
+            frame[111:143, 1068:1247] = 0
+            frame[111:143, 1079:1095] = image[111:143, 1143:1159]
+            frame[111:143, 1095:1239] = image[111:143, 1087:1231]
+            self.assertEqual(self.task._ocr_weekly_contribution_points(ocr), 953290952)
+            # Ten ungrouped digits still fit. The same value with separators
+            # crosses both boundaries and must not be inferred from fragments.
+            frame[111:143, 1068:1247] = 0
+            for i, start in enumerate((1087, 1143, 1087, 1103, 1127, 1143, 1159, 1183, 1199, 1215)):
+                left = 1079 + 16 * i
+                frame[111:143, left:left + 16] = image[111:143, start:start + 16]
+            self.assertEqual(self.task._ocr_weekly_contribution_points(ocr), 5953290952)
+            frame[111:143, 1067:1083] = image[111:143, 1087:1103]
+            frame[111:143, 1083:1091] = image[111:143, 1119:1127]
+            frame[111:143, 1091:1107] = image[111:143, 1143:1159]
+            frame[111:143, 1107:1251] = image[111:143, 1087:1231]
+            self.assertIsNone(self.task._ocr_weekly_contribution_points(ocr))
+            frame[111:143, 1068:1247] = 0
+            self.assertIsNone(self.task._ocr_weekly_contribution_points(ocr))
+
+    def test_weekly_contribution_rejects_partial_and_uncertain_values(self):
+        image = fixture_image(MANIFEST, ATTEMPTS)
+        ocr = OcrWeeklyContribution(OCR_WEEKLY_CONTRIBUTION, lang='cn')
+        self.task.device.image = image.copy()
+        self.task.device.image[111:143, 1088:1097] = 0
+        self.assertIsNone(self.task._ocr_weekly_contribution_points(ocr))
+        self.task.device.image = image.copy()
+        self.task.device.image[111:143, 1143:1159] = 0
+        self.assertIsNone(self.task._ocr_weekly_contribution_points(ocr))
+        self.task.device.image = image[:, :1229]
+        self.assertIsNone(self.task._ocr_weekly_contribution_points(ocr))
+        self.task.device.image = image
+        for text, score in [('53,290,952', 0.49), ('53,290,952', float('nan')), ('53,290,952', None), ('', 1.0),
+                            ('53,290', 1.0), ('53 290 952', 1.0), ('53,29O,952', 1.0)]:
+            with self.subTest(text=text, score=score), \
+                    patch.object(ocr.model, 'ocr_single_line', return_value=(text, score)):
+                self.assertIsNone(self.task._ocr_weekly_contribution_points(ocr))
 
     def test_real_entry_reads_two_attempts_and_six_stamina(self):
         self.task.device.image = fixture_image(MANIFEST, ATTEMPTS)
@@ -86,6 +155,16 @@ class WorldBossResourceTests(unittest.TestCase):
         for item in patches:
             item.start()
             self.addCleanup(item.stop)
+
+    def test_weekly_contribution_requires_one_complete_integer(self):
+        for text, expected in [('0', 0), ('7', 7), ('1290', 1290), ('1,234', 1234),
+                               ('53，290，952', 53290952), ('999999999', 999999999)]:
+            with self.subTest(text=text):
+                self.assertEqual(Knights._extract_weekly_contribution_points(text), expected)
+        for text in ('', ' ', '2/2', '-5', '+5', '5.0', 'O', '1O0', '5 123', '7,12', '1,,000',
+                     '12,3456', '1234,567', '12,345,', '1,234 9,876', '1,000，000', '123abc', '金币123'):
+            with self.subTest(text=text):
+                self.assertIsNone(Knights._extract_weekly_contribution_points(text))
 
     def test_complete_counter_required_with_zero_distinct_from_unknown(self):
         for text, expected in [('2/2', 2), ('1/2', 1), ('0/2', 0), (' 1 / 2 ', 1),
@@ -199,6 +278,39 @@ class WorldBossReplayTests(unittest.TestCase):
         task._read_world_boss_stamina = lambda: resource_values(
             stamina=(replay.frame.get('stamina', 80), 360))['stamina']
         return replay
+
+    def test_weekly_contribution_reads_before_and_after_claim_without_driving_clicks(self):
+        for points in [(None, 952), (53290952, None)]:
+            with self.subTest(points=points):
+                replay = self.replay([scene(), scene(), scene()])
+                task = replay.task
+                reads = []
+
+                def read(ocr, replay=replay, reads=reads, points=points):
+                    self.assertIs(ocr.button, OCR_WEEKLY_CONTRIBUTION)
+                    self.assertEqual(ocr.lang, 'cn')
+                    reads.append(replay.index)
+                    return points[len(reads) - 1]
+
+                task._ocr_weekly_contribution_points = read
+                task._weekly_contribution_tier_state = Mock(side_effect=['claimable', 'received', 'locked'])
+                with patch('tasks.knights.world_boss.logger.attr') as attr:
+                    self.assertTrue(task._claim_weekly_contribution_rewards(skip_first_screenshot=False))
+                self.assertEqual(reads, [1, 2])
+                self.assertEqual(replay.actions, [(1, 'WEEKLY_CONTRIBUTION_TIER_1_RECEIVED')])
+                self.assertEqual([c.args[0].name for c in task._weekly_contribution_tier_state.call_args_list],
+                                 ['WEEKLY_CONTRIBUTION_TIER_1_RECEIVED'] * 2 + ['WEEKLY_CONTRIBUTION_TIER_2_RECEIVED'])
+                attr.assert_called_once_with('WeeklyContribution', '952' if points[0] is None else '53,290,952')
+
+    def test_weekly_contribution_received_and_locked_never_click(self):
+        replay = self.replay([scene()])
+        task = replay.task
+        task._weekly_contribution_tier_state = Mock(side_effect=['received', 'locked'])
+        task._ocr_weekly_contribution_points = Mock(return_value=999999999)
+        self.assertTrue(task._claim_weekly_contribution_rewards())
+        task._ocr_weekly_contribution_points.assert_called_once()
+        self.assertEqual(task._weekly_contribution_tier_state.call_count, 2)
+        self.assertEqual(replay.actions, [])
 
     def test_zero_attempts_exit_without_any_click(self):
         replay = self.replay([scene('CHOOSE_TEAM', attempts=0, stamina=0)])

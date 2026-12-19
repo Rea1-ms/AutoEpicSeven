@@ -29809,6 +29809,67 @@
       "reason": "实际次数与资源约束",
       "cases": [
         {
+          "id": "tests.knights.test_world_boss.WorldBossCaptureTests.test_weekly_contribution_reads_only_the_named_field",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "world-boss-attempts-20261107",
+            "world-boss-no-stamina-20261107"
+          ],
+          "status": "已纳入",
+          "reason": "登记入口与体力弹窗，逐图核对周贡献及数字直读边界"
+        },
+        {
+          "id": "tests.knights.test_world_boss.WorldBossCaptureTests.test_weekly_contribution_width_and_outside_numbers",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "world-boss-attempts-20261107"
+          ],
+          "status": "已纳入",
+          "reason": "实图字形合成零值、短值、九至十位数、越界、邻数与空白"
+        },
+        {
+          "id": "tests.knights.test_world_boss.WorldBossCaptureTests.test_weekly_contribution_rejects_partial_and_uncertain_values",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "world-boss-attempts-20261107"
+          ],
+          "status": "已纳入",
+          "reason": "实图局部截断、缺字、低置信度及异常识别结果"
+        },
+        {
+          "id": "tests.knights.test_world_boss.WorldBossResourceTests.test_weekly_contribution_requires_one_complete_integer",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "周贡献只接受单个完整整数与规范千分位"
+        },
+        {
+          "id": "tests.knights.test_world_boss.WorldBossReplayTests.test_weekly_contribution_reads_before_and_after_claim_without_driving_clicks",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "领取前和稳定后读数，未知不改变原档位动作"
+        },
+        {
+          "id": "tests.knights.test_world_boss.WorldBossReplayTests.test_weekly_contribution_received_and_locked_never_click",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "已领取和锁定档位不点击，不因高分放行"
+        },
+        {
           "id": "tests.knights.test_world_boss.WorldBossCaptureTests.test_real_entry_reads_two_attempts_and_six_stamina",
           "category": "截图识别",
           "requires_device": false,

@@ -1086,6 +1086,9 @@
       "scene": "world-boss-attempts-20261107",
       "capture_type": "emulator_screenshot",
       "used_by": [
+        "tests.knights.test_world_boss.WorldBossCaptureTests.test_weekly_contribution_reads_only_the_named_field",
+        "tests.knights.test_world_boss.WorldBossCaptureTests.test_weekly_contribution_width_and_outside_numbers",
+        "tests.knights.test_world_boss.WorldBossCaptureTests.test_weekly_contribution_rejects_partial_and_uncertain_values",
         "tests.knights.test_world_boss.WorldBossCaptureTests.test_real_entry_reads_two_attempts_and_six_stamina",
         "tests.knights.test_world_boss.WorldBossCaptureTests.test_missing_denominator_is_unknown_after_a_valid_read",
         "tests.knights.test_world_boss.WorldBossCaptureTests.test_stamina_popup_has_specific_cancel_and_rejects_entry"
@@ -1108,6 +1111,7 @@
       "scene": "world-boss-no-stamina-20261107",
       "capture_type": "emulator_screenshot",
       "used_by": [
+        "tests.knights.test_world_boss.WorldBossCaptureTests.test_weekly_contribution_reads_only_the_named_field",
         "tests.knights.test_world_boss.WorldBossCaptureTests.test_stamina_popup_has_specific_cancel_and_rejects_entry"
       ],
       "source": "user-provided e7-stamina-stuck.png",
