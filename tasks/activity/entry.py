@@ -72,7 +72,8 @@ class SpecialActivityEntry:
                 if not activity.run(common_activities):
                     return False
                 common_done = True
-                last_activity = activity
+                if activity.entered_activity_page:
+                    last_activity = activity
                 continue
             elif event.mode == "artena_idle_forge":
                 # All modes yield to due tasks, even when the lobby shows a full box.

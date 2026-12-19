@@ -86,7 +86,8 @@ class BatchTests(unittest.TestCase):
         options = HISTORICAL_OPTIONS if historical else LimitedActivityEntry.COMMON_ACTIVITY_OPTIONS
         for mode in disabled:
             setattr(config, options[mode], False)
-        events = [SimpleNamespace(mode=mode, event_id=mode, end='offline') for mode in modes]
+        events = [SimpleNamespace(mode=mode, event_id=mode, end='offline', contains=lambda now: True)
+                  for mode in modes]
         actions, routes, devices = [], [], []
 
         def route(activity, page, **kwargs):

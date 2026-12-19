@@ -146,9 +146,10 @@ class ActivityNavigationMixin:
                 previous = signature
                 if stable and len(matches) == 1:
                     if self.interval_is_reached(selected_button, interval=2):
+                        destination = OcrResultButton(matches[0], matched_keyword=None)
                         if not self._activity_in_window():
                             return False
-                        self.device.click(OcrResultButton(matches[0], matched_keyword=None))
+                        self.device.click(destination)
                         self.interval_reset(selected_button, interval=2)
                         previous = None
                         continue
@@ -171,6 +172,8 @@ class ActivityNavigationMixin:
                         # needs no stable OCR coordinates; only clicking does.
                         # Reverse at an unchanged viewport or the sweep limit.
                         start, end = (lower, upper) if search_later else (upper, lower)
+                        if not self._activity_in_window():
+                            return False
                         self.device.swipe(start, end, duration=(0.3, 0.4))
                         self.interval_reset(COMMON_ACTIVITY_LIST, interval=2)
                         scrolls += 1

@@ -27773,6 +27773,31 @@
           "reason": "国际简中入场、领取与已有回执跨越本期截止不得误点或误记完成"
         },
         {
+          "id": "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_expiry_during_login",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "epic-path-reward-only-20261211",
+            "20261029-204832-039"
+          ],
+          "status": "已纳入",
+          "reason": "本期在入选、应用检查或登录期间到期，禁止过期启动和跳转，同批有效活动继续"
+        },
+        {
+          "id": "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_expiry_during_gesture_interval",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "20261029-203901-709",
+            "royal-maid-claim-ready",
+            "royal-maid-exchange-page"
+          ],
+          "status": "已纳入",
+          "reason": "单独与批量入口在侧栏间隔判断跨截止，有目标禁点、无目标禁滑，保留界前正常手势"
+        },
+        {
           "id": "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_expiry_during_scroll_search",
           "category": "流程回放",
           "requires_device": false,

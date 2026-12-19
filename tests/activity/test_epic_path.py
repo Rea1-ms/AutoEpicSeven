@@ -15,7 +15,10 @@ from tests.support.offline import ROOT, fixture_image
 server.set_lang("global_cn")
 
 from module.ocr.ocr import Ocr
-from tasks.activity.assets.assets_activity_common import COMMON_ACTIVITY_CHECK
+from tasks.activity.assets.assets_activity_common import (
+    COMMON_ACTIVITY_CHECK,
+    COMMON_ACTIVITY_LIST,
+)
 from tasks.activity.assets.assets_activity_epic_path import (
     EPIC_PATH_CHECK,
     EPIC_PATH_DAILY_TASK_CHECK,
@@ -112,6 +115,112 @@ class EpicPathReplayTests(ActivityReplayCase):
             delay.assert_called_once_with(r.task.config, task="LimitedActivity")
             self.assertFalse(r.task.config.delays)
         return r
+
+    def test_epic_expiry_during_login(self):
+        # The batch is admitted before checking the app. A probe or a login
+        # can each finish after the only reason to navigate has expired.
+        for stage in ("admission", "probe", "running", "login", "direct"):
+            for elapsed in (0.75, 1, 1.25):
+                with self.subTest(stage=stage, seconds=elapsed):
+                    self._check_login_cutoff(stage, elapsed)
+
+        # Login is shared. A later deadline still authorizes the other tab.
+        with (
+            patch("tests.support.activity_replay.ActivityReplay.app_is_running", return_value=False),
+            patch("tasks.login.login.Login.app_start", side_effect=lambda: self.clock.advance(1)) as login,
+        ):
+            r = self._run_final_second([capture(ATTENDANCE)], attendance=True)
+        login.assert_called_once()
+        self.assertFalse(r.actions)
+        self.assertEqual(len(r.task.config.values), 1)
+        self.assertIn("completion_record_2026_10_29", next(iter(r.task.config.values)))
+
+    def _check_login_cutoff(self, stage, elapsed):
+        direct = stage == "direct"
+        cls = EpicPath if direct else CommonActivityBatch
+        r = self.replay(cls, [capture(EPIC_REWARD_ONLY)])
+        self.set_activity_time(datetime.fromisoformat("2026-12-18T01:59:59+08:00"))
+        r.task.config.LimitedActivity_GetCompletionRecord = False
+
+        def checked(config, event):
+            result = is_activity_checked_in_window(config, event)
+            if stage == "admission" and event.mode == "epic_path":
+                self.clock.advance(elapsed)
+            return result
+
+        def probe():
+            if stage in ("probe", "running"):
+                self.clock.advance(elapsed)
+            return stage == "running"
+
+        def start():
+            if stage == "login":
+                self.clock.advance(elapsed)
+
+        def admitted(*args, **kwargs):
+            events = active_activities(*args, **kwargs)
+            self.clock.advance(elapsed)
+            return events
+
+        with (
+            patch.object(r, "app_is_running", side_effect=probe) as running,
+            patch("tasks.login.login.Login.app_start", side_effect=start) as login,
+            patch("tasks.activity.entry.is_activity_checked_in_window", side_effect=checked),
+            patch("tasks.activity.epic_path.active_activities", side_effect=admitted),
+            patch("tasks.activity.entry.delay_next_activity_check"),
+            patch.object(cls, "ui_goto") as route,
+            patch.object(CommonActivityBatch, "ui_page_appear", return_value=True),
+        ):
+            if direct:
+                self.assertTrue(r.task.run_claim())
+            else:
+                self.assertTrue(LimitedActivityEntry(r.task.config, device=r).run())
+        live = elapsed < 1
+        pages = ["page_common_activity"] if direct else ["page_common_activity", "page_main"]
+        expected_login = stage == "login" or (live and stage in ("admission", "probe"))
+        self.assertEqual((login.call_count, [c.args[0].name for c in route.call_args_list]),
+                         (int(expected_login), pages if live else []))
+        self.assertEqual(running.call_count, int(not direct and (live or stage != "admission")))
+        self.assertEqual(bool(r.task.config.values), live)
+        self.assertFalse(r.actions)
+
+    def test_epic_expiry_during_gesture_interval(self):
+        # Advance time after the real interval allows the action, not during
+        # OCR. The third frame lets an erroneous gesture be observed.
+        for direct in (False, True):
+            for visible in (True, False):
+                for delay in (0.25, 0.5, 0.75):
+                    with self.subTest(direct=direct, visible=visible, seconds=delay):
+                        self._check_gesture_cutoff(direct, visible, delay)
+
+    def _check_gesture_cutoff(self, direct, visible, delay):
+        cls = EpicPath if direct else CommonActivityBatch
+        original = cls.interval_is_reached
+        button = EPIC_PATH_CHECK if visible else COMMON_ACTIVITY_LIST
+        attempts = []
+
+        def interval(task, control, interval=5):
+            allowed = original(task, control, interval=interval)
+            if control is button and allowed:
+                attempts.append((task.device.index, interval))
+                self.clock.advance(delay)
+            return allowed
+
+        frames = ([capture(AVAILABLE)] * 3 if visible else
+                  [capture("royal-maid-claim-ready"), capture("royal-maid-exchange-page"),
+                   capture("royal-maid-exchange-page")])
+        with patch.object(cls, "interval_is_reached", interval):
+            if direct:
+                r = self.replay(EpicPath, frames)
+                self.set_activity_time(datetime.fromisoformat("2026-12-18T01:59:59+08:00"))
+                with patch.object(r.task, "ui_goto"):
+                    self.assertTrue(r.task.run_claim())
+            else:
+                r = self._run_final_second(frames)
+        self.assertEqual(attempts, [(1, 2)])
+        self.assertEqual(r.actions, [(1, "史诗之路" if visible else "swipe")] if delay < 0.5 else [])
+        self.assertEqual(r.index, 2 if delay < 0.5 else 1)
+        self.assertFalse(r.task.config.values)
 
     def test_epic_expiry_during_scroll_search(self):
         # These two real sidebars have different pixels but neither shows

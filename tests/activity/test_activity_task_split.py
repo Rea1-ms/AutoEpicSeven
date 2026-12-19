@@ -290,8 +290,13 @@ class SchedulingTests(unittest.TestCase):
                 target = CommonActivityBatch if failing_task == 'LimitedActivity' else AlenciaHandbook
                 entry = LimitedActivityEntry if failing_task == 'LimitedActivity' else SpecialActivityEntry
                 method = '_run_pending' if failing_task == 'LimitedActivity' else 'run_claim'
-                with patch.object(target, method, return_value=False), patch.object(UI, 'ui_goto'), patch(
-                        'tasks.activity.entry.is_activity_checked_in_window', return_value=False):
+                # The batch rechecks the admitted period before visiting the page.
+                with (
+                    patch.object(target, method, return_value=False),
+                    patch.object(UI, 'ui_goto'),
+                    patch('tasks.activity.navigation.aware_time', return_value=SPLIT_NOW),
+                    patch('tasks.activity.entry.is_activity_checked_in_window', return_value=False),
+                ):
                     if failing_task == 'SpecialActivity':
                         # The real handbook owns its read/claim retry deadline.
                         config.task_delay(success=False)

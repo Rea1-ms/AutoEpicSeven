@@ -2508,6 +2508,7 @@
         ]
       ],
       "used_by": [
+        "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_expiry_during_gesture_interval",
         "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_expiry_during_scroll_search",
         "tests.activity.test_royal_maid.RoyalMaidTests.test_after_asia_reset_missing_sidebar_exits_without_claim_while_europe_remains_open",
         "tests.activity.test_royal_maid.RoyalMaidScheduleTests.test_europe_final_second_collects_and_confirms_then_closes",
@@ -2585,6 +2586,7 @@
         ]
       ],
       "used_by": [
+        "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_expiry_during_gesture_interval",
         "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_expiry_during_scroll_search",
         "tests.activity.test_royal_maid.RoyalMaidTests.test_after_asia_reset_missing_sidebar_exits_without_claim_while_europe_remains_open",
         "tests.activity.test_royal_maid.RoyalMaidScheduleTests.test_three_scheduler_wakes_after_asia_reset",
@@ -6181,6 +6183,7 @@
         ]
       ],
       "used_by": [
+        "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_expiry_during_gesture_interval",
         "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_expiry_during_scroll_search",
         "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_expiry_between_requests",
         "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_expiry_during_sidebar",
@@ -6303,6 +6306,7 @@
         ]
       ],
       "used_by": [
+        "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_expiry_during_login",
         "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_expiry_during_scroll_search",
         "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_expiry_during_sidebar",
         "tests.activity.test_royal_maid.RoyalMaidScheduleTests.test_other_reward_still_processed_and_can_wake_after_missing_maid",
@@ -8157,6 +8161,7 @@
         ]
       ],
       "used_by": [
+        "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_expiry_during_login",
         "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_expiry_during_sidebar",
         "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_shifted_rows_and_countdown",
         "tests.activity.test_epic_path.EpicPathReplayTests.test_epic_reward_only_phase_exits_without_click_or_daily_receipt"

@@ -35,12 +35,17 @@ from tasks.base.ui import UI
 class CommonActivityBatch(ActivityNavigationMixin, UI):
     """Handle visible pending events before moving the shared sidebar."""
 
+    entered_activity_page = False
     ACTIVITIES: ClassVar[dict] = {
         "support_reward": ("应援任务", SUPPORT_GATE_CHECK, SupportReward),
         "completion_record": ("完成记录", COMPLETION_RECORD_CHECK, CompletionRecord),
         "epic_path": ("史诗之路", EPIC_PATH_CHECK, EpicPath),
         "royal_maid": (ROYAL_MAID_TITLE, ROYAL_MAID_CHECK, RoyalMaid),
     }
+
+    @staticmethod
+    def _has_live_event(pending) -> bool:
+        return any(handler._activity_in_window() for _, _, handler in pending.values())
 
     def run(self, activities) -> bool:
         """Process enabled, unchecked calendar entries supplied by the entry.
@@ -49,20 +54,29 @@ class CommonActivityBatch(ActivityNavigationMixin, UI):
             in: page_main, any
             out: page_common_activity after checks; current page on failure
         """
+        self.entered_activity_page = False
         pending = {}
         for event in activities:
             keyword, selected, worker = self.ACTIVITIES[event.mode]
             handler = worker(self.config, device=self.device, activity_id=event.event_id)
             handler.activity_window = event
             pending[event.event_id] = (self._activity_text(keyword), selected, handler)
-        if not pending:
-            return True
 
+        # Probing the app and logging in can each outlast the last event.
+        # A skipped visit must not schedule a return trip to the lobby.
+        if not self._has_live_event(pending):
+            return True
         if not self.device.app_is_running():
             from tasks.login.login import Login
 
-            Login(self.config, device=self.device).app_start()
+            login = Login(self.config, device=self.device)
+            if not self._has_live_event(pending):
+                return True
+            login.app_start()
+        if not self._has_live_event(pending):
+            return True
         self.ui_goto(page_common_activity, skip_first_screenshot=True)
+        self.entered_activity_page = True
         success = self._run_pending(pending)
         if not success:
             self.config.task_delay(success=False)
@@ -178,13 +192,12 @@ class CommonActivityBatch(ActivityNavigationMixin, UI):
 
                     if target is not None and stable:
                         button = pending[target][1]
-                        if not pending[target][2]._activity_in_window():
-                            # Sidebar OCR itself may have crossed the cutoff.
-                            # Retire the stale destination on this same frame.
-                            skip_first_screenshot = True
-                            continue
                         if self.interval_is_reached(button, interval=2):
-                            self.device.click(OcrResultButton(matches[target][0], matched_keyword=None))
+                            destination = OcrResultButton(matches[target][0], matched_keyword=None)
+                            if not pending[target][2]._activity_in_window():
+                                skip_first_screenshot = True
+                                continue
+                            self.device.click(destination)
                             self.interval_reset(button, interval=2)
                             # A tap is not confirmation. Keep retrying this target
                             # until its selected marker arrives; never chase another
@@ -216,6 +229,10 @@ class CommonActivityBatch(ActivityNavigationMixin, UI):
                         x = (left + right) // 2
                         upper, lower = (x, top + 100), (x, bottom - 100)
                         start, end = (lower, upper) if search_later else (upper, lower)
+                        # A positive interval check does not extend a period.
+                        # Keep this observation for any still-active companion.
+                        if not self._has_live_event(pending):
+                            return True
                         self.device.swipe(start, end, duration=(0.3, 0.4))
                         self.interval_reset(COMMON_ACTIVITY_LIST, interval=2)
                         scrolls += 1
