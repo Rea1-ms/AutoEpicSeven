@@ -1,13 +1,148 @@
 import re
+from collections.abc import Callable
+from copy import copy
 from dataclasses import dataclass
 from typing import Literal
 
 from module.base.button import ButtonWrapper, ClickButton
+from module.base.timer import Timer
 from module.ocr.language import resolve_ocr_lang as resolve_ocr_lang
-from module.ocr.ocr import Digit, DigitCounter
+from module.ocr.ocr import Digit, DigitCounter, OcrWhiteLetterOnComplexBackground
 
 PurchaseQuantityStrategy = Literal["once", "target", "max"]
 PurchaseAdjustAction = Literal["none", "min", "max", "plus", "minus"]
+
+
+def _store_dialog_item(device) -> str | None:
+    """Only the verified simplified Chinese quantity dialogs can be dismissed."""
+    lang = resolve_ocr_lang(getattr(device, "config", None))
+    if lang != "cn":
+        return None
+
+    def read(name, area):
+        ocr = OcrWhiteLetterOnComplexBackground(ClickButton(area, name=name), lang=lang)
+        text = ocr.ocr_single_line(device.image)
+        return "".join(text.split()) if text else ""
+
+    if read("StoreDialogTitle", (565, 102, 715, 149)) != "购买商品":
+        return None
+    item = read("StoreDialogItem", (644, 300, 815, 329))
+    return item if item in {"混沌票券", "魔罗戈拉"} else None
+
+
+def _store_shelf_has_content(image) -> bool:
+    """Confirm both a selected category and visible stock or a cooldown."""
+    from module.config import server
+    from tasks.store.assets import assets_store_items as items
+    from tasks.store.assets.assets_store_entries import (
+        COMMON_STORE_CHECK,
+        CONQUEST_POINTS_STORE_CHECK,
+        SUB_STORE_ENTRY,
+    )
+
+    def visible(asset, area):
+        # The sidebar and cards move when tabs are inserted. Do not change the
+        # search area or click offset used by the store's purchase workflow.
+        probe = copy(asset.buttons[0])
+        probe.load_search(area)
+        return probe.match_template_color(image)
+
+    if not any(visible(tab, SUB_STORE_ENTRY.area) for tab in (COMMON_STORE_CHECK, CONQUEST_POINTS_STORE_CHECK)):
+        return False
+
+    # A sold-out card can still prove that the shelf has rendered.
+    markers = (
+        items.ITEM_IN_CD, items.DAILY_FREE_ITEM, items.ARENA_FLAG, items.MOBILITY_40,
+        items.MOROGORA, items.POTENTIAL_FRAGMENTS, items.EQUIPMENT_REFORGING_STONE_SELECTION_CHEST,
+        items.LESSER_ACCESSORY_CHARM, items.GREATER_ACCESSORY_CHARM,
+        items.LESSER_ARTIFACT_CHARM, items.GREATER_ARTIFACT_CHARM,
+    )
+    if server.lang == 'global_cn':
+        from tasks.store.assets.assets_store_friendship_gift import FRIENDSHIP_GIFT_ITEM
+        markers += (FRIENDSHIP_GIFT_ITEM,)
+    return any(visible(item, items.STORE_ITEMS_SEARCH.area) for item in markers)
+
+
+def dismiss_store_purchase(device, *, other_page: Callable[[], bool] | None = None) -> bool:
+    """Cancel a leftover quantity dialog once before leaving the store.
+
+    Pages:
+        in: current screenshot, possibly a blocked store
+        out: unobstructed store, unchanged unrelated page, or explicit failure
+    """
+    from tasks.base.assets.assets_base_page import BACK
+    from tasks.base.assets.assets_base_popup import POPUP_CANCEL
+    from tasks.store.assets.assets_store_actions import (
+        BUY_CONFIRM_MULTI,
+        BUY_MAX,
+        BUY_MIN,
+    )
+    from tasks.store.assets.assets_store_entries import STORE_CHECK
+
+    def has_controls():
+        return any(button.match_template(device.image) for button in (BUY_CONFIRM_MULTI, BUY_MIN, BUY_MAX))
+
+    # The store title is still detectable under the overlay. Neither BACK
+    # nor the toolbar can dismiss it. This dialog has a lower row than the
+    # shared cancel asset; never change the search box for other consumers.
+    cancel = copy(POPUP_CANCEL.buttons[0])
+    cancel.load_search((364, 550, 574, 630))
+    x1, y1, x2, y2 = STORE_CHECK.area
+
+    def identify():
+        if (BUY_CONFIRM_MULTI.match_template(device.image)
+                and (BUY_MIN.match_template(device.image) or BUY_MAX.match_template(device.image))
+                and cancel.match_template_color(device.image)):
+            return _store_dialog_item(device)
+        return None
+
+    def title_brightness():
+        return device.image[y1:y2, x1:x2].mean()
+
+    def shelf_visible(dimmed=None):
+        # A bright header can survive a blank or noisy panel.
+        return (STORE_CHECK.match_template(device.image) and not has_controls()
+                and not cancel.match_template(device.image)
+                and BACK.match_template_color(device.image)
+                and (dimmed is None or title_brightness() > 2 * dimmed)
+                and _store_shelf_has_content(device.image))
+
+    if not STORE_CHECK.match_template(device.image) or not has_controls():
+        # A missing marker does not establish a clear page. Never carry a cancel
+        # across an unidentified frame, even if a dialog appears on a later one.
+        for attempt in range(3):
+            if attempt:
+                device.screenshot()
+            if not device.image.any():
+                continue
+            if STORE_CHECK.match_template(device.image):
+                if shelf_visible():
+                    return True
+            elif (other_page is not None and not has_controls()
+                  and not cancel.match_template(device.image) and other_page()):
+                return True
+        return False
+
+    dimmed = title_brightness()
+
+    # Identical controls can belong to a different item by the next frame.
+    # Never act on an unreadable or replaced modal, even to cancel it.
+    previous = identify()
+    if previous is None:
+        return False
+    device.screenshot()
+    if shelf_visible(dimmed):
+        return True
+    if not STORE_CHECK.match_template(device.image) or identify() != previous:
+        return False
+    device.click(cancel)
+    timeout = Timer(4, count=4).start()
+    while True:
+        device.screenshot()
+        if shelf_visible(dimmed):
+            return True
+        if timeout.reached():
+            return False
 
 
 @dataclass(frozen=True)

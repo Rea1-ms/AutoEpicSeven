@@ -10,15 +10,18 @@ if __name__ == "__main__":
              "进入装备背包并读取已用格数和容量，不更新统计。")
     raise SystemExit(0)
 
+from module.config.config import TaskDeferred
 from module.game_info.context import level_cap
 from module.logger import logger
 from module.ocr.ocr import Digit, DigitCounter
 from tasks.arena.dashboard import ArenaDashboardMixin
 from tasks.arena.entry import ArenaEntryMixin
 from tasks.base.page import (
+    Page,
     page_combat_season,
     page_inventory_equipment,
     page_main,
+    page_store,
 )
 from tasks.base.resource_bar import (
     RESOURCE_BAR_LAYOUT_COMBAT,
@@ -27,6 +30,7 @@ from tasks.base.resource_scheduling import ResourceCoordinator
 from tasks.base.ui import UI
 from tasks.dungeon.assets.assets_dungeon_configs_combat_entry import OCR_SEASON_CHECK
 from tasks.item.assets.assets_item_inventory import OCR_EQUIPMENT_COUNT
+from tasks.store.purchase import dismiss_store_purchase
 
 
 class E7Digit(Digit):
@@ -120,6 +124,13 @@ class DataUpdate(ArenaEntryMixin, ArenaDashboardMixin, UI):
             return False
         return self._update_arena_dashboard_snapshot(skip_first_screenshot=True)
 
+    def _known_non_store_page(self) -> bool:
+        # Reuse the same page checks as navigation, without clicking or running recovery.
+        return any(
+            self.ui_page_appear(page) for page in Page.iter_pages()
+            if page != page_store and page.links and page.check_button is not None
+        )
+
     def run(self):
         logger.hr("Data Update", level=1)
         coordinator = ResourceCoordinator(self.config)
@@ -136,10 +147,27 @@ class DataUpdate(ArenaEntryMixin, ArenaDashboardMixin, UI):
         if not hasattr(self.device, "image") or self.device.image is None:
             self.device.screenshot()
 
+        # A store request may have merged with an earlier claim. Its
+        # original source does not identify the page we actually inherited.
+        if coordinator.pending and not dismiss_store_purchase(self.device, other_page=self._known_non_store_page):
+            logger.warning("DataUpdate: could not confirm a clear page before navigation")
+            return False
+
         if lightweight:
             self.ui_goto(page_main, skip_first_screenshot=False)
-            coordinator.finish_refresh()
-            return not coordinator.pending
+            if not coordinator.pending:
+                return True
+            if not self.is_in_main(interval=0):
+                logger.warning("DataUpdate: home no longer confirmed during resource sync")
+                return False
+            # A full scan may have become due during login/navigation. Do
+            # not postpone it for another half hour or charge it as a failure.
+            if coordinator.lightweight_refresh():
+                target = coordinator.finish_refresh()
+                if target:
+                    raise TaskDeferred(f"Pending resources {sorted(coordinator.pending)}; retry at {target}")
+                logger.warning("DataUpdate: resource retry not scheduled")
+                return False
 
         updated_any = False
 

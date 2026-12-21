@@ -410,6 +410,90 @@ class SchedulerProgressIntegrationTests(unittest.TestCase):
                     else:
                         runner.config.task_delay.assert_called_once_with(success=False, task='Pets')
 
+    def test_dashboard_deferrals_preserve_real_failures_and_batch_across_reentry(self):
+        from tasks.base.resource_scheduling import ResourceCoordinator
+        from tasks.item.data_update import DataUpdate
+        from tests.support.resources import ResourceConfig, resource_values
+
+        runner = self.runner(AutoEpicSeven)
+        config = ResourceConfig()
+        config.task.command = 'DataUpdate'
+        sync = ResourceCoordinator(config)
+        runner.config.cross_get.side_effect = config.cross_get
+        updater = object.__new__(DataUpdate)
+        updater.config = config
+        updater.device = SimpleNamespace(image=object(), app_is_running=lambda: True)
+        updater.is_in_main = Mock(return_value=True)
+        updater.ui_goto = Mock()
+        self.stack.enter_context(patch('tasks.item.data_update.dismiss_store_purchase', return_value=True))
+        runner.data_update = updater.run
+        runner.mail = Mock(return_value=True)
+        now = datetime.now().replace(microsecond=0)
+
+        def next_task():
+            nonlocal now
+            # A store read, a mail read after another task cleared the first
+            # request, and two retries of that same mail request.
+            for attempt, source in zip((1, 1, 2, 3), ('Store', 'Mail', None, None), strict=True):
+                if source:
+                    sync.request(source, keys=('arena_flag',))
+                else:
+                    now = config.cross_get('DataUpdate.Scheduler.NextRun')
+                yield 'DataUpdate'
+                self.assertNotIn('DataUpdate', runner.failure_record)
+                pending = sync._load()[1]
+                self.assertEqual(set(pending['pending']), {'arena_flag'})
+                self.assertEqual(pending['pending']['arena_flag']['source'], source or 'Mail')
+                self.assertEqual(pending['refresh_attempts'], attempt)
+                if attempt == 3:
+                    self.assertEqual(pending['refresh_run'], pending['full_due'])
+                self.assertEqual(runner.execution_progress.completed, int(source != 'Store'))
+                self.assertEqual(runner.execution_progress.total, 1 if source == 'Store' else 2)
+                if source == 'Store':
+                    sync.observe(resource_values(arena_flag=(0, 5)), 'Arena')
+                    self.assertFalse(sync.pending)
+                    self.assertNotIn('refresh_attempts', sync._load()[1])
+                    yield 'Mail'
+            self.assertFalse(runner.execution_progress.update_pending([]))
+            self.assertEqual(runner.execution_progress.completed, 0)
+
+            # CN: a missing stamina field, a real navigation failure, and
+            # another incomplete frame after a different task refreshed it.
+            sync.observe(resource_values(arena_flag=(1, 5)), 'Arena')
+            sync.request('Knights', keys=('stamina',))
+            yield 'DataUpdate'
+            self.assertNotIn('DataUpdate', runner.failure_record)
+            sync.observe(resource_values(stamina=(1, 350)), 'Main')
+            sync.request('Store', keys=('stamina',))
+            updater.is_in_main.return_value = False
+            yield 'DataUpdate'
+            self.assertEqual(runner.failure_record['DataUpdate'], 1)
+            self.assertNotIn('refresh_attempts', sync._load()[1])
+            updater.is_in_main.return_value = True
+            yield 'DataUpdate'
+            self.assertEqual(runner.failure_record['DataUpdate'], 1)
+            self.assertEqual(runner.execution_progress.completed, 0)
+            updater.is_in_main.return_value = False
+            for count in (1, 2):
+                now = config.cross_get('DataUpdate.Scheduler.NextRun')
+                self.assertEqual(runner.failure_record['DataUpdate'], count)
+                yield 'DataUpdate'
+
+        runner.get_next_task = Mock(side_effect=next_task())
+        with (
+            patch('tasks.base.resource_scheduling.local_now', side_effect=lambda: now),
+            self.assertRaises(SystemExit) as error,
+        ):
+            runner.loop()
+        self.assertEqual(error.exception.code, 1)
+        self.assertEqual(runner.failure_record, {'Mail': 0, 'DataUpdate': 3})
+        self.assertEqual(sync.pending, {'stamina'})
+        self.assertEqual(sync._load()[1]['pending']['stamina']['source'], 'Store')
+        self.assertEqual(sync._load()[1]['refresh_attempts'], 1)
+        self.notify.assert_called_once()
+        self.assertEqual(runner.checker.check_now.call_count, 2)
+        self.assertEqual(updater.ui_goto.call_count, 9)
+
     def test_three_explicit_failures_reach_the_scheduler_takeover_limit(self):
         for disconnected in (False, True):
             with self.subTest(disconnected=disconnected), patch('tasks.login.login.Login') as login:

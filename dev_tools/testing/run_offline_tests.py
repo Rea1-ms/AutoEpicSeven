@@ -221,6 +221,7 @@ KNIGHTS_FIXTURE_MANIFEST = ROOT / "tests" / "fixtures" / "knights" / "manifest.j
 HISTORICAL_FIXTURE_MANIFEST = ROOT / "tests" / "fixtures" / "historical" / "manifest.json"
 SECRET_SHOP_FIXTURE_MANIFEST = ROOT / "tests" / "fixtures" / "secret_shop" / "manifest.json"
 ARENA_FIXTURE_MANIFEST = ROOT / "tests" / "fixtures" / "arena" / "manifest.json"
+STORE_FIXTURE_MANIFEST = ROOT / "tests" / "fixtures" / "store" / "manifest.json"
 AUTOMATON_TOWER_FIXTURE_MANIFEST = ROOT / "tests" / "fixtures" / "automaton_tower" / "manifest.json"
 LOGIN_UPDATE_FIXTURE_MANIFEST = ROOT / "tests" / "fixtures" / "login_update" / "manifest.json"
 
@@ -294,7 +295,7 @@ def fixture_manifest(verify):
     # tests run rather than silently replacing another business's evidence.
     for manifest in (FIXTURE_MANIFEST, SANCTUARY_FIXTURE_MANIFEST, KNIGHTS_FIXTURE_MANIFEST, HISTORICAL_FIXTURE_MANIFEST,
                      SECRET_SHOP_FIXTURE_MANIFEST, ARENA_FIXTURE_MANIFEST, AUTOMATON_TOWER_FIXTURE_MANIFEST,
-                     LOGIN_UPDATE_FIXTURE_MANIFEST):
+                     LOGIN_UPDATE_FIXTURE_MANIFEST, STORE_FIXTURE_MANIFEST):
         raw = json.loads(manifest.read_text(encoding="utf-8"))
         entries = raw.get("fixtures")
         if raw.get("version") != 1 or not isinstance(entries, dict) or not entries:

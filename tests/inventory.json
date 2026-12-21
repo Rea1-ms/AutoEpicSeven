@@ -812,7 +812,7 @@
           "reason": "天空石更新对应面板，生命之叶单独记录，原有行动力保持不变。"
         },
         {
-          "id": "tests.core.test_resource_bar_partial.CapturedPartialResourceBarTests.test_real_main_without_flag_reads_stamina_and_skystone",
+          "id": "tests.core.test_resource_bar_partial.CapturedPartialResourceBarTests.test_real_main_with_red_background_reads_flag_stamina_and_skystone",
           "category": "截图识别",
           "requires_device": false,
           "has_automatic_assertion": true,
@@ -820,7 +820,7 @@
             "tests/fixtures/arena/global_cn/MuMu-20261019-201526-416.png"
           ],
           "status": "已纳入",
-          "reason": "使用缺少旗帜图标的主页截图，核对行动力和天空石的实际数值。"
+          "reason": "红色背景主页可见 5/5，核对旗帜、行动力和天空石的实际读数。"
         },
         {
           "id": "tests.core.test_resource_bar_partial.CapturedPartialResourceBarTests.test_real_main_missing_right_anchor_does_not_guess_stamina_boundary",
@@ -832,6 +832,42 @@
           ],
           "status": "已纳入",
           "reason": "在同一张主页截图中遮住右侧图标，验证无法确定边界时跳过行动力。"
+        },
+        {
+          "id": "tests.core.test_resource_bar_partial.CapturedPartialResourceBarTests.test_home_flag_zero_cn_control_and_missing_boundaries",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "tests/fixtures/historical/global_cn/mission_reward/20261017-004551-316.png",
+            "tests/fixtures/historical/cn/mission_reward/20261015-195327-585.png",
+            "tests/fixtures/arena/global_cn/MuMu-20261019-201526-416.png"
+          ],
+          "status": "已纳入",
+          "reason": "双服主页旗帜实图及缺旗、缺体力图标对照"
+        },
+        {
+          "id": "tests.core.test_resource_bar_partial.CapturedPartialResourceBarTests.test_arena_flag_control_and_zero",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "tests/fixtures/arena/global_cn/MuMu-20261015-165556-841.png",
+            "tests/fixtures/arena/global_cn/MuMu-20261021-001015-030.png"
+          ],
+          "status": "已纳入",
+          "reason": "竞技场有旗、零旗和相邻征服点数边界"
+        },
+        {
+          "id": "tests.core.test_resource_bar_partial.CapturedPartialResourceBarTests.test_cn_arena_flag_requires_both_live_icons_and_digits",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "tests/fixtures/arena/cn/20261216-130658-015.png"
+          ],
+          "status": "新增",
+          "reason": "国服竞技场实帧旗帜为5/5。分别遮住旗帜图标、征服点图标或数字，均不得写入。"
         }
       ]
     },
@@ -1285,6 +1321,99 @@
           "fixtures": [],
           "status": "已纳入",
           "reason": "免费商品单击直接领奖；奖励等待、关闭重试与无进展局部退出"
+        },
+        {
+          "id": "tests.store.test_purchase.PurchaseReplayTests.test_dashboard_after_store_timeout_cancels_only_the_visible_dialog",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "tests/fixtures/store/global_cn/20261214-162358-223.png",
+            "tests/fixtures/store/global_cn/20261214-162422-790.png",
+            "tests/fixtures/store/cn/20261214-165403-170.png",
+            "tests/fixtures/store/cn/20261214-165427-976.png",
+            "tests/fixtures/store/global_cn/20261214-165440-270.png"
+          ],
+          "status": "已纳入",
+          "reason": "双服同商品两张不同实图模拟拼接，取消一次后持框则失败，换货或遮挡不点，货架和已消失不误点"
+        },
+        {
+          "id": "tests.store.test_purchase.PurchaseReplayTests.test_dashboard_never_navigates_from_an_obscured_store_frame",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "tests/fixtures/store/global_cn/20261214-162358-223.png",
+            "tests/fixtures/store/cn/20261214-165403-170.png"
+          ],
+          "status": "已纳入",
+          "reason": "两服超时图从第390、84或0行起整宽遮黑，持续不明时限制重采，禁止导航和点击并保留待办与时间"
+        },
+        {
+          "id": "tests.store.test_purchase.PurchaseReplayTests.test_dashboard_blocks_store_when_only_quantity_searches_are_hidden",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "tests/fixtures/store/global_cn/20261214-162358-223.png",
+            "tests/fixtures/store/cn/20261214-165403-170.png"
+          ],
+          "status": "已纳入",
+          "reason": "两服只遮三个数量控件搜索区，仍可确认商品与取消按钮时禁止盲目导航、付款、重购或误取消"
+        },
+        {
+          "id": "tests.store.test_purchase.PurchaseReplayTests.test_dashboard_accepts_confirmed_home_and_clear_shelf_before_navigation",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "tests/fixtures/historical/cn/mission_reward/20261015-195327-585.png",
+            "tests/fixtures/historical/global_cn/mission_reward/20261017-004551-316.png",
+            "tests/fixtures/store/global_cn/20261214-165440-270.png",
+            "tests/fixtures/store/global_cn/20261214-162358-223.png"
+          ],
+          "status": "已纳入",
+          "reason": "两服已确认主页和国际服亮色货架，另模拟两帧黑屏后恢复，区分导航入口与首帧实际点击请求"
+        },
+        {
+          "id": "tests.store.test_purchase.PurchaseReplayTests.test_dashboard_requires_shelf_content_below_an_active_store_header",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "tests/fixtures/store/global_cn/20261214-165440-270.png",
+            "tests/fixtures/store/global_cn/20261214-162358-223.png",
+            "tests/fixtures/store/cn/20261214-165403-170.png",
+            "tests/fixtures/historical/cn/mission_reward/20261015-195327-585.png",
+            "tests/fixtures/historical/global_cn/mission_reward/20261017-004551-316.png"
+          ],
+          "status": "已纳入",
+          "reason": "模拟亮标题下的低灰、中灰、单点、稀疏噪点及近黑分块，双服核导航、首次指令、待办与旧时间，补迟到弹窗及恢复对照"
+        },
+        {
+          "id": "tests.store.test_purchase.PurchaseReplayTests.test_dashboard_mobility_only_shelf_requires_uncovered_item",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "tests/fixtures/store/global_cn/20261214-165440-270.png"
+          ],
+          "status": "已纳入",
+          "reason": "使用已审货架模拟仅体力商品标志可见和只遮住该标志，核实分类未变及导航与禁止动作"
+        },
+        {
+          "id": "tests.store.test_purchase.PurchaseReplayTests.test_store_wrong_gift_and_zero_quantity_never_authorize_payment",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "tests/fixtures/store/global_cn/20261214-162358-223.png",
+            "tests/fixtures/store/global_cn/20261214-162422-790.png",
+            "tests/fixtures/store/cn/20261214-165403-170.png",
+            "tests/fixtures/store/cn/20261214-165427-976.png"
+          ],
+          "status": "已纳入",
+          "reason": "模拟货架选择后加载两服实拍弹窗，错商品和无可购数量时均不付款。"
         }
       ]
     },
@@ -9814,6 +9943,60 @@
           "fixtures": [],
           "status": "已纳入",
           "reason": "登录途中完成资源补读后仍保留轻量意图，不触发多余完整巡查"
+        },
+        {
+          "id": "tests.core.test_data_update.ResourceCoordinationTests.test_pending_retry_stops_at_full_due_and_uses_enabled_arena",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "连续三轮缺旗时保留原时间，仅第三轮成功排期后告警一次，跨日结算竞技场补零"
+        },
+        {
+          "id": "tests.core.test_data_update.ResourceCoordinationTests.test_third_retry_requires_committed_schedule_and_state_before_warning",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "第三轮补读分别静默丢失排期、资源状态或两者，禁止误延期和误报告完整巡查，双写回读后仅告警一次"
+        },
+        {
+          "id": "tests.core.test_data_update.ResourceCoordinationTests.test_full_scan_becomes_due_during_home_navigation",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "回主页导航时推进到完整期限，切换完整巡查并保留待办、旧时间及重置补读次数"
+        },
+        {
+          "id": "tests.core.test_data_update.ResourceCoordinationTests.test_delayed_retry_callbacks_keep_first_configuration_and_drop_set",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "在第四轮结束后重新调用首轮回调，核对丢写集合、读写记录与配置没有串轮"
+        },
+        {
+          "id": "tests.core.test_data_update.ResourceCoordinationTests.test_incomplete_refresh_requires_home_and_confirmed_future_write",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "主页失效、禁用和排期写入失败不能按延期处理"
+        },
+        {
+          "id": "tests.core.test_data_update.ResourceCoordinationTests.test_midnight_full_scan_does_not_depend_on_flag_or_force_arena",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "跨日完整巡查后竞技场禁用仍保留缺项，恢复补读预算且无提前告警"
         }
       ]
     },
@@ -23372,7 +23555,8 @@
             "tests/fixtures/arena/global_cn/MuMu-20261019-201532-705.png",
             "tests/fixtures/arena/global_cn/MuMu-20261019-201534-380.png",
             "tests/fixtures/arena/global_cn/MuMu-20261019-201536-225.png",
-            "tests/fixtures/arena/global_cn/MuMu-20261021-001015-030.png"
+            "tests/fixtures/arena/global_cn/MuMu-20261021-001015-030.png",
+            "tests/fixtures/arena/cn/20261216-130658-015.png"
           ],
           "status": "已纳入",
           "reason": "竞技场状态、入口与结算回归；真实截图和模拟观察分别登记"
@@ -23412,7 +23596,8 @@
             "tests/fixtures/arena/global_cn/MuMu-20261019-201532-705.png",
             "tests/fixtures/arena/global_cn/MuMu-20261019-201534-380.png",
             "tests/fixtures/arena/global_cn/MuMu-20261019-201536-225.png",
-            "tests/fixtures/arena/global_cn/MuMu-20261021-001015-030.png"
+            "tests/fixtures/arena/global_cn/MuMu-20261021-001015-030.png",
+            "tests/fixtures/arena/cn/20261216-130658-015.png"
           ],
           "status": "已纳入",
           "reason": "竞技场状态、入口与结算回归；真实截图和模拟观察分别登记"
@@ -23438,7 +23623,8 @@
             "tests/fixtures/arena/global_cn/MuMu-20261019-201532-705.png",
             "tests/fixtures/arena/global_cn/MuMu-20261019-201534-380.png",
             "tests/fixtures/arena/global_cn/MuMu-20261019-201536-225.png",
-            "tests/fixtures/arena/global_cn/MuMu-20261021-001015-030.png"
+            "tests/fixtures/arena/global_cn/MuMu-20261021-001015-030.png",
+            "tests/fixtures/arena/cn/20261216-130658-015.png"
           ],
           "status": "已纳入",
           "reason": "竞技场状态、入口与结算回归；真实截图和模拟观察分别登记"
@@ -23464,7 +23650,8 @@
             "tests/fixtures/arena/global_cn/MuMu-20261019-201532-705.png",
             "tests/fixtures/arena/global_cn/MuMu-20261019-201534-380.png",
             "tests/fixtures/arena/global_cn/MuMu-20261019-201536-225.png",
-            "tests/fixtures/arena/global_cn/MuMu-20261021-001015-030.png"
+            "tests/fixtures/arena/global_cn/MuMu-20261021-001015-030.png",
+            "tests/fixtures/arena/cn/20261216-130658-015.png"
           ],
           "status": "已纳入",
           "reason": "竞技场状态、入口与结算回归；真实截图和模拟观察分别登记"
@@ -24247,6 +24434,15 @@
           "fixtures": [],
           "status": "已纳入",
           "reason": "空闲任务的进入、让出、重排和调度隔离"
+        },
+        {
+          "id": "tests.core.test_execution_progress.SchedulerProgressIntegrationTests.test_dashboard_deferrals_preserve_real_failures_and_batch_across_reentry",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "补齐后换来源重计补读，部分延期保留真实失败次数，三败停机仍有待办"
         }
       ]
     },
@@ -27487,7 +27683,8 @@
             "20261019-201532-705",
             "20261019-201534-380",
             "20261019-201536-225",
-            "20261021-001015-030"
+            "20261021-001015-030",
+            "20261216-130658-015"
           ],
           "status": "已纳入",
           "reason": "竞技场实图不调用启动识字；下一帧标题立即恢复；背景替换为明确模拟，完整文字与遮挡判断保持不变"

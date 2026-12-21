@@ -4316,7 +4316,10 @@
         ]
       ],
       "used_by": [
-        "tests.core.test_daily_missions.DailyCaptureTests.test_homepage_does_not_create_daily_state"
+        "tests.core.test_daily_missions.DailyCaptureTests.test_homepage_does_not_create_daily_state",
+        "tests.core.test_resource_bar_partial.CapturedPartialResourceBarTests.test_home_flag_zero_cn_control_and_missing_boundaries",
+        "tests.store.test_purchase.PurchaseReplayTests.test_dashboard_accepts_confirmed_home_and_clear_shelf_before_navigation",
+        "tests.store.test_purchase.PurchaseReplayTests.test_dashboard_requires_shelf_content_below_an_active_store_header"
       ]
     },
     "20261015-195330-291": {
@@ -4586,7 +4589,10 @@
         ]
       ],
       "used_by": [
-        "tests.core.test_global_daily_missions.GlobalDailyCaptureTests.test_real_home_and_menu_never_create_daily_mission_state"
+        "tests.core.test_global_daily_missions.GlobalDailyCaptureTests.test_real_home_and_menu_never_create_daily_mission_state",
+        "tests.core.test_resource_bar_partial.CapturedPartialResourceBarTests.test_home_flag_zero_cn_control_and_missing_boundaries",
+        "tests.store.test_purchase.PurchaseReplayTests.test_dashboard_accepts_confirmed_home_and_clear_shelf_before_navigation",
+        "tests.store.test_purchase.PurchaseReplayTests.test_dashboard_requires_shelf_content_below_an_active_store_header"
       ]
     },
     "20261017-004552-856": {

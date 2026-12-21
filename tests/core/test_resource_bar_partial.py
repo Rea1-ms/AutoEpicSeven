@@ -237,11 +237,12 @@ class ResourceDashboardWriteTests(unittest.TestCase):
 
 
 class CapturedPartialResourceBarTests(unittest.TestCase):
-    def test_real_main_without_flag_reads_stamina_and_skystone(self):
+    def test_real_main_with_red_background_reads_flag_stamina_and_skystone(self):
         reader = reader_for_image(fixture_image(MANIFEST, "20261019-201526-416"))
         result = reader.inspect_resource_bar_status(RESOURCE_BAR_LAYOUT_MAIN, "Main")
-        self.assertIn("arena_flag=miss", result.icon_matches)
-        self.assertEqual(set(result.final), {"stamina", "skystone"})
+        self.assertEqual(result.icon_offsets.get("arena_flag"), (125, 0))
+        self.assertEqual(set(result.final), {"arena_flag", "stamina", "skystone"})
+        self.assertEqual((result.final["arena_flag"].value, result.final["arena_flag"].total), (5, 5))
         self.assertEqual((result.final["stamina"].value, result.final["stamina"].total), (360, 360))
         self.assertEqual(result.final["skystone"].value, 902)
 
@@ -251,5 +252,78 @@ class CapturedPartialResourceBarTests(unittest.TestCase):
         # capture, not a second device capture or a guessed numeric field.
         reader.device.image[12:52, 887:914] = 0
         result = reader.inspect_resource_bar_status(RESOURCE_BAR_LAYOUT_MAIN, "Main")
-        self.assertIsNone(result.final)
+        self.assertEqual(set(result.final), {"arena_flag"})
         self.assertIn("skystone=miss", result.icon_matches)
+
+    def test_home_flag_zero_cn_control_and_missing_boundaries(self):
+        self.addCleanup(server.set_lang, 'global_cn')
+        history = ROOT / "tests/fixtures/historical/manifest.json"
+        for lang, key, expected in (
+            ("global_cn", "20261017-004551-316", 0),
+            ("cn", "20261015-195327-585", 5),
+        ):
+            with self.subTest(lang=lang):
+                server.set_lang(lang)
+                reader = reader_for_image(fixture_image(history, key))
+                result = reader.inspect_resource_bar_status(RESOURCE_BAR_LAYOUT_MAIN, "Main")
+                self.assertIn("arena_flag", result.final)
+                flag = result.final["arena_flag"]
+                self.assertEqual((flag.value, flag.total), (expected, 5))
+
+        server.set_lang("global_cn")
+        # These are occlusions of a registered frame, not extra captures.
+        for left, right, keys in ((678, 708, {"stamina", "skystone"}), (758, 786, {"skystone"})):
+            reader = reader_for_image(fixture_image(MANIFEST, "20261019-201526-416"))
+            reader.device.image[12:52, left:right] = 0
+            result = reader.inspect_resource_bar_status(RESOURCE_BAR_LAYOUT_MAIN, "Main")
+            self.assertEqual(set(result.final), keys)
+
+    def test_arena_flag_control_and_zero(self):
+        from tasks.arena.dashboard import ArenaDashboardMixin
+
+        for key, expected in (("20261015-165556-841", 9), ("20261021-001015-030", 0)):
+            reader = reader_for_image(fixture_image(MANIFEST, key))
+            reader.write_resource_bar_status = Mock()
+            self.assertEqual(ArenaDashboardMixin._ocr_arena_flag_status(reader), (expected, 5))
+            reading = reader.write_resource_bar_status.call_args.args[0]
+            self.assertEqual(set(reading), {"arena_flag"})
+
+    def test_cn_arena_flag_requires_both_live_icons_and_digits(self):
+        from tasks.arena.dashboard import ArenaDashboardMixin
+
+        self.addCleanup(server.set_lang, server.lang)
+        server.set_lang("cn")
+        image = fixture_image(MANIFEST, "20261216-130658-015")
+        layout = ("arena_flag", "conquest_point")
+        # Only the first scenario is the device frame. Each occlusion below
+        # changes one region on a fresh copy without simulating a zero count.
+        for label, occlusion, anchors in (
+            ("visible", None, layout),
+            ("flag hidden", (447, 477), ("conquest_point",)),
+            ("conquest icon hidden", (524, 553), ("arena_flag",)),
+            ("digits hidden", (478, 518), layout),
+        ):
+            with self.subTest(label=label):
+                frame = image.copy()
+                if occlusion:
+                    left, right = occlusion
+                    frame[12:52, left:right] = 0
+                reader = reader_for_image(frame)
+                reader.config.Emulator_PackageName = "CN-Official"
+                reader.write_resource_bar_status = Mock()
+                offsets, _ = reader._match_resource_bar_icons(layout)
+                expected = {"arena_flag": (-106, 0), "conquest_point": (-118, 0)}
+                self.assertEqual(offsets, {key: expected[key] for key in anchors})
+                bounds = get_resource_bar_segment_area(layout, "arena_flag", icon_offsets=offsets)
+                self.assertEqual(bounds, (475, 12, 518, 52) if anchors == layout else None)
+                result = ArenaDashboardMixin._ocr_arena_flag_status(reader)
+                reader.device.screenshot.assert_not_called()
+                if occlusion:
+                    self.assertIsNone(result)
+                    reader.write_resource_bar_status.assert_not_called()
+                else:
+                    self.assertEqual(result, (5, 5))
+                    reader.write_resource_bar_status.assert_called_once()
+                    values = reader.write_resource_bar_status.call_args.args[0]
+                    self.assertEqual(set(values), {"arena_flag"})
+                    self.assertEqual((values["arena_flag"].value, values["arena_flag"].total), result)

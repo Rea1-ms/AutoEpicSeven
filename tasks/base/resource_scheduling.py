@@ -14,6 +14,7 @@ RESOURCE_STATE_PATH = "DataUpdate.ResourceRuntime.State"
 RESOURCE_RECOVERY_SECONDS = {"arena_flag": 3600, "stamina": 240}
 RESOURCE_OBSERVATION_SECONDS = 300
 RESOURCE_REFRESH_RETRY_MINUTES = 30
+RESOURCE_REFRESH_ATTEMPTS = 3
 
 
 def local_now():
@@ -128,6 +129,7 @@ class ResourceCoordinator:
                 # coalesce into that request instead of moving it to now again.
                 queued = _date(bucket.get("refresh_run"))
                 if queued != current or queued is None:
+                    bucket.pop("refresh_attempts", None)
                     bucket["full_due"] = (current or now).isoformat()
                     target = min(current or now, now)
                     bucket["refresh_run"] = target.isoformat()
@@ -169,6 +171,7 @@ class ResourceCoordinator:
         if bucket["pending"]:
             return
         current = _date(config_value(self.config, "DataUpdate.Scheduler.NextRun"))
+        bucket.pop("refresh_attempts", None)
         queued = _date(bucket.pop("refresh_run", None))
         full = _date(bucket.pop("full_due", None))
         if full and queued == current:
@@ -246,22 +249,53 @@ class ResourceCoordinator:
         full = _date(bucket.get("full_due"))
         current = _date(config_value(self.config, "DataUpdate.Scheduler.NextRun"))
         return bool(bucket["pending"] and full and full > local_now()
-                    and current == _date(bucket.get("refresh_run")))
+                    and current is not None and current == _date(bucket.get("refresh_run")))
 
     def finish_refresh(self, *, full=False):
+        """Return a verified future retry only while there is still work."""
         if not self.available:
-            return
+            return None
         root, bucket = self._load()
+        path = "DataUpdate.Scheduler.NextRun"
+        current = _date(config_value(self.config, path))
         if full:
-            due = _date(config_value(self.config, "DataUpdate.Scheduler.NextRun"))
-            bucket["full_due"] = due.isoformat() if due else None
-        if bucket["pending"]:
-            target = local_now().replace(microsecond=0) + timedelta(minutes=RESOURCE_REFRESH_RETRY_MINUTES)
-            due = _date(bucket.get("full_due"))
-            if due and due > local_now():
-                target = min(target, due)
-            bucket["refresh_run"] = target.isoformat()
-            self.config.cross_set("DataUpdate.Scheduler.NextRun", target)
-        else:
+            bucket.pop("refresh_attempts", None)
+            bucket["full_due"] = current.isoformat() if current else None
+        if not bucket["pending"]:
             self._restore_full_schedule(bucket)
-        self._save(root)
+            self._save(root)
+            return None
+
+        due = _date(bucket.get("full_due"))
+        now = local_now()
+        if (not current or not due or due <= now or not config_value(self.config, "DataUpdate.Scheduler.Enable", False)
+                or (not full and current != _date(bucket.get("refresh_run")))):
+            return None
+
+        # Bound cheap retries per full scan, even across process restarts.
+        # Keep the original request until a real observation clears it. Once
+        # the budget runs out the normal scan can read combat and arena bars.
+        target = min(now.replace(microsecond=0) + timedelta(minutes=RESOURCE_REFRESH_RETRY_MINUTES), due)
+        attempts = 0
+        if not full:
+            attempts = bucket.get("refresh_attempts", 0) + 1
+            bucket["refresh_attempts"] = attempts
+            if attempts >= RESOURCE_REFRESH_ATTEMPTS:
+                target = due
+
+        bucket["refresh_run"] = target.isoformat()
+        with _batch(self.config):
+            self.config.cross_set(path, target)
+            self._save(root)
+        # Read committed data, never a staged change from a surrounding
+        # transaction. Failure to schedule must remain a real task failure.
+        saved = self.config.cross_get(RESOURCE_STATE_PATH, default={})
+        if (saved.get("servers", {}).get(self.server) == bucket
+                and _date(self.config.cross_get(path)) == target
+                and self.config.cross_get("DataUpdate.Scheduler.Enable", default=False)
+                and local_now() < target <= due):
+            # Only announce the fallback once the third retry is committed.
+            if attempts == RESOURCE_REFRESH_ATTEMPTS:
+                logger.warning(f"Resource sync: {sorted(bucket['pending'])} still missing; full scan at {due}")
+            return target
+        return None

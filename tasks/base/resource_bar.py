@@ -1,6 +1,9 @@
 import re
 from dataclasses import dataclass
 
+import cv2
+import numpy as np
+
 from module.base.timer import Timer
 from module.base.utils import area_offset
 from module.logger import logger
@@ -254,6 +257,28 @@ class OcrResourceBar(OcrWhiteLetterOnComplexBackground):
         return bool(re.search(r"\d", text))
 
 
+def _home_flag_offset(image, similarity):
+    """Match the painted pixels, excluding the lobby background around the flag."""
+    asset = ARENA_FLAG_ICON.buttons[0]
+    template = asset.image
+    x1, y1, x2, y2 = OCR_RESOURCE_BAR.area
+    band = image[y1:y2, x1:x2]
+    # Bright red lobby art can dominate the empty corners of the shared
+    # arena template. Only compare its bright pixels, including the white
+    # plus. Use absolute colour error so a dimmed overlay cannot match by
+    # correlation alone. Keep the original bounds for the adjacent digits.
+    mask = (template.max(axis=2) > 70).astype(np.uint8)
+    errors = cv2.matchTemplate(band, template, cv2.TM_SQDIFF_NORMED, mask=mask)
+    # OpenCV divides by zero over entirely black (redacted) regions.
+    errors[~np.isfinite(errors)] = 1
+    error, _, (x, y), _ = cv2.minMaxLoc(errors)
+    score = 1 - error
+    logger.attr("MainFlagForeground", f"{score:.3f} at {x1 + x},{y1 + y}")
+    if score > max(0.90, similarity):
+        return x1 + x - asset.area[0], y1 + y - asset.area[1]
+    return None
+
+
 class ResourceBarMixin:
     RESOURCE_BAR_TIMEOUT_SECONDS = 2.5
     RESOURCE_BAR_TIMEOUT_COUNT = 8
@@ -292,6 +317,12 @@ class ResourceBarMixin:
                 icon_offsets[key] = offset
                 matched_icons.append(f"{key}={offset}")
             else:
+                if layout == RESOURCE_BAR_LAYOUT_MAIN and icon is ARENA_FLAG_ICON:
+                    offset = _home_flag_offset(self.device.image, similarity)
+                    if offset is not None:
+                        icon_offsets[key] = offset
+                        matched_icons.append(f"{key}={offset}")
+                        continue
                 matched_icons.append(f"{key}=miss")
 
         # Guard against a template binding to the wrong slot. Template matching
@@ -537,6 +568,7 @@ class ResourceBarMixin:
         if not pending:
             return True
         for _ in range(3):
+            logger.attr("MainRequestedResources", sorted(pending))
             self.device.screenshot()
             if not self.is_in_main(interval=0):
                 return False

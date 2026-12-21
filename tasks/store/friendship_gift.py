@@ -12,6 +12,7 @@ from tasks.base.assets.assets_base_popup import NETWORK_ERROR_ABNORMAL, NETWORK_
 from tasks.base.resource_bar import (
     RESOURCE_BAR_ICONS, RESOURCE_BAR_SPECS, RESOURCE_KIND_INT, ResourceBarMixin, ResourceBarSpec,
 )
+from tasks.store.assets.assets_store_actions import BUY_CONFIRM_MULTI, BUY_MIN
 from tasks.store.assets.assets_store_entries import FREE_STORE_CHECK
 from tasks.store.assets.assets_store_friendship_gift import (
     FRIENDSHIP_GIFT_BALANCE_ICON,
@@ -177,6 +178,13 @@ class FriendshipGiftMixin(ResourceBarMixin):
                 # The selected tab remains recognizable behind the popup.
                 # Its presence alone must never allow a second card/payment.
                 popup_ready = self._popup_ready()
+                # Gifts have a single-item dialog. A reflowing shelf can
+                # put a quantity-based item at the old click coordinates.
+                # Never forward that dialog to a generic confirmation handler.
+                if (not popup_ready and selected is not None and pending is None
+                        and self.appear(BUY_CONFIRM_MULTI) and self.appear(BUY_MIN)):
+                    logger.warning('FriendshipGift: unexpected quantity dialog after gift selection')
+                    return PurchaseResult(False, bought, quantity_source='remaining_counter')
                 if not popup_ready and self._shop_ready():
                     shop_ready = True
                     card = self._read_card()

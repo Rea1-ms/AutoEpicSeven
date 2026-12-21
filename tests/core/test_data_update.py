@@ -2,11 +2,12 @@
 """Current inventory-counter rules; obsolete contracts stay in the inventory."""
 
 import unittest
-from datetime import timedelta
+from datetime import datetime, timedelta
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
 from module.config import server
+from module.config.config import TaskDeferred
 
 server.set_lang('global_cn')
 
@@ -48,7 +49,335 @@ class LegacyRuleTests(unittest.TestCase):
 
 
 class ResourceCoordinationTests(unittest.TestCase):
+    def dashboard(self):
+        updater = object.__new__(DataUpdate)
+        self.config.task.command = "DataUpdate"
+        updater.config = self.config
+        updater.device = SimpleNamespace(image=object(), app_is_running=lambda: True)
+        updater.ui_goto = Mock()
+        updater.is_in_main = Mock(return_value=True)
+        updater._update_equipment_inventory = Mock(return_value=True)
+        updater._update_combat_status = Mock(return_value=False)
+        updater.arena_goto = Mock(return_value="entered")
+        updater._update_arena_dashboard_snapshot = Mock(return_value=False)
+        return updater
+
+    def test_pending_retry_stops_at_full_due_and_uses_enabled_arena(self):
+        updater = self.dashboard()
+        now = local_now().replace(hour=22, minute=0, second=0, microsecond=0)
+        full = now + timedelta(hours=5)
+        self.config.cross_set("DataUpdate.Scheduler.NextRun", full)
+        with (
+            patch("tasks.base.resource_scheduling.local_now", side_effect=lambda: now),
+            patch("tasks.base.resource_scheduling.logger.warning") as warning,
+        ):
+            self.sync.request("Mail")
+            self.sync.observe(resource_values(stamina=(0, 360), skystone=8), "Main")
+            seen = self.sync.observation("stamina")["at"]
+            expected_runs = (now + timedelta(minutes=30), now + timedelta(hours=1), full)
+            for attempt, expected in enumerate(expected_runs, 1):
+                # A coalesced request cannot restart the retry budget.
+                self.sync.request("Store", keys=("arena_flag",))
+                if attempt == 3:
+                    # Do not announce a future full scan if persistence failed.
+                    with (
+                        patch.object(self.config, "cross_set", side_effect=OSError("write failed")),
+                        self.assertRaisesRegex(OSError, "write failed"),
+                    ):
+                        updater.run()
+                    warning.assert_not_called()
+                    self.assertEqual(self.next_run("DataUpdate"), now)
+                    self.assertEqual(self.sync._load()[1]["refresh_attempts"], 2)
+                with self.assertRaises(TaskDeferred):
+                    updater.run()
+                self.assertEqual(self.next_run("DataUpdate"), expected)
+                self.assertEqual(self.sync.pending, {"arena_flag"})
+                bucket = self.sync._load()[1]
+                self.assertEqual(bucket["observations"]["stamina"]["at"], seen)
+                self.assertEqual(bucket["refresh_attempts"], attempt)
+                self.assertEqual(bucket["pending"]["arena_flag"]["source"], "Mail")
+                if attempt < 3:
+                    warning.assert_not_called()
+                else:
+                    warning.assert_called_once_with(f"Resource sync: ['arena_flag'] still missing; full scan at {full}")
+                now = expected
+            updater._update_equipment_inventory.assert_not_called()
+            updater.arena_goto.assert_not_called()
+            updater.arena_goto.return_value = "settling_npc"
+            updater._update_arena_dashboard_snapshot.side_effect = lambda **kw: (
+                self.sync.observe(resource_values(arena_flag=(0, 5)), "Arena") or True
+            )
+            self.assertTrue(updater.run())
+            updater.arena_goto.assert_called_once()
+            self.assertFalse(self.sync.pending)
+            self.assertEqual(self.sync.observation("arena_flag")["value"], 0)
+            warning.assert_called_once()
+            for key in ("refresh_attempts", "full_due", "refresh_run"):
+                self.assertNotIn(key, self.sync._load()[1])
+
+    def _third_retry_case(self, lost):
+        schedule = "DataUpdate.Scheduler.NextRun"
+        now = datetime(2026, 12, 15, 22)
+        full = now + timedelta(hours=5)
+        with (
+            patch("tasks.base.resource_scheduling.local_now", side_effect=lambda: now),
+            patch("tests.support.resources.local_now", side_effect=lambda: now),
+            patch("tasks.base.resource_scheduling.logger") as scheduling_log,
+            patch("tasks.item.data_update.logger") as task_log,
+        ):
+            self.config = ResourceConfig()
+            self.sync = ResourceCoordinator(self.config)
+            server_key = self.sync.server
+            updater = self.dashboard()
+            self.config.cross_set(schedule, full)
+            self.sync.request("Mail")
+            self.sync.observe(resource_values(stamina=(0, 360), skystone=8), "Main")
+            for attempt in (1, 2):
+                with self.assertRaises(TaskDeferred):
+                    updater.run()
+                now += timedelta(minutes=30)
+                self.assertEqual(self.next_run("DataUpdate"), now)
+                self.assertEqual(self.sync._load()[1]["refresh_attempts"], attempt)
+                scheduling_log.warning.assert_not_called()
+
+            before = self.sync._load()[1]
+            read, write = self.config.cross_get, self.config.cross_set
+            writes, read_back = set(), {}
+
+            def silent_write(key, value):
+                writes.add(key)
+                if key not in lost:
+                    write(key, value)
+
+            def committed_read(key, default=None):
+                value = read(key, default=default)
+                if key in writes:
+                    read_back[key] = value
+                return value
+
+            def check_commit(message):
+                # A successful write call alone is insufficient. Both reads
+                # must already have completed when the warning is emitted.
+                self.assertFalse(lost)
+                self.assertEqual(read_back[schedule], full)
+                saved = read_back[RESOURCE_STATE_PATH]["servers"][server_key]
+                self.assertEqual(saved["refresh_attempts"], 3)
+                self.assertEqual(saved["refresh_run"], full.isoformat())
+
+            scheduling_log.warning.side_effect = check_commit
+            with (
+                patch.object(self.config, "cross_set", side_effect=silent_write),
+                patch.object(self.config, "cross_get", side_effect=committed_read),
+            ):
+                if lost:
+                    self.assertIs(updater.run(), False)
+                    scheduling_log.warning.assert_not_called()
+                    task_log.warning.assert_called_once_with("DataUpdate: resource retry not scheduled")
+                else:
+                    with self.assertRaises(TaskDeferred):
+                        updater.run()
+                    task_log.warning.assert_not_called()
+                    scheduling_log.warning.assert_called_once_with(
+                        f"Resource sync: ['arena_flag'] still missing; full scan at {full}"
+                    )
+
+            self.assertTrue({schedule, RESOURCE_STATE_PATH}.issubset(writes))
+            self.assertEqual(self.sync.pending, {"arena_flag"})
+            if not lost:
+                self.assertEqual(self.next_run("DataUpdate"), full)
+            after = self.sync._load()[1]
+            for key in ("pending", "observations", "full_due"):
+                self.assertEqual(after[key], before[key])
+            updater._update_equipment_inventory.assert_not_called()
+            updater.arena_goto.assert_not_called()
+            return SimpleNamespace(
+                config=self.config, read=committed_read, write=silent_write, writes=writes, read_back=read_back,
+            )
+
+    def test_third_retry_requires_committed_schedule_and_state_before_warning(self):
+        schedule = "DataUpdate.Scheduler.NextRun"
+        for lost in ((schedule,), (RESOURCE_STATE_PATH,), (schedule, RESOURCE_STATE_PATH), ()):
+            with self.subTest(dropped=lost):
+                self._third_retry_case(lost)
+
+    def test_delayed_retry_callbacks_keep_first_configuration_and_drop_set(self):
+        schedule = "DataUpdate.Scheduler.NextRun"
+        first = self._third_retry_case((schedule,))
+        self._third_retry_case((RESOURCE_STATE_PATH,))
+        self._third_retry_case((schedule, RESOURCE_STATE_PATH))
+        fourth = self._third_retry_case(())
+        self.assertIsNot(first.config, fourth.config)
+        first_due = first.config.cross_get(schedule)
+        fourth_due = fourth.config.cross_get(schedule)
+        self.assertNotEqual(first_due, fourth_due)
+
+        # Delay the first callbacks until all four scenarios have completed.
+        # The first must still drop a schedule write and accept any other key.
+        probe = "Replay.Callback"
+        first.write(schedule, datetime(1999, 12, 31))
+        first.write(probe, 1)
+        self.assertEqual(first.read(probe), 1)
+        self.assertEqual(first.read(schedule), first_due)
+        self.assertEqual(first.config.cross_get(schedule), first_due)
+        self.assertEqual(fourth.config.cross_get(schedule), fourth_due)
+        self.assertEqual(first.config.cross_get(probe), 1)
+        self.assertIsNone(fourth.config.cross_get(probe))
+        self.assertIn(probe, first.writes)
+        self.assertEqual(first.read_back[probe], 1)
+        self.assertNotIn(probe, fourth.writes)
+        self.assertNotIn(probe, fourth.read_back)
+
+    def test_full_scan_becomes_due_during_home_navigation(self):
+        from tasks.base.page import page_main
+
+        full = datetime(2026, 12, 16)
+        now = full - timedelta(minutes=2)
+
+        def clock():
+            return now
+
+        def navigate(page, *, skip_first_screenshot):
+            nonlocal now
+            self.assertIs(page, page_main)
+            if not skip_first_screenshot:
+                self.assertEqual(now, full - timedelta(seconds=1))
+                self.assertTrue(self.sync.lightweight_refresh())
+                now += timedelta(seconds=1)
+                self.assertFalse(self.sync.lightweight_refresh())
+
+        with (
+            patch("tasks.base.resource_scheduling.local_now", side_effect=clock),
+            patch("tests.support.resources.local_now", side_effect=clock),
+            patch("tasks.base.resource_scheduling.logger.warning") as warning,
+        ):
+            self.config = ResourceConfig()
+            self.sync = ResourceCoordinator(self.config)
+            updater = self.dashboard()
+            self.config.cross_set("DataUpdate.Scheduler.NextRun", full)
+            self.config.cross_set("Arena.Scheduler.Enable", False)
+            self.sync.request("Mail")
+            self.sync.observe(resource_values(stamina=(0, 360), skystone=8), "Main")
+            with self.assertRaises(TaskDeferred):
+                updater.run()
+            before = self.sync._load()[1]
+            self.assertEqual(before["refresh_attempts"], 1)
+            self.assertEqual(self.next_run("DataUpdate"), full)
+            updater._update_equipment_inventory.assert_not_called()
+
+            now = full - timedelta(seconds=1)
+            updater.ui_goto.reset_mock()
+            updater.ui_goto.side_effect = navigate
+            self.assertTrue(updater.run())
+            self.assertEqual(now, full)
+            self.assertEqual([c.kwargs["skip_first_screenshot"] for c in updater.ui_goto.call_args_list], [False, True])
+            updater._update_equipment_inventory.assert_called_once_with(skip_first_screenshot=False)
+            updater._update_combat_status.assert_called_once_with(skip_first_screenshot=True)
+            updater.arena_goto.assert_not_called()
+            after = self.sync._load()[1]
+            self.assertEqual(self.sync.pending, {"arena_flag"})
+            self.assertEqual(after["pending"], before["pending"])
+            self.assertEqual(after["observations"], before["observations"])
+            self.assertNotIn("refresh_attempts", after)
+            self.assertEqual(after["full_due"], (full + timedelta(days=1)).isoformat())
+            retry = full + timedelta(minutes=30)
+            self.assertEqual(after["refresh_run"], retry.isoformat())
+            self.assertEqual(self.next_run("DataUpdate"), retry)
+            now = retry
+            updater.ui_goto.side_effect = None
+            with self.assertRaises(TaskDeferred):
+                updater.run()
+            self.assertEqual(self.sync._load()[1]["refresh_attempts"], 1)
+            updater._update_equipment_inventory.assert_called_once()
+            warning.assert_not_called()
+
+    def test_incomplete_refresh_requires_home_and_confirmed_future_write(self):
+        for failure in ("page", "schedule", "state", "disabled", "exception"):
+            with self.subTest(failure=failure):
+                self.config = ResourceConfig()
+                self.sync = ResourceCoordinator(self.config)
+                updater = self.dashboard()
+                self.sync.request("Knights", keys=("stamina",))
+                updater.is_in_main.return_value = failure != "page"
+                if failure == "disabled":
+                    self.config.cross_set("DataUpdate.Scheduler.Enable", False)
+                write = self.config.cross_set
+                lost = {"schedule": "DataUpdate.Scheduler.NextRun", "state": RESOURCE_STATE_PATH}.get(failure)
+                def drop_write(key, value, lost=lost, write=write, failure=failure):
+                    if failure == "exception":
+                        raise OSError("offline write failed")
+                    if key != lost:
+                        write(key, value)
+
+                with patch.object(self.config, "cross_set", side_effect=drop_write):
+                    if failure == "exception":
+                        with self.assertRaisesRegex(OSError, "offline write failed"):
+                            updater.run()
+                    else:
+                        self.assertFalse(updater.run())
+                self.assertEqual(self.sync.pending, {"stamina"})
+
+    def test_midnight_full_scan_does_not_depend_on_flag_or_force_arena(self):
+        # The fixture imports local_now directly. Both clocks must advance
+        # together or task_delay uses the wall clock for the next full scan.
+        full = datetime(2026, 12, 16)
+
+        def clock():
+            return now
+
+        for lateness in (timedelta(0), timedelta(seconds=1)):
+            now = full - timedelta(minutes=2)
+            with (
+                self.subTest(lateness=lateness),
+                patch("tasks.base.resource_scheduling.local_now", side_effect=clock),
+                patch("tests.support.resources.local_now", side_effect=clock),
+                patch("tasks.base.resource_scheduling.logger.warning") as warning,
+            ):
+                self.config = ResourceConfig()
+                self.sync = ResourceCoordinator(self.config)
+                updater = self.dashboard()
+                self.config.cross_set("DataUpdate.Scheduler.NextRun", full)
+                self.config.cross_set("Arena.Scheduler.Enable", False)
+                self.sync.request("Mail", keys=("arena_flag",))
+                with self.assertRaises(TaskDeferred):
+                    updater.run()
+                self.assertEqual(self.next_run("DataUpdate"), full)
+                self.assertEqual(self.sync._load()[1]["refresh_attempts"], 1)
+                now = full - timedelta(seconds=1)
+                self.assertTrue(self.sync.lightweight_refresh())
+                updater._update_equipment_inventory.assert_not_called()
+
+                now = full + lateness
+                self.assertFalse(self.sync.lightweight_refresh())
+                self.assertTrue(updater.run())
+                updater._update_equipment_inventory.assert_called_once()
+                updater.arena_goto.assert_not_called()
+                self.assertEqual(self.sync.pending, {"arena_flag"})
+                retry = now + timedelta(minutes=30)
+                due = now + timedelta(days=1)
+                self.assertEqual(self.next_run("DataUpdate"), retry)
+                bucket = self.sync._load()[1]
+                self.assertNotIn("refresh_attempts", bucket)
+                self.assertEqual(bucket["pending"]["arena_flag"]["source"], "Mail")
+                self.assertEqual(bucket["refresh_run"], retry.isoformat())
+                self.assertEqual(bucket["full_due"], due.isoformat())
+                self.assertGreater(bucket["full_due"], bucket["refresh_run"])
+                warning.assert_not_called()
+
+                now = retry
+                with self.assertRaises(TaskDeferred):
+                    updater.run()
+                self.assertEqual(self.sync._load()[1]["refresh_attempts"], 1)
+                self.assertEqual(self.sync.pending, {"arena_flag"})
+                self.assertEqual(self.next_run("DataUpdate"), retry + timedelta(minutes=30))
+                self.assertEqual(self.sync._load()[1]["full_due"], due.isoformat())
+                updater._update_equipment_inventory.assert_called_once()
+                updater.arena_goto.assert_not_called()
+                warning.assert_not_called()
+
     def setUp(self):
+        dismiss = patch("tasks.item.data_update.dismiss_store_purchase", return_value=True)
+        self.addCleanup(dismiss.stop)
+        dismiss.start()
         self.config = ResourceConfig()
         self.sync = ResourceCoordinator(self.config)
 

@@ -207,6 +207,7 @@
     "sha256": "678d4af2255618be0d207b2d0ab7bd07adfece4047323b4eac4f91da536cb02f",
     "description_zh": "主页中央为红黑色球体背景，两侧业务入口可见。",
     "visible_facts": [
+      "顶部资源栏的旗帜数量为 5/5。",
       "中央显示红色光环包围的黑色球体。",
       "左侧可见圣域、光辉里程碑、秘密商店和活动入口。",
       "右侧可见支线故事、战斗、竞技场、召唤和商店入口。",
@@ -219,7 +220,7 @@
     ],
     "confidence": "0.96",
     "review_status": "reviewed",
-    "review_note": "画面底部偏右的角色图标下清楚写着“德朗商店”，右侧菜单另有“商店”，草稿分别记录了两个入口。"
+    "review_note": "画面底部偏右的角色图标下清楚写着“德朗商店”，右侧菜单另有“商店”，草稿分别记录了两个入口。 逐图复核已通过。"
   },
   {
     "id": "fixture_0012",
@@ -320,5 +321,23 @@
     ],
     "confidence": "high",
     "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0861",
+    "name": "arena_flag_5_of_5_conquest_icon_only_01.png",
+    "image": "tests/fixtures/arena/cn/20261216-130658-015.png",
+    "sha256": "2025cbb5f8cca843def7423c78d8144f53a1f0bbbaef252631813de20ed5d77f",
+    "description_zh": "画面上方仅保留红色旗帜、5/5 和右侧征服点图标，其余区域为黑色。",
+    "visible_facts": [
+      "红色旗帜右上有白色加号。",
+      "旗帜右边显示 5/5，右侧紧邻金色菱形征服点图标。",
+      "征服点数量不在保留范围内。"
+    ],
+    "uncertain": [
+      "仅凭保留的资源栏无法辨认区服或所在页面。"
+    ],
+    "confidence": "high",
+    "review_status": "reviewed",
+    "review_note": "独立逐图复核通过。原尺寸 1280×720，红旗右上有白色加号，读数为 5/5。右邻只保留征服点图标，没有数值。保留区域外全黑，国服和竞技场页面由本次导航记录另证。"
   }
 ]
