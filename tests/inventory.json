@@ -17718,6 +17718,86 @@
       "migration_batch": "20261002-3",
       "cases": [
         {
+          "id": "tests.captured.test_store_inheritance_cooldown.StoreInheritanceCooldownTest.test_secondary_landmark_extends_search_only_once_per_leftmost_position",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "legacy-store-inheritance-charms"
+          ],
+          "status": "已纳入",
+          "reason": "主图标换位时沿用重叠碎片的历史最左位置，7+4+2 帧找到上级饰品强化石；两页往返不反复延时。"
+        },
+        {
+          "id": "tests.captured.test_store_inheritance_cooldown.StoreInheritanceCooldownTest.test_inheritance_confirmation_timeout_stops_before_the_next_item",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "legacy-store-inheritance-charms"
+          ],
+          "status": "已纳入",
+          "reason": "传承单选、多选确认长停时每单只发一次，超时不计、不转购下一项。"
+        },
+        {
+          "id": "tests.captured.test_store_inheritance_cooldown.StoreInheritanceCooldownTest.test_inheritance_return_must_settle_within_the_original_deadline",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "legacy-store-inheritance-charms"
+          ],
+          "status": "已纳入",
+          "reason": "传承提交后短暂回店，反复弹窗或其他商店页不足以结算，不续期或补买。"
+        },
+        {
+          "id": "tests.captured.test_store_inheritance_cooldown.StoreInheritanceCooldownTest.test_late_inheritance_receipt_settles_once_and_next_order_starts_clean",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "legacy-store-inheritance-charms"
+          ],
+          "status": "已纳入",
+          "reason": "迟到回执经历旧弹窗、错页、空帧和短暂回店后按本单数量结算一次，下一项独立确认。"
+        },
+        {
+          "id": "tests.captured.test_store_inheritance_cooldown.StoreInheritanceCooldownTest.test_stalled_noisy_and_revisited_shelves_have_a_finite_deadline",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "legacy-store-inheritance-charms",
+            "legacy-store-inheritance-cooldown-20260925"
+          ],
+          "status": "已纳入",
+          "reason": "同屏、背景变化、回摆及遮罩不无限续期，不购买。"
+        },
+        {
+          "id": "tests.captured.test_store_inheritance_cooldown.StoreInheritanceCooldownTest.test_delayed_scroll_requires_new_leftward_progress_and_checks_gray_or_tail",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "legacy-store-inheritance-charms",
+            "legacy-store-inheritance-cooldown-20260925"
+          ],
+          "status": "已纳入",
+          "reason": "重叠滑动后同物向左前进，延续查找至灰卡或末尾退出。"
+        },
+        {
+          "id": "tests.captured.test_store_inheritance_cooldown.StoreInheritanceCooldownTest.test_late_target_settles_then_one_purchase_returns_to_shelf",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "legacy-store-inheritance-charms",
+            "legacy-store-inheritance-cooldown-20260925"
+          ],
+          "status": "已纳入",
+          "reason": "延迟滑动与重叠，实图选中稳定目标后仅一次模拟确认并返回货架。"
+        },
+        {
           "id": "tests.captured.test_store_inheritance_cooldown.StoreInheritanceCooldownTest.test_user_screenshot_has_four_cooldown_clocks",
           "original_id": "test.test_store_inheritance_cooldown.StoreInheritanceCooldownTest.test_user_screenshot_has_four_cooldown_clocks",
           "category": "截图识别",

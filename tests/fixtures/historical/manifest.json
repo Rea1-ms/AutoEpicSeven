@@ -3643,6 +3643,13 @@
         ]
       ],
       "used_by": [
+        "tests.captured.test_store_inheritance_cooldown.StoreInheritanceCooldownTest.test_secondary_landmark_extends_search_only_once_per_leftmost_position",
+        "tests.captured.test_store_inheritance_cooldown.StoreInheritanceCooldownTest.test_inheritance_confirmation_timeout_stops_before_the_next_item",
+        "tests.captured.test_store_inheritance_cooldown.StoreInheritanceCooldownTest.test_inheritance_return_must_settle_within_the_original_deadline",
+        "tests.captured.test_store_inheritance_cooldown.StoreInheritanceCooldownTest.test_late_inheritance_receipt_settles_once_and_next_order_starts_clean",
+        "tests.captured.test_store_inheritance_cooldown.StoreInheritanceCooldownTest.test_late_target_settles_then_one_purchase_returns_to_shelf",
+        "tests.captured.test_store_inheritance_cooldown.StoreInheritanceCooldownTest.test_delayed_scroll_requires_new_leftward_progress_and_checks_gray_or_tail",
+        "tests.captured.test_store_inheritance_cooldown.StoreInheritanceCooldownTest.test_stalled_noisy_and_revisited_shelves_have_a_finite_deadline",
         "tests.captured.test_store_inheritance_charms.StoreInheritanceCharmsTest.test_assets_match_attached_store_screenshot",
         "tests.captured.test_store_inheritance_cooldown.StoreInheritanceCooldownTest.test_clock_seen_after_search_does_not_skip_reset",
         "tests.captured.test_store_inheritance_cooldown.StoreInheritanceCooldownTest.test_next_tab_entry_can_enable_shortcut_after_purchase",
@@ -3668,6 +3675,9 @@
         ]
       ],
       "used_by": [
+        "tests.captured.test_store_inheritance_cooldown.StoreInheritanceCooldownTest.test_late_target_settles_then_one_purchase_returns_to_shelf",
+        "tests.captured.test_store_inheritance_cooldown.StoreInheritanceCooldownTest.test_delayed_scroll_requires_new_leftward_progress_and_checks_gray_or_tail",
+        "tests.captured.test_store_inheritance_cooldown.StoreInheritanceCooldownTest.test_stalled_noisy_and_revisited_shelves_have_a_finite_deadline",
         "tests.captured.test_store_inheritance_cooldown.StoreInheritanceCooldownTest.test_available_items_after_missing_item_are_still_bought",
         "tests.captured.test_store_inheritance_cooldown.StoreInheritanceCooldownTest.test_clock_seen_after_search_does_not_skip_reset",
         "tests.captured.test_store_inheritance_cooldown.StoreInheritanceCooldownTest.test_dimmed_popup_is_not_an_available_store_view",
