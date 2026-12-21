@@ -8590,6 +8590,17 @@
           "reason": "骑士团商店离线回归；回放使用明确模拟帧，不连接设备或读取账号配置"
         },
         {
+          "id": "tests.knights.test_shop.CapturedShopTests.test_row_offset_and_click_bounds_do_not_change_price_or_currency",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "20261102-225245-730"
+          ],
+          "status": "已纳入",
+          "reason": "标题、库存、价格和余额分别定位；改变点击框不影响读数，缺尾标或错行拒绝。"
+        },
+        {
           "id": "tests.knights.test_shop.CapturedShopTests.test_corrupt_stock_is_unknown_and_wrong_currency_cannot_supply_a_price",
           "category": "截图识别",
           "requires_device": false,
@@ -9414,6 +9425,17 @@
           "fixtures": [],
           "status": "已纳入",
           "reason": "骑士团商店离线回归；回放使用明确模拟帧，不连接设备或读取账号配置"
+        },
+        {
+          "id": "tests.knights.test_shop.ShopReplayTests.test_global_entry_uses_current_row_and_never_submits_an_ambiguous_price",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "20261102-225245-730"
+          ],
+          "status": "已纳入",
+          "reason": "国际服简中实图入场和模拟回执：纵移后只点本行，另一币种、重复图标、缺失和错行均不点。"
         },
         {
           "id": "tests.knights.test_shop.ShopReplayTests.test_mystic_capture_and_real_balance_start_one_image_selected_purchase",

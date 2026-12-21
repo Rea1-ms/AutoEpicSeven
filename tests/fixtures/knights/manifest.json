@@ -25,6 +25,8 @@
       "scene": "mystic_full_single_stock_with_dropped_ocr_denominator",
       "capture_type": "emulator_screenshot",
       "used_by": [
+        "tests.knights.test_shop.ShopReplayTests.test_global_entry_uses_current_row_and_never_submits_an_ambiguous_price",
+        "tests.knights.test_shop.CapturedShopTests.test_row_offset_and_click_bounds_do_not_change_price_or_currency",
         "tests.knights.test_shop.CapturedShopTests.test_mystic_single_stock_keeps_complete_counter_at_scroll_offset",
         "tests.knights.test_shop.ShopReplayTests.test_mystic_capture_and_real_balance_start_one_image_selected_purchase",
         "tests.knights.test_shop.ShopReplayTests.test_missing_mystic_denominator_never_buys_or_records_completion"

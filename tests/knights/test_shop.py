@@ -230,7 +230,10 @@ class CapturedShopTests(unittest.TestCase):
         for failed in (False, True):
             with self.subTest(failed=failed):
                 def match(image, **kwargs):
-                    self.assertTrue(all(button.search == (302, 143, 1225, 645) for button in buttons))
+                    for button in buttons:
+                        x1, y1, x2, y2 = button.search
+                        self.assertTrue(289 <= x1 < x2 <= 1225 and 143 <= y1 < y2 <= 645)
+                        self.assertLess(y2 - y1, 60)  # title band, not both cards or the entire panel
                     if failed:
                         raise RuntimeError('controlled template failure')
                     return original_match(image, **kwargs)
@@ -248,7 +251,34 @@ class CapturedShopTests(unittest.TestCase):
         original = task.device.image.copy()
         task.device.image[145:640, 289:1224] = 0
         task.device.image[145:640, 289:1144] = original[145:640, 369:1224]
-        self.assertEqual(task._cards(BLOOM), [])
+        # Only four pixels of decoration are missing. Stock, title and price
+        # remain complete at this offset and must not be skipped.
+        card, = task._cards(BLOOM)
+        self.assertEqual((card.price, card.remaining, card.button.button), (600, 10, (305, 601, 464, 630)))
+        task.device.image[145:640, 289:1225] = 0
+        task.device.image[145:640, 1039:1225] = original[145:640, 365:551]
+        self.assertEqual(len(task._shop_item_matches(BLOOM.asset)), 1)
+        self.assertEqual(task._cards(BLOOM), [])  # title present; stock field cut at the right edge
+
+    def test_row_offset_and_click_bounds_do_not_change_price_or_currency(self):
+        task = captured_task(SINGLE_STOCK_CAPTURE)
+        original = task.device.image.copy()
+        task.device.image[143:645, 289:1225] = np.roll(original[143:645, 289:1225], 8, axis=0)
+        task.device.image[76:110, 650:1210] = np.roll(original[76:110, 650:1210], 3, axis=0)
+        item = ITEMS[0]
+        with patch.object(item.asset.matched_button, '_button', (855, 352, 877, 362)):
+            card, = task._cards(item)
+            self.assertEqual((card.remaining, card.price, card.active), (1, 200, True))
+            self.assertEqual(card.button.button, (940, 617, 962, 627))
+            self.assertEqual(task._balance(item), 635)
+        for name, box in (('missing tail', (1117, 81, 1144, 110)), ('wrong row', (1055, 83, 1080, 107))):
+            with self.subTest(name=name):
+                task = captured_task(SINGLE_STOCK_CAPTURE)
+                x1, y1, x2, y2 = box
+                task.device.image[y1:y2, x1:x2] = 0
+                if name == 'wrong row':
+                    task.device.image[86:108, 1055:1078] = original[81:103, 1055:1078]
+                self.assertIsNone(task._balance(item))
 
     def test_corrupt_stock_is_unknown_and_wrong_currency_cannot_supply_a_price(self):
         task = captured_task(CAPTURES[0])
@@ -1422,6 +1452,72 @@ class ShopReplayTests(unittest.TestCase):
                                  ['MYSTIC_MEDALS_result0', 'BUY_CONFIRM_SINGLE'])
                 self.assertEqual(task.device.actions[0][2], price_button)
                 self.assertEqual(task.config.KnightsShopRuntime_Purchases[ITEMS[0].option]['purchased'], 1)
+
+    def test_global_entry_uses_current_row_and_never_submits_an_ambiguous_price(self):
+        # The runner may have imported the page graph for another client.
+        # Load the actual supported graph, not a placeholder page.
+        from tasks.base import page
+        if not hasattr(page, 'page_knights_shop'):
+            script = '''
+from module.config import server
+server.server = 'OVERSEA-Play'
+server.set_lang('global_cn')
+from tasks.base.page import page_knights_shop
+from tests.knights.test_shop import ShopReplayTests
+ShopReplayTests().test_global_entry_uses_current_row_and_never_submits_an_ambiguous_price()
+'''
+            result = subprocess.run([sys.executable, '-X', 'utf8', '-B', '-c', script], cwd=ROOT,
+                                    capture_output=True, text=True, encoding='utf-8', timeout=90)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            return
+        page_knights_shop = page.page_knights_shop
+        original = fixture_image(MANIFEST, SINGLE_STOCK_CAPTURE)
+        for mode in ('valid', 'other currency', 'missing currency', 'duplicate', 'wrong row', 'missing tail'):
+            with self.subTest(mode=mode), ControlledClock() as clock:
+                image = original.copy()
+                if mode == 'other currency':
+                    image[601:630, 910:1069] = original[601:630, 690:849]
+                    # Keep the correct 200 glyphs: a number alone must not authorize payment.
+                    image[601:630, 979:1026] = original[601:630, 979:1026]
+                elif mode == 'missing currency':
+                    image[601:630, 954:979] = 0
+                elif mode == 'duplicate':
+                    image[601:630, 1024:1049] = original[601:630, 954:979]
+                elif mode == 'wrong row':
+                    image[601:630, 910:1069] = 0
+                    image[344:373, 910:1069] = original[601:630, 910:1069]
+                elif mode == 'missing tail':
+                    image[80:108, 1117:1143] = 0
+                image[143:645, 289:1225] = np.roll(image[143:645, 289:1225], 7, axis=0)
+                # Shelf and balance are real. The later selection popup, delayed
+                # stock and timeout overlay are explicit simulated observations.
+                follow = ([popup_frame(1, 1, multi=False)] * 6 + [shop_frame(1)] * 3
+                          + [shop_frame(0, active=False)] * 4 if mode == 'valid' else [dict(kind='overlay')] * 110)
+                task = replay_task([shop_frame()] * 2 + follow, clock)
+                task.config.Emulator_PackageName = 'com.stove.epic7.google'
+                setattr(task.config, ITEMS[0].option, 1)
+                task.ui_goto = Mock()
+                task.device.image = image
+                synthetic = task._cards
+                task._cards = lambda item: (KnightsShop._cards(task, item) if task.device.index < 2
+                                            else synthetic(item))
+                on_shop = task._on_shop
+                task._on_shop = lambda: (KnightsShop._on_shop(task) if task.device.index < 2 else on_shop())
+                appear = task.appear
+                task.appear = lambda asset, **kw: (asset.match_template(image) if task.device.index < 2
+                                                  else appear(asset, **kw))
+                del task._balance
+                if mode == 'valid':
+                    self.assertTrue(task.run_shop())
+                    self.assertEqual([a[1] for a in task.device.actions], ['MYSTIC_MEDALS_result0', 'BUY_CONFIRM_SINGLE'])
+                    self.assertEqual(task.device.actions[0][2], (910, 608, 1069, 637))
+                    self.assertEqual(task.config.KnightsShopRuntime_Purchases[ITEMS[0].option]['purchased'], 1)
+                else:
+                    with self.assertRaises(RequestHumanTakeover):
+                        task.run_shop()
+                    self.assertEqual(task.device.actions, [])
+                    self.assertFalse(hasattr(task.config, 'KnightsShopRuntime_Purchases'))
+                task.ui_goto.assert_called_once_with(page_knights_shop, skip_first_screenshot=True)
 
     def test_missing_mystic_denominator_never_buys_or_records_completion(self):
         # The card pixels and balance are captured. Removing the last digit,
