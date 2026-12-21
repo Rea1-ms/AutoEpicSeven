@@ -164,8 +164,8 @@ class ActivityVisibilityTests(unittest.TestCase):
 
     def test_open_and_end_boundaries_refresh_options_without_erasing_choices(self):
         before = deepcopy(self.data)
-        self.assertEqual(self.visible('2026-10-29T20:36:59+08:00'), {'GetSupportReward'})
-        for at in ('2026-10-29T20:37:00+08:00', '2026-10-29T20:39:00+08:00',
+        self.assertEqual(self.visible('2026-10-29T16:59:59+08:00'), {'GetSupportReward'})
+        for at in ('2026-10-29T17:00:00+08:00', '2026-10-29T20:37:00+08:00', '2026-10-29T20:39:00+08:00',
                    '2026-11-19T10:59:59+08:00', '2026-11-19T11:00:00+08:00'):
             with self.subTest(at=at):
                 self.assertEqual(self.visible(at), self.ACTIVE_OPTIONS)

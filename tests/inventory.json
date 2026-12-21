@@ -10681,6 +10681,26 @@
           "input_kind": "mock_or_rule"
         },
         {
+          "id": "tests.game_info.test_game_info.CatalogTests.test_nil_winter_expires_before_summon_and_never_enables_claims",
+          "category": "规则测试",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "双服长袜兑换不随召唤延长，国际服社区与付费时段不跨服、不触发自动活动任务",
+          "input_kind": "mock_or_rule"
+        },
+        {
+          "id": "tests.game_info.test_game_info.CatalogTests.test_october_attendance_requirement_and_conflicting_announced_dates",
+          "category": "规则测试",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "分服保留公告原值与账号截止，核对国际服完成记录配图门槛不套用于国服或史诗之路",
+          "input_kind": "mock_or_rule"
+        },
+        {
           "id": "tests.game_info.test_game_info.CatalogTests.test_alignment_transition_preserves_confirmed_windows_and_daily_resets",
           "category": "规则测试",
           "requires_device": false,
@@ -27744,6 +27764,22 @@
           ],
           "status": "已纳入",
           "reason": "用侧栏截图验证相同裁区复用文字和位置，像素变化或导航中断时重新识别"
+        },
+        {
+          "id": "tests.activity.test_activity_navigation.ActivityNavigationRecognitionTests.test_winter_pages_are_not_previous_event_pages",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "winter_asia_tasks_middle_0_of_200_01",
+            "winter_asia_exchange_currency_0_01",
+            "winter_asia_tasks_middle_200_of_200_01",
+            "winter_cn_tasks_middle_0_of_200_01",
+            "winter_cn_exchange_currency_0_01",
+            "winter_cn_tasks_middle_20_of_200_01"
+          ],
+          "status": "已纳入",
+          "reason": "两服冬日任务与兑换页顺序相反，拒绝旧活动页面标志"
         },
         {
           "id": "tests.activity.test_activity_navigation.ActivityNavigationRecognitionTests.test_activity_title_identifies_epic_path_without_clock",

@@ -1,6 +1,168 @@
 {
   "version": 1,
   "fixtures": {
+    "winter_asia_tasks_middle_0_of_200_01": {
+      "path": "tests/fixtures/historical/global_cn/nil_winter_2026_12_17/winter_asia_tasks_middle_0_of_200_01.png",
+      "sha256": "94ef6998509e9a52df04c723ec2ea47ab8812c3dd9c6f524ef469a6dbd0576c0",
+      "source_sha256": "0c75ba2f86072516d7557122588541e8b163fcec728cc7a965ec9d3d99f55e70",
+      "server": "global_cn",
+      "scene": "tasks_middle_0_of_200",
+      "event_id": "nil_winter_2026_12_17",
+      "source": "2026-12-17 global_cn emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ],
+        [
+          920,
+          64,
+          1280,
+          100
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_activity_navigation.ActivityNavigationRecognitionTests.test_winter_pages_are_not_previous_event_pages"
+      ]
+    },
+    "winter_asia_exchange_currency_0_01": {
+      "path": "tests/fixtures/historical/global_cn/nil_winter_2026_12_17/winter_asia_exchange_currency_0_01.png",
+      "sha256": "e70ac0e03dff82aa82527b3e23adc115665f04bcbde5115832e931f47ee05fc1",
+      "source_sha256": "cdec4df36573b367f73a02f4b6dd95898f205f8e3801165f79e5d5590633b754",
+      "server": "global_cn",
+      "scene": "exchange_currency_0",
+      "event_id": "nil_winter_2026_12_17",
+      "source": "2026-12-17 global_cn emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ],
+        [
+          920,
+          64,
+          1280,
+          100
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_activity_navigation.ActivityNavigationRecognitionTests.test_winter_pages_are_not_previous_event_pages"
+      ]
+    },
+    "winter_asia_tasks_middle_200_of_200_01": {
+      "path": "tests/fixtures/historical/global_cn/nil_winter_2026_12_17/winter_asia_tasks_middle_200_of_200_01.png",
+      "sha256": "d36a6afab56f229eb506b8913684ea755002cff49df468454de38757343ed42f",
+      "source_sha256": "3d4dd51c9410eb8d66f7b5b3fe0f09425572b3e3e0b93721f071681a55891723",
+      "server": "global_cn",
+      "scene": "tasks_middle_200_of_200",
+      "event_id": "nil_winter_2026_12_17",
+      "source": "2026-12-17 global_cn emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ],
+        [
+          920,
+          64,
+          1280,
+          100
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_activity_navigation.ActivityNavigationRecognitionTests.test_winter_pages_are_not_previous_event_pages"
+      ]
+    },
+    "winter_cn_tasks_middle_0_of_200_01": {
+      "path": "tests/fixtures/historical/cn/nil_winter_2026_12_17/winter_cn_tasks_middle_0_of_200_01.png",
+      "sha256": "f32150b6c459bc5e55dd5dc5f3d19ae61a26f883e48a1affce0d6dc136e96b80",
+      "source_sha256": "3f3943a2868998d46a35355eadfc14ebfd039a5d8dea0b87e9c58808d79a23ee",
+      "server": "cn",
+      "scene": "tasks_middle_0_of_200",
+      "event_id": "nil_winter_2026_12_17",
+      "source": "2026-12-17 cn emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ],
+        [
+          920,
+          64,
+          1280,
+          100
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_activity_navigation.ActivityNavigationRecognitionTests.test_winter_pages_are_not_previous_event_pages"
+      ]
+    },
+    "winter_cn_exchange_currency_0_01": {
+      "path": "tests/fixtures/historical/cn/nil_winter_2026_12_17/winter_cn_exchange_currency_0_01.png",
+      "sha256": "55d3a2b157bfe10d9fa8e0c41c0f88fcdb8bbd37281a2495a270d2677ce3047a",
+      "source_sha256": "b483f0dd8153ef10b90e0af41cdab6807b5a5bb69cec986eaf225962ae125a60",
+      "server": "cn",
+      "scene": "exchange_currency_0",
+      "event_id": "nil_winter_2026_12_17",
+      "source": "2026-12-17 cn emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ],
+        [
+          920,
+          64,
+          1280,
+          100
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_activity_navigation.ActivityNavigationRecognitionTests.test_winter_pages_are_not_previous_event_pages"
+      ]
+    },
+    "winter_cn_tasks_middle_20_of_200_01": {
+      "path": "tests/fixtures/historical/cn/nil_winter_2026_12_17/winter_cn_tasks_middle_20_of_200_01.png",
+      "sha256": "ae761b05fad5d0ff833089a112aecfa9fb944fbb8e21121922b827734fc572b0",
+      "source_sha256": "8b37dbd70f1f30f41022483b9209f019475022f27511a961322bf1eb80321edb",
+      "server": "cn",
+      "scene": "tasks_middle_20_of_200",
+      "event_id": "nil_winter_2026_12_17",
+      "source": "2026-12-17 cn emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ],
+        [
+          920,
+          64,
+          1280,
+          100
+        ]
+      ],
+      "used_by": [
+        "tests.activity.test_activity_navigation.ActivityNavigationRecognitionTests.test_winter_pages_are_not_previous_event_pages"
+      ]
+    },
     "artena-start": {
       "path": "tests/fixtures/historical/cn/artena_idle_forge_2026_12_10/artena-start.png",
       "sha256": "a664bc95b3b20b8747f2511c8ffc206749154f57530ae35ecc50346eba179ee1",

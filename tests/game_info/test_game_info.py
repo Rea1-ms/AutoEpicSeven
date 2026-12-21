@@ -277,6 +277,62 @@ class CatalogTests(unittest.TestCase):
         self.assertIsNotNone(info.current('meirin_reward', 'OVERSEA', at - timedelta(seconds=1)))
         self.assertIsNone(info.current('meirin_reward', 'OVERSEA', at))
 
+    def test_nil_winter_expires_before_summon_and_never_enables_claims(self):
+        from tasks.activity import calendar
+
+        info = catalog.load_info()
+        start = datetime.fromisoformat('2026-12-17T11:00:00+08:00')
+        end = datetime.fromisoformat('2026-12-31T11:00:00+08:00')
+        tick = timedelta(seconds=1)
+        for family in ('CN', 'OVERSEA'):
+            with self.subTest(family=family):
+                self.assertIsNone(info.current('nil_winter', family, start - tick))
+                event = info.current('nil_winter', family, start)
+                self.assertEqual(event, info.current('nil_winter', family, end - tick))
+                self.assertEqual(event.values['stamina_equivalent'], 200)
+                self.assertFalse(event.values['shop_spending_counts'])
+                self.assertEqual(event.values['stockings_per_task'], '1,2,1')
+                self.assertEqual(event.values['stockings_per_exchange'], 1)
+                self.assertIsNone(info.current('nil_winter', family, end))
+                for kind in ('nil_summon', 'nil_preview'):
+                    self.assertEqual(info.current(kind, family, end).end, end + timedelta(days=7))
+        close = datetime.fromisoformat('2026-12-23T23:00:00+08:00')
+        for kind in ('nil_first_impressions', 'nil_special_pack'):
+            self.assertIsNone(info.current(kind, 'CN', close - tick))
+            self.assertIsNotNone(info.current(kind, 'OVERSEA', close - tick))
+        self.assertIsNone(info.current('nil_first_impressions', 'OVERSEA', close))
+        self.assertIsNotNone(info.current('nil_special_pack', 'OVERSEA', close))
+        self.assertFalse(any(window.mode.startswith('nil_') for window in calendar.load_calendar()))
+
+    def test_october_attendance_requirement_and_conflicting_announced_dates(self):
+        info = catalog.load_info()
+        at = datetime.fromisoformat('2026-12-10T11:00:00+08:00')
+        for kind, articles in (('completion_record', ('14606349', '14604438')),
+                               ('epic_path', ('14606370', '14604443'))):
+            with self.subTest(kind=kind):
+                cn = info.current(kind, 'CN', at)
+                asia = info.current(kind, 'OVERSEA', at)
+                # Both announcements have ended here. Keep the two account windows independent.
+                self.assertEqual(cn.end.isoformat(), '2026-12-18T03:00:00+08:00')
+                self.assertEqual(asia.end.isoformat(), '2026-12-18T02:00:00+08:00')
+                self.assertIsNone(info.current(kind, 'OVERSEA', asia.end))
+                self.assertEqual(info.current(kind, 'CN', asia.end), cn)
+                self.assertIsNone(info.current(kind, 'CN', cn.end))
+                self.assertEqual(cn.source, asia.source)
+                cn_note, overseas_note = cn.source.split('国服发行方', 1)[1].split('国际服 https://', 1)
+                self.assertIn('864591171215689746', cn_note)
+                for note in (cn_note, overseas_note):
+                    self.assertIn('12月10日10:59', note)
+                for article in articles:
+                    self.assertIn(article, overseas_note)
+                self.assertIn('12月18日03:00', cn_note)
+                self.assertNotIn('与圣约的相遇', cn_note)
+                if kind == 'completion_record':
+                    self.assertIn('仅国际服完成记录', overseas_note)
+                    self.assertIn('第6时代第2章「与圣约的相遇」', overseas_note)
+                else:
+                    self.assertNotIn('与圣约的相遇', asia.source)
+
     def test_alignment_transition_preserves_confirmed_windows_and_daily_resets(self):
         from module.config.server import SERVER_UPDATE
         from tasks.activity import calendar
