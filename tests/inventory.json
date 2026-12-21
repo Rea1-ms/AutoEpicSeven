@@ -31309,6 +31309,18 @@
           "reason": "国服体力不足遮挡下一层时仅点取消，确认返回备战页。"
         },
         {
+          "id": "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_shifted_refill_rejects_incomplete_or_conflicting_options",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "tower-cn-leaf-selected-20261212",
+            "tower-cn-leaf-refilled-20261212"
+          ],
+          "status": "已纳入",
+          "reason": "国服偏移实图与光边模拟：选叶、单次购买，缺费用或双亮不提交。"
+        },
+        {
           "id": "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_leaf_refill_verifies_balance_before_resuming",
           "category": "流程回放",
           "requires_device": false,
@@ -31413,6 +31425,20 @@
           ],
           "status": "已纳入",
           "reason": "自动补充关闭时不开战；保留量或零叶子阻止购买。"
+        },
+        {
+          "id": "tests.automaton_tower.test_stamina.TowerStaminaTests.test_shifted_refill_requires_complete_current_dialog_and_floor",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "Scrcpy-20261118-214443-322",
+            "Scrcpy-20261118-214446-585",
+            "Scrcpy-20261118-214532-584",
+            "Scrcpy-20261118-214539-811"
+          ],
+          "status": "已纳入",
+          "reason": "国际服简中：偏移前后核对天石切叶、独立字段和迟到回执，错页或字段不全不付款。"
         },
         {
           "id": "tests.automaton_tower.test_stamina.TowerStaminaTests.test_unreadable_balance_or_ambiguous_glow_never_authorizes_purchase",

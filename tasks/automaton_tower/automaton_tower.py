@@ -47,6 +47,12 @@ from tasks.automaton_tower.assets.assets_automaton_tower_entry import (
     TOWER_DIFFICULTY_ENTER,
     TOWER_STAGE_CONFIRM,
 )
+from tasks.automaton_tower.assets.assets_automaton_tower_refill import (
+    OCR_TOWER_LEAF_COST,
+    OCR_TOWER_REFILL_AMOUNT,
+    TOWER_FLOOR_STAMINA_ICON,
+    TOWER_REFILL_STAMINA,
+)
 from tasks.automaton_tower.assets.assets_automaton_tower_settlement import (
     TOWER_CONQUER,
     TOWER_CONQUERED,
@@ -58,9 +64,7 @@ from tasks.automaton_tower.policy import ProfileError
 from tasks.automaton_tower.profile_store import ProfileStore, StaminaSettings
 from tasks.automaton_tower.stamina import (
     FLOOR_STAMINA,
-    LEAF_COST,
     LEAF_STAMINA,
-    REFILL_AMOUNT,
     REFILL_BUY,
     REFILL_SELECT_LEAF,
     FloorStamina,
@@ -152,11 +156,18 @@ class AutomatonTower(AutomatonTowerEntry):
         stamina = (result.final or {}).get("stamina")
         return stamina.value if stamina is not None else None
 
-    def _read_stamina_text(self, button) -> str:
-        return TowerStaminaOcr(button, lang=self._ocr_lang()).ocr_single_line(self.device.image).strip()
+    def _read_stamina_text(self, button, anchor) -> str:
+        return TowerStaminaOcr(button, lang=self._ocr_lang()).read_at(self.device.image, anchor.button_offset)
 
     def _floor_stamina(self, current: int | None) -> FloorStamina | None:
-        reading = FloorStamina.from_text(self._read_stamina_text(FLOOR_STAMINA))
+        image = self.device.image
+        # Ordinary dungeon preparation also has a stamina icon and a start
+        # button. A tower floor label must bind this quote to the tower.
+        if (current is None or image.shape[:2] != (720, 1280)
+                or not TOWER_FLOOR_STAMINA_ICON.match_template_color(image, threshold=30)
+                or not AutomatonTowerFloorOcr(OCR_FLOOR_PREPARE, lang=self._ocr_lang()).has_floor_label(image)):
+            return None
+        reading = FloorStamina.from_text(self._read_stamina_text(FLOOR_STAMINA, TOWER_FLOOR_STAMINA_ICON))
         return reading if reading is not None and reading.current == current else None
 
     def _refill_stamina(self, before: FloorStamina | None) -> bool:
@@ -171,26 +182,35 @@ class AutomatonTower(AutomatonTowerEntry):
         deadline = Timer(self.REFILL_TIMEOUT_SECONDS).start()
         select_retry = Timer(1).clear()
         select_attempts = 0
-        while not deadline.reached():
-            if self.handle_ui_recovery():
+        skip_first_screenshot = True
+        while True:
+            if skip_first_screenshot:
+                skip_first_screenshot = False
+            else:
                 self.device.screenshot()
+            if deadline.reached():
+                break
+            if self.handle_ui_recovery():
                 continue
             if self._is_stamina_dialog():
-                if not self._leaf_refill_pending and self.match_template_color(STAMINA_CANCEL, threshold=30):
+                if not self._leaf_refill_pending:
                     selection = refill_selection(self.device.image)
                     if selection == "skystone" and select_attempts < 3 and select_retry.reached():
                         self.device.click(REFILL_SELECT_LEAF)
                         select_attempts += 1
                         select_retry.reset()
                     elif selection == "leaf" and self.match_template_color(LEIF_SELECTED, threshold=30):
-                        balance = read_leaf_balance(self.device.image, self._ocr_lang())
+                        balance = read_leaf_balance(
+                            self.device.image, self._ocr_lang(), offset=REFILL_SELECT_LEAF.button_offset,
+                        )
                         if balance is not None and balance <= settings.reserve_leaves:
                             logger.info("Automaton Tower: insufficient leaves above the configured reserve")
                             return False
                         if (
                             balance is not None
-                            and self._read_stamina_text(LEAF_COST) == "1"
-                            and self._read_stamina_text(REFILL_AMOUNT) == str(LEAF_STAMINA)
+                            and self._read_stamina_text(OCR_TOWER_LEAF_COST, REFILL_SELECT_LEAF) == "1"
+                            and self._read_stamina_text(OCR_TOWER_REFILL_AMOUNT, TOWER_REFILL_STAMINA)
+                            == str(LEAF_STAMINA)
                         ):
                             logger.info(
                                 f"Automaton Tower: request {LEAF_STAMINA} stamina for one leaf (owned={balance})"
@@ -212,7 +232,6 @@ class AutomatonTower(AutomatonTowerEntry):
                     logger.info(f"Automaton Tower: leaf refill verified, stamina={after.current}")
                     self._leaf_refill_pending = False
                     return True
-            self.device.screenshot()
 
         logger.warning("Automaton Tower: leaf refill could not be verified; no further purchase")
         return False

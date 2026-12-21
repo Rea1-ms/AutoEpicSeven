@@ -56,6 +56,7 @@
         ]
       ],
       "used_by": [
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_shifted_refill_rejects_incomplete_or_conflicting_options",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_leaf_refill_verifies_balance_before_resuming"
       ]
     },
@@ -94,6 +95,7 @@
         ]
       ],
       "used_by": [
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_shifted_refill_rejects_incomplete_or_conflicting_options",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCnTests.test_cn_leaf_refill_verifies_balance_before_resuming"
       ]
     },
@@ -222,6 +224,7 @@
       "source_sha256": "d351feb3ff76d923d9aa44902abce534be581b01155a623bc5e0bf9c8d48edac",
       "privacy_redaction": [],
       "used_by": [
+        "tests.automaton_tower.test_stamina.TowerStaminaTests.test_shifted_refill_requires_complete_current_dialog_and_floor",
         "tests.automaton_tower.test_stamina.TowerStaminaTests.test_disconnect_after_leaf_request_logs_in_without_reentering_tower",
         "tests.automaton_tower.test_stamina.TowerStaminaTests.test_prepare_reads_balance_and_cost_separately",
         "tests.automaton_tower.test_stamina.TowerStaminaTests.test_reselects_leaf_then_buys_once_and_restarts_on_verified_balance",
@@ -241,6 +244,7 @@
       "source_sha256": "84cfd3f370283facede54f286d62df7aca93fac168cdb7b8f46100c05f6efc09",
       "privacy_redaction": [],
       "used_by": [
+        "tests.automaton_tower.test_stamina.TowerStaminaTests.test_shifted_refill_requires_complete_current_dialog_and_floor",
         "tests.automaton_tower.test_stamina.TowerStaminaTests.test_disconnect_after_leaf_request_logs_in_without_reentering_tower",
         "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_tower_waits_interrupt_immediately_on_title",
         "tests.automaton_tower.test_stamina.TowerStaminaTests.test_reselects_leaf_then_buys_once_and_restarts_on_verified_balance",
@@ -261,6 +265,7 @@
       "source_sha256": "7b2618fb44372db2ca33cc4d6869ad9d3cde87b0fb0993067fb01d56790968fd",
       "privacy_redaction": [],
       "used_by": [
+        "tests.automaton_tower.test_stamina.TowerStaminaTests.test_shifted_refill_requires_complete_current_dialog_and_floor",
         "tests.automaton_tower.test_stamina.TowerStaminaTests.test_reselects_leaf_then_buys_once_and_restarts_on_verified_balance",
         "tests.automaton_tower.test_stamina.TowerStaminaTests.test_unreadable_balance_or_ambiguous_glow_never_authorizes_purchase",
         "tests.automaton_tower.test_stamina.TowerStaminaTests.test_dropped_purchase_never_retries_or_switches_to_skystone"
@@ -289,6 +294,7 @@
       "source_sha256": "08e897aef0b5fe776f8d56197b00e44dac3f149560b5fdd6954892af49df1c37",
       "privacy_redaction": [],
       "used_by": [
+        "tests.automaton_tower.test_stamina.TowerStaminaTests.test_shifted_refill_requires_complete_current_dialog_and_floor",
         "tests.automaton_tower.test_stamina.TowerStaminaTests.test_prepare_reads_balance_and_cost_separately",
         "tests.automaton_tower.test_stamina.TowerStaminaTests.test_reselects_leaf_then_buys_once_and_restarts_on_verified_balance"
       ]

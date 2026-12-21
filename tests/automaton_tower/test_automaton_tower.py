@@ -845,6 +845,40 @@ with ControlledClock() as clock:
     case.assertEqual(replay.actions, [])
 """)
 
+    def test_cn_shifted_refill_rejects_incomplete_or_conflicting_options(self):
+        self.run_cn("""
+import numpy as np
+from tasks.automaton_tower.profile_store import StaminaSettings
+from tasks.automaton_tower.stamina import FloorStamina
+popup = 'tower-cn-leaf-selected-20261212'
+ready = 'tower-cn-leaf-refilled-20261212'
+leaf = fixture_image(MANIFEST, popup)
+for mode in ('normal', 'double', 'price', 'stone'):
+    # There is no CN skystone-selected capture. Relocate only the actual
+    # CN gold edge for the two conflict/selection simulations.
+    image = leaf.copy()
+    if mode in ('double', 'stone'):
+        image[328:418, 897:903] = leaf[328:418, 378:384]
+    if mode == 'stone':
+        image[328:418, 378:384] = leaf[328:418, 896:902]
+    if mode == 'price':
+        image[385:410, 419:446] = 0
+    with ControlledClock() as clock:
+        frames = [capture(popup), capture(popup, 0.2), capture(ready, 0.1)]
+        replay = TowerReplay(frames, clock)
+        replay.image = np.roll(image, (7, -9), axis=(0, 1))
+        replay.images[popup] = np.roll(leaf if mode == 'stone' else image, (7, -9), axis=(0, 1))
+        replay.task.stamina_settings = StaminaSettings(True, 914)
+        case.assertEqual(replay.task._refill_stamina(FloorStamina(30, 0)), mode in ('normal', 'stone'))
+        expected = []
+        if mode == 'stone':
+            expected.append((0, 'TOWER_REFILL_SELECT_LEAF', (403, 349, 446, 378)))
+        if mode in ('normal', 'stone'):
+            expected.append((len(expected), 'TOWER_REFILL_BUY', (701, 542, 777, 572)))
+        case.assertEqual(replay.click_areas, expected)
+        case.assertEqual(replay.index, 2)
+""")
+
     def test_cn_final_floor_settlement_confirms_conquest(self):
         self.run_cn("""
 with ControlledClock() as clock:
