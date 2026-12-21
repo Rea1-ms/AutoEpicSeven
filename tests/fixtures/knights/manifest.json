@@ -61,7 +61,8 @@
       "capture_type": "emulator_screenshot",
       "used_by": [
         "tests.knights.test_shop.CapturedShopTests.test_current_armband_variant_reads_balances_and_rejects_missing_or_duplicate_icons",
-        "tests.knights.test_shop.ShopReplayTests.test_mystic_capture_and_real_balance_start_one_image_selected_purchase"
+        "tests.knights.test_shop.ShopReplayTests.test_mystic_capture_and_real_balance_start_one_image_selected_purchase",
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_guild_fields_preserve_support_shop_and_close"
       ],
       "source": "user-provided MuMu-20261012-125244-428.png",
       "privacy_redaction": [
@@ -644,7 +645,8 @@
       "scene": "Chinese support inventory and request rows",
       "capture_type": "emulator_screenshot",
       "used_by": [
-        "tests.knights.test_donate.DonationCaptureTests.test_all_visible_rows_read_stock_and_exact_button_quantity"
+        "tests.knights.test_donate.DonationCaptureTests.test_all_visible_rows_read_stock_and_exact_button_quantity",
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_guild_fields_preserve_support_shop_and_close"
       ],
       "source": "user-provided MuMu-20261018-141840-024.png; server not independently confirmed",
       "privacy_redaction": [
@@ -710,7 +712,8 @@
       "scene": "Successful donation reward overlay",
       "capture_type": "emulator_screenshot",
       "used_by": [
-        "tests.knights.test_donate.DonationCaptureTests.test_reward_overlay_cannot_be_used_as_a_ready_list"
+        "tests.knights.test_donate.DonationCaptureTests.test_reward_overlay_cannot_be_used_as_a_ready_list",
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_guild_fields_preserve_support_shop_and_close"
       ],
       "source": "user-provided MuMu-20261018-142109-419.png; server not independently confirmed",
       "privacy_redaction": [
@@ -871,7 +874,8 @@
       "capture_type": "emulator_screenshot",
       "used_by": [
         "tests.knights.test_donate.DonationCaptureTests.test_reward_overlay_cannot_be_used_as_a_ready_list",
-        "tests.knights.test_donate.DonationReplayTests.test_captured_flower_donation_waits_through_reward_and_delayed_list"
+        "tests.knights.test_donate.DonationReplayTests.test_captured_flower_donation_waits_through_reward_and_delayed_list",
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_guild_fields_preserve_support_shop_and_close"
       ],
       "source": "user-provided MuMu-20261018-184103-792.png; server not independently confirmed",
       "privacy_redaction": [
@@ -937,7 +941,9 @@
       "used_by": [
         "tests.knights.test_donate.DonationCaptureTests.test_captured_flower_quantity_debit_and_completed_request",
         "tests.knights.test_donate.DonationReplayTests.test_captured_flower_donation_waits_through_reward_and_delayed_list",
-        "tests.knights.test_donate.DonationReplayTests.test_captured_flower_debit_confirms_when_reward_frame_is_missed"
+        "tests.knights.test_donate.DonationReplayTests.test_captured_flower_debit_confirms_when_reward_frame_is_missed",
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_clipped_member_edge_in_all_exports",
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_error_queues_and_exports_use_the_same_copy"
       ],
       "source": "user-provided MuMu-20261018-184107-923.png; server not independently confirmed",
       "privacy_redaction": [
@@ -968,7 +974,8 @@
       "scene": "Guild hall of fame season notification",
       "capture_type": "emulator_screenshot",
       "used_by": [
-        "tests.knights.test_donate.DonationServerCaptureTests.test_cn_season_popups_close_before_own_request_exit"
+        "tests.knights.test_donate.DonationServerCaptureTests.test_cn_season_popups_close_before_own_request_exit",
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_scene_fields_and_unrelated_corners"
       ],
       "source": "user-provided MuMu-20261020-211027-988.png; server confirmed by user",
       "privacy_redaction": [
@@ -987,7 +994,8 @@
       "scene": "Guild war champion notification",
       "capture_type": "emulator_screenshot",
       "used_by": [
-        "tests.knights.test_donate.DonationServerCaptureTests.test_cn_season_popups_close_before_own_request_exit"
+        "tests.knights.test_donate.DonationServerCaptureTests.test_cn_season_popups_close_before_own_request_exit",
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_scene_fields_and_unrelated_corners"
       ],
       "source": "user-provided MuMu-20261020-211031-757.png; server confirmed by user",
       "privacy_redaction": []
@@ -1000,7 +1008,8 @@
       "capture_type": "emulator_screenshot",
       "used_by": [
         "tests.knights.test_donate.DonationServerCaptureTests.test_cn_own_request_capture_exits_without_ocr_or_swiping",
-        "tests.knights.test_donate.DonationServerCaptureTests.test_cn_season_popups_close_before_own_request_exit"
+        "tests.knights.test_donate.DonationServerCaptureTests.test_cn_season_popups_close_before_own_request_exit",
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_guild_fields_preserve_support_shop_and_close"
       ],
       "source": "user-provided MuMu-20261020-211036-975.png; server confirmed by user",
       "privacy_redaction": [
@@ -1025,7 +1034,8 @@
       "scene": "Guild war champion notification",
       "capture_type": "emulator_screenshot",
       "used_by": [
-        "tests.knights.test_donate.DonationServerCaptureTests.test_global_champion_popup_closes_before_completed_request_exit"
+        "tests.knights.test_donate.DonationServerCaptureTests.test_global_champion_popup_closes_before_completed_request_exit",
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_scene_fields_and_unrelated_corners"
       ],
       "source": "user-provided MuMu-20261020-211849-489.png; server confirmed by user",
       "privacy_redaction": []
@@ -1037,7 +1047,10 @@
       "scene": "Scrolled support list with one rune action and three completed penguin rows",
       "capture_type": "emulator_screenshot",
       "used_by": [
-        "tests.knights.test_donate.DonationServerCaptureTests.test_global_completed_captures_scroll_then_exit_without_donating"
+        "tests.knights.test_donate.DonationServerCaptureTests.test_global_completed_captures_scroll_then_exit_without_donating",
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_guild_fields_preserve_support_shop_and_close",
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_error_queues_and_exports_use_the_same_copy",
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_clipped_member_edge_in_all_exports"
       ],
       "source": "user-provided MuMu-20261020-211920-535.png; server confirmed by user",
       "privacy_redaction": [
@@ -1063,7 +1076,8 @@
       "capture_type": "emulator_screenshot",
       "used_by": [
         "tests.knights.test_donate.DonationServerCaptureTests.test_global_completed_captures_scroll_then_exit_without_donating",
-        "tests.knights.test_donate.DonationServerCaptureTests.test_global_champion_popup_closes_before_completed_request_exit"
+        "tests.knights.test_donate.DonationServerCaptureTests.test_global_champion_popup_closes_before_completed_request_exit",
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_guild_fields_preserve_support_shop_and_close"
       ],
       "source": "user-provided MuMu-20261020-211923-116.png; server confirmed by user",
       "privacy_redaction": [

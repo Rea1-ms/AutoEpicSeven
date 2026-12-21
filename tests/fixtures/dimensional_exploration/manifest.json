@@ -7,7 +7,8 @@
       "server": "global_cn",
       "scene": "title",
       "used_by": [
-        "tests.dimensional_exploration.test_dimensional_exploration.ScreenshotTests.test_page_identity_and_modal_precedence"
+        "tests.dimensional_exploration.test_dimensional_exploration.ScreenshotTests.test_page_identity_and_modal_precedence",
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_known_diagnostics_preserve_public_pixels"
       ]
     },
     "20260922-081145-848": {
@@ -41,7 +42,8 @@
         "tests.dimensional_exploration.test_dimensional_exploration_events.PrisonAndOldWomanPolicyTests.test_woman_main_loop_retries_payment_and_reward_then_advances_both_narrations",
         "tests.dimensional_exploration.test_dimensional_exploration_events.GiantEyeEventTests.test_main_loop_retries_introduction_then_selects_attack_and_confirms_reward",
         "tests.dimensional_exploration.test_dimensional_exploration_runtime.EventRecruitmentLimitRegressions.test_main_loop_retries_quota_warning_then_discards_ticket_and_returns_to_map",
-        "tests.dimensional_exploration.test_dimensional_exploration_events.Oct07CollectedEventTests.test_main_loop_failed_attempt_retries_exit_then_samples_real_return_once"
+        "tests.dimensional_exploration.test_dimensional_exploration_events.Oct07CollectedEventTests.test_main_loop_failed_attempt_retries_exit_then_samples_real_return_once",
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_known_diagnostics_preserve_public_pixels"
       ]
     },
     "20260922-081207-157": {
@@ -1402,6 +1404,7 @@
       "server": "global_cn",
       "scene": "network_countdown_over_event",
       "used_by": [
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_dimmed_chat_over_reconnect_preserves_diagnostics",
         "tests.dimensional_exploration.test_dimensional_exploration_oct01.FirelightOutcomeRegressions.test_network_markers_distinguish_countdown_retry_and_clear_pages",
         "tests.dimensional_exploration.test_dimensional_exploration_oct01.FirelightOutcomeRegressions.test_overlay_waits_then_retries_visible_button_at_production_interval",
         "tests.dimensional_exploration.test_dimensional_exploration_oct01.FirelightOutcomeRegressions.test_main_loop_freezes_pending_event_until_network_overlay_clears",
@@ -1414,6 +1417,7 @@
       "server": "global_cn",
       "scene": "network_retry_over_event",
       "used_by": [
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_dimmed_chat_over_reconnect_preserves_diagnostics",
         "tests.dimensional_exploration.test_dimensional_exploration_oct01.FirelightOutcomeRegressions.test_network_markers_distinguish_countdown_retry_and_clear_pages",
         "tests.dimensional_exploration.test_dimensional_exploration_oct01.FirelightOutcomeRegressions.test_overlay_waits_then_retries_visible_button_at_production_interval",
         "tests.dimensional_exploration.test_dimensional_exploration_oct01.FirelightOutcomeRegressions.test_main_loop_freezes_pending_event_until_network_overlay_clears",
@@ -2379,7 +2383,8 @@
         "tests.dimensional_exploration.test_dimensional_exploration_events.Oct07CollectedEventTests.test_fire_success_receipt_and_manual_failure_evidence_stay_separate",
         "tests.dimensional_exploration.test_dimensional_exploration_events.Oct07CollectedEventTests.test_followup_exact_costs_probabilities_and_partial_options_are_guarded",
         "tests.dimensional_exploration.test_dimensional_exploration_events.Oct07CollectedEventTests.test_fire_followups_choose_right_leave_without_hp_or_unknown_sampling",
-        "tests.dimensional_exploration.test_dimensional_exploration_events.Oct07CollectedEventTests.test_main_loop_failed_attempt_retries_exit_then_samples_real_return_once"
+        "tests.dimensional_exploration.test_dimensional_exploration_events.Oct07CollectedEventTests.test_main_loop_failed_attempt_retries_exit_then_samples_real_return_once",
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_known_diagnostics_preserve_public_pixels"
       ]
     },
     "20261007-014334-776": {
@@ -2399,7 +2404,8 @@
       "scene": "map",
       "used_by": [
         "tests.dimensional_exploration.test_dimensional_exploration_events.Oct07CollectedEventTests.test_fire_success_receipt_and_manual_failure_evidence_stay_separate",
-        "tests.dimensional_exploration.test_dimensional_exploration_events.Oct07CollectedEventTests.test_main_loop_failed_attempt_retries_exit_then_samples_real_return_once"
+        "tests.dimensional_exploration.test_dimensional_exploration_events.Oct07CollectedEventTests.test_main_loop_failed_attempt_retries_exit_then_samples_real_return_once",
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_known_diagnostics_preserve_public_pixels"
       ]
     }
   }

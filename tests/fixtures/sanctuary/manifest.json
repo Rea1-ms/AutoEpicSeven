@@ -117,7 +117,8 @@
         ]
       ],
       "used_by": [
-        "tests.sanctuary.test_monthly_deposit.DepositScreenshotTests.test_a_again_after_animation_settled"
+        "tests.sanctuary.test_monthly_deposit.DepositScreenshotTests.test_a_again_after_animation_settled",
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_known_diagnostics_preserve_public_pixels"
       ],
       "capture_type": "emulator_screenshot"
     },
@@ -223,7 +224,8 @@
       ],
       "used_by": [
         "tests.sanctuary.test_captured_sanctuary.CapturedMonthlyTests.test_monthly_controls_and_popup_in_captured_frames",
-        "tests.sanctuary.test_captured_sanctuary.CapturedMonthlyTests.test_monthly_deposit_slots_in_captured_frames"
+        "tests.sanctuary.test_captured_sanctuary.CapturedMonthlyTests.test_monthly_deposit_slots_in_captured_frames",
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_known_diagnostics_preserve_public_pixels"
       ]
     },
     "20261001-160549-774": {
@@ -435,7 +437,8 @@
       "scene": "buy_penguins_forest",
       "used_by": [
         "tests.sanctuary.test_buy_penguins.PenguinCaptureTests.test_modal_precedence_and_clear_forest",
-        "tests.sanctuary.test_buy_penguins.PenguinCaptureTests.test_chinese_assets_dispatch_on_both_servers"
+        "tests.sanctuary.test_buy_penguins.PenguinCaptureTests.test_chinese_assets_dispatch_on_both_servers",
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_known_diagnostics_preserve_public_pixels"
       ]
     },
     "20261001-144425-154": {
@@ -463,7 +466,8 @@
       "scene": "buy_penguins_quantity_one",
       "used_by": [
         "tests.sanctuary.test_buy_penguins.PenguinCaptureTests.test_modal_precedence_and_clear_forest",
-        "tests.sanctuary.test_buy_penguins.PenguinCaptureTests.test_captured_balance_unit_price_and_quantities"
+        "tests.sanctuary.test_buy_penguins.PenguinCaptureTests.test_captured_balance_unit_price_and_quantities",
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_known_diagnostics_preserve_public_pixels"
       ]
     },
     "20261001-144430-043": {

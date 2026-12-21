@@ -585,7 +585,18 @@
         ]
       ],
       "used_by": [
-        "tests.activity.test_artena_forge.ArtenaTests.test_story_and_time"
+        "tests.activity.test_artena_forge.ArtenaTests.test_story_and_time",
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_scene_fields_and_unrelated_corners",
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_geometry_transition_and_analysis_failure",
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_cross_page_transient_messages",
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_dimmed_chat_over_reconnect_preserves_diagnostics",
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_safe_preview_and_raw_asset_crop",
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_agent_input_and_read_only_transport",
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_recipe_rebuild_checks_original_selection",
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_quick_save_publication_failures",
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_quick_save_encoding_validation",
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_export_encoding_and_staged_bytes",
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_interrupted_publication_and_quiet_errors"
       ]
     },
     "artena-fever": {
@@ -1122,7 +1133,8 @@
         ]
       ],
       "used_by": [
-        "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_price_and_reorder"
+        "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_price_and_reorder",
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_forge_upgrade_sheet_is_not_a_profile"
       ]
     },
     "artena-intl-home": {
@@ -1155,7 +1167,12 @@
         ]
       ],
       "used_by": [
-        "tests.activity.test_artena_forge.ArtenaTests.test_overseas_workshop"
+        "tests.activity.test_artena_forge.ArtenaTests.test_overseas_workshop",
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_scene_fields_and_unrelated_corners",
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_owner_profile_fields_and_recovery",
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_dimmed_chat_over_reconnect_preserves_diagnostics",
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_partial_profile_never_exports_lobby_background",
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_error_queues_and_exports_use_the_same_copy"
       ]
     },
     "artena-intl-start": {
@@ -1559,7 +1576,8 @@
         ]
       ],
       "used_by": [
-        "tests.activity.test_artena_forge.ArtenaTests.test_overseas_upgrades_and_orders"
+        "tests.activity.test_artena_forge.ArtenaTests.test_overseas_upgrades_and_orders",
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_forge_upgrade_sheet_is_not_a_profile"
       ]
     },
     "artena-intl-partial": {
@@ -3168,7 +3186,9 @@
       "server": "global_cn",
       "capture_type": "emulator_screenshot",
       "scene": "huche_shop_2026_11_19/lobby",
-      "used_by": ["tests.captured.test_huche_shop_2026_11_19.CurrentScreenshotTests.test_entry_and_same_price_offers_in_current_captures"],
+      "used_by": [
+        "tests.captured.test_huche_shop_2026_11_19.CurrentScreenshotTests.test_entry_and_same_price_offers_in_current_captures"
+      ],
       "source": "Scrcpy-20261119-183238-892.png",
       "source_sha256": "d9df7b0c41c7530e22d877fffe384bd5d41ee6c669655e731104810b9e9f4521",
       "privacy_redaction": [
@@ -3623,7 +3643,8 @@
         "tests.captured.test_knights_crest_ocr.OcrTests.test_legacy_wide_crop_contains_non_counter_text",
         "tests.captured.test_knights_crest_ocr.OcrTests.test_no_current_crest_rejects_stale_match_before_ocr",
         "tests.captured.test_knights_crest_ocr.OcrTests.test_real_3_of_3_and_0_of_3_on_both_asset_namespaces",
-        "tests.captured.test_knights_crest_ocr.OcrTests.test_three_attack_semantic_guard_remains"
+        "tests.captured.test_knights_crest_ocr.OcrTests.test_three_attack_semantic_guard_remains",
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_scene_fields_and_unrelated_corners"
       ]
     },
     "legacy-store-inheritance-charms": {
@@ -3711,7 +3732,9 @@
         "tests.captured.test_urgent_tasks.ManualChecks.test_urgent_task_recognition_and_exchange",
         "tests.combat.test_episode.EpisodePushTests.test_captured_available_manual_battle_still_retries_auto_toggle",
         "tests.combat.test_episode.EpisodePushTests.test_captured_unavailable_auto_combat_rejects_enabled_and_obscured_pages",
-        "tests.combat.test_story_push.StoryBattleAvailabilityTests.test_disabled_brightness_rejects_manual_auto_animation_and_other_pages"
+        "tests.combat.test_story_push.StoryBattleAvailabilityTests.test_disabled_brightness_rejects_manual_auto_animation_and_other_pages",
+        "tests.captured.test_asset_crop.AssetCropTest.test_saved_frame_keeps_source_without_uid_masking",
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_cross_page_transient_messages"
       ]
     },
     "legacy-urgent-tasks-battle-clear": {
@@ -4785,7 +4808,8 @@
         ]
       ],
       "used_by": [
-        "tests.core.test_global_daily_missions.GlobalDailyCaptureTests.test_real_home_and_menu_never_create_daily_mission_state"
+        "tests.core.test_global_daily_missions.GlobalDailyCaptureTests.test_real_home_and_menu_never_create_daily_mission_state",
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_scene_fields_and_unrelated_corners"
       ]
     },
     "20261017-004555-650": {

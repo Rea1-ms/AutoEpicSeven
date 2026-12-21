@@ -18344,13 +18344,14 @@
         },
         {
           "id": "tests.captured.test_asset_crop.AssetCropTest.test_saved_frame_keeps_source_without_uid_masking",
-          "category": "规则测试",
+          "category": "截图识别",
           "requires_device": false,
           "has_automatic_assertion": true,
-          "fixtures": [],
+          "fixtures": [
+            "legacy-urgent-tasks-battle-manual-target"
+          ],
           "status": "已纳入",
-          "reason": "截图预览操控回归；只使用合成画面和模拟设备",
-          "input_kind": "mock_or_rule"
+          "reason": "战斗界面保留左下角及其余原始像素"
         },
         {
           "id": "tests.captured.test_asset_crop.AssetCropTest.test_preview_adapter_uses_device_stack_and_saves_displayed_frame",
@@ -18521,6 +18522,275 @@
           "status": "已纳入",
           "reason": "素材暂存工具回归；仅使用忽略目录内的模拟文件，不移动实际素材",
           "input_kind": "mock_or_rule"
+        },
+        {
+          "id": "tests.captured.test_asset_crop.CapturePrivacyTest.test_scene_fields_and_unrelated_corners",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "artena-home",
+            "artena-intl-home",
+            "20261017-004552-856",
+            "legacy-knights-guild-war-3-of-3-20260919",
+            "20261020-211027-988",
+            "20261020-211031-757",
+            "20261020-211849-489"
+          ],
+          "status": "新增",
+          "reason": "两服大厅、团战、赛季通知及操作边界"
+        },
+        {
+          "id": "tests.captured.test_asset_crop.CapturePrivacyTest.test_arena_reward_requires_public_marker_at_the_row_boundary",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "20261015-165606-908",
+            "20261015-165612-396",
+            "20261021-001015-030"
+          ],
+          "status": "新增",
+          "reason": "竞技场备战保留 NPC 奖励和操作区；真人样式的合成身份行及错位奖励标志反例仍遮挡"
+        },
+        {
+          "id": "tests.captured.test_asset_crop.CapturePrivacyTest.test_login_before_and_after_account_appears",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "20261029-221833-219",
+            "20261029-222013-948",
+            "20261029-194709-969",
+            "20261029-194905-434",
+            "login-start-default-20261105",
+            "login-start-event-20261105"
+          ],
+          "status": "新增",
+          "reason": "两服启动、标题及更新画面，账号出现前后不改登录和更新按钮"
+        },
+        {
+          "id": "tests.captured.test_asset_crop.CapturePrivacyTest.test_guild_fields_preserve_support_shop_and_close",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "20261018-141840-024",
+            "20261018-142109-419",
+            "20261018-184103-792",
+            "20261020-211036-975",
+            "20261020-211920-535",
+            "20261020-211923-116",
+            "20261012-125244-428"
+          ],
+          "status": "新增",
+          "reason": "两服资源支援、滚动与奖励层，整列成员及背景分块不遮操作、数量或关闭"
+        },
+        {
+          "id": "tests.captured.test_asset_crop.CapturePrivacyTest.test_owner_profile_fields_and_recovery",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "artena-intl-home"
+          ],
+          "status": "新增",
+          "reason": "模拟本人资料叠大厅，核整卡、透出消息与换行，保留导航及右侧菜单，缺关闭提示时拒发并验证恢复"
+        },
+        {
+          "id": "tests.captured.test_asset_crop.CapturePrivacyTest.test_forge_upgrade_sheet_is_not_a_profile",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "artena-arrow-low",
+            "artena-intl-locked"
+          ],
+          "status": "新增",
+          "reason": "两服铁匠铺升级白底和相同圆角不是签名编辑器或显隐控件，保留全部操作"
+        },
+        {
+          "id": "tests.captured.test_asset_crop.CapturePrivacyTest.test_geometry_transition_and_analysis_failure",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "artena-home"
+          ],
+          "status": "新增",
+          "reason": "缩放向外取整，半屏、异常画幅、未知页与编码失败均不输出"
+        },
+        {
+          "id": "tests.captured.test_asset_crop.CapturePrivacyTest.test_cross_page_transient_messages",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "legacy-urgent-tasks-battle-manual-target",
+            "artena-home"
+          ],
+          "status": "新增",
+          "reason": "大厅与战斗双行气泡出现和消失，战斗单行渐隐时保留紧邻头像和周边操作区"
+        },
+        {
+          "id": "tests.captured.test_asset_crop.CapturePrivacyTest.test_dimmed_chat_over_reconnect_preserves_diagnostics",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "20261004-140222-304",
+            "20261004-140225-272",
+            "artena-intl-home",
+            "artena-home"
+          ],
+          "status": "新增",
+          "reason": "重连暗气泡、两服大厅渐隐单行与换行、无消息原底及亮点对照，保留相邻控件"
+        },
+        {
+          "id": "tests.captured.test_asset_crop.CapturePrivacyTest.test_clipped_member_edge_in_all_exports",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "20261018-184107-923",
+            "20261020-211920-535"
+          ],
+          "status": "新增",
+          "reason": "支援滚动首行头像上沿从原图定界，四出口对照，角色和支援操作保持"
+        },
+        {
+          "id": "tests.captured.test_asset_crop.CapturePrivacyTest.test_partial_profile_never_exports_lobby_background",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "artena-intl-home"
+          ],
+          "status": "新增",
+          "reason": "资料透底图缺眼、签名或边框不得退成大厅，四出口扣留后恢复"
+        },
+        {
+          "id": "tests.captured.test_asset_crop.CapturePrivacyTest.test_known_diagnostics_preserve_public_pixels",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "login-disconnect-tower-20261212",
+            "20260921-105750-804",
+            "20260922-081153-551",
+            "20261006-225005-148",
+            "20261007-014348-592",
+            "20261001-144421-780",
+            "20261001-144428-274",
+            "sanctuary-full-a-stable-20260921",
+            "20261001-160544-910",
+            "equipment-reroll-critical_damage",
+            "equipment-reroll-replace_confirm"
+          ],
+          "status": "新增",
+          "reason": "已知次元场景、圣域、洗练及黑底断线图保留，未知底页不放行"
+        },
+        {
+          "id": "tests.captured.test_asset_crop.CapturePrivacyTest.test_error_queues_and_exports_use_the_same_copy",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "20261018-184107-923",
+            "20261020-211920-535",
+            "artena-intl-home",
+            "login-disconnect-tower-20261212"
+          ],
+          "status": "新增",
+          "reason": "普通及跟踪队列单帧分析失败、资料残框、损坏及未知帧隔离，随后支援、资料、断线图及日志正常"
+        },
+        {
+          "id": "tests.captured.test_asset_crop.CapturePrivacyTest.test_safe_preview_and_raw_asset_crop",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "artena-home"
+          ],
+          "status": "新增",
+          "reason": "预览、快捷保存与原像素裁剪隔离"
+        },
+        {
+          "id": "tests.captured.test_asset_crop.CapturePrivacyTest.test_agent_input_and_read_only_transport",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "artena-home"
+          ],
+          "status": "新增",
+          "reason": "代理只读采集和结构化输出，无设备或配置访问"
+        },
+        {
+          "id": "tests.captured.test_asset_crop.CapturePrivacyTest.test_recipe_rebuild_checks_original_selection",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "artena-home"
+          ],
+          "status": "新增",
+          "reason": "配方重做和原选区校验"
+        },
+        {
+          "id": "tests.captured.test_asset_crop.CapturePrivacyTest.test_quick_save_publication_failures",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "artena-home"
+          ],
+          "status": "新增",
+          "reason": "快捷写入不足、中断、冲突、旧文件与暂存保护"
+        },
+        {
+          "id": "tests.captured.test_asset_crop.CapturePrivacyTest.test_login_quick_retry_after_encode_interrupt",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "login-start-event-20261105"
+          ],
+          "status": "新增",
+          "reason": "登录页核旧件已脱敏，撤回编码中断无输出，重试只记录一次新成品"
+        },
+        {
+          "id": "tests.captured.test_asset_crop.CapturePrivacyTest.test_quick_save_encoding_validation",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "artena-home"
+          ],
+          "status": "新增",
+          "reason": "内存编码残缺或像素不符不得创建成品"
+        },
+        {
+          "id": "tests.captured.test_asset_crop.CapturePrivacyTest.test_export_encoding_and_staged_bytes",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "artena-home"
+          ],
+          "status": "新增",
+          "reason": "代理、快捷和安全样本拒绝残缺、错图、附带文字及暂存不符，恢复后保护原件"
+        },
+        {
+          "id": "tests.captured.test_asset_crop.CapturePrivacyTest.test_interrupted_publication_and_quiet_errors",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "artena-home"
+          ],
+          "status": "新增",
+          "reason": "写入中断与错误流隔离"
         }
       ]
     },

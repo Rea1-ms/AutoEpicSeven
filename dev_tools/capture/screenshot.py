@@ -7,18 +7,25 @@ from pathlib import Path
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from PIL import Image  # noqa: E402
+# Dispatch before project imports: even importing the device stack opens logs.
+if __name__ == "__main__" and sys.argv[1:2] == ["agent"]:
+    from dev_tools.capture.agent import main as agent_main
+
+    raise SystemExit(agent_main(sys.argv[2:]))
 
 from dev_tools.capture.capture_utils import (  # noqa: E402
     DEFAULT_FRAME_RATE,
+    encode_export,
     handle_sensitive_info,
-    parse_frame_rate,
     parse_control_method,
+    parse_frame_rate,
     parse_screenshot_method,
+    publish_export,
 )
 from module.config.config import AzurLaneConfig  # noqa: E402
 from module.config.utils import alas_instance  # noqa: E402
 from module.device.pkg_resources import get_distribution  # noqa: E402
+from module.handler.sensitive_info import Withheld, redact
 
 # Patch pkg_resources before importing the connection layer and uiautomator2.
 _ = get_distribution
@@ -124,17 +131,24 @@ def save_screenshot(device, output='./screenshots/dev_screenshots'):
     return save_frame(image, output)
 
 
+def _publish_capture(target, data):
+    """Expose only a complete PNG. A killed writer leaves a non-image suffix."""
+    target.parent.mkdir(parents=True, exist_ok=True)
+    publish_export(target, target.with_suffix('.part'), data)
+
+
 def save_frame(image, output='./screenshots/dev_screenshots'):
-    """Save source pixels without preview overlays or a second device capture."""
-    os.makedirs(output, exist_ok=True)
+    """Redact the captured frame before creating any output."""
+    safe = redact(image)
+    data = encode_export(safe.image)
     now = datetime.strftime(datetime.now(), '%Y-%m-%d_%H-%M-%S-%f')
     file = f'{output}/{now}.png'
-    Image.fromarray(handle_sensitive_info(image, copy=True)).save(file)
+    _publish_capture(Path(file), data)
     print(f'截图已保存到: {file}')
     return file
 
 
-def create_preview(device, output='./screenshots/dev_screenshots'):
+def create_preview(device, output='./screenshots/dev_screenshots', *, raw_material=False):
     """Share the existing crop canvas with manual capture and device controls."""
     from dev_tools.assets.asset_crop_ui import InteractiveCropper
     from module.base.button import ClickButton
@@ -144,9 +158,16 @@ def create_preview(device, output='./screenshots/dev_screenshots'):
         # introducing a randomized click area for this manual developer action.
         device.click(ClickButton(area=(x, y, x + 1, y + 1), name='DEV_PREVIEW'), control_check=False)
 
+    def save(image):
+        try:
+            return save_frame(image, output)
+        except Withheld:
+            return None
+
     return InteractiveCropper(
+        preview_filter=None if raw_material else redact,
         frame_getter=lambda: take_screenshot(device),
-        on_capture=lambda image: save_frame(image, output),
+        on_capture=save,
         on_click=click,
         on_swipe=lambda start, end, duration: device.swipe(start, end, duration=duration),
         on_back=lambda: device.adb_shell(['input', 'keyevent', '4']),
@@ -154,7 +175,10 @@ def create_preview(device, output='./screenshots/dev_screenshots'):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description='设备截图、操控与素材框选')
+    if argv and argv[0] == "agent":
+        from dev_tools.capture.agent import main as agent_main
+        return agent_main(argv[1:])
+    parser = argparse.ArgumentParser(description='设备截图、操控与素材框选。代理请用 agent --help')
     target = parser.add_mutually_exclusive_group()
     target.add_argument('--config', default='aes', help='使用已有项目配置，默认 aes')
     target.add_argument('--serial', help='设备地址或端口号')
@@ -199,7 +223,10 @@ def main(argv=None):
     print(f'截图将保存到: {output}')
 
     def screenshot():
-        save_screenshot(device, output=output)
+        try:
+            save_screenshot(device, output=output)
+        except Withheld:
+            print("无法确认画面，未保存")
 
     # Bind global shortcut
     global_key = 'F3'

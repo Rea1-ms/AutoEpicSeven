@@ -124,7 +124,8 @@
         "tests.equipment_reroll.test_recognition.RecognitionTests.test_manifest_covers_the_selected_samples",
         "tests.equipment_reroll.test_recognition.RecognitionTests.test_screenshot_replacement_flow_confirms_applied_stats",
         "tests.equipment_reroll.test_recognition.RecognitionTests.test_dialog_does_not_reread_fixed_main",
-        "tests.equipment_reroll.test_recognition.RecognitionTests.test_verified_name_templates_recognize_full_labels_across_real_rows"
+        "tests.equipment_reroll.test_recognition.RecognitionTests.test_verified_name_templates_recognize_full_labels_across_real_rows",
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_known_diagnostics_preserve_public_pixels"
       ]
     },
     {
@@ -208,7 +209,8 @@
         "tests.equipment_reroll.test_recognition.RecognitionTests.test_critical_damage_source_template_avoids_ocr_and_rejects_other_labels",
         "tests.equipment_reroll.test_recognition.RecognitionTests.test_estimated_balances_audit_every_ten_refreshes_and_at_exit",
         "tests.equipment_reroll.test_recognition.RecognitionTests.test_balance_audit_mismatch_stops_before_another_paid_action",
-        "tests.equipment_reroll.test_infrastructure.InfrastructureTests.test_valid_speed_five_startup_runs_real_no_gold_frames_to_budget_stop"
+        "tests.equipment_reroll.test_infrastructure.InfrastructureTests.test_valid_speed_five_startup_runs_real_no_gold_frames_to_budget_stop",
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_known_diagnostics_preserve_public_pixels"
       ]
     },
     {
