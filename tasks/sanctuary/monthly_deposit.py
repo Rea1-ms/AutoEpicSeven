@@ -3,8 +3,11 @@
 import cv2
 import numpy as np
 
+from module.base.utils import area_offset, area_pad, area_size, crop
 from tasks.sanctuary.assets.assets_sanctuary_heart_of_eulerbis import (
+    CURRENT_REWARD_ITEM,
     CUSTODY,
+    DEPOSIT_REWARD_ITEM,
     DEPOSIT_REWARD_TIER_A,
     DEPOSIT_REWARD_TIER_B,
     DEPOSIT_REWARD_TIER_S,
@@ -31,16 +34,23 @@ def is_custody_disabled(image) -> bool:
 
 
 def _slot_icon(image, slot: int, margin: int = 0):
-    left = 823 + 87 * slot
-    return image[318 - margin:384 + margin, left - margin:left + 60 + margin]
+    # The band spans the first through last item, not five whole cells.
+    # Interpolate the four intervals between right edges, including gutters.
+    first = DEPOSIT_REWARD_ITEM.area
+    span = DEPOSIT_REWARD_ITEM.search[2] - first[2]
+    offset = round(slot * span / (DEPOSIT_SLOT_COUNT - 1))
+    return crop(image, area_offset(area_pad(first, -margin), (offset, 0)), copy=False)
 
 
 def current_reward_icon_similarity(previous_image, current_image) -> float | None:
     """Compare the two candidate pedestals; return no score for an unreadable icon."""
     if not _monthly_frame(previous_image) or not _monthly_frame(current_image):
         return None
-    previous = previous_image[310:382, 343:415]
-    current = current_image[310:382, 343:415]
+    # Compare the inset square artwork, excluding the extra quantity footer.
+    left, top, right, _ = CURRENT_REWARD_ITEM.area
+    artwork = area_pad((left, top, right, top + right - left), 4)
+    previous = crop(previous_image, artwork, copy=False)
+    current = crop(current_image, artwork, copy=False)
     for icon in (previous, current):
         gray = cv2.cvtColor(icon, cv2.COLOR_RGB2GRAY)
         if gray.std() < 22 or cv2.Laplacian(gray, cv2.CV_32F).std() < 12:
@@ -95,19 +105,20 @@ def _level_ink(icon):
 
 def _reward_icon_matches(reference, slot_window) -> bool:
     """Compare icon artwork and any overlaid quantity at the same alignment."""
-    artwork = reference[2:58, 2:58]
+    height, width = reference.shape[:2]
+    artwork = reference[2:width - 2, 2:-2]
     # A dim overlay or empty background can still correlate well with itself.
     if cv2.cvtColor(artwork, cv2.COLOR_RGB2GRAY).std() < 18:
         return False
     # Leave two pixels around the art so a shifted match has a full icon left
     # in the search window, including the quantity underneath the artwork.
-    search = slot_window[2:-8, 2:-2]
+    search = slot_window[2:-(height - width + 2), 2:-2]
     scores = cv2.matchTemplate(search, artwork, cv2.TM_CCOEFF_NORMED)
     _, similarity, _, (x, y) = cv2.minMaxLoc(scores)
     if similarity < 0.92:
         return False
-    matched = slot_window[y:y + 66, x:x + 60]
-    if cv2.absdiff(artwork, matched[2:58, 2:58]).mean() > 16:
+    matched = slot_window[y:y + height, x:x + width]
+    if cv2.absdiff(artwork, matched[2:width - 2, 2:-2]).mean() > 16:
         return False
     # A shared tens digit must not hide a different units digit, and equipment
     # artwork alone cannot vouch for an obscured or changed level badge.
@@ -121,8 +132,9 @@ def match_duplicate_reward_slot(image, current_tier: str | None, deposit_tiers: 
         return None
     if current_tier not in deposit_tiers or not _monthly_frame(image):
         return None
-    # The candidate uses an 80-pixel icon while stored rewards use 60 pixels.
-    candidate = cv2.resize(image[306:394, 339:419], (60, 66), interpolation=cv2.INTER_AREA)
+    # Both item regions include the quantity; neither includes the tier row.
+    candidate = cv2.resize(crop(image, CURRENT_REWARD_ITEM.area, copy=False),
+                           area_size(DEPOSIT_REWARD_ITEM.area), interpolation=cv2.INTER_AREA)
     for slot, tier in enumerate(deposit_tiers):
         if tier == current_tier and _reward_icon_matches(candidate, _slot_icon(image, slot, margin=2)):
             return slot

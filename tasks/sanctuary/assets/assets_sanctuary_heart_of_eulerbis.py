@@ -23,6 +23,16 @@ CURRENT_REWARD_EMPTY = ButtonWrapper(
         button=(358, 325, 402, 373),
     ),
 )
+CURRENT_REWARD_ITEM = ButtonWrapper(
+    name='CURRENT_REWARD_ITEM',
+    share=Button(
+        file='./assets/share/sanctuary/heart_of_eulerbis/CURRENT_REWARD_ITEM.png',
+        area=(339, 306, 419, 394),
+        search=(319, 286, 439, 414),
+        color=(71, 82, 73),
+        button=(339, 306, 419, 394),
+    ),
+)
 CUSTODY = ButtonWrapper(
     name='CUSTODY',
     share=Button(
@@ -41,6 +51,16 @@ DEPOSIT_BOX_NOT_FULL = ButtonWrapper(
         search=(1159, 307, 1245, 390),
         color=(28, 40, 56),
         button=(1179, 327, 1225, 370),
+    ),
+)
+DEPOSIT_REWARD_ITEM = ButtonWrapper(
+    name='DEPOSIT_REWARD_ITEM',
+    share=Button(
+        file='./assets/share/sanctuary/heart_of_eulerbis/DEPOSIT_REWARD_ITEM.png',
+        area=(823, 318, 883, 384),
+        search=(823, 318, 1231, 384),
+        color=(118, 71, 43),
+        button=(823, 318, 883, 384),
     ),
 )
 DEPOSIT_REWARD_TIER_A = ButtonWrapper(
