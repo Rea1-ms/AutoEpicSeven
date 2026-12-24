@@ -13,8 +13,8 @@ PurchaseQuantityStrategy = Literal["once", "target", "max"]
 PurchaseAdjustAction = Literal["none", "min", "max", "plus", "minus"]
 
 
-def _store_dialog_item(device) -> str | None:
-    """Only the verified simplified Chinese quantity dialogs can be dismissed."""
+def _store_dialog_item(device, *, single=False) -> str | None:
+    """Only dismiss verified Simplified Chinese purchase dialogs."""
     lang = resolve_ocr_lang(getattr(device, "config", None))
     if lang != "cn":
         return None
@@ -24,6 +24,11 @@ def _store_dialog_item(device) -> str | None:
         text = ocr.ocr_single_line(device.image)
         return "".join(text.split()) if text else ""
 
+    if single:
+        if read("StoreDialogTitle", (565, 132, 715, 180)) != "购买商品":
+            return None
+        item = read("StoreDialogItem", (637, 335, 850, 365))
+        return item if item in {"装备炼制石选择箱", "上级神器强化石"} else None
     if read("StoreDialogTitle", (565, 102, 715, 149)) != "购买商品":
         return None
     item = read("StoreDialogItem", (644, 300, 815, 329))
@@ -64,7 +69,7 @@ def _store_shelf_has_content(image) -> bool:
 
 
 def dismiss_store_purchase(device, *, other_page: Callable[[], bool] | None = None) -> bool:
-    """Cancel a leftover quantity dialog once before leaving the store.
+    """Cancel a leftover purchase dialog once before leaving the store.
 
     Pages:
         in: current screenshot, possibly a blocked store
@@ -74,22 +79,30 @@ def dismiss_store_purchase(device, *, other_page: Callable[[], bool] | None = No
     from tasks.base.assets.assets_base_popup import POPUP_CANCEL
     from tasks.store.assets.assets_store_actions import (
         BUY_CONFIRM_MULTI,
+        BUY_CONFIRM_SINGLE,
         BUY_MAX,
         BUY_MIN,
     )
     from tasks.store.assets.assets_store_entries import STORE_CHECK
 
     def has_controls():
-        return any(button.match_template(device.image) for button in (BUY_CONFIRM_MULTI, BUY_MIN, BUY_MAX))
+        return any(button.match_template(device.image) for button in
+                   (BUY_CONFIRM_MULTI, BUY_MIN, BUY_MAX, BUY_CONFIRM_SINGLE))
 
     # The store title is still detectable under the overlay. Neither BACK
-    # nor the toolbar can dismiss it. This dialog has a lower row than the
-    # shared cancel asset; never change the search box for other consumers.
+    # nor the toolbar can dismiss it. Pin the layout across the fresh-frame
+    # check: a single-item dialog has a different cancel row and no slider.
+    single = BUY_CONFIRM_SINGLE.match_template_color(device.image)
     cancel = copy(POPUP_CANCEL.buttons[0])
-    cancel.load_search((364, 550, 574, 630))
+    if not single:
+        cancel.load_search((364, 550, 574, 630))
     x1, y1, x2, y2 = STORE_CHECK.area
 
     def identify():
+        if single:
+            if BUY_CONFIRM_SINGLE.match_template_color(device.image) and cancel.match_template_color(device.image):
+                return _store_dialog_item(device, single=True)
+            return None
         if (BUY_CONFIRM_MULTI.match_template(device.image)
                 and (BUY_MIN.match_template(device.image) or BUY_MAX.match_template(device.image))
                 and cancel.match_template_color(device.image)):

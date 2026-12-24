@@ -172,7 +172,7 @@ class GlobalDailyScanTests(GlobalDailyCase):
         replay = GlobalDailyScanReplay(frames, self.clock)
         self.assertIsNone(replay.task._scan_daily_missions(skip_first_screenshot=True))
         self.assertLess(replay.index, len(frames) - 1)
-        self.assertTrue(all(action == 'swipe' for _, action in replay.actions))
+        self.assertTrue(all(action == 'drag' for _, action in replay.actions))
         replay.assert_swipe_intervals(self)
 
     def test_partial_activity_infers_completed_suffix_without_reading_it(self):
@@ -191,6 +191,32 @@ class GlobalDailyScanTests(GlobalDailyCase):
         self.assertEqual(len(replay.swipes), 4)
         self.assertTrue(all(start[1] > end[1] for _, start, end, _ in replay.swipes))
         replay.assert_swipe_intervals(self)
+
+    def test_maatouch_keeps_unfinished_rows_visible_before_login(self):
+        # At reset the three scans skipped different rows after a fling.
+        # Model overlapping panels, including the half-finished second arena
+        # tier, and check the travel budget independently of those observations.
+        order = ('stamina_50', 'core_1', 'arena_5', 'gacha', 'flower', 'hero',
+                 'equipment', 'stamina_100', 'stamina_150', 'core_2', 'core_3', 'arena_10')
+        for points, completed in ((25, ()), (40, ('gacha',)), (70, ('gacha', 'arena_5'))):
+            with self.subTest(points=points):
+                expected = PARTIAL_EXPECTED.copy()
+                for key in completed:
+                    _, total, reward = expected[key]
+                    expected[key] = (total, total, reward)
+                if 'arena_5' in completed:
+                    expected['arena_10'] = (5, 10, 30)
+                visible = [key for key in order if key not in completed] + ['login']
+                panels = [visible[i:i + 3] for i in range(0, len(visible) - 1, 2)]
+                replay = GlobalDailyScanReplay(scan_frames(panels, expected=expected, points=points), self.clock)
+                rows = replay.task._scan_daily_missions()
+                self.assertEqual({row.key: (row.current, row.total, row.points) for row in rows}, expected)
+                self.assertEqual([action for _, action in replay.actions], ['drag'] * (len(panels) - 1))
+                for _, start, end, _ in replay.swipes:
+                    # Three full cards fit; allow ±10 px at each endpoint.
+                    self.assertGreaterEqual(start[1] - end[1] - 20, 130)
+                    self.assertLessEqual(start[1] - end[1] + 20, 2 * 130)
+                replay.assert_swipe_intervals(self)
 
     def test_real_login_boundary_infers_completed_suffix_without_scanning_it(self):
         frames = [captured(CAPTURES[0])] * 4

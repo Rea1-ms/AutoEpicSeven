@@ -165,6 +165,26 @@ class PurchaseReplayTests(unittest.TestCase):
         device.click.assert_called_once()
         self.assertEqual(device.click.call_args.args[0].file, POPUP_CANCEL.buttons[0].file)
 
+        # A different task can inherit the same dialog even without a
+        # pending dashboard update. Never navigate through its dimmed header.
+        from tasks.base.page import Page, page_store
+        from tasks.base.ui import UI
+
+        self.addCleanup(Page.clear_connection)
+        ui = object.__new__(UI)
+        ui.config = config
+        ui.device = device
+        ui.interval_timer = {}
+        device.stuck_record_add = Mock()
+        device.click.reset_mock()
+        device.image = fixture_image(manifest, '20261214-162358-223')
+        frames = iter((fixture_image(manifest, '20261214-162422-790'), shelf_image))
+        device.screenshot.side_effect = lambda: setattr(device, 'image', next(frames))
+        ui.ui_goto(page_store)
+        self.assertIs(device.image, shelf_image)
+        device.click.assert_called_once()
+        self.assertEqual(device.click.call_args.args[0].file, POPUP_CANCEL.buttons[0].file)
+
     def _check_dashboard_route(self, config, full, frames, *, trusted=False):
         """Observe entry separately from the first navigation frame and its actual click request."""
         from tasks.base.page import Page, page_inventory_equipment, page_main
@@ -663,6 +683,62 @@ class PurchaseReplayTests(unittest.TestCase):
         result = r.task._purchase_item(ItemPurchasePlan('ordinary', DAILY_FREE_ITEM))
         self.assertFalse(result.success)
         self.assertEqual(r.clicks('BUY_CONFIRM_SINGLE'), [2], r.actions)
+
+    def test_free_store_multi_payment_requires_same_shelf_before_next_item(self):
+        available = scene('FREE_STORE_CHECK', 'LESSER_ARTIFACT_CHARM', seconds=1.3)
+        multi = scene('BUY_CONFIRM_MULTI', 'BUY_MAX', count=(3, 0, 3), seconds=1.3)
+        other = scene('BUY_CONFIRM_SINGLE', seconds=1.3)
+        wrong_tab = scene('INHERITANCE_STONE_STORE_CHECK', seconds=1.3)
+        for after, settled in (
+            ([multi, multi, available, other, available, available], True),
+            ([multi, available] + [multi] * 10, False),
+            ([multi, available] + [other] * 10, False),
+            ([multi] + [wrong_tab] * 10, False),
+        ):
+            with self.subTest(last=after[-1], settled=settled):
+                r = self.replay([available] * 3 + [
+                    scene('BUY_CONFIRM_MULTI', 'BUY_MAX', count=(1, 2, 3)), multi,
+                ] + after)
+                task = r.task
+                task._purchase_switch_cooldown = Timer(1)
+                task.purchase_stats = {}
+                config = task.config
+                config.StoreDaily_BuyDailyFreeItem = False
+                config.StoreDaily_BuyFriendshipMobility40 = False
+                config.StoreDaily_BuyFriendshipArenaFlag = False
+                config.StoreWeekly_BuyFriendshipArtifactEnhancementStone = 3
+                config.StoreWeekly_BuyFriendshipGiftSelectionChest = 0
+                task._ocr_remaining_purchase_times = lambda _: 3
+                task._ocr_purchase_counter = lambda _: r.frame['count']
+                items = task._build_free_store_items()
+                if not settled:
+                    items.append(ItemPurchasePlan('next', DAILY_FREE_ITEM))
+                self.assertEqual(task._run_store_page_items('free store', task._enter_free_store, items), settled)
+                self.assertEqual(r.actions, [
+                    (2, 'LESSER_ARTIFACT_CHARM'), (3, 'BUY_MAX'), (4, 'BUY_CONFIRM_MULTI'),
+                ])
+                self.assertEqual(task.purchase_stats, {'free_lesser_artifact_charm': 3} if settled else {})
+                if settled:
+                    self.assertEqual(r.index, len(r.frames) - 1)
+                else:
+                    self.assertAlmostEqual(self.clock.now - r.action_times[-1][1], 13)
+
+    def test_confirmation_requires_quantity_on_the_payment_frame(self):
+        item = ItemPurchasePlan('limited', DAILY_FREE_ITEM, desired_quantity=2, quantity_strategy='target')
+        r = self.replay([shelf(available=True)] * 2 + [
+            scene('BUY_MAX', count=(2, 0, 2)),
+            scene('BUY_CONFIRM_MULTI', 'BUY_MAX', count=(1, 1, 2)),
+            scene('BUY_CONFIRM_SINGLE'),
+        ])
+        r.task._ocr_purchase_counter = lambda _: r.frame['count']
+        result = r.task._purchase_item(item)
+        self.assertEqual((result.success, result.quantity), (False, 0))
+        self.assertEqual(r.actions, [(1, 'DAILY_FREE_ITEM'), (3, 'BUY_MAX')])
+
+        r = self.replay([shelf(available=True)] * 2 + [scene('BUY_CONFIRM_MULTI')])
+        result = r.task._purchase_item(ItemPurchasePlan('single', DAILY_FREE_ITEM))
+        self.assertEqual((result.success, result.quantity), (False, 0))
+        self.assertEqual(r.actions, [(1, 'DAILY_FREE_ITEM')])
 
     def test_disconnect_only_replays_store_before_any_claim_or_payment(self):
         paid = ItemPurchasePlan('ordinary', DAILY_FREE_ITEM)

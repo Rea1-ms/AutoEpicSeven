@@ -1402,6 +1402,24 @@
           "reason": "使用已审货架模拟仅体力商品标志可见和只遮住该标志，核实分类未变及导航与禁止动作"
         },
         {
+          "id": "tests.store.test_purchase.PurchaseReplayTests.test_free_store_multi_payment_requires_same_shelf_before_next_item",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "多买只提交一次，原页签结算前不记账、不继续选货"
+        },
+        {
+          "id": "tests.store.test_purchase.PurchaseReplayTests.test_confirmation_requires_quantity_on_the_payment_frame",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "付款帧重新核对数量，切换弹窗或单买出现多买框不付款"
+        },
+        {
           "id": "tests.store.test_purchase.PurchaseReplayTests.test_store_wrong_gift_and_zero_quantity_never_authorize_payment",
           "category": "流程回放",
           "requires_device": false,
@@ -13644,6 +13662,26 @@
       "reason": "第二批：显式模拟回放，辅助不再来自测试类实例",
       "migration_batch": "20261002-2",
       "cases": [
+        {
+          "id": "tests.combat.test_repeat_settlement_return.SettlementReturnTests.test_processing_blocks_settle_until_rewards_arrive",
+          "category": "规则测试",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "托管结算受理后等待奖励，不重复提交",
+          "input_kind": "mock_or_rule"
+        },
+        {
+          "id": "tests.combat.test_repeat_settlement_return.SettlementReturnTests.test_persistent_processing_keeps_session_active_without_retry",
+          "category": "规则测试",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "持续结算中保留托管状态，不重复提交或误报完成",
+          "input_kind": "mock_or_rule"
+        },
         {
           "id": "tests.combat.test_repeat_settlement_return.SettlementReturnTests.test_reported_shop_sequence_finishes_without_back_navigation",
           "original_id": "test.test_repeat_settlement_return.SettlementReturnTests.test_reported_shop_sequence_finishes_without_back_navigation",
@@ -26485,6 +26523,15 @@
           "fixtures": [],
           "status": "已纳入",
           "reason": "国服及国际服简中每日100活跃优先、完整清单与领奖确认"
+        },
+        {
+          "id": "tests.core.test_global_daily_missions.GlobalDailyScanTests.test_maatouch_keeps_unfinished_rows_visible_before_login",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "国际服简中25、40、70活跃时逐屏拖动，读取登录前的未完成任务并校验总活跃"
         },
         {
           "id": "tests.core.test_global_daily_missions.GlobalDailyScanTests.test_real_login_boundary_infers_completed_suffix_without_scanning_it",

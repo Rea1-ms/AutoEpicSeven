@@ -926,6 +926,7 @@ class CombatRepeatMixin:
         logger.info("Combat: watch server repeat combat")
         timeout = Timer(self.COMBAT_WATCH_TIMEOUT_SECONDS, count=60).start()
         stage = "watch"
+        processing_seen = False
         progress_read = False
         progress_retry = Timer(3, count=8).clear()
         finish_confirm = Timer(0.4, count=2).clear()
@@ -974,6 +975,19 @@ class CombatRepeatMixin:
                 # window is positively identified. Do not use it for rewards.
                 if self.appear_then_click(AD_BUFF_X_CLOSE, interval=1):
                     logger.info("Combat: close running repeat detail")
+                continue
+
+            # The full 结算中 label also matches the shorter 结算 template,
+            # even through the loading overlay. It owns the frame, including
+            # when resuming a detail or waiting for the result to close. Once
+            # accepted, this session must not resubmit on stale frames, nor
+            # can repeated processing frames extend the watch indefinitely.
+            if self.appear(SETTLEMENT_PROCESSING):
+                if not processing_seen:
+                    processing_seen = True
+                    timeout.reset()
+                stage = "settlement"
+                finish_confirm.clear()
                 continue
 
             if stage == "running_detail":
@@ -1032,11 +1046,10 @@ class CombatRepeatMixin:
                     continue
 
             if stage == "settlement":
-                if self.appear_then_click(SETTLEMENT_SETTLE, interval=1):
+                # Only the enabled button may be retried before acceptance.
+                if not processing_seen and self.match_template_color(SETTLEMENT_SETTLE, interval=1):
+                    self.device.click(SETTLEMENT_SETTLE)
                     logger.info("Combat: settle server repeat rewards")
-                    timeout.reset()
-                    continue
-                if self.appear(SETTLEMENT_PROCESSING):
                     timeout.reset()
                     continue
                 if self.appear_then_click(TOUCH_TO_CLOSE, interval=1):
@@ -1066,7 +1079,7 @@ class CombatRepeatMixin:
                         logger.info("Combat: close server repeat settlement summary")
                         timeout.reset()
                     continue
-                if self.appear(SETTLEMENT_SETTLE) or self.appear(SETTLEMENT_PROCESSING):
+                if self.appear(SETTLEMENT_SETTLE):
                     finish_confirm.clear()
                     stage = "settlement"
                     continue

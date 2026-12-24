@@ -13,6 +13,10 @@ PROJECT_ROOT = WORKTREE
 
 import module.config.server as server
 server.set_lang("global_cn")
+from module.base.utils import load_image
+from tasks.dungeon.assets.assets_dungeon_repeat_settlement import (
+    SETTLEMENT_PROCESSING, SETTLEMENT_SETTLE,
+)
 from tests.support.history_september_runtime_fixes import timers
 from tasks.base.page import (
     page_main, page_store, page_secret_shop, page_pets, page_combat_prepare,
@@ -89,13 +93,42 @@ class SettlementReturnTests(unittest.TestCase):
         self.assertEqual(result, "finished")
         self.assertEqual(watch.index, 6)
 
+    def test_processing_blocks_settle_until_rewards_arrive(self):
+        self.addCleanup(server.set_lang, server.lang)
+        for lang in ("cn", "global_cn"):
+            with self.subTest(lang=lang):
+                server.set_lang(lang)
+                ready = load_image(SETTLEMENT_SETTLE.buttons[0].file)
+                processing = load_image(SETTLEMENT_PROCESSING.buttons[0].file)
+                watch, result = run_watch([
+                    frame(0, OVER), frame(.1, WINDOW, image=ready // 3),
+                    frame(.2, WINDOW, image=ready), frame(.5, WINDOW, image=ready),
+                    frame(1.4, WINDOW, image=processing),
+                    frame(2.5, WINDOW, image=processing // 3),
+                    frame(3.6, WINDOW, image=ready),  # stale after acceptance
+                    frame(3.7, TOUCH), frame(3.8, WINDOW, CLOSE), frame(4), frame(4.5),
+                ])
+                self.assertEqual(result, "finished")
+                self.assertEqual(watch.actions, [(0, OVER), (.2, SETTLE), (3.7, TOUCH), (3.8, CLOSE)])
+
+    def test_persistent_processing_keeps_session_active_without_retry(self):
+        watch, result = run_watch([
+            frame(0, WINDOW, PROCESSING, SETTLE),
+            frame(1.2, WINDOW, PROCESSING, SETTLE),
+            frame(19.9, WINDOW, PROCESSING, SETTLE), frame(20, WINDOW, PROCESSING),
+        ])
+        self.assertEqual(result, "running")
+        self.assertEqual(watch.index, 3)
+        self.assertEqual(watch.actions, [])
+
     def test_processing_reappears_after_close_then_resumes_settlement(self):
         watch, result = run_watch([
-            frame(0, OVER), frame(.1, CLOSE), frame(.3, PROCESSING),
-            frame(.9, PROCESSING), frame(1.5, CLOSE), frame(1.8), frame(2.3),
+            frame(0, OVER), frame(.1, CLOSE), frame(.3, PROCESSING, TOUCH),
+            frame(.9, PROCESSING, SETTLE), frame(1.5, CLOSE), frame(1.8), frame(2.3),
         ])
         self.assertEqual(result, "finished")
         self.assertEqual(watch.index, 6)
+        self.assertEqual(watch.actions, [(0, OVER), (.1, CLOSE), (1.5, CLOSE)])
 
     def test_completed_marker_reappears_and_must_be_settled(self):
         watch, result = run_watch([

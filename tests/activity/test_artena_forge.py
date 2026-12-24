@@ -14,6 +14,7 @@ from PIL import Image
 from module.base.utils import area_in_area, area_offset
 from module.config import server
 from module.device.device import Device
+from module.exception import GameStuckError
 from module.idle import IdleWindow
 from module.ocr.ocr import Ocr
 from tasks.activity.artena_forge import ArtenaForge, lobby_storage_full
@@ -283,6 +284,16 @@ class ArtenaTests(unittest.TestCase):
                                      (6, "ARTENA_CLAIM"), (9, "ARTENA_DISMISS")])
         self.assertEqual(self.overseas("complete").task._completed_deliveries(), 5)
 
+        # The receipt is followed by a long toast and a slow return. Only
+        # the confirmed return, not another dismissal tap, buys time to open
+        # the next drawer.
+        r = self.overseas("notice", "five", "toast", "complete", "reset", "lv27", "resume")
+        for frame, delay in zip(r.frames[1:], (2, 2, 9, 2, 5, 1)):
+            frame["seconds"] = delay
+        self.assertTrue(r.task.forge(20.9))
+        self.assertEqual(r.actions, [(0, "ARTENA_ORDERS"), (1, "ARTENA_CLAIM"), (3, "ARTENA_DISMISS"),
+                                     (4, "ARTENA_UPGRADE"), (5, "ARTENA_CLOSE_UPGRADES")])
+
     def test_overseas_challenge(self):
         r = self.overseas("poor", "unlocked", "requirements", "countdown", "timed", "success", "after")
         self.assertTrue(r.task.forge(2.9))
@@ -331,6 +342,20 @@ class ArtenaTests(unittest.TestCase):
         ready = self.overseas("daily").task
         self.assertEqual(ready._completed_deliveries(), 3)
         self.assertEqual(ready._delivery_ready().name, "ARTENA_CLAIM")
+
+        # A delayed drawer must still get its local receipt timeout. A
+        # repeated price is not a second payment, even after the cooldown.
+        r = self.overseas("after", "sorted", "sorted", "sorted", "after")
+        for frame, delay in zip(r.frames[1:], (10, 2.5, 4, 1)):
+            frame["seconds"] = delay
+        self.assertTrue(r.task.forge(17.4))
+        self.assertEqual(r.actions, [(0, "ARTENA_UPGRADE"), (1, "ARTENA_POWER"), (3, "ARTENA_CLOSE_UPGRADES")])
+
+        r = self.overseas("locked", "locked", "locked")
+        r.frames[1]["seconds"] = r.frames[2]["seconds"] = 8
+        with self.assertRaisesRegex(GameStuckError, "Artena forge"):
+            r.task.forge(60)
+        self.assertEqual(r.clicks("ARTENA_CLOSE_UPGRADES"), [0, 1])
 
     def test_forge_sale_and_quest(self):
         r = self.replay("start", "level", "full", "full", "box", "box", "ready", "ready", "claimed")
@@ -554,6 +579,8 @@ class ArtenaTests(unittest.TestCase):
         self.assertEqual(r.task._read_window(), (40 * 24 + 14) * 3600 + 48 * 60)
         with patch("tasks.activity.artena_forge.Ocr") as ocr:
             for text, seconds in (("剩余7天0小时1分", 60), ("剩余7天0小时0分", 0),
+                                  ("剩余36天7分", 29 * 86400 + 420), ("剩余36天", 29 * 86400),
+                                  ("剩余36天60分", None), ("剩余", None), ("剩余7分", None),
                                   ("剩余6天23小时59分", 0), ("剩余天1小时5分", None)):
                 ocr.return_value.ocr_single_line.return_value = text
                 self.assertEqual(r.task._play_time(), seconds)

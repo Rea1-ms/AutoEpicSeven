@@ -12,7 +12,7 @@ if __name__ == "__main__":
 
 from datetime import datetime
 from pathlib import Path
-from typing import Literal
+from typing import Literal, NamedTuple
 
 from module.base.button import ButtonWrapper, ClickButton
 from module.base.timer import Timer
@@ -80,6 +80,11 @@ from tasks.store.assets.assets_store_entries import (
 )
 
 PurchasePopupLayout = Literal['unknown', 'single', 'multi']
+
+
+class _PurchaseReceipt(NamedTuple):
+    store_check: ButtonWrapper
+    deadline: Timer
 
 
 class CurrentStore(FriendshipGiftMixin, UI):
@@ -600,7 +605,12 @@ class CurrentStore(FriendshipGiftMixin, UI):
         if is_valid_purchase_counter(result.counter):
             logger.info(f'{item.name} counter={counter_to_text(result.counter)}')
 
-    def _purchase_item(self, item: ItemPurchasePlan, *, inheritance_receipt: Timer | None = None) -> PurchaseResult:
+    def _on_purchase_shelf(self, receipt: _PurchaseReceipt | None) -> bool:
+        if receipt is None:
+            return self._is_on_any_store_page()
+        return self.match_template_color(receipt.store_check, threshold=30)
+
+    def _purchase_item(self, item: ItemPurchasePlan, *, receipt: _PurchaseReceipt | None = None) -> PurchaseResult:
         from tasks.base.resource_scheduling import ResourceCoordinator
 
         ResourceCoordinator(self.config).request("Store")
@@ -651,7 +661,7 @@ class CurrentStore(FriendshipGiftMixin, UI):
                 # A recognized network dialog still blocks reward handling
                 # when its retry button is on cooldown. A False handler result
                 # means no click happened, not that this dialog disappeared.
-                if self.handle_network_error() and not (clicked_confirm and inheritance_receipt is not None):
+                if self.handle_network_error() and not clicked_confirm:
                     timeout.reset()
                 if clicked_target and not item.requires_reward_popup:
                     purchase_interrupted = True
@@ -695,14 +705,17 @@ class CurrentStore(FriendshipGiftMixin, UI):
                 continue
 
             current_layout = self._detect_purchase_popup_layout()
-            if clicked_confirm and inheritance_receipt is not None:
-                # A submitted inheritance order owns this loop until its own
-                # tab returns. Even a different or reopened dialog cannot
-                # authorize another payment, adjustment or shelf selection.
-                if current_layout != 'unknown' or self.ui_additional():
+            if clicked_confirm:
+                # A delayed second tap can land on a different card as the
+                # shelf reorders. No dialog, even the same one, is a receipt.
+                if current_layout != 'unknown':
+                    if receipt is None and (purchase_interrupted or current_layout != layout):
+                        logger.warning(f'{item.name}: purchase dialog replaced without a verified return')
+                        return PurchaseResult(success=False)
                     continue
-                if self.match_template_color(INHERITANCE_STONE_STORE_CHECK, threshold=30):
+                if not self.ui_additional() and self._on_purchase_shelf(receipt):
                     return PurchaseResult(True, purchase_quantity, purchase_counter, quantity_source)
+                purchase_interrupted = True
                 continue
             if not clicked_target and current_layout != 'unknown':
                 # A late dialog can arrive between the shelf check and this
@@ -723,33 +736,18 @@ class CurrentStore(FriendshipGiftMixin, UI):
                 logger.info(f'{item.name}: purchase popup layout={layout}')
                 timeout.reset()
             popup_active = current_layout != 'unknown'
-            if skipping_purchase and self._is_on_any_store_page() and not popup_active:
+            if skipping_purchase and not popup_active and self._on_purchase_shelf(receipt):
                 logger.info(f'{item.name}: target total already reached, skip purchase')
                 return PurchaseResult(success=False, quantity=0, quantity_source='target_reached')
 
-            if clicked_confirm or clicked_cancel:
-                store_visible = self._is_on_any_store_page()
-                if clicked_cancel and store_visible and not popup_active:
-                    logger.info(f'{item.name}: target total already reached, skip purchase')
-                    return PurchaseResult(success=False, quantity=0, quantity_source='target_reached')
-                if clicked_confirm and store_visible and not popup_active:
-                    return PurchaseResult(
-                        success=True,
-                        quantity=purchase_quantity,
-                        counter=purchase_counter,
-                        quantity_source=quantity_source,
-                    )
-
             if purchase_interrupted:
-                # A submitted purchase may still return to the shelf. Its
-                # observed quantity never authorizes a new or reopened popup.
-                if (clicked_confirm or clicked_cancel) and not popup_active:
+                if clicked_cancel and not popup_active:
                     continue
                 logger.warning(f'{item.name}: purchase dialog interrupted')
                 return PurchaseResult(success=False)
 
             if not clicked_target:
-                if not self._is_on_any_store_page():
+                if not self._on_purchase_shelf(receipt):
                     continue
 
                 if self._click_purchase_target(item):
@@ -780,15 +778,17 @@ class CurrentStore(FriendshipGiftMixin, UI):
                 self._log_purchase_debug(item.name, item.asset, 'not_found')
                 return PurchaseResult(success=False)
 
-            progress = False
-
             if not popup_active:
                 # Retry a missed shelf selection only before its first dialog.
-                if (target_retry.reached() and self._is_on_any_store_page()
+                if (target_retry.reached() and self._on_purchase_shelf(receipt)
                         and self._click_purchase_target(item)):
                     target_retry.reset()
                     timeout.reset()
                 continue
+
+            if item.quantity_strategy == 'once' and current_layout == 'multi':
+                logger.warning(f'{item.name}: unexpected quantity dialog for single purchase')
+                return PurchaseResult(success=False)
 
             if pending_target_resolution:
                 remaining_times, resolved_counter, remaining_source = self._resolve_remaining_purchase_times(
@@ -833,14 +833,10 @@ class CurrentStore(FriendshipGiftMixin, UI):
                     pending_quantity_adjustment = False
                     if self._close_purchase_popup_without_confirm(interval=1):
                         clicked_cancel = True
-                        progress = True
-                    if progress:
                         timeout.reset()
                     continue
 
                 timeout.reset()
-                if progress or quantity_resolved:
-                    continue
 
             if skipping_purchase:
                 if self._close_purchase_popup_without_confirm(interval=1):
@@ -883,21 +879,19 @@ class CurrentStore(FriendshipGiftMixin, UI):
                 else:
                     continue
 
-            if quantity_resolved and self._click_purchase_confirm(
-                current_layout, interval=2 if item.requires_reward_popup else 1,
-            ):
-                if inheritance_receipt is not None:
-                    # Start one deadline at submission. It also bounds late
-                    # overlays during settlement, not just the first return.
-                    timeout = inheritance_receipt
-                elif not clicked_confirm:
-                    reward_timeout.start()
+            if quantity_resolved and self._click_purchase_confirm(current_layout, interval=1):
+                # Submission and settlement share one non-renewable deadline.
+                if receipt is not None:
+                    timeout = receipt.deadline
+                timeout.reset()
                 clicked_confirm = True
                 self._purchase_submitted = True
-                progress = True
-
-            if progress:
-                timeout.reset()
+            elif quantity_resolved and current_layout == 'multi':
+                # Controls can render before Buy. Recheck the quantity on the
+                # frame that actually authorizes payment.
+                purchase_counter = (0, 0, 0)
+                pending_quantity_adjustment = True
+                quantity_resolved = False
 
     def _record_purchase_time(self) -> None:
         self._purchase_switch_cooldown.reset()
@@ -925,7 +919,7 @@ class CurrentStore(FriendshipGiftMixin, UI):
             if self._purchase_switch_cooldown.reached():
                 return
 
-    def _wait_store_ready_after_purchase(self, *, inheritance_receipt: Timer | None = None) -> bool:
+    def _wait_store_ready_after_purchase(self, *, receipt: _PurchaseReceipt | None = None) -> bool:
         """
         Wait until the store view is genuinely reusable after a successful buy.
 
@@ -936,7 +930,7 @@ class CurrentStore(FriendshipGiftMixin, UI):
         scan. Require a couple of clean store frames in a row so later item
         searches always start from an unobscured screenshot.
         """
-        timeout = inheritance_receipt or Timer(self.POST_PURCHASE_SETTLE_TIMEOUT_SECONDS, count=12).start()
+        timeout = receipt.deadline if receipt else Timer(self.POST_PURCHASE_SETTLE_TIMEOUT_SECONDS, count=12).start()
         stable_count = 0
 
         while 1:
@@ -946,22 +940,12 @@ class CurrentStore(FriendshipGiftMixin, UI):
                 logger.warning('Store: post-purchase settle timeout')
                 return False
 
-            if inheritance_receipt is not None:
-                # A shelf can flash underneath a delayed confirmation. Only
-                # clean returns to the same tab count, and interruptions never
-                # move the deadline or make the next item eligible.
-                if (self.handle_network_error(interval=0.2)
-                        or self._detect_purchase_popup_layout() != 'unknown'
-                        or self.ui_additional()
-                        or not self.match_template_color(INHERITANCE_STONE_STORE_CHECK, threshold=30)):
-                    stable_count = 0
-                    continue
-            elif (self.handle_network_error(interval=0.2) or self.ui_additional()
-                  or self._detect_purchase_popup_layout() != 'unknown'):
-                timeout.reset()
-                stable_count = 0
-                continue
-            elif not self._is_on_any_store_page():
+            # A shelf can flash underneath a delayed dialog. A blocked
+            # frame interrupts settlement but never renews its deadline.
+            if (self.handle_network_error(interval=0.2)
+                    or self._detect_purchase_popup_layout() != 'unknown'
+                    or self.ui_additional()
+                    or not self._on_purchase_shelf(receipt)):
                 stable_count = 0
                 continue
 
@@ -1141,7 +1125,20 @@ class CurrentStore(FriendshipGiftMixin, UI):
                 scrolled = True
                 previous = None
 
-    def _run_store_page_items(self, name: str, enter, items: list[ItemPurchasePlan]) -> bool:
+    def _pay_and_settle(self, item: ItemPurchasePlan, store_check: ButtonWrapper) -> bool:
+        receipt = _PurchaseReceipt(store_check, Timer(12))
+        result = self._purchase_item(item, receipt=receipt)
+        if not result.success:
+            return result.quantity_source == 'target_reached'
+        self._record_purchase_time()
+        if not self._wait_store_ready_after_purchase(receipt=receipt):
+            return False
+        self._record_purchase_result(item, result)
+        return True
+
+    def _run_store_page_items(
+        self, name: str, enter, items: list[ItemPurchasePlan], *, store_check: ButtonWrapper = FREE_STORE_CHECK,
+    ) -> bool:
         items = self._enabled_items(items)
         if not items:
             logger.info(f'Skip {name} by config')
@@ -1155,6 +1152,13 @@ class CurrentStore(FriendshipGiftMixin, UI):
             if not item.single_purchase and not self._item_ready_for_purchase(item):
                 logger.info(f'{item.name}: not available in current viewport')
                 continue
+            if not item.single_purchase and not item.requires_reward_popup:
+                if not self._pay_and_settle(item, store_check):
+                    return False
+                continue
+
+            # Direct claims and escalating-price gifts verify their own
+            # rewards, including partial success across separate payments.
             result = self._purchase_item(item)
             self._record_purchase_result(item, result)
             if result.success:
@@ -1197,14 +1201,7 @@ class CurrentStore(FriendshipGiftMixin, UI):
             elif not self._locate_inheritance_item(item):
                 continue
 
-            receipt = Timer(12)
-            result = self._purchase_item(item, inheritance_receipt=receipt)
-            if result.success:
-                self._record_purchase_time()
-                if not self._wait_store_ready_after_purchase(inheritance_receipt=receipt):
-                    return False
-                self._record_purchase_result(item, result)
-            elif result.quantity_source != 'target_reached':
+            if not self._pay_and_settle(item, INHERITANCE_STONE_STORE_CHECK):
                 return False
         return True
 
@@ -1246,6 +1243,7 @@ class CurrentStore(FriendshipGiftMixin, UI):
             name='conquest points store',
             enter=self._enter_conquest_points_store,
             items=self._build_conquest_store_items(),
+            store_check=CONQUEST_POINTS_STORE_CHECK,
         ):
             self.config.task_delay(success=False)
             return False

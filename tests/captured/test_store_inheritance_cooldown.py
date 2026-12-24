@@ -318,7 +318,7 @@ class StoreInheritanceCooldownTest(unittest.TestCase):
         store._item_ready_for_purchase = Mock(return_value=True)
         store._locate_inheritance_item = Mock(return_value=False)
 
-        def buy(item, *, inheritance_receipt):
+        def buy(item, *, receipt):
             store.device.image = self.full_image
             return PurchaseResult(True, 1)
 

@@ -31,6 +31,7 @@ from tasks.login.assets.assets_login import (
     PATCH_APPLY,
 )
 from tasks.login.assets.assets_login_maintenance import ANNOUNCEMENT_CLOSE
+from tasks.login.assets.assets_login_popup import LOGIN_NETWORK_ERROR_10002
 from tasks.login.assets.assets_login_update import (
     CLIENT_DOWNLOADING,
     CLIENT_INSTALL_CONFIRM,
@@ -828,11 +829,20 @@ class LoginStartFlowTests(unittest.TestCase):
     def test_native_network_error_10001_repeats_raise_after_one_restart(self):
         error = scene(fixture=NETWORK_ERROR_10001_CAPTURE, seconds=6)
         login_button = scene(fixture=START_CAPTURES[0], overlay=(LOGIN_ERROR,), seconds=6)
-        for first_error in (error, login_button):
-            with self.subTest(first_error=first_error['fixture']):
-                replay = self.login([first_error, error])
+        # Replace only the code on the registered native dialog. A different
+        # supported code after restart must not grant another restart.
+        other = scene(fixture=NETWORK_ERROR_10001_CAPTURE, overlay=(LOGIN_NETWORK_ERROR_10002,), seconds=6)
+        task_replay = LoginUpdateReplay(UI, [other], self.clock)
+        with self.assertRaisesRegex(SessionInterrupted, 'login startup state'):
+            task_replay.task.handle_ui_recovery()
+        self.assertEqual(task_replay.actions, [])
+        for first_error, second_error, code in (
+            (error, error, 10001), (login_button, error, 10001), (error, other, 10002), (other, error, 10001),
+        ):
+            with self.subTest(first_error=first_error['fixture'], code=code):
+                replay = self.login([first_error, second_error])
                 replay.task._delay_tasks_during_maintenance = Mock()
-                with self.assertRaisesRegex(GameNotRunningError, 'Login network error 10001'):
+                with self.assertRaisesRegex(GameNotRunningError, f'Login network error {code}'):
                     replay.task._handle_app_login()
                 self.assertEqual(replay.actions, [])
                 self.assertEqual(replay.lifecycle, [(1, 'app_stop'), (1, 'app_start'), (2, 'app_stop')])
