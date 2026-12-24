@@ -1,4 +1,3 @@
-import datetime
 import logging
 import os
 import sys
@@ -11,6 +10,8 @@ from rich.rule import Rule
 from rich.style import Style
 from rich.theme import Theme
 from rich.traceback import Traceback
+
+from module.logger.retention import LogRate, LogStream
 
 sys.stdout.reconfigure(encoding='utf-8')
 sys.stderr.reconfigure(encoding='utf-8')
@@ -171,35 +172,10 @@ os.chdir(os.path.join(os.path.dirname(__file__), '../../'))
 pyw_name = os.path.splitext(os.path.basename(sys.argv[0]))[0]
 
 
-def _set_file_logger(name=pyw_name):
-    if '_' in name:
-        name = name.split('_', 1)[0]
-    log_file = f'./log/{datetime.date.today()}_{name}.txt'
-    try:
-        file = logging.FileHandler(log_file, encoding='utf-8')
-    except FileNotFoundError:
-        os.mkdir('./log')
-        file = logging.FileHandler(log_file, encoding='utf-8')
-    file.setFormatter(file_formatter)
-
-    logger.handlers = [h for h in logger.handlers if not isinstance(
-        h, (logging.FileHandler, RichFileHandler))]
-    logger.addHandler(file)
-    logger.log_file = log_file
-
-
 def set_file_logger(name=pyw_name):
-    if '_' in name:
-        name = name.split('_', 1)[0]
-    log_file = f'./log/{datetime.date.today()}_{name}.txt'
-    try:
-        file = open(log_file, mode='a', encoding='utf-8')
-    except FileNotFoundError:
-        os.mkdir('./log')
-        file = open(log_file, mode='a', encoding='utf-8')
-
+    name = name.split('_', 1)[0]
     file_console = Console(
-        file=file,
+        file=LogStream('./log', name, logger),
         no_color=True,
         highlight=False,
         width=119,
@@ -217,10 +193,15 @@ def set_file_logger(name=pyw_name):
     )
     hdlr.setFormatter(file_formatter)
 
-    logger.handlers = [h for h in logger.handlers if not isinstance(
-        h, (logging.FileHandler, RichFileHandler))]
+    for handler in logger.handlers[:]:
+        if isinstance(handler, RichFileHandler):
+            logger.removeHandler(handler)
+            handler.close()
+    for current in logger.filters[:]:
+        if isinstance(current, LogRate):
+            logger.removeFilter(current)
+    logger.addFilter(LogRate(logger))
     logger.addHandler(hdlr)
-    logger.log_file = log_file
 
 
 def set_func_logger(func):

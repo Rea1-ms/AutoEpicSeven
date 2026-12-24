@@ -312,8 +312,9 @@ class SchedulerProgressIntegrationTests(unittest.TestCase):
         c.task_call.assert_not_called()
         c.task_delay.assert_not_called()
         watcher = ConfigWatcher()
-        with patch("module.config.watcher.os.stat", side_effect=[
-                SimpleNamespace(st_mtime=10.1), SimpleNamespace(st_mtime=10.9)]):
+        # Only fake the watched config, not filesystem access by the log writer.
+        with patch("module.config.watcher.os") as watcher_os:
+            watcher_os.stat.side_effect = [SimpleNamespace(st_mtime=10.1), SimpleNamespace(st_mtime=10.9)]
             watcher.start_watching()
             self.assertTrue(watcher.should_reload())
 

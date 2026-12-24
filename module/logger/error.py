@@ -9,6 +9,7 @@ import numpy as np
 from PIL import Image
 
 from module.logger.logger import logger
+from module.logger.retention import error_context, prune_snapshots
 
 _ERROR_ROOT = './log/error'
 
@@ -52,14 +53,15 @@ def save_error_log(config, device):
                     logger.warning(f'Skipping error screenshot: {type(exc).__name__}')
         if withheld:
             logger.warning(f'Withheld {withheld} unrecognized error screenshots')
-        with open(logger.log_file, 'r', encoding='utf-8') as f:
-            lines = f.readlines()
-            start = 0
-            for index, line in enumerate(lines):
-                line = line.strip(' \r\t\n')
-                if re.match('^═{15,}$', line):
-                    start = index
-            lines = lines[start - 2:]
-            lines = handle_sensitive_logs(lines)
+        try:
+            lines = error_context(logger.log_file)
+        except (OSError, EOFError) as exc:
+            logger.warning(f'Error log unavailable: {type(exc).__name__}')
+            lines = []
+        start = 0
+        for index, line in enumerate(lines):
+            if re.fullmatch('═{15,}', line.strip()):
+                start = max(0, index - 2)
         with open(f'{folder}/log.txt', 'w', encoding='utf-8') as f:
-            f.writelines(lines)
+            f.writelines(handle_sensitive_logs(lines[start:]))
+        prune_snapshots(_ERROR_ROOT)
