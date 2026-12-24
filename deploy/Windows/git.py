@@ -43,20 +43,17 @@ class GitManager(DeployConfig):
     def is_portable(self):
         return (Path(self.root_filepath) / 'toolkit/portable.json').is_file()
 
-    def portable_update(self, check_only=False, manual=False):
-        from deploy.Windows.portable import PortableUpdate
+    def portable_update(self, check_only=False, manual=False, prepare=False, prepared=None):
+        from deploy.Windows.portable import PortableUpdate, RuntimeChanged
 
         try:
             package = PortableUpdate(self)
-            if check_only:
-                package.initialize()
-                target = package.target()
-                current = package.head()
-                if target == current:
-                    return False
-                package.run('merge-base', '--is-ancestor', current, target)
-                return True
-            package.update(manual=manual)
+            if check_only or prepare:
+                plan = package.prepare(manual=True)
+                return plan if prepare else bool(plan)
+            package.update(manual=manual, prepared=prepared)
+        except RuntimeChanged:
+            raise
         except (OSError, ValueError, subprocess.SubprocessError, ExecutionError) as exc:
             raise ExecutionError(f'Portable update failed: {exc}') from exc
         return True

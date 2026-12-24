@@ -1,6 +1,6 @@
 import type {PyShell} from '/@/pyshell';
 import {createAlas, createInstaller} from '/@/serviceLogic';
-import {ALAS_LOG} from '@common/constant/eventNames';
+import {ALAS_LOG, ALAS_READY} from '@common/constant/eventNames';
 import {BrowserWindow} from 'electron';
 import logger from '/@/logger';
 
@@ -39,7 +39,33 @@ export class CoreService {
     this.mainWindow = mainWindow;
   }
 
+  private listening = false;
+  private stopping = false;
+  private pending = new Set<Promise<PyShell | null>>();
+  private shutdown?: Promise<void>;
+
+  start() {
+    if (this.stopping) return;
+    // Renderer reloads may repeat the handshake while installation is still in flight.
+    if (this.stepIndex === 0) void this.run();
+    else if (this.listening) this.backendReady();
+  }
+
+  backendReady() {
+    if (this.stopping) return;
+    this.listening = true;
+    if (this.mainWindow && !this.mainWindow.isDestroyed()) {
+      this.mainWindow.webContents.send(ALAS_READY);
+    }
+  }
+
+  backendStopped(message: string) {
+    this.listening = false;
+    this.sendLaunchLog(message);
+  }
+
   async run(...rags: any[]) {
+    if (this.stopping) return null;
     logger.info('---------------run---------------');
     logger.info('stepIndex:' + this.stepIndex);
     const cb = this.eventQueue[this.stepIndex++];
@@ -47,7 +73,18 @@ export class CoreService {
       return this.run(...rags1);
     };
     try {
-      cb && (this.currentService = await cb(this, next, ...rags));
+      if (cb) {
+        const pending = cb(this, next, ...rags).catch(error => {
+          this.onError(error);
+          return null;
+        });
+        this.pending.add(pending);
+        const service = await pending;
+        this.currentService = service;
+        // Retain even the installer until its stdio and job are closed.
+        if (service) service.childProcess.once('close', () => this.pending.delete(pending));
+        else this.pending.delete(pending);
+      }
     } catch (e) {
       /**
        * 1. 事件执行失败，记录日志
@@ -74,18 +111,16 @@ export class CoreService {
   }
 
   sendLaunchLog(message: string) {
-    if (!this.mainWindow || this.mainWindow.isDestroyed()) return;
+    if (this.stopping || !this.mainWindow || this.mainWindow.isDestroyed()) return;
     logger.info(`pyShellLaunch:   ${message}`);
     this.mainWindow?.webContents.send(ALAS_LOG, message);
   }
 
-  kill(callback?: () => void) {
-    this.curService?.kill(callback || this.cb);
-  }
-
-  cb() {
-    /**
-     *
-     */
+  stop() {
+    this.stopping = true;
+    this.listening = false;
+    return (this.shutdown ??= Promise.all(
+      [...this.pending].map(async pending => (await pending)?.stop()),
+    ).then(() => undefined));
   }
 }

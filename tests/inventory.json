@@ -5895,6 +5895,33 @@
           "reason": "便携包更新开关、更新失败识别与随包工具隔离"
         },
         {
+          "id": "tests.upstream.test_deploy.PortableUpdateTests.test_changed_runtime_never_installs_or_merges",
+          "category": "规则测试",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "便携包更新开关、更新失败识别与随包工具隔离"
+        },
+        {
+          "id": "tests.upstream.test_deploy.PortableUpdateTests.test_preflight_blocks_task_stop_before_a_runtime_change",
+          "category": "规则测试",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "便携版依赖变化时在停任务之前提示换包"
+        },
+        {
+          "id": "tests.upstream.test_deploy.PortableUpdateTests.test_prepared_update_never_follows_a_new_target_after_task_stop",
+          "category": "规则测试",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "确认停任务后只切换到预检通过的目标"
+        },
+        {
           "id": "tests.upstream.test_deploy.PortableUpdateTests.test_missing_git_does_not_use_system_git",
           "category": "规则测试",
           "requires_device": false,

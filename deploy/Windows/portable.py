@@ -3,11 +3,18 @@
 import json
 import os
 import subprocess
-import tempfile
 from pathlib import Path
 
-from deploy.Windows.config import ExecutionError
+from deploy.Windows.config import ConfigModel, ExecutionError
 from deploy.Windows.logger import logger
+
+
+class FetchUnavailable(ExecutionError):
+    """The remote was unreachable before any local code or runtime changes."""
+
+
+class RuntimeChanged(ExecutionError):
+    """An in-place update cannot supply the new dependencies."""
 
 
 class PortableUpdate:
@@ -18,8 +25,14 @@ class PortableUpdate:
         self.metadata = json.loads((self.tools / 'portable.json').read_text(encoding='utf-8'))
         self.git = self.tools / 'Git/cmd/git.exe'
         self.repo = self.root / '.git'
-        self.branch = config.Branch
+        # The v0.0.1 seed and deploy template live outside sparse updates.
+        # Translate only that seed's original setting, without rewriting user files.
+        legacy = self.metadata['branch'] == 'release/alas'
+        self.branch = 'master' if legacy and config.Branch == 'release/alas' else config.Branch
         self.remote_ref = f'refs/remotes/origin/{self.branch}'
+        self.use_cdn = self.branch == 'master' and (
+            config.GitOverCdn or (legacy and config.Repository == ConfigModel.Repository)
+        )
 
     def run(self, *args, data=None, offline=False, timeout=90):
         # Never inherit a parent checkout, its index, or a developer's Git configuration.
@@ -46,8 +59,11 @@ class PortableUpdate:
         if self.repo.exists():
             if not marker.is_file() or self.repo.resolve() != self.repo:
                 raise ExecutionError('Refusing to update an unrelated checkout')
-            if marker.read_text().strip() == 'ready':
+            state = marker.read_text().strip()
+            if state == 'ready':
                 return
+            if state != 'initializing':
+                raise ExecutionError('Portable update interrupted. Extract a fresh complete package.')
         else:
             self.repo.mkdir()
             marker.write_text('initializing')
@@ -79,11 +95,13 @@ class PortableUpdate:
         marker.write_text('ready')
 
     def target(self):
+        if self.metadata['branch'] in ('master', 'release/alas') and self.branch != 'master':
+            raise ExecutionError('This ALAS distribution only accepts updates from master')
         self.run('check-ref-format', '--branch', self.branch)
         logger.info(f'Checking branch {self.branch} for updates')
         self.run('config', 'remote.origin.url', self.config.Repository)
         current = self.head()
-        if self.config.GitOverCdn and self.branch == 'master':
+        if self.use_cdn:
             client = self.config.goc_client
             client.current_commit = current
             target = client.latest_commit
@@ -98,39 +116,45 @@ class PortableUpdate:
                     return target
                 except ExecutionError:
                     logger.warning('Unusable CDN pack, fetching the branch instead')
-        self.run('fetch', '--no-tags', '--no-recurse-submodules', '--filter=blob:none',
-                 'origin', f'refs/heads/{self.branch}:{self.remote_ref}', timeout=45)
+        try:
+            self.run('fetch', '--no-tags', '--no-recurse-submodules', '--filter=blob:none',
+                     'origin', f'refs/heads/{self.branch}:{self.remote_ref}', timeout=45)
+        except (ExecutionError, subprocess.TimeoutExpired) as exc:
+            raise FetchUnavailable(str(exc)) from exc
         return self.run('rev-parse', '--verify', self.remote_ref).decode().strip()
 
-    def install_dependencies(self, target):
-        # The portable runtime is built from uv.lock, not the legacy requirements.txt.
-        if not self.config.InstallDependencies:
-            return
-        if self.run('rev-parse', 'HEAD:uv.lock') == self.run('rev-parse', f'{target}:uv.lock'):
-            return
-        project = Path(tempfile.mkdtemp(dir=self.repo, prefix='dependencies-'))
-        for name in ('pyproject.toml', 'uv.lock'):
-            (project / name).write_bytes(self.run('show', f'{target}:{name}'))
-        uv = str(self.tools / 'uv.exe')
-        requirements = subprocess.check_output(
-            [uv, 'export', '--frozen', '--offline', '--no-dev', '--no-emit-project', '--no-header', '--no-annotate'],
-            cwd=project, timeout=60)
-        subprocess.run([uv, 'pip', 'install', '--python', str(self.tools / 'python.exe'),
-                        '--require-hashes', '--link-mode', 'copy', '-r', '-'],
-                       cwd=project, input=requirements, check=True, timeout=600)
+    def require_matching_runtime(self, target):
+        # A failed wheel installation or checkout must never leave the old
+        # scripts using a partially replaced runtime, even across a restart.
+        if self.run('rev-parse', 'HEAD:uv.lock') != self.run('rev-parse', f'{target}:uv.lock'):
+            raise RuntimeChanged('Runtime changed. 请将新版完整包解压到新目录，保留原配置备份。')
 
-    def update(self, manual=False):
+    def mark_update(self, state):
+        (self.repo / 'aes-portable').write_text(state, encoding='ascii')
+
+    def prepare(self, manual=False):
         self.initialize()
         if not manual and not self.config.AutoUpdate:
             return
-        target = self.target()
+        try:
+            target = self.target()
+        except FetchUnavailable as exc:
+            if manual:
+                raise
+            logger.warning(f'{exc}. Starting the installed version offline.')
+            return
         current = self.head()
         if current == target:
             logger.info(f'Up to date: {current[:12]}')
             return
+        self.check_target(current, target)
+        return current, target
+
+    def check_target(self, current, target):
         # Never downgrade a test build, overwrite edited files, or treat a newly
         # downloaded tracking ref as proof that the installed version changed.
         self.run('merge-base', '--is-ancestor', current, target)
+        self.require_matching_runtime(target)
         self.run('diff', '--quiet', 'HEAD', '--')
         # A sparse merge can replace an untracked file when a path first
         # enters the index. Check additions explicitly, including rename targets.
@@ -139,9 +163,23 @@ class PortableUpdate:
         for name in added.decode('utf-8').split('\0'):
             if name and os.path.lexists(self.root / name):
                 raise ExecutionError(f'Local file blocks update: {name}')
-        self.install_dependencies(target)
+
+    def update(self, manual=False, prepared=None):
+        plan = prepared or self.prepare(manual)
+        if not plan:
+            return
+        current, target = plan
+        if prepared:
+            # A task may take minutes to stop. Never fetch a different target
+            # after admission and never overwrite edits made during the wait.
+            self.initialize()
+            if self.head() != current:
+                raise ExecutionError('Installed version changed during update')
+            self.check_target(current, target)
+        self.mark_update('merging')
         # Diffstat can fetch excluded replay blobs even after HEAD has moved.
         self.run('merge', '--ff-only', '--no-stat', '--no-overwrite-ignore', '--no-edit', target)
         if self.head() != target:
             raise ExecutionError('Update did not reach the requested commit')
+        self.mark_update('ready')
         logger.info(f'Updated {current[:12]} -> {target[:12]}')

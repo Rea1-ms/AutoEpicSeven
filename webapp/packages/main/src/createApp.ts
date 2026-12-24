@@ -2,17 +2,21 @@ import {createMainWindow} from '/@/createMainWindow';
 import {addIpcMainListener} from '/@/addIpcMainListener';
 import {CoreService} from '/@/coreService';
 import logger from '/@/logger';
-import {app, nativeImage, Tray} from 'electron';
+import {app, Menu, nativeImage, Tray} from 'electron';
 import {join} from 'node:path';
 import {isMacintosh} from '@common/utils';
+import {installShutdown} from './shutdown';
 export const createApp = async () => {
   logger.info('-----createApp-----');
   logger.info('-----createMainWindow-----');
-  const mainWindow = await createMainWindow();
-  const coreService = new CoreService({mainWindow});
+  const coreService = new CoreService({mainWindow: null});
+  const mainWindow = await createMainWindow(window => {
+    coreService.mainWindow = window;
+    installShutdown(app, window, coreService);
+    addIpcMainListener(window, coreService);
+  });
 
   // Hide menu
-  const {Menu} = require('electron');
   Menu.setApplicationMenu(null);
   const icon = nativeImage.createFromPath(join(__dirname, './icon.png'));
   const dockerIcon = icon.resize({width: 16, height: 16});
@@ -34,15 +38,11 @@ export const createApp = async () => {
     {
       label: 'Exit',
       click: function () {
-        coreService.curService?.kill(() => {
-          logger.info('kill coreService');
-        });
         app.quit();
-        process.exit(0);
       },
     },
   ]);
-  tray.setToolTip('SRC');
+  tray.setToolTip('AES-alas');
   tray.setContextMenu(contextMenu);
   tray.on('click', () => {
     if (mainWindow?.isVisible()) {
@@ -59,7 +59,6 @@ export const createApp = async () => {
     tray.popUpContextMenu(contextMenu);
   });
 
-  await addIpcMainListener(mainWindow, coreService);
   return {
     mainWindow,
     coreService,

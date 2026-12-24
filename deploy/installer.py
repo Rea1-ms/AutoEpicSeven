@@ -17,7 +17,8 @@ class Installer(GitManager, PipManager, AdbManager, AppManager, AlasManager):
             try:
                 self.git_install()
             except ExecutionError as exc:
-                logger.warning(f'{exc}. Starting the installed version.')
+                logger.error(f'{exc}. Portable startup stopped.')
+                raise
             return
 
         from deploy.Windows.atomic import atomic_failure_cleanup

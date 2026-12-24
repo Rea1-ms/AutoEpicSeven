@@ -45,7 +45,10 @@ beforeEach(() => {
 });
 
 test('A new main window loads the desktop renderer', async () => {
-  const window = await createMainWindow();
+  const register = vi.fn();
+  const window = await createMainWindow(register);
+  expect(register).toHaveBeenCalledWith(window);
+  expect(register.mock.invocationCallOrder[0]).toBeLessThan(vi.mocked(window.loadURL).mock.invocationCallOrder[0]);
   expect(BrowserWindow).toHaveBeenCalledOnce();
   expect(window.loadURL).toHaveBeenCalledWith(
     expect.stringMatching(/\/renderer\/dist\/index\.html$/),

@@ -11,7 +11,8 @@ module.exports = async function () {
   const {getVersion} = await import('./version/getVersion.mjs');
 
   return {
-    appId: 'com.electron.aes',
+    appId: 'com.autoepicseven.alas',
+    productName: 'AES-alas',
     directories: {
       output: 'dist',
       buildResources: 'buildResources',
@@ -19,6 +20,7 @@ module.exports = async function () {
     files: ['packages/**/dist/**'],
     extraMetadata: {
       version: getVersion(),
+      productName: 'AES-alas',
     },
 
     // Specify linux target just for disabling snap compilation

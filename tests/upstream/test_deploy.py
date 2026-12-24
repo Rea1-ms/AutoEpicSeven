@@ -27,7 +27,7 @@ class PortableUpdateTests(unittest.TestCase):
         package.head = Mock(return_value='1' * 40)
         package.target = Mock(return_value='2' * 40)
         package.run = Mock(return_value=b'')
-        package.install_dependencies = Mock()
+        package.mark_update = Mock()
         return package
 
     def test_source_and_portable_use_separate_pack_paths(self):
@@ -83,18 +83,60 @@ class PortableUpdateTests(unittest.TestCase):
         package.run.side_effect = ExecutionError('not a descendant')
         with self.assertRaises(ExecutionError):
             package.update()
-        package.install_dependencies.assert_not_called()
+        package.mark_update.assert_not_called()
         package.run.side_effect = None
         package.root = Path('portable-test')
         package.run.return_value = b'module/local.py\0'
         with patch('deploy.Windows.portable.os.path.lexists', return_value=True), \
                 self.assertRaisesRegex(ExecutionError, 'Local file blocks update'):
             package.update()
-        package.install_dependencies.assert_not_called()
+        package.mark_update.assert_not_called()
         package.run.return_value = b''
         with self.assertRaisesRegex(ExecutionError, 'requested commit'):
             package.update()
+        package.mark_update.assert_called_once_with('merging')
         package.run.assert_called_with('merge', '--ff-only', '--no-stat', '--no-overwrite-ignore', '--no-edit', '2' * 40)
+
+    def test_changed_runtime_never_installs_or_merges(self):
+        for enabled in (False, True):
+            package = self.package()
+            package.config.InstallDependencies = enabled
+            package.run.side_effect = lambda *args: args[1].encode() if args[0] == 'rev-parse' else b''
+            with patch('deploy.Windows.portable.subprocess.run') as install, \
+                    self.assertRaisesRegex(ExecutionError, 'Runtime changed'):
+                package.update()
+            install.assert_not_called()
+            package.mark_update.assert_not_called()
+            self.assertNotIn('merge', [item.args[0] for item in package.run.call_args_list])
+
+    def test_preflight_blocks_task_stop_before_a_runtime_change(self):
+        from module.webui.updater import Updater
+
+        package = self.package()
+        package.run.side_effect = lambda *args: args[1].encode() if args[0] == 'rev-parse' else b''
+        updater = object.__new__(Updater)
+        updater.state = 1
+        updater.event = Mock()
+        with patch.object(Updater, 'is_portable', new_callable=PropertyMock, return_value=True), \
+                patch('deploy.Windows.portable.PortableUpdate', return_value=package), \
+                patch('module.webui.updater.ProcessManager.running_instances') as instances:
+            self.assertFalse(updater.run_update())
+            self.assertEqual(updater.state, 'replace package')
+            instances.assert_not_called()
+            updater.event.set.assert_not_called()
+            package.mark_update.assert_not_called()
+            self.assertEqual(updater._check_update(), 'replace package')
+
+    def test_prepared_update_never_follows_a_new_target_after_task_stop(self):
+        package = self.package()
+        plan = package.prepare(manual=True)
+        package.target.return_value = '3' * 40
+        package.head.side_effect = ['1' * 40, '2' * 40]
+        package.update(manual=True, prepared=plan)
+        package.target.assert_called_once_with()
+        package.run.assert_called_with('merge', '--ff-only', '--no-stat', '--no-overwrite-ignore', '--no-edit',
+                                       '2' * 40)
+        self.assertEqual(package.mark_update.call_args_list, [call('merging'), call('ready')])
 
     def test_missing_git_does_not_use_system_git(self):
         package = self.package()

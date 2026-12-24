@@ -1,6 +1,6 @@
 import type {CoreService} from '/@/coreService';
 import type {BrowserWindow} from 'electron';
-import {app, ipcMain, nativeTheme} from 'electron';
+import {ipcMain, nativeTheme} from 'electron';
 import {
   E7_CLEAR_CREDENTIALS,
   E7_CLOSE_LOGIN,
@@ -8,7 +8,6 @@ import {
   E7_GET_CREDENTIALS,
   E7_OPEN_LOGIN,
   ELECTRON_THEME,
-  INSTALLER_READY,
   PAGE_ERROR,
   WINDOW_READY,
 } from '@common/constant/eventNames';
@@ -22,7 +21,7 @@ import {
   openE7LoginWindow,
 } from '/@/e7Login';
 
-export const addIpcMainListener = async (mainWindow: BrowserWindow, coreService: CoreService) => {
+export const addIpcMainListener = (mainWindow: BrowserWindow, coreService: CoreService) => {
   // Minimize, maximize, close window.
   ipcMain.on('window-tray', function () {
     mainWindow?.hide();
@@ -33,20 +32,16 @@ export const addIpcMainListener = async (mainWindow: BrowserWindow, coreService:
   ipcMain.on('window-maximize', function () {
     mainWindow?.isMaximized() ? mainWindow?.restore() : mainWindow?.maximize();
   });
-  ipcMain.on('window-close', function () {
-    coreService?.kill();
-    mainWindow?.close();
-    app.exit(0);
+  ipcMain.on('window-close', event => {
+    if (event.sender === mainWindow.webContents && event.senderFrame === mainWindow.webContents.mainFrame) {
+      mainWindow.close();
+    }
   });
 
-  ipcMain.on(WINDOW_READY, async function (_, args) {
-    logger.info('-----WINDOW_READY-----');
-    args && (await coreService.run());
-  });
-
-  ipcMain.on(INSTALLER_READY, function () {
-    logger.info('-----INSTALLER_READY-----');
-    coreService.next();
+  ipcMain.on(WINDOW_READY, (event, ready) => {
+    if (ready && event.sender === mainWindow.webContents && event.senderFrame === mainWindow.webContents.mainFrame) {
+      coreService.start();
+    }
   });
 
   ipcMain.on(ELECTRON_THEME, (_, args) => {

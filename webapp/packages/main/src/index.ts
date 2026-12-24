@@ -4,6 +4,15 @@ import {createApp} from '/@/createApp';
 import logger from '/@/logger';
 import {dpiScaling} from '/@/config';
 import {DESKTOP_APP_ID} from '@common/runtime';
+import {mkdirSync} from 'node:fs';
+import {dirname, join} from 'node:path';
+
+if (app.isPackaged && process.platform === 'win32') {
+  const data = join(dirname(process.execPath), '..', 'desktop-data');
+  mkdirSync(data, {recursive: true});
+  app.setPath('userData', data);
+  process.env.AES_ALAS_DESKTOP_DATA = data;
+}
 
 if (process.platform === 'win32') {
   app.setAppUserModelId(DESKTOP_APP_ID);
@@ -124,12 +133,11 @@ app.on('window-all-closed', () => {
 //     .catch(e => console.error('Failed check and install updates:', e));
 // }
 
-app
-  .whenReady()
-  .then(createApp)
-  .catch(e => {
+if (isSingleInstance) {
+  app.whenReady().then(createApp).catch(e => {
     logger.error('Failed create window:' + e);
   });
+}
 
 app.on('activate', async () => {
   logger.info('------app activate------');
