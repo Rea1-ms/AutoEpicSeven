@@ -1,4 +1,4 @@
-"""Shared instance and device setup for running a single game step manually."""
+"""Run a debug step or explicitly dispatch one configured game task."""
 
 import argparse
 from importlib import import_module
@@ -53,12 +53,55 @@ def open_device(config, *, screenshot=True):
     return device
 
 
-def run_step(module_name, task_name, description, *, configure_parser=None, screenshot=True):
-    parser = argparse.ArgumentParser(description=description)
+def _run_task(parser, name, task_name, wait):
+    from module.execution_progress import DETAILED_TOOLS, run_tool_with_progress
+    from module.logger import logger
+    from module.webui.submodule.utils import get_tool_runner
+
+    _require_instance(parser, name)
+    logger.set_file_logger(name)
+    # Manual tools construct their own device and select the server before
+    # importing page assets. A purchase count of zero is a valid result.
+    tool = get_tool_runner(task_name)
+    if tool is not None:
+        if task_name in DETAILED_TOOLS:
+            return run_tool_with_progress(name, task_name, tool) is not False
+        return tool(name) is not False
+
+    import inflection
+
+    from aes import AutoEpicSeven
+    from module.config.config import AzurLaneConfig
+
+    runner = AutoEpicSeven(name)
+    runner.config = config = AzurLaneConfig(name, task=task_name)
+    if task_name not in config.MANUAL_ONLY_TOOLS and not config.is_task_enabled(task_name):
+        parser.error(f"实例 {name} 未启用 {task_name}，未执行任务")
+    runner.wait_for_combat = wait
+    return runner.run(inflection.underscore(task_name))
+
+
+def run_step(module_name, task_name, description, *, configure_parser=None, screenshot=True, other_tasks=()):
+    parser = argparse.ArgumentParser(description=f"默认单步调试：{description}", allow_abbrev=False)
     parser.add_argument("config", help="网页中已有的实例名称")
+    mode = parser.add_mutually_exclusive_group() if configure_parser else parser
+    mode.add_argument("--run", action="store_true",
+                      help=f"按配置完整执行一次 {task_name}，可能消费资源并更新排期；不启动日常调度")
     if configure_parser is not None:
-        configure_parser(parser)
+        configure_parser(mode)
+    if other_tasks:
+        parser.add_argument("--task", choices=(task_name, *other_tasks), help="指定 --run 执行的任务")
+    if task_name == "Combat":
+        parser.add_argument("--wait", action="store_true", help="与 --run 合用，等待本次托管战斗结算")
     args = parser.parse_args()
+    wait = getattr(args, "wait", False)
+    selected = getattr(args, "task", None)
+    if args.run:
+        if not _run_task(parser, args.config, selected or task_name, wait):
+            raise SystemExit(1)
+        return
+    if wait or selected:
+        parser.error("--wait 和 --task 只能与 --run 合用")
 
     config = load_config(parser, args.config, task_name)
     need_screenshot = screenshot(args) if callable(screenshot) else screenshot

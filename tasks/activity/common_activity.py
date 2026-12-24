@@ -7,7 +7,7 @@ if __name__ == "__main__":
     from dev_tools.testing.task_debug import run_step
 
     run_step("tasks.activity.common_activity", "SpecialActivity",
-             "打开常驻活动页，不执行活动领奖。")
+             "打开常驻活动页，不执行活动领奖。", other_tasks=("LimitedActivity",))
     raise SystemExit(0)
 
 from typing import ClassVar

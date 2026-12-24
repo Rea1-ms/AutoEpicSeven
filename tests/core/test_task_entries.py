@@ -6,6 +6,7 @@ import runpy
 import subprocess
 import sys
 import unittest
+from datetime import datetime, timedelta
 from importlib import import_module
 from pathlib import Path
 from types import SimpleNamespace
@@ -117,6 +118,96 @@ class SharedEntryTests(unittest.TestCase):
                 device.assert_called_once_with(config=cfg)
                 device.return_value.screenshot.assert_called_once_with()
                 self.assertEqual([call[0] for call in task.method_calls], actions.split())
+
+    def _invoke_file(self, path, *args):
+        script = Path(__file__).resolve().parents[2] / "tasks" / path
+        with patch.object(sys, "argv", [str(script), "offline", *args]), \
+                patch.object(sys, "path", sys.path.copy()), contextlib.redirect_stderr(io.StringIO()), \
+                patch("module.logger.logger.set_file_logger"), \
+                patch("module.config.utils.alas_instance", return_value=["offline"]), \
+                self.assertRaises(SystemExit) as result:
+            runpy.run_path(str(script), run_name="__main__")
+        return result.exception.code
+
+    def test_invalid_run_modes_do_not_open_a_device(self):
+        for path, args in (
+            ("knights/knights.py", ("--run", "--wait")),
+            ("knights/knights.py", ("--r",)),
+            ("dungeon/dungeon.py", ("--wait",)),
+            ("login/login.py", ("--action", "start", "--run")),
+            ("activity/common_activity.py", ("--task", "LimitedActivity")),
+            ("activity/common_activity.py", ("--run", "--task", "CombatFarm")),
+        ):
+            with self.subTest(args=args), patch("module.device.device.Device") as device:
+                self.assertEqual(self._invoke_file(path, *args), 2)
+                device.assert_not_called()
+
+    def test_run_knights_respects_enable_and_does_not_repeat_uncertain_donations(self):
+        from aes import AutoEpicSeven
+        from module.exception import SessionInterrupted
+
+        with patch("tasks.knights.knights.Knights") as knights, patch("tasks.login.login.Login") as login, \
+                patch("module.config.config.AzurLaneConfig") as config, \
+                patch("module.device.device.Device") as device, patch.object(AutoEpicSeven, "loop") as loop:
+            cfg = config.return_value
+            cfg.is_task_enabled.return_value = False
+            self.assertEqual(self._invoke_file("knights/knights.py", "--run"), 2)
+            device.assert_not_called()
+            cfg.is_task_enabled.return_value = True
+            device.return_value.app_is_running.return_value = True
+            knights.return_value.run.side_effect = [True, SessionInterrupted("donation unconfirmed")]
+            self.assertEqual(self._invoke_file("knights/knights.py", "--run"), 0)
+            self.assertEqual(self._invoke_file("knights/knights.py", "--run"), 1)
+            self.assertEqual(knights.return_value.run.call_count, 2)
+            login.return_value.handle_app_login.assert_called_once_with()
+            knights.return_value._enter_knights.assert_not_called()
+            loop.assert_not_called()
+            cfg.get_next.assert_not_called()
+
+    def test_run_shared_files_and_manual_tool_results(self):
+        with patch("tasks.activity.limited_activity.LimitedActivityEntry") as limited, \
+                patch("tasks.sanctuary.sanctuary.Sanctuary") as sanctuary, \
+                patch("module.config.config.AzurLaneConfig") as config, patch("module.device.device.Device"):
+            self.assertEqual(self._invoke_file("activity/common_activity.py", "--run", "--task", "LimitedActivity"), 0)
+            config.assert_called_with("offline", task="LimitedActivity")
+            limited.return_value.run.assert_called_once_with()
+            self.assertEqual(self._invoke_file("sanctuary/sanctuary.py", "--run", "--task", "SanctuaryMonthly"), 0)
+            sanctuary.return_value.run_monthly_task.assert_called_once_with()
+            sanctuary.return_value.run_daily_task.assert_not_called()
+        with patch("tasks.sanctuary.buy_penguins_tool.run_tool", side_effect=[0, False]):
+            self.assertEqual(self._invoke_file("sanctuary/buy_penguins.py", "--run"), 0)
+            self.assertEqual(self._invoke_file("sanctuary/buy_penguins.py", "--run"), 1)
+
+    def test_wait_follows_only_active_combat_and_stops_on_configuration_change(self):
+        from aes import AutoEpicSeven
+
+        first = datetime(2030, 1, 1, 12)
+        second = first + timedelta(minutes=2)
+        for flags, checks, exit_code, resumes in (
+            ((), [], 0, 0),
+            (("--wait",), [False], 1, 0),
+            (("--wait",), [True, True], 0, 2),
+        ):
+            state = {}
+            frames = iter(((True, first), (True, second), (False, second + timedelta(hours=4))))
+
+            def dispatch(*, resume_only=False, state=state, frames=frames):
+                if resume_only != bool(state):
+                    raise AssertionError("Only the initial dispatch may start a battle")
+                active, when = next(frames)
+                state.update({"Combat.CombatRuntime.Session.active": active, "Combat.Scheduler.NextRun": when})
+                return True
+
+            with self.subTest(checks=checks), patch("tasks.dungeon.dungeon.Combat") as combat, \
+                    patch("module.config.config.AzurLaneConfig") as config, patch("module.device.device.Device") as device, \
+                    patch.object(AutoEpicSeven, "wait_until", side_effect=checks) as wait:
+                config.return_value.cross_get.side_effect = state.get
+                combat.return_value.run.side_effect = dispatch
+                self.assertEqual(self._invoke_file("dungeon/dungeon.py", "--run", *flags), exit_code)
+                self.assertEqual(wait.call_args_list, [call(t) for t in (first, second)[:len(checks)]])
+                self.assertEqual(device.return_value.screenshot.call_count, 1 + resumes)
+                self.assertEqual(combat.return_value.run.call_count, 1 + resumes)
+                config.return_value.get_next.assert_not_called()
 
     def test_manual_shop_debug_rejects_wrong_screen_and_unreadable_values(self):
         for module, cls, read in (

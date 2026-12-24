@@ -14,7 +14,7 @@ if __name__ == "__main__":
     from dev_tools.testing.task_debug import run_step
 
     run_step("tasks.sanctuary.sanctuary", "SanctuaryDaily",
-             "进入圣域，不收取或派遣。")
+             "进入圣域，不收取或派遣。", other_tasks=("SanctuaryMonthly",))
     raise SystemExit(0)
 
 import datetime

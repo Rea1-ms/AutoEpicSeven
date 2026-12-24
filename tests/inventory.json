@@ -14059,6 +14059,15 @@
           "original_source": "test/test_repeat_progress.py"
         },
         {
+          "id": "tests.combat.test_repeat_progress.EntryTests.test_settlement_only_never_relaunches_a_missing_batch",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "只等结算时，托管记录或游戏标记缺失都不能另开战斗。"
+        },
+        {
           "id": "tests.combat.test_repeat_progress.EntryTests.test_task_keeps_open_running_detail_for_watcher",
           "original_id": "test.test_repeat_progress.EntryTests.test_task_keeps_open_running_detail_for_watcher",
           "category": "规则测试",
@@ -23438,6 +23447,42 @@
           "fixtures": [],
           "status": "新增",
           "reason": ""
+        },
+        {
+          "id": "tests.core.test_task_entries.SharedEntryTests.test_invalid_run_modes_do_not_open_a_device",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "不完整、冲突或跨任务的执行参数不得操作设备。"
+        },
+        {
+          "id": "tests.core.test_task_entries.SharedEntryTests.test_run_knights_respects_enable_and_does_not_repeat_uncertain_donations",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "独立骑士团按开关执行，断线后恢复登录但不重放结果未知的捐赠。"
+        },
+        {
+          "id": "tests.core.test_task_entries.SharedEntryTests.test_run_shared_files_and_manual_tool_results",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "验证限时活动、圣域月常独立运行以及购买零次与任务失败的区别。"
+        },
+        {
+          "id": "tests.core.test_task_entries.SharedEntryTests.test_wait_follows_only_active_combat_and_stops_on_configuration_change",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "按托管复查时间等待，结算或配置改变后退出，不等待下一轮体力恢复。"
         },
         {
           "id": "tests.core.test_task_entries.SharedEntryTests.test_manual_files_run_only_the_requested_step",

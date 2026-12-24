@@ -373,8 +373,11 @@ class Combat(
             )
         return success
 
-    def run(self) -> bool:
+    def run(self, *, resume_only=False) -> bool:
         logger.hr("Combat", level=1)
+        if resume_only and not self._combat_runtime_active():
+            logger.warning("Combat: no active session left to settle")
+            return False
         completed_sessions = 0
         normal_session_settled = False
         settled_session = None
@@ -455,8 +458,13 @@ class Combat(
                     )
 
             if status == "lost":
-                logger.warning("Combat: background session lost, relaunch combat")
                 self._combat_runtime_clear()
+                if resume_only:
+                    # A manual wait authorizes settlement, not a replacement
+                    # run with a new stamina budget if the marker disappeared.
+                    logger.warning("Combat: background session lost, cannot confirm settlement")
+                    return False
+                logger.warning("Combat: background session lost, relaunch combat")
             elif status != "finished":
                 self._delay_running_repeat_combat()
                 return True

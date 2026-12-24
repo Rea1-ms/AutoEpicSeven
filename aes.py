@@ -8,6 +8,7 @@ from tasks.activity.artena_schedule import ARTENA_IDLE
 
 class AutoEpicSeven(AzurLaneAutoScript):
     idle_tasks = (ARTENA_IDLE,)
+    wait_for_combat = False
 
     def idle_artena_forge(self):
         from tasks.activity.artena_schedule import run_idle_forge
@@ -106,7 +107,24 @@ class AutoEpicSeven(AzurLaneAutoScript):
 
     def combat(self):
         from tasks.dungeon.dungeon import Combat
-        return Combat(config=self.config, device=self.device, task="Combat").run()
+
+        combat = Combat(config=self.config, device=self.device, task="Combat")
+        success = combat.run()
+        # Keep the whole wait inside one dispatch and its login-recovery scope.
+        # NextRun alone can also mean stamina regeneration or tomorrow's daily.
+        while success and self.wait_for_combat and self.config.cross_get("Combat.CombatRuntime.Session.active"):
+            target = self.config.cross_get("Combat.Scheduler.NextRun")
+            logger.info(f"Combat: wait for background settlement until {target}")
+            if not self.wait_until(target):
+                logger.warning("Combat: configuration changed, stop waiting without starting another task")
+                return False
+            self.device.stuck_record_clear()
+            self.device.click_record_clear()
+            self.device.screenshot()
+            self.device.screenshot_tracking.clear()
+            combat = Combat(config=self.config, device=self.device, task="Combat")
+            success = combat.run(resume_only=True)
+        return success
 
     def limited_activity(self):
         from tasks.activity.limited_activity import LimitedActivityEntry

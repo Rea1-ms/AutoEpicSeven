@@ -1,5 +1,23 @@
 # 单文件调试
 
+## 完整执行一个任务
+
+先停用同一设备上的常驻调度，确认实例、区服和消费选项。从仓库根目录执行，例如：
+
+```powershell
+.\.venv\Scripts\python.exe tasks/knights/knights.py cn --run
+.\.venv\Scripts\python.exe tasks/dungeon/dungeon.py global_cn --run --wait
+.\.venv\Scripts\python.exe tasks/activity/common_activity.py global_cn --run --task LimitedActivity
+```
+
+`--run` 立即执行一次该实例已启用的任务，不等原排期，也不启动其他日常。手动工具按网页工具的规则运行。任务会实际点击、领取、购买或消耗资源，照常写入运行记录、通知和排期。返回码 0 表示本次执行成功，1 表示失败或未确认，2 表示参数或实例不符合要求。
+
+战斗默认在托管启动并完成本次前台操作后返回。加 `--wait` 按战斗给出的时间复查，直到托管结算，不等下一轮体力恢复。等待中修改配置、丢失托管记录或无法确认结算时，命令报错退出，不额外开一轮。中断命令不会取消游戏服务器上的战斗。
+
+共用入口 `common_activity.py` 默认跑特别活动，`--task LimitedActivity` 改跑限时活动；`sanctuary.py` 默认跑日常，`--task SanctuaryMonthly` 改跑月常。`artena_forge.py --run` 执行所属的特别活动任务。`login.py --run` 执行重启任务，不能和 `--action` 混用。通用页面导航不是调度任务，不提供 `--run`。
+
+## 默认单步调试
+
 从仓库根目录运行任务文件，传入网页中已有的实例名。通常需要先打开游戏，程序会连接设备、截取首帧，再执行表中对应的步骤。页面跳转会实际点击并可能处理途中弹窗，不启动日常调度。
 
 `tasks/base/ui.py` 的 `--list`（离线列出页面）无需打开游戏或连接设备，也不截图。`tasks/login/login.py` 的 `--action start`（启动并登录）会主动拉起游戏。它和 `--action login`（登录已运行的游戏）都跳过入口预截图，设备初始化时的自动测速仍可能截图。
