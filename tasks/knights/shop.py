@@ -8,12 +8,16 @@ import numpy as np
 
 from module.base.button import ButtonWrapper, ClickButton, match_template
 from module.base.timer import Timer
-from module.base.utils import color_similar, crop, get_color
+from module.base.utils import area_offset, color_similar, crop, get_color
 from module.config import server
 from module.config.utils import server_time_offset
-from module.exception import RequestHumanTakeover
+from module.exception import (
+    GameNotRunningError, GamePageUnknownError, GameStuckError, GameTooManyClickError,
+    RequestHumanTakeover, SessionInterrupted, SessionRecoveryFailed,
+)
 from module.logger import logger
 from module.ocr.ocr import Ocr
+from module.session import recover_session, session_recovery_scope
 from tasks.base.assets.assets_base_popup import NETWORK_ERROR_ABNORMAL, NETWORK_ERROR_DISCONNECT
 from tasks.base.ui import UI
 from tasks.knights.assets.assets_knights_shop_actions import (
@@ -24,7 +28,7 @@ from tasks.knights.assets.assets_knights_shop_currencies import (
     ARMBAND_ICON, ARMBAND_BALANCE_ICON,
     BRAVE_CREST_ICON, BRAVE_CREST_BALANCE_ICON,
     PROOF_OF_COURAGE_ICON, PROOF_OF_COURAGE_BALANCE_ICON,
-    SHOP_PRICE_ACTIVE, SHOP_BALANCE_SEARCH,
+    SHOP_BALANCE_SEARCH,
 )
 from tasks.knights.assets.assets_knights_shop_entries import SHOP_CHECK, SHOP_SELECTED
 from tasks.knights.assets.assets_knights_shop_items import (
@@ -35,7 +39,11 @@ from tasks.knights.assets.assets_knights_shop_items import (
     NATURE_CONNECTION,
     MANASTONE_LEVEL_85, MANASTONE_LEVEL_88,
     RARE_CATALYST_CHEST, REFORGE_MATERIAL_CHEST, REFORGING_STONE_CHEST,
-    SHOP_ITEM_SEARCH,
+)
+from tasks.knights.assets.assets_knights_shop_layout import (
+    OCR_SHOP_BALANCE, OCR_SHOP_CARD_STOCK, OCR_SHOP_PRICE,
+    SHOP_BOTTOM_TITLES, SHOP_CARD_ACTIVE, SHOP_CARD_PRICE, SHOP_CARD_TITLE,
+    SHOP_CARD_VIEWPORT, SHOP_TOP_TITLES,
 )
 from tasks.store.assets.assets_store_actions import (
     BUY_CONFIRM_MULTI, BUY_CONFIRM_SINGLE, BUY_MAX, BUY_MIN,
@@ -233,18 +241,50 @@ class KnightsShopMixin:
         return self.appear(SHOP_CHECK) and SHOP_SELECTED.match_color(self.device.image, threshold=25)
 
     def _shop_item_matches(self, asset):
-        return self._shop_matches(asset, SHOP_ITEM_SEARCH.area)
+        return [match for band in (SHOP_TOP_TITLES, SHOP_BOTTOM_TITLES)
+                for match in self._shop_matches(asset, band.area)]
 
-    def _shop_matches(self, asset, search):
+    def _shop_matches(self, asset, search, similarity=0.88):
         """Use a shared search area without changing template defaults."""
         buttons = tuple(asset.iter_buttons())
         searches = tuple(button.search for button in buttons)
         try:
             asset.load_search(search)
-            return asset.match_multi_template(self.device.image, similarity=0.88)
+            return asset.match_multi_template(self.device.image, similarity=similarity)
         finally:
             for button, search in zip(buttons, searches):
                 button.load_search(search)
+
+    @staticmethod
+    def _inside(area, viewport):
+        return (viewport[0] <= area[0] < area[2] <= viewport[2]
+                and viewport[1] <= area[1] < area[3] <= viewport[3])
+
+    def _card_fields(self, match):
+        # The two narrow search bands only locate titles. A card's decorative
+        # rim may be outside the scrolling viewport; its fields may not. Check
+        # the original rectangles before crop can pad a missing digit.
+        offset = (match.area[0] - SHOP_CARD_TITLE.area[0], match.area[1] - SHOP_CARD_TITLE.area[1])
+        stock = area_offset(OCR_SHOP_CARD_STOCK.area, offset)
+        price = area_offset(SHOP_CARD_PRICE.area, offset)
+        if not all(self._inside(area, SHOP_CARD_VIEWPORT.area) for area in (match.area, stock, price)):
+            return None
+        return offset, stock, price
+
+    def _card_price(self, item, offset, price_area):
+        # Search only this row's payment strip. An additional, even different,
+        # currency makes the association ambiguous. Never mutate a later scan's
+        # search bounds, or use the adjustable click box as a text boundary.
+        hits = [(currency, hit.area) for currency, icon in CURRENCIES.items()
+                for hit in self._shop_matches(icon, price_area, similarity=0.8)]
+        if len(hits) != 1 or hits[0][0] != item.currency:
+            return None
+        icon = hits[0][1]
+        _, top, right, bottom = area_offset(OCR_SHOP_PRICE.area, offset)
+        field = (icon[2] + 1, top, right, bottom)
+        if not self._inside(field, price_area):
+            return None
+        return parse_amount(self._text(field, 'GuildShopPrice'))
 
     def _shop_content_ready(self):
         """Require an actual product image, beyond the early tab highlight."""
@@ -255,10 +295,8 @@ class KnightsShopMixin:
             if item.asset in seen:
                 continue
             seen.add(item.asset)
-            for match in self._shop_item_matches(item.asset):
-                x, y, _, _ = match.area
-                if x - 18 >= 289 and x + 180 <= 1225 and min(abs(y - 153), abs(y - 410)) <= 3:
-                    return True
+            if any(self._card_fields(match) is not None for match in self._shop_item_matches(item.asset)):
+                return True
         return False
 
     def _cards(self, item):
@@ -266,13 +304,10 @@ class KnightsShopMixin:
             return []
         cards = []
         for match in self._shop_item_matches(item.asset):
-            x, y, _, _ = match.area
-            # A title can match while its card is clipped by the scroll viewport.
-            # Stock and price must belong to the same fully visible card; in
-            # particular the two reforging boxes share a title, but not a limit
-            # or currency. Never choose the first title match unconditionally.
-            if x - 18 < 289 or x + 180 > 1225 or min(abs(y - 153), abs(y - 410)) > 3:
+            fields = self._card_fields(match)
+            if fields is None:
                 continue
+            offset, stock_area, price_area = fields
             if item.asset in (LEVEL_85_MANASTONE_CHEST, LEVEL_88_MANASTONE_CHEST):
                 # The two labels differ by one digit and both cost armbands.
                 # A broad title template can match both, including when sold
@@ -281,7 +316,8 @@ class KnightsShopMixin:
                 label, other = ((MANASTONE_LEVEL_85, MANASTONE_LEVEL_88)
                                 if item.asset == LEVEL_85_MANASTONE_CHEST
                                 else (MANASTONE_LEVEL_88, MANASTONE_LEVEL_85))
-                level_image = crop(self.device.image, (x + 42, y, x + 67, y + 23))
+                level_offset = (match.area[0] - item.asset.area[0], match.area[1] - item.asset.area[1])
+                level_image = crop(self.device.image, area_offset(label.area, level_offset), copy=False)
                 if (not match_template(level_image, label.matched_button.image, similarity=0.95)
                         or match_template(level_image, other.matched_button.image, similarity=0.95)):
                     continue
@@ -290,24 +326,15 @@ class KnightsShopMixin:
             # vertical crop reproducibly reads the captured 5/10 as G/10.
             # Fix the pixels rather than guessing G means 5: an unreadable
             # result must still block both new payment and its completion.
-            stock = self._stock((x + 112, y + 29, x + 175, y + 54))
+            stock = self._stock(stock_area)
             if stock is None:
                 return None
             if stock[1] != item.limit:
                 continue
-            price_area = match.button
-            patch = (price_area[0] + 7, price_area[1] + 6, price_area[0] + 31, price_area[1] + 25)
-            active = color_similar(get_color(self.device.image, patch), SHOP_PRICE_ACTIVE.color, threshold=30)
-            price = None
-            if active and stock[0] > 0:
-                icon = CURRENCIES[item.currency]
-                # These shop-owned currency assets are used only with a fresh
-                # per-card search. Shared store assets are never mutated here.
-                icon.load_search(price_area)
-                hits = icon.match_multi_template(self.device.image, similarity=0.8)
-                if len(hits) == 1:
-                    area = hits[0].area
-                    price = parse_amount(self._text((area[2] + 1, price_area[1], price_area[2] - 10, price_area[3]), 'GuildShopPrice'))
+            patch = area_offset(SHOP_CARD_ACTIVE.area, offset)
+            active = color_similar(get_color(self.device.image, patch), SHOP_CARD_ACTIVE.color, threshold=30)
+            price = self._card_price(item, offset, price_area) if active and stock[0] > 0 else None
+            active = active and self._inside(match.button, price_area)
             cards.append(ShopCard(match, stock[0], active, price))
         return cards
 
@@ -320,14 +347,28 @@ class KnightsShopMixin:
         for currency, icon in BALANCE_ICONS.items():
             hits = self._shop_matches(icon, SHOP_BALANCE_SEARCH.area)
             if len(hits) != 1:
+                logger.attr('GuildShopBalance', f'expected one {icon.name}, found {len(hits)}')
                 return None
-            positions.append((currency, hits[0].area))
+            area = hits[0].area
+            positions.append((currency, area, area[1] - icon.area[1]))
         if not all(left[1][2] < right[1][0] for left, right in zip(positions, positions[1:])):
             return None
-        for index, (currency, area) in enumerate(positions):
+        if any(abs(dy - positions[0][2]) > 1 for _, _, dy in positions):
+            return None
+        for index, (currency, area, dy) in enumerate(positions):
             if currency == item.currency:
-                right = positions[index + 1][1][0] - 2 if index + 1 < len(positions) else 1210
-                return parse_amount(self._text((area[2] + 2, 80, right, 107), 'GuildShopBalance'))
+                _, top, right, bottom = area_offset(OCR_SHOP_BALANCE.area, (0, dy))
+                if index + 1 < len(positions):
+                    right = positions[index + 1][1][0] - 2
+                # A leading 7 can start two pixels after its icon. Keep the
+                # intervening background column for the truncation check.
+                field = (area[2] + 1, top, right, bottom)
+                if not self._inside(field, SHOP_BALANCE_SEARCH.area):
+                    return None
+                pixels = crop(self.device.image, field, copy=False)
+                if np.any(pixels[:, (0, -1)].min(axis=2) > 180):
+                    return None
+                return parse_amount(self._text(field, 'GuildShopBalance'))
         return None
 
     def _popup(self):
@@ -375,19 +416,39 @@ class KnightsShopMixin:
         return self.appear(NETWORK_ERROR_DISCONNECT) or self.appear(NETWORK_ERROR_ABNORMAL)
 
     def _recover_shop(self):
-        """Return after the shared network handler has completed login/retry.
+        """Return from a successful login to verify the pending purchase.
 
         Pages:
-            in: a network retry or login result handled by the shared handler.
+            in: main page after login.
             out: page_knights_shop; the pending payment still needs stock proof.
         """
         from tasks.base.page import page_knights_shop
 
         self.ui_goto(page_knights_shop, skip_first_screenshot=False)
 
+    def _restore_shop_session(self, network, attempt):
+        """Reopen the shop while its local payment and stock evidence is available."""
+        try:
+            if network:
+                self.handle_network_error()
+            else:
+                self._handle_login_handoff()
+        except SessionInterrupted:
+            try:
+                recover_session(self.config, self.device)
+                self._recover_shop()
+            except (SessionInterrupted, SessionRecoveryFailed, GameNotRunningError,
+                    GamePageUnknownError, GameStuckError, GameTooManyClickError):
+                if attempt is not None and attempt.confirmed:
+                    self._fail(f'could not verify payment for {attempt.item.option} after disconnect')
+                raise
+            return True
+        return False
+
     def _title_strip(self):
         image = self.device.image
-        return np.concatenate((crop(image, (289, 148, 1224, 178)), crop(image, (289, 405, 1224, 435))), axis=0)
+        return np.concatenate([crop(image, band.area, copy=False)
+                               for band in (SHOP_TOP_TITLES, SHOP_BOTTOM_TITLES)], axis=0)
 
     @staticmethod
     def _same_view(before, after):
@@ -405,6 +466,7 @@ class KnightsShopMixin:
         # preserves its error screenshot, and must not advance the daily run.
         raise RequestHumanTakeover(message)
 
+    @session_recovery_scope()
     def _execute_shop(self, purchases, skip_first_screenshot=True):
         """Buy the outstanding period targets, stopping on ambiguous payment.
 
@@ -644,7 +706,11 @@ class KnightsShopMixin:
                                         attempt.evidence = evidence
                                 else:
                                     attempt.evidence = None
-                            elif card.remaining == attempt.before and card.active and card.price == attempt.item.price and action.reached():
+                            elif (card.remaining == attempt.before and card.active
+                                  and card.price == attempt.item.price and action.reached()):
+                                balance = self._balance(attempt.item)
+                                if balance is None or balance < attempt.quantity * card.price:
+                                    continue
                                 self.device.click(card.button)
                                 action.reset()
                                 previous = None
@@ -722,25 +788,24 @@ class KnightsShopMixin:
                     attempt.evidence = None
 
             # Generic handlers must never consume a purchase confirmation.
-            if network:
+            outside_shop = not on_shop and not popup and not final_popup
+            if outside_shop and self._restore_shop_session(network, attempt):
+                # Login/navigation re-enters at the head. Restart observation
+                # there with the original stock and both submitted-click flags.
                 previous = None
-                if attempt is not None:
-                    attempt.evidence = None
-                if self.handle_network_error():
-                    self._recover_shop()
-                    quantity_interval.clear()
-                    quantity_settle.clear()
-                    # Login/navigation re-enters at the head like a normal
-                    # entry. Keep the payment latches, but start forwards.
-                    backwards = False
-                    may_have_reordered = False
-                    stationary_probes = 0
-                    swipes = 0
-                    scroll_origin = None
-                    scroll_interval.reset()
-                    deadline.reset()
+                quantity_interval.clear()
+                quantity_settle.clear()
+                backwards = False
+                may_have_reordered = False
+                stationary_probes = 0
+                swipes = 0
+                scroll_origin = None
+                scroll_interval.reset()
+                deadline.reset()
                 continue
-            if not on_shop and not popup and not final_popup and self.handle_touch_to_close(interval=2):
+            if network:
+                continue
+            if outside_shop and self.handle_touch_to_close(interval=2):
                 previous = None
                 continue
 

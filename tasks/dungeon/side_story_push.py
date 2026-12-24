@@ -7,6 +7,7 @@ import numpy as np
 from module.base.button import ClickButton
 from module.base.timer import Timer
 from module.exception import RequestHumanTakeover
+from module.execution_progress import report_task_progress
 from module.logger import logger
 from module.ocr.ocr import Ocr
 from tasks.dungeon.assets.assets_dungeon_action import (
@@ -115,6 +116,8 @@ class SideStoryPushMixin:
             else:
                 self.device.screenshot()
 
+            if self._handle_dungeon_network_error(interval=self.ACTION_INTERVAL):
+                continue
             self._raise_if_package_full()
             if self.appear(COMBAT_RESULT_FAILED):
                 raise RequestHumanTakeover('Story: battle failed; adjust the team before continuing')
@@ -130,6 +133,8 @@ class SideStoryPushMixin:
                 # list or invoking the loop again must not invent another clear.
                 if entered:
                     self.completed_stages += 1
+                    self._finish_story_skips()
+                    report_task_progress('Episode', stages=(self.completed_stages, None))
                 return 'story_complete'
 
             if self._side_story_list_ready():
@@ -149,6 +154,8 @@ class SideStoryPushMixin:
                     if pending is not None:
                         completed.add(pending)
                     self.completed_stages += 1
+                    self._finish_story_skips()
+                    report_task_progress('Episode', stages=(self.completed_stages, None))
                     pending, entered, result_seen = None, False, False
                     timeout.reset()
                     if limit and self.completed_stages >= limit:
@@ -189,9 +196,8 @@ class SideStoryPushMixin:
                         # and await a story/list change; a repeated old frame
                         # cannot prove that the debit did not happen.
                         pending = identity
-                elif self.match_template_color(SIDE_STORY_READY, threshold=25):
-                    if self._click(SIDE_STORY_READY):
-                        pending = identity
+                elif self.match_template_color(SIDE_STORY_READY, threshold=25) and self._click(SIDE_STORY_READY):
+                    pending = identity
                 continue
 
             if self._story_visible():
@@ -249,6 +255,7 @@ class SideStoryPushMixin:
                 continue
             auto = self._story_auto_state()
             if auto is not None:
+                self._finish_story_skips()
                 self._side_story_identity_cache = None
                 self._reset_story_intro()
                 entered = True
@@ -259,7 +266,5 @@ class SideStoryPushMixin:
                 continue
             if self.is_in_main(interval=0) or self._map_ready() or self._is_episode_selector():
                 return 'wrong_start_page'
-            if self._handle_dungeon_network_error(interval=self.ACTION_INTERVAL):
-                continue
             if not entered and timeout.reached():
                 return 'navigation_timeout'

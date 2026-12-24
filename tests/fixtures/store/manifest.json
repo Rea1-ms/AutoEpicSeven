@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "fixtures": {
+    "20261214-162358-223": {
+      "path": "tests/fixtures/store/global_cn/20261214-162358-223.png",
+      "sha256": "77cb6947193ead839fa063a080566f2927885b3ef4838d8f0f24a8aeea89fb4c",
+      "server": "global_cn",
+      "capture_type": "emulator_screenshot",
+      "scene": "chaos_ticket_timeout",
+      "source": "20261214_162358_223063_friendship_gift_timeout.png",
+      "source_sha256": "7b416107822aeafce47157625262c12dd7ff3e0730dca3dd5b2062aa42358da2",
+      "privacy_redaction": [
+        [
+          300,
+          0,
+          1280,
+          72
+        ],
+        [
+          0,
+          667,
+          1280,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.store.test_purchase.PurchaseReplayTests.test_dashboard_after_store_timeout_cancels_only_the_visible_dialog",
+        "tests.store.test_purchase.PurchaseReplayTests.test_store_wrong_gift_and_zero_quantity_never_authorize_payment",
+        "tests.store.test_purchase.PurchaseReplayTests.test_dashboard_never_navigates_from_an_obscured_store_frame",
+        "tests.store.test_purchase.PurchaseReplayTests.test_dashboard_blocks_store_when_only_quantity_searches_are_hidden",
+        "tests.store.test_purchase.PurchaseReplayTests.test_dashboard_accepts_confirmed_home_and_clear_shelf_before_navigation",
+        "tests.store.test_purchase.PurchaseReplayTests.test_dashboard_requires_shelf_content_below_an_active_store_header"
+      ]
+    },
+    "20261214-162422-790": {
+      "path": "tests/fixtures/store/global_cn/20261214-162422-790.png",
+      "sha256": "eb3d6580136267f9b78db2a5a8144cb5c30e7c373005b317e310f3df1558d41a",
+      "server": "global_cn",
+      "capture_type": "emulator_screenshot",
+      "scene": "chaos_ticket_route",
+      "source": "2026-12-14_16-24-22-790355.png",
+      "source_sha256": "0b64237cdb374bdbdf0653518464865077cc8e5bbb15a1b645eee94457d0bdac",
+      "privacy_redaction": [
+        [
+          300,
+          0,
+          1280,
+          72
+        ],
+        [
+          0,
+          667,
+          1280,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.store.test_purchase.PurchaseReplayTests.test_dashboard_after_store_timeout_cancels_only_the_visible_dialog",
+        "tests.store.test_purchase.PurchaseReplayTests.test_store_wrong_gift_and_zero_quantity_never_authorize_payment"
+      ]
+    },
+    "20261214-165403-170": {
+      "path": "tests/fixtures/store/cn/20261214-165403-170.png",
+      "sha256": "16e735a72e1f283f0fae4736f2732f9930cfe297a30e5e81ed62b2e1b98351dd",
+      "server": "cn",
+      "capture_type": "emulator_screenshot",
+      "scene": "moragora_timeout",
+      "source": "20261214_165403_170314_inheritance_morogora_timeout.png",
+      "source_sha256": "ab6c1959d9068b26bd9a024255c7de3b9a0ea638aadbb99d4a6a48593b0eaed3",
+      "privacy_redaction": [
+        [
+          300,
+          0,
+          1280,
+          72
+        ],
+        [
+          0,
+          667,
+          1280,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.store.test_purchase.PurchaseReplayTests.test_dashboard_after_store_timeout_cancels_only_the_visible_dialog",
+        "tests.store.test_purchase.PurchaseReplayTests.test_store_wrong_gift_and_zero_quantity_never_authorize_payment",
+        "tests.store.test_purchase.PurchaseReplayTests.test_dashboard_never_navigates_from_an_obscured_store_frame",
+        "tests.store.test_purchase.PurchaseReplayTests.test_dashboard_blocks_store_when_only_quantity_searches_are_hidden",
+        "tests.store.test_purchase.PurchaseReplayTests.test_dashboard_requires_shelf_content_below_an_active_store_header"
+      ]
+    },
+    "20261214-165427-976": {
+      "path": "tests/fixtures/store/cn/20261214-165427-976.png",
+      "sha256": "03410da9c1dfcf9644c9b23ec1cbd567bd38fdd3750ab6b703fc40dc9e0b0761",
+      "server": "cn",
+      "capture_type": "emulator_screenshot",
+      "scene": "moragora_route",
+      "source": "2026-12-14_16-54-27-976589.png",
+      "source_sha256": "6f3a1b088b55a6e5ba6c902e5f38d9452e3704de61b358b06dfa07b72943db9e",
+      "privacy_redaction": [
+        [
+          300,
+          0,
+          1280,
+          72
+        ],
+        [
+          0,
+          667,
+          1280,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.store.test_purchase.PurchaseReplayTests.test_dashboard_after_store_timeout_cancels_only_the_visible_dialog",
+        "tests.store.test_purchase.PurchaseReplayTests.test_store_wrong_gift_and_zero_quantity_never_authorize_payment"
+      ]
+    },
+    "20261214-165440-270": {
+      "path": "tests/fixtures/store/global_cn/20261214-165440-270.png",
+      "sha256": "6d088a4c83b986682136ef7e65c865987f6cad6effd5dfabdff1ee90dd1b13b6",
+      "server": "global_cn",
+      "capture_type": "emulator_screenshot",
+      "scene": "shelf_glare_no_dialog",
+      "source": "20261214_165440_270179_inheritance_greater_artifact_charm_not_found.png",
+      "source_sha256": "72d9597b19fb01f455d3c11b90c620f60139c291d63cd3f5c10e44e469e7a153",
+      "privacy_redaction": [
+        [
+          300,
+          0,
+          1280,
+          72
+        ],
+        [
+          0,
+          667,
+          1280,
+          720
+        ]
+      ],
+      "used_by": [
+        "tests.store.test_purchase.PurchaseReplayTests.test_dashboard_after_store_timeout_cancels_only_the_visible_dialog",
+        "tests.store.test_purchase.PurchaseReplayTests.test_dashboard_accepts_confirmed_home_and_clear_shelf_before_navigation",
+        "tests.store.test_purchase.PurchaseReplayTests.test_dashboard_requires_shelf_content_below_an_active_store_header",
+        "tests.store.test_purchase.PurchaseReplayTests.test_dashboard_mobility_only_shelf_requires_uncovered_item"
+      ]
+    }
+  }
+}

@@ -17,7 +17,11 @@ from module.exception import RequestHumanTakeover
 from tasks.automaton_tower.device_debug import DeviceDebug
 from tasks.automaton_tower.device_record import DeviceRecord
 from tasks.automaton_tower.device_selection import DeviceReader
-from tasks.automaton_tower.policy import DecisionUnavailable, parse_profile
+from tasks.automaton_tower.policy import (
+    DecisionUnavailable,
+    choose_device,
+    parse_profile,
+)
 from tests.automaton_tower.test_device_profiles import profile_text, workspace
 from tests.support.automaton_tower import (
     FLOOR,
@@ -57,6 +61,9 @@ class TowerDeviceRecognitionTests(unittest.TestCase):
             LEVEL_TWO: ("critical_chance", "back_critical_damage", "single_attack"),
             ELEMENTS: ("light_dark_critical", "earth_critical", "fire_critical"),
             CLASSES: ("thief_basic_repeat", "warrior_attack", "soul_weaver_action"),
+            "tower-global-floor-seventeen-20261211": (
+                "aether_hit_evasion", "light_dark_damage", "earth_damage",
+            ),
             THIEF_SELECTED: (
                 "thief_basic_repeat",
                 "warrior_attack",
@@ -88,6 +95,64 @@ class TowerDeviceRecognitionTests(unittest.TestCase):
                 ("效果命中强化装置", None, None),
             ),
         )
+
+    def test_resume_offers_match_level_and_team(self):
+        self.addCleanup(server.set_lang, "global_cn")
+        server.set_lang("cn")
+        cards = DeviceReader("cn").read(fixture_image(MANIFEST, "tower-cn-floor-11-20261212"))
+        self.assertEqual([c.device.id for c in cards], ["provoke", "single_attack_splash", "front_hit_counter_2"])
+        self.assertEqual((cards[2].level, cards[2].max_level), (2, 2))
+        profile = parse_profile(profile_text(
+            打法="反击续航", 名单外处理="按打法评分", 队伍={"英雄": [{"位置": "前排", "职业": "精灵师"}]},
+        ))
+        self.assertEqual(choose_device(profile, cards).candidate.slot, 2)
+
+        server.set_lang("global_cn")
+        cards = DeviceReader("cn").read(fixture_image(MANIFEST, "tower-global-floor-20-20261212"))
+        self.assertEqual([c.device.id for c in cards], ["barrier", "earth_damage", "warrior_first_attack_damage"])
+        for profession, expected in (("盗贼", 0), ("战士", 2)):
+            heroes = [
+                {"位置": pos, "职业": job, "属性": "光明"}
+                for pos, job in zip(("前排", "后排", "上方", "下方"), ("精灵师", "骑士", "盗贼", profession))
+            ]
+            profile = parse_profile(profile_text(打法="暴击爆发", 名单外处理="按打法评分", 队伍={"英雄": heroes}))
+            self.assertEqual(choose_device(profile, cards).candidate.slot, expected)
+
+    def test_cn_dimmed_two_line_name_reads_the_last_character(self):
+        server.set_lang("cn")
+        image = fixture_image(MANIFEST, "tower-cn-floor-two-selected-20261211")
+        cards = DeviceReader("cn").read(image)
+        self.assertEqual(
+            tuple(card.device.id for card in cards),
+            ("earth_stacking_critical", "fire_damage", "light_dark_stacking_critical"),
+        )
+        self.assertEqual(DeviceReader.selected_slot(image), 0)
+
+    def test_global_provoke_name_recovers_from_ocr_dropping_a_character(self):
+        image = fixture_image(MANIFEST, "tower-global-floor-six-20261211")
+        cards = DeviceReader("cn").read(image)
+        self.assertEqual(
+            tuple(card.device.id for card in cards),
+            ("front_hit_counter_1", "provoke", "first_turn_attack_critical_damage"),
+        )
+
+    def test_global_wrapped_names_keep_the_profession_prefix_first(self):
+        image = fixture_image(MANIFEST, "tower-global-floor-thirteen-20261211")
+        cards = DeviceReader("cn").read(image)
+        self.assertEqual(
+            tuple(card.device.id for card in cards),
+            ("mage_first_turn_extra", "warrior_attack", "mage_auto_burn"),
+        )
+
+    def test_global_ice_names_preserve_the_element(self):
+        for fixture, expected in (
+            ("tower-global-floor-seven-20261211", ("ice_penetration", "earth_stacking_critical", "earth_damage")),
+            ("tower-global-floor-twelve-20261211", ("fire_critical", "ice_stacking_critical", "earth_critical")),
+        ):
+            with self.subTest(fixture=fixture):
+                image = fixture_image(MANIFEST, fixture)
+                cards = DeviceReader("cn").read(image)
+                self.assertEqual(tuple(card.device.id for card in cards), expected)
 
     def test_selected_slot_is_unique_and_not_inferred_from_green_confirm(self):
         for name, slot in (
@@ -455,7 +520,7 @@ class TowerProfileUiTests(unittest.TestCase):
         content = profile_text(装置优先顺序=["暴击率强化装置"])
         first = store.import_profile(content)
         store.activate("offline", first)
-        values = {panel.SELECT: first}
+        values = {}
         with ExitStack() as stack:
             stack.enter_context(patch.object(panel, "ProfileStore", return_value=store))
             stack.enter_context(patch.object(panel, "pin", values))
@@ -487,6 +552,20 @@ class TowerProfileUiTests(unittest.TestCase):
                     "close_popup",
                 )
             }
+
+            def select(name, *, options, value, **kwargs):
+                values[name] = value
+                return Mock()
+
+            outputs["put_select"].side_effect = select
+
+            def click_action(name):
+                for call in reversed(outputs["put_buttons"].call_args_list):
+                    for button, handler in zip(call.args[0], call.kwargs["onclick"]):
+                        if isinstance(button, dict) and button["value"] == name:
+                            return handler()
+                self.fail(f"Missing profile action: {name}")
+
             stack.enter_context(
                 patch.object(
                     panel,
@@ -496,27 +575,40 @@ class TowerProfileUiTests(unittest.TestCase):
             )
             gui = SimpleNamespace(alas_name="offline")
             panel.render_profile_controls(gui)
-            callbacks = next(
-                call.kwargs["onclick"]
-                for call in outputs["put_buttons"].call_args_list
-                if any(isinstance(button, dict) and button["value"] == "activate" for button in call.args[0])
-            )
+            self.assertEqual(values[panel.SELECT], first)
             values[panel.SELECT] = panel.LEGACY
-            callbacks[0]()
+            click_action("activate")
             self.assertIsNone(store.active_id("offline"))
-            callbacks[1]()
-            second = store.active_id("offline")
-            self.assertNotEqual(first, second)
-            values[panel.SELECT] = second
-            callbacks[2]()
+            click_action("import")
+            second = values[panel.SELECT]
+            self.assertNotIn(second, {first, panel.LEGACY})
+            self.assertIsNone(store.active_id("offline"))
+            click_action("export")
             outputs["put_file"].assert_called_once_with(
                 "月塔装置方案.yaml", content.encode("utf-8"), label="下载方案"
             )
-            callbacks[3]()
+            click_action("activate")
+            self.assertEqual(store.active_id("offline"), second)
+            click_action("edit")
+            self.assertIn("保存副本", outputs["put_buttons"].call_args.args[0])
             save_copy = outputs["put_buttons"].call_args.kwargs["onclick"][0]
             values[panel.EDITOR] = profile_text(方案名="修改后的方案")
+            outputs["put_text"].reset_mock()
             save_copy()
+            third = values[panel.SELECT]
+            self.assertNotIn(third, {first, second, panel.LEGACY})
+            self.assertEqual(store.load(third).name, "修改后的方案")
+            self.assertEqual(store.active_id("offline"), second)
+            self.assertTrue(any(
+                "当前使用" in call.args[0] and second.split(":")[1][:6] in call.args[0]
+                for call in outputs["put_text"].call_args_list
+            ))
+            panel.render_profile_controls(gui)
+            self.assertEqual(values[panel.SELECT], second)
+            values[panel.SELECT] = third
+            click_action("activate")
             self.assertEqual(store.active("offline").name, "修改后的方案")
+            self.assertIsNone(store.active_id("another"))
             self.assertEqual(store.export(first).decode("utf-8"), content)
             self.assertEqual(len(list(store.user.glob("*.yaml"))), 3)
             all_buttons = {
@@ -528,13 +620,20 @@ class TowerProfileUiTests(unittest.TestCase):
             self.assertNotIn("保存行动力设置", all_buttons)
             watcher_calls = outputs["pin_on_change"].call_args_list
             watchers = {name: callback for (name, callback), _ in watcher_calls}
-            self.assertEqual(set(watchers), {panel.DEBUG, panel.REFILL})
+            self.assertEqual(set(watchers), {panel.DEBUG, panel.REFILL, panel.DIFFICULTY})
             outputs["put_input"].assert_not_called()
             for call in watcher_calls:
                 self.assertEqual(call.kwargs, {"clear": True, "serial_mode": True})
 
             active = store.active_id("offline")
             gui.alas_name = "another"
+            self.assertEqual(store.difficulty("offline"), "current")
+            watchers[panel.DIFFICULTY]("2")
+            watchers[panel.DIFFICULTY]("invalid")
+            self.assertEqual(store.difficulty("offline"), "2")
+            self.assertEqual(store.difficulty("another"), "current")
+            store.set_difficulty("another", "highest")
+            self.assertEqual(store.difficulty("another"), "highest")
             watchers[panel.DEBUG](["enabled"])
             self.assertTrue(store.debug_enabled("offline"))
             self.assertFalse(store.debug_enabled("another"))

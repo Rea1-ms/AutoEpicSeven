@@ -43,11 +43,11 @@ def check_running_directory():
     since Alas can't install in temp directories.
     """
     file = __file__.replace(r"\\", "/").replace("\\", "/")
-    # C:/Users/<user>/AppData/Local/Temp/360zip$temp/360$3/AzurLaneAutoScript
+    # .../Temp/360zip$temp/360$3/AzurLaneAutoScript
     if 'Temp/360zip' in file:
         logger.critical('请先解压Alas的压缩包，再安装Alas')
         exit(1)
-    # C:/Users/<user>/AppData/Local/Temp/Rar$EXa9248.23428/AzurLaneAutoScript
+    # .../Temp/Rar$EXa9248.23428/AzurLaneAutoScript
     if 'Temp/Rar' in file or 'Local/Temp' in file:
         logger.critical('Please unzip ALAS installer first')
         exit(1)

@@ -247,6 +247,28 @@ class EntryTests(unittest.TestCase):
         combat._prepare_background_repeat_check_context()
         combat.ui_get_current_page.assert_not_called()
 
+    def test_settlement_only_never_relaunches_a_missing_batch(self):
+        server.set_lang("global_cn")
+        combat = object.__new__(Combat)
+        combat.config = SimpleNamespace(
+            Emulator_PackageName="com.stove.epic7.google",
+            cross_get=lambda key, default=None: default,
+        )
+        combat.device = SimpleNamespace(image=object(), app_is_running=lambda: True)
+        combat._combat_runtime_active = lambda: False
+        combat._prepare_background_repeat_check_context = Mock()
+        self.assertFalse(combat.run(resume_only=True))
+        combat._prepare_background_repeat_check_context.assert_not_called()
+
+        combat._combat_runtime_active = lambda: True
+        combat._combat_runtime_session = lambda: {"active": True, "state": "result"}
+        combat._watch_repeat_combat = Mock(return_value="lost")
+        combat._combat_runtime_clear = Mock()
+        combat._dungeon_navigate = Mock(side_effect=AssertionError("Must not start a replacement batch"))
+        self.assertFalse(combat.run(resume_only=True))
+        combat._watch_repeat_combat.assert_called_once_with(skip_first_screenshot=True)
+        combat._combat_runtime_clear.assert_called_once_with()
+
     def test_task_keeps_open_running_detail_for_watcher(self):
         server.set_lang("global_cn")
         combat = object.__new__(Combat)

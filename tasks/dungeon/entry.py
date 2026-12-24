@@ -81,22 +81,29 @@ class CombatEntryMixin:
             duration=(0.2, 0.3),
         )
 
-    def _handle_dungeon_network_error(self, interval=1) -> bool:
-        if self.appear(NETWORK_ERROR_DISCONNECT, interval=interval):
-            logger.warning("Combat: network disconnected, retry")
-            self.device.click(TOUCH_TO_CLOSE)
-            return True
-
-        if self.appear(NETWORK_ERROR_ABNORMAL, interval=interval):
-            logger.warning("Combat: network abnormal, retry")
-            self.device.click(TOUCH_TO_CLOSE)
+    def handle_network_error(self, interval=1) -> bool:
+        # Dungeon retries can return to the same battle or settlement. Let the
+        # next frame identify the destination before discarding local progress.
+        for popup in (NETWORK_ERROR_DISCONNECT, NETWORK_ERROR_ABNORMAL):
+            if not self.appear(popup):
+                continue
+            # The popup can outlive a missed click. Its background is still
+            # blocked throughout the retry interval, including confirmed stages.
+            if not interval or self.interval_is_reached(popup, interval=interval):
+                logger.warning(f"Combat: {popup.name}, retry")
+                self.device.click(TOUCH_TO_CLOSE)
+                if interval:
+                    self.interval_reset(popup, interval=interval)
             return True
 
         return False
 
+    def _handle_dungeon_network_error(self, interval=1) -> bool:
+        # Story progression and repeat settlement deliberately avoid generic
+        # popup handling, but must still unwind if the retry led to login.
+        return self.handle_network_error(interval=interval) or self._handle_login_handoff()
+
     def _handle_dungeon_additional(self) -> bool:
-        if self._handle_dungeon_network_error(interval=1):
-            return True
         if self.ui_additional():
             return True
         if self.handle_popup_confirm(interval=1):

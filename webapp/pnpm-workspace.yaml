@@ -1,0 +1,5 @@
+useNodeVersion: 24.23.0
+sideEffectsCache: false
+onlyBuiltDependencies:
+  - electron
+  - esbuild

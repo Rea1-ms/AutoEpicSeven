@@ -29,11 +29,37 @@
 #pywebio-scope-log-bar {
     display: flex;
     flex-direction: column;
-    height: 11.5rem;
+    min-height: 11.5rem;
 }
 
 #pywebio-scope-dashboard {
     flex: 1;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    container-type: inline-size;
+}
+
+#pywebio-scope-dashboard > i {
+    display: none;
+}
+
+[id^="pywebio-scope-dashboard-row-"] {
+    width: auto;
+}
+
+#pywebio-scope-dashboard [id^="pywebio-scope-dashboard-value-"] {
+    height: auto;
+    flex-wrap: wrap;
+}
+
+[id^="pywebio-scope-dashboard-time-"] p {
+    overflow-wrap: anywhere;
+}
+
+@container (max-width: 35rem) {
+    .dashboard-icon {
+        margin-inline: 0 .25rem;
+    }
 }
 
 #pywebio-scope-log-bar,

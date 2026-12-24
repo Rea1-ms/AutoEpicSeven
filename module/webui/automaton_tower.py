@@ -21,7 +21,11 @@ from pywebio.session import run_js
 from module.webui.pin import put_checkbox, put_input, put_select
 from module.webui.utils import toast
 from tasks.automaton_tower.policy import MAX_PROFILE_BYTES, ProfileError
-from tasks.automaton_tower.profile_store import ProfileStore, StaminaSettings
+from tasks.automaton_tower.profile_store import (
+    DIFFICULTIES,
+    ProfileStore,
+    StaminaSettings,
+)
 
 SCOPE = "automaton-tower-settings"
 SELECT = "automaton_tower_profile_choice"
@@ -30,6 +34,7 @@ DEBUG = "automaton_tower_debug_capture"
 REFILL = "automaton_tower_stamina_refill"
 RESERVE = "automaton_tower_stamina_reserve"
 RESERVE_SCOPE = "automaton-tower-stamina-reserve"
+DIFFICULTY = "automaton_tower_difficulty"
 LEGACY = "legacy"
 
 
@@ -65,7 +70,7 @@ def _put_toggle(name, title, enabled, help_text):
            name=name, title=title)
 
 
-def render_profile_controls(gui):
+def render_profile_controls(gui, *, selected=None):
     store = ProfileStore()
     account = gui.alas_name
 
@@ -74,6 +79,8 @@ def render_profile_controls(gui):
 
     def selected_id():
         value = pin[SELECT]
+        if not value:
+            raise ProfileError("请先选择方案")
         return None if value == LEGACY else value
 
     def save_debug(value):
@@ -83,6 +90,14 @@ def render_profile_controls(gui):
             report_error(exc)
             return
         toast("调试设置已保存。", duration=1, color="success")
+
+    def save_difficulty(value):
+        try:
+            store.set_difficulty(account, value)
+        except (ProfileError, OSError) as exc:
+            report_error(exc)
+            return
+        toast("难度已保存。", duration=1, color="success")
 
     def save_stamina(**changes) -> StaminaSettings | None:
         try:
@@ -140,11 +155,10 @@ def render_profile_controls(gui):
             return
         try:
             profile_id = store.import_profile(upload["content"])
-            store.activate(account, profile_id)
         except (ProfileError, OSError) as exc:
             report_error(exc)
             return
-        render_profile_controls(gui)
+        render_profile_controls(gui, selected=profile_id)
 
     def export_file():
         try:
@@ -170,32 +184,51 @@ def render_profile_controls(gui):
         def save_copy():
             try:
                 profile_id = store.import_profile(pin[EDITOR])
-                store.activate(account, profile_id)
             except (ProfileError, OSError) as exc:
                 report_error(exc)
                 return
             close_popup()
-            render_profile_controls(gui)
+            render_profile_controls(gui, selected=profile_id)
 
         with popup("编辑后另存为新方案", size="large"):
             put_text("填写实际队伍和优先顺序；保存会新增副本，保留原方案。")
             put_textarea(EDITOR, value=content, rows=20)
-            put_buttons(["保存并使用", "取消"], onclick=[save_copy, close_popup])
+            put_buttons(["保存副本", "取消"], onclick=[save_copy, close_popup])
 
     with use_scope(SCOPE, clear=True):
+        difficulty = "current"
+        try:
+            difficulty = store.difficulty(account)
+        except (ProfileError, OSError) as exc:
+            put_warning(str(exc))
+        title = "新一期入场难度"
+        labels = ("沿用当前档", "最高已解锁档", *(f"第{stage}档" for stage in range(1, 6)))
+        _put_setting(
+            "select", DIFFICULTY, title,
+            put_select(
+                DIFFICULTY,
+                options=[{"label": label, "value": stage} for label, stage in zip(labels, DIFFICULTIES)],
+                value=difficulty, **{"aria-label": title},
+            ).style("--input--"),
+            "按账号保存，只在选择阶段页面切换难度。固定档未解锁时暂停。",
+        )
+        pin_on_change(DIFFICULTY, save_difficulty, clear=True, serial_mode=True)
+
         with use_scope("group_automaton_tower_profile"):
             put_text("装置方案")
             put_text("按账号保存，下次启动时使用，不改变游戏配队。")
             put_html('<hr class="hr-group">')
             profiles = store.list_profiles()
             active = None
+            active_read_error = False
             try:
                 active = store.active_id(account)
                 if active is not None:
                     store.load(active)
             except (ProfileError, OSError) as exc:
                 put_warning(str(exc))
-            options = [{"label": "原第一张策略", "value": LEGACY}]
+                active_read_error = True
+            labels = {LEGACY: "原第一张策略"}
             for profile in profiles:
                 label = ("内置示例：" if profile.builtin else "用户方案：") + profile.name
                 if profile.error:
@@ -203,15 +236,17 @@ def render_profile_controls(gui):
                     label = "格式错误：" + profile.name
                 if not profile.builtin:
                     label += " · " + profile.id.split(":", 1)[1][:6]
-                options.append({"label": label, "value": profile.id})
-            if active is not None and active not in {option["value"] for option in options}:
-                options.append({"label": "当前方案无法读取", "value": active})
+                labels[profile.id] = label
+            active_value = active or LEGACY
+            labels.setdefault(active_value, "当前方案无法读取")
+            current_label = "无法读取" if active_read_error else labels[active_value]
             _put_setting(
                 "select", SELECT, "选择方案",
                 put_select(
-                    SELECT, options=options, value=active or LEGACY, **{"aria-label": "选择方案"},
+                    SELECT, options=[{"label": label, "value": key} for key, label in labels.items()],
+                    value=selected if selected in labels else active_value, **{"aria-label": "选择方案"},
                 ).style("--input--"),
-                "选好后点「使用所选方案」；未启用时选第一张。",
+                f"当前使用：{current_label}。点击「使用所选方案」后，下次启动月塔时生效。",
             )
             put_buttons(
                 [
@@ -225,7 +260,7 @@ def render_profile_controls(gui):
 
         with use_scope("group_automaton_tower_stamina"):
             put_text("行动力设置")
-            put_text("仅支持国际服简中。按账号自动保存，下次启动生效。")
+            put_text("支持国服和国际服简中。按账号自动保存，下次启动生效。")
             put_html('<hr class="hr-group">')
             stamina = StaminaSettings()
             try:

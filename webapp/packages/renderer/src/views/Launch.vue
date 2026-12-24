@@ -31,7 +31,7 @@ import ProgressBar from '/@/components/ProgressBar.vue';
 import useIpcRenderer from '/@/hooks/useIpcRenderer';
 import router from '../router';
 import {LoadingOutlined} from '@ant-design/icons-vue';
-import {ALAS_LOG, INSTALLER_READY, WINDOW_READY} from '@common/constant/eventNames';
+import {ALAS_LOG, ALAS_READY, WINDOW_READY} from '@common/constant/eventNames';
 
 export default defineComponent({
   name: 'LaunchPage',
@@ -47,15 +47,15 @@ export default defineComponent({
     const scrollRef = ref<HTMLElement>();
 
     onMounted(() => {
-      ipcRendererSend(WINDOW_READY, true);
+      ipcRendererOn(ALAS_READY, () => router.replace('/Alas'));
 
       ipcRendererOn(ALAS_LOG, async (_, arg: string) => {
         logInfos.value.push(arg);
         await nextTick();
         scrollToBottom();
-        handelAlasInfo(arg);
         handleProgress(arg);
       });
+      ipcRendererSend(WINDOW_READY, true);
     });
 
     const scrollToBottom = () => {
@@ -63,19 +63,11 @@ export default defineComponent({
       scrollDiv?.scrollTo(0, scrollDiv?.scrollHeight);
     };
 
-    const handelAlasInfo = (logStr: string) => {
-      if (logStr?.includes('Application startup complete') || logStr?.includes('bind on address')) {
-        router.push('/alas')
-      }
-    };
-
     const handleProgress = (logStr: string) => {
       if (!logStr?.includes('Process')) return;
       const processInfo = logStr.match(/Process: \[\s(.+?)\s\]/g)?.pop();
       const processVal = processInfo?.match(/\d+/g)?.pop();
       processVal && (progress.value = Number(processVal));
-      if (progress.value !== 100) return;
-      ipcRendererSend(INSTALLER_READY, true);
     };
 
     return {

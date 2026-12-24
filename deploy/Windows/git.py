@@ -1,7 +1,9 @@
 import configparser
 import os
+import subprocess
+from pathlib import Path
 
-from deploy.Windows.config import DeployConfig
+from deploy.Windows.config import DeployConfig, ExecutionError
 from deploy.Windows.logger import Progress, logger
 from deploy.Windows.utils import cached_property
 from deploy.git_over_cdn.client import GitOverCdnClient
@@ -37,6 +39,25 @@ class GitOverCdnClientWindows(GitOverCdnClient):
 
 
 class GitManager(DeployConfig):
+    @property
+    def is_portable(self):
+        return (Path(self.root_filepath) / 'toolkit/portable.json').is_file()
+
+    def portable_update(self, check_only=False, manual=False, prepare=False, prepared=None):
+        from deploy.Windows.portable import PortableUpdate, RuntimeChanged
+
+        try:
+            package = PortableUpdate(self)
+            if check_only or prepare:
+                plan = package.prepare(manual=True)
+                return plan if prepare else bool(plan)
+            package.update(manual=manual, prepared=prepared)
+        except RuntimeChanged:
+            raise
+        except (OSError, ValueError, subprocess.SubprocessError, ExecutionError) as exc:
+            raise ExecutionError(f'Portable update failed: {exc}') from exc
+        return True
+
     @staticmethod
     def remove(file):
         try:
@@ -136,8 +157,9 @@ class GitManager(DeployConfig):
 
     @property
     def goc_client(self):
+        url = 'https://autoepicseven-base.oss-cn-hangzhou.aliyuncs.com/pack/Rea1ms_AutoEpicSeven_master'
         client = GitOverCdnClient(
-            url='https://autoepicseven-base.oss-cn-hangzhou.aliyuncs.com/pack/Rea1ms_AutoEpicSeven_master',
+            url=f'{url}/portable' if self.is_portable else url,
             folder=self.root_filepath,
             source='origin',
             branch='master',
@@ -148,6 +170,9 @@ class GitManager(DeployConfig):
 
     def git_install(self):
         logger.hr('Update Alas', 0)
+
+        if self.is_portable:
+            return self.portable_update()
 
         if not self.AutoUpdate:
             logger.info('AutoUpdate is disabled, skip')

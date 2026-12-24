@@ -1,6 +1,7 @@
 import re
 
-from module.base.button import ClickButton
+import numpy as np
+
 from module.base.timer import Timer
 from module.logger import logger
 from module.ocr.ocr import Ocr
@@ -45,11 +46,38 @@ from tasks.knights.world_boss_resources import (
 
 
 class OcrWeeklyContribution(Ocr):
-    def after_process(self, result):
-        result = super().after_process(result)
-        result = result.replace("，", ",").replace(" ", "")
-        result = result.replace("O", "0").replace("o", "0")
-        return result
+    def read_digits(self, image) -> str | None:
+        x1, y1, x2, y2 = self.button.area
+        if not isinstance(image, np.ndarray) or image.ndim != 3 or image.shape[2] != 3:
+            return None
+        if image.shape[0] < y2 or image.shape[1] < x2:
+            return None
+        field = image[y1:y2, x1:x2]
+        # The white number stays centred as its length changes. Reject clipped
+        # ends and gaps before recognition: even a half-erased leading digit
+        # can produce a high-confidence, syntactically valid smaller balance.
+        ink = field.min(axis=2) > 180
+        columns = np.flatnonzero(ink.any(axis=0))
+        if not columns.size:
+            return None
+        left, right = columns[0], columns[-1] + 1
+        rows = np.flatnonzero(ink.any(axis=1))
+        if (left == 0 or right == field.shape[1] or rows[0] == 0 or rows[-1] == field.shape[0] - 1
+                or abs(left + right - field.shape[1]) > 8 or rows.size < 20 or np.any(np.diff(columns) > 8)):
+            return None
+
+        # Keep one pixel of side padding even for a single zero. The usual
+        # Ocr.ocr_single_line wrapper discards the score needed here.
+        text, score = self.model.ocr_single_line(field[:, left - 1:right + 1])
+        logger.attr(self.name, f"area={self.button.area} raw={text!r} score={score}")
+        if not isinstance(text, str) or not text or score is None or not 0.8 <= score <= 1:
+            return None
+        # Check the whole span, never split or recover individual digits.
+        # At 1280x720 the observed advances are 16 px per digit and 8 per comma.
+        advance = 16 * len(text) - 8 * (text.count(",") + text.count("，"))
+        if not advance - 8 <= right - left <= advance + 3:
+            return None
+        return text
 
 
 class KnightsWorldBossMixin(WorldBossResourcesMixin):
@@ -450,39 +478,16 @@ class KnightsWorldBossMixin(WorldBossResourcesMixin):
         return True
 
     @staticmethod
-    def _extract_weekly_contribution_points(texts: list[str]) -> int | None:
-        comma_candidates: list[int] = []
-        plain_candidates: list[int] = []
-
-        for text in texts:
-            for matched in re.findall(r"\d{1,3}(?:,\d{3})+", text):
-                try:
-                    comma_candidates.append(int(matched.replace(",", "")))
-                except ValueError:
-                    continue
-
-            for matched in re.findall(r"\d+", text):
-                if len(matched) < 6:
-                    continue
-                try:
-                    plain_candidates.append(int(matched))
-                except ValueError:
-                    continue
-
-        if comma_candidates:
-            return max(comma_candidates)
-        if plain_candidates:
-            return max(plain_candidates)
-        return None
+    def _extract_weekly_contribution_points(text: str | None) -> int | None:
+        if not text or ("," in text and "，" in text):
+            return None
+        text = text.replace("，", ",")
+        if not re.fullmatch(r"[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+", text):
+            return None
+        return int(text.replace(",", ""))
 
     def _ocr_weekly_contribution_points(self, ocr: OcrWeeklyContribution) -> int | None:
-        results = ocr.detect_and_ocr(self.device.image)
-        points = self._extract_weekly_contribution_points([result.ocr_text for result in results])
-        if points is not None:
-            return points
-
-        results = ocr.detect_and_ocr(self.device.image, direct_ocr=True)
-        return self._extract_weekly_contribution_points([result.ocr_text for result in results])
+        return self._extract_weekly_contribution_points(ocr.read_digits(self.device.image))
 
     def _weekly_contribution_tier_state(self, received_button, locked_button) -> str:
         """
@@ -535,9 +540,8 @@ class KnightsWorldBossMixin(WorldBossResourcesMixin):
 
     def _claim_weekly_contribution_rewards(self, skip_first_screenshot=True) -> bool:
         logger.info("World boss: claim weekly contribution rewards")
-        ocr_button = ClickButton(OCR_WEEKLY_CONTRIBUTION.area, name="OCR_WEEKLY_CONTRIBUTION")
         ocr = OcrWeeklyContribution(
-            ocr_button,
+            OCR_WEEKLY_CONTRIBUTION,
             lang=self._get_world_boss_ocr_lang(),
             name="WeeklyContributionOCR",
         )

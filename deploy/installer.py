@@ -13,6 +13,14 @@ from deploy.Windows.pip import PipManager
 
 class Installer(GitManager, PipManager, AdbManager, AppManager, AlasManager):
     def install(self):
+        if self.is_portable:
+            try:
+                self.git_install()
+            except ExecutionError as exc:
+                logger.error(f'{exc}. Portable startup stopped.')
+                raise
+            return
+
         from deploy.Windows.atomic import atomic_failure_cleanup
         atomic_failure_cleanup('./config')
         try:

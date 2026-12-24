@@ -13,7 +13,7 @@ from unittest.mock import patch
 WORKTREE = Path(__file__).resolve().parents[2]
 PROJECT_ROOT = WORKTREE
 
-from tasks.activity.free_gacha_20 import FreeGacha20
+from tasks.activity.legacy.free_gacha_20_2026_08_27.free_gacha_20 import FreeGacha20
 
 
 class Config:
@@ -133,14 +133,14 @@ class NavigationTests(OfflineAssertions):
             def handle_network_error(self):
                 return False
 
-        def ocr_results(index):
+        def ocr_results(index, *, consecutive):
             frame = frames[index]
             text = frame.get("text", "INFINITY00")
             y = frame.get("y", 200)
             return [SimpleNamespace(ocr_text=text, box=(20, y, 140, y + 20), score=1)]
 
-        with patch("tasks.activity.navigation.Ocr") as ocr:
-            ocr.return_value.detect_and_ocr.side_effect = ocr_results
+        with patch("tasks.activity.navigation.ActivityListOcr") as ocr:
+            ocr.return_value.read.side_effect = ocr_results
             nav = Navigation()
             success = nav.select_activity("INFINITY", FREE_20_GACHA_SELECTED)
             self.assertEqual(ocr.call_args.kwargs["lang"], "cn")

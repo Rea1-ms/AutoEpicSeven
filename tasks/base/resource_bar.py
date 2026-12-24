@@ -1,6 +1,9 @@
 import re
 from dataclasses import dataclass
 
+import cv2
+import numpy as np
+
 from module.base.timer import Timer
 from module.base.utils import area_offset
 from module.logger import logger
@@ -254,6 +257,28 @@ class OcrResourceBar(OcrWhiteLetterOnComplexBackground):
         return bool(re.search(r"\d", text))
 
 
+def _home_flag_offset(image, similarity):
+    """Match the painted pixels, excluding the lobby background around the flag."""
+    asset = ARENA_FLAG_ICON.buttons[0]
+    template = asset.image
+    x1, y1, x2, y2 = OCR_RESOURCE_BAR.area
+    band = image[y1:y2, x1:x2]
+    # Bright red lobby art can dominate the empty corners of the shared
+    # arena template. Only compare its bright pixels, including the white
+    # plus. Use absolute colour error so a dimmed overlay cannot match by
+    # correlation alone. Keep the original bounds for the adjacent digits.
+    mask = (template.max(axis=2) > 70).astype(np.uint8)
+    errors = cv2.matchTemplate(band, template, cv2.TM_SQDIFF_NORMED, mask=mask)
+    # OpenCV divides by zero over entirely black (redacted) regions.
+    errors[~np.isfinite(errors)] = 1
+    error, _, (x, y), _ = cv2.minMaxLoc(errors)
+    score = 1 - error
+    logger.attr("MainFlagForeground", f"{score:.3f} at {x1 + x},{y1 + y}")
+    if score > max(0.90, similarity):
+        return x1 + x - asset.area[0], y1 + y - asset.area[1]
+    return None
+
+
 class ResourceBarMixin:
     RESOURCE_BAR_TIMEOUT_SECONDS = 2.5
     RESOURCE_BAR_TIMEOUT_COUNT = 8
@@ -292,6 +317,12 @@ class ResourceBarMixin:
                 icon_offsets[key] = offset
                 matched_icons.append(f"{key}={offset}")
             else:
+                if layout == RESOURCE_BAR_LAYOUT_MAIN and icon is ARENA_FLAG_ICON:
+                    offset = _home_flag_offset(self.device.image, similarity)
+                    if offset is not None:
+                        icon_offsets[key] = offset
+                        matched_icons.append(f"{key}={offset}")
+                        continue
                 matched_icons.append(f"{key}=miss")
 
         # Guard against a template binding to the wrong slot. Template matching
@@ -320,6 +351,7 @@ class ResourceBarMixin:
         specs: dict[str, ResourceBarSpec] | None = None,
         segment_left_paddings: dict[str, int] | None = None,
         segment_right_limits: dict[str, int] | None = None,
+        ocr_fields: set[str] | None = None,
     ) -> dict[str, ResourceBarValue] | None:
         parsed: dict[str, ResourceBarValue] = {}
         raw_texts: list[str] = []
@@ -328,6 +360,8 @@ class ResourceBarMixin:
         if specs is None:
             specs = RESOURCE_BAR_SPECS
         for key in layout:
+            if ocr_fields is not None and key not in ocr_fields:
+                continue
             area = get_resource_bar_segment_area(
                 layout,
                 key,
@@ -385,6 +419,7 @@ class ResourceBarMixin:
         icon_similarity: float = 0.85,
         segment_left_paddings: dict[str, int] | None = None,
         segment_right_limits: dict[str, int] | None = None,
+        ocr_fields: set[str] | None = None,
     ) -> ResourceBarInspectResult:
         """
         Inspect a single already-captured frame of the resource bar.
@@ -394,6 +429,7 @@ class ResourceBarMixin:
         splitting produced spatially plausible but numerically wrong readings
         that then poisoned stored dashboard values. Each returned field has
         its own verified anchors and parsed text; missing fields stay absent.
+        Restricting OCR fields keeps the full icon layout for segment boundaries.
         The production caller retries incomplete frames within its timeout.
 
         The legacy `parsed_by_candidates`, `parsed_by_candidate_split`, and
@@ -415,6 +451,7 @@ class ResourceBarMixin:
             specs=specs,
             segment_left_paddings=segment_left_paddings,
             segment_right_limits=segment_right_limits,
+            ocr_fields=ocr_fields,
         )
 
         final = parsed_by_icon
@@ -527,18 +564,23 @@ class ResourceBarMixin:
             in: main
             out: unchanged
         """
-        coordinator = ResourceCoordinator(self.config)
-        if not coordinator.pending:
+        pending = ResourceCoordinator(self.config).pending
+        if not pending:
             return True
         for _ in range(3):
+            logger.attr("MainRequestedResources", sorted(pending))
             self.device.screenshot()
             if not self.is_in_main(interval=0):
                 return False
             inspected = self.inspect_resource_bar_status(
                 layout=RESOURCE_BAR_LAYOUT_MAIN, layout_name="Main", log_result=True,
+                ocr_fields=pending,
             )
             if inspected.final is not None:
+                # Commit each valid partial frame immediately. A missing field
+                # can exhaust the retry budget while the others are already fresh.
                 self.write_resource_bar_status(inspected.final, source="Main")
-                if not ResourceCoordinator(self.config).pending:
+                pending = ResourceCoordinator(self.config).pending
+                if not pending:
                     return True
         return False

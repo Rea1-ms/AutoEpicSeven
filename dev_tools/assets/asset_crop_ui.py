@@ -27,16 +27,18 @@ class InteractiveCropper:
         self,
         image: np.ndarray | None = None,
         frame_getter: t.Callable[[], np.ndarray] | None = None,
-        on_capture: t.Callable[[np.ndarray], str] | None = None,
+        on_capture: t.Callable[[np.ndarray], str | None] | None = None,
         on_click: t.Callable[[int, int], None] | None = None,
         on_swipe: t.Callable[[tuple[int, int], tuple[int, int], float], None] | None = None,
         on_back: t.Callable[[], None] | None = None,
         display_scale: float = 1.0,
+        preview_filter: t.Callable | None = None,
     ):
         if image is None and frame_getter is None:
             raise ValueError("image or frame_getter is required")
 
         self.frame_getter = frame_getter
+        self.preview_filter = preview_filter
         self.frame = image.copy() if image is not None else None
         self.frozen = frame_getter is None
         self.boxes: list[Box] = []
@@ -141,7 +143,7 @@ class InteractiveCropper:
             # Save the displayed source frame, never the zoomed canvas or its
             # toolbar/selection overlays. Freezing must preserve this exact frame.
             path = self.on_capture(self.frame.copy())
-            self.status = f"已保存：{Path(path).name}"
+            self.status = f"已保存：{Path(path).name}" if path else "无法确认画面，未保存"
         elif action == "freeze" and self.frame_getter is not None:
             if self.boxes:
                 self.status = "请先撤销选区，再继续实时预览"
@@ -267,7 +269,17 @@ class InteractiveCropper:
         if self.frame is None:
             return canvas
 
-        frame_bgr = cv2.cvtColor(self.frame, cv2.COLOR_RGB2BGR)
+        visible = self.frame
+        warning = ""
+        if self.preview_filter is not None:
+            from module.handler.sensitive_info import Withheld
+
+            try:
+                visible = self.preview_filter(self.frame).image
+            except Withheld:
+                visible = np.full((720, 1280, 3), 38, dtype=np.uint8)
+                warning = "无法确认画面，已暂停显示和保存"
+        frame_bgr = cv2.cvtColor(visible, cv2.COLOR_RGB2BGR)
         scaled = cv2.resize(
             frame_bgr,
             dsize=None,
@@ -325,7 +337,7 @@ class InteractiveCropper:
         mode = "已冻结：左键拖动框选" if self.frozen else "实时：左键点击 / 拖动操控"
         help_text = f"{mode} | 滚轮缩放 / 右键平移 | Z 撤销 / C 颜色"
         draw.text((round(12 * self._display_scale), round(54 * self._display_scale)),
-                  self.status or help_text, font=self._font, fill=(212, 220, 231))
+                  warning or self.status or help_text, font=self._font, fill=(212, 220, 231))
         canvas[canvas_height:] = np.asarray(toolbar)[:, :, ::-1]
         return canvas
 

@@ -2,8 +2,15 @@ import os
 import re
 import time
 from datetime import datetime
+from io import BytesIO
+
+import cv2
+import numpy as np
+from PIL import Image
 
 from module.logger.logger import logger
+
+_ERROR_ROOT = './log/error'
 
 
 def save_error_log(config, device):
@@ -16,21 +23,35 @@ def save_error_log(config, device):
         device: Device object
     """
     from module.base.utils import save_image
-    from module.handler.sensitive_info import (handle_sensitive_image, handle_sensitive_logs)
+    from module.handler.sensitive_info import (
+        handle_sensitive_image,
+        handle_sensitive_logs,
+    )
     if config.Error_SaveError:
-        folder = f'./log/error/{int(time.time() * 1000)}'
+        folder = f'{_ERROR_ROOT}/{int(time.time() * 1000)}'
         logger.warning(f'Saving error: {folder}')
-        os.makedirs(folder, exist_ok=True)
-        for data in device.screenshot_deque:
-            image_time = datetime.strftime(data['time'], '%Y-%m-%d_%H-%M-%S-%f')
-            image = handle_sensitive_image(data['image'])
-            save_image(image, f'{folder}/{image_time}.png')
-        if device.screenshot_tracking:
-            os.makedirs(f'{folder}/tracking', exist_ok=True)
-        for data in device.screenshot_tracking:
-            image_time = datetime.strftime(data['time'], '%Y-%m-%d_%H-%M-%S-%f')
-            with open(f'{folder}/tracking/{image_time}.png', 'wb') as f:
-                f.write(data['image'].getvalue())
+        withheld = 0
+        for target, frames in ((folder, device.screenshot_deque), (f'{folder}/tracking', device.screenshot_tracking)):
+            if target == folder or frames:
+                os.makedirs(target, exist_ok=True)
+            for data in frames:
+                # A single corrupt tracking PNG, failed detector or write must
+                # not discard the rest of either queue or the text diagnostic.
+                try:
+                    image = data['image']
+                    if isinstance(image, BytesIO):
+                        with Image.open(BytesIO(image.getvalue())) as tracked:
+                            image = np.asarray(tracked)
+                    safe = handle_sensitive_image(image)
+                    if safe is None:
+                        withheld += 1
+                        continue
+                    image_time = datetime.strftime(data['time'], '%Y-%m-%d_%H-%M-%S-%f')
+                    save_image(safe, f'{target}/{image_time}.png')
+                except (cv2.error, OSError, RuntimeError, ValueError) as exc:
+                    logger.warning(f'Skipping error screenshot: {type(exc).__name__}')
+        if withheld:
+            logger.warning(f'Withheld {withheld} unrecognized error screenshots')
         with open(logger.log_file, 'r', encoding='utf-8') as f:
             lines = f.readlines()
             start = 0

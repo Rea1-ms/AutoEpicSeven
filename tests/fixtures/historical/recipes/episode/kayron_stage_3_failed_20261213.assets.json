@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "source": "../../global_cn/story_push/kayron_stage_3_failed_01.png",
+  "suite": "episode_20261213",
+  "case": "kayron_stage_3_failed_01",
+  "items": [
+    {
+      "name": "COMBAT_RESULT_FAILED",
+      "kind": "base",
+      "frame": 2,
+      "namespace": "share",
+      "module": "dungeon/state",
+      "box": [
+        513,
+        278,
+        772,
+        314
+      ]
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 from module.base.button import Button, ButtonWrapper
 
 # This file was auto-generated, do not modify it manually. To generate:
-# ``` python -m dev_tools.button_extract ```
+# ``` python -m dev_tools.assets.button_extract ```
 
 CLIENT_DOWNLOADING = ButtonWrapper(
     name='CLIENT_DOWNLOADING',
@@ -39,28 +39,70 @@ CLIENT_UPDATE_CONFIRM = ButtonWrapper(
     global_cn=None,
     global_en=None,
 )
+GOOGLE_PLAY_PASS_DISMISS = ButtonWrapper(
+    name='GOOGLE_PLAY_PASS_DISMISS',
+    cn=None,
+    global_cn=Button(
+        file='./assets/global_cn/login/update/GOOGLE_PLAY_PASS_DISMISS.png',
+        area=(488, 432, 578, 456),
+        search=(468, 412, 598, 476),
+        color=(49, 55, 66),
+        button=(488, 432, 578, 456),
+    ),
+    global_en=None,
+)
+GOOGLE_PLAY_PASS_PROMPT = ButtonWrapper(
+    name='GOOGLE_PLAY_PASS_PROMPT',
+    cn=None,
+    global_cn=Button(
+        file='./assets/global_cn/login/update/GOOGLE_PLAY_PASS_PROMPT.png',
+        area=(352, 226, 930, 263),
+        search=(332, 206, 950, 283),
+        color=(63, 63, 64),
+        button=(352, 226, 930, 263),
+    ),
+    global_en=None,
+)
 GOOGLE_PLAY_PLAY = ButtonWrapper(
     name='GOOGLE_PLAY_PLAY',
     cn=None,
-    global_cn=Button(
-        file='./assets/global_cn/login/update/GOOGLE_PLAY_PLAY.png',
-        area=(154, 456, 195, 478),
-        search=(134, 436, 215, 498),
-        color=(127, 160, 214),
-        button=(154, 456, 195, 478),
-    ),
+    global_cn=[
+        Button(
+            file='./assets/global_cn/login/update/GOOGLE_PLAY_PLAY.png',
+            area=(154, 456, 195, 478),
+            search=(134, 436, 215, 498),
+            color=(127, 160, 214),
+            button=(154, 456, 195, 478),
+        ),
+        Button(
+            file='./assets/global_cn/login/update/GOOGLE_PLAY_PLAY.2.png',
+            area=(823, 415, 875, 443),
+            search=(803, 395, 895, 463),
+            color=(142, 175, 228),
+            button=(823, 415, 875, 443),
+        ),
+    ],
     global_en=None,
 )
 GOOGLE_PLAY_UPDATE = ButtonWrapper(
     name='GOOGLE_PLAY_UPDATE',
     cn=None,
-    global_cn=Button(
-        file='./assets/global_cn/login/update/GOOGLE_PLAY_UPDATE.png',
-        area=(138, 456, 209, 478),
-        search=(118, 436, 229, 498),
-        color=(127, 160, 215),
-        button=(138, 456, 209, 478),
-    ),
+    global_cn=[
+        Button(
+            file='./assets/global_cn/login/update/GOOGLE_PLAY_UPDATE.png',
+            area=(138, 456, 209, 478),
+            search=(118, 436, 229, 498),
+            color=(127, 160, 215),
+            button=(138, 456, 209, 478),
+        ),
+        Button(
+            file='./assets/global_cn/login/update/GOOGLE_PLAY_UPDATE.2.png',
+            area=(808, 416, 890, 443),
+            search=(788, 396, 910, 463),
+            color=(139, 172, 225),
+            button=(808, 416, 890, 443),
+        ),
+    ],
     global_en=None,
 )
 PACKAGE_INSTALL_COMPLETE = ButtonWrapper(
@@ -114,12 +156,21 @@ PATCH_DOWNLOADING = ButtonWrapper(
         color=(185, 151, 151),
         button=(543, 607, 739, 628),
     ),
-    global_cn=Button(
-        file='./assets/global_cn/login/update/PATCH_DOWNLOADING.png',
-        area=(586, 607, 697, 627),
-        search=(566, 587, 717, 647),
-        color=(180, 164, 163),
-        button=(586, 607, 697, 627),
-    ),
+    global_cn=[
+        Button(
+            file='./assets/global_cn/login/update/PATCH_DOWNLOADING.png',
+            area=(586, 607, 697, 627),
+            search=(566, 587, 717, 647),
+            color=(180, 164, 163),
+            button=(586, 607, 697, 627),
+        ),
+        Button(
+            file='./assets/global_cn/login/update/PATCH_DOWNLOADING.2.png',
+            area=(583, 605, 698, 627),
+            search=(563, 585, 718, 647),
+            color=(92, 96, 98),
+            button=(583, 605, 698, 627),
+        ),
+    ],
     global_en=None,
 )

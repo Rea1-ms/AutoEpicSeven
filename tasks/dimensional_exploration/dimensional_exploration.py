@@ -1,5 +1,17 @@
 """Farm complete dimensional explorations, using one screenshot-driven loop."""
 
+if __name__ == "__main__":
+    if not __package__:
+        import sys
+        from pathlib import Path as _Path
+
+        sys.path[0] = str(_Path(__file__).resolve().parents[2])
+    from dev_tools.testing.task_debug import run_step
+
+    run_step("tasks.dimensional_exploration.dimensional_exploration", "DimensionalExploration",
+             "在国际服简中次元探查画面读取当前探索状态，不点击或开新局。")
+    raise SystemExit(0)
+
 from pathlib import Path
 from dataclasses import replace
 
@@ -7,6 +19,7 @@ from module.base.button import ClickButton
 from module.base.timer import Timer
 import module.config.server as server
 from module.exception import RequestHumanTakeover
+from module.execution_progress import report_task_progress
 from module.logger import logger
 from tasks.base.ui import UI
 from tasks.base.assets.assets_base_popup import NETWORK_ERROR_ABNORMAL, TOUCH_TO_CLOSE
@@ -144,6 +157,7 @@ class DimensionalExploration(StartingStrategyMixin, RestMixin, EventHealthMixin,
             "settlement_seen": self.progress.settlement_seen, "finished": finished,
             "starlight_total": self.progress.starlight_total, "last_starlight": self.progress.last_starlight,
         }
+        report_task_progress('DimensionalExploration', runs=(self.progress.completed, self.target))
 
     def run(self):
         """Run a manual batch and finish after the last settlement.
@@ -154,7 +168,7 @@ class DimensionalExploration(StartingStrategyMixin, RestMixin, EventHealthMixin,
         """
         if not server.is_oversea_server(self.config.Emulator_PackageName) or server.lang != "global_cn":
             logger.info("Dimensional exploration currently supports the global Chinese client only.")
-            return
+            return False
         self.validate_upgrade_priority()
         self.target = int(self.config.DimensionalExploration_RunCount)
         if not 1 <= self.target <= 999:
@@ -193,6 +207,7 @@ class DimensionalExploration(StartingStrategyMixin, RestMixin, EventHealthMixin,
         self.ui_goto_main()
         self.save_progress(finished=True)
         logger.info(f"Exploration batch complete: {self.progress.completed}/{self.target} runs, total starlight {self.progress.starlight_total}.")
+        return True
 
     def explore(self, skip_first_screenshot=True):
         """Keep subpages in this loop so every action is confirmed by a new frame.
@@ -714,3 +729,13 @@ class DimensionalExploration(StartingStrategyMixin, RestMixin, EventHealthMixin,
             logger.info(f"Exploration settlement: starlight +{starlight}, batch total {self.progress.starlight_total}, "
                         f"completed {self.progress.completed}/{self.target} runs.")
         return self.click_action(SETTLEMENT_CLOSE)
+
+
+def debug_step(config, device):
+    if not server.is_oversea_server(config.Emulator_PackageName) or server.lang != "global_cn":
+        raise SystemExit("次元探查仅支持国际服简中")
+    task = DimensionalExploration(config, device=device)
+    state = task.resolve_state(ExplorationVision(device.image, hero_name_ocr=task._hero_name_ocr))
+    if state == "unknown":
+        raise SystemExit("未识别到次元探查画面")
+    print("探索状态", state)

@@ -16,7 +16,8 @@
         "tests.equipment_reroll.test_recognition.RecognitionTests.test_gold_filter_respects_phase_order_and_complete_replacement_reading",
         "tests.equipment_reroll.test_recognition.RecognitionTests.test_gold_markers_match_all_real_comparison_rows",
         "tests.equipment_reroll.test_recognition.RecognitionTests.test_speed_source_template_matches_real_names_and_rejects_other_labels",
-        "tests.equipment_reroll.test_recognition.RecognitionTests.test_price_templates_match_real_prices_and_reject_delayed_or_unknown_prices"
+        "tests.equipment_reroll.test_recognition.RecognitionTests.test_price_templates_match_real_prices_and_reject_delayed_or_unknown_prices",
+        "tests.equipment_reroll.test_replay.ReplayTests.test_restart_recognizes_only_confirmed_tool_speed_lock_on_same_craft"
       ]
     },
     {
@@ -61,7 +62,8 @@
         "tests.equipment_reroll.test_recognition.RecognitionTests.test_manifest_covers_the_selected_samples",
         "tests.equipment_reroll.test_recognition.RecognitionTests.test_gold_filter_respects_phase_order_and_complete_replacement_reading",
         "tests.equipment_reroll.test_recognition.RecognitionTests.test_gold_markers_match_all_real_comparison_rows",
-        "tests.equipment_reroll.test_recognition.RecognitionTests.test_price_templates_match_real_prices_and_reject_delayed_or_unknown_prices"
+        "tests.equipment_reroll.test_recognition.RecognitionTests.test_price_templates_match_real_prices_and_reject_delayed_or_unknown_prices",
+        "tests.equipment_reroll.test_replay.ReplayTests.test_restart_recognizes_only_confirmed_tool_speed_lock_on_same_craft"
       ]
     },
     {
@@ -122,7 +124,8 @@
         "tests.equipment_reroll.test_recognition.RecognitionTests.test_manifest_covers_the_selected_samples",
         "tests.equipment_reroll.test_recognition.RecognitionTests.test_screenshot_replacement_flow_confirms_applied_stats",
         "tests.equipment_reroll.test_recognition.RecognitionTests.test_dialog_does_not_reread_fixed_main",
-        "tests.equipment_reroll.test_recognition.RecognitionTests.test_verified_name_templates_recognize_full_labels_across_real_rows"
+        "tests.equipment_reroll.test_recognition.RecognitionTests.test_verified_name_templates_recognize_full_labels_across_real_rows",
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_known_diagnostics_preserve_public_pixels"
       ]
     },
     {
@@ -196,6 +199,7 @@
       "scene": "critical_damage",
       "used_by": [
         "tests.equipment_reroll.test_recognition.RecognitionTests.test_critical_damage_screenshot_reads_full_result_and_priority",
+        "tests.core.test_rapidocr.RapidOcrTests.test_same_weights_and_recovery",
         "tests.equipment_reroll.test_recognition.RecognitionTests.test_manifest_covers_the_selected_samples",
         "tests.equipment_reroll.test_recognition.RecognitionTests.test_gold_markers_match_all_real_comparison_rows",
         "tests.equipment_reroll.test_recognition.RecognitionTests.test_no_gold_skips_candidate_ocr_and_keeps_budget_confirmation",
@@ -205,7 +209,8 @@
         "tests.equipment_reroll.test_recognition.RecognitionTests.test_critical_damage_source_template_avoids_ocr_and_rejects_other_labels",
         "tests.equipment_reroll.test_recognition.RecognitionTests.test_estimated_balances_audit_every_ten_refreshes_and_at_exit",
         "tests.equipment_reroll.test_recognition.RecognitionTests.test_balance_audit_mismatch_stops_before_another_paid_action",
-        "tests.equipment_reroll.test_infrastructure.InfrastructureTests.test_valid_speed_five_startup_runs_real_no_gold_frames_to_budget_stop"
+        "tests.equipment_reroll.test_infrastructure.InfrastructureTests.test_valid_speed_five_startup_runs_real_no_gold_frames_to_budget_stop",
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_known_diagnostics_preserve_public_pixels"
       ]
     },
     {

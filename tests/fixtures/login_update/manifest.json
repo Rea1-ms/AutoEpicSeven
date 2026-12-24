@@ -1,6 +1,21 @@
 {
   "version": 1,
   "fixtures": {
+    "login-disconnect-tower-20261212": {
+      "path": "tests/fixtures/login_update/global_cn/login-disconnect-tower-20261212.png",
+      "sha256": "e4e4ac729906241f6deab5bca2641e6c97e729fe9d8725165bd2e494f275bfc2",
+      "server": "global_cn",
+      "capture_type": "device_screenshot",
+      "scene": "disconnect_retry_over_black_screen",
+      "source": "2026-12-12 国际服月塔断线后重登实机截图",
+      "source_sha256": "e4e4ac729906241f6deab5bca2641e6c97e729fe9d8725165bd2e494f275bfc2",
+      "privacy_redaction": [],
+      "used_by": [
+        "tests.core.test_login_update.LoginStartFlowTests.test_recovery_disconnect_owns_close_and_restarts_stalled_client",
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_known_diagnostics_preserve_public_pixels",
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_error_queues_and_exports_use_the_same_copy"
+      ]
+    },
     "20261029-194637-390": {
       "path": "tests/fixtures/login_update/global_cn/MuMu-20261029-194637-390.png",
       "sha256": "fa461d2649681d6f055047636add8f5d02e3f2e138610aa82c1079ef7d629e4a",
@@ -198,7 +213,8 @@
         "tests.core.test_login_update.UpdateCaptureTests.test_google_play_buttons_have_positive_and_negative_captures",
         "tests.core.test_login_update.UpdateCaptureTests.test_patch_checking_and_downloading_are_read_only_distinct_states",
         "tests.core.test_login_update.UpdateReplayTests.test_public_handler_leaves_cn_and_non_update_screens_untouched",
-        "tests.core.test_login_update.LoginStartTests.test_update_and_store_captures_are_not_ready_to_enter"
+        "tests.core.test_login_update.LoginStartTests.test_update_and_store_captures_are_not_ready_to_enter",
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_login_before_and_after_account_appears"
       ],
       "source": "user-provided MuMu-20261029-194709-969.png",
       "privacy_redaction": [
@@ -272,7 +288,8 @@
         "tests.core.test_login_update.UpdateCaptureTests.test_google_play_buttons_have_positive_and_negative_captures",
         "tests.core.test_login_update.UpdateCaptureTests.test_patch_checking_and_downloading_are_read_only_distinct_states",
         "tests.core.test_login_update.LoginUpdateFlowTests.test_long_patch_scan_and_download_wait_then_enter_main",
-        "tests.core.test_login_update.LoginStartTests.test_update_and_store_captures_are_not_ready_to_enter"
+        "tests.core.test_login_update.LoginStartTests.test_update_and_store_captures_are_not_ready_to_enter",
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_login_before_and_after_account_appears"
       ],
       "source": "user-provided MuMu-20261029-194905-434.png",
       "privacy_redaction": [
@@ -491,7 +508,8 @@
       "used_by": [
         "tests.core.test_login_update.CnUpdateTests.test_patch_confirm_and_progress_match_only_their_own_captures",
         "tests.core.test_login_update.CnUpdateTests.test_client_states_match_only_their_own_captures",
-        "tests.core.test_login_update.CnUpdateTests.test_public_handler_leaves_patch_and_health_notice_untouched"
+        "tests.core.test_login_update.CnUpdateTests.test_public_handler_leaves_patch_and_health_notice_untouched",
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_login_before_and_after_account_appears"
       ],
       "source": "user-provided MuMu-20261029-221833-219.png",
       "source_sha256": "ee25d782f131be5abe5417f7af5dabd0bcef7a98945af32bd6a77479f97d005f",
@@ -564,7 +582,8 @@
         "tests.core.test_login_update.CnUpdateTests.test_long_patch_scan_and_download_continue_without_restart",
         "tests.core.test_login_update.CnUpdateTests.test_popup_handoff_accepts_new_cn_patch_and_client_states",
         "tests.core.test_login_update.CnUpdateTests.test_client_states_match_only_their_own_captures",
-        "tests.core.test_login_update.CnUpdateTests.test_public_handler_leaves_patch_and_health_notice_untouched"
+        "tests.core.test_login_update.CnUpdateTests.test_public_handler_leaves_patch_and_health_notice_untouched",
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_login_before_and_after_account_appears"
       ],
       "source": "user-provided MuMu-20261029-222013-948.png",
       "source_sha256": "531d51cb0980b4f93e156c759161f4d1d50c3b06e8fef6e578f46d11294915fa",
@@ -601,6 +620,20 @@
         ]
       ]
     },
+    "login-network-error-10001-20261129": {
+      "path": "tests/fixtures/login_update/global_cn/login-network-error-10001-20261129.png",
+      "sha256": "e5d4898b514b134c82bca4597af3d436efd7e6695aa78bc22d88301d73fec24e",
+      "server": "global_cn",
+      "scene": "login_native_network_error_10001",
+      "capture_type": "emulator_screenshot",
+      "used_by": [
+        "tests.core.test_login_update.LoginStartFlowTests.test_native_network_error_10001_restarts_then_enters",
+        "tests.core.test_login_update.LoginStartFlowTests.test_native_network_error_10001_repeats_raise_after_one_restart",
+        "tests.core.test_login_update.LoginStartFlowTests.test_native_network_error_10001_requires_code_and_confirm"
+      ],
+      "source": "user-provided Scrcpy-20261129-232525-390.png recovered from the chat attachment preview",
+      "source_sha256": "240f2894d1c23bd9fa2f9b4729c3cfb7fac5385cbb2a5daa1f8bc9588b24831a"
+    },
     "login-start-default-20261105": {
       "path": "tests/fixtures/login_update/global_cn/login-start-default-20261105.png",
       "sha256": "309a8aa837bed93f4f4105918183f6ded8c014a5b843e1b190538773fac3a669",
@@ -608,6 +641,9 @@
       "scene": "login_start_default_world_tree",
       "capture_type": "emulator_screenshot",
       "used_by": [
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_relogin_reopens_tower_and_resolves_pending_reward_before_battle",
+        "tests.automaton_tower.test_stamina.TowerStaminaTests.test_disconnect_after_leaf_request_logs_in_without_reentering_tower",
+        "tests.automaton_tower.test_automaton_tower.AutomatonTowerCaptureTests.test_tower_waits_interrupt_immediately_on_title",
         "tests.core.test_login_update.LoginStartTests.test_both_backgrounds_are_ready_without_clicking",
         "tests.core.test_login_update.LoginStartTests.test_hidden_and_dimmed_text_does_not_fall_back_to_transparent_icon",
         "tests.core.test_login_update.LoginStartTests.test_full_start_phrase_and_normalized_model_language_are_required",
@@ -624,9 +660,12 @@
         "tests.core.test_login_update.LoginStartFlowTests.test_announcement_flow_waits_through_close_cooldown_before_title",
         "tests.core.test_login_update.LoginStartFlowTests.test_logged_out_stops_without_clicking_readable_start_text",
         "tests.core.test_login_update.LoginStartFlowTests.test_second_login_error_stops_after_one_restart",
+        "tests.core.test_login_update.LoginStartFlowTests.test_native_network_error_10001_restarts_then_enters",
+        "tests.core.test_login_update.LoginStartFlowTests.test_native_network_error_10001_repeats_raise_after_one_restart",
         "tests.core.test_login_update.LoginUpdateFlowTests.test_long_patch_scan_and_download_wait_then_enter_main",
         "tests.core.test_login_update.LoginStartTests.test_recovery_checks_first_title_frame_after_unrelated_screen",
-        "tests.core.test_login_update.LoginStartTests.test_start_glyph_filter_ignores_background_and_keeps_phrase_validation"
+        "tests.core.test_login_update.LoginStartTests.test_start_glyph_filter_ignores_background_and_keeps_phrase_validation",
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_login_before_and_after_account_appears"
       ],
       "source": "user-provided shot-e7.png; supplied 2026-11-05; capture time unknown",
       "source_sha256": "38c70314aa057cc975db74b94472ee2f97401a7f607997916049dc798aec2356",
@@ -653,7 +692,9 @@
         "tests.core.test_login_update.LoginStartFlowTests.test_missed_start_click_retries_safely_then_waits_for_confirmed_main",
         "tests.core.test_login_update.LoginStartFlowTests.test_absent_text_waits_and_first_ready_frame_enters_immediately",
         "tests.core.test_login_update.LoginStartTests.test_recovery_checks_first_title_frame_after_unrelated_screen",
-        "tests.core.test_login_update.LoginStartTests.test_start_glyph_filter_ignores_background_and_keeps_phrase_validation"
+        "tests.core.test_login_update.LoginStartTests.test_start_glyph_filter_ignores_background_and_keeps_phrase_validation",
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_login_before_and_after_account_appears",
+        "tests.captured.test_asset_crop.CapturePrivacyTest.test_login_quick_retry_after_encode_interrupt"
       ],
       "source": "user-provided shot-e7-launch-ano.png; supplied 2026-11-05; capture time unknown",
       "source_sha256": "69e2e0ef54d8317b8a11f5cde21d6b7635bdc3305f7ed0b15f39527448ba3aaf",
@@ -662,6 +703,199 @@
           0,
           680,
           220,
+          720
+        ]
+      ]
+    },
+    "20261207-131737-571": {
+      "path": "tests/fixtures/login_update/cn/MuMu-20261207-131737-571.png",
+      "sha256": "77a35599b820dd2ac3a73153f4638774f1d80ce995e84338944fecc93d637763",
+      "server": "cn",
+      "scene": "statue_gaze_button",
+      "capture_type": "emulator_screenshot",
+      "used_by": [
+        "tests.core.test_login_update.UpdateReplayTests.test_cn_statue_ad_clicks_only_visible_button"
+      ],
+      "source": "user-provided MuMu-20261207-131737-571.png",
+      "privacy_redaction": []
+    },
+    "20261207-131744-875": {
+      "path": "tests/fixtures/login_update/cn/MuMu-20261207-131744-875.png",
+      "sha256": "dd41a958d28cd3c542dc38a38684468406192905ff0f1c0e3f9140e8d45c4487",
+      "server": "cn",
+      "scene": "statue_countdown_animation",
+      "capture_type": "emulator_screenshot",
+      "used_by": [
+        "tests.core.test_login_update.UpdateReplayTests.test_cn_statue_ad_clicks_only_visible_button"
+      ],
+      "source": "user-provided MuMu-20261207-131744-875.png",
+      "privacy_redaction": []
+    },
+    "20261208-213756-336": {
+      "path": "tests/fixtures/login_update/cn/MuMu-20261208-213756-336.png",
+      "sha256": "80bd2ca751ca2f04b049c489090dafeca11eb3ce6cfedc1dcdeb1678cefe7ec3",
+      "server": "cn",
+      "scene": "statue_cracks_button",
+      "capture_type": "emulator_screenshot",
+      "used_by": [
+        "tests.core.test_login_update.UpdateReplayTests.test_cn_statue_ad_clicks_only_visible_button"
+      ],
+      "source": "user-provided MuMu-20261208-213756-336.png",
+      "privacy_redaction": []
+    },
+    "game-client-update-notice-20261210": {
+      "path": "tests/fixtures/login_update/global_cn/game-client-update-notice-20261210.png",
+      "sha256": "8875800c61c982f971254ec1c51162c98e4f100fa2221a33f899e21aa6d3cbb9",
+      "server": "global_cn",
+      "scene": "version_upgrade_notice",
+      "capture_type": "emulator_screenshot",
+      "used_by": [
+        "tests.core.test_login_update.UpdateReplayTests.test_new_store_sheet_dismisses_offer_and_waits_for_play"
+      ],
+      "source": "user-provided Scrcpy-20261210-220505-315.png",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ]
+    },
+    "google-play-sheet-update-20261210": {
+      "path": "tests/fixtures/login_update/global_cn/google-play-sheet-update-20261210.png",
+      "sha256": "bd754dfae459dfb5b10ce42bebe1d87e85b2693a8ca409256e65f7909e5c5b9e",
+      "server": "global_cn",
+      "scene": "google_play_sheet_update_available",
+      "capture_type": "emulator_screenshot",
+      "used_by": [
+        "tests.core.test_login_update.UpdateCaptureTests.test_google_play_buttons_have_positive_and_negative_captures",
+        "tests.core.test_login_update.UpdateReplayTests.test_new_store_sheet_dismisses_offer_and_waits_for_play"
+      ],
+      "source": "user-provided Scrcpy-20261210-220510-869.png",
+      "privacy_redaction": [
+        [
+          1188,
+          53,
+          1254,
+          121
+        ]
+      ]
+    },
+    "google-play-sheet-pending-20261210": {
+      "path": "tests/fixtures/login_update/global_cn/google-play-sheet-pending-20261210.png",
+      "sha256": "e909a5f47c3833f8e014f3ab65e3e649e47a4b1d77b7683ef70c99d5b51b7366",
+      "server": "global_cn",
+      "scene": "google_play_sheet_pending",
+      "capture_type": "emulator_screenshot",
+      "used_by": [
+        "tests.core.test_login_update.UpdateCaptureTests.test_google_play_buttons_have_positive_and_negative_captures",
+        "tests.core.test_login_update.UpdateReplayTests.test_new_store_sheet_dismisses_offer_and_waits_for_play"
+      ],
+      "source": "user-provided Scrcpy-20261210-220514-447.png",
+      "privacy_redaction": [
+        [
+          1188,
+          53,
+          1254,
+          121
+        ]
+      ]
+    },
+    "google-play-pass-offer-20261210": {
+      "path": "tests/fixtures/login_update/global_cn/google-play-pass-offer-20261210.png",
+      "sha256": "cf78f6d5fbb76363bfff1b573745de702ad5ed5c6083ea45e9a100f236a357f2",
+      "server": "global_cn",
+      "scene": "google_play_pass_offer",
+      "capture_type": "emulator_screenshot",
+      "used_by": [
+        "tests.core.test_login_update.UpdateCaptureTests.test_google_play_buttons_have_positive_and_negative_captures",
+        "tests.core.test_login_update.UpdateReplayTests.test_new_store_sheet_dismisses_offer_and_waits_for_play"
+      ],
+      "source": "user-provided Scrcpy-20261210-220518-538.png",
+      "privacy_redaction": [
+        [
+          1188,
+          53,
+          1254,
+          121
+        ]
+      ]
+    },
+    "google-play-sheet-installing-20261210": {
+      "path": "tests/fixtures/login_update/global_cn/google-play-sheet-installing-20261210.png",
+      "sha256": "f34e268d696e11b1acd6a801e284913321b12694b718672477394fd2cf271bdf",
+      "server": "global_cn",
+      "scene": "google_play_sheet_installing",
+      "capture_type": "emulator_screenshot",
+      "used_by": [
+        "tests.core.test_login_update.UpdateCaptureTests.test_google_play_buttons_have_positive_and_negative_captures",
+        "tests.core.test_login_update.UpdateReplayTests.test_new_store_sheet_dismisses_offer_and_waits_for_play"
+      ],
+      "source": "user-provided Scrcpy-20261210-220522-050.png",
+      "privacy_redaction": [
+        [
+          1188,
+          53,
+          1254,
+          121
+        ]
+      ]
+    },
+    "google-play-sheet-play-20261210": {
+      "path": "tests/fixtures/login_update/global_cn/google-play-sheet-play-20261210.png",
+      "sha256": "8f9574af80b329b4eb4d6f329ace6174b24db6026dcfcfdf14d75977793c6c2c",
+      "server": "global_cn",
+      "scene": "google_play_sheet_play",
+      "capture_type": "emulator_screenshot",
+      "used_by": [
+        "tests.core.test_login_update.UpdateCaptureTests.test_google_play_buttons_have_positive_and_negative_captures",
+        "tests.core.test_login_update.UpdateReplayTests.test_new_store_sheet_dismisses_offer_and_waits_for_play"
+      ],
+      "source": "user-provided Scrcpy-20261210-220524-957.png",
+      "privacy_redaction": [
+        [
+          1188,
+          53,
+          1254,
+          121
+        ]
+      ]
+    },
+    "patch-download-size-scan-20261210": {
+      "path": "tests/fixtures/login_update/global_cn/patch-download-size-scan-20261210.png",
+      "sha256": "74025aa3520ea5bcc14a6ef82de715827f875c3d15866591408c0f9a38ed5a77",
+      "server": "global_cn",
+      "scene": "patch_download_size_scan",
+      "capture_type": "emulator_screenshot",
+      "used_by": [
+        "tests.core.test_login_update.UpdateCaptureTests.test_patch_checking_and_downloading_are_read_only_distinct_states"
+      ],
+      "source": "user-provided Scrcpy-20261210-220540-034.png",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
+          720
+        ]
+      ]
+    },
+    "patch-resource-download-20261210": {
+      "path": "tests/fixtures/login_update/global_cn/patch-resource-download-20261210.png",
+      "sha256": "84772f24018347306173eca8e27edf9549891d3f58ffe3c5ac94ec3d1c63285e",
+      "server": "global_cn",
+      "scene": "patch_resource_download",
+      "capture_type": "emulator_screenshot",
+      "used_by": [
+        "tests.core.test_login_update.UpdateCaptureTests.test_patch_checking_and_downloading_are_read_only_distinct_states"
+      ],
+      "source": "user-provided Scrcpy-20261210-221019-285.png",
+      "privacy_redaction": [
+        [
+          0,
+          680,
+          180,
           720
         ]
       ]

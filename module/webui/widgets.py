@@ -3,6 +3,7 @@ import json
 import random
 import string
 from typing import TYPE_CHECKING, Any, Callable, Dict, Generator, List, Optional, Union
+from uuid import uuid4
 
 from pywebio.exceptions import SessionException
 from pywebio.io_ctrl import Output
@@ -74,8 +75,13 @@ class ScrollableCode:
 
 
 class RichLog:
+    batch_size = 40
+    catch_up_limit = 120
+
     def __init__(self, scope, font_width="0.559") -> None:
         self.scope = scope
+        self.id = f"aes-log-{uuid4().hex}"
+        self._request = None
         self.font_width = font_width
         self.console = HTMLConsole(
             force_terminal=False,
@@ -111,28 +117,20 @@ class RichLog:
         # print(html)
         return html
 
-    def extend(self, text):
-        if text:
-            run_js(
-                """$("#pywebio-scope-{scope}>div").append(text);
-            """.format(
-                    scope=self.scope
-                ),
-                text=str(text),
-            )
-            if self.keep_bottom:
-                self.scroll()
+    def output(self):
+        return put_html(f'<div id="{self.id}"></div>')
 
-    def reset(self):
-        run_js(f"""$("#pywebio-scope-{self.scope}>div").empty();""")
-
-    def scroll(self) -> None:
+    def mount(self, callback_id: str, max_entries: int) -> None:
         run_js(
-            """$("#pywebio-scope-{scope}").scrollTop($("#pywebio-scope-{scope}").prop("scrollHeight"));
-        """.format(
-                scope=self.scope
-            )
+            "window.aesLog.mount(id, scope, callbackId, maxEntries)",
+            id=self.id, scope=f"pywebio-scope-{self.scope}", callbackId=callback_id, maxEntries=max_entries,
         )
+
+    def request_batch(self, generation, cursor) -> None:
+        if type(generation) is not int or generation < 1:
+            return
+        if cursor is None or (type(cursor) is int and cursor >= 0):
+            self._request = (generation, cursor)
 
     def set_scroll(self, b: bool) -> None:
         # use for lambda callback function
@@ -187,24 +185,32 @@ class RichLog:
     #     self.console.width = int(_width)
 
     def put_log(self, pm: ProcessManager) -> Generator:
-        yield
+        served = None
+        visible_generation = None
         try:
             while True:
-                last_idx = len(pm.renderables)
-                html = "".join(map(self.render, pm.renderables[:]))
-                self.reset()
-                self.extend(html)
-                counter = last_idx
-                while counter < pm.renderables_max_length * 2:
-                    yield
-                    idx = len(pm.renderables)
-                    if idx < last_idx:
-                        last_idx -= pm.renderables_reduce_length
-                    if idx != last_idx:
-                        html = "".join(map(self.render, pm.renderables[last_idx:idx]))
-                        self.extend(html)
-                        counter += idx - last_idx
-                        last_idx = idx
+                yield
+                request = self._request
+                if request is None or request == served or request[1] is None:
+                    continue
+                generation, cursor = request
+                # Only a newly visible view skips an old backlog. A burst while the
+                # reader stays on the page must drain in order while the history exists.
+                limit = self.catch_up_limit if generation != visible_generation else pm.renderables_max_length
+                start, entries = pm.get_logs(cursor, batch_size=self.batch_size, catch_up_limit=limit)
+                visible_generation = generation
+                if not entries:
+                    continue
+                html = [self.render(entry) for entry in entries]
+                # The client requests the next batch only after applying this one.
+                # If it paused during rendering, its next generation uses its last displayed cursor.
+                if request != self._request:
+                    continue
+                run_js(
+                    "window.aesLog.append(id, generation, start, entries, keepBottom)",
+                    id=self.id, generation=generation, start=start, entries=html, keepBottom=self.keep_bottom,
+                )
+                served = request
         except SessionException:
             pass
 

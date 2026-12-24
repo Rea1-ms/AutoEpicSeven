@@ -33,19 +33,33 @@ class DepositScreenshotTests(unittest.TestCase):
     def test_five_s(self):
         self.assertEqual(deposit.match_deposit_tiers(self.image), ("S",) * 5)
         self.assertIs(self.task(self.image)._is_monthly_deposit_box_full(), True)
+        # Five different items share the same grade. Obscure just the item
+        # (including the equipment badge or quantity), leaving all grades intact.
+        for slot, left in enumerate((823, 910, 997, 1084, 1171)):
+            with self.subTest(slot=slot):
+                covered = self.image.copy()
+                covered[318:382, left:left + 60] = 0
+                self.assertIs(self.task(covered)._is_monthly_deposit_box_full(), True)
+                self.assertEqual(
+                    [deposit.reward_icon_unchanged(self.image, covered, i) for i in range(5)],
+                    [i != slot for i in range(5)],
+                )
 
     def test_four_s_one_b(self):
         image = screenshot("full_b_20260921.png")
         self.assertEqual(deposit.match_deposit_tiers(image), ("S", "S", "S", "S", "B"))
+        self.assertFalse(deposit.reward_icon_unchanged(self.image, image, 4))
         self.assertIs(self.task(image)._is_monthly_deposit_box_full(), True)
 
     def test_four_s_one_a(self):
         image = screenshot("full_a_20260921.png")
+        self.assertTrue(deposit.reward_icon_unchanged(self.image, image, 0))
         self.assertEqual(deposit.match_deposit_tiers(image), ("S", "S", "S", "S", "A"))
         self.assertIs(self.task(image)._is_monthly_deposit_box_full(), True)
 
     def test_a_again_after_animation_settled(self):
         image = screenshot("full_a_stable_20260921.png")
+        self.assertTrue(deposit.reward_icon_unchanged(self.image, image, 3))
         self.assertEqual(deposit.match_deposit_tiers(image), ("S", "S", "S", "S", "A"))
         self.assertIs(self.task(image)._is_monthly_deposit_box_full(), True)
 
@@ -53,6 +67,9 @@ class DepositScreenshotTests(unittest.TestCase):
         server_.set_lang("cn")
         try:
             self.assertIs(self.task(self.image)._is_monthly_deposit_box_full(), True)
+            # Shared geometry dispatch only: the capture itself is global_cn.
+            self.assertTrue(deposit.reward_icon_unchanged(self.image, self.image, 4))
+            self.assertIsNone(deposit.match_duplicate_reward_slot(self.image, 'S', ('S',) * 5))
         finally:
             server_.set_lang("global_cn")
 
@@ -129,12 +146,15 @@ class DepositWorkflowTests(unittest.TestCase):
         flow.task.device.screenshot = next_frame
         return flow
 
-    def test_full_box_stops_both_modes_without_clicks(self):
+    @patch('tasks.sanctuary.monthly.report_task_progress')
+    def test_full_box_stops_both_modes_without_clicks(self, progress):
         for mode in ("Smart", "SS"):
             with self.subTest(mode=mode):
                 flow = self.flow([{"full": True}], mode)
                 self.assertEqual(flow.run(), Sanctuary.MONTHLY_STATUS_FULL)
                 self.assertEqual(flow.actions, [])
+                progress.assert_called_once_with('SanctuaryMonthly', deposits=(5, 5), purifies_remaining=(40, None))
+                progress.reset_mock()
 
     def test_claimed_precedes_full_box(self):
         for mode in ("Smart", "SS"):
@@ -143,12 +163,16 @@ class DepositWorkflowTests(unittest.TestCase):
                 self.assertEqual(flow.run(), Sanctuary.MONTHLY_STATUS_CLAIMED)
                 self.assertEqual(flow.actions, [])
 
-    def test_full_box_does_not_require_counter_ocr(self):
+    @patch('tasks.sanctuary.monthly.report_task_progress')
+    def test_full_box_does_not_require_counter_ocr(self, progress):
         for mode in ("Smart", "SS"):
             with self.subTest(mode=mode):
-                flow = self.flow([{"full": True, "counter": (0, 0, 0, None)}], mode)
-                flow.task._ocr_purify_times = Mock(side_effect=AssertionError("Counter must not be read"))
+                flow = self.flow([{"full": True}], mode)
+                flow.task._ocr_purify_times = Mock(side_effect=OSError("Counter unavailable"))
                 self.assertEqual(flow.run(), Sanctuary.MONTHLY_STATUS_FULL)
+                self.assertEqual(flow.actions, [])
+                progress.assert_called_once_with('SanctuaryMonthly', deposits=(5, 5))
+                progress.reset_mock()
 
     def test_box_becomes_full_after_confirmed_custody(self):
         # Only the stable added reward confirms the transaction. A transient

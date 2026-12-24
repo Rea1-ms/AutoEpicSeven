@@ -2,6 +2,16 @@
     background-color: #2f3136;
 }
 
+.aes-idle-dot, .aes-idle-state {
+    color: #aca6ed;
+}
+
+.aes-idle {
+    color: #e1e2e6;
+    background-color: #2f3136;
+    border: 1px solid #626078;
+}
+
 .btn-menu:hover,
 .btn-menu-active {
     border-color: #7a77bb;

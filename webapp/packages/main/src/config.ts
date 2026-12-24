@@ -1,5 +1,5 @@
 import {isMacintosh} from '@common/utils/env';
-import getAlasABSPath from '@common/utils/getAlasABSPath';
+import getAlasABSPath, {portableRoot} from '@common/utils/getAlasABSPath';
 import {ALAS_INSTR_FILE} from '@common/constant/config';
 import {validateConfigFile} from '@common/utils/validate';
 import {join} from 'path';
@@ -10,6 +10,9 @@ const fs = require('fs');
 const path = require('path');
 
 function getAlasPath() {
+  // A portable build owns its configuration even when launched from a checkout.
+  const distribution = portableRoot();
+  if (distribution) return distribution;
   let file;
   const currentFilePath = process.cwd();
   const pathLookup = [
@@ -19,7 +22,7 @@ function getAlasPath() {
     '../../',
     // Running from AzurLaneAutoScript/webapp/dist/win-unpacked/alas.exe
     '../../../',
-    // Running from `yarn watch`
+    // Running from `pnpm run watch`
     './../',
   ];
   for (const i in pathLookup) {
@@ -76,7 +79,7 @@ export const installerPath = ALAS_INSTR_FILE;
 export const installerArgs = import.meta.env.DEV ? ['--print-test'] : [];
 export const webuiUrl = `http://127.0.0.1:${WebuiPort}`;
 export const webuiPath = 'gui.py';
-export const webuiArgs = ['--port', WebuiPort, '--electron'];
+export const webuiArgs = ['--host', '127.0.0.1', '--port', WebuiPort, '--electron'];
 export const dpiScaling =
   Boolean(config.Deploy.Webui.DpiScaling) || config.Deploy.Webui.DpiScaling === undefined;
 

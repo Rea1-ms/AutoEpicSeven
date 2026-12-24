@@ -1,25 +1,51 @@
+import numpy as np
+
 from module.base.timer import Timer
+from module.base.utils import crop
 from module.config import server
+from module.game_info.catalog import aware_time
 from module.logger import logger
 from module.ocr.ocr import Ocr, OcrResultButton
-from tasks.activity.assets.assets_activity_carrot_reward import CARROT_REWARD_CHECK
 from tasks.activity.assets.assets_activity_common import COMMON_ACTIVITY_LIST
 from tasks.activity.assets.assets_activity_completion_record import (
     COMPLETION_RECORD_CHECK,
 )
-from tasks.activity.assets.assets_activity_detective_search import (
-    DETECTIVE_SEARCH_CHECK,
-)
 from tasks.activity.assets.assets_activity_epic_path import EPIC_PATH_CHECK
-from tasks.activity.assets.assets_activity_special_26_8_27 import FREE_20_GACHA_SELECTED
+from tasks.activity.assets.assets_activity_nil_winter import NIL_WINTER_CHECK
+from tasks.activity.assets.assets_activity_royal_maid import ROYAL_MAID_CHECK
 from tasks.activity.assets.assets_activity_special_26_10_19 import SUPPORT_GATE_CHECK
+from tasks.activity.calendar import ActivityWindow
 from tasks.base.page import page_common_activity
 
 
+class ActivityListOcr(Ocr):
+    _previous_area = None
+
+    def read(self, image, *, consecutive: bool):
+        area = self.button.area
+        sidebar = crop(image, area, copy=False)
+        if consecutive and self._previous_area == area and np.array_equal(sidebar, self._previous_pixels):
+            return self._previous_rows
+
+        rows = self.detect_and_ocr(image)
+        self._previous_area = area
+        # Screenshots may share a mutable buffer. Keep only the OCR input pixels.
+        self._previous_pixels = sidebar.copy()
+        self._previous_rows = rows
+        return rows
+
+
 class ActivityNavigationMixin:
+    activity_window: ActivityWindow | None = None
     ACTIVITY_NAVIGATION_TIMEOUT_SECONDS = 60
     ACTIVITY_SCROLL_UP_LIMIT = 4
     ACTIVITY_SCROLL_DOWN_LIMIT = 8
+    FULL_PAGE_MARKERS = (SUPPORT_GATE_CHECK, COMPLETION_RECORD_CHECK, EPIC_PATH_CHECK, ROYAL_MAID_CHECK)
+
+    def _activity_in_window(self) -> bool:
+        # Calendar batches bind the exact server and period at admission.
+        # A later edition of the same mode cannot extend that window.
+        return self.activity_window is None or self.activity_window.contains(aware_time())
 
     @staticmethod
     def _activity_text(text: str) -> str:
@@ -35,21 +61,15 @@ class ActivityNavigationMixin:
         )
 
     def _activity_selected(self, selected_button) -> bool:
-        # Overseas free summons and support tasks use fixed page content, even
-        # when their sidebar tabs are offscreen. Keep those page search bounds;
-        # other events and CN still confirm the selected sidebar tab.
+        # Winter has a fixed task header on both clients, even when the
+        # sidebar is scrolled away. Older CN events use the selected tab.
+        if selected_button == NIL_WINTER_CHECK:
+            return self.match_template_color(selected_button)
         # Restore every frame's bounds and offsets: wrappers are shared objects.
         buttons = tuple(selected_button.iter_buttons())
         searches = tuple(button.search for button in buttons)
         try:
-            if not (
-                server.lang == "global_cn"
-                and selected_button in (
-                    FREE_20_GACHA_SELECTED, SUPPORT_GATE_CHECK,
-                    COMPLETION_RECORD_CHECK, DETECTIVE_SEARCH_CHECK, EPIC_PATH_CHECK,
-                    CARROT_REWARD_CHECK,
-                )
-            ):
+            if server.lang != "global_cn" or selected_button not in self.FULL_PAGE_MARKERS:
                 selected_button.load_search(COMMON_ACTIVITY_LIST.area)
             return self.match_template_color(selected_button)
         finally:
@@ -81,7 +101,7 @@ class ActivityNavigationMixin:
         lang = self.config.Emulator_GameLanguage
         if not lang or lang == "auto":
             lang = "cn"
-        ocr = Ocr(COMMON_ACTIVITY_LIST, lang=lang, name="ActivityList")
+        ocr = ActivityListOcr(COMMON_ACTIVITY_LIST, lang=lang, name="ActivityList")
         keyword = self._activity_text(keyword)
         timeout = Timer(self.ACTIVITY_NAVIGATION_TIMEOUT_SECONDS, count=180).start()
         previous = None
@@ -98,6 +118,8 @@ class ActivityNavigationMixin:
             # OCR identifies the clickable text, not the selected page. Its
             # confirmation template must match before the caller can claim.
             # A click alone never proves navigation and must remain retryable.
+            if not self._activity_in_window():
+                return False
             if self._activity_selected(selected_button):
                 logger.info(f"SpecialActivity: selected event {selected_button.name}")
                 return True
@@ -106,7 +128,11 @@ class ActivityNavigationMixin:
                 return False
 
             if self.ui_page_appear(page_common_activity):
-                results = ocr.detect_and_ocr(self.device.image)
+                results = ocr.read(self.device.image, consecutive=previous is not None)
+                # A missing row can trigger a swipe on this very frame.
+                # The window checked before OCR may already have closed.
+                if not self._activity_in_window():
+                    return False
                 matches = [result for result in results
                            if keyword in self._activity_text(result.ocr_text)]
                 # Track just the target when visible; other sidebar labels can
@@ -123,7 +149,10 @@ class ActivityNavigationMixin:
                 previous = signature
                 if stable and len(matches) == 1:
                     if self.interval_is_reached(selected_button, interval=2):
-                        self.device.click(OcrResultButton(matches[0], matched_keyword=None))
+                        destination = OcrResultButton(matches[0], matched_keyword=None)
+                        if not self._activity_in_window():
+                            return False
+                        self.device.click(destination)
                         self.interval_reset(selected_button, interval=2)
                         previous = None
                         continue
@@ -146,6 +175,8 @@ class ActivityNavigationMixin:
                         # needs no stable OCR coordinates; only clicking does.
                         # Reverse at an unchanged viewport or the sweep limit.
                         start, end = (lower, upper) if search_later else (upper, lower)
+                        if not self._activity_in_window():
+                            return False
                         self.device.swipe(start, end, duration=(0.3, 0.4))
                         self.interval_reset(COMMON_ACTIVITY_LIST, interval=2)
                         scrolls += 1

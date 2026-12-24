@@ -1,4 +1,5 @@
-import module.config.server as server
+from module.base.resource import check_language_if_needed
+from module.config import server
 from module.exception import ScriptError
 from module.logger import logger
 from tasks.base.account_level import AccountLevelMixin
@@ -7,53 +8,35 @@ from tasks.base.popup import PopupHandler
 
 
 class MainPage(AccountLevelMixin, PopupHandler):
-    _lang_checked = False
-    _lang_check_success = True
-
     def check_lang_from_map_plane(self) -> str | None:
         """
         AES no longer uses HSR map-plane OCR to infer assets language.
 
         The active assets language is already derived from
         `Emulator_PackageName` + `Emulator_GameLanguage` during device
-        connection, so this hook only marks the check as completed and keeps
-        the existing UI flow intact.
+        connection. Return that language to the session that requested it.
         """
         logger.info(f'check_lang_from_map_plane skipped, use configured lang={server.lang}')
-        MainPage._lang_checked = True
-        MainPage._lang_check_success = True
         return server.lang
 
-    def handle_lang_check(self, page: Page):
-        """
-        Args:
-            page:
-
-        Returns:
-            bool: If checked
-        """
-        if MainPage._lang_checked:
-            return False
+    def handle_lang_check(self, page: Page) -> bool:
+        """Run a pending check only when the main page is already visible."""
         if page != page_main:
             return False
 
-        self.check_lang_from_map_plane()
-        return True
+        return check_language_if_needed(server.lang, self.check_lang_from_map_plane)
 
-    def acquire_lang_checked(self):
-        """
-        Returns:
-            bool: If checked
-        """
-        if MainPage._lang_checked:
-            return False
+    def acquire_lang_checked(self) -> bool:
+        """Return whether ui_ensure needs to refresh its current page."""
+        return check_language_if_needed(server.lang, self._goto_main_and_check_lang)
 
+    def _goto_main_and_check_lang(self) -> str | None:
         logger.info('acquire_lang_checked')
         try:
-            self.ui_goto(page_main)
+            goto = self.ui_goto
         except AttributeError:
             logger.critical('Method ui_goto() not found, class MainPage must be inherited by class UI')
             raise ScriptError
 
-        self.check_lang_from_map_plane()
-        return True
+        goto(page_main)
+        return self.check_lang_from_map_plane()

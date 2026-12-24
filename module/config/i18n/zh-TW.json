@@ -34,6 +34,10 @@
       "name": "臨期郵件",
       "help": "按顯示剩餘時間升序檢查信箱，領取顯示剩餘 1 小時或 1 天的郵件。由於遊戲顯示會按整小時/整天取整，實際約等於 2 小時或 2 天內過期。"
     },
+    "RedeemCode": {
+      "name": "禮包碼兌換",
+      "help": "每天檢查官方公告庫，兌換目前設定尚未處理的有效中國伺服器禮包碼。"
+    },
     "CommunityAio": {
       "name": "社群 AIO",
       "help": "執行社群協議腳本（簽到、任務、兌換），使用本地憑證。"
@@ -1135,6 +1139,14 @@
     "GetCarrotReward": {
       "name": "領取胡蘿蔔每日獎勵",
       "help": "僅國際服中文：領取已達成的200、400、600、800檔獎勵。戰鬥或競技場後複查，四檔全領後停止當日複查；不主動累積點數，不領取蛋糕頁全服獎勵。"
+    },
+    "GetRoyalMaidReward": {
+      "name": "領取王宮女僕活動獎勵",
+      "help": "僅國際服中文。一次領取全部已達標的點數獎勵，戰鬥或競技場後複查。"
+    },
+    "GetNilWinterReward": {
+      "name": "領取「共度溫暖冬日」獎勵",
+      "help": "僅限國服及國際服簡中介面。只領取已達標的每日免費獎勵，不額外消耗資源完成任務，也不用長襪兌換禮物。"
     }
   },
   "SpecialActivity": {
@@ -1145,6 +1157,17 @@
     "GetAlenciaDailyReward": {
       "name": "領取事件手冊每日獎勵",
       "help": "僅國際服簡體中文。從主頁活動入口進入，只領取每日200、400行動力兩檔；兩檔同時可領時點擊一次。戰鬥後複查，兩檔都已領取後停止當天複查。"
+    },
+    "RunArtenaForge": {
+      "name": "阿蒂娜的鐵匠之路",
+      "help": "支援國服和國際服簡中。自動出售滿倉的活動裝備、用銀幣升級、挑戰並領取任務和每日交付獎勵。特別交付和積分兌換由你決定。"
+    },
+    "ArtenaMode": {
+      "name": "鍛造模式",
+      "help": "普通只處理大廳提示的滿倉。智慧在解鎖自動鍛造前主動製作，之後依產量估時複查，等待時沿用佇列設定，可關閉遊戲。加速在空閒時持續敲擊。其他任務優先。",
+      "normal": "普通",
+      "smart": "智慧掛機",
+      "accelerated": "加速掛機"
     },
     "BuyHucheMysticMedals": {
       "name": "購買流浪商店神秘獎牌",
@@ -1266,6 +1289,16 @@
       "help": "相容舊版本儲存的每日檢查記錄。"
     }
   },
+  "RedeemCodeRuntime": {
+    "_info": {
+      "name": "禮包碼兌換紀錄",
+      "help": "依目前設定儲存每個禮包碼的處理結果。"
+    },
+    "Results": {
+      "name": "兌換結果",
+      "help": "以遊戲內提示為準。"
+    }
+  },
   "ResourceRuntime": {
     "_info": {
       "name": "資源執行狀態",
@@ -1364,6 +1397,29 @@
       "Setting": "設定",
       "AddAlas": "新增"
     },
+    "ActivityCalendar": {
+      "CN": "國服",
+      "OVERSEA": "國際服",
+      "Ongoing": "進行中",
+      "Upcoming": "即將開始",
+      "Grace": "收尾期",
+      "GraceForge": "兌換與特別交付",
+      "GracePath": "領獎與購買微光指引石",
+      "GraceAttendance": "僅可補簽",
+      "Estimated": "推算",
+      "History": "已結束活動與賽季",
+      "Empty": "目前沒有進行中或即將開始的活動。",
+      "Unavailable": "暫時無法讀取活動資料。"
+    },
+    "RedeemCodes": {
+      "Redeem": "前往國際服官方兌換頁",
+      "Empty": "目前沒有已確認有效的兌換碼。",
+      "Unavailable": "暫時無法讀取兌換碼資料。",
+      "Server": "伺服器",
+      "Expires": "截止時間（UTC+8）",
+      "CN": "中國服",
+      "OVERSEA": "國際服"
+    },
     "Button": {
       "Start": "啟動",
       "Stop": "停止",
@@ -1397,7 +1453,9 @@
       "Translate": "翻譯",
       "Update": "更新器",
       "Remote": "遠程控制",
-      "Utils": "工具"
+      "Utils": "工具",
+      "RedeemCodes": "兌換碼",
+      "ActivityCalendar": "活動日曆"
     },
     "Overview": {
       "Scheduler": "調度器",

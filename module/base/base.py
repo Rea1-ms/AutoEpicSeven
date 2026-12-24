@@ -487,10 +487,9 @@ class ModuleBase:
 
         def image_encode(im, ti):
             import io
-            from module.handler.sensitive_info import handle_sensitive_image
 
+            # Tracking stays in memory. Redact both queues at the same error-save boundary.
             output = io.BytesIO()
-            im = handle_sensitive_image(im)
             Image.fromarray(im, mode='RGB').save(output, format='png')
             output.seek(0)
 

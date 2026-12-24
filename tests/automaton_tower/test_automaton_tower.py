@@ -9,7 +9,12 @@ from unittest.mock import patch
 import yaml
 
 from module.config import server
-from module.exception import RequestHumanTakeover
+from module.exception import (
+    RequestHumanTakeover,
+    SessionInterrupted,
+    SessionRecoveryFailed,
+)
+from module.session import run_with_session_recovery
 
 server.set_lang("global_cn")
 
@@ -47,10 +52,12 @@ from tests.support.automaton_tower import (
     BATTLE_SELECTED,
     CLEAR,
     FLOOR,
+    HOME,
     PENDING,
     POST_CLEAR_OFFER,
     PREPARE,
     RESUME_CAPTURES,
+    SEASON,
     SELECTED,
     TOWER,
     TowerReplay,
@@ -62,11 +69,34 @@ MANIFEST = ROOT / "tests" / "fixtures" / "automaton_tower" / "manifest.json"
 LAST_FLOOR_CLEAR = "Scrcpy-20261119-002339-641"
 CONQUEST_NOTICE = "Scrcpy-20261119-002347-457"
 CONQUERED_LANDING = "Scrcpy-20261119-002351-615"
+GLOBAL_STAGE_SELECT = "tower-global-stage-select-20261211"
+GLOBAL_STAGE_FIVE = "tower-global-stage-five-20261211"
 
 
 class AutomatonTowerCaptureTests(unittest.TestCase):
     def setUp(self):
         server.set_lang("global_cn")
+
+    def test_global_highest_stage_enters_five_and_rejects_other_confirmation(self):
+        with ControlledClock() as clock:
+            replay = TowerReplay([
+                capture(GLOBAL_STAGE_SELECT), capture(GLOBAL_STAGE_FIVE), capture(FLOOR), capture(PREPARE),
+            ], clock)
+            replay.task.difficulty = "highest"
+            self.assertTrue(replay.task._enter_floor())
+            self.assertEqual(replay.actions, [
+                (0, "TOWER_DIFFICULTY_ENTER"), (1, "TOWER_STAGE_CONFIRM"),
+                (2, "AUTOMATON_TOWER_CHOOSE_TEAM"),
+            ])
+
+        with ControlledClock() as clock:
+            replay = TowerReplay([capture(GLOBAL_STAGE_FIVE)] * 2, clock)
+            replay.task.difficulty = "2"
+            with self.assertRaisesRegex(RequestHumanTakeover, "第5档.*第2档"):
+                replay.task._enter_floor()
+            self.assertFalse(replay.task._handle_tower_entry())
+            self.assertFalse(replay.task._return_to_main())
+            self.assertEqual(replay.actions, [])
 
     def test_run_captures_missing_first_frame_and_reuses_existing_frame(self):
         for preloaded in (False, True):
@@ -90,6 +120,82 @@ class AutomatonTowerCaptureTests(unittest.TestCase):
                 task.config.task_delay.assert_not_called()
                 self.assertEqual(replay.index, len(frames) - 1)
                 self.assertEqual(replay.actions, [])
+
+    def test_interrupted_floor_skips_return_navigation(self):
+        with ControlledClock() as clock:
+            replay = TowerReplay([capture(TOWER)], clock)
+            task = replay.task
+            task.config.config_name = "offline"
+            with (
+                patch("tasks.automaton_tower.automaton_tower.ProfileStore") as store,
+                patch.object(task, "_enter_floor", side_effect=SessionInterrupted("disconnected")),
+                patch.object(task, "_return_to_main") as leave,
+            ):
+                store.return_value.active.return_value = None
+                store.return_value.debug_enabled.return_value = False
+                with self.assertRaises(SessionInterrupted) as interrupted:
+                    task.run()
+            self.assertTrue(interrupted.exception.retry_task)
+            leave.assert_not_called()
+            self.assertEqual(replay.actions, [])
+
+    def test_relogin_reopens_tower_and_resolves_pending_reward_before_battle(self):
+        title = "login-start-default-20261105"
+        login_manifest = ROOT / "tests/fixtures/login_update/manifest.json"
+        with ControlledClock() as clock:
+            replay = TowerReplay([
+                capture(PREPARE), capture(title), capture(SELECTED, 8),
+                capture(FLOOR), capture(PREPARE), capture(title),
+            ], clock)
+            replay.images[title] = fixture_image(login_manifest, title)
+            task = replay.task
+            task.config.config_name = "offline"
+            del task.handle_ui_recovery
+            task.ui_additional = task.handle_ui_recovery
+            with (
+                patch("tasks.automaton_tower.automaton_tower.ProfileStore") as store,
+                patch("tasks.login.login.Login") as login,
+                patch.object(task, "_return_to_main") as leave,
+            ):
+                store.return_value.active.return_value = None
+                store.return_value.debug_enabled.return_value = False
+                login.return_value.handle_app_login.side_effect = replay.screenshot
+                with self.assertRaisesRegex(SessionRecoveryFailed, "already attempted"):
+                    run_with_session_recovery(task, "AutomatonTower", task.run)
+            login.return_value.handle_app_login.assert_called_once_with()
+            leave.assert_not_called()
+            self.assertEqual(replay.actions, [
+                (0, "AUTOMATON_TOWER_BATTLE_START"),
+                (2, "AUTOMATON_TOWER_DEVICE_CONFIRM"),
+                (3, "AUTOMATON_TOWER_CHOOSE_TEAM"),
+                (4, "AUTOMATON_TOWER_BATTLE_START"),
+            ])
+
+    def test_tower_waits_interrupt_immediately_on_title(self):
+        from tasks.automaton_tower.profile_store import StaminaSettings
+        from tasks.automaton_tower.stamina import REFILL_BUY, FloorStamina
+
+        title = "login-start-default-20261105"
+        login_manifest = ROOT / "tests/fixtures/login_update/manifest.json"
+        for start, method, arguments in (
+            (TOWER, "leave_tower", ()),
+            (LAST_FLOOR_CLEAR, "_finish_tower", ("conquer",)),
+            ("Scrcpy-20261118-214446-585", "_cancel_stamina_dialog", ()),
+            ("Scrcpy-20261118-214446-585", "_refill_stamina", (FloorStamina(25, 6),)),
+        ):
+            with self.subTest(wait=method), ControlledClock() as clock:
+                # Splice a verified title frame after an established tower
+                # screen. The network overlay itself may already be gone.
+                replay = TowerReplay([capture(start), capture(title)], clock)
+                replay.images[title] = fixture_image(login_manifest, title)
+                replay.task.stamina_settings = StaminaSettings(True, 115)
+                del replay.task.handle_ui_recovery
+                with self.assertRaisesRegex(SessionInterrupted, "login startup state"):
+                    getattr(replay.task, method)(*arguments)
+                self.assertEqual(replay.index, 1)
+                self.assertTrue(all(frame == 0 for frame, _ in replay.actions))
+                if method == "_refill_stamina":
+                    self.assertEqual(replay.actions, [(0, REFILL_BUY.name)])
 
     def test_resume_screenshots_identify_pending_device(self):
         from tasks.base.assets.assets_base_main_page import WHITE_STAR
@@ -174,6 +280,19 @@ class AutomatonTowerCaptureTests(unittest.TestCase):
             self.assertEqual(replay.index, 2)
             self.assertEqual(replay.actions, [
                 (0, "AUTOMATON_TOWER_DEVICE_CONFIRM"), (1, "AUTOMATON_TOWER_CHOOSE_TEAM"),
+            ])
+
+    def test_resume_selected_device_and_advance_from_clear(self):
+        with ControlledClock() as clock:
+            replay = TowerReplay([
+                capture(BATTLE_SELECTED), capture(CLEAR), capture(CLEAR), capture(PREPARE),
+            ], clock)
+            self.assertTrue(replay.task._enter_tower())
+            self.assertTrue(replay.task._enter_floor())
+            self.assertEqual(replay.task._run_battle(), "clear")
+            self.assertEqual(replay.task._next_floor(), "next")
+            self.assertEqual(replay.actions, [
+                (0, "AUTOMATON_TOWER_DEVICE_CONFIRM"), (2, "AUTOMATON_TOWER_NEXT_FLOOR"),
             ])
 
     def test_device_unknown_frames_do_not_confirm_completion(self):
@@ -485,23 +604,75 @@ class AutomatonTowerCaptureTests(unittest.TestCase):
         self.assertIs(get_tool_runner("AutomatonTower"), run_tool)
 
     def test_season_popup_blocks_navigation_until_close_is_observed(self):
-        from tasks.base.page import page_automaton_tower
-
         with ControlledClock() as clock:
             replay = TowerReplay([
                 capture("e7-tower-popup"), capture("e7-tower-popup", 0.1),
                 capture("e7-tower-popup", 2.1), capture(None, 0.1), capture(TOWER, 0.1),
+                capture(SEASON, 0.1),
             ], clock)
             self.assertFalse(replay.task._is_tower_page())
             self.assertFalse(replay.task._is_floor_page())
-            self.assertFalse(replay.task.ui_page_appear(page_automaton_tower))
-            replay.task.ui_goto(page_automaton_tower)
-            self.assertEqual(replay.index, 4)
-            self.assertEqual(replay.actions, [(0, "TOWER_SEASON_INFO"), (2, "TOWER_SEASON_INFO")])
+            self.assertTrue(replay.task.leave_tower())
+            self.assertEqual(replay.index, 5)
+            self.assertEqual(replay.actions, [(0, "TOWER_SEASON_INFO"), (2, "TOWER_SEASON_INFO"), (4, "BACK")])
             replay.assert_retried(self, "TOWER_SEASON_INFO", 2)
-            for _, _, area in replay.click_areas:
+            for _, _, area in replay.click_areas[:2]:
                 self.assertTrue(580 <= area[0] < area[2] <= 710)
                 self.assertTrue(680 <= area[1] < area[3] <= 720)
+
+    def test_combat_recovers_tower_after_inventory_back(self):
+        from tasks.base.page import page_inventory
+        from tasks.dungeon.dungeon import Combat
+
+        with ControlledClock() as clock:
+            replay = TowerReplay([
+                capture(None), capture(PREPARE), capture(PREPARE, 0.1), capture(PREPARE, 2.1),
+                capture(FLOOR, 0.1), capture(TOWER, 0.1), capture(SEASON, 0.1),
+                capture(HOME, 0.1), capture(HOME, 0.1),
+            ], clock)
+            task = Combat(replay.task.config, device=replay)
+            # The inventory is simulated and the home capture is redacted.
+            # The tower and season frames use the production recognizers.
+            task.ui_page_appear = lambda page, **kwargs: (
+                replay.index == 0 and page == page_inventory
+            ) or Combat.ui_page_appear(task, page, **kwargs)
+            task.is_in_main = lambda interval=0: replay.frame["fixture"] == HOME
+            task.handle_ui_recovery = lambda: False
+            task.ui_additional = lambda: False
+            task.ui_page_confirm = lambda page: False
+            task.acquire_lang_checked = lambda: False
+            task.sync_pending_resources = lambda: False
+            task._uses_server_repeat_combat = lambda: False
+            task._prepare_background_repeat_check_context()
+
+            self.assertEqual(replay.index, 8)
+            self.assertEqual(replay.actions, [(index, "BACK") for index in (0, 1, 3, 4, 5, 6)])
+
+    def test_tower_exit_ignores_ordinary_combat_prepare(self):
+        historical = ROOT / "tests/fixtures/historical/manifest.json"
+        with ControlledClock() as clock:
+            replay = TowerReplay([capture(None)], clock)
+            replay.image = fixture_image(historical, "legacy-urgent-tasks-normal-prepare")
+            self.assertTrue(replay.task._is_prepare_page())
+            self.assertTrue(replay.task.appear(AUTOMATON_TOWER_BATTLE_START))
+            self.assertFalse(replay.task.leave_tower())
+            self.assertEqual(replay.actions, [])
+
+    def test_tower_exit_preserves_unidentified_frame_and_device_selection(self):
+        with ControlledClock() as clock:
+            replay = TowerReplay([capture(PREPARE), capture(None, 15.1)], clock)
+            with self.assertRaisesRegex(RequestHumanTakeover, "safe exit"):
+                replay.task.leave_tower()
+            self.assertEqual(replay.actions, [(0, "BACK")])
+        with ControlledClock() as clock:
+            replay = TowerReplay([capture(PENDING)], clock)
+            with self.assertRaisesRegex(RequestHumanTakeover, "device selection"):
+                replay.task.leave_tower()
+            self.assertEqual(replay.actions, [])
+        with ControlledClock() as clock:
+            replay = TowerReplay([capture(SEASON)], clock)
+            self.assertFalse(replay.task.leave_tower())
+            self.assertEqual(replay.actions, [])
 
     def test_season_popup_has_positive_identity_and_real_negative_scenes(self):
         self.assertTrue(TOWER_SEASON_INFO.match_template(fixture_image(MANIFEST, "e7-tower-popup")))
@@ -512,33 +683,24 @@ class AutomatonTowerCaptureTests(unittest.TestCase):
                 self.assertFalse(replay.task._handle_tower_entry())
                 self.assertEqual(replay.actions, [])
 
-    def test_page_registration_is_limited_to_overseas_simplified_chinese(self):
+    def test_tower_pages_are_absent_from_shared_navigation(self):
         code = """
 import module.config.server as server
 server.server = {package!r}
 server.set_lang({lang!r})
 from tasks.base import page
 
-registered = 'page_automaton_tower' in page.Page.all_pages
-assert registered == ({lang!r} in ('cn', 'global_cn'))
 from tasks.automaton_tower.automaton_tower import AutomatonTower
 task = object.__new__(AutomatonTower)
-assert task._unsupported() == (not registered)
-if registered:
-    assert page.page_combat_season.links[page.page_automaton_tower].name == 'AUTOMATON_TOWER_ENTRY'
-    assert page.page_automaton_tower.links[page.page_automaton_tower_floor].name == 'AUTOMATON_TOWER_ENTER'
-    assert page.page_automaton_tower_floor.links[page.page_automaton_tower_prepare].name == 'AUTOMATON_TOWER_CHOOSE_TEAM'
-    page.Page.init_connection(page.page_automaton_tower_prepare)
-    assert page.page_combat_season.parent == page.page_automaton_tower
-    assert page.page_automaton_tower.check_button.name == 'AUTOMATON_TOWER_LANDING_CHECK'
-    assert page.page_automaton_tower_floor.check_button.name == 'AUTOMATON_TOWER_CHOOSE_TEAM'
-    assert all(marker.buttons for marker in page.Page.iter_check_buttons() if hasattr(marker, 'buttons'))
-else:
-    assert all(
-        not getattr(marker, 'name', '').startswith('AUTOMATON_TOWER_')
-        for check in page.Page.iter_check_buttons()
-        for marker in (check if isinstance(check, tuple) else (check,))
-    )
+assert task._unsupported() == ({lang!r} not in ('cn', 'global_cn'))
+assert all('automaton_tower' not in node.name for node in page.Page.iter_pages())
+assert all(
+    not button.name.startswith('AUTOMATON_TOWER_')
+    for node in page.Page.iter_pages()
+    for button in node.links.values()
+)
+page.Page.init_connection(page.page_main)
+assert page.page_combat_season.parent is page.page_main
 page.Page.clear_connection()
 """
         for package, lang in (
@@ -575,7 +737,8 @@ from tasks.automaton_tower.assets.assets_automaton_tower import (
     AUTOMATON_TOWER_ENTER, AUTOMATON_TOWER_SPEED_1X, AUTOMATON_TOWER_SPEED_2X,
     OCR_FLOOR_LIST, OCR_FLOOR_PREPARE,
 )
-from tasks.base.page import page_automaton_tower
+from module.exception import RequestHumanTakeover
+from tasks.base.page import page_combat_season
 case = unittest.TestCase()
 def cn(suffix, seconds=0.5):
     return capture('20261115-' + suffix, seconds)
@@ -592,11 +755,17 @@ with ControlledClock() as clock:
     replay = TowerReplay([
         cn('221941-499'), cn('221944-879'), cn('221944-879', 0.1),
         cn('221944-879', 2.1), capture(None, 0.1), cn('221946-748', 0.1),
+        cn('222002-635'), cn('222011-239'), cn('222014-084'),
     ], clock)
     replay.task.config.Emulator_PackageName = 'com.zlongame.cn.epicseven'
-    replay.task.ui_goto(page_automaton_tower)
-    case.assertEqual(replay.index, 5)
-    case.assertEqual(replay.actions, [(0, 'AUTOMATON_TOWER_ENTRY'), (1, 'TOWER_SEASON_INFO'), (3, 'TOWER_SEASON_INFO')])
+    case.assertTrue(replay.task._enter_tower())
+    case.assertEqual(replay.index, 1)
+    case.assertTrue(replay.task._enter_floor())
+    case.assertEqual(replay.index, 8)
+    case.assertEqual(replay.actions, [
+        (0, 'AUTOMATON_TOWER_ENTRY'), (1, 'TOWER_SEASON_INFO'), (3, 'TOWER_SEASON_INFO'),
+        (5, 'AUTOMATON_TOWER_ENTER'), (6, 'TOWER_STAGE_CONFIRM'), (7, 'AUTOMATON_TOWER_CHOOSE_TEAM'),
+    ])
     replay.assert_retried(case, 'TOWER_SEASON_INFO', 2)
 with ControlledClock() as clock:
     # An already started season can restore its floor list directly. The
@@ -607,6 +776,13 @@ with ControlledClock() as clock:
     case.assertTrue(replay.task._enter_floor())
     case.assertEqual(replay.task.current_floor, 2)
     case.assertEqual(replay.actions, [(0, 'AUTOMATON_TOWER_ENTRY'), (1, 'AUTOMATON_TOWER_CHOOSE_TEAM')])
+with ControlledClock() as clock:
+    replay = TowerReplay([
+        cn('222014-084'), cn('222011-239', 0.1), cn('221946-748', 0.1), cn('221941-499', 0.1),
+    ], clock)
+    case.assertTrue(replay.task.leave_tower())
+    case.assertEqual(replay.index, 3)
+    case.assertEqual(replay.actions, [(0, 'BACK'), (1, 'BACK'), (2, 'BACK')])
 """)
 
     def test_cn_stage_entry_retries_confirm_and_preserves_current_difficulty(self):
@@ -635,6 +811,128 @@ for suffix in ('221954-929', '221956-184'):
     case.assertFalse(AUTOMATON_TOWER_ENTER.match_template_color(image, threshold=30))
 """)
 
+    def test_cn_stamina_dialog_cancels_only(self):
+        self.run_cn("""
+with ControlledClock() as clock:
+    popup = 'tower-cn-floor-23-no-stamina-20261212'
+    replay = TowerReplay([capture(popup), capture(popup, 0.1), cn('222014-084', 0.1)], clock)
+    case.assertEqual(replay.task._next_floor(), 'stamina')
+    replay.task._cancel_stamina_dialog()
+    case.assertFalse(replay.task._is_stamina_dialog())
+    case.assertEqual(replay.actions, [(1, 'WORLD_BOSS_STAMINA_CANCEL')])
+    case.assertEqual(replay.index, 2)
+    left, top, right, bottom = replay.click_areas[0][2]
+    case.assertTrue(430 <= left < right <= 630 and 519 <= top < bottom <= 580)
+""")
+
+    def test_cn_leaf_refill_verifies_balance_before_resuming(self):
+        self.run_cn("""
+from tasks.automaton_tower.profile_store import StaminaSettings
+from tasks.automaton_tower.stamina import FloorStamina
+popup = 'tower-cn-leaf-selected-20261212'
+ready = 'tower-cn-leaf-refilled-20261212'
+with ControlledClock() as clock:
+    replay = TowerReplay([capture(popup), capture(popup, 0.2), capture(ready), cn('222900-237')], clock)
+    replay.task.stamina_settings = StaminaSettings(True, 914)
+    case.assertTrue(replay.task._refill_stamina(FloorStamina(30, 0)))
+    case.assertEqual(replay.task._floor_stamina(replay.task._tower_stamina()), FloorStamina(30, 80))
+    case.assertEqual(replay.task._run_battle(), 'clear')
+    case.assertEqual(replay.actions, [(0, 'TOWER_REFILL_BUY'), (2, 'AUTOMATON_TOWER_BATTLE_START')])
+with ControlledClock() as clock:
+    replay = TowerReplay([capture(popup)], clock)
+    replay.task.stamina_settings = StaminaSettings(True, 915)
+    case.assertFalse(replay.task._refill_stamina(FloorStamina(30, 0)))
+    case.assertEqual(replay.actions, [])
+""")
+
+    def test_cn_shifted_refill_rejects_incomplete_or_conflicting_options(self):
+        self.run_cn("""
+import numpy as np
+from tasks.automaton_tower.profile_store import StaminaSettings
+from tasks.automaton_tower.stamina import FloorStamina
+popup = 'tower-cn-leaf-selected-20261212'
+ready = 'tower-cn-leaf-refilled-20261212'
+leaf = fixture_image(MANIFEST, popup)
+for mode in ('normal', 'double', 'price', 'stone'):
+    # There is no CN skystone-selected capture. Relocate only the actual
+    # CN gold edge for the two conflict/selection simulations.
+    image = leaf.copy()
+    if mode in ('double', 'stone'):
+        image[328:418, 897:903] = leaf[328:418, 378:384]
+    if mode == 'stone':
+        image[328:418, 378:384] = leaf[328:418, 896:902]
+    if mode == 'price':
+        image[385:410, 419:446] = 0
+    with ControlledClock() as clock:
+        frames = [capture(popup), capture(popup, 0.2), capture(ready, 0.1)]
+        replay = TowerReplay(frames, clock)
+        replay.image = np.roll(image, (7, -9), axis=(0, 1))
+        replay.images[popup] = np.roll(leaf if mode == 'stone' else image, (7, -9), axis=(0, 1))
+        replay.task.stamina_settings = StaminaSettings(True, 914)
+        case.assertEqual(replay.task._refill_stamina(FloorStamina(30, 0)), mode in ('normal', 'stone'))
+        expected = []
+        if mode == 'stone':
+            expected.append((0, 'TOWER_REFILL_SELECT_LEAF', (403, 349, 446, 378)))
+        if mode in ('normal', 'stone'):
+            expected.append((len(expected), 'TOWER_REFILL_BUY', (701, 542, 777, 572)))
+        case.assertEqual(replay.click_areas, expected)
+        case.assertEqual(replay.index, 2)
+""")
+
+    def test_cn_final_floor_settlement_confirms_conquest(self):
+        self.run_cn("""
+with ControlledClock() as clock:
+    replay = TowerReplay([
+        capture('tower-cn-floor25-clear-20261212'), capture('tower-cn-floor25-clear-20261212', 0.1),
+        capture('tower-cn-conquest-notice-20261212', 0.1), capture('tower-cn-floor25-clear-20261212', 2.1),
+        capture('tower-cn-conquered-20261212', 0.1),
+    ], clock)
+    case.assertEqual(replay.task._run_battle(), 'clear')
+    case.assertEqual(replay.task._next_floor(), 'finished')
+    case.assertEqual(replay.actions, [(1, 'TOWER_CONQUER'), (2, 'TOWER_CONQUEST_NOTICE')])
+    case.assertEqual(replay.task._settlement_state(), 'complete')
+    case.assertEqual(replay.task._tower_exit_state(), 'landing')
+""")
+
+    def test_cn_active_landing_resumes_without_selecting_difficulty(self):
+        self.run_cn("""
+with ControlledClock() as clock:
+    replay = TowerReplay([
+        capture('tower-cn-active-landing-20261212'), cn('222909-462'), cn('222903-191'),
+    ], clock)
+    replay.task.difficulty = '2'
+    replay.task._tower_stamina = lambda: None
+    case.assertTrue(replay.task._enter_tower())
+    case.assertEqual(replay.task._tower_exit_state(), 'landing')
+    case.assertFalse(replay.task._is_difficulty_page())
+    case.assertTrue(replay.task._enter_floor())
+    case.assertEqual(replay.actions, [(0, 'TOWER_CN_ACTIVE_ENTER'), (1, 'AUTOMATON_TOWER_CHOOSE_TEAM')])
+""")
+
+    def test_cn_fixed_two_waits_for_selection_and_stops_if_locked(self):
+        self.run_cn("""
+from tasks.automaton_tower.difficulty import TowerDifficultyOcr
+with ControlledClock() as clock:
+    replay = TowerReplay([
+        cn('221946-748'), cn('221946-748', 0.5), cn('221950-315', 0.5),
+        capture('tower-cn-stage-two-20261211'), cn('222011-239'), cn('222014-084'),
+    ], clock)
+    replay.task.difficulty = '2'
+    case.assertTrue(replay.task._enter_floor())
+    case.assertEqual(replay.actions, [
+        (0, 'TOWER_STAGE_2'), (2, 'AUTOMATON_TOWER_ENTER'),
+        (3, 'TOWER_STAGE_CONFIRM'), (4, 'AUTOMATON_TOWER_CHOOSE_TEAM'),
+    ])
+with ControlledClock() as clock:
+    replay = TowerReplay([cn('221954-929')], clock)
+    reader = TowerDifficultyOcr('cn')
+    case.assertEqual(reader.read(replay.image, 'highest'), (4, 3))
+    replay.task.difficulty = '4'
+    with case.assertRaisesRegex(RequestHumanTakeover, '尚未解锁'):
+        replay.task._enter_floor()
+    case.assertEqual(replay.actions, [])
+""")
+
     def test_cn_pending_modal_never_uses_generic_confirm_or_background_controls(self):
         self.run_cn("""
 from tasks.automaton_tower.entry import AutomatonTowerEntry
@@ -645,8 +943,12 @@ for suffix in ('221944-879', '222002-635'):
         case.assertTrue(task._is_entry_overlay())
         case.assertFalse(task._is_tower_page())
         case.assertFalse(task._is_floor_page())
-        case.assertFalse(task.ui_page_appear(page_automaton_tower))
-        case.assertTrue(task._handle_tower_entry())
+        case.assertFalse(task.ui_page_appear(page_combat_season))
+        if suffix == '222002-635':
+            with case.assertRaisesRegex(RequestHumanTakeover, 'stage confirmation'):
+                task.leave_tower()
+            case.assertEqual(replay.actions, [])
+        case.assertTrue(task._handle_tower_entry(allow_stage=True))
         replay.screenshot()
         case.assertFalse(task._handle_tower_entry())
         # Bind production methods: TowerReplay stubs unrelated generic popups.
@@ -692,15 +994,19 @@ with ControlledClock() as clock:
         (7, 'AUTOMATON_TOWER_DEVICE_CONFIRM'), (9, 'AUTOMATON_TOWER_NEXT_FLOOR'),
     ])
 for suffix, speed, auto in (
-    ('222020-688', AUTOMATON_TOWER_SPEED_2X, None),
+    # Both two-speed captures show the blue skill controls below the
+    # portraits; the opening frame has no enemy selector yet.
+    ('222020-688', AUTOMATON_TOWER_SPEED_2X, True),
     ('222023-418', AUTOMATON_TOWER_SPEED_1X, True),
     ('222029-545', AUTOMATON_TOWER_SPEED_1X, False),
     ('222031-986', AUTOMATON_TOWER_SPEED_2X, False),
-    ('222033-491', AUTOMATON_TOWER_SPEED_2X, False),
+    ('222033-491', AUTOMATON_TOWER_SPEED_2X, True),
 ):
     with ControlledClock() as clock:
         replay = TowerReplay([cn(suffix)], clock)
         case.assertTrue(speed.match_template_color(replay.image, threshold=30))
+        other = AUTOMATON_TOWER_SPEED_1X if speed is AUTOMATON_TOWER_SPEED_2X else AUTOMATON_TOWER_SPEED_2X
+        case.assertFalse(other.match_template_color(replay.image, threshold=30), suffix)
         case.assertIs(detect_auto_combat_state(replay.task.appear), auto)
 """)
 

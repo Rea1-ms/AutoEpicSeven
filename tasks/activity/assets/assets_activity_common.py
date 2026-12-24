@@ -1,7 +1,7 @@
 from module.base.button import Button, ButtonWrapper
 
 # This file was auto-generated, do not modify it manually. To generate:
-# ``` python -m dev_tools.button_extract ```
+# ``` python -m dev_tools.assets.button_extract ```
 
 COMMON_ACTIVITY_CHECK = ButtonWrapper(
     name='COMMON_ACTIVITY_CHECK',
@@ -19,6 +19,13 @@ COMMON_ACTIVITY_CHECK = ButtonWrapper(
             search=(1044, 593, 1187, 653),
             color=(123, 124, 125),
             button=(1064, 613, 1167, 633),
+        ),
+        Button(
+            file='./assets/cn/activity/common/COMMON_ACTIVITY_CHECK.3.png',
+            area=(67, 20, 117, 46),
+            search=(47, 0, 137, 66),
+            color=(144, 165, 199),
+            button=(67, 20, 117, 46),
         ),
     ],
     global_cn=Button(

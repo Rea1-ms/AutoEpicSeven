@@ -1,13 +1,15 @@
 import argparse
+import os
 import queue
 import threading
 import time
 from datetime import datetime
-from functools import partial
+from functools import partial, wraps
 from pathlib import Path
 from typing import Dict, List, Optional
 
 from pywebio import config as webconfig
+from pywebio.io_ctrl import output_register_callback
 from pywebio.output import (
     Output,
     clear,
@@ -42,16 +44,19 @@ from pywebio.session import (
 import module.webui.lang as lang
 from module.config.config import AzurLaneConfig, Function
 from module.config.config_manual import ManualConfig
-from module.config.deep import deep_get, deep_iter, deep_set
+from module.config.deep import deep_get, deep_iter
 from module.config.utils import (
     alas_instance,
     alas_template,
+    config_file_lock,
     dict_to_kv,
     filepath_args,
     filepath_config,
     read_file,
 )
+from module.game_info.redeem_codes import load_redeem_codes
 from module.logger import logger
+from module.webui.activity_calendar import ACTIVITY_CALENDAR_PAGE, put_activity_calendar
 from module.webui.base import Frame
 from module.webui.fake import (
     get_config_mod,
@@ -62,8 +67,17 @@ from module.webui.lang import _t, t
 from module.webui.patch import patch_executor, patch_mimetype
 from module.webui.pin import put_input, put_select
 from module.webui.process_manager import ProcessManager
+from module.webui.redeem_codes import (
+    REDEEM_CODES_PAGE,
+    REDEEM_COUPON_URL,
+    put_redeem_code_list,
+)
 from module.webui.remote_access import RemoteAccess
-from module.webui.runtime_ui import RuntimeUI, put_system_notification_settings
+from module.webui.runtime_ui import (
+    RuntimeUI,
+    put_idle_helpers,
+    put_system_notification_settings,
+)
 from module.webui.setting import State
 from module.webui.task_extension import (
     get_task_start,
@@ -104,6 +118,18 @@ patch_mimetype()
 task_handler = TaskHandler()
 
 
+def page_transition(func):
+    # This must wrap use_scope itself: clear=True removes the old controls
+    # before the method starts. A refresh in that gap would create missing
+    # scopes at the root, stealing their names from the incoming page.
+    @wraps(func)
+    def render(self, *args, **kwargs):
+        with self.task_handler.render_lock:
+            return func(self, *args, **kwargs)
+
+    return render
+
+
 class AlasGUI(Frame):
     ALAS_MENU: Dict[str, Dict[str, List[str]]]
     ALAS_ARGS: Dict[str, Dict[str, Dict[str, Dict[str, str]]]]
@@ -127,6 +153,8 @@ class AlasGUI(Frame):
         self.alas_mod = "alas"
         self.alas_config = AzurLaneConfig("template")
         self.alas_config_hidden = set()
+        self.alas_select_options = {}
+        self._log: RichLog | None = None
         self.initial()
         # rendered state cache
         self.rendered_cache = []
@@ -161,6 +189,7 @@ class AlasGUI(Frame):
         if current_date.month == 4 and current_date.day == 1:
             self.af_flag = True
 
+    @page_transition
     @use_scope("aside_instance")
     def set_aside_status(self) -> None:
         flag = True
@@ -197,10 +226,13 @@ class AlasGUI(Frame):
             self.load_home = False
         if not flag:
             # Redraw lost focus, now focus on aside button
-            aside_name = get_localstorage("aside")
-            self.active_button("aside", aside_name)
+            self.active_button("aside", self.alas_name or "Home")
 
         return
+
+    @page_transition
+    def _refresh_status(self):
+        self.state_switch.switch()
 
     @use_scope("header_status")
     def set_status(self, state: int) -> None:
@@ -295,6 +327,7 @@ class AlasGUI(Frame):
 
         self.alas_overview()
 
+    @page_transition
     @use_scope("content", clear=True)
     def alas_set_group(self, task: str) -> None:
         """
@@ -324,6 +357,7 @@ class AlasGUI(Frame):
     def set_group(self, group, arg_dict, config, task):
         group_name = group[0]
         select_options = self.alas_config.get_select_options(config)
+        self.alas_select_options = select_options
 
         output_list: list[tuple[str, Output]] = []
         for arg, arg_dict in deep_iter(arg_dict, depth=1):
@@ -446,6 +480,32 @@ class AlasGUI(Frame):
                 ])
             ])
 
+    def _page_action(self, callback):
+        page = self.task_handler.page_token
+
+        def invoke():
+            with self.task_handler.render_lock:
+                if page is self.task_handler.page_token:
+                    return callback()
+
+        return invoke
+
+    def _scheduler_button(self, task=None):
+        def stop():
+            self.alas.stop()
+
+        return BinarySwitchButton(
+            label_on=t("Gui.Button.Stop"),
+            label_off=t("Gui.Button.Start"),
+            onclick_on=self._page_action(get_task_stop(self, task, stop) if task else stop),
+            onclick_off=partial(self._start_alas, task, page=self.task_handler.page_token),
+            get_state=lambda: self.alas.alive,
+            color_on="off",
+            color_off="on",
+            scope="scheduler_btn",
+        )
+
+    @page_transition
     @use_scope("content", clear=True)
     def alas_overview(self) -> None:
         self.init_menu(name="Overview")
@@ -488,16 +548,7 @@ class AlasGUI(Frame):
                 ],
             )
 
-        switch_scheduler = BinarySwitchButton(
-            label_on=t("Gui.Button.Stop"),
-            label_off=t("Gui.Button.Start"),
-            onclick_on=lambda: self.alas.stop(),
-            onclick_off=self._start_alas,
-            get_state=lambda: self.alas.alive,
-            color_on="off",
-            color_off="on",
-            scope="scheduler_btn",
-        )
+        switch_scheduler = self._scheduler_button()
 
         log = RichLog("log")
 
@@ -517,7 +568,7 @@ class AlasGUI(Frame):
                     # Empty content to left-align last row
                 ] + [put_html("<i></i>")] * min(len(self.ALAS_STORED), 4))
             ])
-            put_scope("log", [put_html("")])
+            put_scope("log", [log.output()])
 
         log.console.width = log.get_width()
 
@@ -535,36 +586,51 @@ class AlasGUI(Frame):
         self.task_handler.add(switch_scheduler.g(), 1, True)
         self.task_handler.add(switch_log_scroll.g(), 1, True)
         self.task_handler.add(self.alas_update_overview_task, 10, True)
-        self.task_handler.add(log.put_log(self.alas), 0.25, True)
+        self._start_log_updates(log)
+
+    def _start_log_updates(self, log: RichLog) -> None:
+        manager = self.alas
+        self._log = log
+        log.mount(self._log_callback, manager.renderables_max_length)
+        self.task_handler.add(log.put_log(manager), 0.25, True)
+
+    def _request_log_batch(self, request) -> None:
+        log = self._log
+        if log is not None and isinstance(request, dict) and request.get("id") == log.id:
+            log.request_batch(request.get("generation"), request.get("cursor"))
 
     def _init_alas_config_watcher(self) -> None:
+        if not self.alas_name:
+            return
+        owner = self.alas_config
+
         def put_queue(path, value):
-            self.modified_config_queue.put({"name": path, "value": value})
+            self.modified_config_queue.put((owner, path, value))
 
         for path in get_alas_config_listen_path(self.ALAS_ARGS):
             pin_on_change(
-                name="_".join(path), onchange=partial(put_queue, ".".join(path))
+                name="_".join(path), onchange=partial(put_queue, ".".join(path)), clear=True
             )
         logger.info("Init config watcher done.")
 
     def _alas_thread_update_config(self) -> None:
-        modified = {}
         while self.alive:
             try:
-                d = self.modified_config_queue.get(timeout=10)
-                config_name = self.alas_name
-                config_updater = self.alas_config
+                owner, path, value = self.modified_config_queue.get(timeout=10)
             except queue.Empty:
                 continue
-            modified[d["name"]] = d["value"]
+            changes = {path: value}
             while True:
                 try:
-                    d = self.modified_config_queue.get(timeout=1)
-                    modified[d["name"]] = d["value"]
+                    next_owner, path, value = self.modified_config_queue.get(timeout=1)
                 except queue.Empty:
-                    self._save_config(modified, config_name, config_updater)
-                    modified.clear()
+                    self._save_config(changes, owner.config_name, owner)
                     break
+                if next_owner is not owner:
+                    self._save_config(changes, owner.config_name, owner)
+                    owner = next_owner
+                    changes = {}
+                changes[path] = value
 
     def _save_config(
             self,
@@ -573,61 +639,54 @@ class AlasGUI(Frame):
             config_updater: AzurLaneConfig = State.config_updater,
     ) -> None:
         try:
-            valid = []
+            changes = {}
+            pin_values = {}
             invalid = []
-            config = config_updater.read_file(config_name)
-            previous_options = config_updater.get_select_options(config)
-            for k, v in modified.copy().items():
-                valuetype = deep_get(self.ALAS_ARGS, k + ".valuetype")
+            for k, v in modified.items():
+                valuetype = deep_get(config_updater.args, k + ".valuetype")
                 v = parse_pin_value(v, valuetype)
-                validate = deep_get(self.ALAS_ARGS, k + ".validate")
+                validate = deep_get(config_updater.args, k + ".validate")
                 if not len(str(v)):
-                    default = deep_get(self.ALAS_ARGS, k + ".value")
-                    modified[k] = default
-                    deep_set(config, k, default)
-                    valid.append(k)
-                    pin["_".join(k.split("."))] = default
-
+                    default = deep_get(config_updater.args, k + ".value")
+                    changes[k] = default
+                    pin_values[k] = default
                 elif not validate or re_fullmatch(validate, v):
-                    deep_set(config, k, v)
-                    modified[k] = v
-                    valid.append(k)
-
+                    changes[k] = v
                     for set_key, set_value in config_updater.save_callback(k, v):
-                        modified[set_key] = set_value
-                        deep_set(config, set_key, set_value)
-                        valid.append(set_key)
-                        pin["_".join(set_key.split("."))] = to_pin_value(set_value)
+                        changes[set_key] = set_value
+                        pin_values[set_key] = to_pin_value(set_value)
                 else:
-                    modified.pop(k)
                     invalid.append(k)
-                    logger.warning(f"Invalid value {v} for key {k}, skip saving.")
-            self.pin_remove_invalid_mark(valid)
+                    logger.warning(f"Invalid value for key {k}, skip saving.")
+
+            if changes:
+                config = config_updater.update_fields(config_name, changes)
+                logger.info(f"Save config {filepath_config(config_name)}, {dict_to_kv(changes)}")
+
+            if self.alas_name != config_name or self.alas_config is not config_updater:
+                return
+            self.pin_remove_invalid_mark(list(changes))
             self.pin_set_invalid_mark(invalid)
+            if not changes:
+                return
+            for path, value in pin_values.items():
+                pin[path.replace(".", "_")] = value
             new_hidden_args = config_updater.get_hidden_args(config)
             for k in new_hidden_args - self.alas_config_hidden:
                 self.pin_set_hidden_arg(k, type_=deep_get(self.ALAS_ARGS, f"{k}.type"))
             for k in self.alas_config_hidden - new_hidden_args:
                 self.pin_remove_hidden_arg(k, type_=deep_get(self.ALAS_ARGS, f"{k}.type"))
             self.alas_config_hidden = new_hidden_args
-            self._update_select_options(config, config_updater, previous_options, modified)
-
-            if modified:
-                toast(
-                    t("Gui.Toast.ConfigSaved"),
-                    duration=1,
-                    color="success",
-                )
-                logger.info(
-                    f"Save config {filepath_config(config_name)}, {dict_to_kv(modified)}"
-                )
-                config_updater.write_file(config_name, config)
+            self._update_select_options(config, config_updater, changes)
+            toast(t("Gui.Toast.ConfigSaved"), duration=1, color="success")
         except Exception as e:
             logger.exception(e)
 
-    def _update_select_options(self, config, config_updater, previous_options, modified):
+    def _update_select_options(self, config, config_updater, modified):
         """Refresh dependent candidates after the normal configuration save debounce."""
-        for path, options in config_updater.get_select_options(config).items():
+        previous_options = self.alas_select_options
+        self.alas_select_options = config_updater.get_select_options(config)
+        for path, options in self.alas_select_options.items():
             if options == previous_options.get(path) and path not in modified:
                 continue
             _, group, argument = path.split(".")
@@ -642,8 +701,9 @@ class AlasGUI(Frame):
                 value=value,
             )
 
+    @page_transition
     def alas_update_overview_task(self) -> None:
-        if not self.visible:
+        if self.page != "Overview" or not self.visible:
             return
         self.alas_config.load()
         self.alas_config.get_next_task()
@@ -660,25 +720,37 @@ class AlasGUI(Frame):
             running = []
             pending = []
         waiting = self.alas_config.waiting_task
+        regular = {task.command: task.next_run for task in waiting}
+        if alive:
+            waiting, running = self.runtime_ui.overview_tasks(self.alas_name, waiting, running)
 
         def put_task(func: Function):
+            when = func.next_run
+            if isinstance(when, datetime):
+                when = when.replace(microsecond=0)
             with use_scope(f"overview-task_{func.command}"):
                 put_column(
                     [
                         put_text(t(f"Task.{func.command}.name")).style("--arg-title--"),
-                        put_text(str(func.next_run)).style("--arg-help--"),
+                        put_text(str(when)).style("--arg-help--"),
                     ],
                     size="auto auto",
                 )
                 put_button(
                     label=t("Gui.Button.Setting"),
-                    onclick=lambda: self.alas_set_group(func.command),
+                    onclick=self._page_action(partial(self.alas_set_group, func.command)),
                     color="off",
                 )
+                if alive:
+                    put_idle_helpers(self.alas_name, func.command, regular.get(func.command))
 
         if self.scope_expired_then_add("pending_task", [
             alive,
-            self.alas_config.pending_task
+            self.alas_config.pending_task,
+            self.alas_config.waiting_task,
+            waiting,
+            running,
+            self.runtime_ui.idle_schedule,
         ]):
             clear("running_tasks")
             clear("pending_tasks")
@@ -713,6 +785,7 @@ class AlasGUI(Frame):
             ]):
                 self.set_dashboard(arg, arg_dict, deep_get(self.alas_config.data, keys=path, default={}))
 
+    @page_transition
     @use_scope("content", clear=True)
     def alas_daemon_overview(self, task: str) -> None:
         self.init_menu(name=task)
@@ -727,7 +800,7 @@ class AlasGUI(Frame):
                     put_scope("scheduler-bar"),
                     put_scope("groups"),
                     put_scope("daemon-log-bar"),
-                    put_scope("log", [put_html("")]),
+                    put_scope("log", [log.output()]),
                 ],
             )
         else:
@@ -743,7 +816,7 @@ class AlasGUI(Frame):
                                 [put_scope("scheduler-bar"), put_scope("daemon-log-bar")],
                             ),
                             put_scope("groups"),
-                            put_scope("log", [put_html("")]),
+                            put_scope("log", [log.output()]),
                         ],
                     ),
                     put_none(),
@@ -759,16 +832,7 @@ class AlasGUI(Frame):
             )
             put_scope("scheduler_btn")
 
-        switch_scheduler = BinarySwitchButton(
-            label_on=t("Gui.Button.Stop"),
-            label_off=t("Gui.Button.Start"),
-            onclick_on=get_task_stop(self, task, lambda: self.alas.stop()),
-            onclick_off=partial(self._start_alas, task),
-            get_state=lambda: self.alas.alive,
-            color_on="off",
-            color_off="on",
-            scope="scheduler_btn",
-        )
+        switch_scheduler = self._scheduler_button(task)
 
         with use_scope("daemon-log-bar"):
             with use_scope("log-title"):
@@ -820,7 +884,7 @@ class AlasGUI(Frame):
 
         self.task_handler.add(switch_scheduler.g(), 1, True)
         self.task_handler.add(switch_log_scroll.g(), 1, True)
-        self.task_handler.add(log.put_log(self.alas), 0.25, True)
+        self._start_log_updates(log)
 
     @use_scope("menu", clear=True)
     def dev_set_menu(self) -> None:
@@ -856,11 +920,24 @@ class AlasGUI(Frame):
             color="menu",
         ).style(f"--menu-Utils--")
 
+        put_button(
+            label=t("Gui.MenuDevelop.RedeemCodes"),
+            onclick=self.dev_redeem_codes,
+            color="menu",
+        ).style(f"--menu-{REDEEM_CODES_PAGE}--")
+
+        put_button(
+            label=t("Gui.MenuDevelop.ActivityCalendar"),
+            onclick=self.dev_activity_calendar,
+            color="menu",
+        ).style(f"--menu-{ACTIVITY_CALENDAR_PAGE}--")
+
     def dev_translate(self) -> None:
         go_app("translate", new_window=True)
         lang.TRANSLATE_MODE = True
         self.show()
 
+    @page_transition
     @use_scope("content", clear=True)
     def dev_update(self) -> None:
         self.init_menu(name="Update")
@@ -946,6 +1023,10 @@ class AlasGUI(Frame):
                     "--loading-border--"
                 )
                 put_text(t("Gui.Update.UpdateChecking"), scope="updater_state")
+            elif state == "replace package":
+                put_text("运行依赖已变更，当前任务不受影响。请将新版完整包解压到新目录并备份原配置。",
+                         scope="updater_state")
+                put_button(t("Gui.Button.RetryUpdate"), onclick=updater.check_update, scope="updater_btn")
             elif state == "failed":
                 put_loading("grow", "danger", "updater_loading").style(
                     "--loading-grow--"
@@ -1031,6 +1112,7 @@ class AlasGUI(Frame):
 
         updater.check_update()
 
+    @page_transition
     @use_scope("content", clear=True)
     def dev_utils(self) -> None:
         self.init_menu(name="Utils")
@@ -1047,6 +1129,7 @@ class AlasGUI(Frame):
 
         put_button(label="Force restart", onclick=_force_restart)
 
+    @page_transition
     @use_scope("content", clear=True)
     def dev_remote(self) -> None:
         self.init_menu(name="Remote")
@@ -1110,6 +1193,36 @@ class AlasGUI(Frame):
 
         self.task_handler.add(remote_switch.g(), delay=1, pending_delete=True)
 
+    @page_transition
+    def dev_redeem_codes(self) -> None:
+        self.init_menu(name=REDEEM_CODES_PAGE)
+        self.set_title(t("Gui.MenuDevelop.RedeemCodes"))
+        with use_scope("content"):
+            put_link(t("Gui.RedeemCodes.Redeem"), REDEEM_COUPON_URL, new_window=True)
+            put_scope("redeem_code_list")
+        self._update_redeem_codes()
+        self.task_handler.add(self._update_redeem_codes, 1, pending_delete=True)
+
+    def _update_redeem_codes(self) -> None:
+        if self.page != REDEEM_CODES_PAGE or not self.visible:
+            return
+        try:
+            codes = load_redeem_codes()
+        except (OSError, TypeError, ValueError):
+            codes = None
+        if self.scope_expired_then_add("redeem_code_list", codes):
+            with use_scope("redeem_code_list", create_scope=False):
+                clear("redeem_code_list")
+                put_redeem_code_list(codes)
+
+    @page_transition
+    def dev_activity_calendar(self) -> None:
+        self.init_menu(name=ACTIVITY_CALENDAR_PAGE)
+        self.set_title(t("Gui.MenuDevelop.ActivityCalendar"))
+        with use_scope("content"):
+            put_activity_calendar()
+
+    @page_transition
     def ui_develop(self) -> None:
         if not self.is_mobile:
             self.show()
@@ -1122,8 +1235,19 @@ class AlasGUI(Frame):
             del self.alas
         self.state_switch.switch()
 
-    def _start_alas(self, task: str | None = None) -> None:
-        if self.alas_name not in alas_instance(include_default=False):
+    def _start_alas(self, task: str | None = None, *, page=None) -> None:
+        # The directory scan can overlap a switch. Validate the click again
+        # before reading the active profile and keep it stable through start.
+        profiles = alas_instance(include_default=False)
+        with self.task_handler.render_lock:
+            if page is not None and page is not self.task_handler.page_token:
+                return
+            if self.alas_name in profiles:
+                if task is None:
+                    self.alas.start(None, updater.event)
+                else:
+                    get_task_start(self, task, lambda: self.alas.start(task))()
+                return
             self.show()
             toast(
                 "配置文件不存在，请重新选择或新增配置。"
@@ -1131,12 +1255,8 @@ class AlasGUI(Frame):
                 else "Configuration file not found. Select or add a configuration.",
                 color="warning",
             )
-            return
-        if task is None:
-            self.alas.start(None, updater.event)
-        else:
-            get_task_start(self, task, lambda: self.alas.start(task))()
 
+    @page_transition
     def ui_alas(self, config_name: str) -> None:
         if config_name == self.alas_name:
             self.expand_menu()
@@ -1151,11 +1271,29 @@ class AlasGUI(Frame):
         self.initial()
         self.alas_set_menu()
 
+    @staticmethod
+    def _create_instance(name: str, origin: str) -> Optional[str]:
+        if not name.strip() or set(name) & set(".\\/:*?\"'<>|"):
+            return "Gui.AddAlas.InvalidChar"
+        if name.casefold().startswith("template"):
+            return "Gui.AddAlas.InvalidPrefixTemplate"
+
+        mod = get_config_mod(origin)
+        with config_file_lock(name, mod):
+            # Check inside the destination lock so two browser sessions cannot
+            # both pass the check before either one publishes its copy.
+            if (any(existing.casefold() == name.casefold() for existing in alas_instance(include_default=False))
+                    or Path(filepath_config(name, mod)).exists()):
+                return "Gui.AddAlas.FileExist"
+            data = State.config_updater.read_file(origin)
+            State.config_updater.write_file(name, data, mod)
+        return None
+
     def ui_add_alas(self) -> None:
         with popup(t("Gui.AddAlas.PopupTitle")) as s:
 
             def get_unused_name():
-                all_name = alas_instance()
+                all_name = {name.casefold() for name in alas_instance()}
                 for i in range(2, 100):
                     if f"aes{i}" not in all_name:
                         return f"aes{i}"
@@ -1166,22 +1304,13 @@ class AlasGUI(Frame):
                 name = pin["AddAlas_name"]
                 origin = pin["AddAlas_copyfrom"]
 
-                if name in alas_instance():
-                    err = "Gui.AddAlas.FileExist"
-                elif set(name) & set(".\\/:*?\"'<>|"):
-                    err = "Gui.AddAlas.InvalidChar"
-                elif name.lower().startswith("template"):
-                    err = "Gui.AddAlas.InvalidPrefixTemplate"
-                else:
-                    err = ""
+                err = self._create_instance(name, origin)
                 if err:
                     clear(s)
                     put(name, origin)
                     put_error(t(err), scope=s)
                     return
 
-                r = load_config(origin).read_file(origin)
-                State.config_updater.write_file(name, r, get_config_mod(origin))
                 self.set_aside()
                 self.active_button("aside", self.alas_name)
                 close_popup()
@@ -1204,6 +1333,7 @@ class AlasGUI(Frame):
 
             put()
 
+    @page_transition
     def show(self) -> None:
         self._show()
         self.load_home = True
@@ -1273,6 +1403,9 @@ class AlasGUI(Frame):
     def run(self) -> None:
         # setup gui
         set_env(title="AES", output_animation=False)
+        self._log_callback = output_register_callback(self._request_log_batch, serial_mode=True)
+        log_script = Path(__file__).with_name("assets") / "js" / "log.js"
+        run_js(log_script.read_text(encoding="utf-8"))
         add_css(filepath_css("alas"))
         if self.is_mobile:
             add_css(filepath_css("alas-mobile"))
@@ -1305,9 +1438,6 @@ class AlasGUI(Frame):
 
         aside = get_localstorage("aside")
         self.show()
-
-        # init config watcher
-        self._init_alas_config_watcher()
 
         # save config
         _thread_save_config = threading.Thread(target=self._alas_thread_update_config)
@@ -1355,7 +1485,7 @@ class AlasGUI(Frame):
             name="update_state",
         )
 
-        self.task_handler.add(self.state_switch.g(), 2)
+        self.task_handler.add(self._refresh_status, 2)
         self.task_handler.add(self.set_aside_status, 2)
         self.task_handler.add(visibility_state_switch.g(), 15)
         self.task_handler.add(update_switch.g(), 1)
@@ -1377,6 +1507,18 @@ def debug():
     """
     startup()
     AlasGUI().run()
+
+
+_control_server = None
+
+
+def start_local_control():
+    global _control_server
+    if not os.getenv("AES_CONTROL_PORT") or _control_server is not None:
+        return
+    from module.webui.control_server import start_control
+
+    _control_server = start_control()
 
 
 def startup():
@@ -1403,6 +1545,10 @@ def clearup():
     Notice: Ensure run it before uvicorn reload app,
     all process will NOT EXIT after close electron app.
     """
+    global _control_server
+    if _control_server is not None:
+        _control_server.stop()
+        _control_server = None
     logger.info("Start clearup")
     RemoteAccess.kill_ssh_process()
     # close_discord_rpc()
@@ -1476,6 +1622,7 @@ def app():
             lambda: ProcessManager.restart_processes(
                 instances=instances, ev=updater.event
             ),
+            start_local_control,
         ],
         on_shutdown=[clearup],
     )

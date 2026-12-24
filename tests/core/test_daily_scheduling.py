@@ -1,10 +1,16 @@
 import copy
+import multiprocessing
 import unittest
 from datetime import datetime, timedelta
+from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
+from filelock import Timeout
+
+from module.config.config_updater import ConfigUpdater
 from module.config.deep import deep_get, deep_set
+from module.config.utils import config_file_lock
 from tasks.mission_reward.scheduling import (
     DAILY_PLAN_PATH,
     _current_daily_plan,
@@ -12,6 +18,98 @@ from tasks.mission_reward.scheduling import (
     daily_snapshot_context,
     should_schedule_mission_reward,
 )
+from tests.support.offline import retained_directory
+
+
+def _concurrent_web_save(name, contention):
+    def check_writer_lock(config_name, mod_name):
+        lock = config_file_lock(config_name, mod_name)
+        try:
+            with lock.acquire(timeout=0):
+                raise AssertionError("scheduler did not hold its configuration lock")
+        except Timeout:
+            contention.set()
+        return lock
+
+    with patch('module.config.config_updater.config_file_lock', check_writer_lock):
+        ConfigUpdater().update_fields(name, {'Combat.Combat.FastCombatCount': 9})
+
+
+class ConfigPersistenceTests(unittest.TestCase):
+    def setUp(self):
+        from module.config.config import AzurLaneConfig
+
+        directory_context = retained_directory('config-save')
+        directory = directory_context.__enter__()
+        self.addCleanup(directory_context.__exit__, None, None, None)
+        self.name = str(Path(directory) / 'profile')
+
+        def retained_profile(name, mod_name):
+            self.assertEqual((name, mod_name), (self.name, 'alas'))
+            return self.name
+
+        class RetainedScheduler(AzurLaneConfig):
+            def read_file(self, name, *, mod_name='alas'):
+                return ConfigUpdater.read_file(self, retained_profile(name, mod_name))
+
+            @staticmethod
+            def write_file(name, data, mod_name='alas'):
+                ConfigUpdater.write_file(retained_profile(name, mod_name), data)
+
+        self.web = ConfigUpdater()
+        self.scheduler = RetainedScheduler(self.name, task='Arena')
+        self.target = datetime.now().replace(microsecond=0) + timedelta(hours=3)
+        self.next_run = 'Arena.Scheduler.NextRun'
+        self.combat_count = 'Combat.Combat.FastCombatCount'
+
+    def test_stale_scheduler_and_web_keep_each_others_fields(self):
+        stale_web = self.web.read_file(self.name)
+        self.web.update_fields(self.name, {self.combat_count: 7})
+        self.scheduler.modified[self.next_run] = self.target
+        self.scheduler.save()
+        self.assertEqual(deep_get(self.web.read_file(self.name), self.combat_count), 7)
+        self.assertNotEqual(deep_get(stale_web, self.next_run), self.target)
+        committed = self.web.update_fields(self.name, {self.combat_count: 9})
+        self.assertEqual(deep_get(committed, self.next_run), self.target)
+        self.assertEqual(deep_get(self.web.read_file(self.name), self.next_run), self.target)
+
+    def test_failed_scheduler_write_can_be_retried(self):
+        with (patch.object(self.scheduler, 'write_file', side_effect=OSError('disk full')),
+              self.assertRaises(OSError), self.scheduler.multi_set()):
+            self.scheduler.Scheduler_NextRun = self.target
+        self.assertTrue(self.scheduler.auto_update)
+        self.assertEqual(self.scheduler.modified[self.next_run], self.target)
+        self.web.update_fields(self.name, {self.combat_count: 9})
+        self.scheduler.update()
+        self.assertEqual(self.scheduler.modified, {})
+        committed = self.web.read_file(self.name)
+        self.assertEqual(deep_get(committed, self.next_run), self.target)
+        self.assertEqual(deep_get(committed, self.combat_count), 9)
+
+    def test_concurrent_writers_read_after_previous_commit(self):
+        context = multiprocessing.get_context('spawn')
+        contention = context.Event()
+        process = context.Process(target=_concurrent_web_save, args=(self.name, contention))
+        write = self.scheduler.write_file
+
+        def write_while_web_is_waiting(*args, **kwargs):
+            process.start()
+            self.assertTrue(contention.wait(20), "web writer did not contend for scheduler lock")
+            write(*args, **kwargs)
+
+        try:
+            with patch.object(self.scheduler, 'write_file', side_effect=write_while_web_is_waiting):
+                self.scheduler.Scheduler_NextRun = self.target
+        finally:
+            if process.pid:
+                process.join(20)
+                if process.is_alive():
+                    process.terminate()
+                    process.join()
+        self.assertEqual(process.exitcode, 0)
+        committed = self.web.read_file(self.name)
+        self.assertEqual(deep_get(committed, self.combat_count), 9)
+        self.assertEqual(deep_get(committed, self.next_run), self.target)
 
 
 class DailySchedulingTest(unittest.TestCase):

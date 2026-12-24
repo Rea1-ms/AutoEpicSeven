@@ -3,8 +3,10 @@ import os
 import random
 import string
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 import yaml
+from filelock import FileLock
 
 import module.config.server as server_
 from deploy.Windows.atomic import atomic_read_text, atomic_read_bytes, atomic_write
@@ -49,6 +51,12 @@ def filepath_config(filename, mod_name='alas'):
         return os.path.join('./config', f'{filename}.json')
     else:
         return os.path.join('./config', f'{filename}.{mod_name}.json')
+
+
+def config_file_lock(config_name, mod_name='alas'):
+    path = Path(filepath_config(config_name, mod_name))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    return FileLock(path.with_name(path.name.casefold() + '.lock'))
 
 
 def filepath_code():
@@ -273,7 +281,14 @@ def dict_to_kv(dictionary, allow_none=True):
     Returns:
         str: Such as `path='Scheduler.ServerUpdate', value=True`
     """
-    return ', '.join([f'{k}={repr(v)}' for k, v in dictionary.items() if allow_none or v is not None])
+    fields = []
+    for key, value in dictionary.items():
+        if value is None and not allow_none:
+            continue
+        if key in ('Alas.Error.OnePushConfig', 'Error_OnePushConfig'):
+            value = '<redacted>'
+        fields.append(f'{key}={value!r}')
+    return ', '.join(fields)
 
 
 def server_timezone() -> timedelta:

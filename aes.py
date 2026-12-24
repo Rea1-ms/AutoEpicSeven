@@ -3,9 +3,17 @@ from datetime import datetime, timedelta
 
 from module.alas import AzurLaneAutoScript
 from module.logger import logger
+from tasks.activity.artena_schedule import ARTENA_IDLE
 
 
 class AutoEpicSeven(AzurLaneAutoScript):
+    idle_tasks = (ARTENA_IDLE,)
+    wait_for_combat = False
+
+    def idle_artena_forge(self):
+        from tasks.activity.artena_schedule import run_idle_forge
+        return run_idle_forge(self)
+
     def restart(self):
         from tasks.login.login import Login
         Login(self.config, device=self.device).app_restart()
@@ -39,71 +47,92 @@ class AutoEpicSeven(AzurLaneAutoScript):
 
     def data_update(self):
         from tasks.item.data_update import DataUpdate
-        DataUpdate(config=self.config, device=self.device).run()
+        return DataUpdate(config=self.config, device=self.device).run()
 
     def gacha(self):
         from tasks.gacha.gacha import Gacha
-        Gacha(config=self.config, device=self.device, task="Gacha").run()
+        return Gacha(config=self.config, device=self.device, task="Gacha").run()
 
     def sanctuary_daily(self):
         from tasks.sanctuary.sanctuary import Sanctuary
-        Sanctuary(config=self.config, device=self.device, task="SanctuaryDaily").run_daily_task()
+        return Sanctuary(config=self.config, device=self.device, task="SanctuaryDaily").run_daily_task()
 
     def sanctuary_monthly(self):
         from tasks.sanctuary.sanctuary import Sanctuary
-        Sanctuary(config=self.config, device=self.device, task="SanctuaryMonthly").run_monthly_task()
+        return Sanctuary(config=self.config, device=self.device, task="SanctuaryMonthly").run_monthly_task()
 
     def automaton_tower(self):
         from tasks.automaton_tower.automaton_tower import AutomatonTower
-        AutomatonTower(config=self.config, device=self.device, task="AutomatonTower").run()
+        return AutomatonTower(config=self.config, device=self.device, task="AutomatonTower").run()
 
     def buy_penguins(self):
         from tasks.sanctuary.buy_penguins import BuyPenguins
-        BuyPenguins(config=self.config, device=self.device, task="BuyPenguins").run()
+        return BuyPenguins(config=self.config, device=self.device, task="BuyPenguins").run()
 
     def knights(self):
         from tasks.knights.knights import Knights
-        Knights(config=self.config, device=self.device, task="Knights").run()
+        return Knights(config=self.config, device=self.device, task="Knights").run()
 
     def secret_shop(self):
         from tasks.secret_shop.secret_shop import SecretShop
-        SecretShop(config=self.config, device=self.device).run()
+        return SecretShop(config=self.config, device=self.device).run()
 
     def pets(self):
         from tasks.pets.pets import Pets
-        Pets(config=self.config, device=self.device, task="Pets").run()
+        return Pets(config=self.config, device=self.device, task="Pets").run()
 
     def pets_gift(self):
         from tasks.pets.pets_gift import PetsGift
-        PetsGift(config=self.config, device=self.device, task="PetsGift").run()
+        return PetsGift(config=self.config, device=self.device, task="PetsGift").run()
 
     def store(self):
         from tasks.store.store import Store
-        Store(config=self.config, device=self.device, task="Store").run()
+        return Store(config=self.config, device=self.device, task="Store").run()
 
     def mission_reward(self):
         from tasks.mission_reward.mission_reward import MissionReward
-        MissionReward(config=self.config, device=self.device, task="MissionReward").run()
+        return MissionReward(config=self.config, device=self.device, task="MissionReward").run()
 
     def mail(self):
         from tasks.mail.mail import Mail
-        Mail(config=self.config, device=self.device, task="Mail").run()
+        return Mail(config=self.config, device=self.device, task="Mail").run()
+
+    def redeem_code(self):
+        from tasks.redeem_code.redeem_code import RedeemCode
+        return RedeemCode(config=self.config, device=self.device, task="RedeemCode").run()
 
     def arena(self):
         from tasks.arena.arena import Arena
-        Arena(config=self.config, device=self.device, task="Arena").run()
+        return Arena(config=self.config, device=self.device, task="Arena").run()
 
     def combat(self):
         from tasks.dungeon.dungeon import Combat
-        Combat(config=self.config, device=self.device, task="Combat").run()
+
+        combat = Combat(config=self.config, device=self.device, task="Combat")
+        success = combat.run()
+        # Keep the whole wait inside one dispatch and its login-recovery scope.
+        # NextRun alone can also mean stamina regeneration or tomorrow's daily.
+        while success and self.wait_for_combat and self.config.cross_get("Combat.CombatRuntime.Session.active"):
+            target = self.config.cross_get("Combat.Scheduler.NextRun")
+            logger.info(f"Combat: wait for background settlement until {target}")
+            if not self.wait_until(target):
+                logger.warning("Combat: configuration changed, stop waiting without starting another task")
+                return False
+            self.device.stuck_record_clear()
+            self.device.click_record_clear()
+            self.device.screenshot()
+            self.device.screenshot_tracking.clear()
+            combat = Combat(config=self.config, device=self.device, task="Combat")
+            success = combat.run(resume_only=True)
+        return success
 
     def limited_activity(self):
         from tasks.activity.limited_activity import LimitedActivityEntry
-        LimitedActivityEntry(config=self.config, device=self.device, task="LimitedActivity").run()
+        return LimitedActivityEntry(config=self.config, device=self.device, task="LimitedActivity").run()
 
     def special_activity(self):
         from tasks.activity.entry import SpecialActivityEntry
-        SpecialActivityEntry(config=self.config, device=self.device, task="SpecialActivity").run()
+        return SpecialActivityEntry(config=self.config, device=self.device, task="SpecialActivity").run()
 
     def combat_farm(self):
         from tasks.dungeon.dungeon import Combat
@@ -126,7 +155,7 @@ class AutoEpicSeven(AzurLaneAutoScript):
 
     def community_aio(self):
         from tasks.community_aio.community_aio import CommunityAio
-        CommunityAio(config=self.config, device=self.device, task="CommunityAio").run()
+        return CommunityAio(config=self.config, device=self.device, task="CommunityAio").run()
 
     def benchmark(self):
         from module.daemon.benchmark import run_benchmark
@@ -134,11 +163,11 @@ class AutoEpicSeven(AzurLaneAutoScript):
 
     def equipment_reroll(self):
         from tasks.equipment_reroll.equipment_reroll import EquipmentReroll
-        EquipmentReroll(config=self.config, device=self.device, task="EquipmentReroll").run()
+        return EquipmentReroll(config=self.config, device=self.device, task="EquipmentReroll").run()
 
     def episode(self):
         from tasks.dungeon.episode_push import Episode
-        Episode(config=self.config, device=self.device, task="Episode").run()
+        return Episode(config=self.config, device=self.device, task="Episode").run()
 
 
 if __name__ == '__main__':

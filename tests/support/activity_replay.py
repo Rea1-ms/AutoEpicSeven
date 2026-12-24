@@ -2,6 +2,8 @@
 
 import unittest
 from contextlib import ExitStack
+from datetime import datetime, timedelta
+from unittest.mock import patch
 
 import numpy as np
 
@@ -68,13 +70,17 @@ class ActivityReplay(InteractionReplay):
                 # No capture shows all four daily tasks claimed. Explicitly
                 # compose receipt controls from the real stamina receipt;
                 # the test supplies synthetic counters separately.
-                from tasks.activity.epic_path import EpicPath
+                from tasks.activity.assets.assets_activity_epic_path import (
+                    EPIC_PATH_TASK_RECEIVED,
+                    OCR_EPIC_PATH_TASK,
+                )
 
                 received = fixture_image(MANIFEST, EPIC_DAILY_AFTER)
+                left, top, right, bottom = EPIC_PATH_TASK_RECEIVED.area
+                source = OCR_EPIC_PATH_TASK.buttons[2].area
                 for index in self.frame["epic_receipts"]:
-                    _, top, _, bottom = EpicPath.ROW_AREAS[index]
-                    upper, lower = top + 16, bottom - 15
-                    self.image[upper:lower, 904:1080] = received[443:443 + lower - upper, 904:1080]
+                    dy = OCR_EPIC_PATH_TASK.buttons[index].area[1] - source[1]
+                    self.image[top + dy:bottom + dy, left:right] = received[top:bottom, left:right]
                 record_frame("synthetic:epic-daily-receipt-controls")
         else:
             self.image = np.zeros((720, 1280, 3), dtype=np.uint8)
@@ -110,3 +116,16 @@ class ActivityReplayCase(unittest.TestCase):
 
     def replay(self, task, frames):
         return ActivityReplay(task, frames, self.clock)
+
+    def set_activity_time(self, at):
+        """Advance calendar admission, execution and receipts with the existing replay clock."""
+        start = self.clock.now
+
+        class Clock(datetime):
+            @classmethod
+            def now(cls, tz=None):
+                now = at + timedelta(seconds=self.clock.now - start)
+                return now.astimezone(tz) if tz else now.astimezone().replace(tzinfo=None)
+
+        for module in ("tasks.activity.calendar", "module.game_info.catalog", "tasks.activity.scheduling"):
+            self.stack.enter_context(patch(module + ".datetime", Clock))

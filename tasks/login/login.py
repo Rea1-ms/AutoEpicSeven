@@ -14,7 +14,8 @@ Epic Seven 登录模块
     启动游戏 → 等待5秒；恢复登录直接进入单循环轮询:
       终止条件: is_in_main() = True（主界面 + 无遮罩）
       - LOGGED_OUT → 掉登录了直接报错
-      - LOGIN_ERROR → 重启一次，再出现则报错
+      - LOGIN_ERROR / 网络错误 10001 → 重启一次，再出现则报错
+      - handle_network_error() → 网络错误弹窗
       - 维护公告(ANNOUNCEMENT_CLOSE) → UNDER_MAINTENANCE → 调度 → 退出
       - GAME_UPGRADE_AVAILABLE → 跳转 Google Play → 更新 → 重启
       - PATCH_APPLY → 等待热更新完成
@@ -23,46 +24,76 @@ Epic Seven 登录模块
       - LOGIN_CONFIRM → 点击进入
       - ui_additional() → 签到/新角色/buff/礼包等弹窗
       - handle_login_popup() → special activity popups
-      - handle_network_error() → 网络错误弹窗
 """
+if __name__ == "__main__":
+    if not __package__:
+        import sys
+        from pathlib import Path as _Path
+
+        sys.path[0] = str(_Path(__file__).resolve().parents[2])
+    from dev_tools.testing.task_debug import run_step
+
+    def _add_login_args(parser):
+        parser.add_argument(
+            "--action",
+            choices=("maintenance", "login", "start"),
+            default="maintenance",
+            help=(
+                "执行动作：maintenance 维护页读倒计时（默认，不改排期）；"
+                "login 对已运行游戏清弹窗进大厅（常规流程不主动重启、不启动日常调度，遇维护或登录异常仍沿用内置保护）；"
+                "start 拉起游戏并登录进大厅。login 和 start 均跳过入口预截图，设备初始化自动测速仍可能截图。"
+            ),
+        )
+
+    run_step(
+        "tasks.login.login",
+        "Restart",
+        "登录调试入口：默认在维护页读取剩余分钟；支持 --action login（清弹窗进大厅）与 --action start（拉起游戏进大厅），均不启动日常调度。",
+        configure_parser=_add_login_args,
+        screenshot=lambda args: args.action == "maintenance",
+    )
+    raise SystemExit(0)
+
 from datetime import datetime, timedelta
 
-from module.base.timer import Timer
-from module.config.deep import deep_get
-from module.config.config import TaskEnd
 import module.config.server as server_
-from module.exception import (
-    GameNotRunningError,
-    GameServerUnderMaintenance,
-    RequestHumanTakeover
-)
+from module.base.timer import Timer
+from module.config.config import TaskDeferred
+from module.config.deep import deep_get
+from module.exception import GameNotRunningError, RequestHumanTakeover
 from module.logger import logger
 from module.ocr.ocr import Duration, OcrWhiteLetterOnComplexBackground
+from tasks.base.assets.assets_base_popup import (
+    NETWORK_ERROR_ABNORMAL,
+    NETWORK_ERROR_DISCONNECT,
+)
+from tasks.base.page import BACK
 from tasks.base.ui import UI
 from tasks.login.assets.assets_login import (
     GAME_UPGRADE_AVAILABLE,
+    LOGGED_OUT,
     LOGIN_AGREEMENT_UNCHECKED,
     LOGIN_ANNOUNCEMENT_CLOSE,
-    LOGGED_OUT,
+    LOGIN_CONFIRM,
     LOGIN_ERROR,
     LOGIN_LOADING,
     PATCH_APPLY,
     PATCH_PERCENT_SIGN,
-    LOGIN_CONFIRM,
     UNDER_MAINTENANCE,
-    VERIFYING
+    VERIFYING,
 )
 from tasks.login.assets.assets_login_maintenance import (
     ANNOUNCEMENT_CLOSE,
     OCR_MAINTENANCE_TIME,
 )
-from tasks.login.update import UpdateHandler
-from tasks.login.assets.assets_login_update import PATCH_CHECKING, PATCH_DOWNLOADING
-from tasks.base.page import BACK
 from tasks.login.assets.assets_login_popup import (
     ACTIVITY_2026SUMMER,
-    ADVERTISE_RHIANNALUCIELLA
+    ADVERTISE_RHIANNALUCIELLA,
+    ADVERTISE_STATUE,
 )
+from tasks.login.assets.assets_login_update import PATCH_CHECKING, PATCH_DOWNLOADING
+from tasks.login.update import UpdateHandler
+
 
 class Login(UI):
     """
@@ -72,6 +103,7 @@ class Login(UI):
     单循环模式：从游戏启动到进入主界面一气呵成
     """
     LOGIN_DOMAIN_POPUP_TIMEOUT_SECONDS = 12
+    _owns_login_flow = True
     _maintenance_backup = None
 
     def _handle_login_domain_popup(self, interval=2) -> bool:
@@ -98,12 +130,9 @@ class Login(UI):
         if self.appear(ANNOUNCEMENT_CLOSE, interval=0):
             return True
 
-        if server_.is_cn_server(self.config.Emulator_PackageName) and self.appear(
+        return server_.is_cn_server(self.config.Emulator_PackageName) and self.appear(
             LOGIN_ANNOUNCEMENT_CLOSE, interval=0
-        ):
-            return True
-
-        return False
+        )
 
     def _is_login_progress_state(self) -> bool:
         return (
@@ -142,6 +171,7 @@ class Login(UI):
             None: login-domain popup not present.
             "handled": popup layer was resolved and flow advanced.
             "restart": popup flow stalled and login should be restarted.
+            "network_error_10001": a native login error interrupted the popup flow.
         """
         if not self._is_login_domain_popup_present():
             return None
@@ -154,6 +184,9 @@ class Login(UI):
                 skip_first_screenshot = False
             else:
                 self.device.screenshot()
+
+            if self._is_login_network_error_10001():
+                return 'network_error_10001'
 
             if self._handle_login_domain_popup(interval=1):
                 timeout.reset()
@@ -183,6 +216,11 @@ class Login(UI):
         Returns:
             bool: If clicked
         """
+        if server_.is_cn_server(self.config.Emulator_PackageName) and self.appear_then_click(
+            ADVERTISE_STATUE, interval=2,
+        ):
+            return True
+
         # (cn-26.6.25)
         # Triggers upon initial login post-update.
         if self.match_template_luma(ADVERTISE_RHIANNALUCIELLA, interval=2):
@@ -218,7 +256,7 @@ class Login(UI):
 
         Raises:
             GameNotRunningError: 游戏未运行或启动失败
-            GameServerUnderMaintenance: 服务器维护中
+            TaskDeferred: 服务器维护中或网络弹窗反复出现
         """
         logger.hr('App login')
 
@@ -237,6 +275,7 @@ class Login(UI):
         main_confirm = Timer(1.5, count=4).start()  # 主界面稳定确认，防止突然闪现的正常一帧
         network_error_window = Timer(120, count=0).start()
         network_error_count = 0
+        disconnect_retries = 0
 
         # 状态
         start_success = False
@@ -295,31 +334,77 @@ class Login(UI):
                 logger.critical('Account logged out, please log in again.')
                 raise RequestHumanTakeover
 
-            # 登录错误 / 外服的变相网络错误（无法登录）
-            if self.appear(LOGIN_ERROR, interval=5):
-                if error_retried:
-                    logger.error('Login error appeared twice, stopping')
-                    self.device.app_stop()
-                    raise GameNotRunningError('Login error')
-                else:
-                    logger.warning('Login error, restarting game')
-                    error_retried = True
-                    self.device.app_stop()
-                    self.device.app_start()
-                    startup_timer.reset()
+            # Both login error screens share one restart allowance.
+            network_login_error = self._is_login_network_error_10001()
+            login_error = not network_login_error and self.appear(LOGIN_ERROR, interval=5)
+            # Retry arrows also match TOUCH_TO_CLOSE. Keep the whole dialog
+            # exclusive while the retry button cools down, otherwise generic
+            # clicks reset the flood counter and exhaust the device click guard.
+            stalled_disconnect = False
+            disconnected = self.appear(NETWORK_ERROR_DISCONNECT)
+            # Count only consecutive retries on a visible disconnect. A
+            # transient network error can use the same arrow, but is not
+            # evidence that this dialog survived any previous retry.
+            if not disconnected or network_login_error or login_error:
+                disconnect_retries = 0
+            if not (network_login_error or login_error) and (disconnected or self.appear(NETWORK_ERROR_ABNORMAL)):
+                main_confirm.reset()
+                if network_error_window.reached():
+                    network_error_window.reset()
+                    network_error_count = 0
+                    disconnect_retries = 0
+                # Give the third retry its full interval to take effect. A
+                # persistent lost session shares the login-error restart, but
+                # the network flood budget survives that process transition.
+                stalled_disconnect = (disconnected and not error_retried and disconnect_retries >= 3
+                                      and self.interval_is_reached(NETWORK_ERROR_DISCONNECT))
+                if not stalled_disconnect:
+                    if not self.handle_network_error():
+                        continue
+                    if disconnected:
+                        disconnect_retries += 1
+                    network_error_count += 1
+                    logger.warning(f'Network popup count in current window: {network_error_count}')
+
+                    if network_error_count >= 12:
+                        logger.warning('Too many network popups during login, fallback to maintenance delay')
+                        maintenance_minutes = self._ocr_maintenance_minutes()
+                        maintenance_minutes = max(maintenance_minutes, 30)
+                        self._delay_tasks_during_maintenance(maintenance_minutes)
+                        self.device.app_stop()
+                        raise TaskDeferred(
+                            f'Too many network popups, waiting {maintenance_minutes} minutes'
+                        )
+
                     timeout.reset()
-                    main_confirm.reset()
-                    self.device.stuck_record_clear()
                     continue
 
-            # Login-only popup layer, including CN re-login announcement close.
-            popup_result = self._handle_login_domain_popup_flow(skip_first_screenshot=True)
-            if popup_result == 'restart':
+            popup_result = None
+            if not (network_login_error or login_error or stalled_disconnect):
+                popup_result = self._handle_login_domain_popup_flow(skip_first_screenshot=True)
+                network_login_error = popup_result == 'network_error_10001'
+
+            if network_login_error or login_error:
+                reason = 'Login network error 10001' if network_login_error else 'Login error'
+                if error_retried:
+                    logger.error(f'{reason} after login restart, stopping')
+                    self.device.app_stop()
+                    raise GameNotRunningError(reason)
+                logger.warning(f'{reason}, restarting game')
+                error_retried = True
+
+            if stalled_disconnect:
+                logger.warning('Disconnect persisted after three retries, restarting game')
+                error_retried = True
+            if network_login_error or login_error or stalled_disconnect or popup_result == 'restart':
                 self.device.app_stop()
                 self.device.app_start()
                 start_success = False
                 login_success = False
-                network_error_count = 0
+                if not stalled_disconnect:
+                    network_error_count = 0
+                else:
+                    self.device.click_record_clear()
                 startup_timer.reset()
                 app_timer.reset()
                 timeout.reset()
@@ -409,8 +494,8 @@ class Login(UI):
                 main_confirm.reset()
                 continue
 
-            # CN LOGIN_CONFIRM recognizes the green check, but its BUTTON asset
-            # still targets empty space: clicking the check would revoke consent.
+            # Both the CN agreement check and the text-only title use the
+            # same empty click area: clicking the checkbox would revoke consent.
             if self.is_in_login_confirm(interval=2, use_luma=False):
                 self.device.click(LOGIN_CONFIRM)
                 logger.info('Clicking to enter game')
@@ -435,30 +520,6 @@ class Login(UI):
             # popups
             if self.handle_login_popup():
                 network_error_count = 0
-                timeout.reset()
-                main_confirm.reset()
-                continue
-
-            # 网络错误弹窗
-            # Login itself handles disconnect in-place here. Global handoff is
-            # only used by non-login tasks to re-enter this state machine.
-            if self.handle_network_error():
-                if network_error_window.reached():
-                    network_error_window.reset()
-                    network_error_count = 0
-                network_error_count += 1
-                logger.warning(f'Network popup count in current window: {network_error_count}')
-
-                if network_error_count >= 12:
-                    logger.warning('Too many network popups during login, fallback to maintenance delay')
-                    maintenance_minutes = self._ocr_maintenance_minutes()
-                    maintenance_minutes = max(maintenance_minutes, 30)
-                    self._delay_tasks_during_maintenance(maintenance_minutes)
-                    self.device.app_stop()
-                    raise TaskEnd(
-                        f'Too many network popups, waiting {maintenance_minutes} minutes'
-                    )
-
                 timeout.reset()
                 main_confirm.reset()
                 continue
@@ -489,7 +550,7 @@ class Login(UI):
             4. 退出游戏并抛出异常
 
         Raises:
-            TaskEnd: 维护中，结束当前任务
+            TaskDeferred: 维护中，推迟当前任务
         """
         # 尝试关闭公告弹窗（不知道会不会出现1个以上弹窗的情况）
         if self.appear_then_click(ANNOUNCEMENT_CLOSE, interval=2):
@@ -504,7 +565,7 @@ class Login(UI):
 
         self.device.app_stop()
 
-        raise TaskEnd(f'Server under maintenance, waiting {maintenance_minutes} minutes')
+        raise TaskDeferred(f'Server under maintenance, waiting {maintenance_minutes} minutes')
 
     def _ocr_maintenance_minutes(self) -> int:
         """
@@ -600,3 +661,17 @@ class Login(UI):
         self.device.app_stop()
         self.device.app_start()
         self.handle_app_login(wait_startup=True)
+
+
+def debug_step(config, device, args=None):
+    action = "maintenance" if args is None else args.action
+    task = Login(config, device=device)
+    if action == "login":
+        task.handle_app_login(wait_startup=False)
+        return
+    if action == "start":
+        task.app_start()
+        return
+    if not task.appear(UNDER_MAINTENANCE, interval=0):
+        raise SystemExit("请先打开维护页")
+    print("维护剩余分钟（含超时估值）", task._ocr_maintenance_minutes())

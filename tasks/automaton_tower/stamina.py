@@ -8,16 +8,24 @@ from dataclasses import dataclass
 import cv2
 import numpy as np
 
-from module.base.button import ClickButton
+from module.base.utils import area_offset, crop
 from module.ocr.ocr import Ocr
+from tasks.automaton_tower.assets.assets_automaton_tower_refill import (
+    OCR_TOWER_FLOOR_STAMINA as FLOOR_STAMINA,
+    OCR_TOWER_LEAF_BALANCE as LEAF_BALANCE,
+    TOWER_REFILL_BUY as REFILL_BUY,
+    TOWER_REFILL_LEAF_GLOW,
+    TOWER_REFILL_SELECT_LEAF as REFILL_SELECT_LEAF,
+    TOWER_REFILL_SKYSTONE,
+    TOWER_REFILL_SKYSTONE_GLOW,
+    TOWER_REFILL_STAMINA,
+)
+from tasks.knights.assets.assets_knights_world_boss_entry_resources import (
+    WORLD_BOSS_NO_STAMINA,
+    WORLD_BOSS_STAMINA_CANCEL,
+)
 
 LEAF_STAMINA = 80
-REFILL_SELECT_LEAF = ClickButton((412, 342, 455, 371), name="TOWER_REFILL_SELECT_LEAF")
-REFILL_BUY = ClickButton((710, 535, 786, 565), name="TOWER_REFILL_BUY")
-FLOOR_STAMINA = ClickButton((976, 645, 1069, 684), name="TowerFloorStamina")
-LEAF_COST = ClickButton((422, 389, 442, 407), name="TowerRefillLeafCost")
-REFILL_AMOUNT = ClickButton((545, 385, 580, 411), name="TowerRefillAmount")
-LEAF_BALANCE = ClickButton((403, 411, 588, 434), name="TowerRefillLeafBalance")
 
 
 @dataclass(frozen=True)
@@ -34,6 +42,17 @@ class FloorStamina:
 
 
 class TowerStaminaOcr(Ocr):
+    def read_at(self, image, offset):
+        # Crop the field, not the anchor's click target. Padding a clipped
+        # counter could turn a partial digit string into a plausible balance.
+        x1, y1, x2, y2 = area_offset(self.button.area, offset)
+        if not (0 <= x1 < x2 <= image.shape[1] and 0 <= y1 < y2 <= image.shape[0]):
+            return ""
+        field = image[y1:y2, x1:x2]
+        if not field.any(axis=(0, 2)).all() or not field.any(axis=(1, 2)).all():
+            return ""
+        return self.ocr_single_line(field, direct_ocr=True).strip()
+
     def pre_process(self, image):
         if self.button is LEAF_BALANCE:
             visible = image[:, :, 1] >= 130
@@ -48,6 +67,8 @@ class TowerStaminaOcr(Ocr):
 
 
 def _edge_glow(edge: np.ndarray) -> bool | None:
+    if not edge.any(axis=2).all():
+        return None
     red, green, blue = np.moveaxis(edge, -1, 0)
     gold = (red >= 180) & (green >= 170) & (blue >= 80) & (red > blue)
     if np.any(gold.mean(axis=0) >= 0.8):
@@ -58,8 +79,22 @@ def _edge_glow(edge: np.ndarray) -> bool | None:
 
 
 def refill_selection(image: np.ndarray) -> str | None:
-    left = _edge_glow(image[328:418, 378:384])
-    right = _edge_glow(image[328:418, 896:903])
+    if image.shape[:2] != (720, 1280):
+        return None
+    # Both currencies share the green button. Match the dialog, both actions
+    # and both options on THIS frame before interpreting either gold edge.
+    # Each match updates its own button offset; never reuse a failed match.
+    controls = (WORLD_BOSS_NO_STAMINA, WORLD_BOSS_STAMINA_CANCEL, REFILL_BUY,
+                REFILL_SELECT_LEAF, TOWER_REFILL_STAMINA, TOWER_REFILL_SKYSTONE)
+    if not all(asset.match_template_color(image, threshold=30) for asset in controls):
+        return None
+    offset = REFILL_SELECT_LEAF.button_offset
+    if any(abs(a - b) > 2 for asset in controls for a, b in zip(asset.button_offset, offset)):
+        return None
+    left = _edge_glow(crop(image, area_offset(TOWER_REFILL_LEAF_GLOW.area, offset), copy=False))
+    right = _edge_glow(crop(image, area_offset(
+        TOWER_REFILL_SKYSTONE_GLOW.area, TOWER_REFILL_SKYSTONE.button_offset,
+    ), copy=False))
     if left is True and right is False:
         return "leaf"
     if right is True and left is False:
@@ -67,7 +102,11 @@ def refill_selection(image: np.ndarray) -> str | None:
     return None
 
 
-def read_leaf_balance(image: np.ndarray, lang: str) -> int | None:
-    text = TowerStaminaOcr(LEAF_BALANCE, lang=lang).ocr_single_line(image)
-    match = re.fullmatch(r"持有\s*[:：]\s*([0-9]{1,6})", text.strip())
+def read_leaf_balance(image: np.ndarray, lang: str, *, offset=None) -> int | None:
+    if offset is None:
+        if refill_selection(image) is None:
+            return None
+        offset = REFILL_SELECT_LEAF.button_offset
+    text = TowerStaminaOcr(LEAF_BALANCE, lang=lang).read_at(image, offset)
+    match = re.fullmatch(r"持有\s*[:：]\s*([0-9]{1,6})", text)
     return int(match[1]) if match is not None else None

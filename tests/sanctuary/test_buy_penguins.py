@@ -9,7 +9,7 @@ from unittest.mock import Mock, patch
 import yaml
 
 from module.config import server
-from module.exception import GameStuckError, ScriptError
+from module.exception import GameStuckError, ScriptError, SessionInterrupted
 
 server.set_lang('global_cn')
 
@@ -79,7 +79,9 @@ class PenguinRuleTests(unittest.TestCase):
         translations = json.loads((ROOT / 'module/config/i18n/zh-CN.json').read_text(encoding='utf-8'))
         gui = SimpleNamespace(
             ALAS_ARGS=updater.args,
+            alas_name='synthetic', alas_config=updater,
             alas_config_hidden=set(),
+            alas_select_options=updater.get_select_options({}),
             pin_remove_invalid_mark=Mock(), pin_set_invalid_mark=Mock(),
             pin_set_hidden_arg=Mock(), pin_remove_hidden_arg=Mock(),
         )
@@ -88,6 +90,7 @@ class PenguinRuleTests(unittest.TestCase):
             profile = str(Path(directory) / 'synthetic.json')
             pins = {}
             with (patch('module.config.config_updater.filepath_config', return_value=profile),
+                  patch('module.config.utils.filepath_config', return_value=profile),
                   patch('module.webui.app.filepath_config', return_value=profile),
                   patch('module.webui.app.pin', pins),
                   patch('module.webui.app.t', side_effect=lambda key: deep_get(translations, key)),
@@ -315,6 +318,14 @@ class PenguinReplayTests(unittest.TestCase):
         self.assertEqual(result, 1)
         self.assertIn('network_retry', actions)
         self.assertEqual(task.device.actions[-1], (6, 'PENGUIN_SHOP_CLOSE'))
+
+    def test_title_after_payment_interrupts_the_unconfirmed_purchase(self):
+        with ControlledClock() as clock:
+            task = PenguinReplay([Frame(), Frame(), Frame('purchase'), Frame('login')], clock)
+            with self.assertRaises(SessionInterrupted):
+                task.buy_batches(1)
+            self.assertEqual(task.completed_batches, 0)
+            self.assertEqual(task.device.actions, [(1, 'PENGUIN_BUY'), (2, 'PENGUIN_CONFIRM')])
 
     def test_bad_ocr_wrong_debit_and_permanent_dialog_fail_without_counting(self):
         scenarios = [

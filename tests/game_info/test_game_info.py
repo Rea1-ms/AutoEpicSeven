@@ -20,6 +20,7 @@ WORKTREE = Path(__file__).resolve().parents[2]
 WORKTREE_ROOT = WORKTREE
 
 from module.game_info import catalog
+from module.game_info.redeem_codes import load_redeem_codes
 from module.game_info.timeline import render_timeline
 
 NOW = datetime.fromisoformat("2030-01-22T11:00:00+08:00")
@@ -27,6 +28,52 @@ NOW = datetime.fromisoformat("2030-01-22T11:00:00+08:00")
 
 
 
+
+
+class RedeemCodesTests(unittest.TestCase):
+    def test_only_confirmed_active_codes_are_shown_for_each_server(self):
+        window = {
+            "code": "EXAMPLE",
+            "server": "OVERSEA",
+            "source": "https://example.com/announcement",
+            "starts_at": "2030-01-22T03:00:00Z",
+            "expires_at": "2030-01-22T12:00:00+08:00",
+        }
+        records = [
+            window,
+            dict(window, server="CN", expires_at="2030-01-22T11:00:00+08:00"),
+            dict(window, code="FUTURE", starts_at="2030-01-22T11:00:01+08:00"),
+            dict(window, code="UNKNOWN", expires_at=None),
+            dict(window, code="NO_ZONE", expires_at="2030-01-22T12:00:00"),
+            dict(window, code="UNSOURCED", source=""),
+            dict(window, code="REGION_UNKNOWN", server=None),
+        ]
+        with patch.object(Path, "read_text", return_value=json.dumps({"codes": records})):
+            self.assertEqual(load_redeem_codes(now=NOW - timedelta(seconds=1)), ())
+            active = load_redeem_codes(now=NOW)
+            self.assertEqual([(row.server, row.code) for row in active], [("OVERSEA", "EXAMPLE")])
+            self.assertEqual(active[0].expires_at, NOW + timedelta(hours=1))
+            self.assertEqual(load_redeem_codes(now=NOW + timedelta(hours=1)), ())
+
+    def test_rereads_public_file_and_applies_corrected_expiry(self):
+        code = {
+            "code": "EXAMPLE",
+            "server": "CN",
+            "source": "https://example.com/announcement",
+            "expires_at": "2030-01-22T12:00:00+08:00",
+        }
+        snapshots = [
+            FileNotFoundError(),
+            json.dumps({"codes": [code]}),
+            json.dumps({"codes": [code, dict(code, expires_at=NOW.isoformat())]}),
+            json.dumps({"codes": None}),
+        ]
+        with patch.object(Path, "read_text", side_effect=snapshots):
+            self.assertEqual(load_redeem_codes(now=NOW), ())
+            self.assertEqual([row.code for row in load_redeem_codes(now=NOW)], ["EXAMPLE"])
+            self.assertEqual(load_redeem_codes(now=NOW), ())
+            with self.assertRaises(TypeError):
+                load_redeem_codes(now=NOW)
 
 
 class CatalogTests(unittest.TestCase):
@@ -230,6 +277,64 @@ class CatalogTests(unittest.TestCase):
         self.assertIsNotNone(info.current('meirin_reward', 'OVERSEA', at - timedelta(seconds=1)))
         self.assertIsNone(info.current('meirin_reward', 'OVERSEA', at))
 
+    def test_nil_winter_claims_expire_before_summon(self):
+        from tasks.activity import calendar
+
+        info = catalog.load_info()
+        start = datetime.fromisoformat('2026-12-17T11:00:00+08:00')
+        end = datetime.fromisoformat('2026-12-31T11:00:00+08:00')
+        tick = timedelta(seconds=1)
+        for family in ('CN', 'OVERSEA'):
+            with self.subTest(family=family):
+                self.assertIsNone(info.current('nil_winter', family, start - tick))
+                event = info.current('nil_winter', family, start)
+                self.assertEqual(event, info.current('nil_winter', family, end - tick))
+                self.assertEqual(event.values['stamina_equivalent'], 200)
+                self.assertFalse(event.values['shop_spending_counts'])
+                self.assertEqual(event.values['stockings_per_task'], '1,2,1')
+                self.assertEqual(event.values['stockings_per_exchange'], 1)
+                self.assertIsNone(info.current('nil_winter', family, end))
+                for kind in ('nil_summon', 'nil_preview'):
+                    self.assertEqual(info.current(kind, family, end).end, end + timedelta(days=7))
+        close = datetime.fromisoformat('2026-12-23T23:00:00+08:00')
+        for kind in ('nil_first_impressions', 'nil_special_pack'):
+            self.assertIsNone(info.current(kind, 'CN', close - tick))
+            self.assertIsNotNone(info.current(kind, 'OVERSEA', close - tick))
+        self.assertIsNone(info.current('nil_first_impressions', 'OVERSEA', close))
+        self.assertIsNotNone(info.current('nil_special_pack', 'OVERSEA', close))
+        windows = [window for window in calendar.load_calendar() if window.mode.startswith('nil_')]
+        self.assertCountEqual([(w.mode, w.server_family, w.start, w.end) for w in windows],
+                              [('nil_winter', family, start, end) for family in ('CN', 'OVERSEA')])
+
+    def test_october_attendance_requirement_and_conflicting_announced_dates(self):
+        info = catalog.load_info()
+        at = datetime.fromisoformat('2026-12-10T11:00:00+08:00')
+        for kind, articles in (('completion_record', ('14606349', '14604438')),
+                               ('epic_path', ('14606370', '14604443'))):
+            with self.subTest(kind=kind):
+                cn = info.current(kind, 'CN', at)
+                asia = info.current(kind, 'OVERSEA', at)
+                # Both announcements have ended here. Keep the two account windows independent.
+                self.assertEqual(cn.end.isoformat(), '2026-12-18T03:00:00+08:00')
+                self.assertEqual(asia.end.isoformat(), '2026-12-18T02:00:00+08:00')
+                self.assertIsNone(info.current(kind, 'OVERSEA', asia.end))
+                self.assertEqual(info.current(kind, 'CN', asia.end), cn)
+                self.assertIsNone(info.current(kind, 'CN', cn.end))
+                self.assertEqual(cn.source, asia.source)
+                cn_note, overseas_note = cn.source.split('国服发行方', 1)[1].split('国际服 https://', 1)
+                self.assertIn('864591171215689746', cn_note)
+                for note in (cn_note, overseas_note):
+                    self.assertIn('12月10日10:59', note)
+                for article in articles:
+                    self.assertIn(article, overseas_note)
+                self.assertIn('12月18日03:00', cn_note)
+                self.assertNotIn('与圣约的相遇', cn_note)
+                if kind == 'completion_record':
+                    self.assertIn('仅国际服完成记录', overseas_note)
+                    self.assertIn('第6时代第2章「与圣约的相遇」', overseas_note)
+                else:
+                    self.assertNotIn('与圣约的相遇', asia.source)
+
     def test_alignment_transition_preserves_confirmed_windows_and_daily_resets(self):
         from module.config.server import SERVER_UPDATE
         from tasks.activity import calendar
@@ -265,7 +370,7 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(SERVER_UPDATE['OVERSEA-Play'], '02:00')
         config = SimpleNamespace(Emulator_PackageName='com.zlongame.cn.epicseven')
         with patch.object(calendar.server, 'lang', 'cn'):
-            self.assertEqual([p.mode for p in calendar.active_activities(config, at)], ['free_gacha_20'])
+            self.assertEqual(calendar.active_activities(config, at), ())
         current, history = render_timeline(info, at).split('<details>', 1)
         for kind in ('completion_record', 'detective_search', 'epic_path'):
             self.assertIn(f'CN_{kind}_2026_10_29', current)
@@ -283,10 +388,22 @@ class CatalogTests(unittest.TestCase):
         self.assertIn('国际服暗影情报委托', current)
         self.assertIn('国服暗影情报委托', current)
         self.assertIn('当前期日期尚未确认', current)
+        for family, hour in (("OVERSEA", 2), ("CN", 3)):
+            for kind in ("epic_path", "completion_record"):
+                period = info.current(kind, family, datetime.fromisoformat("2026-12-12T12:00:00+08:00"))
+                self.assertEqual(period.grace_start.isoformat(), f"2026-12-11T{hour:02d}:00:00+08:00")
+                self.assertIn(f"{family}_{period.event_id}_grace, 2026-12-11 {hour:02d}:00", current)
+        self.assertIn("rect[id$=_grace]", current)
+        self.assertIn("stroke-dasharray", current)
+        self.assertNotIn("detective_search_2026_10_29_grace", current)
+        for days in (0, -1, True, 400):
+            with self.assertRaises(ValueError):
+                parse(document(values={"grace_days": days}))
         for kind, family in (('arena_pass', 'CN'), ('shadow_commission', 'CN'),
                              ('shadow_commission', 'OVERSEA')):
             self.assertIsNone(info.current(kind, family, at))
-        future = render_timeline(info, datetime.fromisoformat('2027-01-01T00:00:00+08:00'))
+        latest_end = max(period.end for period in info.periods)
+        future = render_timeline(info, latest_end)
         self.assertIn('当前没有已填写且尚未结束的时段', future)
         self.assertNotIn('```mermaid', future)
 

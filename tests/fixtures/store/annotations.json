@@ -1,0 +1,82 @@
+[
+  {
+    "id": "fixture_0856",
+    "name": "store_purchase_chaos_ticket_1_of_5_01.png",
+    "image": "tests/fixtures/store/global_cn/20261214-162358-223.png",
+    "sha256": "77cb6947193ead839fa063a080566f2927885b3ef4838d8f0f24a8aeea89fb4c",
+    "description_zh": "商店购买商品弹窗显示混沌票券，数量 1/5，购买需要 3 片叶子。",
+    "visible_facts": [
+      "弹窗左侧显示票券图案，右侧写有入场券和混沌票券",
+      "数量滑块约在全长的五分之一处",
+      "下方左侧为取消，右侧购买区有叶子图标和 3"
+    ],
+    "uncertain": [],
+    "confidence": "high",
+    "review_note": "已逐图核实可见商品与数量。",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0857",
+    "name": "store_purchase_chaos_ticket_1_of_5_02.png",
+    "image": "tests/fixtures/store/global_cn/20261214-162422-790.png",
+    "sha256": "eb3d6580136267f9b78db2a5a8144cb5c30e7c373005b317e310f3df1558d41a",
+    "description_zh": "商店购买商品弹窗显示混沌票券，数量 1/5，购买需要 3 片叶子。",
+    "visible_facts": [
+      "弹窗左侧显示票券图案，右侧写有入场券和混沌票券",
+      "数量滑块约在全长的五分之一处",
+      "下方左侧为取消，右侧购买区有叶子图标和 3"
+    ],
+    "uncertain": [],
+    "confidence": "high",
+    "review_note": "已逐图核实可见商品与数量。",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0858",
+    "name": "store_purchase_moragora_1_of_0_01.png",
+    "image": "tests/fixtures/store/cn/20261214-165403-170.png",
+    "sha256": "16e735a72e1f283f0fae4736f2732f9930cfe297a30e5e81ed62b2e1b98351dd",
+    "description_zh": "商店购买商品弹窗显示魔罗戈拉，数量 1/0，剩余可购买次数为 2 次。",
+    "visible_facts": [
+      "弹窗上方为购买商品",
+      "数量显示 1/0，另有剩余可购买次数 2 次",
+      "下方左侧为取消，右侧购买区显示绿色货币图标和 15"
+    ],
+    "uncertain": [],
+    "confidence": "high",
+    "review_note": "已逐图核实可见商品与数量。",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0859",
+    "name": "store_purchase_moragora_1_of_0_02.png",
+    "image": "tests/fixtures/store/cn/20261214-165427-976.png",
+    "sha256": "03410da9c1dfcf9644c9b23ec1cbd567bd38fdd3750ab6b703fc40dc9e0b0761",
+    "description_zh": "商店购买商品弹窗显示魔罗戈拉，数量 1/0，剩余可购买次数为 2 次。",
+    "visible_facts": [
+      "弹窗上方为购买商品",
+      "数量显示 1/0，另有剩余可购买次数 2 次",
+      "下方左侧为取消，右侧购买区显示绿色货币图标和 15"
+    ],
+    "uncertain": [],
+    "confidence": "high",
+    "review_note": "已逐图核实可见商品与数量。",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "fixture_0860",
+    "name": "store_shelf_glare_no_dialog_01.png",
+    "image": "tests/fixtures/store/global_cn/20261214-165440-270.png",
+    "sha256": "6d088a4c83b986682136ef7e65c865987f6cad6effd5dfabdff1ee90dd1b13b6",
+    "description_zh": "商店货架顶部有亮光遮挡，画面中没有购买数量弹窗。",
+    "visible_facts": [
+      "左侧是商品分类，右侧为多列商品卡片",
+      "顶部亮光遮住部分文字",
+      "画面中没有成对的取消与购买按钮"
+    ],
+    "uncertain": [],
+    "confidence": "high",
+    "review_note": "已逐图核实为货架亮光遮挡，未见购买框。",
+    "review_status": "reviewed"
+  }
+]

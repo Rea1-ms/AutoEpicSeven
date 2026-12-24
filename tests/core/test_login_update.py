@@ -10,7 +10,11 @@ server.set_lang('global_cn')
 
 from module.base.utils import extract_white_letters
 from module.config.config import TaskEnd
-from module.exception import GameNotRunningError, RequestHumanTakeover
+from module.exception import (
+    GameNotRunningError,
+    RequestHumanTakeover,
+    SessionInterrupted,
+)
 from module.ocr.ocr import OcrWhiteLetterOnComplexBackground
 from tasks.base.assets.assets_base_popup import (
     NETWORK_ERROR_ABNORMAL,
@@ -31,6 +35,8 @@ from tasks.login.assets.assets_login_update import (
     CLIENT_DOWNLOADING,
     CLIENT_INSTALL_CONFIRM,
     CLIENT_UPDATE_CONFIRM,
+    GOOGLE_PLAY_PASS_DISMISS,
+    GOOGLE_PLAY_PASS_PROMPT,
     GOOGLE_PLAY_PLAY,
     GOOGLE_PLAY_UPDATE,
     PACKAGE_INSTALL_COMPLETE,
@@ -50,6 +56,14 @@ CAPTURES = ('194637-390', '194638-366', '194640-422', '194642-189', '194645-647'
 CN_CAPTURES = ('220435-623', '220437-897', '220443-735', '220447-999', '220451-467',
                '221739-381', '221833-219', '221842-942', '222010-024', '222013-948', '222031-002')
 START_CAPTURES = ('login-start-default-20261105', 'login-start-event-20261105')
+NETWORK_ERROR_10001_CAPTURE = 'login-network-error-10001-20261129'
+PLAY_SHEET_CAPTURES = (
+    'google-play-sheet-update-20261210',
+    'google-play-sheet-pending-20261210',
+    'google-play-pass-offer-20261210',
+    'google-play-sheet-installing-20261210',
+    'google-play-sheet-play-20261210',
+)
 
 
 class UpdateCaptureTests(unittest.TestCase):
@@ -81,6 +95,14 @@ class UpdateCaptureTests(unittest.TestCase):
                 image = fixture_image(MANIFEST, f'20261029-{name}')
                 self.assertEqual(GOOGLE_PLAY_UPDATE.match_template(image), name == '194642-189')
                 self.assertEqual(GOOGLE_PLAY_PLAY.match_template(image), name == '194703-928')
+        update, _, offer, _, play = PLAY_SHEET_CAPTURES
+        for name in PLAY_SHEET_CAPTURES:
+            with self.subTest(frame=name):
+                image = fixture_image(MANIFEST, name)
+                self.assertEqual(GOOGLE_PLAY_UPDATE.match_template(image), name == update)
+                self.assertEqual(GOOGLE_PLAY_PLAY.match_template(image), name == play)
+                self.assertEqual(GOOGLE_PLAY_PASS_PROMPT.match_template(image), name == offer)
+                self.assertEqual(GOOGLE_PLAY_PASS_DISMISS.match_template(image), name == offer)
 
     def test_patch_checking_and_downloading_are_read_only_distinct_states(self):
         for name in CAPTURES:
@@ -88,6 +110,12 @@ class UpdateCaptureTests(unittest.TestCase):
                 image = fixture_image(MANIFEST, f'20261029-{name}')
                 self.assertEqual(PATCH_CHECKING.match_template(image), name in ('194712-614', '194725-016'))
                 self.assertEqual(PATCH_DOWNLOADING.match_template(image), name in ('194911-593', '194922-656'))
+        checking, downloading = 'patch-download-size-scan-20261210', 'patch-resource-download-20261210'
+        for name in (checking, downloading):
+            with self.subTest(frame=name):
+                image = fixture_image(MANIFEST, name)
+                self.assertEqual(PATCH_CHECKING.match_template(image), name == checking)
+                self.assertEqual(PATCH_DOWNLOADING.match_template(image), name == downloading)
 
 
 class UpdateReplayTests(unittest.TestCase):
@@ -110,6 +138,41 @@ class UpdateReplayTests(unittest.TestCase):
         ])
         self.assertEqual(replay.sleeps, [])
         self.assertEqual(replay.lifecycle, [])
+
+    def test_new_store_sheet_dismisses_offer_and_waits_for_play(self):
+        update, pending, offer, installing, play = PLAY_SHEET_CAPTURES
+        replay = LoginUpdateReplay(UpdateHandler, [scene(fixture=name) for name in (
+            'game-client-update-notice-20261210', update, pending, offer, offer, installing, play
+        )], self.clock)
+        self.assertTrue(replay.task.handle_game_update())
+        self.assertEqual(replay.actions, [
+            (0, 'TOUCH_TO_CLOSE'), (1, 'GOOGLE_PLAY_UPDATE'), (3, 'GOOGLE_PLAY_PASS_DISMISS'),
+        ])
+        self.assertEqual(replay.click_areas, [
+            (0, 'TOUCH_TO_CLOSE', (627, 554, 650, 569)),
+            (1, 'GOOGLE_PLAY_UPDATE', (808, 416, 890, 443)),
+            (3, 'GOOGLE_PLAY_PASS_DISMISS', (488, 432, 578, 456)),
+        ])
+        self.assertEqual(replay.index, 6)
+        self.assertEqual(replay.lifecycle, [])
+
+    def test_cn_statue_ad_clicks_only_visible_button(self):
+        server.set_lang('cn')
+        self.addCleanup(server.set_lang, 'global_cn')
+        first, animation, second = '20261207-131737-571', '20261207-131744-875', '20261208-213756-336'
+        replay = LoginUpdateReplay(Login, [
+            scene(fixture=name, seconds=3) for name in (first, animation, second)
+        ], self.clock)
+        replay.task.config.Emulator_PackageName = 'CN-Official'
+        self.assertTrue(replay.task.handle_login_popup())
+        replay.screenshot()
+        self.assertFalse(replay.task.handle_login_popup())
+        replay.screenshot()
+        self.assertTrue(replay.task.handle_login_popup())
+        self.assertEqual(replay.click_areas, [
+            (0, 'ADVERTISE_STATUE', (593, 544, 673, 568)),
+            (2, 'ADVERTISE_STATUE', (593, 544, 673, 568)),
+        ])
 
     def test_notice_and_update_retry_only_after_their_own_intervals(self):
         frames = [capture('194637-390')] * 8 + [capture('194642-189')] * 13
@@ -444,26 +507,26 @@ class LoginStartTests(unittest.TestCase):
             with self.subTest(frame=name):
                 replay = LoginUpdateReplay(UI, [scene(fixture=START_CAPTURES[0])], self.clock)
                 replay.image = fixture_image(arena_manifest, name)
-                replay.task._ui_handoff_to_login = Mock()
                 with patch('tasks.base.ui.OcrWhiteLetterOnComplexBackground') as ocr:
                     ocr.return_value.ocr_single_line.return_value = ''
                     self.assertFalse(replay.task.handle_ui_recovery())
                     ocr.assert_not_called()
-                replay.task._ui_handoff_to_login.assert_not_called()
                 self.assertEqual(replay.actions, [])
 
     def test_recovery_checks_first_title_frame_after_unrelated_screen(self):
         replay = LoginUpdateReplay(UI, [scene(), scene(fixture=START_CAPTURES[0]),
                                        scene(), scene(fixture=START_CAPTURES[1])], self.clock)
-        replay.task._ui_handoff_to_login = Mock(return_value=True)
         with patch('tasks.base.ui.OcrWhiteLetterOnComplexBackground',
                    wraps=OcrWhiteLetterOnComplexBackground) as ocr:
             for index, expected in enumerate((False, True, False, True)):
                 if index:
                     replay.screenshot()
-                self.assertEqual(replay.task.handle_ui_recovery(), expected)
+                if expected:
+                    with self.assertRaisesRegex(SessionInterrupted, 'login startup state'):
+                        replay.task.handle_ui_recovery()
+                else:
+                    self.assertFalse(replay.task.handle_ui_recovery())
             self.assertEqual(ocr.call_count, 2)
-        self.assertEqual(replay.task._ui_handoff_to_login.call_count, 2)
         self.assertEqual(replay.actions, [])
 
     def test_start_glyph_filter_ignores_background_and_keeps_phrase_validation(self):
@@ -520,18 +583,15 @@ class LoginStartTests(unittest.TestCase):
     def test_normal_task_recovery_hands_both_titles_to_login(self):
         for name in START_CAPTURES:
             replay = LoginUpdateReplay(UI, [scene(fixture=name)], self.clock)
-            replay.task._ui_handoff_to_login = Mock(return_value=True)
             replay.task.interval_reset(LOGIN_CONFIRM, interval=2)
-            self.assertTrue(replay.task.handle_ui_recovery())
-            replay.task._ui_handoff_to_login.assert_called_once_with('login startup state')
+            with self.assertRaisesRegex(SessionInterrupted, 'login startup state'):
+                replay.task.handle_ui_recovery()
             self.assertEqual(replay.actions, [])
 
     def test_normal_task_does_not_handoff_hidden_or_obstructed_title(self):
         for change in ({'hide_start_text': True}, {'brightness': .3}, {'overlay': (ANNOUNCEMENT_CLOSE,)}):
             replay = LoginUpdateReplay(UI, [scene(fixture=START_CAPTURES[0], **change)], self.clock)
-            replay.task._ui_handoff_to_login = Mock()
             self.assertFalse(replay.task.handle_ui_recovery())
-            replay.task._ui_handoff_to_login.assert_not_called()
             self.assertEqual(replay.actions, [])
 
     def test_other_asset_languages_keep_template_recognition(self):
@@ -666,6 +726,29 @@ class LoginStartFlowTests(unittest.TestCase):
         self.assertEqual(replay.actions, [(6, 'LOGIN_CONFIRM')])
         self.assertEqual(replay.frame['page'], 'main')
 
+    def test_recovery_disconnect_owns_close_and_restarts_stalled_client(self):
+        stalled = scene(fixture='login-disconnect-tower-20261212', seconds=2)
+        replay = self.login([stalled] * 10 + [scene(seconds=6)] + [scene(page='main')] * 6)
+        # InteractionReplay normally stubs this out, hiding the competing
+        # touch-to-close action on the same network error screenshot.
+        replay.task.ui_additional = lambda: UI.ui_additional(replay.task)
+        TOUCH_TO_CLOSE.clear_offset()
+        self.addCleanup(TOUCH_TO_CLOSE.clear_offset)
+        replay.task.handle_app_login()
+        for _, _, (left, top, right, bottom) in replay.click_areas:
+            self.assertTrue(620 <= left < right <= 660 and 460 <= top < bottom <= 495)
+        self.assertEqual(replay.clicks('TOUCH_TO_CLOSE'), [1, 4, 7])
+        self.assertEqual(replay.lifecycle, [(10, 'app_stop'), (10, 'app_start')])
+        self.assertEqual(replay.frame['page'], 'main')
+
+        # A new dialog after the previous one disappeared gets its own
+        # retry interval. The flood budget still covers the whole login.
+        retry = dict(stalled, seconds=6)
+        replay = self.login([retry] * 3 + [scene(), retry] + [scene(page='main')] * 6)
+        replay.task.handle_app_login()
+        self.assertEqual(replay.clicks('TOUCH_TO_CLOSE'), [1, 2, 3, 5])
+        self.assertEqual(replay.lifecycle, [])
+
     def test_network_popup_retries_without_start_clicks_underneath(self):
         frame = scene(fixture=START_CAPTURES[0], overlay=(NETWORK_ERROR_DISCONNECT, TOUCH_TO_CLOSE))
         replay = self.login([dict(frame, seconds=6)] + [frame] * 11
@@ -715,6 +798,68 @@ class LoginStartFlowTests(unittest.TestCase):
         self.assertEqual(replay.lifecycle, [(1, 'app_stop'), (1, 'app_start'), (2, 'app_stop')])
         self.reward_type.assert_not_called()
 
+    def test_native_network_error_10001_restarts_then_enters(self):
+        error = scene(fixture=NETWORK_ERROR_10001_CAPTURE)
+        task_replay = LoginUpdateReplay(UI, [error], self.clock)
+        with self.assertRaisesRegex(SessionInterrupted, 'login startup state'):
+            task_replay.task.handle_ui_recovery()
+        self.assertEqual(task_replay.actions, [])
+        self.assertEqual(task_replay.lifecycle, [])
+        prefixes = (
+            ([], []),
+            ([scene(fixture=START_CAPTURES[0], overlay=(ANNOUNCEMENT_CLOSE,))],
+             [(1, 'ANNOUNCEMENT_CLOSE')]),
+        )
+        for prefix, actions in prefixes:
+            with self.subTest(after_announcement=bool(prefix)):
+                error_index = 1 + len(prefix)
+                replay = self.login([
+                    *prefix,
+                    error,
+                    error,
+                    scene(fixture=START_CAPTURES[0], seconds=5),
+                    *[scene(page='main')] * 6,
+                ])
+                self.assertTrue(replay.task._handle_app_login())
+                self.assertEqual(replay.actions, [*actions, (error_index + 2, 'LOGIN_CONFIRM')])
+                self.assertEqual(replay.lifecycle, [(error_index, 'app_stop'), (error_index, 'app_start')])
+                self.assertEqual(replay.frame['page'], 'main')
+
+    def test_native_network_error_10001_repeats_raise_after_one_restart(self):
+        error = scene(fixture=NETWORK_ERROR_10001_CAPTURE, seconds=6)
+        login_button = scene(fixture=START_CAPTURES[0], overlay=(LOGIN_ERROR,), seconds=6)
+        for first_error in (error, login_button):
+            with self.subTest(first_error=first_error['fixture']):
+                replay = self.login([first_error, error])
+                replay.task._delay_tasks_during_maintenance = Mock()
+                with self.assertRaisesRegex(GameNotRunningError, 'Login network error 10001'):
+                    replay.task._handle_app_login()
+                self.assertEqual(replay.actions, [])
+                self.assertEqual(replay.lifecycle, [(1, 'app_stop'), (1, 'app_start'), (2, 'app_stop')])
+                replay.task._delay_tasks_during_maintenance.assert_not_called()
+                self.reward_type.assert_not_called()
+
+    def test_native_network_error_10001_requires_code_and_confirm(self):
+        image = fixture_image(MANIFEST, NETWORK_ERROR_10001_CAPTURE)
+        other_code = image.copy()
+        # Copy the first zero over the last digit to form [10000].
+        other_code[268:298, 342:355] = image[268:298, 303:316]
+        without_confirm = image.copy()
+        without_confirm[357:382, 916:998] = image[356, 916]
+        for variant, frame in (('other_code', other_code), ('no_confirm', without_confirm)):
+            with self.subTest(variant=variant), patch('tests.support.login_update.fixture_image', return_value=frame):
+                task_replay = LoginUpdateReplay(UI, [scene(fixture=NETWORK_ERROR_10001_CAPTURE)], self.clock)
+                self.assertFalse(task_replay.task.handle_ui_recovery())
+                self.assertEqual(task_replay.actions, [])
+                self.assertEqual(task_replay.lifecycle, [])
+                replay = self.login([
+                    scene(fixture=NETWORK_ERROR_10001_CAPTURE, seconds=6),
+                    *[scene(page='main')] * 6,
+                ])
+                self.assertTrue(replay.task._handle_app_login())
+                self.assertEqual(replay.actions, [])
+                self.assertEqual(replay.lifecycle, [])
+
     def test_unknown_login_screen_keeps_bounded_timeout(self):
         replay = self.login([scene(seconds=1)] * 122, guards=False)
         with self.assertRaisesRegex(GameNotRunningError, 'Login timeout'):
@@ -725,14 +870,14 @@ class LoginStartFlowTests(unittest.TestCase):
         self.reward_type.assert_not_called()
 
     def test_network_flood_delays_tasks_and_stops_after_twelve_retries(self):
-        replay = self.login([scene('NETWORK_ERROR_DISCONNECT', seconds=6)] * 12, guards=False)
+        replay = self.login([scene('NETWORK_ERROR_DISCONNECT', seconds=6)] * 13)
         replay.task._ocr_maintenance_minutes = Mock(return_value=10)
         replay.task._delay_tasks_during_maintenance = Mock()
         with self.assertRaisesRegex(TaskEnd, 'waiting 30 minutes'):
             replay.task._handle_app_login()
-        self.assertEqual(replay.clicks('TOUCH_TO_CLOSE'), list(range(1, 13)))
+        self.assertEqual(replay.clicks('TOUCH_TO_CLOSE'), [1, 2, 3, *range(5, 14)])
         self.assertEqual(len(replay.actions), 12)
-        self.assertEqual(replay.lifecycle, [(12, 'app_stop')])
+        self.assertEqual(replay.lifecycle, [(4, 'app_stop'), (4, 'app_start'), (13, 'app_stop')])
         replay.task._delay_tasks_during_maintenance.assert_called_once_with(30)
         self.reward_type.assert_not_called()
 

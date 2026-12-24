@@ -3,7 +3,10 @@
 import unittest
 from unittest.mock import Mock, patch
 
+import numpy as np
+
 from module.config import server
+from module.session import run_with_session_recovery
 from tasks.automaton_tower.automaton_tower import (
     AUTOMATON_TOWER_BATTLE_START,
     STAMINA_CANCEL,
@@ -19,7 +22,7 @@ from tasks.automaton_tower.stamina import (
 )
 from tests.automaton_tower.test_device_profiles import workspace
 from tests.support.automaton_tower import CLEAR, MANIFEST, PREPARE, TowerReplay, capture
-from tests.support.offline import ControlledClock, fixture_image
+from tests.support.offline import ROOT, ControlledClock, fixture_image
 
 LOW = "Scrcpy-20261118-214443-322"
 LEAF = "Scrcpy-20261118-214446-585"
@@ -116,6 +119,59 @@ class TowerStaminaTests(unittest.TestCase):
             self.assertEqual(replay.task._run_battle(), "stamina")
             self.assertEqual(replay.actions, [(0, START), (1, SELECT), (2, SELECT), (3, SELECT)])
 
+    def test_shifted_refill_requires_complete_current_dialog_and_floor(self):
+        leaf = fixture_image(MANIFEST, LEAF)
+        stone = fixture_image(MANIFEST, SKYSTONE)
+        ready = fixture_image(MANIFEST, REFILLED)
+        low = fixture_image(MANIFEST, LOW)
+
+        def moved(image, dx, dy):
+            return np.roll(image, (dy, dx), axis=(0, 1))
+
+        with ControlledClock() as clock:
+            replay = TowerReplay([
+                capture(LOW), capture(SKYSTONE), capture(LEAF), capture(LEAF, 0.2),
+                capture(LOW, 0.2), capture(REFILLED),
+            ], clock)
+            replay.image = moved(low, 5, 3)
+            replay.images.update({SKYSTONE: moved(stone, 12, -9), LEAF: moved(leaf, -11, 8), REFILLED: ready})
+            task = replay.task
+            task.stamina_settings = StaminaSettings(True, 115)
+            before = task._floor_stamina(6)
+            self.assertEqual(before, FloorStamina(25, 6))
+            replay.screenshot()
+            self.assertIsNone(task._floor_stamina(6))
+            self.assertTrue(task._refill_stamina(before))
+            self.assertEqual(replay.click_areas, [
+                (1, SELECT, (424, 333, 467, 362)), (2, BUY, (699, 543, 775, 573)),
+            ])
+            self.assertEqual(replay.index, 5)
+            self.assertFalse(task._leaf_refill_pending)
+
+        # Mutations of registered screenshots, not additional game captures.
+        for label, area in (
+            ('header', (556, 141, 725, 178)), ('leaf', (396, 323, 467, 385)),
+            ('buy', (710, 532, 786, 568)), ('cost', (419, 385, 446, 410)),
+            ('quantity', (545, 385, 580, 411)), ('balance cut', (525, 411, 588, 434)),
+            ('hidden opposite edge', (896, 328, 903, 418)),
+        ):
+            with self.subTest(label=label), ControlledClock() as clock:
+                damaged = leaf.copy()
+                x1, y1, x2, y2 = area
+                damaged[y1:y2, x1:x2] = 0
+                replay = TowerReplay([capture(LOW), capture(LEAF), capture(LEAF, 13)], clock)
+                replay.images[LEAF] = moved(damaged, 9, -6)
+                replay.task.stamina_settings = StaminaSettings(True)
+                replay.screenshot()
+                self.assertFalse(replay.task._refill_stamina(FloorStamina(25, 6)))
+                self.assertEqual(replay.actions, [])
+        self.assertIsNone(refill_selection(leaf[:, :900]))
+        self.assertIsNone(read_leaf_balance(low, 'cn'))
+        with ControlledClock() as clock:
+            replay = TowerReplay([capture(LOW)], clock)
+            replay.image[100:152, 924:1026] = 0
+            self.assertIsNone(replay.task._floor_stamina(6))
+
     def test_dropped_purchase_never_retries_or_switches_to_skystone(self):
         with ControlledClock() as clock:
             replay = TowerReplay([
@@ -124,6 +180,25 @@ class TowerStaminaTests(unittest.TestCase):
             ], clock)
             replay.task.stamina_settings = StaminaSettings(True)
             self.assertEqual(replay.task._run_battle(), "stamina")
+            self.assertEqual(replay.actions, [(0, START), (1, BUY)])
+
+    def test_disconnect_after_leaf_request_logs_in_without_reentering_tower(self):
+        title = "login-start-default-20261105"
+        login_manifest = ROOT / "tests/fixtures/login_update/manifest.json"
+        with ControlledClock() as clock:
+            replay = TowerReplay([capture(LOW), capture(LEAF), capture(title)], clock)
+            replay.images[title] = fixture_image(login_manifest, title)
+            task = replay.task
+            task.config.config_name = "offline"
+            del task.handle_ui_recovery
+            store = ProfileStore(workspace())
+            store.set_stamina("offline", StaminaSettings(True))
+            with (
+                patch("tasks.automaton_tower.automaton_tower.ProfileStore", return_value=store),
+                patch("tasks.login.login.Login") as login,
+            ):
+                self.assertFalse(run_with_session_recovery(task, "AutomatonTower", task.run))
+            login.return_value.handle_app_login.assert_called_once_with()
             self.assertEqual(replay.actions, [(0, START), (1, BUY)])
 
     def test_stamina_stop_cancels_without_scheduling_retry(self):
@@ -163,7 +238,7 @@ class TowerStaminaTests(unittest.TestCase):
             replay.task.stamina_settings = StaminaSettings(True)
             self.assertEqual(replay.task._run_battle(), "stamina")
             try:
-                server.set_lang("cn")
+                server.set_lang("global_en")
                 self.assertFalse(replay.task._refill_stamina(FloorStamina(25, 6)))
             finally:
                 server.set_lang("global_cn")

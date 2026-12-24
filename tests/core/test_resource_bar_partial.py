@@ -21,7 +21,7 @@ from tasks.base.resource_bar import (
     ResourceBarValue,
     get_resource_bar_segment_area,
 )
-from tasks.base.resource_scheduling import ResourceCoordinator
+from tasks.base.resource_scheduling import RESOURCE_STATE_PATH, ResourceCoordinator
 from tests.support.resources import ResourceConfig, resource_values
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -154,18 +154,50 @@ class PartialResourceBarTests(unittest.TestCase):
                 self.assertEqual(result, latest)
 
     def test_pending_refresh_retries_missing_fields_within_frame_budget(self):
-        self.reader.config = ResourceConfig()
-        self.reader.config.stored = SimpleNamespace()
-        sync = ResourceCoordinator(self.reader.config)
-        sync.request("Store")
-        self.reader.is_in_main = Mock(return_value=True)
-        self.reader.inspect_resource_bar_status = Mock(side_effect=[
-            SimpleNamespace(final=resource_values(stamina=(8, 360), skystone=2122)),
-            SimpleNamespace(final=resource_values(arena_flag=(0, 5))),
-        ])
-        self.assertTrue(self.reader.sync_pending_resources())
-        self.assertFalse(sync.pending)
-        self.assertEqual(self.reader.device.screenshot.call_count, 2)
+        texts = {"arena_flag": "0/5", "stamina": "357/360", "skystone": "237"}
+
+        def make_ocr(*args, name, **kwargs):
+            key = name.rsplit(".", 1)[1]
+            return SimpleNamespace(ocr_single_line=Mock(return_value=texts[key]))
+
+        for flag_returns in (False, True):
+            with self.subTest(flag_returns=flag_returns):
+                config = ResourceConfig()
+                config.stored = SimpleNamespace(ArenaFlag=Mock(), Stamina=Mock(), Skystone=SimpleNamespace())
+                self.reader.config = config
+                self.reader.is_in_main = Mock(return_value=True)
+                self.reader.device.screenshot.reset_mock()
+                sync = ResourceCoordinator(config)
+                sync.observe(resource_values(arena_flag=(3, 5), stamina=(357, 360), skystone=237), "Main")
+                sync.request("Mail")
+
+                icons = icon_set()
+                icons["arena_flag"].match_template.side_effect = (False, flag_returns, False)
+                with (
+                    patch("tasks.base.resource_bar.RESOURCE_BAR_ICONS", icons),
+                    patch("tasks.base.resource_bar.OcrResourceBar", side_effect=make_ocr) as ocr,
+                    patch.object(config, "cross_set", wraps=config.cross_set) as save,
+                ):
+                    self.assertEqual(self.reader.sync_pending_resources(), flag_returns)
+
+                read_keys = [call.kwargs["name"].rsplit(".", 1)[1] for call in ocr.call_args_list]
+                expected = ["stamina", "skystone", "arena_flag"] if flag_returns else ["stamina", "skystone"]
+                self.assertEqual(read_keys, expected)
+                state_saves = [call for call in save.call_args_list if call.args[0] == RESOURCE_STATE_PATH]
+                self.assertEqual(len(state_saves), 2 if flag_returns else 1)
+                config.stored.Stamina.set.assert_called_once_with(357, 360)
+                self.assertEqual(config.stored.Skystone.value, 237)
+                self.assertEqual(sync.pending, set() if flag_returns else {"arena_flag"})
+                self.assertEqual(sync.observation("stamina")["revision"], 2)
+                self.assertEqual(sync.observation("skystone")["revision"], 2)
+                self.assertEqual(self.reader.device.screenshot.call_count, 2 if flag_returns else 3)
+                if flag_returns:
+                    config.stored.ArenaFlag.set.assert_called_once_with(0, 5)
+                else:
+                    config.stored.ArenaFlag.set.assert_not_called()
+                    observations = config.cross_get(RESOURCE_STATE_PATH)["servers"][sync.server]["observations"]
+                    self.assertEqual(observations["arena_flag"]["value"], 3)
+                    self.assertIsNone(sync.observation("arena_flag"))
 
 
 class ResourceDashboardWriteTests(unittest.TestCase):
@@ -205,11 +237,12 @@ class ResourceDashboardWriteTests(unittest.TestCase):
 
 
 class CapturedPartialResourceBarTests(unittest.TestCase):
-    def test_real_main_without_flag_reads_stamina_and_skystone(self):
+    def test_real_main_with_red_background_reads_flag_stamina_and_skystone(self):
         reader = reader_for_image(fixture_image(MANIFEST, "20261019-201526-416"))
         result = reader.inspect_resource_bar_status(RESOURCE_BAR_LAYOUT_MAIN, "Main")
-        self.assertIn("arena_flag=miss", result.icon_matches)
-        self.assertEqual(set(result.final), {"stamina", "skystone"})
+        self.assertEqual(result.icon_offsets.get("arena_flag"), (125, 0))
+        self.assertEqual(set(result.final), {"arena_flag", "stamina", "skystone"})
+        self.assertEqual((result.final["arena_flag"].value, result.final["arena_flag"].total), (5, 5))
         self.assertEqual((result.final["stamina"].value, result.final["stamina"].total), (360, 360))
         self.assertEqual(result.final["skystone"].value, 902)
 
@@ -219,5 +252,78 @@ class CapturedPartialResourceBarTests(unittest.TestCase):
         # capture, not a second device capture or a guessed numeric field.
         reader.device.image[12:52, 887:914] = 0
         result = reader.inspect_resource_bar_status(RESOURCE_BAR_LAYOUT_MAIN, "Main")
-        self.assertIsNone(result.final)
+        self.assertEqual(set(result.final), {"arena_flag"})
         self.assertIn("skystone=miss", result.icon_matches)
+
+    def test_home_flag_zero_cn_control_and_missing_boundaries(self):
+        self.addCleanup(server.set_lang, 'global_cn')
+        history = ROOT / "tests/fixtures/historical/manifest.json"
+        for lang, key, expected in (
+            ("global_cn", "20261017-004551-316", 0),
+            ("cn", "20261015-195327-585", 5),
+        ):
+            with self.subTest(lang=lang):
+                server.set_lang(lang)
+                reader = reader_for_image(fixture_image(history, key))
+                result = reader.inspect_resource_bar_status(RESOURCE_BAR_LAYOUT_MAIN, "Main")
+                self.assertIn("arena_flag", result.final)
+                flag = result.final["arena_flag"]
+                self.assertEqual((flag.value, flag.total), (expected, 5))
+
+        server.set_lang("global_cn")
+        # These are occlusions of a registered frame, not extra captures.
+        for left, right, keys in ((678, 708, {"stamina", "skystone"}), (758, 786, {"skystone"})):
+            reader = reader_for_image(fixture_image(MANIFEST, "20261019-201526-416"))
+            reader.device.image[12:52, left:right] = 0
+            result = reader.inspect_resource_bar_status(RESOURCE_BAR_LAYOUT_MAIN, "Main")
+            self.assertEqual(set(result.final), keys)
+
+    def test_arena_flag_control_and_zero(self):
+        from tasks.arena.dashboard import ArenaDashboardMixin
+
+        for key, expected in (("20261015-165556-841", 9), ("20261021-001015-030", 0)):
+            reader = reader_for_image(fixture_image(MANIFEST, key))
+            reader.write_resource_bar_status = Mock()
+            self.assertEqual(ArenaDashboardMixin._ocr_arena_flag_status(reader), (expected, 5))
+            reading = reader.write_resource_bar_status.call_args.args[0]
+            self.assertEqual(set(reading), {"arena_flag"})
+
+    def test_cn_arena_flag_requires_both_live_icons_and_digits(self):
+        from tasks.arena.dashboard import ArenaDashboardMixin
+
+        self.addCleanup(server.set_lang, server.lang)
+        server.set_lang("cn")
+        image = fixture_image(MANIFEST, "20261216-130658-015")
+        layout = ("arena_flag", "conquest_point")
+        # Only the first scenario is the device frame. Each occlusion below
+        # changes one region on a fresh copy without simulating a zero count.
+        for label, occlusion, anchors in (
+            ("visible", None, layout),
+            ("flag hidden", (447, 477), ("conquest_point",)),
+            ("conquest icon hidden", (524, 553), ("arena_flag",)),
+            ("digits hidden", (478, 518), layout),
+        ):
+            with self.subTest(label=label):
+                frame = image.copy()
+                if occlusion:
+                    left, right = occlusion
+                    frame[12:52, left:right] = 0
+                reader = reader_for_image(frame)
+                reader.config.Emulator_PackageName = "CN-Official"
+                reader.write_resource_bar_status = Mock()
+                offsets, _ = reader._match_resource_bar_icons(layout)
+                expected = {"arena_flag": (-106, 0), "conquest_point": (-118, 0)}
+                self.assertEqual(offsets, {key: expected[key] for key in anchors})
+                bounds = get_resource_bar_segment_area(layout, "arena_flag", icon_offsets=offsets)
+                self.assertEqual(bounds, (475, 12, 518, 52) if anchors == layout else None)
+                result = ArenaDashboardMixin._ocr_arena_flag_status(reader)
+                reader.device.screenshot.assert_not_called()
+                if occlusion:
+                    self.assertIsNone(result)
+                    reader.write_resource_bar_status.assert_not_called()
+                else:
+                    self.assertEqual(result, (5, 5))
+                    reader.write_resource_bar_status.assert_called_once()
+                    values = reader.write_resource_bar_status.call_args.args[0]
+                    self.assertEqual(set(values), {"arena_flag"})
+                    self.assertEqual((values["arena_flag"].value, values["arena_flag"].total), result)

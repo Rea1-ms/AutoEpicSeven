@@ -1,0 +1,1629 @@
+{
+  "derived": {
+    "apkutils2": {
+      "entries": 27,
+      "other": [
+        "apkutils2-1.0.0.dist-info/METADATA",
+        "apkutils2-1.0.0.dist-info/WHEEL",
+        "apkutils2-1.0.0.dist-info/RECORD"
+      ],
+      "record": "bb52d5284828eaf44e66d28b6e99269f0a62dbb329735f2e078fa5c5badf98d0",
+      "source": "c5ae8f86d3ebee6a59fc014d88507741d7f3f9ab183bab34b44d011fe878660b",
+      "wheel": "f610ca0ffc913110469d5021ae5772e671a1eceebf7d0a27eeb9b7ffc4892b4f"
+    },
+    "pywebio": {
+      "entries": 70,
+      "other": [
+        "pywebio-1.8.3.data/scripts/pywebio-path-deploy",
+        "pywebio-1.8.3.dist-info/METADATA",
+        "pywebio-1.8.3.dist-info/WHEEL",
+        "pywebio-1.8.3.dist-info/entry_points.txt",
+        "pywebio-1.8.3.dist-info/RECORD"
+      ],
+      "record": "1a1fc91289f61399448f998a764f3468b7b3f33765d77752841a75652da8e617",
+      "source": "94589da5528958ed3a568d22fcb6892a372d234e41bc6a8169419dfff2d7b084",
+      "wheel": "3b5835be6eebe2e5ac0c0817ce8965c6304f37755f920a2b8c57e687e420e733"
+    }
+  },
+  "distributions": {
+    "Deprecated-1.2.18.dist-info": {
+      "all": "397d68ac68f79d53440f048db93268a309b4564c008b51299c53244377677409",
+      "original": "bd5011788200372a32418f888e326a09ff80d0214bd961147cfed01b5c018eec",
+      "selected": "397d68ac68f79d53440f048db93268a309b4564c008b51299c53244377677409",
+      "special": {
+        "Deprecated-1.2.18.dist-info/INSTALLER": "INSTALLER",
+        "Deprecated-1.2.18.dist-info/RECORD": "RECORD",
+        "Deprecated-1.2.18.dist-info/REQUESTED": "REQUESTED",
+        "Deprecated-1.2.18.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "Pillow-9.5.0.dist-info": {
+      "all": "5c68066c4cad01bde1f9106b1291dd4f622844633cc1a86b40d527f1ae6375c4",
+      "original": "d3c6b54e304c60c4181da1c9dadf83e4a54fd266a99c70ba646a9baa626819eb",
+      "selected": "5c68066c4cad01bde1f9106b1291dd4f622844633cc1a86b40d527f1ae6375c4",
+      "special": {
+        "Pillow-9.5.0.dist-info/INSTALLER": "INSTALLER",
+        "Pillow-9.5.0.dist-info/RECORD": "RECORD",
+        "Pillow-9.5.0.dist-info/REQUESTED": "REQUESTED",
+        "Pillow-9.5.0.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "PyYAML-6.0.dist-info": {
+      "all": "8dfb578ee7f58820729101b0c481b77675122b20d8c69aa511cbbcd897f0e744",
+      "original": "daf496c58a8c52083df09b80c860005194014c3698698d1a57cbcfa182142a3a",
+      "selected": "8dfb578ee7f58820729101b0c481b77675122b20d8c69aa511cbbcd897f0e744",
+      "special": {
+        "PyYAML-6.0.dist-info/INSTALLER": "INSTALLER",
+        "PyYAML-6.0.dist-info/RECORD": "RECORD",
+        "PyYAML-6.0.dist-info/REQUESTED": "REQUESTED",
+        "PyYAML-6.0.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "adbutils-1.2.9.dist-info": {
+      "all": "1a0e9837280e401d080b8a616bf565db1c2ea8b12263d9c8725a568e7564953e",
+      "original": "2e0037c7a7185a486270ef02e698cc77a1bf94de51f7556d37d8f33ed2b34081",
+      "selected": "1a0e9837280e401d080b8a616bf565db1c2ea8b12263d9c8725a568e7564953e",
+      "special": {
+        "adbutils-1.2.9.dist-info/INSTALLER": "INSTALLER",
+        "adbutils-1.2.9.dist-info/RECORD": "RECORD",
+        "adbutils-1.2.9.dist-info/REQUESTED": "REQUESTED",
+        "adbutils-1.2.9.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "aiofiles-25.1.0.dist-info": {
+      "all": "cb3f588a18efe27016f26eff30c29fe0809866fe0261647c77291ce4178f1515",
+      "original": "abe311e527c862958650f9438e859c1fa7568a141b22abcd015e120e86a85695",
+      "selected": "cb3f588a18efe27016f26eff30c29fe0809866fe0261647c77291ce4178f1515",
+      "special": {
+        "aiofiles-25.1.0.dist-info/INSTALLER": "INSTALLER",
+        "aiofiles-25.1.0.dist-info/RECORD": "RECORD",
+        "aiofiles-25.1.0.dist-info/REQUESTED": "REQUESTED",
+        "aiofiles-25.1.0.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "annotated_types-0.7.0.dist-info": {
+      "all": "f274228754c2d941f1dda836a60ce353f1a50d6305506d889ea236796b47ce65",
+      "original": "1f02e8b43a8fbbc3f3e0d4f0f4bfc8131bcb4eebe8849b8e5c773f3a1c582a53",
+      "selected": "41d86b49dbbfeb5fd575e9bbda95714f876a884d0a3cff32424efc25ddefc949",
+      "special": {
+        "annotated_types-0.7.0.dist-info/INSTALLER": "INSTALLER",
+        "annotated_types-0.7.0.dist-info/RECORD": "RECORD",
+        "annotated_types-0.7.0.dist-info/REQUESTED": "REQUESTED",
+        "annotated_types-0.7.0.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "anyio-3.7.1.dist-info": {
+      "all": "b264c02bff7bfbe138037b318c321eaef4c320752ca86164a7617e2749645bb7",
+      "original": "91dee416e570e92c64041bd18b900d1d6fa78dff7048769ce5ac5ddad004fbb5",
+      "selected": "b264c02bff7bfbe138037b318c321eaef4c320752ca86164a7617e2749645bb7",
+      "special": {
+        "anyio-3.7.1.dist-info/INSTALLER": "INSTALLER",
+        "anyio-3.7.1.dist-info/RECORD": "RECORD",
+        "anyio-3.7.1.dist-info/REQUESTED": "REQUESTED",
+        "anyio-3.7.1.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "apkutils2-1.0.0.dist-info": {
+      "all": "04551ae53e8691de155b9c13a0d23fb93ed272656182a847758fa29a98593f57",
+      "original": "c5ae8f86d3ebee6a59fc014d88507741d7f3f9ab183bab34b44d011fe878660b",
+      "selected": "04551ae53e8691de155b9c13a0d23fb93ed272656182a847758fa29a98593f57",
+      "special": {
+        "apkutils2-1.0.0.dist-info/INSTALLER": "INSTALLER",
+        "apkutils2-1.0.0.dist-info/RECORD": "RECORD",
+        "apkutils2-1.0.0.dist-info/REQUESTED": "REQUESTED",
+        "apkutils2-1.0.0.dist-info/uv_build.json": "uv_build.json",
+        "apkutils2-1.0.0.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "asgiref-3.11.1.dist-info": {
+      "all": "2329aacf117d3ed2f9b626def10eeeaade07a74314a4bacd0a658c6836d3530d",
+      "original": "e8667a091e69529631969fd45dc268fa79b99c92c5fcdda727757e52146ec133",
+      "selected": "2329aacf117d3ed2f9b626def10eeeaade07a74314a4bacd0a658c6836d3530d",
+      "special": {
+        "asgiref-3.11.1.dist-info/INSTALLER": "INSTALLER",
+        "asgiref-3.11.1.dist-info/RECORD": "RECORD",
+        "asgiref-3.11.1.dist-info/REQUESTED": "REQUESTED",
+        "asgiref-3.11.1.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "av-17.0.1.dist-info": {
+      "all": "6a1b6652ad055ae1176c77e8f07ff79dc7d2ac89072c8436d1e9185d3f992053",
+      "original": "f63b30067e6d88a3cce0d73d01ecfc0e6f091ad2bcf689db5dc305b0b4e8348c",
+      "selected": "6a1b6652ad055ae1176c77e8f07ff79dc7d2ac89072c8436d1e9185d3f992053",
+      "special": {
+        "av-17.0.1.dist-info/INSTALLER": "INSTALLER",
+        "av-17.0.1.dist-info/RECORD": "RECORD",
+        "av-17.0.1.dist-info/REQUESTED": "REQUESTED",
+        "av-17.0.1.dist-info/uv_cache.json": "uv_cache.json",
+        "bin/pyav.exe": "wrapper"
+      }
+    },
+    "cached_property-1.5.2.dist-info": {
+      "all": "91c52fef2634d472a4bc06bba780597325b2fe383b8701251d1015748549a96f",
+      "original": "df4f613cf7ad9a588cc381aaf4a512d26265ecebd5eb9e1ba12f1319eb85a6a0",
+      "selected": "91c52fef2634d472a4bc06bba780597325b2fe383b8701251d1015748549a96f",
+      "special": {
+        "cached_property-1.5.2.dist-info/INSTALLER": "INSTALLER",
+        "cached_property-1.5.2.dist-info/RECORD": "RECORD",
+        "cached_property-1.5.2.dist-info/REQUESTED": "REQUESTED",
+        "cached_property-1.5.2.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "certifi-2026.4.22.dist-info": {
+      "all": "b30cc45dbcc4f1cbcd71b235832ec909169aeb3ae169df1cc03e1a18b5ffd609",
+      "original": "3cb2210c8f88ba2318d29b0388d1023c8492ff72ecdde4ebdaddbb13a31b1c4a",
+      "selected": "b30cc45dbcc4f1cbcd71b235832ec909169aeb3ae169df1cc03e1a18b5ffd609",
+      "special": {
+        "certifi-2026.4.22.dist-info/INSTALLER": "INSTALLER",
+        "certifi-2026.4.22.dist-info/RECORD": "RECORD",
+        "certifi-2026.4.22.dist-info/REQUESTED": "REQUESTED",
+        "certifi-2026.4.22.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "charset_normalizer-3.4.7.dist-info": {
+      "all": "10c71dc603875c607693ef071dad39d301d471c44a372cc6aba5bc8cabe54028",
+      "original": "6696b7688f54f5af4462118f0bfa7c1621eeb87154f77fa04b9295ce7a8f2943",
+      "selected": "10c71dc603875c607693ef071dad39d301d471c44a372cc6aba5bc8cabe54028",
+      "special": {
+        "bin/normalizer.exe": "wrapper",
+        "charset_normalizer-3.4.7.dist-info/INSTALLER": "INSTALLER",
+        "charset_normalizer-3.4.7.dist-info/RECORD": "RECORD",
+        "charset_normalizer-3.4.7.dist-info/REQUESTED": "REQUESTED",
+        "charset_normalizer-3.4.7.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "cigam-0.0.3.dist-info": {
+      "all": "1329380b39d2b91307890bc897bd22f518b655a4bad90266692e3bcbd9c45cb3",
+      "original": "8fcf65d7361f0372c53780e861307abd1f11a94b6204fa653ba3f38277822783",
+      "selected": "1329380b39d2b91307890bc897bd22f518b655a4bad90266692e3bcbd9c45cb3",
+      "special": {
+        "cigam-0.0.3.dist-info/INSTALLER": "INSTALLER",
+        "cigam-0.0.3.dist-info/RECORD": "RECORD",
+        "cigam-0.0.3.dist-info/REQUESTED": "REQUESTED",
+        "cigam-0.0.3.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "click-8.3.3.dist-info": {
+      "all": "6c0813ae8be861e651d7425de92ce31d8f2a0cf005c56c0e1f3de19c0e03b1bf",
+      "original": "a2bf429bb3033c89fa4936ffb35d5cb471e3719e1f3c8a7c3fff0b8314305613",
+      "selected": "6c0813ae8be861e651d7425de92ce31d8f2a0cf005c56c0e1f3de19c0e03b1bf",
+      "special": {
+        "click-8.3.3.dist-info/INSTALLER": "INSTALLER",
+        "click-8.3.3.dist-info/RECORD": "RECORD",
+        "click-8.3.3.dist-info/REQUESTED": "REQUESTED",
+        "click-8.3.3.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "colorama-0.4.6.dist-info": {
+      "all": "e5d3afdd03c3f212bb48419caf80099397685fff9b9f3cf64ac1ce389b87cedf",
+      "original": "4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6",
+      "selected": "c05f0423efa384e551cd68e2f563b5f75783fd0d3d7cd7c21d5bc0ac6c810283",
+      "special": {
+        "colorama-0.4.6.dist-info/INSTALLER": "INSTALLER",
+        "colorama-0.4.6.dist-info/RECORD": "RECORD",
+        "colorama-0.4.6.dist-info/REQUESTED": "REQUESTED",
+        "colorama-0.4.6.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "coloredlogs-15.0.1.dist-info": {
+      "all": "d4dfb2ed6e4333730717e05cd89d83bb1c35a25a2303498eb1e054934fc37060",
+      "original": "612ee75c546f53e92e70049c9dbfcc18c935a2b9a53b66085ce9ef6a6e5c0934",
+      "selected": "d4dfb2ed6e4333730717e05cd89d83bb1c35a25a2303498eb1e054934fc37060",
+      "special": {
+        "bin/coloredlogs.exe": "wrapper",
+        "coloredlogs-15.0.1.dist-info/INSTALLER": "INSTALLER",
+        "coloredlogs-15.0.1.dist-info/RECORD": "RECORD",
+        "coloredlogs-15.0.1.dist-info/REQUESTED": "REQUESTED",
+        "coloredlogs-15.0.1.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "decorator-5.2.1.dist-info": {
+      "all": "0e6d7e189c300d932e8ca567acf22e2227abf7b5d9fed61b613896ffc52fb80c",
+      "original": "d316bb415a2d9e2d2b3abcc4084c6502fc09240e292cd76a76afc106a1c8e04a",
+      "selected": "0e6d7e189c300d932e8ca567acf22e2227abf7b5d9fed61b613896ffc52fb80c",
+      "special": {
+        "decorator-5.2.1.dist-info/INSTALLER": "INSTALLER",
+        "decorator-5.2.1.dist-info/RECORD": "RECORD",
+        "decorator-5.2.1.dist-info/REQUESTED": "REQUESTED",
+        "decorator-5.2.1.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "deprecation-2.1.0.dist-info": {
+      "all": "0223f4a6664b6d01bc2959a24e51f4bcf67cc50f18a3041805301069fd4d5bc7",
+      "original": "a10811591210e1fb0e768a8c25517cabeabcba6f0bf96564f8ff45189f90b14a",
+      "selected": "0223f4a6664b6d01bc2959a24e51f4bcf67cc50f18a3041805301069fd4d5bc7",
+      "special": {
+        "deprecation-2.1.0.dist-info/INSTALLER": "INSTALLER",
+        "deprecation-2.1.0.dist-info/RECORD": "RECORD",
+        "deprecation-2.1.0.dist-info/REQUESTED": "REQUESTED",
+        "deprecation-2.1.0.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "exceptiongroup-1.3.1.dist-info": {
+      "all": "bb07f16f26d7318e58a4257e7bab67bfac9153696836b84df324e87be57c0aba",
+      "original": "a7a39a3bd276781e98394987d3a5701d0c4edffb633bb7a5144577f82c773598",
+      "selected": "bb07f16f26d7318e58a4257e7bab67bfac9153696836b84df324e87be57c0aba",
+      "special": {
+        "exceptiongroup-1.3.1.dist-info/INSTALLER": "INSTALLER",
+        "exceptiongroup-1.3.1.dist-info/RECORD": "RECORD",
+        "exceptiongroup-1.3.1.dist-info/REQUESTED": "REQUESTED",
+        "exceptiongroup-1.3.1.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "filelock-3.29.0.dist-info": {
+      "all": "6a790b557d4a20444edf0e6fab8aba3656a133d63c7b32bc6c2ef8925c81887a",
+      "original": "96f5f6344709aa1572bbf631c640e4ebeeb519e08da902c39a001882f30ac258",
+      "selected": "6a790b557d4a20444edf0e6fab8aba3656a133d63c7b32bc6c2ef8925c81887a",
+      "special": {
+        "filelock-3.29.0.dist-info/INSTALLER": "INSTALLER",
+        "filelock-3.29.0.dist-info/RECORD": "RECORD",
+        "filelock-3.29.0.dist-info/REQUESTED": "REQUESTED",
+        "filelock-3.29.0.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "flatbuffers-25.12.19.dist-info": {
+      "all": "2abb8b6dfba25b3b7c8865de4eecfea2724d95bad14168cdd7902ea79dd1f7ec",
+      "original": "7634f50c427838bb021c2d66a3d1168e9d199b0607e6329399f04846d42e20b4",
+      "selected": "2abb8b6dfba25b3b7c8865de4eecfea2724d95bad14168cdd7902ea79dd1f7ec",
+      "special": {
+        "flatbuffers-25.12.19.dist-info/INSTALLER": "INSTALLER",
+        "flatbuffers-25.12.19.dist-info/RECORD": "RECORD",
+        "flatbuffers-25.12.19.dist-info/REQUESTED": "REQUESTED",
+        "flatbuffers-25.12.19.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "h11-0.16.0.dist-info": {
+      "all": "a8640592927cf0387ac7262661bdafeab6c011554d39963fb858934ba2473c5d",
+      "original": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+      "selected": "a8640592927cf0387ac7262661bdafeab6c011554d39963fb858934ba2473c5d",
+      "special": {
+        "h11-0.16.0.dist-info/INSTALLER": "INSTALLER",
+        "h11-0.16.0.dist-info/RECORD": "RECORD",
+        "h11-0.16.0.dist-info/REQUESTED": "REQUESTED",
+        "h11-0.16.0.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "httptools-0.7.1.dist-info": {
+      "all": "1a716f3b7065c980990fee3926f074cfddf7efbb5059de889b34f3a51bc2bdfe",
+      "original": "cbf8317bfccf0fed3b5680c559d3459cccf1abe9039bfa159e62e391c7270568",
+      "selected": "1a716f3b7065c980990fee3926f074cfddf7efbb5059de889b34f3a51bc2bdfe",
+      "special": {
+        "httptools-0.7.1.dist-info/INSTALLER": "INSTALLER",
+        "httptools-0.7.1.dist-info/RECORD": "RECORD",
+        "httptools-0.7.1.dist-info/REQUESTED": "REQUESTED",
+        "httptools-0.7.1.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "humanfriendly-10.0.dist-info": {
+      "all": "2f3b3db627eff55b99d75cfd6dc6e3e6562ebfc2d45c95cff972bef7a15b8a24",
+      "original": "1697e1a8a8f550fd43c2865cd84542fc175a61dcb779b6fee18cf6b6ccba1477",
+      "selected": "2f3b3db627eff55b99d75cfd6dc6e3e6562ebfc2d45c95cff972bef7a15b8a24",
+      "special": {
+        "bin/humanfriendly.exe": "wrapper",
+        "humanfriendly-10.0.dist-info/INSTALLER": "INSTALLER",
+        "humanfriendly-10.0.dist-info/RECORD": "RECORD",
+        "humanfriendly-10.0.dist-info/REQUESTED": "REQUESTED",
+        "humanfriendly-10.0.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "idna-3.13.dist-info": {
+      "all": "496886400d725482a80413c5acb599c6ea45a2fd19cf865f1c95a16f4d134d3a",
+      "original": "892ea0cde124a99ce773decba204c5552b69c3c67ffd5f232eb7696135bc8bb3",
+      "selected": "496886400d725482a80413c5acb599c6ea45a2fd19cf865f1c95a16f4d134d3a",
+      "special": {
+        "idna-3.13.dist-info/INSTALLER": "INSTALLER",
+        "idna-3.13.dist-info/RECORD": "RECORD",
+        "idna-3.13.dist-info/REQUESTED": "REQUESTED",
+        "idna-3.13.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "inflection-0.5.1.dist-info": {
+      "all": "12a7d468f2c0a281c00c745873a4b4f63a54c47fabb3cb6f880d6f3e728cb0e4",
+      "original": "f38b2b640938a4f35ade69ac3d053042959b62a0f1076a5bbaa1b9526605a8a2",
+      "selected": "12a7d468f2c0a281c00c745873a4b4f63a54c47fabb3cb6f880d6f3e728cb0e4",
+      "special": {
+        "inflection-0.5.1.dist-info/INSTALLER": "INSTALLER",
+        "inflection-0.5.1.dist-info/RECORD": "RECORD",
+        "inflection-0.5.1.dist-info/REQUESTED": "REQUESTED",
+        "inflection-0.5.1.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "jellyfish-0.11.2.dist-info": {
+      "all": "842d8e6c4e0c5861196cf91e943c2bc1c9827ced0740d4162e99a621f2a7d982",
+      "original": "9df6bb8ba3c6f2508dc030ed77e489f427d44cf24557a0a8ab2bba3c19af99d6",
+      "selected": "842d8e6c4e0c5861196cf91e943c2bc1c9827ced0740d4162e99a621f2a7d982",
+      "special": {
+        "jellyfish-0.11.2.dist-info/INSTALLER": "INSTALLER",
+        "jellyfish-0.11.2.dist-info/RECORD": "RECORD",
+        "jellyfish-0.11.2.dist-info/REQUESTED": "REQUESTED",
+        "jellyfish-0.11.2.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "logzero-1.7.0.dist-info": {
+      "all": "146d7627c764e1c2bc69ca619a2a571c1bdf249566f7048d59502b1c9a98ac61",
+      "original": "23eb1f717a2736f9ab91ca0d43160fd2c996ad49ae6bad34652d47aba908769d",
+      "selected": "146d7627c764e1c2bc69ca619a2a571c1bdf249566f7048d59502b1c9a98ac61",
+      "special": {
+        "logzero-1.7.0.dist-info/INSTALLER": "INSTALLER",
+        "logzero-1.7.0.dist-info/RECORD": "RECORD",
+        "logzero-1.7.0.dist-info/REQUESTED": "REQUESTED",
+        "logzero-1.7.0.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "lxml-6.1.0.dist-info": {
+      "all": "26cc6b0eb2bbf3e8502b47b877ec4ff3455f0f255ba391b48136f1f86f88176e",
+      "original": "2593a0a6621545b9095b71ad74ed4226eba438a7d9fc3712a99bdb15508cf93a",
+      "selected": "26cc6b0eb2bbf3e8502b47b877ec4ff3455f0f255ba391b48136f1f86f88176e",
+      "special": {
+        "lxml-6.1.0.dist-info/INSTALLER": "INSTALLER",
+        "lxml-6.1.0.dist-info/RECORD": "RECORD",
+        "lxml-6.1.0.dist-info/REQUESTED": "REQUESTED",
+        "lxml-6.1.0.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "lz4-4.3.2.dist-info": {
+      "all": "c87ed24722e169e6c20b3841e765a04238884bef7f9b784a2c6b75462064f131",
+      "original": "86480f14a188c37cb1416cdabacfb4e42f7a5eab20a737dac9c4b1c227f3b822",
+      "selected": "c87ed24722e169e6c20b3841e765a04238884bef7f9b784a2c6b75462064f131",
+      "special": {
+        "lz4-4.3.2.dist-info/INSTALLER": "INSTALLER",
+        "lz4-4.3.2.dist-info/RECORD": "RECORD",
+        "lz4-4.3.2.dist-info/REQUESTED": "REQUESTED",
+        "lz4-4.3.2.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "markdown_it_py-2.2.0.dist-info": {
+      "all": "8f2c48b7a1b8c74d87215cbe198ceb19282c5f2bab32ff7322da9885e1b2465a",
+      "original": "5a35f8d1870171d9acc47b99612dc146129b631baf04970128b568f190d0cc30",
+      "selected": "8f2c48b7a1b8c74d87215cbe198ceb19282c5f2bab32ff7322da9885e1b2465a",
+      "special": {
+        "bin/markdown-it.exe": "wrapper",
+        "markdown_it_py-2.2.0.dist-info/INSTALLER": "INSTALLER",
+        "markdown_it_py-2.2.0.dist-info/RECORD": "RECORD",
+        "markdown_it_py-2.2.0.dist-info/REQUESTED": "REQUESTED",
+        "markdown_it_py-2.2.0.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "mdurl-0.1.2.dist-info": {
+      "all": "3fdb48aa212b281a2b764aa557e0741a4e676291ab2ee2914ea5841a08d1acd2",
+      "original": "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8",
+      "selected": "3fdb48aa212b281a2b764aa557e0741a4e676291ab2ee2914ea5841a08d1acd2",
+      "special": {
+        "mdurl-0.1.2.dist-info/INSTALLER": "INSTALLER",
+        "mdurl-0.1.2.dist-info/RECORD": "RECORD",
+        "mdurl-0.1.2.dist-info/REQUESTED": "REQUESTED",
+        "mdurl-0.1.2.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "mpmath-1.3.0.dist-info": {
+      "all": "587f906f15812caf63be6a8e08dbbd01824f5ad73ebad9a02f20169eed198a55",
+      "original": "a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c",
+      "selected": "5d4083808cb6761511f871c62c29dbe4861838a62666baabaa53a668b1ecdb76",
+      "special": {
+        "mpmath-1.3.0.dist-info/INSTALLER": "INSTALLER",
+        "mpmath-1.3.0.dist-info/RECORD": "RECORD",
+        "mpmath-1.3.0.dist-info/REQUESTED": "REQUESTED",
+        "mpmath-1.3.0.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "numpy-1.24.3.dist-info": {
+      "all": "7a6afd66d5940a733eb5a2452d05564f77c4b3a33a307b07b621673cd61b70a8",
+      "original": "ab5f23af8c16022663a652d3b25dcdc272ac3f83c3af4c02eb8b824e6b3ab9d7",
+      "selected": "238911a82b0e4f9d039e327e8136a9427afb0f56a177fc4d7754dd669896ac8d",
+      "special": {
+        "bin/f2py.exe": "wrapper",
+        "numpy-1.24.3.dist-info/INSTALLER": "INSTALLER",
+        "numpy-1.24.3.dist-info/RECORD": "RECORD",
+        "numpy-1.24.3.dist-info/REQUESTED": "REQUESTED",
+        "numpy-1.24.3.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "onepush-1.3.0.dist-info": {
+      "all": "88b73f2d0a7280c5ab2c969497468ed41f18d9cede7dd38894c84b5a585519aa",
+      "original": "196af2e147a54381b5ffa32565f5f3955a0647328cc283812ce2f87f4bc09f47",
+      "selected": "88b73f2d0a7280c5ab2c969497468ed41f18d9cede7dd38894c84b5a585519aa",
+      "special": {
+        "onepush-1.3.0.dist-info/INSTALLER": "INSTALLER",
+        "onepush-1.3.0.dist-info/RECORD": "RECORD",
+        "onepush-1.3.0.dist-info/REQUESTED": "REQUESTED",
+        "onepush-1.3.0.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "onnxruntime-1.23.2.dist-info": {
+      "all": "0ed0f3b60403aa5a8ee00292111605c374749c5323344ec8d0024e189476a163",
+      "original": "0be6a37a45e6719db5120e9986fcd30ea205ac8103fd1fb74b6c33348327a0cc",
+      "selected": "bdca75bdefee881000ed2d610e4d2966eb11e2cf2a04d9c2cde7474f1749472f",
+      "special": {
+        "bin/onnxruntime_test.exe": "wrapper",
+        "onnxruntime-1.23.2.dist-info/INSTALLER": "INSTALLER",
+        "onnxruntime-1.23.2.dist-info/RECORD": "RECORD",
+        "onnxruntime-1.23.2.dist-info/REQUESTED": "REQUESTED",
+        "onnxruntime-1.23.2.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "opencv_python-4.7.0.72.dist-info": {
+      "all": "7ebb064795df1d96e181f96318495d26daea0f0ab2e737ee543102e6da7585a9",
+      "original": "812af57553ec1c6709060c63f6b7e9ad07ddc0f592f3ccc6d00c71e0fe0e6376",
+      "selected": "7ebb064795df1d96e181f96318495d26daea0f0ab2e737ee543102e6da7585a9",
+      "special": {
+        "opencv_python-4.7.0.72.dist-info/INSTALLER": "INSTALLER",
+        "opencv_python-4.7.0.72.dist-info/RECORD": "RECORD",
+        "opencv_python-4.7.0.72.dist-info/REQUESTED": "REQUESTED",
+        "opencv_python-4.7.0.72.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "packaging-20.9.dist-info": {
+      "all": "8c8342e0f9afa4a47009eff0e585c0e521750f6417b37fe4d304e8186a1b184d",
+      "original": "67714da7f7bc052e064859c05c595155bd1ee9f69f76557e21f051443c20947a",
+      "selected": "8c8342e0f9afa4a47009eff0e585c0e521750f6417b37fe4d304e8186a1b184d",
+      "special": {
+        "packaging-20.9.dist-info/INSTALLER": "INSTALLER",
+        "packaging-20.9.dist-info/RECORD": "RECORD",
+        "packaging-20.9.dist-info/REQUESTED": "REQUESTED",
+        "packaging-20.9.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "pip-23.0.1.dist-info": {
+      "all": "12b7301710a8095a7b23c5595c203b30e5590a359c52701910530a8e8eafe10e",
+      "original": "236bcb61156d76c4b8a05821b988c7b8c35bf0da28a4b614e8d6ab5212c25c6f",
+      "selected": "300a4f165b10abe4e678564b0cc9316ded2eb009387f81234845e5282e5167ab",
+      "special": {}
+    },
+    "pponnxcr-2.0.dist-info": {
+      "all": "1c995f9cb6102a4c540312336f857852d0671b882fe8cf5d067251a1d6143d12",
+      "original": "4b2bf4eec1e593ffcfc83844f5213f783907f1485d9fa1f4ad67cf67b2c61ca4",
+      "selected": "1c995f9cb6102a4c540312336f857852d0671b882fe8cf5d067251a1d6143d12",
+      "special": {
+        "pponnxcr-2.0.dist-info/INSTALLER": "INSTALLER",
+        "pponnxcr-2.0.dist-info/RECORD": "RECORD",
+        "pponnxcr-2.0.dist-info/REQUESTED": "REQUESTED",
+        "pponnxcr-2.0.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "prettytable-2.2.1.dist-info": {
+      "all": "7002cb012eb5ae75aa17a82e6392f0ce57588ff9305bd3bed5945c7ce74bfd31",
+      "original": "09fb2c7f93e4f93e0235f05ae199ac3f16da3a251b2cfa1c7108b34ede298fa3",
+      "selected": "7002cb012eb5ae75aa17a82e6392f0ce57588ff9305bd3bed5945c7ce74bfd31",
+      "special": {
+        "prettytable-2.2.1.dist-info/INSTALLER": "INSTALLER",
+        "prettytable-2.2.1.dist-info/RECORD": "RECORD",
+        "prettytable-2.2.1.dist-info/REQUESTED": "REQUESTED",
+        "prettytable-2.2.1.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "progress-1.6.1.dist-info": {
+      "all": "7ac8f87ba708a1be301f1a75fe7325721387fddbf91de882f203b0e08996deee",
+      "original": "5239f22f305c12fdc8ce6e0e47f70f21622a935e16eafc4535617112e7c7ea0b",
+      "selected": "7ac8f87ba708a1be301f1a75fe7325721387fddbf91de882f203b0e08996deee",
+      "special": {
+        "progress-1.6.1.dist-info/INSTALLER": "INSTALLER",
+        "progress-1.6.1.dist-info/RECORD": "RECORD",
+        "progress-1.6.1.dist-info/REQUESTED": "REQUESTED",
+        "progress-1.6.1.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "protobuf-7.34.1.dist-info": {
+      "all": "bec04eac944536929c4d9253f921866821b366543a1c690107e5a35011a8202e",
+      "original": "e97b55646e6ce5cbb0954a8c28cd39a5869b59090dfaa7df4598a7fba869468c",
+      "selected": "bec04eac944536929c4d9253f921866821b366543a1c690107e5a35011a8202e",
+      "special": {
+        "protobuf-7.34.1.dist-info/INSTALLER": "INSTALLER",
+        "protobuf-7.34.1.dist-info/RECORD": "RECORD",
+        "protobuf-7.34.1.dist-info/REQUESTED": "REQUESTED",
+        "protobuf-7.34.1.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "psutil-5.9.3.dist-info": {
+      "all": "004d5394e380510aaf7dbb5cf43a103c5fde2458408546e05622512586844704",
+      "original": "547ebb02031fdada635452250ff39942db8310b5c4a8102dfe9384ee5791e650",
+      "selected": "1ca9912b0e90560d76fa6f951a8ee688911aa1009256b08ed61ac6a849094f0f",
+      "special": {
+        "psutil-5.9.3.dist-info/INSTALLER": "INSTALLER",
+        "psutil-5.9.3.dist-info/RECORD": "RECORD",
+        "psutil-5.9.3.dist-info/REQUESTED": "REQUESTED",
+        "psutil-5.9.3.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "py-1.11.0.dist-info": {
+      "all": "f41c4b387bf4795a47be0dac13d955afdfa67db7333c607291e6ec20d46e83d5",
+      "original": "607c53218732647dff4acdfcd50cb62615cedf612e72d1724fb1a0cc6405b378",
+      "selected": "f41c4b387bf4795a47be0dac13d955afdfa67db7333c607291e6ec20d46e83d5",
+      "special": {
+        "py-1.11.0.dist-info/INSTALLER": "INSTALLER",
+        "py-1.11.0.dist-info/RECORD": "RECORD",
+        "py-1.11.0.dist-info/REQUESTED": "REQUESTED",
+        "py-1.11.0.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "pyclipper-1.4.0.dist-info": {
+      "all": "264e40ff18bcf25c75f1c6c0426d0398ba99ec6520ea07a1450424079ce81922",
+      "original": "6a97b961f182b92d899ca88c1bb3632faea2e00ce18d07c5f789666ebb021ca4",
+      "selected": "264e40ff18bcf25c75f1c6c0426d0398ba99ec6520ea07a1450424079ce81922",
+      "special": {
+        "pyclipper-1.4.0.dist-info/INSTALLER": "INSTALLER",
+        "pyclipper-1.4.0.dist-info/RECORD": "RECORD",
+        "pyclipper-1.4.0.dist-info/REQUESTED": "REQUESTED",
+        "pyclipper-1.4.0.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "pycryptodome-3.23.0.dist-info": {
+      "all": "2cbae0c717f08c5193c2e424b076b0552538855684b263f69f0eaf1cf6a259fc",
+      "original": "c75b52aacc6c0c260f204cbdd834f76edc9fb0d8e0da9fbf8352ef58202564e2",
+      "selected": "347bc950a8c678611fee6c4ebbad509ffcf430dcc35ffa7066fda94cd6799949",
+      "special": {
+        "pycryptodome-3.23.0.dist-info/INSTALLER": "INSTALLER",
+        "pycryptodome-3.23.0.dist-info/RECORD": "RECORD",
+        "pycryptodome-3.23.0.dist-info/REQUESTED": "REQUESTED",
+        "pycryptodome-3.23.0.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "pydantic-2.13.3.dist-info": {
+      "all": "f63c605b96e6d01b88a973c0e207a5904d4f40695d124ab5e4392ba73408f41a",
+      "original": "6db14ac8dfc9a1e57f87ea2c0de670c251240f43cb0c30a5130e9720dc612927",
+      "selected": "f63c605b96e6d01b88a973c0e207a5904d4f40695d124ab5e4392ba73408f41a",
+      "special": {
+        "pydantic-2.13.3.dist-info/INSTALLER": "INSTALLER",
+        "pydantic-2.13.3.dist-info/RECORD": "RECORD",
+        "pydantic-2.13.3.dist-info/REQUESTED": "REQUESTED",
+        "pydantic-2.13.3.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "pydantic_core-2.46.3.dist-info": {
+      "all": "1e0841e2f3006238bac6fd079defa7a4735c9a02b2eec293b90185ebe692b131",
+      "original": "3612edf65c8ea67ac13616c4d23af12faef1ae435a8a93e5934c2a0cbbdd1fd6",
+      "selected": "1e0841e2f3006238bac6fd079defa7a4735c9a02b2eec293b90185ebe692b131",
+      "special": {
+        "pydantic_core-2.46.3.dist-info/INSTALLER": "INSTALLER",
+        "pydantic_core-2.46.3.dist-info/RECORD": "RECORD",
+        "pydantic_core-2.46.3.dist-info/REQUESTED": "REQUESTED",
+        "pydantic_core-2.46.3.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "pyelftools-0.32.dist-info": {
+      "all": "8bfee7903460802100ff4a10cca93d9a7008e14062b6da09150d98dd9f3ff73e",
+      "original": "013df952a006db5e138b1edf6d8a68ecc50630adbd0d83a2d41e7f846163d738",
+      "selected": "8bfee7903460802100ff4a10cca93d9a7008e14062b6da09150d98dd9f3ff73e",
+      "special": {
+        "bin/readelf.py": "5b0465ec93270419c77d2230d830cc9068f684ce7c96f7cb357383553eb62bb5",
+        "pyelftools-0.32.dist-info/INSTALLER": "INSTALLER",
+        "pyelftools-0.32.dist-info/RECORD": "RECORD",
+        "pyelftools-0.32.dist-info/REQUESTED": "REQUESTED",
+        "pyelftools-0.32.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "pygments-2.20.0.dist-info": {
+      "all": "894b52076f08b3d46335937876040fdd34505e7d06aff733193d38a492a879c7",
+      "original": "81a9e26dd42fd28a23a2d169d86d7ac03b46e2f8b59ed4698fb4785f946d0176",
+      "selected": "894b52076f08b3d46335937876040fdd34505e7d06aff733193d38a492a879c7",
+      "special": {
+        "bin/pygmentize.exe": "wrapper",
+        "pygments-2.20.0.dist-info/INSTALLER": "INSTALLER",
+        "pygments-2.20.0.dist-info/RECORD": "RECORD",
+        "pygments-2.20.0.dist-info/REQUESTED": "REQUESTED",
+        "pygments-2.20.0.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "pyparsing-3.3.2.dist-info": {
+      "all": "7ad5e2ba2cb5dcd828b7087aaac8c84b383f768a3d40edf883eb04c3f5f49787",
+      "original": "850ba148bd908d7e2411587e247a1e4f0327839c40e2e5e6d05a007ecc69911d",
+      "selected": "7ad5e2ba2cb5dcd828b7087aaac8c84b383f768a3d40edf883eb04c3f5f49787",
+      "special": {
+        "pyparsing-3.3.2.dist-info/INSTALLER": "INSTALLER",
+        "pyparsing-3.3.2.dist-info/RECORD": "RECORD",
+        "pyparsing-3.3.2.dist-info/REQUESTED": "REQUESTED",
+        "pyparsing-3.3.2.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "pyreadline3-3.5.4.dist-info": {
+      "all": "ab110bbfad5933a4f1a66db3a5016f73e526fdd748e3a5027451dde020fda31b",
+      "original": "eaf8e6cc3c49bcccf145fc6067ba8643d1df34d604a1ec0eccbf7a18e6d3fae6",
+      "selected": "ab110bbfad5933a4f1a66db3a5016f73e526fdd748e3a5027451dde020fda31b",
+      "special": {
+        "pyreadline3-3.5.4.dist-info/INSTALLER": "INSTALLER",
+        "pyreadline3-3.5.4.dist-info/RECORD": "RECORD",
+        "pyreadline3-3.5.4.dist-info/REQUESTED": "REQUESTED",
+        "pyreadline3-3.5.4.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "python_dotenv-1.2.2.dist-info": {
+      "all": "299c06638886fa2fed26e372de38cfc09b5d16c14c0882d4676c3593cff9c44f",
+      "original": "1d8214789a24de455a8b8bd8ae6fe3c6b69a5e3d64aa8a8e5d68e694bbcb285a",
+      "selected": "299c06638886fa2fed26e372de38cfc09b5d16c14c0882d4676c3593cff9c44f",
+      "special": {
+        "bin/dotenv.exe": "wrapper",
+        "python_dotenv-1.2.2.dist-info/INSTALLER": "INSTALLER",
+        "python_dotenv-1.2.2.dist-info/RECORD": "RECORD",
+        "python_dotenv-1.2.2.dist-info/REQUESTED": "REQUESTED",
+        "python_dotenv-1.2.2.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "pywebio-1.8.3.dist-info": {
+      "all": "c7b240d0c6f2013f498aeb8a6734c156023fe309ef186514bf61b404d9983a03",
+      "original": "94589da5528958ed3a568d22fcb6892a372d234e41bc6a8169419dfff2d7b084",
+      "selected": "c7b240d0c6f2013f498aeb8a6734c156023fe309ef186514bf61b404d9983a03",
+      "special": {
+        "bin/pywebio-path-deploy": "ead805354f7a0e9034f1a468c6852c200723bab34df40fd2f9b8e80d04237dc8",
+        "pywebio-1.8.3.dist-info/INSTALLER": "INSTALLER",
+        "pywebio-1.8.3.dist-info/RECORD": "RECORD",
+        "pywebio-1.8.3.dist-info/REQUESTED": "REQUESTED",
+        "pywebio-1.8.3.dist-info/uv_build.json": "uv_build.json",
+        "pywebio-1.8.3.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "requests-2.33.1.dist-info": {
+      "all": "5a7afcb1f5cb1b017353eaa46851034dc46e307c226e54635a566f4a9847725a",
+      "original": "4e6d1ef462f3626a1f0a0a9c42dd93c63bad33f9f1c1937509b8c5c8718ab56a",
+      "selected": "5a7afcb1f5cb1b017353eaa46851034dc46e307c226e54635a566f4a9847725a",
+      "special": {
+        "requests-2.33.1.dist-info/INSTALLER": "INSTALLER",
+        "requests-2.33.1.dist-info/RECORD": "RECORD",
+        "requests-2.33.1.dist-info/REQUESTED": "REQUESTED",
+        "requests-2.33.1.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "retry-0.9.2.dist-info": {
+      "all": "4b8c563bc7baf69038770c30cab919a636c361f20870af8ace98d770d01dca4d",
+      "original": "ccddf89761fa2c726ab29391837d4327f819ea14d244c232a1d24c67a2f98606",
+      "selected": "df00cd7d0f0575a7b5a72c5ad85d5665dc0b040a086ecad90d8146cd3dfaa158",
+      "special": {
+        "retry-0.9.2.dist-info/INSTALLER": "INSTALLER",
+        "retry-0.9.2.dist-info/RECORD": "RECORD",
+        "retry-0.9.2.dist-info/REQUESTED": "REQUESTED",
+        "retry-0.9.2.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "rich-13.3.5.dist-info": {
+      "all": "3b0999771815da5d4de2c60de0e87814bd9be41e8dc3291119baf1b6ba9247f3",
+      "original": "69cdf53799e63f38b95b9bf9c875f8c90e78dd62b2f00c13a911c7a3b9fa4704",
+      "selected": "3b0999771815da5d4de2c60de0e87814bd9be41e8dc3291119baf1b6ba9247f3",
+      "special": {
+        "rich-13.3.5.dist-info/INSTALLER": "INSTALLER",
+        "rich-13.3.5.dist-info/RECORD": "RECORD",
+        "rich-13.3.5.dist-info/REQUESTED": "REQUESTED",
+        "rich-13.3.5.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "scipy-1.10.1.dist-info": {
+      "all": "9fffb47735dbf6d5d4af10fabd6f99c92de3866294e74b2221150078a1b8e142",
+      "original": "fae8a7b898c42dffe3f7361c40d5952b6bf32d10c4569098d276b4c547905ee1",
+      "selected": "1ca9bf7a9ed86c33177f1a1d02625157bbffff813f2e8cab924c9cb975c091b2",
+      "special": {
+        "scipy-1.10.1.dist-info/INSTALLER": "INSTALLER",
+        "scipy-1.10.1.dist-info/RECORD": "RECORD",
+        "scipy-1.10.1.dist-info/REQUESTED": "REQUESTED",
+        "scipy-1.10.1.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "setuptools-79.0.1.dist-info": {
+      "all": "7b99bdfb305e0d58e62418c559f5c91d5af9437a40c48da2c74094f7cdc8b613",
+      "original": "e147c0549f27767ba362f9da434eab9c5dc0045d5304feb602a0af001089fc51",
+      "selected": "601899387c525477816fe45816f3fd5fbb2e25080dcbc3d3b7d39d9d0b51ea6d",
+      "special": {}
+    },
+    "shapely-2.1.2.dist-info": {
+      "all": "fb42325e540b5db449011cc830aa1b34457656a02dc0261fb32dfe421fffc3c6",
+      "original": "1d0bfb4b8f661b3b4ec3565fa36c340bfb1cda82087199711f86a88647d26b2f",
+      "selected": "8304f6ad9a44f1947c544d1c963f4577b540d2a411b395d1e289db0cddc7db97",
+      "special": {
+        "shapely-2.1.2.dist-info/INSTALLER": "INSTALLER",
+        "shapely-2.1.2.dist-info/RECORD": "RECORD",
+        "shapely-2.1.2.dist-info/REQUESTED": "REQUESTED",
+        "shapely-2.1.2.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "six-1.17.0.dist-info": {
+      "all": "8147e824a8a8cbe0740642334a74ca6a659a6a3c10a9081ca7a2ee669b1a1187",
+      "original": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274",
+      "selected": "8147e824a8a8cbe0740642334a74ca6a659a6a3c10a9081ca7a2ee669b1a1187",
+      "special": {
+        "six-1.17.0.dist-info/INSTALLER": "INSTALLER",
+        "six-1.17.0.dist-info/RECORD": "RECORD",
+        "six-1.17.0.dist-info/REQUESTED": "REQUESTED",
+        "six-1.17.0.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "sniffio-1.3.1.dist-info": {
+      "all": "4e7e277d16a5e90763f3de161c5a7bc468e024bc999c58cbcc97da58750f2baa",
+      "original": "2f6da418d1f1e0fddd844478f41680e794e6051915791a034ff65e5f100525a2",
+      "selected": "4e7e277d16a5e90763f3de161c5a7bc468e024bc999c58cbcc97da58750f2baa",
+      "special": {
+        "sniffio-1.3.1.dist-info/INSTALLER": "INSTALLER",
+        "sniffio-1.3.1.dist-info/RECORD": "RECORD",
+        "sniffio-1.3.1.dist-info/REQUESTED": "REQUESTED",
+        "sniffio-1.3.1.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "starlette-0.14.2.dist-info": {
+      "all": "3a98421d3c839a61834d2328cd48f68a51fc1812fdacb1820fbee16b01b8c6d7",
+      "original": "3c8e48e52736b3161e34c9f0e8153b4f32ec5d8995a3ee1d59410d92f75162ed",
+      "selected": "3a98421d3c839a61834d2328cd48f68a51fc1812fdacb1820fbee16b01b8c6d7",
+      "special": {
+        "starlette-0.14.2.dist-info/INSTALLER": "INSTALLER",
+        "starlette-0.14.2.dist-info/RECORD": "RECORD",
+        "starlette-0.14.2.dist-info/REQUESTED": "REQUESTED",
+        "starlette-0.14.2.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "sympy-1.14.0.dist-info": {
+      "all": "922f7c79e3d486c596cbbcd4833f73945bafa6825f4f25c3656186a1222aaf65",
+      "original": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5",
+      "selected": "69b258f8c903b307b4f409c23479db6fcd0d70e9c61a35ce630443eb62b03389",
+      "special": {
+        "bin/isympy.exe": "wrapper",
+        "sympy-1.14.0.dist-info/INSTALLER": "INSTALLER",
+        "sympy-1.14.0.dist-info/RECORD": "RECORD",
+        "sympy-1.14.0.dist-info/REQUESTED": "REQUESTED",
+        "sympy-1.14.0.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "tornado-6.5.5.dist-info": {
+      "all": "6387a8758ae032d0580d9d148a767846fb291ae496e572a81cb3ffcee04d4b1e",
+      "original": "6443a794ba961a9f619b1ae926a2e900ac20c34483eea67be4ed8f1e58d3ef7b",
+      "selected": "c19ede04db636a6831dd93cee601dc8c455b56f0687a32138c69f416a1264050",
+      "special": {
+        "tornado-6.5.5.dist-info/INSTALLER": "INSTALLER",
+        "tornado-6.5.5.dist-info/RECORD": "RECORD",
+        "tornado-6.5.5.dist-info/REQUESTED": "REQUESTED",
+        "tornado-6.5.5.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "tqdm-4.65.0.dist-info": {
+      "all": "a22fdd55ac595965f3665f13494bcd15b32178e43a2249ba85b43cd629faaeab",
+      "original": "c4f53a17fe37e132815abceec022631be8ffe1b9381c2e6e30aa70edc99e9671",
+      "selected": "a22fdd55ac595965f3665f13494bcd15b32178e43a2249ba85b43cd629faaeab",
+      "special": {
+        "bin/tqdm.exe": "wrapper",
+        "tqdm-4.65.0.dist-info/INSTALLER": "INSTALLER",
+        "tqdm-4.65.0.dist-info/RECORD": "RECORD",
+        "tqdm-4.65.0.dist-info/REQUESTED": "REQUESTED",
+        "tqdm-4.65.0.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "typing_extensions-4.15.0.dist-info": {
+      "all": "b64c6c2a56e865b49cd149c32d5785dfd0799bb51fdad1281adfa8ec1225b7bb",
+      "original": "f0fa19c6845758ab08074a0cfa8b7aecb71c999ca73d62883bc25cc018c4e548",
+      "selected": "b64c6c2a56e865b49cd149c32d5785dfd0799bb51fdad1281adfa8ec1225b7bb",
+      "special": {
+        "typing_extensions-4.15.0.dist-info/INSTALLER": "INSTALLER",
+        "typing_extensions-4.15.0.dist-info/RECORD": "RECORD",
+        "typing_extensions-4.15.0.dist-info/REQUESTED": "REQUESTED",
+        "typing_extensions-4.15.0.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "typing_inspection-0.4.2.dist-info": {
+      "all": "80dca87cd4c1e1138ee55914bfc6c3b2f48a20115c5defb76c12ac3aa4e4a8b6",
+      "original": "4ed1cacbdc298c220f1bd249ed5287caa16f34d44ef4e9c3d0cbad5b521545e7",
+      "selected": "80dca87cd4c1e1138ee55914bfc6c3b2f48a20115c5defb76c12ac3aa4e4a8b6",
+      "special": {
+        "typing_inspection-0.4.2.dist-info/INSTALLER": "INSTALLER",
+        "typing_inspection-0.4.2.dist-info/RECORD": "RECORD",
+        "typing_inspection-0.4.2.dist-info/REQUESTED": "REQUESTED",
+        "typing_inspection-0.4.2.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "ua_parser-1.0.2.dist-info": {
+      "all": "cd52a22a0cccb54cbc475d3fdab70cf1f70dcd25399d469dcbda41e6b421a4e0",
+      "original": "0f8e6d0484af2a9ff804bba5a4fe696e87c028eaba98ad9a7dfae873fef7788a",
+      "selected": "cd52a22a0cccb54cbc475d3fdab70cf1f70dcd25399d469dcbda41e6b421a4e0",
+      "special": {
+        "ua_parser-1.0.2.dist-info/INSTALLER": "INSTALLER",
+        "ua_parser-1.0.2.dist-info/RECORD": "RECORD",
+        "ua_parser-1.0.2.dist-info/REQUESTED": "REQUESTED",
+        "ua_parser-1.0.2.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "ua_parser_builtins-202603.dist-info": {
+      "all": "d5d3f483450a3b130e5fec08e7681e4a7a5537000718260d74b4044b29d14fc7",
+      "original": "67478397a68fac1a98fd0a31c416ea7c65a719141fc151d0211316f2cd337cc9",
+      "selected": "d5d3f483450a3b130e5fec08e7681e4a7a5537000718260d74b4044b29d14fc7",
+      "special": {
+        "ua_parser_builtins-202603.dist-info/INSTALLER": "INSTALLER",
+        "ua_parser_builtins-202603.dist-info/RECORD": "RECORD",
+        "ua_parser_builtins-202603.dist-info/REQUESTED": "REQUESTED",
+        "ua_parser_builtins-202603.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "uiautomator2-2.16.17.dist-info": {
+      "all": "d8de3ff3371ef8ec6290e4075babdc5d04dbe994fa6f8c835fa678384b5a91cf",
+      "original": "4df2ac425a3db99a1cd3b84e7d02f4b7718b7b919ddf121fb3673ec82df210c3",
+      "selected": "d8de3ff3371ef8ec6290e4075babdc5d04dbe994fa6f8c835fa678384b5a91cf",
+      "special": {
+        "bin/uiautomator2.exe": "wrapper",
+        "uiautomator2-2.16.17.dist-info/INSTALLER": "INSTALLER",
+        "uiautomator2-2.16.17.dist-info/RECORD": "RECORD",
+        "uiautomator2-2.16.17.dist-info/REQUESTED": "REQUESTED",
+        "uiautomator2-2.16.17.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "uiautomator2cache-0.3.1.dist-info": {
+      "all": "2a379078d6cc17dd8b3145943c7f9fa751492ff58d91728c5b329de6b57934b0",
+      "original": "cad9930b37e0ab57e13fedd090b8956871c8d857c95408f0ea5f0844c0ac53f8",
+      "selected": "2a379078d6cc17dd8b3145943c7f9fa751492ff58d91728c5b329de6b57934b0",
+      "special": {
+        "uiautomator2cache-0.3.1.dist-info/INSTALLER": "INSTALLER",
+        "uiautomator2cache-0.3.1.dist-info/RECORD": "RECORD",
+        "uiautomator2cache-0.3.1.dist-info/REQUESTED": "REQUESTED",
+        "uiautomator2cache-0.3.1.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "urllib3-2.6.3.dist-info": {
+      "all": "a3ad16c3736bfa17da17be98befb0545f5231c1a29064283f2400f49b03d7595",
+      "original": "bf272323e553dfb2e87d9bfd225ca7b0f467b919d7bbd355436d3fd37cb0acd4",
+      "selected": "a3ad16c3736bfa17da17be98befb0545f5231c1a29064283f2400f49b03d7595",
+      "special": {
+        "urllib3-2.6.3.dist-info/INSTALLER": "INSTALLER",
+        "urllib3-2.6.3.dist-info/RECORD": "RECORD",
+        "urllib3-2.6.3.dist-info/REQUESTED": "REQUESTED",
+        "urllib3-2.6.3.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "user_agents-2.2.0.dist-info": {
+      "all": "341b3208650ba3552c249f0d03a7c78b3cc7ea712cd9b64aa82c9fe764e71e4f",
+      "original": "a98c4dc72ecbc64812c4534108806fb0a0b3a11ec3fd1eafe807cee5b0a942e7",
+      "selected": "341b3208650ba3552c249f0d03a7c78b3cc7ea712cd9b64aa82c9fe764e71e4f",
+      "special": {
+        "user_agents-2.2.0.dist-info/INSTALLER": "INSTALLER",
+        "user_agents-2.2.0.dist-info/RECORD": "RECORD",
+        "user_agents-2.2.0.dist-info/REQUESTED": "REQUESTED",
+        "user_agents-2.2.0.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "uvicorn-0.17.6.dist-info": {
+      "all": "7ddd31efafad891b057d2c5a7e428efb2e527fa707f1b31efdb625b5505209bf",
+      "original": "19e2a0e96c9ac5581c01eb1a79a7d2f72bb479691acd2b8921fce48ed5b961a6",
+      "selected": "7ddd31efafad891b057d2c5a7e428efb2e527fa707f1b31efdb625b5505209bf",
+      "special": {
+        "bin/uvicorn.exe": "wrapper",
+        "uvicorn-0.17.6.dist-info/INSTALLER": "INSTALLER",
+        "uvicorn-0.17.6.dist-info/RECORD": "RECORD",
+        "uvicorn-0.17.6.dist-info/REQUESTED": "REQUESTED",
+        "uvicorn-0.17.6.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "watchgod-0.8.2.dist-info": {
+      "all": "56f4ba7cbc772e68b6893c2ee0815ea2ea883da217bf11416dbf30dd7b823945",
+      "original": "2f3e8137d98f493ff58af54ea00f4d1433a6afe2ed08ab331a657df468c6bfce",
+      "selected": "56f4ba7cbc772e68b6893c2ee0815ea2ea883da217bf11416dbf30dd7b823945",
+      "special": {
+        "bin/watchgod.exe": "wrapper",
+        "watchgod-0.8.2.dist-info/INSTALLER": "INSTALLER",
+        "watchgod-0.8.2.dist-info/RECORD": "RECORD",
+        "watchgod-0.8.2.dist-info/REQUESTED": "REQUESTED",
+        "watchgod-0.8.2.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "wcwidth-0.6.0.dist-info": {
+      "all": "765a4e1159bb6f288954d2d11ac885dc7479f323ad2cb7849fab3ed7848d8d62",
+      "original": "1a3a1e510b553315f8e146c54764f4fb6264ffad731b3d78088cdb1478ffbdad",
+      "selected": "765a4e1159bb6f288954d2d11ac885dc7479f323ad2cb7849fab3ed7848d8d62",
+      "special": {
+        "wcwidth-0.6.0.dist-info/INSTALLER": "INSTALLER",
+        "wcwidth-0.6.0.dist-info/RECORD": "RECORD",
+        "wcwidth-0.6.0.dist-info/REQUESTED": "REQUESTED",
+        "wcwidth-0.6.0.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "websockets-16.0.dist-info": {
+      "all": "4f54d792d88896fc0e17f5f4f25c89dfefbc8e9c25439026a9e96157051afb53",
+      "original": "8e1dab317b6e77424356e11e99a432b7cb2f3ec8c5ab4dabbcee6add48f72b35",
+      "selected": "4f54d792d88896fc0e17f5f4f25c89dfefbc8e9c25439026a9e96157051afb53",
+      "special": {
+        "bin/websockets.exe": "wrapper",
+        "websockets-16.0.dist-info/INSTALLER": "INSTALLER",
+        "websockets-16.0.dist-info/RECORD": "RECORD",
+        "websockets-16.0.dist-info/REQUESTED": "REQUESTED",
+        "websockets-16.0.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "whichcraft-0.6.1.dist-info": {
+      "all": "5bc5b4ad96e29f448189c54b27f6c5d76a4d1a7f7899c893ebdf30fbe2aa0d19",
+      "original": "deda9266fbb22b8c64fd3ee45c050d61139cd87419765f588e37c8d23e236dd9",
+      "selected": "5bc5b4ad96e29f448189c54b27f6c5d76a4d1a7f7899c893ebdf30fbe2aa0d19",
+      "special": {
+        "whichcraft-0.6.1.dist-info/INSTALLER": "INSTALLER",
+        "whichcraft-0.6.1.dist-info/RECORD": "RECORD",
+        "whichcraft-0.6.1.dist-info/REQUESTED": "REQUESTED",
+        "whichcraft-0.6.1.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "wrapt-1.17.3.dist-info": {
+      "all": "21731ef996fc67c3dd7b2917d15db0bc845c3cf8e5bbbaa0d0d3ae183c00f9af",
+      "original": "afd964fd43b10c12213574db492cb8f73b2f0826c8df07a68288f8f19af2ebe6",
+      "selected": "21731ef996fc67c3dd7b2917d15db0bc845c3cf8e5bbbaa0d0d3ae183c00f9af",
+      "special": {
+        "wrapt-1.17.3.dist-info/INSTALLER": "INSTALLER",
+        "wrapt-1.17.3.dist-info/RECORD": "RECORD",
+        "wrapt-1.17.3.dist-info/REQUESTED": "REQUESTED",
+        "wrapt-1.17.3.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    },
+    "xmltodict-1.0.4.dist-info": {
+      "all": "68a213e77ed410b3a65c91dcf67c3e7978efe18647432c10216fc7b80eadd683",
+      "original": "a4a00d300b0e1c59fc2bfccb53d7b2e88c32f200df138a0dd2229f842497026a",
+      "selected": "68a213e77ed410b3a65c91dcf67c3e7978efe18647432c10216fc7b80eadd683",
+      "special": {
+        "xmltodict-1.0.4.dist-info/INSTALLER": "INSTALLER",
+        "xmltodict-1.0.4.dist-info/RECORD": "RECORD",
+        "xmltodict-1.0.4.dist-info/REQUESTED": "REQUESTED",
+        "xmltodict-1.0.4.dist-info/uv_cache.json": "uv_cache.json"
+      }
+    }
+  },
+  "flat": {
+    "Deprecated-1.2.18-py2.py3-none-any.whl": {
+      "bytes": 9998,
+      "kind": "wheel",
+      "name": "deprecated",
+      "origin": "https://files.pythonhosted.org/packages/6e/c6/ac0b6c1e2d138f1002bcf799d330bd6d85084fece321e662a14223794041/Deprecated-1.2.18-py2.py3-none-any.whl",
+      "sha256": "bd5011788200372a32418f888e326a09ff80d0214bd961147cfed01b5c018eec",
+      "version": "1.2.18"
+    },
+    "Pillow-9.5.0-cp310-cp310-win_amd64.whl": {
+      "bytes": 2511474,
+      "kind": "wheel",
+      "name": "pillow",
+      "origin": "https://files.pythonhosted.org/packages/3e/14/0030e542f2acfea43635e55584c114e6cfd94d342393a5f71f74c172dc35/Pillow-9.5.0-cp310-cp310-win_amd64.whl",
+      "sha256": "d3c6b54e304c60c4181da1c9dadf83e4a54fd266a99c70ba646a9baa626819eb",
+      "version": "9.5.0"
+    },
+    "PyYAML-6.0-cp310-cp310-win_amd64.whl": {
+      "bytes": 151651,
+      "kind": "wheel",
+      "name": "pyyaml",
+      "origin": "https://files.pythonhosted.org/packages/b7/09/2f6f4851bbca08642fef087bade095edc3c47f28d1e7bff6b20de5262a77/PyYAML-6.0-cp310-cp310-win_amd64.whl",
+      "sha256": "daf496c58a8c52083df09b80c860005194014c3698698d1a57cbcfa182142a3a",
+      "version": "6.0"
+    },
+    "adbutils-1.2.9-py3-none-win_amd64.whl": {
+      "bytes": 2948271,
+      "kind": "wheel",
+      "name": "adbutils",
+      "origin": "https://files.pythonhosted.org/packages/5e/a3/709224e32cd19601be325d4fd2825787cb2547cc898a5d12d5770f68abea/adbutils-1.2.9-py3-none-win_amd64.whl",
+      "sha256": "2e0037c7a7185a486270ef02e698cc77a1bf94de51f7556d37d8f33ed2b34081",
+      "version": "1.2.9"
+    },
+    "aiofiles-25.1.0-py3-none-any.whl": {
+      "bytes": 14668,
+      "kind": "wheel",
+      "name": "aiofiles",
+      "origin": "https://files.pythonhosted.org/packages/bc/8a/340a1555ae33d7354dbca4faa54948d76d89a27ceef032c8c3bc661d003e/aiofiles-25.1.0-py3-none-any.whl",
+      "sha256": "abe311e527c862958650f9438e859c1fa7568a141b22abcd015e120e86a85695",
+      "version": "25.1.0"
+    },
+    "annotated_types-0.7.0-py3-none-any.whl": {
+      "bytes": 13643,
+      "kind": "wheel",
+      "name": "annotated-types",
+      "origin": "https://files.pythonhosted.org/packages/78/b6/6307fbef88d9b5ee7421e68d78a9f162e0da4900bc5f5793f6d3d0e34fb8/annotated_types-0.7.0-py3-none-any.whl",
+      "sha256": "1f02e8b43a8fbbc3f3e0d4f0f4bfc8131bcb4eebe8849b8e5c773f3a1c582a53",
+      "version": "0.7.0"
+    },
+    "anyio-3.7.1-py3-none-any.whl": {
+      "bytes": 80896,
+      "kind": "wheel",
+      "name": "anyio",
+      "origin": "https://files.pythonhosted.org/packages/19/24/44299477fe7dcc9cb58d0a57d5a7588d6af2ff403fdd2d47a246c91a3246/anyio-3.7.1-py3-none-any.whl",
+      "sha256": "91dee416e570e92c64041bd18b900d1d6fa78dff7048769ce5ac5ddad004fbb5",
+      "version": "3.7.1"
+    },
+    "apkutils2-1.0.0.tar.gz": {
+      "bytes": 60986,
+      "kind": "sdist",
+      "name": "apkutils2",
+      "origin": "https://files.pythonhosted.org/packages/e5/d0/432fb6fb1fe48aa0ea1c80e8dec4a26f70c868999c076f92af88582ae91a/apkutils2-1.0.0.tar.gz",
+      "sha256": "c5ae8f86d3ebee6a59fc014d88507741d7f3f9ab183bab34b44d011fe878660b",
+      "version": "1.0.0"
+    },
+    "asgiref-3.11.1-py3-none-any.whl": {
+      "bytes": 24345,
+      "kind": "wheel",
+      "name": "asgiref",
+      "origin": "https://files.pythonhosted.org/packages/5c/0a/a72d10ed65068e115044937873362e6e32fab1b7dce0046aeb224682c989/asgiref-3.11.1-py3-none-any.whl",
+      "sha256": "e8667a091e69529631969fd45dc268fa79b99c92c5fcdda727757e52146ec133",
+      "version": "3.11.1"
+    },
+    "av-17.0.1-cp310-cp310-win_amd64.whl": {
+      "bytes": 28985245,
+      "kind": "wheel",
+      "name": "av",
+      "origin": "https://files.pythonhosted.org/packages/14/30/9b6c933458a585508b4585dba552b2bad57ef17908bcff109275b1eb9a39/av-17.0.1-cp310-cp310-win_amd64.whl",
+      "sha256": "f63b30067e6d88a3cce0d73d01ecfc0e6f091ad2bcf689db5dc305b0b4e8348c",
+      "version": "17.0.1"
+    },
+    "cached_property-1.5.2-py2.py3-none-any.whl": {
+      "bytes": 7573,
+      "kind": "wheel",
+      "name": "cached-property",
+      "origin": "https://files.pythonhosted.org/packages/48/19/f2090f7dad41e225c7f2326e4cfe6fff49e57dedb5b53636c9551f86b069/cached_property-1.5.2-py2.py3-none-any.whl",
+      "sha256": "df4f613cf7ad9a588cc381aaf4a512d26265ecebd5eb9e1ba12f1319eb85a6a0",
+      "version": "1.5.2"
+    },
+    "certifi-2026.4.22-py3-none-any.whl": {
+      "bytes": 135707,
+      "kind": "wheel",
+      "name": "certifi",
+      "origin": "https://files.pythonhosted.org/packages/22/30/7cd8fdcdfbc5b869528b079bfb76dcdf6056b1a2097a662e5e8c04f42965/certifi-2026.4.22-py3-none-any.whl",
+      "sha256": "3cb2210c8f88ba2318d29b0388d1023c8492ff72ecdde4ebdaddbb13a31b1c4a",
+      "version": "2026.4.22"
+    },
+    "charset_normalizer-3.4.7-cp310-cp310-win_amd64.whl": {
+      "bytes": 159174,
+      "kind": "wheel",
+      "name": "charset-normalizer",
+      "origin": "https://files.pythonhosted.org/packages/35/1b/3b8c8c77184af465ee9ad88b5aea46ea6b2e1f7b9dc9502891e37af21e30/charset_normalizer-3.4.7-cp310-cp310-win_amd64.whl",
+      "sha256": "6696b7688f54f5af4462118f0bfa7c1621eeb87154f77fa04b9295ce7a8f2943",
+      "version": "3.4.7"
+    },
+    "cigam-0.0.3-py3-none-any.whl": {
+      "bytes": 3788,
+      "kind": "wheel",
+      "name": "cigam",
+      "origin": "https://files.pythonhosted.org/packages/3c/d0/19ff49c1938aea4e0076ee084ca23845408cffb51582b2be975f926533b5/cigam-0.0.3-py3-none-any.whl",
+      "sha256": "8fcf65d7361f0372c53780e861307abd1f11a94b6204fa653ba3f38277822783",
+      "version": "0.0.3"
+    },
+    "click-8.3.3-py3-none-any.whl": {
+      "bytes": 110502,
+      "kind": "wheel",
+      "name": "click",
+      "origin": "https://files.pythonhosted.org/packages/ae/44/c1221527f6a71a01ec6fbad7fa78f1d50dfa02217385cf0fa3eec7087d59/click-8.3.3-py3-none-any.whl",
+      "sha256": "a2bf429bb3033c89fa4936ffb35d5cb471e3719e1f3c8a7c3fff0b8314305613",
+      "version": "8.3.3"
+    },
+    "colorama-0.4.6-py2.py3-none-any.whl": {
+      "bytes": 25335,
+      "kind": "wheel",
+      "name": "colorama",
+      "origin": "https://files.pythonhosted.org/packages/d1/d6/3965ed04c63042e047cb6a3e6ed1a63a35087b6a609aa3a15ed8ac56c221/colorama-0.4.6-py2.py3-none-any.whl",
+      "sha256": "4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6",
+      "version": "0.4.6"
+    },
+    "coloredlogs-15.0.1-py2.py3-none-any.whl": {
+      "bytes": 46018,
+      "kind": "wheel",
+      "name": "coloredlogs",
+      "origin": "https://files.pythonhosted.org/packages/a7/06/3d6badcf13db419e25b07041d9c7b4a2c331d3f4e7134445ec5df57714cd/coloredlogs-15.0.1-py2.py3-none-any.whl",
+      "sha256": "612ee75c546f53e92e70049c9dbfcc18c935a2b9a53b66085ce9ef6a6e5c0934",
+      "version": "15.0.1"
+    },
+    "decorator-5.2.1-py3-none-any.whl": {
+      "bytes": 9190,
+      "kind": "wheel",
+      "name": "decorator",
+      "origin": "https://files.pythonhosted.org/packages/4e/8c/f3147f5c4b73e7550fe5f9352eaa956ae838d5c51eb58e7a25b9f3e2643b/decorator-5.2.1-py3-none-any.whl",
+      "sha256": "d316bb415a2d9e2d2b3abcc4084c6502fc09240e292cd76a76afc106a1c8e04a",
+      "version": "5.2.1"
+    },
+    "deprecation-2.1.0-py2.py3-none-any.whl": {
+      "bytes": 11178,
+      "kind": "wheel",
+      "name": "deprecation",
+      "origin": "https://files.pythonhosted.org/packages/02/c3/253a89ee03fc9b9682f1541728eb66db7db22148cd94f89ab22528cd1e1b/deprecation-2.1.0-py2.py3-none-any.whl",
+      "sha256": "a10811591210e1fb0e768a8c25517cabeabcba6f0bf96564f8ff45189f90b14a",
+      "version": "2.1.0"
+    },
+    "exceptiongroup-1.3.1-py3-none-any.whl": {
+      "bytes": 16740,
+      "kind": "wheel",
+      "name": "exceptiongroup",
+      "origin": "https://files.pythonhosted.org/packages/8a/0e/97c33bf5009bdbac74fd2beace167cab3f978feb69cc36f1ef79360d6c4e/exceptiongroup-1.3.1-py3-none-any.whl",
+      "sha256": "a7a39a3bd276781e98394987d3a5701d0c4edffb633bb7a5144577f82c773598",
+      "version": "1.3.1"
+    },
+    "filelock-3.29.0-py3-none-any.whl": {
+      "bytes": 39812,
+      "kind": "wheel",
+      "name": "filelock",
+      "origin": "https://files.pythonhosted.org/packages/81/47/dd9a212ef6e343a6857485ffe25bba537304f1913bdbed446a23f7f592e1/filelock-3.29.0-py3-none-any.whl",
+      "sha256": "96f5f6344709aa1572bbf631c640e4ebeeb519e08da902c39a001882f30ac258",
+      "version": "3.29.0"
+    },
+    "flatbuffers-25.12.19-py2.py3-none-any.whl": {
+      "bytes": 26661,
+      "kind": "wheel",
+      "name": "flatbuffers",
+      "origin": "https://files.pythonhosted.org/packages/e8/2d/d2a548598be01649e2d46231d151a6c56d10b964d94043a335ae56ea2d92/flatbuffers-25.12.19-py2.py3-none-any.whl",
+      "sha256": "7634f50c427838bb021c2d66a3d1168e9d199b0607e6329399f04846d42e20b4",
+      "version": "25.12.19"
+    },
+    "h11-0.16.0-py3-none-any.whl": {
+      "bytes": 37515,
+      "kind": "wheel",
+      "name": "h11",
+      "origin": "https://files.pythonhosted.org/packages/04/4b/29cac41a4d98d144bf5f6d33995617b185d14b22401f75ca86f384e87ff1/h11-0.16.0-py3-none-any.whl",
+      "sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+      "version": "0.16.0"
+    },
+    "httptools-0.7.1-cp310-cp310-win_amd64.whl": {
+      "bytes": 86173,
+      "kind": "wheel",
+      "name": "httptools",
+      "origin": "https://files.pythonhosted.org/packages/d5/72/ec8fc904a8fd30ba022dfa85f3bbc64c3c7cd75b669e24242c0658e22f3c/httptools-0.7.1-cp310-cp310-win_amd64.whl",
+      "sha256": "cbf8317bfccf0fed3b5680c559d3459cccf1abe9039bfa159e62e391c7270568",
+      "version": "0.7.1"
+    },
+    "humanfriendly-10.0-py2.py3-none-any.whl": {
+      "bytes": 86794,
+      "kind": "wheel",
+      "name": "humanfriendly",
+      "origin": "https://files.pythonhosted.org/packages/f0/0f/310fb31e39e2d734ccaa2c0fb981ee41f7bd5056ce9bc29b2248bd569169/humanfriendly-10.0-py2.py3-none-any.whl",
+      "sha256": "1697e1a8a8f550fd43c2865cd84542fc175a61dcb779b6fee18cf6b6ccba1477",
+      "version": "10.0"
+    },
+    "idna-3.13-py3-none-any.whl": {
+      "bytes": 68629,
+      "kind": "wheel",
+      "name": "idna",
+      "origin": "https://files.pythonhosted.org/packages/5d/13/ad7d7ca3808a898b4612b6fe93cde56b53f3034dcde235acb1f0e1df24c6/idna-3.13-py3-none-any.whl",
+      "sha256": "892ea0cde124a99ce773decba204c5552b69c3c67ffd5f232eb7696135bc8bb3",
+      "version": "3.13"
+    },
+    "inflection-0.5.1-py2.py3-none-any.whl": {
+      "bytes": 9454,
+      "kind": "wheel",
+      "name": "inflection",
+      "origin": "https://files.pythonhosted.org/packages/59/91/aa6bde563e0085a02a435aa99b49ef75b0a4b062635e606dab23ce18d720/inflection-0.5.1-py2.py3-none-any.whl",
+      "sha256": "f38b2b640938a4f35ade69ac3d053042959b62a0f1076a5bbaa1b9526605a8a2",
+      "version": "0.5.1"
+    },
+    "jellyfish-0.11.2-cp310-none-win_amd64.whl": {
+      "bytes": 208039,
+      "kind": "wheel",
+      "name": "jellyfish",
+      "origin": "https://files.pythonhosted.org/packages/9b/53/c6c48d4b6e116cdacaa66fa6b4ace872f2f146f59457f8f862c77fd8321c/jellyfish-0.11.2-cp310-none-win_amd64.whl",
+      "sha256": "9df6bb8ba3c6f2508dc030ed77e489f427d44cf24557a0a8ab2bba3c19af99d6",
+      "version": "0.11.2"
+    },
+    "logzero-1.7.0-py2.py3-none-any.whl": {
+      "bytes": 16162,
+      "kind": "wheel",
+      "name": "logzero",
+      "origin": "https://files.pythonhosted.org/packages/b3/68/aa714515d65090fcbcc9a1f3debd5a644b14aad11e59238f42f00bd4b298/logzero-1.7.0-py2.py3-none-any.whl",
+      "sha256": "23eb1f717a2736f9ab91ca0d43160fd2c996ad49ae6bad34652d47aba908769d",
+      "version": "1.7.0"
+    },
+    "lxml-6.1.0-cp310-cp310-win_amd64.whl": {
+      "bytes": 4020906,
+      "kind": "wheel",
+      "name": "lxml",
+      "origin": "https://files.pythonhosted.org/packages/ea/82/14dea800d041274d96c07d49ff9191f011d1427450850de19bf541e2cc12/lxml-6.1.0-cp310-cp310-win_amd64.whl",
+      "sha256": "2593a0a6621545b9095b71ad74ed4226eba438a7d9fc3712a99bdb15508cf93a",
+      "version": "6.1.0"
+    },
+    "lz4-4.3.2-cp310-cp310-win_amd64.whl": {
+      "bytes": 99821,
+      "kind": "wheel",
+      "name": "lz4",
+      "origin": "https://files.pythonhosted.org/packages/7a/5e/3873a450cfca4590468cb0107e079c49bcaebd7db347363b352f5353d5eb/lz4-4.3.2-cp310-cp310-win_amd64.whl",
+      "sha256": "86480f14a188c37cb1416cdabacfb4e42f7a5eab20a737dac9c4b1c227f3b822",
+      "version": "4.3.2"
+    },
+    "markdown_it_py-2.2.0-py3-none-any.whl": {
+      "bytes": 84466,
+      "kind": "wheel",
+      "name": "markdown-it-py",
+      "origin": "https://files.pythonhosted.org/packages/bf/25/2d88e8feee8e055d015343f9b86e370a1ccbec546f2865c98397aaef24af/markdown_it_py-2.2.0-py3-none-any.whl",
+      "sha256": "5a35f8d1870171d9acc47b99612dc146129b631baf04970128b568f190d0cc30",
+      "version": "2.2.0"
+    },
+    "mdurl-0.1.2-py3-none-any.whl": {
+      "bytes": 9979,
+      "kind": "wheel",
+      "name": "mdurl",
+      "origin": "https://files.pythonhosted.org/packages/b3/38/89ba8ad64ae25be8de66a6d463314cf1eb366222074cfda9ee839c56a4b4/mdurl-0.1.2-py3-none-any.whl",
+      "sha256": "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8",
+      "version": "0.1.2"
+    },
+    "mpmath-1.3.0-py3-none-any.whl": {
+      "bytes": 536198,
+      "kind": "wheel",
+      "name": "mpmath",
+      "origin": "https://files.pythonhosted.org/packages/43/e3/7d92a15f894aa0c9c4b49b8ee9ac9850d6e63b03c9c32c0367a13ae62209/mpmath-1.3.0-py3-none-any.whl",
+      "sha256": "a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c",
+      "version": "1.3.0"
+    },
+    "numpy-1.24.3-cp310-cp310-win_amd64.whl": {
+      "bytes": 14841158,
+      "kind": "wheel",
+      "name": "numpy",
+      "origin": "https://files.pythonhosted.org/packages/65/5d/46da284b0bf6cfbf04082c3c5e84399664d69e41c11a33587ad49b0c64e5/numpy-1.24.3-cp310-cp310-win_amd64.whl",
+      "sha256": "ab5f23af8c16022663a652d3b25dcdc272ac3f83c3af4c02eb8b824e6b3ab9d7",
+      "version": "1.24.3"
+    },
+    "onepush-1.3.0-py3-none-any.whl": {
+      "bytes": 16691,
+      "kind": "wheel",
+      "name": "onepush",
+      "origin": "https://files.pythonhosted.org/packages/e1/a2/1d65907128f1b7980d7da0e68b134298ced50d38df8ddf5133e32c8e9f99/onepush-1.3.0-py3-none-any.whl",
+      "sha256": "196af2e147a54381b5ffa32565f5f3955a0647328cc283812ce2f87f4bc09f47",
+      "version": "1.3.0"
+    },
+    "onnxruntime-1.23.2-cp310-cp310-win_amd64.whl": {
+      "bytes": 13467651,
+      "kind": "wheel",
+      "name": "onnxruntime",
+      "origin": "https://files.pythonhosted.org/packages/cd/6d/738e50c47c2fd285b1e6c8083f15dac1a5f6199213378a5f14092497296d/onnxruntime-1.23.2-cp310-cp310-win_amd64.whl",
+      "sha256": "0be6a37a45e6719db5120e9986fcd30ea205ac8103fd1fb74b6c33348327a0cc",
+      "version": "1.23.2"
+    },
+    "opencv_python-4.7.0.72-cp37-abi3-win_amd64.whl": {
+      "bytes": 38163649,
+      "kind": "wheel",
+      "name": "opencv-python",
+      "origin": "https://files.pythonhosted.org/packages/36/98/fab8d982e2e2b57bdebcad64c7e5b5a14ac91c657cac509b9cf3fbea49d2/opencv_python-4.7.0.72-cp37-abi3-win_amd64.whl",
+      "sha256": "812af57553ec1c6709060c63f6b7e9ad07ddc0f592f3ccc6d00c71e0fe0e6376",
+      "version": "4.7.0.72"
+    },
+    "packaging-20.9-py2.py3-none-any.whl": {
+      "bytes": 40870,
+      "kind": "wheel",
+      "name": "packaging",
+      "origin": "https://files.pythonhosted.org/packages/3e/89/7ea760b4daa42653ece2380531c90f64788d979110a2ab51049d92f408af/packaging-20.9-py2.py3-none-any.whl",
+      "sha256": "67714da7f7bc052e064859c05c595155bd1ee9f69f76557e21f051443c20947a",
+      "version": "20.9"
+    },
+    "pponnxcr-2.0-py3-none-any.whl": {
+      "bytes": 44229964,
+      "kind": "wheel",
+      "name": "pponnxcr",
+      "origin": "https://files.pythonhosted.org/packages/7b/30/9646fdb1386a2b764dc57201933e48cbf3c1e097df63da9173da73de4164/pponnxcr-2.0-py3-none-any.whl",
+      "sha256": "4b2bf4eec1e593ffcfc83844f5213f783907f1485d9fa1f4ad67cf67b2c61ca4",
+      "version": "2.0"
+    },
+    "prettytable-2.2.1-py3-none-any.whl": {
+      "bytes": 23591,
+      "kind": "wheel",
+      "name": "prettytable",
+      "origin": "https://files.pythonhosted.org/packages/e1/77/821a93d77111aee2525841b6116287f99eeefc482f4f28765fd8d7ef1c64/prettytable-2.2.1-py3-none-any.whl",
+      "sha256": "09fb2c7f93e4f93e0235f05ae199ac3f16da3a251b2cfa1c7108b34ede298fa3",
+      "version": "2.2.1"
+    },
+    "progress-1.6.1-py3-none-any.whl": {
+      "bytes": 9761,
+      "kind": "wheel",
+      "name": "progress",
+      "origin": "https://files.pythonhosted.org/packages/42/59/123aee44a039b212cfb8d90be1adf06496a99b313ee1683aadf90b3d9799/progress-1.6.1-py3-none-any.whl",
+      "sha256": "5239f22f305c12fdc8ce6e0e47f70f21622a935e16eafc4535617112e7c7ea0b",
+      "version": "1.6.1"
+    },
+    "protobuf-7.34.1-cp310-abi3-win_amd64.whl": {
+      "bytes": 437901,
+      "kind": "wheel",
+      "name": "protobuf",
+      "origin": "https://files.pythonhosted.org/packages/4d/87/cb5e585192a22b8bd457df5a2c16a75ea0db9674c3a0a39fc9347d84e075/protobuf-7.34.1-cp310-abi3-win_amd64.whl",
+      "sha256": "e97b55646e6ce5cbb0954a8c28cd39a5869b59090dfaa7df4598a7fba869468c",
+      "version": "7.34.1"
+    },
+    "psutil-5.9.3-cp310-cp310-win_amd64.whl": {
+      "bytes": 247045,
+      "kind": "wheel",
+      "name": "psutil",
+      "origin": "https://files.pythonhosted.org/packages/37/c0/8a102d4ce45dbc5d04932b52327c4385b88023635e57af9d457ca5ea6bb3/psutil-5.9.3-cp310-cp310-win_amd64.whl",
+      "sha256": "547ebb02031fdada635452250ff39942db8310b5c4a8102dfe9384ee5791e650",
+      "version": "5.9.3"
+    },
+    "py-1.11.0-py2.py3-none-any.whl": {
+      "bytes": 98708,
+      "kind": "wheel",
+      "name": "py",
+      "origin": "https://files.pythonhosted.org/packages/f6/f0/10642828a8dfb741e5f3fbaac830550a518a775c7fff6f04a007259b0548/py-1.11.0-py2.py3-none-any.whl",
+      "sha256": "607c53218732647dff4acdfcd50cb62615cedf612e72d1724fb1a0cc6405b378",
+      "version": "1.11.0"
+    },
+    "pyclipper-1.4.0-cp310-cp310-win_amd64.whl": {
+      "bytes": 104227,
+      "kind": "wheel",
+      "name": "pyclipper",
+      "origin": "https://files.pythonhosted.org/packages/53/ca/b30138427ed122ec9b47980b943164974a2ec606fa3f71597033b9a9f9a6/pyclipper-1.4.0-cp310-cp310-win_amd64.whl",
+      "sha256": "6a97b961f182b92d899ca88c1bb3632faea2e00ce18d07c5f789666ebb021ca4",
+      "version": "1.4.0"
+    },
+    "pycryptodome-3.23.0-cp37-abi3-win_amd64.whl": {
+      "bytes": 1799636,
+      "kind": "wheel",
+      "name": "pycryptodome",
+      "origin": "https://files.pythonhosted.org/packages/54/2f/e97a1b8294db0daaa87012c24a7bb714147c7ade7656973fd6c736b484ff/pycryptodome-3.23.0-cp37-abi3-win_amd64.whl",
+      "sha256": "c75b52aacc6c0c260f204cbdd834f76edc9fb0d8e0da9fbf8352ef58202564e2",
+      "version": "3.23.0"
+    },
+    "pydantic-2.13.3-py3-none-any.whl": {
+      "bytes": 471981,
+      "kind": "wheel",
+      "name": "pydantic",
+      "origin": "https://files.pythonhosted.org/packages/f3/0a/fd7d723f8f8153418fb40cf9c940e82004fce7e987026b08a68a36dd3fe7/pydantic-2.13.3-py3-none-any.whl",
+      "sha256": "6db14ac8dfc9a1e57f87ea2c0de670c251240f43cb0c30a5130e9720dc612927",
+      "version": "2.13.3"
+    },
+    "pydantic_core-2.46.3-cp310-cp310-win_amd64.whl": {
+      "bytes": 2073884,
+      "kind": "wheel",
+      "name": "pydantic-core",
+      "origin": "https://files.pythonhosted.org/packages/27/b8/a920453c38afbe1f355e1ea0b0d94a0a3e0b0879d32d793108755fa171d5/pydantic_core-2.46.3-cp310-cp310-win_amd64.whl",
+      "sha256": "3612edf65c8ea67ac13616c4d23af12faef1ae435a8a93e5934c2a0cbbdd1fd6",
+      "version": "2.46.3"
+    },
+    "pyelftools-0.32-py3-none-any.whl": {
+      "bytes": 188525,
+      "kind": "wheel",
+      "name": "pyelftools",
+      "origin": "https://files.pythonhosted.org/packages/af/43/700932c4f0638c3421177144a2e86448c0d75dbaee2c7936bda3f9fd0878/pyelftools-0.32-py3-none-any.whl",
+      "sha256": "013df952a006db5e138b1edf6d8a68ecc50630adbd0d83a2d41e7f846163d738",
+      "version": "0.32"
+    },
+    "pygments-2.20.0-py3-none-any.whl": {
+      "bytes": 1231151,
+      "kind": "wheel",
+      "name": "pygments",
+      "origin": "https://files.pythonhosted.org/packages/f4/7e/a72dd26f3b0f4f2bf1dd8923c85f7ceb43172af56d63c7383eb62b332364/pygments-2.20.0-py3-none-any.whl",
+      "sha256": "81a9e26dd42fd28a23a2d169d86d7ac03b46e2f8b59ed4698fb4785f946d0176",
+      "version": "2.20.0"
+    },
+    "pyparsing-3.3.2-py3-none-any.whl": {
+      "bytes": 122781,
+      "kind": "wheel",
+      "name": "pyparsing",
+      "origin": "https://files.pythonhosted.org/packages/10/bd/c038d7cc38edc1aa5bf91ab8068b63d4308c66c4c8bb3cbba7dfbc049f9c/pyparsing-3.3.2-py3-none-any.whl",
+      "sha256": "850ba148bd908d7e2411587e247a1e4f0327839c40e2e5e6d05a007ecc69911d",
+      "version": "3.3.2"
+    },
+    "pyreadline3-3.5.4-py3-none-any.whl": {
+      "bytes": 83178,
+      "kind": "wheel",
+      "name": "pyreadline3",
+      "origin": "https://files.pythonhosted.org/packages/5a/dc/491b7661614ab97483abf2056be1deee4dc2490ecbf7bff9ab5cdbac86e1/pyreadline3-3.5.4-py3-none-any.whl",
+      "sha256": "eaf8e6cc3c49bcccf145fc6067ba8643d1df34d604a1ec0eccbf7a18e6d3fae6",
+      "version": "3.5.4"
+    },
+    "python_dotenv-1.2.2-py3-none-any.whl": {
+      "bytes": 22101,
+      "kind": "wheel",
+      "name": "python-dotenv",
+      "origin": "https://files.pythonhosted.org/packages/0b/d7/1959b9648791274998a9c3526f6d0ec8fd2233e4d4acce81bbae76b44b2a/python_dotenv-1.2.2-py3-none-any.whl",
+      "sha256": "1d8214789a24de455a8b8bd8ae6fe3c6b69a5e3d64aa8a8e5d68e694bbcb285a",
+      "version": "1.2.2"
+    },
+    "pywebio-1.8.3.tar.gz": {
+      "bytes": 500898,
+      "kind": "sdist",
+      "name": "pywebio",
+      "origin": "https://files.pythonhosted.org/packages/99/06/0c54f4809ca86c3ff1496a131902216d647442d18e5d212c7150ebf42f65/pywebio-1.8.3.tar.gz",
+      "sha256": "94589da5528958ed3a568d22fcb6892a372d234e41bc6a8169419dfff2d7b084",
+      "version": "1.8.3"
+    },
+    "requests-2.33.1-py3-none-any.whl": {
+      "bytes": 64947,
+      "kind": "wheel",
+      "name": "requests",
+      "origin": "https://files.pythonhosted.org/packages/d7/8e/7540e8a2036f79a125c1d2ebadf69ed7901608859186c856fa0388ef4197/requests-2.33.1-py3-none-any.whl",
+      "sha256": "4e6d1ef462f3626a1f0a0a9c42dd93c63bad33f9f1c1937509b8c5c8718ab56a",
+      "version": "2.33.1"
+    },
+    "retry-0.9.2-py2.py3-none-any.whl": {
+      "bytes": 7986,
+      "kind": "wheel",
+      "name": "retry",
+      "origin": "https://files.pythonhosted.org/packages/4b/0d/53aea75710af4528a25ed6837d71d117602b01946b307a3912cb3cfcbcba/retry-0.9.2-py2.py3-none-any.whl",
+      "sha256": "ccddf89761fa2c726ab29391837d4327f819ea14d244c232a1d24c67a2f98606",
+      "version": "0.9.2"
+    },
+    "rich-13.3.5-py3-none-any.whl": {
+      "bytes": 238731,
+      "kind": "wheel",
+      "name": "rich",
+      "origin": "https://files.pythonhosted.org/packages/39/03/6de23bdd88f5ee7f8b03f94f6e88108f5d7ffe6d207e95cdb06d9aa4cd57/rich-13.3.5-py3-none-any.whl",
+      "sha256": "69cdf53799e63f38b95b9bf9c875f8c90e78dd62b2f00c13a911c7a3b9fa4704",
+      "version": "13.3.5"
+    },
+    "scipy-1.10.1-cp310-cp310-win_amd64.whl": {
+      "bytes": 42484848,
+      "kind": "wheel",
+      "name": "scipy",
+      "origin": "https://files.pythonhosted.org/packages/ec/e3/b06ac3738bf365e89710205a471abe7dceec672a51c244b469bc5d1291c7/scipy-1.10.1-cp310-cp310-win_amd64.whl",
+      "sha256": "fae8a7b898c42dffe3f7361c40d5952b6bf32d10c4569098d276b4c547905ee1",
+      "version": "1.10.1"
+    },
+    "setuptools-79.0.1-py3-none-any.whl": {
+      "bytes": 1256281,
+      "kind": "build-only",
+      "name": "setuptools",
+      "origin": "https://files.pythonhosted.org/packages/0d/6d/b4752b044bf94cb802d88a888dc7d288baaf77d7910b7dedda74b5ceea0c/setuptools-79.0.1-py3-none-any.whl",
+      "sha256": "e147c0549f27767ba362f9da434eab9c5dc0045d5304feb602a0af001089fc51",
+      "version": "79.0.1"
+    },
+    "shapely-2.1.2-cp310-cp310-win_amd64.whl": {
+      "bytes": 1722074,
+      "kind": "wheel",
+      "name": "shapely",
+      "origin": "https://files.pythonhosted.org/packages/e1/89/6db795b8dd3919851856bd2ddd13ce434a748072f6fdee42ff30cbd3afa3/shapely-2.1.2-cp310-cp310-win_amd64.whl",
+      "sha256": "1d0bfb4b8f661b3b4ec3565fa36c340bfb1cda82087199711f86a88647d26b2f",
+      "version": "2.1.2"
+    },
+    "six-1.17.0-py2.py3-none-any.whl": {
+      "bytes": 11050,
+      "kind": "wheel",
+      "name": "six",
+      "origin": "https://files.pythonhosted.org/packages/b7/ce/149a00dd41f10bc29e5921b496af8b574d8413afcd5e30dfa0ed46c2cc5e/six-1.17.0-py2.py3-none-any.whl",
+      "sha256": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274",
+      "version": "1.17.0"
+    },
+    "sniffio-1.3.1-py3-none-any.whl": {
+      "bytes": 10235,
+      "kind": "wheel",
+      "name": "sniffio",
+      "origin": "https://files.pythonhosted.org/packages/e9/44/75a9c9421471a6c4805dbf2356f7c181a29c1879239abab1ea2cc8f38b40/sniffio-1.3.1-py3-none-any.whl",
+      "sha256": "2f6da418d1f1e0fddd844478f41680e794e6051915791a034ff65e5f100525a2",
+      "version": "1.3.1"
+    },
+    "starlette-0.14.2-py3-none-any.whl": {
+      "bytes": 60648,
+      "kind": "wheel",
+      "name": "starlette",
+      "origin": "https://files.pythonhosted.org/packages/15/34/db1890f442a1cd3a2c761f4109a0eb4e63503218d70a8c8e97faa09a5500/starlette-0.14.2-py3-none-any.whl",
+      "sha256": "3c8e48e52736b3161e34c9f0e8153b4f32ec5d8995a3ee1d59410d92f75162ed",
+      "version": "0.14.2"
+    },
+    "sympy-1.14.0-py3-none-any.whl": {
+      "bytes": 6299353,
+      "kind": "wheel",
+      "name": "sympy",
+      "origin": "https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl",
+      "sha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5",
+      "version": "1.14.0"
+    },
+    "tornado-6.5.5-cp39-abi3-win_amd64.whl": {
+      "bytes": 448990,
+      "kind": "wheel",
+      "name": "tornado",
+      "origin": "https://files.pythonhosted.org/packages/2c/23/f6c6112a04d28eed765e374435fb1a9198f73e1ec4b4024184f21faeb1ad/tornado-6.5.5-cp39-abi3-win_amd64.whl",
+      "sha256": "6443a794ba961a9f619b1ae926a2e900ac20c34483eea67be4ed8f1e58d3ef7b",
+      "version": "6.5.5"
+    },
+    "tqdm-4.65.0-py3-none-any.whl": {
+      "bytes": 77094,
+      "kind": "wheel",
+      "name": "tqdm",
+      "origin": "https://files.pythonhosted.org/packages/e6/02/a2cff6306177ae6bc73bc0665065de51dfb3b9db7373e122e2735faf0d97/tqdm-4.65.0-py3-none-any.whl",
+      "sha256": "c4f53a17fe37e132815abceec022631be8ffe1b9381c2e6e30aa70edc99e9671",
+      "version": "4.65.0"
+    },
+    "typing_extensions-4.15.0-py3-none-any.whl": {
+      "bytes": 44614,
+      "kind": "wheel",
+      "name": "typing-extensions",
+      "origin": "https://files.pythonhosted.org/packages/18/67/36e9267722cc04a6b9f15c7f3441c2363321a3ea07da7ae0c0707beb2a9c/typing_extensions-4.15.0-py3-none-any.whl",
+      "sha256": "f0fa19c6845758ab08074a0cfa8b7aecb71c999ca73d62883bc25cc018c4e548",
+      "version": "4.15.0"
+    },
+    "typing_inspection-0.4.2-py3-none-any.whl": {
+      "bytes": 14611,
+      "kind": "wheel",
+      "name": "typing-inspection",
+      "origin": "https://files.pythonhosted.org/packages/dc/9b/47798a6c91d8bdb567fe2698fe81e0c6b7cb7ef4d13da4114b41d239f65d/typing_inspection-0.4.2-py3-none-any.whl",
+      "sha256": "4ed1cacbdc298c220f1bd249ed5287caa16f34d44ef4e9c3d0cbad5b521545e7",
+      "version": "0.4.2"
+    },
+    "ua_parser-1.0.2-py3-none-any.whl": {
+      "bytes": 31219,
+      "kind": "wheel",
+      "name": "ua-parser",
+      "origin": "https://files.pythonhosted.org/packages/a9/7c/6367995ff57aaa2d9e1055adbaec2519cf5a979780a83a93fdf8c6ec37be/ua_parser-1.0.2-py3-none-any.whl",
+      "sha256": "0f8e6d0484af2a9ff804bba5a4fe696e87c028eaba98ad9a7dfae873fef7788a",
+      "version": "1.0.2"
+    },
+    "ua_parser_builtins-202603-py3-none-any.whl": {
+      "bytes": 89573,
+      "kind": "wheel",
+      "name": "ua-parser-builtins",
+      "origin": "https://files.pythonhosted.org/packages/3e/6f/73a4d37deefb159556d39d654b5bad67b6874d1ad0b20b96fb5a04de3949/ua_parser_builtins-202603-py3-none-any.whl",
+      "sha256": "67478397a68fac1a98fd0a31c416ea7c65a719141fc151d0211316f2cd337cc9",
+      "version": "202603"
+    },
+    "uiautomator2-2.16.17-py3-none-any.whl": {
+      "bytes": 3123057,
+      "kind": "wheel",
+      "name": "uiautomator2",
+      "origin": "https://files.pythonhosted.org/packages/9f/26/8159b82214edae81f9f53fae477e12f9da4ed86502175a795f7e9ba5a650/uiautomator2-2.16.17-py3-none-any.whl",
+      "sha256": "4df2ac425a3db99a1cd3b84e7d02f4b7718b7b919ddf121fb3673ec82df210c3",
+      "version": "2.16.17"
+    },
+    "uiautomator2cache-0.3.1-py3-none-any.whl": {
+      "bytes": 17143599,
+      "kind": "wheel",
+      "name": "uiautomator2cache",
+      "origin": "https://files.pythonhosted.org/packages/15/63/97cab943afefb379c421ccd9ec890b0c2acbe0c3a1f7963e0022900f6f17/uiautomator2cache-0.3.1-py3-none-any.whl",
+      "sha256": "cad9930b37e0ab57e13fedd090b8956871c8d857c95408f0ea5f0844c0ac53f8",
+      "version": "0.3.1"
+    },
+    "urllib3-2.6.3-py3-none-any.whl": {
+      "bytes": 131584,
+      "kind": "wheel",
+      "name": "urllib3",
+      "origin": "https://files.pythonhosted.org/packages/39/08/aaaad47bc4e9dc8c725e68f9d04865dbcb2052843ff09c97b08904852d84/urllib3-2.6.3-py3-none-any.whl",
+      "sha256": "bf272323e553dfb2e87d9bfd225ca7b0f467b919d7bbd355436d3fd37cb0acd4",
+      "version": "2.6.3"
+    },
+    "user_agents-2.2.0-py3-none-any.whl": {
+      "bytes": 9614,
+      "kind": "wheel",
+      "name": "user-agents",
+      "origin": "https://files.pythonhosted.org/packages/8f/1c/20bb3d7b2bad56d881e3704131ddedbb16eb787101306887dff349064662/user_agents-2.2.0-py3-none-any.whl",
+      "sha256": "a98c4dc72ecbc64812c4534108806fb0a0b3a11ec3fd1eafe807cee5b0a942e7",
+      "version": "2.2.0"
+    },
+    "uvicorn-0.17.6-py3-none-any.whl": {
+      "bytes": 53582,
+      "kind": "wheel",
+      "name": "uvicorn",
+      "origin": "https://files.pythonhosted.org/packages/36/ab/c13847c53d0624ee5a2e19c9c8d19a8cea5f865b95d08b839fac375a9e83/uvicorn-0.17.6-py3-none-any.whl",
+      "sha256": "19e2a0e96c9ac5581c01eb1a79a7d2f72bb479691acd2b8921fce48ed5b961a6",
+      "version": "0.17.6"
+    },
+    "watchgod-0.8.2-py3-none-any.whl": {
+      "bytes": 12255,
+      "kind": "wheel",
+      "name": "watchgod",
+      "origin": "https://files.pythonhosted.org/packages/9f/60/cfd9150167cb8ec0ac07642fe1383d27300729e0b2b877ff89cb0862bbeb/watchgod-0.8.2-py3-none-any.whl",
+      "sha256": "2f3e8137d98f493ff58af54ea00f4d1433a6afe2ed08ab331a657df468c6bfce",
+      "version": "0.8.2"
+    },
+    "wcwidth-0.6.0-py3-none-any.whl": {
+      "bytes": 94189,
+      "kind": "wheel",
+      "name": "wcwidth",
+      "origin": "https://files.pythonhosted.org/packages/68/5a/199c59e0a824a3db2b89c5d2dade7ab5f9624dbf6448dc291b46d5ec94d3/wcwidth-0.6.0-py3-none-any.whl",
+      "sha256": "1a3a1e510b553315f8e146c54764f4fb6264ffad731b3d78088cdb1478ffbdad",
+      "version": "0.6.0"
+    },
+    "websockets-16.0-cp310-cp310-win_amd64.whl": {
+      "bytes": 178685,
+      "kind": "wheel",
+      "name": "websockets",
+      "origin": "https://files.pythonhosted.org/packages/b4/5f/7e40efe8df57db9b91c88a43690ac66f7b7aa73a11aa6a66b927e44f26fa/websockets-16.0-cp310-cp310-win_amd64.whl",
+      "sha256": "8e1dab317b6e77424356e11e99a432b7cb2f3ec8c5ab4dabbcee6add48f72b35",
+      "version": "16.0"
+    },
+    "whichcraft-0.6.1-py2.py3-none-any.whl": {
+      "bytes": 5223,
+      "kind": "wheel",
+      "name": "whichcraft",
+      "origin": "https://files.pythonhosted.org/packages/b5/a2/81887a0dae2e4d2adc70d9a3557fdda969f863ced51cd3c47b587d25bce5/whichcraft-0.6.1-py2.py3-none-any.whl",
+      "sha256": "deda9266fbb22b8c64fd3ee45c050d61139cd87419765f588e37c8d23e236dd9",
+      "version": "0.6.1"
+    },
+    "wrapt-1.17.3-cp310-cp310-win_amd64.whl": {
+      "bytes": 38748,
+      "kind": "wheel",
+      "name": "wrapt",
+      "origin": "https://files.pythonhosted.org/packages/2f/90/ee61d36862340ad7e9d15a02529df6b948676b9a5829fd5e16640156627d/wrapt-1.17.3-cp310-cp310-win_amd64.whl",
+      "sha256": "afd964fd43b10c12213574db492cb8f73b2f0826c8df07a68288f8f19af2ebe6",
+      "version": "1.17.3"
+    },
+    "xmltodict-1.0.4-py3-none-any.whl": {
+      "bytes": 13580,
+      "kind": "wheel",
+      "name": "xmltodict",
+      "origin": "https://files.pythonhosted.org/packages/38/34/98a2f52245f4d47be93b580dae5f9861ef58977d73a79eb47c58f1ad1f3a/xmltodict-1.0.4-py3-none-any.whl",
+      "sha256": "a4a00d300b0e1c59fc2bfccb53d7b2e88c32f200df138a0dd2229f842497026a",
+      "version": "1.0.4"
+    }
+  },
+  "frontend": {
+    "builder": "f425a704bfe97fe0cea928ce17f16c579e67a3f28e8cb0e60e50f30037a0e602",
+    "electron": "d92dcc5923340090bf492ca73b0cdb7d67321bbd9fd2aed104652e6989c1cfa3",
+    "pnpm": "221f69770373161b00d8a4de3b087519bbd403219b7df59106dd1b705adc0a55"
+  },
+  "locks": {
+    "pyproject.toml": "c2f1c4142b668c38b76a9170e2f9a00d883b294a53147cbafa56c787c11b0a2d",
+    "uv.lock": "1068663cc6d3c103f4a8d887612aa7ff30ef5cafbd759bb81702df4ebe3752ab",
+    "webapp/.npmrc": "a28c9d86a8981049d203ad164cff1e753ed61dc0460ee8765316cbb3d0007d00",
+    "webapp/package.json": "762b325edfe6c26599debd4a78ddc5a1652ff7e6b0bf325ec1a98fb1fcba3b1c",
+    "webapp/pnpm-lock.yaml": "f83a08faffe21b6afbdb445159954f19681183197b3c983667fc513b3b0d53ec"
+  },
+  "tools": {
+    "node": "1a86b01b32f129527aaf4226c334a8f75a0d318fd021c9f05112f3b8bac08c25",
+    "pnpm": "849141504c83bcd08a3d84dc20d43cff2584d672138d28c33ad62bdac809e7f2",
+    "pwsh": "1d95a10b09d3d2de2afbd95b2094a7de1c4c7196381b73c4a47cb3338109861d",
+    "python": "816d29594f5101751de7d9a68a7818e6bcc0826213f956ae9824c16cede04a49",
+    "uv": "e7dda63e9ff3a853ccc9fab500cd76ee5d1d9b33565ffc51f0d29561c23e3be3"
+  }
+}

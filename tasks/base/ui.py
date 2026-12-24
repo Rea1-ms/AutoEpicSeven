@@ -1,3 +1,14 @@
+if __name__ == "__main__":
+    if not __package__:
+        import sys
+        from pathlib import Path as _Path
+
+        sys.path[0] = str(_Path(__file__).resolve().parents[2])
+    from dev_tools.testing.task_debug import run_ui
+
+    run_ui()
+    raise SystemExit(0)
+
 import cv2
 
 import module.config.server as server_
@@ -5,7 +16,7 @@ from module.base.button import ButtonWrapper
 from module.base.decorator import run_once
 from module.base.timer import Timer
 from module.base.utils import crop, extract_white_letters
-from module.exception import GameNotRunningError, GamePageUnknownError
+from module.exception import GameNotRunningError, GamePageUnknownError, SessionInterrupted
 from module.logger import logger
 from module.ocr.language import resolve_ocr_lang
 from module.ocr.ocr import Ocr, OcrWhiteLetterOnComplexBackground
@@ -31,9 +42,12 @@ from tasks.base.resource_bar import ResourceBarMixin
 from tasks.knights.assets.assets_knights_gvg import KNIGHTS_CREST, KNIGHTS_NOT_ENOUGH_PEOPLE
 from tasks.knights.assets.assets_knights_activity_entries import ACTIVITY_PANEL_CHECK
 from tasks.login.assets.assets_login import (
+    LOGGED_OUT,
+    LOGIN_AGE_RATING,
     LOGIN_AGREEMENT_UNCHECKED,
     LOGIN_ANNOUNCEMENT_CLOSE,
     LOGIN_CONFIRM,
+    LOGIN_ERROR,
     LOGIN_LOADING,
     OCR_LOGIN_START,
     PATCH_APPLY,
@@ -43,6 +57,8 @@ from tasks.login.assets.assets_login import (
 from tasks.login.assets.assets_login_maintenance import ANNOUNCEMENT_CLOSE
 from tasks.login.assets.assets_login_popup import (
     CHECK_IN_CONFIRM,
+    LOGIN_NETWORK_ERROR_10001,
+    LOGIN_NETWORK_ERROR_CONFIRM,
     NEW_CHARACTER_CONFIRM,
 )
 
@@ -156,21 +172,20 @@ class UI(ResourceBarMixin, MainPage):
                 prefer_lower = level.milestone_unlocked
         return match_route_entry(button, self.device.image, prefer_lower=prefer_lower)
 
-    def _ui_handoff_to_login(self, reason) -> bool:
-        if self.__class__.__name__ == 'Login':
-            return False
-
-        logger.warning(f'UI recovery handoff to login: {reason}')
-        self.device.click_record_clear()
-        self.device.stuck_record_clear()
-
-        from tasks.login.login import Login
-        Login(self.config, device=self.device).handle_app_login()
-        return True
+    def _is_login_network_error_10001(self) -> bool:
+        # The native dialog has a separate appearance from in-game network
+        # popups. Match the code itself tightly so adjacent codes do not restart.
+        return (
+            server_.lang == 'global_cn'
+            and self.appear(LOGIN_NETWORK_ERROR_10001, similarity=0.96)
+            and self.appear(LOGIN_NETWORK_ERROR_CONFIRM)
+        )
 
     def _is_login_startup_state(self) -> bool:
-        # CN may return to the title screen before its first agreement is checked.
-        # Hand it to Login as well; only the checked state permits entering game.
+        if self._is_login_network_error_10001():
+            return True
+
+        # The CN first-launch agreement needs its own action before entering.
         if server_.is_cn_server(self.config.Emulator_PackageName) and self.appear(
             LOGIN_AGREEMENT_UNCHECKED, interval=0
         ):
@@ -183,26 +198,28 @@ class UI(ResourceBarMixin, MainPage):
             or self.appear(PATCH_PERCENT_SIGN, interval=0)
 
     def _handle_login_handoff(self) -> bool:
-        if self.__class__.__name__ == 'Login':
+        if self._owns_login_flow:
             return False
 
         if not self._is_login_startup_state():
             return False
 
         logger.warning('Login startup state appeared')
-        return self._ui_handoff_to_login('login startup state')
+        raise SessionInterrupted('login startup state')
 
     def handle_ui_recovery(self) -> bool:
         """
-        Global recovery entry used by ui_additional().
-
-        Keep the login task on its own dedicated loop, while other tasks may
-        hand off into Login when reconnect / startup states appear.
+        Retry transient errors in place. Losing the session unwinds the task.
         """
         # Let Login keep its own network-error loop so popup counting and
         # maintenance fallback remain effective there.
-        if self.__class__.__name__ != 'Login' and self.handle_network_error():
-            return True
+        if not self._owns_login_flow:
+            # A missed retry still covers the page during the button cooldown.
+            # Keep the interval chosen by the task that sent the click.
+            if not self.get_interval_timer(NETWORK_ERROR_ABNORMAL).reached() and self.appear(NETWORK_ERROR_ABNORMAL):
+                return True
+            if self.handle_network_error():
+                return True
 
         if self._handle_login_handoff():
             return True
@@ -237,10 +254,12 @@ class UI(ResourceBarMixin, MainPage):
             ) or self.appear(KNIGHTS_NOT_ENOUGH_PEOPLE, interval=interval)
         return self._ui_process_appear(page.check_button, interval=interval)
 
-    def ui_get_current_page(self, skip_first_screenshot=True):
+    def ui_get_current_page(self, skip_first_screenshot=True, *, recover=None):
         """
         Args:
             skip_first_screenshot:
+            recover: Optional callback that can leave a task-specific screen
+                before the current screenshot is scanned for shared pages.
 
         Returns:
             Page:
@@ -282,9 +301,15 @@ class UI(ResourceBarMixin, MainPage):
             else:
                 self.device.screenshot()
 
-            # End
+            # A modal can leave a normal page marker visible behind it.
+            if self.handle_ui_recovery():
+                timeout.reset()
+                continue
             if timeout.reached():
                 break
+
+            if recover is not None:
+                recover()
 
             # Known pages
             for page in Page.iter_pages():
@@ -323,11 +348,13 @@ class UI(ResourceBarMixin, MainPage):
         logger.critical("Please switch to a supported page before starting AES")
         raise GamePageUnknownError
 
-    def ui_goto(self, destination, skip_first_screenshot=True):
+    def ui_goto(self, destination, skip_first_screenshot=True, *, recover=None):
         """
         Args:
             destination (Page):
             skip_first_screenshot:
+            recover: Optional callback returning True after leaving a
+                task-specific screen on a freshly identified shared page.
         """
         # Create connection
         Page.init_connection(destination, extra_links=self._ui_build_dynamic_links())
@@ -349,6 +376,18 @@ class UI(ResourceBarMixin, MainPage):
 
             if self.handle_ui_recovery():
                 continue
+
+            if recover is not None:
+                try:
+                    recovered = recover()
+                except Exception:
+                    Page.clear_connection()
+                    raise
+                if recovered:
+                    # The callback has already confirmed the new page. A
+                    # pending transition from before the handoff is now stale.
+                    pending_source = pending_target = None
+                    entry_wait_route = None
 
             # Destination page
             if self.ui_page_appear(destination):
@@ -426,31 +465,32 @@ class UI(ResourceBarMixin, MainPage):
         # Reset connection
         Page.clear_connection()
 
-    def ui_ensure(self, destination, acquire_lang_checked=True, skip_first_screenshot=True):
+    def ui_ensure(self, destination, acquire_lang_checked=True, skip_first_screenshot=True, *, recover=None):
         """
         Args:
             destination (Page):
             acquire_lang_checked:
             skip_first_screenshot:
+            recover: Optional task-specific recovery for scanning and routing.
 
         Returns:
             bool: If UI switched.
         """
         logger.hr("UI ensure")
-        self.ui_get_current_page(skip_first_screenshot=skip_first_screenshot)
+        self.ui_get_current_page(skip_first_screenshot=skip_first_screenshot, recover=recover)
 
         self.ui_leave_special()
 
         if acquire_lang_checked:
             if self.acquire_lang_checked():
-                self.ui_get_current_page(skip_first_screenshot=skip_first_screenshot)
+                self.ui_get_current_page(skip_first_screenshot=skip_first_screenshot, recover=recover)
 
         if self.ui_current == destination:
             logger.info("Already at %s" % destination)
             return False
         else:
             logger.info("Goto %s" % destination)
-            self.ui_goto(destination, skip_first_screenshot=True)
+            self.ui_goto(destination, skip_first_screenshot=True, recover=recover)
             return True
 
     def ui_ensure_index(
@@ -576,11 +616,26 @@ class UI(ResourceBarMixin, MainPage):
 
         return appear
 
+    def _match_login_start_text(self):
+        # The prompt can remain readable underneath a popup. Check the current
+        # frame even while its close button is on cooldown.
+        if any(self.appear(button, interval=0) for button in (
+            ANNOUNCEMENT_CLOSE, NETWORK_ERROR_DISCONNECT, NETWORK_ERROR_ABNORMAL, TOUCH_TO_CLOSE,
+        )):
+            return False
+        ocr = OcrWhiteLetterOnComplexBackground(OCR_LOGIN_START, lang=resolve_ocr_lang(self.config), name='LoginStart')
+        if ocr.ocr_single_line(self.device.image) != '轻触画面开始':
+            return False
+        # Text recognition provides no button offset. Click the original safe
+        # title area, independent of any previous template search.
+        LOGIN_CONFIRM.clear_offset()
+        return True
+
     def is_in_login_confirm(self, interval=0, *, use_luma=True):
         """Observe readiness; only a nonzero interval reserves an enter retry.
 
-        Keep existing template modes for other clients: recovery used luma,
-        while Login used RGB. Both paths share the global Chinese text check.
+        Recovery uses luma and Login uses RGB for legacy enter templates.
+        Chinese title screens can also display an explicit enter prompt.
         """
         self.device.stuck_record_add(LOGIN_CONFIRM)
 
@@ -608,31 +663,29 @@ class UI(ResourceBarMixin, MainPage):
             similarity = cv2.minMaxLoc(cv2.matchTemplate(observed, template, cv2.TM_CCOEFF_NORMED))[1]
             if similarity <= 0.85:
                 return False
-            # OCR can still read the title through a dim overlay. Popup presence
-            # is checked without action intervals: a close request in cooldown
-            # must not grant permission to click the background title.
-            if any(self.appear(button, interval=0) for button in (
-                ANNOUNCEMENT_CLOSE, NETWORK_ERROR_DISCONNECT, NETWORK_ERROR_ABNORMAL, TOUCH_TO_CLOSE,
-            )):
-                return False
-            appear = OcrWhiteLetterOnComplexBackground(
-                OCR_LOGIN_START, lang=resolve_ocr_lang(self.config), name='LoginStart',
-            ).ocr_single_line(self.device.image) == '轻触画面开始'
-            if appear:
-                # The old transparent icon no longer locates this action. Do not
-                # inherit its last match offset when clicking the safe title area.
-                LOGIN_CONFIRM.clear_offset()
+            appear = self._match_login_start_text()
         else:
             matcher = self.match_template_luma if use_luma else self.appear
             appear = matcher(LOGIN_CONFIRM, interval=0)
+            if not appear and server_.is_cn_server(self.config.Emulator_PackageName):
+                # Returning CN players can reach a title without the agreement
+                # checkbox. Its fixed age badge gates OCR on ordinary task
+                # frames, while the full prompt distinguishes it from loading.
+                if not self.match_template_color(LOGIN_AGE_RATING):
+                    return False
+                if any(self.appear(button, interval=0) for button in (
+                    LOGIN_AGREEMENT_UNCHECKED, LOGIN_ANNOUNCEMENT_CLOSE, LOGGED_OUT, LOGIN_ERROR,
+                )):
+                    return False
+                appear = self._match_login_start_text()
 
         if appear and interval:
             self.interval_reset(LOGIN_CONFIRM, interval=interval)
 
         return appear
 
-    def ui_goto_main(self):
-        return self.ui_ensure(destination=page_main)
+    def ui_goto_main(self, *, recover=None):
+        return self.ui_ensure(destination=page_main, recover=recover)
 
     def ui_additional(self) -> bool:
         """
@@ -746,6 +799,11 @@ class UI(ResourceBarMixin, MainPage):
             else:
                 self.device.screenshot()
 
+            # A fresh screenshot can lose the session during page confirmation.
+            if self.handle_ui_recovery():
+                confirm.reset()
+                timeout.reset()
+                continue
             if timeout.reached():
                 logger.warning(f'_ui_button_confirm({button}) timeout')
                 break

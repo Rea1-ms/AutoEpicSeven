@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -18,10 +19,12 @@ import numpy as np  # noqa: E402
 from dev_tools.assets.asset_crop_ui import Box, InteractiveCropper  # noqa: E402
 from dev_tools.capture.capture_utils import (  # noqa: E402
     DEFAULT_FRAME_RATE,
+    encode_export,
     handle_sensitive_info,
     parse_control_method,
     parse_frame_rate,
     parse_screenshot_method,
+    publish_export,
 )
 from module.base.utils import load_image, save_image  # noqa: E402
 from module.config.server import VALID_LANG  # noqa: E402
@@ -134,6 +137,7 @@ class CropRecipe:
     case: str
     items: tuple[CropItem, ...]
     version: int = 1
+    crop_digests: tuple[str, ...] = ()
 
     def to_dict(self, source: str | None = None) -> dict:
         return {
@@ -142,6 +146,7 @@ class CropRecipe:
             "suite": self.suite,
             "case": self.case,
             "items": [item.to_dict() for item in self.items],
+            **({"crop_digests": list(self.crop_digests)} if self.crop_digests else {}),
         }
 
     @classmethod
@@ -156,6 +161,7 @@ class CropRecipe:
                 suite=str(data["suite"]),
                 case=str(data["case"]),
                 items=tuple(CropItem.from_dict(item) for item in data.get("items", [])),
+                crop_digests=tuple(data.get("crop_digests", [])),
             )
         except (KeyError, TypeError) as exc:
             raise AssetCropError(f"Invalid crop recipe: {data}") from exc
@@ -240,6 +246,11 @@ def validate_crop_item(item: CropItem) -> None:
 
 
 def validate_recipe(recipe: CropRecipe) -> None:
+    if recipe.crop_digests and (
+        len(recipe.crop_digests) != len(recipe.items)
+        or not all(isinstance(d, str) and re.fullmatch("[a-f0-9]{64}", d) for d in recipe.crop_digests)
+    ):
+        raise AssetCropError("Invalid crop digests")
     if not TEST_NAME_RE.fullmatch(recipe.suite):
         raise AssetCropError(f"Invalid test suite: {recipe.suite}")
     if not TEST_NAME_RE.fullmatch(recipe.case):
@@ -362,24 +373,77 @@ def create_output_plan(
     )
 
 
+def _crop_digest(image, box):
+    x, y, r, b = box
+    return hashlib.sha256(image[y:b, x:r].tobytes()).hexdigest()
+
+
+def _material(plan):
+    # A redacted sample alone cannot reconstruct the original crop. Reuse
+    # only the exact local selection, never persist a second source image.
+    if not plan.recipe.crop_digests:
+        return plan.image
+    image = plan.image.copy()
+    for (item, path), expected in zip(plan.assets, plan.recipe.crop_digests):
+        if _crop_digest(image, item.box) == expected:
+            continue
+        if not path.is_file():
+            raise AssetCropError("缺少原选区素材，无法从脱敏样本重做")
+        crop = load_image(path)
+        validate_image(crop)
+        if _crop_digest(crop, item.box) != expected:
+            raise AssetCropError("原选区素材已变化，停止重做")
+        x, y, r, b = item.box
+        image[y:b, x:r] = crop[y:b, x:r]
+    return image
+
+
 def write_output_plan(
     plan: OutputPlan,
     replace: bool = False,
     extract: bool = False,
+    safe_sample: bool = False,
 ) -> dict:
     if plan.conflicts and not replace:
         joined = "\n".join(str(path) for path in plan.conflicts)
         raise AssetCropError(f"Output already exists; use --replace:\n{joined}")
 
+    material = _material(plan)
+    recipe_data = plan.recipe.to_dict(source=plan.test_image.name)
     source_resolved = plan.source_path.resolve() if plan.source_path else None
+    if safe_sample and source_resolved == plan.test_image.resolve():
+        raise AssetCropError("安全样本必须与原图分开保存")
     plan.test_image.parent.mkdir(parents=True, exist_ok=True)
     if source_resolved != plan.test_image.resolve():
-        save_image(plan.image, plan.test_image)
+        # Only the sample is exported. Cropped assets must retain their
+        # original pixels even when the selection intersects a privacy mask.
+        sample = plan.image
+        if safe_sample:
+            from module.handler.sensitive_info import Withheld, redact
+
+            try:
+                sample = redact(sample).image
+            except Withheld:
+                raise AssetCropError("无法确认画面，未保存") from None
+            digests = [_crop_digest(material, item.box) for item in plan.recipe.items]
+            if digests != [_crop_digest(sample, item.box) for item in plan.recipe.items]:
+                recipe_data["crop_digests"] = digests
+            try:
+                publish_export(
+                    plan.test_image,
+                    plan.test_image.with_suffix(".png.part"),
+                    encode_export(sample),
+                    replace=replace,
+                )
+            except (OSError, SyntaxError, ValueError):
+                raise AssetCropError("安全样本写入校验失败，未保存") from None
+        else:
+            save_image(sample, plan.test_image)
 
     if plan.persist_recipe:
         plan.recipe_path.write_text(
             json.dumps(
-                plan.recipe.to_dict(source=plan.test_image.name),
+                recipe_data,
                 ensure_ascii=False,
                 indent=2,
             )
@@ -390,7 +454,7 @@ def write_output_plan(
 
     for item, path in plan.assets:
         path.parent.mkdir(parents=True, exist_ok=True)
-        save_image(make_black_asset(plan.image, item.box), path)
+        save_image(make_black_asset(material, item.box), path)
 
     generated = []
     if extract and plan.modules:
@@ -510,7 +574,10 @@ def _finish_interactive(args, image: np.ndarray, boxes: list[Box], source: Path 
         _print_canceled(args)
         return 130
 
-    result = write_output_plan(plan, replace=replace, extract=extract)
+    result = write_output_plan(
+        plan, replace=replace, extract=extract,
+        safe_sample=source is None and not args.raw_material,
+    )
     _print_result(result, json_output=args.json_output, stream=args.result_stream)
     return 0
 
@@ -528,7 +595,7 @@ def command_live(args) -> int:
         import module.config.server as server
 
         args.namespace = server.lang
-    editor = create_preview(device)
+    editor = create_preview(device, raw_material=args.raw_material)
     selected = editor.run()
     if selected is None:
         _print_canceled(args)
@@ -567,7 +634,7 @@ def command_capture(args) -> int:
     if args.dry_run:
         result = plan.result(dry_run=True)
     else:
-        result = write_output_plan(plan, replace=args.replace, extract=False)
+        result = write_output_plan(plan, replace=args.replace, extract=False, safe_sample=not args.raw_material)
     _print_result(result, json_output=args.json_output, stream=args.result_stream)
     return 0
 
@@ -659,6 +726,7 @@ def build_parser() -> argparse.ArgumentParser:
     live = commands.add_parser("live", help="live preview, freeze, and crop")
     _add_device_arguments(live)
     _add_output_arguments(live)
+    live.add_argument("--raw-material", action="store_true", help="仅供本地切图，原图预览和采样")
     live.set_defaults(handler=command_live)
 
     open_ = commands.add_parser("open", help="interactively crop an existing image")
@@ -669,6 +737,7 @@ def build_parser() -> argparse.ArgumentParser:
     capture = commands.add_parser("capture", help="capture one test screenshot")
     _add_device_arguments(capture)
     _add_output_arguments(capture, include_asset=False)
+    capture.add_argument("--raw-material", action="store_true", help="仅供本地素材采样，保存原图")
     capture.set_defaults(handler=command_capture)
 
     make = commands.add_parser("make", help="create assets without a GUI")

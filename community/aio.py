@@ -94,6 +94,8 @@ def get_default_credentials_path(config_name: str = "") -> str:
         filename = f"e7-credentials-{config_name}.json"
     else:
         filename = DEFAULT_E7_CREDENTIALS_FILENAME
+    if desktop_data := os.getenv("AES_ALAS_DESKTOP_DATA"):
+        return os.path.join(desktop_data, filename)
     appdata = os.getenv("APPDATA")
     if appdata:
         return os.path.join(appdata, "aes", filename)
@@ -105,6 +107,8 @@ def get_login_result_path(config_name: str = "") -> str:
         filename = f"e7-login-result-{config_name}.json"
     else:
         filename = "e7-login-result.json"
+    if desktop_data := os.getenv("AES_ALAS_DESKTOP_DATA"):
+        return os.path.join(desktop_data, filename)
     appdata = os.getenv("APPDATA")
     if appdata:
         return os.path.join(appdata, "aes", filename)

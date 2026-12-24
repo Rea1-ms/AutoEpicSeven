@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "source": "../../global_cn/story_push/20261213-195240-945.png",
+  "suite": "episode_20261213",
+  "case": "195240-945",
+  "items": [
+    {
+      "name": "EPISODE_KAYRON_MAP_CHECK",
+      "kind": "base",
+      "frame": 1,
+      "namespace": "global_cn",
+      "module": "dungeon/episode/map",
+      "box": [
+        67,
+        20,
+        284,
+        51
+      ]
+    }
+  ]
+}

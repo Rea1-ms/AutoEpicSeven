@@ -2,7 +2,7 @@ export const RUNTIME_PROGRESS = 'runtime:progress';
 export const RUNTIME_CLEAR = 'runtime:clear';
 export const RUNTIME_NOTIFY = 'runtime:notify';
 export const RUNTIME_CAPABILITIES = 'runtime:capabilities';
-export const DESKTOP_APP_ID = 'com.electron.aes';
+export const DESKTOP_APP_ID = 'com.autoepicseven.alas';
 
 export type RuntimeProgress = {
   config_name: string;

@@ -22,7 +22,7 @@ coloredlogs==15.0.1       # via onnxruntime
 decorator==5.1.1          # via retry
 deprecated==1.2.13        # via uiautomator2
 deprecation==2.1.0        # via adbutils
-filelock==3.12.0          # via uiautomator2
+filelock==3.12.0          # via -r requirements-in.txt, uiautomator2
 flatbuffers==23.5.9       # via onnxruntime
 h11==0.14.0               # via uvicorn
 httptools==0.5.0          # via uvicorn

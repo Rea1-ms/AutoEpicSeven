@@ -17,6 +17,7 @@ from tasks.automaton_tower.policy import (
 )
 
 ROOT = Path(__file__).resolve().parents[2]
+DIFFICULTIES = ("current", "highest", "1", "2", "3", "4", "5")
 
 
 def safe_component(value: str) -> str:
@@ -66,7 +67,27 @@ class ProfileStore:
         self.instances = root / "config/automaton_tower/instances"
         self.debug_settings = root / "config/automaton_tower/debug"
         self.stamina_settings = root / "config/automaton_tower/stamina"
+        self.difficulty_settings = root / "config/automaton_tower/difficulty"
         self.catalog = DeviceCatalog()
+
+    def difficulty(self, account: str) -> str:
+        path = self.difficulty_settings / (safe_component(account) + ".json")
+        if not path.exists():
+            return "current"
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            if not isinstance(data, dict) or set(data) != {"difficulty"} or data["difficulty"] not in DIFFICULTIES:
+                raise ValueError("invalid difficulty setting")
+        except (OSError, ValueError) as exc:
+            raise ProfileError("无法读取月塔难度设置") from exc
+        return data["difficulty"]
+
+    def set_difficulty(self, account: str, difficulty: str) -> None:
+        if difficulty not in DIFFICULTIES:
+            raise ProfileError("月塔难度必须是当前档、最高已解锁档或第1至5档")
+        path = self.difficulty_settings / (safe_component(account) + ".json")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        atomic_write(str(path), json.dumps({"difficulty": difficulty}) + "\n")
 
     def stamina(self, account: str) -> StaminaSettings:
         path = self.stamina_settings / (safe_component(account) + ".json")
