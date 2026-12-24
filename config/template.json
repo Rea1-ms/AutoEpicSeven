@@ -317,7 +317,8 @@
       "GetDetectiveSearch": true,
       "GetEpicPathDailyReward": true,
       "GetCarrotReward": true,
-      "GetRoyalMaidReward": true
+      "GetRoyalMaidReward": true,
+      "GetNilWinterReward": true
     }
   },
   "SpecialActivity": {

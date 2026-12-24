@@ -20,11 +20,13 @@ from tasks.activity.assets.assets_activity_completion_record import (
     COMPLETION_RECORD_CHECK,
 )
 from tasks.activity.assets.assets_activity_epic_path import EPIC_PATH_CHECK
+from tasks.activity.assets.assets_activity_nil_winter import NIL_WINTER_CHECK
 from tasks.activity.assets.assets_activity_royal_maid import ROYAL_MAID_CHECK
 from tasks.activity.assets.assets_activity_special_26_10_19 import SUPPORT_GATE_CHECK
 from tasks.activity.completion_record import CompletionRecord
 from tasks.activity.epic_path import EpicPath
 from tasks.activity.navigation import ActivityListOcr, ActivityNavigationMixin
+from tasks.activity.nil_winter import NIL_WINTER_TITLE, NilWinter
 from tasks.activity.royal_maid import ROYAL_MAID_TITLE, RoyalMaid
 from tasks.activity.scheduling import defer_missing_maid
 from tasks.activity.support_reward import SupportReward
@@ -41,6 +43,7 @@ class CommonActivityBatch(ActivityNavigationMixin, UI):
         "completion_record": ("完成记录", COMPLETION_RECORD_CHECK, CompletionRecord),
         "epic_path": ("史诗之路", EPIC_PATH_CHECK, EpicPath),
         "royal_maid": (ROYAL_MAID_TITLE, ROYAL_MAID_CHECK, RoyalMaid),
+        "nil_winter": (NIL_WINTER_TITLE, NIL_WINTER_CHECK, NilWinter),
     }
 
     @staticmethod

@@ -1143,6 +1143,10 @@
     "GetRoyalMaidReward": {
       "name": "Claim Royal Maid event rewards",
       "help": "Global Chinese UI only. Claim all earned point rewards at once and recheck after combat or arena."
+    },
+    "GetNilWinterReward": {
+      "name": "Claim Warm Winter Together rewards",
+      "help": "Simplified Chinese only on the CN and Global servers. Claim only free daily rewards already earned. No extra resources are spent to complete missions, and stockings are not exchanged for gifts."
     }
   },
   "SpecialActivity": {

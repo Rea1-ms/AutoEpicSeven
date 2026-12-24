@@ -177,22 +177,16 @@ def should_schedule_after_battle(config, *, task="LimitedActivity", arena=False)
     for event in active_activities(config, task=task):
         if is_page_deferred(config, event):
             continue
-        if event.mode in ("epic_path", "alencia_handbook", "royal_maid"):
-            # An empty reward queue is not daily completion. The claim flow
-            # only writes this event/server record after ALL_TASK_DONE, so
-            # later battles can request another check without waking retired
-            # events or reusing a different campaign's completion timestamp.
+        if event.mode in ("epic_path", "alencia_handbook", "royal_maid", "nil_winter"):
+            # An empty reward queue is not daily completion. Only confirmed
+            # receipts for all rewards stop rechecks for this event/server day.
             # Arena/Combat are bound to their own option groups. Read the
             # owning task's saved switch instead of a generated default left
             # on the currently bound config object.
-            option = {
-                "epic_path": "GetEpicPathDailyReward",
-                "alencia_handbook": "GetAlenciaDailyReward",
-                "royal_maid": "GetRoyalMaidReward",
-            }[event.mode]
+            option = ACTIVITY_OPTIONS[task][event.mode]
             enabled = config.cross_get(
-                f"{task}.{task}.{option}",
-                default=getattr(config, f"{task}_{option}"),
+                f'{task}.{option.replace("_", ".", 1)}',
+                default=getattr(config, option),
             )
             if enabled and not is_activity_checked_today(config, event.event_id, task=task):
                 return True

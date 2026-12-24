@@ -13,9 +13,9 @@ EVENT_TIMEZONE = INFO_TIMEZONE
 CALENDAR_PATH = INFO_PATH
 DEFAULT_FREE_GACHA_20_ID = "free_gacha_20_2026_08_27"
 SUPPORTED_MODES = ("legacy", "support_reward", "completion_record", "epic_path", "alencia_handbook", "royal_maid",
-                   "artena_idle_forge")
+                   "artena_idle_forge", "nil_winter")
 ACTIVITY_TASK_MODES = {
-    "LimitedActivity": ("support_reward", "completion_record", "epic_path", "royal_maid"),
+    "LimitedActivity": ("support_reward", "completion_record", "epic_path", "royal_maid", "nil_winter"),
     "SpecialActivity": ("legacy", "alencia_handbook", "artena_idle_forge"),
 }
 ACTIVITY_OPTIONS = {
@@ -24,6 +24,7 @@ ACTIVITY_OPTIONS = {
         "completion_record": "LimitedActivity_GetCompletionRecord",
         "epic_path": "LimitedActivity_GetEpicPathDailyReward",
         "royal_maid": "LimitedActivity_GetRoyalMaidReward",
+        "nil_winter": "LimitedActivity_GetNilWinterReward",
     },
     "SpecialActivity": {
         "alencia_handbook": "SpecialActivity_GetAlenciaDailyReward",

@@ -204,6 +204,7 @@ class GeneratedConfig:
     LimitedActivity_GetEpicPathDailyReward = True
     LimitedActivity_GetCarrotReward = True
     LimitedActivity_GetRoyalMaidReward = True
+    LimitedActivity_GetNilWinterReward = True
 
     # Group `SpecialActivity`
     SpecialActivity_GetAlenciaDailyReward = True

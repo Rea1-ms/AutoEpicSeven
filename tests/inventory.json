@@ -10703,7 +10703,7 @@
           "input_kind": "mock_or_rule"
         },
         {
-          "id": "tests.game_info.test_game_info.CatalogTests.test_nil_winter_expires_before_summon_and_never_enables_claims",
+          "id": "tests.game_info.test_game_info.CatalogTests.test_nil_winter_claims_expire_before_summon",
           "category": "规则测试",
           "requires_device": false,
           "has_automatic_assertion": true,
@@ -11077,6 +11077,16 @@
           "reason": "原断言迁移；模拟输入或既有资产，不代表实机截图验证",
           "input_kind": "mock_or_rule",
           "original_source": "test/test_activity_task_split.py"
+        },
+        {
+          "id": "tests.activity.test_activity_task_split.SchedulingTests.test_nil_winter_entry_and_battle_share_daily_receipts",
+          "category": "规则测试",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "倪尔限时活动入口和战后复查共用当日全领记录，日切重开，到期停止",
+          "input_kind": "mock_or_rule"
         },
         {
           "id": "tests.activity.test_activity_task_split.SchedulingTests.test_each_task_only_sees_its_entrances",
@@ -28136,6 +28146,20 @@
           ],
           "status": "已纳入",
           "reason": "用侧栏截图验证相同裁区复用文字和位置，像素变化或导航中断时重新识别"
+        },
+        {
+          "id": "tests.activity.test_activity_navigation.ActivityNavigationRecognitionTests.test_winter_claim_retries_and_verifies_each_card",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "winter_asia_tasks_middle_200_of_200_01",
+            "winter_cn_partial",
+            "winter_asia_ready",
+            "royal-maid-reward-notice"
+          ],
+          "status": "已纳入",
+          "reason": "冬日达标实图与合成回执验证同格重试、弹窗、部分领取、六格全领与截止"
         },
         {
           "id": "tests.activity.test_activity_navigation.ActivityNavigationRecognitionTests.test_winter_pages_are_not_previous_event_pages",

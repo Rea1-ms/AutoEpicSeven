@@ -677,7 +677,7 @@ class ActivityVisibilityUITests(unittest.TestCase):
             'LimitedActivity': {'Scheduler': {'Enable': False}, 'LimitedActivity': {
                 'GetFreeGacha': False, 'GetSupportReward': True, 'GetCompletionRecord': False,
                 'GetDetectiveSearch': True, 'GetEpicPathDailyReward': False,
-                'GetCarrotReward': False, 'GetRoyalMaidReward': False}},
+                'GetCarrotReward': False, 'GetRoyalMaidReward': False, 'GetNilWinterReward': False}},
             'SpecialActivity': {'Scheduler': {'Enable': False},
                                 'SpecialActivity': {'BuyHucheMysticMedals': True}},
         }
@@ -733,14 +733,25 @@ class ActivityVisibilityUITests(unittest.TestCase):
             ('2026-11-12T20:20:00+08:00', 'CN-Official', set()),
             ('2026-11-26T16:00:00+08:00', 'OVERSEA-Play',
              {'GetSupportReward', 'GetCompletionRecord', 'GetEpicPathDailyReward', 'GetRoyalMaidReward'}),
+            ('2026-12-17T10:59:59+08:00', 'CN-Official', set()),
+            ('2026-12-17T10:59:59+08:00', 'OVERSEA-Play',
+             {'GetCompletionRecord', 'GetEpicPathDailyReward', 'GetRoyalMaidReward'}),
+            ('2026-12-17T11:00:00+08:00', 'CN-Official', {'GetNilWinterReward'}),
+            ('2026-12-17T11:00:00+08:00', 'OVERSEA-Play',
+             {'GetCompletionRecord', 'GetEpicPathDailyReward', 'GetNilWinterReward'}),
+            ('2026-12-31T10:59:59+08:00', 'CN-Official', {'GetNilWinterReward'}),
+            ('2026-12-31T10:59:59+08:00', 'OVERSEA-Play', {'GetNilWinterReward'}),
+            ('2026-12-31T11:00:00+08:00', 'CN-Official', set()),
+            ('2026-12-31T11:00:00+08:00', 'OVERSEA-Play', set()),
         ):
             self.activity_clock.now.return_value = datetime.fromisoformat(stamp)
             self.config['Alas']['Emulator']['PackageName'] = package
             rendered = self.render_options('LimitedActivity')
             self.assertNotIn('LimitedActivity_LimitedActivity_GetMeirinReward', rendered)
+            self.assertEqual({pin.rsplit('_', 1)[1] for pin, (_, output) in rendered.items()
+                              if not output.style.called}, visible, (stamp, package))
             for pin_name, (kwargs, output) in rendered.items():
                 name = pin_name.rsplit('_', 1)[1]
-                self.assertEqual(output.style.called, name not in visible)
                 self.assertEqual(kwargs['value'], self.config['LimitedActivity']['LimitedActivity'][name])
                 output.show.assert_called_once()
         self.assertEqual(self.config['LimitedActivity'], before['LimitedActivity'])
@@ -769,6 +780,7 @@ class ActivityVisibilityUITests(unittest.TestCase):
             'LimitedActivity.LimitedActivity.GetDetectiveSearch',
             'LimitedActivity.LimitedActivity.GetCarrotReward',
             'LimitedActivity.LimitedActivity.GetRoyalMaidReward',
+            'LimitedActivity.LimitedActivity.GetNilWinterReward',
         })
         self.gui.pin_set_hidden_arg.reset_mock()
         self.gui.pin_remove_hidden_arg.reset_mock()
@@ -776,6 +788,25 @@ class ActivityVisibilityUITests(unittest.TestCase):
         self.errors.assert_not_called()
         self.gui.pin_set_hidden_arg.assert_not_called()
         self.gui.pin_remove_hidden_arg.assert_not_called()
+
+        self.activity_clock.now.return_value = datetime.fromisoformat('2026-12-24T12:00:00+08:00')
+        path = 'LimitedActivity.LimitedActivity.GetNilWinterReward'
+        for package, language, visible in (
+            ('OVERSEA-Play', 'cn', True),
+            ('OVERSEA-Play', 'en', False),
+            ('CN-Official', 'cn', True),
+            ('auto', 'cn', False),
+        ):
+            with self.subTest(package=package, language=language):
+                self.gui.pin_set_hidden_arg.reset_mock()
+                self.gui.pin_remove_hidden_arg.reset_mock()
+                self.gui._save_config({'Alas.Emulator.PackageName': package, 'Alas.Emulator.GameLanguage': language},
+                                      'synthetic', self.updater)
+                self.errors.assert_not_called()
+                change = self.gui.pin_remove_hidden_arg if visible else self.gui.pin_set_hidden_arg
+                self.assertIn(path, {call.args[0] for call in change.call_args_list})
+                self.assertEqual(self.config['LimitedActivity']['LimitedActivity'],
+                                 before['LimitedActivity']['LimitedActivity'])
 
     def test_artena_window_uses_saved_server(self):
         self.config['SpecialActivity']['SpecialActivity']['RunArtenaForge'] = False

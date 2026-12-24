@@ -221,6 +221,10 @@ class RoyalMaidScheduleTests(ActivityReplayCase):
         self.assertFalse(scheduling.is_activity_checked_today(self.config, EVENT_ID))
 
         self.at += timedelta(seconds=1)
+        # Winter opens at the exact maid cutoff. Only its own switch may
+        # keep the shared task awake after the maid tab retires.
+        self.assertTrue(scheduling.should_schedule_after_battle(self.config))
+        self.config.cross_set("LimitedActivity.LimitedActivity.GetNilWinterReward", False)
         self.assertFalse(scheduling.should_schedule_after_battle(self.config))
         device = self.wake([capture(AVAILABLE)] * 2)
         self.assertFalse(device.actions)

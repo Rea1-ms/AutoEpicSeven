@@ -84,7 +84,7 @@ class MigrationTests(unittest.TestCase):
                 self.assertEqual(result['LimitedActivity']['LimitedActivity'], {
                     'GetFreeGacha': True, 'GetMeirinReward': True, 'GetSupportReward': True, 'GetCompletionRecord': True,
                     'GetDetectiveSearch': True, 'GetEpicPathDailyReward': True, 'GetCarrotReward': True,
-                    'GetRoyalMaidReward': True})
+                    'GetRoyalMaidReward': True, 'GetNilWinterReward': True})
                 self.assertEqual(result['SpecialActivity']['SpecialActivity'], {
                     'BuyHucheMysticMedals': True, 'GetAlenciaDailyReward': True, 'RunArtenaForge': False,
                     'ArtenaMode': 'smart'})
@@ -98,7 +98,7 @@ class MigrationTests(unittest.TestCase):
             'Scheduler': {'Enable': False, 'NextRun': '2026-09-24 03:00:00', 'ServerUpdate': '03:00'},
             'LimitedActivity': {'GetFreeGacha': False, 'GetE7wcBattleGateReward': True,
                                 'GetKoharuRaffleReward': False, 'GetMeirinReward': False,
-                                'GetRoyalMaidReward': False}}
+                                'GetRoyalMaidReward': False, 'GetNilWinterReward': False}}
         result = ConfigUpdater().config_update(old)['LimitedActivity']
         self.assertFalse(result['Scheduler']['Enable'])
         self.assertEqual(result['Scheduler']['NextRun'], datetime(2026, 9, 24, 3))
@@ -106,7 +106,7 @@ class MigrationTests(unittest.TestCase):
         self.assertEqual(result['Scheduler']['ServerUpdate'], '02:00')
         self.assertEqual(result['LimitedActivity'], {'GetFreeGacha': False, 'GetMeirinReward': False, 'GetSupportReward': True, 'GetCompletionRecord': True,
                     'GetDetectiveSearch': True, 'GetEpicPathDailyReward': True, 'GetCarrotReward': True,
-                    'GetRoyalMaidReward': False})
+                    'GetRoyalMaidReward': False, 'GetNilWinterReward': False})
 
     def test_fresh_profile_does_not_enable_tasks_or_spending(self):
         result = ConfigUpdater().config_update({})
@@ -131,14 +131,14 @@ class MigrationTests(unittest.TestCase):
 
 class ActivityVisibilityTests(unittest.TestCase):
     ACTIVE_OPTIONS = frozenset({'GetSupportReward', 'GetCompletionRecord', 'GetEpicPathDailyReward'})
-    OPTIONS = ACTIVE_OPTIONS | frozenset({'GetFreeGacha', 'GetDetectiveSearch'})
+    OPTIONS = ACTIVE_OPTIONS | frozenset({'GetFreeGacha', 'GetDetectiveSearch', 'GetNilWinterReward'})
 
     def setUp(self):
         self.updater = ConfigUpdater()
         self.data = {'Alas': {'Emulator': {'PackageName': 'OVERSEA-Play', 'GameLanguage': 'cn'}},
                      'LimitedActivity': {'Scheduler': {'Enable': False}, 'LimitedActivity': {
                          'GetFreeGacha': False, 'GetSupportReward': True, 'GetCompletionRecord': False,
-                         'GetDetectiveSearch': True, 'GetEpicPathDailyReward': False}},
+                         'GetDetectiveSearch': True, 'GetEpicPathDailyReward': False, 'GetNilWinterReward': False}},
                      'SpecialActivity': {'SpecialActivity': {'BuyHucheMysticMedals': True}}}
 
     def visible(self, at):
@@ -169,11 +169,19 @@ class ActivityVisibilityTests(unittest.TestCase):
                    '2026-11-19T10:59:59+08:00', '2026-11-19T11:00:00+08:00'):
             with self.subTest(at=at):
                 self.assertEqual(self.visible(at), self.ACTIVE_OPTIONS)
-        self.assertEqual(self.visible('2026-12-18T02:00:00+08:00'), set())
+        self.assertEqual(self.visible('2026-12-17T11:00:00+08:00'),
+                         {'GetCompletionRecord', 'GetEpicPathDailyReward', 'GetNilWinterReward'})
+        self.assertEqual(self.visible('2026-12-18T02:00:00+08:00'), {'GetNilWinterReward'})
+        self.assertEqual(self.visible('2026-12-31T11:00:00+08:00'), set())
         self.assertEqual(self.data, before)
         self.data['Alas']['Emulator']['PackageName'] = 'CN-Official'
         self.assertEqual(self.visible('2026-11-19T10:59:59+08:00'), set())
         self.assertEqual(self.visible('2026-11-19T11:00:00+08:00'), set())
+        self.assertEqual(self.visible('2026-12-17T10:59:59+08:00'), set())
+        self.assertEqual(self.visible('2026-12-17T11:00:00+08:00'), {'GetNilWinterReward'})
+        self.assertEqual(self.visible('2026-12-31T10:59:59+08:00'), {'GetNilWinterReward'})
+        self.assertEqual(self.visible('2026-12-31T11:00:00+08:00'), set())
+        self.assertFalse(self.data['LimitedActivity']['LimitedActivity']['GetNilWinterReward'])
         self.assertFalse(self.data['LimitedActivity']['LimitedActivity']['GetFreeGacha'])
         self.assertTrue(self.data['LimitedActivity']['LimitedActivity']['GetDetectiveSearch'])
         self.assertTrue(self.data['SpecialActivity']['SpecialActivity']['BuyHucheMysticMedals'])
@@ -265,6 +273,56 @@ class SchedulingTests(unittest.TestCase):
             deep_set(self.config.data, 'LimitedActivity.Scheduler.Enable', False)
             scheduling.schedule_activity_after_battle(self.config)
             call.assert_not_called()
+
+    def test_nil_winter_entry_and_battle_share_daily_receipts(self):
+        event_id = 'nil_winter_2026_12_17'
+        option = 'LimitedActivity.LimitedActivity.GetNilWinterReward'
+        entry = LimitedActivityEntry(self.config, device=object())
+        with (
+            patch.object(calendar, 'datetime', wraps=datetime) as clock,
+            patch.object(scheduling, 'get_server_last_update', return_value=datetime(2026, 12, 24, 2)) as reset,
+            patch.object(self.config, 'task_call') as wake,
+            patch.object(CommonActivityBatch, 'run', return_value=True) as batch,
+            patch('tasks.activity.entry.delay_next_activity_check'),
+        ):
+            clock.now.return_value = datetime(2026, 12, 24, 16, tzinfo=calendar.EVENT_TIMEZONE)
+            deep_set(self.config.data, option, False)
+            self.config.init_task('Combat')
+            self.assertTrue(self.config.LimitedActivity_GetNilWinterReward)
+            scheduling.schedule_activity_after_battle(self.config)
+            wake.assert_not_called()
+            self.config.init_task('LimitedActivity')
+            self.assertTrue(entry.run())
+            batch.assert_not_called()
+
+            deep_set(self.config.data, option, True)
+            self.config.init_task('LimitedActivity')
+            self.assertTrue(entry.run())
+            self.assertEqual([e.event_id for e in batch.call_args.args[0]], [event_id])
+            batch.reset_mock()
+            # Visiting without all six receipts must leave both wakeups live.
+            for arena in (False, True):
+                scheduling.schedule_activity_after_battle(self.config, arena=arena)
+                wake.assert_called_once_with('LimitedActivity', force_call=False)
+                wake.reset_mock()
+
+            deep_set(self.config.data, scheduling._checked_path(self.config, event_id), '2026-12-24 16:00:00')
+            scheduling.schedule_activity_after_battle(self.config)
+            wake.assert_not_called()
+            self.assertTrue(entry.run())
+            batch.assert_not_called()
+            reset.assert_called_with('02:00')
+
+            clock.now.return_value = datetime(2026, 12, 25, 2, tzinfo=calendar.EVENT_TIMEZONE)
+            reset.return_value = datetime(2026, 12, 25, 2)
+            self.assertTrue(scheduling.should_schedule_after_battle(self.config))
+            self.assertTrue(entry.run())
+            batch.assert_called_once()
+            batch.reset_mock()
+            clock.now.return_value = datetime(2026, 12, 31, 11, tzinfo=calendar.EVENT_TIMEZONE)
+            self.assertFalse(scheduling.should_schedule_after_battle(self.config))
+            self.assertTrue(entry.run())
+            batch.assert_not_called()
 
     def test_no_current_events_do_not_delay_the_other_task(self):
         before = deepcopy(self.config.data['SpecialActivity']['Scheduler'])

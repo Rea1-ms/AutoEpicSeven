@@ -84,6 +84,10 @@ class EpicPathReplayTests(ActivityReplayCase):
 
     def replay(self, task, frames):
         r = super().replay(task, frames)
+        if task is CommonActivityBatch:
+            # These expiry captures exercise the October tabs only. The winter
+            # tab has a later deadline and would still warrant a visit.
+            r.task.config.LimitedActivity_GetNilWinterReward = False
         if task is EpicPath:
             r.task.activity_id = "epic_path_2026_10_29"
             if frames[0].get("fixture") == EPIC_REWARD_ONLY:

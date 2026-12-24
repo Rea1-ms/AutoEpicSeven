@@ -209,14 +209,17 @@ class LimitedActivitySchedulingTests(unittest.TestCase):
 
     def test_activity_route_and_modal_registration_are_isolated_by_server(self):
         code = '''
+from datetime import datetime, timedelta
 from types import SimpleNamespace
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 from module.config import server
 server.server = {package!r}
 server.set_lang({lang!r})
 from tasks.base import page
 from tasks.base.ui import UI
-from tasks.activity.calendar import active_activities
+from tasks.activity import calendar
+from tasks.activity.common_activity import CommonActivityBatch
+from tasks.activity.limited_activity import LimitedActivityEntry
 assert ('page_epic_path_daily' in page.Page.all_pages) == ({lang!r} == 'global_cn')
 assert page.page_main.links[page.page_common_activity].name == 'MAIN_GOTO_COMMON_ACTIVITY'
 page.Page.init_connection(page.page_common_activity)
@@ -234,6 +237,34 @@ if {lang!r} == 'global_cn':
     assert ui.ui_get_current_page() is modal
     ui.device.screenshot.assert_not_called()
 page.Page.clear_connection()
+
+launch = datetime.fromisoformat('2026-12-17T11:00:00+08:00')
+config = SimpleNamespace(Emulator_PackageName={package!r}, cross_get=lambda path, default=None: default,
+                         LimitedActivity_GetNilWinterReward=True, LimitedActivity_GetCompletionRecord=True,
+                         LimitedActivity_GetEpicPathDailyReward=True)
+device = SimpleNamespace(app_is_running=lambda: True)
+supported = {lang!r} in ('cn', 'global_cn')
+assert calendar.next_activity_start(config, launch - timedelta(seconds=1), task='LimitedActivity') == (
+    launch if supported else None)
+with (
+    patch.object(calendar, 'datetime', wraps=datetime) as clock,
+    patch('tasks.activity.navigation.aware_time', return_value=launch),
+    patch('tasks.activity.entry.delay_next_activity_check'),
+    patch.object(CommonActivityBatch, '_run_pending', return_value=True) as pending,
+    patch.object(UI, 'ui_goto') as route,
+):
+    clock.now.return_value = launch
+    assert LimitedActivityEntry(config, device=device).run()
+    if supported:
+        expected = {{'nil_winter_2026_12_17'}}
+        if {lang!r} == 'global_cn':
+            expected.update(('completion_record_2026_10_29', 'epic_path_2026_10_29'))
+        pending.assert_called_once()
+        assert set(pending.call_args.args[0]) == expected
+        assert [c.args[0] for c in route.call_args_list] == [page.page_common_activity, page.page_main]
+    else:
+        pending.assert_not_called()
+        route.assert_not_called()
 '''
         for package, lang in (("CN-Official", "cn"), ("OVERSEA-Play", "global_cn"), ("OVERSEA-Play", "global_en")):
             with self.subTest(lang=lang):

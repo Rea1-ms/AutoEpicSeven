@@ -1143,6 +1143,10 @@
     "GetRoyalMaidReward": {
       "name": "Recoger recompensas del evento de la doncella real",
       "help": "Solo en chino global. Recoge de una vez las recompensas de puntos obtenidas y vuelve a comprobar tras el combate o la arena."
+    },
+    "GetNilWinterReward": {
+      "name": "Recoger recompensas de Un cálido invierno juntos",
+      "help": "Solo en chino simplificado en los servidores de China y global. Recoge únicamente las recompensas diarias gratuitas ya ganadas. No gasta recursos adicionales para completar misiones ni canjea calcetines por regalos."
     }
   },
   "SpecialActivity": {

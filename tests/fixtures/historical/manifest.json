@@ -1,6 +1,34 @@
 {
   "version": 1,
   "fixtures": {
+    "winter_cn_partial": {
+      "path": "tests/fixtures/historical/cn/nil_winter_2026_12_17/winter_cn_partial.png",
+      "sha256": "95abb4b3d534c7863d0f83487456046c2c6d53a6ee2d0001e2d4546698295603",
+      "source_sha256": "ee7c0d58caef1e7b49650ca2152cec28aeef753fdc6ce99a13c79b1b0c01eaf2",
+      "server": "cn",
+      "scene": "attendance_and_stamina_received_support_locked",
+      "event_id": "nil_winter_2026_12_17",
+      "source": "2026-12-24 cn emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [[0, 673, 415, 720], [914, 60, 1280, 105]],
+      "used_by": [
+        "tests.activity.test_activity_navigation.ActivityNavigationRecognitionTests.test_winter_claim_retries_and_verifies_each_card"
+      ]
+    },
+    "winter_asia_ready": {
+      "path": "tests/fixtures/historical/global_cn/nil_winter_2026_12_17/winter_asia_ready.png",
+      "sha256": "c3f828968f1685c3e2bf75a2162705a4bc63807ec887920b78375419176e0f31",
+      "source_sha256": "e222de5fc4c27af8171da4c49e555db8d8dd72d36e00d79220afd03e96005ef5",
+      "server": "global_cn",
+      "scene": "attendance_and_support_ready_stamina_locked",
+      "event_id": "nil_winter_2026_12_17",
+      "source": "2026-12-24 global_cn emulator capture",
+      "capture_type": "emulator_screenshot",
+      "privacy_redaction": [[0, 673, 415, 720], [914, 60, 1280, 105]],
+      "used_by": [
+        "tests.activity.test_activity_navigation.ActivityNavigationRecognitionTests.test_winter_claim_retries_and_verifies_each_card"
+      ]
+    },
     "winter_asia_tasks_middle_0_of_200_01": {
       "path": "tests/fixtures/historical/global_cn/nil_winter_2026_12_17/winter_asia_tasks_middle_0_of_200_01.png",
       "sha256": "94ef6998509e9a52df04c723ec2ea47ab8812c3dd9c6f524ef469a6dbd0576c0",
@@ -79,7 +107,8 @@
         ]
       ],
       "used_by": [
-        "tests.activity.test_activity_navigation.ActivityNavigationRecognitionTests.test_winter_pages_are_not_previous_event_pages"
+        "tests.activity.test_activity_navigation.ActivityNavigationRecognitionTests.test_winter_pages_are_not_previous_event_pages",
+        "tests.activity.test_activity_navigation.ActivityNavigationRecognitionTests.test_winter_claim_retries_and_verifies_each_card"
       ]
     },
     "winter_cn_tasks_middle_0_of_200_01": {
@@ -2745,6 +2774,7 @@
         ]
       ],
       "used_by": [
+        "tests.activity.test_activity_navigation.ActivityNavigationRecognitionTests.test_winter_claim_retries_and_verifies_each_card",
         "tests.activity.test_royal_maid.RoyalMaidTests.test_already_received_notice_then_verify"
       ]
     },

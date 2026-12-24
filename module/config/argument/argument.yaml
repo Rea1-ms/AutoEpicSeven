@@ -420,6 +420,7 @@ LimitedActivity:
   GetEpicPathDailyReward: true
   GetCarrotReward: true
   GetRoyalMaidReward: true
+  GetNilWinterReward: true
 
 SpecialActivity:
   GetAlenciaDailyReward: true

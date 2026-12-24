@@ -11,6 +11,7 @@ from tasks.activity.assets.assets_activity_completion_record import (
     COMPLETION_RECORD_CHECK,
 )
 from tasks.activity.assets.assets_activity_epic_path import EPIC_PATH_CHECK
+from tasks.activity.assets.assets_activity_nil_winter import NIL_WINTER_CHECK
 from tasks.activity.assets.assets_activity_royal_maid import ROYAL_MAID_CHECK
 from tasks.activity.assets.assets_activity_special_26_10_19 import SUPPORT_GATE_CHECK
 from tasks.activity.calendar import ActivityWindow
@@ -60,8 +61,10 @@ class ActivityNavigationMixin:
         )
 
     def _activity_selected(self, selected_button) -> bool:
-        # Global CN flows with fixed page markers keep their search bounds
-        # even when the sidebar tab is offscreen. CN uses the sidebar tab.
+        # Winter has a fixed task header on both clients, even when the
+        # sidebar is scrolled away. Older CN events use the selected tab.
+        if selected_button == NIL_WINTER_CHECK:
+            return self.match_template_color(selected_button)
         # Restore every frame's bounds and offsets: wrappers are shared objects.
         buttons = tuple(selected_button.iter_buttons())
         searches = tuple(button.search for button in buttons)

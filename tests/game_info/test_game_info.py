@@ -277,7 +277,7 @@ class CatalogTests(unittest.TestCase):
         self.assertIsNotNone(info.current('meirin_reward', 'OVERSEA', at - timedelta(seconds=1)))
         self.assertIsNone(info.current('meirin_reward', 'OVERSEA', at))
 
-    def test_nil_winter_expires_before_summon_and_never_enables_claims(self):
+    def test_nil_winter_claims_expire_before_summon(self):
         from tasks.activity import calendar
 
         info = catalog.load_info()
@@ -302,7 +302,9 @@ class CatalogTests(unittest.TestCase):
             self.assertIsNotNone(info.current(kind, 'OVERSEA', close - tick))
         self.assertIsNone(info.current('nil_first_impressions', 'OVERSEA', close))
         self.assertIsNotNone(info.current('nil_special_pack', 'OVERSEA', close))
-        self.assertFalse(any(window.mode.startswith('nil_') for window in calendar.load_calendar()))
+        windows = [window for window in calendar.load_calendar() if window.mode.startswith('nil_')]
+        self.assertCountEqual([(w.mode, w.server_family, w.start, w.end) for w in windows],
+                              [('nil_winter', family, start, end) for family in ('CN', 'OVERSEA')])
 
     def test_october_attendance_requirement_and_conflicting_announced_dates(self):
         info = catalog.load_info()
