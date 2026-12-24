@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from deploy.alas_archive import CHUNK, excluded, validate
 
 
-def fixture(path, commit, payload=b'safe'):
+def fixture(path, commit, payload=b'safe', branch='master'):
     with ZipFile(path, 'x') as archive:
         for name in ('AutoEpicSeven.cmd', 'desktop/AES-alas.exe', 'toolkit/python.exe',
                      'toolkit/Git/cmd/git.exe', 'toolkit/portable.pack', 'deploy/Windows/desktop_service.py'):
@@ -22,7 +22,7 @@ def fixture(path, commit, payload=b'safe'):
                 if hashlib.sha256(data).hexdigest() != 'eb67dcd0f977339831558d5cbd0e8896c3b3b78eef50f707df403830e2c6e696':
                     raise ValueError('Missing verified PortableGit test bytes')
             archive.writestr('AES-alas/' + name, data)
-        archive.writestr('AES-alas/toolkit/portable.json', json.dumps({'commit': commit, 'branch': 'release/alas'}))
+        archive.writestr('AES-alas/toolkit/portable.json', json.dumps({'commit': commit, 'branch': branch}))
 
 
 def main(root):
@@ -88,6 +88,15 @@ def main(root):
         print('PASS reject changed seed')
     else:
         raise AssertionError('wrong seed accepted')
+    legacy = root / 'legacy.zip'
+    fixture(legacy, '1' * 40, branch='release/alas')
+    try:
+        validate(legacy, commit='1' * 40)
+    except ValueError as exc:
+        assert str(exc) == 'Portable update seed does not match release'
+        print('PASS reject obsolete update branch')
+    else:
+        raise AssertionError('obsolete release channel accepted')
     for name in ('Lib/site-packages/pponnxcr/model/m.onnx', 'Lib/site-packages/adbutils/binaries/adb.exe',
                  'Lib/site-packages/pip/__main__.py', 'Lib/site-packages/scipy/stats/_page_trend_test.py',
                  'Git/cmd/git.exe', 'uv.exe'):

@@ -10,7 +10,8 @@ from pathlib import Path
 from types import SimpleNamespace
 
 SOURCE = Path(__file__).resolve().parents[2]
-BRANCH = 'release/alas'
+BRANCH = 'master'
+LEGACY = 'release/alas'
 GIT = shutil.which('git')
 ENV = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
 ENV.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM='1', GIT_TERMINAL_PROMPT='0',
@@ -28,8 +29,9 @@ def worker(root, mode):
     settings = (root / 'config/deploy.yaml').read_text()
     assert 'AutoUpdate: true' in settings
     origin = root.parent / ('unavailable' if mode.startswith('offline') else 'origin')
+    branch = settings.split('Branch: ', 1)[1].splitlines()[0]
     config = SimpleNamespace(root_filepath=root, AutoUpdate=True, Repository=origin.as_uri(),
-                             GitProxy=None, GitOverCdn=False, Branch=BRANCH if mode != 'foreign' else 'other')
+                             GitProxy=None, GitOverCdn=False, Branch='dev' if mode == 'foreign' else branch)
     package = PortableUpdate(config)
     package.git = Path(GIT)
     if mode == 'interrupted':
@@ -75,6 +77,8 @@ def exercise(base):
         return git(origin, 'rev-parse', 'HEAD').decode().strip()
 
     first = commit('first')
+    # Old installations already reached the bridge. Only master advances from here.
+    git(origin, 'branch', LEGACY, first)
     ids = git(origin, 'rev-list', '--objects', '--no-object-names', '--filter=blob:none', '-1', first)
     seed = git(origin, 'pack-objects', '--stdout', data=ids)
     sentinel = base / 'AES-alasio' / 'config' / 'profile.json'
@@ -89,7 +93,7 @@ def exercise(base):
         assert all(p.read_bytes() == original for p, original in protected.items())
         print(folder.name, mode, 'exit', code, 'preserved', len(protected), flush=True)
 
-    def make(name):
+    def make(name, branch=BRANCH):
         root = base / name
         tools = root / 'toolkit'
         tools.mkdir(parents=True)
@@ -99,7 +103,7 @@ def exercise(base):
             shutil.copyfile(origin / file, target)
         (tools / 'portable.pack').write_bytes(seed)
         (tools / 'portable.json').write_text(json.dumps({
-            'branch': BRANCH, 'commit': first, 'files': tracked, 'directories': ['module'],
+            'branch': branch, 'commit': first, 'files': tracked, 'directories': ['module'],
         }))
         profile = root / 'config/trial.json'
         profile.write_text(json.dumps({'Alas': {'Emulator': {'GameServer': 'OVERSEA-Play',
@@ -108,11 +112,11 @@ def exercise(base):
                                        'Daily': {'Scheduler': {'Enable': False, 'NextRun': '2026-12-12 05:00:00'}},
                                        'UnknownOption': {'Keep': 42}}))
         deploy = root / 'config/deploy.yaml'
-        deploy.write_text(f'Deploy:\n  Git:\n    Branch: {BRANCH}\n    AutoUpdate: true\n'
+        deploy.write_text(f'Deploy:\n  Git:\n    Branch: {branch}\n    AutoUpdate: true\n'
                           '  Webui:\n    WebuiPort: 22669\n    EnableReload: true\n')
         env = tools / 'runtime'
         env.write_text('immutable')
-        for p in (profile, deploy, env):
+        for p in (profile, deploy, env, tools / 'portable.json'):
             protected[p] = p.read_bytes()
         launch(root)
         assert (root / '.git/shallow').is_file()
@@ -122,10 +126,19 @@ def exercise(base):
 
     ok, edits, clash, changed, interrupted, automatic = map(
         make, ('normal', 'edited', 'collision', 'lock', 'interrupted', 'automatic'))
+    legacy = make('legacy', LEGACY)
     (origin / 'gui.py').write_text('new')
     (origin / 'module').mkdir()
     (origin / 'module/added.py').write_text('added')
     second = commit('second')
+    launch(legacy, 'foreign', 2)
+    launch(legacy, 'offline-start')
+    assert git(legacy, 'rev-parse', 'HEAD').decode().strip() == first
+    launch(legacy, 'prepared')
+    launch(legacy, 'restart')
+    assert git(legacy, 'rev-parse', 'HEAD').decode().strip() == second
+    assert git(legacy, 'rev-parse', 'refs/remotes/origin/master').decode().strip() == second
+    assert (legacy / 'gui.py').read_text() == 'new'
     launch(ok, 'offline-manual', 2)
     launch(ok, 'offline-start')
     launch(ok, 'foreign', 2)

@@ -31,14 +31,14 @@ $bodyHash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData(
     [Text.Encoding]::UTF8.GetBytes($expected))).ToLowerInvariant()
 $manifestHash = (Get-FileHash -LiteralPath "$dir/alas-manifest.json").Hash
 if ($file.Name -cne $name -or !$file.Length -or $manifest.asset -cne $name -or $manifest.commit -cne $Commit -or
-    $manifest.tag -cne $Tag -or $manifest.branch -cne 'release/alas' -or $manifest.bytes -ne $file.Length -or
+    $manifest.tag -cne $Tag -or $manifest.branch -cne 'master' -or $manifest.bytes -ne $file.Length -or
     $manifest.notes -cne $bodyHash -or $manifest.sha256 -cne $hash -or !$expected.Trim()) {
     throw '构建清单与文件不符。'
 }
 if (!$ValidateOnly -and !$UploadApproved) { throw '缺少独立核准。' }
 if ($UploadApproved -and $ValidateOnly) { throw '验证与上传不能同时执行。' }
 # Supplied separately by the reviewer. A build manifest cannot authorize itself.
-$binding = "$Tag|release/alas|$Commit|$name|$($file.Length)|$hash|$bodyHash"
+$binding = "$Tag|master|$Commit|$name|$($file.Length)|$hash|$bodyHash"
 if ($UploadApproved -and $env:AES_ALAS_APPROVED_RELEASE -cne $binding) { throw '缺少独立核准或原件不符。' }
 $python = & uv python find --system --managed-python cpython-3.10.19-windows-x86_64-none
 if ($LASTEXITCODE -or !$python) { throw '缺少指定的安全检查解释器。' }
@@ -65,7 +65,7 @@ function Assert-ReleaseSource {
         $object = (Invoke-GitHubCli api --hostname github.com "repos/$repo/git/tags/$($object.sha)" --jq '.object') | ConvertFrom-Json
     }
     if ($object.type -cne 'commit' -or $object.sha -cne $Commit) { throw '标签目标不符。' }
-    $branch = Invoke-GitHubCli api --hostname github.com "repos/$repo/git/ref/heads/release/alas" --jq '.object.sha'
+    $branch = Invoke-GitHubCli api --hostname github.com "repos/$repo/git/ref/heads/master" --jq '.object.sha'
     if ($branch -cne $Commit) { throw '原版更新分支不符。' }
 }
 

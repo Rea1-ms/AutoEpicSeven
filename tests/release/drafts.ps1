@@ -41,11 +41,11 @@ function Set-Fixture([string]$sample) {
     if ($LASTEXITCODE) { throw 'sample creation failed' }
     $script:hash=(Get-FileHash "$root/artifacts/$zip").Hash.ToLowerInvariant()
     $script:size=(Get-Item "$root/artifacts/$zip").Length
-    @{tag=$label;commit=$sha;branch='release/alas';asset=$zip;bytes=$size;sha256=$hash;notes=$bodyHash} |
+    @{tag=$label;commit=$sha;branch='master';asset=$zip;bytes=$size;sha256=$hash;notes=$bodyHash} |
         ConvertTo-Json | Set-Content "$root/artifacts/alas-manifest.json"
 }
 Set-Fixture 'sample'
-$approved="$label|release/alas|$sha|$zip|$size|$hash|$bodyHash"
+$approved="$label|master|$sha|$zip|$size|$hash|$bodyHash"
 function gh {
     $global:mockRequests++
     $global:LASTEXITCODE=0
@@ -70,7 +70,7 @@ function gh {
         return (@{type='commit';sha=$(if($mode -eq 'tagMismatch'){'0'*40}else{$sha})}|ConvertTo-Json -Compress)
     }
     if ($request.Contains('/git/tags/')) {return (@{type='commit';sha=$(if($mode -eq 'annotatedWrong'){'0'*40}else{$sha})}|ConvertTo-Json -Compress)}
-    if ($request.Contains('/git/ref/heads/')) {if($mode -eq 'sourceMismatch'){return '1'*40};return $sha}
+    if ($args -contains 'repos/Rea1-ms/AutoEpicSeven/git/ref/heads/master') {if($mode -eq 'sourceMismatch'){return '1'*40};return $sha}
     if ($request.Contains('/releases?')) {
         $global:lists++
         if ($mode -in 'create','changedAfterCreation' -and !$global:created) {return}
@@ -96,22 +96,22 @@ foreach($mode in 'create','published','existing','missing','blank','manual','for
         'noApproval' { $null }
         'otherBuild' { $approved.Replace($hash,('0'*64)) }
         'otherNotes' { $approved.Replace($bodyHash,('0'*64)) }
-        'otherBranch' { $approved.Replace('release/alas','release/alasio') }
+        'otherBranch' { $approved.Replace('|master|','|release/alas|') }
         default { $approved }
     }
     if ($mode -eq 'changedBytes') {
         Set-Fixture 'another sample'
     }
     if ($mode -eq 'unapprovedSwitch') {
-        $env:AES_ALAS_APPROVED_RELEASE="$label|release/alas|$sha|$zip|$size|$hash|$bodyHash"
+        $env:AES_ALAS_APPROVED_RELEASE="$label|master|$sha|$zip|$size|$hash|$bodyHash"
     }
     if ($mode -eq 'tamperedManifest') {
-        $env:AES_ALAS_APPROVED_RELEASE="$label|release/alas|$sha|$zip|$size|$hash|$bodyHash"
+        $env:AES_ALAS_APPROVED_RELEASE="$label|master|$sha|$zip|$size|$hash|$bodyHash"
         (Get-Content "$root/artifacts/alas-manifest.json" -Raw).Replace($hash,'0'*64) | Set-Content "$root/artifacts/alas-manifest.json"
     }
     if ($mode -eq 'unsafeArchive') {
         Set-Fixture ('X:'+'/Users/'+'fixture/build')
-        $env:AES_ALAS_APPROVED_RELEASE="$label|release/alas|$sha|$zip|$size|$hash|$bodyHash"
+        $env:AES_ALAS_APPROVED_RELEASE="$label|master|$sha|$zip|$size|$hash|$bodyHash"
     }
     $global:created=$global:uploaded=$false
     $arg=if($mode -eq 'wrongTag'){'AES-alasio-v0.0.1'}else{$label}

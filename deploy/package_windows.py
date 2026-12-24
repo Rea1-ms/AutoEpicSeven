@@ -192,7 +192,9 @@ def seed_update(runtime, branch):
             subprocess.run(["git", "pack-objects", "--stdout"], input=objects, stdout=output, cwd=ROOT, check=True)
     else:
         commit, ref = (ROOT / "portable.ref").read_text(encoding="utf-8").splitlines()
-        branch = branch or ref
+        if branch and branch != ref:
+            raise ValueError("Update branch does not match the exported source")
+        branch = ref
         shutil.copyfile(ROOT / "portable.pack", seed)
     if not re.fullmatch("[0-9a-f]{40}", commit) or not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_./-]*", branch):
         raise ValueError("Invalid build commit or update branch. Specify -UpdateBranch for a detached checkout.")
@@ -269,14 +271,15 @@ for (const name of ['python-shell', 'tree-kill', 'fs-extra', 'mustache', 'yaml',
                    env={**os.environ, "ELECTRON_RUN_AS_NODE": "1"})
 
 
-def package(output, shell=DEFAULT_DESKTOP, branch=None):
+def package(output, shell=DEFAULT_DESKTOP, branch=None, *, alas_release=False):
     # The official entry runs with -I, so the script directory is not on sys.path.
     sys.path.insert(0, str(ROOT / "deploy"))
     from alas_archive import excluded, validate
     if sys.platform != "win32" or sys.version_info[:3] != (3, 10, 19) or struct.calcsize("P") != 8:
         raise RuntimeError("Use deploy/package_windows.ps1 with the pinned Windows x64 interpreter")
-    if branch == "release/alas":
+    if alas_release:
         from alas_archive import check_sources
+        branch = "master"
         check_sources(os.environ.get("UV_FIND_LINKS"), os.environ.get("AES_ALAS_ORIGINALS"),
                       os.environ.get("AES_BUILD_CACHE"), (ROOT / "uv.lock").read_text(encoding="utf-8"))
     # electron-builder names its binary after the product, and also ships helper executables.
@@ -291,15 +294,15 @@ def package(output, shell=DEFAULT_DESKTOP, branch=None):
     if archive.exists():
         raise FileExistsError(archive)
     work = Path(tempfile.mkdtemp(prefix="build-", dir=output))
-    bundle = work / ("AES-alas" if branch == "release/alas" else "AutoEpicSeven")
+    bundle = work / ("AES-alas" if alas_release else "AutoEpicSeven")
     bundle.mkdir()
     runtime = bundle / "toolkit"
     runtime.mkdir()
-    install_git(runtime, offline=branch == "release/alas")
+    install_git(runtime, offline=alas_release)
     branch = seed_update(runtime, branch)
     copy_backend(bundle, branch)
     shutil.copytree(shell, bundle / "desktop")
-    install_python(runtime, work, branch == "release/alas")
+    install_python(runtime, work, alas_release)
     (bundle / "AutoEpicSeven.cmd").write_text(
         '@echo off\nsetlocal\ncd /d "%~dp0" || exit /b 1\n'
         'set "PYTHONHOME="\nset "PYTHONPATH="\nset "PYTHONNOUSERSITE=1"\n'
@@ -309,16 +312,16 @@ def package(output, shell=DEFAULT_DESKTOP, branch=None):
     # Smoke checks may create logs or migrate config. Archive the pristine distribution
     # first and publish it only after its backend and bundled adb pass.
     candidate = work / archive.name
-    if branch == "release/alas":
+    if alas_release:
         from alas_archive import check_inputs, write_notices
         write_notices(ROOT, bundle)
         roots = (ROOT, work, output, sys.base_prefix, os.environ.get("AES_ALAS_WORK_ROOT", ROOT))
         check_inputs(bundle, roots)
     with ZipFile(candidate, "x", compression=ZIP_DEFLATED, compresslevel=3) as zip_file:
         for path in sorted(bundle.rglob("*")):
-            if path.is_file() and not excluded(path.relative_to(bundle).as_posix(), branch == "release/alas"):
+            if path.is_file() and not excluded(path.relative_to(bundle).as_posix(), alas_release):
                 zip_file.write(path, path.relative_to(work))
-    if branch == "release/alas":
+    if alas_release:
         commit = json.loads((runtime / "portable.json").read_bytes())["commit"]
         validate(candidate, roots, commit)
     verify_desktop(bundle / "desktop" / executables[0].name)
@@ -331,6 +334,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output_directory", type=Path)
     parser.add_argument("--desktop-directory", type=Path, default=DEFAULT_DESKTOP)
-    parser.add_argument("--update-branch")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--update-branch")
+    mode.add_argument("--alas-release", action="store_true")
     arguments = parser.parse_args()
-    package(arguments.output_directory.resolve(), arguments.desktop_directory.resolve(), arguments.update_branch)
+    package(arguments.output_directory.resolve(), arguments.desktop_directory.resolve(), arguments.update_branch,
+            alas_release=arguments.alas_release)

@@ -561,7 +561,7 @@ def validate(path, roots=(), commit=None):
                 if not archive.getinfo('AES-alas/' + item).file_size:
                     raise ValueError('Missing portable runtime file')
             seed = json.loads(archive.read('AES-alas/toolkit/portable.json'))
-            if seed['commit'] != commit or seed['branch'] != 'release/alas':
+            if seed['commit'] != commit or seed['branch'] != 'master':
                 raise ValueError('Portable update seed does not match release')
             check_runtime(exact, reviewed)
             alas_inventory.verify(installed, lambda key: archive.read(SITE + key), excluded, archived=True)

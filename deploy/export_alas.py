@@ -7,8 +7,9 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = "062084530f9d4d612a5aa366a0e34beab8909369"
-BRANCH = "release/alas"
+# Installed v0.0.1 packages can only fast-forward from this release.
+BASE = "06728947d1667404ba27e67c8b6fa62e2ec34771"
+BRANCH = "master"
 
 
 def git(*args):
@@ -21,7 +22,7 @@ def plan(ref, commit):
     version = json.loads(git("show", f"{commit}:webapp/package.json"))["version"]
     tag = f"AES-alas-v{version}"
     if not re.fullmatch(r"\d+\.\d+\.\d+", version) or ref not in (f"refs/heads/{BRANCH}", f"refs/tags/{tag}"):
-        raise ValueError("Expected the ALAS release branch or exact ALAS desktop version tag")
+        raise ValueError("Expected master or the exact ALAS desktop version tag")
     git("merge-base", "--is-ancestor", BASE, commit)
     return tag
 

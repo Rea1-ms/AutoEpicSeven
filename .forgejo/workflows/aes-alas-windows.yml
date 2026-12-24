@@ -1,7 +1,7 @@
 name: AES 原版完整便携包
 'on':
   push:
-    branches: ['release/alas']
+    branches: [master]
     tags: ['AES-alas-v*']
   workflow_dispatch:
 
@@ -11,7 +11,7 @@ concurrency:
 
 jobs:
   desktop:
-    if: ${{ !forgejo.event.deleted && (forgejo.ref == 'refs/heads/release/alas' || startsWith(forgejo.ref, 'refs/tags/AES-alas-v')) }}
+    if: ${{ !forgejo.event.deleted && (forgejo.ref == 'refs/heads/master' || startsWith(forgejo.ref, 'refs/tags/AES-alas-v')) }}
     runs-on: windows-build
     timeout-minutes: 60
     steps:

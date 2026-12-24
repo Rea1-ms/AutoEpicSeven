@@ -12,7 +12,7 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
 $version = (Get-Content -LiteralPath "$root/webapp/package.json" -Raw -Encoding utf8 | ConvertFrom-Json).version
 $tag = "AES-alas-v$version"
-if ($version -cnotmatch '^\d+\.\d+\.\d+$' -or $Ref -cnotin @("refs/tags/$tag", 'refs/heads/release/alas') -or
+if ($version -cnotmatch '^\d+\.\d+\.\d+$' -or $Ref -cnotin @("refs/tags/$tag", 'refs/heads/master') -or
     $Commit -cnotmatch '^[0-9a-f]{40}$') { throw '原版构建引用或版本不符。' }
 $asset = "$tag-Windows-x64.zip"
 $notes = Join-Path $PSScriptRoot "release-notes/$tag.md"
@@ -26,7 +26,7 @@ if ($ValidateOnly) { return }
 if (!$IsWindows -or $PSVersionTable.PSVersion.Major -lt 7) { throw 'Requires Windows PowerShell Core 7+' }
 if ((Test-Path "$root/.git") -or (Test-Path "$root/tests") -or (Test-Path "$root/artifacts") -or
     (Test-Path "$root/webapp/node_modules") -or
-    ((Get-Content "$root/portable.ref" -Encoding utf8) -join '|') -cne "$Commit|release/alas") {
+    ((Get-Content "$root/portable.ref" -Encoding utf8) -join '|') -cne "$Commit|master") {
     throw '请使用原版本次新导出的独立目录。'
 }
 if (!$OfflineKit -or !$BootstrapPython -or ![IO.Path]::IsPathFullyQualified($BootstrapPython) -or
@@ -86,13 +86,13 @@ try {
     Pop-Location
 }
 Invoke-AlasProcess "$PSHOME/pwsh.exe" @('-NoProfile','-NonInteractive','-File',"$PSScriptRoot/package_windows.ps1",
-    '-OutputDirectory',"$root/artifacts",'-UpdateBranch','release/alas') $jobEnv $root
+    '-OutputDirectory',"$root/artifacts",'-AlasRelease') $jobEnv $root
 $path = "$root/artifacts/$asset"
 Move-Item -LiteralPath "$root/artifacts/AutoEpicSeven-Windows-x64.zip" -Destination $path -ErrorAction Stop
 [ordered]@{
     tag = $tag
     commit = $Commit
-    branch = 'release/alas'
+    branch = 'master'
     asset = $asset
     bytes = (Get-Item $path).Length
     sha256 = (Get-FileHash $path).Hash.ToLowerInvariant()

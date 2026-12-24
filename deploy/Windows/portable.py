@@ -5,7 +5,7 @@ import os
 import subprocess
 from pathlib import Path
 
-from deploy.Windows.config import ExecutionError
+from deploy.Windows.config import ConfigModel, ExecutionError
 from deploy.Windows.logger import logger
 
 
@@ -25,8 +25,14 @@ class PortableUpdate:
         self.metadata = json.loads((self.tools / 'portable.json').read_text(encoding='utf-8'))
         self.git = self.tools / 'Git/cmd/git.exe'
         self.repo = self.root / '.git'
-        self.branch = config.Branch
+        # The v0.0.1 seed and deploy template live outside sparse updates.
+        # Translate only that seed's original setting, without rewriting user files.
+        legacy = self.metadata['branch'] == 'release/alas'
+        self.branch = 'master' if legacy and config.Branch == 'release/alas' else config.Branch
         self.remote_ref = f'refs/remotes/origin/{self.branch}'
+        self.use_cdn = self.branch == 'master' and (
+            config.GitOverCdn or (legacy and config.Repository == ConfigModel.Repository)
+        )
 
     def run(self, *args, data=None, offline=False, timeout=90):
         # Never inherit a parent checkout, its index, or a developer's Git configuration.
@@ -89,13 +95,13 @@ class PortableUpdate:
         marker.write_text('ready')
 
     def target(self):
-        if self.metadata['branch'] == 'release/alas' and self.branch != self.metadata['branch']:
-            raise ExecutionError('This ALAS distribution only accepts updates from release/alas')
+        if self.metadata['branch'] in ('master', 'release/alas') and self.branch != 'master':
+            raise ExecutionError('This ALAS distribution only accepts updates from master')
         self.run('check-ref-format', '--branch', self.branch)
         logger.info(f'Checking branch {self.branch} for updates')
         self.run('config', 'remote.origin.url', self.config.Repository)
         current = self.head()
-        if self.config.GitOverCdn and self.branch == 'master':
+        if self.use_cdn:
             client = self.config.goc_client
             client.current_commit = current
             target = client.latest_commit
