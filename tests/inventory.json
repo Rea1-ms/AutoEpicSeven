@@ -24717,6 +24717,86 @@
       ]
     },
     {
+      "source": "tests/core/test_log_retention.py",
+      "business": "日志轮转与错误现场",
+      "status": "新增",
+      "reason": "日志归档、并发写入、重复告警及错误现场保留策略",
+      "cases": [
+        {
+          "id": "tests.core.test_log_retention.LogRetentionTests.test_rotation_keeps_previous_failure_and_uncompressed_active_text",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "轮转后能读取上段错误上下文，当日文件保持可读。"
+        },
+        {
+          "id": "tests.core.test_log_retention.LogRetentionTests.test_midnight_switch_preserves_other_instances_and_foreign_files",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "跨日时只归档当前实例的旧日志。"
+        },
+        {
+          "id": "tests.core.test_log_retention.LogRetentionTests.test_archive_age_and_byte_limit_apply_across_instances",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "按时间和总大小限制所有实例的归档。"
+        },
+        {
+          "id": "tests.core.test_log_retention.LogRetentionTests.test_concurrent_writers_keep_complete_entries",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "并发写入与轮转时保留完整记录。"
+        },
+        {
+          "id": "tests.core.test_log_retention.LogRetentionTests.test_interrupted_compression_keeps_original_and_allows_next_rotation",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "压缩中断保留原文件并允许下次轮转。"
+        },
+        {
+          "id": "tests.core.test_log_retention.LogRetentionTests.test_real_rich_output_includes_a_single_repeat_warning_and_resumes",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "连续重复错误只提示一次，后续普通消息正常输出。"
+        },
+        {
+          "id": "tests.core.test_log_retention.LogRetentionTests.test_volume_alert_rearms_and_original_record_is_preserved",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "消息量提示可在下一分钟再次触发。"
+        },
+        {
+          "id": "tests.core.test_log_retention.LogRetentionTests.test_snapshot_limits_ignore_unrelated_files_and_keep_latest",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "按数量和容量保留最近的错误现场，跳过用户文件。"
+        }
+      ]
+    },
+    {
       "source": "tests/core/test_execution_progress.py",
       "business": "运行进度与系统通知",
       "status": "新增",
