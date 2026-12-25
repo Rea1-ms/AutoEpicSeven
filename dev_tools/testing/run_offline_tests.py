@@ -76,6 +76,7 @@ CORE_MODULES = (
     "tests.core.test_data_update",
     "tests.core.test_resource_bar_partial",
     "tests.core.test_resource_refresh",
+    "tests.core.test_log_retention",
     "tests.core.test_task_entries",
     "tests.core.test_page_route",
     "tests.core.test_rapidocr",

@@ -29,6 +29,7 @@ def set_func_logger(
 ) -> None: ...
 
 class __logger(logging.Logger):
+    log_file: str
     def rule(
         self,
         title: str = "",
