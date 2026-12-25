@@ -4,7 +4,7 @@
 
 ## 下载与启动
 
-在[原版发行页](https://github.com/Rea1-ms/AutoEpicSeven/releases/tag/AES-alas-v0.0.1)下载 [AES-alas-v0.0.1-Windows-x64.zip（64 位视窗系统完整便携包）](https://github.com/Rea1-ms/AutoEpicSeven/releases/download/AES-alas-v0.0.1/AES-alas-v0.0.1-Windows-x64.zip)。解压到新的可写短路径，双击 `AutoEpicSeven.cmd`（桌面启动器）。包里带有桌面程序、解释器、运行依赖、识别模型、版本管理和安卓调试工具。离线可以打开界面。游戏需要自己准备安卓模拟器并联网登录。
+在[原版发行页](https://github.com/Rea1-ms/AutoEpicSeven/releases/tag/AES-alas-v0.0.2)下载 [AES-alas-v0.0.2-Windows-x64.zip（64 位视窗系统完整便携包）](https://github.com/Rea1-ms/AutoEpicSeven/releases/download/AES-alas-v0.0.2/AES-alas-v0.0.2-Windows-x64.zip)。解压到新的可写短路径，双击 `AutoEpicSeven.cmd`（桌面启动器）。包里带有桌面程序、解释器、运行依赖、识别模型、版本管理和安卓调试工具。离线可以打开界面。游戏需要自己准备安卓模拟器并联网登录。
 
 | 游戏区服 | 支持的游戏语言 |
 | --- | --- |
@@ -53,7 +53,7 @@
 
 ```powershell
 $commit = git rev-parse HEAD
-$ref = 'refs/tags/AES-alas-v0.0.1'
+$ref = 'refs/tags/AES-alas-v0.0.2'
 $job = "C:/Build/AES-alas/$([guid]::NewGuid())"
 $inputs = 'C:/Inputs/AES-alas/v0.0.1'
 python deploy/export_alas.py $ref $commit --local-preview --output $job

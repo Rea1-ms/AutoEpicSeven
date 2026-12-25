@@ -1,4 +1,4 @@
-原版便携包 0.0.1 随附声明
+原版便携包 随附声明
 
 一、桌面应用
 webapp-LICENSE.txt（前端许可）来自本项目 webapp/LICENSE（前端许可原件）。

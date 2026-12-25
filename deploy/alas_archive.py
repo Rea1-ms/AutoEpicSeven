@@ -269,7 +269,7 @@ NOTICES = {
     NOTICE_ROOT + 'distlib-LICENSE.txt':
         ('deploy/alas_notices/distlib-LICENSE.txt', '808e10c8a6ab8deb149ff9b3fb19f447a808094606d712a9ca57fead3552599d'),
     NOTICE_ROOT + 'README.txt':
-        ('deploy/alas_notices/README.txt', 'a0b7d799bcb57f9b6e7776c8b7af52b37f5bf1c6c62985180b9e897b1144a3e0'),
+        ('deploy/alas_notices/README.txt', '1193c6e5b07768af6c737b5d519758bc00a72edf113c0f55b3fd516dde32878d'),
 }
 
 
