@@ -241,7 +241,16 @@ class DailyMissionMixin:
                     logger.warning("Daily missions: completed login boundary not found")
                     return None
 
-                self.device.swipe((800, 550), (800, 470), duration=(0.3, 0.4))
+                # Touch backends ignore swipe duration and release in motion.
+                # Even an 80 px flick can skip several unfinished rows, making
+                # the inferred completed suffix fail the activity check. Drag
+                # holds before release; 240 px plus endpoint jitter stays within
+                # two 130 px rows, so clipped cards reappear on the next panel.
+                if self.config.Emulator_ControlMethod in ("MaaTouch", "minitouch", "scrcpy", "nemu_ipc"):
+                    self.device.drag((800, 550), (800, 310))
+                else:
+                    # Keep duration-aware swipes; ADB drag adds a separate tap.
+                    self.device.swipe((800, 550), (800, 470), duration=(0.3, 0.4))
                 down_swipes += 1
                 before_swipe = frame
                 stable = 0

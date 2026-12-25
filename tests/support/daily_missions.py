@@ -7,7 +7,7 @@ from unittest.mock import Mock
 import numpy as np
 
 from tests.support.interaction import InteractionReplay, scene
-from tests.support.offline import fixture_image, record_frame
+from tests.support.offline import fixture_image, record_action, record_frame
 
 MANIFEST = Path(__file__).resolve().parents[1] / 'fixtures/historical/manifest.json'
 HOME = '20261015-195327-585'
@@ -97,6 +97,7 @@ class DailyScanReplay(InteractionReplay):
         self.images = {}
         super().__init__(task_type(), frames, clock)
         self.task.config.Emulator_PackageName = 'com.zlongame.cn.epicseven'
+        self.task.config.Emulator_ControlMethod = 'minitouch'
         self.task.config.Emulator_GameLanguage = 'cn'
         self.task.config.Scheduler_ServerUpdate = '03:00'
         self.task._read_daily_missions = self.read_missions
@@ -123,8 +124,9 @@ class DailyScanReplay(InteractionReplay):
         record_frame(f'synthetic:daily-list-observation:{self.index}')
         return self.frame['missions']
 
-    def swipe(self, start, end, **kwargs):
-        super().swipe(start, end, **kwargs)
+    def drag(self, start, end, **kwargs):
+        self.handle_control_check('DRAG')
+        self.actions.append(record_action((self.index, 'drag')))
         self.swipes.append((self.index, start, end, self.clock.now))
 
     def assert_swipe_intervals(self, testcase):

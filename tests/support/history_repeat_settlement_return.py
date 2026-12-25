@@ -43,7 +43,7 @@ class Watch(CombatRepeatMixin):
         self.actions, self.click_times = [], {}
         self.session = {"active": True, "expected_finish_at": (datetime.now() + timedelta(days=1)).isoformat()}
         self.ui_current = page_main  # Deliberately stale: do not trust it.
-        self.device = SimpleNamespace(screenshot=self.screenshot, image=None)
+        self.device = SimpleNamespace(screenshot=self.screenshot, image=None, click=self._click)
         self.screenshot()
 
     @property
@@ -74,16 +74,29 @@ class Watch(CombatRepeatMixin):
         return "REPEAT_COMBAT_CHECK" in self.frame["assets"] or self.frame.get("running", False)
 
     def appear(self, button):
+        if "image" in self.frame:
+            return button.match_template(self.frame["image"])
         return button.name in self.frame["assets"]
 
-    def appear_then_click(self, button, interval):
-        if not self.appear(button):
+    def _ready(self, button, interval):
+        return self.frame["at"] - self.click_times.get(button.name, -100) >= interval
+
+    def match_template_color(self, button, interval):
+        if not self._ready(button, interval):
             return False
+        if "image" in self.frame:
+            return button.match_template_color(self.frame["image"])
+        return self.appear(button)
+
+    def _click(self, button):
         at = self.frame["at"]
-        if at - self.click_times.get(button.name, -100) < interval:
-            return False
         self.click_times[button.name] = at
         self.actions.append((at, button.name))
+
+    def appear_then_click(self, button, interval):
+        if not self._ready(button, interval) or not self.appear(button):
+            return False
+        self._click(button)
         return True
 
     def _is_repeat_result_window(self):

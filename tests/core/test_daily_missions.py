@@ -137,7 +137,7 @@ class DailyScanTests(DailyCase):
         self.assertEqual(len(rows), 13)
         self.assertEqual(len(replay.swipes), 5)
         self.assertTrue(all(start[1] > end[1] for _, start, end, _ in replay.swipes))
-        self.assertTrue(all(action == 'swipe' for _, action in replay.actions), replay.actions)
+        self.assertTrue(all(action == 'drag' for _, action in replay.actions), replay.actions)
         replay.assert_swipe_intervals(self)
 
     def test_completed_login_stops_without_another_swipe_or_bottom_probe(self):
@@ -178,7 +178,7 @@ class DailyScanTests(DailyCase):
         replay = DailyScanReplay(frames, self.clock)
         self.assertIsNone(replay.task._scan_daily_missions(skip_first_screenshot=True))
         self.assertLess(replay.index, len(frames) - 1)
-        self.assertTrue(all(action == 'swipe' for _, action in replay.actions), replay.actions)
+        self.assertTrue(all(action == 'drag' for _, action in replay.actions), replay.actions)
         replay.assert_swipe_intervals(self)
 
     def test_overlay_is_closed_before_reading_or_scrolling_visible_daily_tab(self):
@@ -201,7 +201,7 @@ class DailyScanTests(DailyCase):
         self.assertLess(replay.index, 99)
         self.assertGreater(len(replay.swipes), 1)
         self.assertLessEqual(len(replay.swipes), 12)
-        self.assertTrue(all(action == 'swipe' for _, action in replay.actions), replay.actions)
+        self.assertTrue(all(action == 'drag' for _, action in replay.actions), replay.actions)
         replay.assert_swipe_intervals(self)
 
     def test_unreadable_frames_cannot_be_counted_as_stable_complete_observations(self):

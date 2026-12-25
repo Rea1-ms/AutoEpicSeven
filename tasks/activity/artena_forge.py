@@ -294,12 +294,12 @@ class ArtenaForge(UI):
         """Conservatively omit the unshown seconds and seven reward-only days."""
         lang = resolve_ocr_lang(self.config)
         text = Ocr(OCR_ARTENA_COUNTDOWN, lang=lang, name="ArtenaCountdown").ocr_single_line(self.device.image)
-        # At the top of an hour the game omits the minute field. OCR
-        # sometimes supplies a trailing stop after the minute glyph.
+        # The client omits zero units, including the hour for the entire
+        # last hour of a day. Keep a day or hour anchor to reject clipped text.
         match = re.fullmatch(
-            r"剩余(?:(\d{1,2})天)?(\d{1,2})小时(?:(\d{1,2})分(?:钟)?)?[。.]?", "".join(text.split()),
+            r"剩余(?:(\d{1,2})天)?(?:(\d{1,2})小时)?(?:(\d{1,2})分(?:钟)?)?[。.]?", "".join(text.split()),
         )
-        if not match:
+        if not match or not (match[1] or match[2]):
             return None
         days, hours, minutes = (int(value or 0) for value in match.groups())
         if days > 49 or hours >= 24 or minutes >= 60:
@@ -639,17 +639,31 @@ class ArtenaForge(UI):
             else:
                 self.device.screenshot()
             image = self.device.image
-            workshop = ARTENA_CHECK.match_template_color(image) and ARTENA_INFO.match_template_color(image)
+            forge_visible = ARTENA_CHECK.match_template_color(image)
+            workshop = forge_visible and ARTENA_INFO.match_template_color(image)
             storage_visible = workshop and ARTENA_STORAGE.match_template_color(image)
+            upgrades = forge_visible and ARTENA_UPGRADES.match_template_color(image)
+            orders = ARTENA_DAILY_CHECK.match_template_color(image)
             if idle is not None and not leaving:
                 # Reserve navigation time. Once interrupted we only close
                 # panels, confirm outstanding clicks or finish a timed round.
                 leaving = budget.reached() or idle.should_yield(reserve=5)
                 if leaving and idle.report:
                     idle.report("yielding")
+            # A slow order dismissal, purchase and return can together exceed
+            # 15s. Give each confirmed transition its own stall window, not
+            # each tap or repeated panel frame. Closing clears panel_timeout,
+            # so a fading drawer must not be mistaken for a new visit.
+            if upgrades and not closing and not panel_timeout.started():
+                panel_timeout.start()
+                stalled.reset()
+            if orders and opening_panel is not None:
+                stalled.reset()
             if opening_panel is not None and opening_panel.reached():
                 opening_panel = None
             if storage_visible:
+                if closing or closing_orders:
+                    stalled.reset()
                 closing = False
                 closing_orders = False
                 if pending_sale and self._sale_confirmed(from_full):
@@ -668,11 +682,13 @@ class ArtenaForge(UI):
                 if leaving and opening_panel is None and not pending_sale and daily_pending is None:
                     return True
             if stalled.reached():
-                logger.warning("Artena: no confirmed progress for 15s")
+                logger.warning(f"Artena: no confirmed progress for 15s, workshop={workshop}, "
+                               f"orders={orders}, upgrades={upgrades}, closing={closing or closing_orders}, "
+                               f"pending={list(payment)}")
                 raise GameStuckError("Artena forge")
             # A new quest or order can light up on the old workshop
             # frame just as a panel opens. Don't tap through its animation.
-            if ARTENA_DAILY_CHECK.match_template_color(image):
+            if orders:
                 opening_panel = None
                 # The old list briefly reappears after a dismissal. Its
                 # reward dots are no longer actionable.
@@ -742,7 +758,7 @@ class ArtenaForge(UI):
                     challenge_attempted = True
                     challenge_retry = Timer(180).start()
                 continue
-            if ARTENA_RETRY.match_template_color(image) and ARTENA_CHECK.match_template_color(image):
+            if forge_visible and ARTENA_RETRY.match_template_color(image):
                 # The challenge background briefly returns underneath a
                 # dismissed result. Its cooldown icons cannot start a new run.
                 if challenge_finished:
@@ -780,7 +796,7 @@ class ArtenaForge(UI):
                     opening_panel = None
                     pending_sale = self._tap(ARTENA_SELL)
                 continue
-            if ARTENA_UPGRADES.match_template_color(image) and ARTENA_CHECK.match_template_color(image):
+            if upgrades:
                 opening_panel = None
                 # The old carousel stays visible as it fades out. A click
                 # on a stale offer could land on storage underneath it.
@@ -789,7 +805,7 @@ class ArtenaForge(UI):
                     continue
                 # Never repeat a payment on timeout. A lost tap or an
                 # unreadable transition must not force a full game restart.
-                timed_out = panel_timeout.start().reached()
+                timed_out = panel_timeout.reached()
                 choices = [] if timed_out or (leaving and not payment) else self._upgrade_choice(
                     ARTENA_UPGRADES.button_offset,
                 )

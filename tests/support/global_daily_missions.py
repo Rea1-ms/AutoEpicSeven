@@ -65,6 +65,7 @@ class GlobalDailyCaptureReplay(InteractionReplay):
         self.action_times = []
         self.swipes = []
         super().__init__(task_type(), frames, clock)
+        self.task.config.Emulator_ControlMethod = 'ADB'
         self.task.match_template_color = self.match_template_color
         self.task.match_template_luma = self.match_template_luma
 
@@ -102,6 +103,7 @@ class GlobalDailyScanReplay(DailyScanReplay):
         self.reads = []
         self.images = {}
         InteractionReplay.__init__(self, task_type(), frames, clock)
+        self.task.config.Emulator_ControlMethod = 'MaaTouch'
         self.task._read_daily_missions = self.read_missions
         self.task._read_daily_points = lambda: self.frame['points']
         self.task.match_template_color = self.match_template_color

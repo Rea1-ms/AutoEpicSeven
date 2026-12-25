@@ -14,7 +14,7 @@ Epic Seven 登录模块
     启动游戏 → 等待5秒；恢复登录直接进入单循环轮询:
       终止条件: is_in_main() = True（主界面 + 无遮罩）
       - LOGGED_OUT → 掉登录了直接报错
-      - LOGIN_ERROR / 网络错误 10001 → 重启一次，再出现则报错
+      - LOGIN_ERROR / 网络错误 10001、10002 → 共用一次重启机会，再出现则报错
       - handle_network_error() → 网络错误弹窗
       - 维护公告(ANNOUNCEMENT_CLOSE) → UNDER_MAINTENANCE → 调度 → 退出
       - GAME_UPGRADE_AVAILABLE → 跳转 Google Play → 更新 → 重启
@@ -162,7 +162,7 @@ class Login(UI):
             )
         )
 
-    def _handle_login_domain_popup_flow(self, skip_first_screenshot=True) -> str | None:
+    def _handle_login_domain_popup_flow(self, skip_first_screenshot=True) -> str | int | None:
         """
         Once login-domain popup appears, keep handling that popup layer until we
         positively reach another login progress state.
@@ -171,7 +171,7 @@ class Login(UI):
             None: login-domain popup not present.
             "handled": popup layer was resolved and flow advanced.
             "restart": popup flow stalled and login should be restarted.
-            "network_error_10001": a native login error interrupted the popup flow.
+            int: Native network error code that interrupted the popup flow.
         """
         if not self._is_login_domain_popup_present():
             return None
@@ -185,8 +185,8 @@ class Login(UI):
             else:
                 self.device.screenshot()
 
-            if self._is_login_network_error_10001():
-                return 'network_error_10001'
+            if code := self._login_network_error_code():
+                return code
 
             if self._handle_login_domain_popup(interval=1):
                 timeout.reset()
@@ -335,7 +335,7 @@ class Login(UI):
                 raise RequestHumanTakeover
 
             # Both login error screens share one restart allowance.
-            network_login_error = self._is_login_network_error_10001()
+            network_login_error = self._login_network_error_code()
             login_error = not network_login_error and self.appear(LOGIN_ERROR, interval=5)
             # Retry arrows also match TOUCH_TO_CLOSE. Keep the whole dialog
             # exclusive while the retry button cools down, otherwise generic
@@ -382,10 +382,11 @@ class Login(UI):
             popup_result = None
             if not (network_login_error or login_error or stalled_disconnect):
                 popup_result = self._handle_login_domain_popup_flow(skip_first_screenshot=True)
-                network_login_error = popup_result == 'network_error_10001'
+                if isinstance(popup_result, int):
+                    network_login_error = popup_result
 
             if network_login_error or login_error:
-                reason = 'Login network error 10001' if network_login_error else 'Login error'
+                reason = f'Login network error {network_login_error}' if network_login_error else 'Login error'
                 if error_retried:
                     logger.error(f'{reason} after login restart, stopping')
                     self.device.app_stop()

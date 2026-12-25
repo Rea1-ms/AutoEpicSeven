@@ -155,8 +155,7 @@ class StoreMissedClickTests(MissedClickTests):
         self.assertTrue(result.success)
         self.assertEqual(result.quantity, 3)
         r.assert_retried(self, 'BUY_MAX', 1)
-        r.assert_retried(self, 'BUY_CONFIRM_MULTI', 1)
-        self.assertGreaterEqual(min(r.clicks('BUY_CONFIRM_MULTI')), 8)
+        self.assertEqual(r.clicks('BUY_CONFIRM_MULTI'), [8], r.actions)
 
     def test_cancel_retries_when_period_target_already_reached(self):
         r = self.store([scene('DAILY_FREE_ITEM', page='store')]
@@ -177,8 +176,14 @@ class StoreMissedClickTests(MissedClickTests):
                 frames = [scene('DAILY_FREE_ITEM', page='store')]
                 frames += [scene(popup) if popup else frames[0]] * 160
                 r = self.store(frames)
-                self.assert_restarts(lambda: r.task._purchase_item(
-                    ItemPurchasePlan('ordinary', DAILY_FREE_ITEM, direct_click=True)))
+                item = ItemPurchasePlan('ordinary', DAILY_FREE_ITEM, direct_click=True)
+                if popup is None:
+                    self.assert_restarts(lambda: r.task._purchase_item(item))
+                else:
+                    result = r.task._purchase_item(item)
+                    self.assertEqual((result.success, result.quantity), (False, 0))
+                    self.assertEqual(r.actions, [(0, 'DAILY_FREE_ITEM'), (1, popup)])
+                    self.assertLess(r.index, 30)
 
     def test_persistent_cancel_reaches_recovery_without_confirm(self):
         r = self.store([scene('DAILY_FREE_ITEM', page='store')]

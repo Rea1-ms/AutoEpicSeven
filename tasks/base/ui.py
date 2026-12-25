@@ -35,6 +35,7 @@ from tasks.base.page import (
     page_knights_team_battle,
     page_main,
     page_menu,
+    page_store,
 )
 from tasks.base.popup import ANNOUNCEMENT_DONOT_REMIND
 from tasks.base.route_entry import match_route_entry
@@ -58,9 +59,13 @@ from tasks.login.assets.assets_login_maintenance import ANNOUNCEMENT_CLOSE
 from tasks.login.assets.assets_login_popup import (
     CHECK_IN_CONFIRM,
     LOGIN_NETWORK_ERROR_10001,
+    LOGIN_NETWORK_ERROR_10002,
     LOGIN_NETWORK_ERROR_CONFIRM,
     NEW_CHARACTER_CONFIRM,
 )
+from tasks.store.assets.assets_store_actions import BUY_CONFIRM_MULTI, BUY_CONFIRM_SINGLE
+from tasks.store.purchase import dismiss_store_purchase
+
 
 class UI(ResourceBarMixin, MainPage):
     ui_current: Page
@@ -172,17 +177,17 @@ class UI(ResourceBarMixin, MainPage):
                 prefer_lower = level.milestone_unlocked
         return match_route_entry(button, self.device.image, prefer_lower=prefer_lower)
 
-    def _is_login_network_error_10001(self) -> bool:
-        # The native dialog has a separate appearance from in-game network
-        # popups. Match the code itself tightly so adjacent codes do not restart.
-        return (
-            server_.lang == 'global_cn'
-            and self.appear(LOGIN_NETWORK_ERROR_10001, similarity=0.96)
-            and self.appear(LOGIN_NETWORK_ERROR_CONFIRM)
-        )
+    def _login_network_error_code(self) -> int | None:
+        # An Android Confirm button alone must never authorize a restart.
+        if server_.lang == 'global_cn' and self.appear(LOGIN_NETWORK_ERROR_CONFIRM):
+            if self.appear(LOGIN_NETWORK_ERROR_10001, similarity=0.96):
+                return 10001
+            if self.appear(LOGIN_NETWORK_ERROR_10002, similarity=0.96):
+                return 10002
+        return None
 
     def _is_login_startup_state(self) -> bool:
-        if self._is_login_network_error_10001():
+        if self._login_network_error_code() is not None:
             return True
 
         # The CN first-launch agreement needs its own action before entering.
@@ -316,6 +321,8 @@ class UI(ResourceBarMixin, MainPage):
                 if page.check_button is None:
                     continue
                 if self.ui_page_appear(page=page):
+                    if page == page_store:
+                        self.ui_page_confirm(page)
                     logger.attr("UI", page.name)
                     self.ui_current = page
                     return page
@@ -824,6 +831,16 @@ class UI(ResourceBarMixin, MainPage):
         """
         if page == page_main:
             self._ui_button_confirm(page.check_button)
+            return True
+
+        # A suspended purchase leaves the store title visible, but neither
+        # MENU nor BACK can be used. Only navigation owns this recovery;
+        # running store tasks must continue to verify their own purchases.
+        if (page == page_store and server_.lang in ('cn', 'global_cn')
+                and (self.appear(BUY_CONFIRM_SINGLE) or self.appear(BUY_CONFIRM_MULTI))):
+            if not dismiss_store_purchase(self.device):
+                Page.clear_connection()
+                raise GamePageUnknownError('Could not verify store shelf after purchase dialog')
             return True
 
         return False
